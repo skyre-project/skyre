@@ -33,23 +33,24 @@ struct Sink {
 };
 }
 
-extern "C" void sub_1415bb460(unsigned code /* src: GUESS (medium) */, Opaque_1415bb460_arg2* arg2 /* src: GUESS (low) */, unsigned arg3 /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1415bb460(unsigned code /* src: GUESS (medium) */, Opaque_1415bb460_arg2* payload /* src: GUESS (low) */, unsigned detail /* src: GUESS (low) */) {
     for (unsigned i = 0; i < g_TESFileContainer_KillAll_BSTArrayBase; ++i) {  // src: GUESS (high)
         Struct_1415bb460_entry* entry = (Struct_1415bb460_entry*)g_pEntry_3[i];  // src: GUESS (medium)
         if (code == entry->unk00) {
             Sink* sink = (Sink*)entry->unk40;  // src: GUESS (medium)
             if (sink) {
-                unsigned a3 = arg3;  // src: GUESS (low)
-                unsigned* pa3 = &a3;  // src: GUESS (low)
+                unsigned detailCopy = detail;  // src: GUESS (low)
+                unsigned* detailRef = &detailCopy;  // src: GUESS (low)
                 unsigned c = code;  // src: GUESS (low)
                 unsigned* pc = &c;  // src: GUESS (low)
                 typedef void (*Fn)(Sink*, unsigned*, void*, unsigned*);
                 _ReadWriteBarrier();
                 Opaque_1415bb460_fn* fn = (Opaque_1415bb460_fn*)(sink->vtbl[0x10 / 8]);  // src: GUESS (medium)
-                ((Fn)fn)(sink, pc, arg2, pa3);
+                ((Fn)fn)(sink, pc, payload, detailRef);
             }
             Opaque_1415bb460_fwd* fwd = (Opaque_1415bb460_fwd*)entry->unk58;  // src: GUESS (medium)
-            if (fwd) BSPlatform_DispatchEventToHandlers(fwd, code, arg2, arg3);
+            if (fwd) BSPlatform_DispatchEventToHandlers(fwd, code, payload, detail);
         }
     }
 }

@@ -57,34 +57,35 @@ extern "C" unsigned int sub_140217020(void* self);
 extern "C" void* TESForm_dtor_e3350(TESForm* self);  // 1401e3350
 extern "C" long long TextureUseMap_dtor(char* self);  // 1402169c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140215350(char* sceneSource /* src: GUESS (low) */, int* outFlag /* src: GUESS (low) */, int* outResult /* src: GUESS (low) */) {
     *outFlag = 0;
     *outResult = 0;
     INISettingCollection::ProcessSettingTable();
-    // splitlocal_fix: retail stack record rsp+0x68..0x7c {v12 +0x0, v13 +0x8, v14 +0x10} as ONE object (were separate locals)
-    alignas(16) unsigned char slf_v12[0x8 + 0x28];  // recneighbour: + the NiTMap count v16 at +0x20
+    // splitlocal_fix: retail stack record rsp+0x68..0x7c {useMap +0x0, vtable +0x8, bucketCount +0x10} as ONE object (were separate locals)
+    alignas(16) unsigned char slf_v12[0x8 + 0x28];  // recneighbour: + the NiTMap count entryCount at +0x20
     using slf_v12_t0 = char[8];
-    slf_v12_t0& v12 = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
+    slf_v12_t0& useMap = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: useMap overruns its retail slot");
     using slf_v12_t1 = void**;
-    slf_v12_t1& v13 = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v12_t1) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
+    slf_v12_t1& vtable = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v12_t1) <= 0x8, "splitlocal_fix: vtable overruns its retail slot");
     using slf_v12_t2 = int;
-    slf_v12_t2& v14 = *reinterpret_cast<slf_v12_t2*>(slf_v12 + 0x8 + 0x10);
-    static_assert(sizeof(slf_v12_t2) <= 0x4, "splitlocal_fix: v14 overruns its retail slot");
-    v14 = 0x25;
-    v13 = (void**)NiTMapBase_USER_DATA_Ptr_vftable;
-    // slf_extend: v15 [rsp+0x80] = record slf_v12 + 0x18 (retail); was a stand-alone local outside the record
+    slf_v12_t2& bucketCount = *reinterpret_cast<slf_v12_t2*>(slf_v12 + 0x8 + 0x10);
+    static_assert(sizeof(slf_v12_t2) <= 0x4, "splitlocal_fix: bucketCount overruns its retail slot");
+    bucketCount = 0x25;
+    vtable = (void**)NiTMapBase_USER_DATA_Ptr_vftable;
+    // slf_extend: buckets [rsp+0x80] = record slf_v12 + 0x18 (retail); was a stand-alone local outside the record
     using slf_v12_t3 = char*;
-    slf_v12_t3& v15 = *reinterpret_cast<slf_v12_t3*>(slf_v12 + 0x8 + 0x18);
-    static_assert(sizeof(slf_v12_t3) <= 0x8, "slf_extend: v15 overruns its retail slot");
-    // recneighbour: v16 [rsp+0x88] = record +0x20 = the NiTMap entry count, retail `v16 = 0` before the buckets are
-    // allocated; ours never set it (sub_1402169c0 / sub_140217020 read and write it through v12)
-    int& v16 = *reinterpret_cast<int*>(slf_v12 + 0x8 + 0x20);
-    v16 = 0;
-    v15 = (char*)crt_NiMalloc(0x128);
-    crt_memset(v15, 0, (unsigned long long)(unsigned)v14 << 3);
-    v13 = (void**)NiTMap_NiTexture_Ptr_TEX_USER_DATA_Ptr_vftable;
+    slf_v12_t3& buckets = *reinterpret_cast<slf_v12_t3*>(slf_v12 + 0x8 + 0x18);
+    static_assert(sizeof(slf_v12_t3) <= 0x8, "slf_extend: buckets overruns its retail slot");
+    // recneighbour: entryCount [rsp+0x88] = record +0x20 = the NiTMap entry count, retail `entryCount = 0` before the buckets are
+    // allocated; ours never set it (sub_1402169c0 / sub_140217020 read and write it through useMap)
+    int& entryCount = *reinterpret_cast<int*>(slf_v12 + 0x8 + 0x20);
+    entryCount = 0;
+    buckets = (char*)crt_NiMalloc(0x128);
+    crt_memset(buckets, 0, (unsigned long long)(unsigned)bucketCount << 3);
+    vtable = (void**)NiTMap_NiTexture_Ptr_TEX_USER_DATA_Ptr_vftable;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_140215350_sceneAlloc* sceneAlloc = (Struct_140215350_sceneAlloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
@@ -122,12 +123,12 @@ extern "C" long long sub_140215350(char* sceneSource /* src: GUESS (low) */, int
     long long formBuf[4];  // src: GUESS (medium)
     TESForm_ctor((TESForm*)formBuf);
     TESForm_SetTemporary((TESForm*)formBuf);
-    sub_140216a20(v12, sceneSource, formBuf, nullptr);
+    sub_140216a20(useMap, sceneSource, formBuf, nullptr);
     *outFlag = ((Struct_140215350_sceneInfo*)sceneInfo)->unk2C;
-    *outResult = sub_140217020(v12);
+    *outResult = sub_140217020(useMap);
     ((PolymorphicObject*)sceneInfo)->DeletingDtor(1);
     void* settingsEnd = sub_1402165f0();  // src: GUESS (low)
     NiTMap_RemoveAll_168f0(settingsEnd);
     TESForm_dtor_e3350((TESForm*)formBuf);
-    return TextureUseMap_dtor(v12);
+    return TextureUseMap_dtor(useMap);
 }

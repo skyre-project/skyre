@@ -106,29 +106,29 @@ struct TitleArgsGuard {
 
 }  // namespace
 
-extern "C" void sub_140993570(Struct_140993570_a1* a1, Struct_140993570_a2* a2) {
-    if (a2->unk00) {
-        RefCountImpl_AddRef((char*)a2->unk00);
+extern "C" void sub_140993570(Struct_140993570_a1* mapState /* src: GUESS (low) */, Struct_140993570_a2* viewHolder /* src: GUESS (low) */) {
+    if (viewHolder->unk00) {
+        RefCountImpl_AddRef((char*)viewHolder->unk00);
     }
 
-    char* oldView = *(char**)&a1->unk303E8;
+    char* oldView = *(char**)&mapState->unk303E8;
     if (oldView) {
         (*reinterpret_cast<void (**)(char*)>(*reinterpret_cast<uintptr_t*>(oldView) + 0x228))(oldView);
     }
 
-    char* newView = (char*)a2->unk00;
-    *(char**)&a1->unk303E8 = newView;
+    char* newView = (char*)viewHolder->unk00;
+    *(char**)&mapState->unk303E8 = newView;
     if (!newView) {
         return;
     }
 
-    GFxVal* menu = reinterpret_cast<GFxVal*>((char*)&a1->unk303B8);
+    GFxVal* menu = reinterpret_cast<GFxVal*>((char*)&mapState->unk303B8);
     (*reinterpret_cast<void (**)(char*, GFxVal*, const char*)>(*reinterpret_cast<uintptr_t*>(newView) + 0x88))(
         newView, menu, "WorldMap.LocalMapMenu");
 
     unsigned int viewWidth = g_BSGraphics_Renderer_Init_07b70_int_33;  // src: GUESS (medium) (read from DAT_1433363c4, used as SWF width)
     unsigned int viewHeight = g_BSGraphics_Renderer_Init_07b70_int_34;  // src: GUESS (medium) (read from DAT_1433363c8, used as SWF height)
-    char* view = *(char**)&a1->unk303E8;
+    char* view = *(char**)&mapState->unk303E8;
 
     BufUnion u;
     u.vp.w0 = viewWidth;
@@ -149,17 +149,17 @@ extern "C" void sub_140993570(Struct_140993570_a1* a1, Struct_140993570_a2* a2) 
         return;
     }
 
-    GFxValue_ObjectInterface_GetMember(menu->ctx, menu->val, "IconDisplay", (char*)&a1->unk303D0, menuKind == 8);
+    GFxValue_ObjectInterface_GetMember(menu->ctx, menu->val, "IconDisplay", (char*)&mapState->unk303D0, menuKind == 8);
     GFxValue_ObjectInterface_Invoke(menu->ctx, reinterpret_cast<char*>(menu->val), 0, "InitMap", nullptr, 0, (menu->type & 0x8f) == 8);
 
-    char* view2 = *(char**)&a1->unk303E8;
-    (*reinterpret_cast<void (**)(char*, char*)>(*reinterpret_cast<uintptr_t*>(view2) + 0x70))(view2, (char*)&a1->unk18);
+    char* view2 = *(char**)&mapState->unk303E8;
+    (*reinterpret_cast<void (**)(char*, char*)>(*reinterpret_cast<uintptr_t*>(view2) + 0x70))(view2, (char*)&mapState->unk18);
 
     GFxVal iconDisplay;
     if (GFxValue_ObjectInterface_GetMember(menu->ctx, menu->val, "IconDisplay", reinterpret_cast<char*>(&iconDisplay), (menu->type & 0x8f) == 8)) {
         unsigned int iconKind = iconDisplay.type & 0x8f;  // src: GUESS (low) (masked GFxValue type of IconDisplay)
         if (iconKind - 6 <= 2) {
-            GFxValue_ObjectInterface_SetMember(iconDisplay.ctx, reinterpret_cast<char*>(iconDisplay.val), "MarkerData", &a1->unk18, iconKind == 8);
+            GFxValue_ObjectInterface_SetMember(iconDisplay.ctx, reinterpret_cast<char*>(iconDisplay.val), "MarkerData", &mapState->unk18, iconKind == 8);
         }
     }
 

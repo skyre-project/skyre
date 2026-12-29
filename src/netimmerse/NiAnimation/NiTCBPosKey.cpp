@@ -303,6 +303,7 @@ bool NiTCBPosKey::Insert(float time /* src: GUESS (medium) */, void* keys__p, un
 }
 
 // sub_140f951a0  name: NiTCBPosKey::ComputeMaxCurvature  // src: FO4_PDB (?ComputeMaxCurvature@NiTCBPosKey@@KAMPEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 16.9, gap 16.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f951a0: NiTCBPosKey curvature (key table 1, DAT_14331df20[pos * 6 + TCB]): the largest curvature |v x a| / |v|^2 of the
 // (count - 1) cubic segments, sampled at DAT_1420cf304 + 1 steps of DAT_14331ed20. a1 = keys (0x4c bytes each, the segment
 // coefficients at +0x28 / +0x34 / +0x40), a2 = count; result in xmm0. Retail asm; draft fk05 checked term by term.
@@ -328,15 +329,15 @@ float NiTCBPosKey::ComputeMaxCurvature(const char* keys /* src: GUESS (medium) *
                 float c1z = segCoeffs[-6];  // src: GUESS (low) linear z term
                 do {
                     float t = (float)(sampleIdx++) * g_CalculateMaxCurvature_float;  // src: GUESS (medium) curve parameter
-                    float t3 = t * 3.0f;  // src: GUESS (medium) 3t
-                    float vx = (c3x * t3 + c2x2) * t + c1x;  // src: GUESS (medium) first derivative x
-                    float vy = (c3y * t3 + c2y2) * t + c1y;  // src: GUESS (medium) first derivative y
-                    float vz = (c3z * t3 + c2z2) * t + c1z;  // src: GUESS (medium) first derivative z
+                    float threeT = t * 3.0f;  // src: GUESS (medium) 3t
+                    float vx = (c3x * threeT + c2x2) * t + c1x;  // src: GUESS (medium) first derivative x
+                    float vy = (c3y * threeT + c2y2) * t + c1y;  // src: GUESS (medium) first derivative y
+                    float vz = (c3z * threeT + c2z2) * t + c1z;  // src: GUESS (medium) first derivative z
 
-                    float t6 = t * 6.0f;  // src: GUESS (medium) 6t
-                    float ax = c3x * t6 + c2x2;  // src: GUESS (medium) second derivative x
-                    float ay = c3y * t6 + c2y2;  // src: GUESS (medium) second derivative y
-                    float az = c3z * t6 + c2z2;  // src: GUESS (medium) second derivative z
+                    float sixT = t * 6.0f;  // src: GUESS (medium) 6t
+                    float ax = c3x * sixT + c2x2;  // src: GUESS (medium) second derivative x
+                    float ay = c3y * sixT + c2y2;  // src: GUESS (medium) second derivative y
+                    float az = c3z * sixT + c2z2;  // src: GUESS (medium) second derivative z
 
                     float cx = az * vy - ay * vz;  // src: GUESS (medium) cross product x
                     float cy = ax * vz - az * vx;  // src: GUESS (medium) cross product y
@@ -380,9 +381,9 @@ static_assert(sizeof(Key_140f953c0) == 0x4C, "Key_140f953c0 size");
 // (cubic +0x40, quadratic +0x34, linear +0x28, origin +4). Retail: xmm0 = t, rdx = key0, r8 = key1 (unused), r9 = out.
 // static
 // body: MUDCRAB (unmapped/support/FreeFunction_f953c0.cpp)
-void NiTCBPosKey::Interpolate(float t, const float* k0, const float* /*k1*/, float* out) {
+void NiTCBPosKey::Interpolate(float t, const float* keyData /* src: GUESS (medium) */, const float* /*k1*/, float* out) {
     SKD_FN(140f953c0);
-    const Key_140f953c0* key = (const Key_140f953c0*)k0;
+    const Key_140f953c0* key = (const Key_140f953c0*)keyData;
     const Vec3_140f953c0& a = key->cubic;
     const Vec3_140f953c0& b = key->quadratic;
     const Vec3_140f953c0& c = key->linear;
@@ -396,15 +397,16 @@ void NiTCBPosKey::Interpolate(float t, const float* k0, const float* /*k1*/, flo
 }
 
 // sub_140f95440  name: NiTCBPosKey::InterpolateD1  // src: LE_MAP (?InterpolateD1@NiTCBPosKey@@KAXMPBVNiAnimationKey@@0PAX@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f95440: NiTCBPosKey first derivative (key table DAT_14331e160[pos * 6 + TCB]): (3 t B + 2 A) t + DD.
 // Retail: xmm0 = t, rdx = key0, r9 = out.
 // static
-void NiTCBPosKey::InterpolateD1(float t, const float* k0, const float* /*k1*/, float* out) {
+void NiTCBPosKey::InterpolateD1(float t, const float* keyData /* src: GUESS (medium) */, const float* /*k1*/, float* out) {
     SKD_FN(140f95440);
-    float t3 = t * 3.0f;
-    float x = ((k0[0xd] + k0[0xd]) + t3 * k0[0x10]) * t + k0[0xa];
-    float y = ((k0[0xe] + k0[0xe]) + t3 * k0[0x11]) * t + k0[0xb];
-    float z = ((k0[0xf] + k0[0xf]) + t3 * k0[0x12]) * t + k0[0xc];
+    float threeT = t * 3.0f;
+    float x = ((keyData[0xd] + keyData[0xd]) + threeT * keyData[0x10]) * t + keyData[0xa];
+    float y = ((keyData[0xe] + keyData[0xe]) + threeT * keyData[0x11]) * t + keyData[0xb];
+    float z = ((keyData[0xf] + keyData[0xf]) + threeT * keyData[0x12]) * t + keyData[0xc];
     out[0] = x;
     out[1] = y;
     out[2] = z;
@@ -414,12 +416,12 @@ void NiTCBPosKey::InterpolateD1(float t, const float* k0, const float* /*k1*/, f
 // sub_140f954d0: NiTCBPosKey second derivative (key table DAT_14331e280[pos * 6 + TCB]): 2 A + (t * c) B with the
 // constant at 0x141b5be74. Retail: xmm0 = t, rdx = key0, r9 = out.
 // static
-void NiTCBPosKey::InterpolateD2(float t /* src: GUESS (high) */, const float* k0 /* src: GUESS (medium) */, const float* /*k1*/, float* out /* src: GUESS (medium) */) {
+void NiTCBPosKey::InterpolateD2(float t /* src: GUESS (high) */, const float* keyData /* src: GUESS (medium) */, const float* /*k1*/, float* out /* src: GUESS (medium) */) {
     SKD_FN(140f954d0);
     float tc = t * kFloat_6_copy2;  // src: GUESS (medium) (t times the TCB constant)
-    float x = (k0[0xd] + k0[0xd]) + tc * k0[0x10];  // src: GUESS (low) (first derivative component)
-    float y = (k0[0xe] + k0[0xe]) + tc * k0[0x11];  // src: GUESS (low) (second component)
-    float z = (k0[0xf] + k0[0xf]) + tc * k0[0x12];  // src: GUESS (low) (third component)
+    float x = (keyData[0xd] + keyData[0xd]) + tc * keyData[0x10];  // src: GUESS (low) (first derivative component)
+    float y = (keyData[0xe] + keyData[0xe]) + tc * keyData[0x11];  // src: GUESS (low) (second component)
+    float z = (keyData[0xf] + keyData[0xf]) + tc * keyData[0x12];  // src: GUESS (low) (third component)
     out[0] = x;
     out[1] = y;
     out[2] = z;
@@ -493,6 +495,7 @@ void NiTCBPosKey::FillDerivedVals(float* keys /* src: GUESS (medium) */, unsigne
 }
 
 // sub_140f958a0  name: NiTCBPosKey::CalculateDVals  // src: LE_MAP (?CalculateDVals@NiTCBPosKey@@QAEXABVNiPoint3@@0MM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f958a0: NiTCBPosKey derived values of one key (stride 0x4c: time, pos +4, tension +0x10, continuity +0x14,
 // bias +0x18, DS +0x1c, DD +0x28, A +0x34, B +0x40) from the previous / next positions and the two time steps.
 // Retail: rcx = key, rdx = previous position, r8 = next position, xmm3 = dt to the previous key, [rsp+0x28] = dt to the next.
@@ -510,17 +513,17 @@ void NiTCBPosKey::CalculateDVals(const float* prev /* src: GUESS (medium) */, co
     float halfOneMinusTension = (1.0f - key[4]) * 0.5f;  // src: GUESS (medium)
     float continuityPlus = (key[5] + 1.0f) * halfOneMinusTension;  // src: GUESS (medium)
     float continuityMinus = (1.0f - key[5]) * halfOneMinusTension;  // src: GUESS (medium)
-    float w1 = continuityPlus * oneMinusBias;  // xmm4  // src: GUESS (low)
-    float w4 = continuityPlus * onePlusBias;  // xmm9  // src: GUESS (low)
-    float w2 = continuityMinus * onePlusBias;  // xmm3  // src: GUESS (low)
-    float w3 = continuityMinus * oneMinusBias;  // xmm7  // src: GUESS (low)
+    float weightAlpha = continuityPlus * oneMinusBias;  // xmm4  // src: GUESS (low)
+    float weightDelta = continuityPlus * onePlusBias;  // xmm9  // src: GUESS (low)
+    float weightBeta = continuityMinus * onePlusBias;  // xmm3  // src: GUESS (low)
+    float weightGamma = continuityMinus * oneMinusBias;  // xmm7  // src: GUESS (low)
     // key[7..9] is the DS tangent (+0x1c), key[10..12] the DD tangent (+0x28).
-    key[7] = diffNextX * w1 + diffPrevX * w2;
-    key[8] = diffNextY * w1 + diffPrevY * w2;
-    key[9] = diffNextZ * w1 + diffPrevZ * w2;
-    key[10] = diffNextX * w3 + diffPrevX * w4;
-    key[11] = diffNextY * w3 + diffPrevY * w4;
-    key[12] = diffNextZ * w3 + diffPrevZ * w4;
+    key[7] = diffNextX * weightAlpha + diffPrevX * weightBeta;
+    key[8] = diffNextY * weightAlpha + diffPrevY * weightBeta;
+    key[9] = diffNextZ * weightAlpha + diffPrevZ * weightBeta;
+    key[10] = diffNextX * weightGamma + diffPrevX * weightDelta;
+    key[11] = diffNextY * weightGamma + diffPrevY * weightDelta;
+    key[12] = diffNextZ * weightGamma + diffPrevZ * weightDelta;
     // Scale the tangents by the normalised time steps.
     float invSpan = 1.0f / (dtPrev + dtNext);  // src: GUESS (medium)
     invSpan = invSpan + invSpan;

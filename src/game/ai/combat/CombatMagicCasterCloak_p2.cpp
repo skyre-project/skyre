@@ -191,15 +191,16 @@ bool CombatMagicCasterCloak::CheckShouldEquip(CombatController* apCombatControll
 }
 
 // sub_1408366c0  name: CombatMagicCasterCloak::CheckStopCast  // src: COMMONLIB (vtable slot 0x7: bool CheckStopCast(CombatController* a_combatController) override)
-// sub_1408366c0: compare scaled float metric from a1 against threshold on a2
-unsigned int CombatMagicCasterCloak::CheckStopCast_1408366c0(CombatController* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1408366c0: compare scaled float metric from a1 against threshold on controller
+unsigned int CombatMagicCasterCloak::CheckStopCast_1408366c0(CombatController* controller /* src: GUESS (medium) */) {
     SKD_FN(1408366c0);
     bool result = false;
-    CombatInventoryItemMagic* p1 = this->inventoryItem;
+    CombatInventoryItemMagic* magicItem = this->inventoryItem;
     float scale = fBSUnitsPerFoot;
-    float val = EffectItem_GetMagnitude(p1->effect);
-    Struct_1408366c0_p2* p2 = (Struct_1408366c0_p2*)*(char**)&a2->inventory;
-    if (!((val * scale + fCombatMagicCloakDistanceMax) >= p2->unk1B0))
+    float val = EffectItem_GetMagnitude(magicItem->effect);
+    Struct_1408366c0_p2* combatInventory = (Struct_1408366c0_p2*)*(char**)&controller->inventory;
+    if (!((val * scale + fCombatMagicCloakDistanceMax) >= combatInventory->unk1B0))
         result = true;
     return (unsigned int)(bool)(result);
 }

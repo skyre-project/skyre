@@ -110,6 +110,7 @@ void BGSIdleMarker::Destruct() {
 }
 
 // sub_140391600  name: BGSIdleMarker::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140391600: record-tag dispatch loop (reads chunks from a2, updates record a1).
 bool BGSIdleMarker::Load(TESFile* mod) {
     SKD_FN(140391600);
@@ -129,8 +130,8 @@ bool BGSIdleMarker::Load(TESFile* mod) {
                             *(unsigned int*)&this->timerCheckForIdle = _byteswap_ulong((*(unsigned*)&this->timerCheckForIdle));
                     }
                 } else {
-                    TESModel* v15 = (TESModel*)(this ? (char*)&static_cast<TESModel&>(*this) : nullptr);
-                    v15->LoadModelChunk(mod);
+                    TESModel* model = (TESModel*)(this ? (char*)&static_cast<TESModel&>(*this) : nullptr);
+                    model->LoadModelChunk(mod);
                 }
             } else {
                 switch (recTag) {

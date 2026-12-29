@@ -149,6 +149,7 @@ BSMultiBoundSphere* BSMultiBoundSphere::Construct() {
 }
 
 // sub_140fe5570  name: BSMultiBoundSphere::CheckBound  // src: FO4_PDB (order: between 140fe5490 and 140fe5770; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 406, here 506)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140fe5570: bounding volume containment test (cases 1, 2, 3)
 int BSMultiBoundSphere::ContainsBound(BSMultiBound* otherBound__p /* src: GUESS (medium) */) {
     BSMultiBound* otherBound = otherBound__p;
@@ -160,7 +161,7 @@ int BSMultiBoundSphere::ContainsBound(BSMultiBound* otherBound__p /* src: GUESS 
         if (!((char*)box)[0x64]) {
             Corners8 corners = {};  // src: GUESS (low)
             box->GetVertices((float*)&corners);
-            float r2 = this->radius * this->radius;  // src: GUESS (medium)
+            float radiusSq = this->radius * this->radius;  // src: GUESS (medium)
             float cx = this->center.x;  // src: GUESS (medium)
             float cy = this->center.y;  // src: GUESS (medium)
             float cz = this->center.z;  // src: GUESS (medium)
@@ -169,7 +170,7 @@ int BSMultiBoundSphere::ContainsBound(BSMultiBound* otherBound__p /* src: GUESS 
                 float dx = cx - corner[-2];  // src: GUESS (medium)
                 float dy = cy - corner[-1];  // src: GUESS (medium)
                 float dz = cz - corner[0];  // src: GUESS (medium)
-                if (dy * dy + dx * dx + dz * dz > r2)
+                if (dy * dy + dx * dx + dz * dz > radiusSq)
                     return 0;
             }
             return 2;
@@ -191,7 +192,7 @@ int BSMultiBoundSphere::ContainsBound(BSMultiBound* otherBound__p /* src: GUESS 
     float* boxData = (float*)otherBound->data;  // src: GUESS (low)
     Corners8 corners = {};  // src: GUESS (low)
     BSMultiBoundAABB_GetVertices(boxData, (float*)&corners);
-    float r2 = this->radius * this->radius;  // src: GUESS (medium)
+    float radiusSq = this->radius * this->radius;  // src: GUESS (medium)
     float cx = this->center.x;  // src: GUESS (medium)
     float cy = this->center.y;  // src: GUESS (medium)
     float cz = this->center.z;  // src: GUESS (medium)
@@ -200,7 +201,7 @@ int BSMultiBoundSphere::ContainsBound(BSMultiBound* otherBound__p /* src: GUESS 
         float dx = cx - corner[-2];  // src: GUESS (medium)
         float dy = cy - corner[-1];  // src: GUESS (medium)
         float dz = cz - corner[0];  // src: GUESS (medium)
-        if (dy * dy + dx * dx + dz * dz > r2)
+        if (dy * dy + dx * dx + dz * dz > radiusSq)
             return 0;
     }
     return 2;
@@ -265,23 +266,24 @@ unsigned int BSMultiBoundSphere::CopyMembers_140fe5250(BSMultiBoundAABB* pDest /
 }
 
 // sub_140fe54f0  name: BSMultiBoundSphere::CheckBound  // src: FO4_PDB (order: between 140fe5490 and 140fe5770; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 107, here 111)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Bounding sphere containment/intersection test (returns 2 if inside, 1 if intersecting, 0 if disjoint)
-unsigned int BSMultiBoundSphere::CheckBound_140fe54f0(const float* a2) {
+unsigned int BSMultiBoundSphere::CheckBound_140fe54f0(const float* otherBound /* src: GUESS (high) */) {
     SKD_FN(140fe54f0);
-    const float* a1 = (const float*)this;
-    float dx = a1[6] - a2[0];
-    float dy = a1[7] - a2[1];
-    float dz = a1[8] - a2[2];
-    float r1 = a1[9];
-    float r2 = a2[3];
+    const float* ownSphere = (const float*)this;
+    float dx = ownSphere[6] - otherBound[0];
+    float dy = ownSphere[7] - otherBound[1];
+    float dz = ownSphere[8] - otherBound[2];
+    float ownRadius = ownSphere[9];
+    float otherRadius = otherBound[3];
 
     float distSq = dy * dy + dx * dx + dz * dz;
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
 
-    if (dist - (r1 - r2) <= 0.0f)
+    if (dist - (ownRadius - otherRadius) <= 0.0f)
         return 2;
 
-    return dist - (r2 + r1) <= 0.0f;
+    return dist - (otherRadius + ownRadius) <= 0.0f;
 }
 
 // sub_140fe58b0  name: BSMultiBoundSphere::GetNiBound  // src: FO4_PDB (?GetNiBound@BSMultiBoundSphere@@UEBAXAEAVNiBound@@@Z, matching code)

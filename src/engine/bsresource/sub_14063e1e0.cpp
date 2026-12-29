@@ -42,6 +42,7 @@ struct LockRelease {
 }
 
 // Removes a pointer entry from the three owned arrays, under the lock at self+0x48.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14063e1e0(Struct_14063e1e0_self* selfPtr /* src: GUESS (medium) */, Opaque_14063e1e0_entry* entry /* src: GUESS (medium) */) {
     Struct_1401c81a0* const self_ = (Struct_1401c81a0*)selfPtr;
     char* self = (char*)selfPtr;
@@ -52,22 +53,22 @@ extern "C" void sub_14063e1e0(Struct_14063e1e0_self* selfPtr /* src: GUESS (medi
     LockRelease guard(lockHolder);
     unsigned int foundIdx1;  // src: GUESS (medium) index of entry in first array
     unsigned int count1;  // src: GUESS (medium) element count of first array
-    unsigned int i1;  // src: GUESS (low) loop index
+    unsigned int scanIndexA;  // src: GUESS (low) loop index
     unsigned int foundIdx0;  // src: GUESS (medium) index of entry in second array
     unsigned int count0;  // src: GUESS (medium) element count of second array
-    unsigned int i0;  // src: GUESS (low) loop index
+    unsigned int scanIndexB;  // src: GUESS (low) loop index
     unsigned int foundIdx2;  // src: GUESS (medium) index of entry in third array
     unsigned int count2;  // src: GUESS (medium) element count of third array
-    unsigned int i2;  // src: GUESS (low) loop index
+    unsigned int scanIndexC;  // src: GUESS (low) loop index
     if (self_->unk50) {
         void** firstArr = (void**)(self + 0x30);  // src: GUESS (medium) array at +0x30
         foundIdx1 = 0xFFFFFFFF;
         count1 = self_->unk40;
-        i1 = 0;
+        scanIndexA = 0;
         if (count1) {
             while (foundIdx1 == 0xFFFFFFFF) {
-                if (((void**)*firstArr)[i1] == entry) foundIdx1 = i1;
-                if (++i1 >= count1) {
+                if (((void**)*firstArr)[scanIndexA] == entry) foundIdx1 = scanIndexA;
+                if (++scanIndexA >= count1) {
                     if (foundIdx1 != 0xFFFFFFFF) break;
                     goto LABEL_9;
                 }
@@ -79,11 +80,11 @@ extern "C" void sub_14063e1e0(Struct_14063e1e0_self* selfPtr /* src: GUESS (medi
     } else {
         foundIdx0 = 0xFFFFFFFF;
         count0 = self_->unk10;
-        i0 = 0;
+        scanIndexB = 0;
         if (count0) {
             while (foundIdx0 == 0xFFFFFFFF) {
-                if (((void**)*(void***)self)[i0] == entry) foundIdx0 = i0;
-                if (++i0 >= count0) {
+                if (((void**)*(void***)self)[scanIndexB] == entry) foundIdx0 = scanIndexB;
+                if (++scanIndexB >= count0) {
                     if (foundIdx0 == 0xFFFFFFFF) goto LABEL_17;
                     break;
                 }
@@ -94,11 +95,11 @@ extern "C" void sub_14063e1e0(Struct_14063e1e0_self* selfPtr /* src: GUESS (medi
 LABEL_17:
     foundIdx2 = 0xFFFFFFFF;
     count2 = self_->unk28;
-    i2 = 0;
+    scanIndexC = 0;
     if (count2) {
         while (foundIdx2 == 0xFFFFFFFF) {
-            if (((void**)*(void***)&self_->unk18)[i2] == entry) foundIdx2 = i2;
-            if (++i2 >= count2) {
+            if (((void**)*(void***)&self_->unk18)[scanIndexC] == entry) foundIdx2 = scanIndexC;
+            if (++scanIndexC >= count2) {
                 if (foundIdx2 == 0xFFFFFFFF) goto LABEL_26;
                 break;
             }

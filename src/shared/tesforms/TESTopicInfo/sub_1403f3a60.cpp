@@ -27,6 +27,7 @@ struct Map {
 };
 }
 extern "C" void* ScatterTable_Grow_f4d40(void*);  // 1403f4d40
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1403f3a60(Map* m /* src: GUESS (high) */, const u64* key /* src: GUESS (high) */, const Val* val /* src: GUESS (high) */) {
     unsigned h;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&h, *key);
@@ -59,9 +60,9 @@ extern "C" bool sub_1403f3a60(Map* m /* src: GUESS (high) */, const u64* key /* 
                 --m->free;
             }
             if (f) {
-                unsigned h2[4];  // src: GUESS (low) hash output buffer
-                BSCRC32_CRC_8Bytes(h2, e->key);
-                Entry* home = &tbl[(m->cap - 1) & h2[0]];  // src: GUESS (medium)
+                unsigned altHash[4];  // src: GUESS (low) hash output buffer
+                BSCRC32_CRC_8Bytes(altHash, e->key);
+                Entry* home = &tbl[(m->cap - 1) & altHash[0]];  // src: GUESS (medium)
                 if (e == home) {
                     new (f) Entry(*key, *val, e->next);
                     e->next = f;

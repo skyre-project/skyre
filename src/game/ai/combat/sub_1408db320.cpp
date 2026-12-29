@@ -85,16 +85,17 @@ struct Functor {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1408db320(long long* self, const Struct_1408db320_src* src) {
     self[0] = 0;
     Struct_1408db320_arr* arr = (Struct_1408db320_arr*)(self + 1);  // rsi
     BSTArrayHeapAllocator_ctor(arr);
     BSTArrayBase_ctor(&arr->unk10);
-    Functor f0;
-    f0.vt = vtbl_1417e16e8;
-    f0.arr = arr;
-    BSTArrayBase_InitialReserve(&arr->unk10, &f0, src->unk18, 0x50);
-    f0.vt = vtbl_1417e1408;
+    Functor reserveFunctor;
+    reserveFunctor.vt = vtbl_1417e16e8;
+    reserveFunctor.arr = arr;
+    BSTArrayBase_InitialReserve(&arr->unk10, &reserveFunctor, src->unk18, 0x50);
+    reserveFunctor.vt = vtbl_1417e1408;
     unsigned n = src->unk18;
     if (n) {
         const Struct_1408db320_e* e = (Struct_1408db320_e*)src->unk08;

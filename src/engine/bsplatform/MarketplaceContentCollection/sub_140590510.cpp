@@ -43,6 +43,7 @@ struct Buf264 {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140590510(Struct_140590510_self* self, Struct_140590510_a2* object /* src: GUESS (low) */) {
     Buf264 record;
     struct {
@@ -68,14 +69,14 @@ extern "C" void sub_140590510(Struct_140590510_self* self, Struct_140590510_a2* 
         content = record.d;
         vector_void_ptr_Emplace_reallocate(&v7, nullptr, &content);
         sub_1415bb460(0x3B, &v7, 0);
-        long long v5 = v7.a;
+        long long buffer = v7.a;
         if (v7.a) {
             if ((unsigned long long)(8 * ((v7.c - v7.a) >> 3)) >= 0x1000) {
-                v5 = *(long long*)(v7.a - 8);
-                if ((unsigned long long)(v7.a - v5 - 8) > 0x1F)
+                buffer = *(long long*)(v7.a - 8);
+                if ((unsigned long long)(v7.a - buffer - 8) > 0x1F)
                     _invalid_parameter_noinfo_noreturn();
             }
-            ((void (*)(long long))operator_delete_sized)(v5);
+            ((void (*)(long long))operator_delete_sized)(buffer);
         }
     }
 }

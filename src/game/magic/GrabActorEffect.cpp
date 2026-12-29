@@ -258,6 +258,7 @@ void GrabActorEffect::Update(float delta /* src: GUESS (high) */) {
 }
 
 // sub_1405c7250  name: GrabActorEffect::Finish  // src: COMMONLIB (vtable slot 0x15: void Finish() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405c7250: clears flag +0xA9, updates node visibility and bounds/transforms on the target actor/object, then calls sub_1405e7570.
 void GrabActorEffect::Finish() {
     SKD_FN(1405c7250);
@@ -267,17 +268,17 @@ void GrabActorEffect::Finish() {
 
         // Target handle is the caster; its position is captured before the grabbed actor is updated.
         uint32_t handle = this->caster;  // src: GUESS (medium)
-        RefGuard_1405c7250 g1;  // src: GUESS (low)
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &g1.p);
-        TESObjectREFR* obj1 = (TESObjectREFR*)(g1.p);  // src: GUESS (medium)
+        RefGuard_1405c7250 casterGuard;  // src: GUESS (low)
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &casterGuard.p);
+        TESObjectREFR* obj1 = (TESObjectREFR*)(casterGuard.p);  // src: GUESS (medium)
 
         float x = obj1->data.location.x;  // src: GUESS (medium)
         float y = obj1->data.location.y;  // src: GUESS (medium)
         float z = obj1->data.location.z;  // src: GUESS (medium)
 
-        RefGuard_1405c7250 g2;  // src: GUESS (low)
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->grabbedActor, &g2.p);
-        Actor* obj2 = (Actor*)(g2.p);  // src: GUESS (low)
+        RefGuard_1405c7250 grabbedActorGuard;  // src: GUESS (low)
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->grabbedActor, &grabbedActorGuard.p);
+        Actor* obj2 = (Actor*)(grabbedActorGuard.p);  // src: GUESS (low)
 
         if (obj2) {
             Obj* root = ((Obj * (*)(char*))(*(const Actor_vtbl**)((char*)obj2))->Get3D2)((char*)obj2);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
@@ -286,29 +287,29 @@ void GrabActorEffect::Finish() {
 
             {
                 char** strs = (char**)FixedStrings_GetSingleton();  // src: GUESS (low)
-                FixedStr s1(strs[7]);  // src: GUESS (low)
-                ctx.n0 = BSUtilities_GetObjectByName(root, &s1.data, true);
+                FixedStr firstNodeName(strs[7]);  // src: GUESS (low)
+                ctx.n0 = BSUtilities_GetObjectByName(root, &firstNodeName.data, true);
             }
             {
                 char** strs = (char**)FixedStrings_GetSingleton();  // src: GUESS (low)
-                FixedStr s2(strs[8]);  // src: GUESS (low)
-                ctx.n1 = BSUtilities_GetObjectByName(root, &s2.data, true);
+                FixedStr secondNodeName(strs[8]);  // src: GUESS (low)
+                ctx.n1 = BSUtilities_GetObjectByName(root, &secondNodeName.data, true);
             }
 
             UpdateGrabbedShaderHighlight(root, &ctx);
 
-            AIProcess* f8 = (AIProcess*)(*(long long*)&obj2->currentProcess);  // src: GUESS (low)
-            if (f8) {
+            AIProcess* aiProcess = (AIProcess*)(*(long long*)&obj2->currentProcess);  // src: GUESS (low)
+            if (aiProcess) {
                 float pos[4];  // src: GUESS (medium)
                 pos[0] = x;
                 pos[1] = y;
                 pos[2] = z;
-                f8->KnockExplosion((long long*)obj2, pos, fMagicGrabActorThrowForce);
+                aiProcess->KnockExplosion((long long*)obj2, pos, fMagicGrabActorThrowForce);
             }
 
-            Effect* f48 = this->effect;  // src: GUESS (low)
+            Effect* sourceEffect = this->effect;  // src: GUESS (low)
             int res = Actor_GetActorAggression((char*)obj2);  // src: GUESS (low)
-            obj2->AttackedBy((Actor*)obj1, f48, res);
+            obj2->AttackedBy((Actor*)obj1, sourceEffect, res);
         }
     }
     ValueModifierEffect_Finish(this);

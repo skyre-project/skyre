@@ -71,6 +71,7 @@ __forceinline const float* Vtx(char* nav, unsigned int v) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1412086d0(BSPathBuilder* self, Struct_141207fd0* queryPos /* src: GUESS (medium) */, Struct_141207fd0* srcLoc /* src: GUESS (medium) */, Opaque_1412086d0_outLoc* outLoc /* src: GUESS (medium) */) {
     Struct_141207fd0* loc = srcLoc;  // src: GUESS (medium)
     Struct_141207fd0* pos = queryPos;  // src: GUESS (medium)
@@ -92,14 +93,14 @@ extern "C" char sub_1412086d0(BSPathBuilder* self, Struct_141207fd0* queryPos /*
         float b[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (low) edge point B
         BSNavmesh_GetEdgeVertices_df7f0((char*)nav, tri, edge, a, b);
         const unsigned short* e = (const unsigned short*)((Struct_1412086d0_unk28_el*)nav->unk28)[(unsigned long long)tri].unk00;  // src: GUESS (medium) triangle indices
-        const float* v0 = Vtx((char*)nav, e[0]);  // src: GUESS (medium)
-        const float* v1 = Vtx((char*)nav, e[1]);  // src: GUESS (medium)
-        const float* v2 = Vtx((char*)nav, e[2]);  // src: GUESS (medium)
-        float sz = (v1[2] + v0[2] + v2[2]) * kFloat_0p0333333;  // src: GUESS (low) centroid z
-        float sy = (v1[1] + v0[1] + v2[1]) * kFloat_0p0333333;  // src: GUESS (low) centroid y
+        const float* vertexA = Vtx((char*)nav, e[0]);  // src: GUESS (medium)
+        const float* vertexB = Vtx((char*)nav, e[1]);  // src: GUESS (medium)
+        const float* vertexC = Vtx((char*)nav, e[2]);  // src: GUESS (medium)
+        float sz = (vertexB[2] + vertexA[2] + vertexC[2]) * kFloat_0p0333333;  // src: GUESS (low) centroid z
+        float sy = (vertexB[1] + vertexA[1] + vertexC[1]) * kFloat_0p0333333;  // src: GUESS (low) centroid y
         float pz = (b[2] + a[2]) * kFloat_0p45 + sz;  // src: GUESS (low)
         float py = (b[1] + a[1]) * kFloat_0p45 + sy;  // src: GUESS (low)
-        float sx = (v1[0] + v0[0] + v2[0]) * kFloat_0p0333333;  // src: GUESS (low) centroid x
+        float sx = (vertexB[0] + vertexA[0] + vertexC[0]) * kFloat_0p0333333;  // src: GUESS (low) centroid x
         float px = sx + (b[0] + a[0]) * kFloat_0p45;  // src: GUESS (low)
         float p[3] = {px, py, pz};  // src: GUESS (medium) new point
         char tmp[0x40];  // src: GUESS (medium) scratch pathing location
@@ -133,12 +134,12 @@ extern "C" char sub_1412086d0(BSPathBuilder* self, Struct_141207fd0* queryPos /*
             char* e = tris + (unsigned long long)t * 0x10;  // src: GUESS (medium)
             if (ownerVal > kFloat_150 && ((*(unsigned int*)(e + 0xc) >> 4) & 1))
                 continue;
-            const float* v0 = Vtx((char*)nav, *(unsigned short*)(e + 0));  // src: GUESS (medium)
-            const float* v1 = Vtx((char*)nav, *(unsigned short*)(e + 2));  // src: GUESS (medium)
-            const float* v2 = Vtx((char*)nav, *(unsigned short*)(e + 4));  // src: GUESS (medium)
-            float dz = (v1[2] + v0[2] + v2[2]) * kFloat_0p333333 - owner->start.location.location.z;  // src: GUESS (low)
-            float dy = (v1[1] + v0[1] + v2[1]) * kFloat_0p333333 - owner->start.location.location.y;  // src: GUESS (low)
-            float dx = (v1[0] + v0[0] + v2[0]) * kFloat_0p333333 - owner->start.location.location.x;  // src: GUESS (low)
+            const float* vertexA = Vtx((char*)nav, *(unsigned short*)(e + 0));  // src: GUESS (medium)
+            const float* vertexB = Vtx((char*)nav, *(unsigned short*)(e + 2));  // src: GUESS (medium)
+            const float* vertexC = Vtx((char*)nav, *(unsigned short*)(e + 4));  // src: GUESS (medium)
+            float dz = (vertexB[2] + vertexA[2] + vertexC[2]) * kFloat_0p333333 - owner->start.location.location.z;  // src: GUESS (low)
+            float dy = (vertexB[1] + vertexA[1] + vertexC[1]) * kFloat_0p333333 - owner->start.location.location.y;  // src: GUESS (low)
+            float dx = (vertexB[0] + vertexA[0] + vertexC[0]) * kFloat_0p333333 - owner->start.location.location.x;  // src: GUESS (low)
             if (!(dx * dx + dy * dy + dz * dz >= kFloat_Inf))
                 found = *ent;
         }
@@ -154,18 +155,18 @@ extern "C" char sub_1412086d0(BSPathBuilder* self, Struct_141207fd0* queryPos /*
     IPathBuilderTracker_Message(self->GetNullPathTracker(), "Found valid portal");
     const unsigned short* e = (const unsigned short*)((Struct_1412086d0_unk28_el*)nav->unk28)[(unsigned long long)(unsigned short)found].unk00;  // src: GUESS (medium)
     float p[3];  // src: GUESS (medium) point built from the chosen triangle
-    const float* v0 = Vtx((char*)nav, e[0]);  // src: GUESS (medium)
-    p[0] = v0[0];
-    p[1] = v0[1];
-    p[2] = v0[2];
-    const float* v1 = Vtx((char*)nav, e[1]);  // src: GUESS (medium)
-    p[0] = p[0] + v1[0];
-    p[1] = p[1] + v1[1];
-    p[2] = p[2] + v1[2];
-    const float* v2 = Vtx((char*)nav, e[2]);  // src: GUESS (medium)
-    p[0] = (p[0] + v2[0]) * kFloat_0p333333;
-    p[1] = (p[1] + v2[1]) * kFloat_0p333333;
-    p[2] = (p[2] + v2[2]) * kFloat_0p333333;
+    const float* vertexA = Vtx((char*)nav, e[0]);  // src: GUESS (medium)
+    p[0] = vertexA[0];
+    p[1] = vertexA[1];
+    p[2] = vertexA[2];
+    const float* vertexB = Vtx((char*)nav, e[1]);  // src: GUESS (medium)
+    p[0] = p[0] + vertexB[0];
+    p[1] = p[1] + vertexB[1];
+    p[2] = p[2] + vertexB[2];
+    const float* vertexC = Vtx((char*)nav, e[2]);  // src: GUESS (medium)
+    p[0] = (p[0] + vertexC[0]) * kFloat_0p333333;
+    p[1] = (p[1] + vertexC[1]) * kFloat_0p333333;
+    p[2] = (p[2] + vertexC[2]) * kFloat_0p333333;
     char tmp[0x40];  // src: GUESS (medium) scratch pathing location
     char* made = BSPathingLocation_ctor_b6900(tmp, p, (char*)BSPathingLocation_GetBestNavMeshInfo((char*)loc), found);  // src: GUESS (medium)
     BSPathingLocation_assign(outLoc, made);

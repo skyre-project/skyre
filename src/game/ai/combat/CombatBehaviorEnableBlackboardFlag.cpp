@@ -119,27 +119,29 @@ static_assert(sizeof(Struct_1408bb920_t) == 0x160, "Struct_1408bb920_t layout");
 }
 
 // sub_1408bb8d0  name: CombatBehaviorEnableBlackboardFlag::Enter  // src: FO4_PDB (order: between 1408baf30 and 1408bb920; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 67, here 68)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408bb8d0: ORs a flag into the thread-local context and tail-calls sub_140872ff0.
 void CombatBehaviorEnableBlackboardFlag::Enter() {
     SKD_FN(1408bb8d0);
-    Struct_1408bb8d0_a1* a1 = (Struct_1408bb8d0_a1*)this;
+    Struct_1408bb8d0_a1* flagNode = (Struct_1408bb8d0_a1*)this;
     Struct_1408bb8d0_slot* slot = (Struct_1408bb8d0_slot*)&tls_slot_6a0;
     Struct_1408bb8d0_ctx* ctx = slot->unk00;
-    Struct_1408bb8d0_p1* p1 = ctx->unk158;
-    Struct_1408bb8d0_p2* p2 = p1->unk20;
-    Struct_1408bb8d0_p3* p3 = p2->unk18;
-    p3->unk40 |= ((Struct_1408bb8d0_unk00*)a1->unk00)->unk08;
+    Struct_1408bb8d0_p1* tlsContext = ctx->unk158;
+    Struct_1408bb8d0_p2* procState = tlsContext->unk20;
+    Struct_1408bb8d0_p3* flagBlock = procState->unk18;
+    flagBlock->unk40 |= ((Struct_1408bb8d0_unk00*)flagNode->unk00)->unk08;
     CombatBehaviorThread_Descend(slot->unk00, nullptr);
 }
 
 // sub_1408bb920  name: CombatBehaviorEnableBlackboardFlag::Exit  // src: FO4_PDB (order: between 1408bac00 and 1408bcc40; same size, bytes alike, no other candidate close; FO4 size 57, here 57)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408bb920: clears mask bits from TLS graphics state flags
 void CombatBehaviorEnableBlackboardFlag::Exit() {
     SKD_FN(1408bb920);
-    Struct_1408bb920_a1* a1 = (Struct_1408bb920_a1*)this;
+    Struct_1408bb920_a1* flagNode = (Struct_1408bb920_a1*)this;
     Struct_1408bb920_t* t = (Struct_1408bb920_t*)tls_slot_6a0;
-    Struct_1408bb920_p1* p1 = t->unk158;
-    Struct_1408bb920_p2* p2 = p1->unk20;
-    Struct_1408bb920_p3* p3 = p2->unk18;
-    p3->unk40 &= ~a1->unk00->unk08;
+    Struct_1408bb920_p1* tlsContext = t->unk158;
+    Struct_1408bb920_p2* procState = tlsContext->unk20;
+    Struct_1408bb920_p3* flagBlock = procState->unk18;
+    flagBlock->unk40 &= ~flagNode->unk00->unk08;
 }

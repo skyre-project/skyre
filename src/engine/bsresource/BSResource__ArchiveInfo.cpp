@@ -166,6 +166,7 @@ struct Struct_140ec8f90_unk28_a {
 }
 
 // sub_140ec8f90  name: BSResource::ArchiveInfo::ArchiveInfo  // src: LE_MAP (??0ArchiveInfo@BSResource@@QAE@AAVArchiveSource@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 4.8)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140ec8f90 -- read a BSA (v105 / "BSA\0") archive header block from the archive's locked file stream.
 char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
     SKD_FN(140ec8f90);
@@ -210,22 +211,22 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
         __m128i mult = _mm_load_si128(&kInt4_14_14_14_14);
         unsigned j = 2;
         do {
-            __m128i v0 = _mm_unpacklo_epi32(
+            __m128i lanesLow = _mm_unpacklo_epi32(
                 _mm_unpacklo_epi32(
                     _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_unk00*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[i].unk00))->unk08),
                     _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_unk00*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[j].unk00))->unk08)),
                 _mm_unpacklo_epi32(
                     _mm_cvtsi32_si128(((Struct_140ec8f90_unk00*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j - 1)].unk00))->unk08),
                     _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_b*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j + 1)].unk00))->unk08)));
-            sum0 = _mm_add_epi32(_mm_mullo_epi32(v0, mult), sum0);
-            __m128i v1 = _mm_unpacklo_epi32(
+            sum0 = _mm_add_epi32(_mm_mullo_epi32(lanesLow, mult), sum0);
+            __m128i lanesHigh = _mm_unpacklo_epi32(
                 _mm_unpacklo_epi32(
                     _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_c*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j + 2)].unk00))->unk08),
                     _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_d*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j + 4)].unk00))->unk08)),
                 _mm_unpacklo_epi32(
                     _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_e*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j + 3)].unk00))->unk08),
                     _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_f*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j + 5)].unk00))->unk08)));
-            sum1 = _mm_add_epi32(_mm_mullo_epi32(v1, mult), sum1);
+            sum1 = _mm_add_epi32(_mm_mullo_epi32(lanesHigh, mult), sum1);
             i += 8;
             j += 8;
         } while (i < vecEnd);

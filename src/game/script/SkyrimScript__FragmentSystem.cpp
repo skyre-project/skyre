@@ -227,6 +227,7 @@ extern "C" char DAT_1420bc9e4[];
 extern "C" char DAT_1420bc9e0[];
 
 // sub_1409b2f50  name: SkyrimScript::FragmentSystem::GetQuestFragment  // src: LE_MAP (?GetQuestFragment@FragmentSystem@SkyrimScript@@QBE_NIIIAAVBSFixedStringCI@@0@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 3.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Recursive-lock guarded resolve of two shared-ptr pairs into a5/a6; returns success flag.
 bool SkyrimScript__FragmentSystem::GetQuestFragment(int key0 /* src: GUESS (low) */, int key1 /* src: GUESS (low) */, int key2 /* src: GUESS (low) */, void* outA__p, void* outB__p) {
     SKD_FN(1409b2f50);
@@ -236,31 +237,31 @@ bool SkyrimScript__FragmentSystem::GetQuestFragment(int key0 /* src: GUESS (low)
     // Lock lives at +0x30 of the owner object.
     Guard g((char*)((Struct_1409b2f50_self*)self)->unk30);
     Struct_1409b2f50_nodeA* nodeA = 0;  // src: GUESS (medium)
-    bool ok0 = sub_1409b7860(self, &key0, (char**)&nodeA) != 0 && nodeA != 0;  // src: GUESS (low)
+    bool hasFirstEntry = sub_1409b7860(self, &key0, (char**)&nodeA) != 0 && nodeA != 0;  // src: GUESS (low)
     Struct_1409b2f50_nodeB* nodeB = 0;  // src: GUESS (medium)
-    bool ok1 = false;  // src: GUESS (medium)
-    if (ok0) {
+    bool hasSecondEntry = false;  // src: GUESS (medium)
+    if (hasFirstEntry) {
         char r = BSTHashMap_Lookup_b7930(&nodeA->unk08, &key1, (char**)&nodeB);  // src: GUESS (medium)
         if (r && nodeB)
-            ok1 = true;
+            hasSecondEntry = true;
     }
     Struct_1409b2f50_nodeC* nodeC = 0;  // src: GUESS (medium)
     char* nodeCRaw = 0;  // src: GUESS (medium)
-    bool ok2 = false;  // src: GUESS (medium)
+    bool hasThirdEntry = false;  // src: GUESS (medium)
     char* pairSrc = 0;  // src: GUESS (medium)
-    if (ok1) {
+    if (hasSecondEntry) {
         char r = BSTHashMap_Lookup_b7600(&nodeB->unk08, &key2, &nodeCRaw);  // src: GUESS (medium)
         nodeC = (Struct_1409b2f50_nodeC*)nodeCRaw;
         if (r && nodeC) {
-            ok2 = true;
+            hasThirdEntry = true;
             pairSrc = (char*)&nodeC->unk08;
         }
     }
-    if (!ok2)
+    if (!hasThirdEntry)
         pairSrc = (char*)GetEmptyUserEvent();
     BSFixedString_assign_b11e0((char**)outA, (char**)pairSrc);
     char* pairSrc2;  // src: GUESS (medium)
-    if (ok2)
+    if (hasThirdEntry)
         pairSrc2 = (char*)&nodeC->unk10;
     else
         pairSrc2 = (char*)GetEmptyUserEvent();
@@ -283,10 +284,11 @@ bool SkyrimScript__FragmentSystem::GetQuestFragment(int key0 /* src: GUESS (low)
         ReleaseEntryArray_b7200(&releaseA->unk10);
         operator_delete_sized(releaseA, 0x36);
     }
-    return ok2;  // src: GUESS (low)
+    return hasThirdEntry;  // src: GUESS (low)
 }
 
 // sub_1409b54d0  name: SkyrimScript::FragmentSystem::GetPerkEntryFragment  // src: LE_MAP (?GetPerkEntryFragment@FragmentSystem@SkyrimScript@@QBE_NIIAAVBSFixedStringCI@@0@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 3.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409b54d0: two-level locked table lookup copying two strings out
 bool SkyrimScript__FragmentSystem::GetPerkEntryFragment(int key /* src: GUESS (medium) */, unsigned id /* src: GUESS (medium) */, char** outName /* src: GUESS (medium) */, void* outValue__p) {
     SKD_FN(1409b54d0);
@@ -295,26 +297,26 @@ bool SkyrimScript__FragmentSystem::GetPerkEntryFragment(int key /* src: GUESS (m
     SpinLockGuard guard((unsigned*)(self + 0x110));  // src: GUESS (high) RAII lock on table mutex
     OuterPtr outer;  // src: GUESS (high) RAII ref released in dtor
     // BSTHashMap::Lookup keyed by 'key' in the outer table at +0xE0
-    unsigned char ok1 = BSTHashMap_Lookup_b7790((char*)(self + 0xE0), &key, &outer.p);  // src: GUESS (medium)
-    bool hasOuter = ok1 && outer.p;  // src: GUESS (medium)
+    unsigned char foundOuter = BSTHashMap_Lookup_b7790((char*)(self + 0xE0), &key, &outer.p);  // src: GUESS (medium)
+    bool hasOuter = foundOuter && outer.p;  // src: GUESS (medium)
     InnerPtr inner;  // src: GUESS (high) RAII ref released in dtor
     bool found;  // src: GUESS (high)
-    char** s1;  // src: GUESS (medium) name string copied for outName
+    char** nameText;  // src: GUESS (medium) name string copied for outName
     // BSTHashMap::Lookup keyed by 'id' in the inner table; falls back to the empty string singleton
     if (hasOuter && ((bool (*)(void* a1, void* a2, void* a3))BSTHashMap_Lookup_b7600)(((Struct_1409b54d0_p*)outer.p)->unk08, &id, &inner.p) && inner.p) {
         found = true;
-        s1 = &((Struct_1409b54d0_p_2*)inner.p)->unk08;
+        nameText = &((Struct_1409b54d0_p_2*)inner.p)->unk08;
     } else {
         found = false;
-        s1 = (char**)GetEmptyUserEvent();
+        nameText = (char**)GetEmptyUserEvent();
     }
-    ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(outName, s1);
-    char** s2;  // src: GUESS (medium) value string copied for outValue
+    ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(outName, nameText);
+    char** valueText;  // src: GUESS (medium) value string copied for outValue
     if (found)
-        s2 = &((Struct_1409b54d0_p_2*)inner.p)->unk10;
+        valueText = &((Struct_1409b54d0_p_2*)inner.p)->unk10;
     else
-        s2 = (char**)GetEmptyUserEvent();
-    ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(outValue, s2);
+        valueText = (char**)GetEmptyUserEvent();
+    ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(outValue, valueText);
     return found;
 }
 

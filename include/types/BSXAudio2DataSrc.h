@@ -60,7 +60,7 @@ struct BSXAudio2DataSrc : public BSAudioDataSrc {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool DoQueuedSyncOpen(uint32_t* reqIn);  // sub_140cdb780
     SKD_METHOD char InitWithExternalData(char* src);    // sub_140cdbff0
-    SKD_METHOD BSXAudio2DataSrc* DeletingDtor(unsigned int a2);       // sub_140cdc8e0
+    SKD_METHOD BSXAudio2DataSrc* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140cdc8e0
     SKD_METHOD BSXAudio2DataSrc* Construct();           // sub_140cdb520
     SKD_METHOD void Destruct();                         // sub_140cdb5a0
     SKD_METHOD void GetLoopRange(unsigned* outLoopStart /* src: GUESS (medium) */, unsigned* outLoopEnd /* src: GUESS (medium) */); // sub_140cdc0f0
@@ -69,7 +69,7 @@ struct BSXAudio2DataSrc : public BSAudioDataSrc {
     SKD_METHOD bool StartReadFromStream(uint32_t* outInfo /* src: GUESS (low) */); // sub_140cdc2e0
     SKD_METHOD bool DoFinishAsyncOpen();                // sub_140cdbd80
     SKD_METHOD uint32_t SamplesToMilliseconds(uint32_t value /* src: GUESS (low) */); // sub_140cdc240
-    SKD_METHOD uint32_t MillisecondsToSamples(uint32_t a2); // sub_140cdc280
+    SKD_METHOD uint32_t MillisecondsToSamples(uint32_t sampleRate /* src: GUESS (medium) */); // sub_140cdc280
     __declspec(noinline) bool TestReadFromStream();     // sub_140cdc3d0
     SKD_METHOD bool DoStartAsyncOpen(unsigned* arFileID /* name src: FO4_PDB */); // sub_140cdbb60
     SKD_METHOD void BSXAudio2DataSrc_AlignXMA2SeekSample(unsigned* out); // sub_140cdc2b0

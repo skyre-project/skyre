@@ -70,6 +70,7 @@ long long PlayerCharacter__PlayerSkills::SyncLevel(int newLevel /* src: GUESS (m
 }
 
 // sub_14078e320  name: PlayerCharacter::PlayerSkills::AdvanceLevel  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14078e320: updates player/world timers, refreshes queued actor handles across 4 lists, and notifies UI/audio singletons
 void PlayerCharacter__PlayerSkills::AdvanceLevel(bool resetDelta /* src: GUESS (low) */) {
     SKD_FN(14078e320);
@@ -123,9 +124,9 @@ void PlayerCharacter__PlayerSkills::AdvanceLevel(bool resetDelta /* src: GUESS (
     ActorValueOwner* subMgr = (ActorValueOwner*)(((char*)g_pPlayer) + 0xB8);  // src: GUESS (medium) (same manager as above)
     subMgr->ModBaseActorValue(0x18, fPCHealthLevelBonus);
 
-    PlayerCharacter* m1 = (PlayerCharacter*)(*(char**)&g_pPlayer);  // src: GUESS (medium) (manager for skill slot 0x18)
-    float f1 = m1->GetActorValueModifier(2, 0x18);  // src: GUESS (low) (value read for slot 0x18)
-    m1->ApplyActorValueDelta(0x18, -f1);
+    PlayerCharacter* player = (PlayerCharacter*)(*(char**)&g_pPlayer);  // src: GUESS (medium) (manager for skill slot 0x18)
+    float modifier = player->GetActorValueModifier(2, 0x18);  // src: GUESS (low) (value read for slot 0x18)
+    player->ApplyActorValueDelta(0x18, -modifier);
 
     PlayerCharacter* m2 = (PlayerCharacter*)(*(char**)&g_pPlayer);  // src: GUESS (medium) (manager for skill slot 0x19)
     float f2 = m2->GetActorValueModifier(2, 0x19);  // src: GUESS (low) (value read for slot 0x19)
@@ -137,10 +138,10 @@ void PlayerCharacter__PlayerSkills::AdvanceLevel(bool resetDelta /* src: GUESS (
 
     *(unsigned*)(((char*)g_pPlayer) + 0x940) = 0;
 
-    long long* s1 = BSWin32GamerProfile_GetSingleton();  // src: GUESS (medium) (singleton notified with level)
-    long long vt1 = *s1;  // src: GUESS (medium) (vtable of singleton s1)
+    long long* profile = BSWin32GamerProfile_GetSingleton();  // src: GUESS (medium) (singleton notified with level)
+    long long vt1 = *profile;  // src: GUESS (medium) (vtable of singleton profile)
     unsigned short levelRaw2 = call_6797a0(((char*)g_pPlayer));  // src: GUESS (medium) (level passed to notifier)
-    (*(void (**)(long long*, unsigned))(vt1 + 0x18))(s1, levelRaw2);
+    (*(void (**)(long long*, unsigned))(vt1 + 0x18))(profile, levelRaw2);
 
     long long* s2 = BSWin32GamerProfile_GetSingleton();  // src: GUESS (medium) (singleton notified with audio handle)
     (*(void (**)(long long*, unsigned, void*))(*s2 + 0x10))(s2, 1, sPresencePlayingLevel);

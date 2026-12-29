@@ -4,6 +4,6 @@
 #include "types/NiBoneMatrixSetterI.h"
 extern "C" BSGrassShader* BSGrassShader_dtor(void* a1, char a2);  // 141523590
 
-extern "C" BSGrassShader* sub_141523584(NiBoneMatrixSetterI* a1, char a2) {
-    return BSGrassShader_dtor((char*)a1 - 0x10, a2);
+extern "C" BSGrassShader* sub_141523584(NiBoneMatrixSetterI* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return BSGrassShader_dtor((char*)subobject - 0x10, deleteFlags);
 }

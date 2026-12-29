@@ -324,6 +324,7 @@ void SearchResultsPage::RefreshListItems() {
 }
 
 // sub_141616410  name: SearchResultsPage::InitLayout  // src: GUESS (confidence: medium) (self is SearchResultsPage; creates header and results panels and the "Search results for:" and "Best Results" )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141616410: SearchResultsPage UI initialization
 void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) */) {
     SKD_FN(141616410);
@@ -335,10 +336,10 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
 
     this->vf11();
 
-    float h0 = (g_MenuManager_UpdateViewportLayout_vector_6[2] + 1.0f) * 2160.0f;  // src: GUESS (low)
+    float viewBottom = (g_MenuManager_UpdateViewportLayout_vector_6[2] + 1.0f) * 2160.0f;  // src: GUESS (low)
     *(uint64_t*)&this->left = 0;
     this->right = 3840.0f;
-    this->bottom = h0;
+    this->bottom = viewBottom;
     this->unk50 = 10;
     float savedUnk80 = this->unk80;  // src: GUESS (medium)
     *(uint32_t*)&this->unk80 = 0;
@@ -357,17 +358,17 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     Struct_141616410_headerLabel* headerLabel = (Struct_141616410_headerLabel*)new ObjF8(this, "Search results for: ");  // src: GUESS (medium)
     this->unkA8 = (UI_Text3*)headerLabel;
     if (headerLabel->unkA8 != 56.0f) {
-        void* d8 = headerLabel->unkD8;  // src: GUESS (low)
-        if (d8)
-            GRefCountNTSImpl_Release(d8);
+        void* previousRef = headerLabel->unkD8;  // src: GUESS (low)
+        if (previousRef)
+            GRefCountNTSImpl_Release(previousRef);
         headerLabel->unkD8 = nullptr;
         headerLabel->unkA8 = 56.0f;
     }
     headerLabel = (Struct_141616410_headerLabel*)this->unkA8;
     if (headerLabel->unk98 != 0xFFFFFFFF) {
-        void* d8 = headerLabel->unkD8;  // src: GUESS (low)
-        if (d8)
-            GRefCountNTSImpl_Release(d8);
+        void* previousRef = headerLabel->unkD8;  // src: GUESS (low)
+        if (previousRef)
+            GRefCountNTSImpl_Release(previousRef);
         headerLabel->unkD8 = nullptr;
         headerLabel->unk98 = 0xFFFFFFFF;
     }
@@ -385,17 +386,17 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     UI_Text3* bestLabel = (UI_Text3*)new ObjF8(this, "Best Results");  // src: GUESS (medium)
     this->unkB0 = bestLabel;
     if (bestLabel->fontSize != 52.0f) {
-        DebugText* d8 = bestLabel->debugText;  // src: GUESS (low)
-        if (d8)
-            GRefCountNTSImpl_Release(d8);
+        DebugText* previousRef = bestLabel->debugText;  // src: GUESS (low)
+        if (previousRef)
+            GRefCountNTSImpl_Release(previousRef);
         bestLabel->debugText = nullptr;
         bestLabel->fontSize = 52.0f;
     }
     bestLabel = this->unkB0;
     if (bestLabel->unk98 != 0xFFD3D3D3) {
-        void* d8 = bestLabel->debugText;  // src: GUESS (low)
-        if (d8)
-            GRefCountNTSImpl_Release(d8);
+        void* previousRef = bestLabel->debugText;  // src: GUESS (low)
+        if (previousRef)
+            GRefCountNTSImpl_Release(previousRef);
         bestLabel->debugText = nullptr;
         bestLabel->unk98 = 0xFFD3D3D3;
     }
@@ -417,11 +418,11 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     ObjB8* img1 = new ObjB8();  // src: GUESS (low)
     Struct_141616410_icon1* icon1 = (Struct_141616410_icon1*)FindIcon(0x1C);  // src: GUESS (low)
     ((Struct_141616410_img1*)img1)->unkB0 = icon1;
-    float w1 = 50.0f;  // src: GUESS (low)
-    float h1 = 50.0f;  // src: GUESS (low)
+    float searchIconWidth = 50.0f;  // src: GUESS (low)
+    float searchIconHeight = 50.0f;  // src: GUESS (low)
     if (icon1) {
-        h1 = icon1->unk0C;
-        w1 = icon1->unk08;
+        searchIconHeight = icon1->unk0C;
+        searchIconWidth = icon1->unk08;
     }
     struct RectF {
         uint64_t xy;
@@ -429,8 +430,8 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
         float h;
     } rect1;  // src: GUESS (low)
     rect1.xy = 0;
-    rect1.w = w1;
-    rect1.h = h1;
+    rect1.w = searchIconWidth;
+    rect1.h = searchIconHeight;
     (*(void (**)(ObjB8*, RectF*))(*(void***)img1 + 8))(img1, &rect1);
     UIContainer_SetContent((long long*)this->unkD0, (long long)img1);
     this->unkD0->vf6(true);
@@ -445,12 +446,12 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
         (*(void (**)(char*, __m128*))((void**)innerCtrl1->unk00 + 8))((char*)innerCtrl1, &r_c290);
     }
 
-    FuncStorage fn1;  // src: GUESS (low)
-    fn1.vtbl = vtbl_141b5b130;
-    fn1.fn = (void*)&sub_141613980;
-    fn1.obj = this;
-    fn1.self = &fn1;
-    UI_Button3_AddCallback((char*)this->unkD0, &fn1);
+    FuncStorage searchCallback;  // src: GUESS (low)
+    searchCallback.vtbl = vtbl_141b5b130;
+    searchCallback.fn = (void*)&sub_141613980;
+    searchCallback.obj = this;
+    searchCallback.self = &searchCallback;
+    UI_Button3_AddCallback((char*)this->unkD0, &searchCallback);
 
     UI_Button3* sortBox = (UI_Button3*)(new ObjA8(this));  // src: GUESS (low)
     this->unkE0 = sortBox;
@@ -459,16 +460,16 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     ObjB8* img2 = new ObjB8();  // src: GUESS (low)
     Struct_141616410_icon1* icon2 = (Struct_141616410_icon1*)FindIcon(0x1C);  // src: GUESS (low)
     ((Struct_141616410_img1*)img2)->unkB0 = icon2;
-    float w2 = 50.0f;  // src: GUESS (low)
-    float h2 = 50.0f;  // src: GUESS (low)
+    float sortIconWidth = 50.0f;  // src: GUESS (low)
+    float sortIconHeight = 50.0f;  // src: GUESS (low)
     if (icon2) {
-        h2 = icon2->unk0C;
-        w2 = icon2->unk08;
+        sortIconHeight = icon2->unk0C;
+        sortIconWidth = icon2->unk08;
     }
     RectF rect2;  // src: GUESS (low)
     rect2.xy = 0;
-    rect2.w = w2;
-    rect2.h = h2;
+    rect2.w = sortIconWidth;
+    rect2.h = sortIconHeight;
     (*(void (**)(ObjB8*, RectF*))(*(void***)img2 + 8))(img2, &rect2);
     UIContainer_SetContent((long long*)this->unkE0, (long long)img2);
     this->unkE0->vf6(true);
@@ -483,12 +484,12 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
         (*(void (**)(char*, __m128*))((void**)innerCtrl2->unk00 + 8))((char*)innerCtrl2, &r_c0f0);
     }
 
-    FuncStorage fn2;  // src: GUESS (low)
-    fn2.vtbl = vtbl_141b5b130;
-    fn2.fn = (void*)&sub_141613ab0;
-    fn2.obj = this;
-    fn2.self = &fn2;
-    UI_Button3_AddCallback((char*)this->unkE0, &fn2);
+    FuncStorage sortCallback;  // src: GUESS (low)
+    sortCallback.vtbl = vtbl_141b5b130;
+    sortCallback.fn = (void*)&sub_141613ab0;
+    sortCallback.obj = this;
+    sortCallback.self = &sortCallback;
+    UI_Button3_AddCallback((char*)this->unkE0, &sortCallback);
 
     UI_Button3* btn2 = this->unkE0;  // src: GUESS (medium)
     if (*(void***)btn2 == vtbl_141b59cc8)

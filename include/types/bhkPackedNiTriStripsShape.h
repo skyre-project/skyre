@@ -133,7 +133,7 @@ struct bhkPackedNiTriStripsShape : public bhkShapeCollection {
     SKD_METHOD unsigned KillCinfo(bool releaseSerializable /* src: GUESS (medium) */);           // sub_14108c500
     SKD_METHOD bhkPackedNiTriStripsShape* DeletingDtor_14108c860(unsigned int flags /* src: GUESS (medium) */); // sub_14108c860
     SKD_METHOD void* CreateClone_14108bfb0(void* arg2__p); // sub_14108bfb0
-    SKD_METHOD uint32_t QSubMaterial_14108c600(uint32_t a2); // sub_14108c600
+    SKD_METHOD uint32_t QSubMaterial_14108c600(uint32_t materialKey /* src: GUESS (medium) */); // sub_14108c600
 };
 
 static_assert(sizeof(bhkPackedNiTriStripsShape) == 0x28, "bhkPackedNiTriStripsShape layout");

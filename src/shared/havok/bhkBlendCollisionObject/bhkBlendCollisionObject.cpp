@@ -447,6 +447,7 @@ bhkBlendCollisionObject* bhkBlendCollisionObject::Construct_14108cd60(NiNode* ct
 }
 
 // sub_14108cdd0  name: bhkBlendCollisionObject::hktoNiTransform  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2b of bhkNiCollisionObject; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14108cdd0: bhkBlendCollisionObject update (a1 = object). Decides from the blend factor (a1+0x28), the
 // per-thread mode word (TLS +0x9e8) and the flags whether to switch the collision-object mode (a1+0x30), and, when
 // the object is blended, interpolates the rigid body's pose between its Havok transform and the scene transform
@@ -542,66 +543,66 @@ void bhkBlendCollisionObject::Update() {
         float vy = scene->world.translate.y * K;  // src: GUESS (low)
         float vz = scene->world.translate.z * K;  // src: GUESS (low)
 
-        __declspec(align(16)) __m128 v59;  // quaternion of the body rotation
-        hkQuaternion_set((unsigned*)&v59, rot);
+        __declspec(align(16)) __m128 bodyQuat;  // quaternion of the body rotation
+        hkQuaternion_set((unsigned*)&bodyQuat, rot);
 
-        __declspec(align(16)) __m128 v58;
-        __declspec(align(16)) __m128 v60;
-        body->GetPosition((void*)&v58);
-        body->GetRotation((void*)&v60);
+        __declspec(align(16)) __m128 bodyPos;
+        __declspec(align(16)) __m128 bodyRot;
+        body->GetPosition((void*)&bodyPos);
+        body->GetRotation((void*)&bodyRot);
 
-        __m128 v54 = _mm_set_ps(0.0f, vz, vy, vx);
+        __m128 sceneOffset = _mm_set_ps(0.0f, vz, vy, vx);
         float t = this->heirGain;
         __m128 tb = _mm_set1_ps(t);
         __m128 oneMinus = _mm_sub_ps(*(const __m128*)kVec4_1_copy2, tb);
-        __declspec(align(16)) __m128 v57 = _mm_add_ps(_mm_mul_ps(oneMinus, v58), _mm_mul_ps(v54, tb));
+        __declspec(align(16)) __m128 blendedPos = _mm_add_ps(_mm_mul_ps(oneMinus, bodyPos), _mm_mul_ps(sceneOffset, tb));
 
-        __declspec(align(16)) __m128 v55;
-        hkQuaternion_setSlerp(&v55, &v60, &v59, t);
+        __declspec(align(16)) __m128 blendedQuat;
+        hkQuaternion_setSlerp(&blendedQuat, &bodyRot, &bodyQuat, t);
 
         // normalise the interpolated quaternion (rsqrtss + one Newton step)
-        __m128 sq = _mm_mul_ps(v55, v55);
-        __m128 s1 = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4E), sq);
-        __m128 s2 = _mm_add_ps(_mm_shuffle_ps(s1, s1, 0xB1), s1);
-        __m128 xb = _mm_shuffle_ps(s2, s2, 0);
+        __m128 sq = _mm_mul_ps(blendedQuat, blendedQuat);
+        __m128 partialSum = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4E), sq);
+        __m128 totalSum = _mm_add_ps(_mm_shuffle_ps(partialSum, partialSum, 0xB1), partialSum);
+        __m128 xb = _mm_shuffle_ps(totalSum, totalSum, 0);
         __m128 mask = _mm_cmpeq_ss(xb, _mm_setzero_ps());
         float xs = _mm_cvtss_f32(xb);
         float rr = _mm_cvtss_f32(_mm_rsqrt_ss(xb));
         float res = (kFloat_0p5_copy3 * rr) * (kFloat_3_copy2 - (xs * rr) * rr);
         __m128 nv = _mm_andnot_ps(mask, _mm_set_ss(res));
 
-        __m128 vsel = hasFlag ? v57 : v54;
-        v55 = _mm_mul_ps(v55, _mm_shuffle_ps(nv, nv, 0));
+        __m128 vsel = hasFlag ? blendedPos : sceneOffset;
+        blendedQuat = _mm_mul_ps(blendedQuat, _mm_shuffle_ps(nv, nv, 0));
 
         __declspec(align(16)) __m128 m[3];
-        hkRotation_set((float*)m, (const float*)&v55);
-        __m128 m0 = m[0], m1 = m[1], m2 = m[2];
+        hkRotation_set((float*)m, (const float*)&blendedQuat);
+        __m128 matRowX = m[0], m1 = m[1], m2 = m[2];
 
-        scene->world.rotate.entry[1][0] = _mm_cvtss_f32(_mm_shuffle_ps(m0, m0, 0x55));
-        scene->world.rotate.entry[0][0] = _mm_cvtss_f32(m0);
+        scene->world.rotate.entry[1][0] = _mm_cvtss_f32(_mm_shuffle_ps(matRowX, matRowX, 0x55));
+        scene->world.rotate.entry[0][0] = _mm_cvtss_f32(matRowX);
         scene->world.rotate.entry[1][1] = _mm_cvtss_f32(_mm_shuffle_ps(m1, m1, 0x55));
         scene->world.rotate.entry[0][1] = _mm_cvtss_f32(m1);
-        scene->world.rotate.entry[2][0] = _mm_cvtss_f32(_mm_shuffle_ps(m0, m0, 0xAA));
+        scene->world.rotate.entry[2][0] = _mm_cvtss_f32(_mm_shuffle_ps(matRowX, matRowX, 0xAA));
         scene->world.rotate.entry[2][1] = _mm_cvtss_f32(_mm_shuffle_ps(m1, m1, 0xAA));
         scene->world.rotate.entry[0][2] = _mm_cvtss_f32(m2);
         scene->world.rotate.entry[1][2] = _mm_cvtss_f32(_mm_shuffle_ps(m2, m2, 0x55));
         scene->world.rotate.entry[2][2] = _mm_cvtss_f32(_mm_shuffle_ps(m2, m2, 0xAA));
-        float k2 = kFloat_69p99125;
-        scene->world.translate.x = _mm_cvtss_f32(vsel) * k2;
-        scene->world.translate.y = _mm_cvtss_f32(_mm_shuffle_ps(vsel, vsel, 0x55)) * k2;
-        scene->world.translate.z = _mm_cvtss_f32(_mm_shuffle_ps(vsel, vsel, 0xAA)) * k2;
+        float unitScale = kFloat_69p99125;
+        scene->world.translate.x = _mm_cvtss_f32(vsel) * unitScale;
+        scene->world.translate.y = _mm_cvtss_f32(_mm_shuffle_ps(vsel, vsel, 0x55)) * unitScale;
+        scene->world.translate.z = _mm_cvtss_f32(_mm_shuffle_ps(vsel, vsel, 0xAA)) * unitScale;
 
         if (*tls == 0)
             bhkNiCollisionObject_SetTransform(this, (char*)&scene->world);  // src: GUESS (low)
 
-        float a4 = one;
+        float invStep = one;
         float absv5 = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(step), *(const __m128*)kMask_AllA));
         if (absv5 > kFloat_0p0001)
-            a4 = one / step;
-        float a5 = one;
+            invStep = one / step;
+        float keyframeGain = one;
         if (!hasFlag)
-            a5 = this->velGain;
-        bhkRigidBody_ApplyKeyframe((char*)body, &v57, &v55, a4, a5);
+            keyframeGain = this->velGain;
+        bhkRigidBody_ApplyKeyframe((char*)body, &blendedPos, &blendedQuat, invStep, keyframeGain);
     }
 
     if (changed) {

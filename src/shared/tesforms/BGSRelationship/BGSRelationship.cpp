@@ -361,74 +361,75 @@ bool BGSRelationship::Load(TESFile* mod /* src: GUESS (high) */) {
 }
 
 // sub_1403a48c0  name: BGSRelationship::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1403a48c0: TLS-tagged pass over three child slots at a1+0x20/0x28/0x30, then optional pair fixup and sub_1401e60b0(a1,1).
 long long BGSRelationship::InitItemImpl_1403a48c0() {
     SKD_FN(1403a48c0);
     unsigned idx = g_tls_index;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
-    unsigned* v2 = &tls->allocTag;
-    unsigned v3 = *v2;
-    unsigned v18;
-    u64 v21;
-    BGSRelationship* v20;
+    unsigned* tagSlot = &tls->allocTag;
+    unsigned savedTag = *tagSlot;
+    unsigned formIdKey;
+    u64 pairKey;
+    BGSRelationship* relationship;
     long long result;
-    *v2 = 0x65;
+    *tagSlot = 0x65;
     result = this->formFlags >> 3;
     if ((this->formFlags & 8) == 0) {
         if (this->npc1) {
-            v18 = (long long)this->npc1;
-            TESFile* v5 = TESForm_GetFile(this, -1);
-            ((TESForm*)&v18)->AddCompileIndex(v5);
-            TESForm* v6 = TESForm_GetFormByNumericID(v18);
-            if (v6 && v6->formType == 0x2b)
-                *(void**)&this->npc1 = v6;
+            formIdKey = (long long)this->npc1;
+            TESFile* firstNpcFile = TESForm_GetFile(this, -1);
+            ((TESForm*)&formIdKey)->AddCompileIndex(firstNpcFile);
+            TESForm* firstNpcForm = TESForm_GetFormByNumericID(formIdKey);
+            if (firstNpcForm && firstNpcForm->formType == 0x2b)
+                *(void**)&this->npc1 = firstNpcForm;
             else
                 this->npc1 = nullptr;
         }
         if (this->npc2) {
-            v18 = (long long)this->npc2;
-            TESFile* v7 = TESForm_GetFile(this, -1);
-            ((TESForm*)&v18)->AddCompileIndex(v7);
-            TESForm* v8 = TESForm_GetFormByNumericID(v18);
-            if (v8 && v8->formType == 0x2b)
-                *(void**)&this->npc2 = v8;
+            formIdKey = (long long)this->npc2;
+            TESFile* secondNpcFile = TESForm_GetFile(this, -1);
+            ((TESForm*)&formIdKey)->AddCompileIndex(secondNpcFile);
+            TESForm* secondNpcForm = TESForm_GetFormByNumericID(formIdKey);
+            if (secondNpcForm && secondNpcForm->formType == 0x2b)
+                *(void**)&this->npc2 = secondNpcForm;
             else
                 this->npc2 = nullptr;
         }
         if (this->assocType) {
-            v18 = (long long)this->assocType;
-            TESFile* v9 = TESForm_GetFile(this, -1);
-            ((TESForm*)&v18)->AddCompileIndex(v9);
-            TESForm* v10 = TESForm_GetFormByNumericID(v18);
-            if (v10 && v10->formType == 0x7b)
-                *(void**)&this->assocType = v10;
+            formIdKey = (long long)this->assocType;
+            TESFile* assocFile = TESForm_GetFile(this, -1);
+            ((TESForm*)&formIdKey)->AddCompileIndex(assocFile);
+            TESForm* assocForm = TESForm_GetFormByNumericID(formIdKey);
+            if (assocForm && assocForm->formType == 0x7b)
+                *(void**)&this->assocType = assocForm;
             else
                 this->assocType = nullptr;
         }
-        TESNPC* v11 = this->npc1;
-        if (v11) {
-            TESNPC* v12 = this->npc2;
-            if (v12) {
-                unsigned v13 = v12->formID;
-                unsigned v14 = v11->formID;
-                u64 v15 = v13;
-                if (v14 >= v13)
-                    v15 = v14;
-                u64 v16 = v15 << 0x20;
-                if (v14 >= v13)
-                    v14 = v13;
-                v21 = v14 | v16;
-                v20 = this;
-                BSTScatterTable_u64_u64_InsertOrAssign_a53e0(BGSRelationship_RelationshipMap, &v21, (long long*)&v20, &v18, 0xFFFFFFFFFFFFFFFEULL);
+        TESNPC* firstNpc = this->npc1;
+        if (firstNpc) {
+            TESNPC* secondNpc = this->npc2;
+            if (secondNpc) {
+                unsigned secondFormId = secondNpc->formID;
+                unsigned firstFormId = firstNpc->formID;
+                u64 maxFormId = secondFormId;
+                if (firstFormId >= secondFormId)
+                    maxFormId = firstFormId;
+                u64 pairHigh = maxFormId << 0x20;
+                if (firstFormId >= secondFormId)
+                    firstFormId = secondFormId;
+                pairKey = firstFormId | pairHigh;
+                relationship = this;
+                BSTScatterTable_u64_u64_InsertOrAssign_a53e0(BGSRelationship_RelationshipMap, &pairKey, (long long*)&relationship, &formIdKey, 0xFFFFFFFFFFFFFFFEULL);
                 ((TESNPC*)*(long long*)&this->npc1)->AddRelationship(this);
-                TESNPC* v17 = (TESNPC*)(*(long long*)&this->npc2);
-                if ((long long)this->npc1 != (long long)v17)
-                    v17->AddRelationship(this);
+                TESNPC* secondNpcRel = (TESNPC*)(*(long long*)&this->npc2);
+                if ((long long)this->npc1 != (long long)secondNpcRel)
+                    secondNpcRel->AddRelationship(this);
             }
         }
         result = ((unsigned int (*)(char* a, char* b))TESForm_SetInitialized)((char*)this, (char*)1);
     }
-    *v2 = v3;
+    *tagSlot = savedTag;
     return result;
 }
 
@@ -487,6 +488,7 @@ void BGSRelationship::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */)
 }
 
 // sub_1403a5140  name: BGSRelationship::InitLoadGame  // src: COMMONLIB (vtable slot 0x10: void InitLoadGame(BGSLoadFormBuffer* a_buf) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403a5140: resolve TESNPC pair on form (+0x20, +0x28)
 void BGSRelationship::InitLoadGame() {
     SKD_FN(1403a5140);
@@ -494,67 +496,68 @@ void BGSRelationship::InitLoadGame() {
     TESForm_InitLoadGame();
 
     // first NPC form ID (raw read at +0x20; npc1 slot is filled below)
-    uint32_t id1 = *(unsigned*)&this->npc1;  // src: GUESS (medium)
-    if (id1 && this) {
+    uint32_t firstFormRaw = *(unsigned*)&this->npc1;  // src: GUESS (medium)
+    if (firstFormRaw && this) {
         TESFile* ctx = TESForm_GetFile(this, -1);  // src: GUESS (low) [retyped ctx -> TESFile: GUESS (confidence: low), read off the code]
-        ((TESForm*)&id1)->AddCompileIndex(ctx);  // AddCompileIndex
-        TESForm* f = TESForm_GetFormByNumericID(id1);  // src: GUESS (medium) -- form lookup by ID
+        ((TESForm*)&firstFormRaw)->AddCompileIndex(ctx);  // AddCompileIndex
+        TESForm* f = TESForm_GetFormByNumericID(firstFormRaw);  // src: GUESS (medium) -- form lookup by ID
         this->npc1 = (TESNPC*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df758, 0);
     }
 
     // second NPC form ID (raw read at +0x28; npc2 slot is filled below)
-    uint32_t id2 = *(unsigned*)&this->npc2;  // src: GUESS (medium)
-    if (id2 && this) {
+    uint32_t secondFormRaw = *(unsigned*)&this->npc2;  // src: GUESS (medium)
+    if (secondFormRaw && this) {
         TESFile* ctx = TESForm_GetFile(this, -1);  // src: GUESS (low)
-        ((TESForm*)&id2)->AddCompileIndex(ctx);  // AddCompileIndex
-        TESForm* f = TESForm_GetFormByNumericID(id2);  // src: GUESS (medium) -- form lookup by ID
+        ((TESForm*)&secondFormRaw)->AddCompileIndex(ctx);  // AddCompileIndex
+        TESForm* f = TESForm_GetFormByNumericID(secondFormRaw);  // src: GUESS (medium) -- form lookup by ID
         this->npc2 = (TESNPC*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df758, 0);
     }
 
     if (!this->npc1 || !this->npc2) {
-        uint32_t hi = (id1 >= id2) ? id1 : id2;  // src: GUESS (medium) -- larger ID
-        uint32_t lo = (id1 >= id2) ? id2 : id1;  // src: GUESS (medium) -- smaller ID
+        uint32_t hi = (firstFormRaw >= secondFormRaw) ? firstFormRaw : secondFormRaw;  // src: GUESS (medium) -- larger ID
+        uint32_t lo = (firstFormRaw >= secondFormRaw) ? secondFormRaw : firstFormRaw;  // src: GUESS (medium) -- smaller ID
         u64 pair = ((uint64_t)hi << 32) | (uint64_t)lo;  // src: GUESS (medium) -- packed ID pair
         ((BGSRelationship*)g_BGSRelationship_pBGSRelationship)->Erase(&pair);
     }
 }
 
 // sub_1403a5290  name: BGSRelationship::GetRelationship  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403a5290: keyed lookup (key = (max<<32)|min of two u32 fields at +0x14) in a global chained hash table; returns the mapped value or 0.
-BGSRelationship* BGSRelationship::GetRelationship(TESBoundObject* p2) {
+BGSRelationship* BGSRelationship::GetRelationship(TESBoundObject* otherForm /* src: GUESS (medium) */) {
     SKD_FN(1403a5290);
-    BGSRelationship* lVar6 = 0;
-    if (this != nullptr && p2 != nullptr) {
-        unsigned int uVar1 = p2->formID;
-        unsigned int uVar2 = this->formID;
-        unsigned int uVar3 = uVar2;
-        if (uVar1 <= uVar2) {
-            uVar3 = uVar1;
-            uVar1 = uVar2;
+    BGSRelationship* foundRelationship = 0;
+    if (this != nullptr && otherForm != nullptr) {
+        unsigned int higherFormId = otherForm->formID;
+        unsigned int thisFormId = this->formID;
+        unsigned int lowerFormId = thisFormId;
+        if (higherFormId <= thisFormId) {
+            lowerFormId = higherFormId;
+            higherFormId = thisFormId;
         }
-        unsigned long long key = ((unsigned long long)uVar1 << 32) | (unsigned long long)uVar3;
+        unsigned long long key = ((unsigned long long)higherFormId << 32) | (unsigned long long)lowerFormId;
         unsigned int local[2];
         BSCRC32_CRC_8Bytes(local, key);
         if (g_BGSRelationship_ptr_2 != 0) {
-            unsigned long long u5 = (g_BGSRelationship_int - 1u) & local[0];
-            Struct_1403a5290_plVar4* plVar4 = &((Struct_1403a5290_plVar4*)g_BGSRelationship_ptr_2)[u5];
-            if (plVar4->unk10 != 0) {
-                while (plVar4->unk00 != key) {
-                    plVar4 = (Struct_1403a5290_plVar4*)plVar4->unk10;
-                    if ((void*)plVar4 == PTR_DAT_14209a588) return nullptr;
+            unsigned long long bucketIndex = (g_BGSRelationship_int - 1u) & local[0];
+            Struct_1403a5290_plVar4* bucketEntry = &((Struct_1403a5290_plVar4*)g_BGSRelationship_ptr_2)[bucketIndex];
+            if (bucketEntry->unk10 != 0) {
+                while (bucketEntry->unk00 != key) {
+                    bucketEntry = (Struct_1403a5290_plVar4*)bucketEntry->unk10;
+                    if ((void*)bucketEntry == PTR_DAT_14209a588) return nullptr;
                 }
-                lVar6 = (BGSRelationship*)plVar4->unk08;
+                foundRelationship = (BGSRelationship*)bucketEntry->unk08;
             }
         }
     }
-    return lVar6;
+    return foundRelationship;
 }
 
 // sub_1403a5680  name: BGSRelationship::~BGSRelationship  // src: COMMONLIB (vtable slot 0x0: ~BGSRelationship() override)
-BGSRelationship* BGSRelationship::DeletingDtor(unsigned int a2) {
+BGSRelationship* BGSRelationship::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403a5680);
     ((RelForm*)this)->RelForm::~RelForm();
-    if (a2 & 1) {
+    if (deleteFlags & 1) {
         ((SizedDelFn)&operator_delete_sized)(this, 0x40);
     }
     return this;
@@ -791,9 +794,9 @@ int BGSRelationship::GetRelationshipFavorPointsValue(TESNPC* apNPC1 /* name src:
 // sub_1403a4f10  name: BGSRelationship::GetFavorPointsValue  // src: FO4_PDB (BGSRelationship::GetFavorPointsValue, Diaphora partial match (Local affinity, ratio 0.911), agrees with candidate rank 1)
 // sub_1403a4f10: returns the uint32 field at +0x8 of the object in DAT_14209a600[index], or 0 if null.
 // static
-uint32_t BGSRelationship::GetFavorPointsValue(int a1) {
+uint32_t BGSRelationship::GetFavorPointsValue(int favorIndex /* src: GUESS (high) */) {
     SKD_FN(1403a4f10);
-    Struct_1403a4f10_entry* entry = (Struct_1403a4f10_entry*)((void**)FavorPointsValue)[a1];
+    Struct_1403a4f10_entry* entry = (Struct_1403a4f10_entry*)((void**)FavorPointsValue)[favorIndex];
     if (entry)
         return entry->unk08;
     return 0;

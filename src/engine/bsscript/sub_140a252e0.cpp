@@ -18,10 +18,10 @@ extern "C" void IOManager_Resume(IOManager* self);  // 140fc70d0
 extern "C" IOManager* DAT_14331f570;
 extern "C" BGSMoviePlayer* DAT_1433508d0;
 
-extern "C" void sub_140a252e0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a252e0_unused2* unused2 /* src: GUESS (low) */, Opaque_140a252e0_unused3* unused3 /* src: GUESS (low) */, s64* valuePtr /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */, char arg6 /* src: GUESS (low) */, char arg7 /* src: GUESS (low) */, char arg8 /* src: GUESS (low) */) {
+extern "C" void sub_140a252e0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a252e0_unused2* unused2 /* src: GUESS (low) */, Opaque_140a252e0_unused3* unused3 /* src: GUESS (low) */, s64* valuePtr /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */, char isFirst /* src: GUESS (low) */, char isSecond /* src: GUESS (low) */, char isThird /* src: GUESS (low) */) {
     // Flush pending work on the global context before the push.
     IOManager_Pause(pIOManager);
-    pMoviePlayer->PlayMovie(*valuePtr, flags, 0, 0, 0, arg8, 0, arg6, arg7);
+    pMoviePlayer->PlayMovie(*valuePtr, flags, 0, 0, 0, isThird, 0, isFirst, isSecond);
     // Idle callback on the same context is the tail call result.
     return IOManager_Resume(pIOManager);
 }

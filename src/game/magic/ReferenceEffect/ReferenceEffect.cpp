@@ -241,6 +241,7 @@ void* ReferenceEffect::Destruct() {
 }
 
 // sub_1405db4e0  name: ReferenceEffect::Update  // src: COMMONLIB (vtable slot 0x28: bool Update(float a_arg1) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405db4e0: accumulate timer at +0x20, resolve handle, latch flag at +0x40 (returns bool in al)
 unsigned int ReferenceEffect::Update_1405db4e0(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1405db4e0);
@@ -253,20 +254,20 @@ unsigned int ReferenceEffect::Update_1405db4e0(float deltaTime /* src: GUESS (me
     unsigned char result = 0;  // src: GUESS (low)
     bool shouldLatch = false;  // src: GUESS (medium)
     if (targetRef && !(targetRef->unk10 & 0x820)) {
-        Struct_1405db4e0_vt0* vt0 = (Struct_1405db4e0_vt0*)*(char**)targetRef;
-        FnI f0 = ((FnI)((const TESObjectREFR_vtbl*)vt0)->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
-        if (f0(targetRef)) {
+        Struct_1405db4e0_vt0* targetVtable = (Struct_1405db4e0_vt0*)*(char**)targetRef;
+        FnI getNodeFunction = ((FnI)((const TESObjectREFR_vtbl*)targetVtable)->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
+        if (getNodeFunction(targetRef)) {
             shouldLatch = true;
         } else {
             ReferenceEffectController* controller = this->controller;  // src: GUESS (medium)
             if (controller) {
-                Struct_1405db4e0_vt1* vt1 = (Struct_1405db4e0_vt1*)*(char**)controller;
-                FnI f1 = ((FnI)((const ReferenceEffectController_vtbl*)vt1)->GetAttachRoot);  // class: GUESS (confidence: medium) (read, not recorded)
-                if (f1(controller)) {
+                Struct_1405db4e0_vt1* controllerVtable = (Struct_1405db4e0_vt1*)*(char**)controller;
+                FnI attachRootFunction = ((FnI)((const ReferenceEffectController_vtbl*)controllerVtable)->GetAttachRoot);  // class: GUESS (confidence: medium) (read, not recorded)
+                if (attachRootFunction(controller)) {
                     shouldLatch = true;
                 } else {
-                    FnB f2 = ((FnB)((const ReferenceEffectController_vtbl*)vt1)->GetAllowNo3D);  // class: GUESS (confidence: medium) (read, not recorded)
-                    if (f2(controller)) shouldLatch = true;
+                    FnB allowNoNodeFunction = ((FnB)((const ReferenceEffectController_vtbl*)controllerVtable)->GetAllowNo3D);  // class: GUESS (confidence: medium) (read, not recorded)
+                    if (allowNoNodeFunction(controller)) shouldLatch = true;
                 }
             }
         }

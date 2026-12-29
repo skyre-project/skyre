@@ -154,10 +154,10 @@ struct Hd {
 
 // sub_140fd6790  name: BSTextureDB::QueuedHandles::QueuedHandles  // src: FO4_PDB (BSTextureDB::QueuedHandles::QueuedHandles, vtref sim 0.83)
 // sub_140fd6790 -- BSTextureDB::QueuedHandles ctor: base ctor (sub_140fc8380), temporary collection vtbls at +0/+0x38, member array at +0x58
-BSTextureDB__QueuedHandles* BSTextureDB__QueuedHandles::QueuedHandles(void* arg2 /* src: GUESS (low) passed through to base ctor */, QueuedFile* queuedFile /* src: GUESS (low) passed through to base ctor */) {
+BSTextureDB__QueuedHandles* BSTextureDB__QueuedHandles::QueuedHandles(void* flag /* src: GUESS (low) passed through to base ctor */, QueuedFile* queuedFile /* src: GUESS (low) passed through to base ctor */) {
     SKD_FN(140fd6790);
     try {
-        BSQueuedResourceCollectionBase_ctor_c8380(this, (unsigned char)arg2, queuedFile);
+        BSQueuedResourceCollectionBase_ctor_c8380(this, (unsigned char)flag, queuedFile);
     } catch (...) { throw; }
     ((void**)this)[0] = vtbl_141a6b088;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = vtbl_141a6b128;

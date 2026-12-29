@@ -177,9 +177,10 @@ long long AnimationSystemUtils__TESModelAndAnimationHandles::ProcessQueuedHandle
 }
 
 // sub_140152454  name: AnimationSystemUtils::TESModelAndAnimationHandles::~TESModelAndAnimationHandles`adjustor{56}'  // src: EXE (slot 0 of AnimationSystemUtils::TESModelAndAnimationHandles's vtable for its +0x38 subobject (RTTI); adjustor thunk: this-0x38 then jmp sub_140152890 = TESModelDB::TESQueuedHandles::~TESQueuedHandles; target named by EXE [RTTI TESModelDB::TESQueuedHandles; scalar deleting destructor stores vtbl_1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Adjustor thunk for sub_140152890 (-0x38)
-AnimationSystemUtils__TESModelAndAnimationHandles* AnimationSystemUtils__TESModelAndAnimationHandles::Destruct_140152454(char a2) {
+AnimationSystemUtils__TESModelAndAnimationHandles* AnimationSystemUtils__TESModelAndAnimationHandles::Destruct_140152454(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140152454);
-    Opaque_140152454_a1* a1 = (Opaque_140152454_a1*)this;
-    return TESModelDB_TESQueuedHandles_dtor_52890((char*)a1 - 0x38, a2);
+    Opaque_140152454_a1* handlesBase = (Opaque_140152454_a1*)this;
+    return TESModelDB_TESQueuedHandles_dtor_52890((char*)handlesBase - 0x38, freeFlag);
 }

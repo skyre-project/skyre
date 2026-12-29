@@ -34,22 +34,23 @@ struct LockHold {  // scoped holder of one recursive lock; released on scope exi
 }
 
 // sub_140784b70  name: ProcessLists::RemoveTempEffectsForCell  // src: LE_MAP (?RemoveTempEffectsForCell@ProcessLists@@QAEXPAVTESObjectCELL@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140784b70 -- takes two recursive locks of the object (a1+0x100, then a1+0x120, handing the
 // held-lock guard over to the second), runs two registrations under them and releases.
-void ProcessLists::RemoveTempEffectsForCell(TESObjectCELL* a2) {
+void ProcessLists::RemoveTempEffectsForCell(TESObjectCELL* targetCell /* src: GUESS (high) */) {
     SKD_FN(140784b70);
-    TESObjectCELL* key = a2;  // src: GUESS (medium) -- copy of a2 whose address is passed on
+    TESObjectCELL* key = targetCell;  // src: GUESS (medium) -- copy of targetCell whose address is passed on
     LockHold g(((char*)&this->globalEffectsLock));
     sub_140789ef0(&this->globalTempEffects, &key);
 
-    char* l2 = (char*)&this->magicEffectsLock;  // src: GUESS (medium) -- second recursive lock
-    BSRecursiveLock_Lock(l2, 0);
-    if (l2 != g.p) {
+    char* magicLock = (char*)&this->magicEffectsLock;  // src: GUESS (medium) -- second recursive lock
+    BSRecursiveLock_Lock(magicLock, 0);
+    if (magicLock != g.p) {
         if (g.p) Unlock(g.p);
-        g.p = l2;
+        g.p = magicLock;
     } else if ((char*)this != (char*)0xfffffffffffffee0ull) {
-        Unlock(l2);
+        Unlock(magicLock);
     }
     sub_140789ef0(&this->magicEffects, &key);
-    BGSDecalManager_RemoveAllDecalsFromCell(BGSDecalManager_pInstance, a2);
+    BGSDecalManager_RemoveAllDecalsFromCell(BGSDecalManager_pInstance, targetCell);
 }

@@ -609,6 +609,7 @@ extern "C" void sub_1403c3ec0(TESNPC* key, void* pout);
 extern "C" char BipedAnim_HideHeadTri(BipedAnim* self, long long obj, unsigned a2);  // 14021df20
 
 // sub_140218e50  name: BipedAnim::LoadBipedParts  // src: LE_MAP (?LoadBipedParts@BipedAnim@@QAEX_N@Z, matched by unique string "%s (%08X)[%d]/%s (%08X) [%2.0f%%]")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140218e50 -- BipedAnim: rebuild / reattach the 42 biped slots (3D parts) of a biped object.
 //
 // rcx = biped (BSTSmartPointer refcount at +0, owner ref handle at +0x2770, root at +8), xmm1 = weight override
@@ -888,10 +889,10 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     *(unsigned*)&node->local.translate.x = ((Struct_140218e50_DAT_14331c458*)NiPoint3_ZERO)->unk00;
                     *(unsigned*)&node->local.translate.y = ((Struct_140218e50_DAT_14331c458*)NiPoint3_ZERO)->unk04;
                     *(unsigned*)&node->local.translate.z = ((Struct_140218e50_DAT_14331c458*)NiPoint3_ZERO)->unk08;
-                    __m128 r0 = _mm_loadu_ps((const float*)(NiMatrix3_IDENTITY + 0));
-                    _mm_storeu_ps((float*)&node->local, r0);
-                    __m128 r1 = _mm_loadu_ps((const float*)&((Struct_140fe8640*)NiMatrix3_IDENTITY)->unk10[0]);
-                    _mm_storeu_ps(&node->local.rotate.entry[1][1], r1);
+                    __m128 rotationRowA = _mm_loadu_ps((const float*)(NiMatrix3_IDENTITY + 0));
+                    _mm_storeu_ps((float*)&node->local, rotationRowA);
+                    __m128 rotationRowB = _mm_loadu_ps((const float*)&((Struct_140fe8640*)NiMatrix3_IDENTITY)->unk10[0]);
+                    _mm_storeu_ps(&node->local.rotate.entry[1][1], rotationRowB);
                     ((Struct_140218e50_node*)node)->unk68 = ((Struct_140218e50_DAT_1420ced98*)NiMatrix3_IDENTITY)->unk20;
                     node->local.scale = 1.0f;
                     node->flags &= 0xfffffffeu;
@@ -906,11 +907,11 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     if (y)
                         BSFadeNode_SetLODMultType((char*)y, 7);
                     if (((char*)actor) != *(char**)TESObjectREFR_pPlayerRefr && blended) {
-                        NiAVObject* c2 = (NiAVObject*)NiObject_Clone_dc920((char*)node, &cp);  // rbp+0
-                        if (c2)
-                            niAddRef((char*)c2);
-                        BSModelDB_AddModel(buf, (char**)&c2, (char*)&((Struct_140218e50_slot*)slot)->unk80, true);
-                        niRelease((char*)c2);
+                        NiAVObject* copyNode = (NiAVObject*)NiObject_Clone_dc920((char*)node, &cp);  // rbp+0
+                        if (copyNode)
+                            niAddRef((char*)copyNode);
+                        BSModelDB_AddModel(buf, (char**)&copyNode, (char*)&((Struct_140218e50_slot*)slot)->unk80, true);
+                        niRelease((char*)copyNode);
                     }
                     char* r = ::BipedAnim_ApplySkinnedObjects((char*)this, (char*)node, idx, isPlayer != 0, 0, 0);
                     if (r) {
@@ -947,9 +948,9 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     Opaque_140218e50_pn* pn = (Opaque_140218e50_pn*)BSFixedString_ctor_b0f90(nm, buf);
                     NiObjectNET_SetName((char*)attached, (char**)pn);
                     BSFixedString_Release(nm);
-                    BipedAnim* sp2 = this;  // rbp+0x10
+                    BipedAnim* bipedHandle = this;  // rbp+0x10
                     _InterlockedIncrement((volatile long*)this);
-                    BipedAnim_AddAddonNodes(modelNode, (char*)node, idx, ref, (char**)&sp2);
+                    BipedAnim_AddAddonNodes(modelNode, (char*)node, idx, ref, (char**)&bipedHandle);
                     if (!*(unsigned char*)&((Struct_140218e50_slot*)slot)->unk78 && (char*)attached->AsNode() && !attached->parent)
                         this->root->AttachChild((NiAVObject*)attached, true);
                     TESForm* special = (TESForm*)BGSDefaultObjectManager_GetDefaultObject(0x161);
@@ -969,7 +970,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                         }
                         ((TESObjectREFR*)ref)->InitRagdollShapes();  // class: GUESS (confidence: low) (read, not recorded)
                     }
-                    sp2->Release();
+                    bipedHandle->Release();
                 }
                 niRelease((char*)attached);
                 niRelease((char*)node);

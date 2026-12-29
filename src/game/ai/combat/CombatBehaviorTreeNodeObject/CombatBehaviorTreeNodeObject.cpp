@@ -2211,10 +2211,10 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408cec60  name: CombatBehaviorTreeNodeObject<CombatBehaviorSearchInvestigateDoor>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorSearchInvestigateDoor>::`scalar deleting destructor', vtable sim 0.74)
-CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorSearchInvestigateDoor(unsigned int a2) {
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorSearchInvestigateDoor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408cec60);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
     return this;
 }

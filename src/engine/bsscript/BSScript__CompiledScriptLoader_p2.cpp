@@ -216,6 +216,7 @@ L17:
 }
 
 // sub_1414a6600  name: BSScript::CompiledScriptLoader::ReadState  // src: LE_MAP (?ReadState@CompiledScriptLoader@BSScript@@IAE_NAAVBSFixedStringCI@@AAV?$BSTScrapHashMap@VBSFixedStringCI@@PAVFunction@UnlinkedTypes@BSScript@@@@1@Z, matched by unique string "Static functions may only exist in the empty sta...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414a6600 -- CompiledScriptLoader::ReadState(loader, BSFixedString* nameOut, StateHolder* fns, StateHolder* statics).
 // Reads a state name (string index), a u16 function count and {name, function body} pairs.  The state's own functions go into
 // `fns` (table at +8: an object State, or the instance-function holder for the empty state); static (global) functions go
@@ -257,7 +258,7 @@ unsigned char BSScript__CompiledScriptLoader::ReadState(void* arsName /* name sr
   char ins1, ins2;
   char buf[0x400];  // src: GUESS (medium) duplicate-function message buffer
   char buf2[0x400];  // src: GUESS (medium) duplicate-static message buffer
-  unsigned h1, h2;  // src: GUESS (medium) name hashes
+  unsigned nameHash, h2;  // src: GUESS (medium) name hashes
   char* pnewFunction /* name src: FO4_PDB */;  // name was: fnp (GUESS medium) function body object
   const char** nmp;  // src: GUESS (medium) state name for message text
   const char* msg;  // src: GUESS (medium) message text
@@ -281,8 +282,8 @@ post:
   if (!BSScript_CompiledScriptLoader_ReadFunctionData(self, &fnName.p, &pnewFunction)) goto bad;
   if (!pnewFunction) goto bad;
   ok = 1;
-  BSCRC32_CRC_8Bytes(&h1, (unsigned long long)fnName.p);
-  if (InTable((clib::BSTScatterTable*)arState, h1, fnName.p)) {
+  BSCRC32_CRC_8Bytes(&nameHash, (unsigned long long)fnName.p);
+  if (InTable((clib::BSTScatterTable*)arState, nameHash, fnName.p)) {
     crt_sprintf_s_18990(buf, 0x400, "Duplicate function \"%s\" in state \"%s\"", fnName.p, stName.p);
     SkyrimScript__Store* st = (SkyrimScript__Store*)STORE();
     nmp = (const char**)st->StoreName();

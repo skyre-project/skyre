@@ -1014,6 +1014,7 @@ int TESQuest::ProcessStartUpQuest() {
 }
 
 // sub_140399350  name: BGSQuestInstanceText::CreateInstanceData  // src: FO4_PDB (?CreateInstanceData@BGSQuestInstanceText@@SAPEAV1@PEBVTESQuest@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 15.2, gap 12.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140399350 -- build (lazily) a 0x40-byte collector object (sub_140398e00(mem, mode)) for a form (self) and fill it:
 //   * each non-null element p of the pointer array {data @+0x58, count @+0x68} whose flag bit 8 of dword +0x1c is set is
 //     appended through sub_140399680(obj, p, self) (alloc tag 0x6f around each element, restored after);
@@ -1041,10 +1042,10 @@ char* TESQuest::BuildCollector(int mode /* src: GUESS (medium) */) {
     }
     Struct_140399350* list2 = (Struct_140399350*)this->textGlobals;  // src: GUESS (medium)
     if (list2) {
-        unsigned n2 = list2->unk10;  // src: GUESS (medium)
-        if (n2) {
+        unsigned entryCount = list2->unk10;  // src: GUESS (medium)
+        if (entryCount) {
             char** it = (char**)list2->unk00;  // src: GUESS (medium)
-            char** end = it + n2;  // src: GUESS (medium)
+            char** end = it + entryCount;  // src: GUESS (medium)
             for (; it != end; ++it) {
                 Struct_140399350_p* p = (Struct_140399350_p*)*it;  // src: GUESS (medium)
                 if (!p) continue;
@@ -1934,6 +1935,7 @@ void TESQuest::FinishLoadGame(BGSLoadFormBuffer* buf) {
 }
 
 // sub_1403d28a0  name: TESQuest::Revert  // src: COMMONLIB (vtable slot 0x12: void Revert(BGSLoadFormBuffer* a_buf) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403d28a0: cleans up cached actor/magic state, arrays, and hash tables under a write lock
 void TESQuest::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     SKD_FN(1403d28a0);
@@ -1994,9 +1996,9 @@ void TESQuest::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
         *(uint8_t*)&this->alreadyRun = 0;
     }
 
-    long long* p248 = (long long*)this->promoteTask;  // src: GUESS (medium)
-    if (p248) {
-        BSTaskManager_CancelTask(pIOManager, p248, 0, 0);
+    long long* pendingWork = (long long*)this->promoteTask;  // src: GUESS (medium)
+    if (pendingWork) {
+        BSTaskManager_CancelTask(pIOManager, pendingWork, 0, 0);
         QueuedPromoteQuestTask* obj = this->promoteTask;  // src: GUESS (medium)
         if (obj) {
             this->promoteTask = nullptr;
@@ -2076,6 +2078,7 @@ BGSBaseAlias* TESQuest::GetAliasByID(int key /* src: GUESS (medium) */) {
 }
 
 // sub_1403d44b0  name: TESQuest::ClearAliases  // src: LE_MAP (?ClearAliases@TESQuest@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403d44b0: reset and tear down object state, scatter table, and buffers
 void TESQuest::ClearAliases() {
     SKD_FN(1403d44b0);
@@ -2085,9 +2088,9 @@ void TESQuest::ClearAliases() {
 
     self_->ReserveAliasedForms(0);
 
-    long long* p248 = (long long*)self_->promoteTask;
-    if (p248) {
-        BSTaskManager_CancelTask(pIOManager, p248, 0, 0);
+    long long* pendingWork = (long long*)self_->promoteTask;
+    if (pendingWork) {
+        BSTaskManager_CancelTask(pIOManager, pendingWork, 0, 0);
         QueuedPromoteQuestTask* obj = self_->promoteTask;
         if (obj) {
             self_->promoteTask = nullptr;
@@ -2290,16 +2293,17 @@ char TESQuest::GetJournalTextForStageItem(Opaque_1403d8d30_out__p* out__p, unsig
 }
 
 // sub_1403d9200  name: TESQuest::FinishedLoadingQuestReferences  // src: LE_MAP (?FinishedLoadingQuestReferences@TESQuest@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1403d9200: reconcile the pending-reference map (a1+0x98, 16-byte entries {u32 id, u32 handle, next*}) after a
-// load. Pass 1 walks the map, resolving each entry's form (array a1+0x58) and its loaded reference: forms flagged
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_1403d9200: reconcile the pending-reference map (holder+0x98, 16-byte entries {u32 id, u32 handle, next*}) after a
+// load. Pass 1 walks the map, resolving each entry's form (array holder+0x58) and its loaded reference: forms flagged
 // 0x800 are queued; resolved references get their handle published (sub_14039fde0); type-4 forms are deferred to
 // pass 2, which creates/binds the placed references. Queued forms are then re-published under the read lock and the
 // result list is extended. The queue is the retail chunk deque (128 pointers + next link per 0x408 chunk) built on a
 // scrap-heap pool. Alloc tag 0x6f is held for the whole call. Retail quirks kept (null deref on missing form).
 unsigned TESQuest::FinishedLoadingQuestReferences() {
     SKD_FN(1403d9200);
-    TESQuest* a1 = this;
-    TESQuest* const self_ = a1;  // src: GUESS (medium) (quest owning the pending map)
+    TESQuest* holder = this;
+    TESQuest* const self_ = holder;  // src: GUESS (medium) (quest owning the pending map)
     unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high) (saved alloc tag, restored on exit)
     core1_tlsAllocTag = 0x6f;
     if (!self_->promoteTask) {
@@ -2310,7 +2314,7 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
     alignas(8) char guard[8];  // src: GUESS (medium) (scoped guard object)
     char dummy133;
     sub_1402057e0(guard);
-    char* lockp = (char*)&a1->aliasAccessLock;  // src: GUESS (high) (read/write lock at +0xd0)
+    char* lockp = (char*)&holder->aliasAccessLock;  // src: GUESS (high) (read/write lock at +0xd0)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lockp);
 
     Q q;  // src: GUESS (high) (queue of forms to re-publish)
@@ -2325,35 +2329,35 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
     self_->ReserveAliasedForms(false);
 
     Iter it;  // src: GUESS (high) (map iterator)
-    iterBegin((char*)a1, it);
-    char v8 = 0;
-    while (!iterAtEnd((char*)a1, it)) {
-        unsigned v90 = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
-        unsigned v104 = 0;
-        unsigned v11 = 0;
+    iterBegin((char*)holder, it);
+    char laterWork = 0;
+    while (!iterAtEnd((char*)holder, it)) {
+        unsigned packedId = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
+        unsigned keyCopy = 0;
+        unsigned entryKey = 0;
         if (it.p) {
-            v11 = it.p[0];
-            v104 = it.p[0];
-            v90 = it.p[1];
+            entryKey = it.p[0];
+            keyCopy = it.p[0];
+            packedId = it.p[1];
         }
-        Opaque_1403d9200_v12* v12 = (Opaque_1403d9200_v12*)findForm((char*)a1, v11);
-        BGSBaseAlias* v16 = (BGSBaseAlias*)castForm((char*)v12);
-        bool v17 = false;
-        if (v16->flags & 0x800) {
-            qpush(q, v16);
+        Opaque_1403d9200_v12* lookedUp = (Opaque_1403d9200_v12*)findForm((char*)holder, entryKey);
+        BGSBaseAlias* slotObj = (BGSBaseAlias*)castForm((char*)lookedUp);
+        bool skipped = false;
+        if (slotObj->flags & 0x800) {
+            qpush(q, slotObj);
         } else {
-            Struct_1403d9200_v20* v20 = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer(&v90, (char**)&v20);
-            if (v20) {
-                unsigned v21 = 0xFFFFFFFFu;
-                unsigned v102 = 0xFFFFFFFFu;
-                unsigned v108;
-                BSCRC32_CRC_8Bytes(&v108, (unsigned long long)v16);
+            Struct_1403d9200_v20* liveRec = 0;
+            BSPointerHandleManagerInterface_GetSmartPointer(&packedId, (char**)&liveRec);
+            if (liveRec) {
+                unsigned oldIndex = 0xFFFFFFFFu;
+                unsigned newIndex = 0xFFFFFFFFu;
+                unsigned hashCode;
+                BSCRC32_CRC_8Bytes(&hashCode, (unsigned long long)slotObj);
                 if (g_BGSRefAlias_KillSDM_ptr) {
-                    Struct_1403d9200_e* e = &((Struct_1403d9200_e*)g_BGSRefAlias_KillSDM_ptr)[(v108 & (g_BGSRefAlias_KillSDM_qword - 1))];
+                    Struct_1403d9200_e* e = &((Struct_1403d9200_e*)g_BGSRefAlias_KillSDM_ptr)[(hashCode & (g_BGSRefAlias_KillSDM_qword - 1))];
                     if (e->unk10) {
                         bool found = true;  // src: GUESS (medium) (bucket search hit)
-                        while ((char*)e->unk00 != (char*)v16) {
+                        while ((char*)e->unk00 != (char*)slotObj) {
                             e = (Struct_1403d9200_e*)e->unk10;
                             if ((char*)e == g_BGSLocAlias_dtor_92450_pScatterEntry) {
                                 found = false;
@@ -2361,153 +2365,153 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
                             }
                         }
                         if (found) {
-                            v21 = e->unk08;
-                            v102 = v21;
+                            oldIndex = e->unk08;
+                            newIndex = oldIndex;
                         }
                     }
                 }
-                unsigned v109 = v21;
-                if (v20->unk10 & 0x4000) {
-                    if (v16->fillType != 4) {
-                        TESForm* v23 = TESForm_GetFormByNumericID(v20->unk14);
-                        if (v23 && v23->AsReference2()) {
-                            unsigned v86;
-                            TESObjectREFR_GetHandle_f60c0((char*)v23, &v86);
-                            BSTScatterTable_u32_u32_insert_or_assign((char*)SCATTER_BODY(&a1->refAliasMap), &v104, &v86, &dummy133);
+                unsigned priorIndex = oldIndex;
+                if (liveRec->unk10 & 0x4000) {
+                    if (slotObj->fillType != 4) {
+                        TESForm* targetObj = TESForm_GetFormByNumericID(liveRec->unk14);
+                        if (targetObj && targetObj->AsReference2()) {
+                            unsigned targetId;
+                            TESObjectREFR_GetHandle_f60c0((char*)targetObj, &targetId);
+                            BSTScatterTable_u32_u32_insert_or_assign((char*)SCATTER_BODY(&holder->refAliasMap), &keyCopy, &targetId, &dummy133);
                             unsigned cnt = self_->promotedRefs.size;  // src: GUESS (high) (promoted ref count)
                             bool have = false;  // src: GUESS (high) (already-promoted flag)
                             if (cnt) {
                                 for (unsigned k = 0; k < cnt; ++k) {
-                                    if (self_->promotedRefs.items[k] == v86) {
+                                    if (self_->promotedRefs.items[k] == targetId) {
                                         have = true;
                                         break;
                                     }
                                 }
                             }
                             if (!have)
-                                appendU32((char*)a1, v86);
-                            char v91;
-                            if (v102 != 0xFFFFFFFFu)
-                                BSTScatterTable_u32_u32_insert_or_assign((char*)SCATTER_BODY(&a1->refAliasMap), &v109, &v86, &v91);
-                            unsigned v110 = v86;
-                            v16->ClearAliasedRef(&v110);
-                            v17 = false;
-                            BSPointerHandleManagerInterface_Destroy(&v90);
+                                appendU32((char*)holder, targetId);
+                            char scratchFlag;
+                            if (newIndex != 0xFFFFFFFFu)
+                                BSTScatterTable_u32_u32_insert_or_assign((char*)SCATTER_BODY(&holder->refAliasMap), &priorIndex, &targetId, &scratchFlag);
+                            unsigned ownerTok = targetId;
+                            slotObj->ClearAliasedRef(&ownerTok);
+                            skipped = false;
+                            BSPointerHandleManagerInterface_Destroy(&packedId);
                         } else {
-                            ExtraDataList_GetLocation(((Struct_1403d9200_v20_2*)v20)->unk70);
+                            ExtraDataList_GetLocation(((Struct_1403d9200_v20_2*)liveRec)->unk70);
                             alignas(8) char tmp[16];  // src: GUESS (low) (iterator scratch)
-                            Iter* r = BSTScatterTable_EraseAndAdvanceIterator((char*)&a1->refAliasMap, tmp, &it);
+                            Iter* r = BSTScatterTable_EraseAndAdvanceIterator((char*)&holder->refAliasMap, tmp, &it);
                             it.p = r->p;
                             it.end = r->end;
-                            v17 = true;
-                            BSPointerHandleManagerInterface_Destroy(&v90);
+                            skipped = true;
+                            BSPointerHandleManagerInterface_Destroy(&packedId);
                         }
                     } else {
-                        v8 = 1;
+                        laterWork = 1;
                     }
                 } else {
-                    unsigned v111 = v90;
-                    v16->ClearAliasedRef(&v111);
+                    unsigned clearTok = packedId;
+                    slotObj->ClearAliasedRef(&clearTok);
                 }
             }
-            if (v20)
-                releaseRef((char*)v20);
+            if (liveRec)
+                releaseRef((char*)liveRec);
         }
-        if (!v17)
+        if (!skipped)
             iterAdvance(it);
     }
 
-    if (v8) {
-        iterBegin((char*)a1, it);
-        while (!iterAtEnd((char*)a1, it)) {
-            unsigned v94 = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
-            unsigned v106 = 0;
-            unsigned v36 = 0;
+    if (laterWork) {
+        iterBegin((char*)holder, it);
+        while (!iterAtEnd((char*)holder, it)) {
+            unsigned waitTok = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
+            unsigned waitKey = 0;
+            unsigned lookupKey = 0;
             if (it.p) {
-                v36 = it.p[0];
-                v106 = it.p[0];
-                v94 = it.p[1];
+                lookupKey = it.p[0];
+                waitKey = it.p[0];
+                waitTok = it.p[1];
             }
-            bool v37 = false;
-            Opaque_1403d9200_v38* v38 = (Opaque_1403d9200_v38*)findForm((char*)a1, v36);
-            BGSRefAlias* v42 = (BGSRefAlias*)castForm((char*)v38);
-            if (v42->fillType == 4) {
-                Struct_1403d9200_v103* v103 = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer(&v94, (char**)&v103);
-                Struct_1403d9200_v103* v43 = v103;
-                if (v43 && (v43->unk10 & 0x4000)) {
-                    ExtraDataList_SetLinkedRef(((Struct_1403d9200_v20_2*)v43)->unk70, 0, 0);
-                    unsigned v44 = v42->fillType == 4 ? ((unsigned int)(((Struct_1403d9200_v42*)v42)->unk30) & 0x7FFFFFFFu) : 0xFFFFFFFFu;
-                    unsigned v105 = lookupHandle((char*)a1, v44);
-                    TESObjectREFR* v107 = 0;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&v105, (char**)&v107);
-                    unsigned v87 = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
-                    TESObjectREFR* v49 = v107;  // src: GUESS (medium) (placed reference)
-                    if (v49 && !(v49->formFlags & 0x4000)) {
-                        Struct_1403d9200_v50* v50 = (Struct_1403d9200_v50*)(v42->fillType == 4 ? (*(unsigned long long*)&v42->fillData) : 0);
-                        unsigned char v51 = v50->unk1A;
-                        if (v51 == 0x35 || v51 == 0x2C)
-                            v50 = v43->unk40;
-                        if (v50) {
-                            char* v52 = (char*)v49->parentCell;  // src: GUESS (high) (parent cell of reference)
-                            TESDataHandler* v53 = g_pTESDataHandler;
-                            TESWorldSpace* v54 = v49->GetWorldSpace();
-                            alignas(8) char v121[8];
-                            v87 = *TESDataHandler_CreateReferenceAtLocation((unsigned long long)v53, v121, (unsigned long long)v50, (char*)&v49->data.location, (char*)&v49->data.angle, v52, v54, 0, 0, 0, 0, 0);
+            bool skipEntry = false;
+            Opaque_1403d9200_v38* matchObj = (Opaque_1403d9200_v38*)findForm((char*)holder, lookupKey);
+            BGSRefAlias* targetSlot = (BGSRefAlias*)castForm((char*)matchObj);
+            if (targetSlot->fillType == 4) {
+                Struct_1403d9200_v103* placedRec = 0;
+                BSPointerHandleManagerInterface_GetSmartPointer(&waitTok, (char**)&placedRec);
+                Struct_1403d9200_v103* placedCopy = placedRec;
+                if (placedCopy && (placedCopy->unk10 & 0x4000)) {
+                    ExtraDataList_SetLinkedRef(((Struct_1403d9200_v20_2*)placedCopy)->unk70, 0, 0);
+                    unsigned storedIndex = targetSlot->fillType == 4 ? ((unsigned int)(((Struct_1403d9200_v42*)targetSlot)->unk30) & 0x7FFFFFFFu) : 0xFFFFFFFFu;
+                    unsigned lookupTok = lookupHandle((char*)holder, storedIndex);
+                    TESObjectREFR* lookedRec = 0;
+                    BSPointerHandleManagerInterface_GetSmartPointer(&lookupTok, (char**)&lookedRec);
+                    unsigned createdTok = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
+                    TESObjectREFR* sourceObj = lookedRec;  // src: GUESS (medium) (placed reference)
+                    if (sourceObj && !(sourceObj->formFlags & 0x4000)) {
+                        Struct_1403d9200_v50* baseDef = (Struct_1403d9200_v50*)(targetSlot->fillType == 4 ? (*(unsigned long long*)&targetSlot->fillData) : 0);
+                        unsigned char baseKind = baseDef->unk1A;
+                        if (baseKind == 0x35 || baseKind == 0x2C)
+                            baseDef = placedCopy->unk40;
+                        if (baseDef) {
+                            char* areaHolder = (char*)sourceObj->parentCell;  // src: GUESS (high) (parent cell of reference)
+                            TESDataHandler* dataMgr = g_pTESDataHandler;
+                            TESWorldSpace* areaRealm = sourceObj->GetWorldSpace();
+                            alignas(8) char outBuf[8];
+                            createdTok = *TESDataHandler_CreateReferenceAtLocation((unsigned long long)dataMgr, outBuf, (unsigned long long)baseDef, (char*)&sourceObj->data.location, (char*)&sourceObj->data.angle, areaHolder, areaRealm, 0, 0, 0, 0, 0);
                         }
                     }
-                    TESObjectREFR* v55 = 0;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&v87, (char**)&v55);
-                    if (v55) {
-                        char v92;
-                        BSTScatterTable_u32_u32_insert_or_assign((char*)SCATTER_BODY(&a1->refAliasMap), &v106, &v87, &v92);
-                        BGSDynamicPersistenceManager_pInstance->PromoteReference(v55, self_);
-                        appendU32((char*)a1, v87);
-                        unsigned v57 = v87;
-                        unsigned v113 = BGSBaseAlias_QForceToAlias(v42);
-                        if (v113 != 0xFFFFFFFFu) {
-                            char v93;
-                            BSTScatterTable_u32_u32_insert_or_assign((char*)SCATTER_BODY(&a1->refAliasMap), &v113, &v87, &v93);
+                    TESObjectREFR* spawnedObj = 0;
+                    BSPointerHandleManagerInterface_GetSmartPointer(&createdTok, (char**)&spawnedObj);
+                    if (spawnedObj) {
+                        char ignoreFlag;
+                        BSTScatterTable_u32_u32_insert_or_assign((char*)SCATTER_BODY(&holder->refAliasMap), &waitKey, &createdTok, &ignoreFlag);
+                        BGSDynamicPersistenceManager_pInstance->PromoteReference(spawnedObj, self_);
+                        appendU32((char*)holder, createdTok);
+                        unsigned spawnId = createdTok;
+                        unsigned forcedIdx = BGSBaseAlias_QForceToAlias(targetSlot);
+                        if (forcedIdx != 0xFFFFFFFFu) {
+                            char unusedFlag;
+                            BSTScatterTable_u32_u32_insert_or_assign((char*)SCATTER_BODY(&holder->refAliasMap), &forcedIdx, &createdTok, &unusedFlag);
                         }
-                        if (v55->IsLeveledCreature()) {
-                            int v58 = v42->fillType == 4 ? (((Struct_1403d9200_v42*)v42)->unk34) : 0;
-                            ExtraDataList_SetLevCreaModifier((char*)&v55->extraList, v58);
-                            Actor* v59 = (Actor*)(v55->formType == 0x3E ? (char*)v55 : 0);
-                            Actor_RecalcLeveledActor(v59, 0xFFFFFFFFu);
-                            TESObjectCELL* v60 = v55->parentCell;
-                            if (v60 && TES_IsCellLoaded(g_tes, v60, 0)) {
-                                long long v61 = ModelLoader_pInstance;
-                                unsigned v62 = TES_GetCellPriority(g_tes, (char*)v55->parentCell, 0);
-                                ModelLoader_QueueReference(v61, v55, v62, 0);
+                        if (spawnedObj->IsLeveledCreature()) {
+                            int rankMod = targetSlot->fillType == 4 ? (((Struct_1403d9200_v42*)targetSlot)->unk34) : 0;
+                            ExtraDataList_SetLevCreaModifier((char*)&spawnedObj->extraList, rankMod);
+                            Actor* npcHolder = (Actor*)(spawnedObj->formType == 0x3E ? (char*)spawnedObj : 0);
+                            Actor_RecalcLeveledActor(npcHolder, 0xFFFFFFFFu);
+                            TESObjectCELL* spawnArea = spawnedObj->parentCell;
+                            if (spawnArea && TES_IsCellLoaded(g_tes, spawnArea, 0)) {
+                                long long loaderPtr = ModelLoader_pInstance;
+                                unsigned priorityVal = TES_GetCellPriority(g_tes, (char*)spawnedObj->parentCell, 0);
+                                ModelLoader_QueueReference(loaderPtr, spawnedObj, priorityVal, 0);
                             }
                         }
-                        unsigned v114 = v57;
-                        v42->ClearAliasedRef(&v114);
-                        if (v42->fillType == 4 && (((Struct_1403d9200_v42*)v42)->unk30) != -1 && (((Struct_1403d9200_v42*)v42)->unk30) < 0 &&
-                            v49 && v49->GetCalcLevel()) {
-                            TESObjectREFR_AddReferenceItem(v49, (unsigned*)v55, 1, 1, 0);
-                            TESObjectREFR_MarkAsPickedUp((char*)v55);
+                        unsigned exitTok = spawnId;
+                        targetSlot->ClearAliasedRef(&exitTok);
+                        if (targetSlot->fillType == 4 && (((Struct_1403d9200_v42*)targetSlot)->unk30) != -1 && (((Struct_1403d9200_v42*)targetSlot)->unk30) < 0 &&
+                            sourceObj && sourceObj->GetCalcLevel()) {
+                            TESObjectREFR_AddReferenceItem(sourceObj, (unsigned*)spawnedObj, 1, 1, 0);
+                            TESObjectREFR_MarkAsPickedUp((char*)spawnedObj);
                         }
-                        if (v42->flags & 0x8000)
-                            v55->Disable();
-                        v55->formFlags &= 0xFFDFFFFFu;
-                        v37 = false;
+                        if (targetSlot->flags & 0x8000)
+                            spawnedObj->Disable();
+                        spawnedObj->formFlags &= 0xFFDFFFFFu;
+                        skipEntry = false;
                     } else {
                         alignas(8) char tmp[80];  // src: GUESS (low) (iterator scratch)
-                        Iter* r = BSTScatterTable_EraseAndAdvanceIterator((char*)&a1->refAliasMap, tmp, &it);
+                        Iter* r = BSTScatterTable_EraseAndAdvanceIterator((char*)&holder->refAliasMap, tmp, &it);
                         it.p = r->p;
                         it.end = r->end;
-                        v37 = true;
+                        skipEntry = true;
                     }
-                    BSPointerHandleManagerInterface_Destroy(&v94);
-                    if (v55)
-                        releaseRef((char*)v55);
-                    if (v49)
-                        releaseRef((char*)v49);
+                    BSPointerHandleManagerInterface_Destroy(&waitTok);
+                    if (spawnedObj)
+                        releaseRef((char*)spawnedObj);
+                    if (sourceObj)
+                        releaseRef((char*)sourceObj);
                 }
-                if (v43)
-                    releaseRef((char*)v43);
-                if (v37)
+                if (placedCopy)
+                    releaseRef((char*)placedCopy);
+                if (skipEntry)
                     continue;
             }
             iterAdvance(it);
@@ -2515,106 +2519,106 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
     }
 
     // Re-publish the queued forms under the read lock.
-    void** v64 = q.push;
-    void** v65;
-    void** v66;
+    void** pushPtr = q.push;
+    void** cursorPtr;
+    void** blockPtr;
     if (q.first == q.push) {
-        v65 = q.push;
+        cursorPtr = q.push;
         if (q.cur && (char*)q.push >= q.cur + 0x400) {
             void** nx = (void**)((Struct_1403d9200_cur*)q.cur)->unk400;  // src: GUESS (medium) (next chunk)
             if (nx)
-                v65 = nx;
+                cursorPtr = nx;
         }
-        v66 = 0;
+        blockPtr = 0;
     } else {
-        v65 = 0;
-        v66 = (void**)q.head;
-        if (v66)
-            v65 = q.first;
+        cursorPtr = 0;
+        blockPtr = (void**)q.head;
+        if (blockPtr)
+            cursorPtr = q.first;
     }
     if (q.cur && (char*)q.push >= q.cur + 0x400) {
         void** nx = (void**)((Struct_1403d9200_cur*)q.cur)->unk400;  // src: GUESS (medium) (next chunk)
         if (nx)
-            v64 = nx;
+            pushPtr = nx;
     }
-    while (v65 != v64) {
-        BGSBaseAlias* v67 = (BGSBaseAlias*)(*v65);
-        if (v67) {
-            unsigned v68 = v67->aliasID;
+    while (cursorPtr != pushPtr) {
+        BGSBaseAlias* waitSlot = (BGSBaseAlias*)(*cursorPtr);
+        if (waitSlot) {
+            unsigned waitId = waitSlot->aliasID;
             BSReadWriteLock_LockForRead(lockp);
-            unsigned v69 = lookupHandle((char*)a1, v68);
+            unsigned lookedTok = lookupHandle((char*)holder, waitId);
             BSReadWriteLock_UnlockForRead(lockp);
-            unsigned v117 = v69;
-            v67->ClearAliasedRef(&v117);
+            unsigned clearedTok = lookedTok;
+            waitSlot->ClearAliasedRef(&clearedTok);
         }
-        ++v65;
-        void** v73 = v66 + 0x80;
-        if (v65 >= v73) {
-            v66 = (void**)*v73;
-            if (v66)
-                v65 = v66;
+        ++cursorPtr;
+        void** blockLimit = blockPtr + 0x80;
+        if (cursorPtr >= blockLimit) {
+            blockPtr = (void**)*blockLimit;
+            if (blockPtr)
+                cursorPtr = blockPtr;
         }
     }
 
     self_->ReserveAliasedForms(true);
-    char* v74 = self_->BuildCollector(self_->currentInstanceID + 1);  // src: GUESS (medium) (newly created instance)
-    if (v74) {
+    char* collectorObj = self_->BuildCollector(self_->currentInstanceID + 1);  // src: GUESS (medium) (newly created instance)
+    if (collectorObj) {
         ++self_->currentInstanceID;
         struct {
             void* vt;
             void* arr;
-        } f = {vtbl_1417e16e8, (char*)&a1->instanceData};  // src: GUESS (medium) (temporary array wrapper)
-        unsigned idx = BSTArrayBase_AddUninitialized(&a1->instanceData.size, &f, self_->instanceData.capacity, 8);
+        } f = {vtbl_1417e16e8, (char*)&holder->instanceData};  // src: GUESS (medium) (temporary array wrapper)
+        unsigned idx = BSTArrayBase_AddUninitialized(&holder->instanceData.size, &f, self_->instanceData.capacity, 8);
         f.vt = vtbl_1417e1408;
         if (idx != 0xFFFFFFFFu)
-            ((char**)self_->instanceData.data)[idx] = v74;
+            ((char**)self_->instanceData.data)[idx] = collectorObj;
         self_->AddChange(0x8000000);
     }
-    QueuedPromoteQuestTask* v78 = self_->promoteTask;  // src: GUESS (medium) (promote task, ref-counted)
-    if (v78) {
+    QueuedPromoteQuestTask* waitTask = self_->promoteTask;  // src: GUESS (medium) (promote task, ref-counted)
+    if (waitTask) {
         self_->promoteTask = nullptr;
-        if (_InterlockedExchangeAdd((volatile long*)&v78->refCount, -1) == 1)
-            ((PolymorphicObject*)v78)->DeletingDtor(1);
+        if (_InterlockedExchangeAdd((volatile long*)&waitTask->refCount, -1) == 1)
+            ((PolymorphicObject*)waitTask)->DeletingDtor(1);
     }
 
     // Tear the chunk deque down.
     unsigned cnt = q.count;
-    void** v80 = (void**)q.head;
+    void** segCursor = (void**)q.head;
     if (cnt) {
-        char* v81 = (char*)q.first;
+        char* walkPtr = (char*)q.first;
         bool z;  // src: GUESS (low) (loop-exit flag)
         do {
-            v81 += 8;
-            q.first = (void**)v81;
-            if (v81 >= (char*)&((Struct_1403d9200_v83*)v80)->unk400) {
-                void** v82 = (void**)((Struct_1403d9200_v83*)v80)->unk400;
-                if (v80 == (void**)q.cur)
+            walkPtr += 8;
+            q.first = (void**)walkPtr;
+            if (walkPtr >= (char*)&((Struct_1403d9200_v83*)segCursor)->unk400) {
+                void** nextSeg = (void**)((Struct_1403d9200_v83*)segCursor)->unk400;
+                if (segCursor == (void**)q.cur)
                     qreset(q);
                 else
-                    q.first = v82;
-                DeallocateFromScrapHeap(q.pool, v80);
-                v80 = v82;
-                q.head = v82;
+                    q.first = nextSeg;
+                DeallocateFromScrapHeap(q.pool, segCursor);
+                segCursor = nextSeg;
+                q.head = nextSeg;
                 cnt = q.count;
-                v81 = (char*)q.first;
+                walkPtr = (char*)q.first;
             }
             z = cnt == 1;
             cnt = cnt - 1;
             q.count = cnt;
         } while (!z);
     }
-    if (v80) {
-        void** v83;
+    if (segCursor) {
+        void** freeSeg;
         do {
-            v83 = (void**)((Struct_1403d9200_v83*)v80)->unk400;
-            if (v80 == (void**)q.cur)
+            freeSeg = (void**)((Struct_1403d9200_v83*)segCursor)->unk400;
+            if (segCursor == (void**)q.cur)
                 qreset(q);
             else
-                q.first = v83;
-            DeallocateFromScrapHeap(q.pool, v80);
-            v80 = v83;
-            q.head = v83;
-        } while (v83);
+                q.first = freeSeg;
+            DeallocateFromScrapHeap(q.pool, segCursor);
+            segCursor = freeSeg;
+            q.head = freeSeg;
+        } while (freeSeg);
     }
     qreset(q);
     Struct_1403d9200_fl* fl = (Struct_1403d9200_fl*)q.freeList;  // src: GUESS (medium) (recycled chunk list)
@@ -2632,6 +2636,7 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
 }
 
 // sub_1403da3d0  name: TESObjectREFR::UpdateSortedItemEffects  // src: GUESS (confidence: low) (collects and quicksorts items by +0x14 key, then applies each to a global list's items via sub_1403e)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403da3d0: collects, sorts, and processes items against the global list at 0x14219ded8
 void TESQuest::UpdateSortedItemEffects() {
     SKD_FN(1403da3d0);
@@ -2651,10 +2656,10 @@ void TESQuest::UpdateSortedItemEffects() {
                 unsigned int i = 0;  // src: GUESS (medium)
                 unsigned int j = high;  // src: GUESS (medium)
                 char** d = arr.data;  // src: GUESS (medium)
-                Struct_1403ce450_base* d0 = (Struct_1403ce450_base*)d;  // src: GUESS (medium)
+                Struct_1403ce450_base* pivotHead = (Struct_1403ce450_base*)d;  // src: GUESS (medium)
                 char cmpDummy;  // src: GUESS (low)
             partition_loop:
-                unsigned int pivot = ((Struct_1403da3d0_unk00*)d0->unk00)->unk14;  // src: GUESS (medium)
+                unsigned int pivot = ((Struct_1403da3d0_unk00*)pivotHead->unk00)->unk14;  // src: GUESS (medium)
                 do {
                     if (((Struct_1403da3d0_j*)d[j])->unk14 <= pivot) {
                         while (((Struct_1403da3d0_i*)d[i])->unk14 <= pivot) {
@@ -2921,10 +2926,10 @@ void TESQuest::UpdateScenes() {
 }
 
 // sub_1403dedb0  name: TESQuest::~TESQuest  // src: COMMONLIB (vtable slot 0x0: ~TESQuest() override)
-TESQuest* TESQuest::DeletingDtor(unsigned int a2) {
+TESQuest* TESQuest::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403dedb0);
     TESQuest_dtor_ce190(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x268u);
     return this;
 }

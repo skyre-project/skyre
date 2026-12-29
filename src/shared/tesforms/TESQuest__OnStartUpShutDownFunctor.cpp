@@ -12,6 +12,7 @@ static_assert(sizeof(Struct_1403d1630_flag) == 0x8, "Struct_1403d1630_flag layou
 }
 
 // sub_1403d1630  name: TESQuest::OnStartUpShutDownFunctor::operator()  // src: FO4_PDB (order: between 1403d0dc0 and 1403d17a0; same size, bytes alike, no other candidate close; FO4 size 46, here 46)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403d1630: if (a2 && (!*a1 || (a2->[0xA0] & 1))) sub_1403a8060(a2, *a1); return 1;
 long long TESQuest__OnStartUpShutDownFunctor::sub_1403d1630(BGSScene* self /* src: GUESS (medium) */) {
     SKD_FN(1403d1630);
@@ -20,9 +21,9 @@ long long TESQuest__OnStartUpShutDownFunctor::sub_1403d1630(BGSScene* self /* sr
         unsigned char enable = flag->unk00;  // src: GUESS (medium)
         // notify only when the flag byte is clear or the object's 0xA0 bit 0 is set
         if (!enable || (*(unsigned char*)&self->flags & 1) != 0) {
-            BGSScene* p3;  // src: GUESS (confidence: low) (read off the code: p3 -> BGSScene)
-            unsigned long long p4;
-            self->SetSceneActive(enable, p3, (TESQuest*)p4);
+            BGSScene* sceneHold;  // src: GUESS (confidence: low) (read off the code: sceneHold -> BGSScene)
+            unsigned long long questHold;
+            self->SetSceneActive(enable, sceneHold, (TESQuest*)questHold);
         }
     }
     return 1;

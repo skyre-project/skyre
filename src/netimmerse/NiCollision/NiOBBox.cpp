@@ -1,5 +1,6 @@
 // NiOBBox: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiOBBox.h
+// locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/NiOBBox.h"
 #include <math.h>
 #include <stdint.h>
@@ -39,11 +40,11 @@ int NiOBBox::TestIntersection(const float* origin, const float* dir) {
 
         if (fabsf(f) > 1.0e-7f) {
             float invF = 1.0f / f;
-            float t1 = (e - ext) * invF;
-            float t2 = (e + ext) * invF;
+            float slabNear = (e - ext) * invF;
+            float slabFar = (e + ext) * invF;
 
-            float hi = (t1 > t2) ? t1 : t2;
-            float lo = (t1 < t2) ? t1 : t2;
+            float hi = (slabNear > slabFar) ? slabNear : slabFar;
+            float lo = (slabNear < slabFar) ? slabNear : slabFar;
 
             tMax = (hi < tMax) ? hi : tMax;
             tMin = (lo > tMin) ? lo : tMin;

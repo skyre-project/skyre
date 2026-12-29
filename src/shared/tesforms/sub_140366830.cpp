@@ -25,7 +25,7 @@ extern "C" long long BGSRelationshipChangeRankEvent_ctor(void* out, TESObjectREF
 extern "C" char DAT_14209a548[];
 extern "C" unsigned DAT_1420b3aa4;
 
-extern "C" char sub_140366830(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* srcObj /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, unsigned* outOff /* src: GUESS (low) */) {
+extern "C" char sub_140366830(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* srcObj /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, unsigned* outOff /* src: GUESS (low) */) {
     Actor* /* src: FO4_PDB */ pactor /* name src: FO4_PDB */;  // name was: pairPtr (GUESS low)
     char eventBuf[48];  // src: GUESS (medium)
     int count;  // src: GUESS (medium)
@@ -39,7 +39,7 @@ extern "C" char sub_140366830(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     pactor = 0;
     count = 0;
     TESNPC* srcData = (TESNPC*)Actor_GetActorBase(srcForm);  // src: GUESS (medium)
-    Script_ParseParameters((char*)self, (char*)data, outOff, srcObj, (long long)arg4, scriptObj, (long long)ctx, &pactor, &count);
+    Script_ParseParameters((char*)self, (char*)data, outOff, srcObj, (long long)secondRef, scriptObj, (long long)ctx, &pactor, &count);
     if (!pactor)
         return 0;
     TESNPC* dstData = (TESNPC*)Actor_GetActorBase(pactor);  // src: GUESS (medium)

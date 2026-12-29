@@ -147,6 +147,7 @@ struct MissingContentObj : BasePart {
 }
 
 // sub_1416214b0  name: MissingContent::Update  // src: GUESS (confidence: medium) (takes dt and forwards it to base update, lazily creates text style, then resets bounds of two text c)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1416214b0: updates scroll position and bounds of two UI text components
 void MissingContent::Update(float dt /* src: GUESS (low) */) {
     SKD_FN(1416214b0);
@@ -167,10 +168,10 @@ void MissingContent::Update(float dt /* src: GUESS (low) */) {
         s->f24 = scaled750;
         s->f18 = scaled470 + (float)base18;
 
-        UI_Text* c78 = this->unk78;  // src: GUESS (medium)
-        ((void (*)(void*, TextStyle*))(*(UI_Text_vtbl**)c78)->vfA)(c78, (TextStyle*)this->unkC0);
-        UI_Text* c70 = this->unk70;  // src: GUESS (medium)
-        ((void (*)(void*, TextStyle*))(*(UI_Text_vtbl**)c70)->vfA)(c70, (TextStyle*)this->unkC0);
+        UI_Text* listText = this->unk78;  // src: GUESS (medium)
+        ((void (*)(void*, TextStyle*))(*(UI_Text_vtbl**)listText)->vfA)(listText, (TextStyle*)this->unkC0);
+        UI_Text* headerText = this->unk70;  // src: GUESS (medium)
+        ((void (*)(void*, TextStyle*))(*(UI_Text_vtbl**)headerText)->vfA)(headerText, (TextStyle*)this->unkC0);
     }
 
     RectF rect;  // src: GUESS (medium)
@@ -178,23 +179,23 @@ void MissingContent::Update(float dt /* src: GUESS (low) */) {
         float dy = 20.0f - this->unkC8;  // src: GUESS (medium)
         float y = this->unkE8;  // src: GUESS (medium)
         float x = this->unkE4;  // src: GUESS (medium)
-        UI_Text* c70 = this->unk70;  // src: GUESS (medium)
+        UI_Text* headerText = this->unk70;  // src: GUESS (medium)
         rect.left = x + 30.0f;
         rect.right = x + 2380.0f;
         rect.top = dy + y;
         rect.bottom = (y + 150.0f) + dy;
-        ((void (*)(void*, RectF*))(*(UI_Text_vtbl**)c70)->vf8)(c70, &rect);
+        ((void (*)(void*, RectF*))(*(UI_Text_vtbl**)headerText)->vf8)(headerText, &rect);
     }
     {
         float dy = 120.0f - this->unkC8;  // src: GUESS (medium)
         float y = this->unkE8;  // src: GUESS (medium)
         float x = this->unkE4;  // src: GUESS (medium)
-        UI_Text* c78 = this->unk78;  // src: GUESS (medium)
+        UI_Text* listText = this->unk78;  // src: GUESS (medium)
         rect.left = x + 40.0f;
         rect.right = x + 2390.0f;
         rect.top = dy + y;
         rect.bottom = (y + 1200.0f) + dy;
-        ((void (*)(void*, RectF*))(*(UI_Text_vtbl**)c78)->vf8)(c78, &rect);
+        ((void (*)(void*, RectF*))(*(UI_Text_vtbl**)listText)->vf8)(listText, &rect);
     }
 }
 

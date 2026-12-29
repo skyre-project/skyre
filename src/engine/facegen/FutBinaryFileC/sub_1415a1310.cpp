@@ -29,7 +29,7 @@ struct Str {
 };
 }
 
-extern "C" unsigned char sub_1415a1310(const Struct_14159ff60* lookupName /* src: GUESS (medium) */, long long a2, long long a3, long long a4, long long a5, long long a6, long long a7) {
+extern "C" unsigned char sub_1415a1310(const Struct_14159ff60* lookupName /* src: GUESS (medium) */, long long coordA /* src: GUESS (low) */, long long coordB /* src: GUESS (low) */, long long coordC /* src: GUESS (low) */, long long coordD /* src: GUESS (low) */, long long coordE /* src: GUESS (low) */, long long coordF /* src: GUESS (low) */) {
     Holder h;
     Str s;
     unsigned char outBuf[4];  // src: GUESS (low) out-buffer passed to sub_1415a42f0
@@ -57,7 +57,7 @@ extern "C" unsigned char sub_1415a1310(const Struct_14159ff60* lookupName /* src
     s.meta = _mm_load_si128((const __m128i*)kInt4_0_0_f_0);
     s.buf[0] = 0;
     if (FutBinaryFileC_openForRead(&h.obj, lookupName))  // src: GUESS (low)
-        result = readCoordData(&h.obj, (void*)a2, (void*)a3, &outFlag, outBuf, (void*)a4, (void*)a5, (void*)a6, (void*)a7);  // src: GUESS (low)
+        result = readCoordData(&h.obj, (void*)coordA, (void*)coordB, &outFlag, outBuf, (void*)coordC, (void*)coordD, (void*)coordE, (void*)coordF);  // src: GUESS (low)
     else
         result = 0;
     return result;

@@ -47,7 +47,7 @@ static __forceinline unsigned long long PackVertices(const VertexStreams& in, un
 }
 
 extern "C" BSTriShape* sub_141017bb0(int triangleCount, const unsigned short* indices, unsigned int vertexCount, const NiPoint3* positions,
-                                     const void* uv0, const void* uv1, const void* normals, const void* tangents, const void* bitangents,
+                                     const void* firstTexCoords /* src: GUESS (medium) */, const void* secondTexCoords /* src: GUESS (medium) */, const void* normals, const void* tangents, const void* bitangents,
                                      const void* colors, const void* boneWeights, const void* boneIndices, const void* extra0,
                                      const void* extra1, const void* extra2) {
     if (!vertexCount || !triangleCount) {
@@ -55,7 +55,7 @@ extern "C" BSTriShape* sub_141017bb0(int triangleCount, const unsigned short* in
         return memory ? BSTriShape_ctor_f2250(memory) : nullptr;
     }
 
-    const VertexStreams streams = {positions, uv0, uv1, normals, tangents, bitangents, colors, boneWeights, boneIndices, extra0, extra1, extra2};
+    const VertexStreams streams = {positions, firstTexCoords, secondTexCoords, normals, tangents, bitangents, colors, boneWeights, boneIndices, extra0, extra1, extra2};
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(game::Memory(), nullptr);
     unsigned int byteCount = 0;
     PackVertices(streams, vertexCount, nullptr, &byteCount);

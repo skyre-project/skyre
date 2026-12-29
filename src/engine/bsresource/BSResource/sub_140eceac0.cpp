@@ -87,7 +87,7 @@ struct Tree {
 };
 }
 
-extern "C" unsigned sub_140eceac0(void* loc /* src: GUESS (high) */, RCObj** pout /* src: GUESS (high) */, bool flag /* src: GUESS (high) */, void* p4 /* src: GUESS (medium) */) {
+extern "C" unsigned sub_140eceac0(void* loc /* src: GUESS (high) */, RCObj** pout /* src: GUESS (high) */, bool flag /* src: GUESS (high) */, void* context /* src: GUESS (medium) */) {
     if (!flag) {
         char keybuf[24];  // src: GUESS (low)
         Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keybuf, loc);  // src: GUESS (medium)
@@ -106,7 +106,7 @@ extern "C" unsigned sub_140eceac0(void* loc /* src: GUESS (high) */, RCObj** pou
         if (!miss) return 0;
     }
     unsigned long long status = 0;  // src: GUESS (medium)
-    Tree tree(p4);  // src: GUESS (medium)
+    Tree tree(context);  // src: GUESS (medium)
     unsigned r;  // src: GUESS (medium)
     if (loc == 0) {
         r = 2;

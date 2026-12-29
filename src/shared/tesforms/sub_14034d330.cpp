@@ -88,29 +88,30 @@ struct FunctorGuard : IAllocatorFunctor {
 
 }  // namespace
 
-extern "C" bool sub_14034d330(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, unsigned* a8) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_14034d330(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* scriptBuffer /* src: GUESS (medium) */, TESObjectREFR* container /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* a7, unsigned* readOffset /* src: GUESS (medium) */) {
     (void)a7;
-    unsigned char* v40 = nullptr;
-    int v42 = 0;
-    int v41 = 0;
+    unsigned char* itemForm = nullptr;
+    int silentFlag = 0;
+    int removeCount = 0;
 
-    if (!Script_ParseParameters((char*)self, (char*)a2, a8, a3, (long long)a4, a5, (long long)a6, &v40, &v41, &v42))
+    if (!Script_ParseParameters((char*)self, (char*)scriptBuffer, readOffset, container, (long long)secondRef, scriptObj, (long long)locals, &itemForm, &removeCount, &silentFlag))
         return false;
 
-    if (!a3 || !v40)
+    if (!container || !itemForm)
         return true;
 
     TempArray arr;
 
-    bool isBound = (*(bool (**)(void*))(*(uintptr_t*)v40 + 0x138))(v40);
-    void* item = isBound ? v40 : nullptr;
-    TESObjectMISC* form = (TESObjectMISC*)v40;
+    bool isBound = (*(bool (**)(void*))(*(uintptr_t*)itemForm + 0x138))(itemForm);
+    void* item = isBound ? itemForm : nullptr;
+    TESObjectMISC* form = (TESObjectMISC*)itemForm;
 
     if (form->formType == 0x35) {
-        InventoryChanges* extra = (InventoryChanges*)ExtraDataList_GetSeedIndex(&a3->extraList);
+        InventoryChanges* extra = (InventoryChanges*)ExtraDataList_GetSeedIndex(&container->extraList);
         if (extra)
             item = (void*)InventoryChanges_GetLeveledCalculatedBaseObject(extra, form);
-        form = (TESObjectMISC*)v40;
+        form = (TESObjectMISC*)itemForm;
     }
 
     if (item) {
@@ -158,17 +159,17 @@ extern "C" bool sub_14034d330(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
         else
             it = nullptr;
 
-        int countToRemove = v41;
-        Actor* actor = (Actor*)RTDynamicCast_a97da(a3, 0, desc_1420de278, desc_1420df628, 0);
+        int countToRemove = removeCount;
+        Actor* actor = (Actor*)RTDynamicCast_a97da(container, 0, desc_1420de278, desc_1420df628, 0);
         if (actor) {
             double dCount = countToRemove;
-            Script_GetItemCountConditionFunction(a3, (char*)curItem, nullptr, (unsigned long long*)&dCount);
+            Script_GetItemCountConditionFunction(container, (char*)curItem, nullptr, (unsigned long long*)&dCount);
             if (dCount < (double)countToRemove)
                 countToRemove = dCount;
 
             BaseExtraList* extraList = nullptr;
             if (actor->WearingObject(curItem)) {
-                InventoryChanges* invChanges = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)a3);
+                InventoryChanges* invChanges = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)container);
                 if (invChanges) {
                     extraList = InventoryChanges_WearingObject((LNode**)invChanges, curItem, 0, 0);
                     if (extraList)
@@ -184,7 +185,7 @@ extern "C" bool sub_14034d330(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
                 char handleOut[4];
                 actor->RemoveItem((unsigned int*)handleOut, curItem, countToRemove, 0, (long long)extraList, (long long)nullptr, (long long)nullptr, (long long)nullptr);
 
-                if (((char*)actor) == (char*)g_pPlayer && v42 == 0) {
+                if (((char*)actor) == (char*)g_pPlayer && silentFlag == 0) {
                     HUDMenu_ShowPlayerItemMessage(curItem, countToRemove, false, true, nullptr);
                 } else if (flag && actor->currentProcess != nullptr) {
                     if (actor->Get3D2() != nullptr) {
@@ -194,11 +195,11 @@ extern "C" bool sub_14034d330(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
             }
         } else {
             char handleOut[4];
-            a3->RemoveItem((unsigned int*)handleOut, curItem, countToRemove, 0, (long long)nullptr, (long long)nullptr, (long long)nullptr, (long long)nullptr);
+            container->RemoveItem((unsigned int*)handleOut, curItem, countToRemove, 0, (long long)nullptr, (long long)nullptr, (long long)nullptr, (long long)nullptr);
         }
         curSize = arr.size;
     }
 
-    SendUIMessage_SendInventoryUpdateMessage(a3, nullptr);
+    SendUIMessage_SendInventoryUpdateMessage(container, nullptr);
     return true;
 }

@@ -26,13 +26,14 @@ struct Obj8 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1409fbbe0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, ActiveEffect* handle /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (medium) */, void* const* eventName /* src: GUESS (medium) */) {
     void* handlers /* src: GUESS (low) */ = self->GetObjectHandlePolicy1();
     long long registrationId /* src: GUESS (low) */ = ((BSScript__IObjectHandlePolicy*)handlers)->GetHandleForObject(0x8e, handle);
     if (obj) {
         Obj8 eventKey /* src: GUESS (low) */;
         // retail: ONE key at rsp+0x28 {form id +0, string holder +8}; sub_1409af400 reads 0x10 through &v13
-        // Obj40 is a char array (alignment 1): without the pad v14 sat at +4 and sub_1409af400 read the string
+        // Obj40 is a char array (alignment 1): without the pad nameHolder sat at +4 and sub_1409af400 read the string
         // holder at +8 from stack garbage (crash in sub_140eb1040 via the CallbackList ctor)
         struct Key13 {
             unsigned v13;

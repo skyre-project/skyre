@@ -26,7 +26,8 @@ extern "C" void* sub_141236cd0(void);  // GetThreadLocalAIInstance
 extern "C" char sub_141236100(void* a, void* b, void* c);  // AIProcess_ApplyRotatedOffsetPose
 
 }  // namespace
-extern "C" char sub_1412356c0(Struct_141236100* self /* src: GUESS (low) */, void* dispatcher /* src: GUESS (low) */, Opaque_1412356c0_outRecord* outRecord /* src: GUESS (low) */, Opaque_1412356c0_arg4* arg4 /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_1412356c0(Struct_141236100* self /* src: GUESS (low) */, void* dispatcher /* src: GUESS (low) */, Opaque_1412356c0_outRecord* outRecord /* src: GUESS (low) */, Opaque_1412356c0_arg4* extra /* src: GUESS (low) */) {
     Loc probe;  // src: GUESS (medium) local record filled by the probe call
     *(long long*)&probe.v16[4] = 0;
     *(long long*)&probe.v18[0] = 0;
@@ -45,8 +46,8 @@ extern "C" char sub_1412356c0(Struct_141236100* self /* src: GUESS (low) */, voi
     Opaque_141234f40_cdata* helperResult = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (medium) helper result passed to slot 1
     if (!(*vt)(dispatcher, probe.v16, helperResult, outRecord))
         return 0;
-    char v14 = sub_141236100(self, outRecord, arg4);  // src: GUESS (medium) result of final call
-    if (!v14)
+    char isApplied = sub_141236100(self, outRecord, extra);  // src: GUESS (medium) result of final call
+    if (!isApplied)
         (*(void (**)(void*))(*(char**)dispatcher + 0x20))(dispatcher);  // fallback via vtbl slot 4
-    return v14;
+    return isApplied;
 }

@@ -26,6 +26,7 @@ struct StrTmp {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140a65210(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */,
                               unsigned int mode /* src: GUESS (low) */,
                               long long extra /* src: GUESS (low) */,
@@ -40,20 +41,20 @@ extern "C" char sub_140a65210(BSScript__Internal__VirtualMachine* self /* src: G
     StrTmp strTmp;  // src: GUESS (low)
     sub_140222cc0(&stamp);
     Calendar_GetDateFromDaysPassed(&stamp, timeValue);
-    float f7 = Calendar_GetHourFromDaysPassed(timeValue);
-    float f6 = Calendar_GetMinutesFromDaysPassed(timeValue);
-    float floored = f6;  // src: GUESS (low)
+    float hourFloat = Calendar_GetHourFromDaysPassed(timeValue);
+    float minuteFloat = Calendar_GetMinutesFromDaysPassed(timeValue);
+    float floored = minuteFloat;  // src: GUESS (low)
     crt_memset(Buffer, 0, 0x78);
-    __m128 m6 = _mm_set_ss(f6);
-    int c6 = f6;
-    if (c6 != (int)0x80000000 && (float)c6 != f6)
-        floored = c6 - (_mm_movemask_ps(_mm_unpacklo_ps(m6, m6)) & 1);
-    __m128 m7 = _mm_set_ss(f7);
-    int c7 = f7;
-    if (c7 != (int)0x80000000 && (float)c7 != f7)
-        f7 = c7 - (_mm_movemask_ps(_mm_unpacklo_ps(m7, m7)) & 1);
+    __m128 minuteVector = _mm_set_ss(minuteFloat);
+    int wholeMinutes = minuteFloat;
+    if (wholeMinutes != (int)0x80000000 && (float)wholeMinutes != minuteFloat)
+        floored = wholeMinutes - (_mm_movemask_ps(_mm_unpacklo_ps(minuteVector, minuteVector)) & 1);
+    __m128 hourVector = _mm_set_ss(hourFloat);
+    int wholeHours = hourFloat;
+    if (wholeHours != (int)0x80000000 && (float)wholeHours != hourFloat)
+        hourFloat = wholeHours - (_mm_movemask_ps(_mm_unpacklo_ps(hourVector, hourVector)) & 1);
     int minute = (int)(long long)floored;  // src: GUESS (medium)
-    int hour = (int)(long long)f7;  // src: GUESS (medium)
+    int hour = (int)(long long)hourFloat;  // src: GUESS (medium)
     unsigned short year = sub_140222d70(&stamp);  // src: GUESS (low)
     unsigned short month = GameDate_DayOfYearToMonthDay(&stamp);  // src: GUESS (low)
     int day = GetMonthFromDayOfYear(&stamp);  // src: GUESS (low)

@@ -41,7 +41,7 @@ struct ActionInput {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_1401f3900
     SKD_METHOD ActionInput* Construct(int value /* src: GUESS (low) */, Actor* refA /* src: GUESS (medium) */, BGSKeyword* extra /* src: GUESS (low) */, char* refB /* src: GUESS (medium) */);           // sub_1401f3a20
-    SKD_METHOD ActionInput* DeletingDtor(unsigned int a2);       // sub_1401f3a60
+    SKD_METHOD ActionInput* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1401f3a60
     SKD_METHOD void SetRef(void* newPtr__p);            // sub_1401f3980
     SKD_METHOD void Set(void* next__p);                 // sub_1401f39d0
 };

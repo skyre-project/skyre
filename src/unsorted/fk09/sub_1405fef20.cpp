@@ -77,7 +77,8 @@ __forceinline void InvokeFunc(void* target, int arg1, void* arg2, void* arg3) {
 
 }  // namespace
 
-extern "C" void sub_1405fef20(int a1, Opaque_1405fef20_a2* a2, int a3, Opaque_1405fef20_a4* a4, Opaque_1405fef20_a5* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1405fef20(int code /* src: GUESS (low) */, Opaque_1405fef20_a2* request /* src: GUESS (low) */, int result /* src: GUESS (low) */, Opaque_1405fef20_a4* payload /* src: GUESS (medium) */, Opaque_1405fef20_a5* a5) {
     unsigned int i = 0;
     unsigned int count = g_FileStreamRequests_DestroyAll_BSTArrayBase;
     if (!count) {
@@ -87,7 +88,7 @@ extern "C" void sub_1405fef20(int a1, Opaque_1405fef20_a2* a2, int a3, Opaque_14
     TaskEntry* entry;
     while (true) {
         entry = table[i];
-        if (entry->key == a2) {
+        if (entry->key == request) {
             break;
         }
         if (++i >= count) {
@@ -99,13 +100,13 @@ extern "C" void sub_1405fef20(int a1, Opaque_1405fef20_a2* a2, int a3, Opaque_14
     }
 
     TempArray temp;
-    if (a1 == 0) {
-        if (a3 == 0) {
+    if (code == 0) {
+        if (result == 0) {
             entry->status = 0;
-            BSPlatform_ModDownload_ReceiveData(entry, (const char*)a4, a5);
-        } else if (a3 == 1) {
+            BSPlatform_ModDownload_ReceiveData(entry, (const char*)payload, a5);
+        } else if (result == 1) {
             entry->status = 1;
-        } else if (a3 == 2) {
+        } else if (result == 2) {
             entry->status = 2;
         } else {
             entry->status = -1;
@@ -113,24 +114,24 @@ extern "C" void sub_1405fef20(int a1, Opaque_1405fef20_a2* a2, int a3, Opaque_14
 
         int st = entry->status;
         if (st == 1) {
-            InvokeFunc(entry->funcTarget, 0, a2, entry->embeddedArr);
-            FileStreamRequests_Remove(a2);
+            InvokeFunc(entry->funcTarget, 0, request, entry->embeddedArr);
+            FileStreamRequests_Remove(request);
         } else if (st == 2) {
-            InvokeFunc(entry->funcTarget, 0, a2, &temp);
-            FileStreamRequests_Remove(a2);
+            InvokeFunc(entry->funcTarget, 0, request, &temp);
+            FileStreamRequests_Remove(request);
         } else if (st == 3) {
-            InvokeFunc(entry->funcTarget, 0x18, a2, &temp);
-            BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, a2);
-            FileStreamRequests_Remove(a2);
+            InvokeFunc(entry->funcTarget, 0x18, request, &temp);
+            BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, request);
+            FileStreamRequests_Remove(request);
         } else if (st == 4) {
-            InvokeFunc(entry->funcTarget, 0x19, a2, &temp);
-            BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, a2);
-            FileStreamRequests_Remove(a2);
+            InvokeFunc(entry->funcTarget, 0x19, request, &temp);
+            BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, request);
+            FileStreamRequests_Remove(request);
         }
     } else {
-        if (a1 != 0x33) {
-            InvokeFunc(entry->funcTarget, a1, a2, &temp);
+        if (code != 0x33) {
+            InvokeFunc(entry->funcTarget, code, request, &temp);
         }
-        FileStreamRequests_Remove(a2);
+        FileStreamRequests_Remove(request);
     }
 }

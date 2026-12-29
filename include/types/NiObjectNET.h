@@ -119,7 +119,7 @@ struct NiObjectNET : public NiObject {
     SKD_METHOD bool RemoveExtraData(long long* key /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */);      // sub_140eeaf80
     SKD_METHOD unsigned int RemoveAllExtraData(unsigned short idx /* src: GUESS (high) */);   // sub_140eeb080
     SKD_METHOD char GrowExtraDataArray(unsigned short newCap /* src: GUESS (high) */); // sub_140eeb210
-    SKD_METHOD void PrependController(NiTimeController* p2); // sub_140eeb2d0
+    SKD_METHOD void PrependController(NiTimeController* newController /* src: GUESS (high) */); // sub_140eeb2d0
     SKD_METHOD char InsertExtraData(NiExtraData* pkExtra /* name src: FO4_PDB */); // sub_140eeb530
     SKD_METHOD NiMultiTargetTransformController* GetController(void* pkRTTI /* name src: FO4_PDB */);                 // sub_140eeb7a0
     SKD_METHOD NiObjectNET* Construct();                // sub_140eeb940

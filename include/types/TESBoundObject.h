@@ -146,10 +146,10 @@ struct TESBoundObject : public TESObject {
     SKD_METHOD float* GetBoundMin(float* out);          // sub_140277a00
     SKD_METHOD float* GetBoundMax(float* out /* src: GUESS (high) */); // sub_140277a40
     SKD_METHOD float GetBoundRadius();                  // sub_140277a80
-    SKD_METHOD NiAVObject* Clone3D(char* ref /* src: GUESS (high) */, char a3);           // sub_140277e20
+    SKD_METHOD NiAVObject* Clone3D(char* ref /* src: GUESS (high) */, char isShared /* src: GUESS (low) */);           // sub_140277e20
     SKD_METHOD char Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, bool arg3 /* src: GUESS (low) */, TESBoundObject* object /* src: GUESS (high) */, unsigned targetCount /* src: GUESS (medium) */);           // sub_140278e50
     SKD_METHOD TESBoundObject* DeletingDtor(int flags /* src: GUESS (high) */);       // sub_140279180
-    __declspec(noinline) void ClearNodeRecycleList(TESObjectREFR* p2); // sub_140275cd0
+    __declspec(noinline) void ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS (medium) */); // sub_140275cd0
     SKD_METHOD BGSKeyword* LookupByID();                // sub_140279fa0
     SKD_METHOD void GetLODObjectExists();               // sub_140279000
     SKD_METHOD void Clone3D_140277e00(char* b);         // sub_140277e00

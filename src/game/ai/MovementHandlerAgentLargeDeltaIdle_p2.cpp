@@ -19,9 +19,9 @@ void MovementHandlerAgentLargeDeltaIdle::UnregisterWithController() {
 }
 
 // sub_14122d140  name: MovementHandlerAgentLargeDeltaIdle::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0xb of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 13 of 13 other sourced functions in this slot have the name)
-// sub_14122d140: forwards *(unsigned int*)(a1 + 0x28) to a2's vtable +0x20.
-uint64_t MovementHandlerAgentLargeDeltaIdle::SaveGame_14122d140(PathingStreamSaveGame* a2) {
+// sub_14122d140: forwards *(unsigned int*)(a1 + 0x28) to writer's vtable +0x20.
+uint64_t MovementHandlerAgentLargeDeltaIdle::SaveGame_14122d140(PathingStreamSaveGame* writer /* src: GUESS (high) */) {
     SKD_FN(14122d140);
     unsigned int val = this->hasTriggeredIdle;
-    return ((uint64_t (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(a2))->DoWrite_4)(a2, val);
+    return ((uint64_t (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(writer))->DoWrite_4)(writer, val);
 }

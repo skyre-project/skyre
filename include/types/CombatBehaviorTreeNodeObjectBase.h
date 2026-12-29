@@ -47,7 +47,7 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorIdle(unsigned int flags); // sub_14055ef90
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorRangedAttack(unsigned int flags /* src: GUESS (medium) */); // sub_14055efd0
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorRepeat(unsigned int flag); // sub_14055f010
-    SKD_METHOD char Exit_CombatBehaviorRangedAttack(CombatBehaviorThread* a2 /* src: GUESS (low) */); // sub_14055f590
+    SKD_METHOD char Exit_CombatBehaviorRangedAttack(CombatBehaviorThread* thread /* src: GUESS (low) */); // sub_14055f590
     SKD_METHOD void LoadGame_NextChildSelector(void** slot /* src: GUESS (medium) */, BGSLoadGameBuffer* src /* src: GUESS (medium) */); // sub_14055fb00
     SKD_METHOD long long LoadGame_CombatBehaviorIdle(CombatBehaviorTreeNodeObjectBase* self /* src: GUESS (medium) */, BGSLoadGameBuffer* extra /* src: GUESS (low) */); // sub_14055fb60
     SKD_METHOD void* LoadGame_CombatBehaviorRangedAttack(CombatBehaviorThread* self__p /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14055fbc0
@@ -144,7 +144,7 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD void* GetType_CombatBehaviorReposition(); // sub_14088b390
     SKD_METHOD void* GetType_CombatBehaviorSurround();  // sub_14088b420
     SKD_METHOD void** LoadGame_ConditionalChildSelector(void** source /* src: GUESS (medium) */); // sub_14088b8b0
-    SKD_METHOD void LoadGame_RandomValueChildSelector(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* a3 /* src: GUESS (low) */); // sub_14088b8d0
+    SKD_METHOD void LoadGame_RandomValueChildSelector(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (low) */); // sub_14088b8d0
     SKD_METHOD void* LoadGame_CombatBehaviorAdvance(void** self, BGSLoadGameBuffer* extra /* src: GUESS (low) */); // sub_14088b930
     SKD_METHOD long long LoadGame_CombatBehaviorBackoff(void** owner /* src: GUESS (medium) base of the slot table */, BGSLoadGameBuffer* stream /* src: GUESS (medium) passed to both helpers */); // sub_14088b990
     SKD_METHOD void* LoadGame_CombatBehaviorCircle(CombatBehaviorThread* owner /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14088ba30
@@ -168,7 +168,7 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorFindLateralAttackLocation(unsigned int flags); // sub_1408920a0
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorSetBlackboardData(unsigned int flag); // sub_1408920e0
     SKD_METHOD long long PopBack(CombatBehaviorThread* buffer /* src: GUESS (medium) */); // sub_1408925f0
-    SKD_METHOD long long Exit_CombatBehaviorFindAttackLocation(CombatBehaviorThread* a2 /* src: GUESS (medium) */); // sub_140892640
+    SKD_METHOD long long Exit_CombatBehaviorFindAttackLocation(CombatBehaviorThread* thread /* src: GUESS (medium) */); // sub_140892640
     SKD_METHOD long long Exit_CombatBehaviorFindLateralAttackLocation(CombatBehaviorThread* handleArray /* src: GUESS (medium) */); // sub_140892690
     SKD_METHOD void* GetType_CombatBehaviorFindAllyAttackLocation(); // sub_140892a00
     SKD_METHOD void* GetType_CombatBehaviorFindAttackLocation(); // sub_140892a90

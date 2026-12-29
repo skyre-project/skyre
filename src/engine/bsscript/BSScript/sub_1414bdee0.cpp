@@ -192,14 +192,15 @@ __forceinline void unlock(char* l) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS (high) */) {
     Ctx ctx;
     unsigned long long objectsEnd = 0;
     *(unsigned long long*)&self->unk94CC = 0;
     BSScript_Internal_WritableStringTable_Clear(&((Struct_1414bdee0_self_2*)self)->unk94D8);
     BSScript_Internal_WritableTypeTable_Clear(&((Struct_1414bdee0_self_2*)self)->unk9508);
-    Opaque_1414bdee0_v3* v3 = (Opaque_1414bdee0_v3*)InputEvent_QUserEvent_7eed0();
-    BSScriptHashTable_FindOrInsert((void**)&((Struct_1414bdee0_self_2*)self)->unk94D8, (unsigned long long*)v3);
+    Opaque_1414bdee0_v3* emptyKey = (Opaque_1414bdee0_v3*)InputEvent_QUserEvent_7eed0();
+    BSScriptHashTable_FindOrInsert((void**)&((Struct_1414bdee0_self_2*)self)->unk94D8, (unsigned long long*)emptyKey);
     char* lockC0 = (char*)&self->unkC0;
     BSRecursiveLock_Lock((unsigned*)lockC0, 0);
     unsigned pendingCount = self->unk164 - self->unk168;  // src: GUESS (medium)
@@ -367,7 +368,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
     _mm_mfence();
     _InterlockedCompareExchange(&self->unk8228, 0, 1);
     unsigned unk8258 = self->unk8258;
-    Opaque_1414bdee0_v40* v40 = (Opaque_1414bdee0_v40*)ctx.p0;
+    Opaque_1414bdee0_v40* writerView = (Opaque_1414bdee0_v40*)ctx.p0;
     if (unk8258) {
         Struct_1414bdee0_v41* unk8248 = (Struct_1414bdee0_v41*)self->unk8248;
         u64 m = (unsigned long long)unk8248 + 0x18ull * unk8258;
@@ -379,21 +380,21 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
     }
     if (unk200) {
         unlock(unk200);
-        v40 = (Opaque_1414bdee0_v40*)ctx.p0;
+        writerView = (Opaque_1414bdee0_v40*)ctx.p0;
     }
 
     Struct_1414bdee0_v44* unk92F0 = (Struct_1414bdee0_v44*)&self->unk92F0;
     BSRecursiveLock_Lock((unsigned*)unk92F0, 0);
     sub_1414c3330((char*)self->unk9308, (void**)&ctx);
     Struct_1414bc7c0* unk9310 = (Struct_1414bc7c0*)self->unk9310;
-    unsigned v46 = unk9310->unk10;
-    if (v46) {
+    unsigned pendingWriteCount = unk9310->unk10;
+    if (pendingWriteCount) {
         Struct_1414bdee0_v47* unk00 = (Struct_1414bdee0_v47*)unk9310->unk00;
-        u64 n = (unsigned long long)unk00 + 0x10ull * v46;
+        u64 n = (unsigned long long)unk00 + 0x10ull * pendingWriteCount;
         for (; (unsigned long long)unk00 != n; ++unk00) {
             BSScript__Internal__IFuncCallQuery* unk08 = (BSScript__Internal__IFuncCallQuery*)(unk00->unk08);
             if (unk08)
-                BSScript_Internal_IFuncCallQuery_PreSave((char*)unk08, (char*)v40);
+                BSScript_Internal_IFuncCallQuery_PreSave((char*)unk08, (char*)writerView);
         }
     }
     sub_1414c3330((char*)self->unk92F8, (void**)&ctx);
@@ -405,7 +406,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
         for (; (unsigned long long)unk00 != ii; ++unk00) {
             BSScript__Internal__IFuncCallQuery* unk08 = (BSScript__Internal__IFuncCallQuery*)(unk00->unk08);
             if (unk08)
-                result = BSScript_Internal_IFuncCallQuery_PreSave((char*)unk08, (char*)v40);
+                result = BSScript_Internal_IFuncCallQuery_PreSave((char*)unk08, (char*)writerView);
         }
     }
     if (unk92F0) {

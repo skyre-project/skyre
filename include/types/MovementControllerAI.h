@@ -100,7 +100,7 @@ struct MovementControllerAI : public BSIntrusiveRefCounted {
     SKD_METHOD void DestroyAllAgents();                 // sub_141215690
     SKD_METHOD bool BuildDescriptionDeltas(char* a2__p /* src: GUESS (medium) */, Opaque_1412158a0_a3* intA /* src: GUESS (medium) */, Opaque_1412158a0_a4* arr1 /* src: GUESS (medium) */, Struct_1412158a0* arr2 /* src: GUESS (medium) */, char* arr3 /* src: GUESS (medium) */, Opaque_1412158a0_a7* arr4 /* src: GUESS (medium) */, Opaque_1412158a0_a8* arr5 /* src: GUESS (medium) */, char* arr6 /* src: GUESS (medium) */, char* arr7 /* src: GUESS (medium) */); // sub_1412158a0
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141216c70
-    SKD_METHOD bool LoadSet(int* a2);                   // sub_141213890
+    SKD_METHOD bool LoadSet(int* source /* src: GUESS (medium) */);                   // sub_141213890
     SKD_METHOD bool GetMovementAgent(uint64_t* target /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */); // sub_1412155c0
     SKD_METHOD void** Destruct_141213070();             // sub_141213070
     SKD_METHOD unsigned int ActivateSet(Struct_141214580* other /* src: GUESS (low) */); // sub_141214580

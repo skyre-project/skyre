@@ -44,7 +44,7 @@ struct Ctx {
 // allocator at DAT_143275ae0, lets the decoder fill it (sub_1411861c0), frees the table and
 // returns the surface with its refcount bumped on success (else 0).
 // static
-DecodedImageSurface* GImage::ReadPng(long long* stream /* src: GUESS (high) */, long long arg2 /* src: GUESS (low) */) {
+DecodedImageSurface* GImage::ReadPng(long long* stream /* src: GUESS (high) */, long long heap /* src: GUESS (low) */) {
     SKD_FN(1411863d0);
     DecodedImageSurface* result = 0;  // src: GUESS (high) returned surface or 0
     int stride = 0;  // src: GUESS (medium) bytes per pixel row
@@ -87,7 +87,7 @@ DecodedImageSurface* GImage::ReadPng(long long* stream /* src: GUESS (high) */, 
         stride = ctx.f20;
     unsigned rowStride = (stride + 3) & 0xFFFFFFFCu;  // src: GUESS (medium) stride rounded up to 4 bytes
     DecodedImageSurface* surface;  // src: GUESS (medium) built surface object
-    if (!pixelKind || (surface = (DecodedImageSurface*)GImage_CreateImage(pixelKind, ctx.width, ctx.count, (void*)arg2)) == 0) {
+    if (!pixelKind || (surface = (DecodedImageSurface*)GImage_CreateImage(pixelKind, ctx.width, ctx.count, (void*)heap)) == 0) {
     fail:
         png_destroy_read_struct(&ctx, &ctx.h2, 0);
         return nullptr;

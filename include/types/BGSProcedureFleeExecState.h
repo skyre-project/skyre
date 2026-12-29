@@ -71,9 +71,9 @@ struct BGSProcedureFleeExecState : public BGSTypedItem {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */, Opaque_14046acf0_ctx* ctx /* src: GUESS (low) */); // sub_14046acf0
     SKD_METHOD BGSProcedureFleeExecState* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14046d190
     SKD_METHOD void** Teardown();                       // sub_140469fe0
-    SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf, CustomActorPackageData* a3); // sub_14046a980
+    SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf, CustomActorPackageData* packageData /* src: GUESS (low) */); // sub_14046a980
     static SKD_METHOD char EvaluateReferenceforTeleportDoor(TESObjectREFR* self, Actor* targetRef /* src: GUESS (medium) */); // sub_14046c110
-    SKD_METHOD void ProcessHigh(char*** object /* src: GUESS (low) */, bool a3); // sub_14046a120
+    SKD_METHOD void ProcessHigh(char*** object /* src: GUESS (low) */, bool forceFlag /* src: GUESS (low) */); // sub_14046a120
     SKD_METHOD bool FindTeleportDoor(void* target__p, void* pendingObj__p); // sub_14046b650
     SKD_METHOD void UpdateAvoidedRefList(Actor* ctx /* src: GUESS (low) */); // sub_14046b750
     SKD_METHOD unsigned int* GetClosestAvoidedRef(unsigned int* outHandle /* src: GUESS (medium) */, unsigned int* targetHandle /* src: GUESS (medium) */); // sub_14046b910

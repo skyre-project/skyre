@@ -129,15 +129,15 @@ bool DualValueModifierEffect::IsCausingHealthDamage() {
 }
 
 // sub_1405c6c20  name: DualValueModifierEffect::ModifyActorValue  // src: COMMONLIB (vtable slot 0x20: virtual void ModifyActorValue(Actor* a_actor, float a_value, ActorValue a_actorValue) override)
-// sub_1405c6c20: if a2 non-null, call sub_1405e7630(a1, (Actor*)a2, a3, -1); if vfunc+0x108 returns != -1, scale a3 by vfunc+0x110 result and call sub_1405e7630 again with that index.
-void DualValueModifierEffect::ModifyActorValue(Actor* actor, float a3, int avArg /* src: GUESS (medium) */) {
+// sub_1405c6c20: if a2 non-null, call sub_1405e7630(a1, (Actor*)a2, amount, -1); if vfunc+0x108 returns != -1, scale amount by vfunc+0x110 result and call sub_1405e7630 again with that index.
+void DualValueModifierEffect::ModifyActorValue(Actor* actor, float amount /* src: GUESS (medium) */, int avArg /* src: GUESS (medium) */) {
     SKD_FN(1405c6c20);
     if (actor) {
-        this->ValueModifierEffect::ModifyActorValue(actor, a3, -1);
+        this->ValueModifierEffect::ModifyActorValue(actor, amount, -1);
         int v = this->GetAdditionalActorValue();
         if (v != -1) {
             float f = this->GetSecondaryAVWeight();
-            this->ValueModifierEffect::ModifyActorValue(actor, f * a3, v);
+            this->ValueModifierEffect::ModifyActorValue(actor, f * amount, v);
         }
     }
 }

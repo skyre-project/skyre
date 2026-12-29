@@ -23,11 +23,11 @@ struct BSResource___A0xac99f91c__GlobalPaths {
     void* rootLocation;                       // 30  // src: FO4_PDB (confidence: medium) GlobalPaths::pRootLocation (location that receives the prefixed requests; same position)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int Lookup(const char* name, long long arg3 /* src: GUESS (low) forwarded to inner lookup */, long long arg4 /* src: GUESS (low) forwarded to inner lookup */, unsigned char arg5 /* src: GUESS (low) forwarded to inner lookup */); // sub_140ed12d0
+    SKD_METHOD int Lookup(const char* name, long long firstExtra /* src: GUESS (low) forwarded to inner lookup */, long long secondExtra /* src: GUESS (low) forwarded to inner lookup */, unsigned char flag /* src: GUESS (low) forwarded to inner lookup */); // sub_140ed12d0
     SKD_METHOD int OpenStream(const char* name /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */, long long extra /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_140ed15d0
     SKD_METHOD int FindFile(const char* name /* src: GUESS (medium) */); // sub_140ed1810
     SKD_METHOD int TryPrefixedOpen(const char* name /* src: GUESS (high) lookup name */, long long extra /* src: GUESS (low) passed through to target */); // sub_140ed1a50
-    SKD_METHOD int OpenResource(const char* name /* src: GUESS (medium) resource name */, long long arg3 /* src: GUESS (low) forwarded arg */, long long arg4 /* src: GUESS (low) forwarded arg */); // sub_140ed1b00
+    SKD_METHOD int OpenResource(const char* name /* src: GUESS (medium) resource name */, long long firstExtra /* src: GUESS (low) forwarded arg */, long long secondExtra /* src: GUESS (low) forwarded arg */); // sub_140ed1b00
     SKD_METHOD int OpenFile(const char* name, long long extra /* src: GUESS (low) */); // sub_140ed1e70
 };
 

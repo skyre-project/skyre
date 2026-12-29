@@ -103,10 +103,10 @@ extern "C" int sub_141607770(UI_Dialog* menu /* src: GUESS (medium) */,
                              float x /* src: GUESS (medium) */,
                              float y /* src: GUESS (medium) */,
                              float width /* src: GUESS (medium) */,
-                             s64 a5,
+                             s64 ignoredSlot /* src: GUESS (medium) */,
                              const char* text /* src: GUESS (medium) */,
                              Func* action /* src: GUESS (medium) */) {
-    (void)a5;
+    (void)ignoredSlot;
     float rect[4];  // src: GUESS (medium) button bounds
     rect[0] = x;
     rect[1] = y;

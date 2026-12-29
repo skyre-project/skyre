@@ -158,6 +158,7 @@ static __forceinline unsigned LinkedId(char* info, unsigned short i) {
 }
 
 // sub_1404c5d80  name: NavMeshInfoMap::CheckMap  // src: FO4_PDB (order: between 1404c5510 and 1404c6ac0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2982, here 3055)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404c5d80 -- (NavMeshInfoMap* self), alloc tag 0x4d. For every map value `info` (entries +0xa8, capacity +0x8c):
 // no parent data (sub_1404e0230(info+0x38)) -> remove; no navmesh (+0x28) -> sub_1404bb920(info) + remove; the
 // navmesh (+0x28 - 0x28, refcounted at +0x30) flagged 0x20 -> remove (and keep validating). The linked ids (+0x18,
@@ -194,8 +195,8 @@ void NavMeshInfoMap::CheckMap() {
     }
     Struct_1404c5d80* info = 0;
     for (;;) {
-        char* e2 = ((char*)this->infoMap.entries);
-        char* stop = e2 ? e2 + (unsigned long long)this->infoMap.capacity * 0x18 : 0;
+        char* entryBase = ((char*)this->infoMap.entries);
+        char* stop = entryBase ? entryBase + (unsigned long long)this->infoMap.capacity * 0x18 : 0;
         if ((char*)it == stop)
             break;
         if (it)
@@ -265,14 +266,14 @@ void NavMeshInfoMap::CheckMap() {
         }
         NavMesh* nav = 0;  // retail rbp+0x2d8
         {
-            char* n2 = (char*)info->unk28;
-            NavMesh* o = (NavMesh*)(n2 ? n2 - 0x28 : 0);
+            char* navPtr = (char*)info->unk28;
+            NavMesh* o = (NavMesh*)(navPtr ? navPtr - 0x28 : 0);
             if (o) {
                 _InterlockedIncrement((volatile long*)&o->_refCount);
                 nav = o;
-                n2 = (char*)info->unk28;
+                navPtr = (char*)info->unk28;
             }
-            if (!n2)
+            if (!navPtr)
                 goto release_nav;
         }
         {

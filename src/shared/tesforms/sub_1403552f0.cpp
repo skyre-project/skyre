@@ -14,10 +14,10 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char Script_GetIsRaceConditionFunction(TESObjectREFR* rcx, TESRace* rdx, void* r8, void* r9);  // 140333790
 extern "C" PlayerCharacter* DAT_143230778;
 
-extern "C" char sub_1403552f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* result /* src: GUESS (medium) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_1403552f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* result /* src: GUESS (medium) */, unsigned* off /* src: GUESS (medium) */) {
     ScriptParseSlots parsedArgs;  // src: GUESS (low)
     parsedArgs.slot[0] = 0;
-    bool ok = Script_ParseParameters(self, (char*)data, off, a3, a4, script, ctx, &parsedArgs);  // src: GUESS (medium)
+    bool ok = Script_ParseParameters(self, (char*)data, off, reference, secondRef, script, ctx, &parsedArgs);  // src: GUESS (medium)
     if (ok)
         return Script_GetIsRaceConditionFunction((TESObjectREFR*)g_pPlayer, (TESRace*)parsedArgs.slot[0], 0, result);
     return ok;  // src: GUESS (low)

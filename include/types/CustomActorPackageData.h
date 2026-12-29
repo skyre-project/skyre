@@ -54,7 +54,7 @@ struct CustomActorPackageData : public ActorPackageData {
     SKD_METHOD CustomActorPackageData* Construct(TESPackage* src);           // sub_1407b8810
     SKD_METHOD void Destruct();                         // sub_1407b8890
     SKD_METHOD void* SaveGame(BGSSaveGameBuffer* target /* src: GUESS (low) */); // sub_1407b8920
-    SKD_METHOD void LoadGame(BGSLoadGameBuffer* a2 /* src: GUESS (low) */);       // sub_1407b89e0
+    SKD_METHOD void LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (low) */);       // sub_1407b89e0
     SKD_METHOD char InitLoadGame(Struct_1407b8ac0* apCustomLoadGameBuffer /* name src: FO4_PDB */);      // sub_1407b8ac0
     SKD_METHOD void ResetPackData(TESPackage* apPack /* name src: FO4_PDB */);  // sub_1407b8bd0
     SKD_METHOD void ProcessPendingEntry();              // sub_1407b8c30

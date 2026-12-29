@@ -481,6 +481,7 @@ void TES::DetachCells(TESObjectREFR* unused /* src: GUESS (low) */) {
 }
 
 // sub_1401a7660  name: TES::LoadGame  // src: LE_MAP (?LoadGame@TES@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401a7660 -- stream loader: read a count, then count records of {form id -> RTTI-cast TESActorBase, 8-byte payload}
 // pushed onto the list at p1+0x150 (tail at +0x158); read a second count and a grid of {u32 id} values applying
 // sub_1401c3680-gated virtual updates; then read a u32 array into the global dword table DAT_14219e7e8, resizing it through
@@ -520,11 +521,11 @@ void TES::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
             --k;
         } while (k != 0);
     }
-    unsigned int n2 = 0;
-    BGSLoadGameBuffer_LoadDataEndian(stream, &n2, 4, 4);
-    if (n2 != 0) {
-        for (unsigned int x = 0; x < n2; ++x) {
-            for (unsigned int y = 0; y < n2; ++y) {
+    unsigned int gridSize = 0;
+    BGSLoadGameBuffer_LoadDataEndian(stream, &gridSize, 4, 4);
+    if (gridSize != 0) {
+        for (unsigned int x = 0; x < gridSize; ++x) {
+            for (unsigned int y = 0; y < gridSize; ++y) {
                 TESForm* e = (TESForm*)*GridCellArray_Get(this->gridCells, x, y);
                 unsigned int val = 0;
                 stream->ReadTag3((int*)&val);
@@ -761,6 +762,7 @@ void TES::ActivateAllSubmergedReferencesIslands() {
 }
 
 // sub_1401aadc0  name: TES::ReloadGridCells  // src: LE_MAP (?ReloadGridCells@TES@@IAEXPBVNiPoint3@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void TES::ReloadGridCells(Struct_1401a0450* unused, char full) {
     SKD_FN(1401aadc0);
     if (g_pTESDataHandler && !this->interiorCell && !TES_ReloadGridCells_bReloading) {
@@ -770,9 +772,9 @@ void TES::ReloadGridCells(Struct_1401a0450* unused, char full) {
             BGSTerrainManager* c = TESWorldSpace_GetTerrainManager((TESWorldSpace*)(*(long long*)&this->worldSpace));
             c->UnloadAll(true, 0);
             int one = 1;
-            long long v10 = (long long)Main_spWorldRoot->camera;
-            BGSTerrainManager* c2 = TESWorldSpace_GetTerrainManager((TESWorldSpace*)(*(long long*)&this->worldSpace));
-            c2->Update((float*)&((NiCamera*)v10)->world.translate.x, (unsigned int*)&one);
+            long long worldCamera = (long long)Main_spWorldRoot->camera;
+            BGSTerrainManager* terrainManager = TESWorldSpace_GetTerrainManager((TESWorldSpace*)(*(long long*)&this->worldSpace));
+            terrainManager->Update((float*)&((NiCamera*)worldCamera)->world.translate.x, (unsigned int*)&one);
             ((void (*)(void*, u32, u32))(*(GridCellArray_vtbl**)(this->gridCells))->SetCenter)(this->gridCells, this->currentGridX, this->currentGridY);
             TESWorldSpace* worldSpaceNow = (TESWorldSpace*)(*(long long*)&this->worldSpace);  // src: GUESS (medium) (same field re-read after the calls above)
             if (worldSpaceNow) sub_140291f50((char*)&worldSpaceNow->largeRefData);
@@ -1044,10 +1046,10 @@ void TES::HideUnneededLandPasses() {
 
 // sub_1401ac180  name: TES::VisitCellsInRadius  // src: GUESS (confidence: medium) (takes TES self, centre and radius; walks grid cells and calls a visitor per cell; honours interior-c)
 // sub_1401ac180: visit every type-7 cell object in the 4096-unit-square grid cells overlapping the circle (centre a3[0..1],
-// radius a4), calling the visitor sub_1401abc10 with a closure context {a3, radius, radius^2, a5, a6, a2}; if a global
+// radius a4), calling the visitor sub_1401abc10 with a closure context {a3, radius, radius^2, a5, a6, visitor}; if a global
 // override object (qword_1432303b8 + 0xC0) is set, only that object is visited. Stops as soon as the visitor returns != 1,
 // otherwise finally visits the object returned by sub_140311640(this->+0x148). Returns the last visitor result (1 = continue).
-int TES::VisitCellsInRadius(Opaque_1401ac180_a2* a2 /* src: GUESS (low) */, float* center /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, unsigned char flagA /* src: GUESS (low) */, unsigned char flagB /* src: GUESS (low) */) {
+int TES::VisitCellsInRadius(Opaque_1401ac180_a2* visitor /* src: GUESS (low) */, float* center /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, unsigned char flagA /* src: GUESS (low) */, unsigned char flagB /* src: GUESS (low) */) {
     SKD_FN(1401ac180);
     Ctx c;  // closure context passed to the visitor (src: GUESS (medium))
     Opaque_1401ac180_ctxPtr* ctxPtr = (Opaque_1401ac180_ctxPtr*)&c;  // visitor receives the address of the closure context (src: GUESS (low))
@@ -1056,7 +1058,7 @@ int TES::VisitCellsInRadius(Opaque_1401ac180_a2* a2 /* src: GUESS (low) */, floa
     c.radiusSq = radius * radius;
     c.b1 = flagA;
     c.b2 = flagB;
-    c.a2 = a2;
+    c.a2 = visitor;
     TESObjectCELL* ov = g_tes->interiorCell;  // global override object (src: GUESS (medium))
     if (ov)
         return TESObjectCELL_VisitReferences_abc10((void**)&ctxPtr, ov);  // src: GUESS (low)
@@ -1176,12 +1178,12 @@ long long TES::ClearPersistentRef3DInLoadedCells() {
     return result;
 }
 
-// sub_1401a73c0  name: TES::QueueEventIfValid  // src: GUESS (confidence: low) (null-checks a2, then forwards it with a global singleton and flag true to sub_1402a1b90)
+// sub_1401a73c0  name: TES::QueueEventIfValid  // src: GUESS (confidence: low) (null-checks form, then forwards it with a global singleton and flag true to sub_1402a1b90)
 // sub_1401a73c0: forwards non-null second argument to sub_1402a1b90 with global singleton DAT_1431a57b8
-void TES::QueueEventIfValid(TESForm* a2) {
+void TES::QueueEventIfValid(TESForm* form /* src: GUESS (high) */) {
     SKD_FN(1401a73c0);
-    if (a2)
-        ExteriorCellLoader_QueueCellLoad_a1b90(pExteriorCellLoader, a2, true);
+    if (form)
+        ExteriorCellLoader_QueueCellLoad_a1b90(pExteriorCellLoader, form, true);
 }
 
 // sub_1401a9160  name: TES::CleanupTemporaryParticleCache  // src: FO4_PDB (TES::CleanupTemporaryParticleCache, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.74; callees same 0, other 1)
@@ -1252,6 +1254,7 @@ unsigned int TES::RangedNodeVisibilityChangedCB(void* node__p, unsigned char inc
 }
 
 // sub_1401aa650  name: TES::FindFormInSphere  // src: GUESS (confidence: low) (builds a center+radius sphere from pos and radius, passes form and outPtr to sub_1401ac3d0, returns )
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1401aa650: copies a float3 into a stack record, calls sub_1401ac3d0, returns *a5 != 0
 // a4 is a float radius in xmm3 (retail never touches xmm3: it forwards the caller's radius to sub_1401ac3d0).
 bool TES::FindFormInSphere(void* form__p, float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (high) */, void* outPtr__p) {
@@ -1260,7 +1263,7 @@ bool TES::FindFormInSphere(void* form__p, float* pos /* src: GUESS (medium) */, 
     Struct_1401aa650_outPtr* outPtr /* src: GUESS (low) */ = (Struct_1401aa650_outPtr*)outPtr__p;
     float posX = pos[0];  // src: GUESS (medium)
     float posY = pos[1];  // src: GUESS (medium)
-    void* v11[2];  // src: GUESS (low) record {form, &sphere}
+    void* queryPair[2];  // src: GUESS (low) record {form, &sphere}
     // splitlocal_fix: retail stack record rsp+0x40..0x58 {sphere +0x0, resultSlot +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x0 + 0x20];
     using slf_v12_t0 = float[4];
@@ -1269,29 +1272,30 @@ bool TES::FindFormInSphere(void* form__p, float* pos /* src: GUESS (medium) */, 
     using slf_v12_t1 = void*;
     slf_v12_t1& resultSlot = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x0 + 0x10);  // src: GUESS (low) pointer to outPtr
     static_assert(sizeof(slf_v12_t1) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
-    v11[0] = form;
+    queryPair[0] = form;
     sphere[0] = posX;
     float posZ = pos[2];  // src: GUESS (medium)
     sphere[1] = posY;
     sphere[2] = posZ;
     sphere[3] = kFloat_Max;
     resultSlot = outPtr;
-    v11[1] = sphere;
-    sub_1401ac3d0(this, v11, pos, radius, true, false);
+    queryPair[1] = sphere;
+    sub_1401ac3d0(this, queryPair, pos, radius, true, false);
     return outPtr->unk00 != 0;
 }
 
-// sub_1401ab430  name: TES::IsPointerInQueueArray  // src: GUESS (confidence: low) (linear scan of pointer array at a1+0xC8 for a2, returns bool; caller QueueCellLoad suggests a duplic)
-// Linearly searches the pointer array at a1 + 0xC8 (of length DAT_142077750) for a2.
+// sub_1401ab430  name: TES::IsPointerInQueueArray  // src: GUESS (confidence: low) (linear scan of pointer array at a1+0xC8 for candidate, returns bool; caller QueueCellLoad suggests a duplic)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Linearly searches the pointer array at a1 + 0xC8 (of length DAT_142077750) for candidate.
 bool TES::IsPointerInQueueArray(void* a2__p) {
     SKD_FN(1401ab430);
-    const Opaque_1401ab430_a2* a2 = (const Opaque_1401ab430_a2*)a2__p;
+    const Opaque_1401ab430_a2* candidate = (const Opaque_1401ab430_a2*)a2__p;
     uint32_t count = g_TES_int;
     uint32_t i = 0;
     if (count != 0) {
         const void* const* arr = (const void* const*)this->interiorBuffer;
         do {
-            if (arr[i] == a2)
+            if (arr[i] == candidate)
                 return true;
             ++i;
         } while (i < count);
@@ -1299,16 +1303,16 @@ bool TES::IsPointerInQueueArray(void* a2__p) {
     return false;
 }
 
-// sub_1401ab720  name: TES::IsCellQueued  // src: GUESS (confidence: medium) (linear scan of this+0xD0 pointer table for a2, returns bool; caller is QueueCellLoad)
-// Searches the pointer table at this+0xD0 (count in DAT_142077768) for a2.
-bool TES::IsCellQueued(TESObjectCELL* a2) {
+// sub_1401ab720  name: TES::IsCellQueued  // src: GUESS (confidence: medium) (linear scan of this+0xD0 pointer table for cell, returns bool; caller is QueueCellLoad)
+// Searches the pointer table at this+0xD0 (count in DAT_142077768) for cell.
+bool TES::IsCellQueued(TESObjectCELL* cell /* src: GUESS (medium) */) {
     SKD_FN(1401ab720);
     unsigned int count = g_TES_index;
     unsigned int i = 0;
     if (count) {
         void** table = (void**)this->exteriorBuffer;
         do {
-            if (table[i] == a2)
+            if (table[i] == cell)
                 return true;
             ++i;
         } while (i < count);

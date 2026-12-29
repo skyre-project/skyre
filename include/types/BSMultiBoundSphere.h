@@ -126,7 +126,7 @@ struct BSMultiBoundSphere : public BSMultiBoundShape {
     SKD_METHOD unsigned int WithinFrustum(char* aPlanes /* name src: FO4_PDB */);     // sub_140fe5770
     SKD_METHOD unsigned int CompletelyWithinFrustum(char* aPlanes /* name src: FO4_PDB */);     // sub_140fe5810
     SKD_METHOD unsigned int CopyMembers_140fe5250(BSMultiBoundAABB* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fe5250
-    SKD_METHOD unsigned int CheckBound_140fe54f0(const float* a2); // sub_140fe54f0
+    SKD_METHOD unsigned int CheckBound_140fe54f0(const float* otherBound /* src: GUESS (high) */); // sub_140fe54f0
     SKD_METHOD void GetNiBound_140fe58b0(clib::NiBound* bound__p); // sub_140fe58b0
     static SKD_METHOD BSMultiBoundSphere* CreateObject(); // sub_140fe5410
     SKD_METHOD bool GetWithinPoint_140fe58e0(const float* pt); // sub_140fe58e0

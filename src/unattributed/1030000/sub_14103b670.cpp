@@ -56,32 +56,33 @@ __forceinline int BitLength(int val, bool isSigned) {
 
 // fmt: format header bytes; fmt[4] = signed flag, fmt[5] = descriptor index
 // descriptor: [1] = extra-set enable, [2] = alt signed flag, [4..6]/[8..10] = first/second bit limits, [12..18] = extra-set limits
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_14103b670(const BC7BlockEncodeParams* fmt /* src: GUESS (medium) */, const int* comps /* src: GUESS (medium) */) {
     uint8_t signedFlag = fmt->isSigned;  // src: GUESS (medium)
     const Struct_14103b670_descriptor* descriptor = (Struct_14103b670_descriptor*)&g_RefineEndpointPairComponent_data[20ULL * (const uint8_t)fmt->mode];  // src: GUESS (medium)
     uint8_t altFlag = descriptor->unk02;  // src: GUESS (low)
 
-    int r0 = BitLength(comps[0], signedFlag != 0);  // src: GUESS (medium)
-    int g0 = BitLength(comps[1], signedFlag != 0);  // src: GUESS (medium)
-    int b0 = BitLength(comps[2], signedFlag != 0);  // src: GUESS (medium)
-    int r1 = BitLength(comps[3], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
-    int g1 = BitLength(comps[4], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
-    int b1 = BitLength(comps[5], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
+    int redFirstBits = BitLength(comps[0], signedFlag != 0);  // src: GUESS (medium)
+    int greenFirstBits = BitLength(comps[1], signedFlag != 0);  // src: GUESS (medium)
+    int blueFirstBits = BitLength(comps[2], signedFlag != 0);  // src: GUESS (medium)
+    int redSecondBits = BitLength(comps[3], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
+    int greenSecondBits = BitLength(comps[4], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
+    int blueSecondBits = BitLength(comps[5], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
 
-    if (r0 > (const uint8_t)descriptor->unk04 || r1 > (const uint8_t)descriptor->unk08 || g0 > (const uint8_t)descriptor->unk05 || g1 > (const uint8_t)descriptor->unk09 || b0 > (const uint8_t)descriptor->unk06 || b1 > (const uint8_t)descriptor->unk0A)
+    if (redFirstBits > (const uint8_t)descriptor->unk04 || redSecondBits > (const uint8_t)descriptor->unk08 || greenFirstBits > (const uint8_t)descriptor->unk05 || greenSecondBits > (const uint8_t)descriptor->unk09 || blueFirstBits > (const uint8_t)descriptor->unk06 || blueSecondBits > (const uint8_t)descriptor->unk0A)
         return false;
 
     if (!descriptor->unk01)
         return true;
 
-    int r2 = GetSignedIntBitCount(comps[6], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
-    int g2 = GetSignedIntBitCount(comps[7], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
-    int b2 = GetSignedIntBitCount(comps[8], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
-    int r3 = GetSignedIntBitCount(comps[9], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
-    int g3 = GetSignedIntBitCount(comps[10], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
-    int b3 = GetSignedIntBitCount(comps[11], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
+    int redThirdBits = GetSignedIntBitCount(comps[6], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
+    int greenThirdBits = GetSignedIntBitCount(comps[7], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
+    int blueThirdBits = GetSignedIntBitCount(comps[8], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
+    int redFourthBits = GetSignedIntBitCount(comps[9], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
+    int greenFourthBits = GetSignedIntBitCount(comps[10], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
+    int blueFourthBits = GetSignedIntBitCount(comps[11], altFlag != 0 || signedFlag != 0);  // src: GUESS (medium)
 
-    if (r2 > (const uint8_t)descriptor->unk0C || r3 > (const uint8_t)descriptor->unk10 || g2 > (const uint8_t)descriptor->unk0D || g3 > (const uint8_t)descriptor->unk11 || b2 > (const uint8_t)descriptor->unk0E || b3 > (const uint8_t)descriptor->unk12)
+    if (redThirdBits > (const uint8_t)descriptor->unk0C || redFourthBits > (const uint8_t)descriptor->unk10 || greenThirdBits > (const uint8_t)descriptor->unk0D || greenFourthBits > (const uint8_t)descriptor->unk11 || blueThirdBits > (const uint8_t)descriptor->unk0E || blueFourthBits > (const uint8_t)descriptor->unk12)
         return false;
 
     return true;

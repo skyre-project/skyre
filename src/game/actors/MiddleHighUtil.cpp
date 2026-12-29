@@ -144,9 +144,9 @@ void MiddleHighUtil::ClearReservation(Actor* self, MiddleHighProcessData* state 
 
 // sub_140733e10  name: MiddleHighUtil::ClearShootingAction  // src: LE_MAP (?ClearShootingAction@MiddleHighUtil@@YAXAAUMiddleHighProcessData@@AAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
-void MiddleHighUtil::ClearShootingAction(Struct_140721f50* self, Actor* p2) {
+void MiddleHighUtil::ClearShootingAction(Struct_140721f50* self, Actor* shootingActor /* src: GUESS (medium) */) {
     SKD_FN(140733e10);
-    Actor_ClearLookAtTarget(p2);
+    Actor_ClearLookAtTarget(shootingActor);
     self->unk2A4 = 0;
     self->unk312 = 0;
 }

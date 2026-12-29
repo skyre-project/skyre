@@ -170,7 +170,7 @@ struct NiRefObjectDtor140f8ae70 {
 
 // sub_140f8ae70  name: BSAnimNotes::`scalar deleting destructor'  // src: LE_MAP (??_GBSAnimNotes@@UAEPAXI@Z, matched by vtable slot 0x0 of BSAnimNotes; was: BSAnimNotes::~BSAnimNotes (src: FNV_XBOX_PDB))
 // body: MUDCRAB (unmapped/support/BSAnimNotes_f8ae70.cpp)
-BSAnimNotes* BSAnimNotes::DeletingDtor(unsigned int a2 /* src: GUESS (medium) freeMemory flag */) noexcept {
+BSAnimNotes* BSAnimNotes::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) freeMemory flag */) noexcept {
     SKD_FN(140f8ae70);
     (*(void**)this) = BSAnimNotes_vftable;
     {
@@ -187,7 +187,7 @@ BSAnimNotes* BSAnimNotes::DeletingDtor(unsigned int a2 /* src: GUESS (medium) fr
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
     }
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x20);
     return this;
 }

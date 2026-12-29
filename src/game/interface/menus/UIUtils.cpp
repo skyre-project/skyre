@@ -112,6 +112,7 @@ char UIUtils::ShowCraftingMenu(TESObjectREFR* self) {
 }
 
 // sub_1409920a0  name: UIUtils::PlayMenuSound  // src: FO4_PDB (?PlayMenuSound@UIUtils@@YAXPEBD@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: PlaySound)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409920a0 -- register/fire a handle-keyed callback: if sub_140559a70() yields an object, build a
 // {handle=-1,state=0} record, register it with the manager (sub_140cca610 -> sub_140ccb320(mgr,&rec,obj+0x20,0x10)),
 // look up form 0x97 (sub_140154440), bind rec to it (sub_140cc97e0) and release/clear it (sub_140cc95d0).
@@ -136,10 +137,10 @@ void UIUtils::PlayMenuSound(Struct_1401bb0c0* arg /* src: GUESS (low) */) {
     }
     Struct_1409920a0_form* form = (Struct_1409920a0_form*)TESForm_GetFormByEditorID((const char*)arg);  // src: GUESS (medium) -- resolved form, byte-offset use kept
     if (form && ((TESForm*)form)->formType == 0x6d) {
-        Rec2_1409920a0 r2;  // src: GUESS (medium) -- {form+0x20, 0} event payload
-        r2.form = (char*)&form->unk20;
-        r2.state = 0;
-        g_pBSMusicManager->v1(&r2, 0);
+        Rec2_1409920a0 musicEventRef;  // src: GUESS (medium) -- {form+0x20, 0} event payload
+        musicEventRef.form = (char*)&form->unk20;
+        musicEventRef.state = 0;
+        g_pBSMusicManager->v1(&musicEventRef, 0);
     }
 }
 

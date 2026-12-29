@@ -253,10 +253,10 @@ bool BSTempEffectDebris::Update(float deltaTime /* src: GUESS (medium) */) {
 
 // sub_1404aae00  name: BSTempEffectDebris::~BSTempEffectDebris  // src: COMMONLIB (vtable slot 0x0: ~BSTempEffectDebris() override)
 // Scalar deleting destructor: base dtor sub_1404aa490(this); if (flags & 1) free this with size 0x48; return this.
-BSTempEffectDebris* BSTempEffectDebris::DeletingDtor(unsigned int a2) {
+BSTempEffectDebris* BSTempEffectDebris::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404aae00);
     this->Cleanup();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x48);
     return this;
 }

@@ -201,13 +201,13 @@ __forceinline Record_14117aad0* Lookup_14117aad0(Table_14117aad0* const* slot, c
 }
 
 // body: MUDCRAB (skyrim/ui/FxDelegate_117aad0.cpp)
-void FxDelegate::Callback(GFxMovieView* a2, const char* methodName /* src: GUESS (high) */, char* thisValue /* src: GUESS (medium) */, int argCount /* src: GUESS (medium) */) {
+void FxDelegate::Callback(GFxMovieView* movieView /* src: GUESS (high) */, const char* methodName /* src: GUESS (high) */, char* thisValue /* src: GUESS (medium) */, int argCount /* src: GUESS (medium) */) {
     SKD_FN(14117aad0);
     Record_14117aad0* record = Lookup_14117aad0((Table_14117aad0* const*)&this->callbacks.unk00, methodName);
     Callback_14117aad0* callback = record ? &record->callback : 0;
     if (callback) {
         const HeldValue_14117aad0* values = (const HeldValue_14117aad0*)thisValue;
-        CallArgs_14117aad0 args(values[0], callback->handler, a2, values + 1, argCount - 1);
+        CallArgs_14117aad0 args(values[0], callback->handler, movieView, values + 1, argCount - 1);
         callback->invoke(args);
     }
 }

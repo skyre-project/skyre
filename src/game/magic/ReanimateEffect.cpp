@@ -386,10 +386,11 @@ bool ReanimateEffect::CheckTarget(MagicTargetRefHandle* handle /* src: GUESS (lo
 }
 
 // sub_1405dae00  name: ReanimateEffect::ReanimateEffect  // src: LE_MAP (??0ReanimateEffect@@QAE@PAVActor@@PAVMagicItem@@PAVEffectItem@@@Z, matched by the vtables it references: ReanimateEffect)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405dae00: TLS-tagged allocate + construct ReanimateEffect (0xA0 bytes); returns object or null
-ReanimateEffect* ReanimateEffect::Construct_1405dae00(MagicItem* arg2 /* src: GUESS (low) */, Struct_1405baa30* arg3 /* src: GUESS (low) */) {
+ReanimateEffect* ReanimateEffect::Construct_1405dae00(MagicItem* spell /* src: GUESS (low) */, Struct_1405baa30* effectItem /* src: GUESS (low) */) {
     SKD_FN(1405dae00);
-    TESObjectREFR* arg1 /* src: GUESS (low) */ = (TESObjectREFR*)this;
+    TESObjectREFR* caster /* src: GUESS (low) */ = (TESObjectREFR*)this;
     // per-thread TLS block; the tag slot is restored when the scope ends
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     int* tagSlot = (int*)&tlsBase->allocTag;  // src: GUESS (medium)
@@ -400,7 +401,7 @@ ReanimateEffect* ReanimateEffect::Construct_1405dae00(MagicItem* arg2 /* src: GU
     ReanimateEffect* reanimateEffect = (ReanimateEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);  // src: GUESS (high)
     if (reanimateEffect) {
         // CommandEffect base constructor runs on the fresh allocation
-        reanimateEffect->Construct(arg1, arg2, (long long)arg3);  // src: GUESS (low)
+        reanimateEffect->Construct(caster, spell, (long long)effectItem);  // src: GUESS (low)
         // install the ReanimateEffect vtable after the base constructor runs
         *(void**)reanimateEffect = ReanimateEffect_vftable;
         reanimateEffect->gettingUp = 1;

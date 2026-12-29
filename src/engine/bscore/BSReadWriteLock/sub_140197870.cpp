@@ -60,7 +60,7 @@ extern "C" void sub_14019de10(long long, long long, unsigned, void*);
 extern "C" long long DAT_14219dee8;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 
-extern "C" void sub_140197870(Struct_1401952c0* reader /* src: GUESS (low) */, char drain /* src: GUESS (medium) */, Opaque_140197870_param_3* param_3, Opaque_140197870_param_4* param_4) {
+extern "C" void sub_140197870(Struct_1401952c0* reader /* src: GUESS (low) */, char drain /* src: GUESS (medium) */, Opaque_140197870_param_3* param_3, Opaque_140197870_param_4* userData /* src: GUESS (medium) */) {
     TagScope ts(0xd);
     Struct_140197870_queues* queues = (Struct_140197870_queues*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium) render queue block
 
@@ -107,7 +107,7 @@ extern "C" void sub_140197870(Struct_1401952c0* reader /* src: GUESS (low) */, c
                 }
                 *(unsigned*)&ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->unk1F8, u)->unk00 = 0;
                 if (!have) break;
-                sub_14019de10(base, (long long)head, idx, param_4);
+                sub_14019de10(base, (long long)head, idx, userData);
             }
             --pass;
         } while (pass != 0);

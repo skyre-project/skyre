@@ -41,7 +41,7 @@ void BSSystemFileStorage::GetPosition_140ec3460(long long* out /* src: GUESS (me
 // sub_140ec3540  name: BSSystemFileStorage::Seek  // src: GUESS (confidence: medium) (maps arg3 to SEEK_SET/CUR/END, calls BSResource::Stream::Seek on this+0x20, updates the good-for-rea)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Maps arg3 to a whence code, calls sub_140ec0670 on this+0x20, updates the flag at +0x32 and returns its negation.
-bool BSSystemFileStorage::Seek_140ec3540(long long a2, int origin /* src: GUESS (medium) */) {
+bool BSSystemFileStorage::Seek_140ec3540(long long offset /* src: GUESS (medium) */, int origin /* src: GUESS (medium) */) {
     SKD_FN(140ec3540);
     BSSystemFileStorage* const self_ = this;
     unsigned whence = 0;
@@ -55,7 +55,7 @@ bool BSSystemFileStorage::Seek_140ec3540(long long a2, int origin /* src: GUESS 
         }
     }
     s64 newPosition = 0;
-    int seekResult = BSSystemFile_DoSeek((BSResourceStreamCursor*)&this->attributes, a2, whence, &newPosition);
+    int seekResult = BSSystemFile_DoSeek((BSResourceStreamCursor*)&this->attributes, offset, whence, &newPosition);
     this->attributes.lastError &= 0xA0000000u;
     this->attributes.lastError |= (unsigned)seekResult;
     bool stillGood = *(char*)&self_->goodForRead && !seekResult;

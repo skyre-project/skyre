@@ -134,6 +134,7 @@ BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::Co
 }
 
 // sub_14157c540  name: BSEffectShaderPropertyColorController::Update  // src: FO4_PDB (order: between 14157c510 and 14157c700; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 320, here 318)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14157c540: controller update. Picks the evaluation time (sentinel / cached / virtual +0x158), asks the
 // interpolator (+0x138) for a Vec3 and stores it into the target's translate or an offset from a table.
 void BSEffectShaderPropertyColorController::Update(float* time /* src: GUESS (high) */) {
@@ -153,9 +154,9 @@ void BSEffectShaderPropertyColorController::Update(float* time /* src: GUESS (hi
                 // retail: xmm1 = *time (the load shared with the compare above)
                 float val = this->ComputeScaledTime(*time);  // src: GUESS (medium) (new scaled time from the virtual call)
                 if (val != this->scaledTime || (*(uint8_t*)&this->flags & 0x80)) {
-                    uint16_t f2 = this->flags;  // src: GUESS (low) (flags snapshot before clearing bit 0x80)
+                    uint16_t savedFlags = this->flags;  // src: GUESS (low) (flags snapshot before clearing bit 0x80)
                     this->scaledTime = val;
-                    this->flags = f2 & 0xFF7F;
+                    this->flags = savedFlags & 0xFF7F;
                     evaluate = true;
                 }
             }
@@ -185,14 +186,14 @@ void BSEffectShaderPropertyColorController::Update(float* time /* src: GUESS (hi
 
     uint32_t idx = this->type;  // src: GUESS (medium) (index into the offset table, 0 = direct translate)
     if (idx == 0) {
-        char* t2 = (char*)this->target;  // src: GUESS (low) (target object, reloaded before the stores)
-        *(float*)&((Struct_BSShaderProperty_material*)(((BSShaderProperty*)t2)->material))->unk48 = pt.x;
-        *(float*)&((Struct_BSShaderProperty_material*)(((BSShaderProperty*)t2)->material))->unk4C = pt.y;
-        *(float*)&((Struct_BSShaderProperty_material*)(((BSShaderProperty*)t2)->material))->unk50 = pt.z;
+        char* targetObject = (char*)this->target;  // src: GUESS (low) (target object, reloaded before the stores)
+        *(float*)&((Struct_BSShaderProperty_material*)(((BSShaderProperty*)targetObject)->material))->unk48 = pt.x;
+        *(float*)&((Struct_BSShaderProperty_material*)(((BSShaderProperty*)targetObject)->material))->unk4C = pt.y;
+        *(float*)&((Struct_BSShaderProperty_material*)(((BSShaderProperty*)targetObject)->material))->unk50 = pt.z;
     } else {
         uint32_t off = BSEffectShaderPropertyColorController_uiOffsetTableA[idx];  // src: GUESS (medium) (byte offset into the target for this index)
-        char* t2 = (char*)this->target;  // src: GUESS (low) (target object, reloaded before the store)
-        *(Vec3*)(t2 + off) = pt;
+        char* targetObject = (char*)this->target;  // src: GUESS (low) (target object, reloaded before the store)
+        *(Vec3*)(targetObject + off) = pt;
     }
 }
 

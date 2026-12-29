@@ -64,17 +64,18 @@ struct Opaque_140ec0960_handle;
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 
 // sub_140ebfd70  name: BSSystemFile::BSSystemFile  // src: LE_MAP (??0BSSystemFile@@QAE@PBDW4AccessMode@0@W4OpenMode@0@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ebfd70 -- ctor-like init: this->flags = (bool)<<31; this->q8 = -1; then folds the
 // result of the 5-arg helper at 0x140ec0410 into the low bits (keeps bits 31 and 29).
-unsigned* BSSystemFile::Construct_140ebfd70(Struct_14060a920* arg2 /* src: GUESS (low) */, void* arg3__p, void* arg4__p, bool flag /* src: GUESS (medium) */, void* arg6__p) {
+unsigned* BSSystemFile::Construct_140ebfd70(Struct_14060a920* filePath /* src: GUESS (low) */, void* arg3__p, void* arg4__p, bool flag /* src: GUESS (medium) */, void* arg6__p) {
     SKD_FN(140ebfd70);
     Struct_140ec01e0* self = (Struct_140ec01e0*)this;
-    Opaque_140ebfd70_arg3* arg3 /* src: GUESS (low) */ = (Opaque_140ebfd70_arg3*)arg3__p;
-    Opaque_140ebfd70_arg4* arg4 /* src: GUESS (low) */ = (Opaque_140ebfd70_arg4*)arg4__p;
+    Opaque_140ebfd70_arg3* accessKind /* src: GUESS (low) */ = (Opaque_140ebfd70_arg3*)arg3__p;
+    Opaque_140ebfd70_arg4* openKind /* src: GUESS (low) */ = (Opaque_140ebfd70_arg4*)arg4__p;
     Opaque_140ebfd70_arg6* arg6 /* src: GUESS (low) */ = (Opaque_140ebfd70_arg6*)arg6__p;
     self->unk00 = (unsigned)flag << 31;
     *(long long*)&self->fileHandle = -1;  // -1 marks the handle as invalid until it is opened
-    unsigned helperResult = BSSystemFile_DoOpen(self, arg2, arg3, arg4, arg6);  // src: GUESS (medium)
+    unsigned helperResult = BSSystemFile_DoOpen(self, filePath, accessKind, openKind, arg6);  // src: GUESS (medium)
     self->unk00 &= 0xA0000000u;  // keep only bits 31 and 29
     self->unk00 |= helperResult;
     return (unsigned*)self;

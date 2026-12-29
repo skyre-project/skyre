@@ -198,10 +198,10 @@ void BSOrderedNode::UpdateDownwardPass(NiUpdateData* data__p /* src: GUESS (medi
 }
 
 // sub_141570750  name: BSOrderedNode::UpdateSelectedDownwardPass  // src: COMMONLIB (vtable slot 0x2d: void UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2) override)
-void* BSOrderedNode::UpdateSelectedDownwardPass(void* updateData__p /* src: GUESS (medium) */, unsigned arg2 /* src: GUESS (medium) */) {
+void* BSOrderedNode::UpdateSelectedDownwardPass(void* updateData__p /* src: GUESS (medium) */, unsigned updateFlags /* src: GUESS (medium) */) {
     SKD_FN(141570750);
     Opaque_141570750_updateData* updateData = (Opaque_141570750_updateData*)updateData__p;
-    this->NiNode::UpdateSelectedDownwardPass((char*)updateData, arg2);
+    this->NiNode::UpdateSelectedDownwardPass((char*)updateData, updateFlags);
     return (void*)(BSOrderedNode_UpdateOrderedBound(this));
 }
 

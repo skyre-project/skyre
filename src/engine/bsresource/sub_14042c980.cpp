@@ -136,6 +136,7 @@ struct StdString {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint64_t sub_14042c980(Struct_14042c980_pool* pool /* src: GUESS (medium) */, void* form /* src: GUESS (low) */, clib::BSTScatterTable* entry /* src: GUESS (medium) */, Struct_14042c980_prevEntry* prevEntry /* src: GUESS (medium) */) {
     int32_t flags = entry->capacity;  // src: GUESS (medium) entry state word
     uint32_t result = 0;  // src: GUESS (medium) 1 = failed to acquire stream
@@ -167,24 +168,24 @@ extern "C" uint64_t sub_14042c980(Struct_14042c980_pool* pool /* src: GUESS (med
         StreamObj* newRef = stream.p;  // src: GUESS (medium)
         if (newRef != oldRef) {
             if (newRef) {
-                long v13 = newRef->refCount;  // src: GUESS (low)
-                long v14;  // src: GUESS (low)
+                long incomingCount = newRef->refCount;  // src: GUESS (low)
+                long incomingSeen;  // src: GUESS (low)
                 do {
-                    v14 = v13;
-                    v13 = _InterlockedCompareExchange(&newRef->refCount, v13 + 0x1000, v13);
-                } while (v13 != v14);
+                    incomingSeen = incomingCount;
+                    incomingCount = _InterlockedCompareExchange(&newRef->refCount, incomingCount + 0x1000, incomingCount);
+                } while (incomingCount != incomingSeen);
             }
             *(StreamObj**)&entry->allocPad = newRef;
             if (oldRef) {
-                long v15 = oldRef->refCount;  // src: GUESS (low)
-                long v16;  // src: GUESS (low)
-                long v17;  // src: GUESS (low)
+                long outgoingCount = oldRef->refCount;  // src: GUESS (low)
+                long outgoingSeen;  // src: GUESS (low)
+                long outgoingDrop;  // src: GUESS (low)
                 do {
-                    v16 = v15;
-                    v17 = v15 - 0x1000;
-                    v15 = _InterlockedCompareExchange(&oldRef->refCount, v17, v15);
-                } while (v15 != v16);
-                if ((v17 & 0xFFFFF000) == 0) {
+                    outgoingSeen = outgoingCount;
+                    outgoingDrop = outgoingCount - 0x1000;
+                    outgoingCount = _InterlockedCompareExchange(&oldRef->refCount, outgoingDrop, outgoingCount);
+                } while (outgoingCount != outgoingSeen);
+                if ((outgoingDrop & 0xFFFFF000) == 0) {
                     ((PolymorphicObject*)oldRef)->DeletingDtor(1);
                 }
             }

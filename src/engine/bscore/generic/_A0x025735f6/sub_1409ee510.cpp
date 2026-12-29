@@ -92,13 +92,14 @@ struct Obj {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1409ee510(Obj* obj /* src: GUESS (medium) */, Arr* out /* src: GUESS (medium) */) {
     TagScope scope(0x14);
 
     TESForm* form1 = nullptr;  // src: GUESS (medium) form from first id, kept only for allowed form types
-    unsigned int id1 = obj->data->formId10;
-    if (id1) {
-        form1 = TESForm_GetFormByNumericID(id1);
+    unsigned int firstFormId = obj->data->formId10;
+    if (firstFormId) {
+        form1 = TESForm_GetFormByNumericID(firstFormId);
         unsigned char formType = form1->formType;
         if (formType != 0x16 && formType != 0x1A && formType != 0x29 && formType != 0x2E && formType != 0x57) {
             form1 = nullptr;
@@ -106,9 +107,9 @@ extern "C" char sub_1409ee510(Obj* obj /* src: GUESS (medium) */, Arr* out /* sr
     }
 
     TESForm* form2 = nullptr;  // src: GUESS (medium) form from second id, kept only if type 0x32
-    unsigned int id2 = obj->data->formId14;
-    if (id2) {
-        TESForm* candidate = TESForm_GetFormByNumericID(id2);  // src: GUESS (low)
+    unsigned int secondFormId = obj->data->formId14;
+    if (secondFormId) {
+        TESForm* candidate = TESForm_GetFormByNumericID(secondFormId);  // src: GUESS (low)
         if (candidate->formType == 0x32) {
             form2 = candidate;
         }

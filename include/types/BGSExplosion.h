@@ -143,9 +143,9 @@ struct BGSExplosion : public TESBoundObject, public TESFullName, public TESModel
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSExplosion* Construct();               // sub_140260870
     SKD_METHOD void Destruct();                         // sub_1402609a0
-    SKD_METHOD void* Clone3D(TESObjectREFR* a2, unsigned long long a3);           // sub_140261140
-    SKD_METHOD void QueueModelsImpl(void* p2, unsigned int p3, Opaque_140261490_p4* p4);  // sub_140261490
-    SKD_METHOD BGSExplosion* DeletingDtor(unsigned int a2);       // sub_140261660
+    SKD_METHOD void* Clone3D(TESObjectREFR* referenceObject /* src: GUESS (low) */, unsigned long long cloneOptions /* src: GUESS (low) */);           // sub_140261140
+    SKD_METHOD void QueueModelsImpl(void* queuedCollection /* src: GUESS (low) */, unsigned int ioPriority /* src: GUESS (low) */, Opaque_140261490_p4* queuedFileRef /* src: GUESS (low) */);  // sub_140261490
+    SKD_METHOD BGSExplosion* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140261660
     SKD_METHOD void* GetDecalTextureSet(unsigned flags /* src: GUESS (low) */);    // sub_140261400
     SKD_METHOD long long TestHavokLayer();              // sub_140261450
     SKD_METHOD float GetOuterRadius();                  // sub_140261290

@@ -1147,6 +1147,7 @@ void TESObjectWEAP::InitItemImpl() {
 }
 
 // sub_14028b6c0  name: TESObjectWEAP::CopyHelper  // src: LE_MAP (?CopyHelper@TESObjectWEAP@@QAEXPAV1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14028b6c0: copies state and sub-structures from a2 into a1
 void TESObjectWEAP::CopyHelper(TESObjectWEAP* srcForm /* src: GUESS (medium) */) {
     SKD_FN(14028b6c0);
@@ -1166,12 +1167,12 @@ void TESObjectWEAP::CopyHelper(TESObjectWEAP* srcForm /* src: GUESS (medium) */)
     this->impactDataSet = srcForm->impactDataSet;
     this->firstPersonModelObject = srcForm->firstPersonModelObject;
 
-    char* s168 = (char*)&srcForm->weaponData;  // src: GUESS (medium) source weapon data block
-    char* d168 = (char*)&this->weaponData;  // src: GUESS (medium) destination weapon data block
-    memcpy_s(d168, 0x38, s168, 0x38);
-    if (*(float**)s168) {
-        *(long long*)d168 = 0;
-        OBJ_WEAP_SetupBowData((long long*)d168, *(float**)s168);
+    char* srcBlock = (char*)&srcForm->weaponData;  // src: GUESS (medium) source weapon data block
+    char* dstBlock = (char*)&this->weaponData;  // src: GUESS (medium) destination weapon data block
+    memcpy_s(dstBlock, 0x38, srcBlock, 0x38);
+    if (*(float**)srcBlock) {
+        *(long long*)dstBlock = 0;
+        OBJ_WEAP_SetupBowData((long long*)dstBlock, *(float**)srcBlock);
     }
 
     memcpy_s(&this->criticalData, 0x18, &srcForm->criticalData, 0x18);  // critical data block

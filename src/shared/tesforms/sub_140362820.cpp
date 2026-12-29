@@ -35,13 +35,13 @@ struct Rel {
 };
 }
 
-extern "C" char sub_140362820(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_140362820(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* extra /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
     char buf[512];  // src: GUESS (medium) (formatted-message parameter buffer)
     // parse first; bail out with 0 if the parameter parse fails
-    if (!Script_ParseParameters(self, (char*)data, offset, arg3, arg4, arg5, arg6, buf))
+    if (!Script_ParseParameters(self, (char*)data, offset, reference, secondRef, scriptObj, locals, buf))
         return 0;
     BSString outStr = {0, 0};  // src: GUESS (medium)
     Rel guard = {&outStr};  // src: GUESS (medium)  releases outStr on scope exit
-    bool ok = Script_BuildMessageBoxStringFromParameters(self, data, arg3, arg4, arg5, arg6, arg7, offset, buf, &outStr) != 0;  // src: GUESS (medium)
+    bool ok = Script_BuildMessageBoxStringFromParameters(self, data, reference, secondRef, scriptObj, locals, extra, offset, buf, &outStr) != 0;  // src: GUESS (medium)
     return ok;
 }

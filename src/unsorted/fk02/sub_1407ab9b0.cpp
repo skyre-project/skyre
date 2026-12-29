@@ -5,6 +5,6 @@ struct MovementTweenerAgentNodeFollower;
 
 extern "C" MovementTweenerAgentNodeFollower* MovementTweenerAgentNodeFollower_delete_aba10(MovementTweenerAgentNodeFollower* a1, char a2);  // 1407aba10
 
-extern "C" MovementTweenerAgentNodeFollower* sub_1407ab9b0(char* a1, char a2) {
-    return MovementTweenerAgentNodeFollower_delete_aba10((MovementTweenerAgentNodeFollower*)(a1 - 0x18), a2);
+extern "C" MovementTweenerAgentNodeFollower* sub_1407ab9b0(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementTweenerAgentNodeFollower_delete_aba10((MovementTweenerAgentNodeFollower*)(subobject - 0x18), deleteFlags);
 }

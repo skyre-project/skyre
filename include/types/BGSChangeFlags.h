@@ -8,7 +8,7 @@
 
 struct TESForm;  // classhdr: method type
 struct BGSChangeFlags {
-    static SKD_METHOD const char* GetFlagName(unsigned int a1, int a2, bool a3); // sub_140612130
+    static SKD_METHOD const char* GetFlagName(unsigned int changeFlagBit /* src: GUESS (medium) */, int formTypeId /* src: GUESS (medium) */, bool wantFriendly /* src: GUESS (medium) */); // sub_140612130
     SKD_METHOD bool ReduceToForcedChanges(TESForm* form /* src: GUESS (medium) */); // sub_140612d50
-    static SKD_METHOD uint32_t* GetUnrevertibleChanges(uint32_t* a1, uint32_t changeFlags /* src: GUESS (medium) */, uint16_t clearMask /* src: GUESS (medium) */, int formType /* src: GUESS (medium) */, bool skipInventory /* src: GUESS (medium) */); // sub_140612e20
+    static SKD_METHOD uint32_t* GetUnrevertibleChanges(uint32_t* resultOut /* src: GUESS (medium) */, uint32_t changeFlags /* src: GUESS (medium) */, uint16_t clearMask /* src: GUESS (medium) */, int formType /* src: GUESS (medium) */, bool skipInventory /* src: GUESS (medium) */); // sub_140612e20
 };

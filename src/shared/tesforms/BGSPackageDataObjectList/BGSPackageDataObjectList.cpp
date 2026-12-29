@@ -500,22 +500,23 @@ __int64 BGSPackageDataObjectList::SaveGame(BGSSaveGameBuffer* saveBuffer /* src:
 }
 
 // sub_140452460  name: BGSPackageDataObjectList::LoadGame  // src: LE_MAP (?LoadGame@BGSPackageDataObjectList@@UAEXPAVBGSLoadFormBuffer@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BGSPackageDataObjectList::LoadBuffer)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140452460: query count via sub_140637e10(a2), init sub_140453620(a1+0x18,count), then virtual +0x40 dispatch over 0x30-stride entries.
 long long BGSPackageDataObjectList::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140452460);
     // `this` is the IPackageData sub-object at +0x8 (retail: BGSPackageDataObjectList's vtable for IPackageData, slot 0x8); the object is `outer`
     BGSPackageDataObjectList* outer = reinterpret_cast<BGSPackageDataObjectList*>(reinterpret_cast<char*>(this) - 0x8);
     BGSPackageDataObjectList* a1 = this;
-    long long v4 = (unsigned int)BGSLoadGameBuffer_ReadVarCount(apLoadGameBuffer);
-    long long result = BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(&outer->array, v4);
-    if ((unsigned int)v4) {
-        long long v6 = 0;
+    long long elementCount = (unsigned int)BGSLoadGameBuffer_ReadVarCount(apLoadGameBuffer);
+    long long result = BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(&outer->array, elementCount);
+    if ((unsigned int)elementCount) {
+        long long byteOffset = 0;
         do {
-            IPackageData* obj = (IPackageData*)(v6 + (char*)outer->array + 8);  // src: GUESS (confidence: medium) (read off the code: obj -> IPackageData)
+            IPackageData* obj = (IPackageData*)(byteOffset + (char*)outer->array + 8);  // src: GUESS (confidence: medium) (read off the code: obj -> IPackageData)
             result = ((long long (*)(void*, void*))(*(const IPackageData_vtbl**)obj)->LoadBuffer)(obj, apLoadGameBuffer);
-            v6 += 0x30;
-            --v4;
-        } while (v4);
+            byteOffset += 0x30;
+            --elementCount;
+        } while (elementCount);
     }
     return result;
 }
@@ -559,18 +560,19 @@ void** BGSPackageDataObjectList::Construct_1404531c0() {
 }
 
 // sub_140451d60  name: BGSPackageDataObjectList::GetObjectA  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of IAITarget; the LE vtables of the classes with this slot have it there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140451d60: copies a 4-byte handle/value from first array element (+0x20)+0x10 or default DAT_14219e55c into out
 void* BGSPackageDataObjectList::GetObjectA(void* a2__p) {
     SKD_FN(140451d60);
-    OutVal* a2 = (OutVal*)a2__p;
+    OutVal* outHandle = (OutVal*)a2__p;
     const OutVal* p;
     if ((unsigned int)this->unk30 == 0) {
         p = (const OutVal*)&BSUntypedPointerHandle_16_10_hNull;
     } else {
         p = (const OutVal*)((Struct_140451d60_objectListItem*)this->array)->unk10;
     }
-    *a2 = *p;
-    return a2;
+    *outHandle = *p;
+    return outHandle;
 }
 
 // sub_140451e10  name: BGSPackageDataObjectList::IsValidTarget  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of IAITarget; the LE vtables of the classes with this slot have it there)

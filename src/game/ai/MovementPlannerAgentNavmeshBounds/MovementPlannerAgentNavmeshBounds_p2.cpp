@@ -153,12 +153,13 @@ struct VisitorScope {
 extern "C" bool BSNavmeshMath_Find2DIntersection_facd0(float* a, float* b, float* c, float* d);  // 1411facd0
 
 // sub_14122de40  name: MovementPlannerAgentNavmeshBounds::RequestObstacleSet  // src: FO4_PDB (MovementPlannerAgentNavmeshBounds::RequestObstacleSet, Diaphora partial match (Local affinity, ratio 0.750), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14122de40: updates parameters on the +0x50 subobject, clears its 0xa8-element array, and queues it via sub_141212790.
 char MovementPlannerAgentNavmeshBounds::RequestObstacleSet(Opaque_14122de40_src__p* src__p, float value /* src: GUESS (low) */) {
     SKD_FN(14122de40);
     const Rec* src /* src: GUESS (medium) */ = (const Rec*)src__p;
-    Struct_14122de40_p50* p50 = (Struct_14122de40_p50*)(*(void**)&this->pendingObstacles);  // +0x50 subobject, re-read below since calls may change it
-    BSPathingLocation_assign(reinterpret_cast<Rec*>((char*)&p50->location), src);
+    Struct_14122de40_p50* pendingSet = (Struct_14122de40_p50*)(*(void**)&this->pendingObstacles);  // +0x50 subobject, re-read below since calls may change it
+    BSPathingLocation_assign(reinterpret_cast<Rec*>((char*)&pendingSet->location), src);
 
     *(float*)&((Struct_14122d340*)(*(void**)&this->pendingObstacles))->unk2F0 = value;
 
@@ -201,13 +202,14 @@ char MovementPlannerAgentNavmeshBounds::RequestObstacleSet(Opaque_14122de40_src_
 }
 
 // sub_14122df60  name: MovementPlannerAgentNavmeshBounds::CheckVelocity  // src: FO4_PDB (order: between 14122de40 and 14122e3c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 832, here 1109)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14122df60: tests segment intersection against polygon entries and invokes visitor sub_14122e6e0
-bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void* a4, float a5, float a6) {
+bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* start /* src: GUESS (medium) */, float* velocity /* src: GUESS (medium) */, void* a4, float clearance /* src: GUESS (medium) */, float maxDistance /* src: GUESS (medium) */) {
     SKD_FN(14122df60);
     (void)a4;
     bool res = true;
-    float maxDist = a6;
-    if (a6 > 0.0f && this->currentObstaclesSize != 0) {
+    float maxDist = maxDistance;
+    if (maxDistance > 0.0f && this->currentObstaclesSize != 0) {
         uint32_t idx = 0;
         do {
             if (!res)
@@ -220,9 +222,9 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void
             EmptyFunction_48540();
 
             float endPt[4];
-            float ez = a3[2] + a2[2];
-            float ey = a2[1] + a3[1];
-            endPt[0] = a2[0] + a3[0];
+            float ez = velocity[2] + start[2];
+            float ey = start[1] + velocity[1];
+            endPt[0] = start[0] + velocity[0];
             endPt[1] = ey;
             endPt[2] = ez;
 
@@ -231,35 +233,35 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void
                 base2 = (Poly*)this->boundPolygons;
 
             CrossResult cr;
-            VelocityObstacle_Polygon_CheckRay_47310((Poly*)((char*)base2 + offset), a2, endPt, 1, &cr);
+            VelocityObstacle_Polygon_CheckRay_47310((Poly*)((char*)base2 + offset), start, endPt, 1, &cr);
 
             res = cr.dist > maxDist;
             if (!res) {
                 int32_t cap = this->unk58;
-                char* p1 = (char*)&this->boundPolygons;
+                char* polygonBase = (char*)&this->boundPolygons;
                 if (cap >= 0)
-                    p1 = (char*)this->boundPolygons;
-                char* v1 = *(int32_t*)&((Struct_14122df60_p1*)((char*)p1 + offset))->unk18 >= 0 ? ((Struct_14122df60_p1*)((char*)p1 + offset))->unk20 : (p1 + offset + 0x20);
-                float* vtx0 = (float*)&((Struct_14122df60_a1_el*)v1)[(size_t)cr.edgeIdx];
+                    polygonBase = (char*)this->boundPolygons;
+                char* vertexList = *(int32_t*)&((Struct_14122df60_p1*)((char*)polygonBase + offset))->unk18 >= 0 ? ((Struct_14122df60_p1*)((char*)polygonBase + offset))->unk20 : (polygonBase + offset + 0x20);
+                float* vtx0 = (float*)&((Struct_14122df60_a1_el*)vertexList)[(size_t)cr.edgeIdx];
 
-                char* p2 = (char*)&this->boundPolygons;
+                char* polygonList = (char*)&this->boundPolygons;
                 if (cap >= 0)
-                    p2 = (char*)this->boundPolygons;
-                char* v2 = *(int32_t*)&((Struct_14122df60_p2*)((char*)p2 + offset))->unk18 >= 0 ? ((Struct_14122df60_p2*)((char*)p2 + offset))->unk20 : (p2 + offset + 0x20);
-                float* vtx1 = (float*)&((Struct_14122df60_a2_el*)v2)[(size_t)(cr.edgeIdx + 1)];
+                    polygonList = (char*)this->boundPolygons;
+                char* otherVertexList = *(int32_t*)&((Struct_14122df60_p2*)((char*)polygonList + offset))->unk18 >= 0 ? ((Struct_14122df60_p2*)((char*)polygonList + offset))->unk20 : (polygonList + offset + 0x20);
+                float* vtx1 = (float*)&((Struct_14122df60_a2_el*)otherVertexList)[(size_t)(cr.edgeIdx + 1)];
 
                 float closest[4];
-                closest[0] = a2[0];
-                closest[1] = a2[1];
-                closest[2] = a2[2];
-                BSNavmeshMath_ProjectPointOntoLine(a2, vtx0, vtx1, closest, nullptr);
+                closest[0] = start[0];
+                closest[1] = start[1];
+                closest[2] = start[2];
+                BSNavmeshMath_ProjectPointOntoLine(start, vtx0, vtx1, closest, nullptr);
 
-                float x0 = a2[0];
-                float dx = closest[0] - x0;
-                float y0 = a2[1];
-                float dy = closest[1] - y0;
-                float z0 = a2[2];
-                float dz = closest[2] - z0;
+                float startX = start[0];
+                float dx = closest[0] - startX;
+                float startY = start[1];
+                float dy = closest[1] - startY;
+                float startZ = start[2];
+                float dz = closest[2] - startZ;
 
                 float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
                 float nx, ny, nz;
@@ -281,15 +283,15 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void
                     len = 0.0f;
                 }
 
-                float dot = (nx * a3[0] + ny * a3[1]) + nz * a3[2];
+                float dot = (nx * velocity[0] + ny * velocity[1]) + nz * velocity[2];
                 if (dot <= 0.0f || (len / dot) > maxDist) {
                     res = true;
                 } else {
                     float signedA5;
                     if (cr.dist > 0.0f || cr.dist == kFloat_NegMax) {
-                        signedA5 = a5;
+                        signedA5 = clearance;
                     } else {
-                        signedA5 = -a5;
+                        signedA5 = -clearance;
                     }
 
                     char* polyBase = (char*)&this->boundPolygons;
@@ -301,19 +303,19 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void
                     if (ctx) {
                         float ptA[4];
                         float ptB[4];
-                        ptA[0] = x0;
-                        ptA[1] = y0;
-                        ptA[2] = z0;
-                        ptB[0] = x0;
-                        ptB[1] = y0;
-                        ptB[2] = z0;
-                        a6 = 0.0f;
-                        BSPathingSolution_FindClosestPointOnPath(ctx, ptA, 0.0f, &a6, ptB);
+                        ptA[0] = startX;
+                        ptA[1] = startY;
+                        ptA[2] = startZ;
+                        ptB[0] = startX;
+                        ptB[1] = startY;
+                        ptB[2] = startZ;
+                        maxDistance = 0.0f;
+                        BSPathingSolution_FindClosestPointOnPath(ctx, ptA, 0.0f, &maxDistance, ptB);
 
                         ActorState* obj10 = (ActorState*)*(void**)&this->movementState;  // src: GUESS (confidence: medium) (read off the code: obj10 -> ActorState)
                         float vval = obj10->DoGetMovementRadius();
 
-                        VisitorScope vis(this->path, a6, signedA5, vval);
+                        VisitorScope vis(this->path, maxDistance, signedA5, vval);
                         sub_14122e6e0(polyBase + offset, &vis);
                         res = vis.result;
                     }

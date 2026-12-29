@@ -27,17 +27,18 @@ struct Iter {
 }
 
 // sub_140e26980  name: GFxSwfPathData::EdgesIterator::CalcEdgesCount  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.704; declared unsigned int GFxSwfPathData::EdgesIterator::CalcEdgesCount(void))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e26980: advances path command stream and accumulates coordinates while token >= 0x80
 uint32_t GFxSwfPathData__EdgesIterator::CalcEdgesCount() {
     SKD_FN(140e26980);
-    Iter* a1 = (Iter*)this;
+    Iter* cursor = (Iter*)this;
     struct Buf {
         int32_t coords[4];
         int32_t len;
     } buf;
 
     while (true) {
-        PathStream* s = a1->stream;
+        PathStream* s = cursor->stream;
         int8_t tok = s->token;
         bool done = (tok == 1 || tok >= 0) ? true : false;
         if (done)
@@ -50,7 +51,7 @@ uint32_t GFxSwfPathData__EdgesIterator::CalcEdgesCount() {
             buf.coords[0] = s->c78;
             buf.coords[1] = s->c7c;
             s->x += s->c78;
-            a1->stream->y += a1->stream->c7c;
+            cursor->stream->y += cursor->stream->c7c;
             break;
         case 0x85:
             p = &buf.coords[4];
@@ -59,13 +60,13 @@ uint32_t GFxSwfPathData__EdgesIterator::CalcEdgesCount() {
             buf.coords[2] = s->c68;
             buf.coords[3] = s->c6c;
             s->x += s->c70 + s->c68;
-            a1->stream->y += a1->stream->c74 + a1->stream->c6c;
+            cursor->stream->y += cursor->stream->c74 + cursor->stream->c6c;
             break;
         }
 
-        ++a1->count;
+        ++cursor->count;
         buf.len = p - buf.coords;
-        GFxSwfPathData_PathsIterator_ReadNext(a1->stream);
+        GFxSwfPathData_PathsIterator_ReadNext(cursor->stream);
     }
-    return a1->count;
+    return cursor->count;
 }

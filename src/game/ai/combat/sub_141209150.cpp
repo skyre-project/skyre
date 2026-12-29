@@ -43,6 +43,7 @@ struct alignas(8) LocTemp {  // rbp-0x50 temporary navmesh location
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141209150(BSPathBuilder* self, float* loc /* src: GUESS (high) */, void* out /* src: GUESS (high) */, unsigned char edgeFlags /* src: GUESS (low) */) {
     IPathBuilderTracker_MessageWithPathingLocation(self->GetNullPathTracker(), loc, "Finding the closest open edge to Location ");
     float best = *(float*)kFloat_Max;  // src: GUESS (medium)
@@ -74,19 +75,19 @@ extern "C" bool sub_141209150(BSPathBuilder* self, float* loc /* src: GUESS (hig
             long long edgePts[2];  // src: GUESS (medium)
             BSNavmesh_GetEdgeVertices_df780(nav, edgePts, tri[0], edge);
             unsigned short* t = (unsigned short*)((char*)nav->triangles.data + (unsigned long long)tri[0] * 0x10);  // src: GUESS (low)
-            float* v0 = (float*)((char*)nav->vertices.data + (unsigned long long)t[0] * 12);  // src: GUESS (low)
+            float* vertexA = (float*)((char*)nav->vertices.data + (unsigned long long)t[0] * 12);  // src: GUESS (low)
             float c[3];  // src: GUESS (medium) centroid
-            c[0] = v0[0];
-            c[1] = v0[1];
-            c[2] = v0[2];
-            float* v1 = (float*)((char*)nav->vertices.data + (unsigned long long)t[1] * 12);  // src: GUESS (low)
-            c[0] = c[0] + v1[0];
-            c[1] = c[1] + v1[1];
-            c[2] = c[2] + v1[2];
-            float* v2 = (float*)((char*)nav->vertices.data + (unsigned long long)t[2] * 12);  // src: GUESS (low)
-            c[0] = (c[0] + v2[0]) * third;
-            c[1] = (c[1] + v2[1]) * third;
-            c[2] = (c[2] + v2[2]) * third;
+            c[0] = vertexA[0];
+            c[1] = vertexA[1];
+            c[2] = vertexA[2];
+            float* vertexB = (float*)((char*)nav->vertices.data + (unsigned long long)t[1] * 12);  // src: GUESS (low)
+            c[0] = c[0] + vertexB[0];
+            c[1] = c[1] + vertexB[1];
+            c[2] = c[2] + vertexB[2];
+            float* vertexC = (float*)((char*)nav->vertices.data + (unsigned long long)t[2] * 12);  // src: GUESS (low)
+            c[0] = (c[0] + vertexC[0]) * third;
+            c[1] = (c[1] + vertexC[1]) * third;
+            c[2] = (c[2] + vertexC[2]) * third;
             float p[3];  // src: GUESS (medium)
             p[0] = c[0];
             p[1] = c[1];
@@ -106,9 +107,9 @@ extern "C" bool sub_141209150(BSPathBuilder* self, float* loc /* src: GUESS (hig
             float ex = px - loc[0];  // src: GUESS (medium)
             float ey = py - loc[1];  // src: GUESS (medium)
             float ez = pz - loc[2];  // src: GUESS (medium)
-            float d2 = (ex * ex + ey * ey) + ez * ez;  // src: GUESS (medium) squared distance
-            if (!(d2 >= best)) {
-                best = d2;
+            float distSq = (ex * ex + ey * ey) + ez * ez;  // src: GUESS (medium) squared distance
+            if (!(distSq >= best)) {
+                best = distSq;
                 bestIdx = i;
                 bestTri = tri[0];
                 bestPos[0] = px;

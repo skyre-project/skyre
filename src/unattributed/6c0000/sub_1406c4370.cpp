@@ -74,7 +74,7 @@ struct RefRel {
 };
 }
 
-extern "C" unsigned char sub_1406c4370(Struct_1406c4370_table* table /* src: GUESS (medium) */, BSAnimationGraphEvent* key /* src: GUESS (medium) */, Character* arg1 /* src: GUESS (low) */, Opaque_1406c4370_arg2* arg2 /* src: GUESS (low) */, Struct_1406c4370_flagPtr* okFlag /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1406c4370(Struct_1406c4370_table* table /* src: GUESS (medium) */, BSAnimationGraphEvent* key /* src: GUESS (medium) */, Character* subject /* src: GUESS (low) */, Opaque_1406c4370_arg2* context /* src: GUESS (low) */, Struct_1406c4370_flagPtr* okFlag /* src: GUESS (medium) */) {
     unsigned char result = 0;  // src: GUESS (medium)
     Struct_1406c4370_flagPtr* flagPtr = okFlag;  // src: GUESS (medium)
     okFlag->unk00 = 1;
@@ -103,13 +103,13 @@ extern "C" unsigned char sub_1406c4370(Struct_1406c4370_table* table /* src: GUE
             // Take a reference so the value stays alive during the call.
             _InterlockedIncrement((volatile long*)&value->unk08);
         }
-        result = ((unsigned char (*)(void*, void*, void*))(*(IHandlerFunctor_vtbl**)target)->executeHandler)(target, arg1, arg2);
+        result = ((unsigned char (*)(void*, void*, void*))(*(IHandlerFunctor_vtbl**)target)->executeHandler)(target, subject, context);
     }
     goto done;
 notFound: {
     BSResponse* parent = (BSResponse*)table->unk40;  // src: GUESS (medium)
     if (parent)
-        result = sub_1406c4370((Struct_1406c4370_table*)parent, key, arg1, arg2, flagPtr);
+        result = sub_1406c4370((Struct_1406c4370_table*)parent, key, subject, context, flagPtr);
     else
         flagPtr->unk00 = 0;
 }

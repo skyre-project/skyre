@@ -54,7 +54,7 @@ struct Journal_SystemTab : public JournalTab, public BSTEventSinkT<BSSaveDataEve
     static SKD_METHOD void BackOutFromLoadGame();       // sub_1409a77c0
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409a78d0(void* a2__p); // sub_1409a78d0
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409a7a90(void* ref__p); // sub_1409a7a90
-    SKD_METHOD Journal_SystemTab* Destruct_1409a7f38(char a2); // sub_1409a7f38
+    SKD_METHOD Journal_SystemTab* Destruct_1409a7f38(char deleteFlags /* src: GUESS (medium) */); // sub_1409a7f38
     SKD_METHOD __int64 RegisterFxCallbacks(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (medium) */); // sub_1409a81d0
 };
 

@@ -76,30 +76,31 @@ extern "C" char DAT_141b58020[];
 extern "C" char DAT_141b5c180[];
 
 // sub_1416049c0  name: Options::CreateYesNoDialog  // src: GUESS (confidence: medium) (allocates 0x148-byte UI_DialogYesNo, sets vtable, appends to global list; sole caller is RegisterCre)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1416049c0: build UI_DialogYesNo (0x148 bytes), run callbacks on two source objects, append to global list.
 long long Options::CreateYesNoDialog(long long a2, Struct_1416049c0* a3__p, void* a4__p) {
     SKD_FN(1416049c0);
-    Struct_1416049c0* a3 = a3__p;
-    Struct_1416049c0_a3* a4 = (Struct_1416049c0_a3*)a4__p;
+    Struct_1416049c0* sourceB = a3__p;
+    Struct_1416049c0_a3* sourceA = (Struct_1416049c0_a3*)a4__p;
     long long ret;  // src: GUESS (medium)
     UI_DialogYesNo* dialog;  // src: GUESS (medium)
     UI_DialogYesNo* dialogSlot;  // src: GUESS (medium)
-    struct alignas(8) v17_frame {  // frame_fix: retail frame object v17 (v17,v18), class 25
+    struct alignas(8) v17_frame {  // frame_fix: retail frame object resultA (resultA,statusA), class 25
         char v17[56];                   // 00
         long long v18;                  // 38
     } v17_ff;
     typedef char v17_ff_t[56];
-    v17_ff_t& v17 = v17_ff.v17;
+    v17_ff_t& resultA = v17_ff.v17;
     typedef long long v18_ff_t;
-    v18_ff_t& v18 = v17_ff.v18;
-    struct alignas(8) v19_frame {  // frame_fix: retail frame object v19 (v19,v20), class 25
+    v18_ff_t& statusA = v17_ff.v18;
+    struct alignas(8) v19_frame {  // frame_fix: retail frame object resultB (resultB,statusB), class 25
         char v19[56];                   // 00
         long long v20;                  // 38
     } v19_ff;
     typedef char v19_ff_t[56];
-    v19_ff_t& v19 = v19_ff.v19;
+    v19_ff_t& resultB = v19_ff.v19;
     typedef long long v20_ff_t;
-    v20_ff_t& v20 = v19_ff.v20;
+    v20_ff_t& statusB = v19_ff.v20;
     __m128i outBuf;  // src: GUESS (low)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -119,20 +120,20 @@ long long Options::CreateYesNoDialog(long long a2, Struct_1416049c0* a3__p, void
         dialog = 0;
     }
     outBuf = *(const __m128i*)kVec4_1320_630_2520_1530;
-    dialogSlot = (UI_DialogYesNo*)v17;
-    v18 = 0;
+    dialogSlot = (UI_DialogYesNo*)resultA;
+    statusA = 0;
     {
-        char* srcA = (char*)a4->unk38;  // src: GUESS (low)
+        char* srcA = (char*)sourceA->unk38;  // src: GUESS (low)
         if (srcA)
-            v18 = (*(long long (**)(void*, void*))(*(char**)srcA + 0))(srcA, v17);
+            statusA = (*(long long (**)(void*, void*))(*(char**)srcA + 0))(srcA, resultA);
     }
-    v20 = 0;
+    statusB = 0;
     {
-        char* srcB = (char*)a3->unk38;  // src: GUESS (low)
+        char* srcB = (char*)sourceB->unk38;  // src: GUESS (low)
         if (srcB)
-            v20 = (*(long long (**)(void*, void*))(*(char**)srcB + 0))(srcB, v19);
+            statusB = (*(long long (**)(void*, void*))(*(char**)srcB + 0))(srcB, resultB);
     }
-    ret = UI_DialogYesNo_InitChildWidgets(dialog, &outBuf, a2, v19, v17);  // src: GUESS (low)
+    ret = UI_DialogYesNo_InitChildWidgets(dialog, &outBuf, a2, resultB, resultA);  // src: GUESS (low)
     dialogSlot = dialog;
     {
         Struct_1416049c0_list* list = (Struct_1416049c0_list*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
@@ -146,24 +147,24 @@ long long Options::CreateYesNoDialog(long long a2, Struct_1416049c0* a3__p, void
         }
     }
     {
-        char* cbB = (char*)a3->unk38;  // src: GUESS (low)
+        char* cbB = (char*)sourceB->unk38;  // src: GUESS (low)
         if (cbB) {
-            bool nz = (cbB != (char*)a3);
+            bool nz = (cbB != (char*)sourceB);
             ret = (*(long long (**)(void*, bool))(*(char**)cbB + 0x20))(cbB, nz);
-            a3->unk38 = 0;
+            sourceB->unk38 = 0;
         }
     }
     {
-        char* cbA = (char*)a4->unk38;  // src: GUESS (low)
+        char* cbA = (char*)sourceA->unk38;  // src: GUESS (low)
         if (cbA) {
-            bool nz = (cbA != (char*)a4);
+            bool nz = (cbA != (char*)sourceA);
             ret = (*(long long (**)(void*, bool))(*(char**)cbA + 0x20))(cbA, nz);
-            a4->unk38 = 0;
+            sourceA->unk38 = 0;
         }
     }
     (void)this;
-    (void)v18;
-    (void)v20;
+    (void)statusA;
+    (void)statusB;
     return ret;  // src: GUESS (low)
 }
 

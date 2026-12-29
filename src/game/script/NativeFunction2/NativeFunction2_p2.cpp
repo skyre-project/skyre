@@ -194,8 +194,8 @@ NativeFunction2* NativeFunction2::DeletingDtor_BGSBaseAlias_TESObjectREFRString_
 
 // sub_140a15c30  name: BSScript::NativeFunction2<BGSBaseAlias,void,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a15c30: dispatches a1->fn(a3,a4,...) with TLS-guarded lazy init; returns success flag.
-unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString(int* target /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, unsigned argIdx /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* in__p /* src: GUESS (medium) */) {
-    BSScript__StackFrame* in = (BSScript__StackFrame*)in__p;
+unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString(int* target /* src: GUESS (low) */, long long vm /* src: GUESS (low) */, unsigned argIdx /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* stackFrame /* src: GUESS (medium) */) {
+    BSScript__StackFrame* in = (BSScript__StackFrame*)stackFrame;
     SKD_FN(140a15c30);
     unsigned tagVal = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)in->parent, (unsigned long long)in);  // src: GUESS (low)
     unsigned long long key = sub_1409fdfd0((unsigned long long*)in, 0, tagVal);  // src: GUESS (low)
@@ -210,9 +210,9 @@ unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRStri
     void (*fn)(long long, unsigned, void*, unsigned long long, void*) =  // src: GUESS (medium)
         *(void (**)(long long, unsigned, void*, unsigned long long, void*))(&this->stub);
     unsigned char ok = 1;  // src: GUESS (medium)
-    BGSRefAlias* ptr = (BGSRefAlias*)BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(target, arg3);  // src: GUESS (low)
+    BGSRefAlias* ptr = (BGSRefAlias*)BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(target, vm);  // src: GUESS (low)
     if (ptr)
-        fn(arg3, argIdx, ptr, key, resolvedCopy);
+        fn(vm, argIdx, ptr, key, resolvedCopy);
     else
         ok = 0;
     if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > *(int*)((char*)((char**)__readgsqword(0x58))[(g_tls_index)] + 0x2a08)) {

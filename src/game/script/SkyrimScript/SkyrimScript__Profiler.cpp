@@ -192,7 +192,7 @@ void SkyrimScript__Profiler::LogQueuePushProfileQuery(unsigned int queryId /* sr
 
 // sub_1409c4190  name: SkyrimScript::Profiler::StackFramePushed  // src: LE_MAP (?StackFramePushed@Profiler@SkyrimScript@@MAEXIIABVVariable@BSScript@@ABVBSFixedStringCI@@11@Z, matched by vtable slot 0x2 of SkyrimScript::Profiler)
 // Builds a RawProfileCallQuery on the stack, runs the "PUSH" profile call, releases the thread lock, then cleans up.
-void SkyrimScript__Profiler::PushProfileCall(int argA /* src: GUESS (low) */, int argB /* src: GUESS (low) */, void* arg4 /* src: GUESS (medium) */, void* arg5 /* src: GUESS (low) */, void* arg6 /* src: GUESS (low) */, void* arg7 /* src: GUESS (low) */) {
+void SkyrimScript__Profiler::PushProfileCall(int argA /* src: GUESS (low) */, int argB /* src: GUESS (low) */, void* scriptValue /* src: GUESS (medium) */, void* scriptName /* src: GUESS (low) */, void* objectName /* src: GUESS (low) */, void* functionName /* src: GUESS (low) */) {
     SKD_FN(1409c4190);
     QueryObj query;  // src: GUESS (medium) (stack RawProfileCallQuery)
     void* argCopy5;  // src: GUESS (low)
@@ -203,10 +203,10 @@ void SkyrimScript__Profiler::PushProfileCall(int argA /* src: GUESS (low) */, in
     query.payload[1] = 0;
     query.payload[0] = 0;
     query.payloadTail = 0;
-    BSScript_Variable_Assign((unsigned long long*)query.payload, (unsigned long long*)arg4);
-    BSFixedString_ctor_b1040(&argCopy5, (void* const*)arg5);
-    BSFixedString_ctor_b1040(&argCopy6, (void* const*)arg6);
-    BSFixedString_ctor_b1040(argCopy7, (void* const*)arg7);
+    BSScript_Variable_Assign((unsigned long long*)query.payload, (unsigned long long*)scriptValue);
+    BSFixedString_ctor_b1040(&argCopy5, (void* const*)scriptName);
+    BSFixedString_ctor_b1040(&argCopy6, (void* const*)objectName);
+    BSFixedString_ctor_b1040(argCopy7, (void* const*)functionName);
     BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&this->lock);
     this->DispatchEvent((long long)str_PUSH, argA, argB, (void***)&query);
     Struct_1409c4190_lockHandle* lockHandle = lockGuard;  // src: GUESS (medium) (recursive thread lock record)
@@ -267,21 +267,22 @@ void SkyrimScript__Profiler::QueuePop(int argA /* src: GUESS (low) */, int argB 
 }
 
 // sub_1409c43f0  name: SkyrimScript::Profiler::StackFramePopped  // src: LE_MAP (?StackFramePopped@Profiler@SkyrimScript@@MAEXIIABVVariable@BSScript@@ABVBSFixedStringCI@@11@Z, matched by vtable slot 0x4 of SkyrimScript::Profiler)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Raw profile call query: build query, cache lookup/release under lock, tear down temporaries.
-long long SkyrimScript__Profiler::EndProfileCall(unsigned id /* src: GUESS (medium) */, int skipRemove /* src: GUESS (low) */, void* a4, void* a5, void* a6, void* a7) {
+long long SkyrimScript__Profiler::EndProfileCall(unsigned id /* src: GUESS (medium) */, int skipRemove /* src: GUESS (low) */, void* scriptValue /* src: GUESS (low) */, void* scriptName /* src: GUESS (low) */, void* objectName /* src: GUESS (low) */, void* functionName /* src: GUESS (low) */) {
     SKD_FN(1409c43f0);
     Opaque_1409c43f0_query* query;  // src: GUESS (low) (profile query string built from the id)
-    // splitlocal_fix: retail stack record rsp+0x40..0x50 {v17 +0x0, v18 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x40..0x50 {variantCopy +0x0, variantTail +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x10];
     using slf_v17_t0 = unsigned[2];
-    slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v17_t0& variantCopy = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: variantCopy overruns its retail slot");
     using slf_v17_t1 = unsigned long long;
-    slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v17_t1) <= 0x8, "splitlocal_fix: v18 overruns its retail slot");
-    void* v19;
-    void* v20;
-    unsigned char v21[40];
+    slf_v17_t1& variantTail = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v17_t1) <= 0x8, "splitlocal_fix: variantTail overruns its retail slot");
+    void* scriptNameCopy;
+    void* objectNameCopy;
+    unsigned char functionNameCopy[40];
     Struct_1409c4190_lockHandle* guard;  // src: GUESS (medium) (lock guard handle from sub_140199fa0)
     unsigned idCopy;  // src: GUESS (low) (copy of id, its address is passed to Erase)
     unsigned hash;  // src: GUESS (low) (CRC32 of id, used as bucket index)
@@ -290,13 +291,13 @@ long long SkyrimScript__Profiler::EndProfileCall(unsigned id /* src: GUESS (medi
 
     idCopy = id;
     query = (Opaque_1409c43f0_query*)SkyrimScript_RawProfileCallQuery_vftable;
-    v17[1] = 0;
-    v17[0] = 0;
-    v18 = 0;
-    BSScript_Variable_Assign((unsigned long long*)v17, (unsigned long long*)a4);
-    BSFixedString_ctor_b1040(&v19, (void* const*)a5);
-    BSFixedString_ctor_b1040(&v20, (void* const*)a6);
-    BSFixedString_ctor_b1040((void**)v21, (void* const*)a7);
+    variantCopy[1] = 0;
+    variantCopy[0] = 0;
+    variantTail = 0;
+    BSScript_Variable_Assign((unsigned long long*)variantCopy, (unsigned long long*)scriptValue);
+    BSFixedString_ctor_b1040(&scriptNameCopy, (void* const*)scriptName);
+    BSFixedString_ctor_b1040(&objectNameCopy, (void* const*)objectName);
+    BSFixedString_ctor_b1040((void**)functionNameCopy, (void* const*)functionName);
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->lock);
     this->DispatchEvent((long long)str_POP, id, skipRemove, (void***)&query);
     if (!skipRemove) {
@@ -332,10 +333,10 @@ long long SkyrimScript__Profiler::EndProfileCall(unsigned id /* src: GUESS (medi
             }
         }
     }
-    BSFixedString_Release((clib::BSFixedString*)v21);  // retail 0x1409c4553/55d/567: rcx = &v21, &v20, &v19 (reverse construction order)
-    BSFixedString_Release((clib::BSFixedString*)&v20);
-    BSFixedString_Release((clib::BSFixedString*)&v19);
-    BSScript_Variable_Cleanup((Variant*)v17);
+    BSFixedString_Release((clib::BSFixedString*)functionNameCopy);  // retail 0x1409c4553/55d/567: rcx = &functionNameCopy, &objectNameCopy, &scriptNameCopy (reverse construction order)
+    BSFixedString_Release((clib::BSFixedString*)&objectNameCopy);
+    BSFixedString_Release((clib::BSFixedString*)&scriptNameCopy);
+    BSScript_Variable_Cleanup((Variant*)variantCopy);
     return 0;
 }
 

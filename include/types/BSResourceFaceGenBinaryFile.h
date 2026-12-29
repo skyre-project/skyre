@@ -61,7 +61,7 @@ struct BSResourceFaceGenBinaryFile {
     SKD_METHOD BSResourceFaceGenBinaryFile* Construct(void* aFileType /* name src: FO4_PDB */); // sub_1404271b0
     SKD_METHOD unsigned int openForRead(unsigned long long* key /* src: GUESS (medium) (string-like struct, size at [3], data at [0]) */);    // sub_140427550
     SKD_METHOD bool read(void* buffer /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */, int elemCount /* src: GUESS (medium) */);         // sub_140427600
-    SKD_METHOD char readHeader(unsigned long long a2, int a3, int a4); // sub_140427680
+    SKD_METHOD char readHeader(unsigned long long readPosition /* src: GUESS (medium) */, int itemCount /* src: GUESS (medium) */, int itemSize /* src: GUESS (medium) */); // sub_140427680
     SKD_METHOD char seek(int offset);                             // sub_1404276f0
     SKD_METHOD void CloseStream();                      // sub_140427720
     SKD_METHOD void Destruct();                         // sub_1404277e0

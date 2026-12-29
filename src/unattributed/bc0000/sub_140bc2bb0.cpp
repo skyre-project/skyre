@@ -53,20 +53,21 @@ __forceinline void ReleaseLockGuard(void* g) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned char sub_140bc2bb0(BSAnimationGraphManager* self /* src: GUESS (medium) */,
                                        u64* key /* src: GUESS (low) */,
                                        Struct_140bc2bb0* request /* src: GUESS (low) */) {
     Opaque_140bc2bb0_guardA* guardA = 0;  // src: GUESS (medium) (outer lock guard at self+0xA8)
     Opaque_140bc2bb0_guardB* guardB = 0;  // src: GUESS (medium) (inner lock guard at key's object +0xA0)
-    void* v21[2];
-    // splitlocal_fix: retail stack record rsp+0x38..0x4c {v22 +0x0, v23 +0x10} as ONE object (were separate locals)
+    void* functorPair[2];
+    // splitlocal_fix: retail stack record rsp+0x38..0x4c {scrapList +0x0, scrapSize +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v22[0x8 + 0x20];
     using slf_v22_t0 = void* [2];
-    slf_v22_t0& v22 = *reinterpret_cast<slf_v22_t0*>(slf_v22 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v22_t0) <= 0x10, "splitlocal_fix: v22 overruns its retail slot");
+    slf_v22_t0& scrapList = *reinterpret_cast<slf_v22_t0*>(slf_v22 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v22_t0) <= 0x10, "splitlocal_fix: scrapList overruns its retail slot");
     using slf_v22_t1 = unsigned int;
-    slf_v22_t1& v23 = *reinterpret_cast<slf_v22_t1*>(slf_v22 + 0x8 + 0x10);
-    static_assert(sizeof(slf_v22_t1) <= 0x4, "splitlocal_fix: v23 overruns its retail slot");
+    slf_v22_t1& scrapSize = *reinterpret_cast<slf_v22_t1*>(slf_v22 + 0x8 + 0x10);
+    static_assert(sizeof(slf_v22_t1) <= 0x4, "splitlocal_fix: scrapSize overruns its retail slot");
     // the size block is the array's +0x18 field (retail rsp+0x50 = array rsp+0x38 + 0x18); it was a separate local
     unsigned int* scrapCount = reinterpret_cast<unsigned int*>(slf_v22 + 0x8 + 0x18);  // src: GUESS (medium) (count of scrap entries)
     unsigned char result;  // src: GUESS (medium) (return value: entry found)
@@ -96,26 +97,26 @@ extern "C" unsigned char sub_140bc2bb0(BSAnimationGraphManager* self /* src: GUE
         if (flags & 1) {
             BSAutoLock_BSSpinLock_ctor(&guardB, (void*)(*key + 0xA0));
             n = request->unk18;
-            v22[0] = 0;
-            v22[1] = 0;
-            v23 = 0;
+            scrapList[0] = 0;
+            scrapList[1] = 0;
+            scrapSize = 0;
             BSTArrayBase_ctor(scrapCount);
-            v21[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;  // retail lea rax, [0x1417efb40] (was a null vtable)
-            v21[1] = v22;
-            BSTArrayBase_InitialReserve(scrapCount, v21, n, 8);
-            v21[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-            BSAnimationGraphManager_UnregisterChannels((void*)(*key), request, v22);
+            functorPair[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;  // retail lea rax, [0x1417efb40] (was a null vtable)
+            functorPair[1] = scrapList;
+            BSTArrayBase_InitialReserve(scrapCount, functorPair, n, 8);
+            functorPair[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+            BSAnimationGraphManager_UnregisterChannels((void*)(*key), request, scrapList);
             remaining = scrapCount[0];
-            cur = (void**)v22[1];
+            cur = (void**)scrapList[1];
             if (scrapCount[0]) {
-                void** end = (void**)((char*)v22[1] + 8 * scrapCount[0]);
-                if (v22[1] != (void*)end) {
+                void** end = (void**)((char*)scrapList[1] + 8 * scrapCount[0]);
+                if (scrapList[1] != (void*)end) {
                     do {
                         ((void (*)(void*))(*(void***)*cur)[2])(*cur);
                         ++cur;
                     } while (cur != end);
                     remaining = scrapCount[0];
-                    cur = (void**)v22[1];
+                    cur = (void**)scrapList[1];
                 }
             }
             if (cur) {
@@ -131,7 +132,7 @@ extern "C" unsigned char sub_140bc2bb0(BSAnimationGraphManager* self /* src: GUE
                         --left;
                     } while (left);
                 }
-                BSScrapArrayAllocator_Deallocate(v22);
+                BSScrapArrayAllocator_Deallocate(scrapList);
                 scrapCount[0] = 0;
             }
             BSTArrayBase_dtor_e0ca0();

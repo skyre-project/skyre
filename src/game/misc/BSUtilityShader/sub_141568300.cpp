@@ -65,6 +65,7 @@ inline void copy30(void* dst, const void* src) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141568300(Struct_1415673f0* self /* src: GUESS (medium) */,
                               unsigned int index /* src: GUESS (medium) */,
                               Struct_141568300* cbuf /* src: GUESS (medium) */) {
@@ -135,10 +136,10 @@ extern "C" void sub_141568300(Struct_1415673f0* self /* src: GUESS (medium) */,
     unsigned int slot = shaderCfg->unk40;  // src: GUESS (medium)
     float* out = (float*)cbuf->unk08;  // src: GUESS (medium)
     float scale = useInstanced ? fShadowDirectionalBiasScale_Display : kFloat_1_copy10;  // src: GUESS (low)
-    float f1 = (entry->shadowBiasScale * kFloat_0p00025) * scale;  // src: GUESS (low)
-    out[slot + 1] = f1;
-    float f2 = (entry->shadowBiasScale * kFloat_8p333334em5) * g_BSShaderManager_Initialize_float_3;  // src: GUESS (low)
-    out[slot + 2] = f2;
-    out[slot + 1] = f1 * g_BSShaderManager_Initialize_float_6;
-    out[slot + 2] = f2 * g_BSShaderManager_Initialize_float_6;
+    float depthBias = (entry->shadowBiasScale * kFloat_0p00025) * scale;  // src: GUESS (low)
+    out[slot + 1] = depthBias;
+    float slopeBias = (entry->shadowBiasScale * kFloat_8p333334em5) * g_BSShaderManager_Initialize_float_3;  // src: GUESS (low)
+    out[slot + 2] = slopeBias;
+    out[slot + 1] = depthBias * g_BSShaderManager_Initialize_float_6;
+    out[slot + 2] = slopeBias * g_BSShaderManager_Initialize_float_6;
 }

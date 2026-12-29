@@ -491,11 +491,12 @@ void BGSProjectile::InitItemImpl() {
 }
 
 // sub_140265dd0  name: BGSProjectile::Clone3D  // src: COMMONLIB (vtable slot 0x40: NiAVObject* Clone3D(TESObjectREFR* a_ref, bool a_arg3) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140265dd0: creates or clones a 3D/model object for a reference, with fallback loading and flag setup
 NiAVObject* BGSProjectile::Clone3D(TESObjectREFR* ref__p /* src: GUESS (high) */, bool arg3__p /* src: GUESS (medium) */) {
     SKD_FN(140265dd0);
     TESObjectREFR* ref = ref__p;
-    unsigned char arg3 = arg3__p;
+    unsigned char cloneFlag = arg3__p;
     NiAVObject* result = nullptr;
     if (!ref)
         return nullptr;
@@ -527,7 +528,7 @@ NiAVObject* BGSProjectile::Clone3D(TESObjectREFR* ref__p /* src: GUESS (high) */
             result = (NiAVObject*)sub_140222540(helper, (long long)graphics);
             if (!result) {
             fallback:
-                result = this->TESBoundObject::Clone3D((char*)ref, arg3);
+                result = this->TESBoundObject::Clone3D((char*)ref, cloneFlag);
                 if (graphics)
                     this->TESObject::UnClone3D(ref);
             }
@@ -563,7 +564,7 @@ void BGSProjectile::UnClone3D(TESObjectREFR* apRequester /* name src: FO4_PDB */
 }
 
 // sub_140266260  name: BGSProjectile::Activate  // src: COMMONLIB (vtable slot 0x37: bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount) override)
-unsigned int BGSProjectile::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opaque_140266260_arg3* arg3 /* src: GUESS (medium) */, TESBoundObject* object /* src: GUESS (medium) */, int targetCount /* src: GUESS (medium) */) {
+unsigned int BGSProjectile::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opaque_140266260_arg3* activationMode /* src: GUESS (medium) */, TESBoundObject* object /* src: GUESS (medium) */, int targetCount /* src: GUESS (medium) */) {
     SKD_FN(140266260);
     TESObjectREFR* actorRef = 0;  // src: GUESS (medium) -- activator, only kept when its form type byte is 0x3e
     if (((char*)activatorRef)[0x1a] == 0x3e)
@@ -589,7 +590,7 @@ unsigned int BGSProjectile::Activate(TESObjectREFR* targetRef, TESObjectREFR* ac
     BSPointerHandleManagerInterface_GetSmartPointer(&createdHandle, (char**)&candidate);
     TESObjectREFR* resolved = candidate;  // src: GUESS (medium)
     resolved->SetOwner(actorRef->data.objectReference);
-    bool result = resolved && resolved->ActivateRef((char*)activatorRef, (unsigned char)(unsigned long long)arg3, (long long)object, targetCount, 0);  // src: GUESS (medium)
+    bool result = resolved && resolved->ActivateRef((char*)activatorRef, (unsigned char)(unsigned long long)activationMode, (long long)object, targetCount, 0);  // src: GUESS (medium)
     projectile->Kill();
     if (resolved) {
         if (((_InterlockedExchangeAdd((volatile long*)&resolved->_refCount, -1) - 1) & 0x3ff) == 0)
@@ -654,7 +655,7 @@ int BGSProjectile::GetPreCloneCount(TESObjectWEAP* ammo /* src: GUESS (medium) *
 
 // sub_140266630  name: BGSProjectile::QueueModelsImpl  // src: LE_MAP (?QueueModelsImpl@BGSProjectile@@EAEXAAV?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@W4IO_TASK_PRIORITY@@PAVQueuedFile@@@Z, matched by vtable slot 0x4 of BGSProjectile (+0x68))
 // sub_140266630: builds two 3-int records via sub_1401aa120/sub_1401b3120 and calls sub_1401d1790; then dispatches vfunc+0x20 on this->+0x48 +0x80.
-long long BGSProjectile::QueueModelsImpl(void* a2 /* src: GUESS (low) */, unsigned int a3 /* src: GUESS (low) */, Opaque_140266630_a4* a4 /* src: GUESS (low) */) {
+long long BGSProjectile::QueueModelsImpl(void* queueCollection /* src: GUESS (low) */, unsigned int queuePriority /* src: GUESS (low) */, Opaque_140266630_a4* queueSink /* src: GUESS (low) */) {
     SKD_FN(140266630);
     char* baseMinus68 = ((char*)this) - 0x68;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x20..0x2c {v14 +0x0, v15 +0x4, v16 +0x8} as ONE object (were separate locals)
@@ -671,7 +672,7 @@ long long BGSProjectile::QueueModelsImpl(void* a2 /* src: GUESS (low) */, unsign
     rec0 = TES_GetLODMult(((char*)this) - 0x68);
     rec1 = 3;
     rec2 = 0x1010001;
-    Struct_1401a83d0* vecA = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120(a2);  // src: GUESS (low)
+    Struct_1401a83d0* vecA = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120(queueCollection);  // src: GUESS (low)
     TESModel* ptrA = (TESModel*)(((char*)this) - 0x28);  // src: GUESS (low)
     if (!baseMinus68)
         ptrA = 0;
@@ -679,18 +680,18 @@ long long BGSProjectile::QueueModelsImpl(void* a2 /* src: GUESS (low) */, unsign
     rec0 = 3;
     rec1 = 3;
     rec2 = 0x1010001;
-    Struct_1401a83d0* vecB = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120(a2);  // src: GUESS (low)
+    Struct_1401a83d0* vecB = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120(queueCollection);  // src: GUESS (low)
     sub_1401d1790(vecB->unk00, &this->data_80.tracerChance, &rec0);
     Struct_140266630_subObj* subObj = (Struct_140266630_subObj*)this->model.data;  // src: GUESS (low)
     if (subObj)
         return (*(long long (**)(void*, void*, unsigned int, void*))(subObj->unk80)->unk20)(
-            &subObj->unk80, a2, a3, a4);
+            &subObj->unk80, queueCollection, queuePriority, queueSink);
     return 0;
 }
 
 // sub_140266780  name: BGSProjectile::~BGSProjectile  // src: COMMONLIB (vtable slot 0x0: ~BGSProjectile() override)
 // BGSProjectile ctor-style init: set vtables, tear down subobjects, optional sized free via sub_1415a743c.
-BGSProjectile* BGSProjectile::DeletingDtor(unsigned int a2) {
+BGSProjectile* BGSProjectile::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140266780);
     ((void**)this)[0] = BGSProjectile_vftable;
     *(void**)&static_cast<TESFullName&>(*this) = BGSProjectile_vftable_TESFullName;
@@ -706,7 +707,7 @@ BGSProjectile* BGSProjectile::DeletingDtor(unsigned int a2) {
     BSFixedString_Release((clib::BSFixedString*)&this->fullName);
     *(void**)&static_cast<TESFullName&>(*this) = BaseFormComponent_vftable;
     TESObject_dtor_76980((void**)this);
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x138);
     return this;
 }
@@ -721,11 +722,12 @@ float BGSProjectile::GetRelaunchInterval() {
 }
 
 // sub_1402661b0  name: BGSProjectile::GetProjectileRefFormType  // src: FO4_PDB (BGSProjectile::GetProjectileRefFormType, Diaphora partial match (Same rare MD Index, ratio 0.936), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Maps the flag bits at +0x80 (& 0x7F0000) to a type code (0x3F..0x45, or 0).
 unsigned int BGSProjectile::GetProjectileRefFormType() {
     SKD_FN(1402661b0);
-    const Struct_1402661b0_a1* a1 = (const Struct_1402661b0_a1*)this;
-    switch ((const unsigned int)a1->unk80 & 0x7F0000u) {
+    const Struct_1402661b0_a1* projectileBase = (const Struct_1402661b0_a1*)this;
+    switch ((const unsigned int)projectileBase->unk80 & 0x7F0000u) {
     case 0x010000u:
         return 0x3Fu;
     case 0x020000u:
@@ -767,8 +769,8 @@ unsigned int BGSProjectile::GetCollisionLayer() {
 // Checks state and flag bits in dword at +0x80.
 bool BGSProjectile::IsStateFlagsSettled() {
     SKD_FN(140266140);
-    const Struct_140266140_a1* a1 = (const Struct_140266140_a1*)this;
-    uint32_t unk80 = (const uint32_t)a1->unk80;
+    const Struct_140266140_a1* flagsOwner = (const Struct_140266140_a1*)this;
+    uint32_t unk80 = (const uint32_t)flagsOwner->unk80;
     uint32_t stateBits = unk80 & 0x7F0000;
     if (stateBits == 0x20000)
         return true;

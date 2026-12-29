@@ -169,53 +169,56 @@ Struct_140560f80* EffectSetting::GetImpactDataSet(bool useChild /* src: GUESS (l
 }
 
 // sub_14014b4f0  name: EffectSetting::GetAssociatedKeyword  // src: FO4_PDB (EffectSetting::GetAssociatedKeyword; confidence: high; stands at the same place in 3 paired functions; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned long long EffectSetting::GetAssociatedKeyword() {
     SKD_FN(14014b4f0);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x70);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
+    char* keyword = *(char**)(a + 0x70);
+    if ((unsigned long long)(unsigned long long)(keyword) == 0) {
         return (unsigned long long)(0);
     }
-    unsigned char t2 = *(unsigned char*)(t1 + 0x1a);
-    if (t2 == 0x4u) {
-        return (unsigned long long)(unsigned long long)(t1);
+    unsigned char formType = *(unsigned char*)(keyword + 0x1a);
+    if (formType == 0x4u) {
+        return (unsigned long long)(unsigned long long)(keyword);
     }
     return (unsigned long long)(0);
 }
 
 // sub_14014b7e0  name: EffectSetting::IsHitEffectArtScaleOverridden  // src: FO4_PDB (EffectSetting::IsHitEffectArtScaleOverridden; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned char EffectSetting::IsHitEffectArtScaleOverridden() {
     SKD_FN(14014b7e0);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x108);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
+    char* artRecord = *(char**)(a + 0x108);
+    if ((unsigned long long)(unsigned long long)(artRecord) == 0) {
         return 0;
     }
-    unsigned long long t2 = *(unsigned long long*)(t1 + 0x48);
-    if (t2 == 0) {
+    unsigned long long artSource = *(unsigned long long*)(artRecord + 0x48);
+    if (artSource == 0) {
         return 0;
     }
-    unsigned char t3 = *(unsigned char*)(t1 + 0x58);
-    if ((t3 & 0x1u) != 0) {
+    unsigned char recordFlags = *(unsigned char*)(artRecord + 0x58);
+    if ((recordFlags & 0x1u) != 0) {
         return 0;
     }
     return 0x1u;
 }
 
 // sub_14014b840  name: EffectSetting::IsExplosionScaleOverridden  // src: FO4_PDB (EffectSetting::IsExplosionScaleOverridden; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: low) (named from their use)
 unsigned char EffectSetting::IsExplosionScaleOverridden() {
     SKD_FN(14014b840);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x108);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
+    char* explosion = *(char**)(a + 0x108);
+    if ((unsigned long long)(unsigned long long)(explosion) == 0) {
         return 0;
     }
-    unsigned long long t2 = *(unsigned long long*)(t1 + 0x38);
-    if (t2 == 0) {
+    unsigned long long object = *(unsigned long long*)(explosion + 0x38);
+    if (object == 0) {
         return 0;
     }
-    unsigned int t3 = *(unsigned int*)(t1 + 0x58);
-    if (((unsigned char)((unsigned int)(t3 >> 2)) & 0x1u) != 0) {
+    unsigned int flags = *(unsigned int*)(explosion + 0x58);
+    if (((unsigned char)((unsigned int)(flags >> 2)) & 0x1u) != 0) {
         return 0;
     }
     return 0x1u;

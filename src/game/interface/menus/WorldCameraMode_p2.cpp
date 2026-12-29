@@ -142,6 +142,7 @@ void* WorldCameraMode::ReturnAllToNormal(unsigned char flushMode /* src: GUESS (
 }
 
 // sub_1409a00a0  name: WorldCameraMode::DoImmediateTransition  // src: FO4_PDB (?DoImmediateTransition@WorldCameraMode@@SAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 4.0 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409a00a0 — VATS / camera state transition and frame timer update
 // static
 void WorldCameraMode::DoImmediateTransition() {
@@ -196,11 +197,11 @@ void WorldCameraMode::DoImmediateTransition() {
         camStateData = *(float**)Main_spWorldRoot->children.data;
     }
 
-    float x0 = camStateData[0x1b];  // src: GUESS (low) (float from camera state)
-    float x1 = camStateData[0x1c];  // src: GUESS (low) (float from camera state)
+    float offsetX = camStateData[0x1b];  // src: GUESS (low) (float from camera state)
+    float offsetY = camStateData[0x1c];  // src: GUESS (low) (float from camera state)
     g_WorldCameraMode_DoImmediateTransition_float_3 = camStateData[0x1d];
-    g_WorldCameraMode_DoImmediateTransition_float_2 = x1;
-    g_WorldCameraMode_DoImmediateTransition_float = x0;
+    g_WorldCameraMode_DoImmediateTransition_float_2 = offsetY;
+    g_WorldCameraMode_DoImmediateTransition_float = offsetX;
     g_WorldCameraMode_DoImmediateTransition_float_4 = fMapMenuOverlayScale_MapMenu;
     g_WorldCameraMode_DoImmediateTransition_float_5 = 1.0f - fMapMenuOverlayNormalSnowStrength_MapMenu;
     g_WorldCameraMode_DoImmediateTransition_float_6 = 1.0f - fMapMenuOverlayNormalStrength_MapMenu;

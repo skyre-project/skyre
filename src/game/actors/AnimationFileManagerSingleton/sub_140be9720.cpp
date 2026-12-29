@@ -31,42 +31,43 @@ struct RelGuard {
 };
 }
 
-extern "C" void sub_140be9720(Struct_140be9720_a1* a1) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140be9720(Struct_140be9720_a1* queueOwner /* src: GUESS (low) */) {
     RelGuard g;
-    volatile long** v2 = (volatile long**)&a1->unk80;
-    if (*v2) {
-        if (sub_140be9b10((char*)*v2)) {
-            BSTArray_AppendRefcounted(&a1->unk88, v2);
-            volatile long* v5 = *v2;
-            if (v5) {
-                *v2 = 0;
-                sub_140bebc80((char*)v5);
+    volatile long** slotPtr = (volatile long**)&queueOwner->unk80;
+    if (*slotPtr) {
+        if (sub_140be9b10((char*)*slotPtr)) {
+            BSTArray_AppendRefcounted(&queueOwner->unk88, slotPtr);
+            volatile long* pendingRef = *slotPtr;
+            if (pendingRef) {
+                *slotPtr = 0;
+                sub_140bebc80((char*)pendingRef);
             }
         }
     }
-    long long v11 = (long long)&a1->unk88;
-    AnimationFileManagerSingleton_RemoveReleasedEntries(&a1->unk68, &v11);
-    // ONE 0x10 out pair {u32 v9; ref v10 @+8} (retail rsp0-0x20): sub_140beba00 writes the ref at +8
+    long long releasedList = (long long)&queueOwner->unk88;
+    AnimationFileManagerSingleton_RemoveReleasedEntries(&queueOwner->unk68, &releasedList);
+    // ONE 0x10 out pair {u32 loadPriority; ref resolvedRef @+8} (retail rsp0-0x20): sub_140beba00 writes the ref at +8
     struct {
         unsigned int v9;
         volatile long* v10;
     } o = {0, 0};
-    volatile long*& v10 = o.v10;
-    if (!*v2) {
-        unsigned int& v9 = o.v9;
-        char v6 = sub_140beba00(&a1->unk68, &o);
-        g.p = v10;
-        if (v6) {
-            volatile long* v7 = *v2;
-            if (v10 != v7) {
-                if (v10) {
-                    _InterlockedIncrement(v10);
-                    g.p = v10;
+    volatile long*& resolvedRef = o.v10;
+    if (!*slotPtr) {
+        unsigned int& loadPriority = o.v9;
+        char lookupOk = sub_140beba00(&queueOwner->unk68, &o);
+        g.p = resolvedRef;
+        if (lookupOk) {
+            volatile long* oldRef = *slotPtr;
+            if (resolvedRef != oldRef) {
+                if (resolvedRef) {
+                    _InterlockedIncrement(resolvedRef);
+                    g.p = resolvedRef;
                 }
-                *v2 = g.p;
-                sub_140bebc80((char*)v7);
+                *slotPtr = g.p;
+                sub_140bebc80((char*)oldRef);
             }
-            AnimationFileManagerSingleton_ProcessPendingLoadRequests((Loader*)*v2, v9);
+            AnimationFileManagerSingleton_ProcessPendingLoadRequests((Loader*)*slotPtr, loadPriority);
         }
     }
 }

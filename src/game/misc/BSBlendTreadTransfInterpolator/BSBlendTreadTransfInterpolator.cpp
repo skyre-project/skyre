@@ -131,18 +131,18 @@ struct TagScope_140f6d650 {
 }
 
 // sub_140f5f650  name: BSBlendTreadTransfInterpolator::`vector deleting destructor'  // src: LE_MAP (??_EBSBlendTreadTransfInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of BSBlendTreadTransfInterpolator; was: BSBlendTreadTransfInterpolator::~BSBlendTreadTransfInterpolator (src: FNV_XBOX_PDB))
-// Vector deleting destructor (0x50-byte elements, count cookie at this-8); a2&2 = array, a2&1 = sized delete.
-long long BSBlendTreadTransfInterpolator::DeletingDtor_140f5f650(int a2) {
+// Vector deleting destructor (0x50-byte elements, count cookie at this-8); deleteFlags&2 = array, deleteFlags&1 = sized delete.
+long long BSBlendTreadTransfInterpolator::DeletingDtor_140f5f650(int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f5f650);
     try {
-        if ((a2 & 2) != 0) {
+        if ((deleteFlags & 2) != 0) {
             CRT_EHVectorDestructorIterator(this, 0x50, *(unsigned long long*)((long long)this - 8), (void (*)(void*))BSBlendTreadTransfInterpolator_dtor_6d040);
-            if ((a2 & 1) != 0)
+            if ((deleteFlags & 1) != 0)
                 operator_delete_array_sized((void*)((long long)this - 8), 0x50ULL * *(unsigned long long*)((long long)this - 8) + 8);
             return (long long)this - 8;
         } else {
             BSBlendTreadTransfInterpolator_dtor_6d040((void**)this);
-            if ((a2 & 1) != 0)
+            if ((deleteFlags & 1) != 0)
                 operator_delete_sized(this, 0x50);
             return ((long long)this);
         }

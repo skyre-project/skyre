@@ -164,6 +164,7 @@ NavMeshSearchSLPoint* NavMeshSearchSLPoint::Construct_1404f1170(float* arRequest
 }
 
 // sub_1404f1ba0  name: NavMeshSearchSLPoint::IsGoalNode  // src: LE_MAP (?IsGoalNode@NavMeshSearchSLPoint@@UAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z, matched by vtable slot 0x2 of NavMeshSearchSLPoint)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // a2 = search node {+8 navmesh, +0x10 u16 triangle, +0x18 point}. Rejects the triangle when the search origin
 // (this->+0x1d8 +0x58) lies outside the ring [radius@+0x1f0 - r, r + slack@+0x1f4] around the triangle (r = distance
 // from the triangle centre (sub_1411e2620) to its first vertex). Tries the node's point (sub_1404f14a0); failing
@@ -185,9 +186,9 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
     BSNavmesh_GetCircumCenter2D((char*)navmesh, tri, centre);
     unsigned int v = *(unsigned short*)(((char*)navmesh->triangles.data) + (unsigned long long)tri * 0x10);  // src: GUESS (medium) vertex index
     float* vtx = (float*)(((char*)navmesh->vertices.data) + (unsigned long long)v * 0xc);  // src: GUESS (medium)
-    float dy0 = py - centre[1];  // src: GUESS (low)
-    float dx0 = px - centre[0];  // src: GUESS (low)
-    float dist2 = dx0 * dx0 + dy0 * dy0;  // src: GUESS (medium) squared distance to centre
+    float dyCentre = py - centre[1];  // src: GUESS (low)
+    float dxCentre = px - centre[0];  // src: GUESS (low)
+    float dist2 = dxCentre * dxCentre + dyCentre * dyCentre;  // src: GUESS (medium) squared distance to centre
     float ey = vtx[1] - centre[1];  // src: GUESS (low)
     float ex = vtx[0] - centre[0];  // src: GUESS (low)
     float ez = vtx[2] - centre[2];  // src: GUESS (low)
@@ -209,16 +210,16 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
         float ny = this->rightUnitVector.y;  // src: GUESS (medium) line direction y
         float nx = this->rightUnitVector.x;  // src: GUESS (medium) line direction x
         float nz = this->rightUnitVector.z;  // src: GUESS (medium) line direction z
-        float d0 = (a[1] - py) * ny + (a[0] - px) * nx + (a[2] - pz) * nz;  // src: GUESS (low) projection
-        float d1 = (b[1] - py) * ny + (b[0] - px) * nx + (b[2] - pz) * nz;  // src: GUESS (low) projection
-        float mn = d0;  // src: GUESS (medium) min projection
-        if (!(d1 > d0))
-            mn = d1 < d0 ? d1 : d0;
-        float mx = d1 > d0 ? d1 : d0;  // src: GUESS (medium) max projection
-        float d2 = (c[1] - py) * ny + (c[0] - px) * nx + (c[2] - pz) * nz;  // src: GUESS (low) projection
-        if (!(d2 > mx))
-            mn = d2 < mn ? d2 : mn;
-        mx = mx > d2 ? mx : d2;
+        float projA = (a[1] - py) * ny + (a[0] - px) * nx + (a[2] - pz) * nz;  // src: GUESS (low) projection
+        float projB = (b[1] - py) * ny + (b[0] - px) * nx + (b[2] - pz) * nz;  // src: GUESS (low) projection
+        float mn = projA;  // src: GUESS (medium) min projection
+        if (!(projB > projA))
+            mn = projB < projA ? projB : projA;
+        float mx = projB > projA ? projB : projA;  // src: GUESS (medium) max projection
+        float projC = (c[1] - py) * ny + (c[0] - px) * nx + (c[2] - pz) * nz;  // src: GUESS (low) projection
+        if (!(projC > mx))
+            mn = projC < mn ? projC : mn;
+        mx = mx > projC ? mx : projC;
         if (mn >= 0.0f || !(mx > 0.0f))
             return false;
         float sx = nx * mn + this->testStartPoint.x;  // src: GUESS (medium) segment start x
@@ -279,6 +280,7 @@ NavMeshSearchSLPoint* NavMeshSearchSLPoint::DeletingDtor(unsigned int flags /* s
 }
 
 // sub_1404f1250  name: NavMeshSearchSLPoint::FindStraightLinePath  // src: FO4_PDB (?FindStraightLinePath@NavMeshSearchSLPoint@@QEAA_NAEAUBSFastNavmeshTriLocation@@0@Z, matched within its source file (tools: small pool), confidence: medium: score 15.9, gap 15.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404f1250: builds two scrap arrays, runs sub_1411ff790 over them, cleans up via RAII guards, returns its bool result.
 unsigned char NavMeshSearchSLPoint::FindStraightLinePath(Struct_1404f1250* pathArg2 /* src: GUESS (low) */, Struct_1404f13f0* pathArg3 /* src: GUESS (low) */) {
     SKD_FN(1404f1250);
@@ -289,12 +291,12 @@ unsigned char NavMeshSearchSLPoint::FindStraightLinePath(Struct_1404f1250* pathA
         int pad;
     };
     static_assert(sizeof(SA) == 0x20, "retail size");
-    SA sa13 = {{0, 0, 0}, 0};
-    SA sa10 = {{0, 0, 0}, 0};
-    ScrapBuf& scrapA = sa13.b;  // src: GUESS (medium)
-    int& sizeA = sa13.sz;  // src: GUESS (medium)
-    ScrapBuf& scrapB = sa10.b;  // src: GUESS (medium)
-    int& sizeB = sa10.sz;  // src: GUESS (medium)
+    SA pointScrap = {{0, 0, 0}, 0};
+    SA edgeScrap = {{0, 0, 0}, 0};
+    ScrapBuf& scrapA = pointScrap.b;  // src: GUESS (medium)
+    int& sizeA = pointScrap.sz;  // src: GUESS (medium)
+    ScrapBuf& scrapB = edgeScrap.b;  // src: GUESS (medium)
+    int& sizeB = edgeScrap.sz;  // src: GUESS (medium)
     char buf[448];  // src: GUESS (low)
     AllocFunctor alloc;  // src: GUESS (medium)
     unsigned char result;  // src: GUESS (high)
@@ -317,59 +319,60 @@ unsigned char NavMeshSearchSLPoint::FindStraightLinePath(Struct_1404f1250* pathA
     alloc.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
 
     BSNavmeshSearchFilters_ctor(buf, (BSPathingRequest*)this->currentRequest, (void*)this->highLevelSolution, (void*)this->badNodes);
-    result = BSNavmeshSearch_BuildNodePath(this, pathArg2, pathArg3, &sa13, (long long)&sa10, buf);
+    result = BSNavmeshSearch_BuildNodePath(this, pathArg2, pathArg3, &pointScrap, (long long)&edgeScrap, buf);
     return result;
 }
 
 // sub_1404f13f0  name: NavMeshSearchSLPoint::BuildPathToSafeStraightLine  // src: LE_MAP (?BuildPathToSafeStraightLine@NavMeshSearchSLPoint@@QAE_NAAUBSFastNavmeshTriLocation@@0AAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1404f13f0: builds a 448-byte scratch object from self's fields, calls sub_1411ff790 with it, then destroys it via sub_1404ee600 and returns the bool result.
-unsigned char NavMeshSearchSLPoint::BuildPathToSafeStraightLine(Struct_1404f1250* a2, Struct_1404f13f0* a3, NavmeshPathResult* navmeshPathResult, long long a5) {
+unsigned char NavMeshSearchSLPoint::BuildPathToSafeStraightLine(Struct_1404f1250* pathOutput /* src: GUESS (low) */, Struct_1404f13f0* edgeOutput /* src: GUESS (low) */, NavmeshPathResult* navmeshPathResult, long long a5) {
     SKD_FN(1404f13f0);
     Scratch scratch;  // src: GUESS (medium) (448-byte scratch whose destructor runs on return)
     // Fill the scratch buffer from three pointer fields of this (offsets 0x1d8, 0x1e0, 0x1e8).
     BSNavmeshSearchFilters_ctor(scratch.buf, (BSPathingRequest*)this->currentRequest, (void*)this->highLevelSolution, (void*)this->badNodes);
-    unsigned char result = BSNavmeshSearch_BuildNodePath(this, a2, a3, navmeshPathResult, a5, scratch.buf);  // src: GUESS (high)
+    unsigned char result = BSNavmeshSearch_BuildNodePath(this, pathOutput, edgeOutput, navmeshPathResult, a5, scratch.buf);  // src: GUESS (high)
     return result;
 }
 
 // sub_1404f14a0  name: NavMeshSearchSLPoint::CheckPointOnGoalCircle  // src: FO4_PDB (order: between 1404f1170 and 1404f1ba0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1710, here 1773)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1404f14a0: pathing/navmesh raycast & clearance check
-bool NavMeshSearchSLPoint::CheckPointOnGoalCircle(const float* a2, const float* a3, BSNavmesh* a4, float* a5) {
+bool NavMeshSearchSLPoint::CheckPointOnGoalCircle(const float* candidatePoint /* src: GUESS (medium) */, const float* originPoint /* src: GUESS (medium) */, BSNavmesh* navmeshObject /* src: GUESS (medium) */, float* resultPoint /* src: GUESS (medium) */) {
     SKD_FN(1404f14a0);
-    float dx = a2[0] - a3[0];
-    float dy = a2[1] - a3[1];
-    float dz = a2[2] - a3[2];
+    float dx = candidatePoint[0] - originPoint[0];
+    float dy = candidatePoint[1] - originPoint[1];
+    float dz = candidatePoint[2] - originPoint[2];
 
     float dist = fast_sqrt(dx * dx + dy * dy + dz * dz);
     if (!(dist >= 0.0001f)) {
-        dx = (a2[0] + 10.0f) - a3[0];
+        dx = (candidatePoint[0] + 10.0f) - originPoint[0];
         dist = fast_sqrt(dx * dx + dy * dy + dz * dz);
     }
 
     float invDist = 1.0f / dist;
     float f1f4 = this->maxValidRadius;
-    float s1 = f1f4 * invDist;
+    float nearScale = f1f4 * invDist;
     Struct_1404f14a0* ptr1d8 = this->currentRequest;
-    float s2 = (f1f4 + ptr1d8->unkC0) * invDist;
+    float farScale = (f1f4 + ptr1d8->unkC0) * invDist;
 
     float* p1c8 = &this->testStartPoint.x;
-    p1c8[0] = dx * s2;
-    p1c8[1] = dy * s2;
-    p1c8[2] = dz * s2;
+    p1c8[0] = dx * farScale;
+    p1c8[1] = dy * farScale;
+    p1c8[2] = dz * farScale;
 
-    Vec3 v54;
-    v54.x = a3[0];
-    v54.y = a3[1];
-    v54.z = a3[2];
+    Vec3 originVec;
+    originVec.x = originPoint[0];
+    originVec.y = originPoint[1];
+    originVec.z = originPoint[2];
 
-    Vec3 v51;
-    v51.x = dx * s1 + v54.x;
-    v51.y = v54.y + dy * s1;
-    v51.z = v54.z + dz * s1;
+    Vec3 projectedVec;
+    projectedVec.x = dx * nearScale + originVec.x;
+    projectedVec.y = originVec.y + dy * nearScale;
+    projectedVec.z = originVec.z + dz * nearScale;
 
-    p1c8[0] = v54.x + p1c8[0];
-    p1c8[1] = a3[1] + p1c8[1];
-    p1c8[2] = a3[2] + p1c8[2];
+    p1c8[0] = originVec.x + p1c8[0];
+    p1c8[1] = originPoint[1] + p1c8[1];
+    p1c8[2] = originPoint[2] + p1c8[2];
 
     float cx = dx * g_BSCubeMapCamera_SetFace_float_7 - dy * g_BSCubeMapCamera_SetFace_float_6;
     float cy = dz * g_BSCubeMapCamera_SetFace_float_6 - dx * g_BSCubeMapCamera_SetFace_float_8;
@@ -398,70 +401,70 @@ bool NavMeshSearchSLPoint::CheckPointOnGoalCircle(const float* a2, const float* 
     float ry = r * ny;
     float rz = r * nz;
 
-    QueryObj v62(p1c8, BSNavmesh_QNavmeshInfo((char*)a4));
-    QueryObj v63(&v54, (long long)&this->currentRequest->unk58);
+    QueryObj pointQuery(p1c8, BSNavmesh_QNavmeshInfo((char*)navmeshObject));
+    QueryObj originQuery(&originVec, (long long)&this->currentRequest->unk58);
 
-    if (!CallCheck(v62, v63)) {
+    if (!CallCheck(pointQuery, originQuery)) {
         return false;
     }
 
-    Vec3 v57;
-    v57.x = p1c8[0] - rz;
-    v57.y = p1c8[1] - ry;
-    v57.z = p1c8[2] - rx;
-    QueryObj v68(&v57, (long long)v62.data);
+    Vec3 leftPoint;
+    leftPoint.x = p1c8[0] - rz;
+    leftPoint.y = p1c8[1] - ry;
+    leftPoint.z = p1c8[2] - rx;
+    QueryObj leftPointQuery(&leftPoint, (long long)pointQuery.data);
 
-    Vec3 v58;
-    v58.x = v54.x - rz;
-    v58.y = v54.y - ry;
-    v58.z = v54.z - rx;
-    QueryObj v67(&v58, (long long)v63.data);
+    Vec3 leftOrigin;
+    leftOrigin.x = originVec.x - rz;
+    leftOrigin.y = originVec.y - ry;
+    leftOrigin.z = originVec.z - rx;
+    QueryObj leftOriginQuery(&leftOrigin, (long long)originQuery.data);
 
-    if (!CallCheck(v68, v67)) {
+    if (!CallCheck(leftPointQuery, leftOriginQuery)) {
         return false;
     }
 
-    Vec3 v59;
-    v59.x = rz + p1c8[0];
-    v59.y = ry + p1c8[1];
-    v59.z = rx + p1c8[2];
-    QueryObj v66(&v59, (long long)v62.data);
+    Vec3 rightPoint;
+    rightPoint.x = rz + p1c8[0];
+    rightPoint.y = ry + p1c8[1];
+    rightPoint.z = rx + p1c8[2];
+    QueryObj rightPointQuery(&rightPoint, (long long)pointQuery.data);
 
-    Vec3 v60;
-    v60.x = rz + v54.x;
-    v60.y = ry + v54.y;
-    v60.z = rx + v54.z;
-    QueryObj v65(&v60, (long long)v63.data);
+    Vec3 rightOrigin;
+    rightOrigin.x = rz + originVec.x;
+    rightOrigin.y = ry + originVec.y;
+    rightOrigin.z = rx + originVec.z;
+    QueryObj rightOriginQuery(&rightOrigin, (long long)originQuery.data);
 
-    if (!CallCheck(v66, v65)) {
+    if (!CallCheck(rightPointQuery, rightOriginQuery)) {
         return false;
     }
 
-    QueryObj v64(&v51, (long long)v62.data);
-    RefPtr v71;
-    unsigned short v69;
-    float v70;
+    QueryObj projectedQuery(&projectedVec, (long long)pointQuery.data);
+    RefPtr triangleRef;
+    unsigned short triangleIndex;
+    float hitHeight;
 
-    if (BSPathingLocation_GetNavMeshAndTriangle_b6f20(v64.data, &v71.p, &v69)) {
-        BSNavmesh_IsPointInsideTriangle((BSNavmesh*)v71.p, v69, (const NiPoint3*)&v51, &v70);
-        if (v70 >= zero || !((v54.z - this->testStartPoint.z) > zero)) {
-            v51.z = v51.z + v70;
-            a5[0] = v51.x;
-            a5[1] = v51.y;
-            a5[2] = v51.z;
+    if (BSPathingLocation_GetNavMeshAndTriangle_b6f20(projectedQuery.data, &triangleRef.p, &triangleIndex)) {
+        BSNavmesh_IsPointInsideTriangle((BSNavmesh*)triangleRef.p, triangleIndex, (const NiPoint3*)&projectedVec, &hitHeight);
+        if (hitHeight >= zero || !((originVec.z - this->testStartPoint.z) > zero)) {
+            projectedVec.z = projectedVec.z + hitHeight;
+            resultPoint[0] = projectedVec.x;
+            resultPoint[1] = projectedVec.y;
+            resultPoint[2] = projectedVec.z;
             return true;
         }
 
-        float vx = a3[0] - v51.x;
-        float vy = a3[1] - v51.y;
-        float vz = a3[2] - v51.z;
+        float vx = originPoint[0] - projectedVec.x;
+        float vy = originPoint[1] - projectedVec.y;
+        float vz = originPoint[2] - projectedVec.z;
         float vLen = fast_sqrt(vy * vy + vx * vx + vz * vz);
         Struct_1404f14a0* p1d8_2 = this->currentRequest;
         float rem = (vLen - p1d8_2->unk8C) - p1d8_2->unkC0;
         float ratio = rem / vLen;
         float sx = ratio * vx;
         float sy = ratio * vy;
-        float sz = v51.z + ratio * vz;
+        float sz = projectedVec.z + ratio * vz;
 
         float hLen = fast_sqrt(sy * sy + sx * sx);
         float dirX = zero;
@@ -476,18 +479,18 @@ bool NavMeshSearchSLPoint::CheckPointOnGoalCircle(const float* a2, const float* 
         }
 
         float remSq = rem * rem;
-        float dz2 = sz - (v51.z + v70);
-        float dzSq = dz2 * dz2;
+        float heightDelta = sz - (projectedVec.z + hitHeight);
+        float dzSq = heightDelta * heightDelta;
         if (!(dzSq > remSq)) {
             float hAdj = fast_sqrt(remSq - dzSq);
             if (!(hAdj >= hLen)) {
                 float diff = hLen - hAdj;
-                v51.x = v51.x + diff * dirX;
-                v51.y = v51.y + diff * dirY;
-                v51.z = v51.z + v70;
-                a5[0] = v51.x;
-                a5[1] = v51.y;
-                a5[2] = v51.z;
+                projectedVec.x = projectedVec.x + diff * dirX;
+                projectedVec.y = projectedVec.y + diff * dirY;
+                projectedVec.z = projectedVec.z + hitHeight;
+                resultPoint[0] = projectedVec.x;
+                resultPoint[1] = projectedVec.y;
+                resultPoint[2] = projectedVec.z;
                 return true;
             }
         }

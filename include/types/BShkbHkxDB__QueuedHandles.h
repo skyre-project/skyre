@@ -58,7 +58,7 @@ struct BShkbHkxDB__QueuedHandles : public BSQueuedResourceCollection {
     SKD_METHOD void ResolveAndReleaseFile(char* path /* src: GUESS (medium) */, unsigned char create /* src: GUESS (medium) */, char reqFlag0 /* src: GUESS (low) */, char reqFlag1 /* src: GUESS (low) */); // sub_140bc5800
     SKD_METHOD long long Destruct_140bc6f40(unsigned int flags /* src: GUESS (medium) */); // sub_140bc6f40
     SKD_METHOD void LoadAnimEventResource(unsigned* resId /* src: GUESS (medium) */, bool create /* src: GUESS (medium) */, char flag0 /* src: GUESS (low) */, char flag1 /* src: GUESS (low) */); // sub_140bc5630
-    SKD_METHOD BShkbHkxDB__QueuedHandles* Destruct_140bc6adc(char a2); // sub_140bc6adc
+    SKD_METHOD BShkbHkxDB__QueuedHandles* Destruct_140bc6adc(char deleteFlags /* src: GUESS (medium) */); // sub_140bc6adc
 };
 
 static_assert(sizeof(BShkbHkxDB__QueuedHandles) == 0x98, "BShkbHkxDB__QueuedHandles layout");

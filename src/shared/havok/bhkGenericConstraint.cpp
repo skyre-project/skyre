@@ -84,10 +84,10 @@ struct TagScope {
 
 // sub_1410b8cc0  name: bhkGenericConstraint::~bhkGenericConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkGenericConstraint, by order between named slots)
 // sub_1410b8cc0: call sub_1410c3770(p); if (flags & 1) sub_1415a743c(p, 0x20); return p.
-bhkGenericConstraint* bhkGenericConstraint::DeletingDtor(unsigned int a2) {
+bhkGenericConstraint* bhkGenericConstraint::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1410b8cc0);
     sub_1410c3770(this);
-    if (((unsigned char)a2 & 1) != 0)
+    if (((unsigned char)deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x20);
     return this;
 }

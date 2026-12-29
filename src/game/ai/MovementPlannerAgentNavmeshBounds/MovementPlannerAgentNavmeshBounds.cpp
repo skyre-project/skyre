@@ -413,10 +413,10 @@ int MovementPlannerAgentNavmeshBounds::CacheSubObjectValue() {
 }
 
 // sub_14122d770  name: MovementPlannerAgentNavmeshBounds::UpdateSmallDelta  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IMovementPlannerAgent; 7 of 7 other functions with a known name in this slot have it; the LE vtable of the class too)
-// sub_14122d770: if the owner (a1-8) vfunc +0x98 returns true, reserves room in the scrap array at *(a3+0x40) for
+// sub_14122d770: if the owner (a1-8) vfunc +0x98 returns true, reserves room in the scrap array at *(output+0x40) for
 // the a1+0x2e8 entries of the 0xa8-byte BSTArray at a1+0x40 (inline/heap at +0x48) and copies each entry (sub_141246fa0
 // copy-construct + the dword at +0xa0).
-char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* arg2 /* src: GUESS (low) */, Struct_14122d770* a3 /* src: GUESS (low) */) {
+char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* arg2 /* src: GUESS (low) */, Struct_14122d770* output /* src: GUESS (low) */) {
     SKD_FN(14122d770);
     // `this` is the IMovementPlannerAgent sub-object at +0x18 (retail: MovementPlannerAgentNavmeshBounds's vtable for IMovementPlannerAgent, slot 0x2); the object is `outer`
     MovementPlannerAgentNavmeshBounds* outer = reinterpret_cast<MovementPlannerAgentNavmeshBounds*>(reinterpret_cast<char*>(this) - 0x18);
@@ -424,7 +424,7 @@ char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* 
     ActorState* owner = *(ActorState**)&((Struct_14122d770_self_b*)self)[-1].unk00;  // src: GUESS (medium) owner sits 8 bytes before self [retyped owner -> ActorState: GUESS (confidence: medium), read off the code]
     unsigned result = ((unsigned char (*)(char *))(*(const IMovementState_vtbl**)owner)->DoGetCollisionFilter)((char*)owner);
     if ((unsigned char)result) {
-        Struct_14122d770_scrap* scrap = (Struct_14122d770_scrap*)a3->unk40;  // src: GUESS (medium) scrap array object
+        Struct_14122d770_scrap* scrap = (Struct_14122d770_scrap*)output->unk40;  // src: GUESS (medium) scrap array object
         unsigned needed = scrap->unk18 + self->unk2E8;  // src: GUESS (medium) required slots
         unsigned capacity = scrap->unk10;  // src: GUESS (medium) current capacity
         bool grown = true;  // src: GUESS (medium) reservation succeeded

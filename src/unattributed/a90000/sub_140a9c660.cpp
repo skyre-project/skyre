@@ -33,6 +33,7 @@ void BuildHuffmanCodeTable(void* tree /* src: GUESS (high) */, int max_code /* s
 struct CT {
     unsigned short fc, dl;
 };
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a9c660(Struct_140a97980* s /* src: GUESS (high) */, Struct_140a9c660_desc* desc /* src: GUESS (high) */) {
     Struct_140a9c660_stat* stat = (Struct_140a9c660_stat*)desc->unk10;  // src: GUESS (medium) static tree descriptor
     CT* tree = (CT*)desc->unk00;  // src: GUESS (medium) tree frequency/code array
@@ -79,24 +80,24 @@ extern "C" void sub_140a9c660(Struct_140a97980* s /* src: GUESS (high) */, Struc
     }
     int node = elems;  // src: GUESS (medium) next internal node index
     do {
-        int n1 = s->unkBAC;  // src: GUESS (medium) lowest-frequency node popped
+        int firstNode = s->unkBAC;  // src: GUESS (medium) lowest-frequency node popped
         s->unkBAC = ((int*)s)[heap_len + 0x2ea];
         --s->unk149C;
         pqdownheap(s, tree, 1);
-        int n2 = s->unkBAC;  // src: GUESS (medium) second node popped
+        int secondNode = s->unkBAC;  // src: GUESS (medium) second node popped
         int heap_max = s->unk14A0;  // src: GUESS (medium) top of the stack of merged nodes
         s->unk14A0 = heap_max - 1;
-        ((int*)s)[heap_max + 0x2e9] = n1;
+        ((int*)s)[heap_max + 0x2e9] = firstNode;
         heap_max = s->unk14A0;
         s->unk14A0 = heap_max - 1;
-        ((int*)s)[heap_max + 0x2e9] = n2;
-        tree[node].fc = tree[n1].fc + tree[n2].fc;
-        unsigned char depth1 = *((unsigned char*)s + n1 + 0x14a4);  // src: GUESS (medium) depth of n1
-        unsigned char depth2 = *((unsigned char*)s + n2 + 0x14a4);  // src: GUESS (medium) depth of n2
+        ((int*)s)[heap_max + 0x2e9] = secondNode;
+        tree[node].fc = tree[firstNode].fc + tree[secondNode].fc;
+        unsigned char depth1 = *((unsigned char*)s + firstNode + 0x14a4);  // src: GUESS (medium) depth of firstNode
+        unsigned char depth2 = *((unsigned char*)s + secondNode + 0x14a4);  // src: GUESS (medium) depth of secondNode
         if (depth1 < depth2) depth1 = depth2;
         *((unsigned char*)s + node + 0x14a4) = depth1 + 1;
-        tree[n2].dl = node;
-        tree[n1].dl = node;
+        tree[secondNode].dl = node;
+        tree[firstNode].dl = node;
         s->unkBAC = node;
         node++;
         pqdownheap(s, tree, 1);

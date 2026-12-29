@@ -240,31 +240,32 @@ static_assert(offsetof(PhantomCInfo, m00) == 0x30 && offsetof(PhantomCInfo, m04)
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141210640(Struct_141210640_self* self /* src: GUESS (high) */) {
     MovementAvoidBoxManager_pInstance = self;
     *(uint64_t*)((Struct_141210640_self_2*)self)->unk04 = 0;
 
     Pair10* pair10 = new ((char*)&self->unk10) Pair10();  // src: GUESS (medium) (placement-new at +0x10)
     (void)pair10;
-    PtrField* field28 = new ((char*)&self->unk28) PtrField();  // src: GUESS (medium) (placement-new at +0x28)
-    PtrField* field30 = new ((char*)&self->unk30) PtrField();  // src: GUESS (medium) (placement-new at +0x30)
+    PtrField* boxHolder = new ((char*)&self->unk28) PtrField();  // src: GUESS (medium) (placement-new at +0x28)
+    PtrField* phantomHolder = new ((char*)&self->unk30) PtrField();  // src: GUESS (medium) (placement-new at +0x30)
 
     unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS allocation tag slot)
     unsigned oldTag = *tlsSlot;  // src: GUESS (medium) (saved tag, restored below)
     *tlsSlot = 0x35;
 
     BoxShape* box = new BoxShape();  // src: GUESS (medium) (bhkBoxShape per file header)
-    field28->assign((RefObj*)box);
+    boxHolder->assign((RefObj*)box);
 
     *tlsSlot = 0x34;
 
     SimpleShapePhantom* phantom = new SimpleShapePhantom();  // src: GUESS (medium) (bhkSimpleShapePhantom per file header)
-    field30->assign((RefObj*)phantom);
+    phantomHolder->assign((RefObj*)phantom);
 
     *tlsSlot = oldTag;
 
     __m128 ctorVec = xmmword_14181fe60;  // src: GUESS (low) (box extents source)
-    RefObj* obj28 = field28->p;  // src: GUESS (medium) (box object)
+    RefObj* obj28 = boxHolder->p;  // src: GUESS (medium) (box object)
     BoxCInfo boxInfo;  // src: GUESS (medium) (box construction info)
     boxInfo.f0 = 0;
     boxInfo.f4 = g_bhkConvexVerticesShape_Create_af070_float;
@@ -276,8 +277,8 @@ extern "C" void* sub_141210640(Struct_141210640_self* self /* src: GUESS (high) 
 
     {
         PhantomCInfo phantomInfo;  // src: GUESS (medium) (phantom construction info)
-        phantomInfo.shape = field28->p->hkpObj;
-        RefObj* obj30 = field30->p;  // src: GUESS (medium) (phantom object)
+        phantomInfo.shape = boxHolder->p->hkpObj;
+        RefObj* obj30 = phantomHolder->p;  // src: GUESS (medium) (phantom object)
         ((bhkSerializable*)obj30)->Init((char*)&phantomInfo);
     }
 

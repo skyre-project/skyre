@@ -6,6 +6,6 @@ struct MovementHandlerAgentLargeDeltaIdle;
 
 extern "C" MovementHandlerAgentLargeDeltaIdle* MovementHandlerAgentLargeDeltaIdle_dtor(void* a1, char a2);  // 14122d1c0
 
-extern "C" MovementHandlerAgentLargeDeltaIdle* sub_14122d1ac(IMovementHandlerAgent* a1, char a2) {
-    return MovementHandlerAgentLargeDeltaIdle_dtor((char*)a1 - 0x18, a2);
+extern "C" MovementHandlerAgentLargeDeltaIdle* sub_14122d1ac(IMovementHandlerAgent* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementHandlerAgentLargeDeltaIdle_dtor((char*)subobject - 0x18, deleteFlags);
 }

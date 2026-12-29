@@ -469,19 +469,19 @@ void PackageLocation::Copy(PackageLocation* src /* src: GUESS (high) */, char fo
 
 // sub_1404a3f00  name: PackageLocation::AllocateLocation  // src: COMMONLIB (vtable slot 0x1: const IAIWorldLocation* AllocateLocation(AIWorldLocationContext* a_context) override)
 // sub_1404a3f00 -- evaluate one AI world-location node (a1: kind byte at +8, amount dword at +0xc, argument at
-//   +0x10) against the context a2 ({0: ref, 1: quest-ish owner, 2: quest}) and return the resulting location
+//   +0x10) against the context context ({0: ref, 1: quest-ish owner, 2: quest}) and return the resulting location
 //   object (0 when nothing resolved). Alloc tag 0x73 for the duration. Per kind:
 //     0  handle (+0x10) -> reference -> sub_140448940(&ref, amount)
 //     1  object pointer (+0x10) -> sub_1404494c0
-//     2  a2[0] (type 0x3e is first refreshed by sub_1406a2150) -> sub_140448fb0(a,b,c, max(amount, DAT_1420a0280))
-//     3  a2[0] vfunc +0x1e8 fills a point + radius + object; type 0x3c object or not -> sub_140448ee0
-//     6  sub_140302050(a2[0], +0x10) -> sub_140448940
-//     8/9 look the entry up in the quest a2[2] (sub_1403d8590 / sub_1403d8610) -> handle -> sub_140448940;
-//        if that yields nothing (or a2[2] is null) fall back to a2[0] itself
-//     0xb sub_14044bcd0(a2[1], byte) -> object (vfunc +0x20) -> handle -> sub_140448940
-//     0xc a2[0] -> sub_140448940
+//     2  context[0] (type 0x3e is first refreshed by sub_1406a2150) -> sub_140448fb0(a,b,c, max(amount, DAT_1420a0280))
+//     3  context[0] vfunc +0x1e8 fills a point + radius + object; type 0x3c object or not -> sub_140448ee0
+//     6  sub_140302050(context[0], +0x10) -> sub_140448940
+//     8/9 look the entry up in the quest context[2] (sub_1403d8590 / sub_1403d8610) -> handle -> sub_140448940;
+//        if that yields nothing (or context[2] is null) fall back to context[0] itself
+//     0xb sub_14044bcd0(context[1], byte) -> object (vfunc +0x20) -> handle -> sub_140448940
+//     0xc context[0] -> sub_140448940
 //   The amount is only read when ((kind+1) & 0xfd) != 0.
-void* PackageLocation::AllocateLocation(Struct_1404a3f00* a2) {
+void* PackageLocation::AllocateLocation(Struct_1404a3f00* context /* src: GUESS (medium) */) {
     SKD_FN(1404a3f00);
     unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x73;
@@ -499,7 +499,7 @@ void* PackageLocation::AllocateLocation(Struct_1404a3f00* a2) {
             r = (BGSAIWorldLocationPointRadius*)BGSAIWorldLocationInteriorCell_Allocate((*(char**)&this->data));
         break;
     case 2: {
-        Actor* ref = (Actor*)a2->unk00;  // src: GUESS (medium)
+        Actor* ref = (Actor*)context->unk00;  // src: GUESS (medium)
         Actor* typed = (Actor*)((ref->formType == 0x3E) ? ((char*)ref) : 0);  // src: GUESS (medium)
         if (typed)
             typed->RememberPackageStartLocation();
@@ -520,7 +520,7 @@ void* PackageLocation::AllocateLocation(Struct_1404a3f00* a2) {
         s.v44[1] = NiPoint3_ZERO[1];
         s.v44[2] = NiPoint3_ZERO[2];
         s.out = 0;
-        char* obj = (char*)a2->unk00;  // src: GUESS (medium)
+        char* obj = (char*)context->unk00;  // src: GUESS (medium)
         unsigned char ok = ((TESObjectREFR*)obj)->GetEditorLocation2((unsigned int*)s.v46, (unsigned int*)s.v44, (void**)&s.out, nullptr);
         if (ok && s.out) {
             TESObjectCELL* p3c = 0;  // src: GUESS (medium)
@@ -536,7 +536,7 @@ void* PackageLocation::AllocateLocation(Struct_1404a3f00* a2) {
         break;
     }
     case 6: {
-        char* obj = TESObjectREFR_GetLinkedRef((char*)a2->unk00, (*(long long*)&this->data));  // src: GUESS (medium)
+        char* obj = TESObjectREFR_GetLinkedRef((char*)context->unk00, (*(long long*)&this->data));  // src: GUESS (medium)
         if (obj)
             addref(obj);
         r = (BGSAIWorldLocationPointRadius*)eval_ref((char*)this, obj);
@@ -544,7 +544,7 @@ void* PackageLocation::AllocateLocation(Struct_1404a3f00* a2) {
     }
     case 8:
     case 9: {
-        TESQuest* quest = (TESQuest*)a2->unk10;  // src: GUESS (medium)
+        TESQuest* quest = (TESQuest*)context->unk10;  // src: GUESS (medium)
         if (quest) {
             if (kind == 9) {
                 BGSLocation* ent = quest->GetAliasedLoc(*(unsigned*)&this->data);  // src: GUESS (medium)
@@ -560,22 +560,22 @@ void* PackageLocation::AllocateLocation(Struct_1404a3f00* a2) {
             if (r)
                 break;
         }
-        r = (BGSAIWorldLocationPointRadius*)eval_owned((char*)this, (char*)a2->unk00);
+        r = (BGSAIWorldLocationPointRadius*)eval_owned((char*)this, (char*)context->unk00);
         break;
     }
     case 11: {
-        long long q = BGSPackageDataList_GetByUID((Struct_14044bcd0*)a2->unk08, (*(char*)&this->data));  // src: GUESS (medium)
+        long long q = BGSPackageDataList_GetByUID((Struct_14044bcd0*)context->unk08, (*(char*)&this->data));  // src: GUESS (medium)
         char* self = q ? (char*)(q - 8) : 0;  // src: GUESS (medium)
         long long ctx[2];  // src: GUESS (medium)
-        ctx[0] = a2->unk00;
-        ctx[1] = a2->unk10;
+        ctx[0] = context->unk00;
+        ctx[1] = context->unk10;
         unsigned tmp[1];  // src: GUESS (medium)
         unsigned* h = (unsigned*)((IAITarget*)self)->GetObjectA(tmp, ctx);  // src: GUESS (medium)
         r = (BGSAIWorldLocationPointRadius*)eval_handle((char*)this, h);
         break;
     }
     case 12:
-        r = (BGSAIWorldLocationPointRadius*)eval_owned((char*)this, (char*)a2->unk00);
+        r = (BGSAIWorldLocationPointRadius*)eval_owned((char*)this, (char*)context->unk00);
         break;
     default:
         break;
@@ -758,6 +758,7 @@ unsigned int PackageLocation::IsRefAtLocation(char** params /* src: GUESS (low) 
 }
 
 // sub_1404a4fc0  name: PackageLocation::IsAtLocation  // src: FO4_PDB (order: between 1404a4c30 and 1404a5300; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 792, here 816)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404a4fc0: evaluates package location/target radius condition by type (cases 0, 1, 2, 3, 6, 12)
 bool PackageLocation::IsAtLocation(TESObjectREFR* targetRef /* src: GUESS (medium) */, int radius /* src: GUESS (low) */) {
     SKD_FN(1404a4fc0);
@@ -784,23 +785,23 @@ bool PackageLocation::IsAtLocation(TESObjectREFR* targetRef /* src: GUESS (mediu
     }
     case 1: {
         if (type == 1) {
-            void* v18 = (*(void**)&this->data);
-            if (v18 && refCell == v18) {
+            void* locationCell = (*(void**)&this->data);
+            if (locationCell && refCell == locationCell) {
                 res = true;
             }
         }
         break;
     }
     case 2: {
-        TESObjectCELL* v12 = TESObjectREFR_GetPackageStartLocationInteriorCell((Actor*)targetRef);
-        TESWorldSpace* v13 = TESObjectREFR_GetPackageStartLocationWorld((Actor*)targetRef);
-        if (!v12 || (refCell && (*(unsigned char*)&refCell->cellFlags & 1) != 0)) {
-            v13 = nullptr;
+        TESObjectCELL* interiorCell = TESObjectREFR_GetPackageStartLocationInteriorCell((Actor*)targetRef);
+        TESWorldSpace* worldSpace = TESObjectREFR_GetPackageStartLocationWorld((Actor*)targetRef);
+        if (!interiorCell || (refCell && (*(unsigned char*)&refCell->cellFlags & 1) != 0)) {
+            worldSpace = nullptr;
         } else {
-            v12 = nullptr;
+            interiorCell = nullptr;
         }
         float clampedRadius = _mm_cvtss_f32(_mm_max_ss(_mm_cvtsi32_ss(_mm_setzero_ps(), radius), _mm_set_ss(fAIDistanceRadiusMinLocation)));  // src: GUESS (low)
-        if ((v12 && v12 == refCell /* src: GUESS (low) */) || (v13 && v13 == targetRef->GetWorldSpace())) {
+        if ((interiorCell && interiorCell == refCell /* src: GUESS (low) */) || (worldSpace && worldSpace == targetRef->GetWorldSpace())) {
             Opaque_1404a3f00_a* pos = (Opaque_1404a3f00_a*)TESObjectREFR_GetPackageStartLocationCoord((Actor*)targetRef);
             if (TESObjectREFR_GetDistanceSqFromPoint((char*)targetRef, (char*)pos) <= clampedRadius * clampedRadius /* src: GUESS (low) */) {
                 res = true;
@@ -820,17 +821,17 @@ bool PackageLocation::IsAtLocation(TESObjectREFR* targetRef /* src: GUESS (mediu
         boundsMax.x = x;
         boundsMax.y = y;
         boundsMax.z = z;
-        void* v16 = nullptr;
+        void* matchedCell = nullptr;
         TESWorldSpace* hitRef = nullptr;  // src: GUESS (low)
         if (targetRef->GetEditorLocation2((unsigned int*)&boundsMin, (unsigned int*)&boundsMax, (void**)&hitRef, nullptr) && hitRef) {
-            TESWorldSpace* v17 = nullptr;
+            TESWorldSpace* matchedWorld = nullptr;
             if (hitRef->formType == 0x3C && refCell && (*(unsigned char*)&refCell->cellFlags & 1) != 0) {
-                v16 = hitRef;
+                matchedCell = hitRef;
             } else {
-                v17 = hitRef;
+                matchedWorld = hitRef;
             }
             float clampedRadius = _mm_cvtss_f32(_mm_max_ss(_mm_cvtsi32_ss(_mm_setzero_ps(), radius), _mm_set_ss(fAIDistanceRadiusMinLocation)));  // src: GUESS (low)
-            if ((v16 && v16 == refCell /* src: GUESS (low) */) || (v17 && v17 == targetRef->GetWorldSpace())) {
+            if ((matchedCell && matchedCell == refCell /* src: GUESS (low) */) || (matchedWorld && matchedWorld == targetRef->GetWorldSpace())) {
                 if (TESObjectREFR_GetDistanceSqFromPoint((char*)targetRef, (char*)&boundsMin /* src: GUESS (low) */) <= clampedRadius * clampedRadius /* src: GUESS (low) */) {
                     res = true;
                 }
@@ -839,8 +840,8 @@ bool PackageLocation::IsAtLocation(TESObjectREFR* targetRef /* src: GUESS (mediu
         break;
     }
     case 6: {
-        Struct_1404a44f0* v9 = (Struct_1404a44f0*)((type == 6) ? (*(void**)&this->data) : nullptr);
-        RefPtr ref(((char* (*)(char* a, void* b))TESObjectREFR_GetLinkedRef)((char*)targetRef, v9));
+        Struct_1404a44f0* linkedRecord = (Struct_1404a44f0*)((type == 6) ? (*(void**)&this->data) : nullptr);
+        RefPtr ref(((char* (*)(char* a, void* b))TESObjectREFR_GetLinkedRef)((char*)targetRef, linkedRecord));
         char* found = ref.p;  // src: GUESS (medium)
         if (found) {
             float dist = targetRef->GetDistanceSqFromReference((TESObjectREFR*)found, false, false);  // src: GUESS (low)
@@ -1009,46 +1010,48 @@ void PackageLocation::SetLocType(int type) {
 }
 
 // sub_1404a3630  name: PackageLocation::GetLocInterruptData  // src: FO4_PDB (?GetLocInterruptData@PackageLocation@@QEBA?AW4PACK_INTERRUPT_LOCATION@@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 3.3)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1404a3630: returns *(uint32_t*)(self + 0x10) if *(uint8_t*)(self + 0x8) == 10, else 0xFFFFFFFF.
 uint32_t PackageLocation::GetLocInterruptData() {
     SKD_FN(1404a3630);
-    const Struct_1404a3630_a1* a1 = (const Struct_1404a3630_a1*)this;
-    if ((const char)a1->unk08 == 10)
-        return a1->unk10;
+    const Struct_1404a3630_a1* location = (const Struct_1404a3630_a1*)this;
+    if ((const char)location->unk08 == 10)
+        return location->unk10;
     return 0xFFFFFFFFu;
 }
 
 // sub_1404a39f0  name: PackageLocation::Compare  // src: LE_MAP (?Compare@PackageLocation@@QAE_NPAV1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1404a39f0: tagged-value inequality comparison (operator!=)
 bool PackageLocation::Compare(void* a2__p) {
     SKD_FN(1404a39f0);
-    const TaggedVal* a1 = (const TaggedVal*)this;
-    const TaggedVal* a2 = (const TaggedVal*)a2__p;
-    if (!a2)
+    const TaggedVal* leftTagged = (const TaggedVal*)this;
+    const TaggedVal* rightTagged = (const TaggedVal*)a2__p;
+    if (!rightTagged)
         return true;
-    uint8_t t1 = a1->type;
-    uint8_t t2 = a2->type;
-    if (t1 != t2)
+    uint8_t leftType = leftTagged->type;
+    uint8_t rightType = rightTagged->type;
+    if (leftType != rightType)
         return true;
-    if (a1->GetC() != a2->GetC())
+    if (leftTagged->GetC() != rightTagged->GetC())
         return true;
-    uint32_t v0_2 = a2->GetType0();
-    uint32_t v0_1 = a1->GetType0();
+    uint32_t v0_2 = rightTagged->GetType0();
+    uint32_t v0_1 = leftTagged->GetType0();
     if (v0_1 != v0_2)
         return true;
-    if (a1->GetType1() != a2->GetType1())
+    if (leftTagged->GetType1() != rightTagged->GetType1())
         return true;
-    if (a1->GetType4() != a2->GetType4())
+    if (leftTagged->GetType4() != rightTagged->GetType4())
         return true;
-    if (a1->GetType5() != a2->GetType5())
+    if (leftTagged->GetType5() != rightTagged->GetType5())
         return true;
-    if ((uint8_t)(t1 - 8) <= 1u && a1->data.u32 != a2->data.u32)
+    if ((uint8_t)(leftType - 8) <= 1u && leftTagged->data.u32 != rightTagged->data.u32)
         return true;
-    if (a1->GetType10() != a2->GetType10())
+    if (leftTagged->GetType10() != rightTagged->GetType10())
         return true;
-    if (a1->GetType11() != a2->GetType11())
+    if (leftTagged->GetType11() != rightTagged->GetType11())
         return true;
-    if (a1->GetType6() != a2->GetType6())
+    if (leftTagged->GetType6() != rightTagged->GetType6())
         return true;
     return false;
 }
@@ -1119,12 +1122,13 @@ TESObjectCELL* PackageLocation::GetCell() {
 }
 
 // sub_1404a3610  name: PackageLocation::GetLocObject  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; PackageLocation::GetLocObject: gives the form of the location if its type is 4, a base object; the packages search the object in their location with it)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Returns the pointer at +0x10 if the type tag at +0x8 is 4, otherwise nullptr.
 void* PackageLocation::GetLocObject() {
     SKD_FN(1404a3610);
-    const Struct_1404a3610_a1* a1 = (const Struct_1404a3610_a1*)this;
-    if ((const uint8_t)a1->unk08 == 4)
-        return (void* const)a1->unk10;
+    const Struct_1404a3610_a1* location = (const Struct_1404a3610_a1*)this;
+    if ((const uint8_t)location->unk08 == 4)
+        return (void* const)location->unk10;
     return nullptr;
 }
 
@@ -1139,13 +1143,14 @@ uint32_t PackageLocation::GetLocObjectType() {
 }
 
 // sub_1404a3530  name: PackageLocation::SetRadius  // src: FO4_PDB (PackageLocation::SetRadius; confidence: high; stands at the same place in 3 paired functions; size 0.67)
+// locals: src: GUESS (confidence: high) (named from their use)
 unsigned char PackageLocation::SetRadius(char* b) {
     SKD_FN(1404a3530);
     char* a = (char*)this;
-    unsigned char t1 = *(unsigned char*)(a + 0x8);
-    if (((unsigned char)((unsigned char)((unsigned int)(t1)) + 1) & 0xfdu) == 0) {
-        return (unsigned char)((unsigned char)((unsigned int)(t1)) + 1);
+    unsigned char typeTag = *(unsigned char*)(a + 0x8);
+    if (((unsigned char)((unsigned char)((unsigned int)(typeTag)) + 1) & 0xfdu) == 0) {
+        return (unsigned char)((unsigned char)((unsigned int)(typeTag)) + 1);
     }
     *(unsigned int*)(a + 0xc) = (unsigned int)(unsigned long long)(b);
-    return (unsigned char)((unsigned char)((unsigned int)(t1)) + 1);
+    return (unsigned char)((unsigned char)((unsigned int)(typeTag)) + 1);
 }

@@ -147,10 +147,10 @@ struct HeldRef {
 
 // sub_1403ab1c0  name: BGSSceneActionDialogue::~BGSSceneActionDialogue  // src: COMMONLIB (vtable slot 0x0: ~BGSSceneActionDialogue() override)
 // sub_1403ab1c0: BGSSceneAction scalar deleting dtor (vptr store, optional sized free of 0x40 bytes).
-BGSSceneActionDialogue* BGSSceneActionDialogue::DeletingDtor(unsigned int a2) {
+BGSSceneActionDialogue* BGSSceneActionDialogue::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403ab1c0);
     (*(void**)this) = BGSSceneAction_vftable;
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x40u);
     return this;  // src: GUESS (low)
 }
@@ -434,11 +434,11 @@ char BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene /* name src: F
 }
 
 // sub_1403abc50  name: BGSSceneActionDialogue::LoadBuffer  // src: COMMONLIB (vtable slot 0x9: void LoadBuffer(void* a_arg1, BGSLoadGameBuffer* a_buf) override)
-// sub_1403abc50: copy 4 bytes from self->currentLoopTimer into buf via sub_140637e70, then tail-call sub_1403aafa0((BGSSceneAction*)self, arg1, buf)
-unsigned int BGSSceneActionDialogue::LoadBuffer(BGSScene* arg1, BGSLoadGameBuffer* buf) {
+// sub_1403abc50: copy 4 bytes from self->currentLoopTimer into buf via sub_140637e70, then tail-call sub_1403aafa0((BGSSceneAction*)self, sceneOwner, buf)
+unsigned int BGSSceneActionDialogue::LoadBuffer(BGSScene* sceneOwner /* src: GUESS (medium) */, BGSLoadGameBuffer* buf) {
     SKD_FN(1403abc50);
     buf->LoadDataEndian(&this->currentLoopTimer, 4);
-    return (unsigned int)(unsigned char)(this->BGSSceneAction::LoadBuffer(arg1, buf));
+    return (unsigned int)(unsigned char)(this->BGSSceneAction::LoadBuffer(sceneOwner, buf));
 }
 
 // sub_1403abca0  name: BGSSceneActionDialogue::SaveGame  // src: LE_MAP (?SaveGame@BGSSceneActionDialogue@@UAEXPAVBGSSaveFormBuffer@@@Z, matched by vtable slot 0xa of BGSSceneActionDialogue)

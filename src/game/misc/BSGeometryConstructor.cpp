@@ -396,19 +396,20 @@ void BSGeometryConstructor::AddSphere(float radius /* src: GUESS (medium) */, vo
 }
 
 // sub_1415723f0  name: BSGeometryConstructor::AddWireSphere  // src: FO4_PDB (?AddWireSphere@BSGeometryConstructor@@QEAAXMAEBVNiPoint3@@AEBVNiColorA@@AEBVNiMatrix3@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 10.1, 2.3 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415723f0: cloned from sub_141572390 (same instruction shape; address references re-pointed by shapeclone.py)
 // Builds a sphere-constructor object on the stack, forwards it to sub_141572fd0, then destroys it via sub_14158fb70.
 void BSGeometryConstructor::AddWireSphere(float radius /* src: GUESS (medium) */, void* arg3__p, void* arg4__p, void* arg5__p, int flags /* src: GUESS (low) */) {
     SKD_FN(1415723f0);
     Opaque_1415723f0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1415723f0_ctx*)this;
-    Opaque_1415723f0_arg3* arg3 /* src: GUESS (low) */ = (Opaque_1415723f0_arg3*)arg3__p;
-    Opaque_1415723f0_arg4* arg4 /* src: GUESS (low) */ = (Opaque_1415723f0_arg4*)arg4__p;
-    Opaque_1415723f0_arg5* arg5 /* src: GUESS (low) */ = (Opaque_1415723f0_arg5*)arg5__p;
+    Opaque_1415723f0_arg3* center /* src: GUESS (low) */ = (Opaque_1415723f0_arg3*)arg3__p;
+    Opaque_1415723f0_arg4* color /* src: GUESS (low) */ = (Opaque_1415723f0_arg4*)arg4__p;
+    Opaque_1415723f0_arg5* rotation /* src: GUESS (low) */ = (Opaque_1415723f0_arg5*)arg5__p;
     SphereCtorObj_1415723f0 sphere;  // src: GUESS (medium) sphere-constructor object on stack
     sphere.vt = (void**)BSSphereConstructor_vftable;
     sphere.f = radius;
     sphere.i = flags;
-    BSGeometryConstructor_AddWireShape(ctx, &sphere, arg3, arg4, arg5);
+    BSGeometryConstructor_AddWireShape(ctx, &sphere, center, color, rotation);
 }
 
 // sub_1415724c0  name: BSGeometryConstructor::AddCone  // src: LE_MAP (?AddCone@BSGeometryConstructor@@QAEXMMMABVNiPoint3@@ABVNiColorA@@ABVNiMatrix3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -429,24 +430,25 @@ void BSGeometryConstructor::AddCone(float radius /* src: GUESS (low) */, float h
 }
 
 // sub_141572530  name: BSGeometryConstructor::AddCapsule  // src: FO4_PDB (?AddCapsule@BSGeometryConstructor@@QEAAXMMAEBVNiPoint3@@AEBVNiColorA@@AEBVNiMatrix3@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 3.3)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_141572530: build BSCapsuleConstructor record on stack, call sub_141572e80, then release via sub_14158fb70.
 void BSGeometryConstructor::AddCapsule(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, void* a4__p, void* a5__p, void* a6__p) {
     SKD_FN(141572530);
     Opaque_141572530_ctx* ctx /* src: GUESS (low) */ = (Opaque_141572530_ctx*)this;
-    Opaque_141572530_a4* a4 = (Opaque_141572530_a4*)a4__p;
-    Opaque_141572530_a5* a5 = (Opaque_141572530_a5*)a5__p;
-    Opaque_141572530_a6* a6 = (Opaque_141572530_a6*)a6__p;
+    Opaque_141572530_a4* center = (Opaque_141572530_a4*)a4__p;
+    Opaque_141572530_a5* color = (Opaque_141572530_a5*)a5__p;
+    Opaque_141572530_a6* rotation = (Opaque_141572530_a6*)a6__p;
     CapsuleCtorRec r;
     r.vt = (void**)BSCapsuleConstructor_vftable;
     r.x = x;
     r.y = y;
     r.n = 0xA;
-    ((void (*)(void* a1, void* a2, void* a3, void* a4, void* a5))BSGeometryConstructor_AddShape)(ctx, &r, a4, a5, a6);
+    ((void (*)(void* a1, void* a2, void* a3, void* center, void* color))BSGeometryConstructor_AddShape)(ctx, &r, center, color, rotation);
 }
 
 // sub_141572990  name: BSGeometryConstructor::AddBox  // src: FO4_PDB (order: between 141572270 and 141572a70; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 86, here 96)
 // sub_141572990: build a BSBoxConstructor temp from 3 ints, forward to sub_141572e80, dtor via sub_14158fb70.
-void BSGeometryConstructor::AddBox(int* extents /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, long long extra /* src: GUESS (low) */) {
+void BSGeometryConstructor::AddBox(int* extents /* src: GUESS (medium) */, void* center /* src: GUESS (low) */, void* color /* src: GUESS (low) */, long long extra /* src: GUESS (low) */) {
     SKD_FN(141572990);
     Opaque_141572990_ctx* ctx /* src: GUESS (low) */ = (Opaque_141572990_ctx*)this;
     BoxTmp box;  // src: GUESS (medium) - temp copied from extents
@@ -454,7 +456,7 @@ void BSGeometryConstructor::AddBox(int* extents /* src: GUESS (medium) */, void*
     box.v[0] = extents[0];
     box.v[1] = extents[1];
     box.v[2] = extents[2];
-    ((void (*)(void* a1, void* a2, void* a3, void* a4, void* a5))BSGeometryConstructor_AddShape)(ctx, &box, arg3, arg4, (void*)extra);
+    ((void (*)(void* a1, void* a2, void* a3, void* a4, void* a5))BSGeometryConstructor_AddShape)(ctx, &box, center, color, (void*)extra);
 }
 
 // sub_141572a00  name: BSGeometryConstructor::AddWireBox  // src: FO4_PDB (order: between 141572270 and 141572a70; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 86, here 96)
@@ -512,20 +514,21 @@ void BSGeometryConstructor::AddCircle(float radius /* src: GUESS (medium) */, lo
 }
 
 // sub_141572d40  name: BSGeometryConstructor::AddRing  // src: FO4_PDB (BSGeometryConstructor::AddRing, vtref sim 0.71)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141572d40: builds a BSRingConstructor on the stack (vtbl, a3, a2, 10), calls sub_141572e80, then runs its dtor.
 void BSGeometryConstructor::AddRing(float ringA /* src: GUESS (low) */, float ringB /* src: GUESS (low) */, void* a4__p, void* a5__p, void* a6__p) {
     SKD_FN(141572d40);
     Opaque_141572d40_owner* owner /* src: GUESS (low) */ = (Opaque_141572d40_owner*)this;
-    Opaque_141572d40_a4* a4 = (Opaque_141572d40_a4*)a4__p;
-    Opaque_141572d40_a5* a5 = (Opaque_141572d40_a5*)a5__p;
-    Opaque_141572d40_a6* a6 = (Opaque_141572d40_a6*)a6__p;
+    Opaque_141572d40_a4* center = (Opaque_141572d40_a4*)a4__p;
+    Opaque_141572d40_a5* color = (Opaque_141572d40_a5*)a5__p;
+    Opaque_141572d40_a6* rotation = (Opaque_141572d40_a6*)a6__p;
     RingCtorObj ring(ringA, ringB);  // src: GUESS (low)
-    ((void (*)(void* a1, void* a2, void* a3, void* a4, void* a5))BSGeometryConstructor_AddShape)(owner, &ring, a4, a5, a6);  // src: GUESS (low)
+    ((void (*)(void* a1, void* a2, void* a3, void* center, void* color))BSGeometryConstructor_AddShape)(owner, &ring, center, color, rotation);  // src: GUESS (low)
 }
 
 // sub_141572db0  name: BSGeometryConstructor::AddQuad  // src: FO4_PDB (BSGeometryConstructor::AddQuad, vtref sim 0.75)
 // BSFlatQuadConstructor-style init: build quad object (vtable + 2 floats), call sub_141572e80 then sub_14158fb70.
-void BSGeometryConstructor::AddQuad(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, long long arg4 /* src: GUESS (low) */, __int64 arg5 /* src: GUESS (low) */, __int64 arg6 /* src: GUESS (low) */) {
+void BSGeometryConstructor::AddQuad(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, long long center /* src: GUESS (low) */, __int64 color /* src: GUESS (low) */, __int64 rotation /* src: GUESS (low) */) {
     SKD_FN(141572db0);
     Opaque_141572db0_target* target /* src: GUESS (low) */ = (Opaque_141572db0_target*)this;
     Quad q;
@@ -533,7 +536,7 @@ void BSGeometryConstructor::AddQuad(float x /* src: GUESS (medium) */, float y /
         q.vt = (void**)BSFlatQuadConstructor_vftable;
         q.x = x;
         q.y = y;
-        ((void (*)(void* target /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, __int64 arg5 /* src: GUESS (low) */, __int64 arg6 /* src: GUESS (low) */))BSGeometryConstructor_AddShape)(target, &q, (void*)arg4, arg5, arg6);
+        ((void (*)(void* target /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, void* center /* src: GUESS (low) */, __int64 color /* src: GUESS (low) */, __int64 rotation /* src: GUESS (low) */))BSGeometryConstructor_AddShape)(target, &q, (void*)center, color, rotation);
     } catch (...) {
         throw;
     }
@@ -623,6 +626,7 @@ __int64 BSGeometryConstructor::AddTriangle(float* srcData /* src: GUESS (medium)
 }
 
 // sub_1415731e0  name: BSGeometryConstructor::AddWireQuad  // src: FO4_PDB (?AddWireQuad@BSGeometryConstructor@@QEAAXPEBVNiPoint3@@AEBVNiColorA@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.6, 2.9 above the next one)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1415731e0: builds a 5-vertex closed loop on the stack and submits to sub_14158f6f0
 void* BSGeometryConstructor::AddWireQuad(const float* pts /* src: GUESS (low) */, void* tint__p) {
     SKD_FN(1415731e0);
@@ -632,27 +636,27 @@ void* BSGeometryConstructor::AddWireQuad(const float* pts /* src: GUESS (low) */
     __m128 colors[5];  // src: GUESS (medium)
     FlagBuf5 flags;  // src: GUESS (medium)
 
-    float x0 = pts[0];  // src: GUESS (medium)
-    float y0 = pts[1];  // src: GUESS (medium)
-    float z0 = pts[2];  // src: GUESS (medium)
+    float firstX = pts[0];  // src: GUESS (medium)
+    float firstY = pts[1];  // src: GUESS (medium)
+    float firstZ = pts[2];  // src: GUESS (medium)
 
-    __m128 m1 = _mm_loadu_ps(pts + 3);  // src: GUESS (low)
-    __m128 m2 = _mm_loadu_ps(pts + 7);  // src: GUESS (low)
-    float z3 = pts[11];  // src: GUESS (low)
+    __m128 middleFirst = _mm_loadu_ps(pts + 3);  // src: GUESS (low)
+    __m128 middleSecond = _mm_loadu_ps(pts + 7);  // src: GUESS (low)
+    float lastZ = pts[11];  // src: GUESS (low)
 
     flags.f0_3 = 0x01010101;
     flags.f4 = 0;
 
     // p4 repeats p0 so the 5-vertex list forms a closed loop
-    verts.p0x = x0;
-    verts.p0y = y0;
-    verts.p0z = z0;
-    verts.mid1 = m1;
-    verts.mid2 = m2;
-    verts.p3z = z3;
-    verts.p4x = x0;
-    verts.p4y = y0;
-    verts.p4z = z0;
+    verts.p0x = firstX;
+    verts.p0y = firstY;
+    verts.p0z = firstZ;
+    verts.mid1 = middleFirst;
+    verts.mid2 = middleSecond;
+    verts.p3z = lastZ;
+    verts.p4x = firstX;
+    verts.p4y = firstY;
+    verts.p4z = firstZ;
 
     // same tint for every vertex in the loop
     __m128 c = _mm_loadu_ps((const float*)tint);  // src: GUESS (low)
@@ -666,6 +670,7 @@ void* BSGeometryConstructor::AddWireQuad(const float* pts /* src: GUESS (low) */
 }
 
 // sub_1415732a0  name: BSGeometryConstructor::AddAxisArrows  // src: LE_MAP (?AddAxisArrows@BSGeometryConstructor@@QAEXABVNiPoint3@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415732a0: draws 3D coordinate axes and X/Y/Z axis labels from origin point a2 scaled by a3
 __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
     SKD_FN(1415732a0);
@@ -688,27 +693,27 @@ __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium
     color[3] = kFloat_1_copy10;
     sub_14158f5b0(ctx, reinterpret_cast<int*>(origin), reinterpret_cast<int*>(pEnd), &colorVec);
 
-    float x0 = pEnd[0];  // src: GUESS (low)
-    float y0 = pEnd[1];  // src: GUESS (low)
-    float z0 = pEnd[2] + labelStep;  // src: GUESS (low)
-    pStart[0] = x0 - labelStep;
-    pStart[1] = y0;
-    pStart[2] = z0;
-    pEnd[0] = x0 + labelStep;
-    pEnd[2] = z0;
+    float zTipX = pEnd[0];  // src: GUESS (low)
+    float zTipY = pEnd[1];  // src: GUESS (low)
+    float zLabelZ = pEnd[2] + labelStep;  // src: GUESS (low)
+    pStart[0] = zTipX - labelStep;
+    pStart[1] = zTipY;
+    pStart[2] = zLabelZ;
+    pEnd[0] = zTipX + labelStep;
+    pEnd[2] = zLabelZ;
     sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
     float doubleStep = labelStep + labelStep;  // src: GUESS (low)
     pEnd[2] = pEnd[2] + doubleStep;
     sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
-    float x1 = pEnd[0];  // src: GUESS (low)
-    float y1 = pEnd[1];  // src: GUESS (low)
-    float z1 = pEnd[2];  // src: GUESS (low)
-    pStart[0] = x1;
-    pStart[1] = y1;
-    pStart[2] = z1;
-    pEnd[0] = x1 - doubleStep;
+    float zLabelEndX = pEnd[0];  // src: GUESS (low)
+    float zLabelEndY = pEnd[1];  // src: GUESS (low)
+    float zLabelEndZ = pEnd[2];  // src: GUESS (low)
+    pStart[0] = zLabelEndX;
+    pStart[1] = zLabelEndY;
+    pStart[2] = zLabelEndZ;
+    pEnd[0] = zLabelEndX - doubleStep;
     sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
     pEnd[0] = axisLen + origin[0];
@@ -717,14 +722,14 @@ __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium
     colorVec = _mm_loadu_ps(reinterpret_cast<const float*>(&g_BSGeometryConstructor_AddAxisArrows_vector));
     sub_14158f5b0(ctx, reinterpret_cast<int*>(origin), reinterpret_cast<int*>(pEnd), &colorVec);
 
-    float x2 = pEnd[0] + labelStep;  // src: GUESS (low)
-    float y2 = pEnd[1];  // src: GUESS (low)
-    float z2 = pEnd[2] - labelStep;  // src: GUESS (low)
-    pEnd[0] = x2;
-    pEnd[2] = z2;
-    pStart[0] = x2 + labelStep;
-    pStart[1] = y2;
-    pStart[2] = doubleStep + z2;
+    float xLabelX = pEnd[0] + labelStep;  // src: GUESS (low)
+    float xLabelY = pEnd[1];  // src: GUESS (low)
+    float xLabelZ = pEnd[2] - labelStep;  // src: GUESS (low)
+    pEnd[0] = xLabelX;
+    pEnd[2] = xLabelZ;
+    pStart[0] = xLabelX + labelStep;
+    pStart[1] = xLabelY;
+    pStart[2] = doubleStep + xLabelZ;
     sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
     pStart[2] = pStart[2] - doubleStep;
@@ -740,14 +745,14 @@ __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium
     color[3] = 0.0f;
     sub_14158f5b0(ctx, reinterpret_cast<int*>(origin), reinterpret_cast<int*>(pEnd), &colorVec);
 
-    float x3 = pEnd[0];  // src: GUESS (low)
-    float y3 = pEnd[1] + labelStep;  // src: GUESS (low)
-    float z3 = pEnd[2] - labelStep;  // src: GUESS (low)
-    pStart[0] = x3;
-    pStart[1] = y3;
-    pStart[2] = z3 + labelStep;
-    pEnd[1] = y3;
-    pEnd[2] = z3;
+    float yLabelX = pEnd[0];  // src: GUESS (low)
+    float yLabelY = pEnd[1] + labelStep;  // src: GUESS (low)
+    float yLabelZ = pEnd[2] - labelStep;  // src: GUESS (low)
+    pStart[0] = yLabelX;
+    pStart[1] = yLabelY;
+    pStart[2] = yLabelZ + labelStep;
+    pEnd[1] = yLabelY;
+    pEnd[2] = yLabelZ;
     sub_14158f5b0(ctx, reinterpret_cast<int*>(pStart), reinterpret_cast<int*>(pEnd), &colorVec);
 
     pEnd[1] = pStart[1];
@@ -779,12 +784,13 @@ void BSGeometryConstructor::SetCylinderShape(float radius /* src: GUESS (medium)
 }
 
 // sub_141572bd0  name: BSGeometryConstructor::CastBSArrowSweep  // src: GUESS (confidence: low) (builds a temp arrow from start point, direction and a4 radius, then forwards it to sub_141572e80)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141572bd0: builds a BSArrowConstructor temp from two points + a4, calls sub_141572e80, then destroys the temp.
 void BSGeometryConstructor::CastBSArrowSweep(float* start /* src: GUESS (medium) */, float* end /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, void* a5__p, void* a6__p) {
     SKD_FN(141572bd0);
     Opaque_141572bd0_owner* owner /* src: GUESS (low) */ = (Opaque_141572bd0_owner*)this;
-    Opaque_141572bd0_a5* a5 = (Opaque_141572bd0_a5*)a5__p;
-    Opaque_141572bd0_a6* a6 = (Opaque_141572bd0_a6*)a6__p;
+    Opaque_141572bd0_a5* color = (Opaque_141572bd0_a5*)a5__p;
+    Opaque_141572bd0_a6* rotation = (Opaque_141572bd0_a6*)a6__p;
     ArrowTmp arrow;  // src: GUESS (medium) temp arrow passed to sub_141572e80
     float dz = end[2] - start[2];
     float dy = end[1] - start[1];
@@ -794,7 +800,7 @@ void BSGeometryConstructor::CastBSArrowSweep(float* start /* src: GUESS (medium)
     arrow.dx = dx;
     arrow.dy = dy;
     arrow.dz = dz;
-    ((void (*)(void* a1, void* a2, void* a3, void* a4, void* a5))BSGeometryConstructor_AddShape)(owner, &arrow, start, a5, a6);
+    ((void (*)(void* a1, void* a2, void* a3, void* a4, void* color))BSGeometryConstructor_AddShape)(owner, &arrow, start, color, rotation);
 }
 
 // sub_141573640  name: BSGeometryConstructor::SetParentNode  // src: FO4_PDB (?SetParentNode@BSGeometryConstructor@@QEAAXPEAVNiNode@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 5.7 above the next one)

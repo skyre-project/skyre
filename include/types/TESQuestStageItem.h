@@ -32,7 +32,7 @@ struct TESQuestStageItem {
     SKD_METHOD long long Resolve(bool skipCheck /* src: GUESS (medium) (caller flag; when clear, runs the lookup first) */); // sub_1403e1f60
     SKD_METHOD char* Construct();                       // sub_1403e1aa0
     SKD_METHOD bool Load(TESFile* stream /* src: GUESS (medium) */); // sub_1403e1b10
-    SKD_METHOD TESQuest* InitItem(TESForm* arg2 /* src: GUESS (low) */, char* arg3 /* src: GUESS (low) */); // sub_1403e1bd0
+    SKD_METHOD TESQuest* InitItem(TESForm* hostObj /* src: GUESS (low) */, char* stageHolder /* src: GUESS (low) */); // sub_1403e1bd0
 };
 
 static_assert(sizeof(TESQuestStageItem) == 0x28, "TESQuestStageItem layout");

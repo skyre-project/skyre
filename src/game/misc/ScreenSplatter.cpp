@@ -436,45 +436,46 @@ void ScreenSplatter::Update(ScreenSplatter* self) {
 }
 
 // sub_14024cdd0  name: ScreenSplatter::CreateGeometry  // src: LE_MAP (?CreateGeometry@ScreenSplatter@@SAPAVNiNode@@G@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14024cdd0: constructs a dual-mesh billboard/particle node with 4*count vertices and 6*count indices
 // static
-NiObjectNET* ScreenSplatter::CreateGeometry(ScreenSplatter* a1, unsigned short a2) {
+NiObjectNET* ScreenSplatter::CreateGeometry(ScreenSplatter* source /* src: GUESS (medium) */, unsigned short count /* src: GUESS (medium) */) {
     SKD_FN(14024cdd0);
     NodeObj_14024cdd0* root = new NodeObj_14024cdd0();
-    unsigned int numVerts = 4u * (unsigned int)a2;
+    unsigned int numVerts = 4u * (unsigned int)count;
 
     Vec3Buf pos1(numVerts);
-    Vec2Buf uv1(numVerts);
-    size_t numIdx = 6u * (unsigned int)a2;
+    Vec2Buf texCoords(numVerts);
+    size_t numIdx = 6u * (unsigned int)count;
     uint16_t* idx1 = (uint16_t*)(new IdxElem[numIdx]);
 
     Vec3Buf pos2(numVerts);
-    Vec2Buf uv2(numVerts);
+    Vec2Buf flareCoords(numVerts);
     uint16_t* idx2 = (uint16_t*)(new IdxElem[numIdx]);
 
     float* pPos1 = (float*)pos1.p;
-    float* pUv1 = (float*)uv1.p;
+    float* pUv1 = (float*)texCoords.p;
     float* pPos2 = (float*)pos2.p;
-    float* pUv2 = (float*)uv2.p;
+    float* pUv2 = (float*)flareCoords.p;
 
-    for (unsigned short i = 0; i < a2; ++i) {
-        float offX = ((float)NextRand() * kFloat_4p656613em10 - kFloat_1_copy10) * a1->wRadius;
-        float offY = ((float)NextRand() * kFloat_4p656613em10 - kFloat_1_copy10) * a1->hRadius;
+    for (unsigned short i = 0; i < count; ++i) {
+        float offX = ((float)NextRand() * kFloat_4p656613em10 - kFloat_1_copy10) * source->wRadius;
+        float offY = ((float)NextRand() * kFloat_4p656613em10 - kFloat_1_copy10) * source->hRadius;
 
         float max1 = fBloodSplatterMaxSize;
         float min1 = fBloodSplatterMinSize;
-        unsigned r1 = NextRand();
-        float scaleX = (max1 - min1) * (float)(uint64_t)r1 * kFloat_2p328306em10 + min1;
+        unsigned sizeRoll = NextRand();
+        float scaleX = (max1 - min1) * (float)(uint64_t)sizeRoll * kFloat_2p328306em10 + min1;
 
         float max2 = fBloodSplatterMaxOpacity;
         float min2 = fBloodSplatterMinOpacity;
-        unsigned r2 = NextRand();
-        float scaleZ = (max2 - min2) * (float)(uint64_t)r2 * kFloat_2p328306em10 + min2;
+        unsigned opacityRoll = NextRand();
+        float scaleZ = (max2 - min2) * (float)(uint64_t)opacityRoll * kFloat_2p328306em10 + min2;
 
         float max3 = fBloodSplatterMaxOpacity2;
         float min3 = fBloodSplatterMinOpacity2;
-        unsigned r3 = NextRand();
-        float scaleZAlt = (max3 - min3) * (float)(uint64_t)r3 * kFloat_2p328306em10 + min3;
+        unsigned altOpacityRoll = NextRand();
+        float scaleZAlt = (max3 - min3) * (float)(uint64_t)altOpacityRoll * kFloat_2p328306em10 + min3;
 
         Mat33 mat = *(const Mat33*)NiMatrix3_IDENTITY;
         float prob = fBloodSplatterOpacityChance;
@@ -557,15 +558,15 @@ NiObjectNET* ScreenSplatter::CreateGeometry(ScreenSplatter* a1, unsigned short a
         idx2[iBase + 5] = vBaseIdx + 3;
     }
 
-    unsigned int numTris = 2u * (unsigned int)a2;
+    unsigned int numTris = 2u * (unsigned int)count;
     typedef void* (*CreateTriShapeFn)(void*, unsigned int, unsigned int, void*, void*, void*, void*);
 
     BSShaderResourceManager* factory1 = (BSShaderResourceManager*)IRendererResourceManager_pInstance;
     BSGeometry* geom1 = (BSGeometry*)((void* (*)(void*, unsigned int, unsigned int, void*, void*, void*, void*))(*(const IRendererResourceManager_vtbl**)factory1)->CreateTriShape)(factory1, numTris, numVerts, pPos1, pUv1, nullptr, idx1);
 
     PropObj* prop1 = new PropObj();
-    AssignRef((volatile long**)&((Struct_14024cdd0_prop1*)prop1)->unk88, (volatile long*)a1->textures[1]);
-    AssignRef((volatile long**)&((Struct_14024cdd0_prop1*)prop1)->unk90, (volatile long*)a1->textures[0]);
+    AssignRef((volatile long**)&((Struct_14024cdd0_prop1*)prop1)->unk88, (volatile long*)source->textures[1]);
+    AssignRef((volatile long**)&((Struct_14024cdd0_prop1*)prop1)->unk90, (volatile long*)source->textures[0]);
     if (prop1)
         ((NiShadeProperty*)prop1)->SetupGeometry(geom1);
     AssignRef((volatile long**)&geom1->shaderProperty, (volatile long*)prop1);
@@ -575,7 +576,7 @@ NiObjectNET* ScreenSplatter::CreateGeometry(ScreenSplatter* a1, unsigned short a
     BSGeometry* geom2 = (BSGeometry*)((void* (*)(void*, unsigned int, unsigned int, void*, void*, void*, void*))(*(const IRendererResourceManager_vtbl**)factory2)->CreateTriShape)(factory2, numTris, numVerts, pPos2, pUv2, nullptr, idx2);
 
     PropObj* prop2 = new PropObj();
-    AssignRef((volatile long**)&((Struct_14024cdd0_prop2*)prop2)->unk98, (volatile long*)a1->textures[2]);
+    AssignRef((volatile long**)&((Struct_14024cdd0_prop2*)prop2)->unk98, (volatile long*)source->textures[2]);
     if (prop2)
         ((NiShadeProperty*)prop2)->SetupGeometry(geom2);
     AssignRef((volatile long**)&geom2->shaderProperty, (volatile long*)prop2);

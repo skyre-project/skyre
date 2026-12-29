@@ -23,6 +23,7 @@ extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* out, const float* po
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
 
 // sub_1404db070  name: Pathing::GetPathingCell  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404db070 -- under alloc tag 0x4b: build a (lo,hi) key from d / c / b and submit via sub_1404db240
 bool Pathing::GetPathingCell(void* b, TESObjectCELL* cell /* src: GUESS (high) */, TESWorldSpace* worldSpace /* src: GUESS (high) */, void* e) {
     SKD_FN(1404db070);
@@ -39,9 +40,9 @@ bool Pathing::GetPathingCell(void* b, TESObjectCELL* cell /* src: GUESS (high) *
         if (cell != 0) {
             if ((*(unsigned char*)&cell->cellFlags & 1) == 0 && cell->worldSpace != nullptr) {
                 key.lo = ((TESWorldSpace*)cell->worldSpace)->formID;
-                unsigned w1, w2;  // src: GUESS (low) -- sub_1402bc660 stores a dword through rdx and r8 (only the low words are used)
-                TESObjectCELL_GetDataXandY(cell, &w1, &w2);
-                key.hi = ((unsigned)(unsigned short)w1 << 16) | (unsigned short)w2;
+                unsigned cellCoordX, w2;  // src: GUESS (low) -- sub_1402bc660 stores a dword through rdx and r8 (only the low words are used)
+                TESObjectCELL_GetDataXandY(cell, &cellCoordX, &w2);
+                key.hi = ((unsigned)(unsigned short)cellCoordX << 16) | (unsigned short)w2;
             } else {
                 key.hi = cell->formID;
             }

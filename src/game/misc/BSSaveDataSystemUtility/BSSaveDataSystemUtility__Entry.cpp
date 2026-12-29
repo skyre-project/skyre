@@ -145,6 +145,7 @@ void BSSaveDataSystemUtility__Entry::Destruct() {
 }
 
 // sub_14159bbc0  name: BSSaveDataSystemUtility::Entry::ParseFileName  // src: GUESS (confidence: medium) (splits path on '_' and '.', validates tokens, writes saveTypeName, saveNumber, characterID, modded, )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14159bbc0: parses a savegame filename into metadata fields on the save descriptor
 void BSSaveDataSystemUtility__Entry::ParseFileName(const char* path /* src: GUESS (high) */) {
     SKD_FN(14159bbc0);
@@ -175,8 +176,8 @@ void BSSaveDataSystemUtility__Entry::ParseFileName(const char* path /* src: GUES
         if (!*(uint8_t*)&this->fileNameValid)
             return;
 
-        const char* s0 = arr.data[0].data;
-        const char* first = s0 ? s0 : def;  // src: GUESS (medium) first token, save type prefix
+        const char* firstToken = arr.data[0].data;
+        const char* first = firstToken ? firstToken : def;  // src: GUESS (medium) first token, save type prefix
         uint64_t prefixLen;  // src: GUESS (medium) length of matched save type prefix
         if (BGSSaveLoadManager_IsSaveFileNameAutosave(first)) {
             this->saveTypeName.data = str_Autosave;
@@ -202,11 +203,11 @@ check_valid:
         return;
 
     {
-        const char* s1 = arr.data[1].data;  // src: GUESS (medium) character id token
-        this->characterID = strtoul(s1 ? s1 : def, nullptr, 16);
+        const char* characterHexText = arr.data[1].data;  // src: GUESS (medium) character id token
+        this->characterID = strtoul(characterHexText ? characterHexText : def, nullptr, 16);
 
-        const char* s2 = arr.data[2].data;  // src: GUESS (medium) modded flag token
-        *(uint8_t*)&this->modded = strtoul(s2 ? s2 : def, nullptr, 10) & 1;
+        const char* moddedText = arr.data[2].data;  // src: GUESS (medium) modded flag token
+        *(uint8_t*)&this->modded = strtoul(moddedText ? moddedText : def, nullptr, 10) & 1;
 
         const char* sLast = arr.data[arr.base.size - 1].data;  // src: GUESS (medium) last token
         this->unk168 = strtoul(sLast ? sLast : def, nullptr, 10);
@@ -236,24 +237,24 @@ check_valid:
             BSString_Set_0d710(&ts.s, dp ? dp : def, 4);
             strtoul(ts.s.data ? ts.s.data : def, nullptr, 10);
 
-            const char* p1 = arr.data[arr.base.size - 1].data;  // src: GUESS (low) date piece
-            BSString_Set_0d710(&ts.s, (p1 ? p1 : def) + 4, 2);
+            const char* monthText = arr.data[arr.base.size - 1].data;  // src: GUESS (low) date piece
+            BSString_Set_0d710(&ts.s, (monthText ? monthText : def) + 4, 2);
             strtoul(ts.s.data ? ts.s.data : def, nullptr, 10);
 
-            const char* p2 = arr.data[arr.base.size - 1].data;  // src: GUESS (low) date piece
-            BSString_Set_0d710(&ts.s, (p2 ? p2 : def) + 6, 2);
+            const char* dayText = arr.data[arr.base.size - 1].data;  // src: GUESS (low) date piece
+            BSString_Set_0d710(&ts.s, (dayText ? dayText : def) + 6, 2);
             strtoul(ts.s.data ? ts.s.data : def, nullptr, 10);
 
-            const char* p3 = arr.data[arr.base.size - 1].data;  // src: GUESS (low) date piece
-            BSString_Set_0d710(&ts.s, (p3 ? p3 : def) + 8, 2);
+            const char* hourText = arr.data[arr.base.size - 1].data;  // src: GUESS (low) date piece
+            BSString_Set_0d710(&ts.s, (hourText ? hourText : def) + 8, 2);
             strtoul(ts.s.data ? ts.s.data : def, nullptr, 10);
 
-            const char* p4 = arr.data[arr.base.size - 1].data;  // src: GUESS (low) date piece
-            BSString_Set_0d710(&ts.s, (p4 ? p4 : def) + 10, 2);
+            const char* minuteText = arr.data[arr.base.size - 1].data;  // src: GUESS (low) date piece
+            BSString_Set_0d710(&ts.s, (minuteText ? minuteText : def) + 10, 2);
             strtoul(ts.s.data ? ts.s.data : def, nullptr, 10);
 
-            const char* p5 = arr.data[arr.base.size - 1].data;  // src: GUESS (low) date piece
-            BSString_Set_0d710(&ts.s, (p5 ? p5 : def) + 12, 2);
+            const char* secondText = arr.data[arr.base.size - 1].data;  // src: GUESS (low) date piece
+            BSString_Set_0d710(&ts.s, (secondText ? secondText : def) + 12, 2);
             strtoul(ts.s.data ? ts.s.data : def, nullptr, 10);
         }
 

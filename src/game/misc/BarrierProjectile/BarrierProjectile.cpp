@@ -827,13 +827,13 @@ long long BarrierProjectile::OnLeaveCollidable(long long collidable /* src: GUES
 
 // sub_1407dfa20  name: BarrierProjectile::OnLeaveBarrier  // src: FO4_PDB (?OnLeaveBarrier@BarrierProjectile@@QEAAXI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1407dfa20: clear 0x80000000 on matching children of a1->0x160, remove entry a2 from list a1+0x1f8, release handle.
-void BarrierProjectile::OnLeaveBarrier(unsigned int a2) {
+// sub_1407dfa20: clear 0x80000000 on matching children of a1->0x160, remove entry index from list a1+0x1f8, release handle.
+void BarrierProjectile::OnLeaveBarrier(unsigned int index /* src: GUESS (medium) */) {
     SKD_FN(1407dfa20);  // src: GUESS (confidence: medium) (read off the code: a1 -> BarrierProjectile)
     RefGuard g;
     g.p = 0;
     unsigned int innerIndex = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(&((unsigned long long*)this->collisionData.data)[(unsigned __int64)a2], &g.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&((unsigned long long*)this->collisionData.data)[(unsigned __int64)index], &g.p);
     if (g.p) {
         Opaque_1407dfa20_v6* magicTarget = (Opaque_1407dfa20_v6*)(*(void* (**)(void*))(*(char**)g.p + 0x2e8))(g.p);
         if (magicTarget) {
@@ -855,10 +855,10 @@ void BarrierProjectile::OnLeaveBarrier(unsigned int a2) {
         }
     }
     unsigned int cnt = 1;
-    unsigned int e = this->collisionData.size - a2 - 1;
+    unsigned int e = this->collisionData.size - index - 1;
     if (e < cnt)
         cnt = e;
     unsigned int src = this->collisionData.size - cnt;
-    BSTArrayBase_MoveItems(&this->collisionData.size, this->collisionData.data, a2, src, cnt, 8);
+    BSTArrayBase_MoveItems(&this->collisionData.size, this->collisionData.data, index, src, cnt, 8);
     --this->collisionData.size;
 }

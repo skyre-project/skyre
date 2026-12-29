@@ -133,7 +133,7 @@ __forceinline Pair MakePair(const BSFixedString& s) {
 extern "C" Pair* sub_140ec2170_ret(Pair* __return_storage_ptr__, const BSFixedString* str);
 #pragma comment(linker, "/alternatename:sub_140ec2170_ret=sub_140ec2170")
 
-extern "C" bool sub_14037ff20(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* reserved /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
+extern "C" bool sub_14037ff20(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* container /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* reserved /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
     char paramStr3[512];  // src: GUESS (medium) third script parameter string
     char paramStr2[512];  // src: GUESS (medium) second script parameter string
     char paramStr1[512];  // src: GUESS (medium) first script parameter string
@@ -145,7 +145,7 @@ extern "C" bool sub_14037ff20(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
     paramStr1[0] = 0;
     fileBase[0] = 0;
 
-    if (self && !Script_ParseParameters((char*)self, (char*)data, off, a3, (long long)a4, script, (long long)ctx, fileBase, paramStr1, paramStr2, paramStr3)) {
+    if (self && !Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)container, script, (long long)ctx, fileBase, paramStr1, paramStr2, paramStr3)) {
         return false;
     }
 

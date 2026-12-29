@@ -65,10 +65,11 @@ MovementHandlerAgent* MovementHandlerAgent::DeletingDtor(unsigned int freeMemory
 }
 
 // sub_141223f90  name: MovementHandlerAgent::GetHandlerAgentType  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of IMovementHandlerAgent; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: low) (named from their use)
 void MovementHandlerAgent::GetHandlerAgentType() {
     SKD_FN(141223f90);
     char* a = (char*)this;
-    char* t1 = ((Struct_141223f90_a*)a)[-1].unk00;
-    ((void (*)(char*))((const MovementAgent_vtbl*)t1)->GetAgentType)((a - 0x18));  // class: GUESS (confidence: medium) (read, not recorded)
+    char* owner = ((Struct_141223f90_a*)a)[-1].unk00;
+    ((void (*)(char*))((const MovementAgent_vtbl*)owner)->GetAgentType)((a - 0x18));  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }

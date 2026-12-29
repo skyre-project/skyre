@@ -33,7 +33,7 @@ struct BSRagdollContactListenerModifierInterface : public BSIRagdollContactListe
     SKD_METHOD BSRagdollContactListenerModifierInterface* Construct();     // sub_1407dc930
     SKD_METHOD BSRagdollContactListenerModifierInterface* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407dcf90
     SKD_METHOD void ProcessQueue();                     // sub_1407dc990
-    SKD_METHOD void ModifyListenerAttachmentImpl_1407dcc30(char* a2, BSRagdollContactListenerModifier* a3, bool a4); // sub_1407dcc30
+    SKD_METHOD void ModifyListenerAttachmentImpl_1407dcc30(char* attachment /* src: GUESS (medium) */, BSRagdollContactListenerModifier* modifier /* src: GUESS (medium) */, bool isAttaching /* src: GUESS (medium) */); // sub_1407dcc30
 };
 
 static_assert(sizeof(BSRagdollContactListenerModifierInterface) == 0x8, "BSRagdollContactListenerModifierInterface layout");

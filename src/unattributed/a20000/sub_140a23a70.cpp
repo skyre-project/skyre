@@ -136,16 +136,17 @@ struct ScopedVariant {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140a23a70(volatile long* vm /* src: GUESS (medium) */, unsigned int stackID /* src: GUESS (medium) */, void* unused /* src: GUESS (high) */, TESObjectREFR* ref1 /* src: GUESS (medium) */, char* const* node1Name /* src: GUESS (medium) */, TESObjectREFR* ref2 /* src: GUESS (medium) */, char* const* node2Name /* src: GUESS (medium) */) {
     (void)unused;
     if (ref1 && ref2 && (unsigned int)BSFixedString_length((void*)node1Name) && (unsigned int)BSFixedString_length((void*)node2Name)) {
-        unsigned int h1;  // src: GUESS (medium)
-        unsigned int h2;  // src: GUESS (medium)
-        ref1->GetHandle(&h1);
-        ref2->GetHandle(&h2);
+        unsigned int firstHandle;  // src: GUESS (medium)
+        unsigned int secondHandle;  // src: GUESS (medium)
+        ref1->GetHandle(&firstHandle);
+        ref2->GetHandle(&secondHandle);
         // Functor holds its own reference; FunctorPtr releases it after dispatch.
         AddRemoveConstraintFunctor* func = new AddRemoveConstraintFunctor(
-            stackID, (void* const*)node1Name, (void* const*)node2Name, h1, h2, vm);  // src: GUESS (medium)
+            stackID, (void* const*)node1Name, (void* const*)node2Name, firstHandle, secondHandle, vm);  // src: GUESS (medium)
         FunctorPtr sp(func);  // src: GUESS (medium)
         return GameVM_pInstance->QueuePostRenderCall(&sp.ptr);
     }

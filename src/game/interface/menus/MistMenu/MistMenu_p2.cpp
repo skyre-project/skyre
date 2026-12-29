@@ -242,6 +242,7 @@ char MistMenu::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */) {
 }
 
 // sub_1409666f0  name: MistMenu::RotateModel  // src: LE_MAP (?RotateModel@MistMenu@@IAEXM@Z, matched within its source file (tools: small pool), confidence: medium: score 17.3, gap 13.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Clamps an angle delta against per-object limits, applies a rotation update via callees, and accumulates the angle at +0x104.
 void MistMenu::RotateModel(float angleDelta /* src: GUESS (medium) */) {
     SKD_FN(1409666f0);
@@ -251,7 +252,7 @@ void MistMenu::RotateModel(float angleDelta /* src: GUESS (medium) */) {
     float angleDeg;  // src: GUESS (low)
     float limit;  // src: GUESS (low)
     float rotScalar;  // src: GUESS (low)
-    float f0;  // src: GUESS (low)
+    float cosComponent;  // src: GUESS (low)
     float negRot;  // src: GUESS (low)
     bool deltaNotPositive;  // src: GUESS (low)
     __m128 rot;  // src: GUESS (low)
@@ -263,7 +264,7 @@ void MistMenu::RotateModel(float angleDelta /* src: GUESS (medium) */) {
     float(&v18)[4] = oa.v18;
     SplitB ob;
     float(&v19)[8] = ob.v19;
-    int& v20 = ob.v20;
+    int& savedTag = ob.v20;
     unsigned char tmpBuf[48];  // src: GUESS (low)
     s64 callbackArg;  // src: GUESS (low)
     Struct_1409666f0_outXform* outXform;  // src: GUESS (low)
@@ -294,12 +295,12 @@ void MistMenu::RotateModel(float angleDelta /* src: GUESS (medium) */) {
         node = (Struct_1409666f0_node*)cameraHandle->unk28;
         negRot = -rotScalar;
         v17[3] = *(unsigned*)&negRot;
-        f0 = _mm_cvtss_f32(_mm_shuffle_ps(rot, rot, 1));
-        v17[0] = *(unsigned*)&f0;
+        cosComponent = _mm_cvtss_f32(_mm_shuffle_ps(rot, rot, 1));
+        v17[0] = *(unsigned*)&cosComponent;
         v17[2] = 0;
         _mm_storeu_ps(v18, _mm_load_ps((float*)kVec4_0_0_0_1));
         v17[4] = v17[0];
-        v20 = node->unk68;
+        savedTag = node->unk68;
         _mm_storeu_ps(v19 + 4, _mm_loadu_ps((float*)&node->unk58));
         _mm_storeu_ps(v19, _mm_loadu_ps((float*)&node->unk48));
         outXform = (Struct_1409666f0_outXform*)NiMatrix3_times((const float*)v17, (float*)tmpBuf, v19);

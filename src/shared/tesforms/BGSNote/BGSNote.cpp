@@ -128,6 +128,7 @@ extern "C" void PlayerCharacter_AddItemAddedNotification(char* self, char* obj);
 extern "C" void TESForm_Revert();  // 1401e5850
 
 // sub_1403944f0  name: BGSNote::ClearData  // src: COMMONLIB (vtable slot 0x5: void ClearData() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BGSNote::ClearData
 void BGSNote::ClearData() {
     SKD_FN(1403944f0);
@@ -151,9 +152,9 @@ void BGSNote::ClearData() {
     this->quests.item = nullptr;
     int8_t type = this->type;
     if (type == 1 || type == 2) {
-        TESTopic* p90 = this->topic;
-        if (p90) {
-            p90->__vecDelDtor(1);
+        TESTopic* topicForm = this->topic;
+        if (topicForm) {
+            topicForm->__vecDelDtor(1);
         }
         this->topic = nullptr;
     }
@@ -393,22 +394,24 @@ bool BGSNote::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, ui
 }
 
 // sub_1403952b0  name: BGSNote::LoadGame  // src: COMMONLIB (vtable slot 0xf: void LoadGame(BGSLoadFormBuffer* a_buf) override)
-// sub_1403952b0: call sub_1401e5770(self,p2); if (p2->int@0x40 < 0) self->byte@0xB1 = 1
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_1403952b0: call sub_1401e5770(self,loadBuffer); if (loadBuffer->int@0x40 < 0) self->byte@0xB1 = 1
 void BGSNote::LoadGame(BGSLoadFormBuffer* p2__p) {
     SKD_FN(1403952b0);
-    BGSLoadFormBuffer* p2 = p2__p;
-    this->TESForm::LoadGame(p2);
-    if ((int)p2->changeFlags < 0)
+    BGSLoadFormBuffer* loadBuffer = p2__p;
+    this->TESForm::LoadGame(loadBuffer);
+    if ((int)loadBuffer->changeFlags < 0)
         *((char*)this + 0xB1) = 1;
 }
 
 // sub_1403952f0  name: BGSNote::Revert  // src: COMMONLIB (vtable slot 0x12: void Revert(BGSLoadFormBuffer* a_buf) override)
-// sub_1403952f0: call nullsub, then clear a1+0xB1 if *(int*)(a2+0x44) < 0
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_1403952f0: call nullsub, then clear a1+0xB1 if *(int*)(loadBuffer+0x44) < 0
 void BGSNote::Revert(BGSLoadFormBuffer* a2__p) {
     SKD_FN(1403952f0);
-    BGSLoadFormBuffer* a2 = a2__p;
+    BGSLoadFormBuffer* loadBuffer = a2__p;
     TESForm_Revert();
-    if ((int)a2->oldChangeFlags < 0)
+    if ((int)loadBuffer->oldChangeFlags < 0)
         this->hasBeenRead = 0;
 }
 

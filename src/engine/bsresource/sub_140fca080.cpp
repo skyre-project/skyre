@@ -30,15 +30,15 @@ struct Struct_140fca080_leftPayload {
 static_assert(sizeof(Struct_140fca080_leftPayload) == 0x8, "Struct_140fca080_leftPayload layout");
 }
 // sub_140fca080 -- bottom-up merge of a singly linked list (next at +0x18, sort key via vt[3]() on the
-// payload at +0x20), run-length doubling from 1; the merged list head is stored back to *p2. This is the
+// payload at +0x20), run-length doubling from 1; the merged list head is stored back to *listHeadSlot. This is the
 // same merge shape as sub_140429ce0 (separate TU). Partial: transcribed from the decompiled control flow.
 
 extern "C" void sub_140fca080(void* p1, s64* p2 /* src: GUESS (high) */);
 
-extern "C" void sub_140fca080(void* p1, s64* p2) {
-    if (*p2 == 0) return;
+extern "C" void sub_140fca080(void* unusedPrimary /* src: GUESS (medium) */, s64* listHeadSlot /* src: GUESS (medium) */) {
+    if (*listHeadSlot == 0) return;
     int runLength = 1;  // src: GUESS (medium) run length, doubles each pass
-    Struct_140fca080_leftHead* leftHead = (Struct_140fca080_leftHead*)*p2;  // src: GUESS (medium) head of the current left run
+    Struct_140fca080_leftHead* leftHead = (Struct_140fca080_leftHead*)*listHeadSlot;  // src: GUESS (medium) head of the current left run
     s64 mergedHead = 0;  // src: GUESS (medium) head of the list being rebuilt
     long long* linkSlot = &mergedHead;  // src: GUESS (medium) link field to write the next node into
     int passCount = 0;  // src: GUESS (medium) number of runs merged this pass
@@ -50,7 +50,7 @@ extern "C" void sub_140fca080(void* p1, s64* p2) {
     long long* nextField = 0;  // src: GUESS (low) address of a node's next link
     unsigned long long leftKey = 0;  // src: GUESS (medium) sort key of the left node
     unsigned long long rightKey = 0;  // src: GUESS (medium) sort key of the right node
-    (void)p1;
+    (void)unusedPrimary;
     for (;;) {
         passCount = 0;
         mergedHead = 0;
@@ -112,5 +112,5 @@ extern "C" void sub_140fca080(void* p1, s64* p2) {
         leftHead = (Struct_140fca080_leftHead*)mergedHead;
         if (passCount == 1) break;
     }
-    *p2 = mergedHead;
+    *listHeadSlot = mergedHead;
 }

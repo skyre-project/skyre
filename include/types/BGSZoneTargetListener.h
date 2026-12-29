@@ -38,7 +38,7 @@ struct BGSZoneTargetListener {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1403f7090
     SKD_METHOD BGSZoneTargetListener* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403f7890
-    SKD_METHOD void* AddZoneTargetPair(Struct_1403f7290* a2, unsigned int* a3, unsigned int* a4, unsigned int a5, bool a6); // sub_1403f7290
+    SKD_METHOD void* AddZoneTargetPair(Struct_1403f7290* collisionPoint /* src: GUESS (medium) */, unsigned int* attackerHandle /* src: GUESS (medium) */, unsigned int* targetHandle /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */, bool a6); // sub_1403f7290
     SKD_METHOD void RemoveTarget(unsigned* key /* src: GUESS (medium) */);      // sub_1403f70e0
     SKD_METHOD long long EmptyList();                   // sub_1403f71f0
     SKD_METHOD long long RemoveTargetFromZone(CollidableRefRecord* key /* src: GUESS (medium) */, int* inValue /* src: GUESS (low) */); // sub_1403f7620

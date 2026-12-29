@@ -197,6 +197,7 @@ void NiBillboardNode::UpdateWorldBound() {
 }
 
 // sub_140f030a0  name: NiBillboardNode::RotateToCamera  // src: LE_MAP (?RotateToCamera@NiBillboardNode@@IAEXPBVNiCamera@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f030a0: NiBillboardNode::UpdateWorldData -- compose this node's world transform from its parent (+0x30)
 // and local transform (rot +0x48, trans +0x6c, scale +0x78) into world rot +0x7c (3x3), trans +0xa0, scale +0xac;
 // then, by the billboard mode in the low 3 bits of the u16 at +0x128, build a facing rotation M from the camera
@@ -226,13 +227,13 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
     }
     float ws = T12 * this->local.scale;
     float* r = NiMatrix3_times(T, tmp, (float*)&this->local);
-    float lt0 = this->local.translate.x, lt1 = this->local.translate.y, lt2 = this->local.translate.z;
+    float localTransX = this->local.translate.x, lt1 = this->local.translate.y, lt2 = this->local.translate.z;
     float* W = (float*)&this->world;
     for (int i = 0; i < 9; ++i)
         W[i] = r[i];
-    float wx = ((T[0] * lt0 + T[1] * lt1) + T[2] * lt2) * T12 + T9;
-    float wy = ((T[3] * lt0 + T[4] * lt1) + T[5] * lt2) * T12 + T10;
-    float wz = ((T[6] * lt0 + T[7] * lt1) + T[8] * lt2) * T12 + T11;
+    float wx = ((T[0] * localTransX + T[1] * lt1) + T[2] * lt2) * T12 + T9;
+    float wy = ((T[3] * localTransX + T[4] * lt1) + T[5] * lt2) * T12 + T10;
+    float wz = ((T[6] * localTransX + T[7] * lt1) + T[8] * lt2) * T12 + T11;
     this->world.translate.x = wx;
     this->world.translate.y = wy;
     this->world.translate.z = wz;
@@ -249,40 +250,40 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
     case 0:
     case 3: {
         float A[3] = {0, 0, 0}, B[3] = {0, 0, 0}, C[3] = {0, 0, 0};
-        float a0, a1_, a2_, b0, b1, b2, c0, c1, c2;
+        float camAxisAx, a1_, a2_, b0, camAxisBy, camAxisBz, c0, camAxisCy, camAxisCz;
         if (mode == 3) {
             if (!this->RotateToCenter(camera, (float*)&this->world.translate, A, B, C))
                 goto done;
-            a0 = A[0];
+            camAxisAx = A[0];
             a1_ = A[1];
             a2_ = A[2];
             b0 = B[0];
-            b1 = B[1];
-            b2 = B[2];
+            camAxisBy = B[1];
+            camAxisBz = B[2];
             c0 = C[0];
-            c1 = C[1];
-            c2 = C[2];
+            camAxisCy = C[1];
+            camAxisCz = C[2];
         } else {
-            a0 = -camera->world.rotate.entry[0][0];
+            camAxisAx = -camera->world.rotate.entry[0][0];
             a1_ = -camera->world.rotate.entry[1][0];
             a2_ = -camera->world.rotate.entry[2][0];
             b0 = camera->world.rotate.entry[0][1];
-            b1 = camera->world.rotate.entry[1][1];
-            b2 = camera->world.rotate.entry[2][1];
+            camAxisBy = camera->world.rotate.entry[1][1];
+            camAxisBz = camera->world.rotate.entry[2][1];
             c0 = camera->world.rotate.entry[0][2];
-            c1 = camera->world.rotate.entry[1][2];
-            c2 = camera->world.rotate.entry[2][2];
+            camAxisCy = camera->world.rotate.entry[1][2];
+            camAxisCz = camera->world.rotate.entry[2][2];
         }
         float W0 = W[0], W1 = W[1], W2 = W[2], W3 = W[3], W4 = W[4], W5 = W[5], W6 = W[6], W7 = W[7], W8 = W[8];
-        float m2 = (W3 * a1_ + W0 * a0) + W6 * a2_;
-        float m5 = (W4 * a1_ + W1 * a0) + W7 * a2_;
-        float m8 = (W5 * a1_ + W2 * a0) + W8 * a2_;
-        float bx = (W0 * b0 + W3 * b1) + W6 * b2;
-        float by = (W1 * b0 + W4 * b1) + W7 * b2;
-        float bz = (W2 * b0 + W5 * b1) + W8 * b2;
-        float cx = (W0 * c0 + W3 * c1) + W6 * c2;
-        float cy = (W1 * c0 + W4 * c1) + W7 * c2;
-        float cz = (W2 * c0 + W5 * c1) + W8 * c2;
+        float mixedFirst = (W3 * a1_ + W0 * camAxisAx) + W6 * a2_;
+        float mixedSecond = (W4 * a1_ + W1 * camAxisAx) + W7 * a2_;
+        float mixedThird = (W5 * a1_ + W2 * camAxisAx) + W8 * a2_;
+        float bx = (W0 * b0 + W3 * camAxisBy) + W6 * camAxisBz;
+        float by = (W1 * b0 + W4 * camAxisBy) + W7 * camAxisBz;
+        float bz = (W2 * b0 + W5 * camAxisBy) + W8 * camAxisBz;
+        float cx = (W0 * c0 + W3 * camAxisCy) + W6 * camAxisCz;
+        float cy = (W1 * c0 + W4 * camAxisCy) + W7 * camAxisCz;
+        float cz = (W2 * c0 + W5 * camAxisCy) + W8 * camAxisCz;
         float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(cy * cy + by * by)));
         if (len > 1e-6f) {
             float inv = 1.0f / len;
@@ -302,9 +303,9 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
             M[4] = -by;
             M[7] = -bz;
         }
-        M[2] = m2;
-        M[5] = m5;
-        M[8] = m8;
+        M[2] = mixedFirst;
+        M[5] = mixedSecond;
+        M[8] = mixedThird;
         break;
     }
     case 1: {
@@ -312,9 +313,9 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         float dy = camera->world.translate.y - wy;
         float dz = camera->world.translate.z - wz;
         float is = 1.0f / this->world.scale;
-        float s6 = ((dy * W[3] + dx * W[0]) + dz * W[6]) * is;
-        float s5 = ((dy * W[5] + dx * W[2]) + dz * W[8]) * is;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s5 * s5 + s6 * s6)));
+        float sideProjA = ((dy * W[3] + dx * W[0]) + dz * W[6]) * is;
+        float sideProjB = ((dy * W[5] + dx * W[2]) + dz * W[8]) * is;
+        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sideProjB * sideProjB + sideProjA * sideProjA)));
         if (len < 1e-12f || len != len)
             goto done;
         float inv = 1.0f / len;
@@ -323,8 +324,8 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         M[4] = 1.0f;
         M[5] = 0.0f;
         M[7] = 0.0f;
-        float a = inv * s5;
-        float b = inv * s6;
+        float a = inv * sideProjB;
+        float b = inv * sideProjA;
         M[0] = a;
         M[8] = a;
         M[2] = b;
@@ -334,40 +335,40 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
     case 2:
     case 4: {
         float A[3] = {0, 0, 0}, B[3] = {0, 0, 0}, C[3] = {0, 0, 0};
-        float p0, p1, p2, q0, q1, q2, r0, r1, r2;
+        float faceAxisAx, p1, p2, faceAxisBx, q1, faceAxisBz, faceAxisCx, r1, faceAxisCz;
         if (mode == 4) {
             if (!this->RotateToCenter(camera, (float*)&this->world.translate, A, B, C))
                 goto done;
-            p0 = A[0];
+            faceAxisAx = A[0];
             p1 = A[1];
             p2 = A[2];
-            q0 = B[0];
+            faceAxisBx = B[0];
             q1 = B[1];
-            q2 = B[2];
-            r0 = C[0];
+            faceAxisBz = B[2];
+            faceAxisCx = C[0];
             r1 = C[1];
-            r2 = C[2];
+            faceAxisCz = C[2];
         } else {
-            p0 = -camera->world.rotate.entry[0][0];
+            faceAxisAx = -camera->world.rotate.entry[0][0];
             p1 = -camera->world.rotate.entry[1][0];
             p2 = -camera->world.rotate.entry[2][0];
-            q0 = camera->world.rotate.entry[0][1];
+            faceAxisBx = camera->world.rotate.entry[0][1];
             q1 = camera->world.rotate.entry[1][1];
-            q2 = camera->world.rotate.entry[2][1];
-            r0 = camera->world.rotate.entry[0][2];
+            faceAxisBz = camera->world.rotate.entry[2][1];
+            faceAxisCx = camera->world.rotate.entry[0][2];
             r1 = camera->world.rotate.entry[1][2];
-            r2 = camera->world.rotate.entry[2][2];
+            faceAxisCz = camera->world.rotate.entry[2][2];
         }
         float W0 = W[0], W1 = W[1], W2 = W[2], W3 = W[3], W4 = W[4], W5 = W[5], W6 = W[6], W7 = W[7], W8 = W[8];
-        M[0] = (r1 * W3 + r0 * W0) + r2 * W6;
-        M[3] = (W4 * r1 + W1 * r0) + W7 * r2;
-        M[1] = (q1 * W3 + q0 * W0) + q2 * W6;
-        M[6] = (W5 * r1 + W2 * r0) + W8 * r2;
-        M[7] = (W5 * q1 + W2 * q0) + W8 * q2;
-        M[2] = (p1 * W3 + p0 * W0) + p2 * W6;
-        M[5] = (p1 * W4 + p0 * W1) + p2 * W7;
-        M[4] = (W4 * q1 + W1 * q0) + W7 * q2;
-        M[8] = (p1 * W5 + p0 * W2) + p2 * W8;
+        M[0] = (r1 * W3 + faceAxisCx * W0) + faceAxisCz * W6;
+        M[3] = (W4 * r1 + W1 * faceAxisCx) + W7 * faceAxisCz;
+        M[1] = (q1 * W3 + faceAxisBx * W0) + faceAxisBz * W6;
+        M[6] = (W5 * r1 + W2 * faceAxisCx) + W8 * faceAxisCz;
+        M[7] = (W5 * q1 + W2 * faceAxisBx) + W8 * faceAxisBz;
+        M[2] = (p1 * W3 + faceAxisAx * W0) + p2 * W6;
+        M[5] = (p1 * W4 + faceAxisAx * W1) + p2 * W7;
+        M[4] = (W4 * q1 + W1 * faceAxisBx) + W7 * faceAxisBz;
+        M[8] = (p1 * W5 + faceAxisAx * W2) + p2 * W8;
         break;
     }
     case 5: {
@@ -380,9 +381,9 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         float dy = camera->world.translate.y - wy;
         float dz = camera->world.translate.z - wz;
         float is = 1.0f / this->world.scale;
-        float s6 = ((dy * W[3] + dx * W[0]) + dz * W[6]) * is;
-        float s5 = ((dy * W[4] + dx * W[1]) + dz * W[7]) * is;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s5 * s5 + s6 * s6)));
+        float sideProjA = ((dy * W[3] + dx * W[0]) + dz * W[6]) * is;
+        float sideProjB = ((dy * W[4] + dx * W[1]) + dz * W[7]) * is;
+        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sideProjB * sideProjB + sideProjA * sideProjA)));
         if (len < 1e-12f || len != len)
             goto done;
         float inv = 1.0f / len;
@@ -391,21 +392,21 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         M[2] = 0.0f;
         M[5] = 0.0f;
         M[8] = 1.0f;
-        s5 *= inv;
-        s6 *= inv;
-        M[4] = s5;
-        M[0] = -s5;
-        M[3] = s6;
-        M[1] = s6;
+        sideProjB *= inv;
+        sideProjA *= inv;
+        M[4] = sideProjB;
+        M[0] = -sideProjB;
+        M[3] = sideProjA;
+        M[1] = sideProjA;
         break;
     }
     default:
         break;
     }
 done: {
-    float* r2 = NiMatrix3_times(W, tmp, M);
+    float* faceAxisCz = NiMatrix3_times(W, tmp, M);
     for (int i = 0; i < 9; ++i)
-        W[i] = r2[i];
+        W[i] = faceAxisCz[i];
 }
     UpdateData ud = {0, 0};
     unsigned short n = this->children.freeIdx;

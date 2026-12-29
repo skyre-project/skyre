@@ -466,11 +466,12 @@ void NiUnionBV::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 }
 
 // sub_140f3dab0  name: NiUnionBV::Clone  // src: FO4_PDB (NiUnionBV::Clone, grow rv6 G2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f3dab0: NiUnionBV::Clone (allocates and deep-copies a union bounding volume)
 void* NiUnionBV::Clone_140f3dab0() {
     SKD_FN(140f3dab0);
-    const void* a1 = (const void*)this;
-    return new NiUnionBV_140f3dab0((const NiUnionBV_140f3dab0*)a1);
+    const void* selfRaw = (const void*)this;
+    return new NiUnionBV_140f3dab0((const NiUnionBV_140f3dab0*)selfRaw);
 }
 
 // sub_140f3dcc0  name: NiUnionBV::UnionOtherTestIntersect  // src: FO4_PDB (NiUnionBV::UnionOtherTestIntersect, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.866), agrees with candidate rank 1)
@@ -520,22 +521,23 @@ bool NiUnionBV::UnionUnionTestIntersect(float t /* src: GUESS (medium) */, void*
 }
 
 // sub_140f3de30  name: NiUnionBV::UnionTriTestIntersect  // src: FO4_PDB (NiUnionBV::UnionTriTestIntersect, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.871), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Scans a 16-bit-count pointer array at a2+0x10 calling sub_140f25dc0; stores hit index at a2+0x20.
 // static
 char NiUnionBV::UnionTriTestIntersect(float query /* src: GUESS (low) */, void* self__p, void* arg3__p, void* arg4__p, void* arg5__p, void* arg6__p, void* arg7__p) {
     SKD_FN(140f3de30);
     Struct_140f3de30_base* self /* src: GUESS (medium) */ = (Struct_140f3de30_base*)self__p;
-    Opaque_140f25dc0_arg3* arg3 /* src: GUESS (low) */ = (Opaque_140f25dc0_arg3*)arg3__p;
-    Opaque_140f25dc0_arg4* arg4 /* src: GUESS (low) */ = (Opaque_140f25dc0_arg4*)arg4__p;
-    Opaque_140f3de30_arg5* arg5 /* src: GUESS (low) */ = (Opaque_140f3de30_arg5*)arg5__p;
-    Opaque_140f3de30_arg6* arg6 /* src: GUESS (low) */ = (Opaque_140f3de30_arg6*)arg6__p;
-    Opaque_140f3de30_arg7* arg7 /* src: GUESS (low) */ = (Opaque_140f3de30_arg7*)arg7__p;
+    Opaque_140f25dc0_arg3* queryPoint /* src: GUESS (low) */ = (Opaque_140f25dc0_arg3*)arg3__p;
+    Opaque_140f25dc0_arg4* queryRadius /* src: GUESS (low) */ = (Opaque_140f25dc0_arg4*)arg4__p;
+    Opaque_140f3de30_arg5* queryNormal /* src: GUESS (low) */ = (Opaque_140f3de30_arg5*)arg5__p;
+    Opaque_140f3de30_arg6* queryNear /* src: GUESS (low) */ = (Opaque_140f3de30_arg6*)arg6__p;
+    Opaque_140f3de30_arg7* queryFar /* src: GUESS (low) */ = (Opaque_140f3de30_arg7*)arg7__p;
     Struct_140f3de30_base* base = self;  // src: GUESS (medium) byte view of the object for field offsets
     unsigned index = 0;  // src: GUESS (medium) loop index over the pointer array
     if (!base->unk1A)
         return 0;
     do {
-        if (NiBoundingVolume_TestTriIntersect(query, ((void**)base->unk10)[index], arg3, arg4, arg5, arg6, arg7)) {
+        if (NiBoundingVolume_TestTriIntersect(query, ((void**)base->unk10)[index], queryPoint, queryRadius, queryNormal, queryNear, queryFar)) {
             base->unk20 = index;
             return 1;
         }
@@ -579,14 +581,14 @@ char NiUnionBV::UnionUnionFindIntersect(float fTime /* src: GUESS (high) */, voi
 // sub_140f3e0f0  name: NiUnionBV::UnionTriFindIntersect  // src: FO4_PDB (?UnionTriFindIntersect@NiUnionBV@@SA_NMAEBVNiBoundingVolume@@AEBVNiPoint3@@1111AEAMAEAV3@_N33@Z, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 10.3)
 // Iterates a0x10 pointer table, calls sub_140f25e20 per element; on hit stores index at +0x20 and returns 1.
 // static
-char NiUnionBV::UnionTriFindIntersect(float f /* src: GUESS (low) */, void* self__p, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9, char a10, __int64 a11, __int64 a12) {
+char NiUnionBV::UnionTriFindIntersect(float f /* src: GUESS (low) */, void* self__p, __int64 queryPoint /* src: GUESS (low) */, __int64 queryRadius /* src: GUESS (low) */, __int64 queryNormal /* src: GUESS (low) */, __int64 queryNear /* src: GUESS (low) */, __int64 queryFar /* src: GUESS (low) */, __int64 querySpeed /* src: GUESS (low) */, __int64 queryOrigin /* src: GUESS (low) */, char queryFlag /* src: GUESS (low) */, __int64 resultPoint /* src: GUESS (low) */, __int64 resultNormal /* src: GUESS (low) */) {
     SKD_FN(140f3e0f0);
     Struct_140f3e0f0_self* self /* src: GUESS (medium) */ = (Struct_140f3e0f0_self*)self__p;
     unsigned index = 0;  // src: GUESS (high) loop counter, stored as result on hit
     if (self->unk1A == 0)
         return 0;
     do {
-        if (NiBoundingVolume_FindTriIntersect(f, (const NiBoundingVolume*)*(void**)((char*)self->unk10 + 8 * index), (const NiPoint3*)a3, (const NiPoint3*)a4, (const NiPoint3*)a5, (const NiPoint3*)a6, (const NiPoint3*)a7, (void*)a8, (NiPoint3*)a9, a10, (NiPoint3*)a11, (NiPoint3*)a12)) {
+        if (NiBoundingVolume_FindTriIntersect(f, (const NiBoundingVolume*)*(void**)((char*)self->unk10 + 8 * index), (const NiPoint3*)queryPoint, (const NiPoint3*)queryRadius, (const NiPoint3*)queryNormal, (const NiPoint3*)queryNear, (const NiPoint3*)queryFar, (void*)querySpeed, (NiPoint3*)queryOrigin, queryFlag, (NiPoint3*)resultPoint, (NiPoint3*)resultNormal)) {
             self->unk20 = index;
             return 1;
         }

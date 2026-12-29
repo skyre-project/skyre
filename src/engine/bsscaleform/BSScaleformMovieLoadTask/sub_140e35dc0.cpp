@@ -17,6 +17,7 @@ static_assert(sizeof(Struct_140e35dc0_args) == 0x10, "Struct_140e35dc0_args layo
 extern "C" int G_towlower(int c);  // 140cfc3e0
 extern "C" long long sub_140e007d0(void* item, bool flag);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e35dc0(Opaque_140e355a0_ctx* self /* src: GUESS (low) (unused parameter) */, Struct_140e35dc0_args* items /* src: GUESS (medium) (indexed as items[0]=list, items[1]=count) */, Struct_140e35dc0_args* args /* src: GUESS (medium) (args[0]=arg block, args[1]=count) */) {
     int* arg;  // src: GUESS (medium)
     u64 itemIndex;  // src: GUESS (medium)
@@ -35,9 +36,9 @@ extern "C" __int64 sub_140e35dc0(Opaque_140e355a0_ctx* self /* src: GUESS (low) 
     int lenFalse;  // src: GUESS (medium)
     int diffFalse;  // src: GUESS (medium)
     int diffTrue;  // src: GUESS (medium)
-    int ch2;  // src: GUESS (medium)
+    int inputChar;  // src: GUESS (medium)
     int chLast2;  // src: GUESS (medium)
-    s64 n2;  // src: GUESS (medium)
+    s64 compareLen;  // src: GUESS (medium)
     const char* expectedFalse;  // src: GUESS (medium)
     arg = (int*)args->unk00;
     itemIndex = 0;
@@ -80,22 +81,22 @@ extern "C" __int64 sub_140e35dc0(Opaque_140e355a0_ctx* self /* src: GUESS (low) 
         LABEL_23:
             if (diff) {
             LABEL_27:
-                n2 = 5;
+                compareLen = 5;
                 expectedFalse = "false";
                 if (remaining < 5)
-                    n2 = remaining;
-                if (n2) {
-                    lenFalse = n2;
+                    compareLen = remaining;
+                if (compareLen) {
+                    lenFalse = compareLen;
                     do {
-                        ch2 = G_towlower(*cursor++);
-                        chLast2 = ch2;
+                        inputChar = G_towlower(*cursor++);
+                        chLast2 = inputChar;
                         result = G_towlower(*expectedFalse++);
-                        if (!--n2 || !chLast2)
+                        if (!--compareLen || !chLast2)
                             break;
                         if (chLast2 != (int)result)
                             goto LABEL_39;
                     } while (*expectedFalse);
-                    if (chLast2 == (int)result && (n2 || *expectedFalse)) {
+                    if (chLast2 == (int)result && (compareLen || *expectedFalse)) {
                         diffFalse = lenFalse - 5;
                         goto LABEL_40;
                     }

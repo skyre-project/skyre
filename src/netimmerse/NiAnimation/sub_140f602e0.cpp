@@ -60,6 +60,7 @@ extern "C" void sub_140f60860();
 extern "C" void EmptyFunction_608c0();  // 140f608c0
 extern "C" void NiEulerRotKey_CleanUp(void* group);  // 140f6e4c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140f602e0(
     int kindHi /* src: GUESS (low) */,
     int chanType /* src: GUESS (medium) */,
@@ -93,18 +94,18 @@ extern "C" void sub_140f602e0(
         *outCount = 1;
         Struct_140f602e0_groupPtr* groupPtr = (Struct_140f602e0_groupPtr*)outPtr->unk00;  // src: GUESS (medium)
         int cnt0 = childCounts[0], cnt1 = childCounts[1], cnt2 = childCounts[2];  // src: GUESS (medium)
-        Opaque_140f602e0_s0* s0 = (Opaque_140f602e0_s0*)childData[0];  // src: GUESS (medium)
-        Opaque_140f602e0_s1* s1 = (Opaque_140f602e0_s1*)childData[1];  // src: GUESS (medium)
-        Opaque_140f602e0_s2* s2 = (Opaque_140f602e0_s2*)childData[2];  // src: GUESS (medium)
+        Opaque_140f602e0_s0* childSetA = (Opaque_140f602e0_s0*)childData[0];  // src: GUESS (medium)
+        Opaque_140f602e0_s1* childSetB = (Opaque_140f602e0_s1*)childData[1];  // src: GUESS (medium)
+        Opaque_140f602e0_s2* childSetC = (Opaque_140f602e0_s2*)childData[2];  // src: GUESS (medium)
         NiEulerRotKey_CleanUp(groupPtr);
         groupPtr->unk14 = cnt0;
-        groupPtr->unk30 = s0;
+        groupPtr->unk30 = childSetA;
         groupPtr->unk20 = childTypes[0];
         groupPtr->unk18 = cnt1;
-        groupPtr->unk38 = s1;
+        groupPtr->unk38 = childSetB;
         groupPtr->unk24 = childTypes[1];
         groupPtr->unk1C = cnt2;
-        groupPtr->unk40 = s2;
+        groupPtr->unk40 = childSetC;
         groupPtr->unk28 = childTypes[2];
         groupPtr->unk48 = 0;
         groupPtr->unk50 = 0;

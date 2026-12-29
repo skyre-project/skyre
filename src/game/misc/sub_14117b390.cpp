@@ -7,14 +7,14 @@
 extern "C" long long BSScaleformImageLoader_LoadProtocolImage(void* a1, void* a2, unsigned long long a3);  // 14117b660
 
 // body: MUDCRAB (unmapped/support/Obj117b390.cpp)
-extern "C" void sub_14117b390(Struct_14117acc0* container /* src: GUESS (low) */, Struct_14117acc0* a2) {
+extern "C" void sub_14117b390(Struct_14117acc0* container /* src: GUESS (low) */, Struct_14117acc0* otherContainer /* src: GUESS (low) */) {
     Struct_14117ae60* header = (Struct_14117ae60*)container->unk00;  // src: GUESS (medium) header block holding count and capacity
     if (!header) {
-        BSScaleformImageLoader_LoadProtocolImage(container, a2, 8);
+        BSScaleformImageLoader_LoadProtocolImage(container, otherContainer, 8);
         return;
     }
     // slot 0 is the slot count, slot 1 the use count; grow once slots * 5 exceeds (use + 1) * 4
     unsigned long long next = header->unk08 + 1;  // src: GUESS (medium) slot 1 of header plus one
     if (header->unk00 * 5 > next * 4)  // src: GUESS (medium) slot 0 of header
-        BSScaleformImageLoader_LoadProtocolImage(container, a2, next * 2);
+        BSScaleformImageLoader_LoadProtocolImage(container, otherContainer, next * 2);
 }

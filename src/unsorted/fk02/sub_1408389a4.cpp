@@ -4,6 +4,6 @@
 struct Opaque_1408389a4_a1;
 extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_delete(void* a1, char a2);  // 1408314d0
 
-extern "C" AutoRegisterCombatMagicCaster* sub_1408389a4(Opaque_1408389a4_a1* a1, char a2) {
-    return AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_delete((char*)a1 - 0x18, a2);
+extern "C" AutoRegisterCombatMagicCaster* sub_1408389a4(Opaque_1408389a4_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_delete((char*)subobject - 0x18, deleteFlags);
 }

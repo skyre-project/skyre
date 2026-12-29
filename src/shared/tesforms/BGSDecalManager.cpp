@@ -839,6 +839,7 @@ void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer* target /* src: GUESS (med
 }
 
 // sub_1402003a0  name: BGSDecalManager::UpdateSimpleDecals  // src: LE_MAP (?UpdateSimpleDecals@BGSDecalManager@@AAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 5.8)
+// locals: src: GUESS (confidence: low) (named from their use)
 void BGSDecalManager::UpdateSimpleDecals() {
     SKD_FN(1402003a0);
     Struct_1401fee00* self = (Struct_1401fee00*)this;
@@ -885,18 +886,18 @@ void BGSDecalManager::UpdateSimpleDecals() {
                     ++cursor;
                     continue;
                 }
-                int d1 = d - 1;
-                if (d1 == 0) {
+                int stateOffsetOne = d - 1;
+                if (stateOffsetOne == 0) {
                     ((BSTempEffect*)(*(void**)cursor))->Initialize();
                     goto L21;
                 }
-                int d2 = d1 - 1;
-                if (d2 == 0) {
+                int stateOffsetTwo = stateOffsetOne - 1;
+                if (stateOffsetTwo == 0) {
                 L21:
                     BSTempEffectSimpleDecal_FinalizeGeometry(task);
                     goto L22;
                 }
-                if (d2 != 1) {
+                if (stateOffsetTwo != 1) {
                     ++cursor;
                     continue;
                 }
@@ -1061,10 +1062,10 @@ long long BGSDecalManager::ReleaseSharedStateAndSubObjects() {
 
 // sub_1401ff3d0  name: BGSDecalManager::FindOrCreateHandleRecord  // src: GUESS (confidence: low) (searches owner's ext list for matching entry, else allocates Rec, registers in self's array, then pr)
 // sub_1401ff3d0: find-or-create the handle record for an entry, register it, then process it
-char BGSDecalManager::FindOrCreateHandleRecord(Struct_1401ff3d0* a2) {
+char BGSDecalManager::FindOrCreateHandleRecord(Struct_1401ff3d0* decalEntry /* src: GUESS (medium) */) {
     SKD_FN(1401ff3d0);
     Struct_1401fee00* self = (Struct_1401fee00*)this;
-    NiObject* obj = a2->unk28;  // src: GUESS (low)
+    NiObject* obj = decalEntry->unk28;  // src: GUESS (low)
     BSTriShape* owner = obj->AsTriShape();  // src: GUESS (medium)
     BSShaderProperty* ext = 0;  // src: GUESS (low)
     BSFadeNode* list = 0;  // src: GUESS (medium)
@@ -1108,7 +1109,7 @@ char BGSDecalManager::FindOrCreateHandleRecord(Struct_1401ff3d0* a2) {
         return 0;
     {
         TagScope_1401ff3d0 tag(0x23);  // src: GUESS (low)
-        BGSDecalManager_InitializeSkinnedDecal(self, a2, handle, owner);
+        BGSDecalManager_InitializeSkinnedDecal(self, decalEntry, handle, owner);
     }
     return 1;
 }
@@ -1165,18 +1166,19 @@ void* BGSDecalManager::ProcessDeferredReleases() {
     return ret;  // src: GUESS (low)
 }
 
-// sub_140200160  name: BGSDecalManager::LoadDecalsFromLoadBuffer  // src: GUESS (confidence: medium) (reads a var count from load buffer a2, loops reading a decal record and submitting each to a1)
-// sub_140200160: iterates over pending decals on a2, populates a decal data struct, and submits each to a1.
-void BGSDecalManager::BGSDecalManager_LoadDecalsFromLoadBuffer(BGSLoadGameBuffer* a2) {
+// sub_140200160  name: BGSDecalManager::LoadDecalsFromLoadBuffer  // src: GUESS (confidence: medium) (reads a var count from load buffer loadBuffer, loops reading a decal record and submitting each to decalManager)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140200160: iterates over pending decals on loadBuffer, populates a decal data struct, and submits each to decalManager.
+void BGSDecalManager::BGSDecalManager_LoadDecalsFromLoadBuffer(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(140200160);
-    Struct_1401fee00* a1 = (Struct_1401fee00*)this;
-    unsigned count = a2->ReadVarCount();
+    Struct_1401fee00* decalManager = (Struct_1401fee00*)this;
+    unsigned count = loadBuffer->ReadVarCount();
     if (count) {
         u64 i = count;
         do {
             DecalData data;
-            BSTempEffectSimpleDecal_LoadDecal(a2, &data);
-            BGSDecalManager_AddDecal(a1, &data, true, 0);
+            BSTempEffectSimpleDecal_LoadDecal(loadBuffer, &data);
+            BGSDecalManager_AddDecal(decalManager, &data, true, 0);
             --i;
         } while (i);
     }

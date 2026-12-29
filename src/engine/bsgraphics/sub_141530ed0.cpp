@@ -17,10 +17,11 @@ static_assert(sizeof(Struct_141530ed0_self) == 0x88, "Struct_141530ed0_self layo
 }
 extern "C" __int64 BSGraphics_FillVolumetricLightingNoise(void* self, __int64 a /* src: GUESS (low) */, __int64 b /* src: GUESS (low) */);  // 141532730
 // sub_141530ed0: store float at +0x2C, call sub_141532730 on (+0x40,+0x78), tail-call on (+0x48,+0x80)
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_141530ed0(Struct_141530e60* self, float value /* src: GUESS (medium) */) {
-    __int64 field78 = (long long)self->unk78;  // src: GUESS (low)
-    __int64 field40 = (long long)self->unk40;  // src: GUESS (low)
+    __int64 secondSource = (long long)self->unk78;  // src: GUESS (low)
+    __int64 firstSource = (long long)self->unk40;  // src: GUESS (low)
     self->unk2C = value;
-    BSGraphics_FillVolumetricLightingNoise(self, field40, field78);
+    BSGraphics_FillVolumetricLightingNoise(self, firstSource, secondSource);
     return BSGraphics_FillVolumetricLightingNoise(self, (long long)self->unk48, (long long)self->unk80);
 }

@@ -287,52 +287,53 @@ struct UnpackFunctor : FunctorBase {
 
 }  // namespace
 
-extern "C" void sub_1414d9f40(Struct_1414d9f40_a1* a1, void** a2, Struct_1414d9f40_a3* a3, SkyrimScript__Logger* a4) {
-    BSScript_UnlinkedTypes_Function_Clear((char*)a1);
-    if (!(*a2)) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1414d9f40(Struct_1414d9f40_a1* outFunc /* src: GUESS (low) */, void** funcHandle /* src: GUESS (low) */, Struct_1414d9f40_a3* varIndexOut /* src: GUESS (low) */, SkyrimScript__Logger* logger /* src: GUESS (low) */) {
+    BSScript_UnlinkedTypes_Function_Clear((char*)outFunc);
+    if (!(*funcHandle)) {
         return;
     }
 
     FixedStr retTypeStr;
     unsigned int typeOut;
-    unsigned int* pType = (*(unsigned int* (**)(char*, unsigned int*))(*(char**)*a2 + 0x20))((char*)*a2, &typeOut);
+    unsigned int* pType = (*(unsigned int* (**)(char*, unsigned int*))(*(char**)*funcHandle + 0x20))((char*)*funcHandle, &typeOut);
     BSScript_TypeAsString(pType, (u64*)&retTypeStr.data);
-    BSFixedString_assign_b11e0((char**)a1, &retTypeStr.data);
+    BSFixedString_assign_b11e0((char**)outFunc, &retTypeStr.data);
 
-    char** docStr = (char**)((BSScript__IFunction*)(*a2))->GetDocString();
-    BSFixedString_assign_b11e0((char**)&a1->unk08, docStr);
+    char** docStr = (char**)((BSScript__IFunction*)(*funcHandle))->GetDocString();
+    BSFixedString_assign_b11e0((char**)&outFunc->unk08, docStr);
 
-    a1->unk10 = ((BSScript__IFunction*)(*a2))->GetIsNative();
-    a1->unk11 = ((BSScript__IFunction*)(*a2))->GetIsStatic();
-    a1->unk14 = ((unsigned int (*)(char*))(*(const BSScript__IFunction_vtbl**)(*a2))->GetFunctionType)((char*)*a2);
-    a1->unk18 = ((BSScript__IFunction*)(*a2))->GetUserFlags();
+    outFunc->unk10 = ((BSScript__IFunction*)(*funcHandle))->GetIsNative();
+    outFunc->unk11 = ((BSScript__IFunction*)(*funcHandle))->GetIsStatic();
+    outFunc->unk14 = ((unsigned int (*)(char*))(*(const BSScript__IFunction_vtbl**)(*funcHandle))->GetFunctionType)((char*)*funcHandle);
+    outFunc->unk18 = ((BSScript__IFunction*)(*funcHandle))->GetUserFlags();
 
-    unsigned int numParams = ((BSScript__IFunction*)(*a2))->GetParamCount();
-    BSScript_UnlinkedTypes_Function_SetArgumentCount((char*)a1, numParams);
+    unsigned int numParams = ((BSScript__IFunction*)(*funcHandle))->GetParamCount();
+    BSScript_UnlinkedTypes_Function_SetArgumentCount((char*)outFunc, numParams);
 
-    for (unsigned int i = 0; i < a1->unk38; ++i) {
+    for (unsigned int i = 0; i < outFunc->unk38; ++i) {
         u64 paramTypeRaw = 0;
         FixedStr paramName;
-        ((BSScript__IFunction*)(*a2))->GetParam(i, &paramName.data, &paramTypeRaw);
+        ((BSScript__IFunction*)(*funcHandle))->GetParam(i, &paramName.data, &paramTypeRaw);
         FixedStr paramTypeStr;
         BSScript_TypeAsString((unsigned int*)&paramTypeRaw, (u64*)&paramTypeStr.data);
         {
             TagScope scope(0x17);
-            BSFixedString_assign_b11e0((char**)(&((unsigned long long*)a1->unk28)[i]), &paramName.data);
-            BSFixedString_assign_b11e0((char**)(&((unsigned long long*)a1->unk48)[i]), &paramTypeStr.data);
+            BSFixedString_assign_b11e0((char**)(&((unsigned long long*)outFunc->unk28)[i]), &paramName.data);
+            BSFixedString_assign_b11e0((char**)(&((unsigned long long*)outFunc->unk48)[i]), &paramTypeStr.data);
         }
     }
 
-    if (a1->unk10) {
-        UnlinkedTypes_Function_SetLocalCount((char*)a1, 0);
+    if (outFunc->unk10) {
+        UnlinkedTypes_Function_SetLocalCount((char*)outFunc, 0);
         return;
     }
 
-    // unlinked function record a2 (raw pointer), used for the bytecode and local-table reads below
-    Struct_1414d9f40_unlinked* unlinked = (Struct_1414d9f40_unlinked*)*a2;  // src: GUESS (medium)
-    UnlinkedTypes_Function_SetLocalCount((char*)a1, unlinked->unk3A - unlinked->unk38);
+    // unlinked function record funcHandle (raw pointer), used for the bytecode and local-table reads below
+    Struct_1414d9f40_unlinked* unlinked = (Struct_1414d9f40_unlinked*)*funcHandle;  // src: GUESS (medium)
+    UnlinkedTypes_Function_SetLocalCount((char*)outFunc, unlinked->unk3A - unlinked->unk38);
 
-    for (unsigned int i = 0; i < a1->unk78; ++i) {
+    for (unsigned int i = 0; i < outFunc->unk78; ++i) {
         u64 localTypeRaw = 0;
         FixedStr localName;
         u64* entry = (u64*)sub_1414dc790(((Struct_1414d9f40_unlinked_2*)unlinked)->unk30, i + unlinked->unk38);
@@ -342,8 +343,8 @@ extern "C" void sub_1414d9f40(Struct_1414d9f40_a1* a1, void** a2, Struct_1414d9f
         BSScript_TypeAsString((unsigned int*)&localTypeRaw, (u64*)&localTypeStr.data);
         {
             TagScope scope(0x17);
-            BSFixedString_assign_b11e0((char**)(&((unsigned long long*)a1->unk68)[i]), &localName.data);
-            BSFixedString_assign_b11e0((char**)(&((unsigned long long*)a1->unk88)[i]), &localTypeStr.data);
+            BSFixedString_assign_b11e0((char**)(&((unsigned long long*)outFunc->unk68)[i]), &localName.data);
+            BSFixedString_assign_b11e0((char**)(&((unsigned long long*)outFunc->unk88)[i]), &localTypeStr.data);
         }
     }
 
@@ -355,18 +356,18 @@ extern "C" void sub_1414d9f40(Struct_1414d9f40_a1* a1, void** a2, Struct_1414d9f
 
         // move the collected label table out of the functor
         TableHolder labelMap;
-        uint32_t t0 = labelMap.capacity;
+        uint32_t swapCapacity = labelMap.capacity;
         labelMap.capacity = labels.map.capacity;
-        labels.map.capacity = t0;
-        uint32_t t1 = labelMap.free;
+        labels.map.capacity = swapCapacity;
+        uint32_t swapFree = labelMap.free;
         labelMap.free = labels.map.free;
-        labels.map.free = t1;
-        uint32_t t2 = labelMap.freeIdx;
+        labels.map.free = swapFree;
+        uint32_t swapFreeIdx = labelMap.freeIdx;
         labelMap.freeIdx = labels.map.freeIdx;
-        labels.map.freeIdx = t2;
-        Opaque_1414d9f40_t3* t3 = (Opaque_1414d9f40_t3*)labelMap.sentinel;
+        labels.map.freeIdx = swapFreeIdx;
+        Opaque_1414d9f40_t3* swapSentinel = (Opaque_1414d9f40_t3*)labelMap.sentinel;
         labelMap.sentinel = labels.map.sentinel;
-        labels.map.sentinel = t3;
+        labels.map.sentinel = swapSentinel;
         labelMap.entries = labels.map.entries;
         labels.map.entries = 0;
 
@@ -378,35 +379,35 @@ extern "C" void sub_1414d9f40(Struct_1414d9f40_a1* a1, void** a2, Struct_1414d9f
         }
     }
 
-    const char** v8 = (const char**)((BSScript__IFunction*)unlinked)->GetName();
-    const char** v10 = (const char**)((BSScript__IFunction*)unlinked)->GetObjectTypeName();
-    BSScript_UnlinkedTypes_InstructionStream_UnpackVariableIndices((char*)&stream, (char*)((Struct_1414d9f40_unlinked_2*)unlinked)->unk30, (char*)a3, a4, v10, v8);
+    const char** funcName = (const char**)((BSScript__IFunction*)unlinked)->GetName();
+    const char** objectName = (const char**)((BSScript__IFunction*)unlinked)->GetObjectTypeName();
+    BSScript_UnlinkedTypes_InstructionStream_UnpackVariableIndices((char*)&stream, (char*)((Struct_1414d9f40_unlinked_2*)unlinked)->unk30, (char*)varIndexOut, logger, objectName, funcName);
 
     ScrapHeap* th = stream.heap;
-    stream.heap = (ScrapHeap*)a1->unkA0;
-    a1->unkA0 = th;
+    stream.heap = (ScrapHeap*)outFunc->unkA0;
+    outFunc->unkA0 = th;
     uint32_t tc = stream.count;
-    stream.count = a1->unkA8;
-    a1->unkA8 = tc;
+    stream.count = outFunc->unkA8;
+    outFunc->unkA8 = tc;
     uint32_t tf = stream.f0C;
-    stream.f0C = a1->unkAC;
-    a1->unkAC = tf;
+    stream.f0C = outFunc->unkAC;
+    outFunc->unkAC = tf;
     u64 tb = stream.buf;
-    stream.buf = a1->unkB8;
-    a1->unkB8 = tb;
+    stream.buf = outFunc->unkB8;
+    outFunc->unkB8 = tb;
     u64 tcur = stream.cur;
-    stream.cur = a1->unkC0;
-    a1->unkC0 = tcur;
+    stream.cur = outFunc->unkC0;
+    outFunc->unkC0 = tcur;
     u64 tend = stream.end;
-    stream.end = a1->unkC8;
-    a1->unkC8 = tend;
+    stream.end = outFunc->unkC8;
+    outFunc->unkC8 = tend;
     u64 tlh = stream.listHead;
-    stream.listHead = a1->unkD0;
-    a1->unkD0 = tlh;
+    stream.listHead = outFunc->unkD0;
+    outFunc->unkD0 = tlh;
     u64 tlc = stream.listCount;
-    stream.listCount = a1->unkD8;
-    a1->unkD8 = tlc;
+    stream.listCount = outFunc->unkD8;
+    outFunc->unkD8 = tlc;
     Opaque_1414d9f40_tlt* tlt = (Opaque_1414d9f40_tlt*)stream.listTailPtr;
-    stream.listTailPtr = (uint64_t*)a1->unkE0;
-    a1->unkE0 = tlt;
+    stream.listTailPtr = (uint64_t*)outFunc->unkE0;
+    outFunc->unkE0 = tlt;
 }

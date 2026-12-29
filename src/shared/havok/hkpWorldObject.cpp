@@ -72,24 +72,25 @@ char hkpWorldObject::hasProperty(int key /* src: GUESS (high) */) {
 }
 
 // sub_140b6fdb0  name: hkpWorldObject::UpdateBroadPhaseAabb  // src: GUESS (confidence: medium) (transforms two min/max vectors by world offset and scale, clamps, writes integer AABB at +0x50..0x6C)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b6fdb0: transforms and clamps two 4-float vectors into integer bounds at +0x50 and +0x60
 void hkpWorldObject::UpdateBroadPhaseAabb(void* a2__p) {
     SKD_FN(140b6fdb0);
-    const __m128* a2 = (const __m128*)a2__p;
+    const __m128* bounds = (const __m128*)a2__p;
     __m128 maxVal = hkVector4Util_hkAabbUint32MaxVal;
-    const __m128* r8 = ((const __m128*)this->world->collisionInput);
+    const __m128* worldInput = ((const __m128*)this->world->collisionInput);
 
-    __m128 v4 = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(r8[3], a2[0]), r8[5]), maxVal), kVec4_Zero_copy2);
-    this->collidable.boundingVolumeData.min[0] = _mm_cvttss_si32(v4);
-    this->collidable.boundingVolumeData.min[1] = _mm_cvttss_si32(_mm_shuffle_ps(v4, v4, 0x55));
-    this->collidable.boundingVolumeData.min[2] = _mm_cvttss_si32(_mm_shuffle_ps(v4, v4, 0xAA));
-    *(int32_t*)&this->collidable.boundingVolumeData.expansionMin = _mm_cvttss_si32(_mm_shuffle_ps(v4, v4, 0xFF));
+    __m128 minCorner = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(worldInput[3], bounds[0]), worldInput[5]), maxVal), kVec4_Zero_copy2);
+    this->collidable.boundingVolumeData.min[0] = _mm_cvttss_si32(minCorner);
+    this->collidable.boundingVolumeData.min[1] = _mm_cvttss_si32(_mm_shuffle_ps(minCorner, minCorner, 0x55));
+    this->collidable.boundingVolumeData.min[2] = _mm_cvttss_si32(_mm_shuffle_ps(minCorner, minCorner, 0xAA));
+    *(int32_t*)&this->collidable.boundingVolumeData.expansionMin = _mm_cvttss_si32(_mm_shuffle_ps(minCorner, minCorner, 0xFF));
 
-    __m128 v5 = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(r8[4], a2[1]), r8[5]), maxVal), kVec4_Zero_copy2);
-    this->collidable.boundingVolumeData.max[0] = _mm_cvttss_si32(v5);
-    this->collidable.boundingVolumeData.max[1] = _mm_cvttss_si32(_mm_shuffle_ps(v5, v5, 0x55));
-    this->collidable.boundingVolumeData.max[2] = _mm_cvttss_si32(_mm_shuffle_ps(v5, v5, 0xAA));
-    *(int32_t*)&this->collidable.boundingVolumeData.expansionMax = _mm_cvttss_si32(_mm_shuffle_ps(v5, v5, 0xFF));
+    __m128 maxCorner = _mm_max_ps(_mm_min_ps(_mm_mul_ps(_mm_add_ps(worldInput[4], bounds[1]), worldInput[5]), maxVal), kVec4_Zero_copy2);
+    this->collidable.boundingVolumeData.max[0] = _mm_cvttss_si32(maxCorner);
+    this->collidable.boundingVolumeData.max[1] = _mm_cvttss_si32(_mm_shuffle_ps(maxCorner, maxCorner, 0x55));
+    this->collidable.boundingVolumeData.max[2] = _mm_cvttss_si32(_mm_shuffle_ps(maxCorner, maxCorner, 0xAA));
+    *(int32_t*)&this->collidable.boundingVolumeData.expansionMax = _mm_cvttss_si32(_mm_shuffle_ps(maxCorner, maxCorner, 0xFF));
 
     _ReadWriteBarrier();
 

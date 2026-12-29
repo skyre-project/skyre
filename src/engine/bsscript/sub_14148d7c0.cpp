@@ -33,6 +33,7 @@ __forceinline void CopyPayload(void* dst, const void* src) { *(Pay*)dst = *(cons
 __forceinline Node*& Link(void* n) { return *(Node**)((char*)n + 0x18); }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14148d7c0(clib::BSTScatterTableBody* tbl /* src: GUESS (medium) */) {
     int oldCap = tbl->capacity;  // src: GUESS (medium)
     char* oldNodes = (char*)tbl->entries;  // src: GUESS (medium)
@@ -57,12 +58,12 @@ extern "C" void sub_14148d7c0(clib::BSTScatterTableBody* tbl /* src: GUESS (medi
     while (oldCap) {
         --oldCap;
         if (Link(src)) {
-            unsigned h1;  // src: GUESS (medium)
-            BSCRC32_CRC_8Bytes(&h1, *(unsigned long long*)src);
+            unsigned keyHash;  // src: GUESS (medium)
+            BSCRC32_CRC_8Bytes(&keyHash, *(unsigned long long*)src);
             char* base = (char*)tbl->entries;  // src: GUESS (medium)
             if (base) {
                 int mask = tbl->capacity - 1;  // src: GUESS (medium)
-                char* home = base + ((unsigned long long)(h1 & (unsigned)mask) << 5);  // src: GUESS (medium)
+                char* home = base + ((unsigned long long)(keyHash & (unsigned)mask) << 5);  // src: GUESS (medium)
                 if (!Link(home)) {
                     CopyPayload(home, src);
                     Link(home) = (Node*)tbl->sentinel;
@@ -82,9 +83,9 @@ extern "C" void sub_14148d7c0(clib::BSTScatterTableBody* tbl /* src: GUESS (medi
                         } while (!cand);
                         tbl->free = freeCnt - 1;
                     }
-                    unsigned h2;  // src: GUESS (medium)
-                    BSCRC32_CRC_8Bytes(&h2, *(unsigned long long*)home);
-                    char* other = base + ((unsigned long long)(h2 & (unsigned)(tbl->capacity - 1)) << 5);  // src: GUESS (medium)
+                    unsigned occupantHash;  // src: GUESS (medium)
+                    BSCRC32_CRC_8Bytes(&occupantHash, *(unsigned long long*)home);
+                    char* other = base + ((unsigned long long)(occupantHash & (unsigned)(tbl->capacity - 1)) << 5);  // src: GUESS (medium)
                     if (home == other) {
                         if (slot) {
                             CopyPayload(slot, src);

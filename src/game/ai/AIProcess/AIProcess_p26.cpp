@@ -203,6 +203,7 @@ long long AIProcess::SwapMiddleHighEntry(unsigned int idx, Struct_14072a2c0* rec
 }
 
 // sub_14072a6a0  name: AIProcess::SetTargetData  // src: FO4_PDB (order: between 14072a660 and 14072af70; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2089, here 2237)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14072a6a0: evaluates package target / search criteria and resolves the target reference
 char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPackage* package /* src: GUESS (medium) */, char* criteria /* src: GUESS (medium) */) {
     SKD_FN(14072a6a0);
@@ -213,8 +214,8 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
     if (!this->middleHigh || !package || !criteria)
         return nullptr;
 
-    RefGuard v68;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &v68.p);
+    RefGuard targetGuard;
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &targetGuard.p);
 
     TESObjectREFR* searchFrom;  // src: GUESS (medium) origin for package search
     if (package->packData.packType == 2 || package->packLoc == nullptr) {
@@ -224,8 +225,8 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
     }
 
     if (PackageTarget_GetTargType(criteria) == 0) {
-        unsigned int v83 = 0;
-        unsigned* h = PackageTarget_GetTargReference(criteria, &v83);
+        unsigned int refBuf = 0;
+        unsigned* h = PackageTarget_GetTargReference(criteria, &refBuf);
         RefGuard resolvedRef;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &resolvedRef.p);  // src: GUESS (low)
         char* resolved = resolvedRef.p;  // src: GUESS (medium) resolved handle target
@@ -238,11 +239,11 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
     }
 
     if (PackageTarget_GetTargType(criteria) == 3) {
-        TESObjectREFR* v16 = (TESObjectREFR*)TESObjectREFR_GetLinkedRef((char*)curTarget, 0);
-        if (v16 && v16->IsDead(true) && !TESPackage_GetIsCreated((char*)package)) {
-            package->SetNeverRun((long long)v16, 1);
+        TESObjectREFR* linkedRef = (TESObjectREFR*)TESObjectREFR_GetLinkedRef((char*)curTarget, 0);
+        if (linkedRef && linkedRef->IsDead(true) && !TESPackage_GetIsCreated((char*)package)) {
+            package->SetNeverRun((long long)linkedRef, 1);
         } else {
-            result = (char*)v16;
+            result = (char*)linkedRef;
         }
         return result;
     }
@@ -311,11 +312,11 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
             if (!ctx.targetForm) {
                 switch (searchType) {
                 case 0: {
-                    TESForm* v33 = (TESForm*)PackageTarget_GetTargObject((char*)criteriaCopy);
-                    Opaque_14072a6a0_v34* v34 = (Opaque_14072a6a0_v34*)RTDynamicCast_a97da(v33, 0, desc_1420db9f8, desc_1420dba60, 0);
+                    TESForm* objForm = (TESForm*)PackageTarget_GetTargObject((char*)criteriaCopy);
+                    Opaque_14072a6a0_v34* spellPtr = (Opaque_14072a6a0_v34*)RTDynamicCast_a97da(objForm, 0, desc_1420db9f8, desc_1420dba60, 0);
                     curTarget = target;
-                    if (v34)
-                        *(void**)&this->middleHigh->currentPackageSpell = v34;
+                    if (spellPtr)
+                        *(void**)&this->middleHigh->currentPackageSpell = spellPtr;
                     doSearch = false;
                     break;
                 }
@@ -351,38 +352,38 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
             if (doSearch) {
                 float radiusOut = 0.0f;  // src: GUESS (medium) out radius
                 if (package->GetPackageSearchLocation()) {
-                    int v36 = package->GetSearchLocationRadius(curTarget);
-                    TESObjectCELL* v37 = package->GetSearchLocationCell(target);
-                    if (v37)
-                        targetCell = v37;
-                    unsigned int v86[3];
-                    unsigned* v38 = package->GetSearchLocationCoord(v86, target);
-                    pos[0] = *(float*)&v38[0];
-                    pos[1] = *(float*)&v38[1];
-                    pos[2] = *(float*)&v38[2];
+                    int locRadius = package->GetSearchLocationRadius(curTarget);
+                    TESObjectCELL* searchCell = package->GetSearchLocationCell(target);
+                    if (searchCell)
+                        targetCell = searchCell;
+                    unsigned int coordBuf[3];
+                    unsigned* coordPtr = package->GetSearchLocationCoord(coordBuf, target);
+                    pos[0] = *(float*)&coordPtr[0];
+                    pos[1] = *(float*)&coordPtr[1];
+                    pos[2] = *(float*)&coordPtr[2];
 
-                    float v40;
-                    if (v36) {
-                        v40 = v36;
-                        radiusOut = v40;
+                    float radiusFloat;
+                    if (locRadius) {
+                        radiusFloat = locRadius;
+                        radiusOut = radiusFloat;
                     } else if (targetCell && (*(unsigned char*)&targetCell->cellFlags & 1) != 0) {
-                        v40 = kFloat_Max;
-                        radiusOut = v40;
+                        radiusFloat = kFloat_Max;
+                        radiusOut = radiusFloat;
                     } else {
-                        v40 = fAIAcquireObjectDistance;
-                        radiusOut = v40;
+                        radiusFloat = fAIAcquireObjectDistance;
+                        radiusOut = radiusFloat;
                     }
-                    TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, (char*)targetCell, pos, v40, pos, v40, (void*)AIProcessPriv_EvaluateReferenceforAcquire, &ctx);
+                    TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, (char*)targetCell, pos, radiusFloat, pos, radiusFloat, (void*)AIProcessPriv_EvaluateReferenceforAcquire, &ctx);
                 } else {
-                    TESPackage* v41 = this->currentPackage.package;
-                    float v42;
-                    if (v41 && v41->GetAcquireRadius(curTarget, &radiusOut)) {
-                        v42 = radiusOut;
+                    TESPackage* currentPkg = this->currentPackage.package;
+                    float acquireRadius;
+                    if (currentPkg && currentPkg->GetAcquireRadius(curTarget, &radiusOut)) {
+                        acquireRadius = radiusOut;
                     } else {
-                        v42 = fAIAcquireObjectDistance;
-                        radiusOut = v42;
+                        acquireRadius = fAIAcquireObjectDistance;
+                        radiusOut = acquireRadius;
                     }
-                    TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, (char*)targetCell, pos, v42, targetPosPtr, v42, (void*)AIProcessPriv_EvaluateReferenceforAcquire, &ctx);
+                    TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, (char*)targetCell, pos, acquireRadius, targetPosPtr, acquireRadius, (void*)AIProcessPriv_EvaluateReferenceforAcquire, &ctx);
                 }
                 ctx.type = 0;
                 ctx.targetForm = nullptr;
@@ -434,24 +435,24 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)this->acquireObject, &refOut);
             char* ref = refOut;  // src: GUESS (medium) candidate reference
             if (ref && ((Struct_14072a6a0_acquireObject*)this->acquireObject)->unk20 == 3) {
-                char* v50 = (((Struct_14072a6a0_form*)ref)->unk1A == 0x3E) ? ref : nullptr;
-                if (!v50) {
+                char* nonActorRef = (((Struct_14072a6a0_form*)ref)->unk1A == 0x3E) ? ref : nullptr;
+                if (!nonActorRef) {
                     TESForm* npc = (TESForm*)TESObjectREFR_GetOwner(ref);  // src: GUESS (medium) owner form
                     if (npc && npc->formType == FormType::kNPC) {
-                        unsigned int v84 = 0;
-                        unsigned* v52 = ProcessLists_GetActorRefInHigh_7fb90(ProcessLists_pInstance, &v84, (long long)npc, 0);
-                        RefGuard v67;
-                        BSPointerHandleManagerInterface_GetSmartPointer_676c0(v52, &v67.p);
-                        char* v53 = v67.p;
-                        if (ref != v53) {
-                            char* v54 = ref;
-                            if (v53) {
-                                _InterlockedIncrement((volatile long*)(v53 + 0x28));
-                                v53 = v67.p;
+                        unsigned int npcFormId = 0;
+                        unsigned* actorHandleOut = ProcessLists_GetActorRefInHigh_7fb90(ProcessLists_pInstance, &npcFormId, (long long)npc, 0);
+                        RefGuard candidateGuard;
+                        BSPointerHandleManagerInterface_GetSmartPointer_676c0(actorHandleOut, &candidateGuard.p);
+                        char* candidateRef = candidateGuard.p;
+                        if (ref != candidateRef) {
+                            char* oldRef = ref;
+                            if (candidateRef) {
+                                _InterlockedIncrement((volatile long*)(candidateRef + 0x28));
+                                candidateRef = candidateGuard.p;
                             }
-                            ref = v53;
-                            refOut = v53;
-                            ReleaseRef(v54);
+                            ref = candidateRef;
+                            refOut = candidateRef;
+                            ReleaseRef(oldRef);
                         }
                     } else {
                         ReleaseRef(ref);
@@ -473,7 +474,7 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
                 ReleaseRef(heldRef);
             }
 
-            if (!swapped || !(canSearch = canSearchKeep) || !ref || v68.p == ref || (int)TESObjectREFR_GetFirstFreeMarkerIndex((long long)ref, target, 0) >= 0) {
+            if (!swapped || !(canSearch = canSearchKeep) || !ref || targetGuard.p == ref || (int)TESObjectREFR_GetFirstFreeMarkerIndex((long long)ref, target, 0) >= 0) {
                 result = ref;
                 ReleaseRef(ref);
                 return result;
@@ -481,7 +482,7 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
             ReleaseRef(ref);
         }
 
-        if (!v68.p && !emptyPass) {
+        if (!targetGuard.p && !emptyPass) {
             curTarget = target;
             continue;
         }

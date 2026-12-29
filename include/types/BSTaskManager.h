@@ -112,7 +112,7 @@ struct BSTaskManager {
     SKD_METHOD void Shutdown();                         // sub_140fc2bb0
     SKD_METHOD void WaitForTaskCompletion(BSTask* task /* src: GUESS (medium) */); // sub_140fc30e0
     SKD_METHOD bool RemoveTask(BSTask* task /* src: GUESS (medium) */); // sub_140fc2d40
-    SKD_METHOD void CancelTask(IOTask* task /* src: GUESS (medium) */, QueuedFile* arg3 /* src: GUESS (low) */, unsigned long long arg4 /* src: GUESS (low) */); // sub_140fc2e10
+    SKD_METHOD void CancelTask(IOTask* task /* src: GUESS (medium) */, QueuedFile* queuedFile /* src: GUESS (low) */, unsigned long long extraCode /* src: GUESS (low) */); // sub_140fc2e10
     SKD_METHOD void RunTask_140fc2db0(void*** a);       // sub_140fc2db0
     SKD_METHOD int WakeWorkerThread();                  // sub_140fc3980
 };

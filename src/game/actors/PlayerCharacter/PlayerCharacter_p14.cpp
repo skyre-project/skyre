@@ -149,87 +149,88 @@ int PlayerCharacter::SetGrabbedObjectRef(void** refSlot /* src: GUESS (medium) *
 }
 
 // sub_140776290  name: PlayerCharacter::UpdateMagnetism  // src: LE_MAP (?UpdateMagnetism@PlayerCharacter@@QAEXMAAVNiPoint3@@AAM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140776290: updates actor/target relative speed, heading and pitch factors
-void PlayerCharacter::UpdateMagnetism(float a2, void* a3, float* a4) {
+void PlayerCharacter::UpdateMagnetism(float delta /* src: GUESS (medium) */, void* a3, float* output /* src: GUESS (medium) */) {
     SKD_FN(140776290);
     (void)a3;
     unsigned handle = ((Struct_140776290_DAT_1431e0b70*)ViewCaster_pInstance)->unk08;
-    Character* v7 = nullptr;  // src: GUESS (confidence: medium) (read off the code: v7 -> Character)
+    Character* actor = nullptr;  // src: GUESS (confidence: medium) (read off the code: actor -> Character)
     RefGuard guard;
     char* out = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer(&handle, &out);
-    Character* v8 = (Character*)out;
+    Character* target = (Character*)out;
     guard.p = out;
 
-    if (v8) {
-        if (v8->formType == 0x3E)
-            v7 = v8;
-        if (!v7 || !v7->IsDead(false)) {
+    if (target) {
+        if (target->formType == 0x3E)
+            actor = target;
+        if (!actor || !actor->IsDead(false)) {
             if (BSInputManager_IsGamepadConnected(g_Main_ctor_ptr)) {
-                PlayerControls* v9 = PlayerControls_pInstance;
-                float c0 = NiPoint2_ZERO;
-                float c1 = g_PlayerControls_Ctor_float;
-                if ((c0 != v9->data.moveInputVec.x ||
-                     c1 != v9->data.moveInputVec.y ||
-                     c0 != v9->data.lookInputVec.x ||
-                     c1 != v9->data.lookInputVec.y) &&
+                PlayerControls* controls = PlayerControls_pInstance;
+                float neutralX = NiPoint2_ZERO;
+                float neutralY = g_PlayerControls_Ctor_float;
+                if ((neutralX != controls->data.moveInputVec.x ||
+                     neutralY != controls->data.moveInputVec.y ||
+                     neutralX != controls->data.lookInputVec.x ||
+                     neutralY != controls->data.lookInputVec.y) &&
                     handle != this->grabbedObject &&
-                    ((this->actorState2.weaponState & 0xE0u) >= 0x60u || !v7)) {
+                    ((this->actorState2.weaponState & 0xE0u) >= 0x60u || !actor)) {
                     float maxSpd = fMagnetismStrafeBaseSpeed_Combat;
                     float spd = Actor_GetCurrentMovementSpeed_Process((char*)this);
-                    float v12 = (spd * v9->data.moveInputVec.x) / maxSpd;
-                    float v13 = 0.0f;
-                    float v14 = fMagnetismStrafeHeadingMult_Combat;
-                    float v15 = fMagnetismHeadingMult_Combat;
-                    float v16 = fMagnetismLookingMult_Combat;
-                    float v17 = 0.0f;
+                    float strafeFactor = (spd * controls->data.moveInputVec.x) / maxSpd;
+                    float headingAdjust = 0.0f;
+                    float strafeMult = fMagnetismStrafeHeadingMult_Combat;
+                    float headingMult = fMagnetismHeadingMult_Combat;
+                    float lookingMult = fMagnetismLookingMult_Combat;
+                    float angleFactor = 0.0f;
 
-                    if (v7) {
-                        AIProcess* v18 = v7->currentProcess;
-                        if (v18) {
-                            float v20 = AIProcess_GetCurrentMovementSpeed(v18);
-                            if (fabsf(v20) > 0.000099999997f) {
-                                float v22 = v7->GetHeading(false);
-                                float v23 = AIProcess_GetPitch(v18);
-                                float ang = (v22 + v23) - ((float (*)(void*, void*))(*(const PlayerCharacter_vtbl**)(this))->GetHeading)(this, nullptr);
+                    if (actor) {
+                        AIProcess* process = actor->currentProcess;
+                        if (process) {
+                            float targetSpeed = AIProcess_GetCurrentMovementSpeed(process);
+                            if (fabsf(targetSpeed) > 0.000099999997f) {
+                                float targetHeading = actor->GetHeading(false);
+                                float targetPitch = AIProcess_GetPitch(process);
+                                float ang = (targetHeading + targetPitch) - ((float (*)(void*, void*))(*(const PlayerCharacter_vtbl**)(this))->GetHeading)(this, nullptr);
                                 while (ang < 0.0f)
                                     ang += 6.2831855f;
                                 while (ang > 6.2831855f)
                                     ang += -6.2831855f;
-                                float v25 = ang - 3.1415927f;
-                                if (v25 > 1.5707964f)
-                                    v25 = 1.5707964f - (v25 - 1.5707964f);
-                                if (v25 < -1.5707964f)
-                                    v25 = -3.1415927f - v25;
-                                v17 = ((v20 / fMagnetismStrafeBaseSpeed_Combat) * v25) * -0.63661975f;
+                                float angleDelta = ang - 3.1415927f;
+                                if (angleDelta > 1.5707964f)
+                                    angleDelta = 1.5707964f - (angleDelta - 1.5707964f);
+                                if (angleDelta < -1.5707964f)
+                                    angleDelta = -3.1415927f - angleDelta;
+                                angleFactor = ((targetSpeed / fMagnetismStrafeBaseSpeed_Combat) * angleDelta) * -0.63661975f;
                             }
                         }
                     } else {
-                        v14 = fMagnetismObjStrafeHeadingMult_Combat;
-                        v15 = fMagnetismObjHeadingMult_Combat;
-                        v16 = fMagnetismObjLookingMult_Combat;
+                        strafeMult = fMagnetismObjStrafeHeadingMult_Combat;
+                        headingMult = fMagnetismObjHeadingMult_Combat;
+                        lookingMult = fMagnetismObjLookingMult_Combat;
                     }
 
-                    if (fabsf(v12) > 0.000099999997f || fabsf(v17) > 0.000099999997f) {
-                        float dz = this->data.location.z - v8->data.location.z;
-                        float dy = this->data.location.y - v8->data.location.y;
-                        float dx = this->data.location.x - v8->data.location.x;
+                    if (fabsf(strafeFactor) > 0.000099999997f || fabsf(angleFactor) > 0.000099999997f) {
+                        float dz = this->data.location.z - target->data.location.z;
+                        float dy = this->data.location.y - target->data.location.y;
+                        float dx = this->data.location.x - target->data.location.x;
                         float distSq = (dx * dx + dy * dy) + dz * dz;
                         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
-                        float v28 = 1.0f - (dist / fMagnetismStrafeMaxDistance_Combat);
-                        if (v28 > 0.0f)
-                            v13 = (((v17 - v12) * v14) * a2) * v28;
+                        float falloff = 1.0f - (dist / fMagnetismStrafeMaxDistance_Combat);
+                        if (falloff > 0.0f)
+                            headingAdjust = (((angleFactor - strafeFactor) * strafeMult) * delta) * falloff;
                     }
 
-                    PlayerControls* v29 = PlayerControls_pInstance;
-                    float v30 = Actor_GetTurningSpeed(this);
-                    float v31 = (v30 * v29->data.lookInputVec.x) * 0.31830987f;
-                    float v32 = (v30 * v29->data.lookInputVec.y) * 0.31830987f;
-                    if (fabsf(v31) > 0.000099999997f)
-                        v13 = v13 - ((v31 * v15) * a2);
-                    if (fabsf(v32) > 0.000099999997f)
-                        ((Struct_140776290_DAT_1431a5698*)PlayerControls_pInstance)->unk44 = -((v32 * v16) * a2);
-                    *a4 = v13 + *a4;
+                    PlayerControls* inputControls = PlayerControls_pInstance;
+                    float turnSpeed = Actor_GetTurningSpeed(this);
+                    float yawInput = (turnSpeed * inputControls->data.lookInputVec.x) * 0.31830987f;
+                    float pitchInput = (turnSpeed * inputControls->data.lookInputVec.y) * 0.31830987f;
+                    if (fabsf(yawInput) > 0.000099999997f)
+                        headingAdjust = headingAdjust - ((yawInput * headingMult) * delta);
+                    if (fabsf(pitchInput) > 0.000099999997f)
+                        ((Struct_140776290_DAT_1431a5698*)PlayerControls_pInstance)->unk44 = -((pitchInput * lookingMult) * delta);
+                    *output = headingAdjust + *output;
                 }
             }
         }

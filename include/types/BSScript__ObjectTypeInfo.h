@@ -40,7 +40,7 @@ struct BSScript__ObjectTypeInfo {
     SKD_METHOD long long FindLinkedEmptyStateMemberFunction(const char* name /* src: GUESS (medium) */); // sub_141496580
     SKD_METHOD ScriptObjectTypeEntry* FindLinkedState(const char* key /* src: GUESS (high) */); // sub_1414966d0
     SKD_METHOD long long FindLinkedStaticFunction(const char* name /* src: GUESS (high) */); // sub_1414967d0
-    SKD_METHOD unsigned int GetVariableUserFlags(const char** a2, bool a3); // sub_141492010
+    SKD_METHOD unsigned int GetVariableUserFlags(const char** varName /* src: GUESS (medium) */, bool a3); // sub_141492010
     SKD_METHOD __int64 GetVariableHash(void* target__p, bool fromTail /* src: GUESS (medium) */, void* cur__p); // sub_141492bd0
     SKD_METHOD void* FindUnlinkedFunction(bool matchFlag /* src: GUESS (low) */, unsigned long long* key3 /* src: GUESS (low) */, unsigned long long* key1 /* src: GUESS (low) */); // sub_141495210
     SKD_METHOD bool BSScript_IsKeyBitSet(void** ctx /* src: GUESS (low) */, unsigned long long* key /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */); // sub_1414921a0

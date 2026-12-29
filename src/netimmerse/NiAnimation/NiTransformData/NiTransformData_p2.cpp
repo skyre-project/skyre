@@ -251,19 +251,20 @@ void NiTransformData::ReplaceScaleAnim(void* handler /* src: GUESS (low) */, int
 }
 
 // sub_140f710d0  name: NiTransformData::GetSequenceData  // src: FO4_PDB (NiTransformData::GetSequenceData, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // NiTransformInterpolator key extraction helper (pos/rot/scale range copy)
 void NiTransformData::GetSequenceData(float hi /* src: GUESS (medium) upper key time bound */, float lo /* src: GUESS (medium) lower key time bound */, void* outPtr__p) {
     SKD_FN(140f710d0);
     RefObj** outPtr /* src: GUESS (medium) out-param holder slot */ = (RefObj**)outPtr__p;
-    NiPtr sp1;  // src: GUESS (medium) owning ref for the copied holder
-    this->CreateDeepCopy((NiObject**)&sp1.p);
+    NiPtr firstCopy;  // src: GUESS (medium) owning ref for the copied holder
+    this->CreateDeepCopy((NiObject**)&firstCopy.p);
 
-    RefObj* p = sp1.p;  // src: GUESS (medium) current key-holder object
-    NiPtr sp2;  // src: GUESS (medium) extra ref kept across the key copies
-    sp2.p = p;
+    RefObj* p = firstCopy.p;  // src: GUESS (medium) current key-holder object
+    NiPtr secondCopy;  // src: GUESS (medium) extra ref kept across the key copies
+    secondCopy.p = p;
     if (p) {
         _InterlockedIncrement(&p->refCount);
-        p = sp2.p;
+        p = secondCopy.p;
     }
 
     Opaque_140f710d0_keys* keys = nullptr;  // src: GUESS (medium) key buffer filled by sub_140f602e0
@@ -291,7 +292,7 @@ void NiTransformData::GetSequenceData(float hi /* src: GUESS (medium) upper key 
     if (old != p) {
         if (p) {
             _InterlockedIncrement(&p->refCount);
-            p = sp2.p;
+            p = secondCopy.p;
         }
         *outPtr = p;
         if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1) {

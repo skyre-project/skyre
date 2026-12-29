@@ -378,8 +378,9 @@ bool Projectile::IsValidImpact(TESObjectREFR* self /* src: GUESS (medium) */, St
 }
 
 // sub_140801a50  name: Projectile::SpawnCollisionEffects  // src: FO4_PDB (order: between 1408009c0 and 140803940; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2056, here 2010)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140801a50: projectile impact effect, sound, decal, and hazard handler
-void Projectile::SpawnCollisionEffects(TESObjectREFR* a2, float* a3, float* a4, int a5, bool a6) {
+void Projectile::SpawnCollisionEffects(TESObjectREFR* hitRef /* src: GUESS (medium) */, float* hitPoint /* src: GUESS (medium) */, float* hitNormal /* src: GUESS (medium) */, int materialId /* src: GUESS (medium) */, bool useRotationMatrix /* src: GUESS (medium) */) {
     SKD_FN(140801a50);
     unsigned flags = this->flags;
     if ((unsigned char)(flags >> 0x14) & 1) {
@@ -399,7 +400,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* a2, float* a3, float* a4, 
         }
     }
 
-    BGSMaterialType* matType = BGSMaterialType::GetMaterialType(a5);
+    BGSMaterialType* matType = BGSMaterialType::GetMaterialType(materialId);
     BGSImpactData* impactData = nullptr;
     Self* savedF8 = nullptr;
 
@@ -410,28 +411,28 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* a2, float* a3, float* a4, 
             unsigned h = hPtr ? *hPtr : BSUntypedPointerHandle_16_10_hNull;
             RefGuard ref1;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &ref1.p);
-            Struct_140801a50_r1* r1 = (Struct_140801a50_r1*)ref1.p;
-            if (r1) {
-                savedF8 = (Self*)r1->unkF8;
+            Struct_140801a50_r1* causeRef = (Struct_140801a50_r1*)ref1.p;
+            if (causeRef) {
+                savedF8 = (Self*)causeRef->unkF8;
                 if (savedF8) {
                     unsigned kind = BGSImpactData_GetSoundLevelValue((char*)impactData);
-                    AIProcess_SetActorsDetectionEvent(savedF8, r1, (const unsigned*)a3, kind, nullptr);
+                    AIProcess_SetActorsDetectionEvent(savedF8, causeRef, (const unsigned*)hitPoint, kind, nullptr);
                 }
             }
         }
     }
 
-    if (a2) {
-        TESObjectREFR* actor = ((char)a2->formType == 0x3E) ? (TESObjectREFR*)a2 : nullptr;  // src: GUESS (confidence: low) (read off the code: actor -> TESObjectREFR)
+    if (hitRef) {
+        TESObjectREFR* actor = ((char)hitRef->formType == 0x3E) ? (TESObjectREFR*)hitRef : nullptr;  // src: GUESS (confidence: low) (read off the code: actor -> TESObjectREFR)
         if (actor && !this->spell) {
             return;
         }
     }
 
     float* camPos = (float*)Main_WorldRootCamera();
-    float dz = a3[2] - camPos[0x2A];
-    float dy = a3[1] - camPos[0x29];
-    float dx = a3[0] - camPos[0x28];
+    float dz = hitPoint[2] - camPos[0x2A];
+    float dy = hitPoint[1] - camPos[0x29];
+    float dx = hitPoint[0] - camPos[0x28];
 
     float maxDist = fGunParticleCameraDistance;
     float fVal = appTimer_2;
@@ -452,7 +453,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* a2, float* a3, float* a4, 
         lodFlags |= 3;
     }
 
-    if (a2) {
+    if (hitRef) {
         unsigned formId1 = 0;
         TESBoundObject* pForm = this->weaponSource;
         if (!pForm) {
@@ -463,23 +464,23 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* a2, float* a3, float* a4, 
         }
 
         unsigned* hPtr = (unsigned*)this->GetActorCause();
-        unsigned h2 = hPtr ? *hPtr : BSUntypedPointerHandle_16_10_hNull;
+        unsigned causeHandle = hPtr ? *hPtr : BSUntypedPointerHandle_16_10_hNull;
         RefGuard ref2;
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, &ref2.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&causeHandle, &ref2.p);
 
         unsigned h3_tmp;
-        unsigned h3;
+        unsigned casterHandle;
         if (ref2.p) {
-            h3 = *((TESObjectREFR*)ref2.p)->GetHandle(&h3_tmp);
+            casterHandle = *((TESObjectREFR*)ref2.p)->GetHandle(&h3_tmp);
         } else {
-            h3 = BSUntypedPointerHandle_16_10_hNull;
+            casterHandle = BSUntypedPointerHandle_16_10_hNull;
         }
 
         RefGuard ref3;
-        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&h3, &ref3.p);
+        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&casterHandle, &ref3.p);
 
         unsigned h4_tmp;
-        unsigned* h4_ptr = a2->GetHandle(&h4_tmp);
+        unsigned* h4_ptr = hitRef->GetHandle(&h4_tmp);
         RefGuard ref4;
         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(h4_ptr, &ref4.p);
 
@@ -513,7 +514,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* a2, float* a3, float* a4, 
     }
 
     if ((lodFlags & 0xA) == 0) {
-        this->ApplyDecals(a3, a4, a5, false, (char*)impactData, nullptr, false);
+        this->ApplyDecals(hitPoint, hitNormal, materialId, false, (char*)impactData, nullptr, false);
     }
 
     if ((lodFlags & 8) == 0) {
@@ -535,9 +536,9 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* a2, float* a3, float* a4, 
                 NiPoint3_Unitize(&vProj.x);
 
                 Vec3 vNorm;
-                vNorm.x = a4[0];
-                vNorm.y = a4[1];
-                vNorm.z = a4[2];
+                vNorm.x = hitNormal[0];
+                vNorm.y = hitNormal[1];
+                vNorm.z = hitNormal[2];
                 NiPoint3_Unitize(&vNorm.x);
 
                 float dot2 = (vNorm.y * vProj.y + vNorm.x * vProj.x + vNorm.z * vProj.z) * 2.0f;
@@ -545,18 +546,18 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* a2, float* a3, float* a4, 
                 dir.y = vNorm.y * dot2 - vProj.y;
                 dir.z = vNorm.z * dot2 - vProj.z;
             } else {
-                dir.x = a4[0];
-                dir.y = a4[1];
-                dir.z = a4[2];
+                dir.x = hitNormal[0];
+                dir.y = hitNormal[1];
+                dir.z = hitNormal[2];
                 NiPoint3_Unitize(&dir.x);
             }
 
-            if (a6) {
+            if (useRotationMatrix) {
                 Mat3 rotMat;
                 BSUtilities_GetRotationZToVectorTranspose(&dir.x, rotMat.m);
-                BSTempEffectParticle_Spawn_aeaf0(this->parentCell, impactData->data.effectDuration, modelName, &rotMat, a3, 1.0f, 7, nullptr);
+                BSTempEffectParticle_Spawn_aeaf0(this->parentCell, impactData->data.effectDuration, modelName, &rotMat, hitPoint, 1.0f, 7, nullptr);
             } else {
-                BSTempEffectParticle_Spawn_ae870(this->parentCell, impactData->data.effectDuration, modelName, &dir.x, a3, 1.0f, 7, nullptr);
+                BSTempEffectParticle_Spawn_ae870(this->parentCell, impactData->data.effectDuration, modelName, &dir.x, hitPoint, 1.0f, 7, nullptr);
             }
         }
     }
@@ -564,7 +565,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* a2, float* a3, float* a4, 
     if ((lodFlags & 1) == 0) {
         SoundData sd;
         sd.impactData = impactData;
-        sd.pos = a3;
+        sd.pos = hitPoint;
         sd.z1 = _mm_setzero_ps();
         sd.z2 = 0;
         sd.one = 1;
@@ -586,12 +587,12 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* a2, float* a3, float* a4, 
             *(uint16_t*)hd.f45 = 0;
             hd.hazardForm = hazardForm;
             hd.cell = cell;
-            hd.pos[0] = a3[0];
-            hd.pos[1] = a3[1];
-            hd.pos[2] = a3[2];
-            hd.norm[0] = a4[0];
-            hd.norm[1] = a4[1];
-            hd.norm[2] = a4[2];
+            hd.pos[0] = hitPoint[0];
+            hd.pos[1] = hitPoint[1];
+            hd.pos[2] = hitPoint[2];
+            hd.norm[0] = hitNormal[0];
+            hd.norm[1] = hitNormal[1];
+            hd.norm[2] = hitNormal[2];
             hd.owner = (void*)this->GetActorCause();
 
             MagicItem* instigator = this->spell;
@@ -722,6 +723,7 @@ char Projectile::GetMuzzleFlashReady() {
 }
 
 // sub_140803a10  name: Projectile::RequestArt  // src: FO4_PDB (order: between 140803940 and 140803c50; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 628, here 538)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140803a10 -- one-time queued load of an object's model/animation handles (flag +0x1d8)
 // for a base form (+0x40), under alloc-tag scope 0x6d.  A fresh 0x38-byte handle set
 // (ctor sub_140fc7900(mem, 0, 0)) replaces the NiPointer at +0x178; a stack
@@ -747,12 +749,12 @@ void Projectile::RequestArt() {
     job->unk88 = this;
     job->unk90 = (void*)sub_140803c30;
     Struct_140803a10_base* base = (Struct_140803a10_base*)(*(char**)&this->data.objectReference);
-    Request r1 = {0, 3, 0x1010001};
-    sub_1401d1790((TESModelDB__TESQueuedHandles*)*BSAutoQueuedResourceCollection_arrow_52160(&coll), (TESModel*)(base ? (char*)&base->unk40 : 0), &r1);
+    Request modelRequest = {0, 3, 0x1010001};
+    sub_1401d1790((TESModelDB__TESQueuedHandles*)*BSAutoQueuedResourceCollection_arrow_52160(&coll), (TESModel*)(base ? (char*)&base->unk40 : 0), &modelRequest);
     if (((unsigned char)(((Struct_Projectile_data_objectReference*)(*(char**)&this->data.objectReference))->unk80 >> 3) & 1) && BSFixedString_length(((char*)this->data.objectReference) + 0x110)) {
         Struct_140803a10_g* g = (Struct_140803a10_g*)(((char*)this->data.objectReference) + 0x108);
-        Request r2 = {0, 3, 0x1010001};
-        BSModelDB_Request((const char*)((TESModel*)g)->GetModel(), &this->muzzleFlashDBHandle, &r2, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+        Request behaviorRequest = {0, 3, 0x1010001};
+        BSModelDB_Request((const char*)((TESModel*)g)->GetModel(), &this->muzzleFlashDBHandle, &behaviorRequest, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     (*(char*)&this->artRequested) = 1;
 }

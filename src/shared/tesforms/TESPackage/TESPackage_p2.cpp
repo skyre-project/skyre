@@ -660,6 +660,7 @@ bool TESPackage::Load(TESFile* mod) {
 }
 
 // sub_1404996e0  name: TESPackage::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404996e0: post-load form initialization and sub-object resolution
 void TESPackage::InitItemImpl() {
     SKD_FN(1404996e0);
@@ -684,16 +685,16 @@ void TESPackage::InitItemImpl() {
     if (packLocPtr)
         packLocPtr->InitItem((TESFaction*)this);
 
-    void** p30 = (void**)this->data;
-    if (p30) {
+    void** payloadBlock = (void**)this->data;
+    if (payloadBlock) {
         unsigned char type = this->packData.packType;
-        if (GetSubObj(p30, type))
-            ((PackageLocation*)GetSubObj(p30, type))->InitItem((TESFaction*)this);
+        if (GetSubObj(payloadBlock, type))
+            ((PackageLocation*)GetSubObj(payloadBlock, type))->InitItem((TESFaction*)this);
     }
 
-    char* p40 = (char*)this->packTarg;
-    if (p40)
-        PackageTarget_InitItem(p40, this);
+    char* ownedBlock = (char*)this->packTarg;
+    if (ownedBlock)
+        PackageTarget_InitItem(ownedBlock, this);
 
     TESCondition* conditions = (TESCondition*)(&this->packConditions);  // src: GUESS (medium)
     if (conditions)
@@ -1039,11 +1040,12 @@ unsigned int TESPackage::QMaxSpeed() {
 }
 
 // sub_14049aa90  name: TESPackage::GetSecondLocationCell  // src: FO4_PDB (TESPackage::GetSecondLocationCell, obj order: same position between paired neighbours, sim 0.71)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14049aa90: TESPackage::GetPackageWorldspace (resolves worldspace via PackageLocation and actor/process)
-void* TESPackage::GetSecondLocationCell(Actor* a2) {
+void* TESPackage::GetSecondLocationCell(Actor* queryPerson /* src: GUESS (medium) */) {
     SKD_FN(14049aa90);
-    Struct_14049aa90_a1* a1 = (Struct_14049aa90_a1*)this;
-    TESPackage* const self_ = (TESPackage*)a1;
+    Struct_14049aa90_a1* ownerRec = (Struct_14049aa90_a1*)this;
+    TESPackage* const self_ = (TESPackage*)ownerRec;
     void* res = nullptr;
     Struct_14049aa90_v5* packageData = (Struct_14049aa90_v5*)*(char***)&self_->data;  // src: GUESS (confidence: medium)
     if (packageData) {
@@ -1072,8 +1074,8 @@ void* TESPackage::GetSecondLocationCell(Actor* a2) {
             loc = (char*)packageData->unk10;
             break;
         default:
-            if (a2)
-                res = TESObjectREFR_GetPackageStartLocationInteriorCell(a2);
+            if (queryPerson)
+                res = TESObjectREFR_GetPackageStartLocationInteriorCell(queryPerson);
             return res;
         }
         if (loc && ((int (*)(PackageLocation* a))PackageLocation_GetLocType)((PackageLocation*)loc) != 2) {
@@ -1086,30 +1088,30 @@ void* TESPackage::GetSecondLocationCell(Actor* a2) {
                 res = PackageLocation_GetCell(loc);
                 break;
             case 3:
-                if (a2)
-                    res = Actor_GetEditorLocationInteriorCell(a2);
+                if (queryPerson)
+                    res = Actor_GetEditorLocationInteriorCell(queryPerson);
                 break;
             case 4:
             case 5:
-                if (a2 && a2->currentProcess && (char*)a2->currentProcess->GetPackageThatIsRunning() == (char*)a1) {
+                if (queryPerson && queryPerson->currentProcess && (char*)queryPerson->currentProcess->GetPackageThatIsRunning() == (char*)ownerRec) {
                     unsigned hTmp;
-                    unsigned* hPtr = (unsigned*)AIProcess_GetGenericLocation(a2->currentProcess, &hTmp);
-                    RefHandleGuard g1;
-                    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(hPtr, &g1.p);
-                    if (g1.p)
-                        res = ((Struct_14049aa90_p*)g1.p)->unk60;
+                    unsigned* hPtr = (unsigned*)AIProcess_GetGenericLocation(queryPerson->currentProcess, &hTmp);
+                    RefHandleGuard guardHolder;
+                    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(hPtr, &guardHolder.p);
+                    if (guardHolder.p)
+                        res = ((Struct_14049aa90_p*)guardHolder.p)->unk60;
                     else
-                        res = a2->parentCell;
-                } else if ((char*)a2 == g_pPlayer && self_->packData.packType == 0x1C) {
-                    RefHandleGuard g2;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&a1->unkE4, &g2.p);
-                    if (g2.p)
-                        res = ((Struct_14049aa90_p*)g2.p)->unk60;
+                        res = queryPerson->parentCell;
+                } else if ((char*)queryPerson == g_pPlayer && self_->packData.packType == 0x1C) {
+                    RefHandleGuard guardTarget;
+                    BSPointerHandleManagerInterface_GetSmartPointer(&ownerRec->unkE4, &guardTarget.p);
+                    if (guardTarget.p)
+                        res = ((Struct_14049aa90_p*)guardTarget.p)->unk60;
                 }
                 break;
             case 6:
-                if (a2 && ((TESObjectREFR * (*)(TESObjectREFR * a, void* aw2)) TESObjectREFR_GetLinkedRef)(a2, 0))
-                    res = *(void**)(((char*)((TESObjectREFR * (*)(TESObjectREFR * a, void* aw2)) TESObjectREFR_GetLinkedRef)(a2, 0)) + 0x60);
+                if (queryPerson && ((TESObjectREFR * (*)(TESObjectREFR * a, void* aw2)) TESObjectREFR_GetLinkedRef)(queryPerson, 0))
+                    res = *(void**)(((char*)((TESObjectREFR * (*)(TESObjectREFR * a, void* aw2)) TESObjectREFR_GetLinkedRef)(queryPerson, 0)) + 0x60);
                 break;
             default:
                 break;
@@ -1117,8 +1119,8 @@ void* TESPackage::GetSecondLocationCell(Actor* a2) {
             return res;
         }
     }
-    if (a2)
-        res = TESObjectREFR_GetPackageStartLocationInteriorCell(a2);
+    if (queryPerson)
+        res = TESObjectREFR_GetPackageStartLocationInteriorCell(queryPerson);
     return res;
 }
 

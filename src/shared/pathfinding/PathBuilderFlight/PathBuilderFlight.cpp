@@ -369,13 +369,14 @@ struct Rel {
 }
 
 // sub_140500240  name: PathBuilderFlight::CollectActionInfo  // src: LE_MAP (?CollectActionInfo@PathBuilderFlight@@YAXW4DEFAULT_OBJECT@@AAV?$NiPointer@VTESObjectREFR@@@@AAV?$BSScrapArray@VActionInfo@PathBuilderFlight@@@@PAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140500240: queries records via sub_1403b9c70 into a BSScrapArray and appends 0x30-byte entries to output scrap array
 // static
-void PathBuilderFlight::CollectActionInfo(int a1, void* a2__p, void* a3__p, s64 a4) {
+void PathBuilderFlight::CollectActionInfo(int defaultIndex /* src: GUESS (low) */, void* a2__p, void* a3__p, s64 a4) {
     SKD_FN(140500240);
-    Struct_140500240_a2* a2 = (Struct_140500240_a2*)a2__p;
-    ScrapArray* a3 = (ScrapArray*)a3__p;
-    if (!a2->unk00)
+    Struct_140500240_a2* actorHolder = (Struct_140500240_a2*)a2__p;
+    ScrapArray* outputList = (ScrapArray*)a3__p;
+    if (!actorHolder->unk00)
         return;
 
     AutoScrapArray arr;
@@ -384,9 +385,9 @@ void PathBuilderFlight::CollectActionInfo(int a1, void* a2__p, void* a3__p, s64 
         BSTArrayBase_InitialReserve(&arr.size, &fn, 8, 8);
     }
 
-    TESForm* defaultObj = BGSDefaultObjectManager_GetDefaultObject(a1);  // src: GUESS (confidence: medium)
+    TESForm* defaultObj = BGSDefaultObjectManager_GetDefaultObject(defaultIndex);  // src: GUESS (confidence: medium)
     if (defaultObj) {
-        TESIdleManager_CollectActionIdles(TESIdleManager_pInstance, (Actor*)a2->unk00, (BGSAction*)defaultObj, &arr, a4);
+        TESIdleManager_CollectActionIdles(TESIdleManager_pInstance, (Actor*)actorHolder->unk00, (BGSAction*)defaultObj, &arr, a4);
     }
 
     for (unsigned int i = 0; i < arr.size; ++i) {
@@ -399,21 +400,21 @@ void PathBuilderFlight::CollectActionInfo(int a1, void* a2__p, void* a3__p, s64 
 
         TESIdleForm* rec = (TESIdleForm*)(arr.data[i]);
         e.rec = (char*)rec;
-        TESIdleManager_GetIdleEndpoint((TESObjectREFR*)a2->unk00, rec, &e.x, &e.rot, &e.val0, 0xFFFFFFFF);
+        TESIdleManager_GetIdleEndpoint((TESObjectREFR*)actorHolder->unk00, rec, &e.x, &e.rot, &e.val0, 0xFFFFFFFF);
 
-        float v0 = e.val0;
-        if (v0 > 0.0f) {
-            float d2 = e.y * e.y + e.x * e.x;
-            e.val1 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d2))) / v0;
+        float idleDuration = e.val0;
+        if (idleDuration > 0.0f) {
+            float distanceSq = e.y * e.y + e.x * e.x;
+            e.val1 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distanceSq))) / idleDuration;
         }
 
         unsigned int idx;
         {
-            AllocFunctor fn(a3);
-            idx = BSTArrayBase_AddUninitialized(&a3->size, &fn.base, a3->cap, 0x30);
+            AllocFunctor fn(outputList);
+            idx = BSTArrayBase_AddUninitialized(&outputList->size, &fn.base, outputList->cap, 0x30);
         }
         if (idx != 0xFFFFFFFF) {
-            Struct_140500240_dst* dst = &((Struct_140500240_dst*)a3->data)[idx];
+            Struct_140500240_dst* dst = &((Struct_140500240_dst*)outputList->data)[idx];
             dst->unk00 = e.rec;
             dst->unk08 = e.x;
             dst->unk0C = e.y;
@@ -426,6 +427,7 @@ void PathBuilderFlight::CollectActionInfo(int a1, void* a2__p, void* a3__p, s64 
 }
 
 // sub_140501900  name: PathBuilderFlight::GetMaximumHeightAtLocation  // src: FO4_PDB (?GetMaximumHeightAtLocation@PathBuilderFlight@@YA_NAEBVPathingRequestFly@@AEAVNiPoint3@@MAEAM@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 5.4)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Forward query call through refcounted interface and sub-object.
 // static
 bool PathBuilderFlight::GetMaximumHeightAtLocation(void* holder__p, Struct_1405019e0* query /* src: GUESS (low) */, float radius /* src: GUESS (low) */, void* ctx__p) {
@@ -434,9 +436,9 @@ bool PathBuilderFlight::GetMaximumHeightAtLocation(void* holder__p, Struct_14050
     Opaque_140501900_ctx* ctx /* src: GUESS (low) */ = (Opaque_140501900_ctx*)ctx__p;
     Obj1* raw = *(Obj1**)BSPathingLocation_GetCell((char*)&holder->unk00->unk10);  // src: GUESS (low)
     Guard1 g1(raw);  // src: GUESS (medium)
-    Guard2 g2;  // src: GUESS (medium)
-    (*(void (**)(Obj1*, Obj2**))((Struct_140501900_vtbl*)raw->vtbl)->unk28)(raw, &g2.p);
-    bool res = (*(bool (**)(Obj2*, void*, float, void*))(g2.p->vtbl)->unk10)(g2.p, query, radius, ctx);  // src: GUESS (low)
+    Guard2 innerGuard;  // src: GUESS (medium)
+    (*(void (**)(Obj1*, Obj2**))((Struct_140501900_vtbl*)raw->vtbl)->unk28)(raw, &innerGuard.p);
+    bool res = (*(bool (**)(Obj2*, void*, float, void*))(innerGuard.p->vtbl)->unk10)(innerGuard.p, query, radius, ctx);  // src: GUESS (low)
     return res;
 }
 
@@ -553,14 +555,15 @@ void PathBuilderFlight::SmoothPositions(void* builder__p, void* pts__p) {
 }
 
 // sub_1404fb4c0  name: PathBuilderFlight::BuildFlightPath  // src: FO4_PDB (?BuildFlightPath@PathBuilderFlight@@YA_NAEBV?$BSTSmartPointer@VPathingRequestFly@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 7.5)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstruct sub_1404fb4c0: navmesh pathing vertical adjustment and point insertion
 // static
 bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */, Struct_140502030** ctx /* src: GUESS (low) */) {
     SKD_FN(1404fb4c0);
     RefGuard guard;
-    Struct_1404fb4c0_p1* p1 = (Struct_1404fb4c0_p1*)*pathState;
+    Struct_1404fb4c0_p1* stateView = (Struct_1404fb4c0_p1*)*pathState;
     char* obj = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&p1->unk100, &obj);
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&stateView->unk100, &obj);
     guard.p = obj;
 
     unsigned int pathMode = 3;  // src: GUESS (low)
@@ -718,6 +721,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
 }
 
 // sub_140502030  name: PathBuilderFlight::PadSolution  // src: LE_MAP (?PadSolution@PathBuilderFlight@@YAXABV?$BSTSmartPointer@VPathingRequestFly@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140502030: pathfinding helper. Extends the last segment of the path held by *pathRef by 2*clearance,
 // asks the shared nav object (found through sub_1411b7070(*navRef + 0x10)) for a height at that point, raises
 // the point's z to hit+clearance and appends the resulting 0x48-byte record (ref-counted handle + 3 floats from
@@ -781,12 +785,12 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, Str
     if (hitZ + clearance > newPt[2])
         newPt[2] = hitZ + clearance;
 
-    Rel r40;
-    r40.p = newRecBuf;
+    Rel newRecordRef;
+    newRecordRef.p = newRecBuf;
     void* rec = ((unsigned int* (*)(void* self, const NiPoint3* key, void* ref))BSPathingLocation_ctor_b6810)(newRecBuf, (const NiPoint3*)newPt, ((char* (*)(void* a))BSPathingLocation_GetCell)((char*)*navRef + 0x10));  // src: GUESS (medium)
     Struct_140502030* pathAgain = *pathRef;  // src: GUESS (medium)
-    Rel r38;
-    r38.p = ((void* (*)(void* buf, const void* src))BSPathingLocation_ctor_b6600)(recCopyBuf, rec);
+    Rel copiedRecordRef;
+    copiedRecordRef.p = ((void* (*)(void* buf, const void* src))BSPathingLocation_ctor_b6600)(recCopyBuf, rec);
     float recVal0 = NiPoint3_ZERO;  // src: GUESS (low)
     float recVal1 = g_HighProcessData_ctor_float;  // src: GUESS (low)
     float recVal2 = g_HighProcessData_ctor_float_2;  // src: GUESS (low)
@@ -797,11 +801,11 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, Str
         allocIdx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 0x48);
     }
     if (allocIdx != 0xFFFFFFFFu) {
-        Rel r39;
-        r39.p = ((void* (*)(void* buf, const void* src))BSPathingLocation_ctor_b6600)(handleCopyBuf, r38.p);
+        Rel handleRef;
+        handleRef.p = ((void* (*)(void* buf, const void* src))BSPathingLocation_ctor_b6600)(handleCopyBuf, copiedRecordRef.p);
         vals[0] = recVal0;
         vals[1] = recVal1;
         vals[2] = recVal2;
-        ((void* (*)(void* elem, void* obj, const NiPoint3* vals))BSPathBuilder_ctor_03cd0)(*(char**)arr + 0x48 * (size_t)allocIdx, r39.p, (const NiPoint3*)vals);
+        ((void* (*)(void* elem, void* obj, const NiPoint3* vals))BSPathBuilder_ctor_03cd0)(*(char**)arr + 0x48 * (size_t)allocIdx, handleRef.p, (const NiPoint3*)vals);
     }
 }

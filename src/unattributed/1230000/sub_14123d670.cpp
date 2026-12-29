@@ -51,7 +51,7 @@ extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec387
 extern "C" char TimedEventQueue_Update(BSPathSmootherPOVSearch*, void*);  // 14123e800
 extern "C" void sub_14123d430(BSPathSmootherPOVSearch*, void*, void*, void*);
 
-extern "C" char sub_14123d670(BSPathSmootherPOVSearch* self /* src: GUESS (medium) */, Struct_14123d670_ctx* ctx /* src: GUESS (low) */, Struct_14123d430* arg3 /* src: GUESS (low) */, char allowFallback /* src: GUESS (medium) */) {
+extern "C" char sub_14123d670(BSPathSmootherPOVSearch* self /* src: GUESS (medium) */, Struct_14123d670_ctx* ctx /* src: GUESS (low) */, Struct_14123d430* outBuffer /* src: GUESS (low) */, char allowFallback /* src: GUESS (medium) */) {
     BSWin32TaskletManager* threadMgr = BSTaskletManager_QInstance();  // src: GUESS (low)
     unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)
     char lockState = threadMgr->IsTaskletThread(threadId);  // src: GUESS (low)
@@ -105,6 +105,6 @@ L9:
         target = (char*)self->bestNodeSoFar;
         result = 0;
     }
-    if (target) sub_14123d430(self, target, ctx, arg3);
+    if (target) sub_14123d430(self, target, ctx, outBuffer);
     return result;
 }

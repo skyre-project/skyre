@@ -25,9 +25,9 @@ struct FixedStrTemp {
 }
 
 // Parses the command string via Script::ParseParameters, then posts it to the UI message queue.
-extern "C" bool sub_140378d40(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* unusedDouble /* src: GUESS (low) */, unsigned* auiOffset /* name src: FO4_PDB */) {
+extern "C" bool sub_140378d40(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* targetRef /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* unusedDouble /* src: GUESS (low) */, unsigned* auiOffset /* name src: FO4_PDB */) {
     char buf[260];  // parsed command text  // src: GUESS (medium)
-    if (!Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, arg3, apContainer, apScript, apScriptLocals, buf))
+    if (!Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, targetRef, apContainer, apScript, apScriptLocals, buf))
         return false;
 
     FixedStrTemp tmp(buf);  // src: GUESS (medium)

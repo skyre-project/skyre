@@ -614,11 +614,11 @@ unsigned UI3DSceneManager::CreateUICamera() {
 
 // sub_1409899c0  name: UI3DSceneManager::DrawUIElements  // src: LE_MAP (?DrawUIElements@UI3DSceneManager@@QAEXW4INTERFACE_LIGHT_SCHEME@@PAVNiCamera@@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_1409899c0: ImageSpace / shadow scene node render pass execution
-void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
+void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium) */, NiCamera* renderCamera /* src: GUESS (medium) */, bool secondPass /* src: GUESS (medium) */) {
     SKD_FN(1409899c0);
     SpinLockGuard lockGuard((volatile unsigned long*)&this->lock);
 
-    if ((int)this->currentlightScheme != a2 && a2 != 0) {
+    if ((int)this->currentlightScheme != requestedScheme && requestedScheme != 0) {
         return;
     }
     if (!UI_QPauseMenuDisabled(UI_pInstance)) {
@@ -645,24 +645,24 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
     sub_141562bf0(g_BSShaderManager_Free_ptr);
     sub_1410107b0(BSGraphics_gRenderer);
 
-    if (!a3) {
-        a3 = this->camera;
-        if (!a3) {
-            a3 = (NiCamera*)((Struct_1409899c0_DAT_143230740*)Main_spWorldRoot)->unk128;
+    if (!renderCamera) {
+        renderCamera = this->camera;
+        if (!renderCamera) {
+            renderCamera = (NiCamera*)((Struct_1409899c0_DAT_143230740*)Main_spWorldRoot)->unk128;
         }
     }
 
     BSShaderAccumulator* ctxA = this->shaderAccumulator;  // src: GUESS (low)
-    ctxA->eyePosition.x = a3->world.translate.x;
-    ctxA->eyePosition.y = a3->world.translate.y;
-    ctxA->eyePosition.z = a3->world.translate.z;
+    ctxA->eyePosition.x = renderCamera->world.translate.x;
+    ctxA->eyePosition.y = renderCamera->world.translate.y;
+    ctxA->eyePosition.z = renderCamera->world.translate.z;
 
     BSShaderAccumulator* ctxB = this->sp3dInterfaceAccum;  // src: GUESS (low)
-    ctxB->eyePosition.x = a3->world.translate.x;
-    ctxB->eyePosition.y = a3->world.translate.y;
-    ctxB->eyePosition.z = a3->world.translate.z;
+    ctxB->eyePosition.x = renderCamera->world.translate.x;
+    ctxB->eyePosition.y = renderCamera->world.translate.y;
+    ctxB->eyePosition.z = renderCamera->world.translate.z;
 
-    bool wantSecond = a4;  // src: GUESS (low)
+    bool wantSecond = secondPass;  // src: GUESS (low)
     bool isMode4 = ((int)this->currentlightScheme == 4 && wantSecond);  // src: GUESS (medium)
     this->shaderAccumulator->useShadowMask[0] = isMode4;
 
@@ -675,28 +675,28 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
     g_TESWaterSystem_UpdateWaterSystem_flag = 1;
 
     unsigned char prevFlag00 = g_ToggleEarlyZ_Execute_flag;  // src: GUESS (low)
-    if (a2 == 1) {
+    if (requestedScheme == 1) {
         prevFlag00 = 1;
     }
     g_ToggleEarlyZ_Execute_flag = prevFlag00;
 
     // shadow path is only taken when the scene node's flag is set
-    bool shadowEnabled = (((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->unk18 != 0 && a2 != 6 && a2 != 3);  // src: GUESS (low)
-    sub_14101cb50(g_BSGraphics_ShadowSampleSet, a3, shadowEnabled, 1);
+    bool shadowEnabled = (((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->unk18 != 0 && requestedScheme != 6 && requestedScheme != 3);  // src: GUESS (low)
+    sub_14101cb50(g_BSGraphics_ShadowSampleSet, renderCamera, shadowEnabled, 1);
     UpdatePreviousFrameHistory(g_BSGraphics_ShadowSampleSet);
     unsigned int shadowFlags = shadowEnabled;  // src: GUESS (low)
     unsigned int passFlags = shadowFlags | 0x200u;  // src: GUESS (low)
-    BSGraphics_State_SetCameraData(g_BSGraphics_ShadowSampleSet, a3, passFlags);
+    BSGraphics_State_SetCameraData(g_BSGraphics_ShadowSampleSet, renderCamera, passFlags);
 
-    if (a2 != 0) {
+    if (requestedScheme != 0) {
         if ((int)this->currentlightScheme == 4 && iLoadingMenuShadowLightFlags_Display_ != 0) {
-            sub_14098a670(this, a3);
+            sub_14098a670(this, renderCamera);
         }
         if (wantSecond) {
             {
                 RenderPassCtx ctx1;
                 SetRef(ctx1.unk00, (RefObj_1409899c0*)this->sp3dInterfaceAccum);
-                SetRef(ctx1.unk10, (RefObj_1409899c0*)a3);
+                SetRef(ctx1.unk10, (RefObj_1409899c0*)renderCamera);
                 SetRef(ctx1.unk40, *(RefObj_1409899c0**)&this->menuObjects[(int)this->currentlightScheme]);
                 BSCullingProcess_Process_2b740(&ctx1, 0, 0);
 
@@ -721,7 +721,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
                     g_BSGraphics_RenderLocalMap_int = 0;
                     g_BSGraphics_RenderLocalMap_pStateCache = stateBits | 0x80u;
                 }
-                BSGraphics_Renderer_StartAccumulating((long long)a3, (long long)this->sp3dInterfaceAccum, shadowFlags | 0x20u);
+                BSGraphics_Renderer_StartAccumulating((long long)renderCamera, (long long)this->sp3dInterfaceAccum, shadowFlags | 0x20u);
                 if (g_BSGraphics_RenderLocalMap_int != 1) {
                     g_BSGraphics_RenderLocalMap_int = 1;
                     g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
@@ -729,12 +729,12 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
                 g_UI3DSceneManager_DrawUIElements_flag = 0;
                 sub_14098a3c0(this);
             }
-            wantSecond = a4;
+            wantSecond = secondPass;
         }
         {
             RenderPassCtx ctx2;
             SetRef(ctx2.unk00, (RefObj_1409899c0*)this->shaderAccumulator);
-            SetRef(ctx2.unk10, (RefObj_1409899c0*)a3);
+            SetRef(ctx2.unk10, (RefObj_1409899c0*)renderCamera);
             SetRef(ctx2.unk40, *(RefObj_1409899c0**)&this->menuObjects[(int)this->currentlightScheme]);
             BSCullingProcess_Process_2b740(&ctx2, 0, 0);
         }
@@ -747,31 +747,31 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
     }
 
     unsigned int renderResult = 1;  // src: GUESS (low)
-    if (shadowEnabled && ((unsigned int)(a2 - 1) <= 1u || a2 == 7)) {
+    if (shadowEnabled && ((unsigned int)(requestedScheme - 1) <= 1u || requestedScheme == 7)) {
         BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 1, 7, 0, 1);
         BSGraphics_Renderer_ApplyState((long long)BSGraphics_gRenderer, 0);
         BSGraphics_Renderer_RestorePreviousClearColor(BSGraphics_gRenderer);
     }
 
-    if (a2 != 0) {
+    if (requestedScheme != 0) {
         g_UI3DSceneManager_DrawUIElements_flag_3 = 1;
-        if (a2 == 4) {
+        if (requestedScheme == 4) {
             unsigned int mode = wantSecond ? 3u : 0u;
             int idx3 = sub_141015790(BSGraphics_gRenderTargetManager);
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, idx3, mode, 0, 0);
             BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
             BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 1, 0, 1);
         }
-        BSGraphics_Renderer_SubmitAccumulator((long long)a3, (long long)this->shaderAccumulator, passFlags);
-        if (a2 == 4) {
+        BSGraphics_Renderer_SubmitAccumulator((long long)renderCamera, (long long)this->shaderAccumulator, passFlags);
+        if (requestedScheme == 4) {
             BSGraphics_Renderer_RestorePreviousClearColor(BSGraphics_gRenderer);
         }
         g_UI3DSceneManager_DrawUIElements_flag_3 = 0;
     }
 
     unsigned char restoredFlag = g_ToggleEarlyZ_Execute_flag;  // src: GUESS (low)
-    if (a2 == 1) {
+    if (requestedScheme == 1) {
         restoredFlag = 0;
     }
     g_ToggleEarlyZ_Execute_flag = restoredFlag;
@@ -808,24 +808,24 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
         ImageSpaceEffectHDR_ClearAdaptedLight();
         ImageSpaceManager_RenderEffectPasses(ImageSpaceManager_pInstance, 1, 0, 0);
         renderResult = 0;
-    } else if (shadowEnabled && a2 != 4) {
+    } else if (shadowEnabled && requestedScheme != 4) {
         ((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->unk2C = 2;
     }
     ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->unk148 = savedFlag148;
 
     if (shadowEnabled) {
         unsigned int sel1 = 0xFFFFFFFF;  // src: GUESS (low)
-        if (a2 >= 0) {
-            if (a2 <= 2) {
+        if (requestedScheme >= 0) {
+            if (requestedScheme <= 2) {
                 sel0 = 0;
                 sel1 = 0x29;
-            } else if (a2 == 4) {
+            } else if (requestedScheme == 4) {
                 sel0 = pendingJob ? 0x29u : 1u;
                 sel1 = 0;
-            } else if (a2 == 5) {
+            } else if (requestedScheme == 5) {
                 sel0 = renderResult;
                 sel1 = 0x29;
-            } else if (a2 == 7) {
+            } else if (requestedScheme == 7) {
                 sel0 = 0;
                 sel1 = 0x29;
             }
@@ -852,13 +852,14 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
 }
 
 // sub_14098a670  name: UI3DSceneManager::UpdateShadowLights  // src: GUESS (confidence: low) (loops over shadow lights, sets screen-space scissor rects on each, flushes via SetRenderTarget)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14098a670: updates active shadow/light nodes, computes screen-space scissor bounds, and flushes list
 char* UI3DSceneManager::UpdateShadowLights(float* cam /* src: GUESS (medium) */) {
     SKD_FN(14098a670);  // src: GUESS (confidence: medium) (read off the code: this -> UI3DSceneManager)
     ShadowSceneNode* mgr = (ShadowSceneNode*)g_pShadowSceneNode;  // src: GUESS (medium)
     int count1 = 0;  // src: GUESS (medium)
     unsigned int count2 = 0;  // src: GUESS (medium)
-    unsigned int v32 = 0;  // src: GUESS (medium)
+    unsigned int accumFlags = 0;  // src: GUESS (medium)
 
     mgr->InvalidateShadowAccumFlags();
     ((void (*)(void* unused, unsigned int slot, int v, int mode, char flush))BSGraphics_Renderer_SetRenderTarget)(BSGraphics_gRenderTargetManager, 0, -1, 3, 1);
@@ -868,7 +869,7 @@ char* UI3DSceneManager::UpdateShadowLights(float* cam /* src: GUESS (medium) */)
         if (node) {
             if (count2 < 4 && node->UpdateCamera((NiCamera*)cam)) {
                 mgr->UpdateQueuedLight(node);
-                ShadowSceneNode_SetShadowAccumFlag(mgr, node, v32, 1);
+                ShadowSceneNode_SetShadowAccumFlag(mgr, node, accumFlags, 1);
 
                 float* subObj = (float*)node->light;  // src: GUESS (medium)
                 node->maskIndex = count1++;
@@ -928,9 +929,9 @@ char* UI3DSceneManager::UpdateShadowLights(float* cam /* src: GUESS (medium) */)
                 node->projectedBoundingBox.unk04 = ((maxX + 1.0f) * 0.5f) * fw;
 
                 // per-node scene accumulation index taken from this's array
-                uintptr_t arg4 = (uintptr_t)this->menuObjects[(int)this->currentlightScheme];  // src: GUESS (low)
+                uintptr_t sceneObject = (uintptr_t)this->menuObjects[(int)this->currentlightScheme];  // src: GUESS (low)
                 ((void (*)(char*, unsigned int*, unsigned int, uintptr_t))(*(BSShadowLight_vtbl**)(node))->Accumulate)(
-                    (char*)node, &v32, count2++, arg4);
+                    (char*)node, &accumFlags, count2++, sceneObject);
             } else {
                 node->ReturnShadowmaps();
             }

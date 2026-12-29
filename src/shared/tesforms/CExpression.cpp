@@ -68,6 +68,7 @@ struct EvalState {
 }
 
 // sub_14032e240  name: CExpression::InfixToPostfix  // src: LE_MAP (?InfixToPostfix@CExpression@@QAEPADPADAAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 char* CExpression::InfixToPostfix(const void* input /* src: GUESS (medium) */, unsigned* inputLen /* src: GUESS (medium) */) {
     SKD_FN(14032e240);
     CExpression* parser /* src: GUESS (medium) */ = this;
@@ -133,12 +134,12 @@ char* CExpression::InfixToPostfix(const void* input /* src: GUESS (medium) */, u
         if (parser->charStackTop != -1) {
             // pop operators of higher or equal precedence to the output
             for (;;) {
-                long long sp2 = parser->charStackTop;  // src: GUESS (medium)
-                long long topOp = *(int*)((char*)parser + sp2 * 4 + 0x404);  // src: GUESS (medium)
-                parser->charStackTop = (int)sp2 - 1;
+                long long stackIndex = parser->charStackTop;  // src: GUESS (medium)
+                long long topOp = *(int*)((char*)parser + stackIndex * 4 + 0x404);  // src: GUESS (medium)
+                parser->charStackTop = (int)stackIndex - 1;
                 if ((signed char)scriptOperators[8 * topOp + 4] < (signed char)scriptOperators[8LL * tokenType + 4]) {
-                    parser->charStackTop = sp2;
-                    *(int*)((char*)parser + sp2 * 4 + 0x404) = topOp;
+                    parser->charStackTop = stackIndex;
+                    *(int*)((char*)parser + stackIndex * 4 + 0x404) = topOp;
                     break;
                 }
                 *outPtr = 0x20;

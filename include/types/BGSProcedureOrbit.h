@@ -70,7 +70,7 @@ struct BGSProcedureOrbit : public BGSProcedureTyped {
     // flat union member was: const BGSProcedureOrbit_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char InitExecState(char* a2 /* src: GUESS (low) */);  // sub_140477cd0
+    SKD_METHOD char InitExecState(char* context /* src: GUESS (low) */);  // sub_140477cd0
     SKD_METHOD void InitActorLocation(Struct_140477d50* arContext /* name src: FO4_PDB */, char* arVisitor /* name src: FO4_PDB */);   // sub_140477d50
     SKD_METHOD __int64 InitActorAnimPose(Struct_140477f30* arContext /* name src: FO4_PDB */);       // sub_140477f30
     SKD_METHOD __int64 Process(void** arContext /* name src: FO4_PDB */);                // sub_140477f70

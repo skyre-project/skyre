@@ -54,9 +54,9 @@ void ShapePacker::AddQuadraticSegment(int16_t controlX /* src: GUESS (medium) */
     ShapePacker_140e7efa0* self = (ShapePacker_140e7efa0*)this;
     if (self->paths.Back().count != 0) {
         Vertex last = self->vertices.Back();
-        int d1 = (int(anchorY) - int(last.y)) * (int(controlX) - int(anchorX));
-        int d2 = (int(anchorX) - (int(last.x) >> 1)) * (int(controlY) - int(anchorY));
-        int diff = (d1 - d2 >= 0) ? (d1 - d2) : (d2 - d1);
+        int crossA = (int(anchorY) - int(last.y)) * (int(controlX) - int(anchorX));
+        int crossB = (int(anchorX) - (int(last.x) >> 1)) * (int(controlY) - int(anchorY));
+        int diff = (crossA - crossB >= 0) ? (crossA - crossB) : (crossB - crossA);
         if (diff <= 5) {
             if (anchorX != int16_t(last.x >> 1) || anchorY != last.y) {
                 Vertex v;

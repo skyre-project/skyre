@@ -1532,12 +1532,12 @@ long long PlayerCharacter::RefreshAfterCellChange() {
 }
 
 // sub_140742970  name: PlayerCharacter::GetInventoryEncumbrance  // src: FO4_PDB (order: between 1407427f0 and 140742b90; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 61, here 71)
-// sub_140742970: *a3 = sub_140685f70(this); *a2 = this->[+0xB8]->vfn[1](this+0xB8, 0x1F)
-void PlayerCharacter::GetInventoryEncumbrance(float* a2, float* a3) {
+// sub_140742970: *maxCarryWeight = sub_140685f70(this); *encumbrance = this->[+0xB8]->vfn[1](this+0xB8, 0x1F)
+void PlayerCharacter::GetInventoryEncumbrance(float* encumbrance /* src: GUESS (medium) */, float* maxCarryWeight /* src: GUESS (medium) */) {
     SKD_FN(140742970);
     Actor* self = this;
-    *a3 = self->GetMaxCarryWeight();
-    *a2 = static_cast<ActorValueOwner&>(*self).GetActorValue(0x1F);
+    *maxCarryWeight = self->GetMaxCarryWeight();
+    *encumbrance = static_cast<ActorValueOwner&>(*self).GetActorValue(0x1F);
 }
 
 // sub_140743c10  name: PlayerCharacter::AttachQueuedWeapon  // src: LE_MAP (?AttachQueuedWeapon@PlayerCharacter@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 20.6, gap 7.2)
@@ -1596,69 +1596,69 @@ char PlayerCharacter::ReleaseHeldObjects() {
 }
 
 // sub_140743ef0  name: PlayerCharacter::CanPassTime  // src: LE_MAP (?CanPassTime@PlayerCharacter@@QAE_NPAVTESObjectREFR@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140743ef0 -- can the actor `a1` (optionally talking to `a2`) open the "cancel" UI menu / accept dialogue?
-//   Runs a chain of blocking-condition checks; each failing check logs a (target-present ? "a2 variant" : "no target")
+// sub_140743ef0 -- can the actor `a1` (optionally talking to `partner`) open the "cancel" UI menu / accept dialogue?
+//   Runs a chain of blocking-condition checks; each failing check logs a (target-present ? "partner variant" : "no target")
 //   message through sub_140991a30(msg, "UIMenuCancel", true) and returns 0. Then, with a target: validates it
 //   (sub_1402ff6d0 / sub_140300440 / sub_140300cf0), otherwise resolves the speaker handle (via sub_14077fc80 for
 //   form type 0xb, sub_14077fb90 for the rest) and asks it (vf 0x4c8). Returns 1 on success, 0 after logging.
 //   Compile -EHs (smart-pointer RAII gives retail's -2 frame).
-unsigned char PlayerCharacter::CanPassTime(TESObjectREFR* a2 /* src: GUESS (medium) */) {
+unsigned char PlayerCharacter::CanPassTime(TESObjectREFR* partner /* src: GUESS (medium) */) {
     SKD_FN(140743ef0);
     unsigned char result = 0;  // src: GUESS (medium) -- set when the speaker check passes
     const char* msg;
     if (Actor_IsOnFlyingMount(this)) {
-        msg = a2 ? sNoSleepInAir : sNoWaitInAir;
+        msg = partner ? sNoSleepInAir : sNoWaitInAir;
         goto L77;
     }
     if (TESObjectCELL_GetCantWaitHere(((Actor*)this)->parentCell) || ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*((Actor*)this)), 0x400) || (((char*)this)[0xb12] & 2)) {
-        msg = a2 ? sNoSleepInCell : sNoWaitInCell;
+        msg = partner ? sNoSleepInCell : sNoWaitInCell;
         goto L77;
     }
     if ((((Actor*)this)->boolFlags >> 12) & 1) {
-        msg = a2 ? sNoSleepTrespass : sNoWaitTrespass;
+        msg = partner ? sNoSleepTrespass : sNoWaitTrespass;
         goto L77;
     }
     if ((((Actor*)this)->parentCell->cellFlags >> 9) & 1) {
-        msg = a2 ? sNoSleepWarnToLeave : sNoWaitWarnToLeave;
+        msg = partner ? sNoSleepWarnToLeave : sNoWaitWarnToLeave;
         goto L77;
     }
     if (((Actor*)this)->IsInMidair()) {
-        msg = a2 ? sNoSleepInAir : sNoWaitInAir;
+        msg = partner ? sNoSleepInAir : sNoWaitInAir;
         goto L77;
     }
     if (ProcessLists_IsActorTargetingREFinPackage(ProcessLists_pInstance, g_pPlayer, 0x15, 0)) {
-        msg = a2 ? sNoSleepWhileAlarm : sNoWaitWhileAlarm;
+        msg = partner ? sNoSleepWhileAlarm : sNoWaitWhileAlarm;
         goto L77;
     }
     if (((ProcessLists*)ProcessLists_pInstance)->AreHostileActorsNear(0)) {
-        msg = a2 ? sNoSleepHostileActorsNear : sNoWaitHostileActorsNear;
+        msg = partner ? sNoSleepHostileActorsNear : sNoWaitHostileActorsNear;
         goto L77;
     }
     if (MagicTarget_IsTakingHealthDamageFromActiveEffect(&static_cast<MagicTarget&>(*((Actor*)this)))) {
-        msg = a2 ? sNoSleepTakingHealthDamage : sNoWaitTakingHealthDamage;
+        msg = partner ? sNoSleepTakingHealthDamage : sNoWaitTakingHealthDamage;
         goto L77;
     }
     {
         char ownerBuf[8];  // src: GUESS (medium) -- out buffer for sub_1402f60c0
         if (Actor_IsKnockedDown(this) || ((((Actor*)this)->boolFlags >> 3) & 1) ||
             BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(BGSSynchronizedAnimationManager_pInstance, this->GetHandle((unsigned*)ownerBuf))) {
-            msg = a2 ? sNoSleepDefault : sNoWaitDefault;
+            msg = partner ? sNoSleepDefault : sNoWaitDefault;
             goto L77;
         }
     }
-    if (!a2) return 1;
-    if (!TESObjectREFR_HasFreeMarker(a2, true)) {
+    if (!partner) return 1;
+    if (!TESObjectREFR_HasFreeMarker(partner, true)) {
         msg = sObjectInUse;
         goto L77;
     }
-    if (!a2->GetOwner()) return 1;
-    if (a2->IsAnOwner((long long*)this, true, 0)) return 1;
+    if (!partner->GetOwner()) return 1;
+    if (partner->IsAnOwner((long long*)this, true, 0)) return 1;
     {
         BGSLocation* loc = ((Actor*)this)->GetCurrentLocation();  // src: GUESS (medium) -- current location of ((Actor*)this)
         if (loc) {
             result = *(unsigned char*)&loc->cleared;
         } else {
-            TESFaction* speakerForm = (TESFaction*)a2->GetOwner();  // src: GUESS (medium) -- form of the dialogue target
+            TESFaction* speakerForm = (TESFaction*)partner->GetOwner();  // src: GUESS (medium) -- form of the dialogue target
             unsigned formHandle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low) -- handle used to resolve the speaker
             Ref speakerRef;  // src: GUESS (medium) -- smart pointer to the speaker
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&formHandle, (long long*)&speakerRef.p);
@@ -2053,6 +2053,7 @@ void PlayerCharacter::UpdateHeadingBlend() {
 }
 
 // sub_1407468b0  name: PlayerCharacter::UpdateCamera  // src: LE_MAP (?UpdateCamera@PlayerCharacter@@QAEX_N@Z, grow rv6 G1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407468b0: checks camera state array and updates audio listener position/orientation
 // static
 void PlayerCharacter::UpdateCamera() {
@@ -2094,25 +2095,25 @@ do_update:
     *(int*)&listenerPos.z = 0;
     PlayerCamera_pInstance->PlayerCamera::Update();
     PlayerCamera_pInstance->GetCameraPosition(&listenerPos.x, 0, 0);
-    BSAudioManager* a1 = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
-    BSAudioManager_PositionListener(a1, (int*)&listenerPos);
+    BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
+    BSAudioManager_PositionListener(audioManager, (int*)&listenerPos);
     Vec3 orientA;  // src: GUESS (low)
     Vec3 orientB;  // src: GUESS (low)
     // matrix elements are read by index; grouping per output vector is inferred
-    float m20 = ((NiCamera*)cameraMatrix)->world.rotate.entry[0][1];  // src: GUESS (low)
-    float m23 = ((NiCamera*)cameraMatrix)->world.rotate.entry[1][1];  // src: GUESS (low)
-    orientA.x = m20;
-    float m26 = ((NiCamera*)cameraMatrix)->world.rotate.entry[2][1];  // src: GUESS (low)
-    orientA.y = m23;
+    float upX = ((NiCamera*)cameraMatrix)->world.rotate.entry[0][1];  // src: GUESS (low)
+    float upY = ((NiCamera*)cameraMatrix)->world.rotate.entry[1][1];  // src: GUESS (low)
+    orientA.x = upX;
+    float upZ = ((NiCamera*)cameraMatrix)->world.rotate.entry[2][1];  // src: GUESS (low)
+    orientA.y = upY;
     float m1F = ((NiCamera*)cameraMatrix)->world.rotate.entry[0][0];  // src: GUESS (low)
-    orientA.z = m26;
-    float m22 = ((NiCamera*)cameraMatrix)->world.rotate.entry[1][0];  // src: GUESS (low)
+    orientA.z = upZ;
+    float rightY = ((NiCamera*)cameraMatrix)->world.rotate.entry[1][0];  // src: GUESS (low)
     orientB.x = m1F;
-    float m25 = ((NiCamera*)cameraMatrix)->world.rotate.entry[2][0];  // src: GUESS (low)
-    orientB.y = m22;
-    orientB.z = m25;
-    BSAudioManager* a2 = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
-    BSAudioManager_OrientListener(a2, (long long)&orientB, (long long)&orientA);
+    float rightZ = ((NiCamera*)cameraMatrix)->world.rotate.entry[2][0];  // src: GUESS (low)
+    orientB.y = rightY;
+    orientB.z = rightZ;
+    BSAudioManager* audioManagerCopy = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
+    BSAudioManager_OrientListener(audioManagerCopy, (long long)&orientB, (long long)&orientA);
 }
 
 // sub_1407472e0  name: PlayerCharacter::AddPlayerRemoveItemEvent  // src: FO4_PDB (PlayerCharacter::AddPlayerRemoveItemEvent, obj order: same position between paired neighbours, sim 0.72)
@@ -2263,6 +2264,7 @@ __int64 PlayerCharacter::RemoveQuestObjectives(__int64 key /* src: GUESS (medium
 }
 
 // sub_14074afa0  name: PlayerCharacter::RefreshQuestTargets  // src: LE_MAP (?RefreshQuestTargets@PlayerCharacter@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14074afa0: rebuilds the per-object lookup table at a1+0x5b0 from the list at a1+0x590. Under the alloc tag 0x69 and
 // the recursive lock at a1+0x3e8 it
 //  1. (first call) creates the global 256-entry set at DAT_1420b7738 (magic static, atexit sub_14179c940), then clears it;
@@ -2360,10 +2362,10 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
                 }
             }
             if (!found) {
-                void* f2[2];
-                f2[0] = vtbl_1417efb40;
-                f2[1] = &keys;
-                unsigned idx = BSTArrayBase_AddUninitialized(&keys.size, f2, keys.cap, 8);
+                void* keyFunctor[2];
+                keyFunctor[0] = vtbl_1417efb40;
+                keyFunctor[1] = &keys;
+                unsigned idx = BSTArrayBase_AddUninitialized(&keys.size, keyFunctor, keys.cap, 8);
                 if (idx != 0xFFFFFFFFu) keys.data[idx] = value;
             }
         }
@@ -2378,23 +2380,23 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
         unsigned i = 0;
         do {
             unsigned long long key = (unsigned long long)keys.data[i];  // src: GUESS (medium) current collected key
-            unsigned h1;
-            BSCRC32_CRC_8Bytes(&h1, key);
+            unsigned keyHash;
+            BSCRC32_CRC_8Bytes(&keyHash, key);
             char* tb = (char*)this->questTargets.entries;
             bool haveEntry = false;
             if (tb) {
-                Ent* e = &((Ent*)tb)[((unsigned long long)(this->questTargets.capacity - 1) & h1)];
+                Ent* e = &((Ent*)tb)[((unsigned long long)(this->questTargets.capacity - 1) & keyHash)];
                 for (bool empty = (e->next == 0); !empty; empty = (e == (Ent*)this->questTargets.sentinel)) {
                     if (e->key == key) {
                         haveEntry = true;
                         Struct_1403d17c0* entryArr = (Struct_1403d17c0*)e->val;  // src: GUESS (medium) per-key value array
                         sub_1403d17c0((char*)key, entryArr, g_PlayerCharacter_RefreshQuestTargets_data, *(unsigned char*)&this->playerFlags.escaping >> 7);
                         if (entryArr->unk10 == 0) {
-                            unsigned h2;
-                            BSCRC32_CRC_8Bytes(&h2, key);
-                            char* tb2 = (char*)this->questTargets.entries;
-                            if (tb2) {
-                                Ent* c = &((Ent*)tb2)[((unsigned long long)(this->questTargets.capacity - 1) & h2)];
+                            unsigned entryHash;
+                            BSCRC32_CRC_8Bytes(&entryHash, key);
+                            char* chainEntries = (char*)this->questTargets.entries;
+                            if (chainEntries) {
+                                Ent* c = &((Ent*)chainEntries)[((unsigned long long)(this->questTargets.capacity - 1) & entryHash)];
                                 if (c->next) {
                                     Ent* prev = 0;
                                     bool hit = false;
@@ -2451,10 +2453,10 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
                 valList.data = 0;
                 valList.cap = 0;
                 BSTArrayBase_ctor((char*)&valList.size);
-                void* f3[2];
-                f3[0] = vtbl_1417efb40;
-                f3[1] = &valList;
-                BSTArrayBase_InitialReserve(&valList.size, f3, 0x10, 8);
+                void* valFunctor[2];
+                valFunctor[0] = vtbl_1417efb40;
+                valFunctor[1] = &valList;
+                BSTArrayBase_InitialReserve(&valList.size, valFunctor, 0x10, 8);
                 sub_1403d1900((char*)key, (char*)&valList, g_PlayerCharacter_RefreshQuestTargets_data, 0);
                 if (valList.size) {
                     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
@@ -2462,19 +2464,19 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
                     if (newArr) {
                         BSTArrayHeapAllocator_ctor((char*)newArr);
                         BSTArrayBase_ctor((char*)&newArr->size);
-                        void* f4[2];
-                        f4[0] = vtbl_1417e16e8;
-                        f4[1] = newArr;
-                        BSTArrayBase_InitialReserve(&newArr->size, f4, valList.size, 8);
+                        void* arrFunctor[2];
+                        arrFunctor[0] = vtbl_1417e16e8;
+                        arrFunctor[1] = newArr;
+                        BSTArrayBase_InitialReserve(&newArr->size, arrFunctor, valList.size, 8);
                         if (valList.size) {
                             void** p = valList.data;
                             void** pe = p + valList.size;
                             if (p != pe) {
                                 do {
-                                    void* f5[2];
-                                    f5[0] = vtbl_1417e16e8;
-                                    f5[1] = newArr;
-                                    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&newArr->size, f5, newArr->capacity, 8);
+                                    void* elemFunctor[2];
+                                    elemFunctor[0] = vtbl_1417e16e8;
+                                    elemFunctor[1] = newArr;
+                                    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&newArr->size, elemFunctor, newArr->capacity, 8);
                                     if (idx != 0xFFFFFFFFu) ((void**)newArr->data)[idx] = *p;
                                     ++p;
                                 } while (p != pe);
@@ -2663,10 +2665,10 @@ void PlayerCharacter::RemovePlayerMapMarker() {
 
 // sub_140751810  name: PlayerCharacter::SetTelekinesis  // src: FO4_PDB (order: between 140751580 and 140751870; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 93, here 83)
 // sub_140751810: clamp/seed float at this+0xAE4, call sub_14038cff0(0x17,...), scale by global.
-void PlayerCharacter::SetTelekinesis(float a2) {
+void PlayerCharacter::SetTelekinesis(float distance /* src: GUESS (high) */) {
     SKD_FN(140751810);
     float* telekinesisPtr = &this->telekinesisDistance;  // src: GUESS (confidence: medium)
-    if (a2 > 0.0f) {
+    if (distance > 0.0f) {
         *telekinesisPtr = fMagicTelekinesisBaseDistance;
         ((void (*)(int id_, Obj_140751810* obj, ...))BGSEntryPoint_HandleEntryPoint)(0x17, (Obj_140751810*)this, telekinesisPtr);
         *telekinesisPtr = fMagicUnitsPerFoot * *telekinesisPtr;

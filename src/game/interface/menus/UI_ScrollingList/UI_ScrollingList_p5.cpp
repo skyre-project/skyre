@@ -199,6 +199,7 @@ struct ObjB8 {
 }
 
 // sub_14161a3c0  name: I_ScrollingList::UpdateCarousel  // src: GUESS (confidence: medium) (auto-advance timer at 5.5s, wraps item positions over a 3840 span, toggles arrow visibility)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14161a3c0: UI scroller/carousel update method
 void UI_ScrollingList::UpdateCarousel(float deltaTime /* src: GUESS (high) */) {
     SKD_FN(14161a3c0);
@@ -248,16 +249,16 @@ void UI_ScrollingList::UpdateCarousel(float deltaTime /* src: GUESS (high) */) {
                     float posY = this->unk88 + this->unk8C;  // src: GUESS (medium)
                     void (*setPos)(void*, float, float) = (void (*)(void*, float, float))elem->vtbl[7];  // src: GUESS (medium)
                     if (setPos == &UI_listEntry_MoveCenterTo) {
-                        float x1 = elem->x1;
-                        float y1 = elem->y1;
-                        float x2 = elem->x2;
-                        float y2 = elem->y2;
-                        float dx = posX - (x1 + x2) * 0.5f;
-                        float dy = posY - (y1 + y2) * 0.5f;
-                        elem->x1 = x1 + dx;
-                        elem->x2 = x2 + dx;
-                        elem->y1 = y1 + dy;
-                        elem->y2 = y2 + dy;
+                        float elemLeft = elem->x1;
+                        float elemTop = elem->y1;
+                        float elemRight = elem->x2;
+                        float elemBottom = elem->y2;
+                        float dx = posX - (elemLeft + elemRight) * 0.5f;
+                        float dy = posY - (elemTop + elemBottom) * 0.5f;
+                        elem->x1 = elemLeft + dx;
+                        elem->x2 = elemRight + dx;
+                        elem->y1 = elemTop + dy;
+                        elem->y2 = elemBottom + dy;
                     } else {
                         setPos(elem, posX, posY);
                         itemsBegin = (UIElement**)this->unkA0;
@@ -374,6 +375,7 @@ unsigned long long UI_ScrollingList::SetFlagPropagate(unsigned char flag /* src:
 }
 
 // sub_14161b0c0  name: I_ScrollingList::HitTest  // src: GUESS (confidence: medium) (tests scroll-arrow and scrollbar children, then item array and bounds, writing child pointer and ind)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14161b0c0: resolve a hit/candidate for the given point (a2) into out record a3.
 char UI_ScrollingList::HitTest(float* point /* src: GUESS (high) */, Opaque_14161b0c0_outRecord__p* outRecord__p /* src: GUESS (high) */) {
     clib::BSTArray<void>* outRecord = (clib::BSTArray<void>*)outRecord__p;
@@ -434,8 +436,8 @@ char UI_ScrollingList::HitTest(float* point /* src: GUESS (high) */, Opaque_1416
         return 1;
     }
     if (*point <= this->right && *point >= this->left) {
-        float py2 = point[1];  // src: GUESS (medium)
-        if (py2 <= this->bottom && py2 >= this->top) {
+        float pointY = point[1];  // src: GUESS (medium)
+        if (pointY <= this->bottom && pointY >= this->top) {
             outRecord->data = this;
             outRecord->pad14 = this->unk50;
             return 1;

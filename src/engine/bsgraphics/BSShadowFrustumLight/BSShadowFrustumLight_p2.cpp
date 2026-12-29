@@ -137,6 +137,7 @@ struct ShadowObj {
 }
 
 // sub_141587bc0  name: BSShadowFrustumLight::UpdateCamerasI  // src: LE_MAP (?UpdateCamerasI@BSShadowFrustumLight@@MAE_NPBVNiCamera@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSShadowFrustumLight::UpdateCamera)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141587bc0: updates shadow scene light frustum, allocates shadow map object if needed, and tests visibility/culling
 bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high) */) {
     SKD_FN(141587bc0);
@@ -201,17 +202,17 @@ bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high
 
         float dimmer = this->lodDimmer;  // src: GUESS (medium)
         NiLight* lightFloats = this->light;  // src: GUESS (low)
-        float x1 = lightFloats->world.translate.x;
-        float x0 = lightFloats->world.translate.y;
-        float x2 = lightFloats->world.translate.z;
-        float x4 = lightFloats->radius.x;
+        float deltaX = lightFloats->world.translate.x;
+        float deltaY = lightFloats->world.translate.y;
+        float deltaZ = lightFloats->world.translate.z;
+        float lightRadius = lightFloats->radius.x;
 
         if (cullVisible) {
-            x1 -= viewCamera->world.translate.x;
-            x0 -= viewCamera->world.translate.y;
-            x2 -= viewCamera->world.translate.z;
+            deltaX -= viewCamera->world.translate.x;
+            deltaY -= viewCamera->world.translate.y;
+            deltaZ -= viewCamera->world.translate.z;
             if (*(uint8_t*)&this->lodFade != 0 &&
-                (((x0 * x0 + x1 * x1 + x2 * x2) - x4 * x4) * viewCamera->lodAdjust) >= BSShadowLight_fFadeDistanceSquared) {
+                (((deltaY * deltaY + deltaX * deltaX + deltaZ * deltaZ) - lightRadius * lightRadius) * viewCamera->lodAdjust) >= BSShadowLight_fFadeDistanceSquared) {
                 dimmer = 0.0f;
                 this->frustrumCull = 0xFF;
                 cullResult = 0xFF;

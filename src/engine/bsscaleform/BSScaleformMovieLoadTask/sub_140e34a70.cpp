@@ -50,6 +50,7 @@ extern "C" void* Construct_34650(void* a1, void* a2);  // 140e34650
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e34a70(long long task /* src: GUESS (high) */, int newRefCount /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) {
     char* const self_ = (char*)task;  // src: GUESS (high) task is the BSScaleformMovieLoadTask
     ((Struct_140e34a70_self*)self_)->unk08 = newRefCount;
@@ -93,18 +94,18 @@ extern "C" void sub_140e34a70(long long task /* src: GUESS (high) */, int newRef
     u64 bucket = curIdx;  // src: GUESS (medium) home bucket of key
     while (1) {
         if ((mask & slot->unk18) == bucket && slot->unk08 == (((Struct_140e34a70_self*)self_)->unk08)) {
-            const unsigned char* s1 = (const unsigned char*)((slot->unk10 & ~3ULL) + 0xC);  // src: GUESS (low) stored key chars
-            unsigned long long diff = ((*(uint64_t*)&(((Struct_140e34a70_self*)self_)->unk10) & ~3ULL) + 0xC) - (unsigned long long)s1;  // src: GUESS (low) offset to key chars
+            const unsigned char* storedText = (const unsigned char*)((slot->unk10 & ~3ULL) + 0xC);  // src: GUESS (low) stored key chars
+            unsigned long long diff = ((*(uint64_t*)&(((Struct_140e34a70_self*)self_)->unk10) & ~3ULL) + 0xC) - (unsigned long long)storedText;  // src: GUESS (low) offset to key chars
             int cmp;  // src: GUESS (medium) string compare result
-            int c2;  // src: GUESS (low) compared char
+            int keyChar;  // src: GUESS (low) compared char
             do {
-                unsigned char c1 = *s1;
-                c2 = s1[diff];
-                cmp = (int)c1 - c2;
+                unsigned char storedChar = *storedText;
+                keyChar = storedText[diff];
+                cmp = (int)storedChar - keyChar;
                 if (cmp != 0)
                     break;
-                ++s1;
-            } while (c2 != 0);
+                ++storedText;
+            } while (keyChar != 0);
             if (cmp == 0)
                 break;
         }

@@ -25,23 +25,24 @@ extern "C" unsigned char BSAnimationGraphManager_SendEventToSubManagers(BSAnimat
 extern "C" char DAT_1419957a8[];
 extern "C" char DAT_1419957d8[];
 
-extern "C" void sub_140a01990(BSScript__Internal__VirtualMachine* self, unsigned a2, Actor* actor, Opaque_140a01990_a4* eventName /* src: GUESS (medium) */)  // rcx = VM, edx = stack ID, r8 = actor (retail: mov rbx,r8; lea rcx,[r8+0x38]), r9 = event name
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140a01990(BSScript__Internal__VirtualMachine* self, unsigned stackId /* src: GUESS (medium) */, Actor* actor, Opaque_140a01990_a4* eventName /* src: GUESS (medium) */)  // rcx = VM, edx = stack ID, r8 = actor (retail: mov rbx,r8; lea rcx,[r8+0x38]), r9 = event name
 {
     void* managerHolder[2];
     char Buffer[1024];
-    void* v11;
+    void* eventString;
     managerHolder[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
     managerHolder[0] = 0;
     char* sub = (char*)actor + 0x38;
     if ((*(unsigned char (**)(void*, void**))(*(char**)sub + 0x10))(sub, managerHolder)) {
-        BSFixedString_ctor_b1040(&v11, eventName);
-        if (!BSAnimationGraphManager_SendEventToSubManagers((BSAnimationGraphManager*)managerHolder[0], &v11)) {
-            crt_sprintf_s_18990(Buffer, 0x400, str_FailedToSendEventSForUnspecifiedReasons, v11);
-            SkyrimScript_LogFormError(actor, Buffer, self, a2, 2);
+        BSFixedString_ctor_b1040(&eventString, eventName);
+        if (!BSAnimationGraphManager_SendEventToSubManagers((BSAnimationGraphManager*)managerHolder[0], &eventString)) {
+            crt_sprintf_s_18990(Buffer, 0x400, str_FailedToSendEventSForUnspecifiedReasons, eventString);
+            SkyrimScript_LogFormError(actor, Buffer, self, stackId, 2);
         }
-        BSFixedString_Release(&v11);
+        BSFixedString_Release(&eventString);
     } else {
-        SkyrimScript_LogFormError(actor, str_ActorDidNotHaveAValidAnimationGraphManager, self, a2, 2);
+        SkyrimScript_LogFormError(actor, str_ActorDidNotHaveAValidAnimationGraphManager, self, stackId, 2);
     }
     void* manager = managerHolder[0];
     if (manager) {

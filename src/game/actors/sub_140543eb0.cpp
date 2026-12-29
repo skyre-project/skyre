@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_140543eb0_a1) == 0x10, "Struct_140543eb0_a1 layout")
 extern "C" unsigned sub_140544260(BSAnimationGraphManager* a1, long long a2);
 
 // Packs {this+8, a4, a5, a3} into a stack block, calls sub_140544260(a2, block), returns true.
-extern "C" bool sub_140543eb0(Struct_140543eb0_a1* a1, BSAnimationGraphManager* animationGraphManager, s64 a3, s64 a4, s64 a5) {
+extern "C" bool sub_140543eb0(Struct_140543eb0_a1* owner /* src: GUESS (low) */, BSAnimationGraphManager* animationGraphManager, s64 a3, s64 a4, s64 a5) {
     long long v[5];  // sub_140544260 -> sub_140544ab0 writes a byte at +0x20 (retail room 0x38)
     bool flag;
     v[1] = a4;
-    v[0] = (long long)&a1->unk08;
+    v[0] = (long long)&owner->unk08;
     v[2] = a5;
     v[3] = a3;
     flag = true;

@@ -161,6 +161,7 @@ __forceinline void DefaultPos(Pos& p) {
 }
 
 // sub_14089fa20  name: CombatBehaviorFleeThroughDoor::Enter  // src: LE_MAP (?Enter@CombatBehaviorFleeThroughDoor@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14089fa20 -- combat behaviour-tree node init: pick the nearest suitable reference around the attacker.
 // Resolves attacker (+0xd0 / handle +0x28) and target (+0xd8 / handle +0x2c) of the combat controller (thread local
 // +0x6a0 -> +0x158 -> +0x20). Unless the attacker's +0x1f8 -> +0x108 bit 20 is set, a random draw (DAT_14219e810,
@@ -169,12 +170,12 @@ __forceinline void DefaultPos(Pos& p) {
 // sub_1404da410 gathers references within DAT_1420a3550 of the attacker; each enabled one whose linked reference
 // (sub_140301090 / sub_14017ed00) is valid, in the same encounter zone when DAT_1420b9d80 is set (sub_14086ac60),
 // whose own and linked positions are inside the combat area (sub_140563180, range 0) and not blocked
-// (sub_14081b5a0, DAT_1420a3568) competes on distance; the nearest becomes the node data *a1
+// (sub_14081b5a0, DAT_1420a3568) competes on distance; the nearest becomes the node data *nodeData
 // (sub_1408ecad0(attacker, pos, -1.0f, 3)), else the node fails (sub_1408732d0(ctx, 1) + sub_140872fa0).
 // Written 2026-11-12 from the retail binary (was a PHASE1 stub returning 0 -> sub_1408a9200 read a null data slot).
 void CombatBehaviorFleeThroughDoor::Enter() {
     SKD_FN(14089fa20);
-    s64* a1 = (s64*)this;
+    s64* nodeData = (s64*)this;
     CombatThreadContext* ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium) combat controller
     Actor* attacker;  // src: GUESS (high) attacker reference
     unsigned h;
@@ -192,17 +193,17 @@ void CombatBehaviorFleeThroughDoor::Enter() {
     }
     ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;
     TESObjectREFR* target;  // src: GUESS (high) target reference
-    unsigned h2;
+    unsigned targetId;
     if (ctl->useActorPointers) {
         target = (TESObjectREFR*)ctl->target;
-        h2 = 0;
+        targetId = 0;
     } else {
-        h2 = ctl->targetHandle;
+        targetId = ctl->targetHandle;
         target = 0;
     }
     TESObjectREFR* targetRef = 0;  // src: GUESS (medium) resolved from handle
-    if (h2) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, (char**)&targetRef);
+    if (targetId) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetId, (char**)&targetRef);
         target = targetRef;
     }
 
@@ -305,16 +306,16 @@ void CombatBehaviorFleeThroughDoor::Enter() {
                     if (linked) ReleaseRef((char*)linked);
                 }
                 if (best) {
-                    unsigned m1 = 0xbf800000u;  // -1.0f
-                    Struct_14089fa20_obj* obj = (Struct_14089fa20_obj*)CombatPathUtilities_CreatePath_ecad0((char*)attacker, (int*)&bestPos, *(float*)&m1, 3);  // src: GUESS (medium) new node data
-                    NiRefObject* old = (NiRefObject*)(*a1);  // src: GUESS (medium) previous node data
+                    unsigned minusOne = 0xbf800000u;  // -1.0f
+                    Struct_14089fa20_obj* obj = (Struct_14089fa20_obj*)CombatPathUtilities_CreatePath_ecad0((char*)attacker, (int*)&bestPos, *(float*)&minusOne, 3);  // src: GUESS (medium) new node data
+                    NiRefObject* old = (NiRefObject*)(*nodeData);  // src: GUESS (medium) previous node data
                     if (((char*)old) != (char*)obj) {
                         if (obj) _InterlockedIncrement((volatile long*)&obj->unk08);
-                        *a1 = (long long)obj;
+                        *nodeData = (long long)obj;
                         if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
                             old->DeleteThis();
                     }
-                    char* data = (char*)(*a1);  // src: GUESS (medium) node data
+                    char* data = (char*)(*nodeData);  // src: GUESS (medium) node data
                     bool flag = Actor_DoesSwim((char*)attacker);  // src: GUESS (low) attacker flag
                     Struct_14089fa20_o* o = (Struct_14089fa20_o*)(char*)((CombatPath*)data)->GetRequest();  // src: GUESS (low) data sub-object; class: GUESS (confidence: low) (read, not recorded)
                     if (flag)
@@ -322,8 +323,8 @@ void CombatBehaviorFleeThroughDoor::Enter() {
                     else
                         o->unkD0 &= ~0x20u;
                     unsigned fm = 0x7f7fffffu;  // FLT_MAX
-                    CombatBehaviorContextFlee_AddFleeAvoidNodes((char*)(*a1), *(float*)&fm);
-                    CombatPath_Start((long long*)(*a1));
+                    CombatBehaviorContextFlee_AddFleeAvoidNodes((char*)(*nodeData), *(float*)&fm);
+                    CombatPath_Start((long long*)(*nodeData));
                 }
                 if (arr.data) {
                     BSScrapArrayAllocator_Deallocate(&arr);
@@ -333,7 +334,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
             }
         }
     }
-    if (!*a1) {
+    if (!*nodeData) {
         Struct_140882580* ctx = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium) combat thread context
         CombatBehaviorThread_SetStatus((char*)ctx, true);
         CombatBehaviorThread_Ascend((char*)ctx);

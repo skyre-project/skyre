@@ -51,13 +51,14 @@ __forceinline bool CheckHandWeapon(int hand /* src: GUESS (medium) */) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1407b5200(LookHandler* self /* src: GUESS (medium) */, Struct_1407b5200_entry* entry /* src: GUESS (medium) */) {
     if (!entry)
         return false;
 
     bool canUseWeaponMode = bEnableSixaxisBowAiming_Controls;  // src: GUESS (low)
-    bool c8 = bEnableSixaxisMagicAiming_Controls;  // src: GUESS (low)
-    if (!canUseWeaponMode && !c8)
+    bool isMagicAimingEnabled = bEnableSixaxisMagicAiming_Controls;  // src: GUESS (low)
+    if (!canUseWeaponMode && !isMagicAimingEnabled)
         return false;
 
     if (entry->unk28 > 1u) {
@@ -66,11 +67,11 @@ extern "C" bool sub_1407b5200(LookHandler* self /* src: GUESS (medium) */, Struc
             int16_t state = BGSEquipType_GetEquipTypeID((TESForm*)handle);  // src: GUESS (low)
             if (state == 7 || state == 12)
                 return entry->unk28 == 3;
-            c8 = bEnableSixaxisMagicAiming_Controls;
+            isMagicAimingEnabled = bEnableSixaxisMagicAiming_Controls;
         }
 
         bool result = false;  // src: GUESS (medium)
-        if (c8) {
+        if (isMagicAimingEnabled) {
             int cachedKind = self->activeSixaxisID;  // src: GUESS (low)
             if (cachedKind != -1 && self->sixaxisSampleCount >= self->minSixaxisSampleCount &&
                 sub_1407b4490(self, cachedKind != 2)) {

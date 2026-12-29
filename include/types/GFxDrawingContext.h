@@ -53,7 +53,7 @@ struct GFxDrawingContext {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ForwardPendingSubObjectUpdate();    // sub_140e06d70
-    SKD_METHOD char DispatchPendingCommand(Struct_140e323a0* arg /* src: GUESS (low) */, void* a3__p, void* a4__p, int a5 /* src: GUESS (low) */, unsigned char a6 /* src: GUESS (low) */); // sub_140e06f20
+    SKD_METHOD char DispatchPendingCommand(Struct_140e323a0* arg /* src: GUESS (low) */, void* a3__p, void* a4__p, int a5 /* src: GUESS (low) */, unsigned char displayFlags /* src: GUESS (low) */); // sub_140e06f20
     SKD_METHOD void LineTo(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */); // sub_140e07070
     SKD_METHOD void MoveTo(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */); // sub_140e070a0
     SKD_METHOD uint64_t GRenderer_ClearPointer18_Stub(); // sub_140e07220

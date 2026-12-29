@@ -3,9 +3,10 @@
 // sub_140e46c70: bounded case-insensitive wide-string compare using sub_140cfc3e0 as the per-char fold
 extern "C" unsigned int G_towlower(unsigned short c);  // 140cfc3e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140e46c70(s64 str1Base /* src: GUESS (low) */, s64 len /* src: GUESS (medium) */, unsigned short* str2 /* src: GUESS (medium) */, s64 maxLen /* src: GUESS (medium) */) {
     s64 remaining = maxLen;  // src: GUESS (medium) bound on compared chars
-    unsigned short* p2 = str2;  // src: GUESS (medium) cursor into second string
+    unsigned short* cursor = str2;  // src: GUESS (medium) cursor into second string
     s64 n = len;  // src: GUESS (medium) chars left in first string
     if (!len)
         return -(int)maxLen;
@@ -14,8 +15,8 @@ extern "C" int sub_140e46c70(s64 str1Base /* src: GUESS (low) */, s64 len /* src
     int lenInt = len;  // src: GUESS (medium) 32-bit copy of length for length result
     int fold1, fold2;  // src: GUESS (medium) case-folded chars of each string
     do {
-        fold1 = G_towlower(*(unsigned short*)((char*)p2 + off));
-        fold2 = G_towlower(*p2++);
+        fold1 = G_towlower(*(unsigned short*)((char*)cursor + off));
+        fold2 = G_towlower(*cursor++);
         if (!--n || !fold1)
             break;
         if (fold1 != fold2)

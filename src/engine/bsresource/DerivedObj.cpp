@@ -164,9 +164,10 @@ struct DerivedObj_14050d5f0 : BaseObj {
 }
 
 // sub_14050d5f0  name: DerivedObj::~DerivedObj  // src: GUESS (confidence: medium) (drains striped queues, frees member arrays, then chains to base dtor sub_14050d3d0)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14050d5f0: drains lock-striped queues, destroys member arrays, and chains to base dtor sub_14050d3d0.
 void DerivedObj::Destruct_14050d5f0() {
     SKD_FN(14050d5f0);
-    DerivedObj_14050d5f0* a1 = (DerivedObj_14050d5f0*)this;
-    a1->DerivedObj_14050d5f0::~DerivedObj_14050d5f0();
+    DerivedObj_14050d5f0* selfPtr = (DerivedObj_14050d5f0*)this;
+    selfPtr->DerivedObj_14050d5f0::~DerivedObj_14050d5f0();
 }

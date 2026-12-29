@@ -83,6 +83,7 @@ struct OBB {
 }
 
 // sub_140fe6020  name: BSOcclusionBox::UpdateVertices  // src: FO4_PDB (?UpdateVertices@BSOcclusionBox@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fe6020 -- BSMultiBoundShape-style box: rebuild the cached corners and bound object when dirty.
 // self: center (+0x10), rotation NiMatrix3 (+0x1c), dirty flag (+0x44), half extents (+0x48),
 // corners[8] (+0x134, NiPoint3 each), bound object (+0x198).  With X/Y/Z = rotation columns scaled by
@@ -97,15 +98,15 @@ void BSOcclusionBox::UpdateVertices() {
     if (!(*(char*)&this->updateFacesOrVertices)) return;
     float ex = this->size.x, ey = this->size.y, ez = this->size.z;  // src: GUESS (medium) half extents
     float* rot = &this->rotation.entry[0][0];  // src: GUESS (medium) rotation matrix rows
-    float x2 = ex * rot[6], x1 = ex * rot[3], x0 = ex * rot[0];  // src: GUESS (low) scaled X axis
-    float y2 = ey * rot[7], y1 = ey * rot[4], y0 = ey * rot[1];  // src: GUESS (low) scaled Y axis
-    float z2 = ez * rot[8], z1 = ez * rot[5], z0 = ez * rot[2];  // src: GUESS (low) scaled Z axis
+    float xAxisZ = ex * rot[6], x1 = ex * rot[3], x0 = ex * rot[0];  // src: GUESS (low) scaled X axis
+    float yAxisZ = ey * rot[7], y1 = ey * rot[4], y0 = ey * rot[1];  // src: GUESS (low) scaled Y axis
+    float zAxisZ = ez * rot[8], z1 = ez * rot[5], z0 = ez * rot[2];  // src: GUESS (low) scaled Z axis
     float* center = &this->translation.x;  // src: GUESS (medium) box center
     P3* corners = &*(P3*)this->cachedVertices;  // src: GUESS (medium) cached corner array
     {
         float tx = ((center[0] - x0) + y0) - z0;
         float ty = ((center[1] - x1) + y1) - z1;
-        float tz = ((center[2] - x2) + y2) - z2;
+        float tz = ((center[2] - xAxisZ) + yAxisZ) - zAxisZ;
         corners[7].x = tx;
         corners[7].y = ty;
         corners[7].z = tz;
@@ -113,7 +114,7 @@ void BSOcclusionBox::UpdateVertices() {
     {
         float tx = ((center[0] - x0) - y0) - z0;
         float ty = ((center[1] - x1) - y1) - z1;
-        float tz = ((center[2] - x2) - y2) - z2;
+        float tz = ((center[2] - xAxisZ) - yAxisZ) - zAxisZ;
         corners[6].x = tx;
         corners[6].y = ty;
         corners[6].z = tz;
@@ -121,7 +122,7 @@ void BSOcclusionBox::UpdateVertices() {
     {
         float tx = ((x0 + center[0]) - y0) - z0;
         float ty = ((x1 + center[1]) - y1) - z1;
-        float tz = ((x2 + center[2]) - y2) - z2;
+        float tz = ((xAxisZ + center[2]) - yAxisZ) - zAxisZ;
         corners[5].x = tx;
         corners[5].y = ty;
         corners[5].z = tz;
@@ -129,7 +130,7 @@ void BSOcclusionBox::UpdateVertices() {
     {
         float tx = (y0 + (x0 + center[0])) - z0;
         float ty = (y1 + (x1 + center[1])) - z1;
-        float tz = (y2 + (x2 + center[2])) - z2;
+        float tz = (yAxisZ + (xAxisZ + center[2])) - zAxisZ;
         corners[4].x = tx;
         corners[4].y = ty;
         corners[4].z = tz;
@@ -137,7 +138,7 @@ void BSOcclusionBox::UpdateVertices() {
     {
         float tx = (y0 + (center[0] - x0)) + z0;
         float ty = (y1 + (center[1] - x1)) + z1;
-        float tz = (y2 + (center[2] - x2)) + z2;
+        float tz = (yAxisZ + (center[2] - xAxisZ)) + zAxisZ;
         corners[3].x = tx;
         corners[3].y = ty;
         corners[3].z = tz;
@@ -145,7 +146,7 @@ void BSOcclusionBox::UpdateVertices() {
     {
         float tx = ((center[0] - x0) - y0) + z0;
         float ty = ((center[1] - x1) - y1) + z1;
-        float tz = ((center[2] - x2) - y2) + z2;
+        float tz = ((center[2] - xAxisZ) - yAxisZ) + zAxisZ;
         corners[2].x = tx;
         corners[2].y = ty;
         corners[2].z = tz;
@@ -153,7 +154,7 @@ void BSOcclusionBox::UpdateVertices() {
     {
         float tx = ((x0 + center[0]) - y0) + z0;
         float ty = ((x1 + center[1]) - y1) + z1;
-        float tz = ((x2 + center[2]) - y2) + z2;
+        float tz = ((xAxisZ + center[2]) - yAxisZ) + zAxisZ;
         corners[1].x = tx;
         corners[1].y = ty;
         corners[1].z = tz;
@@ -161,7 +162,7 @@ void BSOcclusionBox::UpdateVertices() {
     {
         float tx = (y0 + (x0 + center[0])) + z0;
         float ty = (y1 + (x1 + center[1])) + z1;
-        float tz = (y2 + (x2 + center[2])) + z2;
+        float tz = (yAxisZ + (xAxisZ + center[2])) + zAxisZ;
         corners[0].x = tx;
         corners[0].y = ty;
         corners[0].z = tz;

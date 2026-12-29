@@ -68,7 +68,8 @@ struct ScopedVec {
 };
 }  // namespace
 
-extern "C" unsigned long long sub_141604650(Struct_141604650_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_141604650(Struct_141604650_a1* owner /* src: GUESS (medium) */) {
     unsigned int idx = 0;
     unsigned int count = g_StaticInit_TeardownHolder_BSTArrayBase;
     if (count) {
@@ -89,14 +90,14 @@ extern "C" unsigned long long sub_141604650(Struct_141604650_a1* a1) {
             unsigned long long* vec = &found->unk20;
             if (((long long)(vec[1] - vec[0]) >> 3) != 0) {
                 ScopedVec scopedVec(vec);  // src: GUESS (confidence: medium)
-                unsigned long long v10[3];
-                PtrVec* copy = (PtrVec*)std_vector_ctor_1cc90(v10, scopedVec.buf);
+                unsigned long long vectorBuffer[3];
+                PtrVec* copy = (PtrVec*)std_vector_ctor_1cc90(vectorBuffer, scopedVec.buf);
                 CollectAndReportEntryNames(0x1fu, copy);
             }
         }
     }
 done:
-    const void** s = (const void**)a1->unk60;
+    const void** s = (const void**)owner->unk60;
     int* base = (int*)s[0];
     unsigned long long n = ((char*)s[1] - (char*)base) >> 2;
     if (n > 1) {

@@ -771,15 +771,15 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
         ShadowSceneNode_AddLight_0c810(g_pMainShadowSceneNode, (long long*)light, &lp);  // src: GUESS (low)
     }
 
-    bool bVar3 = false;
-    for (long long* puVar9 = (long long*)((VF)(*(const NiObject_vtbl**)((long long*)light))->GetRTTI)((long long*)light); puVar9 != 0;  // class: RECORDED (receiver seen in the original game)
-         puVar9 = (long long*)((Struct_140274390_puVar9*)puVar9)->unk08) {
-        if (puVar9 == (long long*)NiPointLight_ms_RTTI) {
-            bVar3 = true;
+    bool isPointLight = false;
+    for (long long* rttiCursor = (long long*)((VF)(*(const NiObject_vtbl**)((long long*)light))->GetRTTI)((long long*)light); rttiCursor != 0;  // class: RECORDED (receiver seen in the original game)
+         rttiCursor = (long long*)((Struct_140274390_puVar9*)rttiCursor)->unk08) {
+        if (rttiCursor == (long long*)NiPointLight_ms_RTTI) {
+            isPointLight = true;
             break;
         }
     }
-    node = (Struct_140274390_plVar7*)(bVar3 ? (long long*)light : 0);
+    node = (Struct_140274390_plVar7*)(isPointLight ? (long long*)light : 0);
     if (node != 0) {
         unsigned unk140 = ((g_TESObjectLIGH_GenDynamic_flag & 1) == 0) ? 0 : fConstantValue_bLightAttenuation;
         node->unk140 = unk140;
@@ -787,18 +787,18 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
         float unk148 = 0.01f;
         if ((g_TESObjectLIGH_GenDynamic_flag & 2) != 0 ||
             (g_tes->interiorCell != nullptr && bOutQuadInLin_bLightAttenuation == '\x01')) {
-            float fVar12 = (float)(unsigned int)radius * fLinearRadiusMult_bLightAttenuation;
+            float scaledRadius = (float)(unsigned int)radius * fLinearRadiusMult_bLightAttenuation;
             if (uLinearMethod_bLightAttenuation == 0)
                 node->unk144 = fLinearValue_bLightAttenuation;
             else if (uLinearMethod_bLightAttenuation == 2) {
-                if (fVar12 == 0.0f)
+                if (scaledRadius == 0.0f)
                     *(unsigned int*)&node->unk144 = 0x3c23d70a;
                 else
-                    node->unk144 = fLinearValue_bLightAttenuation / (fVar12 * fVar12);
-            } else if (fVar12 == 0.0f)
+                    node->unk144 = fLinearValue_bLightAttenuation / (scaledRadius * scaledRadius);
+            } else if (scaledRadius == 0.0f)
                 node->unk144 = 0.01f;
             else
-                node->unk144 = fLinearValue_bLightAttenuation / fVar12;
+                node->unk144 = fLinearValue_bLightAttenuation / scaledRadius;
         }
         if ((g_TESObjectLIGH_GenDynamic_flag & 4) != 0 ||
             (g_tes->interiorCell == nullptr && bOutQuadInLin_bLightAttenuation == '\x01')) {

@@ -211,6 +211,7 @@ NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::DeletingDtor(unsigned in
 }
 
 // sub_1404f0bd0  name: NavMeshSearchMultipleGoals::BuildNodePath  // src: FO4_PDB (NavMeshSearchMultipleGoals::BuildNodePath, grow rv6 G3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404f0bd0: initializes start/goal navmesh triangles, populates target triangle array, and runs pathfinding search loop
 unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef__p, clib::BSScrapArray<void>* goalList /* src: GUESS (medium) */, NavmeshPathResult* outA /* src: GUESS (low) */, Struct_1404f01e0* outB /* src: GUESS (low) */, s64 userData /* src: GUESS (low) */) {
     SKD_FN(1404f0bd0);
@@ -225,14 +226,14 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
 
     unsigned short* tri = (unsigned short*)(mesh->unk28 + ((unsigned long long)triIdx << 4));
     float* verts = (float*)mesh->unk10;
-    unsigned long long v0 = 3ULL * tri[0];
-    unsigned long long v1 = 3ULL * tri[1];
-    unsigned long long v2 = 3ULL * tri[2];
+    unsigned long long startOffsetA = 3ULL * tri[0];
+    unsigned long long startOffsetB = 3ULL * tri[1];
+    unsigned long long startOffsetC = 3ULL * tri[2];
 
     float third = kFloat_0p333333;
-    float x = (verts[v1] + verts[v0] + verts[v2]) * third;
-    float y = (verts[v1 + 1] + verts[v0 + 1] + verts[v2 + 1]) * third;
-    float z = (verts[v1 + 2] + verts[v0 + 2] + verts[v2 + 2]) * third;
+    float x = (verts[startOffsetB] + verts[startOffsetA] + verts[startOffsetC]) * third;
+    float y = (verts[startOffsetB + 1] + verts[startOffsetA + 1] + verts[startOffsetC + 1]) * third;
+    float z = (verts[startOffsetB + 2] + verts[startOffsetA + 2] + verts[startOffsetC + 2]) * third;
     self->startPosition.x = x;
     self->startPosition.y = y;
     self->startPosition.z = z;
@@ -300,12 +301,12 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
                         self->firstGoalTriangle = gt;
                         unsigned short* gTriPtr = (unsigned short*)(gm->unk28 + ((unsigned long long)gt << 4));
                         float* gVerts = (float*)gm->unk10;
-                        unsigned long long gv0 = 3ULL * gTriPtr[0];
-                        unsigned long long gv1 = 3ULL * gTriPtr[1];
-                        unsigned long long gv2 = 3ULL * gTriPtr[2];
-                        float gx = (gVerts[gv0] + gVerts[gv1] + gVerts[gv2]) * third;
-                        float gy = (gVerts[gv1 + 1] + gVerts[gv0 + 1] + gVerts[gv2 + 1]) * third;
-                        float gz = (gVerts[gv1 + 2] + gVerts[gv0 + 2] + gVerts[gv2 + 2]) * third;
+                        unsigned long long goalOffsetA = 3ULL * gTriPtr[0];
+                        unsigned long long goalOffsetB = 3ULL * gTriPtr[1];
+                        unsigned long long goalOffsetC = 3ULL * gTriPtr[2];
+                        float gx = (gVerts[goalOffsetA] + gVerts[goalOffsetB] + gVerts[goalOffsetC]) * third;
+                        float gy = (gVerts[goalOffsetB + 1] + gVerts[goalOffsetA + 1] + gVerts[goalOffsetC + 1]) * third;
+                        float gz = (gVerts[goalOffsetB + 2] + gVerts[goalOffsetA + 2] + gVerts[goalOffsetC + 2]) * third;
                         self->firstGoalPosition.x = gx;
                         self->firstGoalPosition.y = gy;
                         self->firstGoalPosition.z = gz;

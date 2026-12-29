@@ -246,6 +246,7 @@ struct HandlePair {
 }
 
 // sub_14087dcb0  name: CombatBehaviorDodgeThreat::UpdateFlankMovement  // src: GUESS (confidence: low) (computes left/right flank candidate positions around target, scores via pathing, sets a new CombatPa)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14087dcb0: updates actor combat evade/flank movement target and pathing request
 void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
     SKD_FN(14087dcb0);
@@ -357,18 +358,18 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
 
                     float baseDist = tData[0x30 / 4];
                     float dists[2];
-                    float d0 = (baseDist - lateralDist) + radius;
-                    dists[0] = d0;
-                    float d1 = (baseDist + lateralDist) + radius;
-                    dists[1] = d1;
+                    float leftDist = (baseDist - lateralDist) + radius;
+                    dists[0] = leftDist;
+                    float rightDist = (baseDist + lateralDist) + radius;
+                    dists[1] = rightDist;
 
-                    float d0Adj = d0 + fCombatDodgeBufferDistance;
+                    float d0Adj = leftDist + fCombatDodgeBufferDistance;
                     float candPos[6];
                     candPos[0] = aPosX - (d0Adj * stepX);
                     candPos[1] = aPosY - (d0Adj * stepY);
                     candPos[2] = actorPos[2] - (stepZ * d0Adj);
 
-                    float d1Adj = d1 + fCombatDodgeBufferDistance;
+                    float d1Adj = rightDist + fCombatDodgeBufferDistance;
                     candPos[3] = (d1Adj * stepX) + actorPos[0];
                     candPos[4] = (stepY * d1Adj) + actorPos[1];
                     candPos[5] = (stepZ * d1Adj) + actorPos[2];
@@ -392,19 +393,19 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                             PathCheckData pcd;
                             pcd.f0 = g_InitCollisionPairDispatchTable_index_6;
                             pcd.f4 = g_InitCollisionPairDispatchTable_index_2;
-                            float c0 = NiPoint3_ZERO;
-                            float c1 = g_HighProcessData_ctor_float;
-                            float c2 = g_HighProcessData_ctor_float_2;
-                            pcd.f8 = c0;
-                            pcd.fC = c1;
-                            pcd.f10 = c2;
-                            pcd.f14 = c0;
-                            pcd.f18 = c1;
-                            pcd.f1C = c2;
+                            float zeroX = NiPoint3_ZERO;
+                            float zeroY = g_HighProcessData_ctor_float;
+                            float zeroZ = g_HighProcessData_ctor_float_2;
+                            pcd.f8 = zeroX;
+                            pcd.fC = zeroY;
+                            pcd.f10 = zeroZ;
+                            pcd.f14 = zeroX;
+                            pcd.f18 = zeroY;
+                            pcd.f1C = zeroZ;
                             pcd.f20 = 0;
-                            pcd.f28 = c0;
-                            pcd.f2C = c1;
-                            pcd.f30 = c2;
+                            pcd.f28 = zeroX;
+                            pcd.f2C = zeroY;
+                            pcd.f30 = zeroZ;
                             Actor_BuildCollisionCapsule(actor, &delta, &pcd);
 
                             ScrapRefArray arr3;
@@ -438,8 +439,8 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                         Struct_140809ee0* mem = (Struct_140809ee0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
                         RefObj* newGoal = nullptr;
                         if (mem) {
-                            Struct_14087dcb0_arg2* arg2 = (Struct_14087dcb0_arg2*)*(char**)(((Struct_14087dcb0_unk6A0*)tls->unk6A0)->unk158 + 0x20);
-                            newGoal = (RefObj*)CombatAimController_ctor_09ee0(mem, arg2, 1);
+                            Struct_14087dcb0_arg2* aimOwner = (Struct_14087dcb0_arg2*)*(char**)(((Struct_14087dcb0_unk6A0*)tls->unk6A0)->unk158 + 0x20);
+                            newGoal = (RefObj*)CombatAimController_ctor_09ee0(mem, aimOwner, 1);
                         }
                         AssignRefObj((RefObj**)&((uint64_t*)((Struct_14087dcb0_a1*)this))[2], newGoal);
                         CombatAimController_SetAim((void*)((uint64_t*)((Struct_14087dcb0_a1*)this))[2], targetPos);

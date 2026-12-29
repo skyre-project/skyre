@@ -80,7 +80,7 @@ struct Obj32 {
 // sub_140504da0  name: BGSBtoDB::Request  // src: LE_MAP (?Request@BGSBtoDB@@YA?AW4ErrorCode@BSResource@@AAV?$BSTSmartPointer@V?$Entry@PAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@BSResource@@UHandleOPol@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@2@@@PAVBGSTerrainNode@@HFF@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Lookup/dispatch helper: builds two name buffers via vtable +0x190, resolves a handle, releases temporaries, clears *a1 on terminal failure.
 // static
-unsigned BGSBtoDB::Request(Struct_140504da0* refOut /* src: GUESS (medium) */, Struct_140510210* owner /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, short arg4 /* src: GUESS (low) */, short arg5 /* src: GUESS (low) */) {
+unsigned BGSBtoDB::Request(Struct_140504da0* refOut /* src: GUESS (medium) */, Struct_140510210* owner /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, short cellX /* src: GUESS (low) */, short cellY /* src: GUESS (low) */) {
     SKD_FN(140504da0);
     char resolveBuf[24];  // src: GUESS (low) scratch for sub_140ed3e80
     char nameBuf[272];  // src: GUESS (medium) name buffer
@@ -89,14 +89,14 @@ unsigned BGSBtoDB::Request(Struct_140504da0* refOut /* src: GUESS (medium) */, S
 
     TESForm* holder = (TESForm*)((BGSTerrainManager*)owner->unk00)->worldSpace;  // src: GUESS (low)
     Opaque_140504da0_obj1* obj1 = (Opaque_140504da0_obj1*)holder->GetFormEditorID();  // src: GUESS (low)
-    BGSTerrainUtils_BuildObjectMeshFileName(buf1, 0x104, (const char*)obj1, arg4, arg5, flags);  // src: GUESS (low)
+    BGSTerrainUtils_BuildObjectMeshFileName(buf1, 0x104, (const char*)obj1, cellX, cellY, flags);  // src: GUESS (low)
 
     unsigned status = 1;  // src: GUESS (medium) 1 = continue, 6 = terminal
     {
         Frame f;
         f.owner = (char*)owner;
-        f.arg4 = arg4;
-        f.arg5 = arg5;
+        f.arg4 = cellX;
+        f.arg5 = cellY;
         f.name1 = 0;
         f.name2 = 0;
 

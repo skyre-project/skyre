@@ -175,6 +175,7 @@ long long DialogueResponse::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (mediu
 }
 
 // sub_1405ed270  name: DialogueResponse::LoadGame  // src: FO4_PDB (?LoadGame@DialogueResponse@@QEAAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 11.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405ed270: deserializes string, BSFixedString, fields, and form pointers from stream
 void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1405ed270);
@@ -247,18 +248,18 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
     // three form IDs, each resolved to a form and then RTD-cast
     int formId = 0;  // src: GUESS (medium)
     stream->ReadTag3(&formId);
-    TESForm* f1 = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
-    obj->unk20 = RTDynamicCast_a97da(f1, 0, desc_1420db9f8, desc_1420dfd60, 0);
+    TESForm* firstForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
+    obj->unk20 = RTDynamicCast_a97da(firstForm, 0, desc_1420db9f8, desc_1420dfd60, 0);
 
     formId = 0;
     stream->ReadTag3(&formId);
-    TESForm* f2 = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
-    obj->unk28 = RTDynamicCast_a97da(f2, 0, desc_1420db9f8, desc_1420dfd60, 0);
+    TESForm* secondForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
+    obj->unk28 = RTDynamicCast_a97da(secondForm, 0, desc_1420db9f8, desc_1420dfd60, 0);
 
     formId = 0;
     stream->ReadTag3(&formId);
-    TESForm* f3 = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
-    obj->unk30 = RTDynamicCast_a97da(f3, 0, desc_1420db9f8, desc_1420e7c70, 0);
+    TESForm* thirdForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
+    obj->unk30 = RTDynamicCast_a97da(thirdForm, 0, desc_1420db9f8, desc_1420e7c70, 0);
 
     stream->LoadDataEndian(((Struct_1405ed270_obj_2*)obj)->unk39, 1);
 }

@@ -19,6 +19,7 @@ struct Entry {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1404e5650(clib::BSTScatterTableBody* t, u64* key, u64* value) {
     u32 h;
     BSCRC32_CRC_8Bytes(&h, *key);
@@ -57,9 +58,9 @@ extern "C" bool sub_1404e5650(clib::BSTScatterTableBody* t, u64* key, u64* value
                 F_(u32, (char*)t, 8) = freeCount - 1;
             }
             if (fr) {
-                u32 h2;
-                BSCRC32_CRC_8Bytes(&h2, e->key);
-                Entry* home = ents + ((F_(u32, (char*)t, 4) - 1) & h2);
+                u32 slotHash;
+                BSCRC32_CRC_8Bytes(&slotHash, e->key);
+                Entry* home = ents + ((F_(u32, (char*)t, 4) - 1) & slotHash);
                 if (e == home) {
                     Entry* nx = e->next;
                     fr->key = *key;

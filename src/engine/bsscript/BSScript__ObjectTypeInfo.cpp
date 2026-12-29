@@ -901,35 +901,36 @@ long long BSScript__ObjectTypeInfo::FindLinkedStaticFunction(const char* name /*
 }
 
 // sub_141492010  name: BSScript::ObjectTypeInfo::GetVariableUserFlags  // src: FO4_PDB (?GetVariableUserFlags@ObjectTypeInfo@BSScript@@QEBAIAEBVBSFixedString@@_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 11.4, 2.3 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141492010: looks up a named entry and extracts its packed bit-field value
-unsigned int BSScript__ObjectTypeInfo::GetVariableUserFlags(const char** a2, bool a3) {
+unsigned int BSScript__ObjectTypeInfo::GetVariableUserFlags(const char** varName /* src: GUESS (medium) */, bool a3) {
     SKD_FN(141492010);
-    Struct_141492010* a1 = (Struct_141492010*)this;
-    uint32_t f20 = a1->unk20;
-    if ((f20 & 0xFC0000) == 0)
+    Struct_141492010* objectInfo = (Struct_141492010*)this;
+    uint32_t packedFlags = objectInfo->unk20;
+    if ((packedFlags & 0xFC0000) == 0)
         return 0;
 
-    uint32_t mode = f20 & 3;
+    uint32_t mode = packedFlags & 3;
     if (mode != 3) {
         if (a3 || mode != 2)
             return 0;
     }
 
-    __int64 found = sub_1414968b0(a1, *a2);
+    __int64 found = sub_1414968b0(objectInfo, *varName);
     if (!found)
         return 0;
 
-    uint32_t f28 = a1->unk28;
-    uint32_t f24 = a1->unk24;
-    uint64_t base = a1->unk30;
-    uint32_t f20_re = a1->unk20;
+    uint32_t layoutWord = objectInfo->unk28;
+    uint32_t countWord = objectInfo->unk24;
+    uint64_t base = objectInfo->unk30;
+    uint32_t f20_re = objectInfo->unk20;
 
-    uint64_t c0 = ((uint64_t)f20_re >> 2) & 0x3F;
+    uint64_t headerCount = ((uint64_t)f20_re >> 2) & 0x3F;
     uint32_t bits = (f20_re >> 18) & 0x3F;
-    uint64_t idx = (uint64_t)(found - (int64_t)(c0 * 8) - (int64_t)base) >> 4;
+    uint64_t idx = (uint64_t)(found - (int64_t)(headerCount * 8) - (int64_t)base) >> 4;
     uint32_t bit_pos = (uint32_t)idx * bits;
 
-    uint64_t off = (f28 & 0x7FF) + 3 * (3 * (((uint64_t)f24 >> 10) & 0x3FF) + (f24 & 0x3FF)) + 2 * ((((uint64_t)f28 >> 11) & 0x7F) + (((uint64_t)f20_re >> 8) & 0x3FF)) + (((uint64_t)f24 >> 20) & 0x1FF) + c0 + ((uint64_t)bit_pos >> 6);
+    uint64_t off = (layoutWord & 0x7FF) + 3 * (3 * (((uint64_t)countWord >> 10) & 0x3FF) + (countWord & 0x3FF)) + 2 * ((((uint64_t)layoutWord >> 11) & 0x7F) + (((uint64_t)f20_re >> 8) & 0x3FF)) + (((uint64_t)countWord >> 20) & 0x1FF) + headerCount + ((uint64_t)bit_pos >> 6);
 
     uint64_t shift = bit_pos & 0x3F;
     uint64_t* words = (uint64_t*)base;

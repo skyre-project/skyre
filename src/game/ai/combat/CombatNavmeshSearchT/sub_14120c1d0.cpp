@@ -101,6 +101,7 @@ extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long param_1, 
 extern "C" bool BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(float* a1, float* a2, float* a3, float* a4, float* a5);  // 1411fb290
 extern "C" bool sub_14120de60(char* a1, char* a2, unsigned long long a3);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* ctx /* src: GUESS (high) */, RayFilter* filter /* src: GUESS (medium) */, NavResult* result /* src: GUESS (medium) */) {
     (void)ctx;
     NavResult* start = input->start;
@@ -156,13 +157,13 @@ extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* c
             unsigned short t = curLoc.tri;
             float* verts = (float*)m->vertices.data;
             unsigned short* triPtr = (unsigned short*)&((clib::BSNavmeshTriangle*)m->triangles.data)[(size_t)t];
-            size_t i0 = (size_t)triPtr[0] * 3;
-            size_t i1 = (size_t)triPtr[1] * 3;
-            size_t i2 = (size_t)triPtr[2] * 3;
+            size_t firstVertex = (size_t)triPtr[0] * 3;
+            size_t secondVertex = (size_t)triPtr[1] * 3;
+            size_t thirdVertex = (size_t)triPtr[2] * 3;
 
-            float sx = verts[i0] + verts[i1] + verts[i2];
-            float sy = verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1];
-            float sz = verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2];
+            float sx = verts[firstVertex] + verts[secondVertex] + verts[thirdVertex];
+            float sy = verts[secondVertex + 1] + verts[firstVertex + 1] + verts[thirdVertex + 1];
+            float sz = verts[secondVertex + 2] + verts[firstVertex + 2] + verts[thirdVertex + 2];
 
             curStart.x = curStart.x + ((sx * 0.33333299f - curStart.x) * 0.0099999998f);
             curStart.y = curStart.y + ((sy * 0.33333299f - curStart.y) * 0.0099999998f);
@@ -276,13 +277,13 @@ extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* c
 
             float* verts = (float*)nextMesh->unk10;
             unsigned short* triPtr = (unsigned short*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)nextMesh->unk28)[(size_t)nextTri];
-            size_t i0 = (size_t)triPtr[0] * 3;
-            size_t i1 = (size_t)triPtr[1] * 3;
-            size_t i2 = (size_t)triPtr[2] * 3;
+            size_t firstVertex = (size_t)triPtr[0] * 3;
+            size_t secondVertex = (size_t)triPtr[1] * 3;
+            size_t thirdVertex = (size_t)triPtr[2] * 3;
 
-            float sy = verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1];
-            float sx = verts[i1] + verts[i0] + verts[i2];
-            float sz = verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2];
+            float sy = verts[secondVertex + 1] + verts[firstVertex + 1] + verts[thirdVertex + 1];
+            float sx = verts[secondVertex] + verts[firstVertex] + verts[thirdVertex];
+            float sz = verts[secondVertex + 2] + verts[firstVertex + 2] + verts[thirdVertex + 2];
 
             endY = curEnd.y;
             float ny = ((sy * 0.33333299f - py) * 0.0099999998f) + py;
@@ -309,13 +310,13 @@ extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* c
         if (flag56) {
             float* verts = (float*)nextMesh->unk10;
             unsigned short* triPtr = (unsigned short*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)nextMesh->unk28)[(size_t)nextTri];
-            size_t i0 = (size_t)triPtr[0] * 3;
-            size_t i1 = (size_t)triPtr[1] * 3;
-            size_t i2 = (size_t)triPtr[2] * 3;
+            size_t firstVertex = (size_t)triPtr[0] * 3;
+            size_t secondVertex = (size_t)triPtr[1] * 3;
+            size_t thirdVertex = (size_t)triPtr[2] * 3;
 
-            float sx = verts[i0] + verts[i1] + verts[i2];
-            float sy = verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1];
-            float sz = verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2];
+            float sx = verts[firstVertex] + verts[secondVertex] + verts[thirdVertex];
+            float sy = verts[secondVertex + 1] + verts[firstVertex + 1] + verts[thirdVertex + 1];
+            float sz = verts[secondVertex + 2] + verts[firstVertex + 2] + verts[thirdVertex + 2];
 
             float nx = endX + ((sx * 0.33333299f - endX) * 0.0099999998f);
             float ny = endY + ((sy * 0.33333299f - endY) * 0.0099999998f);

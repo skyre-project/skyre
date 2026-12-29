@@ -38,8 +38,8 @@ inline void ScrapFree_140502800(void* block) {
 }
 
 // body: MUDCRAB (bscore/ScrapList502800.cpp)
-extern "C" void sub_140502800(void*** a1) noexcept {
-    Struct_140502800_head** head = (Struct_140502800_head**)a1;
+extern "C" void sub_140502800(void*** listHeadRef /* src: GUESS (medium) */) noexcept {
+    Struct_140502800_head** head = (Struct_140502800_head**)listHeadRef;
     // Clear: frees every node except the sentinel, then closes the ring again
     if (*head) {
         Struct_140502800_head* node = (Struct_140502800_head*)(*head)->unk00;

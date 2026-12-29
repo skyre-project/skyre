@@ -8,13 +8,14 @@
 
 extern "C" PtrMap* DAT_14331c500;  // class-name -> create fn map
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140ee6c40(NiStreamData* s) {
     unsigned len;
     char name[296];
     int c = 4;
     Rd(s->in, &len, 4, (unsigned*)&c);
-    int c1 = 1;
-    Rd(s->in, name, len, (unsigned*)&c1);
+    int readSize = 1;
+    Rd(s->in, name, len, (unsigned*)&readSize);
     name[len] = 0;
     PtrMap* m = NiStream_ms_pkLoaders;
     Node* n = m->buckets[m->Hash(name)];

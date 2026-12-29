@@ -130,7 +130,7 @@ struct NiPSysAirFieldInheritVelocityCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysAirFieldInheritVelocityCtlr* Construct_140fa4770(const char* name /* src: GUESS (low) */); // sub_140fa4770
     SKD_METHOD NiPSysAirFieldInheritVelocityCtlr* Construct_140fa47a0(); // sub_140fa47a0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* candidate /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fa47d0
-    SKD_METHOD NiPSysAirFieldInheritVelocityCtlr* DeletingDtor(unsigned int a2);       // sub_140fa4950
+    SKD_METHOD NiPSysAirFieldInheritVelocityCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fa4950
     static SKD_METHOD NiPSysAirFieldInheritVelocityCtlr* CreateObject(); // sub_140fa46c0
     SKD_METHOD void SetTargetFloatValue_140fa4880(float value); // sub_140fa4880
     static SKD_METHOD NiPSysAirFieldInheritVelocityCtlr* Create(); // sub_140fa48a0

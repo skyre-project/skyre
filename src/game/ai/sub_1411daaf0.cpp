@@ -38,7 +38,8 @@ inline void point(const float* c, float s, float* p) {
 }
 }
 
-extern "C" float* sub_1411daaf0(Opaque_1411daaf0_self* self /* src: GUESS (medium) */, SegCb cb, Opaque_1411daaf0_ctx* ctx, float t0, int steps, float* outT, float* outPt, float* outDist) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" float* sub_1411daaf0(Opaque_1411daaf0_self* self /* src: GUESS (medium) */, SegCb cb, Opaque_1411daaf0_ctx* ctx, float startParam /* src: GUESS (medium) */, int steps, float* outT, float* outPt, float* outDist) {
     const float* c = (const float*)self;
     unsigned n = steps ? (unsigned)steps : 1u;
     if (n > 0x3e8)
@@ -51,20 +52,20 @@ extern "C" float* sub_1411daaf0(Opaque_1411daaf0_self* self /* src: GUESS (mediu
     float resT = kNone;
 
     float dt = kOne / (float)(long long)(unsigned long long)n;
-    unsigned i0 = (unsigned)(long long)((float)(long long)(unsigned long long)n * t0);
+    unsigned firstStep = (unsigned)(long long)((float)(long long)(unsigned long long)n * startParam);
 
     float prev[3];
     prev[0] = 0.0f;
     prev[1] = 0.0f;
     prev[2] = 0.0f;
-    PathCurve_EvaluateSegmentPoint(self, t0, prev);
+    PathCurve_EvaluateSegmentPoint(self, startParam, prev);
 
-    float s = ((float)(long long)(unsigned long long)i0 + kOne) * dt;
-    float dS = s - t0;
-    float prevS = t0;
+    float s = ((float)(long long)(unsigned long long)firstStep + kOne) * dt;
+    float dS = s - startParam;
+    float prevS = startParam;
 
-    if (i0 < n) {
-        u64 cnt = n - i0;
+    if (firstStep < n) {
+        u64 cnt = n - firstStep;
         do {
             float p[3];
             point(c, s, p);

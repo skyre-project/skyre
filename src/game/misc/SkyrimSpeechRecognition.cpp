@@ -111,6 +111,7 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(unsigned int* kind /*
 }
 
 // sub_140a66b80  name: SkyrimSpeechRecognition::ProcessEvent  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of BSTEventSink<SpeechRecognitionEvents::Recognition>; the name our header has for it from CommonLib)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140a66b80: evaluates voice recognition results, logs pronunciation confidence, and dispatches shout/command actions.
 BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_events__p* events__p) {
     SKD_FN(140a66b80);
@@ -128,23 +129,23 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_even
                 bool nearMiss = false;  // src: GUESS (medium)
                 float minConfD = fKinectMinShoutConfidence_Kinect;  // src: GUESS (medium)
                 RecogEntry* entry = &events->entries[entryIdx];  // src: GUESS (high)
-                float c1 = entry->conf1;  // src: GUESS (medium)
+                float primaryConf = entry->conf1;  // src: GUESS (medium)
                 bool pass;  // src: GUESS (high)
-                if (c1 < 0.0f) {
+                if (primaryConf < 0.0f) {
                     pass = !(minConfNeg > entry->conf2);
                 } else {
                     if (entry->kind == 0xD) {
-                        pass = (c1 > minConfD);
-                        nearMiss = (c1 > fKinectMinReportShoutConfidence_Kinect);
+                        pass = (primaryConf > minConfD);
+                        nearMiss = (primaryConf > fKinectMinReportShoutConfidence_Kinect);
                     } else {
-                        pass = (c1 > minConfDef);
-                        nearMiss = (c1 > fKinectMinReportConfidence_Kinect);
+                        pass = (primaryConf > minConfDef);
+                        nearMiss = (primaryConf > fKinectMinReportConfidence_Kinect);
                     }
                 }
 
-                float confVal = (c1 < 0.0f) ? entry->conf2 : c1;  // src: GUESS (medium)
+                float confVal = (primaryConf < 0.0f) ? entry->conf2 : primaryConf;  // src: GUESS (medium)
                 float minVal = minConfNeg;  // src: GUESS (medium)
-                if (c1 >= 0.0f) {
+                if (primaryConf >= 0.0f) {
                     minVal = (entry->kind == 0xD) ? minConfD : minConfDef;
                 }
 

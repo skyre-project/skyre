@@ -166,6 +166,7 @@ struct Obj : Mid {
 typedef void (*VoidArg)(void*);
 
 // sub_140ff0fd0  name: BSFurnitureMarkerNode::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reads a count via stream vtable, resizes the 0x14-byte record array, and fills each record from two stream reads.
 long long BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140ff0fd0);
@@ -212,9 +213,9 @@ long long BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: G
             ReadNiPoint3((char*)pos, stream);
             NiBinaryStream* readVtbl = stream->iStr;  // src: GUESS (medium)
             ioSize = 4;
-            int n1 = ((int (*)(char*, void*, unsigned, int*, int))readVtbl->_readFn)((char*)readVtbl, &fieldF, 4, &ioSize, 1);  // src: GUESS (medium)
+            int bytesRead = ((int (*)(char*, void*, unsigned, int*, int))readVtbl->_readFn)((char*)readVtbl, &fieldF, 4, &ioSize, 1);  // src: GUESS (medium)
             ioSize = 4;
-            *(int*)&readVtbl->_absoluteCurrentPos += n1;
+            *(int*)&readVtbl->_absoluteCurrentPos += bytesRead;
             NiBinaryStream* readVtbl2 = stream->iStr;  // src: GUESS (medium)
             *(int*)&readVtbl2->_absoluteCurrentPos += ((int (*)(char*, int*, unsigned, int*, int))readVtbl2->_readFn)((char*)readVtbl2, &fieldI, 4, &ioSize, 1);
             size_t recOff = 5 * (size_t)i;  // src: GUESS (medium)
@@ -303,10 +304,10 @@ BSFurnitureMarkerNode* BSFurnitureMarkerNode::DeletingDtor(unsigned flags /* src
 
 // sub_140ff0ec0  name: BSFurnitureMarkerNode::CopyMembers  // src: FO4_PDB (order: between 140ff0eb0 and 140ff0fd0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 270, here 264)
 // sub_140ff0ec0: copies base and appends 20-byte elements into BSTArray at a2 + 0x18
-void BSFurnitureMarkerNode::CopyMembers(NiExtraData* self /* src: GUESS (medium) */, NiCloningProcess* aw3 /* src: GUESS (low) */) {
+void BSFurnitureMarkerNode::CopyMembers(NiExtraData* self /* src: GUESS (medium) */, NiCloningProcess* cloningProcess /* src: GUESS (low) */) {
     SKD_FN(140ff0ec0);
     Struct_140ff0ec0_src* src /* src: GUESS (medium) */ = (Struct_140ff0ec0_src*)this;
-    NiExtraData_CopyMembers((NiExtraData*)src, self, aw3);
+    NiExtraData_CopyMembers((NiExtraData*)src, self, cloningProcess);
     uint32_t count = src->unk28;  // src: GUESS (medium)
     Struct_140ff0ec0_arr* arr = (Struct_140ff0ec0_arr*)((Struct_140ff0ec0_self*)self)->unk18;  // src: GUESS (high)
     uint32_t curCap = arr->unk08;  // src: GUESS (medium)

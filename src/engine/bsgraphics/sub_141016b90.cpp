@@ -177,21 +177,22 @@ __forceinline void emit(float* o, __m128 v, float tex, unsigned color) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141016b90(unsigned count, NiParticles* node, char* out) {
     NiParticlesData* d = node->particleData;  // NiParticlesData base; fields read at fixed offsets below
     float m80 = F((char*)((Struct_141016b90_node*)node)->unk80), m84 = F((char*)((Struct_141016b90_node*)node)->unk84), m88 = F((char*)((Struct_141016b90_node*)node)->unk88), m8c = F((char*)((Struct_141016b90_node*)node)->unk8C);
     float m90 = F((char*)((Struct_141016b90_node*)node)->unk90), m98 = F((char*)((Struct_141016b90_node*)node)->unk98), m9c = F((char*)((Struct_141016b90_node*)node)->unk9C);
     float c84 = F(g_NiParticles_BuildBillboardQuads_float_2), c80 = F(g_NiParticles_BuildBillboardQuads_float), c88 = F(g_NiParticles_BuildBillboardQuads_float_3);
-    float u2 = m84 * c80 + c84 * m90 + m9c * c88;
-    float u1 = m80 * c80 + c84 * m8c + m98 * c88;
-    float u0 = F((char*)&node->world) * c80 + c84 * m88 + F((char*)node + offsetof(NiParticles, world.rotate.entry[2])) * c88;
+    float uAxisZ = m84 * c80 + c84 * m90 + m9c * c88;
+    float uAxisY = m80 * c80 + c84 * m8c + m98 * c88;
+    float uAxisX = F((char*)&node->world) * c80 + c84 * m88 + F((char*)node + offsetof(NiParticles, world.rotate.entry[2])) * c88;
     float c94 = F(g_NiParticles_BuildBillboardQuads_float_5), c90 = F(g_NiParticles_BuildBillboardQuads_float_4), c98 = F(g_NiParticles_BuildBillboardQuads_float_6);
-    float r2 = c94 * m90 + c90 * m84 + c98 * m9c;
-    float r1 = c94 * m8c + c90 * m80 + c98 * m98;
-    float r0 = c94 * m88 + c90 * F((char*)&node->world) + c98 * F((char*)node + offsetof(NiParticles, world.rotate.entry[2]));
+    float rAxisZ = c94 * m90 + c90 * m84 + c98 * m9c;
+    float rAxisY = c94 * m8c + c90 * m80 + c98 * m98;
+    float rAxisX = c94 * m88 + c90 * F((char*)&node->world) + c98 * F((char*)node + offsetof(NiParticles, world.rotate.entry[2]));
     __m128 z = _mm_setzero_ps();
-    __m128 U = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_set_ss(u0), _mm_set_ss(u2)), _mm_unpacklo_ps(_mm_set_ss(u1), z));
-    __m128 R = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_set_ss(r0), _mm_set_ss(r2)), _mm_unpacklo_ps(_mm_set_ss(r1), z));
+    __m128 U = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_set_ss(uAxisX), _mm_set_ss(uAxisZ)), _mm_unpacklo_ps(_mm_set_ss(uAxisY), z));
+    __m128 R = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_set_ss(rAxisX), _mm_set_ss(rAxisZ)), _mm_unpacklo_ps(_mm_set_ss(rAxisY), z));
     alignas(16) __m128 N = cross(U, R);
     float size = F((char*)&d->aspectRatio);
     float fade[3];
@@ -218,7 +219,7 @@ extern "C" void sub_141016b90(unsigned count, NiParticles* node, char* out) {
     NiParticlesData_SortData_ctor(&s, count, dir);
     NiParticlesData_SortData_Sort(&s, count, pos);
     if (rot) {
-        float k255 = F(kFloat_255);
+        float colorScale = F(kFloat_255);
         float minA = F(kFloat_0p05);
         __m128 sign = _mm_set_ss(F(kMask_AllS_copy3));
         for (unsigned long long n = 0; n < count; ++n) {
@@ -238,32 +239,32 @@ extern "C" void sub_141016b90(unsigned count, NiParticles* node, char* out) {
             w[1] = k * wy + F((char*)((Struct_141016b90_node*)node)->unkA4);
             w[2] = k * wz + F((char*)((Struct_141016b90_node*)node)->unkA8);
             float alpha = NiParticles_ComputeParticleDistanceFadeSettings((char*)node, fade, w) * c[3];
-            unsigned color = packColor(c, alpha, k255);
+            unsigned color = packColor(c, alpha, colorScale);
             if (!(alpha > minA)) sz = 0.0f;
             float h = sc * sz;
             __m128 cs = sincosf_a8050(ang, ang);
-            __m128 e1 = _mm_shuffle_ps(cs, cs, 1);
-            float a = (_mm_cvtss_f32(e1) + _mm_cvtss_f32(cs)) * h;
-            __m128 b = _mm_set_ss((_mm_cvtss_f32(e1) - _mm_cvtss_f32(cs)) * h);
+            __m128 cosineLane = _mm_shuffle_ps(cs, cs, 1);
+            float a = (_mm_cvtss_f32(cosineLane) + _mm_cvtss_f32(cs)) * h;
+            __m128 b = _mm_set_ss((_mm_cvtss_f32(cosineLane) - _mm_cvtss_f32(cs)) * h);
             __m128 va = _mm_shuffle_ps(_mm_set_ss(a), _mm_set_ss(a), 0);
-            __m128 v6 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(b, b, 0), U), _mm_mul_ps(va, R));
+            __m128 offsetA = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(b, b, 0), U), _mm_mul_ps(va, R));
             __m128 nb = _mm_xor_ps(b, sign);
-            __m128 v4 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(nb, nb, 0), R), _mm_mul_ps(va, U));
+            __m128 offsetB = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(nb, nb, 0), R), _mm_mul_ps(va, U));
             __m128 P = _mm_movelh_ps(_mm_unpacklo_ps(_mm_set_ss(p[0] - camX), _mm_set_ss(p[1] - camY)),
                                      _mm_set_ss(p[2] - camZ));
             float t = (float)(long long)tex;
             float* o = (float*)out;
-            emit(o, _mm_sub_ps(P, v6), t, color);
-            emit(o + 5, _mm_sub_ps(P, v4), t, color);
-            emit(o + 10, _mm_add_ps(P, v6), t, color);
-            emit(o + 15, _mm_add_ps(P, v4), t, color);
+            emit(o, _mm_sub_ps(P, offsetA), t, color);
+            emit(o + 5, _mm_sub_ps(P, offsetB), t, color);
+            emit(o + 10, _mm_add_ps(P, offsetA), t, color);
+            emit(o + 15, _mm_add_ps(P, offsetB), t, color);
             out += 0x50;
         }
     } else {
         __m128 B = _mm_sub_ps(U, R);
         __m128 A = _mm_add_ps(R, U);
         char* vel = ((Struct_141016b90_d*)d)->unk90;
-        float k255 = F(kFloat_255);
+        float colorScale = F(kFloat_255);
         for (unsigned long long n = 0; n < count; ++n) {
             unsigned idx = ((unsigned short*)s.order.data)[n];
             const float* c = cols ? (const float*)&((Struct_NiParticlesData_color_el*)cols)[(unsigned long long)idx] : (const float*)NiColorA_WHITE;
@@ -280,15 +281,15 @@ extern "C" void sub_141016b90(unsigned count, NiParticles* node, char* out) {
             w[1] = k * wy + F((char*)((Struct_141016b90_node*)node)->unkA4);
             w[2] = k * wz + F((char*)((Struct_141016b90_node*)node)->unkA8);
             float alpha = NiParticles_ComputeParticleDistanceFadeSettings((char*)node, fade, w) * c[3];
-            unsigned color = packColor(c, alpha, k255);
+            unsigned color = packColor(c, alpha, colorScale);
             char stretch = ((Struct_141016b90_d*)d)->unk89;
             const float* v = (const float*)ARRAY_ELEMENT(Struct_141016b90_vel_el, vel, (unsigned long long)idx);
             if (stretch) {
                 __m128 V = _mm_movelh_ps(_mm_castpd_ps(_mm_load_sd((const double*)v)), _mm_set_ss(v[2]));
-                float s1 = dot3a(_mm_mul_ps(V, R));
-                float s2 = dot3a(_mm_mul_ps(V, U));
-                __m128 t = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(s2), _mm_set_ss(s2), 0), U),
-                                      _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(s1), _mm_set_ss(s1), 0), R));
+                float dotRight = dot3a(_mm_mul_ps(V, R));
+                float dotUp = dot3a(_mm_mul_ps(V, U));
+                __m128 t = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(dotUp), _mm_set_ss(dotUp), 0), U),
+                                      _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(dotRight), _mm_set_ss(dotRight), 0), R));
                 t = _mm_mul_ps(t, t);
                 __m128 q = _mm_shuffle_ps(t, t, 0x66);
                 t = _mm_add_ss(t, q);
@@ -304,10 +305,10 @@ extern "C" void sub_141016b90(unsigned count, NiParticles* node, char* out) {
             char align = *(char*)&d->velocityAlignStretchFlags;
             if (align) {
                 __m128 V = _mm_movelh_ps(_mm_castpd_ps(_mm_load_sd((const double*)v)), _mm_set_ss(v[2]));
-                float s1 = dot3a(_mm_mul_ps(V, R));
-                __m128 t1 = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(s1), _mm_set_ss(s1), 0), R);
-                float s2 = dot3a(_mm_mul_ps(V, U));
-                __m128 u = _mm_add_ps(_mm_mul_ps(U, _mm_shuffle_ps(_mm_set_ss(s2), _mm_set_ss(s2), 0)), t1);
+                float dotRight = dot3a(_mm_mul_ps(V, R));
+                __m128 rightScaled = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(dotRight), _mm_set_ss(dotRight), 0), R);
+                float dotUp = dot3a(_mm_mul_ps(V, U));
+                __m128 u = _mm_add_ps(_mm_mul_ps(U, _mm_shuffle_ps(_mm_set_ss(dotUp), _mm_set_ss(dotUp), 0)), rightScaled);
                 __m128 sq = _mm_mul_ps(u, u);
                 sq = _mm_shuffle_ps(_mm_set_ss(dot3a(sq)), _mm_set_ss(dot3a(sq)), 0);
                 __m128 len = _mm_sqrt_ps(sq);

@@ -62,6 +62,7 @@ extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140a41d60  name: SkyrimScript::`anonymous namespace'::MoveToFunctor::operator()  // src: LE_MAP (order: between 140a415c0 and 140a42590, callees or strings agree)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140a41d60: papyrus delayed MoveTo -- resolves source (a1+0x10) and target (a1+0x14) handles, computes the
 // destination position/rotation (absolute or relative to the target) and moves the source.
 unsigned long long* SkyrimScript___A0xa72c052e__MoveToFunctor::DelayedMoveTo(unsigned long long* result /* src: GUESS (medium) */) {
@@ -118,9 +119,9 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToFunctor::DelayedMoveTo(uns
             rot[0] = 0;
             rot[1] = 0;
         }
-        TESObjectCELL* r8 = (TESObjectCELL*)(*(void**)&target->parentCell);  // src: GUESS (low)
-        TESWorldSpace* r9 = target->GetWorldSpace();  // src: GUESS (low)
-        source->MoveTo_Impl((unsigned int*)&this->targetHandle[0], r8, r9, pos, rot);
+        TESObjectCELL* cell = (TESObjectCELL*)(*(void**)&target->parentCell);  // src: GUESS (low)
+        TESWorldSpace* worldSpace = target->GetWorldSpace();  // src: GUESS (low)
+        source->MoveTo_Impl((unsigned int*)&this->targetHandle[0], cell, worldSpace, pos, rot);
     }
     Opaque_140a41d60_globalState* globalState = (Opaque_140a41d60_globalState*)BSScript_GetNoneVariable();  // src: GUESS (low)
     *result = 0;
@@ -165,19 +166,20 @@ char SkyrimScript___A0xa72c052e__MoveToFunctor::Save(void* stream /* src: GUESS 
 }
 
 // sub_140a42180  name: SkyrimScript::`anonymous namespace'::MoveToFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 6 of 14 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 __int64 SkyrimScript___A0xa72c052e__MoveToFunctor::Load(char* stream /* src: GUESS (medium) */, unsigned version /* src: GUESS (low) */) {
     SKD_FN(140a42180);
     unsigned char value;  // src: GUESS (medium) byte read at the end of the first block
     unsigned char ok;  // src: GUESS (high) success flag
-    float f18, f1c, f20, f24, f28, f2c;  // src: GUESS (low) float fields at out+0x18..0x2C
+    float offsetX, f1c, f20, f24, f28, f2c;  // src: GUESS (low) float fields at out+0x18..0x2C
     unsigned char second;  // src: GUESS (medium) second byte read when version >= 2
     unsigned char first;  // src: GUESS (medium) first byte read after the floats
     BSScript__IVirtualMachine* cur;  // src: GUESS (medium) previously held refcounted pointer
     BSScript__IVirtualMachine* nw;  // src: GUESS (medium) new pointer from DAT_1421a36e0
 
-    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->sourceHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->targetHandle[0]) || ((BSStorage*)stream)->Read(4, (void*)&f18))
+    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->sourceHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->targetHandle[0]) || ((BSStorage*)stream)->Read(4, (void*)&offsetX))
         goto fail;
-    this->xOffset = f18;
+    this->xOffset = offsetX;
     // stream flag at +0xC means big-endian data: swap the raw bits
     if (stream[0xC])
         *(unsigned int*)&this->xOffset = _byteswap_ulong((*(unsigned*)&this->xOffset));

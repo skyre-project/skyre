@@ -374,28 +374,30 @@ TESObjectREFR* AIProcess::SetLocationForPackage(Actor* unkArg /* src: GUESS (low
 }
 
 // sub_140700e00  name: AIProcess::UpdatePassByCameraEffects  // src: FO4_PDB (order: between 140700de0 and 140701680; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 79, here 105)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void AIProcess::UpdatePassByCameraEffects(Actor* target /* src: GUESS (low) */) {
     SKD_FN(140700e00);
     NiObjectNET* self = (NiObjectNET*)this;
     Actor* targetBase = target;  // src: GUESS (low)
     if (self->name.data && (targetBase->actorState1.lifeState & 0x1C0000) != 0 && (targetBase->actorState1.lifeState & 0x1C0000) != 0x140000) {
-        // splitlocal_fix: retail stack record rsp+0x20..0x2c {v4 +0x0, v5 +0x8} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x20..0x2c {direction +0x0, v5 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v4[0x0 + 0x10];
         using slf_v4_t0 = long long;
-        slf_v4_t0& v4 = *reinterpret_cast<slf_v4_t0*>(slf_v4 + 0x0 + 0x0);
-        static_assert(sizeof(slf_v4_t0) <= 0x8, "splitlocal_fix: v4 overruns its retail slot");
+        slf_v4_t0& direction = *reinterpret_cast<slf_v4_t0*>(slf_v4 + 0x0 + 0x0);
+        static_assert(sizeof(slf_v4_t0) <= 0x8, "splitlocal_fix: direction overruns its retail slot");
         using slf_v4_t1 = int;
         slf_v4_t1& v5 = *reinterpret_cast<slf_v4_t1*>(slf_v4 + 0x0 + 0x8);
         static_assert(sizeof(slf_v4_t1) <= 0x4, "splitlocal_fix: v5 overruns its retail slot");
-        v4 = 0;
+        direction = 0;
         v5 = 0;
-        IMovementState_GetDirectionVector(&static_cast<ActorState&>(*targetBase), &v4, 0);  // src: GUESS (low)
+        IMovementState_GetDirectionVector(&static_cast<ActorState&>(*targetBase), &direction, 0);  // src: GUESS (low)
         FixedStrings* fixedStrings = ((FixedStrings * (*)()) FixedStrings_GetSingleton)();  // src: GUESS (medium) FixedStrings singleton
-        ((void (*)(void*, void*, void*))IAnimationGraphManagerHolder_SetGraphVariableNiPoint3)(&static_cast<IAnimationGraphManagerHolder&>(*targetBase), &fixedStrings->movementDirection, &v4);
+        ((void (*)(void*, void*, void*))IAnimationGraphManagerHolder_SetGraphVariableNiPoint3)(&static_cast<IAnimationGraphManagerHolder&>(*targetBase), &fixedStrings->movementDirection, &direction);
     }
 }
 
 // sub_140725400  name: AIProcess::CalculateFurnitureEntryPointandAnimation  // src: LE_MAP (?CalculateFurnitureEntryPointandAnimation@AIProcess@@QAE_NAAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* targetRef /* src: GUESS (low) */) {
     SKD_FN(140725400);
     unsigned char local_res18 = 0;
@@ -409,23 +411,23 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
 
     long long* local_res20 = 0;
     BSPointerHandleManagerInterface_GetSmartPointer((long long)this->middleHigh + 0x208, &local_res20);
-    long long* plVar7 = local_res20;
-    unsigned char uVar10 = 0;
+    long long* furnitureRef = local_res20;
+    unsigned char handled = 0;
     if (local_res20 == 0) goto rel;
 
     if (TESObjectREFR_IsFurniture_ffa60(local_res20) != 0) {
         this->middleHigh->currentFurnitureMarkerID = 0;
         *(long long*)&this->middleHigh->furnitureIdle = 0;
-        Struct_140725400_lVar4* lVar4 = (Struct_140725400_lVar4*)*(long long*)&this->middleHigh;
-        lVar4->unkD4 = NiPoint3_ZERO;
-        lVar4->unkD8 = g_HighProcessData_ctor_float;
-        lVar4->unkDC = g_HighProcessData_ctor_float_2;
+        Struct_140725400_lVar4* furnitureBase = (Struct_140725400_lVar4*)*(long long*)&this->middleHigh;
+        furnitureBase->unkD4 = NiPoint3_ZERO;
+        furnitureBase->unkD8 = g_HighProcessData_ctor_float;
+        furnitureBase->unkDC = g_HighProcessData_ctor_float_2;
         this->middleHigh->currentFurnitureSubgraphID = 0;
-        uVar10 = 1;
+        handled = 1;
         goto rel;
     }
 
-    if ((long long)((TESObjectREFR*)plVar7)->Get3D2() == 0) goto rel;
+    if ((long long)((TESObjectREFR*)furnitureRef)->Get3D2() == 0) goto rel;
 
     {
         // ONE context object (retail rsp+0x70) handed to sub_140735350: the scrap array, then the target ref, its +0x40,
@@ -443,63 +445,63 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
         long long &local_f8 = sa_f8.a, &lStack_f0 = sa_f8.data;
         unsigned& local_e8 = sa_f8.cap;
         unsigned(&local_e0)[2] = sa_f8.size;
-        long long*& local_d8 = ctx.d8;
+        long long*& targetRefCopy = ctx.d8;
         long long& lStack_d0 = ctx.d0;
-        long long*& local_c8 = ctx.c8;
-        unsigned short& local_c0 = ctx.c0;
+        long long*& furnitureCopy = ctx.c8;
+        unsigned short& flagWord = ctx.c0;
         // allocator functors {vtable, array}: retail stores the scrap array (rsp0-0x120) at functor+8 (were four
         // separate locals, so functor+8 was an unrelated slot)
-        void* local_b8[2];
-        void* local_a8[2];
-        char local_80[64];
+        void* allocFunctor[2];
+        void* elemFunctor[2];
+        char locationBuf[64];
         BSTArrayBase_ctor(local_e0);
-        long long* plVar9 = plVar7 + 0x11;
-        BSReadWriteLock_LockForRead(plVar9);
-        long long lVar4 = *(long long*)&((TESObjectREFR*)plVar7)->data.objectReference;
-        local_c8 = plVar7;
-        local_c0 = (local_c0 & 0xff00) | (unsigned char)(targetRef == (long long*)TESObjectREFR_pPlayerRefr);
-        local_d8 = targetRef;
-        lStack_d0 = lVar4;
+        long long* rwLock = furnitureRef + 0x11;
+        BSReadWriteLock_LockForRead(rwLock);
+        long long furnitureBase = *(long long*)&((TESObjectREFR*)furnitureRef)->data.objectReference;
+        furnitureCopy = furnitureRef;
+        flagWord = (flagWord & 0xff00) | (unsigned char)(targetRef == (long long*)TESObjectREFR_pPlayerRefr);
+        targetRefCopy = targetRef;
+        lStack_d0 = furnitureBase;
         bool goMerge = true;
         if (targetRef == (long long*)TESObjectREFR_pPlayerRefr) {
-            char cVar2 = ((PlayerCharacter*)g_pPlayer)->GetVampireFeed();
-            local_c0 = 0x100 | (unsigned char)local_c0;
-            if (cVar2 == 0)
+            char vampireFeed = ((PlayerCharacter*)g_pPlayer)->GetVampireFeed();
+            flagWord = 0x100 | (unsigned char)flagWord;
+            if (vampireFeed == 0)
                 goMerge = true;
             else
                 goMerge = false;
         }
-        if (goMerge) local_c0 = local_c0 & 0xff;
+        if (goMerge) flagWord = flagWord & 0xff;
 
-        Struct_140725400_lVar5* lVar5 = (Struct_140725400_lVar5*)((long long)((TESObjectREFR*)plVar7)->Get3D2());
-        if (lVar5 != 0 && (lVar5 = (Struct_140725400_lVar5*)NiObjectNET_GetExtraData((long long)lVar5, g_strFRN)) != 0) {
-            int iVar15 = 1;
-            unsigned uVar11 = 0;
+        Struct_140725400_lVar5* markerNode = (Struct_140725400_lVar5*)((long long)((TESObjectREFR*)furnitureRef)->Get3D2());
+        if (markerNode != 0 && (markerNode = (Struct_140725400_lVar5*)NiObjectNET_GetExtraData((long long)markerNode, g_strFRN)) != 0) {
+            int isLooping = 1;
+            unsigned markerIndex = 0;
             do {
-                if (lVar5->unk28 <= uVar11) break;
-                if (TESFurniture_GetMarkerEnabled(lVar4, uVar11) != 0) {
-                    long long uVar6 = BSFurnitureMarkerNode_GetMarker((long long)lVar5, uVar11);
-                    iVar15 = sub_140735350(&ctx, uVar11, uVar6);
+                if (markerNode->unk28 <= markerIndex) break;
+                if (TESFurniture_GetMarkerEnabled(furnitureBase, markerIndex) != 0) {
+                    long long marker = BSFurnitureMarkerNode_GetMarker((long long)markerNode, markerIndex);
+                    isLooping = sub_140735350(&ctx, markerIndex, marker);
                 }
-                uVar11 = uVar11 + 1;
-            } while (iVar15 == 1);
+                markerIndex = markerIndex + 1;
+            } while (isLooping == 1);
         }
 
-        if (plVar9 != 0) BSReadWriteLock_UnlockForRead(plVar9);
-        BSReadWriteLock_LockForWrite(plVar9);
+        if (rwLock != 0) BSReadWriteLock_UnlockForRead(rwLock);
+        BSReadWriteLock_LockForWrite(rwLock);
 
         if (local_e0[0] == 0) {
-            if ((char)local_c0 != 0 &&
+            if ((char)flagWord != 0 &&
                 ((PlayerCharacter*)g_pPlayer)->GetVampireFeed() != 0 &&
                 (((PlayerCharacter*)g_pPlayer)->playerFlags.aiControlledFromPos & 8) != 0) {
                 Actor_StopInteractingQuick(g_pPlayer, 1);
                 AIProcess_AddToProcedureIndexRunning((long long)((PlayerCharacter*)g_pPlayer)->currentProcess, g_pPlayer, 1);
                 AIProcess* lv = (AIProcess*)((long long)((PlayerCharacter*)g_pPlayer)->currentProcess);
-                MiddleHighProcessData* lv5 = lv->middleHigh;
-                if (lv5 != 0) {
-                    long long lv1 = (long long)lv5->runOncePackage.package;
-                    ActorPackage_Clear((long long)&lv5->runOncePackage, g_pPlayer);
-                    if (lv1 != 0) AIProcess_SetupNewPackage(lv);
+                MiddleHighProcessData* midHigh = lv->middleHigh;
+                if (midHigh != 0) {
+                    long long subGraphs = (long long)midHigh->runOncePackage.package;
+                    ActorPackage_Clear((long long)&midHigh->runOncePackage, g_pPlayer);
+                    if (subGraphs != 0) AIProcess_SetupNewPackage(lv);
                     AIProcess_ClearTarget((long long)lv);
                     AIProcess_ClearMovementStopped((long long)lv);
                 }
@@ -512,75 +514,75 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
                 unsigned cap, pad;
                 unsigned n[2];
             } arrObj = {};
-            long long& local_120 = arrObj.h0;
+            long long& pathArray = arrObj.h0;
             long long& lStack_118 = arrObj.h1;
-            unsigned& local_110 = arrObj.cap;
+            unsigned& arrCapacity = arrObj.cap;
             unsigned(&local_108)[2] = arrObj.n;
             BSTArrayBase_ctor(local_108);
-            local_b8[0] = vtbl_1417efb40;
-            local_b8[1] = &local_120;
-            BSTArrayBase_InitialReserve(local_108, local_b8, 0x20, 0x30);
-            local_b8[0] = vtbl_1417e1408;
-            lVar4 = lStack_f0;
-            long long* plVar8 = plVar9;
-            unsigned uVar11 = local_e0[0];
+            allocFunctor[0] = vtbl_1417efb40;
+            allocFunctor[1] = &pathArray;
+            BSTArrayBase_InitialReserve(local_108, allocFunctor, 0x20, 0x30);
+            allocFunctor[0] = vtbl_1417e1408;
+            furnitureBase = lStack_f0;
+            long long* lockAlias = rwLock;
+            unsigned markerIndex = local_e0[0];
             if (local_e0[0] != 0) {
-                unsigned long long uVar14 = 0;
+                unsigned long long groupIndex = 0;
                 do {
-                    unsigned long long uVar13 = 0;
-                    if (((Struct_140725400_lVar4_el*)lVar4)[uVar14].unk20 != 0) {
+                    unsigned long long pointIndex = 0;
+                    if (((Struct_140725400_lVar4_el*)furnitureBase)[groupIndex].unk20 != 0) {
                         do {
-                            long long uVar6 = Pathing_MakePathingLocation_d7410(Pathing_pInstance, local_80,
-                                                                                ((Struct_140725400_lVar4_el*)lVar4)[uVar14].unk10 + uVar13 * 0x18, plVar7);
-                            local_a8[0] = vtbl_1417efb40;
-                            local_a8[1] = &local_120;
-                            uVar11 = BSTArrayBase_AddUninitialized(local_108, local_a8, local_110, 0x30);
-                            local_a8[0] = vtbl_1417e1408;
-                            BSPathingLocation_ctor_b6600((unsigned long long)uVar11 * 0x30 + lStack_118, uVar6);
-                            BSPathingLocation_dtor_b6ab0((long long)local_80);
-                            unsigned uVar16 = (int)uVar13 + 1;
-                            uVar13 = uVar16;
-                            lVar4 = lStack_f0;
-                            uVar11 = local_e0[0];
-                        } while ((unsigned)uVar13 < *(unsigned*)&((Struct_140725400_lStack_f0_el*)lStack_f0)[uVar14].unk20);
+                            long long marker = Pathing_MakePathingLocation_d7410(Pathing_pInstance, locationBuf,
+                                                                                ((Struct_140725400_lVar4_el*)furnitureBase)[groupIndex].unk10 + pointIndex * 0x18, furnitureRef);
+                            elemFunctor[0] = vtbl_1417efb40;
+                            elemFunctor[1] = &pathArray;
+                            markerIndex = BSTArrayBase_AddUninitialized(local_108, elemFunctor, arrCapacity, 0x30);
+                            elemFunctor[0] = vtbl_1417e1408;
+                            BSPathingLocation_ctor_b6600((unsigned long long)markerIndex * 0x30 + lStack_118, marker);
+                            BSPathingLocation_dtor_b6ab0((long long)locationBuf);
+                            unsigned nextIndex = (int)pointIndex + 1;
+                            pointIndex = nextIndex;
+                            furnitureBase = lStack_f0;
+                            markerIndex = local_e0[0];
+                        } while ((unsigned)pointIndex < *(unsigned*)&((Struct_140725400_lStack_f0_el*)lStack_f0)[groupIndex].unk20);
                     }
-                    unsigned uVar16 = (int)uVar14 + 1;
-                    uVar14 = uVar16;
-                    if (!(uVar16 < uVar11)) break;
+                    unsigned nextIndex = (int)groupIndex + 1;
+                    groupIndex = nextIndex;
+                    if (!(nextIndex < markerIndex)) break;
                 } while (true);
-                plVar8 = plVar7 + 0x11;
+                lockAlias = furnitureRef + 0x11;
             }
 
-            unsigned sel = Actor_FindClosestReachableLocation(targetRef, &local_120);
+            unsigned sel = Actor_FindClosestReachableLocation(targetRef, &pathArray);
             local_res18 = 0;
             if (sel < local_108[0]) {
-                unsigned long long uVar14 = 0;
-                unsigned long long uVar13 = 0;
+                unsigned long long groupIndex = 0;
+                unsigned long long pointIndex = 0;
                 while (true) {
-                    uVar13 = 0;
+                    pointIndex = 0;
                     if (sel == 0) break;
-                    unsigned uVar16 = *(unsigned*)&((Struct_140725400_lStack_f0_el*)lStack_f0)[uVar14].unk20;
-                    uVar13 = sel;
-                    if (sel < uVar16) break;
-                    sel = sel - uVar16;
-                    uVar14 = (unsigned)((int)uVar14 + 1);
+                    unsigned nextIndex = *(unsigned*)&((Struct_140725400_lStack_f0_el*)lStack_f0)[groupIndex].unk20;
+                    pointIndex = sel;
+                    if (sel < nextIndex) break;
+                    sel = sel - nextIndex;
+                    groupIndex = (unsigned)((int)groupIndex + 1);
                 }
-                long long lVar4t = ((Struct_140725400_x28_el*)(((Struct_140725400_lStack_f0_el_b*)lStack_f0)[uVar14].unk10))[uVar13].unk10;
+                long long lVar4t = ((Struct_140725400_x28_el*)(((Struct_140725400_lStack_f0_el_b*)lStack_f0)[groupIndex].unk10))[pointIndex].unk10;
                 if (lVar4t != 0) {
                     MiddleHighProcessData* lVar5t = this->middleHigh;
                     if (lVar4t != (long long)lVar5t->furnitureIdle) {
                         unsigned long* pDVar12 = (unsigned long*)&lVar5t->lock;
                         BSRecursiveLock_Lock(pDVar12, 0);
-                        Struct_140725400_lv1* lv1 = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->subGraphHandles.data;
-                        if (lv1->unk98 == 0) {
-                            if (lv1->unk80 != 0) AnimationFileManagerSingleton_CancelRequest(g_pAnimationFileManagerSingleton, 0);
+                        Struct_140725400_lv1* subGraphs = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->subGraphHandles.data;
+                        if (subGraphs->unk98 == 0) {
+                            if (subGraphs->unk80 != 0) AnimationFileManagerSingleton_CancelRequest(g_pAnimationFileManagerSingleton, 0);
                         } else {
-                            ReturnObjectArrayToPool((unsigned long long)&lv1->unk88[0], 1);
+                            ReturnObjectArrayToPool((unsigned long long)&subGraphs->unk88[0], 1);
                         }
                         ((Struct_140725400_x1b8*)(*(long long*)&this->middleHigh->subGraphHandles.data))->unk80 = 0;
-                        lv1 = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->subGraphHandles.data;
-                        long long uVar6 = sub_1407da2b0(lVar4t + 0x50, targetRef, 4, (char)((targetRef == (long long*)TESObjectREFR_pPlayerRefr) + 1), (void*)sub_14072bae0, this, (long long)this->middleHigh + 0x1e8, 1);
-                        lv1->unk80 = uVar6;
+                        subGraphs = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->subGraphHandles.data;
+                        long long marker = sub_1407da2b0(lVar4t + 0x50, targetRef, 4, (char)((targetRef == (long long*)TESObjectREFR_pPlayerRefr) + 1), (void*)sub_14072bae0, this, (long long)this->middleHigh + 0x1e8, 1);
+                        subGraphs->unk80 = marker;
                         if (pDVar12 != 0 && *pDVar12 == GetCurrentThreadId()) {
                             if ((int)lVar5t->lock.lockCount == 1) {
                                 *pDVar12 = 0;
@@ -590,16 +592,16 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
                             }
                         }
                     }
-                    this->middleHigh->currentFurnitureMarkerID = *(unsigned*)&((Struct_140725400_lStack_f0_el*)lStack_f0)[uVar14].unk00;
+                    this->middleHigh->currentFurnitureMarkerID = *(unsigned*)&((Struct_140725400_lStack_f0_el*)lStack_f0)[groupIndex].unk00;
                     *(long long*)&this->middleHigh->furnitureIdle =
-                        ((Struct_140725400_x28_el*)(((Struct_140725400_lStack_f0_el_b*)lStack_f0)[uVar14].unk10))[uVar13].unk10;
-                    long long lVar4b = ((Struct_140725400_lStack_f0_el*)lStack_f0)[uVar14].unk10;
+                        ((Struct_140725400_x28_el*)(((Struct_140725400_lStack_f0_el_b*)lStack_f0)[groupIndex].unk10))[pointIndex].unk10;
+                    long long lVar4b = ((Struct_140725400_lStack_f0_el*)lStack_f0)[groupIndex].unk10;
                     MiddleHighProcessData* lVar5b = this->middleHigh;
-                    *(unsigned int*)&lVar5b->furniturePathPoint.x = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[uVar13].unk00;
-                    *(unsigned int*)&lVar5b->furniturePathPoint.y = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[uVar13].unk04;
-                    *(unsigned int*)&lVar5b->furniturePathPoint.z = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[uVar13].unk08;
+                    *(unsigned int*)&lVar5b->furniturePathPoint.x = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[pointIndex].unk00;
+                    *(unsigned int*)&lVar5b->furniturePathPoint.y = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[pointIndex].unk04;
+                    *(unsigned int*)&lVar5b->furniturePathPoint.z = *(unsigned*)&((Struct_140725400_lVar4b_el*)lVar4b)[pointIndex].unk08;
                     this->middleHigh->currentFurnitureSubgraphID =
-                        *(unsigned*)&((Struct_140725400_x28_el*)(((Struct_140725400_lStack_f0_el_b*)lStack_f0)[uVar14].unk10))[uVar13].unk0C;
+                        *(unsigned*)&((Struct_140725400_x28_el*)(((Struct_140725400_lStack_f0_el_b*)lStack_f0)[groupIndex].unk10))[pointIndex].unk0C;
                     local_res18 = 1;
                 }
             }
@@ -614,22 +616,22 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
                         n--;
                     } while (n != 0);
                 }
-                BSScrapArrayAllocator_Deallocate(&local_120);
+                BSScrapArrayAllocator_Deallocate(&pathArray);
                 local_108[0] = 0;
             }
             BSTArrayBase_dtor_e0ca0(local_108);
-            plVar9 = plVar8;
+            rwLock = lockAlias;
         }
 
-        if (plVar9 != 0) BSReadWriteLock_UnlockForWrite(plVar9);
+        if (rwLock != 0) BSReadWriteLock_UnlockForWrite(rwLock);
         sub_140734f10(&sa_f8);
-        uVar10 = local_res18;
+        handled = local_res18;
     }
 
 rel:
-    if (plVar7 != 0) {
-        int old = _InterlockedExchangeAdd((volatile long*)(plVar7 + 5), -1);  // atomic like retail (was a plain -1)
-        if (((unsigned)old - 1u & 0x3ff) == 0) ((NiRefObject*)(plVar7 + 4))->DeleteThis();  // retail: rcx = the object
+    if (furnitureRef != 0) {
+        int old = _InterlockedExchangeAdd((volatile long*)(furnitureRef + 5), -1);  // atomic like retail (was a plain -1)
+        if (((unsigned)old - 1u & 0x3ff) == 0) ((NiRefObject*)(furnitureRef + 4))->DeleteThis();  // retail: rcx = the object
     }
-    return uVar10;
+    return handled;
 }

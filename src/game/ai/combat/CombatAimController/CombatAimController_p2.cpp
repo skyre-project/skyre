@@ -200,6 +200,7 @@ unsigned char CombatAimController::GetRelationshipToTarget() {
 }
 
 // sub_14080a4b0  name: CombatAimController::GetTargetRelationship  // src: GUESS (confidence: medium) (resolves two actor handles from AI state, then returns a relation query result between them)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14080a4b0: compare or resolve actor references and query relation (offset +7)
 unsigned char CombatAimController::GetTargetRelationship() {
     SKD_FN(14080a4b0);
@@ -226,48 +227,48 @@ unsigned char CombatAimController::GetTargetRelationship() {
         handle1 = 0;
     }
 
-    HandlePair_14080a4b0 hp1;
-    hp1.handle = handle1;
-    hp1.ptr = (char*)obj1;
+    HandlePair_14080a4b0 attackerPair;
+    attackerPair.handle = handle1;
+    attackerPair.ptr = (char*)obj1;
 
-    RefGuard_14080a4b0 g1;
-    g1.p = nullptr;
+    RefGuard_14080a4b0 attackerGuard;
+    attackerGuard.p = nullptr;
     if (handle1) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.handle, &g1.p);
-        obj1 = (Actor*)g1.p;
-        g1.copy = g1.p;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&attackerPair.handle, &attackerGuard.p);
+        obj1 = (Actor*)attackerGuard.p;
+        attackerGuard.copy = attackerGuard.p;
     } else {
-        g1.copy = (char*)obj1;
+        attackerGuard.copy = (char*)obj1;
     }
 
     unsigned handle2 = this->targetHandle;  // src: GUESS (medium)
     Actor* obj2 = nullptr;  // src: GUESS (low) [retyped obj2 -> Actor: GUESS (confidence: medium), read off the code]
     if (!handle2) {
-        CombatController* ai2 = this->combatController;  // src: GUESS (low)
-        if (ai2) {
-            if (ai2->cacheCount != 0) {
-                obj2 = ai2->cachedTarget;
+        CombatController* targetController = this->combatController;  // src: GUESS (low)
+        if (targetController) {
+            if (targetController->cacheCount != 0) {
+                obj2 = targetController->cachedTarget;
                 handle2 = 0;
             } else {
-                handle2 = ai2->targetHandle;
+                handle2 = targetController->targetHandle;
             }
         } else {
             handle2 = 0;
         }
     }
 
-    HandlePair_14080a4b0 hp2;
-    hp2.handle = handle2;
-    hp2.ptr = (char*)obj2;
+    HandlePair_14080a4b0 targetPair;
+    targetPair.handle = handle2;
+    targetPair.ptr = (char*)obj2;
 
-    RefGuard_14080a4b0 g2;
-    g2.p = nullptr;
+    RefGuard_14080a4b0 targetGuard;
+    targetGuard.p = nullptr;
     if (handle2) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.handle, &g2.p);
-        obj2 = (Actor*)g2.p;
-        g2.copy = g2.p;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetPair.handle, &targetGuard.p);
+        obj2 = (Actor*)targetGuard.p;
+        targetGuard.copy = targetGuard.p;
     } else {
-        g2.copy = (char*)obj2;
+        targetGuard.copy = (char*)obj2;
     }
 
     if (obj1 && obj2) {

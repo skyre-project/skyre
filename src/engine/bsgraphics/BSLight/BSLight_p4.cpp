@@ -72,6 +72,7 @@ extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" char DAT_14331c458[];
 
 // sub_141576db0  name: BSLight::ComputeLightContribution  // src: GUESS (confidence: medium) (computes radius falloff and dot-product shading, stores result in self->luminance and returns it)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141576db0 -- falloff/attenuation factor from distance + direction dot (stores factor at +0x10 and returns it; was {0x80000000, factor})
 float BSLight::ComputeLightContribution(float* point /* src: GUESS (low) */, float* target /* src: GUESS (low) */, NiLight* exclude /* src: GUESS (medium) */) {
     SKD_FN(141576db0);
@@ -83,7 +84,7 @@ float BSLight::ComputeLightContribution(float* point /* src: GUESS (low) */, flo
         float m = light->fade;  // src: GUESS (low)
         this->luminance = 1.0f;
         float az = point[2];  // src: GUESS (low)
-        float e0 = m * light->diffuse.red;  // src: GUESS (low)
+        float warmTerm = m * light->diffuse.red;  // src: GUESS (low)
         k = m * k;
         float dz = az - light->world.translate.z;  // src: GUESS (low)
         float ay = point[1];  // src: GUESS (low)
@@ -127,7 +128,7 @@ float BSLight::ComputeLightContribution(float* point /* src: GUESS (low) */, flo
             l = l * dz;
         }
         if (m <= k) m = k;
-        if (m <= e0) m = e0;
+        if (m <= warmTerm) m = warmTerm;
         float d = -(bx * dx + dy * by + l * bz);  // src: GUESS (low)
         if (1.0f <= d) d = 1.0f;
         if (d <= 0.0f) d = 0.0f;
@@ -140,17 +141,17 @@ float BSLight::ComputeLightContribution(float* point /* src: GUESS (low) */, flo
 
 // sub_1415776b0  name: BSLight::ParseObjectAddRadius  // src: LE_MAP (?ParseObjectAddRadius@BSLight@@IAEXPAVNiAVObject@@PAVBSCullingProcess@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1415776b0 -- walk object's children (two levels), visiting visible/loaded ones via sub_141577480
-void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSParabolicCullingProcess* p3 /* src: GUESS (low) */, char p4 /* src: GUESS (medium) */) {
+void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSParabolicCullingProcess* cullProcess /* src: GUESS (low) */, char visitAll /* src: GUESS (medium) */) {
     SKD_FN(1415776b0);
     NiNode* resolved = 0;  // src: GUESS (medium)
     if (pobj != 0) resolved = ((NiObject*)pobj)->AsNode();
     Struct_1415776b0_node* node = (Struct_1415776b0_node*)resolved;  // src: GUESS (medium)
-    if ((p4 == 0 || ((node->unkF4 >> 0x1a) & 1) != 0 || this->objectNode != nullptr ||
+    if ((visitAll == 0 || ((node->unkF4 >> 0x1a) & 1) != 0 || this->objectNode != nullptr ||
          ((node->unkF4 >> 0xb) & 1) != 0) &&
         node != 0) {
         NiObject* child30 = (NiObject*)node->unk30;  // src: GUESS (low)
         if (child30 == 0 || child30->GetRTTI() != (void*)ShadowSceneNode_ms_RTTI) {
-            this->ParseObjectAddRadiusRec((NiAVObject*)node, p3, p4);
+            this->ParseObjectAddRadiusRec((NiAVObject*)node, cullProcess, visitAll);
             return;
         }
         NiLight* lightData = this->light;  // src: GUESS (low)
@@ -183,7 +184,7 @@ void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSPar
                         void** portalNode;  // src: GUESS (low)
                         if (((((childRef->flags >> 0xb) & 1) != 0 ||
                               (childTarget = (Struct_1415776b0_childTarget*)childRef->AsMultiBoundNode()) == 0) ||
-                             (p4 != 0 && (((childTarget->unkF4 >> 0x1a) & 1) == 0 && this->objectNode == nullptr &&
+                             (visitAll != 0 && (((childTarget->unkF4 >> 0x1a) & 1) == 0 && this->objectNode == nullptr &&
                                           ((childTarget->unkF4 >> 0xb) & 1) == 0))) ||
                             ((portalNode = (void**)childTarget->unk128->unk18,
                               ((int (*)(void*, void*))(*(const BSMultiBoundShape_vtbl**)portalNode)->CheckBound_28)(portalNode, vec4) != 0))) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -192,9 +193,9 @@ void BSLight::ParseObjectAddRadius(NiNode* pobj /* src: GUESS (medium) */, BSPar
                                 unsigned nextEdge;  // src: GUESS (low)
                                 do {
                                     NiAVObject* edge = (NiAVObject*)((char**)childRef->children.data)[edgeIndex];  // src: GUESS (low)
-                                    if (edge != 0 && (p4 == 0 || ((edge->flags >> 0x1a) & 1) != 0 ||
+                                    if (edge != 0 && (visitAll == 0 || ((edge->flags >> 0x1a) & 1) != 0 ||
                                                       this->objectNode != nullptr || ((edge->flags >> 0xb) & 1) != 0)) {
-                                        this->ParseObjectAddRadiusRec(edge, p3, p4);
+                                        this->ParseObjectAddRadiusRec(edge, cullProcess, visitAll);
                                     }
                                     nextEdge = (unsigned)edgeIndex + 1;
                                     edgeIndex = nextEdge;

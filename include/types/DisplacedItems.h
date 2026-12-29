@@ -10,6 +10,6 @@
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BaseExtraList;  // classhdr: method type
 struct DisplacedItems {
-    SKD_METHOD void SaveGame(BGSSaveGameBuffer* a2);    // sub_1406dda60
+    SKD_METHOD void SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (high) */);    // sub_1406dda60
     SKD_METHOD void AddDisplacedItem(long long handle /* src: GUESS (low) */, BaseExtraList* ref /* src: GUESS (medium) */, long long value /* src: GUESS (low) */); // sub_1406dde60
 };

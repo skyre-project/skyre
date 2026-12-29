@@ -64,9 +64,9 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" char DAT_1420dba80[];
 extern "C" char DAT_1420df758[];
 
-extern "C" char sub_14035f190(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, unsigned* scriptOff /* src: GUESS (medium) */) {
+extern "C" char sub_14035f190(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* a7, unsigned* scriptOff /* src: GUESS (medium) */) {
     Struct_14035f190_parsedRef* parsedRef = 0;  // src: GUESS (low) out-param filled by ParseParameters
-    char result = Script_ParseParameters(self, (char*)scriptData, scriptOff, form, a4, a5, a6, &parsedRef);
+    char result = Script_ParseParameters(self, (char*)scriptData, scriptOff, form, secondRef, scriptObj, locals, &parsedRef);
     if (result) {
         if (form) {
             TESObjectREFR* npc = 0;  // src: GUESS (medium) form-type 0x3E gate

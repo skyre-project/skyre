@@ -201,7 +201,7 @@ unsigned long long Script::Init(Struct_140342c80* apCompileData /* name src: FO4
 
 // sub_140343d00  name: Script::CompileAndRun  // src: FO4_PDB (?CompileAndRun@Script@@QEAA_NPEAVScriptCompiler@@W4COMPILER_NAME@@PEAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: Script::CompileAndRun_Impl)
 // sub_140343d00: TLS-tagged dispatch: sets TLS+0x768=0x14, calls 0x140347930, conditionally 0x140343960, restores TLS+0x768.
-int Script::CompileAndRun(ScriptCompiler* ctx /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */, TESForm* arg4 /* src: GUESS (low) */) {
+int Script::CompileAndRun(ScriptCompiler* ctx /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */, TESForm* targetRef /* src: GUESS (low) */) {
     SKD_FN(140343d00);
     unsigned tlsSlot = (g_tls_index);  // thread-local slot index (src: GUESS (low))
     Struct_140343d00_tlsBlock* tlsBlock = (Struct_140343d00_tlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (low)
@@ -211,11 +211,11 @@ int Script::CompileAndRun(ScriptCompiler* ctx /* src: GUESS (low) */, unsigned m
         g.tls = (char*)tlsBlock;
         g.old = tlsBlock->unk768;
         tlsBlock->unk768 = 0x14;
-        ok = ScriptCompiler_CompilePartialScript(ctx, this, arg4, mode, 0);  // src: GUESS (low)
+        ok = ScriptCompiler_CompilePartialScript(ctx, this, targetRef, mode, 0);  // src: GUESS (low)
         if (ok && this->header.dataSize) {
             if (mode == 1)
                 tlsBlock->unk600 = 1;
-            ok = Script_Run(this, arg4, 0, 0, 1);  // src: GUESS (low)
+            ok = Script_Run(this, targetRef, 0, 0, 1);  // src: GUESS (low)
             tlsBlock->unk600 = 0;
         }
     }
@@ -223,8 +223,9 @@ int Script::CompileAndRun(ScriptCompiler* ctx /* src: GUESS (low) */, unsigned m
 }
 
 // sub_140344ca0  name: Script::ParseParameters  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140344ca0 -- console/script variadic argument extractor.
-bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* a4, TESObjectREFR* a5, Script* script, char* ctx, ...) {
+bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* primaryRef /* src: GUESS (low) */, TESObjectREFR* secondaryRef /* src: GUESS (low) */, Script* script, char* ctx, ...) {
     SKD_FN(140344ca0);
     va_list ap;
     va_start(ap, ctx);
@@ -249,10 +250,10 @@ bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* a4, TESOb
                 if (!TESContainer_ContainerCanHoldType(form->formType)) return false;
                 void** dst = va_arg(ap, void**);
                 *dst = 0;
-                void* f2 = ref->data;
-                if (!f2) return false;
+                void* objectPtr = ref->data;
+                if (!objectPtr) return false;
                 void* v;
-                if (((bool (*)(void*))(*(const TESForm_vtbl**)f2)->IsObject)(f2)) {
+                if (((bool (*)(void*))(*(const TESForm_vtbl**)objectPtr)->IsObject)(objectPtr)) {
                     v = ref->data;
                     *dst = v;
                 } else {
@@ -267,9 +268,9 @@ bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* a4, TESOb
                 if ((unsigned char)((char)form->formType - 0x3d) > 9u) return false;
                 void** dst = va_arg(ap, void**);
                 *dst = 0;
-                char* f2 = (char*)ref->data;
-                if (!f2 || (unsigned char)(f2[0x1a] - 0x3d) > 9u) return false;
-                *dst = f2;
+                char* objectPtr = (char*)ref->data;
+                if (!objectPtr || (unsigned char)(objectPtr[0x1a] - 0x3d) > 9u) return false;
+                *dst = objectPtr;
                 break;
             }
             case 6:
@@ -331,24 +332,24 @@ bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* a4, TESOb
             case 0x15: {
                 void** dst = va_arg(ap, void**);
                 *dst = 0;
-                void* f2 = ref->data;
-                if (!f2 || !((bool (*)(void*))(*(const TESForm_vtbl**)f2)->IsObject)(f2)) {
+                void* objectPtr = ref->data;
+                if (!objectPtr || !((bool (*)(void*))(*(const TESForm_vtbl**)objectPtr)->IsObject)(objectPtr)) {
                     if (!*dst) return false;
                     break;
                 }
-                Opaque_140344ca0_f3* f3 = (Opaque_140344ca0_f3*)ref->data;
-                *dst = f3;
-                if (!f3) return false;
+                Opaque_140344ca0_f3* objectRef = (Opaque_140344ca0_f3*)ref->data;
+                *dst = objectRef;
+                if (!objectRef) return false;
                 break;
             }
             case 0x19: {
                 void** dst = va_arg(ap, void**);
                 void* r = 0;
                 *dst = 0;
-                char* f2 = (char*)ref->data;
-                if (f2 && f2[0x1a] == 0x2b) {
-                    r = f2;
-                    *dst = f2;
+                char* objectPtr = (char*)ref->data;
+                if (objectPtr && objectPtr[0x1a] == 0x2b) {
+                    r = objectPtr;
+                    *dst = objectPtr;
                 }
                 if (!r) return false;
                 break;
@@ -386,10 +387,10 @@ bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* a4, TESOb
                 void** dst = va_arg(ap, void**);
                 void* r = 0;
                 *dst = 0;
-                char* f2 = (char*)ref->data;
-                if (f2 && (f2[0x1a] == 0x0b || f2[0x1a] == 0x2b)) {
-                    r = f2;
-                    *dst = f2;
+                char* objectPtr = (char*)ref->data;
+                if (objectPtr && (objectPtr[0x1a] == 0x0b || objectPtr[0x1a] == 0x2b)) {
+                    r = objectPtr;
+                    *dst = objectPtr;
                 }
                 if (!r) return false;
                 break;
@@ -439,16 +440,16 @@ bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* a4, TESOb
             case 0x35: {
                 if (!TESContainer_ContainerCanHoldType(form->formType) && ((TESForm*)ref->data)->formType != 0x5b)
                     return false;
-                void* f2 = ref->data;
-                *va_arg(ap, void**) = f2;
-                if (!f2) return false;
+                void* objectPtr = ref->data;
+                *va_arg(ap, void**) = objectPtr;
+                if (!objectPtr) return false;
                 break;
             }
             case 0x38: {
                 void** dst = va_arg(ap, void**);
                 *dst = 0;
-                char* f2 = (char*)ref->data;
-                if (f2 && (((bool (*)(void*))(*(const TESForm_vtbl**)f2)->IsObject)(f2) || ((TESForm*)ref->data)->formType == 0x5b))  // class: RECORDED (receiver seen in the original game)
+                char* objectPtr = (char*)ref->data;
+                if (objectPtr && (((bool (*)(void*))(*(const TESForm_vtbl**)objectPtr)->IsObject)(objectPtr) || ((TESForm*)ref->data)->formType == 0x5b))  // class: RECORDED (receiver seen in the original game)
                     *dst = ref->data;
                 if (!*dst) return false;
                 break;
@@ -472,9 +473,9 @@ bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* a4, TESOb
             case 0x3e:
             case 0x51: {
                 if (((void* (*)(void*))(*(const TESForm_vtbl**)form)->AsReference2)(form) != 0) return false;  // class: GUESS (confidence: medium) (read, not recorded)
-                void* f2 = ref->data;
-                *va_arg(ap, void**) = f2;
-                if (!f2) return false;
+                void* objectPtr = ref->data;
+                *va_arg(ap, void**) = objectPtr;
+                if (!objectPtr) return false;
                 break;
             }
             case 0x40:
@@ -530,13 +531,13 @@ bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* a4, TESOb
             case 1:
             case 0x17: {
                 double d = 0.0;
-                if (!Script_GetValue(&d, data, off, (long long)a4, (long long)a5, (char*)script, (long long)ctx, 1)) return false;
+                if (!Script_GetValue(&d, data, off, (long long)primaryRef, (long long)secondaryRef, (char*)script, (long long)ctx, 1)) return false;
                 if (HASOUT) *va_arg(ap, int*) = d;
                 break;
             }
             case 2: {
                 double d = 0.0;
-                if (!Script_GetValue(&d, data, off, (long long)a4, (long long)a5, (char*)script, (long long)ctx, 1)) return false;
+                if (!Script_GetValue(&d, data, off, (long long)primaryRef, (long long)secondaryRef, (char*)script, (long long)ctx, 1)) return false;
                 if (HASOUT) *va_arg(ap, float*) = d;
                 break;
             }
@@ -595,10 +596,10 @@ bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* a4, TESOb
 
 // sub_140346a60  name: Script::~Script  // src: COMMONLIB (vtable slot 0x0: ~Script() override)
 // sub_140346a60: scalar deleting destructor thunk (base dtor, optional free of 0x80-byte object, return this)
-Script* Script::DeletingDtor(unsigned int a2) {
+Script* Script::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140346a60);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x80u);
     return this;
 }

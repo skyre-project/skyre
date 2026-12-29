@@ -27,7 +27,7 @@ struct V16Guard {
 };
 }
 
-extern "C" unsigned char sub_1415a2410(const Struct_1415a0260* path /* src: GUESS (low) */, int arg2 /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */, long long arg7 /* src: GUESS (low) */) {
+extern "C" unsigned char sub_1415a2410(const Struct_1415a0260* path /* src: GUESS (low) */, int sinkA /* src: GUESS (low) */, int sinkB /* src: GUESS (low) */, long long sinkC /* src: GUESS (low) */, long long sinkD /* src: GUESS (low) */, long long sinkE /* src: GUESS (low) */, long long sinkF /* src: GUESS (low) */) {
     Str header;  // src: GUESS (medium) (holds the "FRFG0001" magic)
     __m128i initBits = _mm_load_si128((const __m128i*)kInt4_0_0_f_0);  // src: GUESS (low)
     _mm_storeu_si128((__m128i*)&header.size, initBits);
@@ -51,7 +51,7 @@ extern "C" unsigned char sub_1415a2410(const Struct_1415a0260* path /* src: GUES
     header.buf[0] = 0;
     unsigned char result;  // src: GUESS (medium) (bool result returned to caller)
     if (FutBinaryFileC_openForOverwrite((FutBinaryFileC*)built, path))
-        result = writeCoordData(built, arg2, arg3, 0, 0, (void*)arg4, (void*)arg5, (void*)arg6, (void*)arg7);
+        result = writeCoordData(built, sinkA, sinkB, 0, 0, (void*)sinkC, (void*)sinkD, (void*)sinkE, (void*)sinkF);
     else
         result = 0;
     return result;

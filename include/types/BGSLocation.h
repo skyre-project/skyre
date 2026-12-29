@@ -135,9 +135,9 @@ struct BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
     SKD_METHOD char* Construct();                       // sub_1402980f0
     SKD_METHOD unsigned int FindInFileFast_140299b40(TESFile* mod); // sub_140299b40
     SKD_METHOD float GetKeywordData(BGSKeyword* key /* src: GUESS (medium) */);      // sub_14029a6f0
-    SKD_METHOD int GetRefTypeFlagValueCount(void* key, int bit, unsigned char flag4, int* outTotal, char checkSub6, int p7); // sub_14029a870
-    SKD_METHOD unsigned char CheckLocationCleared(unsigned int a2, bool a3); // sub_14029a9c0
-    SKD_METHOD BGSLocation* DeletingDtor(unsigned int a2);       // sub_14029cd00
+    SKD_METHOD int GetRefTypeFlagValueCount(void* key, int bit, unsigned char flag4, int* outTotal, char checkSub6, int cellId /* src: GUESS (medium) */); // sub_14029a870
+    SKD_METHOD unsigned char CheckLocationCleared(unsigned int checkKey /* src: GUESS (medium) */, bool forceRecheck /* src: GUESS (medium) */); // sub_14029a9c0
+    SKD_METHOD BGSLocation* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14029cd00
     SKD_METHOD void AppendUniqueNPCRecords(Struct_1403dd210* ctx /* src: GUESS (low) */); // sub_1403dd210
     SKD_METHOD void SetKeywordData(BGSKeyword* key /* src: GUESS (high) */, float value /* src: GUESS (high) */); // sub_14029a750
     SKD_METHOD char FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS (medium) */); // sub_14029bd10
@@ -159,9 +159,9 @@ struct BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
     static SKD_METHOD void SetRefMetaData(int key /* src: GUESS (medium) */, long long val /* src: GUESS (medium) */); // sub_14029b160
     static SKD_METHOD void SetPluginLocData(unsigned* key /* src: GUESS (medium) */, int flag /* src: GUESS (medium) */); // sub_14029b390
     static SKD_METHOD void KillSDM();                   // sub_14029b780
-    SKD_METHOD void Revert_14029bb50(const BGSLoadFormBuffer* arg2); // sub_14029bb50
+    SKD_METHOD void Revert_14029bb50(const BGSLoadFormBuffer* loadBuffer /* src: GUESS (high) */); // sub_14029bb50
     static SKD_METHOD void SetRefMetaDataFlag(unsigned key, unsigned bit, bool set); // sub_14029b1f0
-    SKD_METHOD void SetLocationCleared(bool a2);        // sub_140299c40
+    SKD_METHOD void SetLocationCleared(bool isCleared /* src: GUESS (high) */);        // sub_140299c40
     static SKD_METHOD void SetRefMetaDataSeenTime(int a, unsigned b); // sub_14029b2b0
 };
 

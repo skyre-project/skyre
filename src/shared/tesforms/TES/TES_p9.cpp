@@ -237,6 +237,7 @@ emit: {
 }
 
 // sub_1401a7980  name: TES::FinishLoadGame  // src: LE_MAP (?FinishLoadGame@TES@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401a7980 -- TES post-load pass: kick every attached cell (+0xc8 / +0xd0 slot arrays),
 // then walk the pending-handle list (DAT_14219e7e8), resolving each handle to a reference,
 // registering it in the first/second guarded tables and de-duplicating its parent cell into a
@@ -340,11 +341,11 @@ void TES::FinishLoadGame() {
                     need = (hit == -1);
                 }
                 if (need) {
-                    AllocFunctor fn2;  // src: GUESS (high) allocator for the append call
-                    fn2.vt = vtbl_1417efb40;
-                    fn2.store = &aS;
-                    unsigned slot = BSTArrayBase_AddUninitialized(&aCount, &fn2, aS.cap, 8);  // src: GUESS (medium) new slot index
-                    fn2.vt = vtbl_1417e1408;
+                    AllocFunctor addFunctor;  // src: GUESS (high) allocator for the append call
+                    addFunctor.vt = vtbl_1417efb40;
+                    addFunctor.store = &aS;
+                    unsigned slot = BSTArrayBase_AddUninitialized(&aCount, &addFunctor, aS.cap, 8);  // src: GUESS (medium) new slot index
+                    addFunctor.vt = vtbl_1417e1408;
                     if (slot != 0xffffffff) aS.data[slot] = parent;
                 }
             have:

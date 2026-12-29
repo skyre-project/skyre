@@ -71,6 +71,7 @@ __forceinline unsigned GetVarType(unsigned* slot /* src: GUESS (medium) */) {
 }
 
 // sub_140a3b6a0  name: BSScript::NativeFunction2<TESLevCharacter,void,TESForm *,unsigned int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Native function binder that unpacks two Variant args, invokes the callback at +0x50, and outputs an empty Variant.
 unsigned int NativeFunction2::Invoke(int* argList /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* outVar /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a3b6a0);
@@ -85,15 +86,15 @@ unsigned int NativeFunction2::Invoke(int* argList /* src: GUESS (low) */, void* 
             if (name1) {
                 SkyrimScript__HandlePolicy* mgr = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
                 Struct_140a3b6a0_vtbl* vtbl = (Struct_140a3b6a0_vtbl*)*(void**)mgr;
-                void* r1 = name1->GetHandle();
-                if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(mgr, 0, r1)) {
+                void* typeHandle = name1->GetHandle();
+                if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(mgr, 0, typeHandle)) {
                     BSScript__Object* name2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(argVar);  // src: GUESS (low)
                     if (name2) {
-                        void* r2 = name2->GetHandle();
+                        void* objectHandle = name2->GetHandle();
                         SkyrimScript__HandlePolicy* mgr2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
-                        if (mgr2->IsHandleLoaded((uint64_t)r2)) {
+                        if (mgr2->IsHandleLoaded((uint64_t)objectHandle)) {
                             SkyrimScript__HandlePolicy* mgr3 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
-                            handleArg = mgr3->GetObjectForHandle(0, (uint64_t)r2);
+                            handleArg = mgr3->GetObjectForHandle(0, (uint64_t)objectHandle);
                         }
                     }
                 }

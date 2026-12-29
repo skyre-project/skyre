@@ -33,6 +33,7 @@ struct ScatterTable {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14089e420(ScatterTable* self) {
     unsigned int oldSize = self->size;
     Entry* oldTable = self->table;
@@ -61,12 +62,12 @@ extern "C" void sub_14089e420(ScatterTable* self) {
         for (Entry* p = oldTable; oldSize; ++p) {
             --oldSize;
             if (p->next) {
-                unsigned int h1;
-                BSCRC32_CRC_4Bytes(&h1, p->key);
+                unsigned int hash;
+                BSCRC32_CRC_4Bytes(&hash, p->key);
                 Entry* tbl = self->table;
                 if (tbl) {
                     unsigned int mask = self->size - 1;
-                    Entry* slot = &tbl[h1 & mask];
+                    Entry* slot = &tbl[hash & mask];
                     if (!slot->next) {
                         *slot = *p;
                         slot->next = self->sentinel;
@@ -87,9 +88,9 @@ extern "C" void sub_14089e420(ScatterTable* self) {
                             self->freeCount = fc - 1;
                         }
 
-                        unsigned int h2;
-                        BSCRC32_CRC_4Bytes(&h2, slot->key);
-                        Entry* head = &tbl[h2 & (self->size - 1)];
+                        unsigned int homeHash;
+                        BSCRC32_CRC_4Bytes(&homeHash, slot->key);
+                        Entry* head = &tbl[homeHash & (self->size - 1)];
                         if (slot == head) {
                             if (freeSlot) {
                                 *freeSlot = *p;

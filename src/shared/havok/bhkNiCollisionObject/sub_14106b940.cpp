@@ -33,21 +33,21 @@ struct Struct_14106b940_node {
 static_assert(sizeof(Struct_14106b940_node) == 0x128, "Struct_14106b940_node layout");
 }
 
-extern "C" uint32_t sub_14106b940(Struct_14106b940_a1* a1, const uint8_t* a2) {
+extern "C" uint32_t sub_14106b940(Struct_14106b940_a1* ownerObj /* src: GUESS (medium) */, const uint8_t* keyBytes /* src: GUESS (medium) */) {
     uint32_t res = 0;
-    if (!a1)
+    if (!ownerObj)
         return 0;
 
-    char* ctrl = (char*)a1->unk40;
+    char* ctrl = (char*)ownerObj->unk40;
     if (ctrl) {
         char* sub = (*(char* (**)(char*))(*(char**)ctrl + 0x90))(ctrl);
         if (sub) {
             (*(void (**)(char*, uint32_t, uint32_t, uint8_t))(*(char**)sub + 0x170))(
-                sub, *(const uint32_t*)a2, 0, a2[4]);
+                sub, *(const uint32_t*)keyBytes, 0, keyBytes[4]);
         }
     }
 
-    Struct_14106b940_node* node = (Struct_14106b940_node*)(*(char* (**)(char*))(a1->unk00)->unk18)((char*)a1);
+    Struct_14106b940_node* node = (Struct_14106b940_node*)(*(char* (**)(char*))(ownerObj->unk00)->unk18)((char*)ownerObj);
     if (!node)
         return 0;
 
@@ -61,7 +61,7 @@ extern "C" uint32_t sub_14106b940(Struct_14106b940_a1* a1, const uint8_t* a2) {
         if (res == 1)
             break;
         char* children = (char*)node->unk118;
-        res = sub_14106b940((Struct_14106b940_a1*)(*(char**)(children + offset)), a2);
+        res = sub_14106b940((Struct_14106b940_a1*)(*(char**)(children + offset)), keyBytes);
         ++i;
         offset += 8;
     } while (i < count);

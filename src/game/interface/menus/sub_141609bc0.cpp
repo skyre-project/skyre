@@ -14,14 +14,15 @@ struct Opaque_141609bc0_arg4;
 extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
 extern "C" char DAT_1417c8578[];  // MSVCP140.dll ?_Xbad_function_call@std@@YAXXZ
 typedef void (*sub_1000000000000011a_fn)(void);
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define sub_1000000000000011a ((sub_1000000000000011a_fn) * (void**)import_Xbad_function_call_std_YAXXZ)
 
 extern "C" unsigned long long sub_141609bc0(UIButtonControl* self /* src: GUESS (low) */) {
-    Opaque_141609bc0_arg3* arg3;  // src: GUESS (low)
-    Opaque_141609bc0_arg4* arg4;  // src: GUESS (low)
+    Opaque_141609bc0_arg3* soundTag;  // src: GUESS (low)
+    Opaque_141609bc0_arg4* soundExtra;  // src: GUESS (low)
     if (self->isEnabled) {
         if (self->isPressed) {
-            sub_1415c1cc0(3u, "UIMenuOK", arg3, arg4);
+            sub_1415c1cc0(3u, "UIMenuOK", soundTag, soundExtra);
             char* functors = (char*)self->owner;  // src: GUESS (medium)
             u64 index = 0;  // src: GUESS (medium)
             unsigned long long count = (unsigned long long)((long long)self->callback - (long long)functors) >> 6;  // src: GUESS (medium)

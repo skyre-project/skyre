@@ -1356,6 +1356,7 @@ void UI::AddPause() {
 }
 
 // sub_1415ef5b0  name: UI::RenderMenus  // src: GUESS (confidence: medium) (iterates the menu stack, renders splash, overlay, main/mods/load-order menus and top bar via vtable )
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415ef5b0: UI main/mods menu render and splash screen transition handler
 // static
 void UI::RenderMenus_1415ef5b0() {
@@ -1384,14 +1385,14 @@ void UI::RenderMenus_1415ef5b0() {
                 w = texEntry->unk08;
             }
 
-            Rect4 r1;
-            *(uint64_t*)&r1.x = 0;
-            r1.w = w;
-            r1.h = h;
-            VCall40(splashImg, &r1);
+            Rect4 imageRect;
+            *(uint64_t*)&imageRect.x = 0;
+            imageRect.w = w;
+            imageRect.h = h;
+            VCall40(splashImg, &imageRect);
 
-            Rect4 r2 = { 0.0f, 0.0f, 275.0f, 154.0f };
-            VCall40(splashImg, &r2);
+            Rect4 splashRect = { 0.0f, 0.0f, 275.0f, 154.0f };
+            VCall40(splashImg, &splashRect);
 
             VCall38(splashImg, 1923.0f, 1160.0f);
             VCall10(splashImg);
@@ -1415,18 +1416,18 @@ void UI::RenderMenus_1415ef5b0() {
     Opaque_1415ef5b0_overlay* overlay = (Opaque_1415ef5b0_overlay*)menuMgr->unk78; // src: GUESS (low) overlay object
     if (overlay) {
         float h = (float)g_MenuManager_UpdateViewportLayout_vector_5[1] / g_MenuManager_UpdateViewportLayout_vector_6[2];
-        Rect4 r1;
-        *(uint64_t*)&r1.x = 0;
-        r1.w = 1920.0f;
-        r1.h = h;
-        VCall40(overlay, &r1);
+        Rect4 imageRect;
+        *(uint64_t*)&imageRect.x = 0;
+        imageRect.w = 1920.0f;
+        imageRect.h = h;
+        VCall40(overlay, &imageRect);
         VCall10((*(void**)&menuMgr->unk78));
 
-        r1.x = 3840.0f;
-        r1.y = 0.0f;
-        r1.w = 1920.0f;
-        r1.h = h;
-        VCall40((*(void**)&menuMgr->unk78), &r1);
+        imageRect.x = 3840.0f;
+        imageRect.y = 0.0f;
+        imageRect.w = 1920.0f;
+        imageRect.h = h;
+        VCall40((*(void**)&menuMgr->unk78), &imageRect);
         VCall10((*(void**)&menuMgr->unk78));
     }
 

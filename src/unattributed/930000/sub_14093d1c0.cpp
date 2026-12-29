@@ -99,7 +99,7 @@ inline void Release(char* ref) {
 }
 }
 
-extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* a1) {
+extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* tracker /* src: GUESS (low) */) {
     Scrap arr;
     arr.alloc = 0;
     arr.data = 0;
@@ -112,10 +112,10 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* a1) {
     float playerY = player->data.location.y;  // src: GUESS (medium) player position y
     float playerZ = player->data.location.z;  // src: GUESS (medium) player position z
     char* playerCell = (char*)g_pPlayer->GetWorldSpace();  // src: GUESS (medium) player's parent cell/space
-    void** trackedRefs = (void**)&a1->unk14A0;  // src: GUESS (high) BSTArray<u32> at a1+0x14a0
-    unsigned* cur = a1->unk14B0 ? (unsigned int*)*trackedRefs : 0;  // src: GUESS (medium) iteration cursor
+    void** trackedRefs = (void**)&tracker->unk14A0;  // src: GUESS (high) BSTArray<u32> at tracker+0x14a0
+    unsigned* cur = tracker->unk14B0 ? (unsigned int*)*trackedRefs : 0;  // src: GUESS (medium) iteration cursor
     for (;;) {
-        unsigned sz = a1->unk14B0;
+        unsigned sz = tracker->unk14B0;
         unsigned* end = sz ? (unsigned int*)*trackedRefs + sz : 0;
         if (cur == end)
             break;
@@ -133,20 +133,20 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* a1) {
                 sameCell = (playerCell == TESObjectREFR_GetWorldSpace(ref));
                 Release((char*)ref);
             }
-            if (sameCell && !(distSq > a1->unk14B8)) {
+            if (sameCell && !(distSq > tracker->unk14B8)) {
                 ++cur;
                 continue;
             }
         }
         unsigned curIdx = cur - (unsigned int*)*trackedRefs;  // src: GUESS (medium) index of stale entry
-        unsigned n = a1->unk14B0;
+        unsigned n = tracker->unk14B0;
         unsigned left = n - curIdx - 1;
         unsigned cnt = 1;
         if (left < cnt)
             cnt = left;
-        BSTArrayBase_MoveItems(&a1->unk14B0, (char*)*trackedRefs, curIdx, n - cnt, cnt, 4);
-        unsigned nn = a1->unk14B0;
-        a1->unk14B0 = nn - 1;
+        BSTArrayBase_MoveItems(&tracker->unk14B0, (char*)*trackedRefs, curIdx, n - cnt, cnt, 4);
+        unsigned nn = tracker->unk14B0;
+        tracker->unk14B0 = nn - 1;
         if (nn == 1)
             cur = 0;
         else
@@ -156,8 +156,8 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* a1) {
     if (scrapSize) {
         u64 budget = 10;  // src: GUESS (high) round-robin add limit
         for (;;) {
-            unsigned slot = a1->unk14C0 % scrapSize;  // src: GUESS (medium) round-robin cursor
-            a1->unk14C0 = slot;
+            unsigned slot = tracker->unk14C0 % scrapSize;  // src: GUESS (medium) round-robin cursor
+            tracker->unk14C0 = slot;
             char* ref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(&arr.data[slot], &ref);
             if (ref && (((TESForm*)ref)->formFlags & 0x800) == 0 && playerCell == TESObjectREFR_GetWorldSpace(ref)) {
@@ -165,15 +165,15 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* a1) {
                 float dy = ((TESObjectREFR*)ref)->data.location.y - playerY;
                 float dz = ((TESObjectREFR*)ref)->data.location.z - playerZ;
                 float d = ((dx * dx) + (dy * dy)) + (dz * dz);
-                if (!(d > a1->unk14B8)) {
+                if (!(d > tracker->unk14B8)) {
                     unsigned foundIdx = 0xffffffff;  // src: GUESS (medium) index of existing entry
-                    unsigned count = a1->unk14B0;  // src: GUESS (high) tracked list size
+                    unsigned count = tracker->unk14B0;  // src: GUESS (high) tracked list size
                     unsigned long long j = 0;  // src: GUESS (medium) scan index
                     bool append = false;  // src: GUESS (medium) ref not already tracked
                     if (count) {
                         while (foundIdx == 0xffffffff) {
                             foundIdx = j;
-                            if ((((unsigned int*)*trackedRefs))[j] != a1->unk14C0)
+                            if ((((unsigned int*)*trackedRefs))[j] != tracker->unk14C0)
                                 foundIdx = 0xffffffff;
                             j = (unsigned)(j + 1);
                             if ((unsigned)j >= count) {
@@ -189,15 +189,15 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* a1) {
                     if (append) {
                         Functor f;
                         f.vtbl = vtbl_1417e16e8;
-                        f.arr = &a1->unk14A0;
-                        unsigned r = BSTArrayBase_AddUninitialized(&a1->unk14B0, &f, a1->unk14A8, 4);
+                        f.arr = &tracker->unk14A0;
+                        unsigned r = BSTArrayBase_AddUninitialized(&tracker->unk14B0, &f, tracker->unk14A8, 4);
                         f.vtbl = vtbl_1417e1408;
                         if (r != 0xffffffff)
-                            (((unsigned int*)*trackedRefs))[r] = a1->unk14C0;
+                            (((unsigned int*)*trackedRefs))[r] = tracker->unk14C0;
                     }
                 }
             }
-            ++a1->unk14C0;
+            ++tracker->unk14C0;
             if (ref)
                 Release(ref);
             if (!--budget)
@@ -210,17 +210,17 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* a1) {
     cmp.x = playerX;
     cmp.y = playerY;
     cmp.z = playerZ;
-    unsigned sz = a1->unk14B0;
+    unsigned sz = tracker->unk14B0;
     if (sz > 1) {
         unsigned lastIdx = sz - 1;  // src: GUESS (medium) last valid index
         unsigned pivot = QuickSortPartition_ByDistance(trackedRefs, &cmp, 0, lastIdx);  // src: GUESS (medium) sort pivot
         if (pivot)
             QuickSortRange_3ad40(trackedRefs, &cmp, 0, pivot - 1);
-        if (pivot < a1->unk14B0 - 1)
+        if (pivot < tracker->unk14B0 - 1)
             QuickSortRange_3ad40(trackedRefs, &cmp, pivot + 1, lastIdx);
     }
-    for (unsigned long long i = 0; (unsigned)i < a1->unk14B0; i = (unsigned)(i + 1)) {
-        if ((unsigned)i >= 0xf || a1->unk14BC >= 0x30)
+    for (unsigned long long i = 0; (unsigned)i < tracker->unk14B0; i = (unsigned)(i + 1)) {
+        if ((unsigned)i >= 0xf || tracker->unk14BC >= 0x30)
             break;
         unsigned* handlePtr = &arr.data[(((unsigned int*)*trackedRefs))[i]];  // src: GUESS (medium) handle of sorted entry
         Struct_14093d1c0_ref* ref = 0;
@@ -234,7 +234,7 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* a1) {
                         flagsBase = g_CalculateCompassMarkersFunctor_UpdateLocationMarkers_int;
                     unsigned levelOffset = MapMarkerData_GetMarkerType((char*)proc);  // src: GUESS (low) level offset
                     int handle = arr.data[(((unsigned int*)*trackedRefs))[i]];  // src: GUESS (medium) handle to emit
-                    Compass_AddTargetEntry((char*)a1, (char*)a1, 0, &handle, levelOffset - 1 + flagsBase);
+                    Compass_AddTargetEntry((char*)tracker, (char*)tracker, 0, &handle, levelOffset - 1 + flagsBase);
                 }
             }
             Release((char*)ref);

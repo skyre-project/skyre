@@ -63,6 +63,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" void sub_1405f7ea0(void* a, void* b);
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyName /* src: GUESS (low) */, Opaque_1405fa200_a3* a3 /* src: GUESS (low) */) {
     // ONE 0x30 lookup record (retail rsp0-0x38): v17 (+0x0), string v18_s (+0x8), v20 (+0x18), string v21_s
     // (+0x20); sub_1405fbe40 initialises it, sub_1405f7950 fills it (they were separate locals)
@@ -81,52 +82,52 @@ extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyN
     static_assert(sizeof(o) == 0x30, "retail size");
     int& v17 = o.v17;
     auto& v18_s = o.s18;
-    const char*& v18 = v18_s.a;  // src: GUESS (low) lookup name string
-    int& v19 = v18_s.b;  // src: GUESS (low) lookup field
+    const char*& recordName = v18_s.a;  // src: GUESS (low) lookup name string
+    int& nameLength = v18_s.b;  // src: GUESS (low) lookup field
     int& v20 = o.v20;  // src: GUESS (low) lookup field
     auto& v21_s = o.s21;
-    char*& v21 = v21_s.a;  // src: GUESS (low) record name string
-    int& v22 = v21_s.b;  // src: GUESS (low) record id slot
+    char*& label = v21_s.a;  // src: GUESS (low) record name string
+    int& id = v21_s.b;  // src: GUESS (low) record id slot
     const char* v14;  // src: GUESS (low) name fallback for the call
-    void* v16[2];  // src: GUESS (low) out pair from sub_1405fba10
-    void* v15[2];  // src: GUESS (low) pair passed to the publish call
+    void* pair[2];  // src: GUESS (low) out pair from sub_1405fba10
+    void* pairCopy[2];  // src: GUESS (low) pair passed to the publish call
 
     BSStringRecord_InitEmpty(&o);
     if (sub_1405f7950(((Struct_1405fa200_DAT_1432049c0*)g_pRequester)->unk08, keyName, &o)) {
-        v22 = recordId;
+        id = recordId;
         Opaque_1405f81a0_self* registry = (Opaque_1405f81a0_self*)g_pRequester;  // src: GUESS (medium) registry, publish target at +0x48
-        const char* v8 = str_Empty_19;  // src: GUESS (low) default empty string
-        if (v18)
-            v8 = v18;
-        v14 = v8;
-        BNETRequester_UInt32ListRequestResponse_make_shared(v16, &o, &v14, &v22, a3);
-        Struct_1405fa200_rec* rec = (Struct_1405fa200_rec*)v16[0];  // src: GUESS (low) new record
-        rec->unk20 = v19;
+        const char* nameText = str_Empty_19;  // src: GUESS (low) default empty string
+        if (recordName)
+            nameText = recordName;
+        v14 = nameText;
+        BNETRequester_UInt32ListRequestResponse_make_shared(pair, &o, &v14, &id, a3);
+        Struct_1405fa200_rec* rec = (Struct_1405fa200_rec*)pair[0];  // src: GUESS (low) new record
+        rec->unk20 = nameLength;
         rec->unk24 = v20;
         BSStr* recName = (BSStr*)&rec->unk28;  // src: GUESS (low) embedded string at +0x28 [retyped recName -> BSStr: GUESS (confidence: medium), read off the code]
-        const char* v7 = str_Empty_19;  // src: GUESS (low) default empty string
-        if (v21)
-            v7 = v21;
-        BSString_Set_0d710(recName, v7, 0);
-        Opaque_1405fa200_refHolder* refHolder = (Opaque_1405fa200_refHolder*)v16[1];  // src: GUESS (low) refcounted holder
+        const char* labelText = str_Empty_19;  // src: GUESS (low) default empty string
+        if (label)
+            labelText = label;
+        BSString_Set_0d710(recName, labelText, 0);
+        Opaque_1405fa200_refHolder* refHolder = (Opaque_1405fa200_refHolder*)pair[1];  // src: GUESS (low) refcounted holder
         if (refHolder) {
             _InterlockedIncrement((volatile long*)((Struct_1405fa200_DAT_1432049c0*)refHolder)->unk08);
-            refHolder = (Opaque_1405fa200_refHolder*)v16[1];
+            refHolder = (Opaque_1405fa200_refHolder*)pair[1];
         }
-        v15[0] = v16[0];
-        v15[1] = v16[1];
-        sub_1405f7ea0(((Struct_1405fa200_registry*)registry)->unk48, v15);
+        pairCopy[0] = pair[0];
+        pairCopy[1] = pair[1];
+        sub_1405f7ea0(((Struct_1405fa200_registry*)registry)->unk48, pairCopy);
         if (refHolder) {
             // drop the extra reference taken above; destroy when last one goes
             if (_InterlockedExchangeAdd((volatile long*)((Struct_1405fa200_DAT_1432049c0*)refHolder)->unk08, -1) == 1) {
-                Struct_1405fa200_obj* obj = (Struct_1405fa200_obj*)v16[1];
+                Struct_1405fa200_obj* obj = (Struct_1405fa200_obj*)pair[1];
                 (*(void (**)(void*))(obj->unk00))(obj);
                 if (_InterlockedExchangeAdd((volatile long*)&obj->unk0C, -1) == 1)
                     (*(void (**)(void*))(obj->unk00 + 8))(obj);
             }
         }
     }
-    FreeBlockAndNull(&v21);
-    FreeBlockAndNull(&v18);
+    FreeBlockAndNull(&label);
+    FreeBlockAndNull(&recordName);
     return 0;
 }

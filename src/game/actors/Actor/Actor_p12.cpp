@@ -886,17 +886,18 @@ long long Actor::StartFlightAction() {
 }
 
 // sub_1406a4c70  name: Actor::StartHover  // src: FO4_PDB (order: between 1406a4a10 and 1406a4e10; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 375, here 397)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406a4c70: builds an action-data record for actor a1, dispatches on its type, then releases its locals.
 void Actor::StartHover() {
     SKD_FN(1406a4c70);
     Struct_1406a4c70_defaultObjMgr* defaultObjMgr = (Struct_1406a4c70_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) BGSDefaultObjectManager (callee name)
-    long long r9;
+    long long defaultRecord;
     if (defaultObjMgr->unkC18)
-        r9 = defaultObjMgr->unk2E0;
+        defaultRecord = defaultObjMgr->unk2E0;
     else
-        r9 = 0;
+        defaultRecord = 0;
     // ONE 0x60 request object (retail: base v14 with ctor sub_1401f3a20, v15 = +0x28 (sub_14023fea0 inits to
-    // +0x54), v16 = +0x30, v17 = +0x58; sub_14078db80 / sub_1406dfbc0 use it to +0x5c)
+    // +0x54), v16 = +0x30, requestFlags = +0x58; sub_14078db80 / sub_1406dfbc0 use it to +0x5c)
     struct {
         void* base[5];
         char s28[8];
@@ -908,44 +909,44 @@ void Actor::StartHover() {
     void*(&v14)[5] = req.base;
     char(&v15)[8] = req.s28;
     char(&v16)[0x28] = req.s30;
-    int& v17 = req.f58;
-    // splitlocal_fix: retail stack record rsp+0x38..0x44 {v12 +0x0, v13 +0x8} as ONE object (were separate locals)
+    int& requestFlags = req.f58;
+    // splitlocal_fix: retail stack record rsp+0x38..0x44 {tweenKey +0x0, tweenAngle +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x8 + 0x10];
     using slf_v12_t0 = unsigned long long;
-    slf_v12_t0& v12 = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
+    slf_v12_t0& tweenKey = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: tweenKey overruns its retail slot");
     using slf_v12_t1 = float;
-    slf_v12_t1& v13 = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: v13 overruns its retail slot");
-    v17 = 0;
-    Struct_1406a4c70_v18* v18 = 0;
-    ((void (*)(void* buf, int zero, Actor* self, long long r9, long long pad))ActionInput_ctor)(&req, 0, this, r9, 0);
+    slf_v12_t1& tweenAngle = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: tweenAngle overruns its retail slot");
+    requestFlags = 0;
+    Struct_1406a4c70_v18* currentRequest = 0;
+    ((void (*)(void* buf, int zero, Actor* self, long long defaultRecord, long long pad))ActionInput_ctor)(&req, 0, this, defaultRecord, 0);
     ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)v15);
     v14[0] = TESActionData_vftable;
     ActorMover* r = this->GetCurrentActorMover();
-    ((bool (*)(ActorMover* self, void** out))ActorMover_GetCurrentRequest)(r, (void**)&v18);
-    if (v18) {
-        Struct_1406a4c70_o* o = (Struct_1406a4c70_o*)v18;
+    ((bool (*)(ActorMover* self, void** out))ActorMover_GetCurrentRequest)(r, (void**)&currentRequest);
+    if (currentRequest) {
+        Struct_1406a4c70_o* o = (Struct_1406a4c70_o*)currentRequest;
         int formTypeId = (*(int (**)(void*))(o->unk00)->unk08)(o);  // src: GUESS (low) type id compared against sub_1404f63c0
         if ((unsigned)formTypeId == PathingRequestFlyHover_GetClassType()) {
-            Struct_1406a4c70_v8* v8 = (Struct_1406a4c70_v8*)v18;  // src: GUESS (low) object whose +0x108 holds a list pointer
-            Struct_1406a4c70_v7* v7 = (Struct_1406a4c70_v7*)v18;
-            Struct_1406a4c70_subList* subList = v8->unk108;  // src: GUESS (low) sub-list pointer
+            Struct_1406a4c70_v8* flyRequest = (Struct_1406a4c70_v8*)currentRequest;  // src: GUESS (low) object whose +0x108 holds a list pointer
+            Struct_1406a4c70_v7* flyGoal = (Struct_1406a4c70_v7*)currentRequest;
+            Struct_1406a4c70_subList* subList = flyRequest->unk108;  // src: GUESS (low) sub-list pointer
             float f = 0.0f;
             if (subList) {
                 ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)v15, (char**)&subList->unk50);
-                v7 = (Struct_1406a4c70_v7*)v18;
+                flyGoal = (Struct_1406a4c70_v7*)currentRequest;
             }
-            f = BSPathingGoal_GetZAngle(&v7->unk48, &v7->unk58);
-            v12 = 0;
-            v13 = f;
-            ((void (*)(TESObjectREFR* self, void* pos, float* rot))Actor_SetupGraphTweener)(this, &v8->unk128, (float*)&v12);
+            f = BSPathingGoal_GetZAngle(&flyGoal->unk48, &flyGoal->unk58);
+            tweenKey = 0;
+            tweenAngle = f;
+            ((void (*)(TESObjectREFR* self, void* pos, float* rot))Actor_SetupGraphTweener)(this, &flyRequest->unk128, (float*)&tweenKey);
         }
     }
     if (!(unsigned char)((unsigned long long (*)(unsigned long long param_1, long long* param_2, unsigned long long param_3, unsigned long long param_4))ActorMediator_DoAction)(ActorMediator_pInstance, (long long*)&req, 0, 0))
         this->SetFlyState(3, 0, 0);
-    if (v18 && _InterlockedExchangeAdd((volatile long*)&v18->unk08, -1) == 1)
-        ((PolymorphicObject*)v18)->DeletingDtor(1);
+    if (currentRequest && _InterlockedExchangeAdd((volatile long*)&currentRequest->unk08, -1) == 1)
+        ((PolymorphicObject*)currentRequest)->DeletingDtor(1);
     v14[0] = BGSActionData_vftable;
     BSFixedString_Release(v16);
     BSFixedString_Release(v15);
@@ -1310,12 +1311,13 @@ __int64 Actor::ComputeDistanceFromPathAndGoal(Struct_1411b6f20* data /* src: GUE
 }
 
 // sub_1406a6f20  name: Actor::ComputeDistanceFromPathAndGoal  // src: FO4_PDB (order: between 1406a6ea0 and 1406a7050; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 177, here 191)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406a6f20: build temp via sub_1404d75a0 and pass to sub_140792160 under TLS tag 0x4E
 uint8_t Actor::ComputeDistanceFromPathAndGoal(void* arg2 /* src: GUESS (low) */, void* arg3__p, void* arg4__p, void* arg5__p) {
     SKD_FN(1406a6f20);
     Opaque_1406a6f20_arg3* arg3 /* src: GUESS (low) */ = (Opaque_1406a6f20_arg3*)arg3__p;
     Opaque_1406a6f20_arg4* arg4 /* src: GUESS (low) */ = (Opaque_1406a6f20_arg4*)arg4__p;
-    Opaque_1406a6ea0_context* arg5 /* src: GUESS (low) */ = (Opaque_1406a6ea0_context*)arg5__p;
+    Opaque_1406a6ea0_context* pathContext /* src: GUESS (low) */ = (Opaque_1406a6ea0_context*)arg5__p;
     TagScope_1406a6f20 outerTag(0x4E);
     TempObj tmp(arg2, (void*)arg3, (void*)arg4);
     uint8_t result;  // src: GUESS (medium)
@@ -1323,7 +1325,7 @@ uint8_t Actor::ComputeDistanceFromPathAndGoal(void* arg2 /* src: GUESS (low) */,
         // Mount root is resolved under the same tag before the pathing call.
         TagScope_1406a6f20 innerTag(0x4E);
         ActorMover* target = this->GetCurrentActorMover();  // src: GUESS (medium)
-        result = ((__int64 (*)(char* a1, void* a2, void* a3))ActorMover_ComputeDistanceFromPathAndGoal)((char*)target, tmp.buf, arg5);
+        result = ((__int64 (*)(char* a1, void* a2, void* a3))ActorMover_ComputeDistanceFromPathAndGoal)((char*)target, tmp.buf, pathContext);
     }
     return result;
 }

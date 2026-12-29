@@ -1175,15 +1175,15 @@ void CombatManager::StopCombatWithActor(TESObjectREFR* apActor /* name src: FO4_
 
 // sub_140852560  name: CombatManager::GetWanttoHelpGroup  // src: FO4_PDB (order: between 140852450 and 140852b90; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 447, here 453)
 // sub_140852560: checks actor/object association and iterates two handle arrays on a sub-object (+0x6a0)
-bool CombatManager::GetWanttoHelpGroup(Actor* a2, Actor* a3) {
+bool CombatManager::GetWanttoHelpGroup(Actor* actor /* src: GUESS (medium) */, Actor* groupOwner /* src: GUESS (medium) */) {
     SKD_FN(140852560);
     (void)((void*)this);
-    if (!Actor_GetShouldHelp(a2, a3))
+    if (!Actor_GetShouldHelp(actor, groupOwner))
         return false;
-    if (!a2 || !a3)
+    if (!actor || !groupOwner)
         return true;
 
-    CombatGroupRecord* subObj = (CombatGroupRecord*)a3->GetCombatGroup();
+    CombatGroupRecord* subObj = (CombatGroupRecord*)groupOwner->GetCombatGroup();
     if (!subObj)
         return true;
 
@@ -1195,7 +1195,7 @@ bool CombatManager::GetWanttoHelpGroup(Actor* a2, Actor* a3) {
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &out);
         Actor* ref = (Actor*)out;  // src: GUESS (confidence: low) (read off the code: ref -> Actor)
         g.p = (char*)ref;
-        if (ref && Actor_GetShouldHelp(a2, ref))
+        if (ref && Actor_GetShouldHelp(actor, ref))
             return false;
     }
 
@@ -1207,7 +1207,7 @@ bool CombatManager::GetWanttoHelpGroup(Actor* a2, Actor* a3) {
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &out);
         Actor* ref = (Actor*)out;
         g.p = (char*)ref;
-        if (ref && a2->IsHostileToActorWithThreshold(ref, 0xFF))
+        if (ref && actor->IsHostileToActorWithThreshold(ref, 0xFF))
             return false;
     }
 
@@ -1273,6 +1273,7 @@ void CombatManager::NotifyCombatGroupAddedMember(Struct_140818d00* a, Actor* b) 
 }
 
 // sub_140852ca0  name: CombatManager::UpdateCombatMusic  // src: FO4_PDB (order: between 140852bc0 and 140853270; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 346, here 315)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140852ca0: per-frame float timer/state update on object at +0x48..+0x58; may dispatch a vtable call with a 2-slot record.
 void CombatManager::UpdateCombatMusic() {
     SKD_FN(140852ca0);
@@ -1292,21 +1293,21 @@ void CombatManager::UpdateCombatMusic() {
         *(unsigned int*)&self->combatMusicStopTimer.targetTime = 0;
         self->combatMusicStartedTimeStamp = DAT_14324430C;
         TESForm* record = BGSDefaultObjectManager_GetDefaultObject(9);  // src: GUESS (medium)
-        // splitlocal_fix: retail stack record rsp+0x20..0x2c {v9 +0x0, v10 +0x8} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x20..0x2c {musicRecord +0x0, v10 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v9[0x0 + 0x10];
         using slf_v9_t0 = void*;
-        slf_v9_t0& v9 = *reinterpret_cast<slf_v9_t0*>(slf_v9 + 0x0 + 0x0);
-        static_assert(sizeof(slf_v9_t0) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
+        slf_v9_t0& musicRecord = *reinterpret_cast<slf_v9_t0*>(slf_v9 + 0x0 + 0x0);
+        static_assert(sizeof(slf_v9_t0) <= 0x8, "splitlocal_fix: musicRecord overruns its retail slot");
         using slf_v9_t1 = int;
         slf_v9_t1& v10 = *reinterpret_cast<slf_v9_t1*>(slf_v9 + 0x0 + 0x8);
         static_assert(sizeof(slf_v9_t1) <= 0x4, "splitlocal_fix: v10 overruns its retail slot");
         v10 = 0;
         if (record)
-          v9 = (char*)record + 0x20;
+          musicRecord = (char*)record + 0x20;
         else
-          v9 = 0;
+          musicRecord = 0;
         BSMusicManager* dispatchObj = (BSMusicManager*)DAT_1431A57A0;  // src: GUESS (medium)
-        ((void (*)(void*, void*, int))(*(BSMusicManager_vtbl**)(dispatchObj))->ProcessEvent)(dispatchObj, &v9, 0);
+        ((void (*)(void*, void*, int))(*(BSMusicManager_vtbl**)(dispatchObj))->ProcessEvent)(dispatchObj, &musicRecord, 0);
         return;
       }
       float nowAgain = DAT_14324430C;  // src: GUESS (medium)
@@ -1766,6 +1767,7 @@ float CombatManager::GetStealthPoints(Actor* apTarget /* name src: FO4_PDB */) {
 }
 
 // sub_140853970  name: CombatManager::SaveGame  // src: FO4_PDB (order: between 140852450 and 1408549c0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 827, here 752)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140853970 -- serialise a record (record) into the save-game buffer saveBuf: the 4-byte header at
 // record+0x60, the u16-counted entry list at record+0x8 (each entry: two dwords + sub_14081fac0), the
 // table at record+0x28 (sub_140864dd0), the live-reference table at *(record+0x20)+0x28 (0x18-byte
@@ -1819,8 +1821,8 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
   }
   BGSSaveGameBuffer_WriteVariableSizedInt(saveBuf, count, pos, 0);
   CombatThreatMap_SaveGame(record->unk28, saveBuf, 0, 0);
-  unsigned p2 = saveBuf->StartVariableSizedValue();  // src: GUESS (low)
-  BGSSaveGameBuffer_WriteVariableSizedInt(saveBuf, 0, p2, 0);
+  unsigned countPos = saveBuf->StartVariableSizedValue();  // src: GUESS (low)
+  BGSSaveGameBuffer_WriteVariableSizedInt(saveBuf, 0, countPos, 0);
   Struct_140851a00* tbl = (Struct_140851a00*)record->unk20;  // src: GUESS (medium)
   saveBuf->SaveVariableSizedValue(tbl->unk0C - (unsigned int)tbl->unk10, 0, 0);
 
@@ -1842,8 +1844,8 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
   while (true) {
     Struct_140851a00* t = (Struct_140851a00*)record->unk20;  // src: GUESS (medium)
     char* b = (char*)t->unk28;  // src: GUESS (medium)
-    char* e2 = b ? b + 0x18ull * t->unk0C : 0;  // src: GUESS (medium)
-    if ((char*)cur == e2) break;
+    char* tableEnd = b ? b + 0x18ull * t->unk0C : 0;  // src: GUESS (medium)
+    if ((char*)cur == tableEnd) break;
     unsigned key = 0;  // src: GUESS (medium)
     if (cur) key = *(unsigned*)cur;
     TESObjectREFR* out = 0;  // src: GUESS (medium)

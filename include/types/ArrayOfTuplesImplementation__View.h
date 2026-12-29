@@ -101,10 +101,10 @@ struct ArrayOfTuplesImplementation__View : public hkDataArrayImpl {
     SKD_METHOD void SetFloatValues(const float* values /* src: GUESS (medium) */, int count /* src: GUESS (medium) */); // sub_140c62ef0
     SKD_METHOD void* CreateView();                      // sub_140c63bc0
     SKD_METHOD uint64_t asArray_140c5f650(uint32_t index /* src: GUESS (low) */); // sub_140c5f650
-    SKD_METHOD void* asInt_140c5f850(int a2);           // sub_140c5f850
+    SKD_METHOD void* asInt_140c5f850(int index /* src: GUESS (high) */);           // sub_140c5f850
     SKD_METHOD uint64_t asReal_140c5fa30(uint32_t idx); // sub_140c5fa30
     SKD_METHOD void* getClass_140c60980();              // sub_140c60980
-    SKD_METHOD uint64_t setObject_140c63590(uint32_t index /* src: GUESS (low) */, uint64_t a3); // sub_140c63590
+    SKD_METHOD uint64_t setObject_140c63590(uint32_t index /* src: GUESS (low) */, uint64_t object /* src: GUESS (medium) */); // sub_140c63590
 };
 
 static_assert(sizeof(ArrayOfTuplesImplementation__View) == 0x20, "ArrayOfTuplesImplementation__View layout");

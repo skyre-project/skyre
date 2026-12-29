@@ -292,6 +292,7 @@ struct PathNode {
 }
 
 // sub_1404fa350  name: PathBuilderFlee::BuildFleePath  // src: LE_MAP (?BuildFleePath@PathBuilderFlee@@YA_NABV?$BSTSmartPointer@VPathingRequestFlee@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404fa350: navmesh path build with scrap arrays, triangle centroid adjustment, and path smoothing
 // static
 bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char** outPath /* src: GUESS (medium) */) {
@@ -325,56 +326,56 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
     startInfo.mesh = ref1.p;
     startInfo.tri = tri1;
 
-    Struct_1404fa350_p1* p1 = (Struct_1404fa350_p1*)*req;
+    Struct_1404fa350_p1* requestState = (Struct_1404fa350_p1*)*req;
     float startPos[4];
-    startPos[0] = p1->unk10;
-    startPos[1] = p1->unk14;
-    startPos[2] = p1->unk18;
+    startPos[0] = requestState->unk10;
+    startPos[1] = requestState->unk14;
+    startPos[2] = requestState->unk18;
 
-    Scope4ecdf0 g67;
+    Scope4ecdf0 searchScope;
     AutoScrapArray arr1;
     arr1.reserve(0x20, 0x20);
     AutoScrapArray arr2;
     arr2.reserve(0x20, 0x18);
 
     bool res = false;
-    if (NavMeshSearchFlee_BuildNodePath(g67.buf, req, &startInfo, &arr1, &arr2)) {
+    if (NavMeshSearchFlee_BuildNodePath(searchScope.buf, req, &startInfo, &arr1, &arr2)) {
         Arr1Elem* lastElem = &((Arr1Elem*)arr1.data)[(arr1.size - 1)];
         Struct_1404fa350_mesh* mesh = lastElem->mesh;
         uint16_t* triPtr = (uint16_t*)(mesh->unk28)[lastElem->tri].unk00;
 
         float* verts0 = (float*)mesh->unk10;
-        uint32_t i0 = triPtr[0] * 3;
+        uint32_t cornerA = triPtr[0] * 3;
         float endPos[3];
-        endPos[0] = verts0[i0];
-        endPos[1] = verts0[i0 + 1];
-        endPos[2] = verts0[i0 + 2];
+        endPos[0] = verts0[cornerA];
+        endPos[1] = verts0[cornerA + 1];
+        endPos[2] = verts0[cornerA + 2];
 
         float* verts1 = (float*)mesh->unk10;
-        uint32_t i1 = triPtr[1] * 3;
-        endPos[0] += verts1[i1];
-        endPos[1] += verts1[i1 + 1];
-        endPos[2] += verts1[i1 + 2];
+        uint32_t cornerB = triPtr[1] * 3;
+        endPos[0] += verts1[cornerB];
+        endPos[1] += verts1[cornerB + 1];
+        endPos[2] += verts1[cornerB + 2];
 
         float* verts2 = (float*)mesh->unk10;
-        uint32_t i2 = triPtr[2] * 3;
-        endPos[0] += verts2[i2];
-        endPos[1] += verts2[i2 + 1];
-        float z2 = verts2[i2 + 2];
+        uint32_t cornerC = triPtr[2] * 3;
+        endPos[0] += verts2[cornerC];
+        endPos[1] += verts2[cornerC + 1];
+        float heightC = verts2[cornerC + 2];
 
         float oneThird = kFloat_0p333333;
         endPos[0] *= oneThird;
         endPos[1] *= oneThird;
-        endPos[2] = (z2 + endPos[2]) * oneThird;
+        endPos[2] = (heightC + endPos[2]) * oneThird;
 
         unsigned long long hEnd = BSNavmesh_QNavmeshInfo((char*)mesh);
-        ScopeB68b0 g65(endPos, hEnd);
+        ScopeB68b0 endLocation(endPos, hEnd);
 
         B9AF0Out rayOut;
         *(uint64_t*)&rayOut.x = 0;
         rayOut.z = 0.0f;
 
-        if (BSPathing_FindClosestOpenEdge(BSPathing_pInstance, g65.buf, ((Struct_1404fa350_req*)(*req))->unkC0, &rayOut)) {
+        if (BSPathing_FindClosestOpenEdge(BSPathing_pInstance, endLocation.buf, ((Struct_1404fa350_req*)(*req))->unkC0, &rayOut)) {
             float dz = endPos[2] - rayOut.z;
             float dy = endPos[1] - rayOut.y;
             float dx = endPos[0] - rayOut.x;
@@ -413,19 +414,19 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
         AutoScrapArray arr3(0);
         char info49[8];
         BSPathingRequest_GetSmoothingParameters((char*)*req, info49);
-        Scope20ac40 g66(&arr1, info49);
+        Scope20ac40 smoothingScope(&arr1, info49);
 
-        res = BSPathing_RunWaterAndLedgeSplitPath(BSPathing_pInstance, *req, *outPath, g66.buf, startPos, endPos, &arr1, &arr2);
+        res = BSPathing_RunWaterAndLedgeSplitPath(BSPathing_pInstance, *req, *outPath, smoothingScope.buf, startPos, endPos, &arr1, &arr2);
         if (res) {
             if (((Struct_1404fa350_req*)(*req))->unk3B == 1 && ((Struct_1404fa350_outPath*)(*outPath))->unkA0 > 2u) {
                 float* nodes = ((Struct_1404fa350_outPath*)(*outPath))->unk90;
                 float* node1 = nodes + 18;
                 if (nodes && node1) {
-                    ScopeB6600 g64(nodes);
-                    ScopeB6600 g63(node1);
+                    ScopeB6600 nodeScopeA(nodes);
+                    ScopeB6600 nodeScopeB(node1);
                     float smoothPos[4];
                     Struct_1404fa350_p1* p = (Struct_1404fa350_p1*)*req;
-                    BSPathing_ComputeInitialTangentForActor(BSPathing_pInstance, smoothPos, p->unk40, g64.buf, g63.buf, p->unkC0);
+                    BSPathing_ComputeInitialTangentForActor(BSPathing_pInstance, smoothPos, p->unk40, nodeScopeA.buf, nodeScopeB.buf, p->unkC0);
                     nodes[14] = smoothPos[0];
                     nodes[15] = smoothPos[1];
                     nodes[16] = smoothPos[2];
@@ -440,26 +441,27 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
 }
 
 // sub_1404faa30  name: PathBuilderFlee::BuildFleePathNoNavMesh  // src: FO4_PDB (?BuildFleePathNoNavMesh@PathBuilderFlee@@YA_NAEBV?$BSTSmartPointer@VPathingRequestFlee@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404faa30: computes a target position and adds a two-node path segment
 // static
 bool PathBuilderFlee::BuildFleePathNoNavMesh(void** req /* src: GUESS (low) */, char** pathList /* src: GUESS (low) */) {
     SKD_FN(1404faa30);
-    NiPoint3* pt0 = (NiPoint3*)((char*)*req + 0x10);  // src: GUESS (medium)
-    PathingCell* r1 = (PathingCell*)(*(char**)BSPathingLocation_GetCell(pt0));  // src: GUESS (low)
-    TESObjectCELL* cell = r1->GetCell();  // src: GUESS (medium)
-    PathingCell* r2 = (PathingCell*)(*(char**)BSPathingLocation_GetCell((char*)*req + 0x10));  // src: GUESS (low)
-    TESWorldSpace* ws = PathingCell_GetWorldSpace(r2);  // src: GUESS (medium)
+    NiPoint3* startPoint = (NiPoint3*)((char*)*req + 0x10);  // src: GUESS (medium)
+    PathingCell* startCell = (PathingCell*)(*(char**)BSPathingLocation_GetCell(startPoint));  // src: GUESS (low)
+    TESObjectCELL* cell = startCell->GetCell();  // src: GUESS (medium)
+    PathingCell* worldCell = (PathingCell*)(*(char**)BSPathingLocation_GetCell((char*)*req + 0x10));  // src: GUESS (low)
+    TESWorldSpace* ws = PathingCell_GetWorldSpace(worldCell);  // src: GUESS (medium)
 
     float dx = 0.0f;  // src: GUESS (low)
     NiPoint3 tmp = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
-    NiPoint3 pt1 = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
+    NiPoint3 endPoint = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
 
     Struct_1404faa30_arr* arr = (Struct_1404faa30_arr*)*(long long**)((char*)*req + 0x98);  // src: GUESS (low)
     if (arr && arr->unk10 != 0) {
-        BSPathingAvoidNodeArray_ComputeCenter(arr, pt0, &tmp);
-        float dz = pt0->z - tmp.z;  // src: GUESS (low)
-        float dy = pt0->y - tmp.y;  // src: GUESS (low)
-        float vx = pt0->x - tmp.x;  // src: GUESS (low)
+        BSPathingAvoidNodeArray_ComputeCenter(arr, startPoint, &tmp);
+        float dz = startPoint->z - tmp.z;  // src: GUESS (low)
+        float dy = startPoint->y - tmp.y;  // src: GUESS (low)
+        float vx = startPoint->x - tmp.x;  // src: GUESS (low)
         float lenSq = (vx * vx + dy * dy) + dz * dz;  // src: GUESS (medium)
         float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
         if (len > (*(float*)&kFloat_1em6_copy2)) {
@@ -471,17 +473,17 @@ bool PathBuilderFlee::BuildFleePathNoNavMesh(void** req /* src: GUESS (low) */, 
             dy = 0.0f;
             dz = 0.0f;
         }
-        pt1.z = dz;
-        pt1.y = dy;
-        pt1.x = dx;
+        endPoint.z = dz;
+        endPoint.y = dy;
+        endPoint.x = dx;
         float dist = *(float*)((char*)*req + 0x100);  // src: GUESS (medium)
-        pt1.x = dx * dist + pt0->x;
-        pt1.y = dy * dist + pt0->y;
-        pt1.z = dist * dz + pt0->z;
+        endPoint.x = dx * dist + startPoint->x;
+        endPoint.y = dy * dist + startPoint->y;
+        endPoint.z = dist * dz + startPoint->z;
     } else {
-        tmp.x = pt0->x;
-        tmp.y = pt0->y;
-        tmp.z = pt0->z;
+        tmp.x = startPoint->x;
+        tmp.y = startPoint->y;
+        tmp.z = startPoint->z;
         if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
@@ -496,24 +498,24 @@ bool PathBuilderFlee::BuildFleePathNoNavMesh(void** req /* src: GUESS (low) */, 
         float dist = *(float*)((char*)*req + 0x100);  // src: GUESS (medium)
         float s_dist = _mm_cvtss_f32(sincos) * dist;  // src: GUESS (low)
         float c_dist = _mm_cvtss_f32(_mm_shuffle_ps(sincos, sincos, 1)) * dist;  // src: GUESS (low)
-        pt1.x = (c_dist * g_BSCubeMapCamera_SetFace_float + tmp.x) + s_dist * NiPoint3_UNIT_Y;
-        pt1.y = (tmp.y + c_dist * g_BSCubeMapCamera_SetFace_float_2) + s_dist * g_BSCubeMapCamera_SetFace_float_4;
-        pt1.z = (tmp.z + c_dist * g_BSCubeMapCamera_SetFace_float_3) + s_dist * g_BSCubeMapCamera_SetFace_float_5;
+        endPoint.x = (c_dist * g_BSCubeMapCamera_SetFace_float + tmp.x) + s_dist * NiPoint3_UNIT_Y;
+        endPoint.y = (tmp.y + c_dist * g_BSCubeMapCamera_SetFace_float_2) + s_dist * g_BSCubeMapCamera_SetFace_float_4;
+        endPoint.z = (tmp.z + c_dist * g_BSCubeMapCamera_SetFace_float_3) + s_dist * g_BSCubeMapCamera_SetFace_float_5;
     }
 
     float zOut;  // src: GUESS (medium)
-    if (cell && cell->GetLandHeight(&pt1, (unsigned*)&zOut)) {
-        pt1.z = zOut;
+    if (cell && cell->GetLandHeight(&endPoint, (unsigned*)&zOut)) {
+        endPoint.z = zOut;
     }
 
     RefPtr_1404faa30 ref0;
     RefPtr_1404faa30 ref1;
     bool result;  // src: GUESS (medium)
-    if (Pathing_pInstance->GetPathingCell(pt0, cell, ws, &ref0.p) &&
-        Pathing_pInstance->GetPathingCell(&pt1, cell, ws, &ref1.p)) {
+    if (Pathing_pInstance->GetPathingCell(startPoint, cell, ws, &ref0.p) &&
+        Pathing_pInstance->GetPathingCell(&endPoint, cell, ws, &ref1.p)) {
         result = true;
-        PathNode node0(pt0, &ref0);
-        PathNode node1(&pt1, &ref1);
+        PathNode node0(startPoint, &ref0);
+        PathNode node1(&endPoint, &ref1);
         PathBuilderFlight_AppendWaypoint(*pathList, &node0);
         PathBuilderFlight_AppendWaypoint(*pathList, &node1);
         BSTArray_Add_f9830(*pathList, &node0, NiPoint3_ZERO);

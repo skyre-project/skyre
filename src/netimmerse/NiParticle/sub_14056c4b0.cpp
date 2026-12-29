@@ -49,10 +49,10 @@ struct Guard {
 };
 }
 
-extern "C" bool sub_14056c4b0(float* p0 /* src: GUESS (low) */, float* p1 /* src: GUESS (low) */) {
+extern "C" bool sub_14056c4b0(float* shapeA /* src: GUESS (low) */, float* shapeB /* src: GUESS (low) */) {
     Guard g;  // src: GUESS (medium)
     float sample[3];  // src: GUESS (low)
-    float* origin = sub_14056a600(sample, p0, p1, g_BSCubeMapCamera_SetFace_float);  // src: GUESS (medium)
+    float* origin = sub_14056a600(sample, shapeA, shapeB, g_BSCubeMapCamera_SetFace_float);  // src: GUESS (medium)
     AllocF f;  // src: GUESS (medium)
     f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     f.s = &g.s;
@@ -72,7 +72,7 @@ extern "C" bool sub_14056c4b0(float* p0 /* src: GUESS (low) */, float* p1 /* src
     unsigned char result = 0xFF;  // src: GUESS (medium)
     unsigned iter = 0;  // src: GUESS (medium)
     while (iter < 0x14) {
-        sub_14056a600(sample, p0, p1, dir);
+        sub_14056a600(sample, shapeA, shapeB, dir);
         float sx = sample[0];  // src: GUESS (low)
         float dot0 = sample[0] * dirX;  // src: GUESS (low)
         float sy = sample[1];  // src: GUESS (low)

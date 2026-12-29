@@ -231,24 +231,25 @@ unsigned CombatAreaStandard::GetObjectType_1408101b0() {
 }
 
 // sub_14080f1f0  name: CombatAreaStandard::CombatAreaStandard  // src: GUESS (confidence: high) (constructor chain sets vtables, copies AreaParam into fields, returns self)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14080f1f0: CombatAreaStandard constructor
-CombatAreaStandard* CombatAreaStandard::Construct_14080f1f0(CombatController* a2, void* a3__p) {
+CombatAreaStandard* CombatAreaStandard::Construct_14080f1f0(CombatController* ownerController /* src: GUESS (medium) */, void* a3__p) {
     SKD_FN(14080f1f0);
-    const AreaParam* a3 = (const AreaParam*)a3__p;
+    const AreaParam* spec = (const AreaParam*)a3__p;
     float radius = fCombatAreaStandardRadius;
     *(void**)this = vtbl_1417fffb8;
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     this->owner = 0;
-    this->combatController = a2;
+    this->combatController = ownerController;
     this->updateTimer = 0;
     *(void**)this = vtbl_1419447f8;
     this->priority = 1;
     *(uint16_t*)&this->isEnabled = 0x101;
-    *(uint32_t*)&this->location.x = a3->x;
-    *(uint32_t*)&this->location.y = a3->y;
-    *(uint32_t*)&this->location.z = a3->z;
-    this->locationSpace = a3->unk10;
+    *(uint32_t*)&this->location.x = spec->x;
+    *(uint32_t*)&this->location.y = spec->y;
+    *(uint32_t*)&this->location.z = spec->z;
+    this->locationSpace = spec->unk10;
     *(void**)this = vtbl_1419448c8;
     this->combatAreaStandardRadius = radius;
     return this;

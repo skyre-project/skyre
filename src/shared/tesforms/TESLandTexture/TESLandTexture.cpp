@@ -188,6 +188,7 @@ void TESLandTexture::ClearData() {
 }
 
 // sub_1402b6cc0  name: TESLandTexture::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402b6cc0: TLS-tagged teardown of a1's 0x40 link tree and 0x20/0x30 slots, then sub_1401e60b0(a1,1).
 __int64 TESLandTexture::InitItemImpl_1402b6cc0() {
     SKD_FN(1402b6cc0);
@@ -271,12 +272,12 @@ __int64 TESLandTexture::InitItemImpl_1402b6cc0() {
             textureSetForm = (Struct_1402b6cc0_textureSetForm*)TESForm_GetFormByNumericID(formKey);
             if (textureSetForm && *(char*)&textureSetForm->unk1A == 7) {
                 BSTextureSet* o;  // src: GUESS (low) (texture set sub-object at +0x30) [retyped o -> BSTextureSet: GUESS (confidence: medium), read off the code]
-                BSTextureSet* o2;  // src: GUESS (low) (texture set sub-object at +0x30, re-read)
+                BSTextureSet* secondTextureSet;  // src: GUESS (low) (texture set sub-object at +0x30, re-read)
                 *(__int64*)&this->textureSet = (__int64)textureSetForm;
                 o = (BSTextureSet*)&textureSetForm->unk30;
                 ((void (*)(void*, int))(*(const BSTextureSet_vtbl**)o)->GetTexturePath)(o, 0);
-                o2 = (BSTextureSet*)((Struct_1402b6cc0_textureSet*)this->textureSet)->unk30;
-                ((void (*)(void*, int))(*(BSTextureSet_vtbl**)o2)->GetTexturePath)(o2, 1);
+                secondTextureSet = (BSTextureSet*)((Struct_1402b6cc0_textureSet*)this->textureSet)->unk30;
+                ((void (*)(void*, int))(*(BSTextureSet_vtbl**)secondTextureSet)->GetTexturePath)(secondTextureSet, 1);
                 this->textureSet->flags |= 1;
             } else {
                 this->textureSet = nullptr;

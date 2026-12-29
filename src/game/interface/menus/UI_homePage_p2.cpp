@@ -186,15 +186,16 @@ static __forceinline void SetImageColor(char* img, float* color) {
 }
 
 // sub_1415ff4e0  name: UI_homePage::Initialize  // src: GUESS (confidence: medium) (Folder is menus, header says UI_homePage init, builds child UI_image3/UI_Button3 widgets, sets layou)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415ff4e0: UI_homePage initialization method
 void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
     SKD_FN(1415ff4e0);
     *(float**)&this->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
     this->unk60 = owner;
 
-    Obj90* o90 = new Obj90(((char*)this));
-    this->unk58 = o90;
-    sub_1415e6c50(o90, owner);
+    Obj90* footerBar = new Obj90(((char*)this));
+    this->unk58 = footerBar;
+    sub_1415e6c50(footerBar, owner);
 
     if (*(void***)this == vtbl_141b5a5a8) {
         CreationsMenu_RebuildBottomBar((char*)this);
@@ -260,8 +261,8 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         Rect16 r = {0.0f, 0.0f, w, ht};
         (*(void(__fastcall**)(char*, Rect16*))(*(char**)img + 0x40))((char*)img, &r);
 
-        Rect16 r2 = {-20.0f, 0.0f, 140.0f, doubleHeight};
-        SetImageRect((char*)this->unkD0, r2);
+        Rect16 iconRect = {-20.0f, 0.0f, 140.0f, doubleHeight};
+        SetImageRect((char*)this->unkD0, iconRect);
         SetImageColor((char*)this->unkD0, g_MenuManager_UpdateViewportLayout_vector_4);
     }
 
@@ -277,8 +278,8 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         Rect16 r = {0.0f, 0.0f, w, ht};
         (*(void(__fastcall**)(char*, Rect16*))(*(char**)img + 0x40))((char*)img, &r);
 
-        Rect16 r2 = {3860.0f, 0.0f, 3700.0f, doubleHeight};
-        SetImageRect((char*)this->unkD8, r2);
+        Rect16 iconRect = {3860.0f, 0.0f, 3700.0f, doubleHeight};
+        SetImageRect((char*)this->unkD8, iconRect);
         SetImageColor((char*)this->unkD8, g_MenuManager_UpdateViewportLayout_vector_4);
     }
 
@@ -297,11 +298,11 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         Rect16 r = {0.0f, 0.0f, w, ht};
         (*(void(__fastcall**)(UI_image3*, Rect16*))(*(char**)img + 0x40))(img, &r);
         UIContainer_SetContent((long long*)this->unkB0, (long long)img);
-        char* b0 = (char*)this->unkB0;
-        (*(void(__fastcall**)(char*, bool))(*(char**)b0 + 0x30))(b0, true);
+        char* primaryButton = (char*)this->unkB0;
+        (*(void(__fastcall**)(char*, bool))(*(char**)primaryButton + 0x30))(primaryButton, true);
 
-        Rect16 r2 = {0.0f, 0.0f, 160.0f, 70.0f};
-        SetImageRect(((Struct_1415ff4e0_unkB0*)this->unkB0)->unk70, r2);
+        Rect16 iconRect = {0.0f, 0.0f, 160.0f, 70.0f};
+        SetImageRect(((Struct_1415ff4e0_unkB0*)this->unkB0)->unk70, iconRect);
 
         Fn fn;
         fn.vtbl = vtbl_141b5a570;
@@ -326,11 +327,11 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         Rect16 r = {0.0f, 0.0f, w, ht};
         (*(void(__fastcall**)(UI_image3*, Rect16*))(*(char**)img + 0x40))(img, &r);
         UIContainer_SetContent((long long*)this->unkC0, (long long)img);
-        char* c0 = (char*)this->unkC0;
-        (*(void(__fastcall**)(char*, bool))(*(char**)c0 + 0x30))(c0, true);
+        char* secondaryButton = (char*)this->unkC0;
+        (*(void(__fastcall**)(char*, bool))(*(char**)secondaryButton + 0x30))(secondaryButton, true);
 
-        Rect16 r2 = {0.0f, 70.0f, 160.0f, 0.0f};
-        SetImageRect(((Struct_1415ff4e0_unkB0*)this->unkC0)->unk70, r2);
+        Rect16 iconRect = {0.0f, 70.0f, 160.0f, 0.0f};
+        SetImageRect(((Struct_1415ff4e0_unkB0*)this->unkC0)->unk70, iconRect);
 
         Fn fn;
         fn.vtbl = vtbl_141b5a570;
@@ -340,11 +341,11 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         UI_Button3_AddCallback((char*)this->unkC0, &fn);
     }
 
-    char* c0 = (char*)this->unkC0;
-    if (*(void***)c0 == vtbl_141b59cc8) {
-        c0[8] = 0;
+    char* secondaryButton = (char*)this->unkC0;
+    if (*(void***)secondaryButton == vtbl_141b59cc8) {
+        secondaryButton[8] = 0;
     } else {
-        (*(void(__fastcall**)(char*, bool))(*(char**)c0 + 0x28))(c0, false);
+        (*(void(__fastcall**)(char*, bool))(*(char**)secondaryButton + 0x28))(secondaryButton, false);
     }
 
     I_bottomBar_ResetButtonComponentModes((char*)this->unk58);

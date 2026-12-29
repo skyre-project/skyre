@@ -205,6 +205,7 @@ NiTransformController* NiTransformController::Construct() {
 }
 
 // sub_140f69760  name: NiTransformController::Update  // src: FNV_XBOX_PDB (vtable slot 0x27 of NiTransformController, by order between named slots)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f69760: updates a target node's transform (translation, rotation matrix, scale) from an interpolator
 void NiTransformController::Update(const float* UpdateData /* name src: FO4_PDB */) {
     SKD_FN(140f69760);
@@ -266,30 +267,30 @@ update_interp:
         float y = xform.rot[2];  // src: GUESS (medium)
         float z = xform.rot[3];  // src: GUESS (medium)
 
-        float x2 = x + x;  // src: GUESS (low)
-        float y2 = y + y;  // src: GUESS (low)
-        float z2 = z + z;  // src: GUESS (low)
+        float doubleX = x + x;  // src: GUESS (low)
+        float doubleY = y + y;  // src: GUESS (low)
+        float doubleZ = z + z;  // src: GUESS (low)
 
-        float xx2 = x * x2;  // src: GUESS (low)
-        float xy2 = x * y2;  // src: GUESS (low)
-        float xz2 = x * z2;  // src: GUESS (low)
-        float yy2 = y * y2;  // src: GUESS (low)
-        float yz2 = y * z2;  // src: GUESS (low)
-        float zz2 = z * z2;  // src: GUESS (low)
-        float wx2 = w * x2;  // src: GUESS (low)
-        float wy2 = w * y2;  // src: GUESS (low)
-        float wz2 = w * z2;  // src: GUESS (low)
+        float xxTerm = x * doubleX;  // src: GUESS (low)
+        float xyTerm = x * doubleY;  // src: GUESS (low)
+        float xzTerm = x * doubleZ;  // src: GUESS (low)
+        float yyTerm = y * doubleY;  // src: GUESS (low)
+        float yzTerm = y * doubleZ;  // src: GUESS (low)
+        float zzTerm = z * doubleZ;  // src: GUESS (low)
+        float wxTerm = w * doubleX;  // src: GUESS (low)
+        float wyTerm = w * doubleY;  // src: GUESS (low)
+        float wzTerm = w * doubleZ;  // src: GUESS (low)
 
         float one = kFloat_1_copy10;  // src: GUESS (medium)
-        dst->local.rotate.entry[0][0] = one - (yy2 + zz2);
-        dst->local.rotate.entry[1][0] = xy2 + wz2;
-        dst->local.rotate.entry[0][1] = xy2 - wz2;
-        dst->local.rotate.entry[2][0] = xz2 - wy2;
-        dst->local.rotate.entry[1][2] = yz2 - wx2;
-        dst->local.rotate.entry[2][1] = yz2 + wx2;
-        dst->local.rotate.entry[0][2] = xz2 + wy2;
-        dst->local.rotate.entry[1][1] = one - (xx2 + zz2);
-        dst->local.rotate.entry[2][2] = one - (xx2 + yy2);
+        dst->local.rotate.entry[0][0] = one - (yyTerm + zzTerm);
+        dst->local.rotate.entry[1][0] = xyTerm + wzTerm;
+        dst->local.rotate.entry[0][1] = xyTerm - wzTerm;
+        dst->local.rotate.entry[2][0] = xzTerm - wyTerm;
+        dst->local.rotate.entry[1][2] = yzTerm - wxTerm;
+        dst->local.rotate.entry[2][1] = yzTerm + wxTerm;
+        dst->local.rotate.entry[0][2] = xzTerm + wyTerm;
+        dst->local.rotate.entry[1][1] = one - (xxTerm + zzTerm);
+        dst->local.rotate.entry[2][2] = one - (xxTerm + yyTerm);
     }
 
     float s = xform.scale;  // src: GUESS (medium)

@@ -96,7 +96,7 @@ struct ImageSpaceModifierInstanceDOF : public ImageSpaceModifierInstanceTemp {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ImageSpaceModifierInstanceDOF* Construct_1402a4720(float param_x /* src: GUESS (low) */, float param_y /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */, float defaultC /* src: GUESS (low) */, float defaultD /* src: GUESS (low) */, char* source /* src: GUESS (medium) */, float strength /* src: GUESS (low) */);           // sub_1402a4720
-    SKD_METHOD ImageSpaceModifierInstanceDOF* DeletingDtor(unsigned int a2);       // sub_1402a5560
+    SKD_METHOD ImageSpaceModifierInstanceDOF* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1402a5560
     static SKD_METHOD volatile long* Trigger(void* owner__p, int flags /* src: GUESS (low) */, float posX /* src: GUESS (low) */, float scale /* src: GUESS (low) */); // sub_1402a4a80
 };
 

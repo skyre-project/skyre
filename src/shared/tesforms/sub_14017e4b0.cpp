@@ -44,6 +44,7 @@ extern "C" char DAT_1421a4278[];
 extern "C" uint32_t DAT_14219e55c;
 
 // outHandle receives the resolved handle; ref is the object being looked up
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint32_t* sub_14017e4b0(uint32_t* outHandle /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */) {
     *outHandle = 0;
     if (ref) {
@@ -52,9 +53,9 @@ extern "C" uint32_t* sub_14017e4b0(uint32_t* outHandle /* src: GUESS (medium) */
         *outHandle = h;
         if (h == BSUntypedPointerHandle_16_10_hNull) {
             LockGuard guard(BSPointerHandleManager_5_HandleManagerLock);
-            uint32_t h2 = ReadExistingHandle(ref, table);
-            *outHandle = h2;
-            if (h2 == BSUntypedPointerHandle_16_10_hNull) {
+            uint32_t retryTok = ReadExistingHandle(ref, table);
+            *outHandle = retryTok;
+            if (retryTok == BSUntypedPointerHandle_16_10_hNull) {
                 if (g_BSPointerHandleManager_GetHandle_int == 0xFFFFFFFFu) {
                     *outHandle = 0;
                 } else {

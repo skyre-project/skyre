@@ -139,7 +139,7 @@ struct NiPSysModifierFloatCtlr : public NiPSysModifierCtlr {
     SKD_METHOD long long CreateBlendInterpolator(void* indexArg /* src: GUESS (low) */, unsigned char managerControlled /* src: GUESS (medium) */, void* unusedArg4 /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */);           // sub_140fc0c60
     SKD_METHOD NiPSysModifierFloatCtlr* ctor(const char* str /* src: GUESS (high) */); // sub_140fc0ce0
     SKD_METHOD NiPSysModifierFloatCtlr* Construct();    // sub_140fc0d30
-    SKD_METHOD NiPSysModifierFloatCtlr* DeletingDtor(unsigned int a2);       // sub_140fc0d70
+    SKD_METHOD NiPSysModifierFloatCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fc0d70
 };
 
 static_assert(sizeof(NiPSysModifierFloatCtlr) == 0x60, "NiPSysModifierFloatCtlr layout");

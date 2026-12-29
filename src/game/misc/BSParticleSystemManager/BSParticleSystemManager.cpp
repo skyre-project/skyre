@@ -814,6 +814,7 @@ __int64 BSParticleSystemManager::SetAt2(Opaque_140fef950_idx* idx /* src: GUESS 
 }
 
 // sub_140fefda0  name: BSParticleSystemManager::FlushAddQueue  // src: FO4_PDB (order: between 140fef9a0 and 140ff00d0; position, no other candidate close, 2 direct neighbours paired; FO4 size 557, here 629)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fefda0: processes completed entries in array at +0x128/+0x138 under spinlock DAT_14332e318
 void BSParticleSystemManager::FlushAddQueue() {
     SKD_FN(140fefda0);
@@ -846,25 +847,25 @@ void BSParticleSystemManager::FlushAddQueue() {
                     }
                 }
 
-                RefObj* o20 = entry->obj20;
-                if (o20 && _InterlockedExchangeAdd(&o20->refCount, -1) == 1) {
-                    ((NiRefObject*)o20)->DeleteThis();
+                RefObj* associatedObj = entry->obj20;
+                if (associatedObj && _InterlockedExchangeAdd(&associatedObj->refCount, -1) == 1) {
+                    ((NiRefObject*)associatedObj)->DeleteThis();
                 }
 
-                Struct_140fefda0_h2* h2 = (Struct_140fefda0_h2*)entry->handle;
-                if (h2) {
+                Struct_140fefda0_h2* handleRec = (Struct_140fefda0_h2*)entry->handle;
+                if (handleRec) {
                     Struct_140fefda0_mgr* mgr = (Struct_140fefda0_mgr*)BSResource_EntryDB_BSModelDB_D_pInstance;
-                    long cur = h2->unk0C;
+                    long cur = handleRec->unk0C;
                     for (;;) {
                         long prev = cur;
                         if (cur == 0x30000001) {
-                            cur = _InterlockedCompareExchange((volatile long*)&h2->unk0C, 0x40000000, 0x30000001);
+                            cur = _InterlockedCompareExchange((volatile long*)&handleRec->unk0C, 0x40000000, 0x30000001);
                             if (cur == 0x30000001) {
-                                sub_14019d710((char*)&mgr->unk1F8, (char*)h2, mgr->unk228 + 1);
+                                sub_14019d710((char*)&mgr->unk1F8, (char*)handleRec, mgr->unk228 + 1);
                                 break;
                             }
                         } else {
-                            cur = _InterlockedCompareExchange((volatile long*)&h2->unk0C, cur - 1, cur);
+                            cur = _InterlockedCompareExchange((volatile long*)&handleRec->unk0C, cur - 1, cur);
                             bool done = (cur == prev);
                             if (done) {
                                 break;
@@ -1032,7 +1033,7 @@ long long BSParticleSystemManager::ClearAllParticles() {
 
 // sub_140fefc00  name: BSParticleSystemManager::UpdateChild  // src: LE_MAP (?UpdateChild@BSParticleSystemManager@@QAEXAAVNiUpdateData@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140fefc00: if slot a3 of a1[0x118] is a live object, call its vfunc 0x160 (else insert into a1+0x110 array).
-__int64 BSParticleSystemManager::UpdateChild(__int64 arg2 /* src: GUESS (low) */, unsigned int slot /* src: GUESS (medium) */) {
+__int64 BSParticleSystemManager::UpdateChild(__int64 updateData /* src: GUESS (low) */, unsigned int slot /* src: GUESS (medium) */) {
     SKD_FN(140fefc00);
     NiNode* self = (NiNode*)this;
     try {
@@ -1041,7 +1042,7 @@ __int64 BSParticleSystemManager::UpdateChild(__int64 arg2 /* src: GUESS (low) */
         if (obj) {
             // Slot is dead or unshared: forward to the object's vfunc 0x160.
             if (!*(&((BSMasterParticleSystem*)obj)->destroyWhenNotInUse) || obj->_refCount > 2u || BSMasterParticleSystem_GetChildParticleCount(obj)) {
-                return ((long long (*)(void*, long long, unsigned int))(*(const NiAVObject_vtbl**)obj)->UpdateDownwardPass)(obj, arg2, 0u);
+                return ((long long (*)(void*, long long, unsigned int))(*(const NiAVObject_vtbl**)obj)->UpdateDownwardPass)(obj, updateData, 0u);
             } else {
                 Obj* slotObj = 0;  // src: GUESS (low) out-param for the array insert
                 ((void (*)(void* a, unsigned int idx, void* pv))NiTArray_NiPointer_NiTNewInterface_SetAt)(&self->children, slot, &slotObj);
@@ -1216,14 +1217,15 @@ char BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* target /* src: GUE
 }
 
 // sub_140fef9a0  name: BSParticleSystemManager::SetAt1  // src: GUESS (confidence: medium) (by vtable slot: slot 0x3b of NiNode; LE has the method SetAt; the number tells overloads apart, as in the other functions of this slot; LE: SetAt)
-// sub_140fef9a0: release refcounted object pointed to by 4th parameter (*a4)
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_140fef9a0: release refcounted object pointed to by 4th parameter (*refHolder)
 void BSParticleSystemManager::SetAt1_140fef9a0(void* a2__p, NiAVObject* a3, void* a4__p) {
     SKD_FN(140fef9a0);
     Opaque_140fef9a0_a2* a2 = (Opaque_140fef9a0_a2*)a2__p;
-    RefObj_140fef9a0** a4 = (RefObj_140fef9a0**)a4__p;
-    RefObj_140fef9a0* obj = *a4;
+    RefObj_140fef9a0** refHolder = (RefObj_140fef9a0**)a4__p;
+    RefObj_140fef9a0* obj = *refHolder;
     if (obj) {
-        *a4 = nullptr;
+        *refHolder = nullptr;
         if (_InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
             ((NiRefObject*)obj)->DeleteThis();
         }

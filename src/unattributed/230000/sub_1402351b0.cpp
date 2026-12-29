@@ -67,6 +67,7 @@ static __forceinline bool KindOk(char* o /* src: GUESS (medium) */, unsigned cha
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* src: GUESS (medium) */) {
     unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) (saved TLS alloc tag)
     core1_tlsAllocTag = 0x62;
@@ -184,15 +185,15 @@ extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* sr
             Opaque_1402351b0_first* first = (Opaque_1402351b0_first*)fe->extra->item;  // src: GUESS (medium) (first extra list)
             if (first) {
                 if (head->item) {
-                    Node* n2 = (Node*)Alloc(0x10);  // src: GUESS (medium) (additional extra node)
-                    if (n2) {
-                        n2->item = head->item;
-                        n2->next = 0;
+                    Node* copiedNode = (Node*)Alloc(0x10);  // src: GUESS (medium) (additional extra node)
+                    if (copiedNode) {
+                        copiedNode->item = head->item;
+                        copiedNode->next = 0;
                     } else {
-                        n2 = 0;
+                        copiedNode = 0;
                     }
-                    n2->next = head->next;
-                    head->next = n2;
+                    copiedNode->next = head->next;
+                    head->next = copiedNode;
                     first = (Opaque_1402351b0_first*)fe->extra->item;
                 }
                 head->item = first;

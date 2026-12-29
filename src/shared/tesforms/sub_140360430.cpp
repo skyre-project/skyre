@@ -18,9 +18,9 @@ extern "C" char* DAT_143230778;
 extern "C" unsigned int DAT_14369a278;
 
 // Script::ParseParameters wrapper: on success, frees the out-object if one was produced.
-extern "C" char sub_140360430(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" char sub_140360430(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     long long releaseObj = 0;  // src: GUESS (medium) out-pointer filled by the parser
-    char parsed = Script_ParseParameters(self, (char*)data, offset, arg3, arg4, arg5, ctx, &releaseObj);  // src: GUESS (medium)
+    char parsed = Script_ParseParameters(self, (char*)data, offset, reference, secondRef, scriptObj, ctx, &releaseObj);  // src: GUESS (medium)
     if (parsed) {
         if (releaseObj) {
             // Per-thread flag byte selects the release mode.

@@ -2055,6 +2055,7 @@ unsigned char NavMeshObstacleManager::SwapNavmeshes() {
 }
 
 // sub_1404cd200  name: NavMeshObstacleManager::ProcessPendingKeys  // src: GUESS (confidence: low) (drains a u32 pending-key list, erases each key from a refcounted hash map, then notifies an observer)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404cd200: flush pending-key list (u32 keys at +0x100, count +0x110): for each key found in the refcounted hash
 // map at +0x168 (buckets +0x188, mask +0x16c, sentinel +0x178), re-register the value's sub-objects, erase the
 // key from the map, and notify the observer set at +0x138.
@@ -2102,9 +2103,9 @@ void NavMeshObstacleManager::ProcessPendingKeys() {
                             } while (i < held->unk28);
                         }
                         BSCRC32_CRC_4Bytes(&hash, key);
-                        char* b2 = (char*)this->closedDoorTableEntries;  // src: GUESS (low)
-                        if (b2) {
-                            Struct_1404cd200_n* n = &((Struct_1404cd200_n*)b2)[((unsigned long long)(this->closedDoorTableCapacity - 1) & hash)];  // src: GUESS (medium)
+                        char* tableEntries = (char*)this->closedDoorTableEntries;  // src: GUESS (low)
+                        if (tableEntries) {
+                            Struct_1404cd200_n* n = &((Struct_1404cd200_n*)tableEntries)[((unsigned long long)(this->closedDoorTableCapacity - 1) & hash)];  // src: GUESS (medium)
                             if (n->unk10) {
                                 Struct_1404cd200_prev* prev = 0;  // src: GUESS (medium)
                                 bool hit = true;  // src: GUESS (medium)
@@ -2414,6 +2415,7 @@ long long NavMeshObstacleManager::UpdateObstacle(Struct_1404cdfb0* recSlot /* sr
 }
 
 // sub_1404ce230  name: NavMeshObstacleManager::UpdateObstaclesForReference  // src: LE_MAP (?UpdateObstaclesForReference@NavMeshObstacleManager@@AAEXIPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404ce230: updates cell/object entries in scatter tables, refreshes bounds-based array links
 void NavMeshObstacleManager::UpdateObstaclesForReference(unsigned int key /* src: GUESS (medium) */, TESObjectREFR* out /* src: GUESS (low) */) {
     SKD_FN(1404ce230);
@@ -2552,18 +2554,18 @@ void NavMeshObstacleManager::UpdateObstaclesForReference(unsigned int key /* src
                 char** end = cur + count;
                 if (cur != end) {
                     do {
-                        unsigned long long id1 = BSNavmesh_QNavmeshInfo(*cur + 0x28);
-                        ObstacleTaskData* target = ::NavMeshObstacleManager_GetTaskForNavMesh(this, (unsigned*)id1);
+                        unsigned long long navmeshInfo = BSNavmesh_QNavmeshInfo(*cur + 0x28);
+                        ObstacleTaskData* target = ::NavMeshObstacleManager_GetTaskForNavMesh(this, (unsigned*)navmeshInfo);
                         target->AddOperation((Struct_1404cdfb0*)elemSlot, 0x11);  // src: GUESS (low)
 
-                        unsigned long long id2 = BSNavmesh_QNavmeshInfo(*cur + 0x28);
+                        unsigned long long arrayInfo = BSNavmesh_QNavmeshInfo(*cur + 0x28);
                         Struct_1404ce230_arr* arr = (Struct_1404ce230_arr*)(*elemSlot + 0xA0);  // src: GUESS (low)
                         unsigned int idx;
                         {
                             IAllocatorFunctor_1404ce230 fn(((char*)arr));
                             idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1404ce230* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)((unsigned*)&arr->unk10, &fn, arr->unk08, 8);
                         }
-                        *(unsigned long long*)(*(char**)arr + 8ULL * idx) = id2;
+                        *(unsigned long long*)(*(char**)arr + 8ULL * idx) = arrayInfo;
                         ++cur;
                     } while (cur != end);
                 }
@@ -2839,31 +2841,32 @@ void NavMeshObstacleManager::QueueUpdateAllObstacle() {
 }
 
 // sub_1404ca3e0  name: NavMeshObstacleManager::PrintDebugText  // src: FO4_PDB (?PrintDebugText@NavMeshObstacleManager@@QEAAXPEAVIDebugText@@@Z, matched within its source file (tools: small pool), confidence: medium: score 20.3, gap 20.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404ca3e0: dumps background tasks, next batch, nearby cell navmeshes, and current obstacles
-int NavMeshObstacleManager::PrintDebugText(char* a2) {
+int NavMeshObstacleManager::PrintDebugText(char* output /* src: GUESS (medium) */) {
     SKD_FN(1404ca3e0);
-    Struct_1404ca3e0_a1* a1 = (Struct_1404ca3e0_a1*)this;
+    Struct_1404ca3e0_a1* manager = (Struct_1404ca3e0_a1*)this;
     typedef void (*LogFn)(void*, unsigned int, unsigned int, const char*, ...);
     typedef void (*VFunc10)(void*, unsigned int, unsigned int);
 
-    (*(LogFn*)(*(char**)a2 + 0x30))(a2, 0, 1, str_BackgroundTasks);
+    (*(LogFn*)(*(char**)output + 0x30))(output, 0, 1, str_BackgroundTasks);
 
-    for (unsigned int i = 0; i < a1->unk1E8; ++i) {
-        void** arr = (void**)a1->unk1D8;
-        ObstacleTaskData_PrintDebugText(arr[i], 0, a2);
+    for (unsigned int i = 0; i < manager->unk1E8; ++i) {
+        void** arr = (void**)manager->unk1D8;
+        ObstacleTaskData_PrintDebugText(arr[i], 0, output);
     }
 
-    (*(VFunc10*)(*(char**)a2 + 0x10))(a2, 0, 3);
-    (*(LogFn*)(*(char**)a2 + 0x30))(a2, 0, 1, str_NextBatch);
+    (*(VFunc10*)(*(char**)output + 0x10))(output, 0, 3);
+    (*(LogFn*)(*(char**)output + 0x30))(output, 0, 1, str_NextBatch);
 
-    char* ctx = a2;
+    char* ctx = output;
     BatchEntry* cur = nullptr;
     BatchEntry* end = nullptr;
-    BatchEntry* table = (BatchEntry*)a1->unk1D0;
+    BatchEntry* table = (BatchEntry*)manager->unk1D0;
     BatchEntry* stop;
 
     if (table) {
-        end = table + a1->unk1B4;
+        end = table + manager->unk1B4;
         bool found = false;
         cur = table;
         do {
@@ -2874,19 +2877,19 @@ int NavMeshObstacleManager::PrintDebugText(char* a2) {
             else
                 ++cur;
         } while (!found);
-        stop = table ? (table + a1->unk1B4) : nullptr;
+        stop = table ? (table + manager->unk1B4) : nullptr;
     } else {
         stop = nullptr;
     }
 
     while (cur != stop) {
-        ObstacleTaskData_PrintDebugText(cur->val, 0, a2);
+        ObstacleTaskData_PrintDebugText(cur->val, 0, output);
         do {
             ++cur;
         } while (cur < end && !cur->next);
     }
 
-    (*(LogFn*)(*(char**)a2 + 0x30))(a2, 2, 1, str_CurrentNavmeshes);
+    (*(LogFn*)(*(char**)output + 0x30))(output, 2, 1, str_CurrentNavmeshes);
 
     if (g_tes->GetCurrentCell()) {
         int cellY;
@@ -2947,7 +2950,7 @@ int NavMeshObstacleManager::PrintDebugText(char* a2) {
                                                 }
                                                 Struct_1404ca3e0_nm* nm = (Struct_1404ca3e0_nm*)navMesh.p;
                                                 unsigned int formId = nm->unk14;
-                                                (*(LogFn*)(*(char**)a2 + 0x30))(a2, 2, 1, str_NavmeshX_copy2, formId);
+                                                (*(LogFn*)(*(char**)output + 0x30))(output, 2, 1, str_NavmeshX_copy2, formId);
 
                                                 unsigned int obsCount = nm->unk108;
                                                 for (unsigned int k = 0; k < obsCount; ++k) {
@@ -2965,10 +2968,10 @@ int NavMeshObstacleManager::PrintDebugText(char* a2) {
                                                         fmt = str_ObstacleXDELETED;
                                                     }
                                                     if (fmt) {
-                                                        Struct_1404ca3e0_p18* p18 = ((Struct_1404ca3e0_p*)obs.p)->unk18;
-                                                        Struct_1404ca3e0_cell* p10 = p18->unk10;
-                                                        unsigned int obsId = p10->unk10;
-                                                        (*(LogFn*)(*(char**)a2 + 0x30))(a2, 2, 1, fmt, obsId);
+                                                        Struct_1404ca3e0_p18* obstacleOwner = ((Struct_1404ca3e0_p*)obs.p)->unk18;
+                                                        Struct_1404ca3e0_cell* ownerRecord = obstacleOwner->unk10;
+                                                        unsigned int obsId = ownerRecord->unk10;
+                                                        (*(LogFn*)(*(char**)output + 0x30))(output, 2, 1, fmt, obsId);
                                                     }
                                                 }
                                             }
@@ -2985,8 +2988,8 @@ int NavMeshObstacleManager::PrintDebugText(char* a2) {
         }
     }
 
-    (*(LogFn*)(*(char**)a2 + 0x30))(a2, 1, 3, str_CurrentObstacles);
-    return sub_1404d1910((char*)&a1->unk18, &ctx);
+    (*(LogFn*)(*(char**)output + 0x30))(output, 1, 3, str_CurrentObstacles);
+    return sub_1404d1910((char*)&manager->unk18, &ctx);
 }
 
 // sub_1404cad50  name: NavMeshObstacleManager::IsDoorInLists  // src: FO4_PDB (?IsDoorInLists@NavMeshObstacleManager@@QEBA_NPEAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 6.9)

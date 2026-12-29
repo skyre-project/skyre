@@ -179,6 +179,7 @@ extern "C" void BSStringT_Assign(MarketplaceContentEntry* a, const void* b);  //
 extern "C" void DecodeXMLEntities(void* a, void* b);  // 1415c0520
 extern "C" void BSStringUtil_ReplaceBrTagsWithNewlines(void* a, void* b);  // 1415c0870
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (medium) */, MarketplaceContentEntry* out /* src: GUESS (medium) */) {
     __m128i def_str = _mm_load_si128(&kInt4_0_0_f_0);  // src: GUESS (low)
 
@@ -191,8 +192,8 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     s_m50.buf[0] = 0;
 
     const char* empty_s = str_Empty_19;  // src: GUESS (medium)
-    const char* p8 = self->unk08.data;  // src: GUESS (low)
-    if (!p8) p8 = empty_s;
+    const char* rawText = self->unk08.data;  // src: GUESS (low)
+    if (!rawText) rawText = empty_s;
 
     Str s_98;  // src: GUESS (low)
     _mm_storeu_si128((__m128i*)&s_98.size, def_str);
@@ -201,9 +202,9 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     size_t len = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (low)
     do {
         ++len;
-    } while (p8[len] != 0);
+    } while (rawText[len] != 0);
 
-    std_string_assign_0d1b0((long long*)&s_98, p8, len);
+    std_string_assign_0d1b0((long long*)&s_98, rawText, len);
     BSStringUtil_ReplaceBrTagsWithNewlines(&s_98, &s_b8);
     FreeStdStr(s_98);
 
@@ -212,13 +213,13 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     if (s_m50.cap >= 0x10) p_m50 = s_m50.ptr;
     BSStringT_Assign(out, p_m50);
 
-    const char* p18 = self->unk18.data;  // src: GUESS (low)
-    if (!p18) p18 = empty_s;
-    sub_1415bda30((char*)out, p18);
+    const char* titleText = self->unk18.data;  // src: GUESS (low)
+    if (!titleText) titleText = empty_s;
+    sub_1415bda30((char*)out, titleText);
 
-    const char* p38 = self->unk38.data;  // src: GUESS (low)
-    if (!p38) p38 = empty_s;
-    AssignCString((char*)out, p38);
+    const char* authorText = self->unk38.data;  // src: GUESS (low)
+    if (!authorText) authorText = empty_s;
+    AssignCString((char*)out, authorText);
 
     sub_1415bd940((char*)out, (*(float*)&self->unk154));
     sub_1415bd910((char*)out, self->unk158);
@@ -241,10 +242,10 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
 
     for (uint32_t i = 0; i < arr_m80.size; ++i) {  // src: GUESS (low)
         PairStr* item = (PairStr*)((Struct_14058b1d0_data_el*)arr_m80.data)[(uint64_t)i].unk00;  // src: GUESS (low)
-        const char* s2 = item->s2.data ? item->s2.data : empty_s;  // src: GUESS (low)
-        AddUniqueStringToVector(out, s2);
-        const char* s1 = item->s1.data ? item->s1.data : empty_s;  // src: GUESS (low)
-        if (_stricmp(s1, "Work-In-Progress") == 0) {
+        const char* pairSecond = item->s2.data ? item->s2.data : empty_s;  // src: GUESS (low)
+        AddUniqueStringToVector(out, pairSecond);
+        const char* pairFirst = item->s1.data ? item->s1.data : empty_s;  // src: GUESS (low)
+        if (_stricmp(pairFirst, "Work-In-Progress") == 0) {
             sub_1415bd790((char*)out, 1);
         }
     }
@@ -259,16 +260,16 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
         sub_1415bd950((char*)out, *(uint32_t*)&self->unk298);
     }
 
-    Rec* r13 = (Rec*)((Struct_14058b1d0_self_2*)self)->unkD0;  // src: GUESS (medium)
+    Rec* fileRecord = (Rec*)((Struct_14058b1d0_self_2*)self)->unkD0;  // src: GUESS (medium)
     Rec base_rec;  // src: GUESS (medium)
-    base_rec.f0 = r13->f0;
-    base_rec.f4 = r13->f4;
+    base_rec.f0 = fileRecord->f0;
+    base_rec.f4 = fileRecord->f4;
     base_rec.s1.data = nullptr;
     base_rec.s1.len_cap = 0;
-    BSString_Set_0d710(&base_rec.s1, r13->s1.data ? r13->s1.data : empty_s, 0);
+    BSString_Set_0d710(&base_rec.s1, fileRecord->s1.data ? fileRecord->s1.data : empty_s, 0);
     base_rec.s2.data = nullptr;
     base_rec.s2.len_cap = 0;
-    BSString_Set_0d710(&base_rec.s2, r13->s2.data ? r13->s2.data : empty_s, 0);
+    BSString_Set_0d710(&base_rec.s2, fileRecord->s2.data ? fileRecord->s2.data : empty_s, 0);
 
     Str s_loop;  // src: GUESS (low)
     s_loop.size = 0;
@@ -338,11 +339,11 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
 
     if (self->isBundle == 0) {
         Rec tmp1;  // src: GUESS (low)
-        BSPlatform_ContentId_ContentId_Copy(&tmp1, r13);
+        BSPlatform_ContentId_ContentId_Copy(&tmp1, fileRecord);
         if (InstalledContent_HasEntry(g_pInstalledContent, (char*)&tmp1)) {
             sub_1415bd8a0((char*)out, 1);
             Rec tmp2;  // src: GUESS (low)
-            BSPlatform_ContentId_ContentId_Copy(&tmp2, r13);
+            BSPlatform_ContentId_ContentId_Copy(&tmp2, fileRecord);
             char buf_130[24];  // src: GUESS (low)
             sub_140a68d70(g_Main_Init_ptr, (int*)buf_130, &tmp2);
             char buf_118[24];  // src: GUESS (low)
@@ -414,11 +415,11 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     out->unkE8 = self->isBundle;
 
     Rec tmp_198;  // src: GUESS (low)
-    BSPlatform_ContentId_ContentId_Copy(&tmp_198, r13);
+    BSPlatform_ContentId_ContentId_Copy(&tmp_198, fileRecord);
     uint8_t flag_860 = 0;  // src: GUESS (low)
     if ((uint8_t)sub_140a69070(g_Main_Init_ptr, (char*)&tmp_198)) {
         Rec tmp_1c0;  // src: GUESS (low)
-        BSPlatform_ContentId_ContentId_Copy(&tmp_1c0, r13);
+        BSPlatform_ContentId_ContentId_Copy(&tmp_1c0, fileRecord);
         if (!(uint8_t)sub_140a691e0(g_Main_Init_ptr, (char*)&tmp_1c0)) {
             flag_860 = 1;
         }
@@ -429,7 +430,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     sub_1415bd7c0((char*)out, self->unk138);
 
     Rec tmp_1e8;  // src: GUESS (low)
-    BSPlatform_ContentId_ContentId_Copy(&tmp_1e8, r13);
+    BSPlatform_ContentId_ContentId_Copy(&tmp_1e8, fileRecord);
     Opaque_14058b1d0_res_f30* res_f30 = (Opaque_14058b1d0_res_f30*)sub_140a68f30(g_Main_Init_ptr, &tmp_1e8);  // src: GUESS (low)
     if (res_f30) {
         sub_1415bd7c0((char*)out, (uint64_t)res_f30);
@@ -439,22 +440,22 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     sub_1415bd9e0((char*)out, self->unk106);
     sub_1415bd9f0((char*)out, self->unk107);
 
-    uint8_t v108 = self->unk108;  // src: GUESS (low)
-    if (!v108) {
+    uint8_t enabledFlag = self->unk108;  // src: GUESS (low)
+    if (!enabledFlag) {
         Rec tmp_70;  // src: GUESS (low)
-        tmp_70.f0 = r13->f0;
-        tmp_70.f4 = r13->f4;
+        tmp_70.f0 = fileRecord->f0;
+        tmp_70.f4 = fileRecord->f4;
         tmp_70.s1.data = nullptr;
         tmp_70.s1.len_cap = 0;
-        BSString_Set_0d710(&tmp_70.s1, r13->s1.data ? r13->s1.data : empty_s, 0);
+        BSString_Set_0d710(&tmp_70.s1, fileRecord->s1.data ? fileRecord->s1.data : empty_s, 0);
         tmp_70.s2.data = nullptr;
         tmp_70.s2.len_cap = 0;
-        BSString_Set_0d710(&tmp_70.s2, r13->s2.data ? r13->s2.data : empty_s, 0);
-        v108 = sub_140604670((char*)&tmp_70, (*(char**)&self->unkF8));
+        BSString_Set_0d710(&tmp_70.s2, fileRecord->s2.data ? fileRecord->s2.data : empty_s, 0);
+        enabledFlag = sub_140604670((char*)&tmp_70, (*(char**)&self->unkF8));
         BSPlatform_ContentId_dtor((char*)&tmp_70);
     }
-    out->unkE5 = v108;
-    if (v108 && out->unkDB == 0 && out->unkC8 == 0) {
+    out->unkE5 = enabledFlag;
+    if (enabledFlag && out->unkDB == 0 && out->unkC8 == 0) {
         sub_1415bd8d0((char*)out, 1);
     }
 

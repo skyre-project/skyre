@@ -88,7 +88,7 @@ extern "C" long long MergeSortLinkedList_1d8d0(Struct_14051da40_slot* slot, Stru
 extern "C" void sub_14051fc10(void* mgr, void* job);
 
 // body: MUDCRAB (unmapped/support/FreeFunction_51da40.cpp)
-extern "C" void sub_14051da40(Struct_14051da40_slot* mgr /* src: GUESS (medium) */, Struct_14051da40_jobCtx* ctx /* src: GUESS (low) */, long long a3) {
+extern "C" void sub_14051da40(Struct_14051da40_slot* mgr /* src: GUESS (medium) */, Struct_14051da40_jobCtx* ctx /* src: GUESS (low) */, long long sortOrder /* src: GUESS (low) */) {
     Struct_14051da40_mgr_2* pool = (Struct_14051da40_mgr_2*)mgr;
     unsigned int slotIdx /* src: GUESS (medium) */;
     unsigned int nextIdx;
@@ -110,7 +110,7 @@ extern "C" void sub_14051da40(Struct_14051da40_slot* mgr /* src: GUESS (medium) 
             *ppTail = pMoreHead;
             ppTail = ppMoreTail;
         }
-        MergeSortLinkedList_1d8d0(slot, &pList, a3);
+        MergeSortLinkedList_1d8d0(slot, &pList, sortOrder);
         Struct_14051da40_job* pNode = pList;
         while (pNode) {
             Struct_14051da40_job* pNext = pNode->unk18;

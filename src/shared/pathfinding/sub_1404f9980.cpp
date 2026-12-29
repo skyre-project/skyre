@@ -175,15 +175,16 @@ struct Elem32 {
 
 }  // namespace
 
-extern "C" uint8_t sub_1404f9980(void* a1, PathingQueryObject** a2, Struct_140502030** a3) {
-    (void)a1;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint8_t sub_1404f9980(void* ignoredPointer /* src: GUESS (low) */, PathingQueryObject** queryPtr /* src: GUESS (low) */, Struct_140502030** pathOutput /* src: GUESS (low) */) {
+    (void)ignoredPointer;
     uint8_t res = 0;
     TagScope tag(0x4B);
 
-    if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&((PathingQueryObject*)(*a2))->pos.x)) {
+    if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&((PathingQueryObject*)(*queryPtr))->pos.x)) {
         RefGuard ref;
         uint16_t idx = 0xFFFF;
-        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&((PathingQueryObject*)(*a2))->pos.x, &ref.p, &idx)) {
+        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&((PathingQueryObject*)(*queryPtr))->pos.x, &ref.p, &idx)) {
             PosInfo info1;
             info1.x = 0.0f;
             info1.y = 0.0f;
@@ -205,9 +206,9 @@ extern "C" uint8_t sub_1404f9980(void* a1, PathingQueryObject** a2, Struct_14050
                 BSTArrayBase_InitialReserve(&arr2.arr.size, &func2.vptr, 0x20, 0x18);
             }
 
-            if (NavMeshSearchClosePoint_BuildNodePath(big.buf, a2, &info1, &arr1.arr, &arr2.arr)) {
-                PathingQueryObject* p2 = *a2;
-                if (!p2->useGoalPoint) {
+            if (NavMeshSearchClosePoint_BuildNodePath(big.buf, queryPtr, &info1, &arr1.arr, &arr2.arr)) {
+                PathingQueryObject* targetQuery = *queryPtr;
+                if (!targetQuery->useGoalPoint) {
                     Elem32* elem = (Elem32*)(arr1.arr.alloc.data)[arr1.arr.size - 1].unk00;
                     Struct_1404f9980_mesh* mesh = elem->mesh;
                     uint32_t triIdx = elem->tri;
@@ -218,22 +219,22 @@ extern "C" uint8_t sub_1404f9980(void* a1, PathingQueryObject** a2, Struct_14050
                     uint16_t* triPtr = (uint16_t*)(mesh->unk28)[triIdx].unk00;
 
                     float* vbase0 = (float*)mesh->unk10;
-                    uint32_t v0 = triPtr[0] * 3;
-                    verts[0] = vbase0[v0];
-                    verts[1] = vbase0[v0 + 1];
-                    verts[2] = vbase0[v0 + 2];
+                    uint32_t offsetA = triPtr[0] * 3;
+                    verts[0] = vbase0[offsetA];
+                    verts[1] = vbase0[offsetA + 1];
+                    verts[2] = vbase0[offsetA + 2];
 
                     float* vbase1 = (float*)mesh->unk10;
-                    uint32_t v1 = triPtr[1] * 3;
-                    verts[3] = vbase1[v1];
-                    verts[4] = vbase1[v1 + 1];
-                    verts[5] = vbase1[v1 + 2];
+                    uint32_t offsetB = triPtr[1] * 3;
+                    verts[3] = vbase1[offsetB];
+                    verts[4] = vbase1[offsetB + 1];
+                    verts[5] = vbase1[offsetB + 2];
 
                     float* vbase2 = (float*)mesh->unk10;
-                    uint32_t v2 = triPtr[2] * 3;
-                    verts[6] = vbase2[v2];
-                    verts[7] = vbase2[v2 + 1];
-                    verts[8] = vbase2[v2 + 2];
+                    uint32_t offsetC = triPtr[2] * 3;
+                    verts[6] = vbase2[offsetC];
+                    verts[7] = vbase2[offsetC + 1];
+                    verts[8] = vbase2[offsetC + 2];
 
                     BSNavmeshMath_RandomPointOnTriangle(&verts[0], &verts[3], &verts[6], center);
 
@@ -246,20 +247,20 @@ extern "C" uint8_t sub_1404f9980(void* a1, PathingQueryObject** a2, Struct_14050
 
                     {
                         RecGuard rec(&info2);
-                        PathingQueryObject* dstObj = *a2;
+                        PathingQueryObject* dstObj = *queryPtr;
                         uint8_t savedByte = dstObj->unk83;
                         BSPathingLocation_assign((Rec*)&dstObj->flags, &rec.r);
                         dstObj->unk83 = savedByte;
                     }
-                    p2 = *a2;
+                    targetQuery = *queryPtr;
                 }
 
-                Struct_1411b6f20* arg2 = (Struct_1411b6f20*)(&p2->pos.x);
-                PathBuilderFlight_AppendWaypoint((char*)*a3, arg2);
-                PathBuilderFlight_AppendWaypoint((char*)*a3, arg2);
-                BSPathingSolution_SetLoadedVirtualNodeIndices((char*)*a3, nullptr, (char*)1);
-                BSTArray_Add_f9830(*a3, arg2, NiPoint3_ZERO);
-                BSTArray_Add_f9830(*a3, arg2, NiPoint3_ZERO);
+                Struct_1411b6f20* endPoint = (Struct_1411b6f20*)(&targetQuery->pos.x);
+                PathBuilderFlight_AppendWaypoint((char*)*pathOutput, endPoint);
+                PathBuilderFlight_AppendWaypoint((char*)*pathOutput, endPoint);
+                BSPathingSolution_SetLoadedVirtualNodeIndices((char*)*pathOutput, nullptr, (char*)1);
+                BSTArray_Add_f9830(*pathOutput, endPoint, NiPoint3_ZERO);
+                BSTArray_Add_f9830(*pathOutput, endPoint, NiPoint3_ZERO);
                 res = 1;
             }
         }

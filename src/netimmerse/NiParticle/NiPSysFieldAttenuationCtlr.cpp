@@ -176,10 +176,10 @@ L6:
 
 // sub_140fafb90  name: NiPSysFieldAttenuationCtlr::~NiPSysFieldAttenuationCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysFieldAttenuationCtlr, by order between named slots)
 // sub_140fafb90: run sub_140fa0ab0(this); if (flag & 1) sub_1415a743c(this, 0x60); return this.
-NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::DeletingDtor(unsigned int a2) {
+NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fafb90);
     ((NiPSysModifierCtlr*)this)->Destruct();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x60);
     return this;
 }

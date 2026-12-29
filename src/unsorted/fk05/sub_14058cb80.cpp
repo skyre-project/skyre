@@ -91,8 +91,9 @@ struct Obj170 {
 };
 }  // namespace
 
-extern "C" void sub_14058cb80(Vec* a1, const StrList* a2) {
-    if (a2->count == 0)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14058cb80(Vec* output /* src: GUESS (medium) */, const StrList* wantedNames /* src: GUESS (medium) */) {
+    if (wantedNames->count == 0)
         return;
 
     TreeNode* node = g_pNode->left;
@@ -100,22 +101,22 @@ extern "C" void sub_14058cb80(Vec* a1, const StrList* a2) {
         return;
 
     do {
-        TreeVal* v6 = node->val;
-        if (v6->flag8E != 0) {
+        TreeVal* entry = node->val;
+        if (entry->flag8E != 0) {
             bool matched;
             {
                 const char* s = str_141b58020;
-                if (v6->name)
-                    s = v6->name;
+                if (entry->name)
+                    s = entry->name;
                 Obj170 obj{TempBSStr(s)};
                 if (sub_1415bd060(obj.pad)) {
                     unsigned int i = 0;
-                    if (a2->count > 0) {
+                    if (wantedNames->count > 0) {
                         StdStr* end = obj.end;
                         for (;;) {
                             const char* target = str_141b58020;
-                            if (a2->data[i].data)
-                                target = a2->data[i].data;
+                            if (wantedNames->data[i].data)
+                                target = wantedNames->data[i].data;
                             StdStr* cur = obj.begin;
                             if (cur != end) {
                                 for (;;) {
@@ -130,7 +131,7 @@ extern "C" void sub_14058cb80(Vec* a1, const StrList* a2) {
                                         break;
                                 }
                             }
-                            if (++i >= a2->count)
+                            if (++i >= wantedNames->count)
                                 goto not_found;
                         }
                     found:
@@ -145,16 +146,16 @@ extern "C" void sub_14058cb80(Vec* a1, const StrList* a2) {
 
             if (matched) {
                 const char* s = str_141b58020;
-                if (v6->name)
-                    s = v6->name;
+                if (entry->name)
+                    s = entry->name;
                 Obj170 obj{TempBSStr(s)};
                 if (sub_1415bd060(obj.pad)) {
-                    char* curEnd = a1->end;
-                    if (a1->cap == curEnd) {
-                        vector_Emplace_reallocate_1de30(a1, (MarketplaceContent*)curEnd, (MarketplaceContent*)obj.pad);
+                    char* curEnd = output->end;
+                    if (output->cap == curEnd) {
+                        vector_Emplace_reallocate_1de30(output, (MarketplaceContent*)curEnd, (MarketplaceContent*)obj.pad);
                     } else {
                         sub_14011e4b0((MarketplaceContent*)curEnd, obj.pad);
-                        a1->end += 0x170;
+                        output->end += 0x170;
                     }
                 }
             }

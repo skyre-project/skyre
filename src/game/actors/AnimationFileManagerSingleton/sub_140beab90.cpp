@@ -50,6 +50,7 @@ extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned int n);  // 1
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned char sub_140beab90(Struct_140beab90_entries* entries /* src: GUESS (medium) */,
                                        s64* key /* src: GUESS (medium) */) {
     unsigned char found;  // src: GUESS (high) return value
@@ -91,8 +92,8 @@ extern "C" unsigned char sub_140beab90(Struct_140beab90_entries* entries /* src:
                 entries->unk10 = newCount;
                 hole = index;
                 if (index < (newCount >> 1)) {
-                    s64* v13 = (s64*)(offset + entries->unk00);
-                    slot = v13;
+                    s64* shiftPtr = (s64*)(offset + entries->unk00);
+                    slot = shiftPtr;
                     if (slot) {
                         moved = *(V128*)slot;
                         movedKey = *slot;

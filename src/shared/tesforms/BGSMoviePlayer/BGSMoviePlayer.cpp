@@ -204,14 +204,15 @@ void* BGSMoviePlayer::Destruct() {
 }
 
 // sub_1406447f0  name: BGSMoviePlayer::MuteAudio  // src: COMMONLIB (vtable slot 0x1: void MuteAudio() override)
-// sub_1406447f0: looks up index 0x91; if found, calls sub_140cd48e0 on result+0x30 and returns sub_140cd48f0(&v1,0), else returns null.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1406447f0: looks up index 0x91; if found, calls sub_140cd48e0 on result+0x30 and returns sub_140cd48f0(&soundHandle,0), else returns null.
 void BGSMoviePlayer::MuteAudio() {
     SKD_FN(1406447f0);
     TESForm* result = BGSDefaultObjectManager_GetDefaultObject(0x91);
     if (result) {
-        unsigned long long v1;  // sub_140cd48e0 stores a qword
-        InitPointerHolder((char*)&v1, (char*)((Struct_1406447f0_result*)result)->unk30);
-        return (void)(BSSoundCategoryHandle_Pause((char*)&v1, 0));
+        unsigned long long soundHandle;  // sub_140cd48e0 stores a qword
+        InitPointerHolder((char*)&soundHandle, (char*)((Struct_1406447f0_result*)result)->unk30);
+        return (void)(BSSoundCategoryHandle_Pause((char*)&soundHandle, 0));
     }
     return (void)(((char*)result));
 }

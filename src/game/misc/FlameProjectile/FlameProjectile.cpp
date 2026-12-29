@@ -395,6 +395,7 @@ void FlameProjectile::Process3D() {
 }
 
 // sub_1407ea750  name: FlameProjectile::RunTargetPick  // src: COMMONLIB (vtable slot 0xb7: bool RunTargetPick() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407ea750 (FlameProjectile): casts 4 rays (3 spread targets from sub_1407fc470 + the straight end point) through
 // the cell's bhkWorld with an all-hits collector, keeps the shortest hit distance and feeds distance / range to the
 // animation graph variable DAT_14219e4d0. Returns true when any ray hit.
@@ -402,10 +403,10 @@ void FlameProjectile::Process3D() {
 // 8 inline hkpWorldRayCastOutput (0x60 each) right behind it at rbp+0xB0).
 char FlameProjectile::RunTargetPick() {
     SKD_FN(1407ea750);
-    TESObjectCELL* c60 = this->parentCell;  // src: GUESS (medium)
-    if (!c60)
+    TESObjectCELL* cell = this->parentCell;  // src: GUESS (medium)
+    if (!cell)
         return false;
-    bhkWorld* world = c60->GetbhkWorld();  // src: GUESS (medium) bhkWorld of the cell
+    bhkWorld* world = cell->GetbhkWorld();  // src: GUESS (medium) bhkWorld of the cell
     if (!world)
         return false;
 
@@ -463,12 +464,12 @@ char FlameProjectile::RunTargetPick() {
         filter = (next << 16) | (filter & 0x7Fu);
     }
 
-    Struct_1407ea750* c118 = this->unk118;
-    if (c118) {
-        Opaque_1407ea750_p10* p10 = (Opaque_1407ea750_p10*)c118->unk10;
+    Struct_1407ea750* targetHolder = this->unk118;
+    if (targetHolder) {
+        Opaque_1407ea750_p10* targetPick = (Opaque_1407ea750_p10*)targetHolder->unk10;
         void* cur = pick->unkA0;  // src: GUESS (low)
-        if (p10)
-            cur = p10;
+        if (targetPick)
+            cur = targetPick;
         pick->unkA0 = cur;
     }
 
@@ -484,12 +485,12 @@ char FlameProjectile::RunTargetPick() {
         }
     }
     unsigned rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium) random value
-    Struct_1407ea750_c40* c40 = (Struct_1407ea750_c40*)this->data.objectReference;
-    float f8c = c40->unk8C;  // src: GUESS (low)
+    Struct_1407ea750_c40* projectileData = (Struct_1407ea750_c40*)this->data.objectReference;
+    float f8c = projectileData->unk8C;  // src: GUESS (low)
     float f1e4 = this->coneAngle;  // src: GUESS (low)
-    float f48 = this->data.angle.x;  // src: GUESS (low)
+    float pitchAngle = this->data.angle.x;  // src: GUESS (low)
     float rndScaled = (float)(unsigned long long)rnd * kFloat_1p462918em9;  // mov eax,eax; cvtsi2ss xmm0,rax
-    Projectile_GetConeEndpoints(targets, 3, origin, this->data.angle.z, f48, f1e4, f8c, rndScaled);
+    Projectile_GetConeEndpoints(targets, 3, origin, this->data.angle.z, pitchAngle, f1e4, f8c, rndScaled);
 
     float maxRange = this->range;  // src: GUESS (medium) max pick distance
     float reach = maxRange - this->distanceMoved;  // src: GUESS (low)
@@ -681,7 +682,7 @@ L19:
 
 // sub_1407eb270  name: FlameProjectile::AddImpact  // src: COMMONLIB (vtable slot 0xbd: void AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::int32_t a_arg6, std::uint32_t a_arg7) override)
 // sub_1407eb270: Projectile::AddImpact (checks shooter/duplicate impact, then delegates to sub_140800410)
-long long FlameProjectile::AddImpact_1407eb270(TESObjectREFR* reference, int* a3, int* a4, long long a5, unsigned a6, bool a7) {
+long long FlameProjectile::AddImpact_1407eb270(TESObjectREFR* reference, int* targetLoc /* src: GUESS (medium) */, int* velocity /* src: GUESS (medium) */, long long collidable /* src: GUESS (medium) */, unsigned a6, bool a7) {
     SKD_FN(1407eb270);
     Projectile* projectile = (Projectile*)this;
     long long result = 0;
@@ -690,10 +691,10 @@ long long FlameProjectile::AddImpact_1407eb270(TESObjectREFR* reference, int* a3
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&shooterHandle, &shooter.p);
 
     if (!reference || (char*)reference != shooter.p) {
-        if (Projectile_IsValidImpact(reference, (char*)a5, projectile, projectile->data.objectReference)) {
+        if (Projectile_IsValidImpact(reference, (char*)collidable, projectile, projectile->data.objectReference)) {
             ImpactListNode* node = (ImpactListNode*)&projectile->impacts;  // src: GUESS (confidence: low) (read off the code: member Projectile*)
             if (!node) {
-                return projectile->Projectile::AddImpact(reference, a3, a4, a5, a6, (unsigned char)a7);
+                return projectile->Projectile::AddImpact(reference, targetLoc, velocity, collidable, a6, (unsigned char)a7);
             }
             while (node->next || node->item) {
                 RefGuard entryRef;
@@ -713,7 +714,7 @@ long long FlameProjectile::AddImpact_1407eb270(TESObjectREFR* reference, int* a3
                     break;
                 }
             }
-            result = projectile->Projectile::AddImpact(reference, a3, a4, a5, a6, (unsigned char)a7);
+            result = projectile->Projectile::AddImpact(reference, targetLoc, velocity, collidable, a6, (unsigned char)a7);
         }
     }
     return result;

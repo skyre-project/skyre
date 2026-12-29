@@ -122,25 +122,25 @@ extern "C" char DAT_141acaf68[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1412419a0  name: GroundPathPathingNodeGenerator::GenerateNodesForArc  // src: FO4_PDB (GroundPathPathingNodeGenerator::GenerateNodesForArc, grow rv6 G2)
-// Range-gated steering helper: with d = sub_141244080(a2), out of the [a1->limits] band hands everything to sub_1412431f0;
-// otherwise runs sub_141243d70 and, on success, pushes the resulting 3-vector (x/y swapped+negated by a2+0x10, scaled by
-// a3[0x10] * 3.0, z from DAT_14331c460 * scale) through sub_141242160.
-long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* a2, char* a3, Struct_141243470* a4, long long a5) {
+// Range-gated steering helper: with d = sub_141244080(startPoint), out of the [a1->limits] band hands everything to sub_1412431f0;
+// otherwise runs sub_141243d70 and, on success, pushes the resulting 3-vector (x/y swapped+negated by startPoint+0x10, scaled by
+// endPoint[0x10] * 3.0, z from DAT_14331c460 * scale) through sub_141242160.
+long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* startPoint /* src: GUESS (low) */, char* endPoint /* src: GUESS (low) */, Struct_141243470* a4, long long a5) {
     SKD_FN(1412419a0);
     clib::BSScrapArray<void>* ctx = (clib::BSScrapArray<void>*)this->outNodes;  // src: GUESS (medium) [retyped ctx -> clib::BSScrapArray<void>: GUESS (confidence: medium), read off the code]
     float* limits = (float*)this->arcParameters;  // src: GUESS (medium)
     char vecBuf[16];  // src: GUESS (medium) {ctx, &((char*)this)-homeslot} / out vector {x, y, z}
     *(char**)(vecBuf) = (char*)ctx;
     ((Struct_1412419a0_vecBuf*)vecBuf)->unk08 = (char*)&((char*)this);
-    float dist = AngleSinCosArc_GetAngleLength(a2);  // src: GUESS (medium)
-    if ((dist > limits[0] && limits[1] < ((Struct_1412419a0_a3*)a3)->unk10) || dist > limits[2])
-        return sub_1412431f0(vecBuf, a3, a2, (long long)a4, a5, limits[3]);
+    float dist = AngleSinCosArc_GetAngleLength(startPoint);  // src: GUESS (medium)
+    if ((dist > limits[0] && limits[1] < ((Struct_1412419a0_a3*)endPoint)->unk10) || dist > limits[2])
+        return sub_1412431f0(vecBuf, endPoint, startPoint, (long long)a4, a5, limits[3]);
     Loc loc;  // src: GUESS (medium)
     loc.q = 0;
     loc.r = 0;
-    unsigned char ok = FindArcMidPoint(a3, a2, (long long)a4, vecBuf, &loc);  // src: GUESS (medium)
+    unsigned char ok = FindArcMidPoint(endPoint, startPoint, (long long)a4, vecBuf, &loc);  // src: GUESS (medium)
     if (ok) {
-        bool negateX = ((Struct_1412419a0_a2*)a2)->unk10 == 0;  // src: GUESS (low)
+        bool negateX = ((Struct_1412419a0_a2*)startPoint)->unk10 == 0;  // src: GUESS (low)
         Loc locCopy;  // src: GUESS (medium)
         locCopy.p = loc.p;
         locCopy.w = loc.w;
@@ -153,7 +153,7 @@ long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* a2, char* a3
             vx = -vx;
         else
             vy = -vy;
-        float scale = ((Struct_1412419a0_a3*)a3)->unk10 * 3.0f;  // src: GUESS (low)
+        float scale = ((Struct_1412419a0_a3*)endPoint)->unk10 * 3.0f;  // src: GUESS (low)
         float vz = g_HighProcessData_ctor_float_2 * scale;  // src: GUESS (low)
         char buf[48];  // src: GUESS (low)
         Struct_1411b6ab0* node = (Struct_1411b6ab0*)sub_1411b6760(buf, (char*)&locCopy);  // src: GUESS (low)
@@ -166,6 +166,7 @@ long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* a2, char* a3
 }
 
 // sub_141241b70  name: GroundPathPathingNodeGenerator::GenerateNodesForSegment  // src: FO4_PDB (GroundPathPathingNodeGenerator::GenerateNodesForSegment, vtable sim 0.67)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141241b70: navmesh raycast path validation helper
 bool GroundPathPathingNodeGenerator::GenerateNodesForSegment(float* startLoc /* src: GUESS (medium) */, float* endLoc /* src: GUESS (medium) */) {
     SKD_FN(141241b70);
@@ -191,10 +192,10 @@ bool GroundPathPathingNodeGenerator::GenerateNodesForSegment(float* startLoc /* 
     }
 
     float p1C = this->actorHeight;  // src: GUESS (low) (scale parameter read from this)
-    float p18 = this->actorRadius;  // src: GUESS (low) (threshold parameter read from this)
-    Struct_141241da0* f8 = (Struct_141241da0*)this->outNodes;  // src: GUESS (low) (context pointer read from this)
+    float agentRadius = this->actorRadius;  // src: GUESS (low) (threshold parameter read from this)
+    Struct_141241da0* nodeStore = (Struct_141241da0*)this->outNodes;  // src: GUESS (low) (context pointer read from this)
 
-    NavLocScrapArray state(startLoc, endLoc, dir.f, p18, fMaxDistanceFromNavmeshMult_Pathfinding * p1C, (char*)f8);  // src: GUESS (medium) (scrap array holding raycast state)
+    NavLocScrapArray state(startLoc, endLoc, dir.f, agentRadius, fMaxDistanceFromNavmeshMult_Pathfinding * p1C, (char*)nodeStore);  // src: GUESS (medium) (scrap array holding raycast state)
 
     RayInput ray;  // src: GUESS (medium) (ray start and end for navmesh cast)
     ray.startLoc = startLoc;

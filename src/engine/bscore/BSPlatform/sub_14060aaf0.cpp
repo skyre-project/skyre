@@ -71,6 +71,7 @@ struct Guard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14060aaf0(Struct_14060aaf0_table* table /* src: GUESS (medium) */,
                               Struct_14060aaf0_src* src /* src: GUESS (medium) */,
                               Struct_14060aaf0_path* path /* src: GUESS (medium) */) {
@@ -98,12 +99,12 @@ extern "C" void sub_14060aaf0(Struct_14060aaf0_table* table /* src: GUESS (mediu
                 r.b = src->unk04;
                 r.s1 = 0;
                 r.n1 = 0;
-                const char* s1 = src->unk08 ? (const char*)src->unk08 : str_Empty_19;  // src: GUESS (medium)
-                BSString_Set_0d710(&r.s1, s1, 0);
+                const char* firstText = src->unk08 ? (const char*)src->unk08 : str_Empty_19;  // src: GUESS (medium)
+                BSString_Set_0d710(&r.s1, firstText, 0);
                 r.s2 = 0;
                 r.n2 = 0;
-                const char* s2 = src->unk18 ? (const char*)src->unk18 : str_Empty_19;  // src: GUESS (medium)
-                BSString_Set_0d710(&r.s2, s2, 0);
+                const char* secondText = src->unk18 ? (const char*)src->unk18 : str_Empty_19;  // src: GUESS (medium)
+                BSString_Set_0d710(&r.s2, secondText, 0);
                 Struct_14060aaf0_entry* entry = *(Struct_14060aaf0_entry**)((char*)table->unk28 + entryOffset);  // src: GUESS (medium)
                 BSPlatform_ContentId_assign(entry->unk10, &r);
             }

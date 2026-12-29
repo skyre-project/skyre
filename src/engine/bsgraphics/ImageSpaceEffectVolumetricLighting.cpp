@@ -248,6 +248,7 @@ void ImageSpaceEffectVolumetricLighting::Teardown() {
 }
 
 // sub_14154fbc0  name: ImageSpaceEffectVolumetricLighting::Setup  // src: GUESS (confidence: medium) (by vtable slot: slot 0x2 of ImageSpaceEffect; 1 of 1 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14154fbc0: initializes shader/render pass state, allocates constant buffers, and binds resources
 __int64 ImageSpaceEffectVolumetricLighting::Init(char* ctx__p /* src: GUESS (low) */) {
     ImageSpaceManager* ctx = (ImageSpaceManager*)ctx__p;
@@ -302,11 +303,12 @@ __int64 ImageSpaceEffectVolumetricLighting::Init(char* ctx__p /* src: GUESS (low
     dst->unk00 = buf;
 
     this->SetEffectInputs(0, 1, 2, 0, 0);
-    __int64 arg3 = node ? (__int64)&node->unk90 : 0;  // src: GUESS (low)
-    return this->SetEffect(0, arg3, buf, 0);
+    __int64 nodeBase = node ? (__int64)&node->unk90 : 0;  // src: GUESS (low)
+    return this->SetEffect(0, nodeBase, buf, 0);
 }
 
 // sub_141550010  name: ImageSpaceEffectVolumetricLighting::UpdateParams  // src: GUESS (confidence: high) (by vtable slot: slot 0x7 of ImageSpaceEffect; 4 of 4 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141550010: configures shadow matrices, split constant, and light direction on constant buffer
 char ImageSpaceEffectVolumetricLighting::SetupConstantBuffer() {
     SKD_FN(141550010);
@@ -350,31 +352,31 @@ char ImageSpaceEffectVolumetricLighting::SetupConstantBuffer() {
             __m128* dst = &shadowMats[i * 3];
             char* src = (char*)((Struct_141550010_unk148_el*)shadowScene->unk148)[(size_t)i].unk00;
 
-            __m128 r0 = _mm_loadu_ps((const float*)(src + 0x00));
-            __m128 r1 = _mm_loadu_ps((const float*)(src + 0x10));
-            __m128 r2 = _mm_loadu_ps((const float*)(src + 0x20));
-            __m128 r3 = _mm_loadu_ps((const float*)(src + 0x30));
+            __m128 rowX = _mm_loadu_ps((const float*)(src + 0x00));
+            __m128 rowY = _mm_loadu_ps((const float*)(src + 0x10));
+            __m128 rowZ = _mm_loadu_ps((const float*)(src + 0x20));
+            __m128 rowW = _mm_loadu_ps((const float*)(src + 0x30));
 
-            matA.r[0] = r0;
-            matA.r[1] = r1;
-            matA.r[2] = r2;
-            matA.r[3] = r3;
+            matA.r[0] = rowX;
+            matA.r[1] = rowY;
+            matA.r[2] = rowZ;
+            matA.r[3] = rowW;
 
             float* r3f = (float*)&matA.r[3];
-            r3f[0] = _mm_cvtss_f32(r3) +
-                     ((offX * _mm_cvtss_f32(r0) + offY * _mm_cvtss_f32(r1)) + offZ * _mm_cvtss_f32(r2));
+            r3f[0] = _mm_cvtss_f32(rowW) +
+                     ((offX * _mm_cvtss_f32(rowX) + offY * _mm_cvtss_f32(rowY)) + offZ * _mm_cvtss_f32(rowZ));
             r3f[1] = r3f[1] +
-                     ((offX * _mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0x55)) +
-                       offY * _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0x55))) +
-                      offZ * _mm_cvtss_f32(_mm_shuffle_ps(r2, r2, 0x55)));
+                     ((offX * _mm_cvtss_f32(_mm_shuffle_ps(rowX, rowX, 0x55)) +
+                       offY * _mm_cvtss_f32(_mm_shuffle_ps(rowY, rowY, 0x55))) +
+                      offZ * _mm_cvtss_f32(_mm_shuffle_ps(rowZ, rowZ, 0x55)));
             r3f[2] = r3f[2] +
-                     ((offX * _mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0xAA)) +
-                       offY * _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0xAA))) +
-                      offZ * _mm_cvtss_f32(_mm_shuffle_ps(r2, r2, 0xAA)));
+                     ((offX * _mm_cvtss_f32(_mm_shuffle_ps(rowX, rowX, 0xAA)) +
+                       offY * _mm_cvtss_f32(_mm_shuffle_ps(rowY, rowY, 0xAA))) +
+                      offZ * _mm_cvtss_f32(_mm_shuffle_ps(rowZ, rowZ, 0xAA)));
             r3f[3] = r3f[3] +
-                     ((offX * _mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0xFF)) +
-                       offY * _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0xFF))) +
-                      offZ * _mm_cvtss_f32(_mm_shuffle_ps(r2, r2, 0xFF)));
+                     ((offX * _mm_cvtss_f32(_mm_shuffle_ps(rowX, rowX, 0xFF)) +
+                       offY * _mm_cvtss_f32(_mm_shuffle_ps(rowY, rowY, 0xFF))) +
+                      offZ * _mm_cvtss_f32(_mm_shuffle_ps(rowZ, rowZ, 0xFF)));
 
             D3DXMatrixTranspose_a9c78(&matB, &matA);
             memcpy_s(dst, 0x30, &matB, 0x30);

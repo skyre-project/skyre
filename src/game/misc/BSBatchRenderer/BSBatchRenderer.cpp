@@ -781,6 +781,7 @@ BSBatchRenderer* BSBatchRenderer::Construct(int passType /* src: GUESS (medium) 
 }
 
 // sub_14155eaf0  name: BSBatchRenderer::~BSBatchRenderer  // src: FO4_PDB (??1BSBatchRenderer@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 3.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BSBatchRenderer teardown: reset vptr, release slot array, list and members, restore TLS tag.
 void BSBatchRenderer::Destruct() {
     SKD_FN(14155eaf0);
@@ -799,9 +800,9 @@ void BSBatchRenderer::Destruct() {
         ++slot;
         --n;
     } while (n);
-    char* o2 = (char*)this->alphaGroup;  // src: GUESS (medium)
-    if (o2)
-        release_obj(o2);
+    char* alphaGroupObject = (char*)this->alphaGroup;  // src: GUESS (medium)
+    if (alphaGroupObject)
+        release_obj(alphaGroupObject);
     *tlsTag = saved;
     for (char* i = *(char**)((char*)this + 0x60); i; *(char**)((char*)this + 0x60) = i) {  // src: GUESS (low)
         char** nxt = (char**)(i + 8);  // src: GUESS (low)

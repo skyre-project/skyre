@@ -313,14 +313,15 @@ void MessageBoxMenu::ShowMessage() {
 }
 
 // sub_1409625f0  name: MessageBoxMenu::Create  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409625f0 - queue a message-box / notification with a NULL-terminated list
-// of button-text pointers (varargs starting at param_6). Under the TLS tag-scope
+// of button-text pointers (varargs starting at buttonList). Under the TLS tag-scope
 // (TLS+0x768:=0x46), builds a BSTArray of the button strings, an optional
 // OldMessageBoxCallback (vtbl_14197c7d8) wrapping param_2, and dispatches via
-// sub_140963f40/sub_140962a90 when the message type (param_4) is allowed.
-unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (medium) */, unsigned char param_3, unsigned param_4, unsigned param_5, s64 param_6, ...) {
+// sub_140963f40/sub_140962a90 when the message type (messageType) is allowed.
+unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (medium) */, unsigned char isBlocking /* src: GUESS (medium) */, unsigned messageType /* src: GUESS (medium) */, unsigned messageCode /* src: GUESS (medium) */, s64 buttonList /* src: GUESS (medium) */, ...) {
     SKD_FN(1409625f0);
-    long long param_1 /* src: GUESS (low) */ = (long long)this;
+    long long boxMenu /* src: GUESS (low) */ = (long long)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
     unsigned* tlsScopeSlot = &tlsBase->allocTag;  // src: GUESS (medium)
     unsigned savedScopeTag = *tlsScopeSlot;  // src: GUESS (medium)
@@ -329,12 +330,12 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
 
     if (g_tes != nullptr && *(char*)&g_tes->runningCellTests == '\0' &&
         *(char*)&g_tes->runningCellTests2 == '\0') {
-        // ONE 0x10 BSString {data local_90; len/cap local_88 @+8} (retail rsp0-0x90): sub_14010d710 writes +0x8..0xc
+        // ONE 0x10 BSString {data textString; len/cap local_88 @+8} (retail rsp0-0x90): sub_14010d710 writes +0x8..0xc
         struct {
             long long p;
             int len;
         } str90 = {0, 0};
-        long long& local_90 = str90.p;
+        long long& textString = str90.p;
         int& local_88 = str90.len;
         struct {
             long long b8;
@@ -343,25 +344,25 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
             unsigned a8;
             unsigned pad1;
         } arr;  // ONE 24-byte BSTArray (alloc{data,cap}+size)
-        void* local_78[2];  // allocator functor {vtable, array}: retail stores &arr at functor+8 (the two halves
+        void* allocFunctor[2];  // allocator functor {vtable, array}: retail stores &arr at functor+8 (the two halves
             // were separate locals, so functor+8 was an unrelated stack slot)
-        long long* local_98 = 0;
-        Struct_1409625f0_local_80* local_80;
+        long long* callbackHolder = 0;
+        Struct_1409625f0_local_80* callbackObject;
         Struct_1409625f0_local_80* callbackRef = 0;  // src: GUESS (medium)
 
-        BSString_Set_0d710(&str90.p, param_1, 0);
+        BSString_Set_0d710(&str90.p, boxMenu, 0);
         BSTArrayHeapAllocator_ctor(&arr.b8);
         BSTArrayBase_ctor(&arr.a8);
 
-        if (param_6 != 0) {
-            long long argPtr = param_6;  // src: GUESS (medium)
+        if (buttonList != 0) {
+            long long argPtr = buttonList;  // src: GUESS (medium)
             va_list ap;
-            va_start(ap, param_6);
+            va_start(ap, buttonList);
             do {
-                local_78[0] = vtbl_1417e16e8;
-                local_78[1] = &arr.b8;
-                unsigned allocIndex = BSTArrayBase_AddUninitialized(&arr.a8, local_78, arr.b0, 0x10);  // src: GUESS (medium)
-                local_78[0] = vtbl_1417e1408;
+                allocFunctor[0] = vtbl_1417e16e8;
+                allocFunctor[1] = &arr.b8;
+                unsigned allocIndex = BSTArrayBase_AddUninitialized(&arr.a8, allocFunctor, arr.b0, 0x10);  // src: GUESS (medium)
+                allocFunctor[0] = vtbl_1417e1408;
                 if (allocIndex != 0xffffffff) {
                     Struct_1409625f0_entry* entry = (Struct_1409625f0_entry*)((unsigned long long)allocIndex * 0x10 + arr.b8);  // src: GUESS (medium)
                     entry->unk00 = 0;
@@ -376,14 +377,14 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
         if (callback != 0) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            local_80 = (Struct_1409625f0_local_80*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
-            if (local_80 != 0) {
-                local_80->unk08 = 0;
-                local_80->unk00 = (long long)vtbl_14197c7d8;
-                local_80->unk10 = callback;
-                _InterlockedExchangeAdd((long*)&local_80->unk08, 1);
-                callbackRef = local_80;
-                local_98 = (long long*)local_80;
+            callbackObject = (Struct_1409625f0_local_80*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+            if (callbackObject != 0) {
+                callbackObject->unk08 = 0;
+                callbackObject->unk00 = (long long)vtbl_14197c7d8;
+                callbackObject->unk10 = callback;
+                _InterlockedExchangeAdd((long*)&callbackObject->unk08, 1);
+                callbackRef = callbackObject;
+                callbackHolder = (long long*)callbackObject;
             }
         }
 
@@ -391,14 +392,14 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
         *tlsScopeSlot = 0x46;
         result = 0;
         if (*(char*)&g_tes->runningCellTests == '\0' && *(char*)&g_tes->runningCellTests2 == '\0' &&
-            g_pUIMessageQueue != 0 && ((unsigned)(unsigned)g_MessageBoxMenu_BSTArrayBase < 0x14u || param_4 == 0x19) &&
-            param_4 < 0x1f && g_MessageBoxMenu_data[param_4] == '\0') {
+            g_pUIMessageQueue != 0 && ((unsigned)(unsigned)g_MessageBoxMenu_BSTArrayBase < 0x14u || messageType == 0x19) &&
+            messageType < 0x1f && g_MessageBoxMenu_data[messageType] == '\0') {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MessageBoxData* msgData = (MessageBoxData*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
             long long dispatchResult = 0;  // src: GUESS (medium)
             if (msgData != nullptr)
-                dispatchResult = MessageBoxData_ctor_63f40(msgData, &local_90, &arr.b8, &local_98, param_3, param_4, param_5);
+                dispatchResult = MessageBoxData_ctor_63f40(msgData, &textString, &arr.b8, &callbackHolder, isBlocking, messageType, messageCode);
             MessageBoxMenu_QueueMessage(dispatchResult);
             result = 1;
         }
@@ -407,7 +408,7 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
         if (callbackRef != 0) {
             int refDrop = _InterlockedExchangeAdd((long*)&callbackRef->unk08, -1);  // src: GUESS (medium)
             if (refDrop == 1)
-                ((PolymorphicObject*)local_98)->DeletingDtor(1);
+                ((PolymorphicObject*)callbackHolder)->DeletingDtor(1);
         }
         if (arr.b8 != 0) {
             if (arr.a8 != 0) {
@@ -424,10 +425,10 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
         }
         BSTArrayBase_dtor_e0ca0(&arr.a8);
         BSTArrayHeapAllocator_dtor(&arr.b8);
-        if (local_90 != 0) {
+        if (textString != 0) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)local_90, 0);
+            MemoryManager_Instance_cbuffer.Deallocate((void*)textString, 0);
         }
     }
 

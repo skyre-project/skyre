@@ -204,13 +204,13 @@ unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb6b0(uint32_t* out) {
 
 // sub_1411eb740  name: BSPathingStreamSimpleBufferRead::DoRead  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2 of BSPathingStreamRead; 1 of 1 other sourced functions in this slot have the name)
 // Reads an 8-byte value from a bounded buffer stream and advances the cursor.
-unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb740(u64* a2) {
+unsigned int BSPathingStreamSimpleBufferRead::DoRead_1411eb740(u64* dest /* src: GUESS (medium) */) {
     SKD_FN(1411eb740);
     u64* cur = (u64*)this->pointer;
     uintptr_t limit = (uintptr_t)this->buffer + (this->bufferSize - 8ULL);
     bool ok = (uintptr_t)cur <= limit;
     if (ok) {
-        *a2 = *cur;
+        *dest = *cur;
         *(uintptr_t*)&this->pointer += 8;
     }
     return (unsigned int)(bool)(ok);

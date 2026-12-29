@@ -124,12 +124,13 @@ void ImageSpaceBaseData::Blend(float* dst /* src: GUESS (high) */, const float* 
 }
 
 // sub_141536e90  name: ImageSpaceBaseData::TESImageSpace_ByteSwapData9  // src: GUESS (confidence: medium) (byte-swaps nine consecutive 32-bit values in place; only caller is TESImageSpace::Load)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141536e90: byte-swaps 9 consecutive 32-bit values in-place
 void ImageSpaceBaseData::ImageSpaceBaseData_TESImageSpace_ByteSwapData9() {
     SKD_FN(141536e90);
-    unsigned long* a1 = (unsigned long*)this;  // src: GUESS (confidence: low) (read off the code: a1 -> unsigned long*)
-    unsigned long* src = a1;  // src: GUESS (confidence: low) (read off the code: src -> unsigned long*)
-    unsigned long* dst = a1;
+    unsigned long* words = (unsigned long*)this;  // src: GUESS (confidence: low) (read off the code: words -> unsigned long*)
+    unsigned long* src = words;  // src: GUESS (confidence: low) (read off the code: src -> unsigned long*)
+    unsigned long* dst = words;
     for (int i = 0; i < 9; ++i) {
         unsigned long v = *src;
         src += 1;

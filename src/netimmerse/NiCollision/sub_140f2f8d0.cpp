@@ -45,6 +45,7 @@ __forceinline float Reach(float x, float y, float z, const float* extent) {
 __forceinline int Next(int axis) { return axis == 2 ? 0 : axis + 1; }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140f2f8d0(float time /* src: GUESS (high) */, const BoxVolume* volume /* src: GUESS (high) */, const Point3* boxVelocity /* src: GUESS (high) */,
                               const Point3* vertex0 /* src: GUESS (high) */, const Point3* vertex1 /* src: GUESS (high) */, const Point3* vertex2 /* src: GUESS (high) */,
                               const Point3* triangleVelocity /* src: GUESS (high) */) {
@@ -71,21 +72,21 @@ extern "C" bool sub_140f2f8d0(float time /* src: GUESS (high) */, const BoxVolum
     }
 
     for (int i = 0; i < 3; ++i) {
-        const int i1 = Next(i), i2 = Next(i1);
+        const int nextAxis = Next(i), i2 = Next(nextAxis);
         const Point3 axis0 = Cross(box.axis[i], edge0);
         const Point3 axis1 = Cross(box.axis[i], edge1);
         const float corner0 = Dot(offset, axis0);
         const float corner1 = Dot(offset, axis1);
         const float speed0 = Dot(velocity, axis0);
         const float speed1 = Dot(velocity, axis1);
-        const auto reach = [&](float along1, float along2) { return fabsf(box.extent[i2] * along1) + fabsf(box.extent[i1] * along2); };
+        const auto reach = [&](float along1, float along2) { return fabsf(box.extent[i2] * along1) + fabsf(box.extent[nextAxis] * along2); };
 
-        if (MakeShadow(corner0, normalAlong[i], speed0 * time).IsBeyond(reach(edge0Along[i1], edge0Along[i2])))
+        if (MakeShadow(corner0, normalAlong[i], speed0 * time).IsBeyond(reach(edge0Along[nextAxis], edge0Along[i2])))
             return false;
-        if (MakeShadow(corner1, -normalAlong[i], speed1 * time).IsBeyond(reach(edge1Along[i1], edge1Along[i2])))
+        if (MakeShadow(corner1, -normalAlong[i], speed1 * time).IsBeyond(reach(edge1Along[nextAxis], edge1Along[i2])))
             return false;
         // the third edge is edge1 - edge0
-        if (MakeShadow(corner1 - corner0, -normalAlong[i], (speed1 - speed0) * time).IsBeyond(reach(edge1Along[i1] - edge0Along[i1], edge1Along[i2] - edge0Along[i2])))
+        if (MakeShadow(corner1 - corner0, -normalAlong[i], (speed1 - speed0) * time).IsBeyond(reach(edge1Along[nextAxis] - edge0Along[nextAxis], edge1Along[i2] - edge0Along[i2])))
             return false;
     }
     return true;

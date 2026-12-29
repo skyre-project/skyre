@@ -351,8 +351,8 @@ __forceinline void LogEnd(BGSStoryManager* manager, unsigned int* event, const c
 // Something has happened that a quest may begin with (somebody died, the player came to a place): looks through the tree of quests for this kind of event, and
 // notes in the log what comes of it. The search can run out of time; then it goes on from there when it is called again for the same event.
 // locals: src: GUESS (confidence: high) (named from their use)
-void BGSStoryManager::GetQuestsForEvent(unsigned int* event /* src: GUESS (high) */, long long arg3 /* a timer */, void* handled__p,
-                                        void* outState0__p, void* outState1__p, long long arg7 /* the quests found */) {
+void BGSStoryManager::GetQuestsForEvent(unsigned int* event /* src: GUESS (high) */, long long eventTimer /* src: GUESS (medium) */ /* a timer */, void* handled__p,
+                                        void* outState0__p, void* outState1__p, long long foundQuestList /* src: GUESS (medium) */ /* the quests found */) {
     SKD_FN(140534150);
     using namespace process_event;
     bool& isOutOfTime = *(bool*)handled__p;
@@ -378,8 +378,8 @@ void BGSStoryManager::GetQuestsForEvent(unsigned int* event /* src: GUESS (high)
     }
     finder->isEventShared = false;
     finder->isStillLooking = false;
-    finder->foundQuests = arg7;
-    finder->timer = arg3;
+    finder->foundQuests = foundQuestList;
+    finder->timer = eventTimer;
     const unsigned int kOutOfTime = 1;
     if (((unsigned int (*)(void*, Finder*))(*(const BGSStoryManagerTreeForm_vtbl**)node)->AcceptVisitor)(node, finder) == kOutOfTime) {
         isOutOfTime = true;

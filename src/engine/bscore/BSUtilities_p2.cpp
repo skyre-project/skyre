@@ -86,6 +86,7 @@ static_assert(sizeof(Struct_140fde200_self) == 0x28, "Struct_140fde200_self layo
 extern "C" char DAT_14331d708[];
 
 // sub_140fddc20  name: BSUtilities::GetRotationZToVector  // src: LE_MAP (?GetRotationZToVector@BSUtilities@@SAXABVNiPoint3@@AAVNiMatrix3@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 9.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fddc20 -- build an orthonormal NiMatrix3 whose third row is the (normalised) direction `dir`.
 // out starts as identity; dir is normalised (zero when shorter than 1e-6); a perpendicular is chosen
 // from the smallest |component| ((0,-z,y), (-z,0,x) or (-y,x,0)) and normalised; row 1 = dir x perp,
@@ -112,70 +113,70 @@ void BSUtilities::GetRotationZToVector(const float* dir /* src: GUESS (high) */,
         vz = 0.0f;
     }
     float ax = fabsf(vx), ay = fabsf(vy), az = fabsf(vz);  // src: GUESS (medium)
-    float p0, p1, p2;  // src: GUESS (medium)
+    float perpX, perpY, perpZ;  // src: GUESS (medium)
     if (!(ax > ay) && !(ax > az)) {
-        p0 = 0.0f;
-        p1 = -vz;
-        p2 = vy;
+        perpX = 0.0f;
+        perpY = -vz;
+        perpZ = vy;
     } else {
         if (!(ay > ax) && !(ay > az)) {
-            p0 = vz;
-            p1 = 0.0f;
-            p2 = vx;
+            perpX = vz;
+            perpY = 0.0f;
+            perpZ = vx;
         } else {
-            p0 = vy;
-            p1 = vx;
-            p2 = 0.0f;
+            perpX = vy;
+            perpY = vx;
+            perpZ = 0.0f;
         }
-        p0 = -p0;
+        perpX = -perpX;
     }
-    len = sqrtf(p0 * p0 + p1 * p1 + p2 * p2);
+    len = sqrtf(perpX * perpX + perpY * perpY + perpZ * perpZ);
     if (len > 1e-6f) {
         float inv = 1.0f / len;  // src: GUESS (medium)
-        p0 *= inv;
-        p1 *= inv;
-        p2 *= inv;
+        perpX *= inv;
+        perpY *= inv;
+        perpZ *= inv;
     } else {
-        p0 = 0.0f;
-        p1 = 0.0f;
-        p2 = 0.0f;
+        perpX = 0.0f;
+        perpY = 0.0f;
+        perpZ = 0.0f;
     }
-    float b0 = vz * p1 - vy * p2;  // src: GUESS (medium)
-    float b1 = vx * p2 - vz * p0;  // src: GUESS (medium)
-    float b2 = vy * p0 - vx * p1;  // src: GUESS (medium)
-    len = sqrtf(b1 * b1 + b0 * b0 + b2 * b2);
+    float crossX = vz * perpY - vy * perpZ;  // src: GUESS (medium)
+    float crossY = vx * perpZ - vz * perpX;  // src: GUESS (medium)
+    float crossZ = vy * perpX - vx * perpY;  // src: GUESS (medium)
+    len = sqrtf(crossY * crossY + crossX * crossX + crossZ * crossZ);
     if (len > 1e-6f) {
         float inv = 1.0f / len;  // src: GUESS (medium)
-        b0 *= inv;
-        b1 *= inv;
-        b2 *= inv;
+        crossX *= inv;
+        crossY *= inv;
+        crossZ *= inv;
     } else {
-        b0 = 0.0f;
-        b1 = 0.0f;
-        b2 = 0.0f;
+        crossX = 0.0f;
+        crossY = 0.0f;
+        crossZ = 0.0f;
     }
-    float c0 = vz * b1 - vy * b2;  // src: GUESS (medium)
-    float c1 = vx * b2 - vz * b0;  // src: GUESS (medium)
-    float c2 = vy * b0 - vx * b1;  // src: GUESS (medium)
-    len = sqrtf(c1 * c1 + c0 * c0 + c2 * c2);
+    float thirdX = vz * crossY - vy * crossZ;  // src: GUESS (medium)
+    float thirdY = vx * crossZ - vz * crossX;  // src: GUESS (medium)
+    float thirdZ = vy * crossX - vx * crossY;  // src: GUESS (medium)
+    len = sqrtf(thirdY * thirdY + thirdX * thirdX + thirdZ * thirdZ);
     if (len > 1e-6f) {
         float inv = 1.0f / len;  // src: GUESS (medium)
-        c0 *= inv;
-        c1 *= inv;
-        c2 *= inv;
+        thirdX *= inv;
+        thirdY *= inv;
+        thirdZ *= inv;
     } else {
-        c0 = 0.0f;
-        c1 = 0.0f;
-        c2 = 0.0f;
+        thirdX = 0.0f;
+        thirdY = 0.0f;
+        thirdZ = 0.0f;
     }
-    out[2] = c2;
-    out[3] = b0;
-    out[4] = b1;
-    out[5] = b2;
+    out[2] = thirdZ;
+    out[3] = crossX;
+    out[4] = crossY;
+    out[5] = crossZ;
     out[6] = vx;
     out[7] = vy;
-    out[0] = c0;
-    out[1] = c1;
+    out[0] = thirdX;
+    out[1] = thirdY;
     out[8] = vz;
 }
 
@@ -317,6 +318,7 @@ unsigned char BSUtilities::HasParticleSystem(BSFadeNode* p) {
 }
 
 // sub_140fdeec0  name: BSUtilities::GetInverseWorldMatrix  // src: LE_MAP (?GetInverseWorldMatrix@BSUtilities@@SAXABVNiTransform@@PBVNiSkinInstance@@AAUD3DXMATRIX@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fdeec0 -- inverse of a rotation(3x3) + translation + scale transform into a 4x4 matrix.
 // xform: float[13] {rot[9], trans[3], scale}; useIdentity != 0 -> D3DXMatrixInverse of an identity-with-translation matrix.
 // static
@@ -347,30 +349,30 @@ void* BSUtilities::GetInverseWorldMatrix(clib::NiTransform* xform__p /* src: GUE
     float tx = xform->translate.x;
     float tz = xform->translate.z;
     float ty = xform->translate.y;
-    float r8 = xform->rotate.entry[2][2];
+    float rotZZ = xform->rotate.entry[2][2];
     float invScale = 1.0f / xform->scale;  // src: GUESS (medium)
-    float r0 = xform->rotate.entry[0][0], r1 = xform->rotate.entry[0][1], r2 = xform->rotate.entry[0][2], r3 = xform->rotate.entry[1][0], r4 = xform->rotate.entry[1][1], r5 = xform->rotate.entry[1][2], r6 = xform->rotate.entry[2][0], r7 = xform->rotate.entry[2][1];
+    float rotXX = xform->rotate.entry[0][0], rotXY = xform->rotate.entry[0][1], rotXZ = xform->rotate.entry[0][2], rotYX = xform->rotate.entry[1][0], rotYY = xform->rotate.entry[1][1], rotYZ = xform->rotate.entry[1][2], rotZX = xform->rotate.entry[2][0], rotZY = xform->rotate.entry[2][1];
 
-    float t0 = (((ty * r3) + (r0 * tx)) + (tz * r6)) * invScale;
-    float t1 = ((tx * r1) + (ty * r4)) + (tz * r7);
-    float t2 = ((ty * r5) + (r2 * tx)) + (r8 * tz);
+    float transX = (((ty * rotYX) + (rotXX * tx)) + (tz * rotZX)) * invScale;
+    float transY = ((tx * rotXY) + (ty * rotYY)) + (tz * rotZY);
+    float transZ = ((ty * rotYZ) + (rotXZ * tx)) + (rotZZ * tz);
 
     out[3] = 0;
     out[7] = 0;
-    out[0] = invScale * r0;
-    out[1] = invScale * r1;
-    out[2] = invScale * r2;
-    out[5] = invScale * r4;
-    out[4] = invScale * r3;
-    out[6] = invScale * r5;
-    out[8] = invScale * r6;
+    out[0] = invScale * rotXX;
+    out[1] = invScale * rotXY;
+    out[2] = invScale * rotXZ;
+    out[5] = invScale * rotYY;
+    out[4] = invScale * rotYX;
+    out[6] = invScale * rotYZ;
+    out[8] = invScale * rotZX;
     out[11] = 0;
     out[15] = 1.0f;
-    out[12] = -t0;
-    out[14] = -(t2 * invScale);
-    out[9] = invScale * r7;
-    out[10] = invScale * r8;
-    out[13] = -(t1 * invScale);
+    out[12] = -transX;
+    out[14] = -(transZ * invScale);
+    out[9] = invScale * rotZY;
+    out[10] = invScale * rotZZ;
+    out[13] = -(transY * invScale);
     return out;
 }
 

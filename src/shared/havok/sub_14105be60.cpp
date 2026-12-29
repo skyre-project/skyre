@@ -19,10 +19,10 @@ struct Struct_14105be60_subObj {
 };
 static_assert(sizeof(Struct_14105be60_subObj) == 0x18, "Struct_14105be60_subObj layout");
 }
-extern "C" int sub_14105be60(Struct_14105be60_self* self /* src: GUESS (medium) */, long long a2 /* src: GUESS (low) */) {
+extern "C" int sub_14105be60(Struct_14105be60_self* self /* src: GUESS (medium) */, long long context /* src: GUESS (low) */) {
     Struct_14105be60_subObj* subObj = (Struct_14105be60_subObj*)self->unk298;  // src: GUESS (medium)
     int flag = 1;  // src: GUESS (low)
-    int result = (((int (*)(void*, long long, int, int*, int))subObj->unk10))(subObj, a2, 1, &flag, 1);  // src: GUESS (low)
+    int result = (((int (*)(void*, long long, int, int*, int))subObj->unk10))(subObj, context, 1, &flag, 1);  // src: GUESS (low)
     subObj->unk08 += result;
     return result;
 }

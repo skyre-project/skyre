@@ -205,7 +205,7 @@ struct IngredientItem : public MagicItem, public TESModelTextureSwap, public TES
 
     // ---- class methods ----
     static SKD_METHOD float GetSkillUseModifier();      // sub_14014f510
-    SKD_METHOD uint64_t SetIngredientEffectLearned(int a2); // sub_14014ef00
+    SKD_METHOD uint64_t SetIngredientEffectLearned(int effectIndex /* src: GUESS (medium) */); // sub_14014ef00
 };
 
 static_assert(sizeof(IngredientItem) == 0x140, "IngredientItem layout");

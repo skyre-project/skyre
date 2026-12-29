@@ -5,6 +5,7 @@
 extern "C" float NiSqrDistance_Compute_46b40(float* a1, float* a2, float* a3);  // 140f46b40
 
 // Layout of para: origin xyz [0..2], edge0 xyz [3..5], edge1 xyz [6..8]
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_140f4eaa0(float* point /* src: GUESS (medium) */,
                                float* para /* src: GUESS (medium) */,
                                float* outS /* src: GUESS (medium) */,
@@ -21,201 +22,201 @@ extern "C" float sub_140f4eaa0(float* point /* src: GUESS (medium) */,
     float e1y = para[7];
     float e1z = para[8];
 
-    float a00 = e0x * e0x + e0y * e0y + e0z * e0z;
+    float edgeDotA = e0x * e0x + e0y * e0y + e0z * e0z;
     float a01_part = e0y * e1y + e0x * e1x;
-    float a01 = e0z * e1z + a01_part;
-    float a11 = e1x * e1x + e1y * e1y + e1z * e1z;
-    float b0 = e0y * diffY + e0x * diffX + e0z * diffZ;
-    float b1 = diffX * e1x + diffY * e1y + diffZ * e1z;
+    float edgeDotMix = e0z * e1z + a01_part;
+    float edgeDotB = e1x * e1x + e1y * e1y + e1z * e1z;
+    float projA = e0y * diffY + e0x * diffX + e0z * diffZ;
+    float projB = diffX * e1x + diffY * e1y + diffZ * e1z;
     float c = diffY * diffY + diffX * diffX + diffZ * diffZ;
-    float det = fabsf(a11 * a00 - a01 * a01);
+    float det = fabsf(edgeDotB * edgeDotA - edgeDotMix * edgeDotMix);
 
     if (det >= 0.0000099999997f) {
-        float s = b1 * a01 - b0 * a11;
-        float t = b0 * a01 - b1 * a00;
+        float s = projB * edgeDotMix - projA * edgeDotB;
+        float t = projA * edgeDotMix - projB * edgeDotA;
         *outS = s;
         *outT = t;
 
         if (s < 0.0f) {
             if (t < 0.0f) {
-                if (b0 < 0.0f) {
+                if (projA < 0.0f) {
                     *outT = 0.0f;
-                    if (-b0 >= a00) {
+                    if (-projA >= edgeDotA) {
                         *outS = 1.0f;
-                        return fabsf(b0 + b0 + a00 + c);
+                        return fabsf(projA + projA + edgeDotA + c);
                     }
-                    float s0 = -b0 / a00;
-                    *outS = s0;
-                    return fabsf(s0 * b0 + c);
+                    float sCandidate = -projA / edgeDotA;
+                    *outS = sCandidate;
+                    return fabsf(sCandidate * projA + c);
                 }
                 *outS = 0.0f;
-                if (b1 >= 0.0f) {
+                if (projB >= 0.0f) {
                     *outT = 0.0f;
                     return fabsf(c);
                 }
-                if (-b1 < a11) {
-                    float t0 = -b1 / a11;
-                    *outT = t0;
-                    return fabsf(t0 * b1 + c);
+                if (-projB < edgeDotB) {
+                    float tCandidate = -projB / edgeDotB;
+                    *outT = tCandidate;
+                    return fabsf(tCandidate * projB + c);
                 }
                 *outT = 1.0f;
-                return fabsf(b1 + b1 + a11 + c);
+                return fabsf(projB + projB + edgeDotB + c);
             }
             if (t <= det) {
                 *outS = 0.0f;
-                if (b1 >= 0.0f) {
+                if (projB >= 0.0f) {
                     *outT = 0.0f;
                     return fabsf(c);
                 }
-                if (-b1 < a11) {
-                    float t0 = -b1 / a11;
-                    *outT = t0;
-                    return fabsf(t0 * b1 + c);
+                if (-projB < edgeDotB) {
+                    float tCandidate = -projB / edgeDotB;
+                    *outT = tCandidate;
+                    return fabsf(tCandidate * projB + c);
                 }
                 *outT = 1.0f;
-                return fabsf(b1 + b1 + a11 + c);
+                return fabsf(projB + projB + edgeDotB + c);
             }
-            float tmp = b0 + a01;
+            float tmp = projA + edgeDotMix;
             if (tmp >= 0.0f) {
                 *outS = 0.0f;
-                if (b1 >= 0.0f) {
+                if (projB >= 0.0f) {
                     *outT = 0.0f;
                     return fabsf(c);
                 }
-                if (-b1 < a11) {
-                    float t0 = -b1 / a11;
-                    *outT = t0;
-                    return fabsf(t0 * b1 + c);
+                if (-projB < edgeDotB) {
+                    float tCandidate = -projB / edgeDotB;
+                    *outT = tCandidate;
+                    return fabsf(tCandidate * projB + c);
                 }
                 *outT = 1.0f;
-                return fabsf(b1 + b1 + a11 + c);
+                return fabsf(projB + projB + edgeDotB + c);
             }
             *outT = 1.0f;
-            b1 += b1;
-            if (-tmp >= a00) {
+            projB += projB;
+            if (-tmp >= edgeDotA) {
                 *outS = 1.0f;
-                b0 += b0;
-                return fabsf(((e0z + e0z) * e1z + a01_part + a01_part + b0 + b1) + (a11 + a00 + c));
+                projA += projA;
+                return fabsf(((e0z + e0z) * e1z + a01_part + a01_part + projA + projB) + (edgeDotB + edgeDotA + c));
             }
-            float s0 = -tmp / a00;
-            *outS = s0;
-            return fabsf(s0 * tmp + a11 + b1 + c);
+            float sCandidate = -tmp / edgeDotA;
+            *outS = sCandidate;
+            return fabsf(sCandidate * tmp + edgeDotB + projB + c);
         }
 
         if (s <= det) {
             if (t < 0.0f) {
                 *outT = 0.0f;
-                if (b0 >= 0.0f) {
+                if (projA >= 0.0f) {
                     *outS = 0.0f;
                     return fabsf(c);
                 }
-                if (-b0 >= a00) {
+                if (-projA >= edgeDotA) {
                     *outS = 1.0f;
-                    return fabsf(b0 + b0 + a00 + c);
+                    return fabsf(projA + projA + edgeDotA + c);
                 }
-                float s0 = -b0 / a00;
-                *outS = s0;
-                return fabsf(s0 * b0 + c);
+                float sCandidate = -projA / edgeDotA;
+                *outS = sCandidate;
+                return fabsf(sCandidate * projA + c);
             }
-            b1 += b1;
+            projB += projB;
             if (t <= det) {
                 float invDet = 1.0f / det;
                 *outS = s * invDet;
-                float t0 = invDet * *outT;
-                *outT = t0;
-                float s0 = *outS;
-                return fabsf(((t0 * a01 + s0 * a00 + (b0 + b0)) * s0) + ((t0 * a11 + s0 * a01 + b1) * t0) + c);
+                float tCandidate = invDet * *outT;
+                *outT = tCandidate;
+                float sCandidate = *outS;
+                return fabsf(((tCandidate * edgeDotMix + sCandidate * edgeDotA + (projA + projA)) * sCandidate) + ((tCandidate * edgeDotB + sCandidate * edgeDotMix + projB) * tCandidate) + c);
             }
             *outT = 1.0f;
-            float tmp = b0 + a01;
+            float tmp = projA + edgeDotMix;
             if (tmp < 0.0f) {
-                if (-tmp >= a00) {
+                if (-tmp >= edgeDotA) {
                     *outS = 1.0f;
-                    b0 += b0;
-                    return fabsf(((e0z + e0z) * e1z + a01_part + a01_part + b0 + b1) + (a11 + a00 + c));
+                    projA += projA;
+                    return fabsf(((e0z + e0z) * e1z + a01_part + a01_part + projA + projB) + (edgeDotB + edgeDotA + c));
                 }
-                float s0 = -tmp / a00;
-                *outS = s0;
-                return fabsf(s0 * tmp + a11 + b1 + c);
+                float sCandidate = -tmp / edgeDotA;
+                *outS = sCandidate;
+                return fabsf(sCandidate * tmp + edgeDotB + projB + c);
             }
             *outS = 0.0f;
-            return fabsf(b1 + a11 + c);
+            return fabsf(projB + edgeDotB + c);
         }
 
         if (t < 0.0f) {
-            if (-b0 < a00) {
+            if (-projA < edgeDotA) {
                 *outT = 0.0f;
-                if (b0 < 0.0f) {
-                    float s0 = -b0 / a00;
-                    *outS = s0;
-                    return fabsf(s0 * b0 + c);
+                if (projA < 0.0f) {
+                    float sCandidate = -projA / edgeDotA;
+                    *outS = sCandidate;
+                    return fabsf(sCandidate * projA + c);
                 }
                 *outS = 0.0f;
                 return fabsf(c);
             }
             *outS = 1.0f;
-            float tmp = b1 + a01;
-            b0 += b0;
+            float tmp = projB + edgeDotMix;
+            projA += projA;
             if (tmp >= 0.0f) {
                 *outT = 0.0f;
-                return fabsf(b0 + a00 + c);
+                return fabsf(projA + edgeDotA + c);
             }
-            if (-tmp >= a11) {
+            if (-tmp >= edgeDotB) {
                 *outT = 1.0f;
-                b1 += b1;
-                return fabsf(((e0z + e0z) * e1z + a01_part + a01_part + b0 + b1) + (a11 + a00 + c));
+                projB += projB;
+                return fabsf(((e0z + e0z) * e1z + a01_part + a01_part + projA + projB) + (edgeDotB + edgeDotA + c));
             }
-            float t0 = -tmp / a11;
-            *outT = t0;
-            return fabsf(t0 * tmp + a00 + b0 + c);
+            float tCandidate = -tmp / edgeDotB;
+            *outT = tCandidate;
+            return fabsf(tCandidate * tmp + edgeDotA + projA + c);
         }
 
         if (t <= det) {
             *outS = 1.0f;
-            float tmp = b1 + a01;
-            b0 += b0;
+            float tmp = projB + edgeDotMix;
+            projA += projA;
             if (tmp >= 0.0f) {
                 *outT = 0.0f;
-                return fabsf(b0 + a00 + c);
+                return fabsf(projA + edgeDotA + c);
             }
-            if (-tmp >= a11) {
+            if (-tmp >= edgeDotB) {
                 *outT = 1.0f;
-                b1 += b1;
-                return fabsf(((e0z + e0z) * e1z + a01_part + a01_part + b0 + b1) + (a11 + a00 + c));
+                projB += projB;
+                return fabsf(((e0z + e0z) * e1z + a01_part + a01_part + projA + projB) + (edgeDotB + edgeDotA + c));
             }
-            float t0 = -tmp / a11;
-            *outT = t0;
-            return fabsf(t0 * tmp + a00 + b0 + c);
+            float tCandidate = -tmp / edgeDotB;
+            *outT = tCandidate;
+            return fabsf(tCandidate * tmp + edgeDotA + projA + c);
         }
 
-        float tmp0 = b0 + a01;
-        if (-tmp0 < a00) {
+        float tmp0 = projA + edgeDotMix;
+        if (-tmp0 < edgeDotA) {
             *outT = 1.0f;
-            b1 += b1;
+            projB += projB;
             if (tmp0 < 0.0f) {
-                float s0 = -tmp0 / a00;
-                *outS = s0;
-                return fabsf(s0 * tmp0 + a11 + b1 + c);
+                float sCandidate = -tmp0 / edgeDotA;
+                *outS = sCandidate;
+                return fabsf(sCandidate * tmp0 + edgeDotB + projB + c);
             }
             *outS = 0.0f;
-            return fabsf(b1 + a11 + c);
+            return fabsf(projB + edgeDotB + c);
         }
 
         *outS = 1.0f;
-        float tmp1 = b1 + a01;
-        b0 += b0;
+        float tmp1 = projB + edgeDotMix;
+        projA += projA;
         if (tmp1 >= 0.0f) {
             *outT = 0.0f;
-            return fabsf(b0 + a00 + c);
+            return fabsf(projA + edgeDotA + c);
         }
-        if (-tmp1 >= a11) {
+        if (-tmp1 >= edgeDotB) {
             *outT = 1.0f;
-            b1 += b1;
-            return fabsf(((e0z + e0z) * e1z + a01_part + a01_part + b0 + b1) + (a11 + a00 + c));
+            projB += projB;
+            return fabsf(((e0z + e0z) * e1z + a01_part + a01_part + projA + projB) + (edgeDotB + edgeDotA + c));
         }
-        float t0 = -tmp1 / a11;
-        *outT = t0;
-        return fabsf(t0 * tmp1 + a00 + b0 + c);
+        float tCandidate = -tmp1 / edgeDotB;
+        *outT = tCandidate;
+        return fabsf(tCandidate * tmp1 + edgeDotA + projA + c);
     }
 
     // Degenerate parallelogram: fall back to the closest edge segment
@@ -223,7 +224,7 @@ extern "C" float sub_140f4eaa0(float* point /* src: GUESS (medium) */,
     seg[0] = para[0];
     seg[1] = para[1];
     seg[2] = para[2];
-    if (a00 < a11) {
+    if (edgeDotA < edgeDotB) {
         seg[3] = para[6];
         seg[4] = para[7];
         seg[5] = e1z;

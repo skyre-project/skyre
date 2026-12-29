@@ -80,7 +80,7 @@ NiObject* NiTriShape::CreateClone(void* kCloning /* name src: FO4_PDB */) {
 
 // sub_140f17ca0  name: NiTriShape::NiTriShape  // src: LE_MAP (??0NiTriShape@@QAE@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@0V?$TPtrAllocation@VNiColorA@@@2@V?$TPtrAllocation@VNiPoint2@@@2@W4DataFlags@2@GPAG@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // NiTriShape ctor: static-guard init, alloc 0x80 from MM, init shape via sub_140f17410, set vtable; returns this.
-void* NiTriShape::Construct_140f17ca0(unsigned short flags /* src: GUESS (low) */, NiPoint3* point /* src: GUESS (low) */, NiPoint3* a4 /* src: GUESS (low) */, long long colors /* src: GUESS (low) */, long long texcoords /* src: GUESS (low) */, int a7 /* src: GUESS (low) */, unsigned short triangleCount /* src: GUESS (low) */, long long triangleList /* src: GUESS (low) */) {
+void* NiTriShape::Construct_140f17ca0(unsigned short flags /* src: GUESS (low) */, NiPoint3* point /* src: GUESS (low) */, NiPoint3* normals /* src: GUESS (low) */, long long colors /* src: GUESS (low) */, long long texcoords /* src: GUESS (low) */, int a7 /* src: GUESS (low) */, unsigned short triangleCount /* src: GUESS (low) */, long long triangleList /* src: GUESS (low) */) {
     SKD_FN(140f17ca0);
     try {
         void** slot = (void**)&((void*)this);  // src: GUESS (high) (address of this, read and written back below)
@@ -88,7 +88,7 @@ void* NiTriShape::Construct_140f17ca0(unsigned short flags /* src: GUESS (low) *
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         void* shape = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium) (MemoryManager alloc of 0x80 bytes)
         if (shape)
-            shape = NiTriShapeData_ctor(shape, flags, point, a4, colors, texcoords, a7, triangleCount, triangleList);
+            shape = NiTriShapeData_ctor(shape, flags, point, normals, colors, texcoords, a7, triangleCount, triangleList);
         NiTriBasedGeom_ctor_1f420(*slot, shape);  // src: GUESS (low)
         *slot = NiTriShape_vftable;  // vtable for NiTriShape
         return *slot;  // src: GUESS (low)

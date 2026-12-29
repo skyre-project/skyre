@@ -30,16 +30,17 @@ hkpSampledHeightFieldShape* hkpTriSampledHeightFieldCollection::GetHeightfield()
 }
 
 // sub_140b4a4d0  name: hkpTriSampledHeightFieldCollection::getNextKey  // src: LE_MAP (?getNextKey@hkpTriSampledHeightFieldCollection@@UBEII@Z, matched by vtable slot 0x3 of hkpTriSampledHeightFieldCollection (+0x20))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b4a4d0: advances packed (x, y, parity) grid-triangle index within bounds at *(this+0x10)
-uint32_t hkpTriSampledHeightFieldCollection::getNextKey_140b4a4d0(uint32_t a2) {
+uint32_t hkpTriSampledHeightFieldCollection::getNextKey_140b4a4d0(uint32_t key /* src: GUESS (medium) */) {
     SKD_FN(140b4a4d0);
-    Struct_140b4a4d0_a1* a1 = (Struct_140b4a4d0_a1*)this;
-    if ((a2 & 1) == 0)
-        return a2 | 1;
+    Struct_140b4a4d0_a1* collection = (Struct_140b4a4d0_a1*)this;
+    if ((key & 1) == 0)
+        return key | 1;
 
-    Struct_140b4a4d0_p* p = (Struct_140b4a4d0_p*)a1->unk10;
-    uint32_t y = a2 >> 16;
-    uint32_t x = ((a2 >> 1) & 0x7FFF) + 1;
+    Struct_140b4a4d0_p* p = (Struct_140b4a4d0_p*)collection->unk10;
+    uint32_t y = key >> 16;
+    uint32_t x = ((key >> 1) & 0x7FFF) + 1;
 
     if (x == p->unk20 - 1) {
         x = 0;
@@ -53,11 +54,11 @@ uint32_t hkpTriSampledHeightFieldCollection::getNextKey_140b4a4d0(uint32_t a2) {
 
 // sub_140b4a820  name: hkpTriSampledHeightFieldCollection::SetWeldingInfo  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xc of hkpShapeCollection; the name our header has for it from CommonLib; LE: setWeldingInfo)
 // sub_140b4a820: writes a 16-bit value into the array at +0x40 using a packed 2D/bit index.
-void hkpTriSampledHeightFieldCollection::SetWeldingInfo_140b4a820(unsigned int a2, uint16_t a3) {
+void hkpTriSampledHeightFieldCollection::SetWeldingInfo_140b4a820(unsigned int packedIndex /* src: GUESS (medium) */, uint16_t weldInfo /* src: GUESS (medium) */) {
     SKD_FN(140b4a820);
     hkpSampledHeightFieldShape* info = hkpTriSampledHeightFieldCollection_GetHeightfield(this);
     int stride = info->xRes - 1;
-    int idx = 2 * ((int)(a2 >> 16) * stride + (int)((a2 >> 1) & 0x7FFF));
+    int idx = 2 * ((int)(packedIndex >> 16) * stride + (int)((packedIndex >> 1) & 0x7FFF));
     uint16_t* data = this->weldingInfo.items;
-    data[(intptr_t)idx | (a2 & 1)] = a3;
+    data[(intptr_t)idx | (packedIndex & 1)] = weldInfo;
 }

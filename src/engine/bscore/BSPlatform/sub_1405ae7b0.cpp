@@ -106,7 +106,7 @@ struct Arr {
 inline const char* orDefault(char* s) { return s ? s : str_Empty_19; }
 }
 
-extern "C" void sub_1405ae7b0(clib::BSTArray<void>* a1, Opaque_1405ae7b0_a2* a2) {
+extern "C" void sub_1405ae7b0(clib::BSTArray<void>* outList /* src: GUESS (medium) */, Opaque_1405ae7b0_a2* missingSink /* src: GUESS (medium) */) {
     Arr arr;  // src: GUESS (high) gathered record list
     sub_140a694a0(g_Main_Init_ptr, &arr);
     for (unsigned i = 0; i < arr.count; ++i) {  // src: GUESS (high) loop index
@@ -133,9 +133,9 @@ extern "C" void sub_1405ae7b0(clib::BSTArray<void>* a1, Opaque_1405ae7b0_a2* a2)
             r.pad = 0;
             BSString_Set_0d710(&r.name, nm, 0);
             {
-                Functor f((char*)a1);  // src: GUESS (low) reserve functor over output array
-                unsigned at = BSTArrayBase_AddUninitialized(&a1->size, &f, a1->capacity, 0x40);  // src: GUESS (medium) new entry index
-                Struct_1405ae7b0_dst* dst = (Struct_1405ae7b0_dst*)(*(char**)a1 + ((unsigned long long)at << 6));  // src: GUESS (medium) new entry slot
+                Functor f((char*)outList);  // src: GUESS (low) reserve functor over output array
+                unsigned at = BSTArrayBase_AddUninitialized(&outList->size, &f, outList->capacity, 0x40);  // src: GUESS (medium) new entry index
+                Struct_1405ae7b0_dst* dst = (Struct_1405ae7b0_dst*)(*(char**)outList + ((unsigned long long)at << 6));  // src: GUESS (medium) new entry slot
                 BSPlatform_ContentId_ContentId_Copy(dst, r.key);
                 dst->unk28 = r.idx;
                 dst->unk30 = 0;
@@ -146,6 +146,6 @@ extern "C" void sub_1405ae7b0(clib::BSTArray<void>* a1, Opaque_1405ae7b0_a2* a2)
             BSPlatform_ContentId_dtor(r.key);
             continue;
         }
-        sub_14058f0e0(a2, e);
+        sub_14058f0e0(missingSink, e);
     }
 }

@@ -43,6 +43,7 @@ extern "C" char DAT_14181aba0[];
 extern "C" float* NiMatrix3_times(const void* A, void* out, const void* B);  // 1401d6580
 extern "C" __m128 sincosf_a8050(float);  // 1415a8050
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unusedB /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (medium) */) {
     float rotMat[9];  // src: GUESS (medium)
     float basis[9];  // src: GUESS (medium)
@@ -64,14 +65,14 @@ extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     Struct_140350670_vecPtr* vecPtr = (Struct_140350670_vecPtr*)obj->GetStartingAngle(scratch);  // src: GUESS (medium)
     float angle = vecPtr->unk00;  // src: GUESS (medium)
     __m128 trig = sincosf_a8050(angle);  // src: GUESS (low)
-    float s0 = _mm_cvtss_f32(trig);  // src: GUESS (low)
-    float s1 = _mm_cvtss_f32(_mm_shuffle_ps(trig, trig, 1));  // src: GUESS (low)
+    float sine = _mm_cvtss_f32(trig);  // src: GUESS (low)
+    float cosine = _mm_cvtss_f32(_mm_shuffle_ps(trig, trig, 1));  // src: GUESS (low)
     _mm_storeu_ps(rotMat, *(const __m128*)kVec4_1_0_0_0);
-    rotMat[4] = s1;
-    rotMat[5] = s0;
+    rotMat[4] = cosine;
+    rotMat[5] = sine;
     *(int*)&rotMat[6] = 0;
-    rotMat[7] = -s0;
-    rotMat[8] = s1;
+    rotMat[7] = -sine;
+    rotMat[8] = cosine;
     float* mulOut = NiMatrix3_times(rotMat, product, basis);  // src: GUESS (low)
     _mm_storeu_ps(basis, _mm_loadu_ps(mulOut));
     _mm_storeu_ps(basis + 4, _mm_loadu_ps(mulOut + 4));
@@ -81,12 +82,12 @@ extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     vecPtr = (Struct_140350670_vecPtr*)obj->GetStartingAngle(scratch);
     angle = vecPtr->unk04;
     trig = sincosf_a8050(angle);
-    s0 = _mm_cvtss_f32(trig);
-    s1 = _mm_cvtss_f32(_mm_shuffle_ps(trig, trig, 1));
-    rotMat[6] = s0;
-    rotMat[0] = s1;
-    rotMat[2] = -s0;
-    rotMat[8] = s1;
+    sine = _mm_cvtss_f32(trig);
+    cosine = _mm_cvtss_f32(_mm_shuffle_ps(trig, trig, 1));
+    rotMat[6] = sine;
+    rotMat[0] = cosine;
+    rotMat[2] = -sine;
+    rotMat[8] = cosine;
     *(long long*)&rotMat[4] = 0x3f800000LL;
     *(int*)&rotMat[7] = 0;
     mulOut = NiMatrix3_times(rotMat, product, basis);
@@ -98,12 +99,12 @@ extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     vecPtr = (Struct_140350670_vecPtr*)obj->GetStartingAngle(scratch);
     angle = vecPtr->unk08;
     trig = sincosf_a8050(angle);
-    s0 = _mm_cvtss_f32(trig);
-    s1 = _mm_cvtss_f32(_mm_shuffle_ps(trig, trig, 1));
-    rotMat[1] = s0;
-    rotMat[3] = -s0;
-    rotMat[0] = s1;
-    rotMat[4] = s1;
+    sine = _mm_cvtss_f32(trig);
+    cosine = _mm_cvtss_f32(_mm_shuffle_ps(trig, trig, 1));
+    rotMat[1] = sine;
+    rotMat[3] = -sine;
+    rotMat[0] = cosine;
+    rotMat[4] = cosine;
     *(int*)&rotMat[2] = 0;
     *(int*)&rotMat[6] = 0;
     *(int*)&rotMat[8] = 0x3f800000;

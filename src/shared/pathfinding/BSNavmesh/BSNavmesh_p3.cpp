@@ -198,95 +198,96 @@ extern "C" float DAT_141b5be14;
 extern "C" float DAT_14183f3c4;
 
 // sub_1411e8630  name: NavMesh::QueryTrianglesForObject  // src: GUESS (confidence: low) (walks grid cells under the object AABB, filters triangles by AABB, centroid and edge tests, appends )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411e8630: broad-phase triangle query on a navmesh grid (a1: cell size +0xa4/+0xa8, origin +0xac/+0xb0, grid
 // dim +0xa0, cells +0xc8 stride 0x18 {u16 tri list +0, count +0x10}, triangles +0x28 (0x10 each), vertices +0x10).
-// For every grid cell overlapped by the AABB of the object *a2, each triangle not already in the output list (a4) and
+// For every grid cell overlapped by the AABB of the object *objectRef, each triangle not already in the output list (outList) and
 // not flagged 0x20 is tested: its AABB must overlap the object (sub_1411bc2c0); then it is accepted if its centroid is
 // inside (sub_1411f27c0), if the delta-Z filter finds it (sub_1411e38d0), or if one of its edges, brought into the
 // frame of the object, hits one of the four box edges within the Z window (sub_1411fb320). Accepted triangle indices
-// are appended (u16) to the heap array a4 {data +0, capacity +8, size +0x10}. Sibling of sub_1411e7b60.
-void BSNavmesh::QueryTrianglesForObject(float** a2, float* a3, char* a4) {
+// are appended (u16) to the heap array outList {data +0, capacity +8, size +0x10}. Sibling of sub_1411e7b60.
+void BSNavmesh::QueryTrianglesForObject(float** objectRef /* src: GUESS (medium) */, float* halfExtents /* src: GUESS (medium) */, char* outList /* src: GUESS (medium) */) {
     SKD_FN(1411e8630);
-    float* v8 = *a2;  // src: GUESS (medium)
+    float* object = *objectRef;  // src: GUESS (medium)
     float ox = this->meshGrid.gridBoundsMin.x;  // src: GUESS (medium)
     float oy = this->meshGrid.gridBoundsMin.y;  // src: GUESS (medium)
     float invx = *(float*)kFloat_1_copy10 / this->meshGrid.columnSectionLen;  // src: GUESS (medium)
     float invy = *(float*)kFloat_1_copy10 / this->meshGrid.rowSectionLen;  // src: GUESS (medium)
-    float fx0 = invx * (v8[0x1F] - ox);  // src: GUESS (medium)
-    float fy0 = invy * (v8[0x20] - oy);  // src: GUESS (medium)
-    int x0 = floorInt(fx0);  // src: GUESS (medium)
-    int n1 = (int)this->meshGrid.gridSize - 1;  // src: GUESS (medium)
-    int y1 = n1;  // src: GUESS (medium)
-    if (x0 <= n1) {
-        if (x0 < 0)
-            x0 = 0;
+    float startFracX = invx * (object[0x1F] - ox);  // src: GUESS (medium)
+    float startFracY = invy * (object[0x20] - oy);  // src: GUESS (medium)
+    int startCellX = floorInt(startFracX);  // src: GUESS (medium)
+    int maxCell = (int)this->meshGrid.gridSize - 1;  // src: GUESS (medium)
+    int endCellY = maxCell;  // src: GUESS (medium)
+    if (startCellX <= maxCell) {
+        if (startCellX < 0)
+            startCellX = 0;
     } else {
-        x0 = n1;
+        startCellX = maxCell;
     }
-    int y0 = floorInt(fy0);  // src: GUESS (medium)
-    if (y0 <= n1) {
-        if (y0 < 0)
-            y0 = 0;
+    int startCellY = floorInt(startFracY);  // src: GUESS (medium)
+    if (startCellY <= maxCell) {
+        if (startCellY < 0)
+            startCellY = 0;
     } else {
-        y0 = n1;
+        startCellY = maxCell;
     }
-    float fx1 = invx * (v8[0x22] - ox);  // src: GUESS (medium)
-    float fy1 = invy * (v8[0x23] - oy);  // src: GUESS (medium)
-    int x1 = floorInt(fx1);  // src: GUESS (medium)
-    if (x1 <= n1) {
-        if (x1 < 0)
-            x1 = 0;
+    float endFracX = invx * (object[0x22] - ox);  // src: GUESS (medium)
+    float endFracY = invy * (object[0x23] - oy);  // src: GUESS (medium)
+    int endCellX = floorInt(endFracX);  // src: GUESS (medium)
+    if (endCellX <= maxCell) {
+        if (endCellX < 0)
+            endCellX = 0;
     } else {
-        x1 = n1;
+        endCellX = maxCell;
     }
-    int t = floorInt(fy1);  // src: GUESS (low)
-    if (t <= n1) {
-        y1 = t;
+    int t = floorInt(endFracY);  // src: GUESS (low)
+    if (t <= maxCell) {
+        endCellY = t;
         if (t < 0)
-            y1 = 0;
+            endCellY = 0;
     }
 
     Corners cr;  // src: GUESS (medium)
-    float a3x = a3[0];  // src: GUESS (medium)
-    float a3y = a3[1];  // src: GUESS (medium)
-    cr.c[0] = v8[0x19] - a3x;
-    cr.c[1] = v8[0x1A] - a3y;
-    cr.c[2] = v8[0x1B];
-    cr.c[3] = v8[0x19] - a3x;
-    cr.c[4] = a3y + v8[0x1D];
-    cr.c[5] = v8[0x1B];
-    cr.c[6] = a3x + v8[0x1C];
-    cr.c[7] = a3y + v8[0x1D];
-    cr.c[8] = v8[0x1B];
-    cr.c[9] = a3x + v8[0x1C];
-    cr.c[10] = v8[0x1A] - a3y;
-    cr.c[11] = v8[0x1B];
+    float a3x = halfExtents[0];  // src: GUESS (medium)
+    float a3y = halfExtents[1];  // src: GUESS (medium)
+    cr.c[0] = object[0x19] - a3x;
+    cr.c[1] = object[0x1A] - a3y;
+    cr.c[2] = object[0x1B];
+    cr.c[3] = object[0x19] - a3x;
+    cr.c[4] = a3y + object[0x1D];
+    cr.c[5] = object[0x1B];
+    cr.c[6] = a3x + object[0x1C];
+    cr.c[7] = a3y + object[0x1D];
+    cr.c[8] = object[0x1B];
+    cr.c[9] = a3x + object[0x1C];
+    cr.c[10] = object[0x1A] - a3y;
+    cr.c[11] = object[0x1B];
 
-    float v34 = *(float*)fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding;  // src: GUESS (low)
+    float padAbove = *(float*)fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding;  // src: GUESS (low)
     float zi = *(float*)fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding;  // src: GUESS (low)
     float fmax = *(float*)kFloat_Max;  // src: GUESS (medium)
     float fmin = *(float*)kFloat_NegMax;  // src: GUESS (medium)
     float third = *(float*)kFloat_0p333333;  // src: GUESS (medium)
 
-    for (unsigned y = y0; y <= (unsigned)y1; ++y) {  // src: GUESS (medium)
-        for (unsigned x = x0; x <= (unsigned)x1; ++x) {  // src: GUESS (medium)
+    for (unsigned y = startCellY; y <= (unsigned)endCellY; ++y) {  // src: GUESS (medium)
+        for (unsigned x = startCellX; x <= (unsigned)endCellX; ++x) {  // src: GUESS (medium)
             Struct_1411e8630_cell* cell = (Struct_1411e8630_cell*)&((Struct_1412014f0*)this->meshGrid.gridData)[(unsigned)(this->meshGrid.gridSize * y + x)];  // src: GUESS (medium)
             if (!cell)
                 continue;
             unsigned cnt = cell->unk10;  // src: GUESS (medium)
             if (!cnt)
                 continue;
-            unsigned v38 = 0;  // src: GUESS (medium)
+            unsigned entryIndex = 0;  // src: GUESS (medium)
             do {
                 unsigned short* list = (unsigned short*)cell->unk00;  // src: GUESS (medium)
                 unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
-                unsigned osz = *outSize(a4);  // src: GUESS (medium)
+                unsigned osz = *outSize(outList);  // src: GUESS (medium)
                 bool skip = false;  // src: GUESS (medium)
                 if (osz) {
                     unsigned i = 0;  // src: GUESS (medium)
                     while (found == 0xFFFFFFFFu) {
                         found = i;
-                        if (outData(a4)[i] != list[v38])
+                        if (outData(outList)[i] != list[entryIndex])
                             found = 0xFFFFFFFFu;
                         if (++i >= osz)
                             break;
@@ -295,7 +296,7 @@ void BSNavmesh::QueryTrianglesForObject(float** a2, float* a3, char* a4) {
                         skip = true;
                 }
                 if (!skip) {
-                    unsigned short* rec = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)list[v38]];  // src: GUESS (medium)
+                    unsigned short* rec = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)list[entryIndex]];  // src: GUESS (medium)
                     if (!((((Struct_1411e8630_rec*)rec)->unk0C >> 5) & 1)) {
                         alignas(16) float mn[4], mx[4];  // src: GUESS (medium)
                         mn[0] = mn[1] = mn[2] = fmax;
@@ -319,22 +320,22 @@ void BSNavmesh::QueryTrianglesForObject(float** a2, float* a3, char* a4) {
                             if (!(mx[1] > p[1])) mx[1] = p[1];
                             if (!(mx[2] > p[2])) mx[2] = p[2];
                         }
-                        mx[2] = mx[2] + v34;
+                        mx[2] = mx[2] + padAbove;
                         mn[2] = mn[2] - zi;
-                        float* o = *a2;  // src: GUESS (medium)
+                        float* o = *objectRef;  // src: GUESS (medium)
                         alignas(16) float hi[4], lo[4];  // src: GUESS (medium)
-                        hi[0] = a3[0] + o[0x22];
-                        hi[1] = a3[1] + o[0x23];
-                        hi[2] = a3[2] + o[0x24];
-                        lo[0] = o[0x1F] - a3[0];
-                        lo[1] = o[0x20] - a3[1];
-                        lo[2] = o[0x21] - a3[2];
+                        hi[0] = halfExtents[0] + o[0x22];
+                        hi[1] = halfExtents[1] + o[0x23];
+                        hi[2] = halfExtents[2] + o[0x24];
+                        lo[0] = o[0x1F] - halfExtents[0];
+                        lo[1] = o[0x20] - halfExtents[1];
+                        lo[2] = o[0x21] - halfExtents[2];
                         if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, lo, hi, mn, mx)) {
                             bool hit = false;  // src: GUESS (medium)
                             cr.filter.vtbl = vtbl_141868420;
-                            cr.filter.dz0 = v34;
+                            cr.filter.dz0 = padAbove;
                             cr.filter.dz1 = zi;
-                            unsigned short* rec2 = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)list[v38]];  // src: GUESS (medium)
+                            unsigned short* rec2 = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)list[entryIndex]];  // src: GUESS (medium)
                             float* vv = (float*)this->vertices.data;  // src: GUESS (medium)
                             alignas(16) float cen[4];  // src: GUESS (medium)
                             cen[0] = vv[3ull * rec2[0]];
@@ -345,55 +346,55 @@ void BSNavmesh::QueryTrianglesForObject(float** a2, float* a3, char* a4) {
                             cen[2] = cen[2] + vv[3ull * rec2[1] + 2];
                             cen[0] = cen[0] + vv[3ull * rec2[2]];
                             cen[1] = cen[1] + vv[3ull * rec2[2] + 1];
-                            float z2 = vv[3ull * rec2[2] + 2];  // src: GUESS (medium)
+                            float thirdZ = vv[3ull * rec2[2] + 2];  // src: GUESS (medium)
                             cen[0] = cen[0] * third;
                             cen[1] = cen[1] * third;
-                            cen[2] = (cen[2] + z2) * third;
+                            cen[2] = (cen[2] + thirdZ) * third;
                             Scratch sc;  // src: GUESS (medium)
                             sc.tri = rec;
                             bool accept = false;  // src: GUESS (medium)
-                            if (sub_1411f27c0(cen, a2, v34, zi)) {
+                            if (sub_1411f27c0(cen, objectRef, padAbove, zi)) {
                                 accept = true;
-                            } else if (this->IsPointInsideTriangle(list[v38], (unsigned*)(*(char**)a2 + 0x20), (long long*)&cr.filter, (float*)sc.out)) {
+                            } else if (this->IsPointInsideTriangle(list[entryIndex], (unsigned*)(*(char**)objectRef + 0x20), (long long*)&cr.filter, (float*)sc.out)) {
                                 accept = true;
                             } else {
                                 unsigned short* vp = rec;  // src: GUESS (medium)
                                 for (unsigned e = 0; e < 3; ++e) {  // src: GUESS (medium)
                                     if (hit)
                                         break;
-                                    float* oo = *a2;  // src: GUESS (medium)
+                                    float* oo = *objectRef;  // src: GUESS (medium)
                                     float* vs = (float*)this->vertices.data;  // src: GUESS (medium)
                                     float rz = vs[3ull * *vp + 2] - oo[0xA];  // src: GUESS (medium)
                                     float ry = vs[3ull * *vp + 1] - oo[9];  // src: GUESS (medium)
                                     float rx = vs[3ull * *vp] - oo[8];  // src: GUESS (medium)
-                                    alignas(16) float v113[4];  // src: GUESS (low)
-                                    v113[2] = (ry * oo[0x15] + rx * oo[0x12]) + rz * oo[0x18];
-                                    v113[1] = (ry * oo[0x14] + rx * oo[0x11]) + rz * oo[0x17];
-                                    v113[0] = (ry * oo[0x13] + rx * oo[0x10]) + rz * oo[0x16];
+                                    alignas(16) float localVertex[4];  // src: GUESS (low)
+                                    localVertex[2] = (ry * oo[0x15] + rx * oo[0x12]) + rz * oo[0x18];
+                                    localVertex[1] = (ry * oo[0x14] + rx * oo[0x11]) + rz * oo[0x17];
+                                    localVertex[0] = (ry * oo[0x13] + rx * oo[0x10]) + rz * oo[0x16];
                                     unsigned nxt = (e != 2) ? e + 1 : 0;  // src: GUESS (medium)
                                     unsigned short vi = rec[nxt];  // src: GUESS (medium)
                                     float sz = vs[3ull * vi + 2] - oo[0xA];  // src: GUESS (medium)
                                     float sy = vs[3ull * vi + 1] - oo[9];  // src: GUESS (medium)
                                     float sx = vs[3ull * vi] - oo[8];  // src: GUESS (medium)
-                                    alignas(16) float v112[4];  // src: GUESS (low)
-                                    v112[2] = (sy * oo[0x15] + sx * oo[0x12]) + sz * oo[0x18];
-                                    v112[1] = (sy * oo[0x14] + sx * oo[0x11]) + sz * oo[0x17];
-                                    v112[0] = (sy * oo[0x13] + sx * oo[0x10]) + sz * oo[0x16];
+                                    alignas(16) float localNext[4];  // src: GUESS (low)
+                                    localNext[2] = (sy * oo[0x15] + sx * oo[0x12]) + sz * oo[0x18];
+                                    localNext[1] = (sy * oo[0x14] + sx * oo[0x11]) + sz * oo[0x17];
+                                    localNext[0] = (sy * oo[0x13] + sx * oo[0x10]) + sz * oo[0x16];
                                     for (unsigned k = 0; k < 4; ++k) {  // src: GUESS (medium)
                                         if (hit)
                                             break;
                                         unsigned kn = (k != 3) ? k + 1 : 0;  // src: GUESS (medium)
-                                        alignas(16) float v106[4];  // src: GUESS (low)
-                                        v106[0] = *(float*)NiPoint3_ZERO;
-                                        v106[1] = *(float*)g_HighProcessData_ctor_float;
-                                        v106[2] = *(float*)g_HighProcessData_ctor_float_2;
-                                        if (BSNavmeshMath_Find2DIntersection_fb320(v113, v112, &cr.c[3 * k], &cr.c[3 * kn], v106)) {
-                                            float* o2 = *a2;  // src: GUESS (medium)
-                                            float v89 = ((v106[1] * o2[0x17] + v106[0] * o2[0x16]) + v106[2] * o2[0x18]) + o2[0xA];  // src: GUESS (low)
-                                            float v90 = a3[2];  // src: GUESS (low)
-                                            float lo2 = (o2[0x21] - v34) - v90;  // src: GUESS (low)
-                                            float hi2 = (zi + o2[0x24]) + v90;  // src: GUESS (low)
-                                            hit = !(v89 < lo2) && !(v89 > hi2);
+                                        alignas(16) float crossPoint[4];  // src: GUESS (low)
+                                        crossPoint[0] = *(float*)NiPoint3_ZERO;
+                                        crossPoint[1] = *(float*)g_HighProcessData_ctor_float;
+                                        crossPoint[2] = *(float*)g_HighProcessData_ctor_float_2;
+                                        if (BSNavmeshMath_Find2DIntersection_fb320(localVertex, localNext, &cr.c[3 * k], &cr.c[3 * kn], crossPoint)) {
+                                            float* objectFrame = *objectRef;  // src: GUESS (medium)
+                                            float localHeight = ((crossPoint[1] * objectFrame[0x17] + crossPoint[0] * objectFrame[0x16]) + crossPoint[2] * objectFrame[0x18]) + objectFrame[0xA];  // src: GUESS (low)
+                                            float halfHeight = halfExtents[2];  // src: GUESS (low)
+                                            float lowHeight = (objectFrame[0x21] - padAbove) - halfHeight;  // src: GUESS (low)
+                                            float highHeight = (zi + objectFrame[0x24]) + halfHeight;  // src: GUESS (low)
+                                            hit = !(localHeight < lowHeight) && !(localHeight > highHeight);
                                         }
                                     }
                                     ++vp;
@@ -403,18 +404,18 @@ void BSNavmesh::QueryTrianglesForObject(float** a2, float* a3, char* a4) {
                             if (accept) {
                                 void* f[2];  // src: GUESS (medium)
                                 f[0] = outFunctorVtbl();
-                                f[1] = a4;
-                                unsigned r = BSTArrayBase_AddUninitialized(outSize(a4), f, outCap((Struct_1411e8630_outCap_a*)a4), 2);  // src: GUESS (medium)
+                                f[1] = outList;
+                                unsigned r = BSTArrayBase_AddUninitialized(outSize(outList), f, outCap((Struct_1411e8630_outCap_a*)outList), 2);  // src: GUESS (medium)
                                 f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                                 if (r != 0xFFFFFFFFu)
-                                    outData(a4)[r] = list[v38];
+                                    outData(outList)[r] = list[entryIndex];
                             }
                             cr.filter.vtbl = vtbl_141868408;
                         }
                     }
                 }
-                ++v38;
-            } while (v38 < cell->unk10);
+                ++entryIndex;
+            } while (entryIndex < cell->unk10);
         }
     }
 }

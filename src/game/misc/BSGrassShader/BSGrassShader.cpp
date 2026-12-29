@@ -179,6 +179,7 @@ BSGrassShader* BSGrassShader::Construct() {
 }
 
 // sub_141522520  name: BSGrassShader::SetupTechnique  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of BSShader; 3 of 3 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Reconstruct sub_141522520: shader technique setup and constant/sampler state update
 unsigned int BSGrassShader::SetupTechnique_141522520(unsigned int techniqueId /* src: GUESS (medium) */) {
     SKD_FN(141522520);
@@ -227,18 +228,18 @@ unsigned int BSGrassShader::SetupTechnique_141522520(unsigned int techniqueId /*
         if (settings->farDistance == 0.0f && settings->nearDistance == 0.0f) {
             g_BSGrassShader_SetupTechnique_vector = kVec4_0_0_0_1;
         } else {
-            __m128 x3 = _mm_load_ss((const float*)&settings->nearColor);
-            __m128 x0 = _mm_load_ss(&settings->nearColor.green);
-            __m128 x1 = _mm_load_ss(&settings->nearColor.blue);
-            __m128 x2 = _mm_load_ss(&g_SetFramebufferRange_Execute_float);
-            x3 = _mm_shuffle_ps(x3, x3, 0xE1);
-            x3 = _mm_move_ss(x3, x0);
-            x3 = _mm_shuffle_ps(x3, x3, 0xC6);
-            x3 = _mm_move_ss(x3, x1);
-            x3 = _mm_shuffle_ps(x3, x3, 0x27);
-            x3 = _mm_move_ss(x3, x2);
-            x3 = _mm_shuffle_ps(x3, x3, 0x39);
-            g_BSGrassShader_SetupTechnique_vector = _mm_castps_si128(x3);
+            __m128 nearRed = _mm_load_ss((const float*)&settings->nearColor);
+            __m128 nearGreen = _mm_load_ss(&settings->nearColor.green);
+            __m128 nearBlue = _mm_load_ss(&settings->nearColor.blue);
+            __m128 globalAlpha = _mm_load_ss(&g_SetFramebufferRange_Execute_float);
+            nearRed = _mm_shuffle_ps(nearRed, nearRed, 0xE1);
+            nearRed = _mm_move_ss(nearRed, nearGreen);
+            nearRed = _mm_shuffle_ps(nearRed, nearRed, 0xC6);
+            nearRed = _mm_move_ss(nearRed, nearBlue);
+            nearRed = _mm_shuffle_ps(nearRed, nearRed, 0x27);
+            nearRed = _mm_move_ss(nearRed, globalAlpha);
+            nearRed = _mm_shuffle_ps(nearRed, nearRed, 0x39);
+            g_BSGrassShader_SetupTechnique_vector = _mm_castps_si128(nearRed);
         }
     }
 
@@ -289,33 +290,34 @@ unsigned int BSGrassShader::SetupTechnique_141522520(unsigned int techniqueId /*
 }
 
 // sub_141522870  name: BSGrassShader::SetupGeometry  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of BSShader; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Grass shader constant buffer update and D3D11 constant buffer binding
 void BSGrassShader::SetupGeometry(BSRenderPass* renderState__p /* src: GUESS (low) */, unsigned int renderFlags /* src: GUESS (medium) */) {
     BSRenderPass* renderState = renderState__p;
     SKD_FN(141522870);
     (void)((void*)this);
-    BSShaderProgramData* cb1 = (BSShaderProgramData*)BSGraphics_pDefaultContext;
+    BSShaderProgramData* vertexProgramData = (BSShaderProgramData*)BSGraphics_pDefaultContext;
     BSGrassShaderProperty* prop /* src: GUESS (medium) */ = (BSGrassShaderProperty*)renderState->shaderProperty;
     BSMultiStreamInstanceTriShape* stateData /* src: GUESS (low) */ = (BSMultiStreamInstanceTriShape*)renderState->geometry;
     float* xform /* src: GUESS (medium) */ = (float*)&stateData->world;
 
     D3D11MappedSubresource mapped;
 
-    Opaque_141522870_res1* res1 = (Opaque_141522870_res1*)cb1->perGeometryBuffer;
+    Opaque_141522870_res1* res1 = (Opaque_141522870_res1*)vertexProgramData->perGeometryBuffer;
     if (res1) {
         void* ctx = BSGraphics_pContext;
         ((void(__fastcall*)(void*, void*, unsigned int, unsigned int, unsigned int, D3D11MappedSubresource*))(*(const ID3D11DeviceContext_vtbl**)ctx)->Map)(  // class: GUESS (confidence: medium) (read, not recorded)
             ctx, res1, 0, 4, 0, &mapped);
-        cb1->perGeometryData = mapped.pData;
+        vertexProgramData->perGeometryData = mapped.pData;
     }
 
-    BSPixelShaderState* cb2 = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;
-    Opaque_141522870_res2* res2 = (Opaque_141522870_res2*)cb2->perGeometryBuffer;
+    BSPixelShaderState* pixelState = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;
+    Opaque_141522870_res2* res2 = (Opaque_141522870_res2*)pixelState->perGeometryBuffer;
     if (res2) {
         void* ctx = BSGraphics_pContext;
         ((void(__fastcall*)(void*, void*, unsigned int, unsigned int, unsigned int, D3D11MappedSubresource*))(*(const ID3D11DeviceContext_vtbl**)ctx)->Map)(  // class: GUESS (confidence: medium) (read, not recorded)
             ctx, res2, 0, 4, 0, &mapped);
-        cb2->perGeometryData = mapped.pData;
+        pixelState->perGeometryData = mapped.pData;
     }
 
     float mat1[16];
@@ -436,7 +438,7 @@ void BSGrassShader::SetupGeometry(BSRenderPass* renderState__p /* src: GUESS (lo
     }
     g_BSGrassShader_SetupGeometry_float_13 = fShadowClampValue_Display;
 
-    Opaque_141522870_dst1* dst1 = (Opaque_141522870_dst1*)cb1->perGeometryData;
+    Opaque_141522870_dst1* dst1 = (Opaque_141522870_dst1*)vertexProgramData->perGeometryData;
     if (dst1) {
         memcpy(dst1, g_BSGrassShader_SetupGeometry_data, 0x160);
     } else {
@@ -444,7 +446,7 @@ void BSGrassShader::SetupGeometry(BSRenderPass* renderState__p /* src: GUESS (lo
         _invalid_parameter_noinfo();
     }
 
-    Opaque_141522870_dst2* dst2 = (Opaque_141522870_dst2*)cb2->perGeometryData;
+    Opaque_141522870_dst2* dst2 = (Opaque_141522870_dst2*)pixelState->perGeometryData;
     if (dst2) {
         memcpy(dst2, g_BSGrassShader_SetupGeometry_data, 0x160);
     } else {
@@ -452,24 +454,24 @@ void BSGrassShader::SetupGeometry(BSRenderPass* renderState__p /* src: GUESS (lo
         _invalid_parameter_noinfo();
     }
 
-    Opaque_141522870_res1* unmap1 = (Opaque_141522870_res1*)cb1->perGeometryBuffer;
+    Opaque_141522870_res1* unmap1 = (Opaque_141522870_res1*)vertexProgramData->perGeometryBuffer;
     if (unmap1) {
         void* ctx = BSGraphics_pContext;
         ((void(__fastcall*)(void*, void*, unsigned int))(*(const ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, unmap1, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     {
         void* ctx = BSGraphics_pContext;
-        ((void(__fastcall*)(void*, unsigned int, unsigned int, void*))(*(const ID3D11DeviceContext_vtbl**)ctx)->VSSetConstantBuffers)(ctx, 2, 1, &cb1->perGeometryBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void(__fastcall*)(void*, unsigned int, unsigned int, void*))(*(const ID3D11DeviceContext_vtbl**)ctx)->VSSetConstantBuffers)(ctx, 2, 1, &vertexProgramData->perGeometryBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 
-    Opaque_141522870_res2* unmap2 = (Opaque_141522870_res2*)cb2->perGeometryBuffer;
+    Opaque_141522870_res2* unmap2 = (Opaque_141522870_res2*)pixelState->perGeometryBuffer;
     if (unmap2) {
         void* ctx = BSGraphics_pContext;
         ((void(__fastcall*)(void*, void*, unsigned int))(*(const ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, unmap2, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     {
         void* ctx = BSGraphics_pContext;
-        ((void(__fastcall*)(void*, unsigned int, unsigned int, void*))(*(const ID3D11DeviceContext_vtbl**)ctx)->PSSetConstantBuffers)(ctx, 2, 1, &cb2->perGeometryBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void(__fastcall*)(void*, unsigned int, unsigned int, void*))(*(const ID3D11DeviceContext_vtbl**)ctx)->PSSetConstantBuffers)(ctx, 2, 1, &pixelState->perGeometryBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 
     unsigned int count = stateData->instanceGroups.size;
@@ -530,11 +532,11 @@ BSGrassShader* BSGrassShader::DeletingDtor(unsigned int deleteFlag /* src: GUESS
 }
 
 // sub_141522810  name: BSGrassShader::SetupMaterial  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of BSShader; 2 of 2 other sourced functions in this slot have the name)
-// Updates cached resource state DAT_1420cfd40 from a2 and sets dirty flags.
-void BSGrassShader::SetupMaterial_141522810(BSLightingShaderMaterialBase* a2) {
+// Updates cached resource state DAT_1420cfd40 from material and sets dirty flags.
+void BSGrassShader::SetupMaterial_141522810(BSLightingShaderMaterialBase* material /* src: GUESS (high) */) {
     SKD_FN(141522810);
     (void)((void*)this);
-    Struct_141522810_p* p = (Struct_141522810_p*)((NiSourceTexture*)(*(void**)&a2->diffuseTexture))->rendererTexture;
+    Struct_141522810_p* p = (Struct_141522810_p*)((NiSourceTexture*)(*(void**)&material->diffuseTexture))->rendererTexture;
     void* val = p ? p->unk10 : nullptr;
     if (g_BSGraphics_Renderer_Init_07b70_ptr != val) {
         (*(uint32_t*)&g_BSGraphics_Renderer_Init_07b70_index) |= 1u;

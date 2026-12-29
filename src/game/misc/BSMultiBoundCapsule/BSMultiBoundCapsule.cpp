@@ -132,12 +132,13 @@ BSMultiBoundCapsule* BSMultiBoundCapsule::Construct() {
 }
 
 // sub_141002760  name: BSMultiBoundCapsule::CheckBound  // src: FO4_PDB (BSMultiBoundCapsule::CheckBound, Diaphora partial match (Local affinity, ratio 0.858), agrees with candidate rank 1)
-// sub_141002760: calls virtual slot +0x128 on the object at a2+0x18, returns 0.
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_141002760: calls virtual slot +0x128 on the object at otherBound+0x18, returns 0.
 long long BSMultiBoundCapsule::ProcessChildBound(BSMultiBound* aTargetBound /* name src: FO4_PDB */) {
-    BSMultiBound* a2 = aTargetBound;
+    BSMultiBound* otherBound = aTargetBound;
     SKD_FN(141002760);
     // Child object's class has no header; slot 0x128 (index 37) is called through its vtable.
-    BSMultiBoundShape* obj = a2->data;  // src: GUESS (low)
+    BSMultiBoundShape* obj = otherBound->data;  // src: GUESS (low)
     obj->GetType();
     return 0;
 }

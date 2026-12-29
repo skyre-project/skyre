@@ -617,6 +617,7 @@ struct SmallAllocFunctor_1408e7dd0 : IAllocatorFunctor_1408e7dd0 {
 }
 
 // sub_14085d8c0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>::GetNodeConnections  // src: LE_MAP (?GetNodeConnections@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@MAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AAV?$BSTSmallArray@PAV?$AStarNode@UBSFas..., matched by vtable slot 0x1 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14085d8c0: template twin of sub_14088a3e0 (retail code identical except a1 + 0x208=a1 + 0x218); ported from that file by twinport.py.
 // sub_14085d8c0: navmesh pathing neighbor triangle expansion and open-list insertion
 char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetLocation(char* startNode /* src: GUESS (medium) */, uint32_t* openList /* src: GUESS (low) */) {
@@ -654,20 +655,20 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
             if (prevMesh != (char*)adjMesh || (uint16_t)prevTri != adjTri) {
                 uint16_t* triPtr = (uint16_t*)&((Struct_14085d8c0_unk28_el*)adjMesh->unk28)[adjTri];
                 float* verts = (float*)adjMesh->unk10;
-                size_t i0 = 3ULL * triPtr[0];
-                size_t i1 = 3ULL * triPtr[1];
-                size_t i2 = 3ULL * triPtr[2];
+                size_t firstVertex = 3ULL * triPtr[0];
+                size_t secondVertex = 3ULL * triPtr[1];
+                size_t thirdVertex = 3ULL * triPtr[2];
 
-                float cx = (verts[i0] + verts[i1] + verts[i2]) * oneThird;
-                float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * oneThird;
-                float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * oneThird;
+                float cx = (verts[firstVertex] + verts[secondVertex] + verts[thirdVertex]) * oneThird;
+                float cy = (verts[secondVertex + 1] + verts[firstVertex + 1] + verts[thirdVertex + 1]) * oneThird;
+                float cz = (verts[secondVertex + 2] + verts[firstVertex + 2] + verts[thirdVertex + 2]) * oneThird;
 
                 float* pBounds = (float*)this->request;
                 float rad1 = pBounds[0x42];
-                float dx1 = cx - pBounds[4];
-                float dy1 = cy - pBounds[5];
-                float dz1 = cz - pBounds[6];
-                if (rad1 >= maxFloat || (dx1 * dx1 + dy1 * dy1 + dz1 * dz1) <= (rad1 * rad1)) {
+                float boundOffsetX = cx - pBounds[4];
+                float boundOffsetY = cy - pBounds[5];
+                float boundOffsetZ = cz - pBounds[6];
+                if (rad1 >= maxFloat || (boundOffsetX * boundOffsetX + boundOffsetY * boundOffsetY + boundOffsetZ * boundOffsetZ) <= (rad1 * rad1)) {
                     CombatNavmeshSearchFilter* filterArr = (CombatNavmeshSearchFilter*)*(char**)&this->blockedEdges;
                     bool foundInFilter = false;
                     if (filterArr) {
@@ -730,11 +731,11 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
                             float* pBounds2 = (float*)this->request;
                             float rad2 = pBounds2[0x2B];
                             maxFloat = kFloat_Max;
-                            float dx2 = pBounds2[0x28] - fx;
-                            float dy2 = pBounds2[0x29] - fy;
-                            float dz2 = pBounds2[0x2A] - fz;
+                            float limitOffsetX = pBounds2[0x28] - fx;
+                            float limitOffsetY = pBounds2[0x29] - fy;
+                            float limitOffsetZ = pBounds2[0x2A] - fz;
                             if (rad2 == maxFloat || rad2 <= 0.0f ||
-                                (dx2 * dx2 + dy2 * dy2 + dz2 * dz2) <= (rad2 * rad2)) {
+                                (limitOffsetX * limitOffsetX + limitOffsetY * limitOffsetY + limitOffsetZ * limitOffsetZ) <= (rad2 * rad2)) {
                                 EdgeInfo srcCopy;
                                 srcCopy.mesh = curEdge.mesh;
                                 srcCopy.tri = curEdge.tri;
@@ -883,6 +884,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
 }
 
 // sub_14088a3e0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyStandard,CombatPathingSearchPolicyStandard>::GetNodeConnections  // src: LE_MAP (?GetNodeConnections@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyStandard@@VCombatPathingSearchPolicyStandard@@@@MAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AAV?$BSTSmallArray@PAV?$AStarNode@UBSFastNavmeshTr..., matched by vtable slot 0x1 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyStandard@@VCombatPathingSearchPolicyStandard@@)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14088a3e0: navmesh pathing neighbor triangle expansion and open-list insertion
 char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(char* startNode /* src: GUESS (medium) */, uint32_t* pathOut /* src: GUESS (medium) */) {
     SKD_FN(14088a3e0);
@@ -919,20 +921,20 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
             if (prevMesh != (char*)adjMesh || (uint16_t)prevTri != adjTri) {
                 uint16_t* triPtr = (uint16_t*)&((Struct_14088a3e0_unk28_el*)adjMesh->unk28)[adjTri];
                 float* verts = (float*)adjMesh->unk10;
-                size_t i0 = 3ULL * triPtr[0];
-                size_t i1 = 3ULL * triPtr[1];
-                size_t i2 = 3ULL * triPtr[2];
+                size_t firstVertex = 3ULL * triPtr[0];
+                size_t secondVertex = 3ULL * triPtr[1];
+                size_t thirdVertex = 3ULL * triPtr[2];
 
-                float cx = (verts[i0] + verts[i1] + verts[i2]) * oneThird;
-                float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * oneThird;
-                float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * oneThird;
+                float cx = (verts[firstVertex] + verts[secondVertex] + verts[thirdVertex]) * oneThird;
+                float cy = (verts[secondVertex + 1] + verts[firstVertex + 1] + verts[thirdVertex + 1]) * oneThird;
+                float cz = (verts[secondVertex + 2] + verts[firstVertex + 2] + verts[thirdVertex + 2]) * oneThird;
 
                 float* pBounds = (float*)this->request;
                 float rad1 = pBounds[0x42];
-                float dx1 = cx - pBounds[4];
-                float dy1 = cy - pBounds[5];
-                float dz1 = cz - pBounds[6];
-                if (rad1 >= maxFloat || (dx1 * dx1 + dy1 * dy1 + dz1 * dz1) <= (rad1 * rad1)) {
+                float boundOffsetX = cx - pBounds[4];
+                float boundOffsetY = cy - pBounds[5];
+                float boundOffsetZ = cz - pBounds[6];
+                if (rad1 >= maxFloat || (boundOffsetX * boundOffsetX + boundOffsetY * boundOffsetY + boundOffsetZ * boundOffsetZ) <= (rad1 * rad1)) {
                     CombatNavmeshSearchFilter* filterArr = (CombatNavmeshSearchFilter*)*(char**)&this->blockedEdges;
                     bool foundInFilter = false;
                     if (filterArr) {
@@ -995,11 +997,11 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
                             float* pBounds2 = (float*)this->request;
                             float rad2 = pBounds2[0x2B];
                             maxFloat = kFloat_Max;
-                            float dx2 = pBounds2[0x28] - fx;
-                            float dy2 = pBounds2[0x29] - fy;
-                            float dz2 = pBounds2[0x2A] - fz;
+                            float limitOffsetX = pBounds2[0x28] - fx;
+                            float limitOffsetY = pBounds2[0x29] - fy;
+                            float limitOffsetZ = pBounds2[0x2A] - fz;
                             if (rad2 == maxFloat || rad2 <= 0.0f ||
-                                (dx2 * dx2 + dy2 * dy2 + dz2 * dz2) <= (rad2 * rad2)) {
+                                (limitOffsetX * limitOffsetX + limitOffsetY * limitOffsetY + limitOffsetZ * limitOffsetZ) <= (rad2 * rad2)) {
                                 EdgeInfo_14088a3e0 srcCopy;
                                 srcCopy.mesh = curEdge.mesh;
                                 srcCopy.tri = curEdge.tri;
@@ -1148,6 +1150,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
 }
 
 // sub_1408956e0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>::GetNodeConnections  // src: LE_MAP (?GetNodeConnections@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@MAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AAV?$BSTSmallArray@PAV?$AStarNode@UBSFastNavme..., matched by vtable slot 0x1 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408956e0: template twin of sub_1408be2a0 (retail code identical except a1 + 0x200=a1 + 0x208); ported from that file by twinport.py.
 // sub_1408956e0: expands adjacent navmesh triangles during pathfinding search
 char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistant(char* ctx /* src: GUESS (low) */, unsigned int* pool /* src: GUESS (low) */) {
@@ -1185,20 +1188,20 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
             if (prevMesh != adjMesh || (uint16_t)prevTri != adjTri) {
                 uint16_t* triPtr = (uint16_t*)((Struct_1408956e0_unk28_el*)adjMesh->unk28)[adjTri].unk00;
                 float* verts = (float*)adjMesh->unk10;
-                size_t i0 = 3ULL * triPtr[0];
-                size_t i1 = 3ULL * triPtr[1];
-                size_t i2 = 3ULL * triPtr[2];
+                size_t firstVertex = 3ULL * triPtr[0];
+                size_t secondVertex = 3ULL * triPtr[1];
+                size_t thirdVertex = 3ULL * triPtr[2];
 
-                float cx = (verts[i0] + verts[i1] + verts[i2]) * 0.33333299f;
-                float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * 0.33333299f;
-                float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * 0.33333299f;
+                float cx = (verts[firstVertex] + verts[secondVertex] + verts[thirdVertex]) * 0.33333299f;
+                float cy = (verts[secondVertex + 1] + verts[firstVertex + 1] + verts[thirdVertex + 1]) * 0.33333299f;
+                float cz = (verts[secondVertex + 2] + verts[firstVertex + 2] + verts[thirdVertex + 2]) * 0.33333299f;
 
                 float* params = (float*)this->request;
                 float maxR = params[0x42];
-                float dx0 = cx - params[4];
-                float dy0 = cy - params[5];
-                float dz0 = cz - params[6];
-                if (maxR >= fltMax || (dx0 * dx0 + dy0 * dy0 + dz0 * dz0) <= (maxR * maxR)) {
+                float centerOffsetX = cx - params[4];
+                float centerOffsetY = cy - params[5];
+                float centerOffsetZ = cz - params[6];
+                if (maxR >= fltMax || (centerOffsetX * centerOffsetX + centerOffsetY * centerOffsetY + centerOffsetZ * centerOffsetZ) <= (maxR * maxR)) {
                     CombatNavmeshSearchFilter* blockedList = (CombatNavmeshSearchFilter*)*(char**)&this->blockedEdges;
                     bool isBlocked = false;
                     if (blockedList) {
@@ -1254,11 +1257,11 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
                         float nz = (cz - projZ) * factor + projZ;
 
                         float* params2 = (float*)this->request;
-                        float r2 = params2[0x2B];
-                        float dx2 = params2[0x28] - nx;
-                        float dy2 = params2[0x29] - ny;
-                        float dz2 = params2[0x2A] - nz;
-                        if (r2 == fltMax || r2 <= 0.0f || (dx2 * dx2 + dy2 * dy2 + dz2 * dz2) <= (r2 * r2)) {
+                        float limitRadius = params2[0x2B];
+                        float limitOffsetX = params2[0x28] - nx;
+                        float limitOffsetY = params2[0x29] - ny;
+                        float limitOffsetZ = params2[0x2A] - nz;
+                        if (limitRadius == fltMax || limitRadius <= 0.0f || (limitOffsetX * limitOffsetX + limitOffsetY * limitOffsetY + limitOffsetZ * limitOffsetZ) <= (limitRadius * limitRadius)) {
                             EdgeRef copyCur;
                             copyCur.mesh = curEdge.mesh;
                             copyCur.tri = curEdge.tri;
@@ -1384,6 +1387,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
 }
 
 // sub_1408e7dd0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyLocation,CombatPathingSearchPolicyStandard>::GetNodeConnections  // src: LE_MAP (?GetNodeConnections@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyLocation@@VCombatPathingSearchPolicyStandard@@@@MAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AAV?$BSTSmallArray@PAV?$AStarNode@UBSFastNavmeshTr..., matched by vtable slot 0x1 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyLocation@@VCombatPathingSearchPolicyStandard@@)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408e7dd0: template twin of sub_14088a3e0 (retail code identical except nothing); ported from that file by twinport.py.
 // sub_1408e7dd0: navmesh pathing neighbor triangle expansion and open-list insertion
 char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(char* srcNode /* src: GUESS (low) */, uint32_t* openList /* src: GUESS (low) */) {
@@ -1421,20 +1425,20 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
             if (prevMesh != (char*)adjMesh || (uint16_t)prevTri != adjTri) {
                 uint16_t* triPtr = (uint16_t*)(adjMesh->unk28 + 0x10ULL * adjTri);
                 float* verts = (float*)adjMesh->unk10;
-                size_t i0 = 3ULL * triPtr[0];
-                size_t i1 = 3ULL * triPtr[1];
-                size_t i2 = 3ULL * triPtr[2];
+                size_t firstVertex = 3ULL * triPtr[0];
+                size_t secondVertex = 3ULL * triPtr[1];
+                size_t thirdVertex = 3ULL * triPtr[2];
 
-                float cx = (verts[i0] + verts[i1] + verts[i2]) * oneThird;
-                float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * oneThird;
-                float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * oneThird;
+                float cx = (verts[firstVertex] + verts[secondVertex] + verts[thirdVertex]) * oneThird;
+                float cy = (verts[secondVertex + 1] + verts[firstVertex + 1] + verts[thirdVertex + 1]) * oneThird;
+                float cz = (verts[secondVertex + 2] + verts[firstVertex + 2] + verts[thirdVertex + 2]) * oneThird;
 
                 float* pBounds = (float*)this->request;
                 float rad1 = pBounds[0x42];
-                float dx1 = cx - pBounds[4];
-                float dy1 = cy - pBounds[5];
-                float dz1 = cz - pBounds[6];
-                if (rad1 >= maxFloat || (dx1 * dx1 + dy1 * dy1 + dz1 * dz1) <= (rad1 * rad1)) {
+                float boundOffsetX = cx - pBounds[4];
+                float boundOffsetY = cy - pBounds[5];
+                float boundOffsetZ = cz - pBounds[6];
+                if (rad1 >= maxFloat || (boundOffsetX * boundOffsetX + boundOffsetY * boundOffsetY + boundOffsetZ * boundOffsetZ) <= (rad1 * rad1)) {
                     CombatNavmeshSearchFilter* filterArr = (CombatNavmeshSearchFilter*)*(char**)&this->blockedEdges;
                     bool foundInFilter = false;
                     if (filterArr) {
@@ -1497,11 +1501,11 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
                             float* pBounds2 = (float*)this->request;
                             float rad2 = pBounds2[0x2B];
                             maxFloat = kFloat_Max;
-                            float dx2 = pBounds2[0x28] - fx;
-                            float dy2 = pBounds2[0x29] - fy;
-                            float dz2 = pBounds2[0x2A] - fz;
+                            float limitOffsetX = pBounds2[0x28] - fx;
+                            float limitOffsetY = pBounds2[0x29] - fy;
+                            float limitOffsetZ = pBounds2[0x2A] - fz;
                             if (rad2 == maxFloat || rad2 <= 0.0f ||
-                                (dx2 * dx2 + dy2 * dy2 + dz2 * dz2) <= (rad2 * rad2)) {
+                                (limitOffsetX * limitOffsetX + limitOffsetY * limitOffsetY + limitOffsetZ * limitOffsetZ) <= (rad2 * rad2)) {
                                 EdgeInfo_1408e7dd0 srcCopy;
                                 srcCopy.mesh = curEdge.mesh;
                                 srcCopy.tri = curEdge.tri;

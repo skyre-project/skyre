@@ -110,6 +110,7 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a6cb50(
     Struct_140a6cb50_mgr* mgr /* src: GUESS (low) */,
     Rec* key /* src: GUESS (medium) */,
@@ -168,11 +169,11 @@ extern "C" void sub_140a6cb50(
 
     Rec tmp40;
     Rec tmp42;
-    Rec* p3 = (Rec*)Rec_ctor_e7ac0(&tmp40, refRec);
-    Rec* p2 = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp42, key);
+    Rec* refRecCopy = (Rec*)Rec_ctor_e7ac0(&tmp40, refRec);
+    Rec* keyCopy = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp42, key);
 
     EntryData entry;
-    sub_140a6dbd0(&entry, p2, p3, name, &arr, ctx, (void*)curTime, flag);
+    sub_140a6dbd0(&entry, keyCopy, refRecCopy, name, &arr, ctx, (void*)curTime, flag);
 
     Rec tmp43;
     Rec* pKey = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp43, key);
@@ -182,25 +183,25 @@ extern "C" void sub_140a6cb50(
             Rec tmp31;
             Rec tmp41;
             Rec tmp44;
-            Rec* c1 = (Rec*)Rec_ctor_e7ac0(&tmp31, refRec);
-            Rec* c2 = (Rec*)Rec_ctor_e7ac0(&tmp41, &found->unk28);
-            Rec* c3 = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp44, key);
-            sub_1406040c0(c3, c2, c1);
+            Rec* refRecCopyB = (Rec*)Rec_ctor_e7ac0(&tmp31, refRec);
+            Rec* foundRecCopy = (Rec*)Rec_ctor_e7ac0(&tmp41, &found->unk28);
+            Rec* keyCopyB = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp44, key);
+            sub_1406040c0(keyCopyB, foundRecCopy, refRecCopyB);
         }
         BSPlatform_ContentId_assign(found, &entry);
         found->unk28 = entry.f28;
 
-        const char* s1 = &str_Empty_19;
+        const char* pathText = &str_Empty_19;
         if (entry.f30) {
-            s1 = entry.f30;
+            pathText = entry.f30;
         }
-        BSString_Set_0d710(&found->unk30, s1, 0);
+        BSString_Set_0d710(&found->unk30, pathText, 0);
 
-        const char* s2 = &str_Empty_19;
+        const char* pathAltText = &str_Empty_19;
         if (entry.f40) {
-            s2 = entry.f40;
+            pathAltText = entry.f40;
         }
-        BSString_Set_0d710(&found->unk40, s2, 0);
+        BSString_Set_0d710(&found->unk40, pathAltText, 0);
 
         BSTArray_BSFixedString_assign(&entry.f50, &found->unk50);
         found->unk68 = entry.f68;

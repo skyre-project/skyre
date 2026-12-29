@@ -78,6 +78,7 @@ struct ModelPSA : ModelBase {
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140389c40  name: BGSBodyPart::BGSBodyPart  // src: LE_MAP (??0BGSBodyPart@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.0, 3.2 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140389c40: constructor for structure containing TESModel and TESModelPSA subobjects
 TESModelPSA* TESModelPSA::BodyPartModels() {
     SKD_FN(140389c40);
@@ -87,12 +88,12 @@ TESModelPSA* TESModelPSA::BodyPartModels() {
     this->model.data = nullptr;
     this->textures = nullptr;
 
-    Sub18* s18 = new ((char*)&self->unk18) Sub18();  // src: GUESS (low)
-    (void)s18;
+    Sub18* firstSubobject = new ((char*)&self->unk18) Sub18();  // src: GUESS (low)
+    (void)firstSubobject;
     self->unk20 = 0;
 
-    ModelBase* m28 = new ((char*)&self->unk28) ModelBase();  // src: GUESS (low)
-    ModelPSA* m50 = new ((char*)&self->unk50) ModelPSA();  // src: GUESS (low)
+    ModelBase* baseModel = new ((char*)&self->unk28) ModelBase();  // src: GUESS (low)
+    ModelPSA* animModel = new ((char*)&self->unk50) ModelPSA();  // src: GUESS (low)
 
     *(uint64_t*)&self->unkBC = 0;
     *(uint64_t*)&self->unkC4 = 0;
@@ -127,8 +128,8 @@ TESModelPSA* TESModelPSA::BodyPartModels() {
     self->unkE8 = 0;
 
     // vtable slot 1 (+0x8) is TESModel::InitializeDataComponent
-    (*(const TESModel_vtbl**)m28)->InitializeDataComponent((TESModel*)m28);
-    (*(const TESModel_vtbl**)m50)->InitializeDataComponent((TESModel*)m50);
+    (*(const TESModel_vtbl**)baseModel)->InitializeDataComponent((TESModel*)baseModel);
+    (*(const TESModel_vtbl**)animModel)->InitializeDataComponent((TESModel*)animModel);
 
     return (TESModelPSA*)self;
 }

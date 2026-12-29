@@ -220,6 +220,7 @@ void BSCubeMapCamera::RenderCubemap(int faceMask /* src: GUESS (medium) */, bool
 }
 
 // sub_141559a80  name: BSCubeMapCamera::SetFace  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Re-orients the 3x3 matrix stored at +0x48 (rows of 4 floats at +0x48/+0x58, last element at +0x68) of a1 for one of six axis
 // permutations (a2 0..5, from the 3x3 float block at DAT_1420ced48); any other a2 copies the default block at DAT_1420ced98.
 // Then calls vslot 0x30 (a zeroed 2-float arg) and returns vslot 0x2f's result.
@@ -227,17 +228,17 @@ long long BSCubeMapCamera::SetFace(int axisPermutation /* src: GUESS (medium) */
     SKD_FN(141559a80);
     NiAVObject* self = this;
     const float* basis = g_BSCubeMapCamera_SetFace_float;  // src: GUESS (medium) 3x3 source basis
-    float m0 = basis[0], m1 = basis[1], m2 = basis[2];  // src: GUESS (medium) basis row 0
-    float m3 = basis[4], m4 = basis[5], m5 = basis[6];  // src: GUESS (medium) basis row 1
-    float m6 = basis[8], m7 = basis[9], m8 = basis[10];  // src: GUESS (medium) basis row 2
+    float columnX = basis[0], m1 = basis[1], m2 = basis[2];  // src: GUESS (medium) basis row 0
+    float columnY = basis[4], m4 = basis[5], m5 = basis[6];  // src: GUESS (medium) basis row 1
+    float columnZ = basis[8], m7 = basis[9], m8 = basis[10];  // src: GUESS (medium) basis row 2
     float permuted[9];  // src: GUESS (medium) rebuilt 3x3 after the axis swap
     unsigned outBits[9];  // src: GUESS (low) float bit patterns or default dwords
     bool useDefault = false;  // src: GUESS (high) set only on the fallback path
     switch ((unsigned)axisPermutation) {
     case 0:
-        permuted[0] = m0;
-        permuted[1] = m3;
-        permuted[2] = -m6;
+        permuted[0] = columnX;
+        permuted[1] = columnY;
+        permuted[2] = -columnZ;
         permuted[3] = m1;
         permuted[4] = m4;
         permuted[5] = -m7;
@@ -246,9 +247,9 @@ long long BSCubeMapCamera::SetFace(int axisPermutation /* src: GUESS (medium) */
         permuted[8] = -m8;
         break;
     case 1:
-        permuted[0] = -m0;
-        permuted[1] = m3;
-        permuted[2] = m6;
+        permuted[0] = -columnX;
+        permuted[1] = columnY;
+        permuted[2] = columnZ;
         permuted[3] = -m1;
         permuted[4] = m4;
         permuted[5] = m7;
@@ -257,9 +258,9 @@ long long BSCubeMapCamera::SetFace(int axisPermutation /* src: GUESS (medium) */
         permuted[8] = m8;
         break;
     case 2:
-        permuted[0] = m3;
-        permuted[1] = -m6;
-        permuted[2] = m0;
+        permuted[0] = columnY;
+        permuted[1] = -columnZ;
+        permuted[2] = columnX;
         permuted[3] = m4;
         permuted[4] = -m7;
         permuted[5] = m1;
@@ -268,9 +269,9 @@ long long BSCubeMapCamera::SetFace(int axisPermutation /* src: GUESS (medium) */
         permuted[8] = m2;
         break;
     case 3:
-        permuted[0] = -m3;
-        permuted[1] = m6;
-        permuted[2] = m0;
+        permuted[0] = -columnY;
+        permuted[1] = columnZ;
+        permuted[2] = columnX;
         permuted[3] = -m4;
         permuted[4] = m7;
         permuted[5] = m1;
@@ -279,9 +280,9 @@ long long BSCubeMapCamera::SetFace(int axisPermutation /* src: GUESS (medium) */
         permuted[8] = m2;
         break;
     case 4:
-        permuted[0] = m6;
-        permuted[1] = m3;
-        permuted[2] = m0;
+        permuted[0] = columnZ;
+        permuted[1] = columnY;
+        permuted[2] = columnX;
         permuted[3] = m7;
         permuted[4] = m4;
         permuted[5] = m1;
@@ -290,9 +291,9 @@ long long BSCubeMapCamera::SetFace(int axisPermutation /* src: GUESS (medium) */
         permuted[8] = m2;
         break;
     case 5:
-        permuted[0] = -m6;
-        permuted[1] = m3;
-        permuted[2] = -m0;
+        permuted[0] = -columnZ;
+        permuted[1] = columnY;
+        permuted[2] = -columnX;
         permuted[3] = -m7;
         permuted[4] = m4;
         permuted[5] = -m1;

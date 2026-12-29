@@ -37,9 +37,9 @@ struct BGSDecalManager {
     SKD_METHOD BGSDecalNode* CreateDecalNode(NiNode* parent /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */); // sub_1401ff7e0
     SKD_METHOD void InitializeSkinnedDecal(Struct_1401ff3d0* entry /* src: GUESS (medium) */, NiNode* parent /* src: GUESS (medium) */, BSTriShape* ctx /* src: GUESS (low) */); // sub_140200700
     SKD_METHOD long long ReleaseSharedStateAndSubObjects(); // sub_1401fee00
-    SKD_METHOD char FindOrCreateHandleRecord(Struct_1401ff3d0* a2); // sub_1401ff3d0
+    SKD_METHOD char FindOrCreateHandleRecord(Struct_1401ff3d0* decalEntry /* src: GUESS (medium) */); // sub_1401ff3d0
     SKD_METHOD void* ProcessDeferredReleases();         // sub_1401ff5e0
-    SKD_METHOD void BGSDecalManager_LoadDecalsFromLoadBuffer(BGSLoadGameBuffer* a2); // sub_140200160
+    SKD_METHOD void BGSDecalManager_LoadDecalsFromLoadBuffer(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */); // sub_140200160
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];

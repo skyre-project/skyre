@@ -286,11 +286,12 @@ void SummonCreatureEffect::Start() {
 }
 
 // sub_1405e3740  name: SummonCreatureEffect::Update  // src: COMMONLIB (vtable slot 0x4: void Update(float a_delta) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405e3740: updates effect/projectile attachment state and actor magic/combat flags
 void SummonCreatureEffect::Update() {
     SKD_FN(1405e3740);
-    MagicTarget* p50 = this->target;
-    Actor* target = (Actor*)(p50 ? (char*)MagicTarget_GetTargetAsActor((Obj_1405e31c0*)p50) : nullptr);  // src: GUESS (medium)
+    MagicTarget* effectTarget = this->target;
+    Actor* target = (Actor*)(effectTarget ? (char*)MagicTarget_GetTargetAsActor((Obj_1405e31c0*)effectTarget) : nullptr);  // src: GUESS (medium)
 
     SummonPlacementEffect* placement = this->summonPlacementEffect;  // src: GUESS (medium)
     if (placement) {

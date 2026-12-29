@@ -1162,42 +1162,43 @@ float CombatPathingSearchPolicyFlank::CalculateCost(void* query__p, Struct_1404e
 }
 
 // sub_14089b040  name: CombatPathingSearchPolicyFlank::Setup  // src: LE_MAP (?Setup@CombatPathingSearchPolicyFlank@@QAEXPAVCombatNavmeshSearch@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14089b040: initializes/updates actor/movement trajectory state and runs step callbacks
-void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* a2) {
+void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* src: GUESS (medium) */) {
     SKD_FN(14089b040);
-    CombatNavmeshSearchState* a1 = (CombatNavmeshSearchState*)this;
-    CombatPathingSearchPolicyStandard_InitFromActor(a1, a2);
-    a1->owner = a2;
+    CombatNavmeshSearchState* flankState = (CombatNavmeshSearchState*)this;
+    CombatPathingSearchPolicyStandard_InitFromActor(flankState, navSearch);
+    flankState->owner = navSearch;
 
     StackBuf buf;
     *(long long*)&buf.x = 0;
     buf.z = 0.0f;
 
-    BSPathingLocation_GetFastNavMeshTriLocation(&((Struct_14089b040_unk160*)a2->builder)->unk18, buf.pad);
+    BSPathingLocation_GetFastNavMeshTriLocation(&((Struct_14089b040_unk160*)navSearch->builder)->unk18, buf.pad);
 
-    CombatNavmeshSearchT* search = (CombatNavmeshSearchT*)a1->owner;  // src: GUESS (confidence: low) (read off the code: search -> CombatNavmeshSearchT)
-    char* v5 = *(char**)search;
+    CombatNavmeshSearchT* search = (CombatNavmeshSearchT*)flankState->owner;  // src: GUESS (confidence: low) (read off the code: search -> CombatNavmeshSearchT)
+    char* vtblPtr = *(char**)search;
     int goalClassType = CombatPathingGoalPolicyFlank_GetClassType();  // src: GUESS (confidence: medium)
-    float* goalPolicy = ((float* (*)(void*, int))((const CombatNavmeshSearch_vtbl*)(v5))->GetGoalPolicy)(search, goalClassType);  // src: GUESS (confidence: high)
-    float* v8 = goalPolicy;
-    Struct_14089b040_v9* v9 = (Struct_14089b040_v9*)a1->navmeshPath;
+    float* goalPolicy = ((float* (*)(void*, int))((const CombatNavmeshSearch_vtbl*)(vtblPtr))->GetGoalPolicy)(search, goalClassType);  // src: GUESS (confidence: high)
+    float* goalData = goalPolicy;
+    Struct_14089b040_v9* pathData = (Struct_14089b040_v9*)flankState->navmeshPath;
 
-    Struct_14089b040_sub168* sub168 = (Struct_14089b040_sub168*)a2->request;
+    Struct_14089b040_sub168* sub168 = (Struct_14089b040_sub168*)navSearch->request;
     if ((sub168->unk104 & 1) == 0) {
-        v9->unk10 = buf.x;
-        v9->unk14 = buf.y;
-        v9->unk18 = buf.z;
+        pathData->unk10 = buf.x;
+        pathData->unk14 = buf.y;
+        pathData->unk18 = buf.z;
 
-        float x1 = goalPolicy[4];
-        v9->unk1C = x1;
-        float y1 = goalPolicy[5];
-        v9->unk20 = y1;
-        float z1 = goalPolicy[6];
-        v9->unk24 = z1;
+        float goalX = goalPolicy[4];
+        pathData->unk1C = goalX;
+        float goalY = goalPolicy[5];
+        pathData->unk20 = goalY;
+        float goalZ = goalPolicy[6];
+        pathData->unk24 = goalZ;
 
-        float dx = v9->unk10 - x1;
-        float dy = v9->unk14 - y1;
-        float dz = v9->unk18 - z1;
+        float dx = pathData->unk10 - goalX;
+        float dy = pathData->unk14 - goalY;
+        float dz = pathData->unk18 - goalZ;
 
         float lenSq = (dy * dy + dx * dx) + dz * dz;
         float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
@@ -1214,61 +1215,61 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* a2) {
             dx = 0.0f;
         }
 
-        float* dir = &((Struct_14089b040_v9_2*)v9)->unk28;
+        float* dir = &((Struct_14089b040_v9_2*)pathData)->unk28;
         dir[0] = dx;
-        v9->unk2C = dy;
-        v9->unk30 = dz;
-        v9->unk4C = len;
+        pathData->unk2C = dy;
+        pathData->unk30 = dz;
+        pathData->unk4C = len;
 
-        v9->unk40 = NiPoint3_GetZAngleFromVector(dir);
+        pathData->unk40 = NiPoint3_GetZAngleFromVector(dir);
 
         unsigned int i = 0;
-        float curLen = v9->unk4C;
-        v9->unk44 = fCombatFlankingGoalAngleNear;
-        v9->unk48 = 0;
+        float curLen = pathData->unk4C;
+        pathData->unk44 = fCombatFlankingGoalAngleNear;
+        pathData->unk48 = 0;
 
-        if (curLen > fCombatFlankingNearDistance + v9->unk54) {
-            float minVal = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(curLen), _mm_set_ss(v9->unk50)));
-            v9->unk50 = minVal;
-            v9->unk44 = MapRangeClamped(curLen, fCombatFlankingGoalAngleFarMinDistance, fCombatFlankingGoalAngleFarMaxDistance, fCombatFlankingGoalAngleFarMin, fCombatFlankingGoalAngleFarMax);
+        if (curLen > fCombatFlankingNearDistance + pathData->unk54) {
+            float minVal = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(curLen), _mm_set_ss(pathData->unk50)));
+            pathData->unk50 = minVal;
+            pathData->unk44 = MapRangeClamped(curLen, fCombatFlankingGoalAngleFarMinDistance, fCombatFlankingGoalAngleFarMaxDistance, fCombatFlankingGoalAngleFarMin, fCombatFlankingGoalAngleFarMax);
         }
 
-        ((Struct_14089b040_unk168*)a2->request)->unk3B = 0;
+        ((Struct_14089b040_unk168*)navSearch->request)->unk3B = 0;
 
         if (iCombatFlankingDirectionOffsetCount + 1 != 0) {
             int odd = 1;
             do {
-                ((Struct_14089b040_navmeshPath*)a1->navmeshPath)->unk58 = i * 2;
-                ((void (*)(void*, void*, float))(*(CombatNavmeshSearchT_vtbl**)a2)->AddStartNode)(a2, &buf, 0.0f);
-                ((Struct_14089b040_navmeshPath*)a1->navmeshPath)->unk58 = odd;
-                ((void (*)(void*, void*, float))(*(CombatNavmeshSearchT_vtbl**)a2)->AddStartNode)(a2, &buf, 0.0f);
+                ((Struct_14089b040_navmeshPath*)flankState->navmeshPath)->unk58 = i * 2;
+                ((void (*)(void*, void*, float))(*(CombatNavmeshSearchT_vtbl**)navSearch)->AddStartNode)(navSearch, &buf, 0.0f);
+                ((Struct_14089b040_navmeshPath*)flankState->navmeshPath)->unk58 = odd;
+                ((void (*)(void*, void*, float))(*(CombatNavmeshSearchT_vtbl**)navSearch)->AddStartNode)(navSearch, &buf, 0.0f);
                 ++i;
                 odd += 2;
             } while (i < iCombatFlankingDirectionOffsetCount + 1);
         }
     } else {
         unsigned int i = 0;
-        unsigned int flag = v9->unk58 & 1;
+        unsigned int flag = pathData->unk58 & 1;
         if (iCombatFlankingDirectionOffsetCount + 1 != 0) {
             unsigned int step = flag;
             do {
-                ((Struct_14089b040_navmeshPath*)a1->navmeshPath)->unk58 = step;
-                ((void (*)(void*, void*, float))(*(CombatNavmeshSearchT_vtbl**)a2)->AddStartNode)(a2, &buf, 0.0f);
+                ((Struct_14089b040_navmeshPath*)flankState->navmeshPath)->unk58 = step;
+                ((void (*)(void*, void*, float))(*(CombatNavmeshSearchT_vtbl**)navSearch)->AddStartNode)(navSearch, &buf, 0.0f);
                 ++i;
                 step += 2;
             } while (i < iCombatFlankingDirectionOffsetCount + 1);
-            v9 = (Struct_14089b040_v9*)a1->navmeshPath;
+            pathData = (Struct_14089b040_v9*)flankState->navmeshPath;
         }
 
         float diff[4];
-        float dx = buf.x - v8[4];
-        float dy = buf.y - v8[5];
+        float dx = buf.x - goalData[4];
+        float dy = buf.y - goalData[5];
         diff[0] = dx;
-        float dz = buf.z - v8[6];
+        float dz = buf.z - goalData[6];
         diff[1] = dy;
         diff[2] = dz;
 
-        float prevAngle = v9->unk40;
+        float prevAngle = pathData->unk40;
         float newAngle = NiPoint3_GetZAngleFromVector(diff);
 
         float delta;
@@ -1289,11 +1290,11 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* a2) {
             } while (delta > twoPi);
         }
 
-        CombatFlankingSearchData* state = (CombatFlankingSearchData*)a1->navmeshPath;  // src: GUESS (confidence: low) (read off the code: state -> CombatFlankingSearchData)
+        CombatFlankingSearchData* state = (CombatFlankingSearchData*)flankState->navmeshPath;  // src: GUESS (confidence: low) (read off the code: state -> CombatFlankingSearchData)
         *(float*)&state->currentAngle = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(delta), _mm_set_ss(*(float*)&state->currentAngle)));
     }
 
-    CombatFlankingSearchData* res = (CombatFlankingSearchData*)a1->navmeshPath;  // src: GUESS (confidence: low) (read off the code: res -> CombatFlankingSearchData)
+    CombatFlankingSearchData* res = (CombatFlankingSearchData*)flankState->navmeshPath;  // src: GUESS (confidence: low) (read off the code: res -> CombatFlankingSearchData)
     *(float*)&res->chosenLocation[0] = NiPoint3_ZERO;
     *(float*)&res->chosenLocation[4] = g_HighProcessData_ctor_float;
     *(float*)&res->chosenLocation[8] = g_HighProcessData_ctor_float_2;

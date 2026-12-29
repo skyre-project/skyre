@@ -1030,7 +1030,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* door /* src: GUESS (high) */, TESObj
 
 // sub_140283d10  name: TESObjectDOOR::CalculateDoFavor  // src: COMMONLIB (vtable slot 0x4d: bool CalculateDoFavor(Actor* a_activator, bool a_arg2, TESObjectREFR* a_toActivate, float a_arg3) override)
 // sub_140283d10: actor action-gate check; queues event 0x11/0x13 via sub_1406f45c0 on failure, returns allow flag.
-char TESObjectDOOR::CalculateDoFavor(Actor* activator, char arg2 /* src: COMMONLIB (a_arg2) */, TESObjectREFR* toActivate, float arg3 /* src: COMMONLIB (a_arg3) */) {
+char TESObjectDOOR::CalculateDoFavor(Actor* activator, char arg2 /* src: COMMONLIB (a_arg2) */, TESObjectREFR* toActivate, float distance /* src: COMMONLIB (a_arg3) */) {
     SKD_FN(140283d10);
     // Early-out ref check: any linked ref from the toActivate ref.
     Opaque_140283d10_linkedRef* linkedRef = (Opaque_140283d10_linkedRef*)sub_140301090_r((char*)toActivate);  // src: GUESS (low)
@@ -1040,7 +1040,7 @@ char TESObjectDOOR::CalculateDoFavor(Actor* activator, char arg2 /* src: COMMONL
     if (*(unsigned*)((char*)((long long*)activator)[0x3F] + 0x108) & 0x100000)
         return 0;
     if (lock && (((char*)lock)[0x10] & 1)) {
-        if (arg2 && arg3 > kFloat_2_copy2) {
+        if (arg2 && distance > kFloat_2_copy2) {
             AIProcess_ProcessGreet_f45c0(((long long*)activator)[0x1F], activator, 4, 0x13, (long long)g_pPlayer, 0, 0, 0, 1, 0);
             return 0;
         }
@@ -1351,13 +1351,14 @@ unsigned int TESObjectDOOR::HandlePlayerTeleport(unsigned* ahActivatedDoor /* na
 }
 
 // sub_140284660  name: TESObjectDOOR::CanActorOpenDoor  // src: FO4_PDB (?CanActorOpenDoor@TESObjectDOOR@@SA_NPEAVTESObjectREFR@@PEAVActor@@AEA_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 6.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140284660: fills an 80-byte stack buffer via sub_140267860, then returns sub_140267b10(buf, a2, a1, a3).
-char TESObjectDOOR::CanActorOpenDoor(Actor* arg2 /* src: GUESS (low) */, void* arg3__p) {
+char TESObjectDOOR::CanActorOpenDoor(Actor* actor /* src: GUESS (low) */, void* arg3__p) {
     SKD_FN(140284660);
-    Opaque_140284660_arg3* arg3 /* src: GUESS (low) */ = (Opaque_140284660_arg3*)arg3__p;
+    Opaque_140284660_arg3* outFlag /* src: GUESS (low) */ = (Opaque_140284660_arg3*)arg3__p;
     char statBuf[80];  // src: GUESS (medium) (80-byte buffer filled by sub_140267860)
     DoorLock_ctor(statBuf, this);
-    return sub_140267b10(statBuf, arg2, this, arg3);
+    return sub_140267b10(statBuf, actor, this, outFlag);
 }
 
 // sub_140284c20  name: TESObjectDOOR::RemoveLinkedRef  // src: GUESS (confidence: low) (linear search of array at +0xB8 for form, then removes the matching element via sub_140286180)
@@ -1635,15 +1636,15 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
 
 // sub_140284d90  name: TESObjectDOOR::FindRandomTeleportTarget  // src: FO4_PDB (order: between 1402848f0 and 140285080; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 527, here 742)
 // sub_140284d90: selects a random entry from a1's array and invokes sub_1402c0aa0 with a scrap-allocated visited mask
-TESObjectREFR* TESObjectDOOR::FindRandomTeleportTarget(TESObjectREFR* a2) {
+TESObjectREFR* TESObjectDOOR::FindRandomTeleportTarget(TESObjectREFR* originRef /* src: GUESS (medium) */) {
     SKD_FN(140284d90);
     TESObjectREFR* result = 0;
     TESObjectREFR* fallback = 0;
 
-    if (a2) {
-        void* target = TESObjectREFR_GetWorldSpace(a2);
+    if (originRef) {
+        void* target = TESObjectREFR_GetWorldSpace(originRef);
         if (!target) {
-            target = a2->parentCell;
+            target = originRef->parentCell;
             if (!target || (*reinterpret_cast<unsigned char*>(static_cast<char*>(target) + 0x40) & 1) == 0) {
                 return result;
             }

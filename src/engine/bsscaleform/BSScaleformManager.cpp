@@ -535,6 +535,7 @@ static_assert(sizeof(Struct_141170310_self) == 0x40, "Struct_141170310_self layo
 }
 
 // sub_14116fda0  name: BSScaleformManager::LoadMovie  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14116fda0 -- load a Scaleform movie by name and configure it (UI movie loader).
 //   bool f(UIMgr* mgr, UIOwner* owner, MoviePtr* out, const char* name, int mode, float defaultAlpha)
 // 1. Under a per-thread allocation tag (module TLS +0x768 = 0x48), format "Interface/%s.swf" into a
@@ -609,18 +610,18 @@ bool BSScaleformManager::LoadMovie(IMenu* owner /* src: GUESS (medium) */, void*
                 vh = (g_BSScaleformManager_LoadMovie_float - g_BSScaleformManager_LoadMovie_float_2) * (float)orig;
                 yoff = (unsigned)(orig - vh) >> 1;
             }
-            float m0, m1;  // src: GUESS (medium)
+            float marginX, m1;  // src: GUESS (medium)
             if ((float)g_BSGraphics_Renderer_Init_07b70_int_33 / (float)g_BSGraphics_Renderer_Init_07b70_int_34 > 1.3333334f) {
-                m0 = fSafeZoneXWide_Interface;
+                marginX = fSafeZoneXWide_Interface;
                 m1 = fSafeZoneYWide_Interface;
             } else {
-                m0 = fSafeZoneX_Interface;
+                marginX = fSafeZoneX_Interface;
                 m1 = fSafeZoneY_Interface;
             }
             float safe[4];  // src: GUESS (medium)
-            safe[0] = m0;
+            safe[0] = marginX;
             safe[1] = m1;
-            safe[2] = (rect[2] - rect[0]) - m0;
+            safe[2] = (rect[2] - rect[0]) - marginX;
             safe[3] = (rect[3] - rect[1]) - m1;
             ((void (*)(void*, float*))(*(const GFxMovieView_vtbl**)movie)->SetSafeRect)(movie, safe);  // class: GUESS (confidence: medium) (read, not recorded)
 

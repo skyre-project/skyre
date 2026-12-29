@@ -17,6 +17,7 @@ static_assert(sizeof(Struct_14018d3c0_pivot) == 0x10, "Struct_14018d3c0_pivot la
 
 extern "C" void MemSwapViaTemp(void*, void*, void*, unsigned long long);  // 140ce0f40
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_14018d3c0(int* self /* src: GUESS (medium) BSTArray header */, void* /*unused*/, unsigned lo, unsigned hi) {
     int* inl = self + 2;  // src: GUESS (medium) inline storage base
     u64 li = lo;  // src: GUESS (medium) lo widened for indexing
@@ -24,11 +25,11 @@ extern "C" unsigned sub_14018d3c0(int* self /* src: GUESS (medium) BSTArray head
     if (0 <= *self) data = *(int**)inl;
     Struct_14018d3c0_pivot* pivot = (Struct_14018d3c0_pivot*)(data + li * 4);  // src: GUESS (medium) pivot = elem[lo]
     u64 j = li;  // src: GUESS (medium) left scan index
-    char local_28[16];  // src: GUESS (low) temp for swap
+    char pivotBuf[16];  // src: GUESS (low) temp for swap
 
     if (hi <= lo) {
         if (0 <= *self) inl = *(int**)inl;
-        MemSwapViaTemp(inl + li * 4, inl + (unsigned long long)hi * 4, local_28, 0x10);
+        MemSwapViaTemp(inl + li * 4, inl + (unsigned long long)hi * 4, pivotBuf, 0x10);
         return hi;
     }
 
@@ -44,9 +45,9 @@ extern "C" unsigned sub_14018d3c0(int* self /* src: GUESS (medium) BSTArray head
             bool lt = k < pk;  // src: GUESS (medium) primary compare
             bool eq = false;  // src: GUESS (medium) primary tie flag
             if (k == pk) {
-                unsigned long long k0 = *(unsigned long long*)(data + (unsigned long long)hi * 4);  // src: GUESS (medium) secondary key at +0
-                lt = k0 < pivot->unk00;
-                eq = k0 == pivot->unk00;
+                unsigned long long pivotLow = *(unsigned long long*)(data + (unsigned long long)hi * 4);  // src: GUESS (medium) secondary key at +0
+                lt = pivotLow < pivot->unk00;
+                eq = pivotLow == pivot->unk00;
             }
             if (lt || eq) break;
             hi = hi - 1;
@@ -72,12 +73,12 @@ extern "C" unsigned sub_14018d3c0(int* self /* src: GUESS (medium) BSTArray head
         // swap out-of-order pair at j and hi
         data = inl;
         if (0 <= flag) data = *(int**)inl;
-        MemSwapViaTemp(data + j * 4, data + (unsigned long long)hi * 4, local_28, 0x10);
+        MemSwapViaTemp(data + j * 4, data + (unsigned long long)hi * 4, pivotBuf, 0x10);
     } while (true);
 
 done:
     // place pivot at the split point
     if (0 <= *self) inl = *(int**)inl;
-    MemSwapViaTemp(inl + li * 4, inl + (unsigned long long)hi * 4, local_28, 0x10);
+    MemSwapViaTemp(inl + li * 4, inl + (unsigned long long)hi * 4, pivotBuf, 0x10);
     return hi;
 }

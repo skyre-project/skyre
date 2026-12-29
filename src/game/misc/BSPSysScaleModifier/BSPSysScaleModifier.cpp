@@ -248,20 +248,20 @@ void BSPSysScaleModifier::Destruct_141003b50() {
 }
 
 // sub_141003bd0  name: BSPSysScaleModifier::Update  // src: LE_MAP (?Update@BSPSysScaleModifier@@UAE_NMPAVNiPSysData@@PAVNiPoint3@@1PAVNiColorA@@@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
-// Fills a3->sizes (a3+0x48) with sub_141007700((BSTableCurve*)(a1+0x30), a/b) per 0x20-byte record at a3+0x90; returns 1.
-char BSPSysScaleModifier::FillSizesFromCurve(Opaque_141003bd0_unusedArg* unusedArg /* src: GUESS (low) */, NiPSysData* a3) {
+// Fills particleData->sizes (particleData+0x48) with sub_141007700((BSTableCurve*)(a1+0x30), a/b) per 0x20-byte record at particleData+0x90; returns 1.
+char BSPSysScaleModifier::FillSizesFromCurve(Opaque_141003bd0_unusedArg* unusedArg /* src: GUESS (low) */, NiPSysData* particleData /* src: GUESS (medium) */) {
     SKD_FN(141003bd0);
-    float* sizes = static_cast<float*>(a3->sizes);  // src: GUESS (medium) output array, filled per record
+    float* sizes = static_cast<float*>(particleData->sizes);  // src: GUESS (medium) output array, filled per record
     if (!sizes)
         return 1;
-    uint16_t vertexCount = a3->active;  // src: GUESS (high)
+    uint16_t vertexCount = particleData->active;  // src: GUESS (high)
     s64 recordOffset = 0;  // src: GUESS (medium) byte offset into particleInfo records, step 0x20
     if (!vertexCount)
         return 1;
     s64 remaining = vertexCount;  // src: GUESS (medium)
     do {
-        *sizes++ = BSTableCurve_GetSample(this->tableCurve, ((Struct_141003bd0_particleInfo*)((char*)a3->particleInfo + recordOffset))->unk0C /
-                                                                ((Struct_141003bd0_particleInfo*)((char*)a3->particleInfo + recordOffset))->unk10);
+        *sizes++ = BSTableCurve_GetSample(this->tableCurve, ((Struct_141003bd0_particleInfo*)((char*)particleData->particleInfo + recordOffset))->unk0C /
+                                                                ((Struct_141003bd0_particleInfo*)((char*)particleData->particleInfo + recordOffset))->unk10);
         recordOffset += 0x20;
         --remaining;
     } while (remaining);

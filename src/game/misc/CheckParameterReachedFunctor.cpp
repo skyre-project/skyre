@@ -83,8 +83,8 @@ CheckParameterReachedFunctor* CheckParameterReachedFunctor::DeletingDtor(unsigne
 }
 
 // sub_1411cc850  name: CheckParameterReachedFunctor::LoadGame  // src: FO4_PDB (CheckParameterReachedFunctor::LoadGame, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
-// sub_1411cc850: forwards (char*)a1 + 8 to virtual slot +0x8 on a2
-uint64_t CheckParameterReachedFunctor::LoadGame_1411cc850(PathingStreamLoadGame* a2) {
+// sub_1411cc850: forwards (char*)a1 + 8 to virtual slot +0x8 on stream
+uint64_t CheckParameterReachedFunctor::LoadGame_1411cc850(PathingStreamLoadGame* stream /* src: GUESS (high) */) {
     SKD_FN(1411cc850);
-    return ((uint64_t (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_1)(a2, &this->parameter);
+    return ((uint64_t (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->parameter);
 }

@@ -23,14 +23,15 @@ struct Struct_1415e7b50_src {
 static_assert(sizeof(Struct_1415e7b50_src) == 0x10, "Struct_1415e7b50_src layout");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415e7b50(Struct_1415e7b50_dst* dst /* src: GUESS (confidence: low) */,
                               const Struct_1415e7b50_src* src /* src: GUESS (confidence: low) */) {
-    const unsigned int w0 = src->unk00;
-    const unsigned int w1 = src->unk04;
-    const unsigned int w2 = src->unk08;
-    const unsigned int w3 = src->unk0C;
-    dst->unk0C = w0;
-    dst->unk10 = w1;
-    dst->unk14 = w2;
-    dst->unk18 = w3;
+    const unsigned int packedX = src->unk00;
+    const unsigned int packedY = src->unk04;
+    const unsigned int packedZ = src->unk08;
+    const unsigned int packedW = src->unk0C;
+    dst->unk0C = packedX;
+    dst->unk10 = packedY;
+    dst->unk14 = packedZ;
+    dst->unk18 = packedW;
 }

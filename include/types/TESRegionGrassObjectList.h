@@ -39,7 +39,7 @@ struct TESRegionGrassObjectList {
     SKD_METHOD void* Find(int typeId /* src: GUESS (medium) */, int subTypeId /* src: GUESS (medium) */); // sub_140254c30
     SKD_METHOD TESRegionGrassObjectList* Copy(TESRegionGrassObjectList* existing /* src: GUESS (medium) */); // sub_140254ce0
     SKD_METHOD void MergeLists(float percentA /* src: GUESS (low) */, void* listHead__p, float percentB /* src: GUESS (low) */); // sub_140254de0
-    SKD_METHOD Struct_1402545b0* Construct_1402545b0(char a2); // sub_1402545b0
+    SKD_METHOD Struct_1402545b0* Construct_1402545b0(char ownsFlag /* src: GUESS (medium) */); // sub_1402545b0
     SKD_METHOD char RemoveFormEntry(unsigned key0 /* src: GUESS (low) */, unsigned key1 /* src: GUESS (low) */); // sub_1402549f0
 };
 

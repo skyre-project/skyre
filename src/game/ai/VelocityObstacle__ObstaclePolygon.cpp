@@ -91,6 +91,7 @@ void VelocityObstacle__ObstaclePolygon::Destruct_141247d70() {
 }
 
 // sub_141247dd0  name: VelocityObstacle::ObstaclePolygon::CheckVelocity  // src: FO4_PDB (?CheckVelocity@ObstaclePolygon@VelocityObstacle@@QEBA_NAEBVNiPoint3@@0AEAM1@Z, matched within its source file (tools: small pool), confidence: medium: score 18.6, gap 18.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141247dd0: ray/segment polygon intersection test with inside/outside interval adjustment
 bool VelocityObstacle__ObstaclePolygon::CheckVelocity(const float* origin /* src: GUESS (medium) */, const float* delta /* src: GUESS (medium) */, float* outEnter /* src: GUESS (medium) */, float* outExit /* src: GUESS (medium) */) {
     SKD_FN(141247dd0);
@@ -138,10 +139,10 @@ bool VelocityObstacle__ObstaclePolygon::CheckVelocity(const float* origin /* src
         endPt.x = ex;
         endPt.y = ey;
         unsigned count = VelocityObstacle_Polygon_CheckRay_47310(poly, origin, &endPt.x, 1, &cross);  // src: GUESS (medium) crossing count
-        float t0 = cross.t0;  // src: GUESS (medium) entry parameter
-        float t1 = cross.t1;  // src: GUESS (medium) exit parameter
-        *outEnter = t0;
-        *outExit = t1;
+        float entryTime = cross.t0;  // src: GUESS (medium) entry parameter
+        float exitTime = cross.t1;  // src: GUESS (medium) exit parameter
+        *outEnter = entryTime;
+        *outExit = exitTime;
         int32_t mode = poly->mode;  // src: GUESS (high) poly mode field
         if (mode == 0) {
             if (count != 0) {

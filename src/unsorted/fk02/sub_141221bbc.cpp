@@ -5,6 +5,6 @@ struct MovementHandlerAgentTranslationController;
 struct Opaque_141221bbc_a1;
 extern "C" MovementHandlerAgentTranslationController* MovementHandlerAgentTranslationController_delete(MovementHandlerAgentTranslationController* a1, char a2);  // 141221c20
 
-extern "C" MovementHandlerAgentTranslationController* sub_141221bbc(Opaque_141221bbc_a1* a1, char a2) {
-    return MovementHandlerAgentTranslationController_delete((MovementHandlerAgentTranslationController*)((char*)a1 - 0x18), a2);
+extern "C" MovementHandlerAgentTranslationController* sub_141221bbc(Opaque_141221bbc_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementHandlerAgentTranslationController_delete((MovementHandlerAgentTranslationController*)((char*)subobject - 0x18), deleteFlags);
 }

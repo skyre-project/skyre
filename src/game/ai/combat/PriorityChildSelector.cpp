@@ -42,10 +42,10 @@ unsigned int PriorityChildSelector::SelectChild(void* list__p, unsigned int star
 }
 
 // sub_14086fb70  name: PriorityChildSelector::Validate  // src: FO4_PDB (order: between 14086ec30 and 14086ffe0; same size, bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 30, here 30)
-// sub_14086fb70: calls sub_1408712e0() and tail-jumps to sub_14086fa60(a1, result).
+// sub_14086fb70: calls sub_1408712e0() and tail-jumps to sub_14086fa60(selectorNode, result).
 // static
-bool PriorityChildSelector::Validate(CombatBehaviorTreeNodeObjectBase* a1 /* src: GUESS (low) */) {
+bool PriorityChildSelector::Validate(CombatBehaviorTreeNodeObjectBase* selectorNode /* src: GUESS (low) */) {
     SKD_FN(14086fb70);
     Opaque_14086fb70_target* target = (Opaque_14086fb70_target*)(CombatBehaviorTreeValueNode_unsigned_int_GetClassType());  // src: GUESS (low)
-    return ChildSelectorBase_ValidateChildren(a1, target);
+    return ChildSelectorBase_ValidateChildren(selectorNode, target);
 }

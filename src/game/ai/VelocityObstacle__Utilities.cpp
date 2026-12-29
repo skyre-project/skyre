@@ -135,14 +135,14 @@ long long VelocityObstacle__Utilities::RaySphereIntersection(float* origin /* sr
 // sub_1412485b0  name: VelocityObstacle::Utilities::RayMovingSphereIntersection  // src: FO4_PDB (?RayMovingSphereIntersection@Utilities@VelocityObstacle@@YAIAEBVNiPoint3@@0AEBUMovingSphere@2@AEAM2@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 8.7)
 // sub_1412485b0: builds delta vector (a2 - a3 offsets - a1) and forwards to sub_1411fcfc0
 // static
-long long VelocityObstacle__Utilities::RayMovingSphereIntersection(float* basePos /* src: GUESS (low) */, float* targetPos /* src: GUESS (low) */, float* node /* src: GUESS (low) */, float* a4 /* src: GUESS (low) */, float* a5 /* src: GUESS (low) */) {
+long long VelocityObstacle__Utilities::RayMovingSphereIntersection(float* basePos /* src: GUESS (low) */, float* targetPos /* src: GUESS (low) */, float* node /* src: GUESS (low) */, float* enterTime /* src: GUESS (low) */, float* exitTime /* src: GUESS (low) */) {
     SKD_FN(1412485b0);
     float delta[3];  // src: GUESS (medium) offset vector passed on as v
     float w = node[3];  // src: GUESS (medium) scalar taken from node[3]
     delta[0] = (targetPos[0] - node[4]) - basePos[0];
     delta[1] = (targetPos[1] - node[5]) - basePos[1];
     delta[2] = (targetPos[2] - node[6]) - basePos[2];
-    return BSNavmeshMath_RaySphereIntersection(basePos, delta, node, w, a4, a5);
+    return BSNavmeshMath_RaySphereIntersection(basePos, delta, node, w, enterTime, exitTime);
 }
 
 // sub_141248680  name: VelocityObstacle::Utilities::BuildVOForMovingSphere  // src: FO4_PDB (?BuildVOForMovingSphere@Utilities@VelocityObstacle@@YA_NMAEBVNiPoint3@@M0AEAVObstacleMovingSphere@2@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 4.3 above the next one)

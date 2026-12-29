@@ -11,8 +11,8 @@ extern "C" void TESQuest_ProcessObjectives(TESQuest*);  // 1403d0020
 extern "C" char sub_1403621e0(
     SCRIPT_PARAMETER* self,  // src: GUESS (medium) forwarded as ParseParameters' first arg
     char* data,  // src: GUESS (low) forwarded as ParseParameters' second arg
-    long long a3,  // src: GUESS (low) unnamed 64-bit value passed through
-    long long a4,  // src: GUESS (low) unnamed 64-bit value passed through
+    long long reference /* src: GUESS (medium) */,  // src: GUESS (low) unnamed 64-bit value passed through
+    long long secondRef /* src: GUESS (medium) */,  // src: GUESS (low) unnamed 64-bit value passed through
     char* script,  // src: GUESS (low) forwarded as ParseParameters' script arg
     long long ctx,  // src: GUESS (low) forwarded as ParseParameters' context arg
     long long extra,  // src: GUESS (low) unused by this wrapper
@@ -20,7 +20,7 @@ extern "C" char sub_1403621e0(
 ) {
     ScriptParseSlots outValue;  // src: GUESS (medium) out-slot filled by the callee
     outValue.slot[0] = 0;
-    char result = Script_ParseParameters(self, data, offset, (TESObjectREFR*)a3, (TESObjectREFR*)a4, script, (void*)ctx, outValue.slot);  // src: GUESS (medium) status returned by callee
+    char result = Script_ParseParameters(self, data, offset, (TESObjectREFR*)reference, (TESObjectREFR*)secondRef, script, (void*)ctx, outValue.slot);  // src: GUESS (medium) status returned by callee
     if (result) {
         // Release the value the callee handed back on success.
         TESQuest_ProcessObjectives((TESQuest*)outValue.slot[0]);

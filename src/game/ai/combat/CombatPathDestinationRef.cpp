@@ -229,22 +229,23 @@ void CombatPathDestinationRef::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
 }
 
 // sub_1408dc040  name: CombatPathDestinationRef::UpdateRef  // src: LE_MAP (?UpdateRef@CombatPathDestinationRef@@IAE_NPAVCombatPath@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 5.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Updates target position and heading data from two resolved object handles.
 uint8_t CombatPathDestinationRef::UpdateRef(CombatPathT* srcRec /* src: GUESS (low) */) {
     SKD_FN(1408dc040);
     CombatPathDestinationRef* state /* src: GUESS (low) */ = this;
     uint8_t updated = 0;
-    unsigned h1 = srcRec->actor;
+    unsigned actorHandle = srcRec->actor;
     Actor* optRef = nullptr;  // src: GUESS (confidence: medium) (read off the code: optRef -> Actor)
 
-    RefGuard g1;
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1, &g1.p);
+    RefGuard subjectRef;
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorHandle, &subjectRef.p);
 
-    RefGuard g2;
-    ((bool (*)(void* handle /* src: GUESS (high) */, void* out /* src: GUESS (high) */))BSPointerHandleManagerInterface_GetSmartPointer)(state, &g2.p);
+    RefGuard targetRef;
+    ((bool (*)(void* handle /* src: GUESS (high) */, void* out /* src: GUESS (high) */))BSPointerHandleManagerInterface_GetSmartPointer)(state, &targetRef.p);
 
-    TESForm* obj2 = (TESForm*)(g2.p);
-    Actor* obj1 = (Actor*)(g1.p);
+    TESForm* obj2 = (TESForm*)(targetRef.p);
+    Actor* obj1 = (Actor*)(subjectRef.p);
 
     if (obj1 && obj2) {
         Vec3 pos = {0.0f, 0.0f, 0.0f};
@@ -256,12 +257,12 @@ uint8_t CombatPathDestinationRef::UpdateRef(CombatPathT* srcRec /* src: GUESS (l
 
         bool gotPos = false;
         if (state->refHandle == obj1->currentCombatTarget) {
-            CombatController* p160 = obj1->combatController;
-            if (((Struct_1408dc040_state_v*)p160->state)->unk07 == 0) {
+            CombatController* combatCtrl = obj1->combatController;
+            if (((Struct_1408dc040_state_v*)combatCtrl->state)->unk07 == 0) {
                 if (obj2->formType == FormType::kActorCharacter) {
                     optRef = (Actor*)obj2;
                 }
-                if (CombatGroup_GetTargetLastNoticedLocation((CombatGroupRecord*)p160->combatGroup, optRef, &q)) {
+                if (CombatGroup_GetTargetLastNoticedLocation((CombatGroupRecord*)combatCtrl->combatGroup, optRef, &q)) {
                     pos.x = q.x;
                     pos.y = q.y;
                     pos.z = q.z;

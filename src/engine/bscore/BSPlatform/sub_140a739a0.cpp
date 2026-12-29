@@ -170,12 +170,13 @@ struct TempRec {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140a739a0(char* base /* src: GUESS (medium) heap array of 0x80-byte records */,
                                   s64 holeIdx /* src: GUESS (medium) */,
                                   s64 topIdx /* src: GUESS (medium) */,
                                   const Rec* val /* src: GUESS (medium) record being sifted up */) {
     s64 parentIdx = (holeIdx - 1) >> 1;  // src: GUESS (medium) parent of the hole
-    const char* s1 = &str_Empty_19;  // src: GUESS (low) name string for comparison
+    const char* rightExt = &str_Empty_19;  // src: GUESS (low) name string for comparison
 
     if (topIdx < holeIdx) {
         const char* val28 = val->m28;  // src: GUESS (medium)
@@ -190,43 +191,43 @@ extern "C" uint64_t sub_140a739a0(char* base /* src: GUESS (medium) heap array o
                 uint32_t i = 0;  // src: GUESS (low)
                 if (rightCopy.m50.size) {
                     while (true) {
-                        s1 = reinterpret_cast<const char*>(rightCopy.m50.data[i]);
-                        if (IsPluginFileExtension(s1))
+                        rightExt = reinterpret_cast<const char*>(rightCopy.m50.data[i]);
+                        if (IsPluginFileExtension(rightExt))
                             break;
                         if (++i >= rightCopy.m50.size) {
-                            s1 = &str_Empty_19;
+                            rightExt = &str_Empty_19;
                             break;
                         }
                     }
                 }
 
-                const char* s2;  // src: GUESS (low)
+                const char* leftExt;  // src: GUESS (low)
                 uint32_t j = 0;  // src: GUESS (low)
                 if (leftCopy.m50.size) {
                     while (true) {
-                        s2 = reinterpret_cast<const char*>(leftCopy.m50.data[j]);
-                        if (IsPluginFileExtension(s2))
+                        leftExt = reinterpret_cast<const char*>(leftCopy.m50.data[j]);
+                        if (IsPluginFileExtension(leftExt))
                             break;
                         if (++j >= leftCopy.m50.size)
                             goto use_default_s2;
                     }
                 } else {
                 use_default_s2:
-                    s2 = &str_Empty_19;
+                    leftExt = &str_Empty_19;
                 }
 
-                ptrdiff_t diff = s1 - s2;  // src: GUESS (low) offset between the two strings
+                ptrdiff_t diff = rightExt - leftExt;  // src: GUESS (low) offset between the two strings
                 while (true) {
-                    uint8_t c = *s2;  // src: GUESS (low)
-                    if (c != static_cast<uint8_t>(s2[diff]))
+                    uint8_t c = *leftExt;  // src: GUESS (low)
+                    if (c != static_cast<uint8_t>(leftExt[diff]))
                         break;
-                    ++s2;
+                    ++leftExt;
                     if (!c) {
                         cmpResult = 0;
                         goto cmp_done;
                     }
                 }
-                cmpResult = (static_cast<uint8_t>(*s2) < static_cast<uint8_t>(s2[diff])) ? -1 : 1;
+                cmpResult = (static_cast<uint8_t>(*leftExt) < static_cast<uint8_t>(leftExt[diff])) ? -1 : 1;
             cmp_done:;
             }
 
@@ -236,10 +237,10 @@ extern "C" uint64_t sub_140a739a0(char* base /* src: GUESS (medium) heap array o
             UserContentItem_ctor((Struct_140a6de20*)(base + (holeIdx << 7)), (Struct_140a6de20*)parentPtr);
             holeIdx = parentIdx;
             parentIdx = (parentIdx - 1) >> 1;
-            s1 = &str_Empty_19;
+            rightExt = &str_Empty_19;
             val28 = val->m28;
         } while (topIdx < holeIdx);
-        s1 = &str_Empty_19;
+        rightExt = &str_Empty_19;
     }
 
     Struct_140a6de20* dst = (Struct_140a6de20*)(base + (holeIdx << 7));  // src: GUESS (medium) slot for the sifted record
@@ -250,8 +251,8 @@ extern "C" uint64_t sub_140a739a0(char* base /* src: GUESS (medium) heap array o
     BSString_Set_0d710(reinterpret_cast<BSStr*>((char*)&dst->unk30), str30 ? str30 : &str_Empty_19, 0);
 
     if (val->m40.data)
-        s1 = val->m40.data;
-    BSString_Set_0d710(reinterpret_cast<BSStr*>((char*)&dst->unk40), s1, 0);
+        rightExt = val->m40.data;
+    BSString_Set_0d710(reinterpret_cast<BSStr*>((char*)&dst->unk40), rightExt, 0);
 
     BSTArray_BSFixedString_assign(const_cast<BSTArr*>(&val->m50), reinterpret_cast<BSTArr*>((char*)&dst->unk50));
     dst->unk68 = val->m68;

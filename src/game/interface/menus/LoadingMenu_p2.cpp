@@ -69,6 +69,7 @@ struct Visitor {
 }
 
 // sub_14094bee0  name: LoadingMenu::PopulateLoadScreens  // src: LE_MAP (?PopulateLoadScreens@LoadingMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14094bee0: selects a camera/marker entry from the cell/world, sets up camera parameters via sub_140965490, and removes the chosen entry from the candidate array.
 void LoadingMenu::PopulateLoadScreens() {
     SKD_FN(14094bee0);
@@ -77,15 +78,15 @@ void LoadingMenu::PopulateLoadScreens() {
         float x = NiPoint3_ZERO;
         float y = g_HighProcessData_ctor_float;
         float z = g_HighProcessData_ctor_float_2;
-        Vec3 v1;
-        v1.x = x;
-        v1.y = y;
-        v1.z = z;
-        Vec3 v2;
-        v2.x = x;
-        v2.y = y;
-        v2.z = z;
-        MistMenu_SetLogoNIF(nullptr, kFloat_1_copy10, &v2.x, &v1.x, nullptr, kFloat_Neg180, kFloat_180);
+        Vec3 angles;
+        angles.x = x;
+        angles.y = y;
+        angles.z = z;
+        Vec3 position;
+        position.x = x;
+        position.y = y;
+        position.z = z;
+        MistMenu_SetLogoNIF(nullptr, kFloat_1_copy10, &position.x, &angles.x, nullptr, kFloat_Neg180, kFloat_180);
         return;
     }
 
@@ -147,32 +148,32 @@ void LoadingMenu::PopulateLoadScreens() {
                 str = str_Empty_19;
             }
 
-            float f7, f8;
+            float boundsMax, f8;
             float* srcVec;
             if (sub) {
-                f7 = (float)(int16_t)sub->subobjectCount;
+                boundsMax = (float)(int16_t)sub->subobjectCount;
                 f8 = (float)(int16_t)sub->flags;
                 srcVec = (float*)&sub->translationOffset;
             } else {
-                f7 = kFloat_180;
+                boundsMax = kFloat_180;
                 f8 = kFloat_Neg180;
                 srcVec = &NiPoint3_ZERO;
                 sub = nullptr;
             }
 
-            Vec3 v23;
-            v23.x = srcVec[0];
-            v23.y = srcVec[1];
-            v23.z = srcVec[2];
+            Vec3 translation;
+            translation.x = srcVec[0];
+            translation.y = srcVec[1];
+            translation.z = srcVec[2];
 
-            Vec3 v28;
-            v28.x = pos.x;
-            v28.y = pos.y;
-            v28.z = pos.z;
+            Vec3 anchorPoint;
+            anchorPoint.x = pos.x;
+            anchorPoint.y = pos.y;
+            anchorPoint.z = pos.z;
 
-            float f6 = sub ? sub->rotation : kFloat_1_copy10;
+            float scale = sub ? sub->rotation : kFloat_1_copy10;
             TESModelTextureSwap* ctx = (TESModelTextureSwap*)sub_140341680(screen);  // src: GUESS (low)
-            MistMenu_SetLogoNIF(ctx, f6, &v28.x, &v23.x, str, f8, f7);
+            MistMenu_SetLogoNIF(ctx, scale, &anchorPoint.x, &translation.x, str, f8, boundsMax);
 
             *(char**)&this->artScreen = (char*)screen;
 

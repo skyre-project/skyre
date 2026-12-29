@@ -641,6 +641,7 @@ void ControlMap::SaveRemappings() {
 }
 
 // sub_140cef0f0  name: ControlMap::LoadRemappingsFromFile  // src: FO4_PDB (?LoadRemappingsFromFile@ControlMap@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Load a binary settings/mapping file (path in DAT_1420ccd30) through a
 // BSResourceNiBinaryStream: three records, each [type u8][length u16 BE][payload].
 // A type-2 record holds (key u8, value u32 BE) pairs; each pair is looked up by key in
@@ -673,11 +674,11 @@ void ControlMap::LoadRemappingsFromFile() {
             if (i >= 0x200)
               break;
             unsigned char key = buf[i++];
-            unsigned b0 = buf[i++];
-            unsigned b1 = buf[i++];
-            unsigned b2 = buf[i++];
-            unsigned b3 = buf[i++];
-            unsigned value = (((b0 << 8 | b1) << 8 | b2) << 8) | b3;
+            unsigned byteTop = buf[i++];
+            unsigned byteUpper = buf[i++];
+            unsigned byteLower = buf[i++];
+            unsigned byteBottom = buf[i++];
+            unsigned value = (((byteTop << 8 | byteUpper) << 8 | byteLower) << 8) | byteBottom;
             unsigned idx = Find(arr, key);
             if (idx != 0xFFFFFFFF && arr->data[idx].writable)
               arr->data[idx].value = value;

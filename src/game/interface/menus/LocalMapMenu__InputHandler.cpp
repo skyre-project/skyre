@@ -118,6 +118,7 @@ unsigned int LocalMapMenu__InputHandler::IsEventTargetValid(int* target /* src: 
 }
 
 // sub_140994a30  name: LocalMapMenu::InputHandler::ProcessButton  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x7 of MenuEventHandler; CommonLib's name; its number is 0x5: this build has two more slots here, the order follows from the event types the functions read)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed: vtable-identity dispatch, bounds check + flag set, else scaled speed push via sub_140558db0.
 char LocalMapMenu__InputHandler::ProcessInputEvent(ButtonEvent* event__p /* src: GUESS (low) */) {
     ButtonEvent* event = event__p;
@@ -125,10 +126,10 @@ char LocalMapMenu__InputHandler::ProcessInputEvent(ButtonEvent* event__p /* src:
     // Early branches: the event's vtable-reported type is compared against two UI-singleton slots.
     UserEvents* ui = g_pUserEvents;  // src: GUESS (medium) global UI singleton
     if (*(void**)(event->QUserEvent()) != (void*)ui->zoomIn.data) {
-        UserEvents* ui1 = g_pUserEvents;  // src: GUESS (medium) global UI singleton
-        if (*(void**)(event->QUserEvent()) != (void*)ui1->zoomOut.data) {
-            UserEvents* ui2 = g_pUserEvents;  // src: GUESS (medium) global UI singleton
-            if (*(void**)(event->QUserEvent()) == (void*)ui2->localMapMoveMode.data) {
+        UserEvents* zoomOutEvents = g_pUserEvents;  // src: GUESS (medium) global UI singleton
+        if (*(void**)(event->QUserEvent()) != (void*)zoomOutEvents->zoomOut.data) {
+            UserEvents* moveModeEvents = g_pUserEvents;  // src: GUESS (medium) global UI singleton
+            if (*(void**)(event->QUserEvent()) == (void*)moveModeEvents->localMapMoveMode.data) {
                 Struct_140994a30_localMap* localMap = (Struct_140994a30_localMap*)this->localMapMenu;  // src: GUESS (low)
                 float mouseX = ((Struct_140994a30_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk04;  // src: GUESS (medium) cursor X
                 // Cursor inside the map rectangle: update the map flag from the event's scroll values.
@@ -158,8 +159,8 @@ char LocalMapMenu__InputHandler::ProcessInputEvent(ButtonEvent* event__p /* src:
     } else if (dirType == 2) {
         speed = speed * fMapLocalGamepadZoomSpeed_MapMenu;
     }
-    UserEvents* ui3 = g_pUserEvents;  // src: GUESS (medium) global UI singleton
-    if ((*(void**)(event->QUserEvent())) == (void*)ui3->zoomOut.data)
+    UserEvents* scrollEvents = g_pUserEvents;  // src: GUESS (medium) global UI singleton
+    if ((*(void**)(event->QUserEvent())) == (void*)scrollEvents->zoomOut.data)
         speed = -speed;
     TESCamera_AddZoomInput((char*)((Struct_140994a30_localMapMenu*)this->localMapMenu)->unk302A0, speed);
     return 1;

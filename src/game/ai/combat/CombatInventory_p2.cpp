@@ -621,13 +621,14 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(int listKind /
 }
 
 // sub_140824f60  name: CombatInventory::GetMaximumScore  // src: FO4_PDB (?GetMaximumScore@CombatInventory@@QEBAMW4CATEGORY@CombatInventoryItem@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.0, 5.3 above the next one)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Reads a float from an indexed entry in a 24-byte stride table, or 0.0f if empty.
-float CombatInventory::GetMaximumScore(int a2) {
+float CombatInventory::GetMaximumScore(int index /* src: GUESS (high) */) {
     SKD_FN(140824f60);
-    Opaque_140824f60_a1* a1 = (Opaque_140824f60_a1*)this;
-    int64_t idx = (int64_t)a2 * 0x18;
-    if (((Struct_140824f60_a1*)((char*)a1 + idx))->unk18 != 0) {
-        Struct_140824f60_p* p = (Struct_140824f60_p*)((Struct_140824f60_a1*)((char*)a1 + idx))->unk08;
+    Opaque_140824f60_a1* self = (Opaque_140824f60_a1*)this;
+    int64_t idx = (int64_t)index * 0x18;
+    if (((Struct_140824f60_a1*)((char*)self + idx))->unk18 != 0) {
+        Struct_140824f60_p* p = (Struct_140824f60_p*)((Struct_140824f60_a1*)((char*)self + idx))->unk08;
         return p->unk00->unk18;
     }
     return 0.0f;

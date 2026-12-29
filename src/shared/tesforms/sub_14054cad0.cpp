@@ -131,15 +131,15 @@ __forceinline void Append(EvArr* a4, char* ev) {
 }
 }  // namespace
 
-extern "C" void sub_14054cad0(BGSGamebryoSequenceGeneratorHolderSingleton* self /* src: GUESS (low) */, BShkbAnimationGraph* a2, NiControllerSequence* a3, EvArr* outEvents /* src: GUESS (high) */) {
-    NiTextKeyExtraData* textKeyData = a3->textKeys;  // src: GUESS (medium) textKeys block of a3
+extern "C" void sub_14054cad0(BGSGamebryoSequenceGeneratorHolderSingleton* self /* src: GUESS (low) */, BShkbAnimationGraph* animGraph /* src: GUESS (medium) */, NiControllerSequence* sequence /* src: GUESS (medium) */, EvArr* outEvents /* src: GUESS (high) */) {
+    NiTextKeyExtraData* textKeyData = sequence->textKeys;  // src: GUESS (medium) textKeys block of sequence
     if (!textKeyData)
         return;
     unsigned count = textKeyData->numKeys;  // src: GUESS (medium) event count
     Struct_14054cad0_entries* entries = (Struct_14054cad0_entries*)textKeyData->keys;  // src: GUESS (medium) event entry array
     if (!entries)
         return;
-    BShkbHkxDB__ProjectDBData* eventTable = a2->projectDBData;  // src: GUESS (medium) event-name scatter table
+    BShkbHkxDB__ProjectDBData* eventTable = animGraph->projectDBData;  // src: GUESS (medium) event-name scatter table
     if (!count)
         return;
     char** namePtr = (char**)&entries->unk08;  // src: GUESS (medium) name field of current entry

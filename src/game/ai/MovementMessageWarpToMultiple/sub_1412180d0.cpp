@@ -31,7 +31,7 @@ struct AllocFunctor {
 };
 }
 
-extern "C" void* sub_1412180d0(Struct_1412180d0_a1* object /* src: GUESS (low) */, Struct_1411b6f20* a2, int* target /* src: GUESS (medium) */) {
+extern "C" void* sub_1412180d0(Struct_1412180d0_a1* object /* src: GUESS (low) */, Struct_1411b6f20* location /* src: GUESS (low) */, int* target /* src: GUESS (medium) */) {
     char* unk10 = (char*)&object->unk10;
     unsigned r;
     {
@@ -39,6 +39,6 @@ extern "C" void* sub_1412180d0(Struct_1412180d0_a1* object /* src: GUESS (low) *
         r = BSTArrayBase_AddUninitialized(&object->unk20, &f, object->unk18, 0x50);
     }
     if (r != 0xFFFFFFFFu)
-        return MovementMessageWarpToLocation_ctor_17c00((MovementMessageWarpToLocation*)(*(char**)unk10 + 0x50ULL * r), a2, target);
+        return MovementMessageWarpToLocation_ctor_17c00((MovementMessageWarpToLocation*)(*(char**)unk10 + 0x50ULL * r), location, target);
     return (void*)(size_t)r;
 }

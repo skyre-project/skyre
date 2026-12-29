@@ -181,6 +181,7 @@ void TESObjectLAND::CreateGroupData(FORM* apOutGroupFORM /* name src: FO4_PDB */
 }
 
 // sub_1402af750  name: TESObjectLAND::PreloadGrassData  // src: FO4_PDB (order: between 1402aeef0 and 1402b0850; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 900, here 967)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402af750: collects unique cell/grid entries from two pointer tables and dispatches a refcounted job over them
 void TESObjectLAND::PreloadGrassData(QueuedReference* ref /* src: GUESS (medium) */) {
     SKD_FN(1402af750);
@@ -192,7 +193,7 @@ void TESObjectLAND::PreloadGrassData(QueuedReference* ref /* src: GUESS (medium)
 
     size_t off = 0x4890;
     size_t outer = 4;
-    size_t c1 = outer;
+    size_t outerLeft = outer;
     do {
         char* p = *(char**)((char*)this->loadedData + off);
         if (p) {
@@ -204,11 +205,11 @@ void TESObjectLAND::PreloadGrassData(QueuedReference* ref /* src: GUESS (medium)
             }
         }
         off += 8;
-    } while (--c1);
+    } while (--outerLeft);
 
     off = 0x48B0;
     do {
-        size_t c2 = 6;
+        size_t innerLeft = 6;
         do {
             char* p = *(char**)((char*)this->loadedData + off);
             if (p) {
@@ -220,7 +221,7 @@ void TESObjectLAND::PreloadGrassData(QueuedReference* ref /* src: GUESS (medium)
                 }
             }
             off += 8;
-        } while (--c2);
+        } while (--innerLeft);
     } while (--outer);
 
     if (n) {

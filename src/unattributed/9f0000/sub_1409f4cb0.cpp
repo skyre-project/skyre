@@ -36,13 +36,14 @@ struct Lock {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409f4cb0(BSTEventSource* self /* src: GUESS (medium) */, BSTEventSink* item /* src: GUESS (high) */) {
     unsigned activeIdx;  // src: GUESS (medium) index of item in active list, -1 if absent
     unsigned activeCount;  // src: GUESS (medium) count at +0x28
     unsigned i;  // src: GUESS (low) loop index
     unsigned idx2;  // src: GUESS (medium) index of item in list at +0x10
     unsigned count;  // src: GUESS (medium) count at +0x10
-    unsigned i2;  // src: GUESS (low) loop index
+    unsigned sinkIndex;  // src: GUESS (low) loop index
     unsigned ptrIdx;  // src: GUESS (medium) index of item in pointer array at +0x30
     unsigned ptrCount;  // src: GUESS (medium) count at +0x40
     unsigned j;  // src: GUESS (low) loop index
@@ -71,11 +72,11 @@ extern "C" void sub_1409f4cb0(BSTEventSource* self /* src: GUESS (medium) */, BS
     } else {
         idx2 = 0xFFFFFFFF;
         count = self->sinks.size;
-        i2 = 0;
+        sinkIndex = 0;
         if (count) {
             while (idx2 == 0xFFFFFFFF) {
-                if (((long long*)self->sinks.data)[i2] == (long long)item) idx2 = i2;
-                if (++i2 >= count) {
+                if (((long long*)self->sinks.data)[sinkIndex] == (long long)item) idx2 = sinkIndex;
+                if (++sinkIndex >= count) {
                     if (idx2 != 0xFFFFFFFF) goto LABEL_18;
                     goto LABEL_16;
                 }

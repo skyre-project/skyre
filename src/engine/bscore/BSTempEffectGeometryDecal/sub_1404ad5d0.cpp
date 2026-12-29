@@ -48,6 +48,7 @@ __forceinline __m128 Row(const char* base, unsigned idx) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1404ad5d0(float* positions /* src: GUESS (medium) */, float* normals /* src: GUESS (medium) */,
                               const float* weights /* src: GUESS (medium) */, const uint8_t* boneIndices /* src: GUESS (medium) */,
                               const char* boneMatrices /* src: GUESS (medium) */, const float* translation /* src: GUESS (medium) */,
@@ -58,9 +59,9 @@ extern "C" void sub_1404ad5d0(float* positions /* src: GUESS (medium) */, float*
     const __m128 zero = _mm_setzero_ps();
     const __m128 one = _mm_set_ss(1.0f);
     // translation in lane 3 of three vectors (retail keeps them on the stack and re-inserts the lane every vertex)
-    const __m128 t0 = _mm_set_ps(translation[0], 0.0f, 0.0f, 0.0f);
-    const __m128 t1 = _mm_set_ps(translation[1], 0.0f, 0.0f, 0.0f);
-    const __m128 t2 = _mm_set_ps(translation[2], 0.0f, 0.0f, 0.0f);
+    const __m128 transX = _mm_set_ps(translation[0], 0.0f, 0.0f, 0.0f);
+    const __m128 transY = _mm_set_ps(translation[1], 0.0f, 0.0f, 0.0f);
+    const __m128 transZ = _mm_set_ps(translation[2], 0.0f, 0.0f, 0.0f);
 
     for (unsigned int i = 0; i < vertexCount; ++i) {
         __m128 w = _mm_loadu_ps(weights + 4 * i);
@@ -71,44 +72,44 @@ extern "C" void sub_1404ad5d0(float* positions /* src: GUESS (medium) */, float*
         __m128 w3s = _mm_sub_ss(one, sum);
 
         const Struct_1404ad5d0_bi* bi = (Struct_1404ad5d0_bi*)ARRAY_ELEMENT(Struct_NiTriShapeData_pusTriList_el, boneIndices, i);
-        unsigned b0 = 3u * (const uint8_t)bi->unk00;
-        unsigned b1 = 3u * (const uint8_t)bi->unk01;
-        unsigned b2 = 3u * (const uint8_t)bi->unk02;
-        unsigned b3 = 3u * (const uint8_t)bi->unk03;
+        unsigned boneOffsetX = 3u * (const uint8_t)bi->unk00;
+        unsigned boneOffsetY = 3u * (const uint8_t)bi->unk01;
+        unsigned boneOffsetZ = 3u * (const uint8_t)bi->unk02;
+        unsigned boneOffsetW = 3u * (const uint8_t)bi->unk03;
 
-        __m128 k0 = _mm_shuffle_ps(w, w, 0x00);
-        __m128 k1 = _mm_shuffle_ps(wy, wy, 0x00);
-        __m128 k2 = _mm_shuffle_ps(wz, wz, 0x00);
-        __m128 k3 = _mm_shuffle_ps(w3s, w3s, 0x00);
+        __m128 weightX = _mm_shuffle_ps(w, w, 0x00);
+        __m128 weightY = _mm_shuffle_ps(wy, wy, 0x00);
+        __m128 weightZ = _mm_shuffle_ps(wz, wz, 0x00);
+        __m128 weightRest = _mm_shuffle_ps(w3s, w3s, 0x00);
 
-        __m128 r0 = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b0), t0), k0),
-                                                     _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b1), t0), k1)),
-                                          _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b2), t0), k2)),
-                               _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b3), t0), k3));
-        __m128 r1 = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b0 + 1), t1), k0),
-                                                     _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b1 + 1), t1), k1)),
-                                          _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b2 + 1), t1), k2)),
-                               _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b3 + 1), t1), k3));
-        __m128 r2 = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b0 + 2), t2), k0),
-                                                     _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b1 + 2), t2), k1)),
-                                          _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b2 + 2), t2), k2)),
-                               _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, b3 + 2), t2), k3));
+        __m128 skinRowX = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetX), transX), weightX),
+                                                     _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetY), transX), weightY)),
+                                          _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetZ), transX), weightZ)),
+                               _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetW), transX), weightRest));
+        __m128 skinRowY = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetX + 1), transY), weightX),
+                                                     _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetY + 1), transY), weightY)),
+                                          _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetZ + 1), transY), weightZ)),
+                               _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetW + 1), transY), weightRest));
+        __m128 skinRowZ = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetX + 2), transZ), weightX),
+                                                     _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetY + 2), transZ), weightY)),
+                                          _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetZ + 2), transZ), weightZ)),
+                               _mm_mul_ps(_mm_sub_ps(Row(boneMatrices, boneOffsetW + 2), transZ), weightRest));
 
         __m128 p = _mm_loadu_ps(positions + 4 * i);
-        float px = _mm_cvtss_f32(Dot4(r0, p));
-        float py = _mm_cvtss_f32(Dot4(r1, p));
-        float pz = _mm_cvtss_f32(Dot4(r2, p));
+        float px = _mm_cvtss_f32(Dot4(skinRowX, p));
+        float py = _mm_cvtss_f32(Dot4(skinRowY, p));
+        float pz = _mm_cvtss_f32(Dot4(skinRowZ, p));
 
         if (hasNormals) {
             __m128 n = _mm_loadu_ps(normals + 4 * i);  // read before the position store (retail loads both first)
             _mm_storeu_ps(positions + 4 * i, _mm_set_ps(1.0f, pz, py, px));
-            float nx = _mm_cvtss_f32(Dot4(r0, n));
-            float ny = _mm_cvtss_f32(Dot4(r1, n));
-            float nz = _mm_cvtss_f32(Dot4(r2, n));
+            float nx = _mm_cvtss_f32(Dot4(skinRowX, n));
+            float ny = _mm_cvtss_f32(Dot4(skinRowY, n));
+            float nz = _mm_cvtss_f32(Dot4(skinRowZ, n));
             __m128 v = _mm_set_ps(0.0f, nz, ny, nx);
             __m128 sq = _mm_mul_ps(v, v);
-            __m128 s1 = _mm_shuffle_ps(sq, sq, 0x99);
-            __m128 len = _mm_add_ss(_mm_add_ss(sq, s1), _mm_shuffle_ps(s1, s1, 0x55));
+            __m128 squaredShuffle = _mm_shuffle_ps(sq, sq, 0x99);
+            __m128 len = _mm_add_ss(_mm_add_ss(sq, squaredShuffle), _mm_shuffle_ps(squaredShuffle, squaredShuffle, 0x55));
             _mm_storeu_ps(normals + 4 * i, _mm_mul_ps(_mm_rsqrt_ps(_mm_shuffle_ps(len, len, 0x00)), v));
         } else {
             _mm_storeu_ps(positions + 4 * i, _mm_set_ps(1.0f, pz, py, px));

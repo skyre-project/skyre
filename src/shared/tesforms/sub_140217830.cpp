@@ -34,11 +34,11 @@ struct Struct_140217830_vtbl {
 };
 static_assert(sizeof(Struct_140217830_vtbl) == 0x1A0, "Struct_140217830_vtbl layout");
 }
-extern "C" int sub_140217830(Opaque_140217830_p1* p1 /* src: GUESS (low) */, Struct_140217830_self* self /* src: GUESS (medium) */) {
+extern "C" int sub_140217830(Opaque_140217830_p1* object /* src: GUESS (low) */, Struct_140217830_self* self /* src: GUESS (medium) */) {
     Struct_140217830_handler* handler = self->unk128;  // src: GUESS (medium) -- object stored at +0x128
     if (handler != nullptr) {
         void** vtbl = *(void***)handler;  // src: GUESS (high) -- vtable pointer of handler
-        ((void (*)(void*, void*))vtbl[0x198 / 8])(handler, p1);
+        ((void (*)(void*, void*))vtbl[0x198 / 8])(handler, object);
     }
     return 0;
 }

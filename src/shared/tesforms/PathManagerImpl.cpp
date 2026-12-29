@@ -658,7 +658,7 @@ void PathManagerImpl::Update(void* pool__p) {
 
 // sub_1411f5e60  name: PathManagerImpl::GetRayCastPath  // src: FO4_PDB (?GetRayCastPath@PathManagerImpl@@QEAA?AW4RAYCASTPATH_RESULT@@AEBV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBVBSPathingLocation@@1AEAV?$BSScrapArray@VBSPathingNode@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.9, gap 4.6)
 // sub_1411f5e60: scatter-table lookup under lock, invoke sub_1411f4b40 on found object
-unsigned PathManagerImpl::GetRayCastPath(u64* keyPtr /* src: GUESS (medium) */, uint64_t arg0 /* src: GUESS (low) */, uint64_t arg1 /* src: GUESS (low) */, Struct_1411f6c20* arg2 /* src: GUESS (low) */) {
+unsigned PathManagerImpl::GetRayCastPath(u64* keyPtr /* src: GUESS (medium) */, uint64_t startLocation /* src: GUESS (low) */, uint64_t endLocation /* src: GUESS (low) */, Struct_1411f6c20* pathNodes /* src: GUESS (low) */) {
     SKD_FN(1411f5e60);
     PathManagerImpl* self /* src: GUESS (medium) */ = this;
     unsigned status = 2;  // src: GUESS (low)
@@ -683,7 +683,7 @@ unsigned PathManagerImpl::GetRayCastPath(u64* keyPtr /* src: GUESS (medium) */, 
                         _InterlockedIncrement(&found->refCount);
                         ptr.p = found;
                     }
-                    status = PathingTaskData_GetRayCastPath(raw, (void*)arg0, (void*)arg1, arg2);  // src: GUESS (low)
+                    status = PathingTaskData_GetRayCastPath(raw, (void*)startLocation, (void*)endLocation, pathNodes);  // src: GUESS (low)
                     break;
                 }
                 node = node->next;

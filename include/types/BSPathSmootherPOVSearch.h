@@ -87,7 +87,7 @@ struct BSPathSmootherPOVSearch : public AStarSearch {
     SKD_METHOD void AddGoalPOVsForGoalsOnNavMeshEdge(); // sub_14123a7f0
     SKD_METHOD bool RemoveShortOrBlockedEdges();        // sub_14123b640
     SKD_METHOD bool CheckAndAddNodeConnection(char* a2__p, char* filter /* src: GUESS (medium) */, int32_t* callback /* src: GUESS (medium) */); // sub_14123b930
-    SKD_METHOD bool CheckSegmentAgainstAvoidNodes(char* a2, char* a3, float* a4, float* a5, float* a6); // sub_14123c050
+    SKD_METHOD bool CheckSegmentAgainstAvoidNodes(char* nodeA /* src: GUESS (medium) */, char* nodeB /* src: GUESS (medium) */, float* segFrom /* src: GUESS (medium) */, float* segTo /* src: GUESS (medium) */, float* costOut /* src: GUESS (medium) */); // sub_14123c050
     SKD_METHOD int AddOrUpdateTask(unsigned long long key /* src: GUESS (medium) */, float time /* src: GUESS (medium) */, unsigned long long* allocCtx /* src: GUESS (low) */, unsigned long long* outTask /* src: GUESS (medium) */); // sub_14123d240
     SKD_METHOD bool Update();                           // sub_14123e800
     SKD_METHOD unsigned char SmoothPath(char* a2, char* a3); // sub_141238340
@@ -97,7 +97,7 @@ struct BSPathSmootherPOVSearch : public AStarSearch {
     SKD_METHOD unsigned long long AddGoalPOV();                        // sub_14123a6f0
     SKD_METHOD long long CreatePathingNodes(void* pairs__p, void* skeleton__p); // sub_14123b4c0
     SKD_METHOD void* Destruct_14123e0b0(unsigned int flags); // sub_14123e0b0
-    SKD_METHOD void CheckAndAddNodeConnections(void* list__p, unsigned startIndex /* src: GUESS (medium) */, PathSmootherPovSearchState* arg4 /* src: GUESS (low) */, void* arg5__p, unsigned maxFailures /* src: GUESS (medium) */); // sub_14123bfb0
+    SKD_METHOD void CheckAndAddNodeConnections(void* list__p, unsigned startIndex /* src: GUESS (medium) */, PathSmootherPovSearchState* searchState /* src: GUESS (low) */, void* arg5__p, unsigned maxFailures /* src: GUESS (medium) */); // sub_14123bfb0
     SKD_METHOD long long InitializeMotionRecords();     // sub_141238b90
 };
 

@@ -17,7 +17,7 @@ struct AllocTmp {
 };
 }
 
-extern "C" unsigned sub_1406bd380(clib::BSTArray<void>* a1 /* src: GUESS (medium) array whose capacity is read */) {
-    AllocTmp f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)a1);  // src: GUESS (high) temp functor passed by address
-    return BSTArrayBase_AddUninitialized(&a1->size, &f, a1->capacity, 8);
+extern "C" unsigned sub_1406bd380(clib::BSTArray<void>* array /* src: GUESS (medium) array whose capacity is read */) {
+    AllocTmp f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)array);  // src: GUESS (high) temp functor passed by address
+    return BSTArrayBase_AddUninitialized(&array->size, &f, array->capacity, 8);
 }

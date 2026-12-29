@@ -45,6 +45,7 @@ struct WrG {
 }
 
 // sub_14030ebe0  name: TESWorldSpace::ReleaseCell  // src: LE_MAP (?ReleaseCell@TESWorldSpace@@QAEXPAVTESObjectCELL@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14030ebe0 -- under alloc-tag 0x6b: unregister `obj` from the keyed chained hash table
 // owned by `self` (buckets at +0x80, capacity at +0x64, end sentinel at +0x70, entry count at
 // +0x68; 0x18-byte entries {key, value, next}).  The key is built from the two halves
@@ -69,9 +70,9 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* obj) {
                 if (e->unk00 == key) {
                     if (((char*)obj) == (char*)e->unk08) {
                         BSCRC32_CRC_4Bytes(&h, key);
-                        char* b2 = ((char*)this->cellMap.entries);  // src: GUESS (low)
-                        if (b2) {
-                            Struct_14030ebe0_c* c = (Struct_14030ebe0_c*)(b2 + 0x18ull * ((unsigned)h & (this->cellMap.capacity - 1)));  // src: GUESS (medium)
+                        char* bucketHead = ((char*)this->cellMap.entries);  // src: GUESS (low)
+                        if (bucketHead) {
+                            Struct_14030ebe0_c* c = (Struct_14030ebe0_c*)(bucketHead + 0x18ull * ((unsigned)h & (this->cellMap.capacity - 1)));  // src: GUESS (medium)
                             if (c->unk10) {
                                 Struct_14030ebe0_c* prev = 0;  // src: GUESS (medium)
                                 while (c->unk00 != key) {

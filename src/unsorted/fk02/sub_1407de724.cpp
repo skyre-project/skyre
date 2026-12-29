@@ -4,6 +4,6 @@
 #include "types/BSHandleRefObject.h"
 extern "C" void* ArrowProjectile_dtor_de750(void* a1, char a2);  // 1407de750
 
-extern "C" ArrowProjectile* sub_1407de724(BSHandleRefObject* a1, char a2) {
-    return (ArrowProjectile*)ArrowProjectile_dtor_de750((char*)a1 - 0x20, a2);
+extern "C" ArrowProjectile* sub_1407de724(BSHandleRefObject* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return (ArrowProjectile*)ArrowProjectile_dtor_de750((char*)subobject - 0x20, deleteFlags);
 }

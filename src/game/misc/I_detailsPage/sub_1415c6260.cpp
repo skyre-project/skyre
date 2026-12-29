@@ -179,6 +179,7 @@ struct FuncObj {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415c6260(Struct_1415c6260_self* self /* src: GUESS (high) */) {
     u64 reqSpace = self->unk68->unkB0;
     float fReq = reqSpace;
@@ -201,15 +202,15 @@ extern "C" void sub_1415c6260(Struct_1415c6260_self* self /* src: GUESS (high) *
     DialogYesNo* dlg = new DialogYesNo();
     self->unk200 = dlg;
 
-    const char* s1 = (const char*)StringInternMap_GetOrInsert("CreationsSurePromptDownload");
+    const char* promptKey = (const char*)StringInternMap_GetOrInsert("CreationsSurePromptDownload");
     StdString prompt;
 
     u64 len3 = -1;
     u64 len1 = -1;
     do {
         ++len1;
-    } while (s1[len1] != 0);
-    std_string_assign_0d1b0((long long*)&prompt, s1, len1);
+    } while (promptKey[len1] != 0);
+    std_string_assign_0d1b0((long long*)&prompt, promptKey, len1);
 
     std_string_append_14530((u64*)&prompt, " ", 1);
 
@@ -223,11 +224,11 @@ extern "C" void sub_1415c6260(Struct_1415c6260_self* self /* src: GUESS (high) *
     } while (((const char*)namePtr)[len2] != 0);
     std_string_append_14530((u64*)&prompt, (const char*)namePtr, len2);
 
-    const char* s3 = (const char*)StringInternMap_GetOrInsert("?");
+    const char* questionMark = (const char*)StringInternMap_GetOrInsert("?");
     do {
         ++len3;
-    } while (s3[len3] != 0);
-    std_string_append_14530((u64*)&prompt, s3, len3);
+    } while (questionMark[len3] != 0);
+    std_string_append_14530((u64*)&prompt, questionMark, len3);
 
     __m128 dlgData = kVec4_1320_630_2520_1530;
 

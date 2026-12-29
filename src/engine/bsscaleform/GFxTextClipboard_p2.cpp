@@ -44,19 +44,20 @@ extern "C" char DAT_143275ae0[];
 extern "C" char DAT_141a273a8[];
 
 // sub_140d9d5b0  name: GFxTextClipboard::RebuildCachedHandle  // src: GUESS (confidence: low) (releases old handle at +0x38, allocates a new one via factory vtbl, stores it, then dispatches to ta)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d9d5b0: tears down and rebuilds the object's cached handles at +0x38, then dispatches to sub_140e3dc20.
 long long GFxTextClipboard::RebuildCachedHandle(void* ctx__p, void* a3__p, void* target /* src: GUESS (low) */) {
     SKD_FN(140d9d5b0);
     Struct_140d9d5b0_self* self /* src: GUESS (medium) */ = (Struct_140d9d5b0_self*)this;
     Opaque_140d9d5b0_ctx* ctx /* src: GUESS (low) */ = (Opaque_140d9d5b0_ctx*)ctx__p;
-    Opaque_140d9d5b0_a3* a3 /* src: GUESS (low) */ = (Opaque_140d9d5b0_a3*)a3__p;
+    Opaque_140d9d5b0_a3* text /* src: GUESS (low) */ = (Opaque_140d9d5b0_a3*)a3__p;
     BSTask* handle = 0;  // src: GUESS (medium) new handle stored at +0x38
     void* oldHandle = self->unk38;  // src: GUESS (medium) previous handle at +0x38
     if (oldHandle) {
         GRefCountNTSImpl_Release(oldHandle);
     }
     self->unk38 = 0;
-    GFxWStringBuffer_SetString_2e800(&self->unk18, ctx, a3);
+    GFxWStringBuffer_SetString_2e800(&self->unk18, ctx, text);
     void* fallback = str_Empty_15;  // src: GUESS (low) default used when +0x18 is empty
     if (self->unk18)
         fallback = self->unk18;

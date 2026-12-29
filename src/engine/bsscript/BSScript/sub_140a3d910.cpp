@@ -99,6 +99,7 @@ struct OutVarGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_140a3d910(uint64_t* out /* src: GUESS (medium) */,
                                    void* form /* src: GUESS (medium) */,
                                    unsigned long long* self /* src: GUESS (medium) */) {
@@ -144,14 +145,14 @@ extern "C" uint64_t* sub_140a3d910(uint64_t* out /* src: GUESS (medium) */,
             unsigned long long* ctx = (unsigned long long*)(*(void*(__fastcall**)(void*))((uintptr_t)*self + 0x168))(self);  // src: GUESS (low)
             uint32_t flags = 0;  // src: GUESS (low)
             {
-                RefPtr sp2;
+                RefPtr refHolder;
                 RefObj* raw = (RefObj*)rec->object;
                 if (raw) {
                     _InterlockedIncrement(&raw->refCount);
-                    sp2.p = raw;
+                    refHolder.p = raw;
                 }
                 if ((*(bool(__fastcall**)(void*, uint64_t*, uint32_t*))((uintptr_t)*self + 0x68))(
-                        self, &sp2.p->payload, &flags)) {
+                        self, &refHolder.p->payload, &flags)) {
                     void* handle = (*(void*(__fastcall**)(void*, uint32_t, void*))((uintptr_t)*ctx + 0x20))(ctx, 10, form);  // src: GUESS (low)
                     if ((*(bool(__fastcall**)(void*, uint32_t, void*))((uintptr_t)*ctx + 0x8))(ctx, flags, handle) ||
                         handle == (*(void*(__fastcall**)(void*))((uintptr_t)*ctx + 0x18))(ctx)) {

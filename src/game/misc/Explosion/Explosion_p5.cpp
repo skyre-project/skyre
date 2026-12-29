@@ -390,6 +390,7 @@ bool Explosion::TestExplosionUnderWater() {
 }
 
 // sub_1407e42b0  name: Explosion::SpawnExplosion  // src: FO4_PDB (order: between 1407e4090 and 1407e45b0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 737, here 762)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407e42b0 -- Projectile::Launch-style factory dispatch under alloc-tag scope 0x60.
 // With a base (+0) and source (+8): resolves the shooter (+0x10, ref-counted, replaced by the
 // actor its vfunc 0x478 entry hands back via +0x128 handle), picks one of two lazily-zeroed
@@ -430,8 +431,8 @@ Struct_1401d36e0* Explosion::SpawnExplosion(void* d__p) {
         HandleTmp tmp(((char*)launched));  // src: GUESS (low)
     }
     if (launched) {
-        unsigned h2 = launched->unkF8;  // src: GUESS (low)
-        LookupPtr owner(&h2);  // src: GUESS (medium) (owner object resolved from handle at +0xf8)
+        unsigned ownerHandle = launched->unkF8;  // src: GUESS (low)
+        LookupPtr owner(&ownerHandle);  // src: GUESS (medium) (owner object resolved from handle at +0xf8)
         if (owner.p) {
             TESObjectREFR* actor = (TESObjectREFR*)(owner.p[0x1a] == '>' ? owner.p : 0);  // src: GUESS (low) (actor type tag check)
             Opaque_1407e42b0_w* w = 0;  // src: GUESS (medium) (owner/caster wrapper)

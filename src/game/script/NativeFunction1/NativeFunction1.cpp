@@ -595,13 +595,14 @@ NativeFunction1* NativeFunction1::Construct_140a29ab0(const char* name /* src: G
 }
 
 // sub_140a53f80  name: NativeFunction1<TESObjectREFR,void,TESObjectREFR*>::NativeFunction1  // src: GUESS (confidence: medium) (calls NativeFunctionBase ctor, writes vtable at offset 0, stores owner at +0x50, returns this)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140a53f80: NativeFunction1<TESObjectREFR,void,TESObjectREFR*> ctor
 NativeFunction1* NativeFunction1::Construct_140a53f80(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long owner /* src: GUESS (low) */, long long* arg /* src: GUESS (low) */) {
     SKD_FN(140a53f80);
-    NativeFunction1* a1 /* src: GUESS (medium) */ = this;
-    Struct_140a53f80* const self_ = (Struct_140a53f80*)a1;
-    NativeFunction1* self = a1;
-    try { BSScript_NF_util_NativeFunctionBase_ctor((BSScript__NF_util__NativeFunctionBase*)a1, (const char*)name, (const char*)cls, 0, 1); } catch (...) { throw; }
+    NativeFunction1* nativeFunc /* src: GUESS (medium) */ = this;
+    Struct_140a53f80* const self_ = (Struct_140a53f80*)nativeFunc;
+    NativeFunction1* self = nativeFunc;
+    try { BSScript_NF_util_NativeFunctionBase_ctor((BSScript__NF_util__NativeFunctionBase*)nativeFunc, (const char*)name, (const char*)cls, 0, 1); } catch (...) { throw; }
     *(char**)self = vtbl_1419abe00;
     self_->unk50 = owner;
     unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
@@ -611,7 +612,7 @@ NativeFunction1* NativeFunction1::Construct_140a53f80(long long name /* src: GUE
     Struct_140a0b7d0_holder* inner = (Struct_140a0b7d0_holder*)self_->unk30;  // src: GUESS (low)
     inner->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo((long long*)&arg, (BSScript__IVirtualMachine*)*arg);
     *tlsTag = oldTag;  // restore the previous tag
-    return a1;
+    return nativeFunc;
 }
 
 // sub_140a54030  name: BSScript::NF_util::NativeFunction1::NativeFunction1  // src: GUESS (confidence: medium) (calls NativeFunctionBase init, sets vtable, stores handler at +0x50, unwinds via base dtor)

@@ -154,7 +154,7 @@ struct NiGeometry : public NiAVObject {
     SKD_METHOD NiGeometry* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140f0cab0
     SKD_METHOD long long AttachProperty_140f0cb90(NiAlphaProperty* property); // sub_140f0cb90
     SKD_METHOD BSGeometry* sub_14101b640(char* triData /* src: GUESS (low) (output object created when null) */, void* pairs__p, unsigned int pairCount /* src: GUESS (medium) */); // sub_14101b640
-    SKD_METHOD long long UpdatePropertyControllers(NiUpdateData* arg2 /* src: GUESS (low) */);  // sub_140f0b0d0
+    SKD_METHOD long long UpdatePropertyControllers(NiUpdateData* updateData /* src: GUESS (low) */);  // sub_140f0b0d0
     SKD_METHOD char* AllocZeroedSkinRecords();          // sub_140f0c250
     SKD_METHOD BSGeometry* Clone(void* data /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, char* listener /* src: GUESS (low) */, char mode /* src: GUESS (low) */); // sub_14101b8a0
     SKD_METHOD __int64 CopyMembers_140f0a970(void* pkDest__p, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f0a970

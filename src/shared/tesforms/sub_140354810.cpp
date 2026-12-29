@@ -27,14 +27,14 @@ __forceinline char* TlsBase() {
 
 // retail +0x08..+0x4c: the standard script-function order (p7 = double* result in rbx, p8 = opcode offset in r8);
 // the parameters were declared permuted (a8 third), so ExtractArgs got p3 as the offset pointer (vcall3)
-extern "C" char sub_140354810(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* argA /* src: GUESS (low) */, TESObjectREFR* argB /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, u64* v8 /* src: GUESS (high) */, int* opOffset /* src: GUESS (medium) */) {
+extern "C" char sub_140354810(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* argA /* src: GUESS (low) */, TESObjectREFR* argB /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, u64* result /* src: GUESS (high) */, int* opOffset /* src: GUESS (medium) */) {
     TESQuest* target = 0;  // src: GUESS (medium)
     TESGlobal* owner = 0;  // src: GUESS (low)
-    *v8 = 0;
+    *result = 0;
     bool parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)opOffset, argA, (long long)argB, script, (long long)ctx, (long long)&target, (long long)&owner);  // src: GUESS (low)
     if (parsed) {
         if (target && target->UpdateCurrentInstanceGlobal(owner)) {
-            *v8 = 0x3FF0000000000000ULL;
+            *result = 0x3FF0000000000000ULL;
             if (*(TlsBase() + 0x600)) {
                 ConsoleLog* logOut = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
                 int index = target->currentInstanceID;  // src: GUESS (medium)

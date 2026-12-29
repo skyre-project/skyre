@@ -4,6 +4,6 @@
 #include "types/BSResource__IEntryDB__PostFlushNotify.h"
 extern "C" BGSArtObjectCloneTask* BGSArtObjectCloneTask_delete_5d780(void* a1, char a2);  // 14025d780
 
-extern "C" BGSArtObjectCloneTask* sub_14025d698(BSResource__IEntryDB__PostFlushNotify* a1, char a2) {
-    return BGSArtObjectCloneTask_delete_5d780((char*)a1 - 0x38, a2);
+extern "C" BGSArtObjectCloneTask* sub_14025d698(BSResource__IEntryDB__PostFlushNotify* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return BGSArtObjectCloneTask_delete_5d780((char*)subobject - 0x38, deleteFlags);
 }

@@ -35,12 +35,12 @@ bool BSScrapArrayAllocator::Allocate(int auiMinNewSize /* name src: FO4_PDB */, 
 }
 
 // sub_140ce10a0  name: BSScrapArrayAllocator::Reallocate  // src: FO4_PDB (order: between 140ce1010 and 140ce11f0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 319, here 320)
-// sub_140ce10a0 -- BSScrapArray grow: (arr, minCap, n1, gap, n2, elemSize). New capacity =
+// sub_140ce10a0 -- BSScrapArray grow: (arr, minCap, copyFrontCount, gap, copyBackCount, elemSize). New capacity =
 // max(minCap, 2*oldCap). If the array has no storage yet, bind to the calling thread's ScrapHeap
-// and allocate it. Otherwise allocate newCap*elemSize from the array's heap, copy the first n1
-// elements, then n2 elements shifted past a gap of `gap` elements, free the old block and adopt
+// and allocate it. Otherwise allocate newCap*elemSize from the array's heap, copy the first copyFrontCount
+// elements, then copyBackCount elements shifted past a gap of `gap` elements, free the old block and adopt
 // the new one. Returns true on success.
-bool BSScrapArrayAllocator::Reallocate(unsigned minCap /* src: GUESS (high) */, unsigned n1 /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned n2 /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (high) */) {
+bool BSScrapArrayAllocator::Reallocate(unsigned minCap /* src: GUESS (high) */, unsigned copyFrontCount /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned copyBackCount /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (high) */) {
     SKD_FN(140ce10a0);
     ScrapArr* a /* src: GUESS (high) */ = (ScrapArr*)this;
     unsigned es = elemSize;  // src: GUESS (medium)
@@ -65,12 +65,12 @@ bool BSScrapArrayAllocator::Reallocate(unsigned minCap /* src: GUESS (high) */, 
     char* p = (char*)ScrapHeap_Allocate(a->heap, (unsigned)(newCap * es), 8);  // src: GUESS (medium)
     ok = p != 0;
     if (p) {
-        unsigned bytes1 = n1 * es;  // src: GUESS (medium)
-        if (n1) crt_memmove_s_0c1d0(p, bytes1, a->data, bytes1);
-        if (n2) {
-            unsigned bytes2 = n2 * es;  // src: GUESS (medium)
-            // Second run lands past the gap, so the destination is offset by (n1 + gap) elements.
-            crt_memmove_s_0c1d0(p + (unsigned)((n1 + gap) * es), bytes2,
+        unsigned bytes1 = copyFrontCount * es;  // src: GUESS (medium)
+        if (copyFrontCount) crt_memmove_s_0c1d0(p, bytes1, a->data, bytes1);
+        if (copyBackCount) {
+            unsigned bytes2 = copyBackCount * es;  // src: GUESS (medium)
+            // Second run lands past the gap, so the destination is offset by (copyFrontCount + gap) elements.
+            crt_memmove_s_0c1d0(p + (unsigned)((copyFrontCount + gap) * es), bytes2,
                                 (char*)a->data + bytes1, bytes2);
         }
         ScrapHeap_Deallocate(a->heap, a->data);  // ScrapHeap::Deallocate of the old block

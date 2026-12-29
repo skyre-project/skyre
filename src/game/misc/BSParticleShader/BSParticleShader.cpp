@@ -417,10 +417,10 @@ BSParticleShader* BSParticleShader::DeletingDtor(unsigned int flags /* src: GUES
 
 // sub_14157a5a0  name: BSParticleShader::RestoreGeometry  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of BSShader; 4 of 4 other sourced functions in this slot have the name)
 // sub_14157a5a0: updates global render state dirty flags from pass context
-void BSParticleShader::RestoreGeometry_14157a5a0(BSRenderPass* a2) {
+void BSParticleShader::RestoreGeometry_14157a5a0(BSRenderPass* renderPass /* src: GUESS (high) */) {
     SKD_FN(14157a5a0);
     (void)((void*)this);
-    BSShaderProperty* shaderProp = a2->shaderProperty;  // src: GUESS (confidence: high)
+    BSShaderProperty* shaderProp = renderPass->shaderProperty;  // src: GUESS (confidence: high)
     if (((uint64_t)*(unsigned int*)&shaderProp->flags & 0x80000000ULL) == 0 && (*(uint32_t*)&g_BSGraphics_RenderLocalMap_index) != 3) {
         (*(uint32_t*)&g_BSGraphics_RenderLocalMap_index) = 3;
         if ((*(uint32_t*)&g_BSWaterShader_SetupGeometry_int) != 3)

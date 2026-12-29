@@ -109,6 +109,7 @@ struct InterpObj {
 }  // namespace
 
 // Reads 'keyCount' 20-byte color keys from the file; if compareFirst is set, dedupes against refKey.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_1402a8740(TESFile* file /* src: GUESS (medium) */,
                                unsigned int* keyCount /* src: GUESS (medium) */,
                                bool compareFirst /* src: GUESS (low) */,
@@ -123,14 +124,14 @@ extern "C" void* sub_1402a8740(TESFile* file /* src: GUESS (medium) */,
     if (compareFirst) {
         newCount = *keyCount;
         if (newCount == 2) {
-            float c0 = refKey[0];
-            float c1, c2, c3;
-            if (c0 == srcKeys[1] &&
-                (c1 = refKey[1], c1 == srcKeys[2]) &&
+            float refKeyFirst = refKey[0];
+            float refKeySecond, c2, c3;
+            if (refKeyFirst == srcKeys[1] &&
+                (refKeySecond = refKey[1], refKeySecond == srcKeys[2]) &&
                 (c2 = refKey[2], c2 == srcKeys[3]) &&
                 (c3 = refKey[3], c3 == srcKeys[4]) &&
-                c0 == srcKeys[6] &&
-                c1 == srcKeys[7] &&
+                refKeyFirst == srcKeys[6] &&
+                refKeySecond == srcKeys[7] &&
                 c2 == srcKeys[8] &&
                 c3 == srcKeys[9]) {
                 *keyCount = 0;

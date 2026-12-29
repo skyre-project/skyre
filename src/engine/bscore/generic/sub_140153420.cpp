@@ -26,11 +26,11 @@ struct PreloadRecord {
 };
 }
 // body: MUDCRAB (unmapped/support/Obj153420.cpp)
-extern "C" void sub_140153420(_A0x569cf5d7__PreloadModelsVisitor* owner /* src: GUESS (low) */, Struct_140153420_a2* a2 /* src: GUESS (low) */) {
+extern "C" void sub_140153420(_A0x569cf5d7__PreloadModelsVisitor* owner /* src: GUESS (low) */, Struct_140153420_a2* form /* src: GUESS (low) */) {
     PreloadRecord record;
-    record.lodMult = TES_GetLODMult(a2);
+    record.lodMult = TES_GetLODMult(form);
     record.unk04 = 3;
     record.unk08 = 0x1010001;
     void** inner = (void**)BSAutoQueuedResourceCollection_arrow_52160(*(BSAutoQueuedResourceCollection**)&owner->queued);
-    sub_1401d1790((TESModelDB__TESQueuedHandles*)*inner, a2 ? (TESModel*)&a2->unk40 : nullptr, (int*)&record);
+    sub_1401d1790((TESModelDB__TESQueuedHandles*)*inner, form ? (TESModel*)&form->unk40 : nullptr, (int*)&record);
 }

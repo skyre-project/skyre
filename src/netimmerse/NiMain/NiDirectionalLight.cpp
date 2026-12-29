@@ -111,10 +111,10 @@ NiDirectionalLight* NiDirectionalLight::DeletingDtor(unsigned int flags /* src: 
 }
 
 // sub_140f04400  name: NiDirectionalLight::CopyMembers  // src: FO4_PDB (?CopyMembers@NiDirectionalLight@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 5.4)
-unsigned int NiDirectionalLight::CopyMembers_140f04400(void* dst, NiCloningProcess* arg2 /* src: GUESS (low) */) {
+unsigned int NiDirectionalLight::CopyMembers_140f04400(void* dst, NiCloningProcess* cloneContext /* src: GUESS (low) */) {
     SKD_FN(140f04400);
     NiLight* self = (NiLight*)this;
-    self->CopyMembers((char*)dst, arg2);
+    self->CopyMembers((char*)dst, cloneContext);
     unsigned int* srcWords = (unsigned int*)self;  // src: GUESS (medium)
     unsigned int* dstWords = (unsigned int*)dst;  // src: GUESS (medium)
     dstWords[0x140 / 4] = srcWords[0x140 / 4];

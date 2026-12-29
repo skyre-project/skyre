@@ -3,6 +3,6 @@
 #include "types/PathManagerPositionPlayerAdapter.h"
 extern "C" PathManagerPositionPlayerAdapter* PathManagerPositionPlayerAdapter_delete_50c10(void* a1, char a2);  // 140650c10
 
-extern "C" PathManagerPositionPlayerAdapter* sub_14065125c(char* a1, char a2) {
-    return PathManagerPositionPlayerAdapter_delete_50c10(a1 - 8, a2);
+extern "C" PathManagerPositionPlayerAdapter* sub_14065125c(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return PathManagerPositionPlayerAdapter_delete_50c10(subobject - 8, deleteFlags);
 }

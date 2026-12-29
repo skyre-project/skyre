@@ -36,7 +36,7 @@ struct ScriptLocals {
     SKD_METHOD void Destruct() noexcept;                // sub_140341a10
     SKD_METHOD void ClearActionList();                  // sub_140341ed0
     SKD_METHOD void ClearVariableList();                // sub_140341fd0
-    SKD_METHOD void SetVariable(uint32_t a2, double a3); // sub_140342340
+    SKD_METHOD void SetVariable(uint32_t variableId /* src: GUESS (medium) */, double amount /* src: GUESS (medium) */); // sub_140342340
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1403426b0
     SKD_METHOD void* Revert();                          // sub_140342990
     SKD_METHOD void AddActionObject(long long key /* src: GUESS (medium) */); // sub_140341b30

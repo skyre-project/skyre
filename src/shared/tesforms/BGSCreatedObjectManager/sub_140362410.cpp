@@ -83,7 +83,8 @@ struct TempItemArray : ArrayAllocBase, ArraySizeBase {
 };
 }  // namespace
 
-extern "C" bool sub_140362410(SCRIPT_PARAMETER* params /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, void** outItem /* src: GUESS (medium) */, unsigned* off /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_140362410(SCRIPT_PARAMETER* params /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* targetRef /* src: GUESS (low) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, void** outItem /* src: GUESS (medium) */, unsigned* off /* src: GUESS (medium) */) {
     // splitlocal_fix: retail stack record rsp+0x58..0x70 {v15 +0x0, v16 +0x8, v17 +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v15[0x8 + 0x20];
     using slf_v15_t0 = void*;
@@ -101,23 +102,23 @@ extern "C" bool sub_140362410(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
     *outItem = nullptr;
 
     // Parse script parameters; the three out-slots receive up to three item refs.
-    if (!Script_ParseParameters((char*)params, (char*)data, off, arg3, (long long)arg4, script, (char*)ctx, &item0, &item1, &item2))
+    if (!Script_ParseParameters((char*)params, (char*)data, off, targetRef, (long long)sourceRef, script, (char*)ctx, &item0, &item1, &item2))
         return false;
 
     TempItemArray arr;
 
     ActorValueOwner* uiMgr = (ActorValueOwner*)(g_pPlayer + 0xB8);  // src: GUESS (low)
-    float f1 = uiMgr->GetActorValue(0x10);  // src: GUESS (low)
+    float skillLevelA = uiMgr->GetActorValue(0x10);  // src: GUESS (low)
     ActorValueOwner* uiMgr2 = (ActorValueOwner*)(g_pPlayer + 0xB8);  // src: GUESS (low)
-    float f2 = uiMgr2->GetActorValue(0x10);  // src: GUESS (low)
-    int roundedF2 = (int)(long long)f2 + 1;  // src: GUESS (low)
+    float skillLevelB = uiMgr2->GetActorValue(0x10);  // src: GUESS (low)
+    int roundedF2 = (int)(long long)skillLevelB + 1;  // src: GUESS (low)
 
     if (item0)
-        sub_14036cb20(&arr, (EffectSetting*)item0, f1, roundedF2);
+        sub_14036cb20(&arr, (EffectSetting*)item0, skillLevelA, roundedF2);
     if (item1)
-        sub_14036cb20(&arr, (EffectSetting*)item1, f1, roundedF2);
+        sub_14036cb20(&arr, (EffectSetting*)item1, skillLevelA, roundedF2);
     if (item2)
-        sub_14036cb20(&arr, (EffectSetting*)item2, f1, roundedF2);
+        sub_14036cb20(&arr, (EffectSetting*)item2, skillLevelA, roundedF2);
 
     if (arr.size) {
         outItem = nullptr;

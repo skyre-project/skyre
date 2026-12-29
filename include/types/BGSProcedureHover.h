@@ -70,13 +70,13 @@ struct BGSProcedureHover : public BGSProcedureTyped {
     // flat union member was: const BGSProcedureHover_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char InitExecState(char* a2 /* src: GUESS (low) */);          // sub_140474830
+    SKD_METHOD char InitExecState(char* context /* src: GUESS (low) */);          // sub_140474830
     SKD_METHOD void InitActorLocation(Struct_1404748b0* arContext /* name src: FO4_PDB */, char* arVisitor /* name src: FO4_PDB */); // sub_1404748b0
     SKD_METHOD long long InitActorAnimPose(Struct_140474aa0* arContext /* name src: FO4_PDB */);  // sub_140474aa0
     SKD_METHOD long long Process(char** arContext /* name src: FO4_PDB */);      // sub_140474b30
     SKD_METHOD BGSProcedureHover* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140475b20
     static SKD_METHOD int InitSDM();                    // sub_140474c00
-    SKD_METHOD void ProcessHigh(Struct_140474b30* a2);  // sub_140474d60
+    SKD_METHOD void ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS (medium) */);  // sub_140474d60
     SKD_METHOD void ProcessLow(Struct_140474b30* args /* src: GUESS (low) */); // sub_1404751f0
 };
 

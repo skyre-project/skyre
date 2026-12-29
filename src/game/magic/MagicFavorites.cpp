@@ -336,6 +336,7 @@ void MagicFavorites::ValidateFavorites() {
 }
 
 // sub_1408b5770  name: MagicFavorites::ValidateFavoriteEntry  // src: GUESS (confidence: medium) (checks entry validity, spell cost against actor AV, and caster state, then resets TLS UI state on fa)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408b5770: validates magic favorites / equip entry cost and caster state, resetting TLS UI state on failure.
 // static
 void MagicFavorites::ValidateFavoriteEntry() {
@@ -347,8 +348,8 @@ void MagicFavorites::ValidateFavoriteEntry() {
     if (CombatBehaviorContextMagic_CheckDualCastSpells(entry)) {
         bool costOk;
         {
-            HandlePair hp1 = GetTargetHandle((Struct_1408b5770_GetTargetHandle_tlsObj*)fav_tls6a0);
-            ActorRefGuard guard1(hp1);
+            HandlePair costTargetHandle = GetTargetHandle((Struct_1408b5770_GetTargetHandle_tlsObj*)fav_tls6a0);
+            ActorRefGuard guard1(costTargetHandle);
             Struct_1408b5770_actor* actor = (Struct_1408b5770_actor*)guard1.ptr;
 
             Struct_1408b5770_item0* item0 = (Struct_1408b5770_item0*)(*(void**)entry);
@@ -381,8 +382,8 @@ void MagicFavorites::ValidateFavoriteEntry() {
             int type = item1->GetCastingType();
             if (type == 2) {
                 {
-                    HandlePair hp2 = GetTargetHandle((Struct_1408b5770_GetTargetHandle_tlsObj*)fav_tls6a0);
-                    ActorRefGuard guard2(hp2);
+                    HandlePair castTargetHandle = GetTargetHandle((Struct_1408b5770_GetTargetHandle_tlsObj*)fav_tls6a0);
+                    ActorRefGuard guard2(castTargetHandle);
                     Actor* actor2 = (Actor*)guard2.ptr;
                     Struct_1408b5770_magicCaster* magicCaster = (Struct_1408b5770_magicCaster*)((char* (*)(char*, unsigned int))(*(const Actor_vtbl**)actor2)->GetMagicCaster)((char*)actor2, 1);
                     if ((uintptr_t)magicCaster->unk28 != 0) {

@@ -519,12 +519,12 @@ struct IAllocatorFunctor {
 
 // sub_14091b680  name: CraftingSubMenus::SmithingMenu::SmithingMenu  // src: EXE (RTTI CraftingSubMenus::SmithingMenu; constructor stores vtbl_141973c40)
 // CraftingSubMenus::SmithingMenu::SmithingMenu constructor
-CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::SmithingMenu(long long* a2, long long a3, void** a4) {
+CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::SmithingMenu(long long* initArgs /* src: GUESS (low) */, long long benchObject /* src: GUESS (low) */, void** refHolder /* src: GUESS (low) */) {
     SKD_FN(14091b680);
     Struct_14091b680_self* self /* src: GUESS (high) */ = (Struct_14091b680_self*)this;
     {
         GFxValueTemp val("Smithing");
-        CraftingSubMenus_CraftingSubMenu_ctor((char*)self, a2, a3, (long long)&val);  // src: GUESS (low)
+        CraftingSubMenus_CraftingSubMenu_ctor((char*)self, initArgs, benchObject, (long long)&val);  // src: GUESS (low)
     }
 
     self->unk00 = vtbl_141973c40;
@@ -539,8 +539,8 @@ CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::SmithingMenu(lon
     this->recipesByItemFormID.sentinel = g_CraftingSubMenus_SmithingMenu_ctor_data;
     this->recipesByItemFormID.entries = nullptr;
 
-    *(void**)&this->furnitureRef = *a4;
-    Opaque_14091b680_retained* retained = (Opaque_14091b680_retained*)*a4;  // src: GUESS (medium) object whose +0x28 is a refcount
+    *(void**)&this->furnitureRef = *refHolder;
+    Opaque_14091b680_retained* retained = (Opaque_14091b680_retained*)*refHolder;  // src: GUESS (medium) object whose +0x28 is a refcount
     if (retained) {
         _InterlockedIncrement((volatile long*)((Struct_14091b680_retained*)retained)->unk28);
     }
@@ -872,11 +872,12 @@ void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (m
 }
 
 // sub_1409217e0  name: CraftingSubMenus::SmithingMenu::RefreshItemList  // src: GUESS (confidence: medium) (clears and rebuilds the array at self+0x100 from player inventory filtered by form type, sorts it, t)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1409217e0: rebuilds and sorts the item entry array at self+0x100
 void CraftingSubMenus__SmithingMenu::RefreshItemList() {
     SKD_FN(1409217e0);
-    CraftingSubMenus__SmithingMenu* a1 = this;
-    Struct_1409217e0* arr = (Struct_1409217e0*)((Struct_1409217e0_a1*)a1)->unk100;
+    CraftingSubMenus__SmithingMenu* menu = this;
+    Struct_1409217e0* arr = (Struct_1409217e0*)((Struct_1409217e0_a1*)menu)->unk100;
     char** data = (char**)arr->unk00;
     if (data) {
         unsigned int count = arr->unk10;
@@ -895,8 +896,8 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         arr->unk10 = 0;
     }
 
-    CraftingSubMenus_SmithingMenu_SetChosenItem(a1, 0xFFFFFFFF);
-    a1->currentIndex = 0;
+    CraftingSubMenus_SmithingMenu_SetChosenItem(menu, 0xFFFFFFFF);
+    menu->currentIndex = 0;
 
     int total = g_pPlayer->GetInventoryItemCount(0, 1);
     for (int i = 0; i < total; ++i) {
@@ -905,7 +906,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             continue;
 
         Struct_1409217e0_form* form = (Struct_1409217e0_form*)*entry;
-        if ((unsigned int)form->unk1A != a1->smithingType)
+        if ((unsigned int)form->unk1A != menu->smithingType)
             goto destroy_entry;
 
         char* found = nullptr;
@@ -913,9 +914,9 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         unsigned int hash1;
         BSCRC32_CRC_4Bytes(&hash1, formId);
 
-        ScatterNode* table = (ScatterNode*)a1->recipesByItemFormID.entries;
+        ScatterNode* table = (ScatterNode*)menu->recipesByItemFormID.entries;
         if (table) {
-            ScatterNode* node = &table[hash1 & (a1->recipesByItemFormID.capacity - 1)];
+            ScatterNode* node = &table[hash1 & (menu->recipesByItemFormID.capacity - 1)];
             if (node->next != nullptr) {
                 while (true) {
                     if (node->key == formId) {
@@ -925,22 +926,22 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
                         break;
                     }
                     node = node->next;
-                    if (node == (ScatterNode*)a1->recipesByItemFormID.sentinel)
+                    if (node == (ScatterNode*)menu->recipesByItemFormID.sentinel)
                         break;
                 }
             }
         }
 
         {
-            Struct_1409217e0_f2* f2 = (Struct_1409217e0_f2*)*entry;
-            unsigned char ftype = f2->unk1A;
+            Struct_1409217e0_f2* entryForm = (Struct_1409217e0_f2*)*entry;
+            unsigned char ftype = entryForm->unk1A;
             Struct_1409217e0_subForm* subForm;
             if (ftype == 0x29) {
-                subForm = (Struct_1409217e0_subForm*)f2->unk208;
+                subForm = (Struct_1409217e0_subForm*)entryForm->unk208;
             } else {
                 if (ftype != 0x1A)
                     goto destroy_entry;
-                subForm = (Struct_1409217e0_subForm*)f2->unk220;
+                subForm = (Struct_1409217e0_subForm*)entryForm->unk220;
             }
             if (!subForm)
                 goto destroy_entry;
@@ -949,17 +950,17 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             unsigned int hash2;
             BSCRC32_CRC_4Bytes(&hash2, subFormId);
 
-            ScatterNode* table2 = (ScatterNode*)a1->recipesByItemFormID.entries;
+            ScatterNode* table2 = (ScatterNode*)menu->recipesByItemFormID.entries;
             if (!table2)
                 goto destroy_entry;
 
-            ScatterNode* node2 = &table2[hash2 & (a1->recipesByItemFormID.capacity - 1)];
+            ScatterNode* node2 = &table2[hash2 & (menu->recipesByItemFormID.capacity - 1)];
             if (!node2->next)
                 goto destroy_entry;
 
             while (node2->key != subFormId) {
                 node2 = node2->next;
-                if (node2 == (ScatterNode*)a1->recipesByItemFormID.sentinel)
+                if (node2 == (ScatterNode*)menu->recipesByItemFormID.sentinel)
                     goto check_found;
             }
             found = node2->val;
@@ -999,19 +1000,19 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
 
         ActorValueOwner* avOwner = (ActorValueOwner*)((Struct_1409217e0_DAT_143230778*)g_pPlayer)->unkB8;  // src: GUESS (confidence: low) (read off the code: avOwner -> ActorValueOwner)
         float av = avOwner->GetActorValue(0xA);
-        float v31 = Smithing_GetQualityMultiplier(av);
-        slot->unk1C = v31;
+        float qualityMultiplier = Smithing_GetQualityMultiplier(av);
+        slot->unk1C = qualityMultiplier;
 
-        float v32 = 1.0f;
+        float qualityBaseline = 1.0f;
         if (g_pSettingT)
-            v32 = g_pSettingT[2];
+            qualityBaseline = g_pSettingT[2];
 
-        float diff = v31 - v32;
+        float diff = qualityMultiplier - qualityBaseline;
         if (diff > 0.0f) {
             BGSEntryPoint_HandleEntryPoint(0x4C, (Obj*)g_pPlayer, *(void**)slot->unk00, &diff);
             float d = diff;
             float clamped = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(d), _mm_setzero_ps()));
-            float scaled = (clamped + v32) * 10.0f;
+            float scaled = (clamped + qualityBaseline) * 10.0f;
             int trunc = scaled;
             int rounded = trunc + ((scaled - (float)trunc) >= 0.5f);
             slot->unk1C = (float)rounded * 0.1f;
@@ -1046,7 +1047,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
     if (finalCount > 1)
         BSTArray_QuickSort_0x30(arr, CompareInventoryEntriesByName, 0, finalCount - 1);
 
-    CraftingSubMenus_SmithingMenu_FillEntryList((char*)a1, arr);
-    ((void (*)(char* a1, Struct_1409217e0* a2, bool a3))CraftingSubMenus_SmithingMenu_UpdateEntryList)((char*)a1, arr, true);
-    ((void (*)(char* a1))CraftingSubMenus_SmithingMenu_UpdateItemInfo)((char*)a1);
+    CraftingSubMenus_SmithingMenu_FillEntryList((char*)menu, arr);
+    ((void (*)(char* menu, Struct_1409217e0* a2, bool a3))CraftingSubMenus_SmithingMenu_UpdateEntryList)((char*)menu, arr, true);
+    ((void (*)(char* menu))CraftingSubMenus_SmithingMenu_UpdateItemInfo)((char*)menu);
 }

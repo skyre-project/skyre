@@ -114,20 +114,21 @@ inline bool UnpackBoolArgument(BSScript__StackFrame* frame, unsigned index, unsi
 }
 
 // sub_140a0f680  name: BSScript::NativeFunction1<Actor,TESObjectWEAP *,bool>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Papyrus NativeFunction1<TESObjectREFR, TESForm*, bool>::UnpackAndCall
 // body: MUDCRAB (bsscript/NativeFunction1_a0f680.cpp)
 bool NativeFunction1::MarshallAndDispatch_Actor_Bool_ToTESObjectWEAP(unsigned* type /* src: GUESS (medium) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a0f680);
     BSScript__StackFrame* stack = (BSScript__StackFrame*)frame;
     unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stack->parent, (unsigned long long)stack);
-    bool arg0 = UnpackBoolArgument(stack, 0, page);
+    bool flag = UnpackBoolArgument(stack, 0, page);
     typedef void* (*Stub)(void*, unsigned, void*, bool);
     Stub callback = (Stub)this->stub;
     void* base = (void*)((long long (*)(unsigned*, void*))BSScript_TypeTraits_Actor_ExtractFromVariable)((unsigned*)type, (void*)vm);
     if (!base) {
         return false;
     }
-    void* value = callback(vm, stackId, base, arg0);
+    void* value = callback(vm, stackId, base, flag);
     Variant_140a0f680 packed(value, vm);
     BSScript_Variable_Assign(retVal, (unsigned long long*)&packed);
     return true;
@@ -163,20 +164,21 @@ struct PackedReference {
 }
 
 // sub_140a589c0  name: BSScript::NativeFunction1<TESObjectREFR,TESObjectREFR *,BGSKeyword *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140a589c0: resolve a callee via a6/a2, invoke vfunc at a1+0x50, copy result into a5 via Variant.
 // body: MUDCRAB (bsscript/NativeFunction1_a589c0.cpp)
 bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_BGSKeyword_ToTESObjectREFR(int* calleeKey /* src: GUESS (low) */, void* vmContext /* src: GUESS (low) */, unsigned argId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* key__p /* src: GUESS (medium) */) {
     SKD_FN(140a589c0);
     BSScript__StackFrame* key = (BSScript__StackFrame*)key__p;
     unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)key->parent, (unsigned long long)key);
-    long long arg0 = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_BGSKeyword_GetFromStackFrame)(key, 0, page, vmContext);
+    long long keyword = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_BGSKeyword_GetFromStackFrame)(key, 0, page, vmContext);
     typedef TESObjectREFR* (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;
     void* base = (void*)((long long (*)(unsigned*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((unsigned*)calleeKey, (void*)vmContext);
     if (!base) {
         return false;
     }
-    TESObjectREFR* value = callback(vmContext, argId, base, arg0);
+    TESObjectREFR* value = callback(vmContext, argId, base, keyword);
     PackedReference packed(value, vmContext);
     BSScript_Variable_Assign(result, (unsigned long long*)&packed);
     return true;

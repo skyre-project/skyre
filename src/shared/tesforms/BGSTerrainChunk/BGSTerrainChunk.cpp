@@ -592,19 +592,20 @@ char* BGSTerrainChunk::QNoiseTexture() {
 }
 
 // sub_1405117b0  name: BGSTerrainChunk::Hide  // src: FO4_PDB (BGSTerrainChunk::Hide; confidence: high; stands at the same place in 2 paired functions; size 0.45)
+// locals: src: GUESS (confidence: low) (named from their use)
 void BGSTerrainChunk::Hide() {
     SKD_FN(1405117b0);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x8);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
-        char* t2 = *(char**)(a + 0x10);
-        if ((unsigned long long)(unsigned long long)(t2) == 0) {
+    char* firstNode = *(char**)(a + 0x8);
+    if ((unsigned long long)(unsigned long long)(firstNode) == 0) {
+        char* secondNode = *(char**)(a + 0x10);
+        if ((unsigned long long)(unsigned long long)(secondNode) == 0) {
             return;
         }
-        *(unsigned int*)(t2 + 0xf4) |= 0x1u;
+        *(unsigned int*)(secondNode + 0xf4) |= 0x1u;
         return;
     }
-    *(unsigned int*)(t1 + 0xf4) |= 0x1u;
+    *(unsigned int*)(firstNode + 0xf4) |= 0x1u;
     char* t3 = *(char**)(a + 0x10);
     if ((unsigned long long)(unsigned long long)(t3) == 0) {
         return;
@@ -614,19 +615,20 @@ void BGSTerrainChunk::Hide() {
 }
 
 // sub_1405117e0  name: BGSTerrainChunk::Show  // src: FO4_PDB (BGSTerrainChunk::Show; confidence: high; stands at the same place in 2 paired functions; size 0.45)
+// locals: src: GUESS (confidence: low) (named from their use)
 void BGSTerrainChunk::Show() {
     SKD_FN(1405117e0);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x8);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
-        char* t2 = *(char**)(a + 0x10);
-        if ((unsigned long long)(unsigned long long)(t2) == 0) {
+    char* firstNode = *(char**)(a + 0x8);
+    if ((unsigned long long)(unsigned long long)(firstNode) == 0) {
+        char* secondNode = *(char**)(a + 0x10);
+        if ((unsigned long long)(unsigned long long)(secondNode) == 0) {
             return;
         }
-        *(unsigned int*)(t2 + 0xf4) &= 0xfffffffeu;
+        *(unsigned int*)(secondNode + 0xf4) &= 0xfffffffeu;
         return;
     }
-    *(unsigned int*)(t1 + 0xf4) &= 0xfffffffeu;
+    *(unsigned int*)(firstNode + 0xf4) &= 0xfffffffeu;
     char* t3 = *(char**)(a + 0x10);
     if ((unsigned long long)(unsigned long long)(t3) == 0) {
         return;

@@ -16,11 +16,11 @@ extern "C" void sub_140283190(TESBoundObject* self, bool b);
 extern "C" void PlayerCharacter_CheckForQuestTargetUpdate(PlayerCharacter* self, TESObjectREFR* a);  // 14074ad20
 extern "C" PlayerCharacter* DAT_143230778;
 
-extern "C" char sub_140365b80(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* extra /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_140365b80(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* extra /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
     unsigned flags[2];  // src: GUESS (medium) out-params for the callee
     flags[0] = 0;
     // Script::ParseParameters
-    char ok = Script_ParseParameters(self, (char*)data, offset, owner, arg4, arg5, arg6, flags);  // src: GUESS (low)
+    char ok = Script_ParseParameters(self, (char*)data, offset, owner, secondRef, scriptObj, locals, flags);  // src: GUESS (low)
     if (ok) {
         if (owner) {
             TESBoundObject* notifyTarget = owner->data.objectReference;  // src: GUESS (medium) object at +0x40

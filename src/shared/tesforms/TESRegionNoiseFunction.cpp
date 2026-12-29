@@ -71,6 +71,7 @@ float TESRegionNoiseFunction::SmoothedNoise(unsigned int x /* src: GUESS (medium
 }
 
 // sub_140256160  name: TESRegionNoiseFunction::InterpolatedNoise  // src: FO4_PDB (?InterpolatedNoise@TESRegionNoiseFunction@@CAMMMP6AMHH@Z@Z, matched within its source file (tools: small pool), confidence: medium: score 19.4, gap 15.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Bilinear-style blend: samples a 2x2 grid of 64-unit cells via sub_140256010 and lerps with sub_140255f80.
 // static
 float TESRegionNoiseFunction::InterpolatedNoise(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, void* grid__p) {
@@ -79,12 +80,12 @@ float TESRegionNoiseFunction::InterpolatedNoise(float x /* src: GUESS (medium) *
     int cellX = (int)x / 0x40;  // src: GUESS (medium)
     float fracX = (x - (float)(cellX << 6)) * 0.015625f;  // src: GUESS (medium)
     int cellY = (int)y / 0x40;  // src: GUESS (medium)
-    float s00 = TESRegionNoiseFunction_SmoothedNoise(cellX, cellY, grid);  // src: GUESS (medium)
-    float s10 = TESRegionNoiseFunction_SmoothedNoise(cellX + 0x40, cellY, grid);  // src: GUESS (medium)
-    float s01 = TESRegionNoiseFunction_SmoothedNoise(cellX, cellY + 0x40, grid);  // src: GUESS (medium)
-    float s11 = TESRegionNoiseFunction_SmoothedNoise(cellX + 0x40, cellY + 0x40, grid);  // src: GUESS (medium)
-    float rowHi = TESRegionNoiseFunction_CosineInterpolate(s01, s11, fracX);  // src: GUESS (medium)
-    float rowLo = TESRegionNoiseFunction_CosineInterpolate(s00, s10, fracX);  // src: GUESS (medium)
+    float cornerLL = TESRegionNoiseFunction_SmoothedNoise(cellX, cellY, grid);  // src: GUESS (medium)
+    float cornerHL = TESRegionNoiseFunction_SmoothedNoise(cellX + 0x40, cellY, grid);  // src: GUESS (medium)
+    float cornerLH = TESRegionNoiseFunction_SmoothedNoise(cellX, cellY + 0x40, grid);  // src: GUESS (medium)
+    float cornerHH = TESRegionNoiseFunction_SmoothedNoise(cellX + 0x40, cellY + 0x40, grid);  // src: GUESS (medium)
+    float rowHi = TESRegionNoiseFunction_CosineInterpolate(cornerLH, cornerHH, fracX);  // src: GUESS (medium)
+    float rowLo = TESRegionNoiseFunction_CosineInterpolate(cornerLL, cornerHL, fracX);  // src: GUESS (medium)
     return TESRegionNoiseFunction_CosineInterpolate(rowLo, rowHi, (y - (float)(cellY << 6)) * 0.015625f);
 }
 

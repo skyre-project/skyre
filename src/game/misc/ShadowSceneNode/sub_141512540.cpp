@@ -210,6 +210,7 @@ __forceinline char** LEnd(BSPortalGraph* c) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outLights, unsigned char primary) {
     ShadowSceneNode* const self_ = (ShadowSceneNode*)scene;
     const unsigned char sorted = *(unsigned char*)&geom->portalStrict;
@@ -459,9 +460,9 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
             if (self_->children.freeIdx > 6) {
                 char* c = ((char*)self_->children.data[6]);
                 if (c) {
-                    NiNode* v6 = (NiNode*)VSlot18(c);
-                    if (v6)
-                        BSTArray_PushBackAddRef_122e0(outLights, v6);
+                    NiNode* childLightNode = (NiNode*)VSlot18(c);
+                    if (childLightNode)
+                        BSTArray_PushBackAddRef_122e0(outLights, childLightNode);
                 }
             }
         } else if (self_->children.freeIdx != 0) {

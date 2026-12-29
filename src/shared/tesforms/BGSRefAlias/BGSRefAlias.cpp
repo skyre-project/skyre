@@ -992,6 +992,7 @@ void BGSRefAlias::Destruct() {
 }
 
 // sub_1403a0490  name: BGSRefAlias::Load  // src: COMMONLIB (vtable slot 0x1: bool Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1403a0490: BGSBaseAlias-style loader.  Reads the ALST ... ALED subrecord group (stream a2) for the alias a1:
 //   per-alias side tables (keyed by the alias pointer) are created on demand for the condition / script / fill-data /
 //   keyword / spell / faction lists (tags GWOR/SPOR/OCOR/ECOR, COCT/COED/CNTO, SKIZ, ALSP, ALFC, ALCP, ALFI, NDLA),
@@ -1065,8 +1066,8 @@ bool BGSRefAlias::Load(TESFile* mod) {
         case 0x4F544E43u: {
             unsigned oldTag = core1_tlsAllocTag;
             core1_tlsAllocTag = 0x65;
-            unsigned t2 = mod->GetCurrentSubRecordType();
-            if (t2 == 0x44454F43u) {
+            unsigned subTag = mod->GetCurrentSubRecordType();
+            if (subTag == 0x44454F43u) {
                 if (BGSRefAlias_Load_plastloaded) {
                     char* mem = (char*)MemoryManager_Allocate_0b9f0(0x18);
                     char* obj = mem ? ContainerItemExtra_ctor(mem) : 0;
@@ -1074,15 +1075,15 @@ bool BGSRefAlias::Load(TESFile* mod) {
                     ContainerItemExtra_Load(obj, mod);
                     BGSRefAlias_Load_plastloaded = 0;
                 }
-            } else if (t2 == 0x4F544E43u) {
-                unsigned long long v82 = 0;
-                mod->ReadData(&v82, 8);
+            } else if (subTag == 0x4F544E43u) {
+                unsigned long long formKeyValue = 0;
+                mod->ReadData(&formKeyValue, 8);
                 if (*(char*)&mod->isBigEndian) {
-                    ((unsigned*)&v82)[0] = _byteswap_ulong(((unsigned*)&v82)[0]);
-                    ((unsigned*)&v82)[1] = _byteswap_ulong(((unsigned*)&v82)[1]);
+                    ((unsigned*)&formKeyValue)[0] = _byteswap_ulong(((unsigned*)&formKeyValue)[0]);
+                    ((unsigned*)&formKeyValue)[1] = _byteswap_ulong(((unsigned*)&formKeyValue)[1]);
                 }
-                BGSRefAlias_Load_plastloaded = TESContainer_AddObject(refList, &v82);
-            } else if (t2 == 0x54434F43u) {
+                BGSRefAlias_Load_plastloaded = TESContainer_AddObject(refList, &formKeyValue);
+            } else if (subTag == 0x54434F43u) {
                 unsigned cnt = ReadU32((char*)mod);
                 if (cnt) {
                     Struct_1403a0490_obj* obj = (Struct_1403a0490_obj*)refList;
@@ -1149,9 +1150,9 @@ bool BGSRefAlias::Load(TESFile* mod) {
         }
         case 0x52464C41u: {  // ALFR
             type = 1;
-            unsigned v63 = ReadU32((char*)mod);
-            TESForm_AddCompileIndex(&v63, mod);
-            TESForm* form = TESForm_GetFormByNumericID(v63);
+            unsigned formIdRaw = ReadU32((char*)mod);
+            TESForm_AddCompileIndex(&formIdRaw, mod);
+            TESForm* form = TESForm_GetFormByNumericID(formIdRaw);
             Struct_1403a0490_obj* obj = (Struct_1403a0490_obj*)(form ? (char*)form->AsReference2() : 0);
             if (obj) {
                 _InterlockedIncrement((volatile long*)((Struct_1403a0490_obj_2*)obj)->unk28);
@@ -1334,10 +1335,10 @@ void BGSRefAlias::InitItem(TESForm* quest /* src: GUESS (high) */) {
 
 // sub_1403a2e60  name: BGSRefAlias::~BGSRefAlias  // src: COMMONLIB (vtable slot 0x0: ~BGSRefAlias() override)
 // sub_1403a2e60: deleting-dtor style wrapper; runs body, frees 0x48-byte object if flag bit0 set, returns this.
-BGSRefAlias* BGSRefAlias::DeletingDtor(unsigned int a2) {
+BGSRefAlias* BGSRefAlias::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403a2e60);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x48u);
     return this;
 }

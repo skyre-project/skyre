@@ -245,14 +245,15 @@ long long ExtraDataList::SetEnableStateInverse(bool setBit /* src: GUESS (high) 
     return (long long)holder;
 }
 
-// sub_1401662a0  name: ExtraDataList::RemoveExtraIfPresent  // src: GUESS (confidence: medium) (locks a1+0x18 extra list, checks type 0x39 via sub_14017e840, then removes it via RemoveExtraByType)
-// Lock guard at a1+0x18: acquire in scope, release on exit; conditionally invokes sub_14017f8b0 when sub_14017e840 returns non-null.
+// sub_1401662a0  name: ExtraDataList::RemoveExtraIfPresent  // src: GUESS (confidence: medium) (locks list+0x18 extra list, checks type 0x39 via sub_14017e840, then removes it via RemoveExtraByType)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Lock guard at list+0x18: acquire in scope, release on exit; conditionally invokes sub_14017f8b0 when sub_14017e840 returns non-null.
 void ExtraDataList::RemoveExtraIfPresent_1401662a0() {
     SKD_FN(1401662a0);
-    long long a1 = (long long)this;
-    LockGuard_1401662a0 g((char*)(a1 + 0x18));
-    if (BaseExtraList_GetExtraByType((void*)a1, 0x39))
-        BaseExtraList_RemoveExtraByType((void*)a1, 0x39);
+    long long list = (long long)this;
+    LockGuard_1401662a0 g((char*)(list + 0x18));
+    if (BaseExtraList_GetExtraByType((void*)list, 0x39))
+        BaseExtraList_RemoveExtraByType((void*)list, 0x39);
 }
 
 // sub_14016e0f0  name: ExtraDataList::GetSoundHandle  // src: GUESS (confidence: low) (looks up component type 0x71 then reads a field at +0x20; its only named caller is Actor::UpdateSoun)

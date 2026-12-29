@@ -241,6 +241,7 @@ QueuedPromoteQuestTask* QueuedPromoteQuestTask::DeletingDtor(unsigned int flag /
 }
 
 // sub_1403def40  name: QueuedPromoteQuestTask::AddValueToKeyedArray  // src: GUESS (confidence: low) (scans self+0x58 array for key, appends {key, u32 array} entry if missing, then appends value)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403def40: with alloc tag 0x67, find (or append) the {key, BSTArray<u32>} entry for a3 in the array at
 // a1+0x58 (count +0x68), then append a2 to that entry's value array. Retail quirk kept: a failed append (-1) still
 // indexes the array with the unsigned index.
@@ -281,8 +282,8 @@ unsigned QueuedPromoteQuestTask::AddValueToKeyedArray(int value /* src: GUESS (m
         BSTArrayHeapAllocator_dtor();
     }
     Struct_1403def40_valueArr* valueArr = (Struct_1403def40_valueArr*)&entry->unk08;  // src: GUESS (medium)
-    Functor f2 = {vtbl_1417e16e8, (char*)valueArr};
-    unsigned result = BSTArrayBase_AddUninitialized((unsigned*)&valueArr->unk10, &f2, valueArr->unk08, 4);  // src: GUESS (medium)
+    Functor valueFunctor = {vtbl_1417e16e8, (char*)valueArr};
+    unsigned result = BSTArrayBase_AddUninitialized((unsigned*)&valueArr->unk10, &valueFunctor, valueArr->unk08, 4);  // src: GUESS (medium)
     if (result != 0xFFFFFFFFu)
         *&((int*)(*(char**)valueArr))[result] = value;
     return result;

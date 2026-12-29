@@ -73,6 +73,7 @@ struct ObjVtbl {
 };
 
 // sub_140748750  name: PlayerCharacter::GetLinearVelocity  // src: COMMONLIB (vtable slot 0x86: void GetLinearVelocity(NiPoint3& a_velocity) const override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140748750 -- PlayerCharacter: predicted movement (used by NPCs leading the player): at most every DAT_1420b7368
 // seconds of game time (+0xae0 = last update), under the recursive lock DAT_143244cd0/cd4, the current velocity
 // (sub_140677190) is projected onto the mean of the samples in the history (+0x520, count +0x530; {x, y, z, time}) that
@@ -104,8 +105,8 @@ void PlayerCharacter::GetLinearVelocity(float* out) {
                 sy = sy + it->y;
                 sz = sz + it->z;
                 if (prev.t != *(float*)kFloat_NegMax) {
-                    float h0 = NiPoint3_GetUnclampedZAngleFromVector(&prev.x);
-                    float d = NiPoint3_GetUnclampedZAngleFromVector(&it->x) - h0;
+                    float prevHeading = NiPoint3_GetUnclampedZAngleFromVector(&prev.x);
+                    float d = NiPoint3_GetUnclampedZAngleFromVector(&it->x) - prevHeading;
                     float dt = it->t - prev.t;
                     if (d != 0.0f) {
                         if (d >= 0.0f) {

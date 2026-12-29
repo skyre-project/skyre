@@ -207,11 +207,11 @@ void BGSDecalNode::Destruct() {
 }
 
 // sub_140203360  name: BGSDecalNode::AttachDecal  // src: COMMONLIB (vtable slot 0x3f: virtual void AttachDecal(BSTempEffect* a_decal, bool a_firstAvail))
-// sub_140203360: call a2->vfunc[0x148/8](a2), then tail-call sub_140ee1b00((NiNode*)a1, child, a3).
-void BGSDecalNode::AttachDecal(BSTempEffect* decal, bool a3) {
+// sub_140203360: call a2->vfunc[0x148/8](a2), then tail-call sub_140ee1b00((NiNode*)a1, child, firstAvailable).
+void BGSDecalNode::AttachDecal(BSTempEffect* decal, bool firstAvailable /* src: GUESS (medium) */) {
     SKD_FN(140203360);
     Obj* child = (Obj*)decal->Get3D();
-    this->NiNode::ParseNameForValue(child, a3);
+    this->NiNode::ParseNameForValue(child, firstAvailable);
 }
 
 // sub_140203640  name: BGSDecalNode::OnVisible  // src: COMMONLIB (vtable slot 0x34: void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex) override)

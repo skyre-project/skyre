@@ -121,7 +121,7 @@ struct TESImageSpaceModifier : public TESForm {
     static SKD_METHOD __int64 InitGlobalTables();       // sub_1402a6f30
     SKD_METHOD char RemoveKeyAtStep(void* ownerHolder__p); // sub_1402a78a0
     SKD_METHOD void SetupDefaultInterpolators();       // sub_1402a83e0
-    SKD_METHOD void Apply(float a2, float a3, NiAVObject* a4); // sub_1402a6fb0
+    SKD_METHOD void Apply(float startTime /* src: GUESS (medium) */, float intensity /* src: GUESS (medium) */, NiAVObject* targetNode /* src: GUESS (medium) */); // sub_1402a6fb0
     SKD_METHOD bool IsValueWithinMarginedRange(float value /* src: GUESS (low) */); // sub_1402a7630
 };
 

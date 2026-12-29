@@ -206,6 +206,7 @@ bool RefrInteraction::GetTargetHas3D() {
 }
 
 // sub_14078d610  name: RefrInteraction::ClearHelper  // src: FO4_PDB (order: between 14078c890 and 14078d9e0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 229, here 254)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14078d610 -- (self, arg): self->vfunc[9](self, arg, 1); resolve the owner object from self's id (+0x14,
 // sub_1402676c0) and drop one NiPointer fetched from owner+0x70 (sub_1401739a0); drop the NiPointer returned by
 // self->vfunc[6](self, &out); finally reset both id slots (+0x14, +0x10) to the global invalid id DAT_14219e55c and
@@ -223,8 +224,8 @@ void RefrInteraction::ClearHelper(void* arg__p) {
         ExtraDataList_SetInteraction(((Struct_14078d610_p*)owner.p)->unk70, &t.p);
     }
     {
-        NiP t2;  // src: GUESS (low) (NiPointer returned by vfunc[6])
-        ((void (*)(void*, void*))VT_(self, 0x30))(self, &t2.p);
+        NiP outPtr;  // src: GUESS (low) (NiPointer returned by vfunc[6])
+        ((void (*)(void*, void*))VT_(self, 0x30))(self, &outPtr.p);
     }
     // reset both id slots to the invalid id
     self->pad14 = BSUntypedPointerHandle_16_10_hNull;

@@ -526,6 +526,7 @@ void* NiPSysMeshUpdateModifier::CreateClone_140fa1410(NiCloningProcess* cloningP
 }
 
 // sub_140fa1a80  name: NiPSysMeshUpdateModifier::CreateObject  // src: FO4_PDB (NiPSysMeshUpdateModifier::CreateObject, grow rv6 G3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fa1a80: cloned from sub_140fa21c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140fa1a80: save TLS tag 0x768, allocate 0x48-byte NiPSysMeshUpdateModifier-style object, init vtables/fields, restore tag.
 // static
@@ -540,16 +541,17 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::CreateObject() {
     if (mem) {
         mem->Construct_140fa12b0();
         *(void**)mem = NiPSysMeshUpdateModifier_vftable;
-        NiTObjectArray* p2 = (NiTObjectArray*)&mem->meshes;
-        *(unsigned int*)&p2->_capacity = 0;
-        *(unsigned int*)&p2->_size = 0x10000;
-        p2->_data = nullptr;
-        *(void**)p2 = NiTObjectArray_NiPointer_NiAVObject_vftable;
+        NiTObjectArray* meshArray = (NiTObjectArray*)&mem->meshes;
+        *(unsigned int*)&meshArray->_capacity = 0;
+        *(unsigned int*)&meshArray->_size = 0x10000;
+        meshArray->_data = nullptr;
+        *(void**)meshArray = NiTObjectArray_NiPointer_NiAVObject_vftable;
     }
     return mem;
 }
 
 // sub_140fa21c0  name: NiPSysMeshUpdateModifier::Create  // src: GUESS (confidence: medium) (allocates 0x48-byte object via MemoryManager, runs base init, sets vtables and fields, returns it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fa21c0: save TLS tag 0x768, allocate 0x48-byte NiPSysMeshUpdateModifier-style object, init vtables/fields, restore tag.
 // static
 NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::Create() {
@@ -563,11 +565,11 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::Create() {
     if (mem) {
         mem->Construct_140fa12b0();
         *(void**)mem = NiPSysMeshUpdateModifier_vftable;
-        NiTObjectArray* p2 = (NiTObjectArray*)&mem->meshes;
-        *(unsigned int*)&p2->_capacity = 0;
-        *(unsigned int*)&p2->_size = 0x10000;
-        p2->_data = nullptr;
-        *(void**)p2 = NiTObjectArray_NiPointer_NiAVObject_vftable;
+        NiTObjectArray* meshArray = (NiTObjectArray*)&mem->meshes;
+        *(unsigned int*)&meshArray->_capacity = 0;
+        *(unsigned int*)&meshArray->_size = 0x10000;
+        meshArray->_data = nullptr;
+        *(void**)meshArray = NiTObjectArray_NiPointer_NiAVObject_vftable;
     }
     return mem;
 }

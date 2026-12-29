@@ -116,7 +116,7 @@ struct Coll {
 
 // sub_1407e2920  name: ConeProjectile::CheckLOS  // src: LE_MAP (?CheckLOS@ConeProjectile@@AAE_NPAVTESObjectREFR@@PAVbhkWorld@@ABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407e2920: performs up to three Havok raycasts (bhkPickData) toward a target reference/actor
-bool ConeProjectile::CheckLOS(TESObjectREFR* a2, bhkWorld* a3, float* a4) {
+bool ConeProjectile::CheckLOS(TESObjectREFR* targetRef /* src: GUESS (high) */, bhkWorld* world /* src: GUESS (high) */, float* point /* src: GUESS (high) */) {
     SKD_FN(1407e2920);
     __m128 tmp;
     PickData pick;
@@ -137,8 +137,8 @@ bool ConeProjectile::CheckLOS(TESObjectREFR* a2, bhkWorld* a3, float* a4) {
     bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2B, 0x22606);
 
     unsigned int groupBits;
-    if (a2 && a2->formType == 0x3E) {
-        actor = a2;
+    if (targetRef && targetRef->formType == 0x3E) {
+        actor = targetRef;
     }
     if (actor && Actor_GetCharController((char*)actor)) {
         bhkCharacterController* ctrl = (bhkCharacterController*)Actor_GetCharController((char*)actor);
@@ -164,16 +164,16 @@ bool ConeProjectile::CheckLOS(TESObjectREFR* a2, bhkWorld* a3, float* a4) {
     pick.unk90 = kVec4_Zero_copy2;
 
     pick.from = PackVec(tmp, srcX * scale, srcY * scale, srcZ * scale);
-    pick.to = PackVec(tmp, a4[0] * scale, a4[1] * scale, a4[2] * scale);
+    pick.to = PackVec(tmp, point[0] * scale, point[1] * scale, point[2] * scale);
 
-    bool res = this->DoPick((char*)a2, (char*)a3, (Struct_1407e2c80*)(&pick));
+    bool res = this->DoPick((char*)targetRef, (char*)world, (Struct_1407e2c80*)(&pick));
     if (actor && !res) {
-        float posZ = a2->data.location.z;
-        float posX = a2->data.location.x;
-        float posY = a2->data.location.y;
+        float posZ = targetRef->data.location.z;
+        float posX = targetRef->data.location.x;
+        float posY = targetRef->data.location.y;
 
-        float* maxBound = (float*)a2->GetBoundMax((void*)boundBuf);
-        float* minBound = a2->GetBoundMin((float*)&tmp);
+        float* maxBound = (float*)targetRef->GetBoundMax((void*)boundBuf);
+        float* minBound = targetRef->GetBoundMin((float*)&tmp);
 
         float scaledX = posX * scale;
         float scaledY = posY * scale;
@@ -183,7 +183,7 @@ bool ConeProjectile::CheckLOS(TESObjectREFR* a2, bhkWorld* a3, float* a4) {
         pick.unk90 = kVec4_Zero_copy2;
         pick.to = PackVec(tmp, scaledX, scaledY, midZ * scale);
 
-        res = this->DoPick((char*)a2, (char*)a3, (Struct_1407e2c80*)(&pick));
+        res = this->DoPick((char*)targetRef, (char*)world, (Struct_1407e2c80*)(&pick));
         if (!res) {
             pick.unk90 = kVec4_Zero_copy2;
             float topZ = (halfHeight + midZ) * scale;
@@ -195,7 +195,7 @@ bool ConeProjectile::CheckLOS(TESObjectREFR* a2, bhkWorld* a3, float* a4) {
             v = _mm_shuffle_ps(v, v, 0xC6);
             v = _mm_move_ss(v, _mm_set_ss(topZ));
             pick.to = _mm_shuffle_ps(v, v, 0xC9);
-            return this->DoPick((char*)a2, (char*)a3, (Struct_1407e2c80*)(&pick));
+            return this->DoPick((char*)targetRef, (char*)world, (Struct_1407e2c80*)(&pick));
         }
     }
     return res;

@@ -421,6 +421,7 @@ void* BGSStoryManagerQuestFinder::DeletingDtor(unsigned int deleteFlags /* src: 
 }
 
 // sub_140536570  name: BGSStoryManagerQuestFinder::VisitBranchNode  // src: LE_MAP (?VisitBranchNode@BGSStoryManagerQuestFinder@@UAE?AW4VisitControl@BGSStoryManagerTreeVisitor@@AAVBGSStoryManagerBranchNode@@@Z, matched by vtable slot 0x1 of BGSStoryManagerQuestFinder)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140536570: evaluates dialogue/info condition list and traverses linked child nodes (random or sequential)
 unsigned int BGSStoryManagerQuestFinder::VisitBranchNode(BGSStoryManagerEventNode* aNode /* name src: FO4_PDB */) {
     SKD_FN(140536570);
@@ -442,14 +443,14 @@ unsigned int BGSStoryManagerQuestFinder::VisitBranchNode(BGSStoryManagerEventNod
         params.extra = (long long)this->event;
         TESCondition* cond = (TESCondition*)(aNode->QConditions());
         bool ok = cond->IsTrue((ConditionEvalContext*)&params);
-        int* arg3 = (int*)this->event;
-        long long arg5 = (long long)aNode->parent;
+        int* eventPointer = (int*)this->event;
+        long long parentNode = (long long)aNode->parent;
         if (!ok) {
-            ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(4, arg3, aNode, arg5, 0, 0.0f, 0.0f);
+            ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(4, eventPointer, aNode, parentNode, 0, 0.0f, 0.0f);
             aNode->lastVisitorID = this->queryID;
             return res;
         }
-        ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(3, arg3, aNode, arg5, 0, 0.0f, 0.0f);
+        ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(3, eventPointer, aNode, parentNode, 0, 0.0f, 0.0f);
     }
 
     {
@@ -547,7 +548,7 @@ unsigned BGSStoryManagerQuestFinder::VisitQuestNode(BGSStoryManagerQuestNode* aN
 
 // sub_1405371c0  name: BGSStoryManagerQuestFinder::VisitQuest  // src: LE_MAP (?VisitQuest@BGSStoryManagerQuestFinder@@UAE?AW4VisitControl@BGSStoryManagerTreeVisitor@@AAVTESQuest@@@Z, matched by vtable slot 0x3 of BGSStoryManagerQuestFinder)
 // Reconstruct sub_1405371c0: quest/condition node evaluation and scrap/heap array push visitor step.
-unsigned BGSStoryManagerQuestFinder::VisitQuest(TESQuest* a2) {
+unsigned BGSStoryManagerQuestFinder::VisitQuest(TESQuest* questVisited /* src: GUESS (medium) */) {
     SKD_FN(1405371c0);
     BGSStoryManagerQuestFinder* const self = this;  // src: GUESS (high)
     unsigned result = 2;  // src: GUESS (medium)
@@ -556,33 +557,33 @@ unsigned BGSStoryManagerQuestFinder::VisitQuest(TESQuest* a2) {
     ConditionCheckParams_ctor_a6660((Struct_1403ba390*)ctx.pad, globalHolder, globalHolder, nullptr);
     ctx.unk18 = self->event;
 
-    if (self->currentCursorDepth < 0 && !((TESCondition*)&a2->storyManagerConditions)->IsTrue((ConditionEvalContext*)&ctx)) {
-        ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(9, (int*)self->event, a2, (long long)self->lastQuestParent, 0, 0.0f, 0.0f);
+    if (self->currentCursorDepth < 0 && !((TESCondition*)&questVisited->storyManagerConditions)->IsTrue((ConditionEvalContext*)&ctx)) {
+        ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(9, (int*)self->event, questVisited, (long long)self->lastQuestParent, 0, 0.0f, 0.0f);
     } else {
         char btimedout /* name src: FO4_PDB */ = 0;  // name was: flag (GUESS medium)
-        if (a2->FillAliases((unsigned long long)self->event, (Struct_1403d3d10*)self->timer, (unsigned char*)&btimedout)) {
+        if (questVisited->FillAliases((unsigned long long)self->event, (Struct_1403d3d10*)self->timer, (unsigned char*)&btimedout)) {
             Struct_1405371c0_scrap* scrap = (Struct_1405371c0_scrap*)self->foundQuestA;  // src: GUESS (medium)
             unsigned idx;  // src: GUESS (medium)
             {
                 ScrapFunctor fn(((char*)scrap));
                 idx = BSTArrayBase_AddUninitialized((unsigned*)&scrap->unk18, &fn, scrap->unk10, 8);
             }
-            ((long long*)(scrap->unk08))[idx] = (long long)a2;
+            ((long long*)(scrap->unk08))[idx] = (long long)questVisited;
             Struct_1405371c0_node* node = (Struct_1405371c0_node*)*(long long*)&self->lastQuestParent;  // src: GUESS (medium)
             char bit = (~(unsigned char)(node->unk3C >> 17)) & 1;  // src: GUESS (low)
-            ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(8, (int*)self->event, a2, (long long)node, bit, 0.0f, 0.0f);
+            ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(8, (int*)self->event, questVisited, (long long)node, bit, 0.0f, 0.0f);
             result = 0;
         } else if (!btimedout) {
-            ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(10, (int*)self->event, a2, (long long)self->lastQuestParent, 0, 0.0f, 0.0f);
+            ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(10, (int*)self->event, questVisited, (long long)self->lastQuestParent, 0, 0.0f, 0.0f);
         } else {
-            ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(11, (int*)self->event, a2, (long long)self->lastQuestParent, 0, 0.0f, 0.0f);
+            ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(11, (int*)self->event, questVisited, (long long)self->lastQuestParent, 0, 0.0f, 0.0f);
             clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->cursorAncestry;  // src: GUESS (medium)
             if (arr->data) {
                 BSTArrayHeapAllocator_Deallocate((void**)arr);
                 arr->size = 0;
             }
             self->currentCursorDepth = -1;
-            if ((long long)a2 == TESQuest_pCurrPartialQuest) {
+            if ((long long)questVisited == TESQuest_pCurrPartialQuest) {
                 self->currentCursorDepth = 0;
                 unsigned idx;  // src: GUESS (medium)
                 {
@@ -590,7 +591,7 @@ unsigned BGSStoryManagerQuestFinder::VisitQuest(TESQuest* a2) {
                     idx = BSTArrayBase_AddUninitialized(&arr->size, &fn, arr->capacity, 8);
                 }
                 if (idx != 0xFFFFFFFFu) {
-                    ((long long*)(arr->data))[idx] = (long long)a2;
+                    ((long long*)(arr->data))[idx] = (long long)questVisited;
                 }
             }
             for (BGSStoryManagerQuestNode* cur = self->lastQuestParent; cur; cur = (BGSStoryManagerQuestNode*)cur->parent) {  // src: GUESS (medium)
@@ -610,7 +611,7 @@ unsigned BGSStoryManagerQuestFinder::VisitQuest(TESQuest* a2) {
         }
     }
 
-    a2->lastVisitorID = self->queryID;
+    questVisited->lastVisitorID = self->queryID;
     return result;
 }
 

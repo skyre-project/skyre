@@ -12,7 +12,7 @@ struct BGSLocation;  // classhdr: method type
 struct MagicItem;  // classhdr: method type
 struct BGSCastMagicEvent {
     SKD_METHOD void* Construct_140530eb0(TESObjectREFR* refA /* src: GUESS (low) */, TESObjectREFR* refB /* src: GUESS (low) */, BGSLocation* ptrAt8 /* src: GUESS (low) */, MagicItem* ptrAt16 /* src: GUESS (low) */); // sub_140530eb0
-    static SKD_METHOD long long CreateMembers(long long a1 /* src: GUESS (low) */, void* a2__p, char* a3 /* src: GUESS (low) */, unsigned char a4 /* src: GUESS (low) */); // sub_140531190
+    static SKD_METHOD long long CreateMembers(long long eventResult /* src: GUESS (low) */, void* a2__p, char* eventTag /* src: GUESS (low) */, unsigned char eventFlag /* src: GUESS (low) */); // sub_140531190
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t castingActorHandle;             // 00  // src: FO4_PDB (confidence: high) BGSCastMagicEvent::hCastingActor (first handle written by the constructor in both games)

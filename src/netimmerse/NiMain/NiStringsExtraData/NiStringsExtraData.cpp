@@ -148,6 +148,7 @@ void NiStringsExtraData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
 }
 
 // sub_140eee910  name: NiStringsExtraData::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool NiStringsExtraData::IsEqual(NiObject* object) {
     SKD_FN(140eee910);
     if (object) {
@@ -169,14 +170,14 @@ bool NiStringsExtraData::IsEqual(NiObject* object) {
                                 if (!otherStr)
                                     return 0;
                                 intptr_t delta = otherStr - (uintptr_t)selfStr;  // src: GUESS (low) (pointer distance for strcmp walk)
-                                int c2, diff;  // src: GUESS (low) (strcmp temporaries)
+                                int otherChar, diff;  // src: GUESS (low) (strcmp temporaries)
                                 do {
-                                    c2 = selfStr[delta];
-                                    diff = *selfStr - c2;
+                                    otherChar = selfStr[delta];
+                                    diff = *selfStr - otherChar;
                                     if (diff)
                                         break;
                                     ++selfStr;
-                                } while (c2);
+                                } while (otherChar);
                                 match = (diff == 0);
                             } else {
                                 match = (*(uintptr_t*)(slotOff + otherValues) == 0);

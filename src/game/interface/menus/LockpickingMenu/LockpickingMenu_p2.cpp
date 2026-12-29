@@ -1034,6 +1034,7 @@ void LockpickingMenu::RotateLockpick(float delta /* src: GUESS (high) */) {
 }
 
 // sub_14094fd40  name: LockpickingMenu::RotateLockpickModel  // src: LE_MAP (?RotateLockpickModel@LockpickingMenu@@IAEXM@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14094fd40: recompute the translation (+0x6c..+0x74) and a 3x3 rotation block (+0x48..+0x68) of the child
 // transform at (*(a1+0x50))+0x28 by rotating around a pivot, with two sincos terms (a2 and a stored angle at +0xe0),
 // then notifies the child via sub_140ee0930(child, &zero2).
@@ -1058,24 +1059,24 @@ long long LockpickingMenu::RotateLockpickModel(float angle /* src: GUESS (medium
     child->unk6C = ((offsetX + deltaX) - ((deltaX * sinA) + (negCosA * deltaY))) - tiltSin;
     child->unk74 = tiltCos + ((offsetY + deltaY) - ((deltaX * cosA) + (deltaY * sinA)));
 
-    float m0 = this->pickRotation.entry[0][0];  // src: GUESS (low)
-    float m1 = this->pickRotation.entry[0][1];  // src: GUESS (low)
-    float m2 = this->pickRotation.entry[0][2];  // src: GUESS (low)
-    float m3 = this->pickRotation.entry[1][0];  // src: GUESS (low)
-    float m4 = this->pickRotation.entry[1][1];  // src: GUESS (low)
-    float m5 = this->pickRotation.entry[1][2];  // src: GUESS (low)
-    float m6 = this->pickRotation.entry[2][0];  // src: GUESS (low)
-    float m7 = this->pickRotation.entry[2][1];  // src: GUESS (low)
-    float m8 = this->pickRotation.entry[2][2];  // src: GUESS (low)
-    float rotX1 = (m0 * sinA) + (m6 * negCosA);  // src: GUESS (low)
-    float rotX2 = (m6 * sinA) + (m0 * cosA);  // src: GUESS (low)
-    float rotY1 = (m1 * sinA) + (m7 * negCosA);  // src: GUESS (low)
-    float rotY2 = (m7 * sinA) + (m1 * cosA);  // src: GUESS (low)
-    float rotZ1 = (m8 * negCosA) + (m2 * sinA);  // src: GUESS (low)
-    float rotZ2 = (m2 * cosA) + (m8 * sinA);  // src: GUESS (low)
+    float rotXx = this->pickRotation.entry[0][0];  // src: GUESS (low)
+    float rotXy = this->pickRotation.entry[0][1];  // src: GUESS (low)
+    float rotXz = this->pickRotation.entry[0][2];  // src: GUESS (low)
+    float rotYx = this->pickRotation.entry[1][0];  // src: GUESS (low)
+    float rotYy = this->pickRotation.entry[1][1];  // src: GUESS (low)
+    float rotYz = this->pickRotation.entry[1][2];  // src: GUESS (low)
+    float rotZx = this->pickRotation.entry[2][0];  // src: GUESS (low)
+    float rotZy = this->pickRotation.entry[2][1];  // src: GUESS (low)
+    float rotZz = this->pickRotation.entry[2][2];  // src: GUESS (low)
+    float rotX1 = (rotXx * sinA) + (rotZx * negCosA);  // src: GUESS (low)
+    float rotX2 = (rotZx * sinA) + (rotXx * cosA);  // src: GUESS (low)
+    float rotY1 = (rotXy * sinA) + (rotZy * negCosA);  // src: GUESS (low)
+    float rotY2 = (rotZy * sinA) + (rotXy * cosA);  // src: GUESS (low)
+    float rotZ1 = (rotZz * negCosA) + (rotXz * sinA);  // src: GUESS (low)
+    float rotZ2 = (rotXz * cosA) + (rotZz * sinA);  // src: GUESS (low)
     Struct_14094fd40_child2* child2 = (Struct_14094fd40_child2*)((BSResourceEntry*)this->pickModel.entry)->loadedObject;  // src: GUESS (medium)
-    _mm_storeu_ps((float*)&child2->unk48, _mm_set_ps(m3, rotZ1, rotY1, rotX1));
-    _mm_storeu_ps((float*)&child2->unk58, _mm_set_ps(rotY2, rotX2, m5, m4));
+    _mm_storeu_ps((float*)&child2->unk48, _mm_set_ps(rotYx, rotZ1, rotY1, rotX1));
+    _mm_storeu_ps((float*)&child2->unk58, _mm_set_ps(rotY2, rotX2, rotYz, rotYy));
     child2->unk68 = rotZ2;
     return NiAVObject_Update(((BSResourceEntry*)this->pickModel.entry)->loadedObject, &zero);
 }
@@ -1130,19 +1131,20 @@ void LockpickingMenu::RotateLock(float delta /* src: GUESS (high) */) {
 }
 
 // sub_140950280  name: LockpickingMenu::RotateLockModel  // src: FO4_PDB (LockpickingMenu::RotateLockModel, tufill sim 0.71)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140950280: scale float arg into a lerp over [this+0x48..0x4c], call sub_140f55d90 and sub_140ee0930; returns 0.0 when [this+0x98] is null
 double LockpickingMenu::RotateLockModel(float scale /* src: GUESS (medium) */) {
     SKD_FN(140950280);
-    // splitlocal_fix: retail stack record rsp+0x30..0x38 {v5 +0x0, v6 +0x4} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x30..0x38 {updateTime +0x0, updateFlag +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v5[0x0 + 0x10];
     using slf_v5_t0 = float;
-    slf_v5_t0& v5 = *reinterpret_cast<slf_v5_t0*>(slf_v5 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v5_t0) <= 0x4, "splitlocal_fix: v5 overruns its retail slot");
+    slf_v5_t0& updateTime = *reinterpret_cast<slf_v5_t0*>(slf_v5 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v5_t0) <= 0x4, "splitlocal_fix: updateTime overruns its retail slot");
     using slf_v5_t1 = volatile int;
-    slf_v5_t1& v6 = *reinterpret_cast<slf_v5_t1*>(slf_v5 + 0x0 + 0x4);
-    static_assert(sizeof(slf_v5_t1) <= 0x4, "splitlocal_fix: v6 overruns its retail slot");
-    v6 = 1;
-    v5 = 0.0f;
+    slf_v5_t1& updateFlag = *reinterpret_cast<slf_v5_t1*>(slf_v5 + 0x0 + 0x4);
+    static_assert(sizeof(slf_v5_t1) <= 0x4, "splitlocal_fix: updateFlag overruns its retail slot");
+    updateFlag = 1;
+    updateTime = 0.0f;
     NiControllerSequence* seq = this->lockRotate;  // src: GUESS (high) NiControllerSequence per sub_140f55d90 name
     double ret = 0.0;  // src: GUESS (low)
     if (seq) {
@@ -1152,7 +1154,7 @@ double LockpickingMenu::RotateLockModel(float scale /* src: GUESS (medium) */) {
         float lerp = (hi - lo) * d + lo;  // src: GUESS (medium) phase lerped from scale
         NiControllerSequence_SetPhase(seq, lerp, false);
         NiAVObject* obj = (NiAVObject*)*(void***)&((Struct_140950280_entry*)this->lockModel.entry)->unk28;  // src: GUESS (low) scene object target
-        NiAVObject_Update(obj, &v5);
+        NiAVObject_Update(obj, &updateTime);
         return ret;  // src: GUESS (low)
     }
     return ret;  // src: GUESS (low)

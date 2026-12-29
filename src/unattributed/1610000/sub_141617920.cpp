@@ -99,6 +99,7 @@ struct StrHolder {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141617920(Struct_141617920_self* self) {
     Struct_141617920_vecA* vecA = (Struct_141617920_vecA*)&self->unk68;  // src: GUESS (medium)
     char* vecAEnd = (char*)self->unk70;  // src: GUESS (medium)
@@ -161,9 +162,9 @@ extern "C" void sub_141617920(Struct_141617920_self* self) {
             ownedStr = (char*)h.p;
         else
             name = str_Empty_19;
-        Opaque_141617920_arg3* arg3;  // src: GUESS (low)
-        Opaque_141617920_arg4* arg4;  // src: GUESS (low)
-        sub_1415c1cc0(0x45u, name, arg3, arg4);
+        Opaque_141617920_arg3* dispatchOwner;  // src: GUESS (low)
+        Opaque_141617920_arg4* dispatchPayload;  // src: GUESS (low)
+        sub_1415c1cc0(0x45u, name, dispatchOwner, dispatchPayload);
         if (ownedStr) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

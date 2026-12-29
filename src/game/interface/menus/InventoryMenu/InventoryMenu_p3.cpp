@@ -164,7 +164,7 @@ long long InventoryMenu::PerformPartialUpdate() {
 
 // sub_140945bf0  name: InventoryMenu::DoItemSelect  // src: LE_MAP (?DoItemSelect@InventoryMenu@@IAEXPBVBGSEquipSlot@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.7, gap 4.8)
 // sub_140945bf0: handles item drop / world-object placement or inventory removal
-void InventoryMenu::DoItemSelect(long long a2) {
+void InventoryMenu::DoItemSelect(long long equipSlot /* src: GUESS (medium) */) {
     SKD_FN(140945bf0);
     char outHandle[8];  // src: GUESS (medium)  out buffer for player virtual call
     TagScope tag(0x46);  // src: GUESS (low)
@@ -173,7 +173,7 @@ void InventoryMenu::DoItemSelect(long long a2) {
     if (!item)
         return;
 
-    ActorEquipManager_ToggleEquipItem(ActorEquipManager_pInstance, (long long)g_pPlayer, (long long*)item, a2, true);
+    ActorEquipManager_ToggleEquipItem(ActorEquipManager_pInstance, (long long)g_pPlayer, (long long*)item, equipSlot, true);
     TESObjectBOOK* form = (TESObjectBOOK*)item->object;  // src: GUESS (medium)
     if (form->formType == FormType::kBook) {
         Struct_140228200* extraListPtr = (Struct_140228200*)item->extraLists;  // src: GUESS (medium)

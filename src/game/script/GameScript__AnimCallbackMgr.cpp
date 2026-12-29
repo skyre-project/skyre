@@ -55,7 +55,7 @@ extern "C" unsigned char SkyrimScript_AnimCallbackMgr_AddLatent(void* self, void
 
 // sub_1409af0d0  name: GameScript::AnimCallbackMgr::AddLatent  // src: FO4_PDB (GameScript::AnimCallbackMgr::AddLatent, confidence: high; stands at the same place in 1 paired function; 2 neighbours of the same source file paired; size 1.1; callees same 3, other 1)
 // Collects BSTArray entries, dispatches to sub_1409af230 under a TLS tag scope, then tears down the array.
-unsigned char GameScript__AnimCallbackMgr::AddLatent(unsigned* entrySrc /* src: GUESS (medium) */, BSScript__Internal__VirtualMachine* a3, unsigned a4) {
+unsigned char GameScript__AnimCallbackMgr::AddLatent(unsigned* entrySrc /* src: GUESS (medium) */, BSScript__Internal__VirtualMachine* virtualMachine /* src: GUESS (low) */, unsigned frameId /* src: GUESS (low) */) {
     SKD_FN(1409af0d0);
     Struct_1409af0d0* self /* src: GUESS (medium) */ = (Struct_1409af0d0*)this;
     unsigned* tlsSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (size_t)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
@@ -73,7 +73,7 @@ unsigned char GameScript__AnimCallbackMgr::AddLatent(unsigned* entrySrc /* src: 
         *entry = *entrySrc;
         BSFixedString_ctor_b1040(entry + 2, entrySrc + 2);
     }
-    unsigned char result = SkyrimScript_AnimCallbackMgr_AddLatent(self, &arr, a3, a4, tag.old);  // src: GUESS (low)
+    unsigned char result = SkyrimScript_AnimCallbackMgr_AddLatent(self, &arr, virtualMachine, frameId, tag.old);  // src: GUESS (low)
     if (arr.data) {
         if (arr.size) {
             char* strPtr = (char*)(arr.data)->unk08;  // src: GUESS (medium)

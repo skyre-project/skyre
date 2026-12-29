@@ -167,9 +167,9 @@ unsigned int PathFollowerStatePlayIdle::IsPlayingIdle() {
 
 // sub_141245b10  name: PathFollowerStatePlayIdle::SaveGame  // src: FO4_PDB (PathFollowerStatePlayIdle::SaveGame, vtable sim 0.61)
 // Visitor dispatch: vcall(0x50, flag); if a1->+8 then temp=sub_140eb1040(a1->+8+0xE8); vcall(0, &temp); dtor(temp); tail vcall(0x20, a1->+0x10).
-__int64 PathFollowerStatePlayIdle::SaveGame(PathingStreamSaveGame* a2 /* src: GUESS (medium) */) {
+__int64 PathFollowerStatePlayIdle::SaveGame(PathingStreamSaveGame* saveStream /* src: GUESS (medium) */) {
     SKD_FN(141245b10);
-    PathingStreamSaveGame* visitor = a2;  // src: GUESS (medium) visitor object, vtable-dispatched
+    PathingStreamSaveGame* visitor = saveStream;  // src: GUESS (medium) visitor object, vtable-dispatched
     Struct_141245760* payload = (Struct_141245760*)this->idleData;  // src: GUESS (low) optional sub-object, null means skip
     visitor->DoWrite_A(payload != 0);
     if (payload) {
@@ -181,6 +181,7 @@ __int64 PathFollowerStatePlayIdle::SaveGame(PathingStreamSaveGame* a2 /* src: GU
 }
 
 // sub_141245ba0  name: PathFollowerStatePlayIdle::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IPathFollowerState; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141245ba0: deserializes node state and string field from a reader stream
 void PathFollowerStatePlayIdle::LoadGame(PathingStreamLoadGame* reader /* src: GUESS (medium) stream the state is read from */) {
     SKD_FN(141245ba0);
@@ -191,10 +192,10 @@ void PathFollowerStatePlayIdle::LoadGame(PathingStreamLoadGame* reader /* src: G
         sub_1411d28e0((volatile long**)&this->idleData, (volatile long*)node);
         Struct_141245760* strOwner = (Struct_141245760*)this->idleData;  // src: GUESS (low) object whose +0xE8 holds the string
         {
-            StrObj s1;
-            ((void (*)(void*, char**))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead)(reader, &s1.p);
-            StrObj s2((void* const*)&s1.p);
-            BSFixedString_assign_b11e0((char**)&strOwner->unkE8, &s2.p);
+            StrObj loadedString;
+            ((void (*)(void*, char**))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead)(reader, &loadedString.p);
+            StrObj copiedString((void* const*)&loadedString.p);
+            BSFixedString_assign_b11e0((char**)&strOwner->unkE8, &copiedString.p);
         }
     }
     unsigned int val;  // src: GUESS (medium) value read from the stream

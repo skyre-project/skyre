@@ -217,10 +217,10 @@ bool NiPSysEmitter::IsEqual(NiObject* other__p /* src: GUESS (medium) */) {
 }
 
 // sub_140fa0380  name: NiPSysEmitter::Update  // src: FO4_PDB (NiPSysEmitter::Update, obj order: same position between paired neighbours, sim 1.00)
-// sub_140fa0380: returns (vcall(a3, +0x130) as u16 != 0)
-bool NiPSysEmitter::Update(NiParticleSystem* unusedArg /* src: GUESS (high) */, NiParticlesData* a3) {
+// sub_140fa0380: returns (vcall(particles, +0x130) as u16 != 0)
+bool NiPSysEmitter::Update(NiParticleSystem* unusedArg /* src: GUESS (high) */, NiParticlesData* particles /* src: GUESS (high) */) {
     SKD_FN(140fa0380);
-    return a3->GetActiveVertexCount() != 0;
+    return particles->GetActiveVertexCount() != 0;
 }
 
 // sub_140fa03b0  name: NiPSysEmitter::EmitParticles  // src: FO4_PDB (NiPSysEmitter::EmitParticles, obj order: same position between paired neighbours, sim 0.72)
@@ -356,6 +356,7 @@ NiPSysEmitter* NiPSysEmitter::DeletingDtor(unsigned int flag) {
 }
 
 // sub_140fb3e70  name: NiPSysMeshEmitter::TransformIntoCoordinateSpace  // src: FO4_PDB (?TransformIntoCoordinateSpace@NiPSysMeshEmitter@@IEAAXPEAVNiAVObject@@AEAVNiPoint3A@@1@Z, matched within its source file (tools: small pool), confidence: medium: score 12.9, gap 6.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fb3e70: particle-emitter placement. Transforms the emission position a3 and direction a4 from the
 // emitter's local space into the particle system's space (inverse of the target object's world transform composed
 // with the system's transform a2), then re-randomises the direction according to the emitter direction type
@@ -377,21 +378,21 @@ void NiPSysEmitter::PlaceParticleEmission(BSTriShape* target /* src: GUESS (medi
 
     // inverse of the system transform: R^T, 1/s, -(R^T t)/s
     float invSys[13];  // src: GUESS (medium)
-    float r0 = sysRot[0], r1 = sysRot[1], r2 = sysRot[2], r3 = sysRot[3], r4 = sysRot[4], r5 = sysRot[5], r6 = sysRot[6], r7 = sysRot[7], r8 = sysRot[8];
-    invSys[0] = r0;
+    float sysRotXx = sysRot[0], sysRotXy = sysRot[1], sysRotXz = sysRot[2], r3 = sysRot[3], r4 = sysRot[4], r5 = sysRot[5], sysRotZx = sysRot[6], sysRotZy = sysRot[7], sysRotZz = sysRot[8];
+    invSys[0] = sysRotXx;
     invSys[1] = r3;
-    invSys[2] = r6;
-    invSys[3] = r1;
+    invSys[2] = sysRotZx;
+    invSys[3] = sysRotXy;
     invSys[4] = r4;
-    invSys[5] = r7;
-    invSys[6] = r2;
+    invSys[5] = sysRotZy;
+    invSys[6] = sysRotXz;
     invSys[7] = r5;
-    invSys[8] = r8;
+    invSys[8] = sysRotZz;
     float nty = -sysY;
     float ntz = -sysZ;
-    invSys[9] = (((-sysX * r0) + (r3 * nty)) + (ntz * r6)) * sysScale;
-    invSys[10] = (((-sysX * r1) + (r4 * nty)) + (ntz * r7)) * sysScale;
-    invSys[11] = (((-sysX * r2) + (r5 * nty)) + (ntz * r8)) * sysScale;
+    invSys[9] = (((-sysX * sysRotXx) + (r3 * nty)) + (ntz * sysRotZx)) * sysScale;
+    invSys[10] = (((-sysX * sysRotXy) + (r4 * nty)) + (ntz * sysRotZy)) * sysScale;
+    invSys[11] = (((-sysX * sysRotXz) + (r5 * nty)) + (ntz * sysRotZz)) * sysScale;
     invSys[12] = sysScale;
 
     float composed[13];  // src: GUESS (medium)
@@ -418,12 +419,12 @@ void NiPSysEmitter::PlaceParticleEmission(BSTriShape* target /* src: GUESS (medi
         dir[2] = (float)rand() * 6.103701889514923e-05f - 1.0f;
         NiPoint3_Unitize(dir);
         float speed = (((float)rand() * 3.0518509447574615e-05f) - 0.5f) * this->speedVar + this->speed;  // src: GUESS (medium)
-        float v55 = speed * dir[0];
-        float v56 = speed * dir[1];
-        float v57 = speed * dir[2];
-        dir[0] = v55;
-        dir[1] = v56;
-        dir[2] = v57;
+        float scaledDirX = speed * dir[0];
+        float scaledDirY = speed * dir[1];
+        float scaledDirZ = speed * dir[2];
+        dir[0] = scaledDirX;
+        dir[1] = scaledDirY;
+        dir[2] = scaledDirZ;
     } else if (emitType == 2) {
         float cx = static_cast<NiPSysMeshEmitter*>(this)->emitAxis.x, cy = static_cast<NiPSysMeshEmitter*>(this)->emitAxis.y, cz = static_cast<NiPSysMeshEmitter*>(this)->emitAxis.z;
         float v[3];  // src: GUESS (medium)

@@ -323,16 +323,17 @@ QueuedHead* QueuedHead::DeletingDtor(unsigned int flags) {
 }
 
 // sub_140198250  name: QueuedHead::DoOnChildrenFinished  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of QueuedFile; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void QueuedHead::DoOnChildrenFinished() {
     SKD_FN(140198250);
     QueuedHead* a = (QueuedHead*)this;
-    unsigned int t1 = a->taskState;
-    if (t1 != 0) {
+    unsigned int currentState = a->taskState;
+    if (currentState != 0) {
         return;
     }
-    char* t2 = *(char**)(pIOManager);
-    char* t3 = *(char**)(t2);
-    ((void (*)(char*, char*))((const IOManager_vtbl*)t3)->AddTask)(t2, (char*)a);  // class: GUESS (confidence: medium) (read, not recorded)
+    char* ioManager = *(char**)(pIOManager);
+    char* ioVtable = *(char**)(ioManager);
+    ((void (*)(char*, char*))((const IOManager_vtbl*)ioVtable)->AddTask)(ioManager, (char*)a);  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 

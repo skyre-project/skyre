@@ -1450,25 +1450,26 @@ unsigned SkyrimVM::ReleaseObjectHandle_1409d9990(__int64 handle /* src: GUESS (l
 }
 
 // sub_1409d9a80  name: SkyrimVM::FindOrInsertScriptEventEntry  // src: GUESS (confidence: low) (Callee is ScriptEventMap::FindOrInsertEntry; runs under spin lock on SkyrimVM member; prerelease file BGSSkyri)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409d9a80: sets TLS alloc tag 0x14, locks BSSpinLock at this+0x700, and calls sub_1409e3d70(..., 2)
 // Draft fk04 checked line by line against the retail asm (2026-11-26); it was a trap stub.
 void SkyrimVM::FindOrInsertScriptEventEntry(void* a2__p, int a3, int a4) {
     SKD_FN(1409d9a80);
-    Opaque_1409d9a80_a2* a2 = (Opaque_1409d9a80_a2*)a2__p;
+    Opaque_1409d9a80_a2* eventRecord = (Opaque_1409d9a80_a2*)a2__p;
     TagScope_1409d9a80 tag(0x14);
     BSSpinLockGuard guard((BSSpinLock*)&this->queuedLOSEventCheckLock);
-    sub_1409e3d70(this, a2, a3, a4, 2);
+    sub_1409e3d70(this, eventRecord, a3, a4, 2);
 }
 
 // sub_1409d9b80  name: SkyrimVM::ExecuteWithOwnerLock  // src: GUESS (confidence: low) (takes recursive owner lock at self+0x700, calls one worker, releases with recursion count; SkyrimVM )
 // sub_1409d9b80: TLS-tagged scope around sub_1409e3d70, with owner/recursion-count release of the lock at this+0x700.
-unsigned SkyrimVM::ExecuteWithOwnerLock(long long a2, int a3, int a4) {
+unsigned SkyrimVM::ExecuteWithOwnerLock(long long eventKey /* src: GUESS (low) */, int a3, int a4) {
     SKD_FN(1409d9b80);
     TagScope_1409d9b80 g;
     // recursive owner lock stored at this+0x700: [0] = owner thread id, [4] = recursion count
     Struct_1409d9b80_ownerLock* ownerLock = (Struct_1409d9b80_ownerLock*)&this->queuedLOSEventCheckLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)ownerLock, 0);
-    unsigned status = ((int (*)(SkyrimVM* self, void* a2, int a3, int a4, int a5))sub_1409e3d70)(this, (void*)a2, a3, a4, 0);  // src: GUESS (medium)
+    unsigned status = ((int (*)(SkyrimVM* self, void* eventKey, int a3, int a4, int a5))sub_1409e3d70)(this, (void*)eventKey, a3, a4, 0);  // src: GUESS (medium)
     if (ownerLock && (_mm_lfence(), status = GetCurrentThreadId(), ownerLock->unk00 == status)) {
         if (*(volatile long*)&ownerLock->unk04 == 1) {
             // last recursion level: clear owner, then release
@@ -1572,6 +1573,7 @@ void SkyrimVM::RemoveEventFilterEntry(u64 key /* src: GUESS (medium) */, TESForm
 }
 
 // sub_1409dbf40  name: SkyrimVM::ProcessEvent  // src: COMMONLIB (BSTEventSink<TESDeathEvent>::ProcessEvent, slot 1 of vtable 1419916a8 by the exe's RTTI)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409dbf40: dispatches OnDeath / OnDying VM event with SingleActorArgument
 BSEventNotifyControl SkyrimVM::ProcessEvent(TESDeathEvent* eventData /* src: GUESS (medium) (target at +0, actor at +8, flag at +0x10) */) {
     SKD_FN(1409dbf40);
@@ -1603,13 +1605,13 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(TESDeathEvent* eventData /* src: GUE
 
         if (*(char*)&eventData->dead) {
             SingleActorArgument arg((char*)eventData->actorKiller, vmBase->unk1C0);  // src: GUESS (medium) (single-actor event argument)
-            void* vm2 = vmBase->unk1C0;  // src: GUESS (low) (same VM as above)
-            ((BSScript__IVirtualMachine*)vm2)->SendEvent((uint64_t)handle, &g_strOnDeath, &arg);
+            void* virtualMachine = vmBase->unk1C0;  // src: GUESS (low) (same VM as above)
+            ((BSScript__IVirtualMachine*)virtualMachine)->SendEvent((uint64_t)handle, &g_strOnDeath, &arg);
             SkyrimVM_RelayEvent((long long)vmBase - 0x50, handle, &g_strOnDeath, &arg, 0);
         } else {
             SingleActorArgument arg((char*)eventData->actorKiller, vmBase->unk1C0);  // src: GUESS (medium) (single-actor event argument)
-            void* vm2 = vmBase->unk1C0;  // src: GUESS (low) (same VM as above)
-            ((BSScript__IVirtualMachine*)vm2)->SendEvent((uint64_t)handle, &g_strOnDying, &arg);
+            void* virtualMachine = vmBase->unk1C0;  // src: GUESS (low) (same VM as above)
+            ((BSScript__IVirtualMachine*)virtualMachine)->SendEvent((uint64_t)handle, &g_strOnDying, &arg);
             SkyrimVM_RelayEvent((long long)vmBase - 0x50, handle, &g_strOnDying, &arg, 0);
         }
     }
@@ -1618,6 +1620,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(TESDeathEvent* eventData /* src: GUE
 }
 
 // sub_1409dc9b0  name: SkyrimVM::ProcessEvent  // src: COMMONLIB (BSTEventSink<TESFurnitureEvent>::ProcessEvent, slot 1 of vtable 141991720 by the exe's RTTI)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409dc9b0: dispatches OnSit / OnGetUp Papyrus event with SingleObjectRefrHandleArgument
 BSEventNotifyControl SkyrimVM::ProcessEvent(TESFurnitureEvent* eventArgs /* src: GUESS (low) */) {
     SKD_FN(1409dc9b0);
@@ -1649,13 +1652,13 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(TESFurnitureEvent* eventArgs /* src:
 
     if (eventArgs->type == 0) {
         SingleObjectRefrHandleArgument arg((char*)eventArgs->targetFurniture, owner->unk198);  // src: GUESS (medium)
-        void* vm2 = owner->unk198;  // src: GUESS (medium)
-        ((BSScript__IVirtualMachine*)vm2)->SendEvent((uint64_t)handle, &g_strOnSit, &arg);
+        void* sendVm = owner->unk198;  // src: GUESS (medium)
+        ((BSScript__IVirtualMachine*)sendVm)->SendEvent((uint64_t)handle, &g_strOnSit, &arg);
         SkyrimVM_RelayEvent((__int64)owner - 0x78, handle, &g_strOnSit, &arg, 0);  // RelayEvent
     } else {
         SingleObjectRefrHandleArgument arg((char*)eventArgs->targetFurniture, owner->unk198);  // src: GUESS (medium)
-        void* vm2 = owner->unk198;  // src: GUESS (medium)
-        ((BSScript__IVirtualMachine*)vm2)->SendEvent((uint64_t)handle, &g_strOnGetUp, &arg);
+        void* sendVm = owner->unk198;  // src: GUESS (medium)
+        ((BSScript__IVirtualMachine*)sendVm)->SendEvent((uint64_t)handle, &g_strOnGetUp, &arg);
         SkyrimVM_RelayEvent((__int64)owner - 0x78, handle, &g_strOnGetUp, &arg, 0);  // RelayEvent
     }
 
@@ -1663,20 +1666,21 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(TESFurnitureEvent* eventArgs /* src:
 }
 
 // sub_1409debc0  name: SkyrimVM::ProcessEvent  // src: COMMONLIB (BSTEventSink<TESSceneActionEvent>::ProcessEvent, slot 1 of vtable 1419918e8 by the exe's RTTI)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409debc0: dispatches a single-ref alias Papyrus function call with optional EventCallbackAdapter
 BSEventNotifyControl SkyrimVM::ProcessEvent_1409debc0(void* request__p) {
     SKD_FN(1409debc0);
     Struct_1409debc0_self* self /* src: GUESS (low) */ = (Struct_1409debc0_self*)this;
     Struct_1409debc0_request* request /* src: GUESS (low) */ = (Struct_1409debc0_request*)request__p;
-    FixedStr s1;
-    FixedStr s2;
+    FixedStr nameText;
+    FixedStr valueText;
 
     if ((unsigned char)sub_1409b4340(
             (long long)&self->unk378,
             request->unk08,
             request->unk0C,
-            (__int64)&s1,
-            (__int64)&s2)) {
+            (__int64)&nameText,
+            (__int64)&valueText)) {
         TESForm* form = TESForm_GetFormByNumericID(request->unk08);  // src: GUESS (medium)
         if (form) {
             bool ok;
@@ -1706,7 +1710,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409debc0(void* request__p) {
 
                 SingleRefAliasFunctionArguments args(
                     request->unk10, request->unk14, self->unk100);
-                ok = ((BSScript__IVirtualMachine*)args.vm)->DispatchMethodCall2((uint64_t)aliasTarget, &s1, &s2, &args, &sp.p);
+                ok = ((BSScript__IVirtualMachine*)args.vm)->DispatchMethodCall2((uint64_t)aliasTarget, &nameText, &valueText, &args, &sp.p);
             }
             if (ok)
                 return BSEventNotifyControl::kContinue;
@@ -1749,21 +1753,22 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(clib::BSTArray<void>* eventArgs /* s
 }
 
 // sub_1409df470  name: SkyrimVM::ProcessEvent(TESSleepStopEvent)  // src: EXE (RTTI: slot 1 of the TESSleepStopEvent sink base at +0x130 of SkyrimVM; queues OnSleepStop for each registered object)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409df470: SkyrimVM::ProcessEvent(SleepStopEvent const*, BSTEventSource<SleepStopEvent>*)
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
-BSEventNotifyControl SkyrimVM::ProcessEvent_1409df470(const TESSleepStopEvent* a2) {
+BSEventNotifyControl SkyrimVM::ProcessEvent_1409df470(const TESSleepStopEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1409df470);
-    Struct_1409df470_a1* a1 = (Struct_1409df470_a1*)this;
-    SpinLockGuard_1409df470 lockGuard((unsigned*)&a1->unk634);
-    SleepStopEventFunctor functor(((const char)a2->interrupted), (char*)a1 - 0x130);
+    Struct_1409df470_a1* vmBase = (Struct_1409df470_a1*)this;
+    SpinLockGuard_1409df470 lockGuard((unsigned*)&vmBase->unk634);
+    SleepStopEventFunctor functor(((const char)event->interrupted), (char*)vmBase - 0x130);
 
     SetEntry* cur = nullptr;
     SetEntry* end = nullptr;
-    SetEntry* entries = (SetEntry*)a1->unk668;
+    SetEntry* entries = (SetEntry*)vmBase->unk668;
     SetEntry* stop;
 
     if (entries) {
-        end = entries + a1->unk64C;
+        end = entries + vmBase->unk64C;
         bool found = false;
         cur = entries;
         do {
@@ -1774,7 +1779,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409df470(const TESSleepStopEvent* a
             else
                 ++cur;
         } while (!found);
-        stop = entries ? entries + a1->unk64C : nullptr;
+        stop = entries ? entries + vmBase->unk64C : nullptr;
     } else {
         stop = nullptr;
     }
@@ -1803,12 +1808,13 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409df470(const TESSleepStopEvent* a
 }
 
 // sub_1409dfc80  name: SkyrimVM::ProcessEvent  // src: COMMONLIB (BSTEventSink<TESTrapHitEvent>::ProcessEvent, slot 1 of vtable 1419919a8 by the exe's RTTI)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409dfc80: SkyrimVM event sink for the trap hit event: OnTrapHitStart / OnTrapHitStop / OnTrapHit relays (asm-checked).
 BSEventNotifyControl SkyrimVM::ProcessEvent_1409dfc80(void* a2__p) {
     SKD_FN(1409dfc80);
-    Struct_1409dfc80_a1* a1 = (Struct_1409dfc80_a1*)this;
-    Struct_1409dfc80_a2* a2 = (Struct_1409dfc80_a2*)a2__p;
-    TESObjectREFR* target = (TESObjectREFR*)a2->unk08;
+    Struct_1409dfc80_a1* vmBase = (Struct_1409dfc80_a1*)this;
+    Struct_1409dfc80_a2* event = (Struct_1409dfc80_a2*)a2__p;
+    TESObjectREFR* target = (TESObjectREFR*)event->unk08;
     TESObjectREFR* actor = 0;
     if ((uint8_t)(char)target->formType == 0x3E) {
         actor = target;
@@ -1819,7 +1825,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409dfc80(void* a2__p) {
     if (actor->IsDead(0)) {
         return BSEventNotifyControl::kContinue;
     }
-    if (!a2->unk00) {
+    if (!event->unk00) {
         return BSEventNotifyControl::kContinue;
     }
 
@@ -1850,34 +1856,35 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409dfc80(void* a2__p) {
 
     TagScope_1409dfc80 tagScope(0x14);
 
-    BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)a1->unkC0;
+    BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)vmBase->unkC0;
     BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();
-    char* cause = (char*)a2->unk00;
+    char* cause = (char*)event->unk00;
     void* handle = (void*)policy->GetHandleForObject((uint8_t)cause[0x1A], cause);
 
-    int mode = a2->unk10;
+    int mode = event->unk10;
     if (mode == 0) {
-        void* v = a1->unkC0;
-        TrapHitArguments args(((char*)a2), v);
+        void* v = vmBase->unkC0;
+        TrapHitArguments args(((char*)event), v);
         ((BSScript__IVirtualMachine*)v)->SendEvent((uint64_t)handle, &g_strOnTrapHitStart, &args);
-        ((SkyrimVM*)((char*)a1 - 0x150))->RelayEvent(handle, &g_strOnTrapHitStart, &args, 0);
+        ((SkyrimVM*)((char*)vmBase - 0x150))->RelayEvent(handle, &g_strOnTrapHitStart, &args, 0);
     } else if (mode == 1) {
-        void* v = a1->unkC0;
-        SingleObjectRefrHandleArgument_1409dfc80 args(((char*)a2->unk08), v);
-        BSScript__IVirtualMachine* virtualMachine = (BSScript__IVirtualMachine*)a1->unkC0;  // src: GUESS (confidence: medium)
+        void* v = vmBase->unkC0;
+        SingleObjectRefrHandleArgument_1409dfc80 args(((char*)event->unk08), v);
+        BSScript__IVirtualMachine* virtualMachine = (BSScript__IVirtualMachine*)vmBase->unkC0;  // src: GUESS (confidence: medium)
         virtualMachine->SendEvent((uint64_t)handle, &g_strOnTrapHitStop, &args);
-        ((SkyrimVM*)((char*)a1 - 0x150))->RelayEvent(handle, &g_strOnTrapHitStop, &args, 0);
+        ((SkyrimVM*)((char*)vmBase - 0x150))->RelayEvent(handle, &g_strOnTrapHitStop, &args, 0);
     } else if (mode == 2) {
-        void* v = a1->unkC0;
-        TrapHitArguments args(((char*)a2), v);
+        void* v = vmBase->unkC0;
+        TrapHitArguments args(((char*)event), v);
         ((BSScript__IVirtualMachine*)v)->SendEvent((uint64_t)handle, &g_strOnTrapHit, &args);
-        ((SkyrimVM*)((char*)a1 - 0x150))->RelayEvent(handle, &g_strOnTrapHit, &args, 0);
+        ((SkyrimVM*)((char*)vmBase - 0x150))->RelayEvent(handle, &g_strOnTrapHit, &args, 0);
     }
 
     return BSEventNotifyControl::kContinue;
 }
 
 // sub_1409e0000  name: SkyrimVM::ProcessEvent  // src: COMMONLIB (BSTEventSink<TESTriggerEvent>::ProcessEvent, slot 1 of vtable 1419919c0 by the exe's RTTI)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409e0000: dispatches OnTrigger event with SingleObjectRefrHandleArgument
 BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0000(void* args__p) {
     SKD_FN(1409e0000);
@@ -1901,8 +1908,8 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0000(void* args__p) {
 
     SingleObjectRefrHandleArgument_1409e0000 arg((char*)args->unk08, ctx->unkB8);  // src: GUESS (medium)
 
-    BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)ctx->unkB8;  // src: GUESS (low) reload of the same VM pointer
-    vm2->SendEvent((uint64_t)handle, &g_strOnTrigger, &arg);
+    BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)ctx->unkB8;  // src: GUESS (low) reload of the same VM pointer
+    sendVm->SendEvent((uint64_t)handle, &g_strOnTrigger, &arg);
 
     SkyrimVM_RelayEvent((long long)ctx - 0x158, handle, &g_strOnTrigger, &arg, 0);
 
@@ -1942,10 +1949,11 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409e01a0(void* args__p) {
 }
 
 // sub_1409e0340  name: SkyrimVM::ProcessEvent  // src: COMMONLIB (BSTEventSink<TESTriggerLeaveEvent>::ProcessEvent, slot 1 of vtable 1419919f0 by the exe's RTTI)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409e0340: dispatches OnTriggerLeave event with SingleObjectRefrHandleArgument
 BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0340(void* args__p) {
     SKD_FN(1409e0340);
-    Struct_1409e0340_a1* a1 /* src: GUESS (low) */ = (Struct_1409e0340_a1*)this;
+    Struct_1409e0340_a1* vmBase /* src: GUESS (low) */ = (Struct_1409e0340_a1*)this;
     Struct_1409e0340_args* args /* src: GUESS (high) */ = (Struct_1409e0340_args*)args__p;
     if (SkyrimVM_ProcessEvent_e0340_guard > boot_tls2a08) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_e0340_guard);
@@ -1958,18 +1966,18 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0340(void* args__p) {
 
     TagScope_1409e0340 tag(0x14);
 
-    BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)a1->unkA8;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)vmBase->unkA8;  // src: GUESS (medium)
     BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();  // src: GUESS (medium)
     // GetHandleForObject(typeId, object): retail passes the object in r8 (it was dropped: a garbage handle)
     Opaque_1409e0340_handle* handle = (Opaque_1409e0340_handle*)policy->GetHandleForObject(args->unk00->unk1A, args->unk00);  // src: GUESS (medium)
 
-    SingleObjectRefrHandleArgument_1409e0340 arg((char*)args->unk08, a1->unkA8);  // src: GUESS (medium)
+    SingleObjectRefrHandleArgument_1409e0340 arg((char*)args->unk08, vmBase->unkA8);  // src: GUESS (medium)
 
-    BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)a1->unkA8;  // src: GUESS (medium)
-    vm2->SendEvent((uint64_t)handle, &g_strOnTriggerLeave, &arg);
+    BSScript__IVirtualMachine* sendVm = (BSScript__IVirtualMachine*)vmBase->unkA8;  // src: GUESS (medium)
+    sendVm->SendEvent((uint64_t)handle, &g_strOnTriggerLeave, &arg);
 
-    // RelayEvent (sub_1409e3580): forwards the event to the sinks; a1 - 0x168 is the enclosing object base
-    SkyrimVM_RelayEvent((long long)a1 - 0x168, handle, &g_strOnTriggerLeave, &arg, 0);
+    // RelayEvent (sub_1409e3580): forwards the event to the sinks; vmBase - 0x168 is the enclosing object base
+    SkyrimVM_RelayEvent((long long)vmBase - 0x168, handle, &g_strOnTriggerLeave, &arg, 0);
 
     return BSEventNotifyControl::kContinue;
 }

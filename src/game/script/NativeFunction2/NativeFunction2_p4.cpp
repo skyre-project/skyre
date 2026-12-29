@@ -45,25 +45,26 @@ struct ScopedVariant {
 }
 
 // sub_140a39c00  name: BSScript::NativeFunction2<TESForm,void,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Papyrus native function dispatch thunk (1-arg + optional string arg)
 unsigned int NativeFunction2::MarshallAndDispatch_140a39c00(unsigned* handle /* src: GUESS (low) */, void* target /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a39c00);
     unsigned int tag = BSScript_Stack_GetPageForFrame(frame->parent, frame);  // src: GUESS (medium)
     unsigned long long arg0 = sub_1409fdfd0((unsigned long long*)frame, 0, tag);  // src: GUESS (medium)
-    void* arg1;  // src: GUESS (medium)
+    void* text;  // src: GUESS (medium)
     if (frame->size > 1u) {
         Variant* v = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, tag);  // src: GUESS (medium)
-        arg1 = BSScript_Variable_AsStringReference(v);
+        text = BSScript_Variable_AsStringReference(v);
     } else {
-        arg1 = InputEvent_QUserEvent_7eed0();
+        text = InputEvent_QUserEvent_7eed0();
     }
     typedef void (*Fn)(void*, unsigned int, __int64, unsigned long long, void*);
     Fn fn = (Fn)this->stub;  // src: GUESS (medium)
     bool res = true;  // src: GUESS (medium)
     TESForm* obj = (TESForm*)BSScript_TypeTraits_TESForm_ExtractFromVariable(handle);  // src: GUESS (medium)
     if (obj) {
-        fn(target, slot, (__int64)obj, arg0, arg1);
+        fn(target, slot, (__int64)obj, arg0, text);
     } else {
         res = false;
     }

@@ -123,7 +123,7 @@ struct NiSpotLight : public NiPointLight {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiSpotLight* Construct();                // sub_140f164b0
-    SKD_METHOD __int64 UpdateWorldData(long long a2);        // sub_140f16500
+    SKD_METHOD __int64 UpdateWorldData(long long updateData /* src: GUESS (medium) */);        // sub_140f16500
     SKD_METHOD NiSpotLight* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f16610
     SKD_METHOD unsigned int CopyMembers(NiSpotLight* pDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140f16140
     static SKD_METHOD NiSpotLight* Create();            // sub_140f163e0

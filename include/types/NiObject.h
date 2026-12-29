@@ -132,11 +132,11 @@ struct NiObject : public NiRefObject {
     SKD_METHOD unsigned int sub_1403cb040(void* ctx /* src: GUESS (low) */); // sub_1403cb040
     SKD_METHOD unsigned long long ScanNodeHierarchy(unsigned long long arg /* src: GUESS (low) */); // sub_140403e60
     SKD_METHOD long long AddVelocity(float* pos /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_140404e40
-    SKD_METHOD void ApplyVelocityToCollisionTree(float* p2 /* src: GUESS (medium) (source offset vector) */, unsigned char flag /* src: GUESS (medium) (skip node offset when nonzero) */); // sub_140404ea0
+    SKD_METHOD void ApplyVelocityToCollisionTree(float* velocity /* src: GUESS (medium) (source offset vector) */, unsigned char flag /* src: GUESS (medium) (skip node offset when nonzero) */); // sub_140404ea0
     SKD_METHOD unsigned long long sub_14043d930(char* flag /* src: GUESS (medium) */); // sub_14043d930
     SKD_METHOD uint32_t SetAlphaRecursive(float* alpha /* src: GUESS (high) */); // sub_1404b48f0
     SKD_METHOD unsigned long long VisitWaterNodes(void** ctx /* src: GUESS (medium) */); // sub_14052e640
-    SKD_METHOD unsigned int UnregisterRecursive(void* p2); // sub_14052e790
+    SKD_METHOD unsigned int UnregisterRecursive(void* visitContext /* src: GUESS (medium) */); // sub_14052e790
     SKD_METHOD unsigned int TraverseScenegraphObjects_1406b8b20(void* ctx /* src: GUESS (low) */); // sub_1406b8b20
     SKD_METHOD NiObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140edd080
     SKD_METHOD unsigned char GetByteValue();            // sub_140fde7a0
@@ -147,7 +147,7 @@ struct NiObject : public NiRefObject {
     SKD_METHOD unsigned int TraverseScenegraphNPCollision(void* ctx /* src: GUESS (low) */); // sub_141068b20
     SKD_METHOD unsigned int ProcessNodeTree(char* ctx /* src: GUESS (low) */); // sub_14107a030
     SKD_METHOD unsigned SetShaderPropertyValueRecursive(long long* value /* src: GUESS (high) */); // sub_1414ed030
-    SKD_METHOD int CallWithArgs(long long arg0 /* src: GUESS (low) */, long long arg1 /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */); // sub_141516ee0
+    SKD_METHOD int CallWithArgs(long long firstOperand /* src: GUESS (low) */, long long secondOperand /* src: GUESS (low) */, long long thirdOperand /* src: GUESS (low) */); // sub_141516ee0
     SKD_METHOD unsigned int TraverseScenegraphObjects_141517860(void* context /* src: GUESS (low) */); // sub_141517860
     SKD_METHOD unsigned long long ApplyByteToMatchingChildren(void** ctx /* src: GUESS (low) */); // sub_141517920
     SKD_METHOD __int64 sub_141517c10(__int64 (*callback)(__int64) /* src: GUESS (medium) */); // sub_141517c10

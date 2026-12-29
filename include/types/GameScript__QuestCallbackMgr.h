@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct GameScript__QuestCallbackMgr {
-    SKD_METHOD long long WaitForQuestStage(int key /* src: GUESS (medium) */, unsigned int arg3 /* src: GUESS (low) */, unsigned int arg4 /* src: GUESS (low) */, unsigned long long arg5 /* src: GUESS (low) */); // sub_1409c6480
+    SKD_METHOD long long WaitForQuestStage(int key /* src: GUESS (medium) */, unsigned int stageIndex /* src: GUESS (low) */, unsigned int callbackFlags /* src: GUESS (low) */, unsigned long long callbackKey /* src: GUESS (low) */); // sub_1409c6480
 };

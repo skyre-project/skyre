@@ -3,6 +3,6 @@
 #include "types/MenuTopicManager.h"
 extern "C" MenuTopicManager* MenuTopicManager_dtor(void* a1, char a2);  // 1405f2520
 
-extern "C" MenuTopicManager* sub_1405f2378(char* a1, char a2) {
-    return MenuTopicManager_dtor(a1 - 8, a2);
+extern "C" MenuTopicManager* sub_1405f2378(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MenuTopicManager_dtor(subobject - 8, deleteFlags);
 }

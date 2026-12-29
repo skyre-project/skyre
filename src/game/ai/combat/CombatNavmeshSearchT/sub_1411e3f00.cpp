@@ -19,6 +19,7 @@ struct Point3 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1411e3f00(BSNavmesh* mesh /* src: GUESS (medium) navmesh data */, float out_unused /* src: GUESS (low) float out param passed to triangle hit */) {
     unsigned int count = mesh->triangles.size;  // src: GUESS (medium) triangle count
     Point3 pt;  // src: GUESS (medium) sampled random point
@@ -34,17 +35,17 @@ extern "C" bool sub_1411e3f00(BSNavmesh* mesh /* src: GUESS (medium) navmesh dat
     const unsigned short* tris = (const unsigned short*)mesh->triangles.data;  // src: GUESS (medium) triangle index array
 
     size_t triOff = (size_t)triIdx * 8;  // src: GUESS (medium) byte offset of chosen triangle
-    size_t i0 = (size_t)tris[triOff + 0] * 3;  // src: GUESS (medium) vertex 0 float index
-    size_t i2 = (size_t)tris[triOff + 2] * 3;  // src: GUESS (medium) vertex 2 float index
-    size_t i1 = (size_t)tris[triOff + 1] * 3;  // src: GUESS (medium) vertex 1 float index
+    size_t firstVertex = (size_t)tris[triOff + 0] * 3;  // src: GUESS (medium) vertex 0 float index
+    size_t thirdVertex = (size_t)tris[triOff + 2] * 3;  // src: GUESS (medium) vertex 2 float index
+    size_t secondVertex = (size_t)tris[triOff + 1] * 3;  // src: GUESS (medium) vertex 1 float index
 
-    float v0x = verts[i0 + 0];  // src: GUESS (medium) vertex 0 X
-    float v0y = verts[i0 + 1];  // src: GUESS (medium) vertex 0 Y
-    float v0z = verts[i0 + 2];  // src: GUESS (medium) vertex 0 Z
+    float v0x = verts[firstVertex + 0];  // src: GUESS (medium) vertex 0 X
+    float v0y = verts[firstVertex + 1];  // src: GUESS (medium) vertex 0 Y
+    float v0z = verts[firstVertex + 2];  // src: GUESS (medium) vertex 0 Z
 
-    float v1x = verts[i1 + 0];  // src: GUESS (medium) vertex 1 X
-    float v1y = verts[i1 + 1];  // src: GUESS (medium) vertex 1 Y
-    float v1z = verts[i1 + 2];  // src: GUESS (medium) vertex 1 Z
+    float v1x = verts[secondVertex + 0];  // src: GUESS (medium) vertex 1 X
+    float v1y = verts[secondVertex + 1];  // src: GUESS (medium) vertex 1 Y
+    float v1z = verts[secondVertex + 2];  // src: GUESS (medium) vertex 1 Z
 
     float minX = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(v1x), _mm_set_ss(v0x)));  // src: GUESS (medium) triangle AABB min X
     float maxX = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(v1x), _mm_set_ss(v0x)));  // src: GUESS (medium) triangle AABB max X
@@ -54,13 +55,13 @@ extern "C" bool sub_1411e3f00(BSNavmesh* mesh /* src: GUESS (medium) navmesh dat
 
     bool found = false;  // src: GUESS (high) success flag
 
-    minX = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(minX), _mm_set_ss(verts[i2 + 0])));
-    maxX = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(maxX), _mm_set_ss(verts[i2 + 0])));
-    minY = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(minY), _mm_set_ss(verts[i2 + 1])));
-    minZ = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(minZ), _mm_set_ss(verts[i2 + 2])));
-    maxY = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(maxY), _mm_set_ss(verts[i2 + 1])));
+    minX = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(minX), _mm_set_ss(verts[thirdVertex + 0])));
+    maxX = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(maxX), _mm_set_ss(verts[thirdVertex + 0])));
+    minY = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(minY), _mm_set_ss(verts[thirdVertex + 1])));
+    minZ = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(minZ), _mm_set_ss(verts[thirdVertex + 2])));
+    maxY = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(maxY), _mm_set_ss(verts[thirdVertex + 1])));
     float maxZ = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(v1z), _mm_set_ss(v0z)));  // src: GUESS (low) triangle Z max
-    maxZ = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(maxZ), _mm_set_ss(verts[i2 + 2])));
+    maxZ = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(maxZ), _mm_set_ss(verts[thirdVertex + 2])));
 
     const float kInvMaxU32 = 2.3283064365386963e-10f;  // 1 / 2^32 scale for random floats
 

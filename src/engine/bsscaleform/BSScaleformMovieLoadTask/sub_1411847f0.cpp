@@ -8,9 +8,9 @@ extern "C" void GFxDrawTextManager_CheckFontStatesChange(void* self);  // 141180
 extern "C" void GFxTextDocView_SetText_4ffd0(GFxTextDocView* self, void* loadEvent, void* eventData);  // 140e4ffd0
 
 // sub_1411847f0: calls sub_141180f60(a1->[0x10]) then tail-calls sub_140e4ffd0(a1->[0x18], a2, a3).
-extern "C" long long sub_1411847f0(GFxDrawTextImpl* self, long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */) {
+extern "C" long long sub_1411847f0(GFxDrawTextImpl* self, long long text /* src: GUESS (low) */, long long textLength /* src: GUESS (low) */) {
     // unk10 holds a pointer-sized handle; release it first (ReleaseProviderHandles)
     GFxDrawTextManager_CheckFontStatesChange(self->unk10);
     // unk18 is the second callee's target object; tail-forward to HandleLoadEvent
-    return ((long long (*)(char*, long long, long long))GFxTextDocView_SetText_4ffd0)((char*)((self->unk18)), arg2, arg3);
+    return ((long long (*)(char*, long long, long long))GFxTextDocView_SetText_4ffd0)((char*)((self->unk18)), text, textLength);
 }

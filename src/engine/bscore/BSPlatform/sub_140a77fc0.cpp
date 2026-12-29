@@ -75,8 +75,9 @@ extern "C" char DAT_1417e16e8[];
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium) */, Rec* key /* src: GUESS (medium) */) {
-    // ONE 0x28 record at retail rsp0-0x90: ids recIds (+0x0), BSString String2/v21 (+0x8), BSString v22/v23 (+0x18);
+    // ONE 0x28 record at retail rsp0-0x90: ids recIds (+0x0), BSString String2/aliasFlags (+0x8), BSString aliasText/aliasTail (+0x18);
     // sub_140584b00 copies all of it, sub_14125ad10 destroys it
     struct {
         unsigned v19[2];
@@ -94,14 +95,14 @@ extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium)
     slf_String2_t0& String2 = *reinterpret_cast<slf_String2_t0*>(slf_String2 + 0x0 + 0x0);
     static_assert(sizeof(slf_String2_t0) <= 0x8, "splitlocal_fix: String2 overruns its retail slot");
     using slf_String2_t1 = int;
-    slf_String2_t1& v21 = *reinterpret_cast<slf_String2_t1*>(slf_String2 + 0x0 + 0x8);
-    static_assert(sizeof(slf_String2_t1) <= 0x4, "splitlocal_fix: v21 overruns its retail slot");
+    slf_String2_t1& aliasFlags = *reinterpret_cast<slf_String2_t1*>(slf_String2 + 0x0 + 0x8);
+    static_assert(sizeof(slf_String2_t1) <= 0x4, "splitlocal_fix: aliasFlags overruns its retail slot");
     auto& v22_s = rec.s3;
     v22_s.a = 0;
     v22_s.b = 0;
-    unsigned long long& v22 = v22_s.a;
-    int& v23 = v22_s.b;
-    char v24[96];
+    unsigned long long& aliasText = v22_s.a;
+    int& aliasTail = v22_s.b;
+    char keyCopyBuf[96];
     Opaque_140a77fc0_tmpCopy* tmpCopy;  // src: GUESS (low)
     void* allocArgs[2];  // src: GUESS (low)
     Struct_140a77fc0_keyCopy* keyCopy;  // src: GUESS (medium)
@@ -113,20 +114,20 @@ extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium)
         BSPlatform_ContentId_dtor(key);
         return;
     }
-    keyCopy = (Struct_140a77fc0_keyCopy*)BSPlatform_ContentId_ContentId_Copy(v24, key);
+    keyCopy = (Struct_140a77fc0_keyCopy*)BSPlatform_ContentId_ContentId_Copy(keyCopyBuf, key);
     if (self->unk28 != 0) {
         for (;;) {
             Struct_140a77fc0_entry* entry = (Struct_140a77fc0_entry*)((char**)self->unk18)[i];  // src: GUESS (medium)
             recIds[0] = entry->unk10;
             recIds[1] = entry->unk14;
             String2 = nullptr;
-            v21 = 0;
+            aliasFlags = 0;
             const char* entryName = entry->unk18 ? (const char*)entry->unk18 : str_Empty_19;  // src: GUESS (medium)
             BSString_Set_0d710(&String2, entryName, 0);
-            v22 = 0;
-            v23 = 0;
+            aliasText = 0;
+            aliasTail = 0;
             const char* entryAlias = entry->unk28 ? (const char*)entry->unk28 : str_Empty_19;  // src: GUESS (low)
-            BSString_Set_0d710(&v22, entryAlias, 0);
+            BSString_Set_0d710(&aliasText, entryAlias, 0);
             const char* entryNameStr = String2 ? String2 : str_Empty_19;  // src: GUESS (low)
             char* keyName = (char*)keyCopy->unk08;  // src: GUESS (medium)
             const char* keyNameStr = keyName ? (const char*)keyName : str_Empty_19;  // src: GUESS (medium)
@@ -158,7 +159,7 @@ extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium)
     tmpCopy = nullptr;
     Struct_140a77fc0_newEntry* newEntry = (Struct_140a77fc0_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
     if (newEntry) {
-        tmpCopy = (Opaque_140a77fc0_tmpCopy*)BSPlatform_ContentId_ContentId_Copy(v24, key);
+        tmpCopy = (Opaque_140a77fc0_tmpCopy*)BSPlatform_ContentId_ContentId_Copy(keyCopyBuf, key);
         newEntry->unk00 = 0;
         newEntry->unk08 = 0;
         BSPlatform_ContentId_ContentId_Copy(&newEntry->unk10, tmpCopy);

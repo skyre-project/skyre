@@ -194,6 +194,7 @@ RunActionAnimationLoadedCallback* RunActionAnimationLoadedCallback::DeletingDtor
 }
 
 // sub_14071dec0  name: RunActionAnimationLoadedCallback::DoAnimationSetLoadedCallback  // src: LE_MAP (?DoAnimationSetLoadedCallback@RunActionAnimationLoadedCallback@@EAEXIAAV?$BSTArray@V?$BSTSmartPointer@V?$Entry@PAVDBData@BShkbHkxDB@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BS..., matched by vtable slot 0x1 of RunActionAnimationLoadedCallback)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_14071dec0: executes TESActionData and handles player power attack state
 void RunActionAnimationLoadedCallback::DoAnimationSetLoadedCallback(unsigned int idx /* src: GUESS (medium) */, clib::BSTArray<void>* pending /* src: GUESS (low) */) {
     SKD_FN(14071dec0);
@@ -202,11 +203,11 @@ void RunActionAnimationLoadedCallback::DoAnimationSetLoadedCallback(unsigned int
         ReturnObjectArrayToPool((char*)pending, 1);
     }
     *(void**)this->unk40 = nullptr;
-    TESObjectREFR* arg20 = this->target;           // src: GUESS (low)
-    TESObjectREFR* arg18 = (TESObjectREFR*)this->source;           // src: GUESS (low)
+    TESObjectREFR* targetRef = this->target;           // src: GUESS (low)
+    TESObjectREFR* sourceRef = (TESObjectREFR*)this->source;           // src: GUESS (low)
     TESForm* form = BGSDefaultObjectManager_GetDefaultObject(this->defaultObjectID); // src: GUESS (medium)
 
-    BGSActionDataLocal actionData(2, (void*)arg18, (void*)form, arg20);
+    BGSActionDataLocal actionData(2, (void*)sourceRef, (void*)form, targetRef);
     BSFixedString_assign_b11e0(&actionData.obj.str1, (char**)&this->animEvent);
     BSFixedString_assign_b11e0(&actionData.obj.str2, (char**)&this->targetAnimEvent);
     actionData.obj.unk20 = this->animObjIdle;

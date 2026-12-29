@@ -52,7 +52,8 @@ __forceinline float Tent(float u /* src: GUESS (medium) */) {
 }
 }
 
-extern "C" void sub_141545fa0(Struct_14101e4e0* a1, float* out /* src: GUESS (medium) */, int rtIndex /* src: GUESS (medium) */,
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141545fa0(Struct_14101e4e0* owner /* src: GUESS (low) */, float* out /* src: GUESS (medium) */, int rtIndex /* src: GUESS (medium) */,
                               float jitterX /* src: GUESS (medium) */, float jitterY /* src: GUESS (medium) */) {
     const unsigned int* rt = (const unsigned int*)(BSGraphics_gRenderTargetManager + (long long)rtIndex * 0x1c);  // src: GUESS (medium)
     float W = (float)(unsigned long long)rt[0];  // src: GUESS (medium)
@@ -65,22 +66,22 @@ extern "C" void sub_141545fa0(Struct_14101e4e0* a1, float* out /* src: GUESS (me
     float hx = jitterX * 0.5f;  // src: GUESS (medium)
     float Whx = W * hx;  // src: GUESS (low)
     float hy = jitterY * 0.5f;  // src: GUESS (medium)
-    float u0 = Whx * g_ConfigureTAA_Execute_float * 0.5f;  // src: GUESS (low)
+    float uNear = Whx * g_ConfigureTAA_Execute_float * 0.5f;  // src: GUESS (low)
     float Hhy = Hf * hy;  // src: GUESS (low)
-    float v0 = g_ConfigureTAA_Execute_float * Hhy * 0.5f;  // src: GUESS (low)
+    float vNear = g_ConfigureTAA_Execute_float * Hhy * 0.5f;  // src: GUESS (low)
     float w[4];  // src: GUESS (medium) bilinear tent weights
-    w[0] = Tent(v0) * Tent(u0);
-    float v1 = g_ConfigureTAA_Execute_float * (Hhy + sy) * 0.5f;  // src: GUESS (low)
-    w[1] = Tent(v1) * Tent(u0);
+    w[0] = Tent(vNear) * Tent(uNear);
+    float vFar = g_ConfigureTAA_Execute_float * (Hhy + sy) * 0.5f;  // src: GUESS (low)
+    w[1] = Tent(vFar) * Tent(uNear);
     float sum = w[0] + w[1];  // src: GUESS (medium) weight total
-    float u1 = (Whx + sx) * g_ConfigureTAA_Execute_float * 0.5f;  // src: GUESS (low)
-    w[2] = Tent(v0) * Tent(u1);
+    float uFar = (Whx + sx) * g_ConfigureTAA_Execute_float * 0.5f;  // src: GUESS (low)
+    w[2] = Tent(vNear) * Tent(uFar);
     sum = sum + w[2];
-    w[3] = Tent(v1) * Tent(u1);
+    w[3] = Tent(vFar) * Tent(uFar);
     sum = sum + w[3];
-    __m128 s4 = _mm_set1_ps(sum);
-    __m128 r = _mm_rcp_ps(s4);
-    __m128 inv = _mm_sub_ps(_mm_add_ps(r, r), _mm_mul_ps(_mm_mul_ps(r, r), s4));
+    __m128 sumVec = _mm_set1_ps(sum);
+    __m128 r = _mm_rcp_ps(sumVec);
+    __m128 inv = _mm_sub_ps(_mm_add_ps(r, r), _mm_mul_ps(_mm_mul_ps(r, r), sumVec));
     __m128 weights = _mm_mul_ps(_mm_loadu_ps(w), inv);
 
     float scx = g_DynamicResolution_Execute_int ? 1.0f : g_DynamicResolution_Execute_float;  // src: GUESS (low)
@@ -112,7 +113,7 @@ extern "C" void sub_141545fa0(Struct_14101e4e0* a1, float* out /* src: GUESS (me
     out[21] = g_pNiCamera->viewFrustum.fFar;
     out[22] = flag;
     out[23] = fTAAEffectThreshold_Display;
-    Struct_14101e4e0* self = a1;  // src: GUESS (medium) object the constants are cached on
+    Struct_14101e4e0* self = owner;  // src: GUESS (medium) object the constants are cached on
     self->unk1C = invW;
     self->unk20 = invH;
     self->unk28 = B;

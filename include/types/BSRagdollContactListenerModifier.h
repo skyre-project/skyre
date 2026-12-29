@@ -110,7 +110,7 @@ struct BSRagdollContactListenerModifier {
     SKD_METHOD void detachListener();                   // sub_140bb26c0
     SKD_METHOD BSRagdollContactListenerModifier* Construct_140bb2790(BSRagdollContactListenerModifier* src /* src: GUESS (medium) */); // sub_140bb2790
     SKD_METHOD BSRagdollContactListenerModifier* Construct_140bb1db0(); // sub_140bb1db0
-    SKD_METHOD long long Activate(RagdollContactModifierHolder* a2); // sub_140bb1fa0
+    SKD_METHOD long long Activate(RagdollContactModifierHolder* holder /* src: GUESS (high) */); // sub_140bb1fa0
     SKD_METHOD bool isValid(void* a2__p);               // sub_140bb1fe0
     SKD_METHOD long long contactPointCallback(void* ctx__p); // sub_140bb2470
 };

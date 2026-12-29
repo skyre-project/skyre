@@ -615,6 +615,7 @@ BGSSynchronizedAnimationInstance* BGSSynchronizedAnimationInstance::DeletingDtor
 }
 
 // sub_14054e170  name: BGSSynchronizedAnimationInstance::AreCharacterMarksValid  // src: LE_MAP (?AreCharacterMarksValid@BGSSynchronizedAnimationInstance@@QAE_NXZ, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 9.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14054e170: updates paired reference transforms and Havok positions across a handle/node entry table
 bool BGSSynchronizedAnimationInstance::AreCharacterMarksValid() {
     SKD_FN(14054e170);
@@ -667,35 +668,35 @@ bool BGSSynchronizedAnimationInstance::AreCharacterMarksValid() {
     __m128 basePos;
     __m128 baseRot;
     if (ref1.p) {
-        TransformOut t1;
-        *(uint64_t*)&t1.x = 0;
-        *(uint32_t*)&t1.z = 0;
-        ((TESObjectREFR*)ref1.p)->GetTransform(&t1);
-        float px = t1.x;
-        float py = t1.y;
-        float pz = t1.z;
+        TransformOut baseTransform;
+        *(uint64_t*)&baseTransform.x = 0;
+        *(uint32_t*)&baseTransform.z = 0;
+        ((TESObjectREFR*)ref1.p)->GetTransform(&baseTransform);
+        float px = baseTransform.x;
+        float py = baseTransform.y;
+        float pz = baseTransform.z;
         basePos = _mm_setr_ps(px, py, pz, 0.0f);
 
         float q[4];
-        NiQuaternion_FromRotation(q, t1.m);
+        NiQuaternion_FromRotation(q, baseTransform.m);
         baseRot = _mm_setr_ps(q[1], q[2], q[3], q[0]);
     }
 
     char buf1[80];
     hkbContext_ctor(buf1, foundName, nullptr, nullptr, 0);
-    QTransform qt1;
-    unsigned char pairOk = BSSynchronizedClipGenerator_computeStartMarkMS((char*)anchor, buf1, (long long)&qt1);  // src: GUESS (low)
+    QTransform anchorClipTransform;
+    unsigned char pairOk = BSSynchronizedClipGenerator_computeStartMarkMS((char*)anchor, buf1, (long long)&anchorClipTransform);  // src: GUESS (low)
 
-    __m128 invPos = _mm_xor_ps(InvRotateVec(qt1.rot, qt1.pos), kMask_AllS);
+    __m128 invPos = _mm_xor_ps(InvRotateVec(anchorClipTransform.rot, anchorClipTransform.pos), kMask_AllS);
 
     ScrapArr visited;
     {
-        AllocFunc af1 = {((void**)vtbl_1417efb40), &visited};
-        BSTArrayBase_InitialReserve(&visited.size, (void***)&af1, 3, 4);
+        AllocFunc reserveAllocator = {((void**)vtbl_1417efb40), &visited};
+        BSTArrayBase_InitialReserve(&visited.size, (void***)&reserveAllocator, 3, 4);
     }
     {
-        AllocFunc af2 = {((void**)vtbl_1417efb40), &visited};
-        unsigned int idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14054e170* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&visited.size, (IAllocatorFunctor_14054e170*)&af2, visited.cap, 4);
+        AllocFunc addAllocator = {((void**)vtbl_1417efb40), &visited};
+        unsigned int idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14054e170* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&visited.size, (IAllocatorFunctor_14054e170*)&addAllocator, visited.cap, 4);
         if (idx != 0xFFFFFFFF)
             visited.data[idx] = foundHandle;
     }
@@ -728,20 +729,20 @@ bool BGSSynchronizedAnimationInstance::AreCharacterMarksValid() {
 
                 char buf2[80];
                 hkbContext_ctor(buf2, cur->name, nullptr, nullptr, 0);
-                QTransform qt2;
-                unsigned char ok2 = BSSynchronizedClipGenerator_computeStartMarkMS(cur->node, buf2, (long long)&qt2);
+                QTransform entryClipTransform;
+                unsigned char entryOk = BSSynchronizedClipGenerator_computeStartMarkMS(cur->node, buf2, (long long)&entryClipTransform);
 
-                TransformOut t2;
-                *(uint64_t*)&t2.x = 0;
-                *(uint32_t*)&t2.z = 0;
-                TESObjectREFR* r2 = (TESObjectREFR*)(ref2.p);
-                r2->GetTransform(&t2);
+                TransformOut entryTransform;
+                *(uint64_t*)&entryTransform.x = 0;
+                *(uint32_t*)&entryTransform.z = 0;
+                TESObjectREFR* entryRef = (TESObjectREFR*)(ref2.p);
+                entryRef->GetTransform(&entryTransform);
 
-                __m128 relPos = _mm_add_ps(qt2.pos, RotateVec(qt2.rot, invPos));
+                __m128 relPos = _mm_add_ps(entryClipTransform.pos, RotateVec(entryClipTransform.rot, invPos));
                 __m128 worldPos = _mm_add_ps(basePos, RotateVec(baseRot, relPos));
 
-                TESObjectREFR* refr = (TESObjectREFR*)((((char*)r2)[0x1A] == 0x3E) ? ((char*)r2) : nullptr);
-                if (refr && ok2) {
+                TESObjectREFR* refr = (TESObjectREFR*)((((char*)entryRef)[0x1A] == 0x3E) ? ((char*)entryRef) : nullptr);
+                if (refr && entryOk) {
                     float posArg[3];
                     *(uint64_t*)&posArg[0] = 0;
                     *(uint32_t*)&posArg[2] = 0;
@@ -767,16 +768,16 @@ bool BGSSynchronizedAnimationInstance::AreCharacterMarksValid() {
                             allOk = true;
                         }
 
-                        AllocFunc af3 = {((void**)vtbl_1417efb40), &visited};
-                        unsigned int idx2 = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14054e170* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&visited.size, (IAllocatorFunctor_14054e170*)&af3, visited.cap, 4);
-                        af3.vftable = ((void**)vtbl_1417e1408);
+                        AllocFunc visitAllocator = {((void**)vtbl_1417efb40), &visited};
+                        unsigned int idx2 = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14054e170* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&visited.size, (IAllocatorFunctor_14054e170*)&visitAllocator, visited.cap, 4);
+                        visitAllocator.vftable = ((void**)vtbl_1417e1408);
                         if (idx2 != 0xFFFFFFFF)
                             visited.data[idx2] = cur->handle;
                     }
                 }
                 vSize = visited.size;
                 vData = visited.data;
-                pairOk = ok2;
+                pairOk = entryOk;
             }
         }
         ++cur;

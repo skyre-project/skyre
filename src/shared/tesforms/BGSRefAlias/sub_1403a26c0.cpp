@@ -27,6 +27,7 @@ struct Map {
 };
 }
 extern "C" void* BSTScatterTable_Resize_a3f30(void*);  // 1403a3f30
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1403a26c0(Map* m /* src: GUESS (medium) */, const u64* key /* src: GUESS (medium) */, const Val* val /* src: GUESS (medium) */) {
     unsigned h;  // src: GUESS (medium) (hash of key)
     BSCRC32_CRC_8Bytes(&h, *key);
@@ -59,9 +60,9 @@ extern "C" bool sub_1403a26c0(Map* m /* src: GUESS (medium) */, const u64* key /
                 --m->free;
             }
             if (f) {
-                unsigned h2[4];  // src: GUESS (low) (hash output scratch for displaced key)
-                BSCRC32_CRC_8Bytes(h2, e->key);
-                Entry* home = &tbl[(m->cap - 1) & h2[0]];  // src: GUESS (medium) (home bucket of displaced entry)
+                unsigned homeHash[4];  // src: GUESS (low) (hash output scratch for displaced key)
+                BSCRC32_CRC_8Bytes(homeHash, e->key);
+                Entry* home = &tbl[(m->cap - 1) & homeHash[0]];  // src: GUESS (medium) (home bucket of displaced entry)
                 if (e == home) {
                     new (f) Entry(*key, *val, e->next);
                     e->next = f;

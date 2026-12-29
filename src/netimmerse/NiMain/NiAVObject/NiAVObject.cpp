@@ -966,6 +966,7 @@ L11:
 }
 
 // sub_1402f7090  name: AnimationUtils::SetBipTransform  // src: FO4_PDB (?SetBipTransform@AnimationUtils@@YAXPEAVNiAVObject@@0AEAVNiPoint3@@_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.0, 6.8 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1402f7090: updates a transform/state record from a node's matrix (or a2 fallback) and optionally notifies via vtable +0x180.
 void NiAVObject::sub_1402f7090(NiAVObject* nodeRef /* src: GUESS (medium) */, float* outDelta /* src: GUESS (medium) */, char notify /* src: GUESS (medium) */) {
     SKD_FN(1402f7090);
@@ -979,78 +980,78 @@ void NiAVObject::sub_1402f7090(NiAVObject* nodeRef /* src: GUESS (medium) */, fl
                 float quatIn[4];  // src: GUESS (low)
                 unsigned char scratch[16];  // src: GUESS (low)
                 float matBuf[9];    // 3x3 matrix: sub_1402fbdf0 writes +0x20 (src: GUESS (low))
-                int v28;
+                int matFlags;
                 Opaque_1402f7090_p* p = (Opaque_1402f7090_p*)collObj->GetPosition(quatIn);
-                __m128 v12 = _mm_loadu_ps((float*)p);
-                float f0 = _mm_cvtss_f32(v12);
-                float f1 = _mm_cvtss_f32(_mm_shuffle_ps(v12, v12, 0x55));
-                float f2 = _mm_cvtss_f32(_mm_shuffle_ps(v12, v12, 0xAA));
-                float v32 = f2;
-                float v31 = f2 * 69.991249f;
-                float v29 = f0 * 69.991249f;
-                float v30 = f1 * 69.991249f;
-                float* v14 = (float*)collObj->GetRotation(scratch);  // src: GUESS (low)
-                quatIn[1] = v14[0];
-                quatIn[2] = v14[1];
-                quatIn[3] = v14[2];
-                quatIn[0] = v14[3];
+                __m128 posVec = _mm_loadu_ps((float*)p);
+                float posX = _mm_cvtss_f32(posVec);
+                float posY = _mm_cvtss_f32(_mm_shuffle_ps(posVec, posVec, 0x55));
+                float posZ = _mm_cvtss_f32(_mm_shuffle_ps(posVec, posVec, 0xAA));
+                float unusedPosZ = posZ;
+                float scaledZ = posZ * 69.991249f;
+                float scaledX = posX * 69.991249f;
+                float scaledY = posY * 69.991249f;
+                float* rotVec = (float*)collObj->GetRotation(scratch);  // src: GUESS (low)
+                quatIn[1] = rotVec[0];
+                quatIn[2] = rotVec[1];
+                quatIn[3] = rotVec[2];
+                quatIn[0] = rotVec[3];
                 NiQuaternion_ToRotation(quatIn, matBuf);  // src: GUESS (low)
-                v28 = *(int*)&matBuf[4];
-                (void)v32;
-                __m128 v22 = _mm_loadu_ps(&matBuf[4]);  // src: GUESS (low)
-                __m128 v23 = _mm_loadu_ps(&matBuf[0]);  // src: GUESS (low)
-                float v18 = v31;
-                float v19 = v30;
-                float v20 = v29;
-                int v21 = v28;
-                if (notify) v18 = *(float*)((char*)this + 0x74);
-                outDelta[0] = v20;
-                outDelta[1] = v19;
-                outDelta[2] = v18;
-                outDelta[0] = v20 - *(float*)((char*)this + 0x6C);
-                outDelta[1] = v19 - *(float*)((char*)this + 0x70);
-                outDelta[2] = v18 - *(float*)((char*)this + 0x74);
-                *(float*)((char*)this + 0x6C) = v20;
-                *(float*)((char*)this + 0x70) = v19;
-                *(float*)((char*)this + 0x74) = v18;
-                _mm_storeu_ps((float*)((char*)this + 0x48), v23);
-                _mm_storeu_ps((float*)((char*)this + 0x58), v22);
-                *(int*)((char*)this + 0x68) = v21;
+                matFlags = *(int*)&matBuf[4];
+                (void)unusedPosZ;
+                __m128 rotBlockHi = _mm_loadu_ps(&matBuf[4]);  // src: GUESS (low)
+                __m128 rotBlockLo = _mm_loadu_ps(&matBuf[0]);  // src: GUESS (low)
+                float deltaZ = scaledZ;
+                float deltaY = scaledY;
+                float deltaX = scaledX;
+                int matFlagBits = matFlags;
+                if (notify) deltaZ = *(float*)((char*)this + 0x74);
+                outDelta[0] = deltaX;
+                outDelta[1] = deltaY;
+                outDelta[2] = deltaZ;
+                outDelta[0] = deltaX - *(float*)((char*)this + 0x6C);
+                outDelta[1] = deltaY - *(float*)((char*)this + 0x70);
+                outDelta[2] = deltaZ - *(float*)((char*)this + 0x74);
+                *(float*)((char*)this + 0x6C) = deltaX;
+                *(float*)((char*)this + 0x70) = deltaY;
+                *(float*)((char*)this + 0x74) = deltaZ;
+                _mm_storeu_ps((float*)((char*)this + 0x48), rotBlockLo);
+                _mm_storeu_ps((float*)((char*)this + 0x58), rotBlockHi);
+                *(int*)((char*)this + 0x68) = matFlagBits;
                 if (notify) {
                     this->UpdateWorldLoc();
-                    long long v24 = *((long long*)this);
+                    long long vtablePtr = *((long long*)this);
                     float v32o[2];
                     v32o[0] = 0.0f;
                     *(int*)&v32o[1] = 0;
-                    (*(void (**)(void*, void*))(*(char**)v24 + 0x180))(this, v32o);
+                    (*(void (**)(void*, void*))(*(char**)vtablePtr + 0x180))(this, v32o);
                 }
             } else {
-                __m128 v23 = _mm_loadu_ps((float*)((long long)nodeRef + 0x7C));
-                __m128 v22 = _mm_loadu_ps((float*)((long long)nodeRef + 0x8C));
-                int v21 = *(int*)((long long)nodeRef + 0x9C);
-                float v20 = *(float*)((long long)nodeRef + 0xA0);
-                float v19 = *(float*)((long long)nodeRef + 0xA4);
-                float v18 = *(float*)((long long)nodeRef + 0xA8);
-                if (notify) v18 = *(float*)((char*)this + 0x74);
-                outDelta[0] = v20;
-                outDelta[1] = v19;
-                outDelta[2] = v18;
-                outDelta[0] = v20 - *(float*)((char*)this + 0x6C);
-                outDelta[1] = v19 - *(float*)((char*)this + 0x70);
-                outDelta[2] = v18 - *(float*)((char*)this + 0x74);
-                *(float*)((char*)this + 0x6C) = v20;
-                *(float*)((char*)this + 0x70) = v19;
-                *(float*)((char*)this + 0x74) = v18;
-                _mm_storeu_ps((float*)((char*)this + 0x48), v23);
-                _mm_storeu_ps((float*)((char*)this + 0x58), v22);
-                *(int*)((char*)this + 0x68) = v21;
+                __m128 rotBlockLo = _mm_loadu_ps((float*)((long long)nodeRef + 0x7C));
+                __m128 rotBlockHi = _mm_loadu_ps((float*)((long long)nodeRef + 0x8C));
+                int matFlagBits = *(int*)((long long)nodeRef + 0x9C);
+                float deltaX = *(float*)((long long)nodeRef + 0xA0);
+                float deltaY = *(float*)((long long)nodeRef + 0xA4);
+                float deltaZ = *(float*)((long long)nodeRef + 0xA8);
+                if (notify) deltaZ = *(float*)((char*)this + 0x74);
+                outDelta[0] = deltaX;
+                outDelta[1] = deltaY;
+                outDelta[2] = deltaZ;
+                outDelta[0] = deltaX - *(float*)((char*)this + 0x6C);
+                outDelta[1] = deltaY - *(float*)((char*)this + 0x70);
+                outDelta[2] = deltaZ - *(float*)((char*)this + 0x74);
+                *(float*)((char*)this + 0x6C) = deltaX;
+                *(float*)((char*)this + 0x70) = deltaY;
+                *(float*)((char*)this + 0x74) = deltaZ;
+                _mm_storeu_ps((float*)((char*)this + 0x48), rotBlockLo);
+                _mm_storeu_ps((float*)((char*)this + 0x58), rotBlockHi);
+                *(int*)((char*)this + 0x68) = matFlagBits;
                 if (notify) {
                     this->UpdateWorldLoc();
-                    long long v24 = *((long long*)this);
+                    long long vtablePtr = *((long long*)this);
                     float v32o[2];
                     v32o[0] = 0.0f;
                     *(int*)&v32o[1] = 0;
-                    (*(void (**)(void*, void*))(*(char**)v24 + 0x180))(this, v32o);
+                    (*(void (**)(void*, void*))(*(char**)vtablePtr + 0x180))(this, v32o);
                 }
             }
         }
@@ -1837,23 +1838,24 @@ unsigned long long NiAVObject::SetRigidBodyFlagRecursive(unsigned char* value /*
 }
 
 // sub_14106b870  name: NiAVObject::SetCollisionFlagRecursive  // src: GUESS (confidence: medium) (sets bit 0x40 on the collision sub-object, then recurses over NiNode children with the same flag poi)
-// sub_14106b870 -- recursive flag set: the sub-object at p1+0x40 (vt[18]) gets bit 6 (0x40) set in its +0x18 word;
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14106b870 -- recursive flag set: the sub-object at selfNode+0x40 (vt[18]) gets bit 6 (0x40) set in its +0x18 word;
 // then, unless the flag dword is 2, the children are walked with the same flag pointer (early out on 1).
 // Returns the last recursion result (or the flag when no children). Partial: transcribed from the decompiled
 // control flow.
-unsigned int NiAVObject::SetCollisionFlagRecursive(unsigned int* p2) {
+unsigned int NiAVObject::SetCollisionFlagRecursive(unsigned int* flagPtr /* src: GUESS (medium) */) {
     SKD_FN(14106b870);
-    NiAVObject* p1 = this;
-    NiAVObject* const self = p1;  // src: GUESS (high) -- p1 viewed as the NiAVObject being walked
+    NiAVObject* selfNode = this;
+    NiAVObject* const self = selfNode;  // src: GUESS (high) -- selfNode viewed as the NiAVObject being walked
   unsigned int result = 0;  // src: GUESS (medium) -- running recursion result
   unsigned int childResult;  // src: GUESS (medium) -- result of the child recursion
-  if (p1 == 0) return 0;
+  if (selfNode == 0) return 0;
   NiCollisionObject* collision = self->collisionObject;  // src: GUESS (high) -- collision object at +0x40
   if (collision != 0) {
     Struct_1406b8be0_flagged* subObject = (Struct_1406b8be0_flagged*)collision->AsBhkNiCollisionObject();  // src: GUESS (medium) -- vt[18] result
     if (subObject != 0) subObject->unk18 = subObject->unk18 | 0x40;
   }
-  result = *p2;
+  result = *flagPtr;
   if (result == 2) return 0;
   NiNode* node = self->AsNode();  // src: GUESS (medium) -- vt[3] AsNode
   if (node == 0) return result;
@@ -1864,7 +1866,7 @@ unsigned int NiAVObject::SetCollisionFlagRecursive(unsigned int* p2) {
   do {
     if (result == 1) return 1;
     NiAVObject* child = (NiAVObject*)*(void**)((char*)node->children.data + offset);  // src: GUESS (medium) -- child pointer
-    childResult = child->SetCollisionFlagRecursive(p2);
+    childResult = child->SetCollisionFlagRecursive(flagPtr);
     result = childResult;
     offset += 8;
     ++index;
@@ -2128,12 +2130,13 @@ void NiAVObject::Update(NiUpdateData* data /* src: GUESS (medium) */) {
 }
 
 // sub_140ee0970  name: NiAVObject::UpdateSelected  // src: FO4_PDB (order: between 140ee0930 and 140ee09b0; position, no other candidate close, 2 direct neighbours paired; FO4 size 79, here 51)
-// sub_140ee0970 -- call virtual vtbl+0x168(self, a2, 0), then if member at +0x30 exists tail-call its virtual vtbl+0x1e8.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140ee0970 -- call virtual vtbl+0x168(self, passData, 0), then if member at +0x30 exists tail-call its virtual vtbl+0x1e8.
 void NiAVObject::UpdateSelected(void* a2__p) {
     SKD_FN(140ee0970);
     NiAVObject* self = this;
-    Opaque_140ee0970_a2* a2 = (Opaque_140ee0970_a2*)a2__p;
-  ((NiAVObject*)self)->UpdateSelectedDownwardPass(a2, 0);
+    Opaque_140ee0970_a2* passData = (Opaque_140ee0970_a2*)a2__p;
+  ((NiAVObject*)self)->UpdateSelectedDownwardPass(passData, 0);
   BSFadeNode* o = (BSFadeNode*)self->parent;  // src: GUESS (confidence: medium) (read off the code: vcall BSFadeNode)
   if (o) o->UpdateUpwardPass();
 }

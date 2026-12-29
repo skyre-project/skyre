@@ -1,5 +1,6 @@
 // BSResource__CacheDrive__CacheContext: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource__CacheDrive__CacheContext.h
+// locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/BSResource__CacheDrive__CacheContext.h"
 #include "types/Struct_140ed8ab0.h"
 #include <windows.h>
@@ -14,12 +15,12 @@ void BSResource__CacheDrive__CacheContext::TestProgress() {
     volatile long* flagPtr = *(volatile long**)&self->ruiPauseFlags;  // src: GUESS (medium) (state flag pointer at +0x48)
     if ((*flagPtr & 1) != 0) {
         // Set the waiter bit (2) with a CAS loop before releasing the mutex.
-        volatile long* p1 = *(volatile long**)&self->ruiPauseFlags;  // src: GUESS (medium) (same flag pointer)
-        _m_prefetchw(p1);
+        volatile long* setFlagPtr = *(volatile long**)&self->ruiPauseFlags;  // src: GUESS (medium) (same flag pointer)
+        _m_prefetchw(setFlagPtr);
         long old1;  // src: GUESS (medium) (snapshot for CAS loop)
         do {
-            old1 = *p1;
-        } while (_InterlockedCompareExchange(p1, old1 | 2, old1) != old1);
+            old1 = *setFlagPtr;
+        } while (_InterlockedCompareExchange(setFlagPtr, old1 | 2, old1) != old1);
 
         ReleaseMutex((HANDLE)self->blockingMutex);
 
@@ -31,11 +32,11 @@ void BSResource__CacheDrive__CacheContext::TestProgress() {
         WaitForSingleObject((HANDLE)self->blockingMutex, 0xFFFFFFFF);
 
         // Clear the waiter bit (2) again with a CAS loop.
-        volatile long* p2 = *(volatile long**)&self->ruiPauseFlags;  // src: GUESS (medium) (same flag pointer)
-        _m_prefetchw(p2);
+        volatile long* clearFlagPtr = *(volatile long**)&self->ruiPauseFlags;  // src: GUESS (medium) (same flag pointer)
+        _m_prefetchw(clearFlagPtr);
         long old2;  // src: GUESS (medium) (snapshot for CAS loop)
         do {
-            old2 = *p2;
-        } while (_InterlockedCompareExchange(p2, old2 & ~2, old2) != old2);
+            old2 = *clearFlagPtr;
+        } while (_InterlockedCompareExchange(clearFlagPtr, old2 & ~2, old2) != old2);
     }
 }

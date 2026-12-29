@@ -21,11 +21,11 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
 extern "C" void BSSoundCategoryHandle_Pause(void* a, unsigned short v);  // 140cd48f0
 
-extern "C" char sub_140352030(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* arg7 /* src: GUESS (low) */, unsigned* auiOffset /* name src: FO4_PDB */) {
+extern "C" char sub_140352030(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* arg7 /* src: GUESS (low) */, unsigned* auiOffset /* name src: FO4_PDB */) {
     float fseconds /* name src: FO4_PDB */;  // name was: timedValue (GUESS medium) clamped to [0,60] then scaled x1000
     char buf[16];  // src: GUESS (medium) output buffer passed to 0cd48e0/48f0
     fseconds = 1.0f;
-    if (Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, arg3, apContainer, apScript, apScriptLocals, &fseconds)) {
+    if (Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, reference, apContainer, apScript, apScriptLocals, &fseconds)) {
         // 0x91 is the lookup id for the target form
         TESForm* form = BGSDefaultObjectManager_GetDefaultObject(0x91);  // src: GUESS (medium) form fetched by id 0x91
         if (form) {

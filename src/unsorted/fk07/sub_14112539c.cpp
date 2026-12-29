@@ -3,6 +3,6 @@
 struct Opaque_14112539c_a1;
 extern "C" void* hkCpuWorldGetClosestPointsCollector_dtor(void* a1, char a2);  // 1411253f0
 
-extern "C" void* sub_14112539c(Opaque_14112539c_a1* a1, char a2) {
-    return hkCpuWorldGetClosestPointsCollector_dtor((char*)a1 - 8, a2);
+extern "C" void* sub_14112539c(Opaque_14112539c_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkCpuWorldGetClosestPointsCollector_dtor((char*)subobject - 8, deleteFlags);
 }

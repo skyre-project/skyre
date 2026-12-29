@@ -28,13 +28,13 @@ extern "C" char DAT_14183dd98[];
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" char sub_140360900(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* scriptOffset /* src: GUESS (medium) */) {
+extern "C" char sub_140360900(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* scriptOffset /* src: GUESS (medium) */) {
     TESForm* target = 0;  // src: GUESS (medium)
     if (form->formType == 0x3E)
         target = form;
     if (target) {
         int parsedValue;  // src: GUESS (low)
-        char parsed = Script_ParseParameters(self, (char*)data, scriptOffset, form, a4, a5, a6, &parsedValue);  // src: GUESS (high)
+        char parsed = Script_ParseParameters(self, (char*)data, scriptOffset, form, secondRef, scriptObj, locals, &parsedValue);  // src: GUESS (high)
         if (!parsed)
             return parsed;  // src: GUESS (low)
         Actor* actor = (Actor*)RTDynamicCast_a97da(form, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (medium)

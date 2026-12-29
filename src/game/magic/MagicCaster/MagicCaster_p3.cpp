@@ -292,14 +292,14 @@ struct LaunchData {
 }
 
 // sub_1405ca260  name: MagicCaster::CastSpell  // src: LE_MAP (?CastSpell@MagicCaster@@QAE_NPAVMagicItem@@PAVTESObjectREFR@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1405ca260 -- begin loading/attaching the 3D for the reference param_1 with options param_4.
+// sub_1405ca260 -- begin loading/attaching the 3D for the reference param_1 with options flags.
 // Caches a derived id (sub_140151780 over the owner from vfunc 0x60) into +0x38, marks visibility
 // (vfunc 0xb8) from sub_1406d6b30, optionally remaps it (vfunc 0xb0 -> sub_1404221c0). If the request
-// is still pending (sub_140151330 false) it builds a load descriptor {param_1, param_3, 0xffff, flags}
+// is still pending (sub_140151330 false) it builds a load descriptor {param_1, target, 0xffff, flags}
 // and, unless the skip bit (2) is set, kicks the async load when no handle is present yet (+0x28):
 // sets state 1, fires vfunc 0x18, and on a fresh non-culled owner enqueues the job through the global
 // manager DAT_1431dfd00 (thread-safe-initialized) via sub_1405339b0. Returns whether work was started.
-bool MagicCaster::CastSpell(MagicItem* spell /* src: GUESS (medium) */, Actor* param_3, unsigned char param_4) {
+bool MagicCaster::CastSpell(MagicItem* spell /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(1405ca260);
     Actor* owner = this->GetCasterAsActor();  // src: GUESS (medium)
     float totalValue = spell->CalculateTotalGoldValue(owner);  // src: GUESS (medium)
@@ -335,9 +335,9 @@ bool MagicCaster::CastSpell(MagicItem* spell /* src: GUESS (medium) */, Actor* p
         unsigned char d;
     } loc;  // src: GUESS (medium)
     loc.c = 0xffff;
-    loc.d = (loc.d & 0xf8) | param_4;
+    loc.d = (loc.d & 0xf8) | flags;
     loc.a = this;
-    loc.b = param_3;
+    loc.b = target;
     PermanentMagicFunctor_func(&loc, spell);
 
     if ((loc.d & 2) != 0) return true;
@@ -348,7 +348,7 @@ bool MagicCaster::CastSpell(MagicItem* spell /* src: GUESS (medium) */, Actor* p
     }
 
     this->SetCurrentSpell((SpellItem*)spell);
-    this->SetDesiredTarget(param_3);
+    this->SetDesiredTarget(target);
     this->state = 1;
     this->RequestCastImpl();
 
@@ -357,7 +357,7 @@ bool MagicCaster::CastSpell(MagicItem* spell /* src: GUESS (medium) */, Actor* p
         Actor* liveOwner = this->GetCasterAsActor();  // src: GUESS (low)
         if (liveOwner != nullptr && liveOwner->IsInActiveCombat() == 0) {
             BGSLocation* location = liveOwner->GetCurrentLocation();  // src: GUESS (medium)
-            BGSCastMagicEvent_ctor(&loc, liveOwner, param_3, location, spell);
+            BGSCastMagicEvent_ctor(&loc, liveOwner, target, location, spell);
             _Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
             if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
                 BGSStoryEventManager_ctor_32f90(&g_BGSStoryEventManager);
@@ -387,6 +387,7 @@ void MagicCaster::CastWornEnchantment(MagicItem* spell /* src: GUESS (medium) */
 }
 
 // sub_1405ca880  name: MagicCaster::ReleaseCast  // src: FO4_PDB (MagicCaster::ReleaseCast, callerprop (fixpoint) sim 0.77)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405ca880 -- try to start/advance an interaction on the +0x28 target: run vcall 0x50 probe + sub_1405caca0; on success update state/timers, else report failure
 bool MagicCaster::ReleaseCast(TESBoundObject* a, char b) {
     SKD_FN(1405ca880);
@@ -429,8 +430,8 @@ bool MagicCaster::ReleaseCast(TESBoundObject* a, char b) {
     long long casterActor = (long long)this->GetCasterAsActor();  // src: GUESS (medium) (GetCasterAsActor)
     TESForm* avEffect = spell->GetAVEffect();  // src: GUESS (medium) (MagicItem::GetAVEffect result)
     int spellType = spell->GetSpellType();  // src: GUESS (low) (type returned by vcall 0x298)
-    bool is8 = (spellType == 8);  // src: GUESS (low) (spell type 8 special case)
-    if (casterActor != 0 && avEffect != 0 && !is8) {
+    bool isFoodType = (spellType == 8);  // src: GUESS (low) (spell type 8 special case)
+    if (casterActor != 0 && avEffect != 0 && !isFoodType) {
         TESForm* effectSetting = MagicSystem_GetMagicFailureSound(spellType);  // src: GUESS (low) (magic failure sound lookup)
         if (effectSetting != 0) {
             char loc[28];
@@ -439,7 +440,7 @@ bool MagicCaster::ReleaseCast(TESBoundObject* a, char b) {
     }
     void* hudMessage = MagicSystem_GetCannotCastString(ereason);  // src: GUESS (low) (cannot-cast string handle)
     if (casterActor != 0 && casterActor == TESObjectREFR_pPlayerRefr) {
-        if (is8) {
+        if (isFoodType) {
             if (spell->IsFood() == 0) goto L_skip;
         }
         SendHUDMessage_ShowHUDMessage(hudMessage, 0, true);

@@ -22,11 +22,11 @@ extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, 
 extern "C" void* TESQuest_GetObjective(TESQuest* obj, int idx);  // 1403cff90
 extern "C" void BGSQuestObjective_SetState(void* p, int v);  // 14039b500
 
-extern "C" char sub_140361c70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
+extern "C" char sub_140361c70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
     unsigned int idx = 0;  // src: GUESS (medium) (index passed to sub_1403cff90)
     int hasTarget = 0;  // src: GUESS (low) (selects the branch on sub_14039b500 value)
     Struct_140361c70_obj* obj = 0;  // src: GUESS (medium) (object written by ParseParameters)
-    char ok = Script_ParseParameters((char*)self, (char*)data, (unsigned*)off, a3, (long long)a4, a5, (long long)script, &obj, &idx, &hasTarget);  // src: GUESS (low)
+    char ok = Script_ParseParameters((char*)self, (char*)data, (unsigned*)off, reference, (long long)secondRef, scriptObj, (long long)script, &obj, &idx, &hasTarget);  // src: GUESS (low)
     if (ok) {
         if (obj) {
             TESQuestObjective* entry = (TESQuestObjective*)TESQuest_GetObjective((TESQuest*)obj, idx);  // src: GUESS (medium) (resolved sub-entry of obj)

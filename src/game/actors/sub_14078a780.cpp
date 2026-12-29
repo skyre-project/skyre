@@ -15,7 +15,7 @@ struct Struct_14078a780_entry {
 static_assert(sizeof(Struct_14078a780_entry) == 0x8, "Struct_14078a780_entry layout");
 }
 
-extern "C" void sub_14078a780(Struct_140788a30* self, u64* p2 /* src: GUESS (low) */) {
+extern "C" void sub_14078a780(Struct_140788a30* self, u64* matchKey /* src: GUESS (low) */) {
     SpinG33b lk((char*)&self->unk120);
     unsigned count = self->unk118;  // src: GUESS (medium) (array length at +0x118)
     if (count != 0) {
@@ -24,7 +24,7 @@ extern "C" void sub_14078a780(Struct_140788a30* self, u64* p2 /* src: GUESS (low
         for (; it != end; it++) {
             Struct_14078a780_entry* entry = (Struct_14078a780_entry*)*it;  // src: GUESS (medium) (element pointer)
             if (entry != 0 && ((char (*)(void*))(*(const ReferenceEffect_vtbl**)entry)->GetStackable)(entry) != 0 &&  // class: RECORDED (receiver seen in the original game)
-                ((char (*)(void*, unsigned long long))(*(const ReferenceEffect_vtbl**)entry)->GetStackableMatch)(entry, *p2) != 0)  // class: RECORDED (receiver seen in the original game)
+                ((char (*)(void*, unsigned long long))(*(const ReferenceEffect_vtbl**)entry)->GetStackableMatch)(entry, *matchKey) != 0)  // class: RECORDED (receiver seen in the original game)
                 ((void (*)(void*))(*(const ReferenceEffect_vtbl**)entry)->Pop)(entry);  // class: RECORDED (receiver seen in the original game)
         }
     }

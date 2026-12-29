@@ -49,6 +49,7 @@ struct Struct_140a6bbb0_fn {
     void* vtbl;                         // 00
     BArr* owner;                        // 08
 };
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140a6bbb0(BArr* srcArr /* src: GUESS (medium) */, BArr* dstArr /* src: GUESS (medium) */) {
     unsigned srcSize = srcArr->size;  // src: GUESS (medium)
     if (dstArr->size >= srcSize) {
@@ -101,20 +102,20 @@ extern "C" char sub_140a6bbb0(BArr* srcArr /* src: GUESS (medium) */, BArr* dstA
     char result;  // src: GUESS (medium)
     if (cap < srcArr->size) {
         // the functor is ONE {vtable, array} pair (retail stores a2 at functor+8; the halves were separate locals)
-        Struct_140a6bbb0_fn vt0 = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, dstArr};  // src: GUESS (medium)
-        result = BSTArrayBase_SetAllocSize(&dstArr->size, &vt0, cap, srcArr->size, 8);
+        Struct_140a6bbb0_fn allocFunctor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, dstArr};  // src: GUESS (medium)
+        result = BSTArrayBase_SetAllocSize(&dstArr->size, &allocFunctor, cap, srcArr->size, 8);
         if (!result)
             return result;
     }
     unsigned dstSize2 = dstArr->size;  // src: GUESS (medium)
-    unsigned i2 = 0;  // src: GUESS (medium)
+    unsigned copyIndex = 0;  // src: GUESS (medium)
     unsigned srcCount = srcArr->size;  // src: GUESS (medium)
     if (srcCount) {
         void** srcPtr = srcArr->data;  // src: GUESS (medium)
         void** srcPtrEnd = srcPtr + srcCount;  // src: GUESS (medium)
         if (srcArr->data != srcPtrEnd) {
             do {
-                if (i2 >= dstSize2) {
+                if (copyIndex >= dstSize2) {
                     unsigned idx;  // src: GUESS (medium)
                     {
                         AllocFn f((void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, dstArr);  // src: GUESS (medium)
@@ -123,7 +124,7 @@ extern "C" char sub_140a6bbb0(BArr* srcArr /* src: GUESS (medium) */, BArr* dstA
                     if (idx != 0xFFFFFFFFu)
                         dstArr->data[idx] = *srcPtr;
                 } else {
-                    dstArr->data[i2++] = *srcPtr;
+                    dstArr->data[copyIndex++] = *srcPtr;
                 }
                 ++srcPtr;
             } while (srcPtr != srcPtrEnd);

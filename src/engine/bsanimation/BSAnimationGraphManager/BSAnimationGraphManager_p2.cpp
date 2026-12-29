@@ -799,15 +799,16 @@ __int64 BSAnimationGraphManager::ForEachElement() {
 }
 
 // sub_140bc3410  name: BSAnimationGraphManager::RefArray_RemoveMatchedAndTransfer  // src: GUESS (confidence: low) (loops over input refs, removes key matches from a1+0x10, moves a1+0x28 entry into it and scrap array)
-// sub_140bc3410: removes matching entry from array at a1+0x10 and moves corresponding entry from a1+0x28 into a1+0x10 and scrap array a3
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140bc3410: removes matching entry from array at a1+0x10 and moves corresponding entry from a1+0x28 into a1+0x10 and scrap array scrapArray
 void* BSAnimationGraphManager::RefArray_RemoveMatchedAndTransfer(void* a2__p, void* a3__p) {
     SKD_FN(140bc3410);
-    ArrayHeap* a2 = (ArrayHeap*)a2__p;
-    ArrayScrap* a3 = (ArrayScrap*)a3__p;
+    ArrayHeap* removeList = (ArrayHeap*)a2__p;
+    ArrayScrap* scrapArray = (ArrayScrap*)a3__p;
     uint32_t i = 0;
-    if (a2->size != 0) {
+    if (removeList->size != 0) {
         do {
-            RefObj_140bc3410* target = a2->data[i];
+            RefObj_140bc3410* target = removeList->data[i];
             if (target) {
                 ArrayHeap* arr1 = (ArrayHeap*)(&this->boundChannels);  // src: GUESS (confidence: low) (read off the code: member none)
                 uint32_t foundIdx = 0xFFFFFFFF;
@@ -836,7 +837,7 @@ void* BSAnimationGraphManager::RefArray_RemoveMatchedAndTransfer(void* a2__p, vo
 
                     if (foundIdx != 0xFFFFFFFF) {
                         BSTArray_ReleaseRange(arr1, foundIdx, 1);
-                        unsigned int idx2 = FindIndexByKey(&this->bumpedChannels, &a2->data[i]->key, g_BSAnimationGraphManager_IsChannelRegistered_data);
+                        unsigned int idx2 = FindIndexByKey(&this->bumpedChannels, &removeList->data[i]->key, g_BSAnimationGraphManager_IsChannelRegistered_data);
                         if (idx2 != 0xFFFFFFFF) {
                             RefObj_140bc3410* moved = ((ArrayHeap*)(&this->bumpedChannels))->data[idx2];
                             SmartPtr guard(moved);
@@ -844,8 +845,8 @@ void* BSAnimationGraphManager::RefArray_RemoveMatchedAndTransfer(void* a2__p, vo
                             BSTArray_ReleaseRange(&this->bumpedChannels, idx2, 1);
 
                             {
-                                HeapAllocFunctor fn1(arr1);
-                                unsigned int newIdx1 = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&arr1->size, &fn1, arr1->cap, 8);
+                                HeapAllocFunctor heapAlloc(arr1);
+                                unsigned int newIdx1 = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&arr1->size, &heapAlloc, arr1->cap, 8);
                                 if (newIdx1 != 0xFFFFFFFF) {
                                     arr1->data[newIdx1] = moved;
                                     if (moved) {
@@ -855,10 +856,10 @@ void* BSAnimationGraphManager::RefArray_RemoveMatchedAndTransfer(void* a2__p, vo
                             }
 
                             {
-                                ScrapAllocFunctor_140bc3410 fn2(a3);
-                                unsigned int newIdx2 = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&a3->size, &fn2, a3->cap, 8);
+                                ScrapAllocFunctor_140bc3410 scrapAlloc(scrapArray);
+                                unsigned int newIdx2 = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&scrapArray->size, &scrapAlloc, scrapArray->cap, 8);
                                 if (newIdx2 != 0xFFFFFFFF) {
-                                    a3->data[newIdx2] = moved;
+                                    scrapArray->data[newIdx2] = moved;
                                     if (moved) {
                                         _InterlockedIncrement(movedRc);
                                     }
@@ -869,7 +870,7 @@ void* BSAnimationGraphManager::RefArray_RemoveMatchedAndTransfer(void* a2__p, vo
                 }
             }
             ++i;
-        } while (i < a2->size);
+        } while (i < removeList->size);
     }
-    return a2;
+    return removeList;
 }

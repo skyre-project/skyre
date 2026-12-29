@@ -94,16 +94,17 @@ extern "C" NiFile* NiFile_ctor_adb20(void* self, const char* path, int mode, uns
 extern "C" void NiFile_dtor_adbf0(NiFile* self);  // 140eadbf0
 
 // sub_140eadc50  name: NiFile::seek  // src: COMMONLIB (vtable slot 0x6: virtual void seek(std::int32_t a_offset, std::int32_t a_from))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140eadc50 -- buffered file stream seek(off, whence): fast path for relative seeks inside the buffer; otherwise flush a dirty write buffer (fwrite) then fseek/ftell and resync position.
 void NiFile::seek(int off, int whence) {
     SKD_FN(140eadc50);
-    int iVar1;
+    int targetPos;
     if (*(char*)&this->isGood == 0) return;
     if (whence == 1) {
-        iVar1 = (int)this->pos + off;
-        if (-1 < iVar1 && iVar1 < (int)this->bufferReadSize) {
+        targetPos = (int)this->pos + off;
+        if (-1 < targetPos && targetPos < (int)this->bufferReadSize) {
             this->_absoluteCurrentPos = (int)this->_absoluteCurrentPos + off;
-            this->pos = iVar1;
+            this->pos = targetPos;
             return;
         }
         if ((int)this->mode == 0) {
@@ -123,9 +124,9 @@ void NiFile::seek(int off, int whence) {
     }
     this->pos = 0;
 LAB_b7:
-    iVar1 = fseek((FILE*)this->file, off, whence);
-    this->isGood = iVar1 == 0;
-    if (iVar1 == 0) {
+    targetPos = fseek((FILE*)this->file, off, whence);
+    this->isGood = targetPos == 0;
+    if (targetPos == 0) {
         long l = ftell((FILE*)this->file);
         this->currentFilePos = l;
         this->_absoluteCurrentPos = l;

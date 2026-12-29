@@ -66,25 +66,26 @@ __forceinline void DispatchCS(void* cs, unsigned int x, unsigned int y, unsigned
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const float* projParams /* src: GUESS (low) */) {
     state->flag ^= 1u;
 
-    float v3 = projParams[0x58];
-    float v4 = projParams[0x59];
-    float v5 = 1.0f / (projParams[0x55] - projParams[0x54]);
-    float v6 = v5 + v5;
-    float v7 = 1.0f / (projParams[0x56] - projParams[0x57]);
-    float v8 = v7 + v7;
+    float projectionX = projParams[0x58];
+    float projectionY = projParams[0x59];
+    float invRangeX = 1.0f / (projParams[0x55] - projParams[0x54]);
+    float twiceInvRangeX = invRangeX + invRangeX;
+    float invRangeY = 1.0f / (projParams[0x56] - projParams[0x57]);
+    float twiceInvRangeY = invRangeY + invRangeY;
 
     unsigned int width = g_BSGraphics_ApplyImageSpacePostPass_int;  // src: GUESS (medium)
     unsigned int height = g_BSGraphics_ApplyImageSpacePostPass_int_2;  // src: GUESS (medium)
 
-    float cb0[4];
-    cb0[0] = v4 * v3;
-    cb0[1] = v3 - v4;
-    cb0[2] = v4;
-    cb0[3] = 0.0f;
-    BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, cb0, 0x10u);
+    float firstConstants[4];
+    firstConstants[0] = projectionY * projectionX;
+    firstConstants[1] = projectionX - projectionY;
+    firstConstants[2] = projectionY;
+    firstConstants[3] = 0.0f;
+    BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, firstConstants, 0x10u);
 
     int srv0 = sub_141015790();
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 0, srv0);
@@ -125,43 +126,43 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
     float fW = width;  // src: GUESS (medium)
     float fH = height;  // src: GUESS (medium)
 
-    CB64 cb1;
-    cb1.f0[0] = -2.0f / (fW * v6);
-    cb1.f0[1] = -2.0f / (fH * v8);
-    cb1.f0[2] = 1.0f / v6;
-    cb1.f0[3] = 1.0f / v8;
+    CB64 cameraConstants;
+    cameraConstants.f0[0] = -2.0f / (fW * twiceInvRangeX);
+    cameraConstants.f0[1] = -2.0f / (fH * twiceInvRangeY);
+    cameraConstants.f0[2] = 1.0f / twiceInvRangeX;
+    cameraConstants.f0[3] = 1.0f / twiceInvRangeY;
 
-    __m128 v13 = _mm_set_ss(randScaled);
-    __m128 v15 = _mm_shuffle_ps(v13, v13, 0xE1);
-    v15 = _mm_move_ss(v15, _mm_load_ss(&g_ImageSpaceEffectComposite_ctor_float_3));
-    __m128 v16 = _mm_shuffle_ps(v15, v15, 0xC6);
-    v16 = _mm_move_ss(v16, _mm_load_ss(&g_ImageSpaceEffectComposite_ctor_float_2));
-    __m128 v17 = _mm_shuffle_ps(v16, v16, 0x27);
-    v17 = _mm_move_ss(v17, _mm_load_ss(&g_ImageSpaceEffectComposite_ctor_float));
-    cb1.v1 = _mm_shuffle_ps(v17, v17, 0x39);
+    __m128 randomVec = _mm_set_ss(randScaled);
+    __m128 randomShuffled = _mm_shuffle_ps(randomVec, randomVec, 0xE1);
+    randomShuffled = _mm_move_ss(randomShuffled, _mm_load_ss(&g_ImageSpaceEffectComposite_ctor_float_3));
+    __m128 randomMixed = _mm_shuffle_ps(randomShuffled, randomShuffled, 0xC6);
+    randomMixed = _mm_move_ss(randomMixed, _mm_load_ss(&g_ImageSpaceEffectComposite_ctor_float_2));
+    __m128 randomFinal = _mm_shuffle_ps(randomMixed, randomMixed, 0x27);
+    randomFinal = _mm_move_ss(randomFinal, _mm_load_ss(&g_ImageSpaceEffectComposite_ctor_float));
+    cameraConstants.v1 = _mm_shuffle_ps(randomFinal, randomFinal, 0x39);
 
     float invW = 1.0f / fW;  // src: GUESS (medium) reciprocal width
     float invH = 1.0f / fH;  // src: GUESS (medium) reciprocal height
 
-    __m128 v14 = _mm_set_ss(fW);
-    __m128 v18 = _mm_shuffle_ps(v14, v14, 0xE1);
-    v18 = _mm_move_ss(v18, _mm_set_ss(fH));
-    __m128 v19 = _mm_shuffle_ps(v18, v18, 0xC6);
-    v19 = _mm_move_ss(v19, _mm_set_ss(invW));
-    __m128 v20 = _mm_shuffle_ps(v19, v19, 0x27);
-    v20 = _mm_move_ss(v20, _mm_set_ss(invH));
-    __m128 v21 = _mm_shuffle_ps(v20, v20, 0x39);
-    cb1.v2 = v21;
+    __m128 sizeVec = _mm_set_ss(fW);
+    __m128 sizeShuffled = _mm_shuffle_ps(sizeVec, sizeVec, 0xE1);
+    sizeShuffled = _mm_move_ss(sizeShuffled, _mm_set_ss(fH));
+    __m128 sizeMixed = _mm_shuffle_ps(sizeShuffled, sizeShuffled, 0xC6);
+    sizeMixed = _mm_move_ss(sizeMixed, _mm_set_ss(invW));
+    __m128 sizeFinal = _mm_shuffle_ps(sizeMixed, sizeMixed, 0x27);
+    sizeFinal = _mm_move_ss(sizeFinal, _mm_set_ss(invH));
+    __m128 sizeRowsVec = _mm_shuffle_ps(sizeFinal, sizeFinal, 0x39);
+    cameraConstants.v2 = sizeRowsVec;
 
     __m128 ones = _mm_set_ps(0.0f, 0.0f, 1.0f, 1.0f);
-    __m128 v30 = _mm_movehl_ps(v21, ones);
-    __m128 v22 = _mm_shuffle_ps(v30, v30, 0xD2);
-    v22 = _mm_move_ss(v22, _mm_load_ss(&state->paramB));
-    __m128 v23 = _mm_shuffle_ps(v22, v22, 0x27);
-    v23 = _mm_move_ss(v23, _mm_load_ss(&state->paramC));
-    cb1.v3 = _mm_shuffle_ps(v23, v23, 0x39);
+    __m128 onesHigh = _mm_movehl_ps(sizeRowsVec, ones);
+    __m128 paramMixed = _mm_shuffle_ps(onesHigh, onesHigh, 0xD2);
+    paramMixed = _mm_move_ss(paramMixed, _mm_load_ss(&state->paramB));
+    __m128 paramFinal = _mm_shuffle_ps(paramMixed, paramMixed, 0x27);
+    paramFinal = _mm_move_ss(paramFinal, _mm_load_ss(&state->paramC));
+    cameraConstants.v3 = _mm_shuffle_ps(paramFinal, paramFinal, 0x39);
 
-    BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, &cb1, 0x40u);
+    BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, &cameraConstants, 0x40u);
 
     unsigned int curFlag = state->flag;  // src: GUESS (medium) ping-pong parity
     unsigned int mode = g_ImageSpaceEffectComposite_ctor_flag;  // src: GUESS (medium)
@@ -193,12 +194,12 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 2u, nullptr);
     BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, nullptr);
 
-    float cb2[4];
-    cb2[0] = fW;
-    cb2[1] = fH;
-    cb2[2] = invW;
-    cb2[3] = invH;
-    BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, cb2, 0x10u);
+    float sizeConstants[4];
+    sizeConstants[0] = fW;
+    sizeConstants[1] = fH;
+    sizeConstants[2] = invW;
+    sizeConstants[3] = invH;
+    BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, sizeConstants, 0x10u);
 
     BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, baseSlot + 0x3Eu);
     BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, (unsigned int)g_ImageSpaceEffectComposite_ctor_flag + 0x42u);
@@ -209,12 +210,12 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
     BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 0, nullptr);
     BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, nullptr);
 
-    float cb3[4];
-    cb3[0] = fW;
-    cb3[1] = fH;
-    cb3[2] = invW;
-    cb3[3] = invH;
-    BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, cb3, 0x10u);
+    float sizeConstantsAgain[4];
+    sizeConstantsAgain[0] = fW;
+    sizeConstantsAgain[1] = fH;
+    sizeConstantsAgain[2] = invW;
+    sizeConstantsAgain[3] = invH;
+    BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, sizeConstantsAgain, 0x10u);
 
     BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, (unsigned int)g_ImageSpaceEffectComposite_ctor_flag + 0x42u);
     BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, (unsigned int)g_ImageSpaceEffectComposite_ctor_flag + 0x2Eu);

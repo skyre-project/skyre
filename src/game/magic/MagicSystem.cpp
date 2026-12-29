@@ -77,29 +77,29 @@ long long MagicSystem::GetMagicNodeName(int aeSource /* name src: FO4_PDB */) {
 // sub_1401536b0  name: MagicSystem::GetCastingSourceName  // src: FO4_PDB (MagicSystem::GetCastingSourceName, Diaphora partial match (Same MD Index and constants, ratio 0.909), agrees with candidate rank 1)
 // sub_1401536b0: look up string in DAT_142076818 for index < 4, else return "unknown"
 // static
-const char* MagicSystem::GetCastingSourceName(int a1) {
+const char* MagicSystem::GetCastingSourceName(int sourceIndex /* src: GUESS (medium) */) {
     SKD_FN(1401536b0);
-    if (a1 < 4)
-        return pCastingSourceNames[a1];
+    if (sourceIndex < 4)
+        return pCastingSourceNames[sourceIndex];
     return "unknown";
 }
 
 // sub_140153760  name: MagicSystem::GetWardStateName  // src: FO4_PDB (order: between 1401536b0 and 1401537e0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 28, here 28)
 // Returns string name for index < 3 from table, or "unknown".
 // static
-const char* MagicSystem::GetWardStateName(int a1) {
+const char* MagicSystem::GetWardStateName(int stateIndex /* src: GUESS (medium) */) {
     SKD_FN(140153760);
-    if (a1 < 3)
-        return g_pszNone[a1];
+    if (stateIndex < 3)
+        return g_pszNone[stateIndex];
     return str_unknown;
 }
 
 // sub_1401537e0  name: MagicSystem::GetCannotCastString  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1401537e0: look up type name string by ID (1..7 static globals, >=100 registered callback table)
 // static
-char* MagicSystem::GetCannotCastString(int a1) {
+char* MagicSystem::GetCannotCastString(int failReason /* src: GUESS (medium) */) {
     SKD_FN(1401537e0);
-    switch (a1) {
+    switch (failReason) {
     case 1:
         return sMagicCastInsufficientMagicka;
     case 2:
@@ -115,8 +115,8 @@ char* MagicSystem::GetCannotCastString(int a1) {
     case 6:
         return sMagicCastCastWhileShouting;
     default:
-        if (a1 >= 100) {
-            uint32_t idx = (uint32_t)(a1 - 100);
+        if (failReason >= 100) {
+            uint32_t idx = (uint32_t)(failReason - 100);
             if (idx < g_ShutdownStaticData_BSTArrayBase) {
                 NameFn fn = EffectNoCastReasonsA[idx];
                 if (fn)
@@ -162,9 +162,9 @@ void MagicSystem::GetMagicItemDescription(char* arBuffer /* name src: FO4_PDB */
 // sub_140153900  name: MagicSystem::MagicSchoolToSkill  // src: LE_MAP (?MagicSchoolToSkill@MagicSystem@@YA?AW4Index@ActorValue@@W4School@1@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.6, 2.1 above the next one)
 // sub_140153900: maps enum index 0..4 to 0x12..0x16, or -1 otherwise
 // static
-int MagicSystem::MagicSchoolToSkill(int a1) {
+int MagicSystem::MagicSchoolToSkill(int school /* src: GUESS (medium) */) {
     SKD_FN(140153900);
-    switch (a1) {
+    switch (school) {
     case 0:
         return 0x12;
     case 1:

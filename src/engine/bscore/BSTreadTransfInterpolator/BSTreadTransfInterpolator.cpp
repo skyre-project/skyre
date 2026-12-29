@@ -354,9 +354,9 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateObject() {
 
 // sub_140f8d0c0  name: BSTreadTransfInterpolator::GetKeyStride  // src: FO4_PDB (BSTreadTransfInterpolator::GetKeyStride, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)
 // sub_140f8d0c0: returns byte at [*(this + 0x30) + 0x24] if index == 0 and pointer is non-null
-uint8_t BSTreadTransfInterpolator::GetKeyStride(uint16_t a2) {
+uint8_t BSTreadTransfInterpolator::GetKeyStride(uint16_t keyIndex /* src: GUESS (medium) */) {
     SKD_FN(140f8d0c0);
-    if (!a2) {
+    if (!keyIndex) {
         NiFloatData* p = this->lerpData;
         if (p)
             return p->keySize;
@@ -389,10 +389,11 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateObject_140f8d1c0() {
 }
 
 // sub_140f8d090  name: BSTreadTransfInterpolator::GetKeyContent  // src: FO4_PDB (BSTreadTransfInterpolator::GetKeyContent, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f8d090: returns 6 if 16-bit second arg is non-zero, else 0
-unsigned int BSTreadTransfInterpolator::GetKeyContent_140f8d090(uint16_t a2) {
+unsigned int BSTreadTransfInterpolator::GetKeyContent_140f8d090(uint16_t keyIndex /* src: GUESS (medium) */) {
     SKD_FN(140f8d090);
-    Opaque_140f8d090_a1* a1 = (Opaque_140f8d090_a1*)this;
-    (void)a1;
-    return a2 != 0 ? 6u : 0u;
+    Opaque_140f8d090_a1* self = (Opaque_140f8d090_a1*)this;
+    (void)self;
+    return keyIndex != 0 ? 6u : 0u;
 }

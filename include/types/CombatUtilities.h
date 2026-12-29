@@ -23,12 +23,12 @@ struct TESAmmo;  // classhdr: method type
 struct NiNode;  // classhdr: method type
 struct PickRayRequest;  // classhdr: method type
 struct CombatUtilities {
-    static SKD_METHOD Actor* GetFacingTarget(Actor* self, float maxDist, BGSAttackData* arg3); // sub_140866260
+    static SKD_METHOD Actor* GetFacingTarget(Actor* self, float maxDist, BGSAttackData* attackData /* src: GUESS (medium) */); // sub_140866260
     static SKD_METHOD bool IsTargetWithinStrikeAngle(Actor* self, TESObjectREFR* refCandidate /* src: GUESS (low) */, float* fromPos /* src: GUESS (medium) */, float* toPos /* src: GUESS (medium) */, char* coneParams__p /* src: GUESS (medium) */, float scale /* src: GUESS (low) */, float* outAngle /* src: GUESS (medium) */, char checkFlag /* src: GUESS (low) */); // sub_140867ca0
     static SKD_METHOD bool IsActorUsingMelee(Actor* self); // sub_140868df0
     static SKD_METHOD bool IsActorUsingMagic(Actor* self); // sub_140868e80
     static SKD_METHOD bool IsActorUsingSpells(Actor* self); // sub_140868ed0
-    static SKD_METHOD float CalculateAttackRange(Actor* self_14086b240, Actor* a2 /* src: GUESS (medium) */); // sub_14086b240
+    static SKD_METHOD float CalculateAttackRange(Actor* self_14086b240, Actor* otherActor /* src: GUESS (medium) */); // sub_14086b240
     static SKD_METHOD float GetDistanceBetweenFacingActors(TESObjectREFR* self, Actor* refB /* src: GUESS (high) */, char useHorizontal /* src: GUESS (medium) */, char* overrideRef /* src: GUESS (medium) */); // sub_140866600
     static SKD_METHOD float GetAttackerTargetExtents(Actor* self, Actor* second /* src: GUESS (low) */); // sub_140866a70
     static SKD_METHOD float GetAngleToTarget(Actor* self, float* target /* src: GUESS (medium) */, int* outFlag /* src: GUESS (low) */); // sub_140866bb0
@@ -43,7 +43,7 @@ struct CombatUtilities {
     static SKD_METHOD void* GetProjectedPointForTarget(void* outPos__p, void* origin__p, void* targetPos__p, void* targetVel__p, float speed, float gravity, char useHighArc); // sub_1408672d0
     static SKD_METHOD float FindAngleOfProjectile(float gravity /* src: GUESS (medium) */, float height /* src: GUESS (low) */, float speed /* src: GUESS (medium) */, float range /* src: GUESS (medium) */, char useMax /* src: GUESS (medium) */); // sub_140867700
     static SKD_METHOD float FindAngleOfProjectile_1408677c0(TESObjectREFR* self, float* v /* src: GUESS (medium) */, float s /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_1408677c0
-    static SKD_METHOD float GetProjectileMaximumRange(void* a1__p, float a2); // sub_140867c20
+    static SKD_METHOD float GetProjectileMaximumRange(void* a1__p, float launchSpeed /* src: GUESS (medium) */); // sub_140867c20
     static SKD_METHOD bool CanActorExistInTargetSpace(void* apActor__p, TESObjectREFR* apTarget /* name src: FO4_PDB */); // sub_140868f20
     static SKD_METHOD char CanActorExistInSpace(TESForm* self /* src: GUESS (low) */, TESObjectCELL* secondArg /* src: GUESS (low) */); // sub_140868f80
     static SKD_METHOD bool CheckNavmeshLocation(Struct_14086d1b0* ctx /* src: GUESS (low) */, clib::NiPoint3* data /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140869390
@@ -54,7 +54,7 @@ struct CombatUtilities {
     static SKD_METHOD float CalculateMeleeDistanceSquared(Actor* self /* src: GUESS (medium) */, float* posA /* src: GUESS (medium) */, Actor* actorB /* src: GUESS (medium) */, float* posB /* src: GUESS (medium) */); // sub_14086a7b0
     static SKD_METHOD float CalculateRelativeVelocity(CombatNavmeshSearchT* self /* src: GUESS (high) */, float* target /* src: GUESS (medium) */); // sub_14086aa70
     static SKD_METHOD float CalculateVelocityAngle(Actor* self /* src: GUESS (medium) */, float* target /* src: GUESS (medium) */); // sub_14086ab30
-    static SKD_METHOD bool CheckEncounterZoneBoundary(char* a1, BGSEncounterZone* encounterZone); // sub_14086ac60
+    static SKD_METHOD bool CheckEncounterZoneBoundary(char* zoneOwner /* src: GUESS (medium) */, BGSEncounterZone* encounterZone); // sub_14086ac60
     static SKD_METHOD float CalculateItemMaxRange(Actor* self /* src: GUESS (low) */, TESBoundObject* query /* src: GUESS (low) */, void* params__p); // sub_14086afe0
     static SKD_METHOD float CalculateItemDPS(TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectWEAP* weapon /* src: GUESS (medium) */, TESAmmo* ammo /* src: GUESS (low) */); // sub_14086b020
     static SKD_METHOD bool IsInAttackRange(Actor* actor /* src: GUESS (high) */, TESObjectREFR* other /* src: GUESS (medium) */, float extraRadius /* src: GUESS (medium) */); // sub_14086b3d0
@@ -64,10 +64,10 @@ struct CombatUtilities {
     static SKD_METHOD bool CheckFiringArc(float* from /* src: GUESS (medium) */, float* to /* src: GUESS (medium) */, float angle /* src: GUESS (medium) */, float tol /* src: GUESS (medium) */); // sub_14086b950
     static SKD_METHOD void* GetProjectedPointForTarget_1408671b0(void* ret__p, float* srcVec /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (low) */, float scaleA /* src: GUESS (low) */, float scaleB /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1408671b0
     static SKD_METHOD bool IsTargetWithinFiringArc(TESObjectREFR* self /* src: GUESS (low) */, float* from /* src: GUESS (medium) */, float* to /* src: GUESS (medium) */, float yawWindow /* src: GUESS (low) */, float pitchWindow /* src: GUESS (low) */); // sub_140867f80
-    static SKD_METHOD NiNode* CalculateProjectileLOS(TESObjectREFR* self, BGSProjectile* a2, PickRayRequest* a3); // sub_140868130
+    static SKD_METHOD NiNode* CalculateProjectileLOS(TESObjectREFR* self, BGSProjectile* projectile /* src: GUESS (medium) */, PickRayRequest* pickRay /* src: GUESS (medium) */); // sub_140868130
     static SKD_METHOD float ComputeProjectileTime(float numerator /* src: GUESS (medium) */, float angle /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */); // sub_140867870
     static SKD_METHOD unsigned char CheckPathingLineOfSight(void* self__p, long long query /* src: GUESS (low) */, long long outRec /* src: GUESS (high) */); // sub_140869400
     static SKD_METHOD bool IsOffensiveItem(void* self__p); // sub_14086b1b0
     static SKD_METHOD __int64 Init();                   // sub_140866220
-    static SKD_METHOD bool IsStaggeredOrRecoiling(const Actor* a1); // sub_14086aa30
+    static SKD_METHOD bool IsStaggeredOrRecoiling(const Actor* actorRef /* src: GUESS (medium) */); // sub_14086aa30
 };

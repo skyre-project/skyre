@@ -38,15 +38,16 @@ void MemoryManagerFile::Destruct() {
 }
 
 // sub_140665300  name: MemoryManagerFile::Read  // src: LE_MAP (?Read@MemoryManagerFile@@UAEHPAXI@Z, matched by vtable slot 0x1 of MemoryManagerFile)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Calls helper on (this+8), merges result into flag dword (keep top bits 0xA0000000), returns out value
 unsigned MemoryManagerFile::Read(void* buf /* src: GUESS (low) */, unsigned size /* src: GUESS (low) */) {
     SKD_FN(140665300);
     u64 out;  // src: GUESS (medium) out-param filled by helper
-    uint32_t* field8 = &this->fileFlags;  // src: GUESS (medium) status word at +8
-    int helperResult = BSSystemFile_DoRead(field8, buf, size, &out);  // src: GUESS (medium) helper return value
+    uint32_t* flagWord = &this->fileFlags;  // src: GUESS (medium) status word at +8
+    int helperResult = BSSystemFile_DoRead(flagWord, buf, size, &out);  // src: GUESS (medium) helper return value
     // keep the top bits of the dword at +8, replace the low bits with the helper result
-    *field8 &= 0xA0000000u;
-    *field8 |= (unsigned)helperResult;
+    *flagWord &= 0xA0000000u;
+    *flagWord |= (unsigned)helperResult;
     return out;
 }
 

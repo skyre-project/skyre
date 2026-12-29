@@ -1463,10 +1463,10 @@ __int64 Script::RunScriptEffectUpdate(TESObjectREFR* payload /* src: GUESS (low)
 }
 
 // sub_140343e70  name: Script::RunPartialScript  // src: FO4_PDB (Script::RunPartialScript, Diaphora partial match (Local affinity, ratio 0.766), agrees with candidate rank 1)
-// sub_140343e70: sets TLS +0x600 flag when a2 == 1, calls sub_140343960, clears the flag, and returns 1.
-char Script::RunPartialScript(int a2, TESForm* form, long long a4) {
+// sub_140343e70: sets TLS +0x600 flag when partialMode == 1, calls sub_140343960, clears the flag, and returns 1.
+char Script::RunPartialScript(int partialMode /* src: GUESS (medium) */, TESForm* form, long long a4) {
     SKD_FN(140343e70);
-    if (a2 == 1) {
+    if (partialMode == 1) {
         flag_tls600 = 1;
     }
     Script_Run(this, form, a4, 0, 1);
@@ -1620,15 +1620,15 @@ bool Script::GetButtonPressedFunction(void* a1 /* src: GUESS (high) (unused) */,
 // sub_14034dcc0  name: Script::OnDestructionStageChangeFunction  // src: FO4_PDB (Script::OnDestructionStageChangeFunction, Diaphora partial match (Same KOKA hash and constants, ratio 0.812), agrees with candidate rank 1)
 // sub_14034dcc0: forwards to sub_140344ca0 with a 0x80000000 flag word; on success stores 0 or 1.0 through a7.
 // static
-char Script::OnDestructionStageChangeFunction(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, long long data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (medium) */, u64* outValue /* src: GUESS (medium) */, int* offset /* src: GUESS (medium) */) {
+char Script::OnDestructionStageChangeFunction(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, long long data /* src: GUESS (medium) */, TESObjectREFR* targetRef /* src: GUESS (low) */, TESObjectREFR* otherRef /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (medium) */, u64* outValue /* src: GUESS (medium) */, int* offset /* src: GUESS (medium) */) {
     SKD_FN(14034dcc0);
     unsigned flags = 0x80000000u;  // src: GUESS (high) flag word passed to the parser
     *outValue = 0;
-    char parsed = ((bool (*)(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*))Script_ParseParameters)(self, (char*)data, offset, arg3, arg4, arg5, script, &flags);  // src: GUESS (medium)
+    char parsed = ((bool (*)(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*))Script_ParseParameters)(self, (char*)data, offset, targetRef, otherRef, arg5, script, &flags);  // src: GUESS (medium)
     if (parsed) {
         *outValue = 0;
         // Stores 1.0 only when the owner check passes.
-        if (arg3 && script && ScriptLocals_CheckActionFlag(script, 0, 0x200000u))
+        if (targetRef && script && ScriptLocals_CheckActionFlag(script, 0, 0x200000u))
             *outValue = 0x3FF0000000000000ULL;
         return 1;
     }
@@ -2490,6 +2490,7 @@ char Script::PlayVATSCamerasFunction(SCRIPT_PARAMETER* apParameters /* name src:
 }
 
 // sub_1403782e0  name: Script::ModifyFaceGen  // src: LE_MAP (?ModifyFaceGen@Script@@SA_NPBUSCRIPT_PARAMETER@@PBDPAVTESObjectREFR@@2PAV1@PAVScriptLocals@@AANAAI@Z, matched by unique string "expression"; was: Script_ModifyFaceGen (src: FNV_XBOX_PDB))
+// locals: src: GUESS (confidence: low) (named from their use)
 // FaceGen console command handler (expression, phoneme, modifier, custom, reset, coord, swap)
 // static
 char Script::ModifyFaceGen(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, PlayerCharacter* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* a7, unsigned* auiOffset /* name src: FO4_PDB */) {
@@ -2611,18 +2612,18 @@ char Script::ModifyFaceGen(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB *
             proc->unk160 &= 0xFF7E;
         } else if (idx == 0) {
             TESNPC* cell = (TESNPC*)apRefObject->data.objectReference;  // src: GUESS (medium) - cell from refr field
-            AIProcess* f8 = apRefObject->currentProcess;  // src: GUESS (low) - linked object at 0xf8
+            AIProcess* refProcess = apRefObject->currentProcess;  // src: GUESS (low) - linked object at 0xf8
             void** object3D = (void**)apRefObject->Get3D2();  // src: GUESS (low) - object from refr vfunc
             if (object3D && (*(long long (**)(void**))((char*)*object3D + 0x18))(object3D)) {
                 Struct_1403782e0_proc* proc = (Struct_1403782e0_proc*)apRefObject->GetFaceNode();  // src: GUESS (medium) - proc object from refr vfunc
                 if (proc && proc->unk30) {
                     RecurseAndRemoveObjectsFromPalette((long long*)proc, nullptr);
-                    sub_140727b00((char*)f8, nullptr);
-                    char* p30 = (char*)proc->unk30;  // src: GUESS (low) - child object at proc+0x30
-                    (*(void (**)(char*, char*))(*(char**)p30 + 0x1c0))(p30, (char*)proc);
+                    sub_140727b00((char*)refProcess, nullptr);
+                    char* faceBaseObj = (char*)proc->unk30;  // src: GUESS (low) - child object at proc+0x30
+                    (*(void (**)(char*, char*))(*(char**)faceBaseObj + 0x1c0))(faceBaseObj, (char*)proc);
                 }
             }
-            sub_14071fe60((char*)f8);
+            sub_14071fe60((char*)refProcess);
             sub_1403c14a0(cell);
             RefPtr ref60;  // src: GUESS (low) - ref-counted temp
             Temp70 tmp70;  // src: GUESS (low) - temp holder

@@ -62,7 +62,7 @@ struct CombatAreaRadius : public CombatArea {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int CheckStraightLine(const float* from /* src: GUESS (medium) */, float* to /* src: GUESS (medium) */);    // sub_14080e900
-    SKD_METHOD long long SetupPathingRequest(Struct_14080ea70* a2); // sub_14080ea70
+    SKD_METHOD long long SetupPathingRequest(Struct_14080ea70* request /* src: GUESS (medium) */); // sub_14080ea70
     SKD_METHOD void Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_14080eb80
     SKD_METHOD void Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14080ec40
     SKD_METHOD CombatAreaRadius* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_14080f8b0

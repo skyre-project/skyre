@@ -29,7 +29,7 @@ extern "C" float DAT_1433364c0;
 extern "C" int DAT_1433364c8;
 extern "C" unsigned char DAT_1433364ce;
 
-extern "C" bool sub_140380ee0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* a7, unsigned* off /* src: GUESS (medium) */) {
+extern "C" bool sub_140380ee0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* container /* src: GUESS (medium) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* a7, unsigned* off /* src: GUESS (medium) */) {
     char str1[512];  // src: GUESS (medium) (subcommand name)
     char str2[512];  // src: GUESS (medium) (subcommand value)
 
@@ -38,7 +38,7 @@ extern "C" bool sub_140380ee0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
 
     // parse the command's arguments into str1 (subcommand) and str2 (value)
     if (self) {
-        if (!Script_ParseParameters((char*)self, (char*)data, off, a3, (long long)a4, script, (long long)ctx, str1, str2))
+        if (!Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)container, script, (long long)ctx, str1, str2))
             return false;
     }
 

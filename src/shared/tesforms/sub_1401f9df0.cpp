@@ -56,7 +56,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420791f4[];
 
-extern "C" long long sub_1401f9df0(clib::BSTScatterTable* table /* src: GUESS (medium) */, TESForm* request /* src: GUESS (low) */, unsigned a3 /* src: GUESS (low) */, unsigned a4 /* src: GUESS (low) */, long long a5 /* src: GUESS (low) */, int a6 /* src: GUESS (low) */, int a7 /* src: GUESS (low) */) {
+extern "C" long long sub_1401f9df0(clib::BSTScatterTable* table /* src: GUESS (medium) */, TESForm* request /* src: GUESS (low) */, unsigned rowIn /* src: GUESS (low) */, unsigned colIn /* src: GUESS (low) */, long long ctxPtr /* src: GUESS (low) */, int softHint /* src: GUESS (low) */, int hardHint /* src: GUESS (low) */) {
     unsigned long long hashOrNode;  // src: GUESS (low)
     unsigned keySlot;  // src: GUESS (low)
     Struct_1401f9df0_slotNode* slotNode;  // src: GUESS (low)
@@ -101,5 +101,5 @@ LABEL5:
     slotNode = (Struct_1401f9df0_slotNode*)node;
     BSTHashMap_InsertOrUpdate_fcad0((char*)table + 8, &keySlot, &slotNode, &hashOrNode);
 DONE:
-    return sub_1401f9880(node, (TESWorldSpace*)request, a3, a4, (void*)a5, a6, a7);
+    return sub_1401f9880(node, (TESWorldSpace*)request, rowIn, colIn, (void*)ctxPtr, softHint, hardHint);
 }

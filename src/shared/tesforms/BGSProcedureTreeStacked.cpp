@@ -104,6 +104,7 @@ BGSProcedureTreeStacked* BGSProcedureTreeStacked::DeletingDtor(unsigned int flag
 }
 
 // sub_14048b6a0  name: BGSProcedureTreeStacked::Process  // src: LE_MAP (?Process@BGSProcedureTreeStacked@@EBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x4 of BGSProcedureTreeStacked)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14048b6a0: evaluates and dispatches a package/procedure item on its target state
 void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB */) {
     SKD_FN(14048b6a0);
@@ -124,9 +125,9 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
         condParam.f0 = *p;
         // SetPackageContextFromForm
         ConditionCheckParams_InitFromForm((ConditionEvalContext*)&condParam, (const TESForm*)((Struct_14048b6a0_p*)((Struct_14048b6a0_14048b6a0*)p)->unk18)->unk08);
-        u64* p2 = *arContext;
-        condParam.f20 = *p2;
-        condParam.f30 = ((Struct_14048b6a0_p2*)p2)->unk10;
+        u64* targetContext = *arContext;
+        condParam.f20 = *targetContext;
+        condParam.f30 = ((Struct_14048b6a0_p2*)targetContext)->unk10;
 
         uint32_t oldIdx = ((uint32_t(__fastcall*)(char*))((const StackedProcedureState_vtbl*)state->unk00)->GetRunningIndex)((char*)state);  // src: GUESS (medium); class: GUESS (confidence: low) (placeholder: class not known)
         uint32_t i = 0;
@@ -170,9 +171,9 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
         }
 
         u64 subData = state->unk08;  // src: GUESS (low)
-        char c40 = ((char(__fastcall*)(char*))(*(const IProcedureTreeItem_vtbl**)item)->GetSuccessCompletesPackage)((char*)item);  // class: GUESS (confidence: medium) (read, not recorded)
+        char successCompletes = ((char(__fastcall*)(char*))(*(const IProcedureTreeItem_vtbl**)item)->GetSuccessCompletesPackage)((char*)item);  // class: GUESS (confidence: medium) (read, not recorded)
         ActionParam actionParam;  // src: GUESS (low)
-        actionParam.f12 = c40;
+        actionParam.f12 = successCompletes;
         actionParam.f0 = (u64)*arContext;
         actionParam.f8 = subData;
         actionParam.f10 = 0;

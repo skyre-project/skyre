@@ -73,11 +73,11 @@ NiShadeProperty* NiShadeProperty::DeletingDtor(unsigned int flags) {
 
 // sub_140f0ed10  name: NiShadeProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140f0ed10: NiShadeProperty::CreateClone
-void* NiShadeProperty::CreateClone_140f0ed10(NiCloningProcess* a2) {
+void* NiShadeProperty::CreateClone_140f0ed10(NiCloningProcess* cloneContext /* src: GUESS (high) */) {
     SKD_FN(140f0ed10);
     TagScope scope(0x3D);
     NiShadePropertyClone* obj = new NiShadePropertyClone();
-    NiProperty_CopyMembers(this, obj, a2);
+    NiProperty_CopyMembers(this, obj, cloneContext);
     return obj;
 }
 

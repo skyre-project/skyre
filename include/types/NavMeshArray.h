@@ -10,7 +10,7 @@
 struct NavMeshArray {
     SKD_METHOD void** GetNavMeshByIndex(void** out /* src: GUESS (high) */, unsigned idx /* src: GUESS (high) */); // sub_1402d46a0
     SKD_METHOD unsigned char FindNavmeshForPoint(void* key__p, void* outRef__p); // sub_1404c2330
-    SKD_METHOD long long FindClosestNavmeshForPoint(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */); // sub_1404c2510
+    SKD_METHOD long long FindClosestNavmeshForPoint(long long point /* src: GUESS (low) */, long long closestMesh /* src: GUESS (low) */); // sub_1404c2510
     SKD_METHOD unsigned int FindClosestNavmeshAndTriangleForPoint(float* point /* src: GUESS (high) */, long long* outRef /* src: GUESS (medium) */, short* outSubIdx /* src: GUESS (medium) */); // sub_1404c2530
     SKD_METHOD unsigned AddNavMesh(void* ref__p);       // sub_1402d3f60
     SKD_METHOD unsigned int GetNonDeletedNavMeshCount(); // sub_1404c1de0

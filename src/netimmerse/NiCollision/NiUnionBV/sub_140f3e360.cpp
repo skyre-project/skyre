@@ -7,6 +7,7 @@ struct Opaque_140f3e360_oldArr;
 extern "C" void* crt_NiMalloc(long long size /* src: GUESS (medium) */);  // 140eac790: NiAlloc
 extern "C" void crt_NiFree(const char* oldArr /* src: GUESS (medium) */);  // 140eaca30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140f3e360(clib::NiTArray<void>* self /* src: GUESS (medium) */, unsigned int newCount /* src: GUESS (high) */) {
     unsigned short curCount = self->capacity;  // src: GUESS (high)
     if (newCount != (unsigned int)curCount) {
@@ -31,17 +32,17 @@ extern "C" unsigned long long sub_140f3e360(clib::NiTArray<void>* self /* src: G
         if (clampedCount) {
             self->data = nullptr;
             self->data = crt_NiMalloc(8 * (unsigned short)clampedCount);  // hosts2 fix: result was dropped
-            unsigned short v9 = self->freeIdx;  // src: GUESS (low)
+            unsigned short liveSlots = self->freeIdx;  // src: GUESS (low)
             unsigned short k = 0;  // src: GUESS (medium)
-            if (v9) {
+            if (liveSlots) {
                 do {
                     unsigned short idx = k++;  // src: GUESS (medium)
                     ((long long*)*(long long**)&self->data)[idx] = ((long long*)oldArr)[idx];
                 } while (k < self->freeIdx);
-                v9 = self->freeIdx;
+                liveSlots = self->freeIdx;
             }
-            for (; v9 < self->capacity; v9++)
-                ((long long*)*(long long**)&self->data)[v9] = 0;
+            for (; liveSlots < self->capacity; liveSlots++)
+                ((long long*)*(long long**)&self->data)[liveSlots] = 0;
         } else {
             self->data = nullptr;
         }

@@ -28,14 +28,14 @@ BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::DeletingDtor(unsigned 
 
 // sub_1402a0830  name: BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter  // src: GUESS (confidence: high) (sets base then derived vtables, initializes a large emitter-state block, returns self; comment names)
 // sub_1402a0830: BSParticleShaderCubeEmitter constructor
-Struct_1402a0830* BSParticleShaderCubeEmitter::Construct_1402a0830(uint16_t a2) {
+Struct_1402a0830* BSParticleShaderCubeEmitter::Construct_1402a0830(uint16_t typeId /* src: GUESS (high) */) {
     SKD_FN(1402a0830);
     ((*(void**)this)) = vtbl_1417fffb8;
     (this->_refCount) = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     (this->property) = 0;
     ((*(void**)this)) = vtbl_14181def8;
-    (this->emitterType) = a2;
+    (this->emitterType) = typeId;
     (this->particleCount) = 0;
     (*(uint32_t*)&this->alpha) = 0x3F800000;
     (*(uint32_t*)&this->generateReminder) = 0x3F000000;

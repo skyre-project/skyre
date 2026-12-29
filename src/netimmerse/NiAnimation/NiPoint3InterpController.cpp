@@ -77,12 +77,12 @@ NiInterpolator* NiPoint3InterpController::CreatePoseInterpolator(uint16_t index)
 }
 
 // sub_140f97cd0  name: NiPoint3InterpController::SynchronizePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x38 of NiPoint3InterpController, by order between named slots)
-// sub_140f97cd0: walk a2 type chain vs DAT_14331ef10, fetch vec3 from a1 vfunc 0x1E8, call sub_140f84e30
-void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator* a2 /* src: GUESS (medium) */, uint16_t index) {
+// sub_140f97cd0: walk sourceInterp type chain vs DAT_14331ef10, fetch vec3 from a1 vfunc 0x1E8, call sub_140f84e30
+void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator* sourceInterp /* src: GUESS (medium) */, uint16_t index) {
     SKD_FN(140f97cd0);
     NiInterpolator* resolved;  // src: GUESS (low)
-    if (a2) {
-        Struct_140f97cd0_chainNode* chainNode = (Struct_140f97cd0_chainNode*)a2->GetRTTI();  // src: GUESS (low)
+    if (sourceInterp) {
+        Struct_140f97cd0_chainNode* chainNode = (Struct_140f97cd0_chainNode*)sourceInterp->GetRTTI();  // src: GUESS (low)
         bool found = false;  // src: GUESS (medium)
         if (chainNode) {
             // walk the type chain looking for the reference type
@@ -92,7 +92,7 @@ void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator* a2 /*
             }
             found = (chainNode != 0);
         }
-        resolved = found ? a2 : 0;
+        resolved = found ? sourceInterp : 0;
     } else {
         resolved = 0;
     }

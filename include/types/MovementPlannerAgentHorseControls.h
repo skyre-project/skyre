@@ -49,7 +49,7 @@ struct MovementPlannerAgentHorseControls : public MovementPlannerAgent {
     SKD_METHOD MovementPlannerAgentHorseControls* DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */);        // sub_1407a8220
     SKD_METHOD void RegisterWithController_1407a7f60(unsigned long long b); // sub_1407a7f60
     SKD_METHOD void* GetAgentType_1407a7fa0();          // sub_1407a7fa0
-    SKD_METHOD void UpdateSmallDelta(void* a2, float* a3); // sub_1407a8060
+    SKD_METHOD void UpdateSmallDelta(void* a2, float* output /* src: GUESS (medium) */); // sub_1407a8060
 };
 
 static_assert(sizeof(MovementPlannerAgentHorseControls) == 0x28, "MovementPlannerAgentHorseControls layout");

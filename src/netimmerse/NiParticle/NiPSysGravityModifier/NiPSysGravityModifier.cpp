@@ -115,14 +115,15 @@ struct TagScope_140f9c680 {
 }
 
 // sub_140f9c120  name: NiPSysGravityModifier::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Clones a 0x60-byte object under TLS alloc tag 0x42 and copies fields +0x38..+0x58.
 NiObject* NiPSysGravityModifier::CreateClone(void* aw3__p /* src: GUESS (low) */) {
     SKD_FN(140f9c120);
-    NiCloningProcess* aw3 = (NiCloningProcess*)aw3__p;
+    NiCloningProcess* cloneContext = (NiCloningProcess*)aw3__p;
     TagScope tag(0x42);
     NiPSysGravityModifier* mem = (NiPSysGravityModifier*)(CloneObj::operator new(sizeof(CloneObj)));  // src: GUESS (medium)
     NiPSysGravityModifier* clone = (NiPSysGravityModifier*)(mem ? (char*)mem->Construct_140f9d550() : nullptr);  // src: GUESS (medium)
-    this->CopyMembers(clone, aw3);  // src: GUESS (low)
+    this->CopyMembers(clone, cloneContext);  // src: GUESS (low)
     clone->gravityAxis.x = this->gravityAxis.x;
     clone->gravityAxis.y = this->gravityAxis.y;
     clone->gravityAxis.z = this->gravityAxis.z;
@@ -262,6 +263,7 @@ NiPSysGravityModifier* NiPSysGravityModifier::Construct_140f9c720(const char* st
 }
 
 // sub_140f9c7e0  name: NiPSysGravityModifier::Update  // src: COMMONLIB (vtable slot 0x25: bool Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140f9c7e0 -- NiPSysGravityModifier::Update step for one particle block.  a1 = modifier, a2 = current
 // time, a3 = particle data (count u16 @+0x7c, per-particle 0x20-byte velocity records @+0x90, [5] = birth
 // time), a4 = particle positions (3 floats each).  Builds inverse(system world xform) o gravity-object world
@@ -286,21 +288,21 @@ char NiPSysGravityModifier::Update(float time /* src: COMMONLIB (high) */, NiPSy
     float inv[13];
     {
         const float* R = (const float*)&this->target->world;
-        float r0 = R[0], r1 = R[1], r2 = R[2], r3 = R[3], r4 = R[4], r5 = R[5], r6 = R[6], r7 = R[7], r8 = R[8];
+        float sysRotXx = R[0], sysRotXy = R[1], sysRotXz = R[2], sysRotYx = R[3], sysRotYy = R[4], sysRotYz = R[5], sysRotZx = R[6], sysRotZy = R[7], sysRotZz = R[8];
         float px = R[9], py = R[10], pz = R[11];
         float invs = 1.0f / R[12];
-        inv[0] = r0;
-        inv[1] = r3;
-        inv[2] = r6;
-        inv[3] = r1;
-        inv[4] = r4;
-        inv[5] = r7;
-        inv[6] = r2;
-        inv[7] = r5;
-        inv[8] = r8;
-        inv[9] = (((-py * r3) + (-px * r0)) + (-pz * r6)) * invs;
-        inv[10] = (((-py * r4) + (-px * r1)) + (-pz * r7)) * invs;
-        inv[11] = (((-py * r5) + (-px * r2)) + (-pz * r8)) * invs;
+        inv[0] = sysRotXx;
+        inv[1] = sysRotYx;
+        inv[2] = sysRotZx;
+        inv[3] = sysRotXy;
+        inv[4] = sysRotYy;
+        inv[5] = sysRotZy;
+        inv[6] = sysRotXz;
+        inv[7] = sysRotYz;
+        inv[8] = sysRotZz;
+        inv[9] = (((-py * sysRotYx) + (-px * sysRotXx)) + (-pz * sysRotZx)) * invs;
+        inv[10] = (((-py * sysRotYy) + (-px * sysRotXy)) + (-pz * sysRotZy)) * invs;
+        inv[11] = (((-py * sysRotYz) + (-px * sysRotXz)) + (-pz * sysRotZz)) * invs;
         inv[12] = invs;
     }
 
@@ -352,13 +354,13 @@ char NiPSysGravityModifier::Update(float time /* src: COMMONLIB (high) */, NiPSy
                 float range = (turb * this->scale) * 500.0f;
                 float sx = dx * strength, sy = dy * strength, sz = dz * strength;
                 for (unsigned n = count; n; --n, V += 8) {
-                    float r1 = Rnd(range);
-                    float r2 = Rnd(range);
-                    float r3 = Rnd(range);
+                    float sysRotXy = Rnd(range);
+                    float sysRotXz = Rnd(range);
+                    float sysRotYx = Rnd(range);
                     float t = Pos(time - V[5]);
-                    V[0] = ((sx + r1) * t) + V[0];
-                    V[1] = ((sy + r2) * t) + V[1];
-                    V[2] = ((sz + r3) * t) + V[2];
+                    V[0] = ((sx + sysRotXy) * t) + V[0];
+                    V[1] = ((sy + sysRotXz) * t) + V[1];
+                    V[2] = ((sz + sysRotYx) * t) + V[2];
                 }
             }
         } else if (turb == 0.0f) {
@@ -377,17 +379,17 @@ char NiPSysGravityModifier::Update(float time /* src: COMMONLIB (high) */, NiPSy
             float range = (turb * this->scale) * 500.0f;
             const float* q = positions;
             for (unsigned n = count; n; --n, q += 3, V += 8) {
-                float r1 = Rnd(range);
-                float r2 = Rnd(range);
-                float r3 = Rnd(range);
+                float sysRotXy = Rnd(range);
+                float sysRotXz = Rnd(range);
+                float sysRotYx = Rnd(range);
                 float dot = ((P1 - q[1]) * dy + (P0 - q[0]) * dx) + (P2 - q[2]) * dz;
                 float arg = dot * decay;
                 if (dot >= 0.0f) arg = -arg;
                 float e = crt_expf(arg) * strength;
                 float t = Pos(time - V[5]);
-                V[0] = (((dx * e) + r1) * t) + V[0];
-                V[1] = (((dy * e) + r2) * t) + V[1];
-                V[2] = (((dz * e) + r3) * t) + V[2];
+                V[0] = (((dx * e) + sysRotXy) * t) + V[0];
+                V[1] = (((dy * e) + sysRotXz) * t) + V[1];
+                V[2] = (((dz * e) + sysRotYx) * t) + V[2];
             }
         }
     } else if (mode == 1) {
@@ -412,17 +414,17 @@ char NiPSysGravityModifier::Update(float time /* src: COMMONLIB (high) */, NiPSy
                     d[1] = P1 - q[1];
                     d[2] = P2 - q[2];
                     NiPoint3_Unitize(d);
-                    float r1 = Rnd(range);
-                    float r2 = Rnd(range);
+                    float sysRotXy = Rnd(range);
+                    float sysRotXz = Rnd(range);
                     int raw3 = rand();
                     float t = Pos(time - V[5]);
                     float z = d[2] * strength;
-                    float x = ((d[0] * strength) + r1) * t;
-                    float y = ((d[1] * strength) + r2) * t;
+                    float x = ((d[0] * strength) + sysRotXy) * t;
+                    float y = ((d[1] * strength) + sysRotXz) * t;
                     V[0] = x + V[0];
                     V[1] = y + V[1];
-                    float r3 = ((float)raw3 * 6.103701889514923e-05f - 1.0f) * range;
-                    V[2] = ((z + r3) * t) + V[2];
+                    float sysRotYx = ((float)raw3 * 6.103701889514923e-05f - 1.0f) * range;
+                    V[2] = ((z + sysRotYx) * t) + V[2];
                 }
             }
         } else if (turb == 0.0f) {
@@ -440,18 +442,18 @@ char NiPSysGravityModifier::Update(float time /* src: COMMONLIB (high) */, NiPSy
         } else {
             float range = (turb * this->scale) * 500.0f;
             for (unsigned n = count; n; --n, q += 3, V += 8) {
-                float r1 = Rnd(range);
-                float r2 = Rnd(range);
-                float r3 = Rnd(range);
+                float sysRotXy = Rnd(range);
+                float sysRotXz = Rnd(range);
+                float sysRotYx = Rnd(range);
                 d[0] = P0 - q[0];
                 d[1] = P1 - q[1];
                 d[2] = P2 - q[2];
                 float l = NiPoint3_Normalize_c2d40(d);
                 float e = crt_expf(-(l * decay)) * strength;
                 float t = Pos(time - V[5]);
-                V[0] = (((dx * e) + r1) * t) + V[0];
-                V[1] = (((dy * e) + r2) * t) + V[1];
-                V[2] = (((dz * e) + r3) * t) + V[2];
+                V[0] = (((dx * e) + sysRotXy) * t) + V[0];
+                V[1] = (((dy * e) + sysRotXz) * t) + V[1];
+                V[2] = (((dz * e) + sysRotYx) * t) + V[2];
             }
         }
     }
@@ -522,10 +524,10 @@ NiPSysGravityModifier* NiPSysGravityModifier::Construct_140f9d550() {
 
 // sub_140f9d760  name: NiPSysGravityModifier::~NiPSysGravityModifier  // src: COMMONLIB (vtable slot 0x0: ~NiPSysGravityModifier() override)
 // Deleting destructor: run dtor body sub_140fa1360, free this (size 0x60) if flag bit0 set, return this.
-NiPSysGravityModifier* NiPSysGravityModifier::DeletingDtor(unsigned int a2) {
+NiPSysGravityModifier* NiPSysGravityModifier::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f9d760);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;
 }

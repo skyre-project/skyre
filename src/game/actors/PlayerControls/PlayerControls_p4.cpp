@@ -556,6 +556,7 @@ long long PlayerControls::LoadGame(BGSLoadGameBuffer* reader /* src: GUESS (high
 }
 
 // sub_1407afb40  name: PlayerControls::PostLoad  // src: GUESS (confidence: low) (casts self to PlayerControls, interrupts casters on the player actor, resets attackBlockHandler, com)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Post-load setup for a game object: sets flags, conditional logging, and deferred calls via sub-objects.
 char PlayerControls::PostLoad() {
     SKD_FN(1407afb40);
@@ -569,15 +570,15 @@ char PlayerControls::PostLoad() {
                 PlayerControls_pInstance->DoAction(0x2f, 2);
             PlayerControls_pInstance->DoAction(0x34, 2);
         }
-        MagicCaster* p3 = Actor_GetMagicCasterAt(g_pPlayer, 0);  // src: GUESS (medium) first caster slot
-        MagicCaster* p5 = Actor_GetMagicCasterAt(g_pPlayer, 1);  // src: GUESS (medium) second caster slot
-        if (p3 && p3->currentSpell)
-            p3->InterruptCast(true);
-        if (p5 && p5->currentSpell)
-            p5->InterruptCast(true);
-        MagicCaster* p6 = (MagicCaster*)(((char* (*)(void*, unsigned))(*(const Actor_vtbl**)g_pPlayer)->GetMagicCaster)(g_pPlayer, 2));  // src: COMMONLIB (Actor::GetMagicCaster, vslot 0x5C; source 2)
-        if (p6->currentSpell)
-            p6->InterruptCast(true);
+        MagicCaster* primaryCaster = Actor_GetMagicCasterAt(g_pPlayer, 0);  // src: GUESS (medium) first caster slot
+        MagicCaster* secondaryCaster = Actor_GetMagicCasterAt(g_pPlayer, 1);  // src: GUESS (medium) second caster slot
+        if (primaryCaster && primaryCaster->currentSpell)
+            primaryCaster->InterruptCast(true);
+        if (secondaryCaster && secondaryCaster->currentSpell)
+            secondaryCaster->InterruptCast(true);
+        MagicCaster* tertiaryCaster = (MagicCaster*)(((char* (*)(void*, unsigned))(*(const Actor_vtbl**)g_pPlayer)->GetMagicCaster)(g_pPlayer, 2));  // src: COMMONLIB (Actor::GetMagicCaster, vslot 0x5C; source 2)
+        if (tertiaryCaster->currentSpell)
+            tertiaryCaster->InterruptCast(true);
     }
     AttackBlockHandler* blockHandler = this->attackBlockHandler;  // src: GUESS (high) attackBlockHandler field
     if (blockHandler)
@@ -657,6 +658,7 @@ void PlayerControls::InitLerpGraph(int aeGraphID /* name src: FO4_PDB */) {
 }
 
 // sub_1407b03c0  name: PlayerControls::HandleMovementInput  // src: LE_MAP (?HandleMovementInput@PlayerControls@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407b03c0: updates movement state flags and notifies on direction change
 void PlayerControls::HandleMovementInput() {
     SKD_FN(1407b03c0);
@@ -692,10 +694,10 @@ void PlayerControls::HandleMovementInput() {
             angle2 = fmodf(angle2 - -3.1415927f, 6.2831855f) + 3.1415927f;
         }
 
-        unsigned short f1 = (angle2 < 0.0f) ? (flags | 9) : (flags | 5);  // src: GUESS (low) candidate flags, left side
-        unsigned short f2 = (angle2 < 0.0f) ? (flags | 0xA) : (flags | 6);  // src: GUESS (low) candidate flags, right side
+        unsigned short baseMoveFlags = (angle2 < 0.0f) ? (flags | 9) : (flags | 5);  // src: GUESS (low) candidate flags, left side
+        unsigned short moveFlags = (angle2 < 0.0f) ? (flags | 0xA) : (flags | 6);  // src: GUESS (low) candidate flags, right side
         if (angle2 <= -1.5707964f || angle2 >= 1.5707964f) {
-            f2 = f1;
+            moveFlags = baseMoveFlags;
         }
 
         ActorState* moveSubObj = (ActorState*)(((char*)g_pPlayer) + 0xC0);  // src: GUESS (medium) movement sub-object
@@ -714,7 +716,7 @@ void PlayerControls::HandleMovementInput() {
         if (!cond) {
             moveFlag = altFlag;
         }
-        flags = f2 | moveFlag;
+        flags = moveFlags | moveFlag;
 
         // Actor::IsMoving gates the direction-change notification
         if (Actor_IsMoving(((char*)g_pPlayer)) &&

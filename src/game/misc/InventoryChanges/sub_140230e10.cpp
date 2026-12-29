@@ -60,6 +60,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, vo
 extern "C" unsigned int* TESDataHandler_CreateReferenceAtLocation(TESDataHandler* param_1, void* outRef, TESForm* form, const void* pos, void* rot, TESObjectCELL* param_6, TESWorldSpace* param_7, TESObjectREFR* reuseRef, BGSPrimitive* param_9, unsigned long long param_10, bool param_11, bool param_12);  // 1401bc1c0
 extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float a2, float a3, float a4);  // 140ede280
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned* sub_140230e10(
     Opaque_140230e10_ctx* ctx /* src: GUESS (low) */,
     unsigned* outHandle /* src: GUESS (medium) */,
@@ -81,11 +82,11 @@ extern "C" unsigned* sub_140230e10(
         if (((char*)anchorRef) != (char*)g_pPlayer || !g_pPlayer->GetDropPoint((const int16_t*)spawnCtx, &spawnPos.x, true, true)) {
             M3 mat;  // src: GUESS (medium)
             NiMatrix3_FromEulerAnglesXYZ(&mat, anchorRef->data.angle.x, anchorRef->data.angle.y, anchorRef->data.angle.z);
-            float c30 = kFloat_30;  // src: GUESS (low)
-            float c50 = kFloat_50;  // src: GUESS (low)
-            float dz = (mat.m[2][2] * c30) + (mat.m[2][1] * c50);  // src: GUESS (low)
-            float dy = (mat.m[1][2] * c30) + (mat.m[1][1] * c50);  // src: GUESS (low)
-            float dx = (mat.m[0][2] * c30) + (mat.m[0][1] * c50);  // src: GUESS (low)
+            float forwardDist = kFloat_30;  // src: GUESS (low)
+            float sideDist = kFloat_50;  // src: GUESS (low)
+            float dz = (mat.m[2][2] * forwardDist) + (mat.m[2][1] * sideDist);  // src: GUESS (low)
+            float dy = (mat.m[1][2] * forwardDist) + (mat.m[1][1] * sideDist);  // src: GUESS (low)
+            float dx = (mat.m[0][2] * forwardDist) + (mat.m[0][1] * sideDist);  // src: GUESS (low)
             spawnPos.x += dx;
             spawnPos.y += dy;
             spawnPos.z += dz;

@@ -2604,6 +2604,7 @@ void Projectile::CleanUpPointersOnDisable() {
 }
 
 // sub_1407fd020  name: Projectile::RunTargetPick  // src: COMMONLIB (vtable slot 0xb7: virtual bool RunTargetPick())
+// locals: src: GUESS (confidence: low) (named from their use)
 // Checked against the retail asm 2026-11-18 (fk06 draft): the sub_140ede800 float arguments, the ray record layout
 // (retail rbp-0x50 .. rbp+0x71), the clip order, the water test and the collector teardown match. Projectile vfunc
 // +0x5B8 (hit-scan ray cast), called by sub_1408030b0 for beam projectiles.
@@ -2674,9 +2675,9 @@ char Projectile::RunTargetPick() {
 
     Struct_1407ea750* unk118 = this->unk118;
     if (unk118) {
-        Opaque_1407ea750_p10* p10 = (Opaque_1407ea750_p10*)unk118->unk10;
-        if (p10)
-            rayInfo.unkA0 = p10;
+        Opaque_1407ea750_p10* rayOwner = (Opaque_1407ea750_p10*)unk118->unk10;
+        if (rayOwner)
+            rayInfo.unkA0 = rayOwner;
     }
 
     float dist = this->range - this->distanceMoved;
@@ -2895,29 +2896,30 @@ NiNode* Projectile::GetFireNode() {
 }
 
 // sub_1407fe850  name: Projectile::ApplyDecals  // src: LE_MAP (?ApplyDecals@Projectile@@QAEXABVNiPoint3@@0I_NPAVBGSImpactData@@PAVBGSDecalGroup@@1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407fe850: spawns impact decals on Havok collision bodies within radius
-void Projectile::ApplyDecals(float* a2, float* a3, unsigned int a4, char a5, char* a6, char* a7, bool a8) {
+void Projectile::ApplyDecals(float* hitPoint /* src: GUESS (medium) */, float* hitNormal /* src: GUESS (medium) */, unsigned int materialId /* src: GUESS (medium) */, char a5, char* impactOverride /* src: GUESS (medium) */, char* decalExtra /* src: GUESS (medium) */, bool forceDecal /* src: GUESS (medium) */) {
     SKD_FN(1407fe850);
-    BGSImpactData* impactData = (BGSImpactData*)a6;  // src: GUESS (confidence: high)
+    BGSImpactData* impactData = (BGSImpactData*)impactOverride;  // src: GUESS (confidence: high)
     uint64_t texSet = 0;
 
     if (!impactData) {
-        void* v14 = nullptr;
+        void* dataSet = nullptr;
         TESObjectWEAP* weapon = (TESObjectWEAP*)*(char**)&this->weaponSource;  // src: GUESS (confidence: high)
         if (weapon) {
-            v14 = weapon->impactDataSet;
+            dataSet = weapon->impactDataSet;
         } else {
-            EffectSetting* v16 = (EffectSetting*)*(void**)&this->avEffect;
-            if (v16) {
+            EffectSetting* effectSource = (EffectSetting*)*(void**)&this->avEffect;
+            if (effectSource) {
                 bool flag = ((this->flags >> 28) & 1) != 0;
-                v14 = EffectSetting_GetImpactDataSet(v16, flag);
+                dataSet = EffectSetting_GetImpactDataSet(effectSource, flag);
             }
         }
-        BGSMaterialType* v17 = BGSMaterialType::GetMaterialType(a4);
-        if (!v14 || !v17) {
+        BGSMaterialType* surfaceMaterial = BGSMaterialType::GetMaterialType(materialId);
+        if (!dataSet || !surfaceMaterial) {
             impactData = nullptr;
         } else {
-            impactData = ((BGSImpactDataSet*)v14)->GetImpactData(v17);
+            impactData = ((BGSImpactDataSet*)dataSet)->GetImpactData(surfaceMaterial);
         }
         if (!impactData) {
             return;
@@ -2929,9 +2931,9 @@ void Projectile::ApplyDecals(float* a2, float* a3, unsigned int a4, char a5, cha
         return;
     }
 
-    float nx = a3[0];
-    float ny = a3[1];
-    float nz = a3[2];
+    float nx = hitNormal[0];
+    float ny = hitNormal[1];
+    float nz = hitNormal[2];
     float lenSq = (ny * ny + nx * nx) + nz * nz;
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
 
@@ -2973,7 +2975,7 @@ void Projectile::ApplyDecals(float* a2, float* a3, unsigned int a4, char a5, cha
     }
 
     TempCollector collector;
-    DecalCaster_GetPenetrations((char*)shape, bhkWorld, a2, (void**)&collector);
+    DecalCaster_GetPenetrations((char*)shape, bhkWorld, hitPoint, (void**)&collector);
 
     s64 hitCount = collector.size;
     int32_t savedCount = hitCount;
@@ -3040,7 +3042,7 @@ void Projectile::ApplyDecals(float* a2, float* a3, unsigned int a4, char a5, cha
                     Struct_1407fe850_shapePtr* shapePtr = (Struct_1407fe850_shapePtr*)root->unk10;
                     if (!shapePtr) goto next_iter;
                     matId = shapePtr->unk20;
-                    matched = (matId == a4);
+                    matched = (matId == materialId);
                 } else {
                     Struct_1407fe850_root* root = body->unk00;
                     if (!root) goto next_iter;
@@ -3051,7 +3053,7 @@ void Projectile::ApplyDecals(float* a2, float* a3, unsigned int a4, char a5, cha
                         matched = true;
                     } else {
                         matId = ((uint32_t (*)(char*, uint32_t))(*(NiNode_vtbl**)container)->InsertChildAt)(container, shapeKey);
-                        matched = (matId == a4);
+                        matched = (matId == materialId);
                     }
                 }
 
@@ -3086,9 +3088,9 @@ void Projectile::ApplyDecals(float* a2, float* a3, unsigned int a4, char a5, cha
                         char* cell = nullptr;
                         if (!ref) {
                             float posCopy[3];
-                            posCopy[0] = a2[0];
-                            posCopy[1] = a2[1];
-                            posCopy[2] = a2[2];
+                            posCopy[0] = hitPoint[0];
+                            posCopy[1] = hitPoint[1];
+                            posCopy[2] = hitPoint[2];
                             cell = (char*)g_tes->GetCellForPoint(posCopy);
                         }
 
@@ -3123,9 +3125,9 @@ void Projectile::ApplyDecals(float* a2, float* a3, unsigned int a4, char a5, cha
                         dp.unkB8 = 0;
                         dp.a5_val = a5;
                         dp.cell = cell;
-                        dp.pos[0] = a2[0];
-                        dp.pos[1] = a2[1];
-                        dp.pos[2] = a2[2];
+                        dp.pos[0] = hitPoint[0];
+                        dp.pos[1] = hitPoint[1];
+                        dp.pos[2] = hitPoint[2];
                         dp.dir[0] = normDir[0];
                         dp.dir[1] = normDir[1];
                         dp.dir[2] = normDir[2];
@@ -3151,7 +3153,7 @@ void Projectile::ApplyDecals(float* a2, float* a3, unsigned int a4, char a5, cha
                         dp.flag4A = impactData->dData.data.parallaxPasses;
                         dp.unk90 = impactData->dData.data.shininess;
                         dp.unk94 = impactData->data.angleThreshold;
-                        dp.flag4F = a7 ? ((Struct_1407fe850_a7*)a7)->unk01 : 0;
+                        dp.flag4F = decalExtra ? ((Struct_1407fe850_a7*)decalExtra)->unk01 : 0;
 
                         uint32_t rgb = *(uint32_t*)&impactData->dData.data.color.red;
                         float bComp = (float)(uint8_t)(rgb >> 16) * colorScale;
@@ -3161,7 +3163,7 @@ void Projectile::ApplyDecals(float* a2, float* a3, unsigned int a4, char a5, cha
                         dp.colorR = rComp;
                         dp.colorG = gComp;
 
-                        BGSDecalManager_AddDecal(BGSDecalManager_pInstance, dp.pos, a8, (u64)a7);
+                        BGSDecalManager_AddDecal(BGSDecalManager_pInstance, dp.pos, forceDecal, (u64)decalExtra);
                     }
                     prevBody = curBody;
                 }
@@ -3443,6 +3445,7 @@ char Projectile::AddInitialVelocity() {
 }
 
 // sub_1408018c0  name: Projectile::GetRotation  // src: FO4_PDB (?GetRotation@Projectile@@IEAAXAEAVNiMatrix3@@PEAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 4.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408018c0: builds a 0x24-byte result record at a2 from a1's cached state (or a3/vcall 0x458 fallback), with refcounted release of v14.
 __int64 Projectile::GetRotation(char* outRecord /* src: GUESS (medium) */, char* cachedObj /* src: GUESS (medium) */) {
     SKD_FN(1408018c0);
@@ -3466,11 +3469,11 @@ __int64 Projectile::GetRotation(char* outRecord /* src: GUESS (medium) */, char*
         pos[0] = this->data.location.x;
         pos[1] = this->data.location.y;
         pos[2] = this->data.location.z;
-        float p5 = this->GetGravity();  // src: GUESS (low) (gravity passed as p5 to aim solver)
-        float p4 = this->GetSpeed();  // src: GUESS (low) (speed passed as p4 to aim solver)
+        float gravity = this->GetGravity();  // src: GUESS (low) (gravity passed as gravity to aim solver)
+        float speed = this->GetSpeed();  // src: GUESS (low) (speed passed as speed to aim solver)
         TESObjectREFR* targetObj = targetRef;  // src: GUESS (medium)
         float aimVec[3];  // src: GUESS (low)
-        CombatUtilities_GetAngleToProjectedTarget(aimVec, pos, targetObj, p4, p5, 3);
+        CombatUtilities_GetAngleToProjectedTarget(aimVec, pos, targetObj, speed, gravity, 3);
         NiMatrix3_FromEulerAnglesZXY(outRecord, aimVec[2], aimVec[0], aimVec[1]);
         RefRelease rel = {((char*)targetObj), &retValue};  // releases targetRef on scope exit (src: GUESS (low))
     }
@@ -3613,6 +3616,7 @@ char* Projectile::CheckExplosion(float deltaTime /* src: GUESS (high) */) {
 }
 
 // sub_1408030b0  name: Projectile::Check3DLoaded  // src: LE_MAP (?Check3DLoaded@Projectile@@IAE_NXZ, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 9.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408030b0: initializes 3D / projectile state, transforms, collision, and handle registration
 bool Projectile::Check3DLoaded() {
     SKD_FN(1408030b0);
@@ -3682,28 +3686,28 @@ bool Projectile::Check3DLoaded() {
         scaleVec = _mm_and_ps(scaleVec, kMask_AllA);
         rootNode->local.scale = _mm_cvtss_f32(scaleVec);
 
-        NiAVObject* v12 = this->Get3D2();
-        if (v12) {
-            v12->local.translate.x = self->data.location.x;
-            v12->local.translate.y = self->data.location.y;
-            v12->local.translate.z = self->data.location.z;
+        NiAVObject* modelNode = this->Get3D2();
+        if (modelNode) {
+            modelNode->local.translate.x = self->data.location.x;
+            modelNode->local.translate.y = self->data.location.y;
+            modelNode->local.translate.z = self->data.location.z;
             M3_1408030b0 mat1;
             NiMatrix3_FromEulerAnglesZXY(&mat1, self->data.angle.z, self->data.angle.x, self->data.angle.y);
-            *(M3_1408030b0*)&(*(unsigned char(*)[36])(&v12->local.rotate.entry[0])) = mat1;
+            *(M3_1408030b0*)&(*(unsigned char(*)[36])(&modelNode->local.rotate.entry[0])) = mat1;
         }
 
         rootNode->flags &= ~2u;
         if (rootNode->AsNode() != nullptr) {
-            NiNode* v13 = rootNode->AsNode();
-            if (TESObjectREFR_HasAddonFlags((BSFadeNode*)v13)) {
-                NiNode* v14 = rootNode->AsNode();
-                TESObjectREFR_AddMasterParticleAddonNodes((char*)v14);
+            NiNode* rootBranch = rootNode->AsNode();
+            if (TESObjectREFR_HasAddonFlags((BSFadeNode*)rootBranch)) {
+                NiNode* addonHost = rootNode->AsNode();
+                TESObjectREFR_AddMasterParticleAddonNodes((char*)addonHost);
             }
         }
 
-        NiRefPtrGuard v45;
+        NiRefPtrGuard graphGuard;
         IAnimationGraphManagerHolder* extraList = &static_cast<IAnimationGraphManagerHolder&>(*self);
-        if (!extraList->GetAnimationGraphManagerImpl(&v45.p)) {
+        if (!extraList->GetAnimationGraphManagerImpl(&graphGuard.p)) {
             NiTimeController_StartAnimations((char*)rootNode);
         }
     }
@@ -3711,27 +3715,27 @@ bool Projectile::Check3DLoaded() {
     this->InitHavok();
     NiAVObject* magicNode = this->Get3D2();  // src: GUESS (medium)
     if (magicNode) {
-        BSFadeNode* v18 = ((NiObject*)magicNode)->AsFadeNode();
-        if (v18) {
-            *(unsigned int*)&v18->currentFade = 0x3F800000u;
-            v18->flags |= 0x4000u;
+        BSFadeNode* fadeNode = ((NiObject*)magicNode)->AsFadeNode();
+        if (fadeNode) {
+            *(unsigned int*)&fadeNode->currentFade = 0x3F800000u;
+            fadeNode->flags |= 0x4000u;
         }
     }
 
     if (this->Get3D2() != nullptr) {
-        Struct_1402ffd70* v19 = (Struct_1402ffd70*)*(long long**)&((Struct_1408030b0_objectReference*)self->data.objectReference)->unk90;
-        if (v19) {
+        Struct_1402ffd70* lightData = (Struct_1402ffd70*)*(long long**)&((Struct_1408030b0_objectReference*)self->data.objectReference)->unk90;
+        if (lightData) {
             if (((self->formFlags >> 5) & 1) == 0) {
-                Opaque_1408030b0_v20* v20 = (Opaque_1408030b0_v20*)this->Get3D2();
-                Struct_1408030b0_v22* v22 = (Struct_1408030b0_v22*)TESObjectLIGH_GenDynamic((long long*)v19, (long long*)self, (long long*)v20, 1, 0, 0);
-                BSLight* v23 = self->light;
-                if ((long long*)v23 != (long long*)v22) {
-                    if (v22) {
-                        _InterlockedIncrement((volatile long*)&v22->unk08);
+                Opaque_1408030b0_v20* parentNode = (Opaque_1408030b0_v20*)this->Get3D2();
+                Struct_1408030b0_v22* dynamicLight = (Struct_1408030b0_v22*)TESObjectLIGH_GenDynamic((long long*)lightData, (long long*)self, (long long*)parentNode, 1, 0, 0);
+                BSLight* previousLight = self->light;
+                if ((long long*)previousLight != (long long*)dynamicLight) {
+                    if (dynamicLight) {
+                        _InterlockedIncrement((volatile long*)&dynamicLight->unk08);
                     }
-                    *(long long**)&self->light = (long long*)v22;
-                    if (v23 && _InterlockedExchangeAdd((volatile long*)&v23->_refCount, -1) == 1) {
-                        ((NiRefObject*)v23)->DeleteThis();
+                    *(long long**)&self->light = (long long*)dynamicLight;
+                    if (previousLight && _InterlockedExchangeAdd((volatile long*)&previousLight->_refCount, -1) == 1) {
+                        ((NiRefObject*)previousLight)->DeleteThis();
                     }
                 }
             }
@@ -3748,9 +3752,9 @@ bool Projectile::Check3DLoaded() {
             unsigned int flags1d4 = self->flags;
             if (((flags1d4 >> 28) & 1) == 0 && ((flags1d4 >> 29) & 1) == 0 &&
                 !this->IsGrenadeProjectile()) {
-                NiNode* v25 = casterObj->GetMagicNode();
-                if (v25) {
-                    float* pos = &v25->world.translate.x;
+                NiNode* casterNode = casterObj->GetMagicNode();
+                if (casterNode) {
+                    float* pos = &casterNode->world.translate.x;
                     float dz = pos[2] - self->data.location.z;
                     float dy = pos[1] - self->data.location.y;
                     float dx = pos[0] - self->data.location.x;
@@ -3778,17 +3782,17 @@ bool Projectile::Check3DLoaded() {
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &refGuard.p);
         TESForm* handleRef = (TESForm*)(refGuard.p);  // src: GUESS (medium)
         if (handleRef) {
-            Actor* v27 = (Actor*)((handleRef->formType == 0x3E) ? ((char*)handleRef) : nullptr);
+            Actor* shooterActor = (Actor*)((handleRef->formType == 0x3E) ? ((char*)handleRef) : nullptr);
             if (!((TESObjectREFR*)handleRef)->IsDead(nullptr) &&  // class: GUESS (confidence: medium) (read, not recorded)
-                (!v27 || (!Actor_IsKnockedDown((char*)v27) && !sub_1406c8a60(v27)))) {
+                (!shooterActor || (!Actor_IsKnockedDown((char*)shooterActor) && !sub_1406c8a60(shooterActor)))) {
                 AIProcess_UpdateMuzzleFlash(handleRef, (long long)self);
             }
         }
     }
 
-    TESBoundObject* v28 = self->data.objectReference;
-    if (((((Struct_1408030b0_v28*)v28)->unk80 >> 2) & 1) == 0 || ((Struct_1408030b0_v28*)v28)->unkA4 <= 0.0f) {
-        *(unsigned int*)&self->explosionTimer = ((Struct_1408030b0_v28*)v28)->unkA8;
+    TESBoundObject* baseObject = self->data.objectReference;
+    if (((((Struct_1408030b0_v28*)baseObject)->unk80 >> 2) & 1) == 0 || ((Struct_1408030b0_v28*)baseObject)->unkA4 <= 0.0f) {
+        *(unsigned int*)&self->explosionTimer = ((Struct_1408030b0_v28*)baseObject)->unkA8;
     }
 
     if (!skipUpdates) {
@@ -3796,8 +3800,8 @@ bool Projectile::Check3DLoaded() {
         if (self->shooter == (hPlayer) && ((self->flags >> 21) & 1) != 0) {
             Projectile_AimProjectile((char*)self);
         }
-        unsigned int v29 = self->flags;
-        if (((v29 >> 3) & 1) == 0 && ((v29 >> 2) & 1) != 0 &&
+        unsigned int flagWord = self->flags;
+        if (((flagWord >> 3) & 1) == 0 && ((flagWord >> 2) & 1) != 0 &&
             ((bool (*)(char* a, unsigned int b))TESDataHandler_IsFormIDCreated)((char*)g_pTESDataHandler, self->formID)) {
             NiAVObject* physNode = this->Get3D2();  // src: GUESS (low)
             if (physNode) {
@@ -3809,10 +3813,10 @@ bool Projectile::Check3DLoaded() {
                 vel.x = physNode->world.rotate.entry[0][1];
                 vel.y = physNode->world.rotate.entry[1][1];
                 vel.z = physNode->world.rotate.entry[2][1];
-                float v32 = self->GetSpeed();
-                vel.x = vel.x * v32;
-                vel.y = vel.y * v32;
-                vel.z = vel.z * v32;
+                float launchSpeed = self->GetSpeed();
+                vel.x = vel.x * launchSpeed;
+                vel.y = vel.y * launchSpeed;
+                vel.z = vel.z * launchSpeed;
                 TESHavokUtilities_AddVelocity(physNode, &vel.x, true);
                 this->AddChange(4);
             }

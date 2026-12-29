@@ -165,12 +165,12 @@ void* CustomActorPackageData::SaveGame(BGSSaveGameBuffer* target /* src: GUESS (
 
 // sub_1407b89e0  name: CustomActorPackageData::LoadGame  // src: LE_MAP (?LoadGame@CustomActorPackageData@@UAEXPAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x6 of CustomActorPackageData)
 // sub_1407b89e0: keyed lookup in a hash table at this+0x1820, dispatch vcall+0x38 on the found handler
-void CustomActorPackageData::LoadGame(BGSLoadGameBuffer* a2 /* src: GUESS (low) */) {
+void CustomActorPackageData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (low) */) {
     SKD_FN(1407b89e0);
-    BGSPackageDataList_LoadGame((char*)&this->packageData[0], a2);
+    BGSPackageDataList_LoadGame((char*)&this->packageData[0], loadBuffer);
     Guard g;  // src: GUESS (medium)
     g.v = 0;
-    a2->LoadStringA_140637c30(&g.v);
+    loadBuffer->LoadStringA_140637c30(&g.v);
     Struct_1407b89e0_mgr* mgr = (Struct_1407b89e0_mgr*)sub_14045adc0();  // src: GUESS (low)
     unsigned slot;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&slot, g.v);
@@ -197,7 +197,7 @@ void CustomActorPackageData::LoadGame(BGSLoadGameBuffer* a2 /* src: GUESS (low) 
 LABEL_8:
     *(unsigned long long*)&this->procedureExecState = result;
     if (result)
-        (*(void (**)(char*, char*, char*))(*(char**)result + 0x38))((char*)result, (char*)a2, (char*)this);
+        (*(void (**)(char*, char*, char*))(*(char**)result + 0x38))((char*)result, (char*)loadBuffer, (char*)this);
 }
 
 // sub_1407b8ac0  name: CustomActorPackageData::InitLoadGame  // src: LE_MAP (?InitLoadGame@CustomActorPackageData@@UAEXPAVActorPackageLoadFormBuffer@@@Z, matched by vtable slot 0x7 of CustomActorPackageData)

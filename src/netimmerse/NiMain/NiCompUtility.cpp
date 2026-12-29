@@ -56,6 +56,7 @@ static_assert(sizeof(Struct_14156b3f0_data) == 0xC, "Struct_14156b3f0_data layou
 }
 
 // sub_14156b030  name: NiCompUtility::CompressFloatArray  // src: FO4_PDB (?CompressFloatArray@NiCompUtility@@SA?AVNiCompArray@1@PEBMI@Z, matched within its source file (tools: small pool), confidence: medium: score 15.1, gap 13.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 long long NiCompUtility::CompressFloatArray(void* out__p, void* samples__p, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(14156b030);
@@ -83,9 +84,9 @@ long long NiCompUtility::CompressFloatArray(void* out__p, void* samples__p, unsi
             *(short*)((char*)bufPos + byteOff) = q16((float)((float)(cur[-2] - mid) * scale) * kFloat_32767, kFloat_Neg32767, kFloat_32767);
             *(short*)((char*)bufPos + byteOff + 2) = q16((float)((float)(cur[-1] - mid) * scale) * kFloat_32767, kFloat_Neg32767, kFloat_32767);
             *(short*)((char*)bufPos + byteOff + 4) = q16((float)((float)(*cur - mid) * scale) * kFloat_32767, kFloat_Neg32767, kFloat_32767);
-            float v16 = cur[1];
+            float fourthSample = cur[1];
             cur += 4;
-            *(short*)((char*)bufPos + byteOff + 6) = q16((float)((float)(v16 - mid) * scale) * kFloat_32767, kFloat_Neg32767, kFloat_32767);
+            *(short*)((char*)bufPos + byteOff + 6) = q16((float)((float)(fourthSample - mid) * scale) * kFloat_32767, kFloat_Neg32767, kFloat_32767);
             byteOff += 8;
             --remaining;
         } while (remaining);
@@ -106,6 +107,7 @@ long long NiCompUtility::CompressFloatArray(void* out__p, void* samples__p, unsi
 }
 
 // sub_14156b200  name: NiCompUtility::DecompressFloatArray  // src: LE_MAP (?DecompressFloatArray@NiCompUtility@@SAXPBFIMMPAMI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Converts int16 samples to float: dst[i] = (float)src[i] * (scale * 2^-15) + bias (SSE2 blocks + scalar tails).
 // static
 void NiCompUtility::DecompressFloatArray(const short* src /* src: GUESS (high) */, __int64 unused /* src: GUESS (low) */, float bias /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */, float* dst /* src: GUESS (high) */, unsigned int count /* src: GUESS (high) */) {
@@ -123,14 +125,14 @@ void NiCompUtility::DecompressFloatArray(const short* src /* src: GUESS (high) *
             if ((uintptr_t)dst > sEnd || dEnd < (uintptr_t)src) {
                 unsigned int j = 8;  // src: GUESS (medium)
                 do {
-                    unsigned int j0 = j - 4;  // src: GUESS (low)
+                    unsigned int blockBase = j - 4;  // src: GUESS (low)
                     _mm_storeu_ps(dst + i, cvt16x4(src + i, scaleVec, biasVec));
                     i += 16;
-                    _mm_storeu_ps(dst + j0, cvt16x4(src + j0, scaleVec, biasVec));
+                    _mm_storeu_ps(dst + blockBase, cvt16x4(src + blockBase, scaleVec, biasVec));
                     _mm_storeu_ps(dst + j, cvt16x4(src + j, scaleVec, biasVec));
-                    unsigned int j4 = j + 4;  // src: GUESS (low)
+                    unsigned int blockNext = j + 4;  // src: GUESS (low)
                     j += 16;
-                    _mm_storeu_ps(dst + j4, cvt16x4(src + j4, scaleVec, biasVec));
+                    _mm_storeu_ps(dst + blockNext, cvt16x4(src + blockNext, scaleVec, biasVec));
                 } while (i < (count & 0xFFFFFFF0u));
             }
         }
@@ -167,6 +169,7 @@ void NiCompUtility::DecompressFloatArray(const short* src /* src: GUESS (high) *
 }
 
 // sub_14156b3f0  name: NiCompUtility::GetMinMax  // src: FO4_PDB (?GetMinMax@NiCompUtility@@KAXPEBMIAEAM1@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 9.6)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Computes min and max of a float array of `count` elements: *outMin = min, *outMax = max.
 // static
 void NiCompUtility::GetMinMax(void* data__p, unsigned int count /* src: GUESS (medium) */, float* outMin /* src: GUESS (medium) */, float* outMax /* src: GUESS (medium) */) {
@@ -187,52 +190,52 @@ void NiCompUtility::GetMinMax(void* data__p, unsigned int count /* src: GUESS (m
         unsigned int loopCounter = quadCount;  // src: GUESS (medium)
         n = quadCount * 4;
         do {
-            float e0 = cur[-2];  // src: GUESS (low)
+            float minCandidateA = cur[-2];  // src: GUESS (low)
             float runMin = *outMin;  // src: GUESS (low)
-            if (e0 < *outMin) {
-                *outMin = e0;
-                runMin = e0;
+            if (minCandidateA < *outMin) {
+                *outMin = minCandidateA;
+                runMin = minCandidateA;
                 runMax = *outMax;
             }
-            float e1 = cur[-2];  // src: GUESS (low)
-            if (e1 > runMax) {
-                *outMax = e1;
-                runMax = e1;
+            float maxCandidateA = cur[-2];  // src: GUESS (low)
+            if (maxCandidateA > runMax) {
+                *outMax = maxCandidateA;
+                runMax = maxCandidateA;
                 runMin = *outMin;
             }
-            float e2 = cur[-1];  // src: GUESS (low)
-            if (e2 < runMin) {
-                *outMin = e2;
-                runMin = e2;
+            float minCandidateB = cur[-1];  // src: GUESS (low)
+            if (minCandidateB < runMin) {
+                *outMin = minCandidateB;
+                runMin = minCandidateB;
                 runMax = *outMax;
             }
-            float e3 = cur[-1];  // src: GUESS (low)
-            if (e3 > runMax) {
-                *outMax = e3;
-                runMax = e3;
+            float maxCandidateB = cur[-1];  // src: GUESS (low)
+            if (maxCandidateB > runMax) {
+                *outMax = maxCandidateB;
+                runMax = maxCandidateB;
                 runMin = *outMin;
             }
-            float e4 = cur[0];  // src: GUESS (low)
-            if (e4 < runMin) {
-                *outMin = e4;
-                runMin = e4;
+            float minCandidateC = cur[0];  // src: GUESS (low)
+            if (minCandidateC < runMin) {
+                *outMin = minCandidateC;
+                runMin = minCandidateC;
                 runMax = *outMax;
             }
-            float e5 = cur[0];  // src: GUESS (low)
-            if (e5 > runMax) {
-                *outMax = e5;
-                runMax = e5;
+            float maxCandidateC = cur[0];  // src: GUESS (low)
+            if (maxCandidateC > runMax) {
+                *outMax = maxCandidateC;
+                runMax = maxCandidateC;
                 runMin = *outMin;
             }
-            float e6 = cur[1];  // src: GUESS (low)
-            if (e6 < runMin) {
-                *outMin = e6;
+            float minCandidateD = cur[1];  // src: GUESS (low)
+            if (minCandidateD < runMin) {
+                *outMin = minCandidateD;
                 runMax = *outMax;
             }
-            float e7 = cur[1];  // src: GUESS (low)
-            if (e7 > runMax) {
-                *outMax = e7;
-                runMax = e7;
+            float maxCandidateD = cur[1];  // src: GUESS (low)
+            if (maxCandidateD > runMax) {
+                *outMax = maxCandidateD;
+                runMax = maxCandidateD;
             }
             cur += 4;
             --loopCounter;

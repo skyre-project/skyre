@@ -15,29 +15,29 @@ namespace {
 typedef unsigned long long u64;
 
 // sub_14107c870  name: bhkCollisionFilter::CompareFilterInfo  // src: GUESS (confidence: medium) (Takes two packed filter infos, checks layer masks at self+0x1d0, returns collide yes/no, and its cal)
-// sub_14107c870: bhkCollisionFilter::CompareFilterInfo-style test (a1 = filter, a2/a3 = collision filter infos).
+// sub_14107c870: bhkCollisionFilter::CompareFilterInfo-style test (a1 = filter, infoA/infoB = collision filter infos).
 // info: bits 0-6 layer, 8-12 sub-part, bit 14 "no collide", bit 15 flag, bits 16-31 group.
 // Per-layer 64-bit masks live at a1+0x1d0+layer*8, a per-subpart-pair table at a1+0x50, an extra mask at a1+0x3d0.
-unsigned char bhkCollisionFilter::CompareFilterInfo(unsigned int a2, unsigned int a3) {
+unsigned char bhkCollisionFilter::CompareFilterInfo(unsigned int infoA /* src: GUESS (high) */, unsigned int infoB /* src: GUESS (high) */) {
     SKD_FN(14107c870);
-    u64 layerA = a2 & 0x7f;
-    if ((unsigned)layerA != 0x2c && (((a2 & 0x4000) != 0) || ((a3 & 0x4000) != 0)))
+    u64 layerA = infoA & 0x7f;
+    if ((unsigned)layerA != 0x2c && (((infoA & 0x4000) != 0) || ((infoB & 0x4000) != 0)))
         return 0;
-    if ((a2 & 0xffff0000) == 0 || (a3 & 0xffff0000) == 0)
+    if ((infoA & 0xffff0000) == 0 || (infoB & 0xffff0000) == 0)
         return 1;
-    unsigned layerB = a3 & 0x7f;
+    unsigned layerB = infoB & 0x7f;
     u64 maskA = ((unsigned long long*)this->layerBitfields)[layerA];  // src: GUESS (confidence: low) (read off the code: maskA -> u64)
 
-    if (((a3 ^ a2) & 0xffff0000) == 0) {
+    if (((infoB ^ infoA) & 0xffff0000) == 0) {
         // same group
         if (!((maskA >> (layerB & 63)) & 1))
             return 0;
-        if ((unsigned)layerA == 0x1e && (a2 & 0x8000))
+        if ((unsigned)layerA == 0x1e && (infoA & 0x8000))
             return 0;
-        if (layerB == 0x1e && (a3 & 0x8000))
+        if (layerB == 0x1e && (infoB & 0x8000))
             return 0;
-        if ((a2 & a3) & 0x8000) {
-            int d = (int)((a2 >> 8) & 0x1f) - (int)((a3 >> 8) & 0x1f);
+        if ((infoA & infoB) & 0x8000) {
+            int d = (int)((infoA >> 8) & 0x1f) - (int)((infoB >> 8) & 0x1f);
             if (d < 0)
                 d = -d;
             return d != 1;
@@ -46,18 +46,18 @@ unsigned char bhkCollisionFilter::CompareFilterInfo(unsigned int a2, unsigned in
             return 0;
         if (layerB != 8 && (layerB - 0x20) > 1)
             return 0;
-        unsigned row = *ARRAY_ELEMENT(unsigned, this->bipedBitfields, ((a2 >> 8) & 0x1f));
-        return (row >> ((a3 >> 8) & 0x1f)) & 1;
+        unsigned row = *ARRAY_ELEMENT(unsigned, this->bipedBitfields, ((infoA >> 8) & 0x1f));
+        return (row >> ((infoB >> 8) & 0x1f)) & 1;
     }
 
     // different groups
     if ((unsigned)layerA != layerB) {
-        if ((unsigned)layerA == 0x1e && (a2 & 0x1f00) == 0x1f00)
+        if ((unsigned)layerA == 0x1e && (infoA & 0x1f00) == 0x1f00)
             return 0;
-        if (layerB == 0x1e && (a3 & 0x1f00) == 0x1f00)
+        if (layerB == 0x1e && (infoB & 0x1f00) == 0x1f00)
             return 0;
     }
-    if (((unsigned)layerA == 0x1e && (a2 & 0x8000)) || (layerB == 0x1e && (a3 & 0x8000))) {
+    if (((unsigned)layerA == 0x1e && (infoA & 0x8000)) || (layerB == 0x1e && (infoB & 0x8000))) {
         u64 extra = this->triggerField;
         bool bitB = (extra >> (layerB & 63)) & 1;
         bool bitA = (extra >> (layerA & 63)) & 1;

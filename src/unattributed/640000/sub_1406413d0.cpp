@@ -34,6 +34,7 @@ struct Table {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1406413d0(Table* self) {
     unsigned int oldCap = self->capacity;  // src: GUESS (medium)
     Entry* oldEntries = self->entries;  // src: GUESS (medium)
@@ -65,12 +66,12 @@ extern "C" void sub_1406413d0(Table* self) {
             do {
                 --oldCap;
                 if (cur->next) {
-                    unsigned int h1;  // src: GUESS (low)
-                    BSCRC32_CRC_8Bytes(&h1, cur->key);
+                    unsigned int entryHash;  // src: GUESS (low)
+                    BSCRC32_CRC_8Bytes(&entryHash, cur->key);
                     Entry* table = self->entries;  // src: GUESS (medium)
                     if (table) {
                         unsigned int mask = self->capacity - 1;  // src: GUESS (medium)
-                        Entry* target = &table[h1 & mask];  // src: GUESS (medium)
+                        Entry* target = &table[entryHash & mask];  // src: GUESS (medium)
                         if (!target->next) {
                             _mm_storeu_si128((__m128i*)target, _mm_loadu_si128((const __m128i*)cur));
                             target->next = self->sentinel;
@@ -92,9 +93,9 @@ extern "C" void sub_1406413d0(Table* self) {
                                 } while (!cand);
                                 self->freeCount = freeCnt - 1;
                             }
-                            unsigned int h2;  // src: GUESS (low)
-                            BSCRC32_CRC_8Bytes(&h2, target->key);
-                            Entry* head = &table[h2 & (self->capacity - 1)];  // src: GUESS (medium)
+                            unsigned int slotHash;  // src: GUESS (low)
+                            BSCRC32_CRC_8Bytes(&slotHash, target->key);
+                            Entry* head = &table[slotHash & (self->capacity - 1)];  // src: GUESS (medium)
                             if (target == head) {
                                 if (!freeSlot) {
                                     *_errno() = 22;

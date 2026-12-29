@@ -754,6 +754,7 @@ char MountInteraction::UpdateMountedWeaponAnimVars() {
 }
 
 // sub_14073d930  name: MountInteraction::BeginMountState  // src: LE_MAP (?BeginMountState@MountInteraction@@AAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14073d930: mounted-weapon anim setup on a actor/refcounted object; releases two refs on exit.
 char MountInteraction::BeginMountState() {
     SKD_FN(14073d930);
@@ -805,8 +806,8 @@ char MountInteraction::BeginMountState() {
         refr = smartPtr;
     }
     if (refr) {
-        RefGuard_14073d930 g2 = {refr};  // src: GUESS (medium) (scope guard for the smart pointer target)
-        g2.Release();
+        RefGuard_14073d930 refrGuard = {refr};  // src: GUESS (medium) (scope guard for the smart pointer target)
+        refrGuard.Release();
     }
     return ret;
 }

@@ -6,6 +6,6 @@ typedef uint64_t u64;
 
 extern "C" u64* BGSProcedureShoutExecState_delete_85330(u64* a1, char a2);  // 140485330
 
-extern "C" u64* sub_1404851b0(u64* a1, char a2) {
-    return BGSProcedureShoutExecState_delete_85330(a1 - 1, a2);
+extern "C" u64* sub_1404851b0(u64* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return BGSProcedureShoutExecState_delete_85330(subobject - 1, deleteFlags);
 }

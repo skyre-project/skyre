@@ -15,6 +15,7 @@ struct Node {
 }
 
 // sub_140998580  name: MapCameraStates::World::RestrictPosition  // src: LE_MAP (?RestrictPosition@World@MapCameraStates@@IAEXAAVNiPoint2@@ABV3@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 11.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140998580: 2D displacement vector from point to closest point on polygon boundary
 void MapCameraStates__World::GetClosestBoundaryDisplacement(float* out /* src: GUESS (medium) */, const float* pt /* src: GUESS (medium) */) {
     SKD_FN(140998580);
@@ -40,9 +41,9 @@ void MapCameraStates__World::GetClosestBoundaryDisplacement(float* out /* src: G
             float py = pt[1];  // src: GUESS (medium) query point y
 
             if (head) {
-                float* p1 = head->pt;  // src: GUESS (medium) segment start point
+                float* startPoint = head->pt;  // src: GUESS (medium) segment start point
                 do {
-                    if (!p1 || prev == head)
+                    if (!startPoint || prev == head)
                         break;
 
                     Node* nxt = cur->next;  // src: GUESS (medium) next node in list
@@ -51,12 +52,12 @@ void MapCameraStates__World::GetClosestBoundaryDisplacement(float* out /* src: G
                         cur = nxt;
                     prev = cur;
 
-                    float* p2 = cur->pt;  // src: GUESS (medium) segment end point
-                    if (p2) {
-                        float x1 = p1[0];  // src: GUESS (medium) segment start x
-                        float y1 = p1[1];  // src: GUESS (medium) segment start y
-                        float dx = p2[0] - x1;  // src: GUESS (medium) segment direction x
-                        float dy = p2[1] - y1;  // src: GUESS (medium) segment direction y
+                    float* endPoint = cur->pt;  // src: GUESS (medium) segment end point
+                    if (endPoint) {
+                        float startX = startPoint[0];  // src: GUESS (medium) segment start x
+                        float startY = startPoint[1];  // src: GUESS (medium) segment start y
+                        float dx = endPoint[0] - startX;  // src: GUESS (medium) segment direction x
+                        float dy = endPoint[1] - startY;  // src: GUESS (medium) segment direction y
                         float lenSq = dy * dy + dx * dx;  // src: GUESS (medium) segment length squared
                         float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium) segment length
                         if (len > 0.0f) {
@@ -64,12 +65,12 @@ void MapCameraStates__World::GetClosestBoundaryDisplacement(float* out /* src: G
                             dx *= invLen;
                             dy *= invLen;
                         }
-                        float proj = (px * dx + py * dy) - (y1 * dy + x1 * dx);  // src: GUESS (medium) projection of query onto segment
+                        float proj = (px * dx + py * dy) - (startY * dy + startX * dx);  // src: GUESS (medium) projection of query onto segment
                         if (proj <= len) {
                             len = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(proj), _mm_setzero_ps()));  // clamp projection to segment start
                         }
-                        float cx = dx * len + x1;  // src: GUESS (medium) closest point x on segment
-                        float cy = dy * len + y1;  // src: GUESS (medium) closest point y on segment
+                        float cx = dx * len + startX;  // src: GUESS (medium) closest point x on segment
+                        float cy = dy * len + startY;  // src: GUESS (medium) closest point y on segment
                         float ex = px - cx;  // src: GUESS (medium) offset x to closest point
                         float ey = py - cy;  // src: GUESS (medium) offset y to closest point
                         float distSq = ey * ey + ex * ex;  // src: GUESS (medium) squared distance
@@ -79,7 +80,7 @@ void MapCameraStates__World::GetClosestBoundaryDisplacement(float* out /* src: G
                             bestY = cy;
                         }
                     }
-                    p1 = p2;
+                    startPoint = endPoint;
                 } while (cur);
             }
 

@@ -924,6 +924,7 @@ unsigned long long Actor::FadeSkins(void* node /* src: GUESS (medium) */, float 
 }
 
 // sub_140671fe0  name: Actor::InitRagdollShapes  // src: GUESS (confidence: low) (vtable slot 103 of Actor; uses currentProcess, node lookup, and shape-builder callees; CommonLib slot InitRagdollShapes, vtable slot 0x67: void Unk_67void override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140671fe0 — initializes actor ragdoll/Havok controller capsule and bone shapes
 void Actor::InitRagdollShapes_140671fe0() {
     SKD_FN(140671fe0);
@@ -957,20 +958,20 @@ void Actor::InitRagdollShapes_140671fe0() {
     float r = get_radius(this);
     pB.z += Actor_GetHeight(this) - r;
 
-    unsigned short h0 = sub_140602010(g_ActorProcessManager_ctor_ptr, node, get_radius(this), &pA.x, &pB.x);
-    sub_140728ea0(this->currentProcess, 0, (char*)(uintptr_t)h0);
+    unsigned short capeShape = sub_140602010(g_ActorProcessManager_ctor_ptr, node, get_radius(this), &pA.x, &pB.x);
+    sub_140728ea0(this->currentProcess, 0, (char*)(uintptr_t)capeShape);
 
     float outVal;
-    Struct_14069e080* k1 = (Struct_14069e080*)(&FixedStrings_GetSingleton()->npcLCalf);
-    if (Actor_GetCollisionBoxBounds(call_vfunc_378(this), k1, &pA.x, &pB.x, &outVal)) {
-        unsigned short h1 = sub_140602010(g_ActorProcessManager_ctor_ptr, node, outVal * 2.0f, &pA.x, &pB.x);
-        sub_140728ea0(this->currentProcess, (char*)1, (char*)(uintptr_t)h1);
+    Struct_14069e080* leftCalfKey = (Struct_14069e080*)(&FixedStrings_GetSingleton()->npcLCalf);
+    if (Actor_GetCollisionBoxBounds(call_vfunc_378(this), leftCalfKey, &pA.x, &pB.x, &outVal)) {
+        unsigned short calfLeftShape = sub_140602010(g_ActorProcessManager_ctor_ptr, node, outVal * 2.0f, &pA.x, &pB.x);
+        sub_140728ea0(this->currentProcess, (char*)1, (char*)(uintptr_t)calfLeftShape);
     }
 
-    Struct_14069e080* k2 = (Struct_14069e080*)(&FixedStrings_GetSingleton()->npcRCalf);
-    if (Actor_GetCollisionBoxBounds(call_vfunc_378(this), k2, &pA.x, &pB.x, &outVal)) {
-        unsigned short h2 = sub_140602010(g_ActorProcessManager_ctor_ptr, node, outVal * 2.0f, &pA.x, &pB.x);
-        sub_140728ea0(this->currentProcess, (char*)2, (char*)(uintptr_t)h2);
+    Struct_14069e080* rightCalfKey = (Struct_14069e080*)(&FixedStrings_GetSingleton()->npcRCalf);
+    if (Actor_GetCollisionBoxBounds(call_vfunc_378(this), rightCalfKey, &pA.x, &pB.x, &outVal)) {
+        unsigned short calfRightShape = sub_140602010(g_ActorProcessManager_ctor_ptr, node, outVal * 2.0f, &pA.x, &pB.x);
+        sub_140728ea0(this->currentProcess, (char*)2, (char*)(uintptr_t)calfRightShape);
     }
 }
 
@@ -996,13 +997,13 @@ BGSTextureSet* Actor::GetBloodDecalTexture(BGSImpactDataSet* key /* src: GUESS (
 
 // sub_140692620  name: Actor::SetCurrentProcessValue  // src: GUESS (confidence: low) (walks currentProcess->sub50, stores float at +0x1C, ORs flag 0x2000 at +0x2C)
 // sub_140692620: sets float at sub-object +0x1C and sets 0x2000 flag at +0x2C
-void Actor::SetCurrentProcessValue(float a2) {
+void Actor::SetCurrentProcessValue(float processValue /* src: GUESS (high) */) {
     SKD_FN(140692620);
     AIProcess* p = this->currentProcess;
     if (p) {
         SubObj50* s = (SubObj50*)p->cachedValues;
         if (s) {
-            s->val1C = a2;
+            s->val1C = processValue;
             _ReadWriteBarrier();
             ((SubObj50*)p->cachedValues)->flags2C |= 0x2000u;
         }
@@ -1076,10 +1077,11 @@ unsigned int Actor::GetTotalInventoryValue() {
 }
 
 // sub_14069d190  name: Actor::GetActorAssistance  // src: FO4_PDB (order: between 14069d0d0 and 14069d340; position, same number of functions between, several like it, taken in order, 2 direct neighbours paired; FO4 size 40, here 31)
+// locals: src: GUESS (confidence: low) (named from their use)
 int Actor::GetActorAssistance() {
     SKD_FN(14069d190);
-    Struct_14069d190_a1* a1 = (Struct_14069d190_a1*)this;
-    char* obj = (char*)&a1->unkB8;
+    Struct_14069d190_a1* actorRecord = (Struct_14069d190_a1*)this;
+    char* obj = (char*)&actorRecord->unkB8;
     return (*(float (**)(void*, int))(*(char**)obj + 0x8))(obj, 5);
 }
 
@@ -1278,22 +1280,23 @@ done:;
 }
 
 // sub_1406c17f0  name: Actor::RegisterHandle  // src: GUESS (confidence: low) (adds handle to one of two arrays under spin lock, then removes it from a removal array)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406c17f0: registers item into active/pending array and removes it from removal array under spin lock
-void Actor::RegisterHandle(unsigned long long a2) {
+void Actor::RegisterHandle(unsigned long long newHandle /* src: GUESS (medium) */) {
     SKD_FN(1406c17f0);
-    Struct_1406c17f0_a1_2* a1 = (Struct_1406c17f0_a1_2*)this;
-    if (!a2)
+    Struct_1406c17f0_a1_2* owner = (Struct_1406c17f0_a1_2*)this;
+    if (!newHandle)
         return;
 
-    LockGuard_1406c17f0 guard((volatile unsigned long*)a1->unk48);
+    LockGuard_1406c17f0 guard((volatile unsigned long*)owner->unk48);
 
-    if ((((Struct_1406c17f0_a1_3*)a1)->unk50)) {
-        AddUnique((Arr*)a1->unk18, &a2);
+    if ((((Struct_1406c17f0_a1_3*)owner)->unk50)) {
+        AddUnique((Arr*)owner->unk18, &newHandle);
     } else {
-        AddUnique((Arr*)a1, &a2);
+        AddUnique((Arr*)owner, &newHandle);
     }
 
-    Arr* rem = (Arr*)a1->unk30;
+    Arr* rem = (Arr*)owner->unk30;
     unsigned int idx = 0xFFFFFFFF;
     unsigned int n = rem->size;
     unsigned int i = 0;
@@ -1301,7 +1304,7 @@ void Actor::RegisterHandle(unsigned long long a2) {
         do {
             if (idx != 0xFFFFFFFF)
                 break;
-            if (rem->data[i] == a2)
+            if (rem->data[i] == newHandle)
                 idx = i;
             ++i;
         } while (i < n);
@@ -1498,9 +1501,9 @@ int Actor::GetWardState() {
 
 // sub_1406d9310  name: Actor::GetIndexedFloatGlobal  // src: GUESS (confidence: low) (switch on int index returns one of two float globals or 0.0f; first arg unused)
 // sub_1406d9310: returns a float global based on an integer index (0, 1/2, or default 0.0f)
-float Actor::GetIndexedFloatGlobal(int a2) {
+float Actor::GetIndexedFloatGlobal(int shoutIndex /* src: GUESS (high) */) {
     SKD_FN(1406d9310);
-    switch (a2) {
+    switch (shoutIndex) {
     case 0:
         return fShoutTime1;
     case 1:
@@ -1544,11 +1547,12 @@ void Actor::SetMountedFlag(bool flag) {
 }
 
 // sub_140757ed0  name: Actor::DecrementCounterAndNotify  // src: GUESS (confidence: low) (decrements int at +0xA18 then tail-calls a global-handle function; only shape known)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140757ed0: decrements counter at +0xA18 and tail-calls sub_140a66fd0(DAT_1432113e8)
 void Actor::DecrementCounterAndNotify() {
     SKD_FN(140757ed0);
-    PlayerCharacter* a1 = (PlayerCharacter*)this;
-    --*reinterpret_cast<int32_t*>(&a1->teammateCount);
+    PlayerCharacter* playerCharacter = (PlayerCharacter*)this;
+    --*reinterpret_cast<int32_t*>(&playerCharacter->teammateCount);
     EmptyFunction_66fd0(g_MainInitializeAfterDataLoad_ptr);
 }
 

@@ -160,7 +160,7 @@ struct TESObjectDOOR : public TESBoundAnimObject, public TESFullName, public TES
     SKD_METHOD void LinkRandomTeleportDoors(TESObjectREFR* otherRef /* src: GUESS (medium) */); // sub_140285080
     SKD_METHOD TESObjectDOOR* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140285820
     SKD_METHOD unsigned int HandlePlayerTeleport(unsigned* ahActivatedDoor /* name src: FO4_PDB */); // sub_140283ad0
-    SKD_METHOD char CanActorOpenDoor(Actor* arg2 /* src: GUESS (low) */, void* arg3__p);  // sub_140284660
+    SKD_METHOD char CanActorOpenDoor(Actor* actor /* src: GUESS (low) */, void* arg3__p);  // sub_140284660
     SKD_METHOD void RemoveLinkedRef(TESForm* form /* src: GUESS (high) */); // sub_140284c20
     SKD_METHOD void AddRandomTeleport(char* form /* src: GUESS (medium) */); // sub_140284b20
     __declspec(noinline) void ClearRandomTeleportList();          // sub_140284ce0
@@ -169,7 +169,7 @@ struct TESObjectDOOR : public TESBoundAnimObject, public TESFullName, public TES
     static SKD_METHOD char CanActorIgnoreLock(Struct_140267bf0* context /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */, void* ref__p, unsigned char checkMode /* src: GUESS (low) */, unsigned char checkSubMode /* src: GUESS (low) */); // sub_140284370
     static SKD_METHOD char CanActorIgnoreLock(TESObjectREFR* refHandle /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */, unsigned char accessFlags /* src: GUESS (low) */, char accessMode /* src: GUESS (low) */);           // sub_1402844d0
     static SKD_METHOD long long AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (low) */, int mode /* src: GUESS (low) */, bool forceFlag /* src: GUESS (low) */); // sub_1402846b0
-    SKD_METHOD TESObjectREFR* FindRandomTeleportTarget(TESObjectREFR* a2); // sub_140284d90
+    SKD_METHOD TESObjectREFR* FindRandomTeleportTarget(TESObjectREFR* originRef /* src: GUESS (medium) */); // sub_140284d90
     static SKD_METHOD void BreakTeleportLink(char* input /* src: GUESS (medium) */); // sub_140285360
     SKD_METHOD bool TestFlagsBit1();                    // sub_1402830d0
     SKD_METHOD bool TestFlagsBit3();                    // sub_140283170

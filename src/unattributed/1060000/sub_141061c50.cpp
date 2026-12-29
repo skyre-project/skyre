@@ -134,6 +134,7 @@ struct HkLocalArray : HkArray {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141061c50(void* unused /* src: GUESS (high) */,
                               bhkRigidBody* self /* src: GUESS (medium) */,
                               ArrData* outSelf /* src: GUESS (medium) */,
@@ -176,13 +177,13 @@ extern "C" void sub_141061c50(void* unused /* src: GUESS (high) */,
             no_match:
                 hkaSkeletonMapper* matchedChild = (hkaSkeletonMapper*)(matches ? child : nullptr);
                 if (matchedChild) {
-                    hkaSkeletonMapper* f10 = (hkaSkeletonMapper*)matchedChild->mapping.skeletonA;
+                    hkaSkeletonMapper* firstMapper = (hkaSkeletonMapper*)matchedChild->mapping.skeletonA;
                     void* subObj;
-                    if (f10) {
-                        subObj = f10->mapping.skeletonB;
+                    if (firstMapper) {
+                        subObj = firstMapper->mapping.skeletonB;
                     } else {
-                        void** f18 = (void**)matchedChild->mapping.skeletonB;
-                        subObj = f18 ? *f18 : nullptr;
+                        void** secondMapper = (void**)matchedChild->mapping.skeletonB;
+                        subObj = secondMapper ? *secondMapper : nullptr;
                     }
                     int typeId = (*(int(__fastcall**)(void*))(*(char**)subObj + 0x58))(subObj);
                     if (typeId == 0xC || !sub_141091bf0((char*)matchedChild)) {

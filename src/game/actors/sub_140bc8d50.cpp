@@ -100,6 +100,7 @@ __forceinline bool takeAll(Queue* q /* src: GUESS (high) */, char*& head /* src:
     return got;
 }
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_140bc8d50(Struct_140bc8d50_mgr* mgr /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */,
                                   Struct_140bc8d50_req* req /* src: GUESS (medium) */, Struct_140bc6940** last /* src: GUESS (medium) */,
                                   int prio /* src: GUESS (medium) */, const Struct_140bc8d50_data* data /* src: GUESS (medium) */) {
@@ -166,11 +167,11 @@ extern "C" unsigned sub_140bc8d50(Struct_140bc8d50_mgr* mgr /* src: GUESS (mediu
         char* taken = 0;  // src: GUESS (medium) (stolen list head)
         char** tail = 0;  // src: GUESS (medium) (stolen list tail)
         if (takeAll(q, taken, tail)) {
-            char* h2;  // src: GUESS (low) (next list head)
-            char** t2;  // src: GUESS (low) (next list tail)
-            while (takeAll(q, h2, t2)) {
-                *tail = h2;
-                tail = t2;
+            char* nextHead;  // src: GUESS (low) (next list head)
+            char** nextTail;  // src: GUESS (low) (next list tail)
+            while (takeAll(q, nextHead, nextTail)) {
+                *tail = nextHead;
+                tail = nextTail;
             }
             char tmp[8];  // src: GUESS (low) (scratch for sub_140bc5af0)
             SortLinkedListByKey_c5af0((void*)&q->lock, &taken, tmp);

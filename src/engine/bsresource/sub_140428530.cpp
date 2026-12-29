@@ -52,8 +52,8 @@ struct Str {
 }
 
 extern "C" unsigned int sub_140428530(Opaque_140428530_lookupA* lookupA /* src: GUESS (low) */, Opaque_140428530_lookupB* lookupB /* src: GUESS (low) */,
-                                      Opaque_140428530_a3* a3 /* src: GUESS (low) */, volatile long** slot /* src: GUESS (medium) */) {
-    (void)a3;
+                                      Opaque_140428530_a3* spareSlot /* src: GUESS (low) */, volatile long** slot /* src: GUESS (medium) */) {
+    (void)spareSlot;
     unsigned int idx = _tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium)
     unsigned int* tlsWord = &tlsBase->allocTag;  // src: GUESS (medium)

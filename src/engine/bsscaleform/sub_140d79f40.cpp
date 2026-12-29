@@ -29,28 +29,29 @@ struct Struct_140d79f40_table {
 };
 static_assert(sizeof(Struct_140d79f40_table) == 0x58, "Struct_140d79f40_table layout");
 }
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140d79f40(long long ctx /* src: GUESS (low) */, Struct_140d79f40_state* state /* src: GUESS (medium) */) {
     Struct_140d79f40_table* table = (Struct_140d79f40_table*)state->unk18;  // src: GUESS (medium)
-    unsigned long long w10 = table->unk50;  // src: GUESS (medium)
-    unsigned long long w9 = table->unk48;  // src: GUESS (medium)
-    unsigned long long w8 = table->unk40;  // src: GUESS (medium)
-    unsigned long long w7 = table->unk38;  // src: GUESS (medium)
-    unsigned long long w6 = table->unk30;  // src: GUESS (medium)
-    unsigned long long w5 = table->unk28;  // src: GUESS (medium)
-    unsigned long long w4 = table->unk20;  // src: GUESS (medium)
-    unsigned long long w3 = table->unk18;  // src: GUESS (medium)
-    unsigned long long w2 = table->unk10;  // src: GUESS (medium)
+    unsigned long long wordNinth = table->unk50;  // src: GUESS (medium)
+    unsigned long long wordEighth = table->unk48;  // src: GUESS (medium)
+    unsigned long long wordSeventh = table->unk40;  // src: GUESS (medium)
+    unsigned long long wordSixth = table->unk38;  // src: GUESS (medium)
+    unsigned long long wordFifth = table->unk30;  // src: GUESS (medium)
+    unsigned long long wordFourth = table->unk28;  // src: GUESS (medium)
+    unsigned long long wordThird = table->unk20;  // src: GUESS (medium)
+    unsigned long long wordSecond = table->unk18;  // src: GUESS (medium)
+    unsigned long long wordFirst = table->unk10;  // src: GUESS (medium)
     unsigned long long seed = state->unk10;  // src: GUESS (medium)
-    u64 folded = seed ^ w2 ^ w3 ^ w4 ^ w5 ^ w6 ^ w7 ^ w8 ^ w9 ^ w10;  // src: GUESS (medium)
+    u64 folded = seed ^ wordFirst ^ wordSecond ^ wordThird ^ wordFourth ^ wordFifth ^ wordSixth ^ wordSeventh ^ wordEighth ^ wordNinth;  // src: GUESS (medium)
     u64 result = seed ^ (folded >> 7);  // src: GUESS (medium)
-    result ^= w2;
-    result ^= w3;
-    result ^= w4;
-    result ^= w5;
-    result ^= w6;
-    result ^= w7;
-    result ^= w8;
-    result ^= w9;
-    result ^= w10;
+    result ^= wordFirst;
+    result ^= wordSecond;
+    result ^= wordThird;
+    result ^= wordFourth;
+    result ^= wordFifth;
+    result ^= wordSixth;
+    result ^= wordSeventh;
+    result ^= wordEighth;
+    result ^= wordNinth;
     return result;
 }

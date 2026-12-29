@@ -74,6 +74,7 @@ static __forceinline void ReleaseTagged(unsigned long long tagged, long d) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float* sub_141182970(Struct_141181360* self, float* out, void* text /* src: GUESS (high) */, float scale /* src: GUESS (medium) */, const TC* style /* src: GUESS (medium) */) {
     GFxDrawTextManager_CheckFontStatesChange(self);
     Opaque_141182970_owner* owner = (Opaque_141182970_owner*)(self->unk20);
@@ -113,18 +114,18 @@ extern "C" float* sub_141182970(Struct_141181360* self, float* out, void* text /
     _ReadWriteBarrier();
     *(unsigned short*)&tc.b21 = 0;
     ApplyTextStyle(self, obj, &tc, &ta, &tb);
-    long long m1 = -1;  // src: GUESS (low) (length -1 = null-terminated)
-    GFxTextDocView_SetText_4ffd0(obj, text, m1);
+    long long textLength = -1;  // src: GUESS (low) (length -1 = null-terminated)
+    GFxTextDocView_SetText_4ffd0(obj, text, textLength);
     float h = GFxTextDocView_GetTextHeight(obj);  // src: GUESS (low)
     float w = GFxTextDocView_GetTextWidth(obj);  // src: GUESS (low)
     out[0] = w / 20.0f + 4.0f;
     out[1] = h / 20.0f + 4.0f;
     if (obj) GRefCountNTSImpl_Release(obj);
-    ReleaseTagged(tc.str, m1);
+    ReleaseTagged(tc.str, textLength);
     GFxTextParagraphFormat_FreeTabStops(&tb);
     if (ta.p38) sub_140d4fb80((void*)ta.p38);
     if (ta.p40) GRefCountNTSImpl_Release((void*)ta.p40);
-    ReleaseTagged(ta.s50[0], m1);
-    ReleaseTagged(ta.s60[0], m1);
+    ReleaseTagged(ta.s50[0], textLength);
+    ReleaseTagged(ta.s60[0], textLength);
     return out;
 }

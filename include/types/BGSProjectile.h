@@ -147,10 +147,10 @@ struct BGSProjectile : public TESBoundObject, public TESFullName, public TESMode
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_1402655e0
-    SKD_METHOD unsigned int Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opaque_140266260_arg3* arg3 /* src: GUESS (medium) */, TESBoundObject* object /* src: GUESS (medium) */, int targetCount /* src: GUESS (medium) */);           // sub_140266260
+    SKD_METHOD unsigned int Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opaque_140266260_arg3* activationMode /* src: GUESS (medium) */, TESBoundObject* object /* src: GUESS (medium) */, int targetCount /* src: GUESS (medium) */);           // sub_140266260
     SKD_METHOD int GetPreCloneCount(TESObjectWEAP* ammo /* src: GUESS (medium) */); // sub_1402665c0
-    SKD_METHOD long long QueueModelsImpl(void* a2 /* src: GUESS (low) */, unsigned int a3 /* src: GUESS (low) */, Opaque_140266630_a4* a4 /* src: GUESS (low) */);  // sub_140266630
-    SKD_METHOD BGSProjectile* DeletingDtor(unsigned int a2);       // sub_140266780
+    SKD_METHOD long long QueueModelsImpl(void* queueCollection /* src: GUESS (low) */, unsigned int queuePriority /* src: GUESS (low) */, Opaque_140266630_a4* queueSink /* src: GUESS (low) */);  // sub_140266630
+    SKD_METHOD BGSProjectile* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140266780
     SKD_METHOD bool DecideIsTracer();                   // sub_140266500
     SKD_METHOD float GetRelaunchInterval();             // sub_140266090
     SKD_METHOD unsigned int GetProjectileRefFormType(); // sub_1402661b0

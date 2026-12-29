@@ -145,24 +145,26 @@ void** DetectionCollector::Destruct() {
 }
 
 // sub_1407c4d10  name: DetectionCollector::DetectionCollector  // src: LE_MAP (??0DetectionCollector@@QAE@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407c4d10: DetectionCollector constructor
 void* DetectionCollector::Construct_1407c4d10(int a2) {
     SKD_FN(1407c4d10);
-    Opaque_1407c4d10_a1* a1 = (Opaque_1407c4d10_a1*)this;
-    __assume(a1 != nullptr);
-    return new (a1) DetectionCollector_1407c4d10(a2);
+    Opaque_1407c4d10_a1* collector = (Opaque_1407c4d10_a1*)this;
+    __assume(collector != nullptr);
+    return new (collector) DetectionCollector_1407c4d10(a2);
 }
 
 // sub_1407c4de0  name: DetectionCollector::Start  // src: LE_MAP (?Start@DetectionCollector@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407c4de0
 // Draft fk04 checked line by line against the retail asm (2026-11-26); it was a trap stub.
 void DetectionCollector::Start() {
     SKD_FN(1407c4de0);
-    DisguiseEffect__DetectionChecker* a1 = (DisguiseEffect__DetectionChecker*)this;
-    uint32_t* flags = &a1->flags;
-    if (a1->knowledgeArray.size == a1->count || ((uint8_t)(*flags & 0xC) == 0xC)) {
+    DisguiseEffect__DetectionChecker* checker = (DisguiseEffect__DetectionChecker*)this;
+    uint32_t* flags = &checker->flags;
+    if (checker->knowledgeArray.size == checker->count || ((uint8_t)(*flags & 0xC) == 0xC)) {
         *flags |= 2;
-        a1->DetectionFinished();
+        checker->DetectionFinished();
     }
     *flags |= 1;
 }

@@ -104,6 +104,7 @@ extern "C" char DAT_14331f180[];
 extern "C" float DAT_141b5bdb0;  // 0.000001
 extern "C" float DAT_141b5be28;  // 1.0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0c90_obj* obj /* src: GUESS (high) */) {
     if (obj) {
         Struct_1407e0c90_r* r = (Struct_1407e0c90_r*)(void**)((NiObject*)obj)->GetRTTI();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
@@ -149,16 +150,16 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
 
     float* m = &obj->unk48;  // src: GUESS (high) local rotation, 9 floats
     unsigned m8bits = *(unsigned int*)&obj->unk68;  // src: GUESS (medium)
-    float m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3];  // src: GUESS (low)
-    float m4 = m[4], m5 = m[5], m6 = m[6], m7 = m[7];  // src: GUESS (low)
-    float len = sqrtf((m4 * m4 + m1 * m1) + m7 * m7);  // src: GUESS (medium) column 1 length
+    float axisAx = m[0], axisBx = m[1], m2 = m[2], m3 = m[3];  // src: GUESS (low)
+    float axisBy = m[4], m5 = m[5], m6 = m[6], axisBz = m[7];  // src: GUESS (low)
+    float len = sqrtf((axisBy * axisBy + axisBx * axisBx) + axisBz * axisBz);  // src: GUESS (medium) column 1 length
     float x, y, z;  // src: GUESS (medium) normalised column 1
     bool cross = true;  // src: GUESS (medium) set when column is rebuilt
     if (len > kFloat_1em6_copy2) {
         float inv = kFloat_1_copy10 / len;  // src: GUESS (medium)
-        x = m1 * inv;
-        y = m4 * inv;
-        z = m7 * inv;
+        x = axisBx * inv;
+        y = axisBy * inv;
+        z = axisBz * inv;
         if (len != 0.0f)
             cross = false;
     }
@@ -175,7 +176,7 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
     y = y * s;
     x = x * s;
     z = z * s;
-    m[0] = m0;
+    m[0] = axisAx;
     m[1] = x;
     m[2] = m2;
     m[3] = m3;

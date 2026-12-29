@@ -69,28 +69,29 @@ unsigned BGSStoryManagerQuestNode::GetQuestsStarted() {
 }
 
 // sub_140538d70  name: BGSStoryManagerQuestNode::ResetRunStateForAllChildren  // src: FO4_PDB (BGSStoryManagerQuestNode::ResetRunStateForAllChildren, obj order: same position between paired neighbours, sim 0.88)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140538d70: count-and-clear pass over the float/pointer arrays at this+0xC8 / this+0x48; returns number of cleared entries.
-unsigned int BGSStoryManagerQuestNode::ResetRunStateForAllChildren(int a2) {
+unsigned int BGSStoryManagerQuestNode::ResetRunStateForAllChildren(int resetStamp /* src: GUESS (medium) */) {
     SKD_FN(140538d70);
-    BGSStoryManagerQuestNode* a1 = this;
-    unsigned int v2 = a1->quests.size;
+    BGSStoryManagerQuestNode* questNode = this;
+    unsigned int questCount = questNode->quests.size;
     unsigned int cnt = 0;
-    if (v2) {
-        unsigned int n = v2;
-        size_t v7 = 0;
-        size_t v8 = 0;
+    if (questCount) {
+        unsigned int n = questCount;
+        size_t questOffset = 0;
+        size_t timeOffset = 0;
         do {
-            if (*(float*)((char*)a1->childrenLastRun.data + v8) > 0.0f) {
-                float r = a1->GetPerQuestHoursUntilReset((TESQuest*)*(void**)((char*)a1->quests.data + v7));
+            if (*(float*)((char*)questNode->childrenLastRun.data + timeOffset) > 0.0f) {
+                float r = questNode->GetPerQuestHoursUntilReset((TESQuest*)*(void**)((char*)questNode->quests.data + questOffset));
                 if (r == 0.0f) {
                     ++cnt;
-                    ((Struct_140538d70_v7*)(*(char**)((char*)a1->quests.data + v7)))->unk20 = a2 - 1;
-                    *(unsigned int*)((char*)a1->childrenLastRun.data + v8) = 0;
-                    a1->AddChange(0x80000000u);
+                    ((Struct_140538d70_v7*)(*(char**)((char*)questNode->quests.data + questOffset)))->unk20 = resetStamp - 1;
+                    *(unsigned int*)((char*)questNode->childrenLastRun.data + timeOffset) = 0;
+                    questNode->AddChange(0x80000000u);
                 }
             }
-            v7 += 8;
-            v8 += 4;
+            questOffset += 8;
+            timeOffset += 4;
             --n;
         } while (n);
     }

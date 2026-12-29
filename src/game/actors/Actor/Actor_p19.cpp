@@ -495,6 +495,7 @@ struct RefGuard {
 }
 
 // sub_140683550  name: Actor::MurderAlarm  // src: LE_MAP (?MurderAlarm@Actor@@QAEXPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Retail 0x140683550 (1803 B). self = the victim (Actor), killer = the reference credited with the kill.
 // Returns nothing useful (retail leaves al garbage; the only caller ignores it).
 char Actor::MurderAlarm(TESForm* killer) {
@@ -601,8 +602,8 @@ char Actor::MurderAlarm(TESForm* killer) {
                         }
                     }
                 }
-                unsigned hw2 = witnesses.data[i];  // src: GUESS (medium)
-                Crime_AddtoActorKnowList((char*)crime, &hw2);
+                unsigned witnessKnowHandle = witnesses.data[i];  // src: GUESS (medium)
+                Crime_AddtoActorKnowList((char*)crime, &witnessKnowHandle);
                 AIProcess_SetCrimeReaction((char*)w->currentProcess, (char*)crime);
                 AIProcess* proc = w->currentProcess;  // src: GUESS (medium)
                 if (proc && !proc->processLevel) {
@@ -656,9 +657,9 @@ char Actor::MurderAlarm(TESForm* killer) {
     unsigned rank = 0;  // src: GUESS (medium)
     if (killerActor) rank = ((unsigned*)BGSRelationship_iNumericValueForRelationShip)[BGSRelationship_GetRelationshipLevel_a4e00(killerActor->data.objectReference, base)];
     unsigned flag = (alarm ? 1u : 0u) + 1;  // src: GUESS (low)
-    BGSLocation* p4 = this->GetCurrentLocation();  // src: GUESS (low)
+    BGSLocation* currentLocation = this->GetCurrentLocation();  // src: GUESS (low)
     alignas(8) char ev[0x68];  // src: GUESS (medium)
-    BGSKillActorEvent_ctor(ev, this, (char*)killer, p4, flag, rank);
+    BGSKillActorEvent_ctor(ev, this, (char*)killer, currentLocation, flag, rank);
     BGSStoryEventManager* src = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium)
     src->AddEvent_Impl(*(unsigned*)BGSKillActorEvent_uiIndex, ev);
     return 0;
@@ -701,6 +702,7 @@ void Actor::BuildRequest(void* a__p, void* b, TESForm* form /* src: GUESS (mediu
 }
 
 // sub_1406a7100  name: Actor::FindClosestReachableLocation  // src: FO4_PDB (?FindClosestReachableLocation@Actor@@QEBAIAEBV?$BSScrapArray@VBSPathingLocation@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 8.8 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 int Actor::FindClosestReachableLocation(void* pathData__p) {
     SKD_FN(1406a7100);
     Struct_1406a7100_pathData* pathData /* src: GUESS (low) */ = (Struct_1406a7100_pathData*)pathData__p;
@@ -718,27 +720,27 @@ int Actor::FindClosestReachableLocation(void* pathData__p) {
         // Unrolled 4-wide scan over 0x30-byte records.
         do {
             int i = idx;
-            float d0 = (recA[-1] - posY) * (recA[-1] - posY) + (recA[-2] - posX) * (recA[-2] - posX) + (*recA - posZ) * (*recA - posZ);
-            int r0 = i;
-            if (!(bestDist > d0)) {
-                d0 = bestDist;
-                r0 = bestIndex;
+            float distanceA = (recA[-1] - posY) * (recA[-1] - posY) + (recA[-2] - posX) * (recA[-2] - posX) + (*recA - posZ) * (*recA - posZ);
+            int indexA = i;
+            if (!(bestDist > distanceA)) {
+                distanceA = bestDist;
+                indexA = bestIndex;
             }
-            float d1 = (recB[-1] - posY) * (recB[-1] - posY) + (recA[10] - posX) * (recA[10] - posX) + (*recB - posZ) * (*recB - posZ);
-            bestDist = d1;
-            if (!(d0 > d1)) bestDist = d0;
-            float d2 = (recB[0xb] - posY) * (recB[0xb] - posY) + (((NiAVObject*)recA)->local.rotate.entry[1][1] - posX) * (((NiAVObject*)recA)->local.rotate.entry[1][1] - posX) + (recB[0xc] - posZ) * (recB[0xc] - posZ);
-            int r1 = i + 1;
-            if (!(d0 > d1)) r1 = r0;
-            float m2 = bestDist;
-            if (d2 <= bestDist) m2 = d2;
-            int r2 = i + 2;
-            if (!(bestDist > d2)) r2 = r1;
+            float distanceB = (recB[-1] - posY) * (recB[-1] - posY) + (recA[10] - posX) * (recA[10] - posX) + (*recB - posZ) * (*recB - posZ);
+            bestDist = distanceB;
+            if (!(distanceA > distanceB)) bestDist = distanceA;
+            float distanceC = (recB[0xb] - posY) * (recB[0xb] - posY) + (((NiAVObject*)recA)->local.rotate.entry[1][1] - posX) * (((NiAVObject*)recA)->local.rotate.entry[1][1] - posX) + (recB[0xc] - posZ) * (recB[0xc] - posZ);
+            int indexB = i + 1;
+            if (!(distanceA > distanceB)) indexB = indexA;
+            float minDistance = bestDist;
+            if (distanceC <= bestDist) minDistance = distanceC;
+            int indexC = i + 2;
+            if (!(bestDist > distanceC)) indexC = indexB;
             bestDist = (recB[0x17] - posY) * (recB[0x17] - posY) + (((NiAVObject*)recA)->world.rotate.entry[1][0] - posX) * (((NiAVObject*)recA)->world.rotate.entry[1][0] - posX) + (recB[0x18] - posZ) * (recB[0x18] - posZ);
             bestIndex = i + 3;
-            if (!(m2 > bestDist)) {
-                bestIndex = r2;
-                bestDist = m2;
+            if (!(minDistance > bestDist)) {
+                bestIndex = indexC;
+                bestDist = minDistance;
             }
             recA += 0x30;
             recB += 0x30;
@@ -981,14 +983,14 @@ void Actor::ClearTweenerData() {
 // (not in functions_all.csv); written from the retail bytes (2026-11-17):
 //   test rcx,rcx; je ret; andps xmm3,[1417ed6c0]; comiss xmm3,[1417ed698]; jbe ret; mov rax,[rcx]; jmp [rax+0x650]
 // (retail passes the masked |a4| on in xmm3, as here).
-void Actor::ForwardIfMagnitudeAboveEpsilon(void* arg2__p, void* arg3__p, float arg4 /* src: GUESS (low) */) {
+void Actor::ForwardIfMagnitudeAboveEpsilon(void* arg2__p, void* arg3__p, float magnitude /* src: GUESS (low) */) {
     SKD_FN(1406c6ec0);
     BaseFormComponent* self /* src: GUESS (medium) */ = this;
     Opaque_1406c6ec0_arg2* arg2 /* src: GUESS (low) */ = (Opaque_1406c6ec0_arg2*)arg2__p;
     Opaque_1406c6ec0_arg3* arg3 /* src: GUESS (low) */ = (Opaque_1406c6ec0_arg3*)arg3__p;
     if (!self)
         return;
-    float absArg = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(arg4), kMask_AllA));  // src: GUESS (high) (andps with sign mask)
+    float absArg = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(magnitude), kMask_AllA));  // src: GUESS (high) (andps with sign mask)
     if (!(absArg > kFloat_0p0001))
         return;
     (*(void (**)(void*, void*, void*, float))(*(char**)self + 0x650))(self, arg2, arg3, absArg);

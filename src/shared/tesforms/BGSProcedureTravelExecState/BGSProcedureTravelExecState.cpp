@@ -398,7 +398,7 @@ void BGSProcedureTravelExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
 
 // sub_140488760  name: BGSProcedureTravelExecState::LoadGame  // src: LE_MAP (?LoadGame@BGSProcedureTravelExecState@@UAEXPAVBGSLoadFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x7 of BGSProcedureTravelExecState)
 // Reads a serialized object reference, resolves it via a table lookup, and swaps a refcounted handle in a1[3].
-void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */, CustomActorPackageData* a3 /* src: GUESS (low) */) {
+void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */, CustomActorPackageData* packageContext /* src: GUESS (low) */) {
     SKD_FN(140488760);
     unsigned long long refKey;  // src: GUESS (medium) key read from the stream
     unsigned long long handle[2];  // src: GUESS (medium) refcounted out-handle
@@ -440,8 +440,8 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
     sentinel = 0xFF;
     buf->LoadDataEndian(&sentinel, 1);
     this->packLocData = nullptr;
-    if (a3) {
-        unsigned long long loaded = BGSPackageDataList_GetByUID((char*)&a3->packageData[0], sentinel);  // src: GUESS (medium) loaded ref
+    if (packageContext) {
+        unsigned long long loaded = BGSPackageDataList_GetByUID((char*)&packageContext->packageData[0], sentinel);  // src: GUESS (medium) loaded ref
         if (loaded)
             loaded -= 8;
         *(unsigned long long*)&this->packLocData = loaded;
@@ -465,6 +465,7 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
 }
 
 // sub_140488980  name: BGSProcedureTravelExecState::ProcessHigh  // src: FO4_PDB (?ProcessHigh@BGSProcedureTravelExecState@@IEAAXAEAVBGSProcessContext@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 3.2)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstruct sub_140488980: AI package / movement procedure evaluation and pathing request update
 void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS (low) */, char allowRepath /* src: GUESS (low) */) {
     SKD_FN(140488980);
@@ -500,10 +501,10 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
 
     this->atDestination = 0;
     {
-        SmartPtr v87;
-        Actor_GetCurrentPathingRequest(actor, &v87.p);
+        SmartPtr pathingCurrent;
+        Actor_GetCurrentPathingRequest(actor, &pathingCurrent.p);
         RefObj* cur = (RefObj*)this->request;
-        if (cur && cur == v87.p) {
+        if (cur && cur == pathingCurrent.p) {
             isPathing = Actor_IsPathingComplete(actor);
             flagB = Actor_DidPathingFail(actor);  // src: GUESS (low)
             flagC = Actor_IsPathValid(actor);  // src: GUESS (low)
@@ -517,15 +518,15 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
         if (!AIProcess_TestLowProcessFlagsBit6((char*)aiProcess))
             sub_1407231c0((char*)aiProcess);
 
-        IAIWorldLocation* c1 = this->destination;
-        if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)c1)->GetPathingShouldOrientAtEnd)(c1) &&
+        IAIWorldLocation* orientDest = this->destination;
+        if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)orientDest)->GetPathingShouldOrientAtEnd)(orientDest) &&
             (actorFlags & 0x3C000) == 0 &&
             !AIProcess_GetForceRotate((char*)aiProcess) &&
             !AIProcess_GetCurrentHeadTrackType((char*)actor->currentProcess)) {
-            IAIWorldLocation* c2 = this->destination;
-            float f70 = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)c2)->GetPathingOrientAtEndTolerance)(c2);
-            float f30 = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)c2)->GetOrientation)(c2);
-            Actor_RequestRotate_a5cc0(actor, f30, f70);
+            IAIWorldLocation* toleranceDest = this->destination;
+            float orientTolerance = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)toleranceDest)->GetPathingOrientAtEndTolerance)(toleranceDest);
+            float orientAngle = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)toleranceDest)->GetOrientation)(toleranceDest);
+            Actor_RequestRotate_a5cc0(actor, orientAngle, orientTolerance);
         }
 
         if ((curPackage->packData.packFlags & 2) != 0 && !TESPackage_GetOncePerDay((char*)curPackage))
@@ -534,21 +535,21 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
         Struct_140488980_pkgRef* pkgRef = (Struct_140488980_pkgRef*)(aiProcess->currentPackage.package ? ((char*)&aiProcess->currentPackage) : nullptr);  // src: GUESS (medium)
         if (!this->doneClothesChange && pkgRef && (pkgRef->unk24 & 0x200000) != 0) {
             this->doneClothesChange = 1;
-            InventoryEntryData* v20 = aiProcess->GetCurrentWeapon(false);
-            if (v20) {
+            InventoryEntryData* mainWeapon = aiProcess->GetCurrentWeapon(false);
+            if (mainWeapon) {
                 Struct_1406de5c0* g = (Struct_1406de5c0*)ActorEquipManager_pInstance;
-                BGSEquipSlot* v22 = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();
-                ActorEquipManager_UnequipItem(g, actor, v20, v22);
+                BGSEquipSlot* rightHandSlot = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();
+                ActorEquipManager_UnequipItem(g, actor, mainWeapon, rightHandSlot);
             }
-            InventoryEntryData* v23 = aiProcess->GetCurrentWeapon(true);
-            if (v23) {
+            InventoryEntryData* offhandWeapon = aiProcess->GetCurrentWeapon(true);
+            if (offhandWeapon) {
                 Struct_1406de5c0* g = (Struct_1406de5c0*)ActorEquipManager_pInstance;
-                BGSEquipSlot* v25 = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
-                ActorEquipManager_UnequipItem(g, actor, v23, v25);
+                BGSEquipSlot* leftHandSlot = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
+                ActorEquipManager_UnequipItem(g, actor, offhandWeapon, leftHandSlot);
             }
-            InventoryEntryData* v26 = (InventoryEntryData*)AIProcess_GetBothHands(aiProcess);
-            if (v26)
-                ActorEquipManager_UnequipItem(ActorEquipManager_pInstance, actor, v26, nullptr);
+            InventoryEntryData* bothHandsItem = (InventoryEntryData*)AIProcess_GetBothHands(aiProcess);
+            if (bothHandsItem)
+                ActorEquipManager_UnequipItem(ActorEquipManager_pInstance, actor, bothHandsItem, nullptr);
         }
         BGSProcessContext_SetNodeSucceeded(actorCtx);
         return;
@@ -566,23 +567,23 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
         if (!Actor_IsInSittingSleepingState(actor, 0)) {
             uint32_t mask = actor->actorState1.lifeState & 0x1C0000;
             if (mask != 0 && mask != 0x140000) {
-                unsigned v85;
-                IAIWorldLocation* c1 = this->destination;
-                ((void (*)(void*, unsigned*))(*(IAIWorldLocation_vtbl**)c1)->GetAsRef)(c1, &v85);
-                HandlePtr v90;
-                BSPointerHandleManagerInterface_GetSmartPointer(&v85, &v90.p);
-                if (v90.p) {
-                    if ((((Struct_140488980_p*)v90.p)->unk10 & 0x2000) == 0) {
+                unsigned targetHandleValue;
+                IAIWorldLocation* orientDest = this->destination;
+                ((void (*)(void*, unsigned*))(*(IAIWorldLocation_vtbl**)orientDest)->GetAsRef)(orientDest, &targetHandleValue);
+                HandlePtr fallbackRef;
+                BSPointerHandleManagerInterface_GetSmartPointer(&targetHandleValue, &fallbackRef.p);
+                if (fallbackRef.p) {
+                    if ((((Struct_140488980_p*)fallbackRef.p)->unk10 & 0x2000) == 0) {
                         if ((actor->actorState1.lifeState & 0x1C0000) == 0x80000)
-                            actor->InitiateLandingPackage((TESObjectREFR*)v90.p, false, false);
+                            actor->InitiateLandingPackage((TESObjectREFR*)fallbackRef.p, false, false);
                         else
                             actor->InitiateGetUpPackage();
                     }
                 } else {
-                    BGSPackageDataLocation* v30 = this->packLocData;
-                    if (v30) {
-                        PackageLocation* v31 = (PackageLocation*)(((void* (*)(void*))(*(BGSPackageDataLocation_vtbl**)v30)->vf2)(v30));
-                        Actor_InitiateLandingPackageAtLocation(actor, v31, false, false);
+                    BGSPackageDataLocation* packLocation = this->packLocData;
+                    if (packLocation) {
+                        PackageLocation* landingPoint = (PackageLocation*)(((void* (*)(void*))(*(BGSPackageDataLocation_vtbl**)packLocation)->vf2)(packLocation));
+                        Actor_InitiateLandingPackageAtLocation(actor, landingPoint, false, false);
                     }
                 }
                 return;
@@ -591,52 +592,52 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
             if (!BGSProcedureBase_MountOrDismountHorse((char**)actorCtx, allowRepath) &&
                 (actor->actorState1.lifeState & 0x1E00000) != 0x1200000 &&
                 BGSAIOperationsMeter_CheckAndLogPermissionForPathing((unsigned int*)BGSAIOperationsMeter_pInstance)) {
-                Struct_140461c00* v102 = (Struct_140461c00*)actorCtx[1];
+                Struct_140461c00* stateBlock = (Struct_140461c00*)actorCtx[1];
                 {
                     TagScope tag(0x4E);
                     BGSProcedureTravelExecState_UpdateActorSpeed(this, actorCtx, timeScale);
                     PathReqAlloc* req = new PathReqAlloc();
                     BSTSmartPointer_PathingRequest_assign((char**)&this->request, (PathingRequest*)req);
                     {
-                        SmartPtr v89((RefObj*)this->request);
-                        IAIWorldLocation* c2 = this->destination;
-                        uintptr_t vt = *(uintptr_t*)c2;
-                        TESForm* v38 = (TESForm*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)c2)->GetWorldSpace)(c2);
-                        TESObjectCELL* v36 = (TESObjectCELL*)(((unsigned long long (*)(void*))((const IAIWorldLocation_vtbl*)(vt))->GetParentCell)(c2));
-                        Opaque_140488980_v39* v39 = (Opaque_140488980_v39*)c2->GetLocationCoord();
-                        actor->BuildRequest(&v89.p, v39, v36, v38, timeScale, nullptr);
+                        SmartPtr requestHolder((RefObj*)this->request);
+                        IAIWorldLocation* toleranceDest = this->destination;
+                        uintptr_t vt = *(uintptr_t*)toleranceDest;
+                        TESForm* reqWorldSpace = (TESForm*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)toleranceDest)->GetWorldSpace)(toleranceDest);
+                        TESObjectCELL* reqCell = (TESObjectCELL*)(((unsigned long long (*)(void*))((const IAIWorldLocation_vtbl*)(vt))->GetParentCell)(toleranceDest));
+                        Opaque_140488980_v39* reqPosition = (Opaque_140488980_v39*)toleranceDest->GetLocationCoord();
+                        actor->BuildRequest(&requestHolder.p, reqPosition, reqCell, reqWorldSpace, timeScale, nullptr);
                     }
                 }
 
-                IAIWorldLocation* c3 = this->destination;
-                if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)c3)->GetPathingShouldOrientAtEnd)(c3)) {
-                    IAIWorldLocation* c4 = this->destination;
-                    float f30 = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)c4)->GetOrientation)(c4);
-                    PathingRequest* v43 = this->request;
-                    IAIWorldLocation* c5 = this->destination;
-                    float f70 = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)c5)->GetPathingOrientAtEndTolerance)(c5);
-                    v43->goal.location.clientData = (v43->goal.location.clientData & 0xF7) | 4;
-                    v43->goal.targetPoint.x = f30;
-                    v43->goal.targetAngleTolerance = f70;
+                IAIWorldLocation* stepDest = this->destination;
+                if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)stepDest)->GetPathingShouldOrientAtEnd)(stepDest)) {
+                    IAIWorldLocation* headingDest = this->destination;
+                    float orientAngle = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)headingDest)->GetOrientation)(headingDest);
+                    PathingRequest* orientRequest = this->request;
+                    IAIWorldLocation* endToleranceDest = this->destination;
+                    float orientTolerance = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)endToleranceDest)->GetPathingOrientAtEndTolerance)(endToleranceDest);
+                    orientRequest->goal.location.clientData = (orientRequest->goal.location.clientData & 0xF7) | 4;
+                    orientRequest->goal.targetPoint.x = orientAngle;
+                    orientRequest->goal.targetAngleTolerance = orientTolerance;
                 }
 
-                PathingRequest* v44 = this->request;
-                IAIWorldLocation* c6 = this->destination;
-                bool b68 = ((bool (*)(void*))(*(IAIWorldLocation_vtbl**)c6)->GetPreferSoftPathing)(c6);
-                v44->goal.location.clientData = (v44->goal.location.clientData & 0xFC) | ((b68 == 0) + 1);
+                PathingRequest* softRequest = this->request;
+                IAIWorldLocation* softPathDest = this->destination;
+                bool preferSoft = ((bool (*)(void*))(*(IAIWorldLocation_vtbl**)softPathDest)->GetPreferSoftPathing)(softPathDest);
+                softRequest->goal.location.clientData = (softRequest->goal.location.clientData & 0xFC) | ((preferSoft == 0) + 1);
 
-                PathingRequest* v45 = this->request;
-                if (v102->unk22)
-                    v45->searchParameters.flags |= 8u;
+                PathingRequest* goalRequest = this->request;
+                if (stateBlock->unk22)
+                    goalRequest->searchParameters.flags |= 8u;
                 else
-                    v45->searchParameters.flags &= ~8u;
+                    goalRequest->searchParameters.flags &= ~8u;
 
-                bool v47;
+                bool goalFailed;
                 {
-                    SmartPtr v91((RefObj*)this->request);
-                    v47 = !Actor_SetPathfindingGoal_a56b0(actor, (char**)&v91.p);
+                    SmartPtr goalHolder((RefObj*)this->request);
+                    goalFailed = !Actor_SetPathfindingGoal_a56b0(actor, (char**)&goalHolder.p);
                 }
-                if (v47)
+                if (goalFailed)
                     return;
 
                 Actor_DidPathingFail(actor);
@@ -654,30 +655,30 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
     if (flagC) {
         if (!Actor_IsInSittingSleepingState(actor, 0) &&
             BGSAIOperationsMeter_CheckPermissionForPathing((unsigned int*)BGSAIOperationsMeter_pInstance)) {
-            IAIWorldLocation* c1 = this->destination;
-            if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)c1)->IsMobile)(c1)) {
-                float* v49 = AIProcess_GetLastSeenLocation(aiProcess);
-                if (v49) {
-                    unsigned v94;
-                    IAIWorldLocation* c2 = this->destination;
-                    unsigned* h = ((unsigned* (*)(void*, unsigned*))(*(IAIWorldLocation_vtbl**)c2)->GetAsRef)(c2, &v94);
-                    HandlePtr v82;
-                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &v82.p);
-                    bool v53 = false;
-                    if (v82.p) {
-                        Opaque_140488980_v52* v52 = (Opaque_140488980_v52*)((((Struct_140488980_p_2*)v82.p)->unk1A == 0x3E) ? v82.p : nullptr);
-                        if (v52)
-                            v53 = true;
+            IAIWorldLocation* orientDest = this->destination;
+            if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)orientDest)->IsMobile)(orientDest)) {
+                float* lastSeenLocation = AIProcess_GetLastSeenLocation(aiProcess);
+                if (lastSeenLocation) {
+                    unsigned lastSeenHandle;
+                    IAIWorldLocation* toleranceDest = this->destination;
+                    unsigned* h = ((unsigned* (*)(void*, unsigned*))(*(IAIWorldLocation_vtbl**)toleranceDest)->GetAsRef)(toleranceDest, &lastSeenHandle);
+                    HandlePtr lastSeenRef;
+                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &lastSeenRef.p);
+                    bool isTargetActor = false;
+                    if (lastSeenRef.p) {
+                        Opaque_140488980_v52* targetCharacter = (Opaque_140488980_v52*)((((Struct_140488980_p_2*)lastSeenRef.p)->unk1A == 0x3E) ? lastSeenRef.p : nullptr);
+                        if (targetCharacter)
+                            isTargetActor = true;
                     }
-                    float dx = v49[0];
-                    float dy = v49[1];
-                    float dz = v49[2];
-                    IAIWorldLocation* c3 = this->destination;
-                    NiPoint3* v57 = c3->GetLocationCoord();
-                    dx -= v57->x;
-                    dy -= v57->y;
-                    dz -= v57->z;
-                    float thresh = v53 ? fAIMoveDistanceToRecalcTravelToActor : fAIMoveDistanceToRecalcTravelPath;
+                    float dx = lastSeenLocation[0];
+                    float dy = lastSeenLocation[1];
+                    float dz = lastSeenLocation[2];
+                    IAIWorldLocation* stepDest = this->destination;
+                    NiPoint3* lastSeenCoord = stepDest->GetLocationCoord();
+                    dx -= lastSeenCoord->x;
+                    dy -= lastSeenCoord->y;
+                    dz -= lastSeenCoord->z;
+                    float thresh = isTargetActor ? fAIMoveDistanceToRecalcTravelToActor : fAIMoveDistanceToRecalcTravelPath;
                     if (((dy * dy + dx * dx) + dz * dz) > (thresh * thresh) ||
                         (!this->atDestination && isPathing)) {
                         if (!BGSProcedureBase_MountOrDismountHorse((char**)actorCtx, allowRepath)) {
@@ -687,49 +688,49 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                             PathReqAlloc* req = new PathReqAlloc();
                             BSTSmartPointer_PathingRequest_assign((char**)&this->request, (PathingRequest*)req);
                             {
-                                SmartPtr v92((RefObj*)this->request);
-                                IAIWorldLocation* c4 = this->destination;
-                                uintptr_t vt = *(uintptr_t*)c4;
-                                TESForm* v68 = (TESForm*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)c4)->GetWorldSpace)(c4);
-                                TESObjectCELL* v66 = (TESObjectCELL*)(((unsigned long long (*)(void*))((const IAIWorldLocation_vtbl*)(vt))->GetParentCell)(c4));
-                                Opaque_140488980_v69* v69 = (Opaque_140488980_v69*)c4->GetLocationCoord();
-                                actor->BuildRequest(&v92.p, v69, v66, v68, timeScale, nullptr);
+                                SmartPtr repathHolder((RefObj*)this->request);
+                                IAIWorldLocation* headingDest = this->destination;
+                                uintptr_t vt = *(uintptr_t*)headingDest;
+                                TESForm* repathWorldSpace = (TESForm*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)headingDest)->GetWorldSpace)(headingDest);
+                                TESObjectCELL* repathCell = (TESObjectCELL*)(((unsigned long long (*)(void*))((const IAIWorldLocation_vtbl*)(vt))->GetParentCell)(headingDest));
+                                Opaque_140488980_v69* repathPosition = (Opaque_140488980_v69*)headingDest->GetLocationCoord();
+                                actor->BuildRequest(&repathHolder.p, repathPosition, repathCell, repathWorldSpace, timeScale, nullptr);
                             }
 
-                            PathingRequest* v71 = this->request;
-                            IAIWorldLocation* c5 = this->destination;
-                            bool b68 = ((bool (*)(void*))(*(IAIWorldLocation_vtbl**)c5)->GetPreferSoftPathing)(c5);
-                            v71->goal.location.clientData = (v71->goal.location.clientData & 0xFC) | ((b68 == 0) + 1);
+                            PathingRequest* repathRequest = this->request;
+                            IAIWorldLocation* endToleranceDest = this->destination;
+                            bool preferSoft = ((bool (*)(void*))(*(IAIWorldLocation_vtbl**)endToleranceDest)->GetPreferSoftPathing)(endToleranceDest);
+                            repathRequest->goal.location.clientData = (repathRequest->goal.location.clientData & 0xFC) | ((preferSoft == 0) + 1);
 
-                            PathingRequest* v72 = this->request;
+                            PathingRequest* repathSearch = this->request;
                             if (this->preferPreferredPath)
-                                v72->searchParameters.flags |= 8u;
+                                repathSearch->searchParameters.flags |= 8u;
                             else
-                                v72->searchParameters.flags &= ~8u;
+                                repathSearch->searchParameters.flags &= ~8u;
 
-                            IAIWorldLocation* c6 = this->destination;
-                            if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)c6)->GetPathingShouldOrientAtEnd)(c6)) {
-                                PathingRequest* v73 = this->request;
-                                IAIWorldLocation* c7 = this->destination;
-                                float f70 = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)c7)->GetPathingOrientAtEndTolerance)(c7);
-                                IAIWorldLocation* c8 = this->destination;
-                                float f30 = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)c8)->GetOrientation)(c8);
-                                v73->goal.location.clientData = (v73->goal.location.clientData & 0xF7) | 4;
-                                v73->goal.targetPoint.x = f30;
-                                v73->goal.targetAngleTolerance = f70;
+                            IAIWorldLocation* softPathDest = this->destination;
+                            if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)softPathDest)->GetPathingShouldOrientAtEnd)(softPathDest)) {
+                                PathingRequest* repathGoal = this->request;
+                                IAIWorldLocation* repathOrientDest = this->destination;
+                                float orientTolerance = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)repathOrientDest)->GetPathingOrientAtEndTolerance)(repathOrientDest);
+                                IAIWorldLocation* repathHeadingDest = this->destination;
+                                float orientAngle = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)repathHeadingDest)->GetOrientation)(repathHeadingDest);
+                                repathGoal->goal.location.clientData = (repathGoal->goal.location.clientData & 0xF7) | 4;
+                                repathGoal->goal.targetPoint.x = orientAngle;
+                                repathGoal->goal.targetAngleTolerance = orientTolerance;
                             }
 
-                            bool v77;
+                            bool repathTolerance;
                             {
-                                SmartPtr v93((RefObj*)this->request);
-                                v77 = !Actor_SetPathfindingGoal_a56b0(actor, (char**)&v93.p);
+                                SmartPtr repathGoalHolder((RefObj*)this->request);
+                                repathTolerance = !Actor_SetPathfindingGoal_a56b0(actor, (char**)&repathGoalHolder.p);
                             }
-                            if (v77)
+                            if (repathTolerance)
                                 return;
 
-                            IAIWorldLocation* c9 = this->destination;
-                            Opaque_140488980_v79* v79 = (Opaque_140488980_v79*)c9->GetLocationCoord();
-                            AIProcess_SetLastSeenLocation((char*)aiProcess, (char*)v79);
+                            IAIWorldLocation* lastSeenDest = this->destination;
+                            Opaque_140488980_v79* lastSeenPosition = (Opaque_140488980_v79*)lastSeenDest->GetLocationCoord();
+                            AIProcess_SetLastSeenLocation((char*)aiProcess, (char*)lastSeenPosition);
                             Actor_DidPathingFail(actor);
                             Actor_IsPathingComplete(actor);
                         }
@@ -745,7 +746,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
 
 // sub_1404899c0  name: BGSProcedureTravelExecState::ProcessLow  // src: FO4_PDB (order: between 140488760 and 140489ea0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 763, here 845)
 // sub_1404899c0 — actor magic/effect cast state evaluation and action dispatch
-void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (medium) */, char arg3 /* src: GUESS (low) */) {
+void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (medium) */, char allowRepath /* src: GUESS (low) */) {
     SKD_FN(1404899c0);
     Actor* actor = (Actor*)(**ctxRef);  // src: GUESS (medium)
     this->newPackage = 0;
@@ -783,7 +784,7 @@ void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (mediu
 
     if (!isZero)
         return;
-    if (BGSProcedureBase_MountOrDismountHorse((char**)ctxRef, arg3))
+    if (BGSProcedureBase_MountOrDismountHorse((char**)ctxRef, allowRepath))
         return;
 
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];

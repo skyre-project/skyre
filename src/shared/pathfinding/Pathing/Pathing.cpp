@@ -302,9 +302,9 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
 // sub_1404d6dc0  name: Pathing::GetAllLoadedNavmeshes  // src: LE_MAP (?GetAllLoadedNavmeshes@Pathing@@UAE_NAAV?$BSTArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@@Z, pair by vtable; the FO4 pair, by tufill_fix, has the same name; CommonLib: Pathing::GetAllLoadedNavmeshes5)
-char Pathing::GetAllLoadedNavmeshes5(long long a2 /* src: GUESS (medium) */) {
+char Pathing::GetAllLoadedNavmeshes5(long long dispatchHandle /* src: GUESS (medium) */) {
     SKD_FN(1404d6dc0);
-    s64 dispatchAddr = a2;  // src: GUESS (medium)  copy whose address is passed on; keeps a2 intact
+    s64 dispatchAddr = dispatchHandle;  // src: GUESS (medium)  copy whose address is passed on; keeps dispatchHandle intact
     if (g_tes->interiorCell) {
         // An interior cell has a single handler; exteriors iterate the loaded-cell buffer.
         unsigned long long handler = TESObjectCELL_GetNavMeshArray((char*)g_tes->interiorCell);  // src: GUESS (medium)
@@ -627,6 +627,7 @@ unsigned int Pathing::GetPathingCell(float* location /* src: GUESS (high) */, lo
 }
 
 // sub_1404dbad0  name: Pathing::ProcessEvent  // src: LE_MAP (?ProcessEvent@Pathing@@EAE?AW4NotifyControl@BSEvent@@ABUCellAttachDetachEvent@@PAV?$BSTEventSource@UCellAttachDetachEvent@@@@@Z, matched by vtable slot 0x1 of Pathing (+0x20))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404dbad0: processes cell/reference event and updates internal array and scatter table under spinlock
 BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
     SKD_FN(1404dbad0);
@@ -638,24 +639,24 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
     if ((ref->unk10 & 0x2000) == 0) {
         unsigned int code = evt->code;
         if (code - 1 <= 1) {
-            unsigned int k0;
-            unsigned int k1;
+            unsigned int cellKeyLow;
+            unsigned int cellKeyHigh;
             uint64_t cellInfo /* name src: FO4_PDB */;
             Struct_1404dbad0_cell* cell;
             if ((ref->unk40 & 1) != 0 || (cell = ref->unk128) == nullptr) {
-                k0 = 0;
+                cellKeyLow = 0;
                 *reinterpret_cast<unsigned int*>(&cellInfo) = 0;
-                k1 = ref->unk14;
+                cellKeyHigh = ref->unk14;
             } else {
                 *reinterpret_cast<unsigned int*>(&cellInfo) = cell->unk14;
                 int coordX;
                 int coordY;
                 TESObjectCELL_GetDataXandY((char*)ref, reinterpret_cast<char*>(&coordX), reinterpret_cast<char*>(&coordY));
-                k1 = (static_cast<int>(static_cast<short>(coordX)) << 16) | static_cast<unsigned short>(coordY);
+                cellKeyHigh = (static_cast<int>(static_cast<short>(coordX)) << 16) | static_cast<unsigned short>(coordY);
                 code = evt->code;
-                k0 = *reinterpret_cast<unsigned int*>(&cellInfo);
+                cellKeyLow = *reinterpret_cast<unsigned int*>(&cellInfo);
             }
-            *(reinterpret_cast<unsigned int*>(&cellInfo) + 1) = k1;
+            *(reinterpret_cast<unsigned int*>(&cellInfo) + 1) = cellKeyHigh;
 
             if (code == 1) {
                 SmartPtr sp;
@@ -668,7 +669,7 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
                             break;
                         ArrayElem* base = (ArrayElem*)(*(void**)&self->loadedCells.free);
                         RefObj* obj = base[idx].obj;
-                        bool match = (obj->k0 == k0 && obj->k1 == k1);
+                        bool match = (obj->k0 == cellKeyLow && obj->k1 == cellKeyHigh);
                         foundIdx = idx;
                         if (!match)
                             foundIdx = 0xFFFFFFFF;

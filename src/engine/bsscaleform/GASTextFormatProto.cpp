@@ -151,45 +151,46 @@ extern "C" void Scaleform_Render_Text_DocView_SetViewRect(char* self, float* r, 
 extern "C" unsigned char sub_140e50300(GFxTextDocView* a1);
 
 // sub_140dc7270  name: GASTextFormatProto::GetTextExtent  // src: SCALEFORM_SDK (same string literals 0.655, 20 matched callees agree; declared void GASTextFormatProto::GetTextExtent(GASFnCall const &))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // GFx_TextFormatGetTextExtent (sub_140dc7270)
 // static
-void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
+void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) */) {
     SKD_FN(140dc7270);
-    Struct_140d19180* res = (Struct_140d19180*)a1->Result;
+    Struct_140d19180* res = (Struct_140d19180*)fnCall->Result;
     GASValue_DropRefs((unsigned char*)res);
     res->unk00 = 0;
-    if ((unsigned int)a1->NArgs == 0)
+    if ((unsigned int)fnCall->NArgs == 0)
         return;
 
-    if (!GASFnCall_CheckThisPtr((void**)a1, 0x1E)) {
-        GASFnCall_ThisPtrError((char*)a1, "TextFormat", 0, 0);
+    if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x1E)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "TextFormat", 0, 0);
         return;
     }
 
-    Struct_140d0e090* env = (Struct_140d0e090*)a1->Env;
-    Struct_140dc7270_thisPtr* thisPtr = (Struct_140dc7270_thisPtr*)a1->ThisPtr;
+    Struct_140d0e090* env = (Struct_140d0e090*)fnCall->Env;
+    Struct_140dc7270_thisPtr* thisPtr = (Struct_140dc7270_thisPtr*)fnCall->ThisPtr;
     Struct_140dc7270_movieRoot* movieRoot = (Struct_140dc7270_movieRoot*)env->unkE8;
     if (!movieRoot)
         return;
 
     movieRoot->unk08 += 1;
 
-    char* gstate = *(char**)(((char*)a1->Env->StringContext_pContext) + 0x520);
+    char* gstate = *(char**)(((char*)fnCall->Env->StringContext_pContext) + 0x520);
     GASObject* rawObj = (GASObject*)(*(void** (**)(char*, size_t, uint64_t))(*(uint64_t*)gstate + 0x50))(gstate, 0x68, 0);
-    GASObject* obj = (GASObject*)(rawObj ? (char*)GASObject_ctor_10f50((void**)rawObj, (char*)a1->Env) : nullptr);
+    GASObject* obj = (GASObject*)(rawObj ? (char*)GASObject_ctor_10f50((void**)rawObj, (char*)fnCall->Env) : nullptr);
 
-    Struct_140d0e090* env2 = (Struct_140d0e090*)a1->Env;
-    char* arg0 = GASFnCall_Arg((char*)a1, 0);
+    Struct_140d0e090* env2 = (Struct_140d0e090*)fnCall->Env;
+    char* firstInput = GASFnCall_Arg((char*)fnCall, 0);
     Struct_140dc7270_strHandle* strHandle = 0;
-    GASValue_ToStringImpl(arg0, (long long*)&strHandle, (long long)env2, -1, 0);
+    GASValue_ToStringImpl(firstInput, (long long*)&strHandle, (long long)env2, -1, 0);
 
-    char* gstate2 = *(char**)(((char*)a1->Env->StringContext_pContext) + 0x520);
+    char* gstate2 = *(char**)(((char*)fnCall->Env->StringContext_pContext) + 0x520);
     Opaque_140dc7270_rawDoc* rawDoc = (Opaque_140dc7270_rawDoc*)(*(char* (**)(char*, size_t, uint64_t))(*(uint64_t*)gstate2 + 0x50))(gstate2, 0x1D0, 0);
     GFxTextDocView* docView;
     if (rawDoc) {
         Opaque_140dc7270_fontMgr* fontMgr = (Opaque_140dc7270_fontMgr*)(*(char* (**)(char*))(*(uint64_t*)movieRoot + 0xC0))((char*)movieRoot);
-        GFxMovieRoot* p1 = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)a1->Env);
-        long long doc = sub_140d48da0(p1);
+        GFxMovieRoot* rootMovie = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)fnCall->Env);
+        long long doc = sub_140d48da0(rootMovie);
         docView = (GFxTextDocView*)GFxTextDocView_ctor((char*)rawDoc, (void*)doc, (char*)fontMgr, nullptr);
     } else {
         docView = nullptr;
@@ -199,10 +200,10 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
     GDocView_SetAutoSizeX(docView);
     GDocView_SetAutoSizeY(docView);
 
-    GASEnvironment* env3 = a1->Env;
-    if (env3->StringContext_SWFVersion >= 7u && (int32_t)(unsigned int)a1->NArgs >= 2) {
-        Val* arg1 = (Val*)GASFnCall_Arg((char*)a1, 1);
-        double wVal = GASValue_ToNumber(arg1, env3);
+    GASEnvironment* env3 = fnCall->Env;
+    if (env3->StringContext_SWFVersion >= 7u && (int32_t)(unsigned int)fnCall->NArgs >= 2) {
+        Val* secondInput = (Val*)GASFnCall_Arg((char*)fnCall, 1);
+        double wVal = GASValue_ToNumber(secondInput, env3);
         docView->Flags &= ~1u;
         sub_140e50300(docView);
         GRectF rect;
@@ -214,7 +215,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
 
     docView->Flags |= 4u;
 
-    uint64_t heap = *(uint64_t*)(((char*)a1->Env->StringContext_pContext) + 0x520);
+    uint64_t heap = *(uint64_t*)(((char*)fnCall->Env->StringContext_pContext) + 0x520);
     TextFormatObj tf;
     tf.f0 = 1;
     GFxValue_ctor_fcc30(tf.f8, heap);
@@ -254,7 +255,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
 
     {
         float tw = GFxTextDocView_GetTextWidth(docView);
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)a1->Env;
+        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
@@ -270,7 +271,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
 
     {
         float th = GFxTextDocView_GetTextHeight((char*)docView);
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)a1->Env;
+        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
@@ -286,7 +287,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
 
     {
         float w = GFxTextDocView_GetTextWidth(docView);
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)a1->Env;
+        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
@@ -302,7 +303,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
 
     {
         float h = GFxTextDocView_GetTextHeight((char*)docView);
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)a1->Env;
+        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
@@ -316,13 +317,13 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
         GASValue_dtor((char*)&val);
     }
 
-    unsigned int b0 = tf.f40 & 1;
-    unsigned int b1 = (tf.f40 >> 1) & 1;
+    unsigned int isBold = tf.f40 & 1;
+    unsigned int isItalic = (tf.f40 >> 1) & 1;
     Struct_140cfea00* fontStr = (Struct_140cfea00*)GFxTextFormat_GetFontList((char*)&tf);
     Struct_140d4fb80* fontHandle = (Struct_140d4fb80*)(GFxFontManager_CreateFontHandle(
         docView->pFontManager,
         (const char*)((fontStr->unk00 & ~3ULL) + 0xC),
-        (b0 * 2) | b1 | 0x10u,
+        (isBold * 2) | isItalic | 0x10u,
         1,
         nullptr));
 
@@ -346,7 +347,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
     uint32_t iDescent = scale * descent / 20.0;
 
     {
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)a1->Env;
+        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
@@ -361,7 +362,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
     }
 
     {
-        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)a1->Env;
+        Struct_140dc7270_unk30* e = (Struct_140dc7270_unk30*)fnCall->Env;
         GFxVal val;
         val.type = 3;
         uint8_t flags = 0;
@@ -375,7 +376,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
         GASValue_dtor((char*)&val);
     }
 
-    GASValue_SetAsObject((char*)a1->Result, obj);
+    GASValue_SetAsObject((char*)fnCall->Result, obj);
 
     if (fontHandle)
         sub_140d4fb80((int*)fontHandle);

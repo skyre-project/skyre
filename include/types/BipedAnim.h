@@ -93,7 +93,7 @@ struct BipedAnim {
     SKD_METHOD unsigned int ScanChildrenForMatchFlag(); // sub_14021cc90
     SKD_METHOD char ResolveHandleAndForwardEntry(unsigned flags /* src: GUESS (low) */); // sub_14021de50
     SKD_METHOD void TriggerDeferredSubsystemUpdate();   // sub_14021aff0
-    SKD_METHOD void QueueHelmetLoad(unsigned a2 /* src: GUESS (low) */, QueuedCharacter* a3 /* src: GUESS (low) */, long long* a4 /* src: GUESS (low) */, int index /* src: GUESS (medium) */); // sub_14021bd50
+    SKD_METHOD void QueueHelmetLoad(unsigned priority /* src: GUESS (low) */, QueuedCharacter* queuedFile /* src: GUESS (low) */, long long* guardFlag /* src: GUESS (low) */, int index /* src: GUESS (medium) */); // sub_14021bd50
 };
 
 static_assert(sizeof(BipedAnim) == 0x2778, "BipedAnim layout");

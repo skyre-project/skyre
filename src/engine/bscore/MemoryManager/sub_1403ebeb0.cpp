@@ -35,6 +35,7 @@ struct Table {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1403ebeb0(Table* self) {
     uint32_t oldSize = self->size;
     Entry* oldTable = self->table;
@@ -66,12 +67,12 @@ extern "C" void sub_1403ebeb0(Table* self) {
             do {
                 --oldSize;
                 if (cur->next) {
-                    unsigned h1;  // src: GUESS (medium) hash of cur->key
-                    BSCRC32_CRC_4Bytes(&h1, cur->key);
+                    unsigned hash;  // src: GUESS (medium) hash of cur->key
+                    BSCRC32_CRC_4Bytes(&hash, cur->key);
                     Entry* tbl = self->table;
                     if (tbl) {
                         uint32_t mask = self->size - 1;  // src: GUESS (high) bucket index mask
-                        Entry* slot = &tbl[h1 & mask];
+                        Entry* slot = &tbl[hash & mask];
                         if (!slot->next) {
                             *slot = *cur;
                             slot->next = self->sentinel;
@@ -92,9 +93,9 @@ extern "C" void sub_1403ebeb0(Table* self) {
                                 self->freeCount = fc - 1;
                             }
 
-                            unsigned h2;  // src: GUESS (medium) hash of the occupant's key
-                            BSCRC32_CRC_4Bytes(&h2, slot->key);
-                            Entry* naturalSlot = &tbl[h2 & (self->size - 1)];  // src: GUESS (medium) occupant's home bucket
+                            unsigned homeHash;  // src: GUESS (medium) hash of the occupant's key
+                            BSCRC32_CRC_4Bytes(&homeHash, slot->key);
+                            Entry* naturalSlot = &tbl[homeHash & (self->size - 1)];  // src: GUESS (medium) occupant's home bucket
                             if (slot == naturalSlot) {
                                 if (freeSlot) {
                                     *freeSlot = *cur;

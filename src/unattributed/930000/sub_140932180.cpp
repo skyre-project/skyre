@@ -15,12 +15,12 @@ struct Fn {
 };
 }
 
-extern "C" unsigned sub_140932180(clib::BSTArray<void>* a1) {
+extern "C" unsigned sub_140932180(clib::BSTArray<void>* items /* src: GUESS (high) */) {
     try {
         Fn f;  // src: GUESS (medium)
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.self = (char*)a1;
-        return BSTArrayBase_AddUninitialized(&a1->size, &f, a1->capacity, 0x20);
+        f.self = (char*)items;
+        return BSTArrayBase_AddUninitialized(&items->size, &f, items->capacity, 0x20);
     } catch (...) {
         throw;
     }

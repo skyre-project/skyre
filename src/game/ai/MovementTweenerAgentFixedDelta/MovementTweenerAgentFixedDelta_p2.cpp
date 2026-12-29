@@ -99,6 +99,7 @@ void MovementTweenerAgentFixedDelta::Destruct() {
 }
 
 // sub_141222410  name: MovementTweenerAgentFixedDelta::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IMovementTweenerAgent; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141222410: MovementTweenerAgentFixedDelta step. Samples a spline segment for the position/target vectors
 // at time agent[4], writes the rotated/scaled velocity into out[0..2] and the 3x3 orientation delta into out[3..11],
 // then rotates the agent's basis at agent[5..13].
@@ -113,14 +114,14 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
     q[0] = NiPoint3_ZERO;
     q[1] = g_HighProcessData_ctor_float;
     q[2] = g_HighProcessData_ctor_float_2;
-    float g0 = NiPoint3_ZERO, g1 = g_HighProcessData_ctor_float, g2 = g_HighProcessData_ctor_float_2;
+    float defaultX = NiPoint3_ZERO, g1 = g_HighProcessData_ctor_float, g2 = g_HighProcessData_ctor_float_2;
 
     float t = ((float*)agent)[4];
-    float t0 = agent->unk84;
+    float splineStart = agent->unk84;
     float ax, ay, az, bx, by, bz;
-    if (t >= t0) {
-        float t1 = agent->unk88;
-        if (t >= t1) {
+    if (t >= splineStart) {
+        float splineEnd = agent->unk88;
+        if (t >= splineEnd) {
             ax = agent->unk54;
             ay = agent->unk58;
             az = agent->unk5C;
@@ -128,7 +129,7 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
             by = agent->unk7C;
             bz = agent->unk80;
         } else {
-            float s = (t - t0) / (t1 - t0);
+            float s = (t - splineStart) / (splineEnd - splineStart);
             alignas(16) char S[0x60];
             float tmp[4];
             BSTArrayHeapAllocator_ctor(S);
@@ -151,33 +152,33 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
             bx = q[0];
             by = q[1];
             bz = q[2];
-            g0 = NiPoint3_ZERO;
+            defaultX = NiPoint3_ZERO;
             g1 = g_HighProcessData_ctor_float;
             g2 = g_HighProcessData_ctor_float_2;
         }
     } else {
-        ax = g0;
+        ax = defaultX;
         ay = g1;
         az = g2;
-        bx = g0;
+        bx = defaultX;
         by = g1;
         bz = g2;
     }
 
     const float eps = 0.0001f;
-    if (fabsf(ax - g0) >= eps || fabsf(ay - g1) >= eps || fabsf(az - g2) >= eps) {
-        float o0 = (ay * ((float*)agent)[8] + ax * ((float*)agent)[5]) + az * agent->unk2C;
-        float o1 = (ay * ((float*)agent)[9] + ax * ((float*)agent)[6]) + az * agent->unk30;
-        float o2 = (ay * agent->unk28 + ax * ((float*)agent)[7]) + agent->unk34 * az;
-        out[0] = o0;
-        out[1] = o1;
-        out[2] = o2;
+    if (fabsf(ax - defaultX) >= eps || fabsf(ay - g1) >= eps || fabsf(az - g2) >= eps) {
+        float velocityX = (ay * ((float*)agent)[8] + ax * ((float*)agent)[5]) + az * agent->unk2C;
+        float velocityY = (ay * ((float*)agent)[9] + ax * ((float*)agent)[6]) + az * agent->unk30;
+        float velocityZ = (ay * agent->unk28 + ax * ((float*)agent)[7]) + agent->unk34 * az;
+        out[0] = velocityX;
+        out[1] = velocityY;
+        out[2] = velocityZ;
         float sc = params[7];
-        out[0] = o0 * sc;
-        out[1] = o1 * sc;
-        out[2] = o2 * sc;
+        out[0] = velocityX * sc;
+        out[1] = velocityY * sc;
+        out[2] = velocityZ * sc;
     } else {
-        out[0] = g0;
+        out[0] = defaultX;
         out[1] = g_HighProcessData_ctor_float;
         out[2] = g_HighProcessData_ctor_float_2;
     }
@@ -192,26 +193,26 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
             out[3 + i] = ((float*)r)[i];
         ((Struct_141222410_out*)out)->unk2C = r->unk20;
 
-        float b0 = ((float*)agent)[5], b1 = ((float*)agent)[6], b2 = ((float*)agent)[7], b3 = ((float*)agent)[8], b4 = ((float*)agent)[9], b5 = agent->unk28, b6 = agent->unk2C, b7 = agent->unk30, b8 = agent->unk34;
-        float r0 = (m[0] * b0 + m[3] * b1) + m[6] * b2;
-        float r1 = (m[3] * b4 + m[0] * b3) + m[6] * b5;
-        float r2 = (m[3] * b7 + m[0] * b6) + m[6] * b8;
-        float r3 = (m[1] * b0 + m[4] * b1) + m[7] * b2;
-        float r4 = (m[4] * b4 + m[1] * b3) + m[7] * b5;
-        float r5 = (m[4] * b7 + m[1] * b6) + m[7] * b8;
-        float r6 = (m[2] * b0 + m[5] * b1) + m[8] * b2;
-        float r7 = (m[5] * b4 + m[2] * b3) + m[8] * b5;
-        float r8 = (m[5] * b7 + m[2] * b6) + m[8] * b8;
-        ((float*)agent)[5] = r0;
-        ((float*)agent)[6] = r3;
-        ((float*)agent)[7] = r6;
-        ((float*)agent)[8] = r1;
-        ((float*)agent)[9] = r4;
-        agent->unk28 = r7;
-        agent->unk2C = r2;
-        agent->unk30 = r5;
-        agent->unk34 = r8;
-        return *(unsigned*)&r8;
+        float basisRow = ((float*)agent)[5], b1 = ((float*)agent)[6], b2 = ((float*)agent)[7], b3 = ((float*)agent)[8], b4 = ((float*)agent)[9], b5 = agent->unk28, b6 = agent->unk2C, b7 = agent->unk30, b8 = agent->unk34;
+        float orientA = (m[0] * basisRow + m[3] * b1) + m[6] * b2;
+        float orientB = (m[3] * b4 + m[0] * b3) + m[6] * b5;
+        float orientC = (m[3] * b7 + m[0] * b6) + m[6] * b8;
+        float orientD = (m[1] * basisRow + m[4] * b1) + m[7] * b2;
+        float orientE = (m[4] * b4 + m[1] * b3) + m[7] * b5;
+        float orientF = (m[4] * b7 + m[1] * b6) + m[7] * b8;
+        float orientG = (m[2] * basisRow + m[5] * b1) + m[8] * b2;
+        float orientH = (m[5] * b4 + m[2] * b3) + m[8] * b5;
+        float orientI = (m[5] * b7 + m[2] * b6) + m[8] * b8;
+        ((float*)agent)[5] = orientA;
+        ((float*)agent)[6] = orientD;
+        ((float*)agent)[7] = orientG;
+        ((float*)agent)[8] = orientB;
+        ((float*)agent)[9] = orientE;
+        agent->unk28 = orientH;
+        agent->unk2C = orientC;
+        agent->unk30 = orientF;
+        agent->unk34 = orientI;
+        return *(unsigned*)&orientI;
     }
     for (int i = 0; i < 4; ++i) out[3 + i] = NiMatrix3_IDENTITY[i];
     for (int i = 0; i < 4; ++i) out[7 + i] = g_Sun_Update_float[i];

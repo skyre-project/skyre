@@ -759,6 +759,7 @@ long long BGSSaveLoadInitialData::LoadInitialDataStruct_1406208f0(void** source 
 }
 
 // sub_140620960  name: BGSSaveLoadInitialData::LoadInitialDataStruct  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BGSSaveLoadInitialData::LoadInitialDataStruct: unpacks the record of the given type (1 to 6) into the struct and gives its size by the table)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140620960: unpacks a serialized record of type a2 (1..6) from src into out and returns its packed byte size.
 // static
 unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct_140620960(const void* src /* src: GUESS (medium) */, int type /* src: GUESS (high) */, void* out__p) {
@@ -768,29 +769,29 @@ unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct_140620960(const void*
     unsigned char recSize = BGSSaveLoadInitialData_iInitialDataTypeData[tableIdx];  // src: GUESS (medium)
     switch (type) {
     case 1: {
-        Rec1 r1;  // packed record for type 1 (src: GUESS (medium))
-        memcpy(&r1, src, recSize);
-        unsigned int id = r1.f0;  // src: GUESS (medium)
-        out->f4 = r1.f2;
-        out->f8 = r1.f3;
-        out->fC = r1.f4;
+        Rec1 typeOneRecord;  // packed record for type 1 (src: GUESS (medium))
+        memcpy(&typeOneRecord, src, recSize);
+        unsigned int id = typeOneRecord.f0;  // src: GUESS (medium)
+        out->f4 = typeOneRecord.f2;
+        out->f8 = typeOneRecord.f3;
+        out->fC = typeOneRecord.f4;
         out->f0 = BGSNumericIDIndex_LookupFormIDMapping(&(*(BGSSaveLoadGame**)&pSaveLoadGame)->worldspaceFormIDMap, id);
         break;
     }
     case 2: {
-        Rec2 r2;  // packed record for type 2 (src: GUESS (medium))
-        memcpy(&r2, src, recSize);
-        unsigned int id = r2.f0;  // src: GUESS (medium)
-        out->f4 = r2.f2;
-        out->f8 = r2.f4;
-        out->fC = r2.f6;
+        Rec2 typeTwoRecord;  // packed record for type 2 (src: GUESS (medium))
+        memcpy(&typeTwoRecord, src, recSize);
+        unsigned int id = typeTwoRecord.f0;  // src: GUESS (medium)
+        out->f4 = typeTwoRecord.f2;
+        out->f8 = typeTwoRecord.f4;
+        out->fC = typeTwoRecord.f6;
         out->f0 = BGSNumericIDIndex_LookupFormIDMapping(&(*(BGSSaveLoadGame**)&pSaveLoadGame)->worldspaceFormIDMap, id);
         break;
     }
     case 3: {
-        Rec3 r3;  // packed record for type 3 (src: GUESS (medium))
-        memcpy(&r3, src, recSize);
-        uint32_t fieldC = r3.f0;  // src: GUESS (low)
+        Rec3 typeThreeRecord;  // packed record for type 3 (src: GUESS (medium))
+        memcpy(&typeThreeRecord, src, recSize);
+        uint32_t fieldC = typeThreeRecord.f0;  // src: GUESS (low)
         out->f4 = 0;
         out->f8 = 0;
         out->f0 = 0;
@@ -798,41 +799,41 @@ unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct_140620960(const void*
         break;
     }
     case 4: {
-        Rec4 r4;  // packed record for type 4 (src: GUESS (medium))
-        memcpy(&r4, src, recSize);
-        out->f0 = BGSNumericIDIndex_func(&r4.id0);
+        Rec4 typeFourRecord;  // packed record for type 4 (src: GUESS (medium))
+        memcpy(&typeFourRecord, src, recSize);
+        out->f0 = BGSNumericIDIndex_func(&typeFourRecord.id0);
         out->f4 = 0;
         out->f8 = 0;
         out->fC = 0;
         out->f10 = 0;
-        out->v0 = r4.v0;
-        out->v1 = r4.v1;
+        out->v0 = typeFourRecord.v0;
+        out->v1 = typeFourRecord.v1;
         out->f2C = 0;
         break;
     }
     case 5: {
-        Rec5 r5;  // packed record for type 5 (src: GUESS (medium))
-        memcpy(&r5, src, recSize);
-        out->f0 = BGSNumericIDIndex_func(&r5.id0);
-        out->f4 = BGSNumericIDIndex_func(&r5.id1);
+        Rec5 typeFiveRecord;  // packed record for type 5 (src: GUESS (medium))
+        memcpy(&typeFiveRecord, src, recSize);
+        out->f0 = BGSNumericIDIndex_func(&typeFiveRecord.id0);
+        out->f4 = BGSNumericIDIndex_func(&typeFiveRecord.id1);
         out->f8 = 0;
         out->fC = 0;
         out->f10 = 0;
-        out->v0 = r5.v0;
-        out->v1 = r5.v1;
-        out->f2C = r5.flag;
+        out->v0 = typeFiveRecord.v0;
+        out->v1 = typeFiveRecord.v1;
+        out->f2C = typeFiveRecord.flag;
         break;
     }
     case 6: {
-        Rec6 r6;  // packed record for type 6 (src: GUESS (medium))
-        memcpy(&r6, src, recSize);
-        out->f0 = BGSNumericIDIndex_func(&r6.id0);
+        Rec6 typeSixRecord;  // packed record for type 6 (src: GUESS (medium))
+        memcpy(&typeSixRecord, src, recSize);
+        out->f0 = BGSNumericIDIndex_func(&typeSixRecord.id0);
         out->f4 = 0;
-        out->f8 = BGSNumericIDIndex_func(&r6.id2);
-        out->fC = r6.s0;
-        out->f10 = r6.s1;
-        out->v0 = r6.v0;
-        out->v1 = r6.v1;
+        out->f8 = BGSNumericIDIndex_func(&typeSixRecord.id2);
+        out->fC = typeSixRecord.s0;
+        out->f10 = typeSixRecord.s1;
+        out->v0 = typeSixRecord.v0;
+        out->v1 = typeSixRecord.v1;
         out->f2C = 0;
         break;
     }

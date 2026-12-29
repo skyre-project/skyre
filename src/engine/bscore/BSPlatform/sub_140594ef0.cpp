@@ -158,8 +158,9 @@ __forceinline bool CheckBoth(Item28 byVal, Item28* byPtr) {
 }
 }
 
-extern "C" void sub_140594ef0(MarketplaceDataProducer* self /* src: GUESS (medium) */, void* arg2 /* src: GUESS (low) */) {
-    Arg2Guard g2{arg2};
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140594ef0(MarketplaceDataProducer* self /* src: GUESS (medium) */, void* codePtr /* src: GUESS (low) */) {
+    Arg2Guard g2{codePtr};
     self->unk30 = 0;
     Arr1 arr1;
     sub_140a6a130(g_Main_Init_ptr, &arr1);
@@ -174,8 +175,8 @@ extern "C" void sub_140594ef0(MarketplaceDataProducer* self /* src: GUESS (mediu
                 Rec rec;
                 Rec_ctor_e7ac0(&rec, (char*)((Struct_140594ef0_data*)arr1.data)->unk28 + off);
                 sub_1405f5f70(g_pRequester, idx, rec.f0);
-                const char* s1 = rec.s1.data ? rec.s1.data : "";
-                BNETRequester_SetRequestText(g_pRequester, idx, s1);
+                const char* requestText = rec.s1.data ? rec.s1.data : "";
+                BNETRequester_SetRequestText(g_pRequester, idx, requestText);
                 ++self->unk30;
                 FreeBlockAndNull_Member08(&rec);
             }
@@ -183,6 +184,6 @@ extern "C" void sub_140594ef0(MarketplaceDataProducer* self /* src: GUESS (mediu
     }
     if (self->unk30 == 0) {
         Arr2 arr2;
-        BSPlatform_NotifyUserContentEvent(0x2b, &arr2, *(unsigned int*)arg2, true);
+        BSPlatform_NotifyUserContentEvent(0x2b, &arr2, *(unsigned int*)codePtr, true);
     }
 }

@@ -12,7 +12,7 @@ struct Vec140e5fd90 {
 };
 
 }  // namespace
-extern "C" void sub_140e5fd90(Vec140e5fd90* self /* src: GUESS (high) */, long long a2 /* src: GUESS (low) */, unsigned long long newSize /* src: GUESS (high) */) {
+extern "C" void sub_140e5fd90(Vec140e5fd90* self /* src: GUESS (high) */, long long heap /* src: GUESS (low) */, unsigned long long newSize /* src: GUESS (high) */) {
     unsigned long long oldSize = self->size;  // src: GUESS (medium)
     if (newSize < oldSize) {
         // Shrink: release the entries being dropped, from the tail backwards.
@@ -28,10 +28,10 @@ extern "C" void sub_140e5fd90(Vec140e5fd90* self /* src: GUESS (high) */, long l
         }
         // Release the buffer if it is now less than half used.
         if (newSize < (self->cap >> 1))
-            GArrayDataBase_Reserve_8_eb260(self, (void*)a2, newSize);
+            GArrayDataBase_Reserve_8_eb260(self, (void*)heap, newSize);
     } else if (newSize >= self->cap) {
         // Grow: reserve with ~25% headroom.
-        GArrayDataBase_Reserve_8_eb260(self, (void*)a2, newSize + (newSize >> 2));
+        GArrayDataBase_Reserve_8_eb260(self, (void*)heap, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }

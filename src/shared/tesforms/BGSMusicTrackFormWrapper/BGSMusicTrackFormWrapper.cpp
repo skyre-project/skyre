@@ -165,15 +165,16 @@ long long BGSMusicTrackFormWrapper::Load_140327210(TESFile* mod /* src: GUESS (h
 }
 
 // sub_140327430  name: BGSMusicTrackFormWrapper::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140327430: if !(flags&8) && obj(+0x30): obj->vt[0x58](obj,a1); return sub_1401e60b0(a1,1); else return flags>>3
 unsigned int BGSMusicTrackFormWrapper::InitItemImpl_140327430() {
     SKD_FN(140327430);
     unsigned int flags = this->formFlags;
     unsigned int result = flags >> 3;
     if ((flags & 8) == 0) {
-        BGSMusicTrack* v3 = this->track;
-        if (v3) {
-            v3->InitItem(this);
+        BGSMusicTrack* musicTrack = this->track;
+        if (musicTrack) {
+            musicTrack->InitItem(this);
             return TESForm_SetInitialized((char*)this, (char*)1);
         }
     }

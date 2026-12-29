@@ -118,6 +118,7 @@ struct ArchiveObj {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1406484a0(Struct_1406484a0_archiveList* archiveList /* src: GUESS (medium) */, bool loadMissing /* src: GUESS (medium) */) {
     unsigned int count = 0;
     ScopedStorage stream(archiveList->unk00);
@@ -156,18 +157,18 @@ extern "C" unsigned int sub_1406484a0(Struct_1406484a0_archiveList* archiveList 
         }
 
         if (loadMissing) {
-            const char** it2 = size ? data : nullptr;
+            const char** nameCursor = size ? data : nullptr;
             for (;;) {
                 const char** end2 = size ? (data + size) : nullptr;
-                if (it2 == end2)
+                if (nameCursor == end2)
                     break;
 
-                TESFile* found = TESDataHandler_GetListFile((TESDataHandler*)g_pTESDataHandler, *it2);
+                TESFile* found = TESDataHandler_GetListFile((TESDataHandler*)g_pTESDataHandler, *nameCursor);
                 if (found) {
                     TESFile_SetChecked(found, (char*)(uintptr_t)1);
                 }
 
-                ++it2;
+                ++nameCursor;
                 size = list.arr.size;
                 data = list.arr.data;
             }

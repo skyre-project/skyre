@@ -185,7 +185,7 @@ struct TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
     SKD_METHOD bool IsNotTargetedByTrackedActors();     // sub_1403da770
     SKD_METHOD void RemoveTypedListEntry(Struct_1403dab70* entry /* src: GUESS (medium) */); // sub_1403dab70
     SKD_METHOD void UpdateScenes();                     // sub_1403db310
-    SKD_METHOD TESQuest* DeletingDtor(unsigned int a2);         // sub_1403dedb0
+    SKD_METHOD TESQuest* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);         // sub_1403dedb0
     SKD_METHOD void ForceRefIntoAlias(unsigned stage, TESForm* ref); // sub_1403d4fa0
     SKD_METHOD void InsertSortedStageIndex(unsigned short* key /* src: GUESS (medium) */); // sub_1403cfa80
     SKD_METHOD void AddObjective(char* item /* src: GUESS (low) */); // sub_1403cfc20
@@ -198,7 +198,7 @@ struct TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
     SKD_METHOD char CalcKeepInstance();                 // sub_1403d04d0
     SKD_METHOD short SetCompleted(char set /* src: GUESS (medium) */); // sub_1403d0630
     SKD_METHOD char* BuildConditionCopy(Struct_1403d0970* srcList /* src: GUESS (low) */); // sub_1403d0970
-    SKD_METHOD __int64 GetStageIndexForStageItem(__int64 a2 /* src: GUESS (low) */); // sub_1403d0aa0
+    SKD_METHOD __int64 GetStageIndexForStageItem(__int64 wantedItem /* src: GUESS (low) */); // sub_1403d0aa0
     SKD_METHOD void ProcessPendingStages();             // sub_1403d0b20
     SKD_METHOD void RestartSceneActionsOnForcedAliasRef(unsigned key /* src: GUESS (low) */); // sub_1403d0c40
     SKD_METHOD char SetStage(unsigned short stageID /* src: GUESS (medium) */); // sub_1403d0dc0
@@ -215,7 +215,7 @@ struct TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
     SKD_METHOD void* FindAliasByKey(unsigned int key /* src: GUESS (high) */); // sub_1403d32d0
     SKD_METHOD char HasAliasWithID(int aliasKey /* src: GUESS (low) */); // sub_1403d3340
     SKD_METHOD short Disable();                         // sub_1403d3b20
-    SKD_METHOD unsigned char FillAliases(unsigned long long a2, Struct_1403d3d10* a3, unsigned char* a4);          // sub_1403d3d10
+    SKD_METHOD unsigned char FillAliases(unsigned long long eventRec /* src: GUESS (low) */, Struct_1403d3d10* budgetClock /* src: GUESS (low) */, unsigned char* yieldFlag /* src: GUESS (low) */);          // sub_1403d3d10
     SKD_METHOD void ClearPartialAliasFill();            // sub_1403d4830
     SKD_METHOD void ClearRefAlias(BGSBaseAlias* alias /* src: GUESS (high) */);    // sub_1403d4bc0
     SKD_METHOD void ClearRefCollectionAlias(BGSBaseAlias* rec); // sub_1403d5280
@@ -254,7 +254,7 @@ struct TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
     SKD_METHOD uint64_t SetEnabled_1403d0390(bool enable); // sub_1403d0390
     static SKD_METHOD void GetQuestLog(void* outList__p, void* filterQuest, bool matchFlag, bool appendTail, bool ignoreFlag); // sub_1403d0f00
     SKD_METHOD unsigned short GetCurrentStage();        // sub_1403d1220
-    SKD_METHOD void SaveGame_1403d1b30(BGSSaveGameBuffer* a2); // sub_1403d1b30
+    SKD_METHOD void SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (medium) */); // sub_1403d1b30
     static SKD_METHOD long long LoadGameStaticData(BGSLoadGameBuffer* self /* src: GUESS (medium) */); // sub_1403d2c90
     static SKD_METHOD void ClearPartialQuestData();     // sub_1403d2ec0
     static SKD_METHOD bool IsFormReserved(unsigned formId /* src: GUESS (medium) */); // sub_1403d5810
@@ -264,9 +264,9 @@ struct TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
     SKD_METHOD void RemoveBranch(int tableIndex /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (high) */); // sub_1403dad50
     SKD_METHOD void ClearAliasArray();                  // sub_1403daf90
     SKD_METHOD bool DoGetAliasedRef(int* key, int* out); // sub_1403df830
-    SKD_METHOD void* GetObjectiveByIndex(int a2);       // sub_1403cff90
+    SKD_METHOD void* GetObjectiveByIndex(int searchIndex /* src: GUESS (high) */);       // sub_1403cff90
     SKD_METHOD bool QRunning();                         // sub_1401c85c0
-    SKD_METHOD void* FindEntryByKey16(uint16_t a2);     // sub_1403d1b00
+    SKD_METHOD void* FindEntryByKey16(uint16_t searchId /* src: GUESS (high) */);     // sub_1403d1b00
     SKD_METHOD void* FindEntryByKey(const unsigned long long* key);    // sub_1403d3220
     SKD_METHOD unsigned int ClearAndDeleteElements();   // sub_1403db0f0
     SKD_METHOD __int64 ReleaseEntryTables();            // sub_1403dd070

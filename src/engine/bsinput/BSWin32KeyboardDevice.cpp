@@ -56,16 +56,17 @@ struct Block256 {
 }
 
 // sub_140d6ed70  name: BSWin32KeyboardDevice::~BSWin32KeyboardDevice  // src: COMMONLIB (vtable slot 0x0: ~BSWin32KeyboardDevice() override)
-// sub_140d6ed70: calls sub_140e12630(a1,a2); if (a2&1) sub_1415a743c(a1,0x370); returns a1.
-long long BSWin32KeyboardDevice::DeletingDtor(char a2) {
+// sub_140d6ed70: calls sub_140e12630(a1,deleteFlags); if (deleteFlags&1) sub_1415a743c(a1,0x370); returns a1.
+long long BSWin32KeyboardDevice::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140d6ed70);
-    BSInputDevice_dtor_12630(this, a2);
-    if ((a2 & 1) != 0)
+    BSInputDevice_dtor_12630(this, deleteFlags);
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x370);
     return ((long long)this);
 }
 
 // sub_140e126f0  name: BSWin32KeyboardDevice::Initialize  // src: COMMONLIB (vtable slot 0x1: void Initialize() override)
+// locals: src: GUESS (confidence: low) (named from their use)
 void BSWin32KeyboardDevice::Initialize() {
     SKD_FN(140e126f0);
     unsigned char result;  // src: GUESS (medium) (return value, holds the last call result and the caps-lock state)
@@ -73,20 +74,20 @@ void BSWin32KeyboardDevice::Initialize() {
     Struct_140e126f0_diVtbl* diVtbl;  // src: GUESS (high) (*diDevice is the interface vtable pointer)
     HWND ActiveWindow;  // src: GUESS (high) (result of GetActiveWindow, passed to SetCooperativeLevel-style call)
     void* obj;  // src: GUESS (medium) (COM interface pointer reused for the vtable calls below)
-    // splitlocal_fix: retail stack record rsp+0x20..0x34 {v7 +0x0, v8 +0x4, v9 +0xc, v10 +0x10} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x20..0x34 {propertySize +0x0, propertyHeader +0x4, propertyObject +0xc, propertyHow +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v7[0x0 + 0x20];
     using slf_v7_t0 = int;
-    slf_v7_t0& v7 = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v7_t0) <= 0x4, "splitlocal_fix: v7 overruns its retail slot");
+    slf_v7_t0& propertySize = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v7_t0) <= 0x4, "splitlocal_fix: propertySize overruns its retail slot");
     using slf_v7_t1 = __int64;
-    slf_v7_t1& v8 = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x0 + 0x4);
-    static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+    slf_v7_t1& propertyHeader = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x0 + 0x4);
+    static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: propertyHeader overruns its retail slot");
     using slf_v7_t2 = int;
-    slf_v7_t2& v9 = *reinterpret_cast<slf_v7_t2*>(slf_v7 + 0x0 + 0xc);
-    static_assert(sizeof(slf_v7_t2) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
+    slf_v7_t2& propertyObject = *reinterpret_cast<slf_v7_t2*>(slf_v7 + 0x0 + 0xc);
+    static_assert(sizeof(slf_v7_t2) <= 0x4, "splitlocal_fix: propertyObject overruns its retail slot");
     using slf_v7_t3 = int;
-    slf_v7_t3& v10 = *reinterpret_cast<slf_v7_t3*>(slf_v7 + 0x0 + 0x10);
-    static_assert(sizeof(slf_v7_t3) <= 0x4, "splitlocal_fix: v10 overruns its retail slot");
+    slf_v7_t3& propertyHow = *reinterpret_cast<slf_v7_t3*>(slf_v7 + 0x0 + 0x10);
+    static_assert(sizeof(slf_v7_t3) <= 0x4, "splitlocal_fix: propertyHow overruns its retail slot");
     this->dInputDevice = g_pBSDirectInputManager->CreateDeviceWithGUID((Opaque_140cfae70_guid*)Table_BSWin32KeyboardDevice_Initialize);
     // clears prevState and curState (0x200 bytes, contiguous)
     result = (unsigned char)(unsigned __int64)crt_memset(this->prevState, 0, 0x200u);
@@ -99,11 +100,11 @@ void BSWin32KeyboardDevice::Initialize() {
         obj = this->dInputDevice;
         ((void (*)(void*, void*))(*(IDirectInputDevice8A_vtbl**)obj)->SetDataFormat)(obj, str_Space_2);
         obj = this->dInputDevice;
-        v7 = 0x14;
-        v8 = 0x10;
-        v9 = 0;
-        v10 = 0xA;
-        ((void (*)(void*, int, int*))(*(IDirectInputDevice8A_vtbl**)obj)->SetProperty)(obj, 1, &v7);
+        propertySize = 0x14;
+        propertyHeader = 0x10;
+        propertyObject = 0;
+        propertyHow = 0xA;
+        ((void (*)(void*, int, int*))(*(IDirectInputDevice8A_vtbl**)obj)->SetProperty)(obj, 1, &propertySize);
         result = GetKeyState(0x14) & 1;
         *(unsigned char*)&this->capsLockOn = result;
     }
@@ -111,6 +112,7 @@ void BSWin32KeyboardDevice::Initialize() {
 }
 
 // sub_140e127c0  name: BSWin32KeyboardDevice::Poll  // src: COMMONLIB (vtable slot 0x2: void Poll(float a_timeDelta) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140e127c0: keyboard device poll. Snapshots the previous key-state table (+0x268 -> +0x168),
 // fetches the pending key events (sub_140cfaf60), updates the table, forwards each key transition
 // (sub_140d6f410) and, on key-down, translates the key to a character (numpad with NumLock on,
@@ -156,25 +158,25 @@ void BSWin32KeyboardDevice::Poll(float timeDelta /* src: GUESS (high) */) {
             if (chr) {
                 sub_140cfb3f0(BSInputEventQueue_pInstance, chr);
             } else if (vscan) {
-                char v17 = ((Struct_140e127c0_this*)this)->unk292;
-                char v18 = ((Struct_140e127c0_this*)this)->unk29E;
+                char leftShift = ((Struct_140e127c0_this*)this)->unk292;
+                char rightShift = ((Struct_140e127c0_this*)this)->unk29E;
                 int pwszBuff = 0;  // src: GUESS (medium) ToUnicode output buffer
                 if ((*(char*)&this->curState[58]) < 0 && (*(char*)&this->prevState[58]) >= 0)
                     *(char*)&this->capsLockOn = *(char*)&this->capsLockOn == 0;
-                int v20 = 1;
-                if (v18 < 0 || v17 < 0)
-                    v20 = 0;
-                char v21 = 0;
-                if (v20 != (*(char*)&this->capsLockOn == 0))
-                    v21 = 0x80;
-                g_BSWin32KeyboardDevice_Poll_data[0x10] = v21;
-                char v22;
+                int unshifted = 1;
+                if (rightShift < 0 || leftShift < 0)
+                    unshifted = 0;
+                char capsState = 0;
+                if (unshifted != (*(char*)&this->capsLockOn == 0))
+                    capsState = 0x80;
+                g_BSWin32KeyboardDevice_Poll_data[0x10] = capsState;
+                char altState;
                 if ((*(char*)&this->curState[184]) < 0 || (*(char*)&this->curState[56]) < 0)
-                    v22 = 0x80;
+                    altState = 0x80;
                 else
-                    v22 = 0;
-                g_BSWin32KeyboardDevice_Poll_data[0x11] = v22;
-                g_BSWin32KeyboardDevice_Poll_data[0x12] = v22;
+                    altState = 0;
+                g_BSWin32KeyboardDevice_Poll_data[0x11] = altState;
+                g_BSWin32KeyboardDevice_Poll_data[0x12] = altState;
                 if (ToUnicode(vscan, keyCode, g_BSWin32KeyboardDevice_Poll_data, (LPWSTR)&pwszBuff, 2, 0) == 1) {
                     chr = (unsigned short)pwszBuff;
                     if ((unsigned short)pwszBuff)

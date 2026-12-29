@@ -94,6 +94,7 @@ __forceinline void FlushBatch() {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141610900(Struct_141610900_self* self /* src: GUESS (medium) */, ColorBytes color /* src: GUESS (low) */) {
     ScissorEntry cur;
     cur.d0 = g_MenuManager_UpdateViewportLayout_vector_4[0];
@@ -138,11 +139,11 @@ extern "C" void sub_141610900(Struct_141610900_self* self /* src: GUESS (medium)
     float textSize[2];  // src: GUESS (low) (measured text extents)
     sub_1415d2de0(textSize, &self->unk20, strPtr, (unsigned int)textX, 0x3C, 0);
 
-    float y0 = self->unk24;
-    float y1 = y0 + 78.0f;
+    float lineTop = self->unk24;
+    float lineBottom = lineTop + 78.0f;
     float base_x = self->unk20;  // src: GUESS (low) (label origin x)
-    float x0 = (float)UI_textField_CursorX(self) + base_x;
-    float x1 = x0 + 3.0f;
+    float cursorLeft = (float)UI_textField_CursorX(self) + base_x;
+    float cursorRight = cursorLeft + 3.0f;
 
     UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (low) (list head searched for id 0x1F)
     RefObj** slot;  // src: GUESS (low) (ref slot of matched node)
@@ -167,10 +168,10 @@ got_slot: {
     }
 
     QuadBuf* qb = (QuadBuf*)&cur;  // src: GUESS (low) (quad built in place over scissor entry)
-    qb->x0 = x0;
-    qb->y0 = y0;
-    qb->x1 = x1;
-    qb->y1 = y1;
+    qb->x0 = cursorLeft;
+    qb->y0 = lineTop;
+    qb->x1 = cursorRight;
+    qb->y1 = lineBottom;
     qb->uv = kVec4_0_0_1_1;
 
     *(unsigned short*)&color.g = 0xFFFF;

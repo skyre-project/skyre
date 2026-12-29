@@ -71,7 +71,7 @@ struct BSDistTriggerModifier : public hkbModifier {
     SKD_METHOD BSDistTriggerModifier* Construct_140bb6be0(); // sub_140bb6be0
     SKD_METHOD void* Clone();                           // sub_140bb6c50
     SKD_METHOD void modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */);           // sub_140bb6ca0
-    SKD_METHOD BSDistTriggerModifier* DeletingDtor(unsigned int a2, Opaque_140bb6ee0_a3* a3, Opaque_140bb6ee0_a4* a4);       // sub_140bb6ee0
+    SKD_METHOD BSDistTriggerModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */, Opaque_140bb6ee0_a3* a3, Opaque_140bb6ee0_a4* a4);       // sub_140bb6ee0
     SKD_METHOD char* Construct_140bb6e50(BSDistTriggerModifier* mod /* name src: FO4_PDB */); // sub_140bb6e50
 };
 

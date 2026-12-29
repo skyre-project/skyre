@@ -340,6 +340,7 @@ __forceinline const float* Kernel(uint32_t setting /* src: GUESS (medium) */, ui
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, int startIdx /* src: GUESS (medium) */,
                              int outIdx /* src: GUESS (medium) */) {
     s64 idx = startIdx;  // src: GUESS (medium)
@@ -389,14 +390,14 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
         dcb.count = 4;
         dcb.one = 1;
         uint32_t useOne = U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEC8[0]);  // src: GUESS (low)
-        float s0 = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEB4[0]);  // src: GUESS (low)
-        float s1 = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEB4[4]);  // src: GUESS (low)
-        float s2 = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEBC[0]);  // src: GUESS (low)
-        float s3 = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEBC[4]);  // src: GUESS (low)
-        dcb.extra[0] = useOne ? 1.0f : s0;
-        dcb.extra[1] = useOne ? 1.0f : s1;
-        dcb.extra[2] = useOne ? 1.0f : s2;
-        dcb.extra[3] = useOne ? 1.0f : s3;
+        float scaleX = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEB4[0]);  // src: GUESS (low)
+        float scaleY = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEB4[4]);  // src: GUESS (low)
+        float baseScaleX = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEBC[0]);  // src: GUESS (low)
+        float baseScaleY = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEBC[4]);  // src: GUESS (low)
+        dcb.extra[0] = useOne ? 1.0f : scaleX;
+        dcb.extra[1] = useOne ? 1.0f : scaleY;
+        dcb.extra[2] = useOne ? 1.0f : baseScaleX;
+        dcb.extra[3] = useOne ? 1.0f : baseScaleY;
         float off;  // src: GUESS (low)
         float base0;  // src: GUESS (low)
         if (useOne) {
@@ -404,12 +405,12 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
             base0 = 1.0f;
         } else {
             off = ((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkE06 ? F32((char*)&((Setting*)Setting_fDRClampOffsetNeo_Display)->data) : F32(fDRClampOffset_Display);
-            base0 = s0;
+            base0 = scaleX;
         }
         dcb.extra[4] = base0 - off;
-        dcb.extra[5] = useOne ? 1.0f : s1;
-        dcb.extra[6] = (useOne ? 1.0f : s2) - off;
-        dcb.extra[7] = useOne ? 1.0f : s3;
+        dcb.extra[5] = useOne ? 1.0f : scaleY;
+        dcb.extra[6] = (useOne ? 1.0f : baseScaleX) - off;
+        dcb.extra[7] = useOne ? 1.0f : baseScaleY;
         dcb.invW = InvW(idx);
         dcb.invH = InvH(idx);
         Copy4(dcb.v, kVec4_Neg1_Neg1_0p25_0, kVec4_Neg1_1_0p25_0, kVec4_1_Neg1_0p25_0, kVec4_1_1_0p25_0);

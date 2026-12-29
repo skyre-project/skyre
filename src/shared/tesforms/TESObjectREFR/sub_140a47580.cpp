@@ -76,7 +76,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString dtor
 
-extern "C" char sub_140a47580(BSScript__Internal__VirtualMachine* owner /* src: GUESS (low) */, unsigned arg2 /* src: GUESS (low) */,
+extern "C" char sub_140a47580(BSScript__Internal__VirtualMachine* owner /* src: GUESS (low) */, unsigned stackId /* src: GUESS (low) */,
                               TESObjectREFR* self /* src: GUESS (high) */,
                               const char** animNameArg /* src: GUESS (medium) */,
                               unsigned char forceFlag /* src: GUESS (low) */,
@@ -161,6 +161,6 @@ L17:
     return 1;
 
 L26:
-    SkyrimScript_LogFormError(self, errMsg, owner, arg2, 2u);
+    SkyrimScript_LogFormError(self, errMsg, owner, stackId, 2u);
     return 0;
 }

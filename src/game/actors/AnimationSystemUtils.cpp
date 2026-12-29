@@ -421,6 +421,7 @@ extern "C" char* StripTrailingWhitespace(void* p);
 extern "C" unsigned int BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStream* a, void* b, int c, int d);
 
 // sub_1405466d0  name: AnimationSystemUtils::QueueAnimationsForProject  // src: LE_MAP (?QueueAnimationsForProject@AnimationSystemUtils@@YA_NPBDAAV?$BSAutoQueuedResourceCollection@VQueuedHandles@BShkbHkxDB@@@@AAVBSFixedString@@@Z, grow rv6 G3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405466d0: resolves path components and registers associated entries via sub_140bc5800
 // static
 bool AnimationSystemUtils::QueueAnimationsForProject(const char* path, BSAutoQueuedResourceCollection* ctx /* src: GUESS (medium) */, long long* out /* src: GUESS (low) */) {
@@ -446,28 +447,28 @@ bool AnimationSystemUtils::QueueAnimationsForProject(const char* path, BSAutoQue
     compC.len = 0;
 
     if ((uint8_t)SplitPathAtLastSeparator((void*)path, compD.buf, compA.buf)) {
-        const char* p1 = compA.data ? compA.data : str_Empty_19;  // src: GUESS (medium) (first path component or empty)
-        if (SplitPathExtension(p1, &compA, &compB)) {
+        const char* fileStem = compA.data ? compA.data : str_Empty_19;  // src: GUESS (medium) (first path component or empty)
+        if (SplitPathExtension(fileStem, &compA, &compB)) {
             {
-                const char* p2 = compA.data ? compA.data : str_Empty_19;  // src: GUESS (medium) (key string for lookup)
-                TempFixedStr tmp(p2);  // src: GUESS (medium) (interned key for the lookup)
+                const char* baseName = compA.data ? compA.data : str_Empty_19;  // src: GUESS (medium) (key string for lookup)
+                TempFixedStr tmp(baseName);  // src: GUESS (medium) (interned key for the lookup)
                 BSFixedString_MoveAssign(out, &tmp.p);
             }
 
             volatile signed __int32* arr = AnimationClipDataSingleton_GetBehaviorProjectFilenames(g_pAnimationClipDataSingleton, out);  // src: GUESS (medium) (keyed array of entries)
             u32 count = *((const u32*)arr + 4);  // src: GUESS (medium) (entry count)
             for (u32 i = 0; i < count; ++i) {  // src: GUESS (high) (loop index)
-                const char* p4 = compD.data ? compD.data : str_Empty_19;  // src: GUESS (medium) (second path component)
+                const char* directoryName = compD.data ? compD.data : str_Empty_19;  // src: GUESS (medium) (second path component)
                 const Opaque_1405466d0_elem* elem = (Opaque_1405466d0_elem*)((const void* const*)(*(const uintptr_t*)arr))[i];  // src: GUESS (medium) (current array entry)
-                if (BShkbUtils_BuildResourcePath(p4, elem, compB.buf)) {
+                if (BShkbUtils_BuildResourcePath(directoryName, elem, compB.buf)) {
                     const char* p2a = compB.data ? compB.data : str_Empty_19;  // src: GUESS (medium) (match name)
                     if (!BSResource_NormalizePath(p2a, compC.buf, 1)) {
                         const char* p2b = compB.data ? compB.data : str_Empty_19;  // src: GUESS (medium) (name to initialise)
                         BSString_Assign_9ebc0(compC.buf, p2b, 0);
                     }
-                    const char* p3 = compC.data ? compC.data : str_Empty_19;  // src: GUESS (medium) (name to register)
+                    const char* normalizedPath = compC.data ? compC.data : str_Empty_19;  // src: GUESS (medium) (name to register)
                     Struct_1405466d0* mgr2 = (Struct_1405466d0*)sub_14019b980(ctx);  // src: GUESS (medium)
-                    BShkbHkxDB_QueuedHandles_AddRequest_c5800((BShkbHkxDB__QueuedHandles*)mgr2->unk00, p3, (unsigned char)(nullptr), false, true);
+                    BShkbHkxDB_QueuedHandles_AddRequest_c5800((BShkbHkxDB__QueuedHandles*)mgr2->unk00, normalizedPath, (unsigned char)(nullptr), false, true);
                 }
                 count = *((const u32*)arr + 4);
             }
@@ -577,6 +578,7 @@ float AnimationSystemUtils::GetAnimationMaxDuration(void* object) {
 }
 
 // sub_1405486e0  name: AnimationSystemUtils::GetDeltaTransform  // src: FO4_PDB (?GetDeltaTransform@AnimationSystemUtils@@YA_NAEBVIAnimationGraphManagerHolder@@MMAEAVNiPoint3@@1AEA_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // static
 bool AnimationSystemUtils::GetDeltaTransform(Actor* self /* src: GUESS (high) */, float dt /* src: GUESS (medium) */, float* outTrans /* src: GUESS (medium) */, float* outRot /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */) {
     SKD_FN(1405486e0);
@@ -665,11 +667,11 @@ bool AnimationSystemUtils::GetDeltaTransform(Actor* self /* src: GUESS (high) */
                             yVal = -yVal;
                         }
 
-                        float w2 = pIter[-1];
-                        angX *= w2;
-                        yVal *= w2;
+                        float weightCopy = pIter[-1];
+                        angX *= weightCopy;
+                        yVal *= weightCopy;
                         angY = yVal;
-                        zVal *= w2;
+                        zVal *= weightCopy;
                         angZ = zVal;
 
                         outRot[0] += angX;
@@ -802,6 +804,7 @@ void* AnimationSystemUtils::QAllowRotationEvent() {
 }
 
 // sub_140547cf0  name: AnimationSystemUtils::GetAnimationDataAtTime  // src: LE_MAP (?GetAnimationDataAtTime@AnimationSystemUtils@@YA_NABV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@MAAVNiPoint3@@AAVNiQuaternion@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 7.4)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140547cf0 -- accumulate weighted pose contributions: for each 0x20-byte entry of the array at accum+8 (count +0x18) with weight (+0x14) > 0 and a
 // bone/target (+8): translation = sub_14053ff70(target, dt*scale(+0x10)) * weight (optionally negated by flag +0x18) summed into pos[3]; rotation
 // quat = sub_14053ffc0(target, dt*scale) -> 3x3 matrix -> euler (sub_140edf800, RotationMatrixToEuler) scaled by weight (negated when flagged) -> quaternion (sub_140ef9110) and
@@ -815,16 +818,16 @@ long long AnimationSystemUtils::GetAnimationDataAtTime(MovementWeightedPoseTrack
     unsigned i = 0;  // src: GUESS (medium)
     pos[1] = g_HighProcessData_ctor_float;
     pos[2] = g_HighProcessData_ctor_float_2;
-    float fVar10 = g_BSFaceGenAnimationData_GetModifierValuesAsRotation_float_3;
-    float fVar9 = g_BSFaceGenAnimationData_GetModifierValuesAsRotation_float_2;
-    float fVar8 = g_BSFaceGenAnimationData_GetModifierValuesAsRotation_float;
+    float scaleA = g_BSFaceGenAnimationData_GetModifierValuesAsRotation_float_3;
+    float scaleB = g_BSFaceGenAnimationData_GetModifierValuesAsRotation_float_2;
+    float scaleC = g_BSFaceGenAnimationData_GetModifierValuesAsRotation_float;
     float trans[3];  // src: GUESS (low)
     trans[0] = 0.0f;
     trans[1] = 0.0f;
     rot[0] = NiQuaternion_IDENTITY;
-    rot[1] = fVar8;
-    rot[2] = fVar9;
-    rot[3] = fVar10;
+    rot[1] = scaleC;
+    rot[2] = scaleB;
+    rot[3] = scaleA;
     trans[2] = 0.0f;
     if ((int)accum->clipCount != 0) {
         do {
@@ -834,15 +837,15 @@ long long AnimationSystemUtils::GetAnimationDataAtTime(MovementWeightedPoseTrack
                 long long target = ((Struct_140547cf0_entries*)((char*)entries + entryOff))->unk08;  // src: GUESS (medium)
                 if (target != 0) {
                     ((unsigned long long (*)(void*, float, void*))sub_14053ff70)((void*)target, dt * ((Struct_140547cf0_entries*)((char*)entries + entryOff))->unk10, trans);
-                    fVar8 = ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk14;
-                    fVar9 = trans[1] * fVar8;
-                    trans[0] = fVar8 * trans[0];
-                    trans[2] = trans[2] * fVar8;
+                    scaleC = ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk14;
+                    scaleB = trans[1] * scaleC;
+                    trans[0] = scaleC * trans[0];
+                    trans[2] = trans[2] * scaleC;
                     if (((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk18 != 0) trans[0] = -trans[0];
-                    trans[1] = fVar9;
+                    trans[1] = scaleB;
                     hasTrans = true;
                     pos[0] = trans[0] + pos[0];
-                    pos[1] = fVar9 + pos[1];
+                    pos[1] = scaleB + pos[1];
                     pos[2] = trans[2] + pos[2];
                     float quat[4];  // src: GUESS (medium)
                     ((long long (*)(void*, float, void*))sub_14053ffc0)((void*)((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk08, dt * ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk10, quat);
@@ -850,42 +853,42 @@ long long AnimationSystemUtils::GetAnimationDataAtTime(MovementWeightedPoseTrack
                     euler[0] = 0.0f;
                     euler[1] = 0.0f;
                     euler[2] = 0.0f;
-                    fVar9 = quat[3] * 2.0f;
-                    fVar8 = quat[2] * 2.0f;
+                    scaleB = quat[3] * 2.0f;
+                    scaleC = quat[2] * 2.0f;
                     float mat[9];  // src: GUESS (medium)
                     float cross = quat[0] * quat[1] * 2.0f;  // src: GUESS (low)
-                    fVar10 = quat[1] * quat[1] * 2.0f;
-                    mat[0] = 1.0f - (quat[3] * fVar9 + quat[2] * fVar8);
-                    mat[3] = quat[1] * fVar8 + quat[0] * fVar9;
-                    mat[1] = quat[1] * fVar8 - quat[0] * fVar9;
-                    mat[6] = quat[1] * fVar9 - quat[0] * fVar8;
-                    mat[7] = quat[2] * fVar9 + cross;
-                    mat[2] = quat[1] * fVar9 + quat[0] * fVar8;
-                    mat[5] = quat[2] * fVar9 - cross;
-                    mat[4] = 1.0f - (quat[3] * fVar9 + fVar10);
-                    mat[8] = 1.0f - (quat[2] * fVar8 + fVar10);
+                    scaleA = quat[1] * quat[1] * 2.0f;
+                    mat[0] = 1.0f - (quat[3] * scaleB + quat[2] * scaleC);
+                    mat[3] = quat[1] * scaleC + quat[0] * scaleB;
+                    mat[1] = quat[1] * scaleC - quat[0] * scaleB;
+                    mat[6] = quat[1] * scaleB - quat[0] * scaleC;
+                    mat[7] = quat[2] * scaleB + cross;
+                    mat[2] = quat[1] * scaleB + quat[0] * scaleC;
+                    mat[5] = quat[2] * scaleB - cross;
+                    mat[4] = 1.0f - (quat[3] * scaleB + scaleA);
+                    mat[8] = 1.0f - (quat[2] * scaleC + scaleA);
                     ((bool (*)(void*, void*, void*, void*))NiMatrix3_ToEulerAnglesZXY)(mat, &euler[2], &euler[0], &euler[1]);
-                    fVar8 = euler[1];
+                    scaleC = euler[1];
                     if (((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk18 != 0) {
                         euler[2] = -euler[2];
-                        fVar8 = -euler[1];
+                        scaleC = -euler[1];
                         euler[1] = 0.0f;
                     }
-                    fVar9 = ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk14;
-                    euler[2] = euler[2] * fVar9;
-                    euler[0] = euler[0] * fVar9;
-                    euler[1] = fVar8 * fVar9;
+                    scaleB = ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk14;
+                    euler[2] = euler[2] * scaleB;
+                    euler[0] = euler[0] * scaleB;
+                    euler[1] = scaleC * scaleB;
                     float quatDelta[4];  // src: GUESS (medium)
                     NiQuaternion_FromEulerAnglesXYZ(quatDelta, euler[0], euler[1], euler[2]);
-                    fVar8 = rot[1];
+                    scaleC = rot[1];
                     hasRot = true;
-                    fVar9 = rot[0];
-                    fVar10 = rot[2];
-                    float fVar1 = rot[3];
-                    rot[0] = ((fVar9 * quatDelta[0] - fVar8 * quatDelta[1]) - fVar10 * quatDelta[2]) - fVar1 * quatDelta[3];
-                    rot[1] = (fVar8 * quatDelta[0] + fVar9 * quatDelta[1] + fVar10 * quatDelta[3]) - fVar1 * quatDelta[2];
-                    rot[3] = (fVar1 * quatDelta[0] + fVar9 * quatDelta[3] + fVar8 * quatDelta[2]) - fVar10 * quatDelta[1];
-                    rot[2] = (fVar9 * quatDelta[2] + fVar10 * quatDelta[0] + fVar1 * quatDelta[1]) - fVar8 * quatDelta[3];
+                    scaleB = rot[0];
+                    scaleA = rot[2];
+                    float scaleD = rot[3];
+                    rot[0] = ((scaleB * quatDelta[0] - scaleC * quatDelta[1]) - scaleA * quatDelta[2]) - scaleD * quatDelta[3];
+                    rot[1] = (scaleC * quatDelta[0] + scaleB * quatDelta[1] + scaleA * quatDelta[3]) - scaleD * quatDelta[2];
+                    rot[3] = (scaleD * quatDelta[0] + scaleB * quatDelta[3] + scaleC * quatDelta[2]) - scaleA * quatDelta[1];
+                    rot[2] = (scaleB * quatDelta[2] + scaleA * quatDelta[0] + scaleD * quatDelta[1]) - scaleC * quatDelta[3];
                 }
             }
             i = i + 1;

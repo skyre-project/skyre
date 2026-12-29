@@ -49,7 +49,7 @@ struct BSParticleShader : public BSShader {
     SKD_METHOD unsigned char UpdateSlot(unsigned slot /* src: GUESS (medium) */); // sub_141579970
     SKD_METHOD void SetupGeometry(uint8_t* a_pass /* src: GUESS (low) */);        // sub_141579b10
     SKD_METHOD BSParticleShader* DeletingDtor(unsigned int flags /* src: GUESS (low) */);        // sub_14157a870
-    SKD_METHOD void RestoreGeometry_14157a5a0(BSRenderPass* a2); // sub_14157a5a0
+    SKD_METHOD void RestoreGeometry_14157a5a0(BSRenderPass* renderPass /* src: GUESS (high) */); // sub_14157a5a0
     static SKD_METHOD int GetTechniqueName_14157a6a0(void* owner__p, char* dst /* src: GUESS (high) */, unsigned int cap /* src: GUESS (high) */); // sub_14157a6a0
 };
 

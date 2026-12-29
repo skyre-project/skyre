@@ -76,6 +76,7 @@ __forceinline bool IsIgnored(char* a) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_14091cc00(Struct_14091cc00_self* self /* src: GUESS (medium) */, EnchantmentItem* obj /* src: GUESS (medium) */) {  // src: GUESS (confidence: medium) (read off the code: obj -> EnchantmentItem)
     if (!obj)
         return 1;
@@ -131,21 +132,21 @@ extern "C" unsigned sub_14091cc00(Struct_14091cc00_self* self /* src: GUESS (med
         goto LABEL_32;
     }
     {
-        int lo2 = 0;  // src: GUESS (medium) second search low bound
-        int hi2 = count - 1;  // src: GUESS (medium) second search high bound
-        if (hi2 >= 0) {
+        int searchLow = 0;  // src: GUESS (medium) second search low bound
+        int searchHigh = count - 1;  // src: GUESS (medium) second search high bound
+        if (searchHigh >= 0) {
             while (insertIdx == 0xFFFFFFFF) {
-                int mid2 = lo2 + ((hi2 - lo2) >> 1);  // src: GUESS (medium) midpoint
+                int mid2 = searchLow + ((searchHigh - searchLow) >> 1);  // src: GUESS (medium) midpoint
                 unsigned* ids2 = arr->data;  // src: GUESS (medium) id array
                 unsigned elem = ids2[mid2];
                 if (enchantId > elem) {
-                    lo2 = mid2 + 1;
+                    searchLow = mid2 + 1;
                 } else if (enchantId >= elem) {
                     insertIdx = mid2;
                 } else {
-                    hi2 = mid2 - 1;
+                    searchHigh = mid2 - 1;
                 }
-                if (lo2 > hi2) {
+                if (searchLow > searchHigh) {
                     if (insertIdx != 0xFFFFFFFF)
                         goto LABEL_32;
                     goto LABEL_31;
@@ -154,8 +155,8 @@ extern "C" unsigned sub_14091cc00(Struct_14091cc00_self* self /* src: GUESS (med
             goto LABEL_32;
         }
     LABEL_31:
-        insertIdx = lo2;
-        if (lo2 == -1)
+        insertIdx = searchLow;
+        if (searchLow == -1)
             goto LABEL_AFTER_INSERT;
     }
 LABEL_32: {

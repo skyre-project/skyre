@@ -195,48 +195,49 @@ struct SmartPtr {
 };
 }
 
-extern "C" Struct_140352f10* sub_140607700(bool a1, bool a2) {
-    if (a1) {
-        if (!a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" Struct_140352f10* sub_140607700(bool hasDownloads /* src: GUESS (medium) */, bool askConfirm /* src: GUESS (medium) */) {
+    if (hasDownloads) {
+        if (!askConfirm) {
             Struct_140607700_msgBox* msgBox = (Struct_140607700_msgBox*)(new MsgBoxData());  // src: GUESS (medium)
-            unsigned int v4 = 0x17;
-            char* v5 = (char*)msgBox->unk10;
-            unsigned short v6 = msgBox->unk1A;
-            char* v7 = v5;
-            char* v8 = v5;
-            unsigned int v9 = 0x18;
-            if (v9 > v6) {
-                Opaque_140607700_v10* v10 = (Opaque_140607700_v10*)mm_alloc(v9);
-                msgBox->unk10 = v10;
-                unsigned int new_cap = v10 ? v9 : 0;
-                v6 = new_cap;
-                msgBox->unk1A = v6;
-                if (new_cap < v9)
-                    v9 = new_cap;
-                v7 = (char*)msgBox->unk10;
-                v8 = v7;
-                if (v9 <= v4)
-                    v4 = v9 - 1;
+            unsigned int maxLen = 0x17;
+            char* oldBuf = (char*)msgBox->unk10;
+            unsigned short bufCap = msgBox->unk1A;
+            char* bufPtr = oldBuf;
+            char* bufAfter = oldBuf;
+            unsigned int copyLen = 0x18;
+            if (copyLen > bufCap) {
+                Opaque_140607700_v10* newBuf = (Opaque_140607700_v10*)mm_alloc(copyLen);
+                msgBox->unk10 = newBuf;
+                unsigned int new_cap = newBuf ? copyLen : 0;
+                bufCap = new_cap;
+                msgBox->unk1A = bufCap;
+                if (new_cap < copyLen)
+                    copyLen = new_cap;
+                bufPtr = (char*)msgBox->unk10;
+                bufAfter = bufPtr;
+                if (copyLen <= maxLen)
+                    maxLen = copyLen - 1;
             }
-            if (v7) {
-                if (v6 < 1) {
+            if (bufPtr) {
+                if (bufCap < 1) {
                     msgBox->unk18 = 0;
                 } else {
                     const char* src = str_CreationsAllDownloaded;
-                    if (v7 > src && v7 <= src + v4) {
-                        crt_memmove_s_0c1d0(v7, v6, src, v4);
-                    } else if (v7 != src) {
-                        crt_memcpy_s_0c240(v7, v6, src, v4);
+                    if (bufPtr > src && bufPtr <= src + maxLen) {
+                        crt_memmove_s_0c1d0(bufPtr, bufCap, src, maxLen);
+                    } else if (bufPtr != src) {
+                        crt_memcpy_s_0c240(bufPtr, bufCap, src, maxLen);
                     }
-                    (((char*)msgBox->unk10))[v4] = 0;
-                    unsigned short v13 = 0xFFFF;
-                    if (v4 <= 0xFFFF)
-                        v13 = v4;
-                    msgBox->unk18 = v13;
-                    v8 = (char*)msgBox->unk10;
+                    (((char*)msgBox->unk10))[maxLen] = 0;
+                    unsigned short lenShort = 0xFFFF;
+                    if (maxLen <= 0xFFFF)
+                        lenShort = maxLen;
+                    msgBox->unk18 = lenShort;
+                    bufAfter = (char*)msgBox->unk10;
                 }
-                if (v5 != v8 && v5) {
-                    mm_free(v5);
+                if (oldBuf != bufAfter && oldBuf) {
+                    mm_free(oldBuf);
                 }
             }
             msgBox->unk38 = 0x19;
@@ -256,31 +257,31 @@ extern "C" Struct_140352f10* sub_140607700(bool a1, bool a2) {
         } else {
             StrListArray arr;
             {
-                const char* s1 = sYes;
-                IAllocatorFunctor f1;
-                f1.vtbl = vtbl_1417e16e8;
-                f1.alloc = &arr.data;
-                unsigned int idx1 = BSTArrayBase_AddUninitialized(&arr.size, &f1, arr.cap, 0x10);
-                f1.vtbl = vtbl_1417e1408;
+                const char* yesText = sYes;
+                IAllocatorFunctor yesFunctor;
+                yesFunctor.vtbl = vtbl_1417e16e8;
+                yesFunctor.alloc = &arr.data;
+                unsigned int idx1 = BSTArrayBase_AddUninitialized(&arr.size, &yesFunctor, arr.cap, 0x10);
+                yesFunctor.vtbl = vtbl_1417e1408;
                 if (idx1 != 0xFFFFFFFF) {
                     BSStr* elem = (BSStr*)((char*)arr.data + ((uint64_t)idx1 << 4));
                     elem->data = nullptr;
                     *(unsigned int*)&elem->len = 0;
-                    BSString_Set_0d710(elem, s1, 0);
+                    BSString_Set_0d710(elem, yesText, 0);
                 }
             }
             {
-                const char* s2 = sNo;
-                IAllocatorFunctor f2;
-                f2.vtbl = vtbl_1417e16e8;
-                f2.alloc = &arr.data;
-                unsigned int idx2 = BSTArrayBase_AddUninitialized(&arr.size, &f2, arr.cap, 0x10);
-                f2.vtbl = vtbl_1417e1408;
+                const char* noText = sNo;
+                IAllocatorFunctor noFunctor;
+                noFunctor.vtbl = vtbl_1417e16e8;
+                noFunctor.alloc = &arr.data;
+                unsigned int idx2 = BSTArrayBase_AddUninitialized(&arr.size, &noFunctor, arr.cap, 0x10);
+                noFunctor.vtbl = vtbl_1417e1408;
                 if (idx2 != 0xFFFFFFFF) {
                     BSStr* elem = (BSStr*)((char*)arr.data + ((uint64_t)idx2 << 4));
                     elem->data = nullptr;
                     *(unsigned int*)&elem->len = 0;
-                    BSString_Set_0d710(elem, s2, 0);
+                    BSString_Set_0d710(elem, noText, 0);
                 }
             }
             TempBSString msg;
@@ -297,11 +298,11 @@ extern "C" Struct_140352f10* sub_140607700(bool a1, bool a2) {
                     if (name) {
                         BSString_Append_497e0(&msg, str_141b580c4);
                         BSString_Append_497e0(&msg, name);
-                        IAllocatorFunctor f3;
-                        f3.vtbl = vtbl_1417e16e8;
-                        f3.alloc = &g_ShutdownGlobalPointerArray_BSTArrayHeapAllocator;
-                        unsigned int idx3 = BSTArrayBase_AddUninitialized(&g_ShutdownGlobalPointerArray_BSTArrayBase, &f3, g_CreationsMenu_OnDownloadsFinished_int, 8);
-                        f3.vtbl = vtbl_1417e1408;
+                        IAllocatorFunctor nameFunctor;
+                        nameFunctor.vtbl = vtbl_1417e16e8;
+                        nameFunctor.alloc = &g_ShutdownGlobalPointerArray_BSTArrayHeapAllocator;
+                        unsigned int idx3 = BSTArrayBase_AddUninitialized(&g_ShutdownGlobalPointerArray_BSTArrayBase, &nameFunctor, g_CreationsMenu_OnDownloadsFinished_int, 8);
+                        nameFunctor.vtbl = vtbl_1417e1408;
                         if (idx3 != 0xFFFFFFFF) {
                             BSFixedString_ctor_b0f90(g_ShutdownGlobalPointerArray_BSTArrayHeapAllocator + idx3, name);
                         }

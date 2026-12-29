@@ -684,6 +684,7 @@ void BSScript__StackFrame::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInt
 }
 
 // sub_14149cf60  name: BSScript::StackFrame::SaveFrame  // src: LE_MAP (?SaveFrame@StackFrame@BSScript@@ABE_NAAVBSStorage@@ABVIVMSaveLoadInterface@2@ABVIVirtualMachine@2@II@Z, matched by unique string "Failed to write stack frame %u in stack %u to sa...")
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14149cf60: BSScript stack frame save serialization
 bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium) */, BSScript__IVMSaveLoadInterface* ctx /* src: GUESS (low) */, BSScript__Internal__VirtualMachine* logSink /* src: GUESS (medium) */, unsigned int stackIndex /* src: GUESS (medium) */, unsigned int frameIndex /* src: GUESS (medium) */) {
     SKD_FN(14149cf60);
@@ -749,11 +750,11 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
     if (wroteOk) {
         if (BSScript_Internal_WritableStringTable_WriteStringCI(frameCtx, stream, (void* const*)((uintptr_t)frame->owningObjectType + 8))) {
             void* obj10_c = frame->owningFunction;
-            void* const* v18 = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10_c + 0x10))(obj10_c);
-            if (BSScript_Internal_WritableStringTable_WriteStringCI(frameCtx, stream, v18)) {
+            void* const* funcName = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10_c + 0x10))(obj10_c);
+            if (BSScript_Internal_WritableStringTable_WriteStringCI(frameCtx, stream, funcName)) {
                 void* obj10_d = frame->owningFunction;
-                void* const* v19 = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10_d + 0x8))(obj10_d);
-                if (BSScript_Internal_WritableStringTable_WriteStringCI(frameCtx, stream, v19)) {
+                void* const* stateName = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10_d + 0x8))(obj10_d);
+                if (BSScript_Internal_WritableStringTable_WriteStringCI(frameCtx, stream, stateName)) {
                     ok = true;
                 }
             }
@@ -769,8 +770,8 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
     } else {
         if (ok) {
             void* obj10_f = frame->owningFunction;
-            void* const* v21 = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10_f + 0x18))(obj10_f);
-            if (BSScript_Internal_WritableStringTable_WriteStringCI(frameCtx, stream, v21)) {
+            void* const* typeName = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10_f + 0x18))(obj10_f);
+            if (BSScript_Internal_WritableStringTable_WriteStringCI(frameCtx, stream, typeName)) {
                 do_temp = true;
             } else {
                 ok = false;
@@ -813,88 +814,88 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
     bool success = ok && !BSStream_WriteUInt32((char*)stream, frameSlot) && BSScript_Variable_WriteVariable((unsigned int*)((uintptr_t)frame + 0x28), stream, (char*)ctx);  // src: GUESS (medium)
 
     Struct_14149cf60_v37* frameTable = (Struct_14149cf60_v37*)frame->parent;  // src: GUESS (low)
-    unsigned int v30 = 0;
-    bool v31 = false;
-    unsigned int v32 = frameTable->unk50;
-    if (v32) {
+    unsigned int tableIndex = 0;
+    bool isFrameFound = false;
+    unsigned int tableCount = frameTable->unk50;
+    if (tableCount) {
         do {
-            if (v31)
+            if (isFrameFound)
                 break;
-            uintptr_t v33 = (uintptr_t)&frameTable->unk20;
+            uintptr_t tableBase = (uintptr_t)&frameTable->unk20;
             if (frameTable->unk18 >= 0)
-                v33 = (uintptr_t)frameTable->unk20;
-            unsigned int* v34 = *(unsigned int**)(v33 + 0x10ULL * v30);
-            v31 = (uintptr_t)frame >= (uintptr_t)(v34 + 1) && (uintptr_t)frame < (uintptr_t)v34 + *v34 + 4;
-            unsigned int v35 = v30 + 1;
-            if (v31)
-                v35 = v30;
-            v30 = v35;
-        } while (v30 < v32);
+                tableBase = (uintptr_t)frameTable->unk20;
+            unsigned int* blockHeader = *(unsigned int**)(tableBase + 0x10ULL * tableIndex);
+            isFrameFound = (uintptr_t)frame >= (uintptr_t)(blockHeader + 1) && (uintptr_t)frame < (uintptr_t)blockHeader + *blockHeader + 4;
+            unsigned int nextIndex = tableIndex + 1;
+            if (isFrameFound)
+                nextIndex = tableIndex;
+            tableIndex = nextIndex;
+        } while (tableIndex < tableCount);
     }
 
-    unsigned int v36 = 0;
+    unsigned int varIndex = 0;
     if (frame->size) {
         while (success) {
-            Struct_14149cf60_v37* v37 = (Struct_14149cf60_v37*)frame->parent;
-            unsigned int v38 = v30;
-            unsigned int v39 = v37->unk50;
+            Struct_14149cf60_v37* parentTable = (Struct_14149cf60_v37*)frame->parent;
+            unsigned int blockIndex = tableIndex;
+            unsigned int parentCount = parentTable->unk50;
             bool need_search = true;
-            if (v30 < v39) {
-                uintptr_t v40 = (uintptr_t)&v37->unk20;
-                if (v37->unk18 >= 0)
-                    v40 = (uintptr_t)v37->unk20;
-                unsigned int* v41 = *(unsigned int**)(v40 + 0x10ULL * v30);
-                if ((uintptr_t)frame >= (uintptr_t)(v41 + 1) && (uintptr_t)frame < (uintptr_t)v41 + *v41 + 4) {
+            if (tableIndex < parentCount) {
+                uintptr_t parentBase = (uintptr_t)&parentTable->unk20;
+                if (parentTable->unk18 >= 0)
+                    parentBase = (uintptr_t)parentTable->unk20;
+                unsigned int* parentHeader = *(unsigned int**)(parentBase + 0x10ULL * tableIndex);
+                if ((uintptr_t)frame >= (uintptr_t)(parentHeader + 1) && (uintptr_t)frame < (uintptr_t)parentHeader + *parentHeader + 4) {
                     need_search = false;
                 }
             }
             if (need_search) {
-                v38 = 0;
-                bool v42 = false;
-                if (v39) {
+                blockIndex = 0;
+                bool isParentFound = false;
+                if (parentCount) {
                     do {
-                        if (v42)
+                        if (isParentFound)
                             break;
-                        uintptr_t v43 = (uintptr_t)&v37->unk20;
-                        if (v37->unk18 >= 0)
-                            v43 = (uintptr_t)v37->unk20;
-                        unsigned int* v44 = *(unsigned int**)(v43 + 0x10ULL * v38);
-                        v42 = (uintptr_t)frame >= (uintptr_t)(v44 + 1) && (uintptr_t)frame < (uintptr_t)v44 + *v44 + 4;
-                        unsigned int v45 = v38 + 1;
-                        if (v42)
-                            v45 = v38;
-                        v38 = v45;
-                    } while (v38 < v39);
+                        uintptr_t searchBase = (uintptr_t)&parentTable->unk20;
+                        if (parentTable->unk18 >= 0)
+                            searchBase = (uintptr_t)parentTable->unk20;
+                        unsigned int* searchHeader = *(unsigned int**)(searchBase + 0x10ULL * blockIndex);
+                        isParentFound = (uintptr_t)frame >= (uintptr_t)(searchHeader + 1) && (uintptr_t)frame < (uintptr_t)searchHeader + *searchHeader + 4;
+                        unsigned int searchNext = blockIndex + 1;
+                        if (isParentFound)
+                            searchNext = blockIndex;
+                        blockIndex = searchNext;
+                    } while (blockIndex < parentCount);
                 }
             }
 
-            int v46 = v37->unk18;
-            uintptr_t* v47 = (uintptr_t*)&v37->unk20;
-            uintptr_t v48 = (uintptr_t)&v37->unk20;
-            if (v46 >= 0)
-                v48 = *v47;
-            unsigned int v49 = 0x10 * v36 - *(unsigned int*)(v48 + 0x10ULL * v38) + (unsigned int)(uintptr_t)frame + 0x3C;
+            int parentMode = parentTable->unk18;
+            uintptr_t* parentSlots = (uintptr_t*)&parentTable->unk20;
+            uintptr_t parentData = (uintptr_t)&parentTable->unk20;
+            if (parentMode >= 0)
+                parentData = *parentSlots;
+            unsigned int writePos = 0x10 * varIndex - *(unsigned int*)(parentData + 0x10ULL * blockIndex) + (unsigned int)(uintptr_t)frame + 0x3C;
             while (true) {
-                uintptr_t* v50 = v47;
-                if (v46 >= 0)
-                    v50 = (uintptr_t*)v37->unk20;
-                if ((uintptr_t)v49 + 0x10 <= *(unsigned int*)v50[2 * v38])
+                uintptr_t* slotArray = parentSlots;
+                if (parentMode >= 0)
+                    slotArray = (uintptr_t*)parentTable->unk20;
+                if ((uintptr_t)writePos + 0x10 <= *(unsigned int*)slotArray[2 * blockIndex])
                     break;
-                uintptr_t* v51 = v47;
-                if (v46 >= 0)
-                    v51 = (uintptr_t*)v37->unk20;
-                unsigned int v52 = *(unsigned int*)v51[2 * v38];
-                uintptr_t* v53 = v47;
-                if (v46 >= 0)
-                    v53 = (uintptr_t*)v37->unk20;
-                v49 += (unsigned int)v53[2 * v38++ + 1] - v52;
-                if (v46 >= 0)
-                    v47 = (uintptr_t*)&v37->unk20;
+                uintptr_t* slotCursor = parentSlots;
+                if (parentMode >= 0)
+                    slotCursor = (uintptr_t*)parentTable->unk20;
+                unsigned int blockStart = *(unsigned int*)slotCursor[2 * blockIndex];
+                uintptr_t* blockArray = parentSlots;
+                if (parentMode >= 0)
+                    blockArray = (uintptr_t*)parentTable->unk20;
+                writePos += (unsigned int)blockArray[2 * blockIndex++ + 1] - blockStart;
+                if (parentMode >= 0)
+                    parentSlots = (uintptr_t*)&parentTable->unk20;
             }
-            if (v46 >= 0)
-                v47 = (uintptr_t*)v37->unk20;
-            success = BSScript_Variable_WriteVariable((unsigned int*)(v49 + 4ULL + v47[2 * v38]), stream, (char*)ctx);  // src: GUESS (low)
-            if (++v36 >= frame->size)
+            if (parentMode >= 0)
+                parentSlots = (uintptr_t*)parentTable->unk20;
+            success = BSScript_Variable_WriteVariable((unsigned int*)(writePos + 4ULL + parentSlots[2 * blockIndex]), stream, (char*)ctx);  // src: GUESS (low)
+            if (++varIndex >= frame->size)
                 break;
         }
     }

@@ -122,7 +122,7 @@ struct NiPSysEmitter : public NiPSysModifier {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int CopyMembers(char* dst /* src: GUESS (medium) */, void* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f9fdc0
-    SKD_METHOD bool Update(NiParticleSystem* unusedArg /* src: GUESS (high) */, NiParticlesData* a3);             // sub_140fa0380
+    SKD_METHOD bool Update(NiParticleSystem* unusedArg /* src: GUESS (high) */, NiParticlesData* particles /* src: GUESS (high) */);             // sub_140fa0380
     SKD_METHOD NiPSysEmitter* Construct_140fa0790(const char* str /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, float init34 /* src: GUESS (low) */, float init38 /* src: GUESS (low) */, float init3C /* src: GUESS (low) */, float init40 /* src: GUESS (low) */, float init44 /* src: GUESS (low) */, float init48 /* src: GUESS (low) */, float* init4CVec /* src: GUESS (low) */, float init5C /* src: GUESS (low) */, float init64 /* src: GUESS (low) */, float init68 /* src: GUESS (low) */, float init60 /* src: GUESS (low) */); // sub_140fa0790
     SKD_METHOD NiPSysEmitter* Construct_140fa08a0();    // sub_140fa08a0
     SKD_METHOD NiPSysEmitter* DeletingDtor(unsigned int flag);       // sub_140fa0900

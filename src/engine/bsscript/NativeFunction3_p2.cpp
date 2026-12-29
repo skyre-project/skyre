@@ -76,16 +76,17 @@ struct TempVar {
 }
 
 // sub_140a5aef0  name: BSScript::NativeFunction3<TESObjectREFR,void,TESTopic*,Actor*,bool>::MarshallAndDispatch  // src: COMMONLIB (NativeFunctionBase vtable slot 0x16: bool MarshallAndDispatch(Variable& a_baseValue, VirtualMachine& a_vm, VMStackID a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const; class from the RTTI of vtbl_1419aec80)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Unpacks argument 0 as a TESTopic* (handle policy DAT_1433d3750, form type 0x4b), argument 1 as an Actor*
 // (sub_140a56da0) and argument 2 as a bool, resolves the TESObjectREFR base (sub_140a56b20) and calls the native at
 // +0x50 when it resolves; always stores the None Variable (sub_1409f1e30). Returns whether the base resolved.
 unsigned int NativeFunction3::MarshallAndDispatch(unsigned* base /* src: GUESS (medium) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (high) */) {
     SKD_FN(140a5aef0);
     unsigned first = BSScript_Stack_GetPageForFrame(*frame, frame);  // src: GUESS (medium)
-    Opaque_140a5aef0_arg0* arg0;  // src: GUESS (medium)
+    Opaque_140a5aef0_arg0* topic;  // src: GUESS (medium)
     if (((Struct_140a5aef0_frame*)frame)->unk38 > 0) {
         Variant* v = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, nullptr, first);  // src: GUESS (medium)
-        arg0 = 0;
+        topic = 0;
         if (VarKind(v) == 1) {
             BSScript__Object* obj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(v);  // src: GUESS (medium) [retyped obj -> BSScript__Object: GUESS (confidence: medium), read off the code]
             if (obj) {
@@ -96,26 +97,26 @@ unsigned int NativeFunction3::MarshallAndDispatch(unsigned* base /* src: GUESS (
                     if (obj) {
                         void* h = obj->GetHandle();  // src: GUESS (low)
                         if (((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)h))
-                            arg0 = (Opaque_140a5aef0_arg0*)((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->GetObjectForHandle(0x4b, (uint64_t)h);
+                            topic = (Opaque_140a5aef0_arg0*)((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->GetObjectForHandle(0x4b, (uint64_t)h);
                     }
                 }
             }
         }
     } else {
-        arg0 = 0;
+        topic = 0;
     }
-    long long arg1 = BSScript_TypeTraits_Actor_GetFromStackFrame(frame, 1, first, vm);  // src: GUESS (medium)
-    bool arg2;  // src: GUESS (medium)
+    long long actor = BSScript_TypeTraits_Actor_GetFromStackFrame(frame, 1, first, vm);  // src: GUESS (medium)
+    bool isFlagged;  // src: GUESS (medium)
     if (((Struct_140a5aef0_frame*)frame)->unk38 > 2)
-        arg2 = VarBool((Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)2, first));
+        isFlagged = VarBool((Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)2, first));
     else
-        arg2 = false;
+        isFlagged = false;
     typedef void (*Callback)(char*, unsigned, long long, void*, long long, bool);  // src: GUESS (medium)
     Callback cb = (Callback)this->stub;  // src: GUESS (medium)
     bool ok = true;  // src: GUESS (medium)
     long long obj = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(base, vm);  // src: GUESS (medium)
     if (obj)
-        cb(vm, stackId, obj, arg0, arg1, arg2);
+        cb(vm, stackId, obj, topic, actor, isFlagged);
     else
         ok = false;
     Opaque_140a5aef0_none* none = (Opaque_140a5aef0_none*)BSScript_GetNoneVariable();  // src: GUESS (medium)

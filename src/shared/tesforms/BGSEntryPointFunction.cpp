@@ -135,15 +135,16 @@ void BGSEntryPointFunction::AddLeveledListToTargetFunction(TESObjectREFR* self, 
 }
 
 // sub_14038d1f0  name: BGSEntryPointFunction::ExecuteFunction  // src: LE_MAP (?ExecuteFunction@BGSEntryPointFunction@@SAXW4ENTRY_POINT_FUNCTION@1@PAVTESObjectREFR@@W4ENTRY_POINT_FUNCTION_TYPE@1@EPAPAXPAX@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14038d1f0: dispatches an indexed callback from DAT_14209a080
 // static
 void BGSEntryPointFunction::ExecuteFunction(int functionIndex /* src: GUESS (medium) */, Actor* actor, uint32_t resultType /* src: GUESS (medium) */, uint8_t argCount /* src: GUESS (medium) */, void* args__p, void* a6__p) {
     SKD_FN(14038d1f0);
     Opaque_14038d1f0_a5* args /* src: GUESS (medium) */ = (Opaque_14038d1f0_a5*)args__p;
-    Opaque_14038d1f0_a6* a6 = (Opaque_14038d1f0_a6*)a6__p;
+    Opaque_14038d1f0_a6* callbackOutput = (Opaque_14038d1f0_a6*)a6__p;
     void (*fn)(void*, uint32_t, uint8_t, void*, void*) = g_BGSEntryPointFunction_ExecuteFunction_data[functionIndex].fn;
     if (fn) {
-        fn(actor, resultType, argCount, args, a6);
+        fn(actor, resultType, argCount, args, callbackOutput);
     }
 }
 

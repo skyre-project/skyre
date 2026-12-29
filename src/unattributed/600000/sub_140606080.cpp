@@ -12,6 +12,7 @@ struct Buf64 {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140606080(Struct_140605670* self /* src: GUESS (high) */, bool useAlt /* src: GUESS (low) */) {
     self->unk88 = 0;
     void* obj = self->unk40;  // src: GUESS (medium)
@@ -28,9 +29,9 @@ extern "C" long long sub_140606080(Struct_140605670* self /* src: GUESS (high) *
         int stateOut = state;  // src: GUESS (low)
         (*(void (**)(void*, int*, int*, int*))(*(char**)obj + 0x10))(obj, &stateOut, &mode, &extra);
     }
-    Buf64 b1;  // src: GUESS (low)
-    Buf64 b2;  // src: GUESS (low)
-    b1.tail = 0;
-    b2.tail = 0;
-    return sub_140605bc0(self, &b2, &b1);
+    Buf64 secondBuffer;  // src: GUESS (low)
+    Buf64 firstBuffer;  // src: GUESS (low)
+    secondBuffer.tail = 0;
+    firstBuffer.tail = 0;
+    return sub_140605bc0(self, &firstBuffer, &secondBuffer);
 }

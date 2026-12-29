@@ -47,15 +47,15 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 
 // Append a 0x38-byte record to slot array at +0x4a8 (count<2), link into list at +0x558/+0x560.
-extern "C" long long sub_140cfb830(Struct_140cfb830_self* self /* src: GUESS (high) */, unsigned a2 /* src: GUESS (low) */, int a3 /* src: GUESS (low) */, int a4 /* src: GUESS (low) */, unsigned char a5 /* src: GUESS (low) */, float value /* src: GUESS (low) */) {
+extern "C" long long sub_140cfb830(Struct_140cfb830_self* self /* src: GUESS (high) */, unsigned kind /* src: GUESS (low) */, int primary /* src: GUESS (low) */, int secondary /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */, float value /* src: GUESS (low) */) {
     Struct_140cfb830_recordAddr* recordAddr = (Struct_140cfb830_recordAddr*)self->unk20;  // src: GUESS (low)
     if ((unsigned)(unsigned long long)recordAddr < 2) {
         unsigned long long recordOffset = 0x38ULL * (unsigned long long)recordAddr;  // src: GUESS (medium)
         *(float*)(recordOffset + (char*)&self->unk4DC) = value;
-        *(unsigned*)(recordOffset + (char*)&self->unk4C8) = a2;
-        *(int*)(recordOffset + (char*)&self->unk4D0) = a3;
-        *(int*)(recordOffset + (char*)&self->unk4D4) = a4;
-        *(unsigned char*)(recordOffset + (char*)&self->unk4D8) = a5;
+        *(unsigned*)(recordOffset + (char*)&self->unk4C8) = kind;
+        *(int*)(recordOffset + (char*)&self->unk4D0) = primary;
+        *(int*)(recordOffset + (char*)&self->unk4D4) = secondary;
+        *(unsigned char*)(recordOffset + (char*)&self->unk4D8) = flag;
         Opaque_140cfb830_initSrc* initSrc = (Opaque_140cfb830_initSrc*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
         BSFixedString_assign_b11e0(recordOffset + (char*)&self->unk4C0, initSrc);
         recordAddr = (Struct_140cfb830_recordAddr*)((unsigned long long)&self->unk4A8 + 0x38ULL * self->unk20);

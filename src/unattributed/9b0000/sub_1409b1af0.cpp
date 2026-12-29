@@ -33,6 +33,7 @@ struct ScatterTable {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409b1af0(ScatterTable* self /* src: GUESS (high) */) {
     unsigned int oldCap = self->capacity;  // src: GUESS (medium)
     Entry* oldEntries = self->entries;  // src: GUESS (medium)
@@ -64,12 +65,12 @@ extern "C" void sub_1409b1af0(ScatterTable* self /* src: GUESS (high) */) {
             do {
                 --oldCap;
                 if (cur->next) {
-                    unsigned int h1;  // src: GUESS (medium)
-                    BSCRC32_CRC_8Bytes(&h1, cur->key);
+                    unsigned int entryHash;  // src: GUESS (medium)
+                    BSCRC32_CRC_8Bytes(&entryHash, cur->key);
                     Entry* table = self->entries;  // src: GUESS (medium)
                     if (table) {
                         unsigned int mask = self->capacity - 1;  // src: GUESS (medium)
-                        Entry* target = &table[h1 & mask];  // src: GUESS (medium)
+                        Entry* target = &table[entryHash & mask];  // src: GUESS (medium)
                         if (!target->next) {
                             *target = *cur;
                             target->next = self->sentinel;
@@ -89,9 +90,9 @@ extern "C" void sub_1409b1af0(ScatterTable* self /* src: GUESS (high) */) {
                                 self->freeCount = avail - 1;
                             }
 
-                            unsigned int h2;  // src: GUESS (medium)
-                            BSCRC32_CRC_8Bytes(&h2, target->key);
-                            Entry* prev = &table[h2 & (self->capacity - 1)];  // src: GUESS (medium)
+                            unsigned int occupantHash;  // src: GUESS (medium)
+                            BSCRC32_CRC_8Bytes(&occupantHash, target->key);
+                            Entry* prev = &table[occupantHash & (self->capacity - 1)];  // src: GUESS (medium)
                             if (target == prev) {
                                 if (freeEntry) {
                                     *freeEntry = *cur;

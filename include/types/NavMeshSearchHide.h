@@ -47,7 +47,7 @@ struct NavMeshSearchHide : public BSNavmeshSearch {
     unsigned char _pad_204[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NavMeshSearchHide* Construct_1404ede20(void* owner /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */);                // sub_1404ede20
+    SKD_METHOD NavMeshSearchHide* Construct_1404ede20(void* owner /* src: GUESS (low) */, void* solutionRef /* src: GUESS (low) */, void* badNodeList /* src: GUESS (low) */);                // sub_1404ede20
     SKD_METHOD bool IsGoalNode(char* apNode /* name src: FO4_PDB */);          // sub_1404ee290
     SKD_METHOD NavMeshSearchHide* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1404ee790
     SKD_METHOD bool BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathResult* outRes /* src: GUESS (medium) */, Struct_1404f01e0* a4); // sub_1404eded0

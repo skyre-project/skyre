@@ -237,6 +237,7 @@ extern "C" char DAT_141b29868[];
 extern "C" void EmptyFunction_c72b0();  // 1414c72b0
 
 // sub_1406b8fa0  name: ActorMovementMessageMap::ActorMovementMessageMap  // src: GUESS (confidence: high) (writes vtable at self+0, sets up spin lock, node free list, and message hash map at +0x218)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406b8fa0: ActorMovementMessageMap<16> constructor
 BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     SKD_FN(1406b8fa0);
@@ -301,12 +302,12 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k1a, &old1)) {
         FreeListPush(lock, head, old1);
     }
-    FreeListNode* n1;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r1;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n1, r1)) {
-        InitWrapper(n1, r1, vtbl_14191c630, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* warpLocNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* warpLocRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &warpLocNode, warpLocRef)) {
+        InitWrapper(warpLocNode, warpLocRef, vtbl_14191c630, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k1b = MovementMessageWarpToLocation_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k1b, &n1);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k1b, &warpLocNode);
     }
 
     // 2: MovementMessageActivateDoor
@@ -317,12 +318,12 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k2a, &old2)) {
         FreeListPush(lock, head, old2);
     }
-    FreeListNode* n2;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r2;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n2, r2)) {
-        InitWrapper(n2, r2, vtbl_14191c648, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* activateDoorNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* activateDoorRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &activateDoorNode, activateDoorRef)) {
+        InitWrapper(activateDoorNode, activateDoorRef, vtbl_14191c648, _mm_loadu_si128((const __m128i*)&hp));
         int k2b = MovementMessageActivateDoor_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k2b, &n2);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k2b, &activateDoorNode);
     }
 
     // 3: MovementMessageBlocked
@@ -333,12 +334,12 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k3a, &old3)) {
         FreeListPush(lock, head, old3);
     }
-    FreeListNode* n3;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r3;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n3, r3)) {
-        InitWrapper(n3, r3, vtbl_14191c660, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* blockedNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* blockedRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &blockedNode, blockedRef)) {
+        InitWrapper(blockedNode, blockedRef, vtbl_14191c660, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k3b = MovementMessageBlocked_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k3b, &n3);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k3b, &blockedNode);
     }
 
     // 4: MovementMessagePlayIdle
@@ -349,12 +350,12 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k4a, &old4)) {
         FreeListPush(lock, head, old4);
     }
-    FreeListNode* n4;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r4;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n4, r4)) {
-        InitWrapper(n4, r4, vtbl_14191c678, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* playIdleNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* playIdleRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &playIdleNode, playIdleRef)) {
+        InitWrapper(playIdleNode, playIdleRef, vtbl_14191c678, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k4b = MovementMessagePlayIdle::GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k4b, &n4);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k4b, &playIdleNode);
     }
 
     // 5: MovementMessageActorCollision
@@ -365,12 +366,12 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k5a, &old5)) {
         FreeListPush(lock, head, old5);
     }
-    FreeListNode* n5;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r5;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n5, r5)) {
-        InitWrapper(n5, r5, vtbl_14191c690, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* collisionNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* collisionRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &collisionNode, collisionRef)) {
+        InitWrapper(collisionNode, collisionRef, vtbl_14191c690, _mm_loadu_si128((const __m128i*)&hp));
         int k5b = MovementMessageActorCollision_GetType_a6b20();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k5b, &n5);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k5b, &collisionNode);
     }
 
     // 6: MovementMessageNewPath
@@ -386,17 +387,17 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k6a, &old6)) {
         FreeListPush(lock, head, old6);
     }
-    FreeListNode* n6;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r6;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n6, r6)) {
-        InitWrapper(n6, r6, vtbl_14191c6a8, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* newPathNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* newPathRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &newPathNode, newPathRef)) {
+        InitWrapper(newPathNode, newPathRef, vtbl_14191c6a8, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int id6b = MovementMessageNewPath_GetClassType_icrc;  // src: GUESS (medium) — cached message id
         if (!id6b) {
             BSCRC32_GenerateCRC_e2240(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", 0);
             id6b = MovementMessageNewPath_GetClassType_icrc;
         }
         unsigned int k6b = id6b;  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k6b, &n6);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k6b, &newPathNode);
     }
 
     // 7: MovementMessagePathComplete
@@ -412,17 +413,17 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k7a, &old7)) {
         FreeListPush(lock, head, old7);
     }
-    FreeListNode* n7;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r7;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n7, r7)) {
-        InitWrapper(n7, r7, vtbl_14191c6c0, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* pathCompleteNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* pathCompleteRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &pathCompleteNode, pathCompleteRef)) {
+        InitWrapper(pathCompleteNode, pathCompleteRef, vtbl_14191c6c0, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int id7b = MovementMessagePathComplete_GetClassType_icrc;  // src: GUESS (medium) — cached message id
         if (!id7b) {
             BSCRC32_GenerateCRC_e2240(&MovementMessagePathComplete_GetClassType_icrc, "MovementMessagePathComplete", 0);
             id7b = MovementMessagePathComplete_GetClassType_icrc;
         }
         unsigned int k7b = id7b;  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k7b, &n7);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k7b, &pathCompleteNode);
     }
 
     // 8: MovementMessagePathFailed
@@ -438,17 +439,17 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k8a, &old8)) {
         FreeListPush(lock, head, old8);
     }
-    FreeListNode* n8;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r8;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n8, r8)) {
-        InitWrapper(n8, r8, vtbl_14191c6d8, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* pathFailedNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* pathFailedRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &pathFailedNode, pathFailedRef)) {
+        InitWrapper(pathFailedNode, pathFailedRef, vtbl_14191c6d8, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int id8b = MovementMessagePathFailed_GetClassType_icrc;  // src: GUESS (medium) — cached message id
         if (!id8b) {
             BSCRC32_GenerateCRC_e2240(&MovementMessagePathFailed_GetClassType_icrc, "MovementMessagePathFailed", 0);
             id8b = MovementMessagePathFailed_GetClassType_icrc;
         }
         unsigned int k8b = id8b;  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k8b, &n8);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k8b, &pathFailedNode);
     }
 
     // 9: MovementMessageFreezeDirection
@@ -459,12 +460,12 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k9a, &old9)) {
         FreeListPush(lock, head, old9);
     }
-    FreeListNode* n9;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r9;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n9, r9)) {
-        InitWrapper(n9, r9, vtbl_14191c6f0, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* freezeNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* freezeRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &freezeNode, freezeRef)) {
+        InitWrapper(freezeNode, freezeRef, vtbl_14191c6f0, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k9b = MovementMessageFreezeDirection_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k9b, &n9);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k9b, &freezeNode);
     }
 
     // 10: MovementMessageSetStaticPath
@@ -475,12 +476,12 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k10a, &old10)) {
         FreeListPush(lock, head, old10);
     }
-    FreeListNode* n10;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r10;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n10, r10)) {
-        InitWrapper(n10, r10, vtbl_14191c708, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* staticPathNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* staticPathRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &staticPathNode, staticPathRef)) {
+        InitWrapper(staticPathNode, staticPathRef, vtbl_14191c708, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k10b = MovementMessageSetStaticPath_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k10b, &n10);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k10b, &staticPathNode);
     }
 
     // 11: MovementMessageMovementTypeChange
@@ -491,12 +492,12 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k11a, &old11)) {
         FreeListPush(lock, head, old11);
     }
-    FreeListNode* n11;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r11;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n11, r11)) {
-        InitWrapper(n11, r11, vtbl_14191c720, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* typeChangeNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* typeChangeRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &typeChangeNode, typeChangeRef)) {
+        InitWrapper(typeChangeNode, typeChangeRef, vtbl_14191c720, _mm_loadu_si128((const __m128i*)&hp));
         int k11b = MovementMessageMovementTypeChange_GetType_a73f0();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k11b, &n11);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k11b, &typeChangeNode);
     }
 
     // 12: MovementMessageJump
@@ -507,12 +508,12 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k12a, &old12)) {
         FreeListPush(lock, head, old12);
     }
-    FreeListNode* n12;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r12;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n12, r12)) {
-        InitWrapper(n12, r12, vtbl_14191c738, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* jumpNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* jumpRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &jumpNode, jumpRef)) {
+        InitWrapper(jumpNode, jumpRef, vtbl_14191c738, _mm_loadu_si128((const __m128i*)&hp));
         int k12b = MovementMessageJump_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k12b, &n12);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k12b, &jumpNode);
     }
 
     // 13: MovementMessageApproachingDoor
@@ -523,12 +524,12 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k13a, &old13)) {
         FreeListPush(lock, head, old13);
     }
-    FreeListNode* n13;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r13;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n13, r13)) {
-        InitWrapper(n13, r13, vtbl_14191c750, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* approachDoorNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* approachDoorRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &approachDoorNode, approachDoorRef)) {
+        InitWrapper(approachDoorNode, approachDoorRef, vtbl_14191c750, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k13b = MovementMessageApproachingDoor_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k13b, &n13);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k13b, &approachDoorNode);
     }
 
     // 14: MovementMessageWarpToMultiple
@@ -539,12 +540,12 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (BSTScatterTable_RemoveAndGet(map, &k14a, &old14)) {
         FreeListPush(lock, head, old14);
     }
-    FreeListNode* n14;  // src: GUESS (medium) — newly popped node
-    FreeListNode* r14;  // src: GUESS (medium) — raw node pointer from pop
-    if (FreeListPop(lock, head, &n14, r14)) {
-        InitWrapper(n14, r14, vtbl_14191c768, _mm_loadu_si128((const __m128i*)&hp));
+    FreeListNode* warpMultiNode;  // src: GUESS (medium) — newly popped node
+    FreeListNode* warpMultiRef;  // src: GUESS (medium) — raw node pointer from pop
+    if (FreeListPop(lock, head, &warpMultiNode, warpMultiRef)) {
+        InitWrapper(warpMultiNode, warpMultiRef, vtbl_14191c768, _mm_loadu_si128((const __m128i*)&hp));
         int k14b = MovementMessageWarpToMultiple_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k14b, &n14);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k14b, &warpMultiNode);
     }
 
     return (BSTStaticFreeList*)self;

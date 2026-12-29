@@ -18,13 +18,13 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dfd60[];
 
-extern "C" unsigned long long sub_140358800(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* off /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_140358800(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* off /* src: GUESS (low) */) {
     Actor* dispatchForm = 0;  // src: GUESS (medium) form accepted by type check
     unsigned long long scriptResult = 0;  // src: GUESS (low) out value of sub_140344ca0
     char nameBuf[520];  // src: GUESS (medium) name filled by sub_140344ca0
     if (form && form->formType == 0x3E)  // 0x1A = formType, 0x3E = expected type
         dispatchForm = (Actor*)form;
-    if (dispatchForm && dispatchForm->currentProcess && Script_ParseParameters((char*)self, (char*)data, (unsigned*)off, form, (long long)a4, a5, (long long)a6, nameBuf, &scriptResult)) {
+    if (dispatchForm && dispatchForm->currentProcess && Script_ParseParameters((char*)self, (char*)data, (unsigned*)off, form, (long long)secondRef, scriptObj, (long long)locals, nameBuf, &scriptResult)) {
         TESForm* resolvedForm = TESForm_GetFormByEditorID(nameBuf);  // src: GUESS (medium) lookup result
         TESIdleForm* resolvedRef = (TESIdleForm*)RTDynamicCast_a97da(resolvedForm, 0, (void*)TESForm_TypeDescriptor, (void*)TESIdleForm_TypeDescriptor, 0);  // src: GUESS (medium) RTTI cast result
         if (resolvedRef) {

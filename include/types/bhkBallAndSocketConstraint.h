@@ -113,7 +113,7 @@ struct bhkBallAndSocketConstraint : public bhkConstraint {
     // flat union member was: const bhkBallAndSocketConstraint_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkBallAndSocketConstraint* DeletingDtor_14109e5e0(unsigned int a2); // sub_14109e5e0
+    SKD_METHOD bhkBallAndSocketConstraint* DeletingDtor_14109e5e0(unsigned int deleteFlags /* src: GUESS (high) */); // sub_14109e5e0
     SKD_METHOD void** DeletingDtor_1410b5dd0(long long unusedArg /* src: GUESS (low) */); // sub_1410b5dd0
     SKD_METHOD void** CreateRefObject(void* context /* src: GUESS (low) */); // sub_1410b5ee0
     SKD_METHOD bhkSerializable* GetCinfo(bool* isNull /* src: GUESS (medium) */); // sub_1410b5fe0

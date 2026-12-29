@@ -722,6 +722,7 @@ bool BSOcclusionPlane::WithinFrustumFullTest(void* frustum__p) {
 }
 
 // sub_140fe99a0  name: BSOcclusionPlane::ViewerOnCorrectSide  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSOcclusionPlane::ViewerOnCorrectSide: true if the point is on the side from which the plane covers; the culling asks with the position of the camera)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fe99a0: builds a 4-float plane from object state at a1 and returns true when a2 lies on the negative side.
 bool BSOcclusionPlane::ViewerOnCorrectSide(float* point /* src: GUESS (medium) */) {
     SKD_FN(140fe99a0);
@@ -771,12 +772,12 @@ bool BSOcclusionPlane::ViewerOnCorrectSide(float* point /* src: GUESS (medium) *
 
         Struct_140fe99a0_pos* pos = (Struct_140fe99a0_pos*)&this->cachedVertices[0];  // src: GUESS (medium)
         if (pos) {
-            __m128i x0 = _mm_loadu_si128((const __m128i*)pos);  // src: GUESS (low)
-            __m128i x1 = _mm_loadu_si128((const __m128i*)&pos->unk10);  // src: GUESS (low)
-            __m128i x2 = _mm_loadu_si128((const __m128i*)&pos->unk20);  // src: GUESS (low)
-            _mm_storeu_si128((__m128i*)(tri + 0x00), x0);
-            _mm_storeu_si128((__m128i*)&((Struct_140fe99a0_tri*)tri)->unk10[0], x1);
-            _mm_storeu_si128((__m128i*)&((Struct_140fe99a0_tri*)tri)->unk20[0], x2);
+            __m128i firstChunk = _mm_loadu_si128((const __m128i*)pos);  // src: GUESS (low)
+            __m128i secondChunk = _mm_loadu_si128((const __m128i*)&pos->unk10);  // src: GUESS (low)
+            __m128i thirdChunk = _mm_loadu_si128((const __m128i*)&pos->unk20);  // src: GUESS (low)
+            _mm_storeu_si128((__m128i*)(tri + 0x00), firstChunk);
+            _mm_storeu_si128((__m128i*)&((Struct_140fe99a0_tri*)tri)->unk10[0], secondChunk);
+            _mm_storeu_si128((__m128i*)&((Struct_140fe99a0_tri*)tri)->unk20[0], thirdChunk);
         } else {
             _mm_storeu_si128((__m128i*)(tri + 0x00), _mm_setzero_si128());
             _mm_storeu_si128((__m128i*)&((Struct_140fe99a0_tri*)tri)->unk10[0], _mm_setzero_si128());

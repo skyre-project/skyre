@@ -92,7 +92,7 @@ void** BGSProcedureShoutExecState::Destruct() {
 // sub_140484c30  name: BGSProcedureShoutExecState::SaveGame  // src: LE_MAP (?SaveGame@BGSProcedureShoutExecState@@UAEXPAVBGSSaveFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x6 of BGSProcedureShoutExecState)
 // sub_140484c30: writes the shout procedure state. From the retail asm (2026-11-25); it was a trap stub (a save made while an
 // actor shouts had no data here, so loading it read the wrong bytes).
-void BGSProcedureShoutExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPackageData* a3 /* src: GUESS (low) */) {
+void BGSProcedureShoutExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPackageData* packageData /* src: GUESS (low) */) {
     SKD_FN(140484c30);
     bool has18 = this->shoutLocation != nullptr;  // src: GUESS (high)
     buf->SaveDataEndian(&has18, 1);
@@ -108,7 +108,7 @@ void BGSProcedureShoutExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPac
     buf->SaveDataEndian(&has20, 1);
     if (has20) {
         char* obj = (char*)this->travelState;
-        (*(void (**)(char*, char*, void*))(*(char**)obj + 0x30))(obj, (char*)buf, a3);
+        (*(void (**)(char*, char*, void*))(*(char**)obj + 0x30))(obj, (char*)buf, packageData);
     }
 
     buf->WriteTag3((unsigned long long)this->unk28);

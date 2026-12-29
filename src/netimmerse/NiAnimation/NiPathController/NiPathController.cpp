@@ -449,6 +449,7 @@ void NiPathController::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
 }
 
 // sub_140f82760  name: NiPathController::IsEqual  // src: LE_MAP (?IsEqual@NiPathController@@UAE_NPAVNiObject@@@Z, LE mX pick , LE-FO4 name edge closes with the accepted FO4 pair (lever B))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f82760: structural equality test between two objects (base check, sub-object vcalls, memcmp block, float/flag fields).
 char NiPathController::IsEqual(NiPathController* pkObject /* name src: FO4_PDB */) {
     SKD_FN(140f82760);
@@ -479,11 +480,11 @@ char NiPathController::IsEqual(NiPathController* pkObject /* name src: FO4_PDB *
         eq = rhsBuf68 == 0;
     }
     if (eq && rhs->totalLength == this->totalLength && (((*(unsigned char*)&selfBytes->pathFlags) ^ (*(unsigned char*)&rhs->pathFlags)) & 1) == 0) {
-        unsigned int w2 = rhs->pathFlags;  // src: GUESS (medium)
-        unsigned int w1 = this->pathFlags;  // src: GUESS (medium)
-        unsigned int b2 = w2 & 0xffu;  // src: GUESS (medium)
-        unsigned int b1 = w1 & 0xffu;  // src: GUESS (medium)
-        if (bitdiff(b1, b2, 1) == 0 && this->bankDir == rhs->bankDir && bitdiff(b1, b2, 2) == 0 && bitdiff(b1, b2, 3) == 0 && bitdiff(b1, b2, 4) == 0 && bitdiff(b1, b2, 5) == 0 && rhs->maxBankAngle == this->maxBankAngle && rhs->smoothing == this->smoothing && this->followAxis == rhs->followAxis && bitdiff(b1, b2, 6) == 0) {
+        unsigned int rhsFlags = rhs->pathFlags;  // src: GUESS (medium)
+        unsigned int selfFlags = this->pathFlags;  // src: GUESS (medium)
+        unsigned int rhsByte = rhsFlags & 0xffu;  // src: GUESS (medium)
+        unsigned int selfByte = selfFlags & 0xffu;  // src: GUESS (medium)
+        if (bitdiff(selfByte, rhsByte, 1) == 0 && this->bankDir == rhs->bankDir && bitdiff(selfByte, rhsByte, 2) == 0 && bitdiff(selfByte, rhsByte, 3) == 0 && bitdiff(selfByte, rhsByte, 4) == 0 && bitdiff(selfByte, rhsByte, 5) == 0 && rhs->maxBankAngle == this->maxBankAngle && rhs->smoothing == this->smoothing && this->followAxis == rhs->followAxis && bitdiff(selfByte, rhsByte, 6) == 0) {
             return 1;
         }
     }

@@ -297,11 +297,12 @@ BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController
 }
 
 // sub_14157ba30  name: BSLightingShaderPropertyColorController::GetTargetPoint3Value  // src: FO4_PDB (order: between 14157b860 and 14157bba0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 42, here 42)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14157ba30: copies a 12-byte entry from a table-indexed offset into out
 void BSLightingShaderPropertyColorController::GetTargetPoint3Value_14157ba30(void* a2__p) {
     SKD_FN(14157ba30);
-    Vec3* a2 = (Vec3*)a2__p;
+    Vec3* outPoint = (Vec3*)a2__p;
     unsigned int off = ((unsigned int*)BSLightingShaderPropertyColorController_uiOffsetTableA)[this->type];
     char* base = ((Struct_14157ba30_target*)this->target)->unk78;
-    *a2 = *(Vec3*)(base + off);
+    *outPoint = *(Vec3*)(base + off);
 }

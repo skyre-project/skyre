@@ -3,6 +3,6 @@
 #include "types/hkpShapeContainer.h"
 extern "C" void* hkpStorageExtendedMeshShape_dtor_2aad0(void* a1, char a2);  // 140c2aad0
 
-extern "C" void* sub_140c2a9b8(hkpShapeContainer* a1, char a2) {
-    return hkpStorageExtendedMeshShape_dtor_2aad0((char*)a1 - 0x20, a2);
+extern "C" void* sub_140c2a9b8(hkpShapeContainer* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkpStorageExtendedMeshShape_dtor_2aad0((char*)subobject - 0x20, deleteFlags);
 }

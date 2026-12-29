@@ -252,7 +252,7 @@ struct ChainExplosion : public Explosion, public BSTEventSinkT<BeamProjectileImp
     uint8_t pad1A1[7];                        // 1A1  std::uint8_t [7]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Construct(char* a2);               // sub_14064b370
+    SKD_METHOD void* Construct(char* spawnData /* src: GUESS (medium) */);               // sub_14064b370
     SKD_METHOD int Update_14064b650(float delta /* src: GUESS (medium) */); // sub_14064b650
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */);           // sub_14064b7b0
     SKD_METHOD long long LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_14064b980

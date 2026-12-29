@@ -294,7 +294,7 @@ struct ConeProjectile : public Projectile {
     SKD_METHOD char ProcessImpacts_1407e1b60();         // sub_1407e1b60
     SKD_METHOD __int64 AddImpact(TESObjectREFR* ref, void* targetLoc /* src: GUESS (medium) (COMMONLIB a_targetLoc) */, void* velocity /* src: GUESS (medium) (COMMONLIB a_velocity) */, char* collidable /* src: GUESS (low) (COMMONLIB a_collidable) */, int arg6 /* src: GUESS (medium) (COMMONLIB a_arg6) */, bool arg7 /* src: GUESS (low) (COMMONLIB a_arg7) */);           // sub_1407e1fd0
     SKD_METHOD ConeProjectile* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1407e3380
-    SKD_METHOD bool CheckLOS(TESObjectREFR* a2, bhkWorld* a3, float* a4);         // sub_1407e2920
+    SKD_METHOD bool CheckLOS(TESObjectREFR* targetRef /* src: GUESS (high) */, bhkWorld* world /* src: GUESS (high) */, float* point /* src: GUESS (high) */);         // sub_1407e2920
     SKD_METHOD bool DoPick(char* excludeNode /* src: GUESS (medium) */, char* collector /* src: GUESS (medium) */, Struct_1407e2c80* outResult__p);                  // sub_1407e2c80
     SKD_METHOD void CheckEnvironment(float delta /* src: GUESS (high) */);   // sub_1407e2e50
     SKD_METHOD unsigned int InitializeCollisionRadiusData(); // sub_1407e3300

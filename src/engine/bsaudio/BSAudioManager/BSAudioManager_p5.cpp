@@ -1154,6 +1154,7 @@ void BSAudioManager::QueueSoundPositionMessage(int id /* src: GUESS (medium) */,
 }
 
 // sub_140ccc330  name: BSAudioManager::SetSoundPlaybackRange  // src: GUESS (confidence: medium) (takes sound id plus start/end seconds, converts to ms, posts message kind 0x17 via ComposeMessage)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void BSAudioManager::SetSoundPlaybackRange(int soundId /* src: GUESS (low) */, float startSec /* src: GUESS (low) */, float endSec /* src: GUESS (low) */) {
     SKD_FN(140ccc330);
     long long msgArgs[3];  // src: GUESS (medium) unwind-state slots for the message
@@ -1168,8 +1169,8 @@ void BSAudioManager::SetSoundPlaybackRange(int soundId /* src: GUESS (low) */, f
                 if (scaledEnd < 9.2233720368547758e18f)
                     u64Bias = 0x8000000000000000ULL;
             }
-            unsigned long long p5 = (unsigned long long)(long long)scaledEnd + u64Bias;
-            this->ComposeMessage(0x17, soundId, startSec * 1000.0f, (void*)p5, (NiAVObject**)&msgArgs[0], (int*)NiPoint3_ZERO);
+            unsigned long long endMs = (unsigned long long)(long long)scaledEnd + u64Bias;
+            this->ComposeMessage(0x17, soundId, startSec * 1000.0f, (void*)endMs, (NiAVObject**)&msgArgs[0], (int*)NiPoint3_ZERO);
         }
     } catch (...) {
         throw;
@@ -1555,12 +1556,12 @@ void BSAudioManager::Precache(void* sourceObject /* src: GUESS (low) */, unsigne
 }
 
 // sub_140ccd360  name: BSAudioManager::PrecacheSoundById  // src: GUESS (confidence: medium) (resolves descriptor via callback at self+0x178, then calls PrecacheDescriptor; TLS alloc tag scoped)
-void BSAudioManager::PrecacheSoundById(unsigned a2, unsigned mask) {
+void BSAudioManager::PrecacheSoundById(unsigned soundId /* src: GUESS (high) */, unsigned mask) {
     SKD_FN(140ccd360);
     TagScope_140ccd360 tag(0x2c);
     void** src = 0;
     bool (*fn)(unsigned, void***) = *(bool (**)(unsigned, void***))(&this->audioCallbacks);
-    if (fn && fn(a2, &src) && src) {
+    if (fn && fn(soundId, &src) && src) {
         this->PrecacheDescriptor(src, mask);
     }
 }
@@ -2151,6 +2152,7 @@ void BSAudioManager::SetAtListener(int a /* src: GUESS (low) */, unsigned char b
 }
 
 // sub_140ccf8c0  name: BSAudioManager::HandleRegisterMovingSound  // src: FO4_PDB (order: between 140ccd400 and 140cd00d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 949, here 563)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ccf8c0: registers/associates a refcounted object with an entry in scatter tables and updates its position/command list
 void BSAudioManager::HandleRegisterMovingSound(Struct_140ccdc90* msg /* src: GUESS (medium) */) {
     SKD_FN(140ccf8c0);
@@ -2158,11 +2160,11 @@ void BSAudioManager::HandleRegisterMovingSound(Struct_140ccdc90* msg /* src: GUE
     BSAudioManager* const self_ = (BSAudioManager*)audio;
     BSAudioManager_HandleUnRegisterMovingSound(self_, msg->unk04);
 
-    RefGuard g1;
+    RefGuard heldRef;
     RefObj_140ccf8c0* ref = (RefObj_140ccf8c0*)msg->unk18;  // src: GUESS (medium)
     if (ref) {
         _InterlockedIncrement(&ref->refCount);
-        g1.p = ref;
+        heldRef.p = ref;
     }
 
     unsigned int soundId = msg->unk04;  // src: GUESS (medium)
@@ -2224,12 +2226,12 @@ label_after_loops:
     unsigned int key2 = msg->unk04;
     char dummyOut;
     BSTScatterTable_Insert_d1e60(
-        &audio->unk90, &key2, &g1.p, &dummyOut);
+        &audio->unk90, &key2, &heldRef.p, &dummyOut);
 
     RefObj_140ccf8c0* cur = (RefObj_140ccf8c0*)msg->unk18;
     if (cur) {
-        RefGuard g2(cur);
-        ((unsigned long (*)(void* a1))sub_140eec430)(&g2.p);
+        RefGuard curRef(cur);
+        ((unsigned long (*)(void* a1))sub_140eec430)(&curRef.p);
     }
 
     RefObj_140ccf8c0* old = (RefObj_140ccf8c0*)msg->unk18;

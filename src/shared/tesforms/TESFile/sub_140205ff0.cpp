@@ -94,6 +94,7 @@ inline void releaseSub(TESObjectREFR* obj) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205ff0_holder* holder /* src: GUESS (medium) */) {
     Struct_140205ff0_cur* old = holder->unk00;
     if (old) {
@@ -131,8 +132,8 @@ extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205f
     boot_tls5d8 = 1;
     if (file) {
         if (TESDataHandler_ConstructObject(g_pTESDataHandler, file, 0, 0, 1)) {
-            TESForm* f2 = TESForm_GetFormByNumericID(key[0]);
-            TESObjectREFR* nv = (TESObjectREFR*)(f2 ? (char*)f2->AsReference2() : 0);
+            TESForm* reloadedForm = TESForm_GetFormByNumericID(key[0]);
+            TESObjectREFR* nv = (TESObjectREFR*)(reloadedForm ? (char*)reloadedForm->AsReference2() : 0);
             char* cur = (char*)holder->unk00;
             if (cur != (char*)nv) {
                 if (nv)

@@ -62,6 +62,7 @@ struct StrObj {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1405a9060(Struct_140575800* pair /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     Struct_140593320* node = pair->unk00;  // src: GUESS (medium)
     int nodeType = node->unk18;  // src: GUESS (medium)
@@ -82,16 +83,16 @@ extern "C" char sub_1405a9060(Struct_140575800* pair /* src: GUESS (medium) */, 
         const void* name = node->unk08;  // src: GUESS (medium)
         if (!name)
             name = str_Empty_19;
-        StrObj s1(name);  // src: GUESS (medium)
-        sub_140588ff0(s1.buf, flag);
+        StrObj nameStr(name);  // src: GUESS (medium)
+        sub_140588ff0(nameStr.buf, flag);
     } else {
         PtrVec vec;  // src: GUESS (medium)
         const void* name = node->unk08;  // src: GUESS (medium)
         if (!name)
             name = str_Empty_19;
         {
-            StrObj s2(name);  // src: GUESS (medium)
-            vec.push_back((unsigned long long)sub_1405869a0(s2.buf));
+            StrObj idStr(name);  // src: GUESS (medium)
+            vec.push_back((unsigned long long)sub_1405869a0(idStr.buf));
             sub_1415bb460(3, &vec, 0xFFFFFFF8u);
         }
     }

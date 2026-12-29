@@ -12,13 +12,13 @@ struct Functor {
 };
 }
 
-extern "C" __int64 sub_140bd9ce0(clib::BSTArray<void>* a1) {
+extern "C" __int64 sub_140bd9ce0(clib::BSTArray<void>* items /* src: GUESS (high) */) {
     try {
         Functor f;
         f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = (char*)a1;
-        return BSTArrayBase_AddUninitialized((unsigned*)((char*)a1 + 0x10), (IAllocatorFunctor*)&f,
-                                             a1->capacity, 8);
+        f.owner = (char*)items;
+        return BSTArrayBase_AddUninitialized((unsigned*)((char*)items + 0x10), (IAllocatorFunctor*)&f,
+                                             items->capacity, 8);
     } catch (...) {
         throw;
     }

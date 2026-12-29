@@ -45,7 +45,7 @@ struct HeldStateHandler : public PlayerInputHandler {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD HeldStateHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407b1ae0
-    SKD_METHOD void UpdateHeldStateActive(const ButtonEvent* a2); // sub_1407ad430
+    SKD_METHOD void UpdateHeldStateActive(const ButtonEvent* buttonEvent /* src: GUESS (high) */); // sub_1407ad430
     SKD_METHOD void SetHeldStateActive(unsigned char b); // sub_1407b4e40
 };
 

@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct ClaimSessionRequest {
-    SKD_METHOD void* Construct_141435180(const char* a2, void* a3__p); // sub_141435180
+    SKD_METHOD void* Construct_141435180(const char* url /* src: GUESS (low) */, void* a3__p); // sub_141435180
 };

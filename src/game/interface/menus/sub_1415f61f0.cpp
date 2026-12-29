@@ -159,6 +159,7 @@ struct FuncBuf {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415f61f0(u64* menu /* src: GUESS (medium) */) {
     u64 dialog = menu[13];  // src: GUESS (medium) (menu field 13 holds the dialog state)
     if (((Struct_1415f61f0_dialog*)dialog)->unk58 == 0)
@@ -173,50 +174,50 @@ extern "C" void sub_1415f61f0(u64* menu /* src: GUESS (medium) */) {
     PromptObj* obj = new PromptObj();  // src: GUESS (high) (constructed prompt object)
     menu[18] = (u64)obj;
 
-    const char* s1 = (const char*)StringInternMap_GetOrInsert("CreationsSurePromptDelete");  // src: GUESS (high) (prompt caption key)
-    StdString str(s1);
+    const char* promptText = (const char*)StringInternMap_GetOrInsert("CreationsSurePromptDelete");  // src: GUESS (high) (prompt caption key)
+    StdString str(promptText);
 
-    u64 d2 = menu[13];
-    u64 arr = ((Struct_1415f61f0_d2*)d2)->unk80;  // src: GUESS (medium) (item array)
-    u64 idx = ((Struct_1415f61f0_d2*)d2)->unk58;  // src: GUESS (medium) (selected index)
+    u64 dialogBlock = menu[13];
+    u64 arr = ((Struct_1415f61f0_d2*)dialogBlock)->unk80;  // src: GUESS (medium) (item array)
+    u64 idx = ((Struct_1415f61f0_d2*)dialogBlock)->unk58;  // src: GUESS (medium) (selected index)
     u64 item = *(u64*)(arr + idx * 8);  // src: GUESS (medium) (selected item)
-    const Struct_1415f61f0_s2* s2 = (Struct_1415f61f0_s2*)(((Struct_1415f61f0_item*)item)->unk58 + 0x58);  // src: GUESS (low) (item name string)
-    if ((u64)s2->unk18 >= 0x10)
-        s2 = s2->unk00;
+    const Struct_1415f61f0_s2* itemName = (Struct_1415f61f0_s2*)(((Struct_1415f61f0_item*)item)->unk58 + 0x58);  // src: GUESS (low) (item name string)
+    if ((u64)itemName->unk18 >= 0x10)
+        itemName = itemName->unk00;
 
     u64 len2 = -1;
     do {
         ++len2;
-    } while (((const char*)s2)[len2] != 0);
-    std_string_append_14530((u64*)&str, (const char*)s2, len2);
+    } while (((const char*)itemName)[len2] != 0);
+    std_string_append_14530((u64*)&str, (const char*)itemName, len2);
 
-    const char* s3 = (const char*)StringInternMap_GetOrInsert("?");  // src: GUESS (medium) (question-mark suffix)
+    const char* suffixText = (const char*)StringInternMap_GetOrInsert("?");  // src: GUESS (medium) (question-mark suffix)
     u64 len3 = -1;
     do {
         ++len3;
-    } while (s3[len3] != 0);
-    std_string_append_14530((u64*)&str, s3, len3);
+    } while (suffixText[len3] != 0);
+    std_string_append_14530((u64*)&str, suffixText, len3);
 
     __m128 promptBounds = kVec4_1320_630_2520_1530;  // src: GUESS (low) (prompt position/size block)
     u64 callbackContext = *(u64*)(menu[12] + 0x60);  // src: GUESS (low) (callback context)
 
-    FuncBuf f1;  // src: GUESS (medium) (first callback functor)
-    f1.slots[0] = &vtbl_141b58f50;
-    f1.slots[1] = (void*)&EmptyFunction_06cb0;
-    f1.slots[2] = (void*)callbackContext;
-    f1.slots[7] = &f1;
+    FuncBuf yesCallback;  // src: GUESS (medium) (first callback functor)
+    yesCallback.slots[0] = &vtbl_141b58f50;
+    yesCallback.slots[1] = (void*)&EmptyFunction_06cb0;
+    yesCallback.slots[2] = (void*)callbackContext;
+    yesCallback.slots[7] = &yesCallback;
 
-    FuncBuf f2;  // src: GUESS (medium) (second callback functor)
-    f2.slots[0] = &vtbl_141b5a0c8;
-    f2.slots[1] = (void*)&sub_1415f6460;
-    f2.slots[2] = menu;
-    f2.slots[7] = &f2;
+    FuncBuf noCallback;  // src: GUESS (medium) (second callback functor)
+    noCallback.slots[0] = &vtbl_141b5a0c8;
+    noCallback.slots[1] = (void*)&sub_1415f6460;
+    noCallback.slots[2] = menu;
+    noCallback.slots[7] = &noCallback;
 
     const char* cstr = str.buf;  // src: GUESS (high) (message c-string)
     if (str.res >= 0x10)
         cstr = str.ptr;
 
-    UI_DialogYesNo_InitChildWidgets((char*)menu[18], (long long)&promptBounds, (long long)cstr, (char*)&f2, (char*)&f1);
+    UI_DialogYesNo_InitChildWidgets((char*)menu[18], (long long)&promptBounds, (long long)cstr, (char*)&noCallback, (char*)&yesCallback);
 
     Opaque_1415f61f0_val* val = (Opaque_1415f61f0_val*)menu[18];  // src: GUESS (medium) (dialog to push)
     Struct_1415f61f0_vec* vec = (Struct_1415f61f0_vec*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium) (dialog stack vector)

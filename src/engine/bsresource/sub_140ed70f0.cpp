@@ -43,9 +43,9 @@ struct Iter {
 };
 }
 
-extern "C" void sub_140ed70f0(char* buf /* src: GUESS (high) */, Opaque_140ed70f0_arg2* arg2 /* src: GUESS (low) */,
+extern "C" void sub_140ed70f0(char* buf /* src: GUESS (high) */, Opaque_140ed70f0_arg2* visitContext /* src: GUESS (low) */,
                               char* write_pos /* src: GUESS (high) */, void*** sink /* src: GUESS (medium) */,
-                              BSResource__LooseFileLocation* arg5 /* src: GUESS (low) */) {
+                              BSResource__LooseFileLocation* owningLocation /* src: GUESS (low) */) {
     bool done = false;  // src: GUESS (high) iterator end flag
     Iter it(buf);
     if (BSResource_TraversePath_guard > *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)_tls_index * 8) + 0x2A08)) {
@@ -67,7 +67,7 @@ extern "C" void sub_140ed70f0(char* buf /* src: GUESS (high) */, Opaque_140ed70f
             (name[0] == str_Char2E[0] && name[1] == str_Char2E[1] && name[2] == str_Char2E[2])) {
             if (attrs & 0xA0) {
                 strcpy_s(write_pos, buf - write_pos + 0x104, name);
-                (**(void (***)(void*, void*, void*))sink)(sink, arg2, arg5);
+                (**(void (***)(void*, void*, void*))sink)(sink, visitContext, owningLocation);
             }
         } else {
             u64 len = -1;  // src: GUESS (high) strlen counter
@@ -76,7 +76,7 @@ extern "C" void sub_140ed70f0(char* buf /* src: GUESS (high) */, Opaque_140ed70f
             ++len;
             strcpy_s(write_pos, buf - write_pos + 0x104, name);
             strcat_s(write_pos, len + 1, BSResource_TraversePath_static_flag);
-            sub_140ed70f0(buf, arg2, write_pos + len, sink, arg5);
+            sub_140ed70f0(buf, visitContext, write_pos + len, sink, owningLocation);
         }
     }
 }

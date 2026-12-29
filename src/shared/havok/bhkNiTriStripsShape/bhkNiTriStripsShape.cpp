@@ -571,6 +571,7 @@ long long bhkNiTriStripsShape::Init(void* arg /* src: GUESS (low) */) {
 }
 
 // sub_14108afc0  name: bhkNiTriStripsShape::LoadCInfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2d of bhkSerializable; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Serializes a 0x10-byte record via a stream write-callback (a2+0x298), then byte-swaps 4 dwords if a2+0x20D != 1.
 int bhkNiTriStripsShape::SaveBinary_14108afc0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(14108afc0);
@@ -584,12 +585,12 @@ int bhkNiTriStripsShape::SaveBinary_14108afc0(NiStream* stream /* src: GUESS (me
     int cntRec0;  // src: GUESS (low) write count for record[0]
     int cntRec1;  // src: GUESS (low) write count for record[1]
     int cntField31;  // src: GUESS (low) write count for field 31
-    unsigned char field31[4];  // src: GUESS (low) 4-byte field
-    unsigned char field32[4];  // src: GUESS (low) 4-byte field
-    unsigned char field33[4];  // src: GUESS (low) 4-byte field
-    unsigned char field34[4];  // src: GUESS (low) 4-byte field
-    unsigned char field35[4];  // src: GUESS (low) 4-byte field
-    unsigned char field36[4];  // src: GUESS (low) 4-byte field
+    unsigned char flagWordA[4];  // src: GUESS (low) 4-byte field
+    unsigned char flagWordB[4];  // src: GUESS (low) 4-byte field
+    unsigned char flagWordC[4];  // src: GUESS (low) 4-byte field
+    unsigned char flagWordD[4];  // src: GUESS (low) 4-byte field
+    unsigned char flagWordE[4];  // src: GUESS (low) 4-byte field
+    unsigned char flagWordF[4];  // src: GUESS (low) 4-byte field
 
     unsigned int* record /* src: GUESS (medium) */ = (unsigned int*)this->CreateCinfo((bool*)recordBuf);
     this->QCinfoSize();
@@ -605,22 +606,22 @@ int bhkNiTriStripsShape::SaveBinary_14108afc0(NiStream* stream /* src: GUESS (me
     wa((char*)stm, record + 1, 4, &cntRec1);
     cntField31 = 4;
     stm = stream->iStr;
-    wa((char*)stm, field31, 4, &cntField31);
+    wa((char*)stm, flagWordA, 4, &cntField31);
     cntField32 = 4;
     stm = stream->iStr;
-    wa((char*)stm, field32, 4, &cntField32);
+    wa((char*)stm, flagWordB, 4, &cntField32);
     cntField33 = 4;
     stm = stream->iStr;
-    wa((char*)stm, field33, 4, &cntField33);
+    wa((char*)stm, flagWordC, 4, &cntField33);
     cntField34 = 4;
     stm = stream->iStr;
-    wa((char*)stm, field34, 4, &cntField34);
+    wa((char*)stm, flagWordD, 4, &cntField34);
     cntField35 = 4;
     stm = stream->iStr;
-    wa((char*)stm, field35, 4, &cntField35);
+    wa((char*)stm, flagWordE, 4, &cntField35);
     cntField36 = 4;
     stm = stream->iStr;
-    wa((char*)stm, field36, 4, &cntField36);
+    wa((char*)stm, flagWordF, 4, &cntField36);
     cntRecTail = 0x10;
     stm = stream->iStr;
     wa((char*)stm, record + 0xC, 0x10, &cntRecTail);

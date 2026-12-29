@@ -15,7 +15,7 @@ struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatPathingSearchPolicyFlank {
     SKD_METHOD char GetNodeConnections(Struct_1408963e0* a2, Struct_14085efd0* a3); // sub_140899e80
     SKD_METHOD float CalculateCost(void* query__p, Struct_1404e9880* point /* src: GUESS (medium) */); // sub_14089af30
-    SKD_METHOD void* Setup(CombatNavmeshSearchT* a2);   // sub_14089b040
+    SKD_METHOD void* Setup(CombatNavmeshSearchT* navSearch /* src: GUESS (medium) */);   // sub_14089b040
     SKD_METHOD void SaveGame(void* stream__p);          // sub_14089b3c0
     SKD_METHOD void* LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14089b400
     SKD_METHOD long long sub_14089b4b0(void* srcp__p);  // sub_14089b4b0

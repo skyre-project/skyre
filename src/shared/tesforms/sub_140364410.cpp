@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_140364410_target) == 0xDC, "Struct_140364410_target 
 }
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 
-extern "C" char sub_140364410(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedFlag /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_140364410(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedFlag /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     Struct_140364410_target* target = 0;  // src: GUESS (medium) object that receives the float
     float value = 0.0f;  // src: GUESS (medium) parsed float
-    char ok = Script_ParseParameters((char*)self, (char*)data, off, arg3, (long long)arg4, arg5, (long long)ctx, &target, &value);  // src: GUESS (low)
+    char ok = Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)secondRef, scriptObj, (long long)ctx, &target, &value);  // src: GUESS (low)
     if (ok) {
         if (target) {
             // Store the parsed value, then notify the object via vfunc slot 0x50 with code 4.

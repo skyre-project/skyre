@@ -113,7 +113,7 @@ struct bhkLimitedHingeConstraint : public bhkConstraint {
     // flat union member was: const bhkLimitedHingeConstraint_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkLimitedHingeConstraint* DeletingDtor_141080d80(unsigned int a2); // sub_141080d80
+    SKD_METHOD bhkLimitedHingeConstraint* DeletingDtor_141080d80(unsigned int deleteFlags /* src: GUESS (high) */); // sub_141080d80
     SKD_METHOD long long DeletingDtor_14108f840(long long unusedArg /* src: GUESS (low) */); // sub_14108f840
     SKD_METHOD void* CreateHavokConstraint(void* ctx /* src: GUESS (medium) */); // sub_14108f950
     SKD_METHOD __int64 GetOrCreateCinfo(bool* outIsNull /* src: GUESS (medium) */); // sub_14108faa0

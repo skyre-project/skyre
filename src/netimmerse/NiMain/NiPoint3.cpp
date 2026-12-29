@@ -155,6 +155,7 @@ float NiPoint3::GetUnclampedZAngleFromVector() {
 }
 
 // sub_140edbef0  name: NiPoint3::TransformPoint  // src: FO4_PDB (order: between 140edbe70 and 140edbfb0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 213, here 176)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140edbef0: transform float3 by 4x3 affine matrix (scaled rotation + translation) into a3
 void NiPoint3::TransformPoint(float* matrix /* src: GUESS (high) */, float* out /* src: GUESS (high) */) {
     SKD_FN(140edbef0);
@@ -163,12 +164,12 @@ void NiPoint3::TransformPoint(float* matrix /* src: GUESS (high) */, float* out 
     float y = point[1];  // src: GUESS (medium)
     float z = point[2];  // src: GUESS (medium)
     float x = point[0];  // src: GUESS (medium)
-    float r0 = (float)((float)((float)(y * matrix[1]) + (float)(x * matrix[0])) + (float)(z * matrix[2]));  // src: GUESS (medium) rotated x
-    float r1 = (float)((float)((float)(x * matrix[3]) + (float)(y * matrix[4])) + (float)(z * matrix[5]));  // src: GUESS (medium) rotated y
-    float r2 = (float)((float)((float)(x * matrix[6]) + (float)(y * matrix[7])) + (float)(z * matrix[8]));  // src: GUESS (medium) rotated z
-    float o2 = (float)(r2 * scale) + matrix[0xB];  // src: GUESS (medium) translated z
-    float o1 = (float)(r1 * scale) + matrix[0xA];  // src: GUESS (medium) translated y
-    out[0] = (float)(r0 * scale) + matrix[9];
-    out[2] = o2;
-    out[1] = o1;
+    float rotatedX = (float)((float)((float)(y * matrix[1]) + (float)(x * matrix[0])) + (float)(z * matrix[2]));  // src: GUESS (medium) rotated x
+    float rotatedY = (float)((float)((float)(x * matrix[3]) + (float)(y * matrix[4])) + (float)(z * matrix[5]));  // src: GUESS (medium) rotated y
+    float rotatedZ = (float)((float)((float)(x * matrix[6]) + (float)(y * matrix[7])) + (float)(z * matrix[8]));  // src: GUESS (medium) rotated z
+    float offsetZ = (float)(rotatedZ * scale) + matrix[0xB];  // src: GUESS (medium) translated z
+    float offsetY = (float)(rotatedY * scale) + matrix[0xA];  // src: GUESS (medium) translated y
+    out[0] = (float)(rotatedX * scale) + matrix[9];
+    out[2] = offsetZ;
+    out[1] = offsetY;
 }

@@ -100,6 +100,7 @@ inline char* AsAmmo(void* obj) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GUESS (medium) */, TESNPC* actor /* src: GUESS (low) */, TESObjectWEAP* weapon /* src: GUESS (medium) */) {
     unsigned savedTag /* src: GUESS (high) */ = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x62;
@@ -181,9 +182,9 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                     continue;
                 }
                 if (e->unk10 != 0) {
-                    TESObjectREFR* o2 = inventory->owner;
-                    InventoryChanges* c2 = (InventoryChanges*)(o2 ? o2->GetCalcLevel() : nullptr);
-                    if (!sub_1401e0a10(c2, (long long)candidate)) {
+                    TESObjectREFR* ownerRef = inventory->owner;
+                    InventoryChanges* ownerContainer = (InventoryChanges*)(ownerRef ? ownerRef->GetCalcLevel() : nullptr);
+                    if (!sub_1401e0a10(ownerContainer, (long long)candidate)) {
                         bool bit = (candidate->unk118 & 4) != 0;
                         unsigned char t = weapon->weaponData.animationType;
                         if (bit ? t == 7 : t == 9) {
@@ -261,9 +262,9 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
             }
         } else if (bestAmmo) {
             outEntry->unk00 = bestAmmo;
-            TESObjectREFR* o3 = inventory->owner;
-            char* c3 = o3 ? (char*)o3->GetCalcLevel() : nullptr;
-            int cnt = TESContainer_GetObjectCount(c3, bestAmmo);
+            TESObjectREFR* countOwnerRef = inventory->owner;
+            char* countContainer = countOwnerRef ? (char*)countOwnerRef->GetCalcLevel() : nullptr;
+            int cnt = TESContainer_GetObjectCount(countContainer, bestAmmo);
             if (cnt < 0)
                 cnt = -cnt;
             outEntry->unk10 = cnt;

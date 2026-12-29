@@ -102,7 +102,7 @@ struct NiColorExtraData : public NiExtraData {
     SKD_METHOD NiColorExtraData* Construct_140f10bf0(unsigned long long* rgb /* src: GUESS (medium) */); // sub_140f10bf0
     SKD_METHOD NiColorExtraData* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f10d50
     SKD_METHOD void* CopyMembers(NiColorExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f109e0
-    SKD_METHOD bool IsEqual_140f10ab0(const float* a2); // sub_140f10ab0
+    SKD_METHOD bool IsEqual_140f10ab0(const float* other /* src: GUESS (medium) */); // sub_140f10ab0
     static SKD_METHOD NiColorExtraData* CreateObject_140f10af0(); // sub_140f10af0
 };
 

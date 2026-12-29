@@ -120,7 +120,7 @@ struct BGSStoryManagerQuestNode : public BGSStoryManagerNodeBase {
     SKD_METHOD unsigned InitItemImpl_140538710();       // sub_140538710
     SKD_METHOD BGSStoryManagerQuestNode* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140539190
     SKD_METHOD unsigned GetQuestsStarted();             // sub_140538c40
-    SKD_METHOD unsigned int ResetRunStateForAllChildren(int a2); // sub_140538d70
+    SKD_METHOD unsigned int ResetRunStateForAllChildren(int resetStamp /* src: GUESS (medium) */); // sub_140538d70
     SKD_METHOD bool ShouldRunQuest(int matchId /* src: GUESS (medium) */, unsigned int slot /* src: GUESS (medium) */); // sub_140538e50
     SKD_METHOD char GetQuestHoursUntilReset(unsigned long long* key /* src: GUESS (medium) */); // sub_1405376d0
     SKD_METHOD void Revert_140539020();                 // sub_140539020

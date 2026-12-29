@@ -2251,13 +2251,14 @@ void BSResource::RegisterEntryDBs() {
 }
 
 // sub_140429e50  name: BSResource::DrainDeferredReleases  // src: GUESS (confidence: medium) (round-robins 8 spin-locked buckets, detaches each list, releases nodes and bumps a counter)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Drains a spin-locked bucket list (stride 0x18) at a1, releasing each entry via sub_14042e930 and a vcall.
 // static
 void* BSResource::DrainDeferredReleases(void* bucketList__p, void* ctx__p, void* arg3__p) {
     SKD_FN(140429e50);
     Struct_140429e50_bucketList* bucketList /* src: GUESS (medium) */ = (Struct_140429e50_bucketList*)bucketList__p;
     Struct_140429e50_ctxCopy* ctx /* src: GUESS (medium) */ = (Struct_140429e50_ctxCopy*)ctx__p;
-    Opaque_140429e50_arg3* arg3 /* src: GUESS (low) */ = (Opaque_140429e50_arg3*)arg3__p;
+    Opaque_140429e50_arg3* sortContext /* src: GUESS (low) */ = (Opaque_140429e50_arg3*)arg3__p;
     Struct_140429e50_ctxCopy* ctxCopy = ctx;  // src: GUESS (medium)
     _m_prefetchw(&bucketList->unkC0);
     unsigned index;  // src: GUESS (medium)
@@ -2314,7 +2315,7 @@ void* BSResource::DrainDeferredReleases(void* bucketList__p, void* ctx__p, void*
             *tail = nextChunk;
             tail = chunkTail;
         }
-        ret = (void**)SortLinkedListByKey_29b70(bucket, &detached, arg3);  // src: GUESS (low)
+        ret = (void**)SortLinkedListByKey_29b70(bucket, &detached, sortContext);  // src: GUESS (low)
         void** node = detached;  // src: GUESS (medium)
         void** nextNode = nullptr;  // src: GUESS (medium)
         if (node) {
@@ -2903,9 +2904,9 @@ void BSResource::ReleaseEntryRef(void* handle__p) {
 // sub_140514060  name: BSResource::ProcessPendingRequest  // src: GUESS (confidence: medium) (state-machine loop on request flags, calls AcquireSlot, dispatches completion callback, recycles nod)
 // sub_140514060: processes a queued resource request, dispatching completion/cleanup and recycling the node
 // static
-void BSResource::ProcessPendingRequest(Struct_1405137e0* a1, Struct_140514060* a2) {
-    SKD_FN(140514060);  // src: GUESS (confidence: low) (read off the code: a1 -> Struct_1405137e0)
-    volatile long* statePtr = (volatile long*)&a2->unk0C;
+void BSResource::ProcessPendingRequest(Struct_1405137e0* owner /* src: GUESS (low) */, Struct_140514060* request /* src: GUESS (low) */) {
+    SKD_FN(140514060);  // src: GUESS (confidence: low) (read off the code: owner -> Struct_1405137e0)
+    volatile long* statePtr = (volatile long*)&request->unk0C;
     long state = *statePtr;
     bool cancelled = false;
     uint32_t kind;
@@ -2937,19 +2938,19 @@ void BSResource::ProcessPendingRequest(Struct_1405137e0* a1, Struct_140514060* a
         }
     }
 
-    BSResourceCacheSlot* node = (BSResourceCacheSlot*)a2->unk10;
+    BSResourceCacheSlot* node = (BSResourceCacheSlot*)request->unk10;
     uint32_t spin = 0;
-    a2->unk10 = nullptr;
+    request->unk10 = nullptr;
     char* name = (char*)node->name;
     int failed = 1;
 
     {
         RefPtr outRef;
         if (kind == 0x10000000) {
-            failed = sub_1405144f0(a1, a2, name, a1->unk160, &outRef.p);
+            failed = sub_1405144f0(owner, request, name, owner->unk160, &outRef.p);
         } else {
-            RefPtr tmp((RefTarget*)a2->unk20);
-            ((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&a2->unk20, &tmp.p, &outRef.p);
+            RefPtr tmp((RefTarget*)request->unk20);
+            ((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&request->unk20, &tmp.p, &outRef.p);
         }
 
         if (outRef.p) {
@@ -2960,12 +2961,12 @@ void BSResource::ProcessPendingRequest(Struct_1405137e0* a1, Struct_140514060* a
                 if (vfunc(outRef.p, &fallbackStr.s))
                     name = fallbackStr.s;
             }
-            sub_140513320(a1, &outRef.p, name, node, (BGSTerrainChunk*)a2);
+            sub_140513320(owner, &outRef.p, name, node, (BGSTerrainChunk*)request);
             failed = 0;
         }
     }
 
-    Struct_140514060_poolBase* poolBase = (Struct_140514060_poolBase*)&a1->unk168;
+    Struct_140514060_poolBase* poolBase = (Struct_140514060_poolBase*)&owner->unk168;
     if ((char*)node >= (char*)poolBase && (char*)node < (char*)&poolBase->unk5000) {
         BSFixedString_Release(&*(char**)&node->name);
         ReleasePooledNodeRef((NiRefObject*)node->node);
@@ -3895,6 +3896,7 @@ unsigned BSResource::RegisterLocation_140ecd6d0(s64 unusedArg /* src: GUESS (hig
 }
 
 // sub_140ed0f10  name: BSResource::RegisterPathHash  // src: GUESS (confidence: medium) (hashes path string to QWORD key, binary-searches sorted array at +0x18, inserts only if absent; call)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ed0f10: lower/upper-bound search of QWORD key in sorted array at a1+0x18; inserts via sub_140ce0ab0 if absent.
 // static
 void BSResource::RegisterPathHash(void* self__p, void* src /* src: GUESS (medium) */) {
@@ -3909,22 +3911,22 @@ void BSResource::RegisterPathHash(void* self__p, void* src /* src: GUESS (medium
     unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
     int count = arr->unk10;  // src: GUESS (medium)
     if (count) {
-        int lo2 = 0;  // src: GUESS (low)
+        int lowIndex = 0;  // src: GUESS (low)
         int hi = count - 1;  // src: GUESS (low)
         // binary search for an existing entry with the same key
-        while (foundIdx == 0xFFFFFFFF && lo2 <= hi) {
-            unsigned mid = lo2 + ((hi - lo2) >> 1);  // src: GUESS (low)
+        while (foundIdx == 0xFFFFFFFF && lowIndex <= hi) {
+            unsigned mid = lowIndex + ((hi - lowIndex) >> 1);  // src: GUESS (low)
             if (key.v > ((unsigned long long*)arr->unk00)[(unsigned long long)mid]) {
-                lo2 = mid + 1;
+                lowIndex = mid + 1;
             } else if (key.v >= ((unsigned long long*)arr->unk00)[(unsigned long long)mid]) {
-                foundIdx = lo2 + ((hi - lo2) >> 1);
+                foundIdx = lowIndex + ((hi - lowIndex) >> 1);
                 found = true;
             } else {
                 hi = mid - 1;
             }
         }
         if (foundIdx == 0xFFFFFFFF)
-            foundIdx = lo2;
+            foundIdx = lowIndex;
     } else {
         foundIdx = 0;
     }
@@ -3934,16 +3936,16 @@ void BSResource::RegisterPathHash(void* self__p, void* src /* src: GUESS (medium
     if (result == 0xFFFFFFFF) {
         unsigned insertIdx = 0xFFFFFFFF;  // src: GUESS (medium) insertion position
         if (count) {
-            int hi2 = count - 1;  // src: GUESS (low)
+            int highIndex = count - 1;  // src: GUESS (low)
             // second search for the insertion position when no match was found
-            while (insertIdx == 0xFFFFFFFF && insLo <= hi2) {
-                unsigned mid2 = insLo + ((hi2 - insLo) >> 1);  // src: GUESS (low)
+            while (insertIdx == 0xFFFFFFFF && insLo <= highIndex) {
+                unsigned mid2 = insLo + ((highIndex - insLo) >> 1);  // src: GUESS (low)
                 if (key.v > ((unsigned long long*)arr->unk00)[(unsigned long long)mid2]) {
                     insLo = mid2 + 1;
                 } else if (key.v >= ((unsigned long long*)arr->unk00)[(unsigned long long)mid2]) {
-                    insertIdx = insLo + ((hi2 - insLo) >> 1);
+                    insertIdx = insLo + ((highIndex - insLo) >> 1);
                 } else {
-                    hi2 = mid2 - 1;
+                    highIndex = mid2 - 1;
                 }
             }
             if (insertIdx == 0xFFFFFFFF) {

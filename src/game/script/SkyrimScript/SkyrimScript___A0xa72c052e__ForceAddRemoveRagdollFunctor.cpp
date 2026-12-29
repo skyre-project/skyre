@@ -162,7 +162,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 // sub_140a43770  name: SkyrimScript::`anonymous namespace'::ForceAddRemoveRagdollFunctor::operator()  // src: LE_MAP (??RForceAddRemoveRagdollFunctor@?A0xfa5e5c7d@SkyrimScript@@UAE?AVVariable@BSScript@@XZ, matched by unique string "Object Reference cannot be found, cannot add/rem...")
 // sub_140a43770: adds or removes an object reference's ragdoll to/from the world via its animation graph manager
-unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::sub_140a43770(unsigned long long* a2 /* src: GUESS (low) (out result buffer) */) {
+unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::sub_140a43770(unsigned long long* result /* src: GUESS (low) (out result buffer) */) {
     SKD_FN(140a43770);
     RefGuard ref((unsigned*)&this->refHandle[0]);  // src: GUESS (medium) (object reference guard)
     if (ref.p) {
@@ -206,11 +206,11 @@ unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::su
     }
 
     Opaque_140a43770_src* src = (Opaque_140a43770_src*)BSScript_GetNoneVariable();  // src: GUESS (medium) (source value for result)
-    *a2 = 0;
-    *(unsigned*)a2 = 0;
-    a2[1] = 0;
-    BSScript_Variable_Assign(a2, (unsigned long long*)src);
-    return a2;
+    *result = 0;
+    *(unsigned*)result = 0;
+    result[1] = 0;
+    BSScript_Variable_Assign(result, (unsigned long long*)src);
+    return result;
 }
 
 // sub_140a43b40  name: SkyrimScript::`anonymous namespace'::ForceAddRemoveRagdollFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)

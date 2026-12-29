@@ -32,7 +32,7 @@ struct BSNavmeshSearchHideFilter : public BSNavmeshSearchFilters {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSNavmeshSearchHideFilter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404ee750
-    SKD_METHOD bool CanCrossEdge_1404ee7d0(float* a2, float* a3); // sub_1404ee7d0
+    SKD_METHOD bool CanCrossEdge_1404ee7d0(float* edge /* src: GUESS (medium) */, float* score /* src: GUESS (medium) */); // sub_1404ee7d0
 };
 
 static_assert(sizeof(BSNavmeshSearchHideFilter) == 0x1C8, "BSNavmeshSearchHideFilter layout");

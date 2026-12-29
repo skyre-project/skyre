@@ -139,6 +139,7 @@ static_assert(sizeof(TwoArrays) == 0x30, "temporary record");
 }
 
 // sub_141228190  name: MovementAgentPathFollowerFlight::SetNewPath  // src: FO4_PDB (order: between 141227fb0 and 141228840; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 487, here 580)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141228190: updates refcounted pointers at +0x20/+0x28 under lock +0x80 and computes path distance at +0x30
 void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src20__p, volatile long** src28 /* src: GUESS (medium) */) {
     SKD_FN(141228190);
@@ -195,11 +196,11 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
     self->unk18 = 1;
     *(uint32_t*)&self->unk30 = 0;
 
-    float* p20 = (float*)self->unk20;  // src: GUESS (medium)
-    if (p20) {
-        Struct_141228190_p28* p28 = (Struct_141228190_p28*)self->unk28;  // src: GUESS (medium)
-        if (p28) {
-            uint32_t count = p28->unkA0;  // src: GUESS (medium)
+    float* solution = (float*)self->unk20;  // src: GUESS (medium)
+    if (solution) {
+        Struct_141228190_p28* pathRecord = (Struct_141228190_p28*)self->unk28;  // src: GUESS (medium)
+        if (pathRecord) {
+            uint32_t count = pathRecord->unkA0;  // src: GUESS (medium)
             bool keepGoing = count > 1;  // src: GUESS (medium)
             uint32_t i = 0;  // src: GUESS (medium)
             if (count != 1) {
@@ -207,7 +208,7 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
                     if (!keepGoing) {
                         break;
                     }
-                    char* base = (char*)p28->unk90;  // src: GUESS (medium)
+                    char* base = (char*)pathRecord->unk90;  // src: GUESS (medium)
                     float* prev = (float*)&((Struct_141228190_base_el*)base)[(uint64_t)i];  // src: GUESS (medium)
                     ++i;
                     float* curr = (float*)&((Struct_141228190_base_el*)base)[(uint64_t)i];  // src: GUESS (medium)
@@ -222,13 +223,13 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
                     self->unk30 = dist + self->unk30;
 
                     bool match;  // src: GUESS (medium)
-                    if (cx == p20[0x16] && cy == p20[0x17] && cz == p20[0x18]) {
+                    if (cx == solution[0x16] && cy == solution[0x17] && cz == solution[0x18]) {
                         match = true;
                     } else {
                         match = false;
                     }
                     keepGoing = match ? false : keepGoing;
-                } while (i < p28->unkA0 - 1);
+                } while (i < pathRecord->unkA0 - 1);
             }
         }
     }

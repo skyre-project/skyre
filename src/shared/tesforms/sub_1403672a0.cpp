@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_1403672a0_threadBlock) == 0x628, "Struct_1403672a0_t
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" char sub_1403672a0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* off /* src: GUESS (low) */) {
+extern "C" char sub_1403672a0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* off /* src: GUESS (low) */) {
     unsigned int aliasId = 0xFFFFFFFF;  // src: GUESS (medium) resolved by sub_140344ca0, passed on to ForceRefIntoAlias
-    if (!Script_ParseParameters(self, (char*)data, off, a3, a4, a5, a6, &aliasId))
+    if (!Script_ParseParameters(self, (char*)data, off, reference, secondRef, scriptObj, locals, &aliasId))
         return 0;
     unsigned tlsSlot = g_tls_index;  // src: GUESS (low)
     Opaque_1403672a0_tlsArray* tlsArray = (Opaque_1403672a0_tlsArray*)__readgsqword(0x58);  // src: GUESS (low)
@@ -37,8 +37,8 @@ extern "C" char sub_1403672a0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     // thread block slot 0x620 holds the quest pointer being checked
     TESQuest* quest = (TESQuest*)threadBlock->unk620;  // src: GUESS (low)
     if (quest && (*(unsigned char*)&quest->data.flags & 1) && !(*(unsigned char*)&quest->data.flags & 0x80) && !quest->promoteTask) {
-        if (a3)
-            quest->ForceRefIntoAlias(aliasId, a3);  // src: GUESS (low)
+        if (reference)
+            quest->ForceRefIntoAlias(aliasId, reference);  // src: GUESS (low)
     }
     return 1;
 }

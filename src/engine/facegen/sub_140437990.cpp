@@ -54,6 +54,7 @@ struct Guard {
 typedef unsigned long long (*Sub438cd0Fn)(char*, char*);
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140437990(FaceGenMorphEntry* morphData /* src: GUESS (low) */, BSDynamicTriShape* target /* src: GUESS (medium) */, float scale /* src: GUESS (high) */) {
     if (!target)
         return;
@@ -70,8 +71,8 @@ extern "C" void sub_140437990(FaceGenMorphEntry* morphData /* src: GUESS (low) *
         return;
 
     u64 vertCount = mesh->vertexCount;  // src: GUESS (medium)
-    Guard g1;  // src: GUESS (low)
-    u64 morphVerts = ((Sub438cd0Fn)(void*)BSFaceGenBaseMorphExtraData_AccessBaseVerts)((char*)extra, (char*)g1.slot);  // src: GUESS (low)
+    Guard morphGuard;  // src: GUESS (low)
+    u64 morphVerts = ((Sub438cd0Fn)(void*)BSFaceGenBaseMorphExtraData_AccessBaseVerts)((char*)extra, (char*)morphGuard.slot);  // src: GUESS (low)
     u64 baseVerts = BSDynamicTriShape_LockDynamicDataForRead(mesh);  // src: GUESS (medium)
     MemoryManager* mgr = (MemoryManager*)MemoryManager_func_0b9b0();  // src: GUESS (medium)
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(mgr, nullptr);  // src: GUESS (medium)

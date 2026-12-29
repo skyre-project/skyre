@@ -5,6 +5,6 @@
 struct BSImagespaceShaderBlur5;
 extern "C" BSImagespaceShaderBlur5* BSImagespaceShaderBlur5_delete(BSImagespaceShaderBlur5* a1, char a2);  // 141507e40
 
-extern "C" BSImagespaceShaderBlur5* sub_141507138(NiBoneMatrixSetterI* a1, char a2) {
-    return BSImagespaceShaderBlur5_delete((BSImagespaceShaderBlur5*)((char*)a1 - 0x10), a2);
+extern "C" BSImagespaceShaderBlur5* sub_141507138(NiBoneMatrixSetterI* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return BSImagespaceShaderBlur5_delete((BSImagespaceShaderBlur5*)((char*)subobject - 0x10), deleteFlags);
 }

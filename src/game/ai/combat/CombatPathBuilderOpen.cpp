@@ -52,6 +52,7 @@ CombatPathBuilderOpen* CombatPathBuilderOpen::Construct(void** initArg /* src: G
 }
 
 // sub_1408e16b0  name: CombatPathBuilderOpen::BuildPathStep  // src: LE_MAP (?BuildPathStep@CombatPathBuilderOpen@@MAEXXZ, matched by vtable slot 0x3 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@ +10 more)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Dispatch on this+0x4C/+0x48 state: runs sub_1408e18b0 or updates state via sub_1408de880 / sub_1408def00 / sub_1408de410 with a scrap-array guard.
 void CombatPathBuilderOpen::Update() {
     SKD_FN(1408e16b0);
@@ -68,16 +69,16 @@ void CombatPathBuilderOpen::Update() {
     }
     if (BSPathingLocation_HasNavMeshData(&this->startLocation[0]))
         return;
-    // ONE 0x28 BSScrapArray (retail rsp0-0x30): head v3 + size block g at +0x18 (rsp0-0x18); sub_1408def00 /
+    // ONE 0x28 BSScrapArray (retail rsp0-0x30): head scrapHead + size block g at +0x18 (rsp0-0x18); sub_1408def00 /
     // sub_1408de410 read and grow the size at +0x18
     struct {
         V3 v3;
         ScrapGuard g;
     } sa;  // src: GUESS (medium) scrap array backing storage
-    V3& v3 = sa.v3;  // src: GUESS (medium) array head
-    v3.lo = 0;
-    v3.hi = 0;
-    v3.n = 0;
+    V3& scrapHead = sa.v3;  // src: GUESS (medium) array head
+    scrapHead.lo = 0;
+    scrapHead.hi = 0;
+    scrapHead.n = 0;
     ScrapGuard& g = sa.g;  // src: GUESS (medium) size block guard
     if (CombatPathBuilder_FindCloseEdges(this, &this->startLocation[0], *(float*)fCombatPathingStartRayCastPathDistance, &sa)) {
         unsigned char res = sub_1408de410(&this->rayCastPathRequest, &this->startLocation[0], &sa);  // src: GUESS (low) call result
@@ -85,7 +86,7 @@ void CombatPathBuilderOpen::Update() {
     } else {
         this->state = 4;
     }
-    if (v3.hi) {
+    if (scrapHead.hi) {
         BSScrapArrayAllocator_Deallocate((ScrapArray*)&sa);
         *(int*)g.buf = 0;
     }

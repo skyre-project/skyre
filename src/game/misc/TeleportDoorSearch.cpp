@@ -365,17 +365,18 @@ TeleportDoorSearch* TeleportDoorSearch::Construct() {
 }
 
 // sub_1404e4820  name: TeleportDoorSearch::~TeleportDoorSearch  // src: GUESS (confidence: high) (restores vtable, tears down +0x1c0/+0x168 members, then tail-calls AStarSearch base destructor)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404e4820 -- destructor of TeleportDoorSearch: restore its vtable, tear down the +0x1c0 {A,B} pair, the +0x168 member,
 // then chain to the AStarSearch base destructor (sub_1404e5920, tail call).
 void TeleportDoorSearch::Destruct() {
     SKD_FN(1404e4820);
     *(void**)this = vtbl_1418ddd20;
     {
-        MemG m0;
-        m0.o = (char*)this;
-        PairG p0;
-        p0.a.o = (char*)this;
-        p0.b.o = (char*)this;
+        MemG memGuard;
+        memGuard.o = (char*)this;
+        PairG pairGuard;
+        pairGuard.a.o = (char*)this;
+        pairGuard.b.o = (char*)this;
     }
     this->Destruct_1404e5920();
 }

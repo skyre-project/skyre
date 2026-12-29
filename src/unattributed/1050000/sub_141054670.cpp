@@ -62,6 +62,7 @@ extern "C" float bhkRigidBody_GetInverseMass(hkpMotion* p);  // 140b4f4b0
 extern "C" void hkpRigidBody_setMass(void* p, float v);  // 140b4cdd0
 extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src: GUESS (low) */, float* scale_ptr /* src: GUESS (low) */);
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src: GUESS (low) */, float* scale_ptr /* src: GUESS (low) */) {
     unsigned long long ret = 0;  // src: GUESS (medium) accumulated early-out flag
     if (owner == 0) return 0;
@@ -88,11 +89,11 @@ extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src
                 if (payload_scalar > 0.0f) {
                     float scale = *scale_ptr;  // src: GUESS (medium) caller-supplied multiplier
                     ref_target = (Struct_141054670_ref_target*)*(char**)&coll_obj->referencedObject;
-                    void* o2 = (ref_target == 0) ? (void*)0 : hkpRigidBody_getStoredDynamicMotion(ref_target);  // src: GUESS (low) override object
-                    if (ref_target == 0 || o2 == 0) {
+                    void* motion = (ref_target == 0) ? (void*)0 : hkpRigidBody_getStoredDynamicMotion(ref_target);  // src: GUESS (low) override object
+                    if (ref_target == 0 || motion == 0) {
                         if (ref_target != 0) hkpRigidBody_setMass(ref_target, payload_scalar * scale);
                     } else {
-                        ((void (*)(void*, float))((void**)*(void**)o2)[3])(o2, payload_scalar * scale);
+                        ((void (*)(void*, float))((void**)*(void**)motion)[3])(motion, payload_scalar * scale);
                     }
                 }
             }

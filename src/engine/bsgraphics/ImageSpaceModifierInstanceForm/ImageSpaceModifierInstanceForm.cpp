@@ -591,11 +591,12 @@ L19:
 }
 
 // sub_1402a4270  name: ImageSpaceModifierInstanceForm::UpdateCrossFade  // src: FO4_PDB (?UpdateCrossFade@ImageSpaceModifierInstanceForm@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 7.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402a4270: per-frame blend of two cached refs with decaying timer; updates list at mgr+0x108
 // static
 long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2__p) {
     SKD_FN(1402a4270);
-    Struct_1402a4270_a2* a2 = (Struct_1402a4270_a2*)a2__p;
+    Struct_1402a4270_a2* previous = (Struct_1402a4270_a2*)a2__p;
     volatile long* heldRef = (volatile long*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;  // src: GUESS (medium) cached ref held for this frame
     long long returnValue = 0;  // src: GUESS (low) return value, the second cached ref or 0
     if (ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance || ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance) {
@@ -628,9 +629,9 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
             firstNode = (Struct_1402a4270_firstNode*)*(void***)&g_tes->activeImageSpaceModifiers.next;
             if (firstNode || listHead->unk00) {
                 cursor = (Struct_1402a4270_cursor*)&g_tes->activeImageSpaceModifiers;
-                a2 = (Struct_1402a4270_a2*)&g_tes->activeImageSpaceModifiers;
+                previous = (Struct_1402a4270_a2*)&g_tes->activeImageSpaceModifiers;
                 while (cursor->unk00 != (void*)heldRef) {
-                    a2 = (Struct_1402a4270_a2*)cursor;
+                    previous = (Struct_1402a4270_a2*)cursor;
                     cursor = (Struct_1402a4270_cursor*)cursor->unk08;
                     if (!cursor)
                         goto LABEL_24;
@@ -641,7 +642,7 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
                         if (held) {
                             listHead->unk00 = nullptr;
                             if (_InterlockedExchangeAdd(held + 2, 0xFFFFFFFF) == 1)
-                                ((void (*)(volatile long*, long long))(*(const NiRefObject_vtbl**)held)->DeleteThis)(held, (long long)a2);  // class: GUESS (confidence: high) (read, not recorded)
+                                ((void (*)(volatile long*, long long))(*(const NiRefObject_vtbl**)held)->DeleteThis)(held, (long long)previous);  // class: GUESS (confidence: high) (read, not recorded)
                         }
                         goto LABEL_24;
                     }
@@ -650,7 +651,7 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
                     firstNode->unk08 = nullptr;
                     cursor = (Struct_1402a4270_cursor*)firstNode;
                 } else {
-                    a2->unk08 = (long long)cursor->unk08;
+                    previous->unk08 = (long long)cursor->unk08;
                     cursor->unk08 = nullptr;
                 }
                 BSSimpleList_delete_a5460(cursor, 1);
@@ -658,7 +659,7 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
         }
     LABEL_24:
         if (heldRef && _InterlockedExchangeAdd(heldRef + 2, 0xFFFFFFFF) == 1)
-            ((void (*)(volatile long*, long long, void**))(*(const NiRefObject_vtbl**)heldRef)->DeleteThis)(heldRef, (long long)a2, (void**)listHead);  // class: GUESS (confidence: high) (read, not recorded)
+            ((void (*)(volatile long*, long long, void**))(*(const NiRefObject_vtbl**)heldRef)->DeleteThis)(heldRef, (long long)previous, (void**)listHead);  // class: GUESS (confidence: high) (read, not recorded)
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = nullptr;
         goto LABEL_29;
     }

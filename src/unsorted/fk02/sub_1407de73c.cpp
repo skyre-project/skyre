@@ -4,6 +4,6 @@
 
 extern "C" void* ArrowProjectile_dtor_de750(void* a1, char a2);  // 1407de750
 
-extern "C" ArrowProjectile* sub_1407de73c(char* a1, char a2) {
-    return (ArrowProjectile*)ArrowProjectile_dtor_de750(a1 - 0x38, a2);
+extern "C" ArrowProjectile* sub_1407de73c(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return (ArrowProjectile*)ArrowProjectile_dtor_de750(subobject - 0x38, deleteFlags);
 }

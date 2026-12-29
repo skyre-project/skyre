@@ -62,7 +62,7 @@ struct BSLightingShaderMaterialEye : public BSLightingShaderMaterialBase {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSLightingShaderMaterialEye* Construct(); // sub_1415250e0
     SKD_METHOD void* Destruct();                        // sub_1415251a0
-    SKD_METHOD long long OnLoadTextureSet(void* arg1 /* src: GUESS (low) */, volatile long* newTextureSet /* src: GUESS (medium) */);           // sub_1415254c0
+    SKD_METHOD long long OnLoadTextureSet(void* loadContext /* src: GUESS (low) */, volatile long* newTextureSet /* src: GUESS (medium) */);           // sub_1415254c0
     SKD_METHOD __int64 ReceiveValuesFromRootMaterial(char a_skinned /* src: GUESS (high) */, char a_rimLighting /* src: GUESS (high) */, char a_softLighting /* src: GUESS (high) */, unsigned char a_backLighting /* src: GUESS (high) */, char a_MSN /* src: GUESS (high) */, void* a_extra7 /* src: GUESS (low) forwarded untouched to base */, void* a_extra8 /* src: GUESS (low) forwarded untouched to base */);           // sub_141525640
     SKD_METHOD BSLightingShaderMaterialEye* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141528d90
 };

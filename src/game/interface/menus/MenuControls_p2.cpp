@@ -197,34 +197,35 @@ void MenuControls::RegisterHandler(MenuEventHandler* entry /* src: GUESS (high) 
 }
 
 // sub_14095f580  name: MenuControls::UnregisterHandler  // src: LE_MAP (?UnregisterHandler@MenuControls@@QAEXPAVMenuEventHandler@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 2.8 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BSTArray remove-by-value / deferred-remove helper (sub_14095f580)
-void MenuControls::UnregisterHandler(MenuEventHandler* a2) {
+void MenuControls::UnregisterHandler(MenuEventHandler* eventHandler /* src: GUESS (medium) */) {
     SKD_FN(14095f580);
     MenuControls* const self_ = this;
     if (!this->isProcessing) {
         unsigned foundIndex = 0xFFFFFFFFu;  // src: GUESS (confidence: medium)
         unsigned handlerCount = self_->handlers.size;  // src: GUESS (confidence: medium)
-        unsigned v6 = 0;
+        unsigned scanIndex = 0;
         if (handlerCount) {
             do {
                 if (foundIndex != 0xFFFFFFFFu)
                     break;
-                foundIndex = v6;
-                if (((void*)self_->handlers.items[v6]) != (void*)a2)
+                foundIndex = scanIndex;
+                if (((void*)self_->handlers.items[scanIndex]) != (void*)eventHandler)
                     foundIndex = 0xFFFFFFFFu;
-                v6++;
-            } while (v6 < handlerCount);
+                scanIndex++;
+            } while (scanIndex < handlerCount);
             if (foundIndex == 0xFFFFFFFFu)
                 return;
             unsigned t = handlerCount - foundIndex - 1;
-            unsigned v9 = t < 1u ? t : 1u;
-            BSTArrayBase_MoveItems(&this->handlers.size, (char*)self_->handlers.data, foundIndex, handlerCount - v9, v9, 8);
+            unsigned moveCount = t < 1u ? t : 1u;
+            BSTArrayBase_MoveItems(&this->handlers.size, (char*)self_->handlers.data, foundIndex, handlerCount - moveCount, moveCount, 8);
             --self_->handlers.size;
         }
     } else {
-        a2->registered = 0;
+        eventHandler->registered = 0;
         Elem e;
-        e.p = a2;
+        e.p = eventHandler;
         e.f = 0;
         Functor f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

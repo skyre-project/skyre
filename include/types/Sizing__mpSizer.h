@@ -87,11 +87,11 @@ struct Sizing__mpSizer : public UI_element {
     SKD_METHOD void sub_1415f96c0();                    // sub_1415f96c0
     SKD_METHOD long long CalculateSize(unsigned arg2 /* src: GUESS (low) */, unsigned arg3 /* src: GUESS (low) */); // sub_1415f97d0
     SKD_METHOD __int64 sub_1415f9800(int flags /* src: GUESS (low) */, int value /* src: GUESS (low) */); // sub_1415f9800
-    SKD_METHOD long long sub_1415f9840(unsigned a2);    // sub_1415f9840
+    SKD_METHOD long long sub_1415f9840(unsigned flags /* src: GUESS (low) */);    // sub_1415f9840
     SKD_METHOD long long SetSize(int value /* src: GUESS (medium) */); // sub_1415f9870
     SKD_METHOD char* InsertSizeNode(unsigned int insertIndex /* src: GUESS (high) */, float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, int keyA /* src: GUESS (low) */, int keyB /* src: GUESS (low) */, int keyC /* src: GUESS (low) */); // sub_1415f98a0
     SKD_METHOD char* AddEntry(float valueX /* src: GUESS (low) */, float valueY /* src: GUESS (low) */, int kindA /* src: GUESS (low) */, int slotA /* src: GUESS (low) */, int slotB /* src: GUESS (low) */); // sub_1415f9ad0
-    SKD_METHOD long long AddRecord(char* src /* src: GUESS (low) */, int tag /* src: GUESS (low) */, int field8 /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_1415f9ba0
+    SKD_METHOD long long AddRecord(char* src /* src: GUESS (low) */, int tag /* src: GUESS (low) */, int extraId /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_1415f9ba0
     SKD_METHOD Sizing__mpSizer* Sizing(void* parent /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */, void* rect__p); // sub_1415f9c70
     SKD_METHOD void** FindEntryByKey(void* a2__p);      // sub_1415f9340
     SKD_METHOD void* PointerVector_GetAt(unsigned int index); // sub_1415f9380

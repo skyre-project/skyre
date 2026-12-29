@@ -180,7 +180,7 @@ struct NiPathInterpolator : public NiKeyBasedInterpolator {
     static SKD_METHOD NiPathInterpolator* CreateObject(); // sub_140f64e20
     SKD_METHOD void ReplacePathKeys(float* values /* src: GUESS (low) */, unsigned count /* src: GUESS (medium) */, int channel /* src: GUESS (medium) */); // sub_140f65430
     SKD_METHOD uint32_t GetKeyType_140f65800(uint16_t index); // sub_140f65800
-    SKD_METHOD uint32_t GetKeyContent_140f65830(uint16_t a2); // sub_140f65830
+    SKD_METHOD uint32_t GetKeyContent_140f65830(uint16_t typeIndex /* src: GUESS (high) */); // sub_140f65830
     SKD_METHOD void* GetKeyArray_140f65850(int16_t index); // sub_140f65850
     SKD_METHOD float* GetLoc(float time /* src: GUESS (high) */, unsigned* lowIdx /* src: GUESS (high) */, unsigned* highIdx /* src: GUESS (high) */, float* fraction /* src: GUESS (high) */); // sub_140f668d0
     static SKD_METHOD NiPathInterpolator* Create();     // sub_140f66d10

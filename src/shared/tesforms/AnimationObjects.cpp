@@ -508,19 +508,20 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
 }
 
 // sub_1407d8080  name: AnimationObjects::DrawAnimationObject  // src: LE_MAP (?DrawAnimationObject@AnimationObjects@@QAEXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@PAVTESObjectANIO@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407d8080: removes or unbinds a registered entry matching (*a2, a3) under spin-lock
-void AnimationObjects::DrawAnimationObject(unsigned int* a2, TESObjectANIO* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_1407d8080: removes or unbinds a registered entry matching (*handleKey, animObject) under spin-lock
+void AnimationObjects::DrawAnimationObject(unsigned int* handleKey /* src: GUESS (low) */, TESObjectANIO* animObject /* src: GUESS (low) */) {
     SKD_FN(1407d8080);
-    Container* a1 = (Container*)this;
+    Container* objectList = (Container*)this;
     TagScope tag(0x68);
-    SpinLockGuard guard(&a1->lock);
+    SpinLockGuard guard(&objectList->lock);
 
     unsigned int idx = 0;
-    if (a1->size > 0) {
-        Entry* data = a1->data;
-        unsigned int targetHandle = *a2;
-        while (data[idx].handle != targetHandle || data[idx].key != (uint64_t)a3) {
-            if (++idx >= a1->size) {
+    if (objectList->size > 0) {
+        Entry* data = objectList->data;
+        unsigned int targetHandle = *handleKey;
+        while (data[idx].handle != targetHandle || data[idx].key != (uint64_t)animObject) {
+            if (++idx >= objectList->size) {
                 return;
             }
         }
@@ -529,20 +530,20 @@ void AnimationObjects::DrawAnimationObject(unsigned int* a2, TESObjectANIO* a3) 
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&data[idx].handle, &refGuard.p);
         TESObjectREFR* obj = (TESObjectREFR*)refGuard.p;
         if (!obj) {
-            Entry* e = &a1->data[idx];
+            Entry* e = &objectList->data[idx];
             ReleaseRefObj(&e->ref18);
 
-            unsigned int rem = a1->size - idx - 1;
+            unsigned int rem = objectList->size - idx - 1;
             unsigned int moveCount = rem < 1 ? rem : 1;
-            sub_1407d9000(&a1->data, idx, 1);
-            BSTArrayBase_MoveItems(&a1->size, a1->data, idx, a1->size - moveCount, moveCount, 0x28);
-            --a1->size;
+            sub_1407d9000(&objectList->data, idx, 1);
+            BSTArrayBase_MoveItems(&objectList->size, objectList->data, idx, objectList->size - moveCount, moveCount, 0x28);
+            --objectList->size;
         } else {
             if (obj->Get3D2()) {
-                Entry* e = &a1->data[idx];
+                Entry* e = &objectList->data[idx];
                 if (e->ptr10) {
                     ReleaseRefObj(&e->ref18);
-                    ((Struct_1407d8080_data_ptr10*)a1->data[idx].ptr10)->unkF4 &= ~1u;
+                    ((Struct_1407d8080_data_ptr10*)objectList->data[idx].ptr10)->unkF4 &= ~1u;
                 } else {
                     e->flag20 = 1;
                 }

@@ -75,24 +75,25 @@ struct VarGuard {
 }
 
 // sub_140a2d790  name: BSScript::NativeFunction4<BSScript::StaticFunctionTag,void,bool,bool,float,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction4@UStaticFunctionTag@BSScript@@X_N_NMM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction4@UStaticFunctionTag@BSScript@@X_N_NMM@BSScript)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140a2d790: native-function thunk; reads (bool, bool, float, float) args and calls the function pointer at this+0x50, returns the cached none-variant.
 char NativeFunction4::MarshallAndDispatch_StaticFunctionTag(void* unusedArg2 /* src: GUESS (low) */, void* context /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, char* frame__p /* src: GUESS (high) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a2d790);
     unsigned argCount = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
-    bool arg0 = ArgBool((char*)frame, 0, argCount);  // src: GUESS (medium)
-    bool arg1 = ArgBool((char*)frame, 1, argCount);  // src: GUESS (medium)
-    float arg2 = 0, arg3 = 0;  // src: GUESS (medium)
+    bool isFirst = ArgBool((char*)frame, 0, argCount);  // src: GUESS (medium)
+    bool isSecond = ArgBool((char*)frame, 1, argCount);  // src: GUESS (medium)
+    float firstFloat = 0, arg3 = 0;  // src: GUESS (medium)
     if (frame->size > 2) {
         Struct_140a2d790_variant2* variant2 = (Struct_140a2d790_variant2*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 2, argCount);  // src: GUESS (medium)
-        if (VType(variant2->unk00) == 4) arg2 = variant2->unk08;
+        if (VType(variant2->unk00) == 4) firstFloat = variant2->unk08;
     }
     if (frame->size > 3) {
         Struct_140a2d790_variant2* variant3 = (Struct_140a2d790_variant2*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 3, argCount);  // src: GUESS (medium)
         if (VType(variant3->unk00) == 4) arg3 = variant3->unk08;
     }
     // Forward the decoded args to the native function stored at this+0x50.
-    (*(void (**)(void*, unsigned, long long, bool, bool, float, float))(&this->stub))(context, flags, 0, arg0, arg1, arg2, arg3);
+    (*(void (**)(void*, unsigned, long long, bool, bool, float, float))(&this->stub))(context, flags, 0, isFirst, isSecond, firstFloat, arg3);
     Epilogue(result);
     return 1;
 }

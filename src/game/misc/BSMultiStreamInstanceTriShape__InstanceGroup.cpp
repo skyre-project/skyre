@@ -86,7 +86,7 @@ static_assert(__builtin_offsetof(DerivedBound, vecA) == 0x1C && __builtin_offset
 }
 
 // sub_140fe4070  name: BSMultiStreamInstanceTriShape::InstanceGroup::InstanceGroup  // src: FO4_PDB (??0InstanceGroup@BSMultiStreamInstanceTriShape@@QEAA@AEBVNiPoint3@@0_NIIPEAVBSIStream@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 25.7, gap 20.4)
-BSMultiBoundAABB* BSMultiStreamInstanceTriShape__InstanceGroup::InstanceGroup(int* centerIn /* src: GUESS (medium) */, int* sizeIn /* src: GUESS (medium) */, char flag /* src: GUESS (low) */, int field48 /* src: GUESS (low) */, int count4C /* src: GUESS (low) */, char* buffer /* src: GUESS (medium) */, int scale /* src: GUESS (low) */) {
+BSMultiBoundAABB* BSMultiStreamInstanceTriShape__InstanceGroup::InstanceGroup(int* centerIn /* src: GUESS (medium) */, int* sizeIn /* src: GUESS (medium) */, char flag /* src: GUESS (low) */, int groupKey /* src: GUESS (low) */, int count4C /* src: GUESS (low) */, char* buffer /* src: GUESS (medium) */, int scale /* src: GUESS (low) */) {
     SKD_FN(140fe4070);
     BSMultiBoundAABB* self = (BSMultiBoundAABB*)this;
     self->Construct();
@@ -97,7 +97,7 @@ BSMultiBoundAABB* BSMultiStreamInstanceTriShape__InstanceGroup::InstanceGroup(in
     *(int*)&self->size.x = sizeIn[0];
     *(int*)&self->size.y = sizeIn[1];
     *(int*)&self->size.z = sizeIn[2];
-    ((BSMultiStreamInstanceTriShape__InstanceGroup*)self)->unk48 = field48;
+    ((BSMultiStreamInstanceTriShape__InstanceGroup*)self)->unk48 = groupKey;
     ((BSMultiStreamInstanceTriShape__InstanceGroup*)self)->unk4C = count4C;
     ((BSMultiStreamInstanceTriShape__InstanceGroup*)self)->unk50 = flag;
     unsigned byteCount = 2 * scale * count4C;  // size of the buffer to allocate (src: GUESS (low))
@@ -115,13 +115,14 @@ BSMultiBoundAABB* BSMultiStreamInstanceTriShape__InstanceGroup::InstanceGroup(in
 }
 
 // sub_140fe3fc0  name: BSMultiStreamInstanceTriShape::InstanceGroup::InstanceGroup  // src: FO4_PDB (??0InstanceGroup@BSMultiStreamInstanceTriShape@@QEAA@AEBVNiPoint3@@0_NIIPEAGI@Z, matched within its source file (tools: small pool), confidence: medium: score 17.0, gap 11.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fe3fc0: constructor setting vtbl_1418000e0, 2 vec3 bounds, counts/flag, and vfunc +0xF0 buffer
-void* BSMultiStreamInstanceTriShape__InstanceGroup::InstanceGroup_140fe3fc0(void* a2__p, void* a3__p, bool a4, int a5, int a6, void* a7__p, int a8) {
+void* BSMultiStreamInstanceTriShape__InstanceGroup::InstanceGroup_140fe3fc0(void* a2__p, void* a3__p, bool flag /* src: GUESS (medium) */, int a5, int instanceCount /* src: GUESS (medium) */, void* a7__p, int scale /* src: GUESS (medium) */) {
     SKD_FN(140fe3fc0);
-    BSMultiBoundAABB* a1 = (BSMultiBoundAABB*)this;
-    const Vec3* a2 = (const Vec3*)a2__p;
-    const Vec3* a3 = (const Vec3*)a3__p;
-    Opaque_140fe3fc0_a7* a7 = (Opaque_140fe3fc0_a7*)a7__p;
-    __assume(a1 != nullptr);
-    return new ((void*)a1) DerivedBound(a2, a3, a4, a5, a6, a7, a8);
+    BSMultiBoundAABB* boundObj = (BSMultiBoundAABB*)this;
+    const Vec3* center = (const Vec3*)a2__p;
+    const Vec3* size = (const Vec3*)a3__p;
+    Opaque_140fe3fc0_a7* buffer = (Opaque_140fe3fc0_a7*)a7__p;
+    __assume(boundObj != nullptr);
+    return new ((void*)boundObj) DerivedBound(center, size, flag, a5, instanceCount, buffer, scale);
 }

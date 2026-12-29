@@ -1179,6 +1179,7 @@ void AIProcess::Destruct() {
 }
 
 // sub_1406f0a20  name: AIProcess::SetupSpecialIdle  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406f0a20 - "activate reference" entry. Validates the ref/filters, resolves
 // the activating actor handle (default = player handle DAT_14219e55c when none
 // given), builds a stack BGSActionData (vtbl_1418058f8/08c0) and dispatches the
@@ -1451,9 +1452,10 @@ void AIProcess::RandomlyPlaySpecialIdles(Actor* target /* src: GUESS (high) */) 
 }
 
 // sub_1406f6720  name: AIProcess::Update3DModel_Impl  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406f6720 -- finalize activation of node param_2 on controller param_1 under TLS tag(0x68):
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1406f6720 -- finalize activation of node actor on controller param_1 under TLS tag(0x68):
 //   per the mode bits (sub_140724680), queue resources, fix up shadows, run the show pipeline.
-void AIProcess::Update3DModel_Impl(long long* param_2) {
+void AIProcess::Update3DModel_Impl(long long* actor /* src: GUESS (medium) */) {
     SKD_FN(1406f6720);
   if (this->high == nullptr) return;
   // TLS slot at +0x768 of the thread-local block holds the current task tag
@@ -1462,49 +1464,49 @@ void AIProcess::Update3DModel_Impl(long long* param_2) {
   unsigned savedTlsTag = *tlsTag;  // src: GUESS (low)
   *tlsTag = 0x68;
 
-  char handled = ModelLoader_IsReferenceQueued(ModelLoader_pInstance, param_2);  // src: GUESS (low)
+  char handled = ModelLoader_IsReferenceQueued(ModelLoader_pInstance, actor);  // src: GUESS (low)
   unsigned char modeBits;  // src: GUESS (medium) -- mode bitmask from sub_140724680
   if ((handled == '\0' || Main_bInMenuMode != '\0' || g_Main_Swap_flag != '\0') &&
       (modeBits = AIProcess_GetUpdate3DModelFlag(this)) != 0) {
     handled = TaskQueueInterface_ShouldUseTaskQueue();
     if (handled == '\0') {
       if ((modeBits & 0x20) != 0) {
-        if (param_2 != (long long*)(*(long long*)&TESObjectREFR_pPlayerRefr)) {
-          long long n = (long long)((Actor*)param_2)->Get3D2();
+        if (actor != (long long*)(*(long long*)&TESObjectREFR_pPlayerRefr)) {
+          long long n = (long long)((Actor*)actor)->Get3D2();
           ShadowSceneNode_RemoveObject(g_pMainShadowSceneNode, n, 1, 1);
           ShadowSceneNode_ProcessQueuedRemovals(g_pMainShadowSceneNode, 0);
         }
-        sub_14017fcd0(param_2, 0, 0);
-        ((Actor*)param_2)->Load3D(0);
-        if (ActorState_DoGetMoveModeBits((long long)(param_2 + 0x18), 0x400) != '\0')
-          ActorState_DoSetMoveMode((ActorState*)(param_2 + 0x18), 0);
-        if (((Struct_1406f6720_param_2*)param_2)->unk60 != 0) TESObjectCELL_AttachReference3D(((Struct_1406f6720_param_2*)param_2)->unk60, param_2, 0);
-        MagicUtilities_SendSwitchRaceComplete(param_2);
+        sub_14017fcd0(actor, 0, 0);
+        ((Actor*)actor)->Load3D(0);
+        if (ActorState_DoGetMoveModeBits((long long)(actor + 0x18), 0x400) != '\0')
+          ActorState_DoSetMoveMode((ActorState*)(actor + 0x18), 0);
+        if (((Struct_1406f6720_param_2*)actor)->unk60 != 0) TESObjectCELL_AttachReference3D(((Struct_1406f6720_param_2*)actor)->unk60, actor, 0);
+        MagicUtilities_SendSwitchRaceComplete(actor);
       }
-      long long* node = (long long*)((Actor*)param_2)->Get3D2();
+      long long* node = (long long*)((Actor*)actor)->Get3D2();
       if (node != 0) {
         if ((modeBits & 0xc) != 0) {
-          Struct_1406f6720_lVar9* lVar9 = (Struct_1406f6720_lVar9*)((NiObject*)node)->AsNode();
-          if (lVar9 != 0 && (lVar9 = (Struct_1406f6720_lVar9*)((TESObjectREFR*)param_2)->GetFaceNodeSkinned()) != 0 &&
-              lVar9->unk30 != 0) {
+          Struct_1406f6720_lVar9* faceNode = (Struct_1406f6720_lVar9*)((NiObject*)node)->AsNode();
+          if (faceNode != 0 && (faceNode = (Struct_1406f6720_lVar9*)((TESObjectREFR*)actor)->GetFaceNodeSkinned()) != 0 &&
+              faceNode->unk30 != 0) {
             sub_140727b00((long long)this, 0);
-            RecurseAndRemoveObjectsFromPalette((long long)lVar9, 0);
-            ShadowSceneNode_RemoveObject(g_pMainShadowSceneNode, (long long)lVar9, 1, 0);
-            long long* o = (long long*)lVar9->unk30;
-            ((NiNode*)o)->DetachChild2((NiAVObject*)lVar9);
+            RecurseAndRemoveObjectsFromPalette((long long)faceNode, 0);
+            ShadowSceneNode_RemoveObject(g_pMainShadowSceneNode, (long long)faceNode, 1, 0);
+            long long* o = (long long*)faceNode->unk30;
+            ((NiNode*)o)->DetachChild2((NiAVObject*)faceNode);
           }
-          TESNPC* t = (TESNPC*)(((Struct_1406f6720_param_2_b*)param_2)->unk40);  // src: GUESS (low) -- sub-object used by the shadow fix-up
+          TESNPC* t = (TESNPC*)(((Struct_1406f6720_param_2_b*)actor)->unk40);  // src: GUESS (low) -- sub-object used by the shadow fix-up
           if ((modeBits & 4) != 0) sub_1403c14a0(t);
           sub_14071fe60((long long)this);
           Struct_1406f6720_res* res = 0;  // src: GUESS (low) -- out-param filled by sub_1403c3b70
           TESNPC_InitHead(t, (long long**)&res, (unsigned long long)&this->high->faceGenGeomHandle.entry);
-          t->AttachHead((Actor*)param_2, (void**)&res);
+          t->AttachHead((Actor*)actor, (void**)&res);
           if (res != 0) {
-            char s18[8];
-            unsigned int* v = (unsigned int*)Actor_GetActorHandle(param_2, s18);
+            char handleBuf[8];
+            unsigned int* v = (unsigned int*)Actor_GetActorHandle(actor, handleBuf);
             res->unk15C = *v;
           }
-          long long h = (long long)((TESObjectREFR*)param_2)->Get3D1(false);
+          long long h = (long long)((TESObjectREFR*)actor)->Get3D1(false);
           BSShaderProperty_SetFadeNodeRecurse((long long*)res, h);
           if (res != 0) {
             if (_InterlockedExchangeAdd((long*)&res->unk08, -1) == 1)
@@ -1512,41 +1514,41 @@ void AIProcess::Update3DModel_Impl(long long* param_2) {
           }
         }
         if ((modeBits & 1) != 0) {
-          long long n = (long long)((Actor*)param_2)->Get3D2();
+          long long n = (long long)((Actor*)actor)->Get3D2();
           ShadowSceneNode_RemoveObject(g_pMainShadowSceneNode, n, 1, 0);
           ShadowSceneNode_ProcessQueuedRemovals(g_pMainShadowSceneNode, 0);
           bool restore = false;
           if ((modeBits & 2) != 0 && bBipedAnimUpdateSkins == '\0') { bBipedAnimUpdateSkins = 1; restore = true; }
-          TESObjectREFR_ReplaceModel(param_2);
+          TESObjectREFR_ReplaceModel(actor);
           if (restore) bBipedAnimUpdateSkins = 0;
-          Struct_1406f6720_lVar9* lVar9 = (Struct_1406f6720_lVar9*)((TESObjectREFR*)param_2)->GetFaceGenAnimationData();
-          if (lVar9 != 0) {
-            unsigned char u = ((long long (*)(void *, int))(*(const TESObjectREFR_vtbl**)param_2)->IsDead)(param_2, 0);
-            BSFaceGenAnimationData_ToggleCompositeEffect((long long)lVar9, u, 1);
-            lVar9 = (Struct_1406f6720_lVar9*)((TESObjectREFR*)param_2)->GetFaceNodeSkinned();
-            if (lVar9 != 0) lVar9->unk160 |= 0x100;
+          Struct_1406f6720_lVar9* faceNode = (Struct_1406f6720_lVar9*)((TESObjectREFR*)actor)->GetFaceGenAnimationData();
+          if (faceNode != 0) {
+            unsigned char u = ((long long (*)(void *, int))(*(const TESObjectREFR_vtbl**)actor)->IsDead)(actor, 0);
+            BSFaceGenAnimationData_ToggleCompositeEffect((long long)faceNode, u, 1);
+            faceNode = (Struct_1406f6720_lVar9*)((TESObjectREFR*)actor)->GetFaceNodeSkinned();
+            if (faceNode != 0) faceNode->unk160 |= 0x100;
           }
-          if (Actor_IsRefractive(param_2) == '\0') {
-            ((Actor*)param_2)->UpdateAlpha();
+          if (Actor_IsRefractive(actor) == '\0') {
+            ((Actor*)actor)->UpdateAlpha();
           } else {
-            long long vt = *param_2;
-            Struct_1406f6720_d* d = (Struct_1406f6720_d*)BaseExtraList_GetExtraByType_0x47(param_2 + 0xe);
+            long long vt = *actor;
+            Struct_1406f6720_d* d = (Struct_1406f6720_d*)BaseExtraList_GetExtraByType_0x47(actor + 0xe);
             // Actor::SetRefraction(bool, float): the amount goes in xmm2 (it was passed as an int in r8: garbage refraction)
-            ((void (*)(void *, bool, float))((const Actor_vtbl*)vt)->SetRefraction)(param_2, true, d->unk10);
+            ((void (*)(void *, bool, float))((const Actor_vtbl*)vt)->SetRefraction)(actor, true, d->unk10);
           }
-          BSFadeNode* n2 = (BSFadeNode*)((Actor*)param_2)->Get3D2();
-          Actor_InitLightingPropertyPtr(param_2, n2);
+          BSFadeNode* fadeRoot = (BSFadeNode*)((Actor*)actor)->Get3D2();
+          Actor_InitLightingPropertyPtr(actor, fadeRoot);
         }
       }
       if ((modeBits & 0x10) != 0)
-        TESObjectREFR_SetScale(param_2, (float)((Actor*)param_2)->refScale * 0.01f);  // src: GUESS (confidence: medium) (read off the code: member Actor)
-      long long h = (long long)((TESObjectREFR*)param_2)->Get3D1(false);
+        TESObjectREFR_SetScale(actor, (float)((Actor*)actor)->refScale * 0.01f);  // src: GUESS (confidence: medium) (read off the code: member Actor)
+      long long h = (long long)((TESObjectREFR*)actor)->Get3D1(false);
       BSShaderProperty_SetFlagRecurse(h, 0x28, 1, 0);
-      long long n = (long long)((Actor*)param_2)->Get3D2();
+      long long n = (long long)((Actor*)actor)->Get3D2();
       ShadowSceneNode_AddObject(g_pMainShadowSceneNode, n);
       AIProcess_ClearAll3DUpdateFlags((long long)this);
     } else {
-      TaskQueueInterface_PostRefMessage0x55(TaskQueueInterface_pInstance, param_2);
+      TaskQueueInterface_PostRefMessage0x55(TaskQueueInterface_pInstance, actor);
     }
   }
   *tlsTag = savedTlsTag;
@@ -1569,22 +1571,23 @@ void AIProcess::ClearMuzzleFlashes() {
 }
 
 // sub_1407197d0  name: AIProcess::ProcessWanderOneHour_High  // src: LE_MAP (?ProcessWanderOneHour_High@AIProcess@@AAE_NPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407197d0: pathing close-point request; refcounted temporaries, returns 0.
 char AIProcess::ProcessWanderOneHour_High(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(1407197d0);
     // ONE 0x140 path object (retail rsp+0x50): ctor sub_1404f2240 writes to +0x13b, dtor sub_1404e3290; rec60 = +0x10,
-    // o50 = +0x100 (location, destroyed by sub_1411b6ab0 rbp+0x50), f80/f84 = +0x130/+0x134 (read by sub_1404d7d70
+    // pathLocation = +0x100 (location, destroyed by sub_1411b6ab0 rbp+0x50), searchRadius/pathScore = +0x130/+0x134 (read by sub_1404d7d70
     // through slotF8 = &obj); they were separate locals
     struct { PathTmp tmp; char rec60[0xf0]; PathTmp o50; char o50tail[0x20]; float f80, f84; char tail[8]; } obj;  // src: GUESS (low)
     static_assert(sizeof(obj) == 0x140, "retail size");
     PathTmp& tmp = obj.tmp;   // src: GUESS (medium)
-    PathTmp& o50 = obj.o50;   // src: GUESS (medium)
+    PathTmp& pathLocation = obj.o50;   // src: GUESS (medium)
     char outBuf[48];         // src: GUESS (medium) (48-byte output of sub_1404d7300)
     char (&rec60)[0xf0] = obj.rec60;  // src: GUESS (medium)
     float pt[3];    // src: GUESS (medium) (NiPoint3: sub_14049a190 / sub_1404d7d70 write +8)
     void*** slotF8 = 0;  // src: GUESS (medium)
-    float& f80 = obj.f80;  // src: GUESS (medium)
-    float& f84 = obj.f84;  // src: GUESS (medium)
+    float& searchRadius = obj.f80;  // src: GUESS (medium)
+    float& pathScore = obj.f84;  // src: GUESS (medium)
 
     if (actor->parentCell) {
         TESPackage* pkg = this->GetPackageThatIsRunning();  // src: GUESS (medium)
@@ -1604,9 +1607,9 @@ char AIProcess::ProcessWanderOneHour_High(Actor* actor /* src: GUESS (medium) */
             void* pathResult = Pathing_MakePathingLocation_d7300(Pathing_pInstance, outBuf, pt, (char*)cellPtr);  // src: GUESS (medium)
             BSPathingLocation_assign((Rec*)rec60, (const Rec*)pathResult);
             BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)outBuf);
-            f80 = 32.0f;
+            searchRadius = 32.0f;
             unsigned scoreRaw = pkg->GetLocationRadius(actor);  // src: GUESS (low)
-            f84 = (float)(long long)scoreRaw;
+            pathScore = (float)(long long)scoreRaw;
             slotF8 = (void***)&tmp;
             _InterlockedIncrement(&tmp.rc);
             Pathing_pInstance->FindClosePoint((PathingQueryObject**)&slotF8, pt);
@@ -1620,7 +1623,7 @@ char AIProcess::ProcessWanderOneHour_High(Actor* actor /* src: GUESS (medium) */
             Actor_SetPathfindingGoal_a57e0(actor, pt, cellNow, zoneNow, 100.0f, nullptr);
             tmp.vt = BSPathfindingTemporary_PathingRequestClosePoint_vftable;
             _InterlockedDecrement(&tmp.rc);
-            BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&o50);
+            BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&pathLocation);
             PathingRequest_dtor((void**)&tmp);
         }
     }
@@ -2001,6 +2004,7 @@ void AIProcess::KnockParalyze(Actor* obj) {
 }
 
 // sub_1407237c0  name: AIProcess::KnockExplosion  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407237c0 -- handle an impact/activation at world point param_3 with magnitude param_4 against
 // the reference param_2 (process context param_1). Skips when globally suppressed (sub_1406e49e0). For
 // a non-physical target it only runs the "touch" path (flags on +0x3f, vfunc 0x4c8, sub_1406a03b0 ->
@@ -2027,19 +2031,19 @@ void AIProcess::KnockExplosion(long long* ref /* src: GUESS (medium) */, float* 
 
   this->ClearMuzzleFlashes();
   char local_res8[8];
-  char local_64[4];
+  char filterOut[4];
   if (((char(*)(long long*))(*(void**)(*(char**)ref + 0x628)))(ref) == 0) {
     Struct_1407237c0_body* body = (Struct_1407237c0_body*)Actor_GetCharController(ref);  // src: GUESS (medium)
-    float local_38, fStack_34;
+    float bodyX, fStack_34;
     // retail rsp0-0x20: a 16-byte vector (the callee stores all four lanes)
-    { alignas(16) float tmp[4]; ((void(*)(long long*, void*, int))(*(void**)(*(char**)body + 0x10)))((long long*)body, tmp, 1); local_38 = tmp[0]; fStack_34 = tmp[1]; }
-    float fVar8 = local_38 * 69.99125f - point[0];
-    float fVar7 = fStack_34 * 69.99125f - point[1];
-    float fVar9 = sq(fVar7 * fVar7 + fVar8 * fVar8);
-    if (fVar9 <= 1e-06f) { fVar8 = 0.0f; fVar7 = 0.0f; }
-    else { fVar9 = 1.0f / fVar9; fVar8 = fVar8 * fVar9; fVar7 = fVar7 * fVar9; }
-    fVar9 = fMagicExplosionIncorporealMult * (magnitude / fMagicExplosionPowerMax);
-    float pack[3] = { fVar8 * fVar9, fVar7 * fVar9, 0.0f };  // x, y, z (retail +0x129 stores 0 at +8; sub_141065f50 reads it)
+    { alignas(16) float tmp[4]; ((void(*)(long long*, void*, int))(*(void**)(*(char**)body + 0x10)))((long long*)body, tmp, 1); bodyX = tmp[0]; fStack_34 = tmp[1]; }
+    float offsetX = bodyX * 69.99125f - point[0];
+    float offsetY = fStack_34 * 69.99125f - point[1];
+    float distSq = sq(offsetY * offsetY + offsetX * offsetX);
+    if (distSq <= 1e-06f) { offsetX = 0.0f; offsetY = 0.0f; }
+    else { distSq = 1.0f / distSq; offsetX = offsetX * distSq; offsetY = offsetY * distSq; }
+    distSq = fMagicExplosionIncorporealMult * (magnitude / fMagicExplosionPowerMax);
+    float pack[3] = { offsetX * distSq, offsetY * distSq, 0.0f };  // x, y, z (retail +0x129 stores 0 at +8; sub_141065f50 reads it)
     bhkCharacterController_SetVelocityModifier((long long*)body, pack, fMagicExplosionIncorporealTime * (magnitude / fMagicExplosionPowerMax));
     return;
   }
@@ -2054,35 +2058,35 @@ void AIProcess::KnockExplosion(long long* ref /* src: GUESS (medium) */, float* 
   else
     root = (long long)TESObjectREFR_Get3D2((TESObjectREFR*)ref);
   if (*(long long*)((long long)this->middleHigh + 600) != 0) {
-    Struct_14018c870* filterInfo = (Struct_14018c870*)((Actor*)ref)->GetCollisionFilter((unsigned*)local_64);  // src: GUESS (medium) -- collision filter info
+    Struct_14018c870* filterInfo = (Struct_14018c870*)((Actor*)ref)->GetCollisionFilter((unsigned*)filterOut);  // src: GUESS (medium) -- collision filter info
     bhkRagdollPenetrationUtil_Initialize(*(long long*)((long long)this->middleHigh + 600), root, filterInfo->unk02);
   }
   Actor_SetHavokWeapon_c7cb0(ref, 0xffffffff);
   local_res8[0] = 0;
   sub_1406b7c40(ref + 7, local_res8);
-  // ONE 0x10 object {local_58; flag dword local_50 @+8} (retail rsp0-0x58): sub_1406b7e60 -> sub_140556020 reads +8
+  // ONE 0x10 object {lookupRef; flag dword lookupFlag @+8} (retail rsp0-0x58): sub_1406b7e60 -> sub_140556020 reads +8
   struct { long long a; unsigned b; } o58;
-  long long& local_58 = o58.a;
-  unsigned& local_50 = o58.b;
-  local_50 = 0;
+  long long& lookupRef = o58.a;
+  unsigned& lookupFlag = o58.b;
+  lookupFlag = 0;
   if (local_res8[0] == 0) {
     bhkWorld_SetMotion(root, 1, 1, 0, 1);
   } else {
     NiAVObject* node = TESObjectREFR_Get3D2((TESObjectREFR*)ref);  // src: GUESS (medium) -- collision root
     bhkUtilFunctions::SetLayer(node, 0x20);
-    local_58 = (ref[0xc] == 0) ? 0 : (long long)((TESObjectCELL*)ref[0xc])->GetbhkWorld();
-    local_50 = local_50 & 0xffffff00;
+    lookupRef = (ref[0xc] == 0) ? 0 : (long long)((TESObjectCELL*)ref[0xc])->GetbhkWorld();
+    lookupFlag = lookupFlag & 0xffffff00;
     sub_1406b7e60((IAnimationGraphManagerHolder*)(ref + 7), (Struct_140556020*)&o58.a);
-    unsigned char local_68 = 0;
-    sub_1406b7d50((void**)(ref + 7), &local_68);
-    unsigned char local_67 = 0;
-    sub_140734b90((IAnimationGraphManagerHolder*)(ref + 7), &local_67);
+    unsigned char stateFlag = 0;
+    sub_1406b7d50((void**)(ref + 7), &stateFlag);
+    unsigned char animFlag = 0;
+    sub_140734b90((IAnimationGraphManagerHolder*)(ref + 7), &animFlag);
     FixedStrings* strings = FixedStrings_GetSingleton();  // src: GUESS (medium) -- FixedStrings singleton
     ((IAnimationGraphManagerHolder*)(ref + 7))->SetGraphVariableInt(&strings->iGetUpType, 1);
     DoKnockAction((Actor*)ref);
   }
-  s64 local_60 = 0;
-  NiAVObject_Update(root, &local_60);
+  s64 updateData = 0;
+  NiAVObject_Update(root, &updateData);
   alignas(16) float vec[4];  // read with subps (aligned) by sub_1404048e0: unaligned it faulted (read -1) in ww1
   vec[0] = point[0] * 0.0142875f;
   vec[2] = point[2] * 0.0142875f;
@@ -2092,163 +2096,164 @@ void AIProcess::KnockExplosion(long long* ref /* src: GUESS (medium) */, float* 
 }
 
 // sub_14072d690  name: AIProcess::ProcessPursue_MiddleHigh  // src: FO4_PDB (order: between 14072af70 and 14072dbf0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1409, here 1360)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14072d690: AI package procedure / combat-dialogue-crime evaluation handler
-void AIProcess::ProcessPursue_MiddleHigh(Actor* a2) {
+void AIProcess::ProcessPursue_MiddleHigh(Actor* subject /* src: GUESS (medium) */) {
     SKD_FN(14072d690);
     RefGuard_14072d690 ref;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&ref.p);
-    TESObjectREFR* v5 = (TESObjectREFR*)ref.p;
-    if (!v5) {
-        this->SetTargetForPackage(a2);
+    TESObjectREFR* targetRef = (TESObjectREFR*)ref.p;
+    if (!targetRef) {
+        this->SetTargetForPackage(subject);
         BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&ref.p);
-        v5 = (TESObjectREFR*)ref.p;
-        if (!v5)
+        targetRef = (TESObjectREFR*)ref.p;
+        if (!targetRef)
             return;
     }
 
-    Struct_14072d690_v6* v6 = nullptr;
-    Struct_14072d690_v7* v7 = nullptr;
-    if (a2->IsProcessingTresPassAlarm()) {
-        v6 = (Struct_14072d690_v6*)this->GetPackageThatIsRunning();
-    } else if (Actor_IsAlarmed((char*)a2)) {
-        v7 = (Struct_14072d690_v7*)this->GetPackageThatIsRunning();
+    Struct_14072d690_v6* trespassPkg = nullptr;
+    Struct_14072d690_v7* alarmPkg = nullptr;
+    if (subject->IsProcessingTresPassAlarm()) {
+        trespassPkg = (Struct_14072d690_v6*)this->GetPackageThatIsRunning();
+    } else if (Actor_IsAlarmed((char*)subject)) {
+        alarmPkg = (Struct_14072d690_v7*)this->GetPackageThatIsRunning();
     }
 
-    Actor* v8 = nullptr;  // src: GUESS (confidence: medium) (read off the code: v8 -> Actor)
-    if (v5->formType == 0x3E)
-        v8 = (Actor*)v5;
+    Actor* targetActor = nullptr;  // src: GUESS (confidence: medium) (read off the code: targetActor -> Actor)
+    if (targetRef->formType == 0x3E)
+        targetActor = (Actor*)targetRef;
 
-    if (v8) {
-        Opaque_14072d690_v9* v9 = (Opaque_14072d690_v9*)v8->currentProcess;
-        if (v9 && (unsigned char)AIProcess_GetEndAlarmOnActor((char*)v9)) {
-            a2->StopAlarmOnActor();
+    if (targetActor) {
+        Opaque_14072d690_v9* targetProcess = (Opaque_14072d690_v9*)targetActor->currentProcess;
+        if (targetProcess && (unsigned char)AIProcess_GetEndAlarmOnActor((char*)targetProcess)) {
+            subject->StopAlarmOnActor();
             return;
         }
     }
 
-    if (a2->GetDistanceSqFromReference(v5, false, false) > kFloat_250000) {
-        AIProcess_ProcessFollow(this, a2, nullptr, 0x80, true);
+    if (subject->GetDistanceSqFromReference(targetRef, false, false) > kFloat_250000) {
+        AIProcess_ProcessFollow(this, subject, nullptr, 0x80, true);
         return;
     }
 
-    Actor_IsPathingComplete(a2);
-    if ((a2->actorState1.lifeState & 0x3C000) == 0) {
+    Actor_IsPathingComplete(subject);
+    if ((subject->actorState1.lifeState & 0x3C000) == 0) {
         float pos[3];
-        pos[0] = v5->data.location.x;
-        pos[1] = v5->data.location.y;
-        pos[2] = v5->data.location.z;
-        Actor_RequestRotate_a5bf0(a2, pos, kFloat_Neg1);
+        pos[0] = targetRef->data.location.x;
+        pos[1] = targetRef->data.location.y;
+        pos[2] = targetRef->data.location.z;
+        Actor_RequestRotate_a5bf0(subject, pos, kFloat_Neg1);
     }
 
-    if (v6 && v8) {
-        int v10;
-        if (TESForm_TestFormFlags_bf6b0((char*)a2->parentCell) ||
-            (v10 = v6->unkF4) == 0 ||
-            (v6->unkE4 > v10 && v6->unkE0 <= 0.0f)) {
-            a2->ForceDetectEvent(v8);
-            int v13 = v6->unkF0;
-            if (v13 > -1) {
-                Struct_14072d690* v14 = (Struct_14072d690*)ProcessLists_GetCrimeinGlobalCrimeList_82700(ProcessLists_pInstance, 2, v13);
-                if (!v14 || v14->unk4C == 0)
-                    AIProcess_EnterCombat(this, a2, v8, 0);
+    if (trespassPkg && targetActor) {
+        int trespassLimit;
+        if (TESForm_TestFormFlags_bf6b0((char*)subject->parentCell) ||
+            (trespassLimit = trespassPkg->unkF4) == 0 ||
+            (trespassPkg->unkE4 > trespassLimit && trespassPkg->unkE0 <= 0.0f)) {
+            subject->ForceDetectEvent(targetActor);
+            int crimeIndex = trespassPkg->unkF0;
+            if (crimeIndex > -1) {
+                Struct_14072d690* crimeEntry = (Struct_14072d690*)ProcessLists_GetCrimeinGlobalCrimeList_82700(ProcessLists_pInstance, 2, crimeIndex);
+                if (!crimeEntry || crimeEntry->unk4C == 0)
+                    AIProcess_EnterCombat(this, subject, targetActor, 0);
             } else {
-                v8->TrespassAlarm(a2, (char*)v6->unkE8, v13);
+                targetActor->TrespassAlarm(subject, (char*)trespassPkg->unkE8, crimeIndex);
             }
-            v6->unkE0 = fAITrespassWarningTimer + v6->unkE0;
+            trespassPkg->unkE0 = fAITrespassWarningTimer + trespassPkg->unkE0;
             return;
         }
 
-        float v11 = v6->unkE0;
-        if (v11 <= 0.0f) {
-            this->AddToProcedureIndexRunning(a2, 1);
+        float warnTimer = trespassPkg->unkE0;
+        if (warnTimer <= 0.0f) {
+            this->AddToProcedureIndexRunning(subject, 1);
             return;
         }
-        float v12 = v11 - appTimer_2;
-        v6->unkE0 = v12;
-        if (v12 > fAITrespassWarningTimer)
-            *(int*)&v6->unkE0 = 0;
-        if (((v8->boolFlags >> 12) & 1) == 0) {
-            this->AddToProcedureIndexRunning(v8, 2);
+        float newWarnTimer = warnTimer - appTimer_2;
+        trespassPkg->unkE0 = newWarnTimer;
+        if (newWarnTimer > fAITrespassWarningTimer)
+            *(int*)&trespassPkg->unkE0 = 0;
+        if (((targetActor->boolFlags >> 12) & 1) == 0) {
+            this->AddToProcedureIndexRunning(targetActor, 2);
             return;
         }
     }
 
-    if (Actor_IsAlarmed((char*)a2) && v8) {
-        BGSLocation* v15 = v8->GetCurrentLocation();
-        char** p_e0 = (char**)&v7->unkE0;
-        Struct_14072d690_v16* v16 = (Struct_14072d690_v16*)(p_e0 ? *p_e0 : nullptr);
-        unsigned int v17 = v16 ? v16->unk04 : 0;
+    if (Actor_IsAlarmed((char*)subject) && targetActor) {
+        BGSLocation* actorLocation = targetActor->GetCurrentLocation();
+        char** p_e0 = (char**)&alarmPkg->unkE0;
+        Struct_14072d690_v16* arrestEntry = (Struct_14072d690_v16*)(p_e0 ? *p_e0 : nullptr);
+        unsigned int arrestCount = arrestEntry ? arrestEntry->unk04 : 0;
 
         long long buf[3];
-        BGSArrestEvent_ctor(buf, a2, (char*)v8, (long long)v15, v17);
-        BGSStoryEventManager* v20 = (BGSStoryEventManager*)BGSStoryEventManager_func();
-        v20->AddEvent_Impl(BGSArrestEvent_uiIndex, buf);
+        BGSArrestEvent_ctor(buf, subject, (char*)targetActor, (long long)actorLocation, arrestCount);
+        BGSStoryEventManager* storyManager = (BGSStoryEventManager*)BGSStoryEventManager_func();
+        storyManager->AddEvent_Impl(BGSArrestEvent_uiIndex, buf);
 
-        PlayerCharacter* v21 = g_pPlayer;
-        if ((char*)v8 != (char*)v21) {
-            TESFaction* v30 = Actor_GetCrimeTrackingFaction(a2);
-            if (v30)
-                TESFaction_SetPCAnEnemy(v30, 1);
-            AIProcess_EnterCombat(this, a2, v8, 0);
+        PlayerCharacter* playerRef = g_pPlayer;
+        if ((char*)targetActor != (char*)playerRef) {
+            TESFaction* crimeFaction = Actor_GetCrimeTrackingFaction(subject);
+            if (crimeFaction)
+                TESFaction_SetPCAnEnemy(crimeFaction, 1);
+            AIProcess_EnterCombat(this, subject, targetActor, 0);
             return;
         }
 
-        char* vtable = *(char**)v21;
-        TESFaction* v23 = Actor_GetCrimeTrackingFaction(a2);
-        if (!((unsigned int (*)(char *, void *))((const PlayerCharacter_vtbl*)vtable)->GetCrimeGoldValue)((char*)v21, v23)) {
-            a2->EndInterruptPackage(0);
+        char* vtable = *(char**)playerRef;
+        TESFaction* playerFaction = Actor_GetCrimeTrackingFaction(subject);
+        if (!((unsigned int (*)(char *, void *))((const PlayerCharacter_vtbl*)vtable)->GetCrimeGoldValue)((char*)playerRef, playerFaction)) {
+            subject->EndInterruptPackage(0);
             return;
         }
 
-        if ((char*)v8 == ((char*)g_pPlayer) &&
+        if ((char*)targetActor == ((char*)g_pPlayer) &&
             PlayerCharacter_IsSleepingorResting((char*)g_pPlayer) &&
             (g_pPlayer->playerFlags.escaping & 2) == 0) {
             sub_140741580((char*)g_pPlayer);
             return;
         }
 
-        if (Actor_IsPlayerResistingArrest(a2)) {
-            TESFaction* v24 = Actor_GetCrimeTrackingFaction(a2);
-            if (v24)
-                TESFaction_SetPCAnEnemy(v24, 1);
-            AIProcess_EnterCombat(this, a2, g_pPlayer, 0);
+        if (Actor_IsPlayerResistingArrest(subject)) {
+            TESFaction* resistFaction = Actor_GetCrimeTrackingFaction(subject);
+            if (resistFaction)
+                TESFaction_SetPCAnEnemy(resistFaction, 1);
+            AIProcess_EnterCombat(this, subject, g_pPlayer, 0);
             return;
         }
 
-        if (!Actor_Request360LOS(a2, g_pPlayer, 3))
+        if (!Actor_Request360LOS(subject, g_pPlayer, 3))
             return;
 
         CSGuard lock(&g_StaticInit_InitCriticalSectionAtexit_data);
-        if ((v7 && v7->unkF0 != 0) || AIProcess_QTalkingtoPC((char*)this)) {
-            if (v7)
-                v7->unkF0 = (*(unsigned char*)&MenuTopicManager_pInstance->menuOpen != 0);
+        if ((alarmPkg && alarmPkg->unkF0 != 0) || AIProcess_QTalkingtoPC((char*)this)) {
+            if (alarmPkg)
+                alarmPkg->unkF0 = (*(unsigned char*)&MenuTopicManager_pInstance->menuOpen != 0);
             return;
         }
 
-        TESObjectREFR* v26 = MenuTopicManager_GetActorIsInDialogue(MenuTopicManager_pInstance);
-        if (v26) {
-            TESForm* v4 = nullptr;
-            if (v26->formType == FormType::kActorCharacter)
-                v4 = v26;
-            if (v4 && ((((Struct_14072d690_v4*)v4)->unkE8 >> 30) & 1) == 0) {
-                MenuTopicManager_SpeakerShutMenu(MenuTopicManager_pInstance, (char*)v26, true);
+        TESObjectREFR* speakerRef = MenuTopicManager_GetActorIsInDialogue(MenuTopicManager_pInstance);
+        if (speakerRef) {
+            TESForm* speaker = nullptr;
+            if (speakerRef->formType == FormType::kActorCharacter)
+                speaker = speakerRef;
+            if (speaker && ((((Struct_14072d690_v4*)speaker)->unkE8 >> 30) & 1) == 0) {
+                MenuTopicManager_SpeakerShutMenu(MenuTopicManager_pInstance, (char*)speakerRef, true);
                 return;
             }
         } else {
             if (*(unsigned char*)&MenuTopicManager_pInstance->menuOpen != 0)
                 return;
-            a2->StopCurrentDialogue();
-            if (!a2->SetDialogueWithPlayer(true, true, nullptr) ||
-                !Actor_IsInDialoguewithPlayer(a2)) {
+            subject->StopCurrentDialogue();
+            if (!subject->SetDialogueWithPlayer(true, true, nullptr) ||
+                !Actor_IsInDialoguewithPlayer(subject)) {
                 return;
             }
-            TESFaction* v28 = Actor_GetCrimeTrackingFaction(a2);
-            TESFaction_SetPCAnEnemy(v28, 0);
+            TESFaction* dialogueFaction = Actor_GetCrimeTrackingFaction(subject);
+            TESFaction_SetPCAnEnemy(dialogueFaction, 0);
             AIProcess_SetEndAlarm((char*)g_pPlayer->currentProcess, 1);
             CombatManager_StopCombatWithActor(pCombatManager, g_pPlayer);
         }
-        if (v7)
-            v7->unkF0 = 1;
+        if (alarmPkg)
+            alarmPkg->unkF0 = 1;
     }
 }
 
@@ -2271,6 +2276,7 @@ char AIProcess::ProcessEatOneHour_MiddleHigh(Actor* key /* src: GUESS (medium) *
 }
 
 // sub_1406eb000  name: AIProcess::GetItemsInSlot  // src: LE_MAP (?GetItemsInSlot@AIProcess@@QBEXPBVBGSEquipSlot@@AAV?$BSTArray@U?$BSTTuple@PAVTESForm@@PBVBGSEquipSlot@@@@VBSTArrayHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406eb000 -- for every entry (stride 0x10, count +0xb0, base +0xa0) of self whose [+8] object matches `key`
 // (sub_14038f910), append the 16-byte entry to the output array at out+8 (out+0x18 = allocator state, out+0x10 = count),
 // under alloc-tag scope 0x73.
@@ -2308,11 +2314,11 @@ void AIProcess::GetItemsInSlot(BGSEquipSlot* key /* src: GUESS (medium) */, clib
       unsigned cnt = this->equippedForms.size;  // src: GUESS (medium) entry count
       unsigned j = idx + 1;  // src: GUESS (medium) scan index
       if (j < cnt) {
-        char* e2 = (char*)((unsigned long long)j << 4);  // src: GUESS (medium) byte offset into entry array
+        char* entryPtr = (char*)((unsigned long long)j << 4);  // src: GUESS (medium) byte offset into entry array
         do {
           if (nxt != 0xFFFFFFFF) break;
-          if (BGSEquipSlot_CheckForSlotConflict(((Struct_1406eb000_e2*)((char*)e2 + ((long long)this->equippedForms.data)))->unk08, key)) nxt = j;
-          ++j; e2 += 0x10;
+          if (BGSEquipSlot_CheckForSlotConflict(((Struct_1406eb000_e2*)((char*)entryPtr + ((long long)this->equippedForms.data)))->unk08, key)) nxt = j;
+          ++j; entryPtr += 0x10;
         } while (j < cnt);
       }
       idx = nxt;

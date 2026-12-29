@@ -99,7 +99,7 @@ struct BSParabolicCullingProcess : public BSCullingProcess {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSParabolicCullingProcess* Construct(unsigned int baseArg /* src: GUESS (low) */);           // sub_1415868e0
     SKD_METHOD void Destruct();                         // sub_141586980
-    SKD_METHOD long long Process_141586a00(NiAVObject* object /* src: GUESS (high) */, unsigned arg2 /* src: GUESS (medium) */);                      // sub_141586a00
+    SKD_METHOD long long Process_141586a00(NiAVObject* object /* src: GUESS (high) */, unsigned alphaGroupIndex /* src: GUESS (medium) */);                      // sub_141586a00
     SKD_METHOD void Process(NiCamera* camera, NiAVObject* scene, void* visibleSet);            // sub_141586c00
     SKD_METHOD unsigned long AppendNonAccum(NiAVObject* object, int alphaGroupIndex /* src: COMMONLIB (vtable 019 AppendNonAccum param name) */);           // sub_141586dd0
     SKD_METHOD long long TestBaseVisibility2_141587090(BSOcclusionPlane* bound); // sub_141587090
@@ -108,7 +108,7 @@ struct BSParabolicCullingProcess : public BSCullingProcess {
     SKD_METHOD void SetCamera(NiCamera* cam /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, char retainLight /* src: GUESS (low) */); // sub_141586c90
     SKD_METHOD void SetBackHemisphereAccumulator(Opaque_141586d80_ptr__p* ptr__p); // sub_141586d80
     SKD_METHOD int ClassifySphere(const float* sphere /* src: GUESS (high) */); // sub_141587150
-    SKD_METHOD bool TestBaseVisibility3_141586fc0(const float* a2); // sub_141586fc0
+    SKD_METHOD bool TestBaseVisibility3_141586fc0(const float* bound /* src: GUESS (high) */); // sub_141586fc0
     SKD_METHOD int ProcessObject(NiAVObject* object /* src: GUESS (medium) */, unsigned int alphaGroupIndex /* src: GUESS (low) */); // sub_141586f50
 };
 

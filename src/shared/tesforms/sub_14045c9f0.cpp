@@ -74,6 +74,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  //
 extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 extern "C" void BSTScatterTable_Grow_5d310(void*);  // 14045d310
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS (high) */, clib::BSFixedString* key /* src: GUESS (high) */, s64* value /* src: GUESS (high) */) {
     unsigned hashOut[2];  // src: GUESS (medium) hash of key
     unsigned squatterHashOut[4];  // src: GUESS (medium) hash of the squatting entry's key
@@ -132,13 +133,13 @@ extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS
                         long long* pred;  // src: GUESS (medium) predecessor of slot in its chain
                         for (pred = (long long*)((Struct_14045c9f0_squatterHome*)squatterHome)->unk10; pred != slot; pred = (long long*)((Struct_14045c9f0_pred*)pred)->unk10)
                             squatterHome = pred;
-                        unsigned u3 = ((Struct_14045c9f0_slot*)slot)->unk04;  // src: GUESS (low) copied header word
-                        long long v1 = ((Struct_14045c9f0_slot_b*)slot)->unk08;  // src: GUESS (medium) occupant value
-                        unsigned u4 = ((Struct_14045c9f0_slot*)slot)->unk0C;  // src: GUESS (low) copied header word
+                        unsigned slotWord = ((Struct_14045c9f0_slot*)slot)->unk04;  // src: GUESS (low) copied header word
+                        long long slotPayload = ((Struct_14045c9f0_slot_b*)slot)->unk08;  // src: GUESS (medium) occupant value
+                        unsigned slotExtra = ((Struct_14045c9f0_slot*)slot)->unk0C;  // src: GUESS (low) copied header word
                         *(unsigned*)freeSlot = (int)*slot;
-                        ((unsigned*)freeSlot)[1] = u3;
-                        ((unsigned*)freeSlot)[2] = (int)v1;
-                        ((unsigned*)freeSlot)[3] = u4;
+                        ((unsigned*)freeSlot)[1] = slotWord;
+                        ((unsigned*)freeSlot)[2] = (int)slotPayload;
+                        ((unsigned*)freeSlot)[3] = slotExtra;
                         freeSlot->unk10 = ((Struct_14045c9f0_slot_b*)slot)->unk10;
                         ((Struct_14045c9f0_squatterHome*)squatterHome)->unk10 = (long long)freeSlot;
                         long long sentinel = self->unk10;  // src: GUESS (medium) list terminator

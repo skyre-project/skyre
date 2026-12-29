@@ -16,11 +16,11 @@ extern "C" float ExtraLevCreaModifier_GetMultiplier_84a50(int v);  // 140184a50
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" char sub_140364130(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* valueOut /* src: GUESS (medium) */, int* outOffset /* src: GUESS (medium) */) {
+extern "C" char sub_140364130(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* valueOut /* src: GUESS (medium) */, int* outOffset /* src: GUESS (medium) */) {
     double* out = valueOut;  // src: GUESS (medium) alias of the output slot
     *(long long*)out = 0;
     *(unsigned*)&valueOut = 4;
-    if (!Script_ParseParameters(self, (char*)data, outOffset, refr, a4, a5, a6, &valueOut))
+    if (!Script_ParseParameters(self, (char*)data, outOffset, refr, secondRef, scriptObj, locals, &valueOut))
         return 0;
     if (refr) {
         unsigned short calcLevel = refr->GetCalcLevel(false);  // src: GUESS (medium) GetCalcLevel result

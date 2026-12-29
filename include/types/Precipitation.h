@@ -40,12 +40,12 @@ struct Precipitation {
     SKD_METHOD void SetupMask();                        // sub_14040f530
     SKD_METHOD __int64 RenderMask(void* transformBlock /* src: GUESS (medium) written at +0xED0..+0xF00 */); // sub_14040f6f0
     SKD_METHOD Precipitation* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1404102d0
-    SKD_METHOD void Update(float a2 /* src: GUESS (low) */); // sub_14040eed0
+    SKD_METHOD void Update(float deltaTime /* src: GUESS (low) */); // sub_14040eed0
     SKD_METHOD void FlushAll();                         // sub_14040f3c0
     SKD_METHOD void UpdateProjection(Opaque_14040f890_camHolder__p* camHolder__p); // sub_14040f890
     SKD_METHOD long long ReleaseReferences();           // sub_1404101d0
     static SKD_METHOD long long CreatePrecip(void* outRef__p, BGSShaderParticleGeometryData* actorRef /* src: GUESS (medium) */, float* outValue /* src: GUESS (medium) */, float* outScale /* src: GUESS (medium) */); // sub_14040f470
-    SKD_METHOD void UpdateRainOcclusionData(BGSShaderParticleGeometryData* a2); // sub_14040fed0
+    SKD_METHOD void UpdateRainOcclusionData(BGSShaderParticleGeometryData* geometryData /* src: GUESS (medium) */); // sub_14040fed0
     static SKD_METHOD void UpdateOcclusionMask();       // sub_14040ea30
 };
 

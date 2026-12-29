@@ -37,14 +37,14 @@ static_assert(sizeof(Struct_14042d210_slot) == 0x18, "Struct_14042d210_slot layo
 
 // name: sub_14042d210  // src: GUESS (confidence: low) (spin-locked slot handoff over a1+0x130 table)
 
-// Spin-locked slot handoff loop over a 3-qword-stride table at a1+0x130 (a2 > a3 path).
-extern "C" void sub_14042d210(Struct_14042d210_self* self /* src: GUESS (medium) */, unsigned int a2 /* src: GUESS (low) */, unsigned int a3 /* src: GUESS (low) */) {
-    if (a2 > a3) {
+// Spin-locked slot handoff loop over a 3-qword-stride table at a1+0x130 (fromIndex > toIndex path).
+extern "C" void sub_14042d210(Struct_14042d210_self* self /* src: GUESS (medium) */, unsigned int fromIndex /* src: GUESS (low) */, unsigned int toIndex /* src: GUESS (low) */) {
+    if (fromIndex > toIndex) {
         char* slotTable = (char*)&self->unk130;  // src: GUESS (medium)
         unsigned int slotIndex = self->unk1F0;  // src: GUESS (medium)
         u64 prevSlot3 = 3ULL * slotIndex;  // src: GUESS (medium)
-        unsigned int remaining = a2 - a3;  // src: GUESS (medium)
-        if (a2 != a3) {
+        unsigned int remaining = fromIndex - toIndex;  // src: GUESS (medium)
+        if (fromIndex != toIndex) {
             do {
                 --remaining;
                 unsigned char handedOff = 0;  // src: GUESS (medium)

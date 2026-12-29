@@ -16,12 +16,12 @@ extern "C" char DAT_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
 }  // namespace
-extern "C" unsigned sub_1403df2c0(clib::BSTArray<void>* a1) {
+extern "C" unsigned sub_1403df2c0(clib::BSTArray<void>* array /* src: GUESS (medium) */) {
     try {
         AllocFunctorLocal f;  // src: GUESS (low) stack allocator functor
         f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = a1;
-        return BSTArrayBase_AddUninitialized(&a1->size, &f, a1->capacity, 8);
+        f.owner = array;
+        return BSTArrayBase_AddUninitialized(&array->size, &f, array->capacity, 8);
     } catch (...) {
         throw;
     }

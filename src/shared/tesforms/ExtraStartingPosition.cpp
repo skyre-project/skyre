@@ -45,11 +45,12 @@ ExtraStartingPosition* ExtraStartingPosition::Construct(TESObjectREFR* src /* sr
 }
 
 // sub_1401812d0  name: ExtraStartingPosition::IsNotEqual  // src: COMMONLIB (vtable slot 0x2: virtual bool IsNotEqual(const BSExtraData* a_rhs) const override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401812d0: inequality comparison of two records at offsets +0x28, +0x10, +0x18, +0x20
 unsigned int ExtraStartingPosition::IsNotEqual_1401812d0(BSExtraData* rhs) {
     SKD_FN(1401812d0);
-    const ExtraStartingPosition* a1 = (const ExtraStartingPosition*)this;
-    if (((const uint64_t*)rhs)[5] != (const uint64_t)(*(unsigned long long*)&a1->location) || (const uint64_t)(*(unsigned long long*)&a1->startPosition.pos.x) != ((const uint64_t*)rhs)[2] || (const uint64_t)(*(unsigned long long*)&a1->startPosition.pos.z) != ((const uint64_t*)rhs)[3] || (const uint64_t)(*(unsigned long long*)&a1->startPosition.rot.y) != ((const uint64_t*)rhs)[4])
+    const ExtraStartingPosition* lhs = (const ExtraStartingPosition*)this;
+    if (((const uint64_t*)rhs)[5] != (const uint64_t)(*(unsigned long long*)&lhs->location) || (const uint64_t)(*(unsigned long long*)&lhs->startPosition.pos.x) != ((const uint64_t*)rhs)[2] || (const uint64_t)(*(unsigned long long*)&lhs->startPosition.pos.z) != ((const uint64_t*)rhs)[3] || (const uint64_t)(*(unsigned long long*)&lhs->startPosition.rot.y) != ((const uint64_t*)rhs)[4])
         return (unsigned int)(bool)(true);
     return (unsigned int)(bool)(false);
 }

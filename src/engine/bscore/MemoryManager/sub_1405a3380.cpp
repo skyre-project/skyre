@@ -23,6 +23,7 @@ extern "C" int DAT_1418f2940[];
 extern "C" unsigned char DAT_1420b4420[];
 extern "C" const char* DAT_143211020;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1405a3380(
     unsigned int* bitReader /* src: GUESS (medium) */,
     short* coeffs /* src: GUESS (medium) */,
@@ -116,18 +117,18 @@ extern "C" int sub_1405a3380(
                 unsigned char zig = g_ProcessJpegMarker_data[run];  // src: GUESS (medium)
                 coeffs[zig] = (short)(c >> 8) * (short)quantTable[zig];
             } else {
-                unsigned int cb2 = cb;  // src: GUESS (medium)
+                unsigned int bitBuffer = cb;  // src: GUESS (medium)
                 if (bits < 16) {
                     ModManager_WaitingOnAsyncTask(bitReader);
                     cb = bitReader[0x11C8];
-                    cb2 = cb;
+                    bitBuffer = cb;
                 }
-                unsigned char hk = ((unsigned char*)huffAc)[(uint64_t)cb2 >> 23];  // src: GUESS (medium)
+                unsigned char hk = ((unsigned char*)huffAc)[(uint64_t)bitBuffer >> 23];  // src: GUESS (medium)
                 int64_t sym_idx;  // src: GUESS (medium)
                 unsigned int new_cb;  // src: GUESS (medium)
                 int new_bits;  // src: GUESS (medium)
                 if (hk == 0xFF) {
-                    unsigned int temp = cb2 >> 16;  // src: GUESS (medium)
+                    unsigned int temp = bitBuffer >> 16;  // src: GUESS (medium)
                     unsigned int* maxcode = &huffAc->unk62C;  // src: GUESS (medium)
                     int i = 10;  // src: GUESS (medium)
                     s64 j = 10;  // src: GUESS (medium)
@@ -145,13 +146,13 @@ extern "C" int sub_1405a3380(
                     new_cb = cb << i;
                     sym_idx = *(int*)((unsigned char*)huffAc + 4 * j + 0x64C) + (int)(g_JPEGDecoder_DecodeBlock_data[j] & (cb >> (32 - i)));
                 } else {
-                    int b2 = bitReader[0x11C9];  // src: GUESS (medium)
+                    int bitCount = bitReader[0x11C9];  // src: GUESS (medium)
                     sym_idx = hk;
                     int s_len = ((unsigned char*)huffAc)[hk + 0x500];  // src: GUESS (medium)
-                    if (s_len > b2)
+                    if (s_len > bitCount)
                         goto bad_huff;
-                    new_cb = cb2 << s_len;
-                    new_bits = b2 - s_len;
+                    new_cb = bitBuffer << s_len;
+                    new_bits = bitCount - s_len;
                 }
                 bitReader[0x11C9] = new_bits;
                 bitReader[0x11C8] = new_cb;

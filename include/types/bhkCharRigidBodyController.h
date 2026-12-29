@@ -90,7 +90,7 @@ struct bhkCharRigidBodyController : public bhkCharacterController {
     SKD_METHOD __int64 CharacterCallback(hkpWorld* world, hkpCharacterRigidBody* characterRB); // sub_141099c20
     SKD_METHOD long long ProcessActualPoints(hkpWorld* world, hkpCharacterRigidBody* characterRB, long long entry /* src: GUESS (medium) */, hkpSimpleConstraintContactMgr* mgr, long long contactIds__p /* src: GUESS (medium) */); // sub_141099d00
     SKD_METHOD char ConsiderCollisionEntryForSlope(hkpWorld* world /* src: GUESS (medium) */, char* ctrl /* src: GUESS (medium) */, char** entPair /* src: GUESS (medium) */, hkpSimpleConstraintContactMgr* mgr /* src: GUESS (medium) */, void* candidates__p); // sub_14109a270
-    SKD_METHOD char Initialize(char* a2);               // sub_14109a720
+    SKD_METHOD char Initialize(char* initData /* src: GUESS (medium) */);               // sub_14109a720
     SKD_METHOD unsigned int SetLinearVelocityImpl_14109b1c0(void* velocity /* src: COMMONLIB (vtbl slot 007 SetLinearVelocityImpl) */); // sub_14109b1c0
     SKD_METHOD unsigned int* GetCollisionFilterInfo(unsigned int* collisionFilterInfo /* src: GUESS (high) */);           // sub_14109b270
     SKD_METHOD void CheckStickyCollisions();            // sub_14109bec0

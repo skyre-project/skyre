@@ -60,18 +60,19 @@ BGSSceneInfo__TextureUse* BGSSceneInfo__TextureUse::Destruct_140216360(char flag
 }
 
 // sub_140215ec0  name: BGSSceneInfo::TextureUse::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSShaderProperty::ForEachVisitor; the LE vtables of the classes with this slot have it there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140215ec0: marks or inserts an active entry for key in the sub_1402165f0 hash map under TLS alloc tag 0x59
 int BGSSceneInfo__TextureUse::sub_140215ec0(void* a2__p) {
     SKD_FN(140215ec0);
-    Opaque_140215ec0_a2* a2 = (Opaque_140215ec0_a2*)a2__p;
+    Opaque_140215ec0_a2* textureKey = (Opaque_140215ec0_a2*)a2__p;
     (void)((void*)this);
     TagScope scope(0x59);
-    if (a2) {
+    if (textureKey) {
         HashTable* tbl = (HashTable*)sub_1402165f0();
-        uint32_t idx = tbl->Hash(a2);
+        uint32_t idx = tbl->Hash(textureKey);
         HashNode* node = tbl->buckets[idx];
         while (node) {
-            if (tbl->Equal(a2, node->key)) {
+            if (tbl->Equal(textureKey, node->key)) {
                 if (node->value) {
                     return 0;
                 }
@@ -81,10 +82,10 @@ int BGSSceneInfo__TextureUse::sub_140215ec0(void* a2__p) {
         }
 
         HashTable* tbl2 = (HashTable*)sub_1402165f0();
-        uint32_t idx2 = tbl2->Hash(a2);
+        uint32_t idx2 = tbl2->Hash(textureKey);
         HashNode* node2 = tbl2->buckets[idx2];
         while (node2) {
-            if (tbl2->Equal(a2, node2->key)) {
+            if (tbl2->Equal(textureKey, node2->key)) {
                 node2->value = true;
                 return 0;
             }
@@ -92,7 +93,7 @@ int BGSSceneInfo__TextureUse::sub_140215ec0(void* a2__p) {
         }
 
         HashNode* newNode = tbl2->AllocNode();
-        tbl2->Assign(newNode, a2, true);
+        tbl2->Assign(newNode, textureKey, true);
         newNode->next = tbl2->buckets[idx2];
         tbl2->buckets[idx2] = newNode;
         ++tbl2->count;

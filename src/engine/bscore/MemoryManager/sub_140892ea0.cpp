@@ -49,6 +49,7 @@ __forceinline void copy_entry(Entry* dst, const Entry* src) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140892ea0(ScatterTable* self) {
     uint32_t oldCap = self->capacity;  // src: GUESS (medium)
     Entry* oldEntries = self->entries;  // src: GUESS (medium)
@@ -80,12 +81,12 @@ extern "C" void sub_140892ea0(ScatterTable* self) {
         Entry* cur = oldEntries;  // src: GUESS (medium)
         for (; oldCap; --oldCap, ++cur) {
             if (cur->next) {
-                unsigned h1;  // src: GUESS (low)
-                BSCRC32_CRC_4Bytes(&h1, cur->key);
+                unsigned hash;  // src: GUESS (low)
+                BSCRC32_CRC_4Bytes(&hash, cur->key);
                 Entry* table = self->entries;  // src: GUESS (medium)
                 if (table) {
                     uint32_t mask = self->capacity - 1;  // src: GUESS (medium)
-                    Entry* target = &table[h1 & mask];  // src: GUESS (medium)
+                    Entry* target = &table[hash & mask];  // src: GUESS (medium)
                     if (target->next) {
                         uint32_t freeLeft = self->freeCount;  // src: GUESS (medium)
                         Entry* freeSlot = nullptr;  // src: GUESS (medium)
@@ -103,9 +104,9 @@ extern "C" void sub_140892ea0(ScatterTable* self) {
                             self->freeCount = freeLeft - 1;
                         }
 
-                        unsigned h2;  // src: GUESS (low)
-                        BSCRC32_CRC_4Bytes(&h2, target->key);
-                        Entry* head = &table[h2 & (self->capacity - 1)];  // src: GUESS (medium)
+                        unsigned homeHash;  // src: GUESS (low)
+                        BSCRC32_CRC_4Bytes(&homeHash, target->key);
+                        Entry* head = &table[homeHash & (self->capacity - 1)];  // src: GUESS (medium)
                         if (target == head) {
                             copy_entry(freeSlot, cur);
                             freeSlot->next = target->next;

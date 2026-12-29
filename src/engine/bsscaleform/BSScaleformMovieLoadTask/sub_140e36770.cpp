@@ -129,17 +129,18 @@ struct Guard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medium) */, Struct_140e36770_key* key /* src: GUESS (medium) */, Struct_140e36770_arr* outArr /* src: GUESS (medium) */) {
-    // splitlocal_fix: retail stack record rsp+0x60..0x70 {v28 +0x0, v29 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x60..0x70 {keyString +0x0, newRecord +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v28[0x0 + 0x10];
     using slf_v28_t0 = unsigned long long;
-    slf_v28_t0& v28 = *reinterpret_cast<slf_v28_t0*>(slf_v28 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v28_t0) <= 0x8, "splitlocal_fix: v28 overruns its retail slot");
+    slf_v28_t0& keyString = *reinterpret_cast<slf_v28_t0*>(slf_v28 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v28_t0) <= 0x8, "splitlocal_fix: keyString overruns its retail slot");
     using slf_v28_t1 = unsigned long long;
-    slf_v28_t1& v29 = *reinterpret_cast<slf_v28_t1*>(slf_v28 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v28_t1) <= 0x8, "splitlocal_fix: v29 overruns its retail slot");
+    slf_v28_t1& newRecord = *reinterpret_cast<slf_v28_t1*>(slf_v28 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v28_t1) <= 0x8, "splitlocal_fix: newRecord overruns its retail slot");
     void* callArgs[7];  // src: GUESS (medium)
-    GString_ctor_fc9d0(&v28);
+    GString_ctor_fc9d0(&keyString);
     long long n = key->unk10;
     int flag = 0;
     const char* text;  // src: GUESS (medium)
@@ -150,13 +151,13 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
     } else {
         text = (char*)key->unk08;
     }
-    GString_AppendString_fde30(&v28, (void*)text, n);
+    GString_AppendString_fde30(&keyString, (void*)text, n);
 
     Struct_140e36770_node* node = (Struct_140e36770_node*)map->unk08;  // src: GUESS (medium)
     int* flagPtr = &node->unk08;  // src: GUESS (medium)
     *flagPtr = flag;
-    GString_assign_fd1f0(&node->unk10, &v28);
-    Struct_140e36770_base* base = (Struct_140e36770_base*)(v28 & 0xFFFFFFFFFFFFFFFCULL);
+    GString_assign_fd1f0(&node->unk10, &keyString);
+    Struct_140e36770_base* base = (Struct_140e36770_base*)(keyString & 0xFFFFFFFFFFFFFFFCULL);
     node->unk18 = (long long)Scaleform_String_BernsteinHashFunction(&base->unk0C,
                                                                     base->unk00 & 0x7FFFFFFFFFFFFFFFULL, 0x1505) +
                   *flagPtr;
@@ -194,10 +195,10 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
             record = 0;
         }
         Struct_140e34760* owner = (Struct_140e34760*)map->unk08;  // src: GUESS (medium)
-        v29 = (unsigned long long)record;
+        newRecord = (unsigned long long)record;
         unsigned long long hashKey = node->unk18;  // src: GUESS (medium)
         callArgs[0] = flagPtr;
-        callArgs[1] = &v29;
+        callArgs[1] = &newRecord;
         BSScatterTable_Insert_34390(owner, owner, callArgs, hashKey);
     }
     Struct_140e36770_arr* arr = outArr;  // src: GUESS (medium)

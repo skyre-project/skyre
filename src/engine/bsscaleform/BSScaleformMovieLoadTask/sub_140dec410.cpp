@@ -45,6 +45,7 @@ __forceinline unsigned long long Sdbm8(const unsigned char* b) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140dec410(Struct_140de8280* table /* src: GUESS (medium) */,
                                Struct_140de8280* heap /* src: GUESS (medium) */,
                                unsigned long long minCount /* src: GUESS (high) */) {
@@ -97,10 +98,10 @@ extern "C" void* sub_140dec410(Struct_140de8280* table /* src: GUESS (medium) */
         table->unk00 = tab;
         return tab;
     }
-    Struct_140de6a70* t0 = table->unk00;  // src: GUESS (medium)
-    if (t0) {
+    Struct_140de6a70* currentTable = table->unk00;  // src: GUESS (medium)
+    if (currentTable) {
         unsigned long long off = 0;  // src: GUESS (medium)
-        unsigned long long cnt = t0->unk08 + 1;  // src: GUESS (medium)
+        unsigned long long cnt = currentTable->unk08 + 1;  // src: GUESS (medium)
         do {
             char* t = (char*)table->unk00;  // src: GUESS (low)
             if (((Struct_140dec410_t*)((char*)t + off))->unk10 != -2) {
@@ -116,5 +117,5 @@ extern "C" void* sub_140dec410(Struct_140de8280* table /* src: GUESS (medium) */
         table->unk00 = 0;
         return r;
     }
-    return t0;
+    return currentTable;
 }

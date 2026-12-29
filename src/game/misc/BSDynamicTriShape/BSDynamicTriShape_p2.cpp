@@ -57,9 +57,9 @@ struct Obj_140efdf30 {
 
 // sub_140efd1c0  name: BSDynamicTriShape::CopyStateTo  // src: GUESS (confidence: medium) (copies all per-shape state into dst)
 // Copies state from self to dst (vtable-managed handle, words, and a 0x170-sized buffer with memcpy/memset tail).
-void BSDynamicTriShape::CopyStateTo(BSDynamicTriShape* dst /* src: GUESS (high) */, NiCloningProcess* arg3 /* src: GUESS (low) */) {
+void BSDynamicTriShape::CopyStateTo(BSDynamicTriShape* dst /* src: GUESS (high) */, NiCloningProcess* cloningProcess /* src: GUESS (low) */) {
     SKD_FN(140efd1c0);
-    BSGeometry_CopyMembers(this, dst, arg3);
+    BSGeometry_CopyMembers(this, dst, cloningProcess);
     if (dst->rendererData) {
         void* g = IRendererResourceManager_pInstance;  // src: GUESS (low) global handler object
         (*(void (**)(void*, void*))(*(char**)g + 0x58))(g, dst->rendererData);  // rdx = handle (retail)

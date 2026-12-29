@@ -489,7 +489,7 @@ void* bhkMoppBvTreeShape::CreateAndAttach(void* extra /* src: GUESS (low) */) {
 
 // sub_1410b2af0  name: bhkMoppBvTreeShape::CopyMembers  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x32 of bhkShape; the LE vtable of the class has 50 slots, here 54; between two slots with known names the same number is open, and this is the function there)
 // sub_1410b2af0: scale float at result+0x18 by a3->0x68, notify optional subobject, tail-call sub_14108a0e0.
-long long bhkMoppBvTreeShape::CopyMembers(bhkMoppBvTreeShape* arg2 /* src: GUESS (low) */, char* other /* src: GUESS (medium) */) {
+long long bhkMoppBvTreeShape::CopyMembers(bhkMoppBvTreeShape* destShape /* src: GUESS (low) */, char* other /* src: GUESS (medium) */) {
     SKD_FN(1410b2af0);
     char scratch;  // src: GUESS (low) out-param for the vtable call
     // Slot 0x2F returns a subobject; the caller scales its cached float by other->0x68.
@@ -498,10 +498,11 @@ long long bhkMoppBvTreeShape::CopyMembers(bhkMoppBvTreeShape* arg2 /* src: GUESS
     subobject->unk18 = ((Struct_1410b2af0_other*)other)->unk68 * subobject->unk18;
     if (refObject)
         hkReferencedObject_AddReference((char*)refObject);
-    return bhkBvTreeShape_CopyMembers(this, arg2, other);
+    return bhkBvTreeShape_CopyMembers(this, destShape, other);
 }
 
 // sub_1410b2b60  name: bhkMoppBvTreeShape::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410b2b60: lazily allocates and initializes the 0x20-byte info block at a1+0x18
 bhkSerializable* bhkMoppBvTreeShape::GetOrCreateMoppInfo(bool* isNewInfo /* src: GUESS (medium) */) {
     SKD_FN(1410b2b60);
@@ -522,15 +523,15 @@ bhkSerializable* bhkMoppBvTreeShape::GetOrCreateMoppInfo(bool* isNewInfo /* src:
             sub_14108a330(this, block);
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
             *(void**)&block->unk10 = refObj ? ((Struct_1410b2b60_refObj*)refObj)->unk70 : nullptr;
-            Struct_1410b2b60_p2* p2 = (Struct_1410b2b60_p2*)this->referencedObject;  // src: GUESS (low)
-            if (p2) {
-                Opaque_1410b2b60_sub28* sub28 = (Opaque_1410b2b60_sub28*)p2->unk28;  // src: GUESS (low)
+            Struct_1410b2b60_p2* sourceRef = (Struct_1410b2b60_p2*)this->referencedObject;  // src: GUESS (low)
+            if (sourceRef) {
+                Opaque_1410b2b60_sub28* sub28 = (Opaque_1410b2b60_sub28*)sourceRef->unk28;  // src: GUESS (low)
                 if (sub28) {
-                    Opaque_1410b2b60_sub70* sub70 = (Opaque_1410b2b60_sub70*)p2->unk70;  // src: GUESS (low)
+                    Opaque_1410b2b60_sub70* sub70 = (Opaque_1410b2b60_sub70*)sourceRef->unk70;  // src: GUESS (low)
                     if (sub70) {
-                        float* f28 = p2 ? (float*)sub28 : nullptr;  // src: GUESS (low)
-                        float* f70 = p2 ? (float*)sub70 : nullptr;  // src: GUESS (low)
-                        block->unk18 = f28[4] / f70[4];
+                        float* numeratorBase = sourceRef ? (float*)sub28 : nullptr;  // src: GUESS (low)
+                        float* denomBase = sourceRef ? (float*)sub70 : nullptr;  // src: GUESS (low)
+                        block->unk18 = numeratorBase[4] / denomBase[4];
                     }
                 }
             }

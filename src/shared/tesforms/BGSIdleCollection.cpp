@@ -467,9 +467,10 @@ void* BGSIdleCollection::Destruct_1401d84c0(unsigned int flags) {
 }
 
 // sub_1401d7e30  name: BGSIdleCollection::GetPickType  // src: FO4_PDB (BGSIdleCollection::GetPickType; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int BGSIdleCollection::GetPickType() {
     SKD_FN(1401d7e30);
     char* a = (char*)this;
-    unsigned char t1 = *(unsigned char*)(a + 0x8);
-    return (unsigned int)((unsigned int)(t1) & 0x1u);
+    unsigned char pickFlags = *(unsigned char*)(a + 0x8);
+    return (unsigned int)((unsigned int)(pickFlags) & 0x1u);
 }

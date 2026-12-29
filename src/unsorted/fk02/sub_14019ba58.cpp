@@ -5,6 +5,6 @@ struct QueuedAnimationObject;
 struct Opaque_14019ba58_a1;
 extern "C" QueuedAnimationObject* QueuedAnimationObject_delete(void* a1, unsigned char a2);  // 14019bfd0
 
-extern "C" QueuedAnimationObject* sub_14019ba58(Opaque_14019ba58_a1* a1, unsigned char a2) {
-    return QueuedAnimationObject_delete((char*)a1 - 0x38, a2);
+extern "C" QueuedAnimationObject* sub_14019ba58(Opaque_14019ba58_a1* subobject /* src: GUESS (medium) */, unsigned char deleteFlags /* src: GUESS (medium) */) {
+    return QueuedAnimationObject_delete((char*)subobject - 0x38, deleteFlags);
 }

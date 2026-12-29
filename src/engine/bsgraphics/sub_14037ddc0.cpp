@@ -35,12 +35,12 @@ extern "C" int DAT_14343636c;
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_14037ddc0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* a7, unsigned* off /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_14037ddc0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* container /* src: GUESS (medium) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* a7, unsigned* off /* src: GUESS (medium) */) {
     char val[512];  // src: GUESS (high) parsed parameter value
     char name[512];  // src: GUESS (high) parsed setting name
 
     memset(val, 0, sizeof(val));
-    if (!self || !Script_ParseParameters((char*)self, (char*)data, off, a3, (long long)a4, script, (long long)ctx, name, val)) {
+    if (!self || !Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)container, script, (long long)ctx, name, val)) {
         return (unsigned int)(bool)(false);
     }
 

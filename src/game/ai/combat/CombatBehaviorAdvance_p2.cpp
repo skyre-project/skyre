@@ -264,6 +264,7 @@ struct Obj50 : MMAllocBase {
 }
 
 // sub_140882ab0  name: CombatBehaviorAdvance::Enter  // src: FO4_PDB (order: between 140882a10 and 1408832b0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1424, here 1267)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_140882ab0 (Combat approach target initialization)
 void CombatBehaviorAdvance::Enter() {
     SKD_FN(140882ab0);
@@ -272,63 +273,63 @@ void CombatBehaviorAdvance::Enter() {
     Struct_140882ab0_tlsObj* tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->unk6A0;
     Struct_140882ab0_ctxA* ctxA = (Struct_140882ab0_ctxA*)(tlsObj->unk158)->unk20;  // src: GUESS (low) actor context
 
-    HandlePair hp1;
+    HandlePair firstPair;
     if (ctxA->unkC8) {
-        hp1.p = (char*)ctxA->unkD0;
-        hp1.h = 0;
+        firstPair.p = (char*)ctxA->unkD0;
+        firstPair.h = 0;
     } else {
-        hp1.h = ctxA->unk28;
-        hp1.p = nullptr;
+        firstPair.h = ctxA->unk28;
+        firstPair.p = nullptr;
     }
 
-    HandleGuard hg1;
-    if (hp1.h) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.h, &hg1.ref);
-        hp1.p = hg1.ref;
+    HandleGuard firstGuard;
+    if (firstPair.h) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.h, &firstGuard.ref);
+        firstPair.p = firstGuard.ref;
         tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->unk6A0;
     }
-    hg1.ptr = hp1.p;
+    firstGuard.ptr = firstPair.p;
 
     Struct_140882ab0_ctxA* ctxB = (Struct_140882ab0_ctxA*)(tlsObj->unk158)->unk20;  // src: GUESS (low) second actor context
-    HandlePair hp2;
+    HandlePair secondPair;
     if (ctxB->unkC8) {
-        hp2.p = (char*)ctxB->unkD8;
-        hp2.h = 0;
+        secondPair.p = (char*)ctxB->unkD8;
+        secondPair.h = 0;
     } else {
-        hp2.h = ctxB->unk2C;
-        hp2.p = nullptr;
+        secondPair.h = ctxB->unk2C;
+        secondPair.p = nullptr;
     }
 
-    HandleGuard hg2;
-    if (hp2.h) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.h, &hg2.ref);
-        hp2.p = hg2.ref;
+    HandleGuard secondGuard;
+    if (secondPair.h) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.h, &secondGuard.ref);
+        secondPair.p = secondGuard.ref;
         tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->unk6A0;
     }
-    hg2.ptr = hp2.p;
+    secondGuard.ptr = secondPair.p;
 
     Struct_140882ab0_actorCtx* actorCtx = (Struct_140882ab0_actorCtx*)(tlsObj->unk158)->unk20;  // src: GUESS (low) owner context
     float baseValue = actorCtx->unk10->unk1A0;  // src: GUESS (low) base float
     float minDist = 0.0f;  // src: GUESS (low) output of sub_1408f1c90
     float maxDist = 0.0f;  // src: GUESS (low) output of sub_1408f1c90
-    CombatAIFormulas_CalcAdvanceRanges(hg1.ptr, hg2.ptr, &minDist, &maxDist);
+    CombatAIFormulas_CalcAdvanceRanges(firstGuard.ptr, secondGuard.ptr, &minDist, &maxDist);
 
-    RefObj* approachObj = (RefObj*)new Obj78(hg1.ptr, hg2.ptr, minDist + baseValue);  // src: GUESS (low)
+    RefObj* approachObj = (RefObj*)new Obj78(firstGuard.ptr, secondGuard.ptr, minDist + baseValue);  // src: GUESS (low)
     SetRef(&slots[2], approachObj);
 
     RefObj* helperObj = (RefObj*)new Obj20(slots[2]);  // src: GUESS (low) helper object
     SetRef(&slots[3], helperObj);
 
     char dirBuf[56];  // src: GUESS (low) output buffer of sub_1408dbce0
-    CombatPathDestinationRef_ctor(dirBuf, hg2.ptr, minDist + baseValue);
+    CombatPathDestinationRef_ctor(dirBuf, secondGuard.ptr, minDist + baseValue);
 
     {
-        Arg2Struct arg2(slots[2]);
-        Arg3Struct arg3;
-        arg3.f0 = 0;
-        arg3.f8 = 0;
-        arg3.fb = 0;
-        RefObj* path = (RefObj*)CreateFindTargetLocationCombatPath_875c0(hg1.ptr, &arg2, &arg3, dirBuf, 1);  // src: GUESS (medium) combat path
+        Arg2Struct pathAnchor(slots[2]);
+        Arg3Struct pathOptions;
+        pathOptions.f0 = 0;
+        pathOptions.f8 = 0;
+        pathOptions.fb = 0;
+        RefObj* path = (RefObj*)CreateFindTargetLocationCombatPath_875c0(firstGuard.ptr, &pathAnchor, &pathOptions, dirBuf, 1);  // src: GUESS (medium) combat path
         SetRef(&slots[0], path);
     }
 
@@ -337,10 +338,10 @@ void CombatBehaviorAdvance::Enter() {
 
     Obj30* pathData = new Obj30((Struct_140882ab0_Obj30_tls*)tlsBase->unk6A0);  // src: GUESS (low) path data
     if (pathData) {
-        float f1 = maxDist + baseValue;
-        float f0 = minDist + baseValue;
-        pathData->f14 = f0;
-        pathData->f18 = f1;
+        float maxRange = maxDist + baseValue;
+        float minRange = minDist + baseValue;
+        pathData->f14 = minRange;
+        pathData->f18 = maxRange;
         pathData->f1C = 0x7F7FFFFFu;
         pathData->f20 = 4;
         pathData->f28 = 0;
@@ -348,10 +349,10 @@ void CombatBehaviorAdvance::Enter() {
     NiPointerAssign_d9500(slots[0], pathData);
 
     RefObj* pathRoot = slots[0];  // src: GUESS (low) path root
-    float g1 = fCombatAdvancePathRetryTime;
-    float g0 = AITimer_fTimer;
-    pathRoot->unk20 = g0;
-    pathRoot->unk24 = g1;
+    float retryTime = fCombatAdvancePathRetryTime;
+    float timerInterval = AITimer_fTimer;
+    pathRoot->unk20 = timerInterval;
+    pathRoot->unk24 = retryTime;
     CombatPath_Start((long long*)pathRoot);
 
     struct Pair128 {

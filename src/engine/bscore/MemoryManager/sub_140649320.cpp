@@ -44,6 +44,7 @@ __forceinline void FreeOldStr(char* oldData) noexcept {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140649320(Struct_140648d70* self /* src: GUESS (high) */, BSStr* str /* src: GUESS (high) */, unsigned int* outProgress /* src: GUESS (medium) */, unsigned int* outActiveCount /* src: GUESS (medium) */) {
     unsigned int status = 3;  // src: GUESS (low)
     unsigned int copyLen = 0;  // src: GUESS (medium)
@@ -98,20 +99,20 @@ extern "C" unsigned int sub_140649320(Struct_140648d70* self /* src: GUESS (high
         Entry* e = (Entry*)((char*)entries + off);  // src: GUESS (medium)
         if (e->done == 0) {
             ++(*outActiveCount);
-            Entry* e2 = (Entry*)((char*)self->unkD8 + off);  // src: GUESS (medium)
-            if (e2->handle != ~0ULL) {
-                const char* src = e2->name;
+            Entry* candidate = (Entry*)((char*)self->unkD8 + off);  // src: GUESS (medium)
+            if (candidate->handle != ~0ULL) {
+                const char* src = candidate->name;
                 const char* s = str_Empty_19;  // src: GUESS (medium)
                 if (src)
                     s = src;
                 BSString_Set_0d710(str, s, 0);
                 *outProgress = self->unkD0;
-                Entry* e3 = (Entry*)((char*)self->unkD8 + off);  // src: GUESS (medium)
+                Entry* current = (Entry*)((char*)self->unkD8 + off);  // src: GUESS (medium)
                 unsigned int pct = 0;  // src: GUESS (medium)
-                if (e3->done != 0) {
+                if (current->done != 0) {
                     pct = 100;
                 } else {
-                    uint64_t h = e3->handle;  // src: GUESS (medium)
+                    uint64_t h = current->handle;  // src: GUESS (medium)
                     if (h != ~0ULL) {
                         float val = sub_141257f60(g_pBSPlatform_BSBethesdaPlatform, (char*)h) * 1.0526316f;  // src: GUESS (medium)
                         int ival = val;  // src: GUESS (medium)

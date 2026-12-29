@@ -292,45 +292,46 @@ static_assert(sizeof(Struct_1411eaad0_context) == 0x30, "Struct_1411eaad0_contex
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 
 // sub_1411ea0e0  name: BSNavmeshInfo::Read  // src: FO4_PDB (BSNavmeshInfo::Read, grow rv6 G1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411ea0e0: deserialize a record (counts, two index arrays, refcounted pointer array, optional sub-object) from archive a2 into a1.
 void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium) */) {
     SKD_FN(1411ea0e0);
     BSNavmeshInfo* rec /* src: GUESS (medium) */ = this;
     ((void (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoReadNumericID_C)(arc, rec);  // class: GUESS (confidence: medium) (read, not recorded)
-    int v38 = 0;
-    ((void (*)(void*, int*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_4)(arc, &v38);  // class: GUESS (confidence: medium) (read, not recorded)
-    rec->flags = v38;
+    int readFlags = 0;
+    ((void (*)(void*, int*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_4)(arc, &readFlags);  // class: GUESS (confidence: medium) (read, not recorded)
+    rec->flags = readFlags;
     ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->approxLocation);  // class: GUESS (confidence: medium) (read, not recorded)
     ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->approxLocation.y);  // class: GUESS (confidence: medium) (read, not recorded)
     ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->approxLocation.z);  // class: GUESS (confidence: medium) (read, not recorded)
-    struct alignas(8) v39_frame {  // frame_fix: retail frame object v39 (v39), class 14
+    struct alignas(8) v39_frame {  // frame_fix: retail frame object percent (percent), class 14
         int v39;  // 00
         unsigned char _pad_4[0xC];
     } v39_ff;
     typedef int v39_ff_t;
-    v39_ff_t& v39 = v39_ff.v39;
-    v39 = 0;
-    ((void (*)(void*, int*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, &v39);  // class: GUESS (confidence: medium) (read, not recorded)
-    rec->preferredPercent = v39;
+    v39_ff_t& percent = v39_ff.v39;
+    percent = 0;
+    ((void (*)(void*, int*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, &percent);  // class: GUESS (confidence: medium) (read, not recorded)
+    rec->preferredPercent = percent;
 
     struct alignas(8) {
         unsigned char v31[0x10];
         unsigned char v32[0x8];
         unsigned char v33[0x8];
-    } v31_ff;  // frame_fix: retail frame object v31 (v31,v32,v33), class 14
+    } v31_ff;  // frame_fix: retail frame object adjacentArray (adjacentArray,adjacentCount,firstCount), class 14
     typedef void* v31_ff_t[2];
-    v31_ff_t& v31 = *reinterpret_cast<v31_ff_t*>(v31_ff.v31);
+    v31_ff_t& adjacentArray = *reinterpret_cast<v31_ff_t*>(v31_ff.v31);
     typedef int v32_ff_t;
-    v32_ff_t& v32 = *reinterpret_cast<v32_ff_t*>(v31_ff.v32);
+    v32_ff_t& adjacentCount = *reinterpret_cast<v32_ff_t*>(v31_ff.v32);
     typedef unsigned int v33_ff_t;
-    v33_ff_t& v33 = *reinterpret_cast<v33_ff_t*>(v31_ff.v33);
-    v31[0] = 0;
-    v31[1] = 0;
-    v32 = 0;
-    BSTArrayBase_ctor((char*)&v33);
-    sub_1411eae60(arc, v31);
+    v33_ff_t& firstCount = *reinterpret_cast<v33_ff_t*>(v31_ff.v33);
+    adjacentArray[0] = 0;
+    adjacentArray[1] = 0;
+    adjacentCount = 0;
+    BSTArrayBase_ctor((char*)&firstCount);
+    sub_1411eae60(arc, adjacentArray);
 
-    struct alignas(8) v28_frame {  // frame_fix: retail frame object v28 (v28,v29,v30), class 14
+    struct alignas(8) v28_frame {  // frame_fix: retail frame object secondArray (secondArray,secondSize,secondCount), class 14
         void* v28[2];                   // 00
         int v29;                        // 10
         unsigned char _pad_14[0x4];
@@ -338,39 +339,39 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
         unsigned char _pad_1C[0x4];
     } v28_ff;
     typedef void* v28_ff_t[2];
-    v28_ff_t& v28 = v28_ff.v28;
+    v28_ff_t& secondArray = v28_ff.v28;
     typedef int v29_ff_t;
-    v29_ff_t& v29 = v28_ff.v29;
+    v29_ff_t& secondSize = v28_ff.v29;
     typedef unsigned int v30_ff_t;
-    v30_ff_t& v30 = v28_ff.v30;
-    v28[0] = 0;
-    v28[1] = 0;
-    v29 = 0;
-    BSTArrayBase_ctor((char*)&v30);
-    sub_1411eae60(arc, v28);
+    v30_ff_t& secondCount = v28_ff.v30;
+    secondArray[0] = 0;
+    secondArray[1] = 0;
+    secondSize = 0;
+    BSTArrayBase_ctor((char*)&secondCount);
+    sub_1411eae60(arc, secondArray);
 
-    unsigned short w33 = v33;
-    unsigned short cnt = v30 + v33;
+    unsigned short preferredStart = firstCount;
+    unsigned short cnt = secondCount + firstCount;
     rec->adjacentMeshCount = cnt;
-    rec->preferredStartIndex = w33;
+    rec->preferredStartIndex = preferredStart;
     if (cnt != 0) {
         unsigned long long hi;
-        unsigned long long v7 = _umul128(cnt, 4, &hi);
-        if (hi) v7 = 0xFFFFFFFFFFFFFFFFull;
+        unsigned long long allocBytes = _umul128(cnt, 4, &hi);
+        if (hi) allocBytes = 0xFFFFFFFFFFFFFFFFull;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1411ea0e0_p* p = (Opaque_1411ea0e0_p*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, v7, 0, 0);
+        Opaque_1411ea0e0_p* p = (Opaque_1411ea0e0_p*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);
         rec->adjacentMeshes = p;
-        if (v33)
-            crt_memcpy_s_0c240(p, 4ull * rec->adjacentMeshCount, v31[1], 4ull * v33);
-        if (v30)
+        if (firstCount)
+            crt_memcpy_s_0c240(p, 4ull * rec->adjacentMeshCount, adjacentArray[1], 4ull * firstCount);
+        if (secondCount)
             crt_memcpy_s_0c240(&((unsigned int*)rec->adjacentMeshes)[rec->preferredStartIndex],
                                4ull * (rec->adjacentMeshCount - (unsigned long long)rec->preferredStartIndex),
-                               v28[1],
-                               4ull * v30);
+                               secondArray[1],
+                               4ull * secondCount);
     }
 
-    struct alignas(8) v25_frame {  // frame_fix: retail frame object v25 (v25,v26,v27), class 14
+    struct alignas(8) v25_frame {  // frame_fix: retail frame object doorArray (doorArray,doorSize,doorCount), class 14
         void* v25[2];                   // 00
         int v26;                        // 10
         unsigned char _pad_14[0x4];
@@ -378,40 +379,40 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
         unsigned char _pad_1C[0x4];
     } v25_ff;
     typedef void* v25_ff_t[2];
-    v25_ff_t& v25 = v25_ff.v25;
+    v25_ff_t& doorArray = v25_ff.v25;
     typedef int v26_ff_t;
-    v26_ff_t& v26 = v25_ff.v26;
+    v26_ff_t& doorSize = v25_ff.v26;
     typedef unsigned int v27_ff_t;
-    v27_ff_t& v27 = v25_ff.v27;
-    v25[0] = 0;
-    v25[1] = 0;
-    v26 = 0;
-    BSTArrayBase_ctor((char*)&v27);
-    sub_1411eb1f0(arc, v25);
-    rec->connectedDoorCount = v27;
-    if ((unsigned short)v27) {
-        unsigned int v10 = v27;
+    v27_ff_t& doorCount = v25_ff.v27;
+    doorArray[0] = 0;
+    doorArray[1] = 0;
+    doorSize = 0;
+    BSTArrayBase_ctor((char*)&doorCount);
+    sub_1411eb1f0(arc, doorArray);
+    rec->connectedDoorCount = doorCount;
+    if ((unsigned short)doorCount) {
+        unsigned int doorTotal = doorCount;
         unsigned long long hi;
-        unsigned long long v11 = _umul128(8, v10, &hi);
-        if (hi) v11 = 0xFFFFFFFFFFFFFFFFull;
-        u64 v13 = v11 + 8;
-        if (v13 < v11) v13 = 0xFFFFFFFFFFFFFFFFull;
+        unsigned long long doorBytes = _umul128(8, doorTotal, &hi);
+        if (hi) doorBytes = 0xFFFFFFFFFFFFFFFFull;
+        u64 doorAllocBytes = doorBytes + 8;
+        if (doorAllocBytes < doorBytes) doorAllocBytes = 0xFFFFFFFFFFFFFFFFull;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void** v35 = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, v13, 0, 0);
-        void** v15;
-        if (v35) {
-            *(unsigned long long*)v35 = v10;
-            v15 = v35 + 1;
-            EHVectorConstructorIterator(v15, 8, v10, BSTSmartPointer_ctor, BSTSmartPointer_Release_c3850);
+        void** doorBlock = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, doorAllocBytes, 0, 0);
+        void** doorList;
+        if (doorBlock) {
+            *(unsigned long long*)doorBlock = doorTotal;
+            doorList = doorBlock + 1;
+            EHVectorConstructorIterator(doorList, 8, doorTotal, BSTSmartPointer_ctor, BSTSmartPointer_Release_c3850);
         } else {
-            v15 = 0;
+            doorList = 0;
         }
-        rec->connectedDoors = v15;
-        for (unsigned int i = 0; i < v27; ++i) {
+        rec->connectedDoors = doorList;
+        for (unsigned int i = 0; i < doorCount; ++i) {
             void** dst = (void**)rec->connectedDoors;
             void* old = dst[i];
-            Opaque_1411ea0e0_nw* nw = (Opaque_1411ea0e0_nw*)((void**)v25[1])[i];
+            Opaque_1411ea0e0_nw* nw = (Opaque_1411ea0e0_nw*)((void**)doorArray[1])[i];
             if (nw != old) {
                 if (nw)
                     _InterlockedIncrement((volatile long*)((Struct_1411ea0e0_nw*)nw)->unk08);
@@ -422,46 +423,46 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
         }
     }
 
-    char v37 = 0;
-    ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_A)(arc, &v37);  // class: GUESS (confidence: medium) (read, not recorded)
-    if (v37) {
-        unsigned char v36[96];
-        BSNavmeshBounds_ctor(v36);
-        BSNavmeshBounds_Read(v36, arc);
+    char hasBounds = 0;
+    ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_A)(arc, &hasBounds);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (hasBounds) {
+        unsigned char boundsBuffer[96];
+        BSNavmeshBounds_ctor(boundsBuffer);
+        BSNavmeshBounds_Read(boundsBuffer, arc);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1411ecb00* v20 = (Struct_1411ecb00*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
-        Struct_1411ecb00* v21 = v20 ? BSCompressedNavmeshBounds_ctor(v20) : 0;
-        rec->bounds = v21;
-        BSCompressedNavmeshBounds_FromBSNavmeshBounds((char*)v21, (char*)v36);
-        BSNavmeshBounds_dtor(v36);
+        Struct_1411ecb00* compressedMemory = (Struct_1411ecb00*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+        Struct_1411ecb00* compressedBounds = compressedMemory ? BSCompressedNavmeshBounds_ctor(compressedMemory) : 0;
+        rec->bounds = compressedBounds;
+        BSCompressedNavmeshBounds_FromBSNavmeshBounds((char*)compressedBounds, (char*)boundsBuffer);
+        BSNavmeshBounds_dtor(boundsBuffer);
     } else {
         rec->bounds = 0;
     }
     BSTPathingFactoryManager_Read(arc, (void**)&rec->cell);
 
-    void** v22 = (void**)v25[1];
-    if (v25[1]) {
-        if (v27) {
-            unsigned int n = v27;
+    void** doorCursor = (void**)doorArray[1];
+    if (doorArray[1]) {
+        if (doorCount) {
+            unsigned int n = doorCount;
             do {
-                Struct_1411ea0e0_o* o = (Struct_1411ea0e0_o*)*v22;
+                Struct_1411ea0e0_o* o = (Struct_1411ea0e0_o*)*doorCursor;
                 if (o && _InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1)
                     ((PolymorphicObject*)o)->DeletingDtor(1);
-                ++v22;
+                ++doorCursor;
                 --n;
             } while (n);
         }
-        BSScrapArrayAllocator_Deallocate((ScrapArray*)v25);
-        v27 = 0;
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)doorArray);
+        doorCount = 0;
     }
-    if (v28[1]) {
-        BSScrapArrayAllocator_Deallocate((ScrapArray*)v28);
-        v30 = 0;
+    if (secondArray[1]) {
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)secondArray);
+        secondCount = 0;
     }
-    if (v31[1]) {
-        BSScrapArrayAllocator_Deallocate((ScrapArray*)v31);
-        v33 = 0;
+    if (adjacentArray[1]) {
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)adjacentArray);
+        firstCount = 0;
     }
 }
 

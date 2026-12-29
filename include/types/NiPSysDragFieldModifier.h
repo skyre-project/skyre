@@ -107,7 +107,7 @@ struct NiPSysDragFieldModifier : public NiPSysFieldModifier {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void LoadBinary_140fab8e0(NiStream* stream /* src: GUESS (medium) */); // sub_140fab8e0
-    SKD_METHOD NiPSysDragFieldModifier* Construct_140fabab0(const char* name /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */, float arg7 /* src: GUESS (low) */, char flag50 /* src: GUESS (low) */, unsigned int* src /* src: GUESS (medium) */); // sub_140fabab0
+    SKD_METHOD NiPSysDragFieldModifier* Construct_140fabab0(const char* name /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, float magnitude /* src: GUESS (low) */, float attenuation /* src: GUESS (low) */, char useMaxDistance /* src: GUESS (low) */, float maxDistance /* src: GUESS (low) */, char flag50 /* src: GUESS (low) */, unsigned int* src /* src: GUESS (medium) */); // sub_140fabab0
     SKD_METHOD long long ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */);           // sub_140fac190
     SKD_METHOD NiPSysDragFieldModifier* Construct_140fac270(); // sub_140fac270
     SKD_METHOD NiPSysDragFieldModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fac660

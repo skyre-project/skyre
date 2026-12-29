@@ -122,6 +122,7 @@ struct OutGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140a16fc0(unsigned long long* out /* src: GUESS (high) */, BGSLocation* name /* src: GUESS (medium) */, unsigned long long* obj /* src: GUESS (medium) */) {
     OutGuard outGuard(out);
     if (!name) {
@@ -167,14 +168,14 @@ extern "C" unsigned long long* sub_140a16fc0(unsigned long long* out /* src: GUE
             unsigned long long* altMgr = (unsigned long long*)((void*(__fastcall*)(void*))((const BSScript__IVirtualMachine_vtbl*)(*obj))->GetObjectHandlePolicy1)(obj);  // src: GUESS (low) second manager; class: GUESS (confidence: medium) (read, not recorded)
             uint32_t slotIndex = 0;  // src: GUESS (low) out index from lookup
             {
-                RefPtr sp2;
+                RefPtr refHolder;
                 RefNode* raw = (RefNode*)((Struct_140a16fc0_p*)rec.p)->unk08;
                 if (raw) {
                     _InterlockedIncrement(&raw->refCount);
-                    sp2.p = raw;
+                    refHolder.p = raw;
                 }
                 if (((bool(__fastcall*)(void*, void*, uint32_t*))((const BSScript__IVirtualMachine_vtbl*)(*obj))->GetTypeIDForScriptObject)(  // class: GUESS (confidence: medium) (read, not recorded)
-                        obj, &sp2.p->val, &slotIndex)) {  // src: GUESS (confidence: low) (read off the code: member none)
+                        obj, &refHolder.p->val, &slotIndex)) {  // src: GUESS (confidence: low) (read off the code: member none)
                     void* altKey = ((void*(__fastcall*)(void*, uint32_t, void*))((const BSScript__IObjectHandlePolicy_vtbl*)(*altMgr))->GetHandleForObject)(  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                         altMgr, 0x68, name);  // src: GUESS (low) alternate name hash
                     if (((bool(__fastcall*)(void*, uint32_t, void*))((const BSScript__IObjectHandlePolicy_vtbl*)(*altMgr))->HandleIsType)(altMgr, slotIndex, altKey) ||  // class: GUESS (confidence: medium) (read, not recorded)

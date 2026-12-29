@@ -517,6 +517,7 @@ void MapCamera::Destruct_1409966a0() {
 }
 
 // sub_140996740  name: MapCamera::SetMapCameraRoot  // src: COMMONLIB (vtable slot 0x3: virtual void SetMapCameraRoot(NiNode* a_root, const NiPoint3& a_mapPos))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140996740: sets refcounted node at +0x20, updates orientation/position from +0x50 and arg3, and registers with controller at +0x80
 void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: GUESS (high) */) {
     SKD_FN(140996740);
@@ -587,18 +588,18 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
         MapCameraStates_World_Init(((void**)this->worldStates)[slotIdx], dstPos);
 
         unsigned slotIdx2 = this->activeWorldStateIndex;  // src: GUESS (low)
-        SmartPtr sp1(*ARRAY_ELEMENT(RefObj*, this->worldStates, slotIdx2));  // src: GUESS (low)
+        SmartPtr worldStateRef(*ARRAY_ELEMENT(RefObj*, this->worldStates, slotIdx2));  // src: GUESS (low)
 
         ((Struct_140996740_unk80*)this->transitionState)->unk80 = 1;
         if (!g_pPlayer->GetInterior()) {
             delay = fMapTransitionSpeed_MapMenu * kFloat_1000;
         }
-        TransitionState_SetTarget((char*)this->transitionState, (__int64*)&sp1.p, delay);
+        TransitionState_SetTarget((char*)this->transitionState, (__int64*)&worldStateRef.p, delay);
 
         {
             RefObj* controller = (RefObj*)this->transitionState;  // src: GUESS (medium)
-            SmartPtr sp2(controller);
-            this->SetState((TESCameraState*)sp2.p);
+            SmartPtr transitionRef(controller);
+            this->SetState((TESCameraState*)transitionRef.p);
         }
     }
 }

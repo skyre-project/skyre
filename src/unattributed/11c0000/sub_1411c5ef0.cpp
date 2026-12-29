@@ -22,6 +22,7 @@ __forceinline float MinSS(float a, float b) { return a < b ? a : b; }
 __forceinline float MaxSS(float a, float b) { return a > b ? a : b; }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1411c5ef0(Struct_1411c69d0* ctx, Struct_1411c57d0* object /* src: GUESS (low) */, CombatNavmeshSearchLocation* combatNavmeshSearchLocation) {
     const float* G = (const float*)NiPoint3_ZERO;
     float unk20 = object->unk20;
@@ -79,64 +80,64 @@ extern "C" long long sub_1411c5ef0(Struct_1411c69d0* ctx, Struct_1411c57d0* obje
 
     float deltaX = posX - object->unk10;
     float deltaY = posY - object->unk14;
-    float v23 = posZ - object->unk18;
+    float deltaZ = posZ - object->unk18;
 
-    float a4;
-    float v36;
-    float* v37;
-    float* v38;
+    float reach;
+    float sideReach;
+    float* sideBound;
+    float* tangentBound;
     float zero;
 
-    float dot = ((curPosY - unk14) * deltaY + (curPosX - unk10) * deltaX) + (curPosZ - unk18) * v23;
+    float dot = ((curPosY - unk14) * deltaY + (curPosX - unk10) * deltaX) + (curPosZ - unk18) * deltaZ;
     if (dot > 0.0f && (has2 || has3)) {
         if (has2) {
             if (has3) {
-                v38 = &combatNavmeshSearchLocation->tangentLength;
-                a4 = unk2C;
-                v37 = &object->unk2C;
-                v36 = clearance;
+                tangentBound = &combatNavmeshSearchLocation->tangentLength;
+                reach = unk2C;
+                sideBound = &object->unk2C;
+                sideReach = clearance;
             } else {
-                float v29 = (normalY * deltaY + deltaX * combatNavmeshSearchLocation->direction.x) + v23 * combatNavmeshSearchLocation->direction.z;
-                float v30 = MaxSS(v29 * 3.0f, 0.0f);
-                if (v29 > 0.010000001f) {
-                    float v31 = (deltaX * deltaX + deltaY * deltaY) + v23 * v23;
-                    float v32 = (deltaX * shiftedY + deltaY * unk24) + v23 * unk28;
-                    if (v31 > v32)
-                        v30 = ((v31 - v32) * 3.0f) / v29;
+                float alongDot = (normalY * deltaY + deltaX * combatNavmeshSearchLocation->direction.x) + deltaZ * combatNavmeshSearchLocation->direction.z;
+                float alongCost = MaxSS(alongDot * 3.0f, 0.0f);
+                if (alongDot > 0.010000001f) {
+                    float distSq = (deltaX * deltaX + deltaY * deltaY) + deltaZ * deltaZ;
+                    float projectedSum = (deltaX * shiftedY + deltaY * unk24) + deltaZ * unk28;
+                    if (distSq > projectedSum)
+                        alongCost = ((distSq - projectedSum) * 3.0f) / alongDot;
                 }
-                v38 = &combatNavmeshSearchLocation->tangentLength;
+                tangentBound = &combatNavmeshSearchLocation->tangentLength;
                 zero = 0.0f;
-                v37 = &zero;
-                a4 = 0.0f;
-                v36 = MinSS(unk2C, v30);
+                sideBound = &zero;
+                reach = 0.0f;
+                sideReach = MinSS(unk2C, alongCost);
             }
         } else {
-            float v24 = (deltaY * object->unk24 + deltaX * unk20) + v23 * object->unk28;
-            float v25 = MaxSS(v24 * 3.0f, 0.0f);
-            if (v24 > 0.010000001f) {
-                float v26 = (deltaX * deltaX + deltaY * deltaY) + v23 * v23;
-                float v27 = (deltaX * offsetX + deltaY * offsetY) + v23 * offsetZ;
-                if (v26 > -v27)
-                    v25 = ((v27 + v26) * 3.0f) / v24;
+            float alongPrev = (deltaY * object->unk24 + deltaX * unk20) + deltaZ * object->unk28;
+            float alongBest = MaxSS(alongPrev * 3.0f, 0.0f);
+            if (alongPrev > 0.010000001f) {
+                float totalDistSq = (deltaX * deltaX + deltaY * deltaY) + deltaZ * deltaZ;
+                float offsetDot = (deltaX * offsetX + deltaY * offsetY) + deltaZ * offsetZ;
+                if (totalDistSq > -offsetDot)
+                    alongBest = ((offsetDot + totalDistSq) * 3.0f) / alongPrev;
             }
             zero = 0.0f;
-            v38 = &zero;
-            v37 = &object->unk2C;
-            v36 = 0.0f;
-            a4 = MinSS(clearance, v25);
+            tangentBound = &zero;
+            sideBound = &object->unk2C;
+            sideReach = 0.0f;
+            reach = MinSS(clearance, alongBest);
         }
     } else {
-        v38 = &combatNavmeshSearchLocation->tangentLength;
-        v37 = &object->unk2C;
-        float v33 = deltaX * combatNavmeshSearchLocation->direction.x;
-        float length = sqrtf((deltaY * deltaY + deltaX * deltaX) + v23 * v23);
-        a4 = MinSS(MaxSS(((deltaX * unk20 + deltaY * object->unk24) + v23 * object->unk28) * 3.0f, 0.0f), length);
-        v36 = MinSS(MaxSS(((deltaY * normalY + v33) + v23 * combatNavmeshSearchLocation->direction.z) * 3.0f, 0.0f), length);
+        tangentBound = &combatNavmeshSearchLocation->tangentLength;
+        sideBound = &object->unk2C;
+        float deltaProjX = deltaX * combatNavmeshSearchLocation->direction.x;
+        float length = sqrtf((deltaY * deltaY + deltaX * deltaX) + deltaZ * deltaZ);
+        reach = MinSS(MaxSS(((deltaX * unk20 + deltaY * object->unk24) + deltaZ * object->unk28) * 3.0f, 0.0f), length);
+        sideReach = MinSS(MaxSS(((deltaY * normalY + deltaProjX) + deltaZ * combatNavmeshSearchLocation->direction.z) * 3.0f, 0.0f), length);
     }
 
-    float v43[3];
-    v43[0] = negNormalX;
-    v43[1] = negNormalY;
-    v43[2] = negNormalZ;
-    return CombatNavmeshSearch_c57d0((char*)ctx, object, &object->unk20, a4, combatNavmeshSearchLocation, v43, v36, v37, v38);
+    float negNormal[3];
+    negNormal[0] = negNormalX;
+    negNormal[1] = negNormalY;
+    negNormal[2] = negNormalZ;
+    return CombatNavmeshSearch_c57d0((char*)ctx, object, &object->unk20, reach, combatNavmeshSearchLocation, negNormal, sideReach, sideBound, tangentBound);
 }

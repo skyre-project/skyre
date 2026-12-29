@@ -491,28 +491,30 @@ bhkPackedNiTriStripsShape* bhkPackedNiTriStripsShape::DeletingDtor_14108c860(uns
 }
 
 // sub_14108bfb0  name: bhkPackedNiTriStripsShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14108bfb0: allocate and stream-load bhkPackedNiTriStripsShape
 void* bhkPackedNiTriStripsShape::CreateClone_14108bfb0(void* arg2__p) {
     SKD_FN(14108bfb0);
-    Opaque_14108bfb0_arg2* arg2 = (Opaque_14108bfb0_arg2*)arg2__p;
+    Opaque_14108bfb0_arg2* cloneSource = (Opaque_14108bfb0_arg2*)arg2__p;
     TagScope_14108bfb0 scope(0x35);
     ShapeObj* obj = new ShapeObj();
     SpinLock_Acquire();
-    this->CopyMembers((bhkShape*)obj, arg2);
+    this->CopyMembers((bhkShape*)obj, cloneSource);
     SpinLock_Release();
     return obj;
 }
 
 // sub_14108c600  name: bhkPackedNiTriStripsShape::QSubMaterial  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x36 of bhkShapeCollection; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
-// sub_14108c600: Looks up a 32-bit entry by the high byte of a2, with fallback to [this + 0x20].
-uint32_t bhkPackedNiTriStripsShape::QSubMaterial_14108c600(uint32_t a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14108c600: Looks up a 32-bit entry by the high byte of materialKey, with fallback to [this + 0x20].
+uint32_t bhkPackedNiTriStripsShape::QSubMaterial_14108c600(uint32_t materialKey /* src: GUESS (medium) */) {
     SKD_FN(14108c600);
-    uint32_t idx = a2 >> 24;
-    if (a2 != 0xFFFFFFFFu) {
-        const char* p1 = (const char* const)this->referencedObject;
-        const Struct_14108c600_p2* p2 = (Struct_14108c600_p2*)*(const char* const*)(p1 + 0x98);
-        if (idx < (const uint16_t)p2->unk18) {
-            const char* arr = (const char* const)p2->unk38;
+    uint32_t idx = materialKey >> 24;
+    if (materialKey != 0xFFFFFFFFu) {
+        const char* shapeData = (const char* const)this->referencedObject;
+        const Struct_14108c600_p2* materialTable = (Struct_14108c600_p2*)*(const char* const*)(shapeData + 0x98);
+        if (idx < (const uint16_t)materialTable->unk18) {
+            const char* arr = (const char* const)materialTable->unk38;
             return *(const uint32_t*)(arr + (uintptr_t)idx * 12 + 8);
         }
     }

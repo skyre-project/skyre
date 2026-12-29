@@ -155,6 +155,7 @@ inline void ensureMap() {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1401d5130() {
     Struct_1401d5130_handleMap* handleMap = (Struct_1401d5130_handleMap*)Destructible_QDestructibleObjects();  // src: GUESS (medium)
     unsigned bucketCount = handleMap->unk08;  // src: GUESS (medium)
@@ -201,18 +202,18 @@ extern "C" void sub_1401d5130() {
             ensureMap();
             unsigned eraseHash = refHandle;  // src: GUESS (medium)
             unsigned idx = ((HashF)((const NiTMapBase_vtbl*)(mvt()))->KeyToHashIndex)(g_NiTMapBase_20_6_int, &eraseHash);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
-            Struct_1401d5130_cur* n0 = (Struct_1401d5130_cur*)((char***)(buckets()))[(unsigned long long)idx];  // src: GUESS (medium)
-            if (n0) {
-                unsigned headKey = n0->unk08;  // src: GUESS (medium)
+            Struct_1401d5130_cur* headCell = (Struct_1401d5130_cur*)((char***)(buckets()))[(unsigned long long)idx];  // src: GUESS (medium)
+            if (headCell) {
+                unsigned headKey = headCell->unk08;  // src: GUESS (medium)
                 unsigned headQuery = refHandle;  // src: GUESS (medium)
                 if (((EqF)((const NiTMapBase_vtbl*)(mvt()))->IsKeysEqual)(g_NiTMapBase_20_6_int, &headQuery, &headKey)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                    ((char**)(buckets()))[(unsigned long long)idx] = (char*)n0->unk00;
-                    ((NodeF)((const NiTMapBase_vtbl*)(mvt()))->ClearValue)(g_NiTMapBase_20_6_int, n0);  // class: GUESS (confidence: medium) (read, not recorded)
-                    ((NodeF)((const NiTMapBase_vtbl*)(mvt()))->DeleteItem)(g_NiTMapBase_20_6_int, n0);  // class: GUESS (confidence: medium) (read, not recorded)
+                    ((char**)(buckets()))[(unsigned long long)idx] = (char*)headCell->unk00;
+                    ((NodeF)((const NiTMapBase_vtbl*)(mvt()))->ClearValue)(g_NiTMapBase_20_6_int, headCell);  // class: GUESS (confidence: medium) (read, not recorded)
+                    ((NodeF)((const NiTMapBase_vtbl*)(mvt()))->DeleteItem)(g_NiTMapBase_20_6_int, headCell);  // class: GUESS (confidence: medium) (read, not recorded)
                     --nitems();
                 } else {
-                    Struct_1401d5130_cur* cur = n0->unk00;  // src: GUESS (medium)
-                    char** prev = (char**)n0;  // src: GUESS (medium)
+                    Struct_1401d5130_cur* cur = headCell->unk00;  // src: GUESS (medium)
+                    char** prev = (char**)headCell;  // src: GUESS (medium)
                     while (cur) {
                         unsigned chainKey = cur->unk08;  // src: GUESS (medium)
                         unsigned chainQuery = refHandle;  // src: GUESS (medium)

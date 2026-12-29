@@ -65,6 +65,7 @@ struct StrGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 __fastcall sub_14051ef40(
     long long manager /* src: GUESS (medium) */,
     long long fallback /* src: GUESS (low) */,
@@ -109,25 +110,25 @@ extern "C" __int64 __fastcall sub_14051ef40(
         RefObj* prevRef = (RefObj*)entry->unk20;  // src: GUESS (low)
         if (cur != prevRef) {
             if (cur) {
-                long v15 = cur->refCount;
+                long refCountSeen = cur->refCount;
                 do {
-                    long v16 = v15;
-                    v15 = _InterlockedCompareExchange(&cur->refCount, v15 + 0x1000, v15);
-                    if (v15 == v16) break;
+                    long refCountBefore = refCountSeen;
+                    refCountSeen = _InterlockedCompareExchange(&cur->refCount, refCountSeen + 0x1000, refCountSeen);
+                    if (refCountSeen == refCountBefore) break;
                 } while (true);
                 cur = ownedRef;
             }
             entry->unk20 = cur;
             if (prevRef) {
-                long v17 = prevRef->refCount;  // src: GUESS (low)
-                long v19;
+                long prevCountSeen = prevRef->refCount;  // src: GUESS (low)
+                long countAfterRelease;
                 do {
-                    long v18 = v17;
-                    v19 = v17 - 0x1000;
-                    v17 = _InterlockedCompareExchange(&prevRef->refCount, v19, v17);
-                    if (v17 == v18) break;
+                    long countBeforeDrop = prevCountSeen;
+                    countAfterRelease = prevCountSeen - 0x1000;
+                    prevCountSeen = _InterlockedCompareExchange(&prevRef->refCount, countAfterRelease, prevCountSeen);
+                    if (prevCountSeen == countBeforeDrop) break;
                 } while (true);
-                if ((v19 & 0xFFFFF000) == 0) {
+                if ((countAfterRelease & 0xFFFFF000) == 0) {
                     ((PolymorphicObject*)prevRef)->DeletingDtor(1);
                     handle = fallback;
                 }

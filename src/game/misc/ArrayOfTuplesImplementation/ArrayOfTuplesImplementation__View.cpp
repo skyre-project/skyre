@@ -116,6 +116,7 @@ static_assert(sizeof(Struct_140c62e70_tuple) == 0x18, "Struct_140c62e70_tuple la
 }
 
 // sub_140c62e70  name: ArrayOfTuplesImplementation::View::setAll  // src: LE_MAP (?setAll@View@ArrayOfTuplesImplementation@@UAEXPBEH@Z, matched by vtable slot 0x21 of ArrayOfTuplesImplementation::View)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_140c62e70: dispatches a sequence of bytes to virtual function +0x90 with sequential indices.
 void ArrayOfTuplesImplementation__View::SetByteRange(const uint8_t* bytes /* src: GUESS (high) */, int count /* src: GUESS (high) */) {
     SKD_FN(140c62e70);
@@ -126,10 +127,10 @@ void ArrayOfTuplesImplementation__View::SetByteRange(const uint8_t* bytes /* src
         for (s64 i = 0; i < total; ++i) {  // src: GUESS (high)
             Struct_140c62e70_tuple* tuple = (Struct_140c62e70_tuple*)self->impl;  // src: GUESS (low)
             void* inner = tuple->unk10;  // src: GUESS (low)
-            uint32_t arg2 = (int)self->tupleCount + idxOffset;  // src: GUESS (medium)
-            uint32_t arg3 = bytes[i];  // src: GUESS (medium)
+            uint32_t index = (int)self->tupleCount + idxOffset;  // src: GUESS (medium)
+            uint32_t entry = bytes[i];  // src: GUESS (medium)
             // virtual slot 0x90 / 8 = 0x12 on the inner object's vtable
-            (*(void (**)(void*, uint32_t, uint32_t))(*(char**)inner + 0x90))(inner, arg2, arg3);
+            (*(void (**)(void*, uint32_t, uint32_t))(*(char**)inner + 0x90))(inner, index, entry);
             ++idxOffset;
         }
     }
@@ -190,10 +191,10 @@ long long ArrayOfTuplesImplementation__View::asInt64(int index) {
 
 // sub_140c5f850  name: ArrayOfTuplesImplementation::View::asInt  // src: LE_MAP (?asInt@View@ArrayOfTuplesImplementation@@UBEHH@Z, matched by vtable slot 0x11 of ArrayOfTuplesImplementation::View)
 // sub_140c5f850: forwards (index + this->offset_18) to vfunc +0x88 on *(*(this + 0x10) + 0x10)
-void* ArrayOfTuplesImplementation__View::asInt_140c5f850(int a2) {
+void* ArrayOfTuplesImplementation__View::asInt_140c5f850(int index /* src: GUESS (high) */) {
     SKD_FN(140c5f850);
     Struct_140c5f850_inner* inner = (Struct_140c5f850_inner*)this->owner;
-    int idx = a2 + this->baseIndex;
+    int idx = index + this->baseIndex;
     void* target = inner->unk10;
     return (*(void* (**)(void*, int))(*(char**)target + 0x88))(target, idx);
 }
@@ -288,11 +289,11 @@ void ArrayOfTuplesImplementation__View::setInt(int index, int value) {
 
 // sub_140c63590  name: ArrayOfTuplesImplementation::View::setObject  // src: HAVOK_SDK (slot 0x16 of hkDataArrayImpl: void setObject(std::int32_t index, hkDataObjectImpl* val); class ArrayOfTuplesImplementation::View by the exe's RTTI, vtbl_141a17b68+0xb0)
 // sub_140c63590: offsets index by [this+0x18] and tail-calls vfunc +0xB0 on [[this+0x10]+0x10]
-uint64_t ArrayOfTuplesImplementation__View::setObject_140c63590(uint32_t index /* src: GUESS (low) */, uint64_t a3) {
+uint64_t ArrayOfTuplesImplementation__View::setObject_140c63590(uint32_t index /* src: GUESS (low) */, uint64_t object /* src: GUESS (medium) */) {
     SKD_FN(140c63590);
     void* p = ((Struct_140c63590_owner*)this->owner)->unk10;
     return (*(uint64_t (**)(void*, uint32_t, uint64_t))(*(char**)p + 0xB0))(
-        p, index + (uint32_t)this->baseIndex, a3);
+        p, index + (uint32_t)this->baseIndex, object);
 }
 
 // sub_140c635d0  name: ArrayOfTuplesImplementation::View::setReal  // src: LE_MAP (?setReal@View@ArrayOfTuplesImplementation@@, matched by vtable slot 0xe of ArrayOfTuplesImplementation::View)

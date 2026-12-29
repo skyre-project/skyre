@@ -15,11 +15,11 @@ extern "C" void Actor_StopMoving(Actor* p1, float p2, void* p3, void* p4);  // 1
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_141b5be60;
 
-extern "C" char sub_14036fb20(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_14036fb20(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* activeScript /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     TESObjectREFR* target = 0;  // src: GUESS (low)
     TESForm* handle[3];  // out value (parsed form) filled by the helper  // src: GUESS (low)
     handle[0] = 0;
-    bool ok = Script_ParseParameters(self, (char*)data, off, ref, arg4, arg5, script, handle);  // src: GUESS (low)
+    bool ok = Script_ParseParameters(self, (char*)data, off, ref, sourceRef, activeScript, script, handle);  // src: GUESS (low)
     if (!ok)
         return ok;  // src: GUESS (low)
     if (((char*)ref)[0x1a] == 0x3e)  // tag check on ref

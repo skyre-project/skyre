@@ -1235,46 +1235,46 @@ void MovementControllerAI::DestroyAllAgents() {
 // sub_1412158a0 -- matches the two handle lists of a1 (+0x10 / +0x30, tagged pointers) against the two 0x20-byte
 // locals: src: GUESS (confidence: medium) (named from their use)
 // element lists of a2 (+0 / +0x110) by the id returned from each handle's vfunc.  For every matched a2 entry
-// the (list index, a2 index) pair goes to a pair array (a5/a9 for the first list, a6/a10 for the second,
+// the (list index, a2 index) pair goes to a pair array (firstPairs/firstTaggedPairs for the first list, secondPairs/secondTaggedPairs for the second,
 // chosen by the tag bit of the handle) and the remaining unmatched entries are appended to the 32-bit
-// arrays a3/a7 (first list) and a4/a8 (second).  Returns true when every a2 entry was matched and the pair-array
+// arrays firstUnmatched/firstUnmatchedKeys (first list) and secondUnmatched/secondUnmatchedKeys (second).  Returns true when every a2 entry was matched and the pair-array
 // counts add up to the a2 counts.
-bool MovementControllerAI::BuildDescriptionDeltas(char* a2__p /* src: GUESS (medium) */, Opaque_1412158a0_a3* a3 /* src: GUESS (medium) */, Opaque_1412158a0_a4* a4 /* src: GUESS (medium) */, Struct_1412158a0* a5 /* src: GUESS (medium) */, char* a6 /* src: GUESS (medium) */, Opaque_1412158a0_a7* a7 /* src: GUESS (medium) */, Opaque_1412158a0_a8* a8 /* src: GUESS (medium) */, char* a9 /* src: GUESS (medium) */, char* a10 /* src: GUESS (medium) */) {
+bool MovementControllerAI::BuildDescriptionDeltas(char* a2__p /* src: GUESS (medium) */, Opaque_1412158a0_a3* firstUnmatched /* src: GUESS (medium) */, Opaque_1412158a0_a4* secondUnmatched /* src: GUESS (medium) */, Struct_1412158a0* firstPairs /* src: GUESS (medium) */, char* secondPairs /* src: GUESS (medium) */, Opaque_1412158a0_a7* firstUnmatchedKeys /* src: GUESS (medium) */, Opaque_1412158a0_a8* secondUnmatchedKeys /* src: GUESS (medium) */, char* firstTaggedPairs /* src: GUESS (medium) */, char* secondTaggedPairs /* src: GUESS (medium) */) {
     Struct_141214580* savedA2__p = (Struct_141214580*)a2__p;
     SKD_FN(1412158a0);
     MovementControllerNPC* self /* src: GUESS (medium) */ = (MovementControllerNPC*)this;
     bool ok = true;  // src: GUESS (medium)
-    ScrapArr t1;  // src: GUESS (medium)
-    scrapInit(&t1, self->unk28);
-    collect((char*)self, offsetof(MovementControllerNPC, arbiterCapacity), offsetof(MovementControllerNPC, unk28), 2, &t1);
+    ScrapArr firstHandles;  // src: GUESS (medium)
+    scrapInit(&firstHandles, self->unk28);
+    collect((char*)self, offsetof(MovementControllerNPC, arbiterCapacity), offsetof(MovementControllerNPC, unk28), 2, &firstHandles);
 
-    ok = matchLoop((char*)self, (char*)savedA2__p, offsetof(MovementControllerNPC, arbiterCapacity), offsetof(TwoLists, first), offsetof(TwoLists, firstCount), &t1, (ScrapArr*)a5, (ScrapArr*)a9);
+    ok = matchLoop((char*)self, (char*)savedA2__p, offsetof(MovementControllerNPC, arbiterCapacity), offsetof(TwoLists, first), offsetof(TwoLists, firstCount), &firstHandles, (ScrapArr*)firstPairs, (ScrapArr*)firstTaggedPairs);
     if (ok)
-        spill((char*)self, offsetof(MovementControllerNPC, arbiterCapacity), &t1, (ScrapArr*)a3, (ScrapArr*)a7);
+        spill((char*)self, offsetof(MovementControllerNPC, arbiterCapacity), &firstHandles, (ScrapArr*)firstUnmatched, (ScrapArr*)firstUnmatchedKeys);
 
-    ScrapArr t2;  // src: GUESS (medium)
-    scrapInit(&t2, self->unk40);
-    collect((char*)self, offsetof(MovementControllerNPC, unk30), offsetof(MovementControllerNPC, unk40), 1, &t2);
+    ScrapArr secondHandles;  // src: GUESS (medium)
+    scrapInit(&secondHandles, self->unk40);
+    collect((char*)self, offsetof(MovementControllerNPC, unk30), offsetof(MovementControllerNPC, unk40), 1, &secondHandles);
 
     if (ok) {
-        ok = matchLoop((char*)self, (char*)savedA2__p, offsetof(MovementControllerNPC, unk30), offsetof(TwoLists, second), offsetof(TwoLists, secondCount), &t2, (ScrapArr*)a6, (ScrapArr*)a10);
+        ok = matchLoop((char*)self, (char*)savedA2__p, offsetof(MovementControllerNPC, unk30), offsetof(TwoLists, second), offsetof(TwoLists, secondCount), &secondHandles, (ScrapArr*)secondPairs, (ScrapArr*)secondTaggedPairs);
         if (ok) {
-            spill((char*)self, offsetof(MovementControllerNPC, unk30), &t2, (ScrapArr*)a4, (ScrapArr*)a8);
-            ok = ((ScrapArr*)a10)->count + ((ScrapArr*)a6)->count == savedA2__p->unk518 &&
-                 ((ScrapArr*)a9)->count + ((ScrapArr*)a5)->count == savedA2__p->unk108;
+            spill((char*)self, offsetof(MovementControllerNPC, unk30), &secondHandles, (ScrapArr*)secondUnmatched, (ScrapArr*)secondUnmatchedKeys);
+            ok = ((ScrapArr*)secondTaggedPairs)->count + ((ScrapArr*)secondPairs)->count == savedA2__p->unk518 &&
+                 ((ScrapArr*)firstTaggedPairs)->count + ((ScrapArr*)firstPairs)->count == savedA2__p->unk108;
         }
     }
 
-    if (t2.data) {
-        BSScrapArrayAllocator_Deallocate(&t2);
-        t2.count = 0;
+    if (secondHandles.data) {
+        BSScrapArrayAllocator_Deallocate(&secondHandles);
+        secondHandles.count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&t2.count);
-    if (t1.data) {
-        BSScrapArrayAllocator_Deallocate(&t1);
-        t1.count = 0;
+    BSTArrayBase_dtor_e0ca0(&secondHandles.count);
+    if (firstHandles.data) {
+        BSScrapArrayAllocator_Deallocate(&firstHandles);
+        firstHandles.count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&t1.count);
+    BSTArrayBase_dtor_e0ca0(&firstHandles.count);
     return ok;
 }
 
@@ -1295,11 +1295,12 @@ void* MovementControllerAI::DeletingDtor(unsigned int flags /* src: GUESS (mediu
 }
 
 // sub_141213890  name: MovementControllerAI::LoadSet  // src: FO4_PDB (order: between 141213720 and 141214580; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2621, here 3303)
-bool MovementControllerAI::LoadSet(int* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+bool MovementControllerAI::LoadSet(int* source /* src: GUESS (medium) */) {
     SKD_FN(141213890);
     MovementControllerNPC* self = (MovementControllerNPC*)this;
     bool ok = true;
-    unsigned n0 = self->unk28;
+    unsigned oldArbiterCount = self->unk28;
     ScrapArr_141213890 removed;
     removed.alloc = 0;
     removed.data = 0;
@@ -1307,22 +1308,22 @@ bool MovementControllerAI::LoadSet(int* a2) {
     ((void (*)(void* size))BSTArrayBase_ctor)(&removed.size);
     {
         Functor_141213890 f = {vtbl_1417efb40, &removed};
-        ((char (*)(void* size, void* functor, unsigned n, unsigned elemSize))BSTArrayBase_InitialReserve)(&removed.size, &f, n0, 8);
+        ((char (*)(void* size, void* functor, unsigned n, unsigned elemSize))BSTArrayBase_InitialReserve)(&removed.size, &f, oldArbiterCount, 8);
         f.vtbl = vtbl_1417e1408;
     }
     SmallArr16 keep;
-    unsigned n1 = a2[0x12];
+    unsigned newArbiterCount = source[0x12];
     keep.cap = 0x80000000;
     ((void (*)(void* size))BSTArrayBase_ctor)(&keep.size);
     {
         Functor_141213890 f = {vtbl_1417eab50, &keep};
-        ((char (*)(void* size, void* functor, unsigned n, unsigned elemSize))BSTArrayBase_InitialReserve)(&keep.size, &f, n1, 8);
+        ((char (*)(void* size, void* functor, unsigned n, unsigned elemSize))BSTArrayBase_InitialReserve)(&keep.size, &f, newArbiterCount, 8);
         f.vtbl = vtbl_1417e1408;
     }
     unsigned i = 0;
-    if (a2[0x12]) {
+    if (source[0x12]) {
         while (ok) {
-            u64* ids = elems((char*)a2);
+            u64* ids = elems((char*)source);
             unsigned found = 0xFFFFFFFFu;
             unsigned n = self->unk28;
             unsigned k = 0;
@@ -1365,7 +1366,7 @@ bool MovementControllerAI::LoadSet(int* a2) {
                 ((void (*)(void* size, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk28, elems((char*)&self->arbiterCapacity), found, self->unk28 - cnt, cnt, 8);
                 --self->unk28;
             } else {
-                u64* id = &elems((char*)a2)[i];
+                u64* id = &elems((char*)source)[i];
                 u64 obj = create(*id, MovementControllerAI_LoadSet_guard, MovementControllerAI_LoadSet_static_data_3, MovementControllerAI_LoadSet_static_ptr, MovementControllerAI_LoadSet_static_int, MovementControllerAI_LoadSet_static_ptr_2,
                                  MovementControllerAI_LoadSet_static_data, MovementControllerAI_LoadSet_static_ptr_3, sub_14179da60);
                 u64 held = obj;
@@ -1397,7 +1398,7 @@ bool MovementControllerAI::LoadSet(int* a2) {
                 release(held);
             }
             ++i;
-            if (i >= (unsigned)a2[0x12]) {
+            if (i >= (unsigned)source[0x12]) {
                 if (!ok) break;
                 goto phase2;
             }
@@ -1417,18 +1418,18 @@ phase2: {
     keep.size = 0;
 
     SmallArr8 keep2;
-    unsigned n2 = a2[0x56];
+    unsigned newAgentCount = source[0x56];
     keep2.cap = 0x80000000;
     ((void (*)(void* size))BSTArrayBase_ctor)(&keep2.size);
     {
         Functor_141213890 f = {vtbl_141835d38, &keep2};
-        ((char (*)(void* size, void* functor, unsigned n, unsigned elemSize))BSTArrayBase_InitialReserve)(&keep2.size, &f, n2, 8);
+        ((char (*)(void* size, void* functor, unsigned n, unsigned elemSize))BSTArrayBase_InitialReserve)(&keep2.size, &f, newAgentCount, 8);
         f.vtbl = vtbl_1417e1408;
     }
     unsigned j = 0;
-    if (a2[0x56]) {
+    if (source[0x56]) {
         while (ok) {
-            u64* ids = elems((char*)&((TwoArrays*)a2)->second);
+            u64* ids = elems((char*)&((TwoArrays*)source)->second);
             unsigned found = 0xFFFFFFFFu;
             unsigned n = self->unk40;
             unsigned k = 0;
@@ -1460,7 +1461,7 @@ phase2: {
                 ((void (*)(void* size, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk40, elems((char*)&self->unk30), found, self->unk40 - cnt, cnt, 8);
                 --self->unk40;
             } else {
-                u64* id = &elems((char*)&((TwoArrays*)a2)->second)[j];
+                u64* id = &elems((char*)&((TwoArrays*)source)->second)[j];
                 u64 obj = create(*id, MovementControllerAI_LoadSet_guard_2, MovementControllerAI_LoadSet_static_data_4, MovementControllerAI_LoadSet_static_ptr_4, MovementControllerAI_LoadSet_static_int_2,
                                  MovementControllerAI_LoadSet_static_ptr_5, MovementControllerAI_LoadSet_static_data_2, MovementControllerAI_LoadSet_static_ptr_6, AtExit_MovementHandlerAgentTable);
                 u64 held = obj;
@@ -1491,7 +1492,7 @@ phase2: {
                 release(held);
             }
             ++j;
-            if (j >= (unsigned)a2[0x56]) goto phase3;
+            if (j >= (unsigned)source[0x56]) goto phase3;
         }
         goto done2;
     }
@@ -1592,6 +1593,7 @@ void** MovementControllerAI::Destruct_141213070() {
 }
 
 // sub_141214580  name: MovementControllerAI::ActivateSet  // src: FO4_PDB (order: between 141213720 and 141215690; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 3868, here 3738)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141214580: initializes and links pathing cell/space data streams using 10 BSScrapArrays
 unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: GUESS (low) */) {
     SKD_FN(141214580);
@@ -1714,22 +1716,22 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
             }
         }
 
-        int r1 = 1;
+        int arbiterActivateResult = 1;
         for (unsigned int i = 0; i < arr7.base.size; ++i) {
-            if (r1 != 1)
+            if (arbiterActivateResult != 1)
                 break;
             unsigned int idx = sub_141217010((char*)&((unsigned long long*)arr7.alloc.data)[i]);
             uintptr_t base = get_arr18((uintptr_t)this);
-            r1 = MovementControllerAI_Activate_16100((void**)&((Struct_141214580_obj_el*)base)[idx]);
+            arbiterActivateResult = MovementControllerAI_Activate_16100((void**)&((Struct_141214580_obj_el*)base)[idx]);
         }
 
-        int r2 = 1;
+        int agentActivateResult = 1;
         for (unsigned int i = 0; i < arr8.base.size; ++i) {
-            if (r2 != 1)
+            if (agentActivateResult != 1)
                 break;
             unsigned int idx = sub_141217010((char*)&((unsigned long long*)arr8.alloc.data)[i]);
             uintptr_t base = get_arr38((uintptr_t)this);
-            r2 = MovementControllerAI_Activate_160e0((void**)&((Struct_141214580_obj_el*)base)[idx]);
+            agentActivateResult = MovementControllerAI_Activate_160e0((void**)&((Struct_141214580_obj_el*)base)[idx]);
         }
 
         for (unsigned int i = 0; i < arr4.base.size; ++i) {
@@ -1759,12 +1761,12 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
         }
 
         for (unsigned int i = 0; i < arr9.base.size; ++i) {
-            uintptr_t b1 = get_a2_8((uintptr_t)other);
+            uintptr_t descriptionBase = get_a2_8((uintptr_t)other);
             Pair_141214580* p = (Pair_141214580*)(&((unsigned long long*)arr9.alloc.data)[i]);
             uintptr_t off = 0x20ULL * p->b;
-            uintptr_t b2 = get_a2_8((uintptr_t)other);
-            uint32_t sz = ((Struct_141214580_b1*)((char*)b1 + off))->unk18;
-            uint64_t buf = ((Struct_141214580_b2*)((char*)b2 + off))->unk10;
+            uintptr_t bufferBase = get_a2_8((uintptr_t)other);
+            uint32_t sz = ((Struct_141214580_b1*)((char*)descriptionBase + off))->unk18;
+            uint64_t buf = ((Struct_141214580_b2*)((char*)bufferBase + off))->unk10;
             StreamRead stream;
             stream.vtbl = vtbl_141ac4320;
             stream.buf1 = buf;
@@ -1776,12 +1778,12 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
         }
 
         for (unsigned int i = 0; i < arr10.base.size; ++i) {
-            uintptr_t b1 = get_a2_118((uintptr_t)other);
+            uintptr_t descriptionBase = get_a2_118((uintptr_t)other);
             Pair_141214580* p = (Pair_141214580*)(&((unsigned long long*)arr10.alloc.data)[i]);
             uintptr_t off = 0x20ULL * p->b;
-            uintptr_t b2 = get_a2_118((uintptr_t)other);
-            uint32_t sz = ((Struct_141214580_b1*)((char*)b1 + off))->unk18;
-            uint64_t buf = ((Struct_141214580_b2*)((char*)b2 + off))->unk10;
+            uintptr_t bufferBase = get_a2_118((uintptr_t)other);
+            uint32_t sz = ((Struct_141214580_b1*)((char*)descriptionBase + off))->unk18;
+            uint64_t buf = ((Struct_141214580_b2*)((char*)bufferBase + off))->unk10;
             StreamRead stream;
             stream.vtbl = vtbl_141ac4320;
             stream.buf1 = buf;
@@ -1792,22 +1794,22 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
             ((void (*)(unsigned long long, StreamRead*))(*(const MovementAgent_vtbl**)obj)->Init)(obj, &stream);
         }
 
-        int r3 = 1;
+        int arbiterFinishResult = 1;
         for (unsigned int i = 0; i < arr7.base.size; ++i) {
-            if (r3 != 1)
+            if (arbiterFinishResult != 1)
                 break;
             unsigned int idx = sub_141217010((char*)&((unsigned long long*)arr7.alloc.data)[i]);
             uintptr_t base = get_arr18((uintptr_t)this);
-            r3 = sub_1412167b0((char*)&((Struct_141214580_obj_el*)base)[idx]);
+            arbiterFinishResult = sub_1412167b0((char*)&((Struct_141214580_obj_el*)base)[idx]);
         }
 
-        int r4 = 1;
+        int agentFinishResult = 1;
         for (unsigned int i = 0; i < arr8.base.size; ++i) {
-            if (r4 != 1)
+            if (agentFinishResult != 1)
                 break;
             unsigned int idx = sub_141217010((char*)&((unsigned long long*)arr8.alloc.data)[i]);
             uintptr_t base = get_arr38((uintptr_t)this);
-            r4 = sub_1412167a0((char*)&((Struct_141214580_obj_el*)base)[idx]);
+            agentFinishResult = sub_1412167a0((char*)&((Struct_141214580_obj_el*)base)[idx]);
         }
     } else {
         char dest1[272];

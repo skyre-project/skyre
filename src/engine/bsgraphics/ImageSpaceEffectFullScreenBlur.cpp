@@ -454,6 +454,7 @@ char* ImageSpaceEffectFullScreenBlur::ReturnTextures_141584a90() {
 }
 
 // sub_141584bd0  name: ImageSpaceEffectFullScreenBlur::~ImageSpaceEffectFullScreenBlur  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectFullScreenBlur, by order between named slots)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // ImageSpaceEffectFullScreenBlur ctor/teardown: reset vptr, release 11 slots, array dtor, base dtor, optional sized free.
 ImageSpaceEffectFullScreenBlur* ImageSpaceEffectFullScreenBlur::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(141584bd0);
@@ -466,14 +467,14 @@ ImageSpaceEffectFullScreenBlur* ImageSpaceEffectFullScreenBlur::DeletingDtor(uns
         if (obj) {
             ((PolymorphicObject*)obj)->DeletingDtor(1);
             if (i < raw->effectParams.freeIdx) {
-                void** s2 = (void**)raw->effectParams.data;  // src: GUESS (low)
-                if (s2[i])
+                void** checkSlots = (void**)raw->effectParams.data;  // src: GUESS (low)
+                if (checkSlots[i])
                     raw->effectParams.size += 0xFFFF;
             } else {
                 raw->effectParams.freeIdx = i + 1;
             }
-            void** s3 = (void**)raw->effectParams.data;  // src: GUESS (low)
-            s3[i] = 0;
+            void** clearSlots = (void**)raw->effectParams.data;  // src: GUESS (low)
+            clearSlots[i] = 0;
         }
     }
     CRT_EHVectorDestructorIterator(&raw->buffers[0], 0x20, 3, ReleaseRefCountedSlot_54ed0);

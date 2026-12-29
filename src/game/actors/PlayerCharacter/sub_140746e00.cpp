@@ -103,7 +103,8 @@ struct Vec3 {
 
 }  // namespace
 
-extern "C" unsigned int* sub_140746e00(PlayerCharacter* player /* src: GUESS (high) */, unsigned int* result /* src: GUESS (medium) */, char* item /* src: GUESS (medium) */, BaseExtraList* extraList /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */, NiPoint3* a6, long long a7) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int* sub_140746e00(PlayerCharacter* player /* src: GUESS (high) */, unsigned int* result /* src: GUESS (medium) */, char* item /* src: GUESS (medium) */, BaseExtraList* extraList /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */, NiPoint3* dropPosition /* src: GUESS (medium) */, long long a7) {
     TESBoundObject* dropItem = nullptr;  // src: GUESS (medium) item passed through when it passes the virtual check
     if (((TESObject*)item)->IsBoundObject()) {
         dropItem = (TESBoundObject*)item;
@@ -137,7 +138,7 @@ extern "C" unsigned int* sub_140746e00(PlayerCharacter* player /* src: GUESS (hi
 
         unsigned int handleOut;  // src: GUESS (low)
         unsigned int* removeResult = ((unsigned int* (*)(char*, unsigned int*, char*, unsigned int, int, char*, long long, long long, long long))(*(const PlayerCharacter_vtbl**)(player))->RemoveItem)(  // src: GUESS (low)
-            (char*)player, &handleOut, (char*)dropItem, count, 3, (char*)extraList, 0, (long long)a6, a7);
+            (char*)player, &handleOut, (char*)dropItem, count, 3, (char*)extraList, 0, (long long)dropPosition, a7);
 
         RefGuard droppedGuard;  // src: GUESS (medium) holds the dropped ref handle
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(removeResult, &droppedGuard.p);  // src: GUESS (low)
@@ -145,68 +146,68 @@ extern "C" unsigned int* sub_140746e00(PlayerCharacter* player /* src: GUESS (hi
         if (droppedRef) {
             if (!(*(void* (*)(char*))TESObjectREFR_GetExtraOwnerForm_ExtraList)((char*)droppedRef) &&
                 TESObjectCELL_GetOwner((char*)g_pPlayer->parentCell)) {
-                TESForm* v21 = (TESForm*)Actor_GetActorBase((char*)g_pPlayer);
-                droppedRef->SetOwner(v21);  // src: GUESS (low)
+                TESForm* ownerForm = (TESForm*)Actor_GetActorBase((char*)g_pPlayer);
+                droppedRef->SetOwner(ownerForm);  // src: GUESS (low)
             }
 
             if (item == (char*)player->GetCurrentAmmo()) {
-                InventoryEntryData* v22 = AIProcess_GetBothHands(player->currentProcess);
-                unsigned int v23 = InventoryEntryData_GetCountDelta((char*)v22) - count;
-                InventoryEntryData* v24 = AIProcess_GetBothHands(player->currentProcess);
-                InventoryEntryData_SetCountDelta((char*)v24, v23);
-                Struct_14021f3b0* v25 = (Struct_14021f3b0*)player->GetBiped1(0);
-                Actor_AdjustArrowsInQuiver(player, (char**)v25, nullptr);
+                InventoryEntryData* handEntry = AIProcess_GetBothHands(player->currentProcess);
+                unsigned int remainingCount = InventoryEntryData_GetCountDelta((char*)handEntry) - count;
+                InventoryEntryData* handEntryCopy = AIProcess_GetBothHands(player->currentProcess);
+                InventoryEntryData_SetCountDelta((char*)handEntryCopy, remainingCount);
+                Struct_14021f3b0* quiverRoot = (Struct_14021f3b0*)player->GetBiped1(0);
+                Actor_AdjustArrowsInQuiver(player, (char**)quiverRoot, nullptr);
             }
 
             NiAVObject* root3D = droppedRef->Get3D2();  // src: GUESS (medium)
             if (root3D) {
                 bhkWorld_Enable(root3D, 0, 1, 1);
-                Vec2 v44;
-                v44.x = 0.0f;
-                v44.y = 0;
-                NiAVObject_Update(root3D, &v44);
+                Vec2 updateVector;
+                updateVector.x = 0.0f;
+                updateVector.y = 0;
+                NiAVObject_Update(root3D, &updateVector);
                 bhkWorld_Enable(root3D, 1, 1, 1);
 
-                Vec3 v46;
+                Vec3 newLocation;
                 float x = droppedRef->data.location.x;  // src: GUESS (low)
-                v46.x = x;
+                newLocation.x = x;
                 float y = droppedRef->data.location.y;  // src: GUESS (low)
-                v46.y = y;
+                newLocation.y = y;
                 float z = droppedRef->data.location.z;  // src: GUESS (low)
 
                 float dz = z - ((float*)root3D)[0x3B];
                 float dy = y - ((float*)root3D)[0x3A];
                 float nx = (x - ((float*)root3D)[0x39]) + x;
-                v46.x = nx;
+                newLocation.x = nx;
                 float ny = dy + y;
-                v46.y = ny;
+                newLocation.y = ny;
                 float nz = z + dz;
-                v46.z = nz;
+                newLocation.z = nz;
 
                 ((float*)root3D)[0x1B] = nx;
                 ((float*)root3D)[0x1C] = ny;
                 ((float*)root3D)[0x1D] = nz;
 
-                TESObjectREFR_SetLocationOnReference(droppedRef, &v46.x);  // src: GUESS (low)
+                TESObjectREFR_SetLocationOnReference(droppedRef, &newLocation.x);  // src: GUESS (low)
                 bhkNiCollisionObject_ResetSim(root3D, 1);
                 bhkWorld_Activate(root3D, 1, 1, 0);
             } else {
-                unsigned int v35;
-                unsigned int v50;
+                unsigned int dropHandle;
+                unsigned int newHandle;
                 if ((droppedRef->_refCount & 0x3FF) != 0) {
-                    CreateRefHandle(&v50, droppedRef);  // src: GUESS (low)
-                    v35 = v50;
+                    CreateRefHandle(&newHandle, droppedRef);  // src: GUESS (low)
+                    dropHandle = newHandle;
                 } else {
-                    v35 = BSUntypedPointerHandle_16_10_hNull;
-                    v50 = v35;
+                    dropHandle = BSUntypedPointerHandle_16_10_hNull;
+                    newHandle = dropHandle;
                 }
-                if (v35) {
+                if (dropHandle) {
                     if (player->droppedRefList.item != 0) {
                         ListNode* node = new ListNode(player->droppedRefList.item);
                         node->next = (ListNode*)player->droppedRefList.next;
                         *(ListNode**)&player->droppedRefList.next = node;
                     }
-                    player->droppedRefList.item = v35;
+                    player->droppedRefList.item = dropHandle;
                 }
                 sub_1402e3b30(droppedRef, true);  // src: GUESS (low)
             }
@@ -221,10 +222,10 @@ extern "C" unsigned int* sub_140746e00(PlayerCharacter* player /* src: GUESS (hi
 
             PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (medium)
             BGSLocation* location = player->GetCurrentLocation();  // src: GUESS (medium)
-            char v49[88];
-            BGSRemoveFromPlayerEvent_ctor(v49, playerRef, droppedRef, (long long)location, (long long)dropItem, 4);  // src: GUESS (low)
+            char eventBuffer[88];
+            BGSRemoveFromPlayerEvent_ctor(eventBuffer, playerRef, droppedRef, (long long)location, (long long)dropItem, 4);  // src: GUESS (low)
             BGSStoryEventManager* storyMgr = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium)
-            storyMgr->AddEvent_Impl(BGSRemoveFromPlayerEvent_uiIndex, v49);
+            storyMgr->AddEvent_Impl(BGSRemoveFromPlayerEvent_uiIndex, eventBuffer);
         }
 
         player->GetWeightInContainer();

@@ -171,15 +171,15 @@ void* ExtraDataList::SetSpellEffectLightPtr(long long lightRef /* src: GUESS (me
 }
 
 // sub_14016ee60  name: ExtraDataList::SetCell3DRef  // src: GUESS (confidence: medium) (finds ExtraCell3D holder by type, swaps ref with interlocked refcounts, adds holder via ExtraDataLis)
-// sub_14016ee60 -- set the ExtraCell3D (holder 2) ref to param_2 via smart-ptr swap (guarded
+// sub_14016ee60 -- set the ExtraCell3D (holder 2) ref to cellRef via smart-ptr swap (guarded
 // incref); create holder when setting / clear when nulling. tag(0x61)+lock.
-void ExtraDataList::SetCell3DRef(long long* param_2 /* src: GUESS (medium) */) {
+void ExtraDataList::SetCell3DRef(long long* cellRef /* src: GUESS (medium) */) {
     SKD_FN(14016ee60);
     TagScope tag(0x61);  // src: GUESS (low) scope tag object
     LockGuard lock((char*)&this->_lock);  // src: GUESS (low) lock object guarding the extra list
 
     ExtraPersistentCell* holder = (ExtraPersistentCell*)((BaseExtraList*)this)->GetExtraByType(2);  // src: GUESS (medium) ExtraCell3D holder
-    if (param_2 == 0) {
+    if (cellRef == 0) {
         if (holder == 0) return;
         if (holder->persistentCell == nullptr) {
             ExtraDataList_RemoveExtra(this, holder, 1);
@@ -199,10 +199,10 @@ void ExtraDataList::SetCell3DRef(long long* param_2 /* src: GUESS (medium) */) {
     }
 
     TESObjectCELL* old = holder->persistentCell;  // src: GUESS (medium) previous ref
-    if ((long long*)old != param_2) {
-        if (param_2 != 0)
-            _InterlockedExchangeAdd((long*)(param_2 + 1), 1);  // incref new ref
-        *(long long*)&holder->persistentCell = (long long)param_2;
+    if ((long long*)old != cellRef) {
+        if (cellRef != 0)
+            _InterlockedExchangeAdd((long*)(cellRef + 1), 1);  // incref new ref
+        *(long long*)&holder->persistentCell = (long long)cellRef;
         if (old != 0) {
             long prev = _InterlockedExchangeAdd((long*)&old->sourceFiles, -1);  // src: GUESS (medium) decref old
             if ((int)prev == 1) {
@@ -215,7 +215,7 @@ void ExtraDataList::SetCell3DRef(long long* param_2 /* src: GUESS (medium) */) {
 
 // sub_140172460  name: ExtraDataList::AddAttachedArrow3D  // src: LE_MAP (?AddAttachedArrow3D@ExtraDataList@@QAEXAAV?$NiPointer@VNiAVObject@@@@PAVBGSProjectile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140172460: gets or creates ExtraAttachedArrows3D (0x98) on an extra list and forwards to sub_14018a010.
-unsigned int ExtraDataList::AddAttachedArrow3D(__int64* src /* src: GUESS (low) */, BGSProjectile* arg3 /* src: GUESS (low) */) {
+unsigned int ExtraDataList::AddAttachedArrow3D(__int64* src /* src: GUESS (low) */, BGSProjectile* projectile /* src: GUESS (low) */) {
     SKD_FN(140172460);
     TagScope_140172460 tag(0x61);  // src: GUESS (medium)
     LockScope guard((char*)&this->_lock);  // src: GUESS (medium)
@@ -224,5 +224,5 @@ unsigned int ExtraDataList::AddAttachedArrow3D(__int64* src /* src: GUESS (low) 
         extra = new ExtraAttachedArrows3D(iMaxAttachedArrows);
         this->Add((BSExtraData*)extra);
     }
-    return ExtraAttachedArrows3D_Add((char*)extra, *src, arg3);
+    return ExtraAttachedArrows3D_Add((char*)extra, *src, projectile);
 }

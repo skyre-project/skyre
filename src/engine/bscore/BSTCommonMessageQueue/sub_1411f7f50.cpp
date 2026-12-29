@@ -70,6 +70,7 @@ struct E24 {
     long long a, b, c;
 };
 }
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_1411f7f50(clib::BSTScatterTableBody* hashMap /* src: GUESS (medium) */) {
     int oldN = hashMap->capacity;  // src: GUESS (medium)
     long long* old = (long long*)hashMap->entries;  // src: GUESS (medium)
@@ -79,13 +80,13 @@ extern "C" void sub_1411f7f50(clib::BSTScatterTableBody* hashMap /* src: GUESS (
         cnt = 8;
     }
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    int n13 = cnt;  // src: GUESS (low)
+    int newCapacity = cnt;  // src: GUESS (low)
     long long tbl = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)cnt * 0x18, 0, 0);  // src: GUESS (medium)
     *(long long*)&hashMap->entries = tbl;
-    hashMap->capacity = n13;
-    hashMap->free = n13;
-    hashMap->good = n13;
-    if (tbl != 0 && n13 != 0) {
+    hashMap->capacity = newCapacity;
+    hashMap->free = newCapacity;
+    hashMap->good = newCapacity;
+    if (tbl != 0 && newCapacity != 0) {
         // clear the key of every new bucket (empty marker)
         long long* p = (long long*)(tbl + 0x10);  // src: GUESS (low)
         do {
@@ -99,12 +100,12 @@ extern "C" void sub_1411f7f50(clib::BSTScatterTableBody* hashMap /* src: GUESS (
         while (oldN != 0) {
             oldN = oldN + -1;
             if (((Struct_1411f7f50_old*)cur)->unk10 != 0) {
-                unsigned h1[2];  // src: GUESS (medium)
-                BSCRC32_CRC_8Bytes(h1, *cur);
+                unsigned hashOld[2];  // src: GUESS (medium)
+                BSCRC32_CRC_8Bytes(hashOld, *cur);
                 long long base = (long long)hashMap->entries;  // src: GUESS (medium)
                 if (base != 0) {
                     unsigned mask = hashMap->capacity - 1;  // src: GUESS (medium)
-                    unsigned long long idx = mask & h1[0];  // src: GUESS (medium)
+                    unsigned long long idx = mask & hashOld[0];  // src: GUESS (medium)
                     Struct_1411f7f50_b* b = (Struct_1411f7f50_b*)&((Struct_Holder_cap_el*)base)[idx];  // src: GUESS (medium)
                     if (((Struct_Holder_cap_el*)base)[idx].unk10 == 0) {
                         *(E24*)b = *(E24*)cur;
@@ -125,9 +126,9 @@ extern "C" void sub_1411f7f50(clib::BSTScatterTableBody* hashMap /* src: GUESS (
                             } while (freeSlot == 0);
                             hashMap->free = hashMap->free + -1;
                         }
-                        unsigned h2[2];  // src: GUESS (medium)
-                        BSCRC32_CRC_8Bytes(h2, b->unk00);
-                        long long* home = (long long*)(base + (unsigned long long)(hashMap->capacity - 1U & h2[0]) * 0x18);  // src: GUESS (medium)
+                        unsigned hashNew[2];  // src: GUESS (medium)
+                        BSCRC32_CRC_8Bytes(hashNew, b->unk00);
+                        long long* home = (long long*)(base + (unsigned long long)(hashMap->capacity - 1U & hashNew[0]) * 0x18);  // src: GUESS (medium)
                         if ((long long*)b == home) {
                             // occupant belongs here: the new entry goes to the free slot, chained behind b
                             if (freeSlot == 0) {

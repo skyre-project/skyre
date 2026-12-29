@@ -9,6 +9,6 @@
 struct BSSaveDataSystemUtilityFile;  // classhdr: method type
 struct BGSSaveLoadFileEntry;  // classhdr: method type
 struct BGSSaveLoadHeader {
-    static SKD_METHOD unsigned int SaveHeader(BSSaveDataSystemUtilityFile* a1); // sub_14061e9e0
+    static SKD_METHOD unsigned int SaveHeader(BSSaveDataSystemUtilityFile* saveFile /* src: GUESS (medium) */); // sub_14061e9e0
     static SKD_METHOD void LoadHeaderData(BSSaveDataSystemUtilityFile* src /* src: GUESS (medium) */, BGSSaveLoadFileEntry* dst /* src: GUESS (medium) */); // sub_14061ee40
 };

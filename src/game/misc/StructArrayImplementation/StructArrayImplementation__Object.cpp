@@ -139,11 +139,12 @@ StructArrayImplementation* StructArrayImplementation__Object::Destruct_140c5e0e0
 }
 
 // sub_140c5f610  name: StructArrayImplementation::Object::asArray  // src: LE_MAP (?asArray@Object@StructArrayImplementation@@UAEPAVhkDataArrayImpl@@PBD@Z, matched by vtable slot 0xa of StructArrayImplementation::Object)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140c5f610: look up object in a1->table[ sub_140c5ec50(a1->owner, a2) ] and tail-dispatch vfunc +0xB8 with a1->+0x18
 long long StructArrayImplementation__Object::GetElement(void* handle /* name src: FO4_PDB */) {
     SKD_FN(140c5f610);
-    hkDataArrayImpl* /* src: FO4_PDB */ v3 = (hkDataArrayImpl*)*(char**)((char*)this->impl->memberDataData + 0x10LL * (long long)(int)this->impl->StructArrayImplementation::_findOrAdd(handle) + 8);
-    return (long long)v3->asArray((unsigned int)this->index);
+    hkDataArrayImpl* /* src: FO4_PDB */ elementArray = (hkDataArrayImpl*)*(char**)((char*)this->impl->memberDataData + 0x10LL * (long long)(int)this->impl->StructArrayImplementation::_findOrAdd(handle) + 8);
+    return (long long)elementArray->asArray((unsigned int)this->index);
 }
 
 // sub_140c5f6c0  name: StructArrayImplementation::Object::asHalf  // src: LE_MAP (?asHalf@Object@StructArrayImplementation@@UAE?AVhkHalf@@PBD@Z, matched by vtable slot 0x1c of StructArrayImplementation::Object)
@@ -383,16 +384,17 @@ long long StructArrayImplementation__Object::ForEachElement(long long value /* s
 }
 
 // sub_140c5ff00  name: StructArrayImplementation::Object::assign  // src: LE_MAP (?assign@Object@StructArrayImplementation@@UAEXPBDVhkHalf@@@Z, matched by vtable slot 0x13 of StructArrayImplementation::Object)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140c5ff00: looks up entry index via sub_140c5ec50 and calls vfunc +0x80 on the entry object
-long long StructArrayImplementation__Object::assign_140c5ff00(void* a2__p, volatile uint16_t a3) {
+long long StructArrayImplementation__Object::assign_140c5ff00(void* a2__p, volatile uint16_t inFlags /* src: GUESS (low) */) {
     SKD_FN(140c5ff00);
-    Opaque_140c5ff00_a2* a2 = (Opaque_140c5ff00_a2*)a2__p;
-    int idx = this->impl->_findOrAdd(a2);
+    Opaque_140c5ff00_a2* memberKey = (Opaque_140c5ff00_a2*)a2__p;
+    int idx = this->impl->_findOrAdd(memberKey);
     char* table = ((char*)this->impl->memberDataData);
     void* obj = *(void**)(table + (int64_t)idx * 0x10 + 8);
-    uint16_t arg3 = a3;
-    uint32_t arg2 = this->index;
-    return (*(long long (**)(void*, uint32_t, uint16_t))(*(char**)obj + 0x80))(obj, arg2, arg3);
+    uint16_t flagWord = inFlags;
+    uint32_t memberIndex = this->index;
+    return (*(long long (**)(void*, uint32_t, uint16_t))(*(char**)obj + 0x80))(obj, memberIndex, flagWord);
 }
 
 // sub_140c60930  name: StructArrayImplementation::Object::getClass  // src: FO4_PDB (order: between 140c60920 and 140c60950; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 11, here 11)
@@ -402,9 +404,9 @@ void StructArrayImplementation__Object::getClass() {
 }
 
 // sub_140c60e20  name: StructArrayImplementation::Object::getMemberName  // src: LE_MAP (?getMemberName@Object@StructArrayImplementation@@UBEPBDH@Z, matched by vtable slot 0x8 of StructArrayImplementation::Object)
-// sub_140c60e20: returns the first 64-bit word of the 16-byte element at index a2 from *(a1 + 0x10) + 0x10.
-uint64_t StructArrayImplementation__Object::getMemberName(int a2) {
+// sub_140c60e20: returns the first 64-bit word of the 16-byte element at index memberIndex from *(a1 + 0x10) + 0x10.
+uint64_t StructArrayImplementation__Object::getMemberName(int memberIndex /* src: GUESS (medium) */) {
     SKD_FN(140c60e20);
     StructArrayImplementation* p = this->impl;
-    return *(uint64_t*)((uintptr_t)p->memberDataData + 0x10LL * a2);
+    return *(uint64_t*)((uintptr_t)p->memberDataData + 0x10LL * memberIndex);
 }

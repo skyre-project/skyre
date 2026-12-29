@@ -52,7 +52,7 @@ struct Holder {
 };
 }
 
-extern "C" void sub_140946110(void* ctx /* src: GUESS (low) */, InventoryChanges* holderOwner /* src: GUESS (low) */, Opaque_140946110_arg3* arg3 /* src: GUESS (low) */) {
+extern "C" void sub_140946110(void* ctx /* src: GUESS (low) */, InventoryChanges* holderOwner /* src: GUESS (low) */, Opaque_140946110_arg3* filter /* src: GUESS (low) */) {
     if (holderOwner) {
         Holder objects;  // src: GUESS (medium) object list of the owner
         unsigned resultId;  // src: GUESS (low) out-param for lookups
@@ -63,7 +63,7 @@ extern "C" void sub_140946110(void* ctx /* src: GUESS (low) */, InventoryChanges
         else
             id = BSUntypedPointerHandle_16_10_hNull;
         resultId = id;
-        sub_1402394c0(holderOwner, (long long)arg3, &objects);
+        sub_1402394c0(holderOwner, (long long)filter, &objects);
         void** it = objects.count ? objects.data : nullptr;  // src: GUESS (medium) iterator
         for (;;) {
             void** last = objects.count ? objects.data + objects.count : nullptr;  // src: GUESS (medium) end sentinel

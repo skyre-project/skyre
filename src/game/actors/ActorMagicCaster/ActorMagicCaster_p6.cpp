@@ -21,7 +21,7 @@ unsigned int ActorMagicCaster::GetCastingSource_1405c0850() {
 
 // sub_1405c1800  name: ActorMagicCaster::PrepareSound  // src: COMMONLIB (vtable slot 0x1b: void PrepareSound(MagicSystem::SoundID a_sound, MagicItem* a_spell) override)
 // sub_1405c1800: resolves default MagicItem from caster slot if null and forwards to sub_1405cd990
-void ActorMagicCaster::PrepareSound(unsigned int a2, MagicItem* spell) {
+void ActorMagicCaster::PrepareSound(unsigned int soundId /* src: GUESS (medium) */, MagicItem* spell) {
     SKD_FN(1405c1800);
     if (!spell) {
         char* owner = (char*)this->actor;
@@ -32,7 +32,7 @@ void ActorMagicCaster::PrepareSound(unsigned int a2, MagicItem* spell) {
             }
         }
     }
-    this->MagicCaster::PrepareSound(a2, spell);
+    this->MagicCaster::PrepareSound(soundId, spell);
 }
 
 // sub_1405c1b10  name: ActorMagicCaster::GetCasterStatsObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0xb of MagicCaster; 1 of 1 other sourced functions in this slot have the name)

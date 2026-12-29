@@ -122,7 +122,7 @@ struct NiPSysSphericalCollider : public NiPSysCollider {
     SKD_METHOD int SaveBinary_140fba260(NiStream* kStream /* name src: FO4_PDB */); // sub_140fba260
     SKD_METHOD void* LinkObject_140fba2d0(NiStream* kStream /* name src: FO4_PDB */); // sub_140fba2d0
     SKD_METHOD bool IsEqual(NiPSysSphericalCollider* pkObject /* name src: FO4_PDB */); // sub_140fba390
-    SKD_METHOD NiPSysSphericalCollider* Construct(float p2 /* src: GUESS (low) */, int p3 /* src: GUESS (low) */, int p4 /* src: GUESS (low) */, long long p5 /* src: GUESS (low) */, long long p6 /* src: GUESS (low) */, float radius /* src: GUESS (medium) */); // sub_140fba4c0
+    SKD_METHOD NiPSysSphericalCollider* Construct(float bounce /* src: GUESS (low) */, int spawnOnCollide /* src: GUESS (low) */, int dieOnCollide /* src: GUESS (low) */, long long spawnModifier /* src: GUESS (low) */, long long colliderNode /* src: GUESS (low) */, float radius /* src: GUESS (medium) */); // sub_140fba4c0
     SKD_METHOD void* Resolve(float dt, float* fCollisionTime /* name src: FO4_PDB */, NiPSysData* pkData /* name src: FO4_PDB */, unsigned short usCurParticle /* name src: FO4_PDB */, float* arPosition /* name src: FO4_PDB */);         // sub_140fba5f0
     SKD_METHOD long long Update(float extraFloat /* src: GUESS (low) */, NiPSysData* particleData /* src: GUESS (medium) */, unsigned short index /* src: GUESS (medium) */, int* ctx /* src: GUESS (low) */, int ctxFlags /* src: GUESS (low) */, void* extra /* src: GUESS (low) */);            // sub_140fba870
     SKD_METHOD char UpdateCachedTransforms();           // sub_140fba980

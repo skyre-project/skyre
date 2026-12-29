@@ -25,6 +25,7 @@ struct Entry {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1403f4d40(clib::BSTScatterTableBody* self) {
     unsigned oldCap = self->capacity;  // src: GUESS (high) (old capacity field at +4)
     Entry* old = (Entry*)self->entries;  // src: GUESS (high) (old entries block at +0x20)
@@ -82,9 +83,9 @@ extern "C" void* sub_1403f4d40(clib::BSTScatterTableBody* self) {
             } while (!spare);
             self->free = freeCount - 1;
         }
-        unsigned h2;  // src: GUESS (low) (hash of colliding key)
-        BSCRC32_CRC_8Bytes(&h2, slot->key);
-        Entry* home = tbl + (h2 & (self->capacity - 1));  // src: GUESS (medium) (home slot of occupant)
+        unsigned altHash;  // src: GUESS (low) (hash of colliding key)
+        BSCRC32_CRC_8Bytes(&altHash, slot->key);
+        Entry* home = tbl + (altHash & (self->capacity - 1));  // src: GUESS (medium) (home slot of occupant)
         if (slot == home) {
             if (spare) {
                 spare->key = it->key;

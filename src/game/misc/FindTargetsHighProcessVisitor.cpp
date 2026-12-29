@@ -63,6 +63,7 @@ struct Guard {
 }
 
 // sub_1407ef530  name: FindTargetsHighProcessVisitor::operator()  // src: FO4_PDB (??RFindTargetsHighProcessVisitor@@QEAA_NAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 19.7, gap 6.5)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1407ef530: resolve handle, distance-gate against a1, dispatch vfunc under scope guard, release refcount; returns 1.
 char FindTargetsHighProcessVisitor::sub_1407ef530(int* handleSlot /* src: GUESS (low) */) {
     SKD_FN(1407ef530);
@@ -77,8 +78,8 @@ char FindTargetsHighProcessVisitor::sub_1407ef530(int* handleSlot /* src: GUESS 
             float fx = sourceRef->unk54 - target->data.location.x;
             float fy = sourceRef->unk58 - target->data.location.y;
             float fz = sourceRef->unk5C - target->data.location.z;
-            float d2 = fx * fx + fy * fy + fz * fz;
-            if (d2 <= args[4]) {  // squared distance gate
+            float distanceSq = fx * fx + fy * fy + fz * fz;
+            if (distanceSq <= args[4]) {  // squared distance gate
                 Struct_1407ef530_spellHolder* spellHolder = (Struct_1407ef530_spellHolder*)sourceRef->unkC0;  // src: GUESS (low)
                 SpellItem* spell = (SpellItem*)spellHolder->unk98;  // src: GUESS (low) spell to cast
                 if (spell) {

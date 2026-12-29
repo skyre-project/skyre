@@ -38,6 +38,7 @@ struct BR {
       br->buf = buf; \
     } while (cnt < 0x19); \
   }
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_1415d8bc0(BR* br /* src: GUESS (medium) */) {
   unsigned char clens[0x20];
   unsigned char lens[0x1d0];
@@ -63,12 +64,12 @@ extern "C" int sub_1415d8bc0(BR* br /* src: GUESS (medium) */) {
   *(unsigned long long*)&clens[8] = 0;
   *(unsigned short*)&clens[0x10] = 0;
   clens[0x12] = 0;
-  unsigned v2 = buf >> 4;
+  unsigned shiftedBits = buf >> 4;
   cnt -= 4;
-  br->buf = v2;
+  br->buf = shiftedBits;
   br->cnt = cnt;
   unsigned nclen = (buf & 0xf) + 4;
-  buf = v2;
+  buf = shiftedBits;
   u64 i = 0;
   // code-length code lengths are stored in permuted order (DAT_141b589d0)
   if (nclen != 0) {
@@ -117,62 +118,62 @@ extern "C" int sub_1415d8bc0(BR* br /* src: GUESS (medium) */) {
       run = 1;
       lens[idx] = sym;
     } else {
-      int c2 = br->cnt;
-      unsigned b2 = br->buf;
+      int bitCount = br->cnt;
+      unsigned bitBuffer = br->buf;
       unsigned char* dst;
       unsigned fill;
       if (sym == 0x10) {
-        if (c2 < 2) {
+        if (bitCount < 2) {
           unsigned char* p = br->cur;
           do {
             unsigned char b_;
             if (p < br->end) { b_ = *p; p++; br->cur = p; } else b_ = 0;
-            unsigned char sh_ = c2;
-            c2 += 8;
-            b2 = b2 | ((unsigned)b_ << (sh_ & 0x1f));
-            br->cnt = c2;
-            br->buf = b2;
-          } while (c2 < 0x19);
+            unsigned char sh_ = bitCount;
+            bitCount += 8;
+            bitBuffer = bitBuffer | ((unsigned)b_ << (sh_ & 0x1f));
+            br->cnt = bitCount;
+            br->buf = bitBuffer;
+          } while (bitCount < 0x19);
         }
-        br->buf = b2 >> 2;
-        br->cnt = c2 - 2;
-        run = (b2 & 3) + 3;
+        br->buf = bitBuffer >> 2;
+        br->cnt = bitCount - 2;
+        run = (bitBuffer & 3) + 3;
         dst = lens + idx;
         fill = lens[idx - 1];
       } else {
         if (sym == 0x11) {
-          if (c2 < 3) {
+          if (bitCount < 3) {
             unsigned char* p = br->cur;
             do {
               unsigned char b_;
               if (p < br->end) { b_ = *p; p++; br->cur = p; } else b_ = 0;
-              unsigned char sh_ = c2;
-              c2 += 8;
-              b2 = b2 | ((unsigned)b_ << (sh_ & 0x1f));
-              br->cnt = c2;
-              br->buf = b2;
-            } while (c2 < 0x19);
+              unsigned char sh_ = bitCount;
+              bitCount += 8;
+              bitBuffer = bitBuffer | ((unsigned)b_ << (sh_ & 0x1f));
+              br->cnt = bitCount;
+              br->buf = bitBuffer;
+            } while (bitCount < 0x19);
           }
-          br->buf = b2 >> 3;
-          c2 -= 3;
-          run = (b2 & 7) + 3;
+          br->buf = bitBuffer >> 3;
+          bitCount -= 3;
+          run = (bitBuffer & 7) + 3;
         } else {
-          if (c2 < 7) {
+          if (bitCount < 7) {
             do {
               unsigned char b_;
               if (br->cur < br->end) { b_ = *br->cur; br->cur++; } else b_ = 0;
-              unsigned char sh_ = c2;
-              c2 += 8;
-              b2 = ((unsigned)b_ << (sh_ & 0x1f)) | b2;
-              br->cnt = c2;
-              br->buf = b2;
-            } while (c2 < 0x19);
+              unsigned char sh_ = bitCount;
+              bitCount += 8;
+              bitBuffer = ((unsigned)b_ << (sh_ & 0x1f)) | bitBuffer;
+              br->cnt = bitCount;
+              br->buf = bitBuffer;
+            } while (bitCount < 0x19);
           }
-          br->buf = b2 >> 7;
-          c2 -= 7;
-          run = (b2 & 0x7f) + 0xb;
+          br->buf = bitBuffer >> 7;
+          bitCount -= 7;
+          run = (bitBuffer & 0x7f) + 0xb;
         }
-        br->cnt = c2;
+        br->cnt = bitCount;
         dst = lens + idx;
         fill = 0;
       }

@@ -65,18 +65,19 @@ struct AllocF {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1408eeb50(clib::BSTArray<void>* dst /* src: GUESS (medium) */, clib::BSTArray<void>* src /* src: GUESS (medium) */) {
     BSTArrayHeapAllocator_ctor(dst);
     BSTArrayBase_ctor(&dst->size);
 
-    AllocF f1;
-    f1.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f1.owner = (char*)dst;
-    BSTArrayBase_InitialReserve(&dst->size, &f1, src->size, 0x20);
+    AllocF reserveAlloc;
+    reserveAlloc.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    reserveAlloc.owner = (char*)dst;
+    BSTArrayBase_InitialReserve(&dst->size, &reserveAlloc, src->size, 0x20);
 
-    AllocF f2;
-    f2.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f2.owner = (char*)dst;
+    AllocF copyAlloc;
+    copyAlloc.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    copyAlloc.owner = (char*)dst;
     unsigned int count = src->size;  // src: GUESS (medium) element count of src
     if (count) {
         Struct_1408eeb50_begin* begin = (Struct_1408eeb50_begin*)src->data;  // src: GUESS (medium) first element of src
@@ -84,10 +85,10 @@ extern "C" char* sub_1408eeb50(clib::BSTArray<void>* dst /* src: GUESS (medium) 
         if ((char*)begin != end) {
             Struct_1408eeb50_cur* cur = (Struct_1408eeb50_cur*)&begin->unk08;  // src: GUESS (medium) read cursor, fields at -8/-4/0/8/0x10
             do {
-                AllocF f3;
-                f3.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                f3.owner = (char*)dst;
-                unsigned int index = BSTArrayBase_AddUninitialized(&dst->size, &f3,  // src: GUESS (low)
+                AllocF elemAlloc;
+                elemAlloc.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                elemAlloc.owner = (char*)dst;
+                unsigned int index = BSTArrayBase_AddUninitialized(&dst->size, &elemAlloc,  // src: GUESS (low)
                                                                    dst->capacity, 0x20);  // src: GUESS (medium) slot index in dst
                 if (index != 0xFFFFFFFFu) {
                     Struct_1408eeb50_slot* slot = &((Struct_1408eeb50_slot*)dst->data)[(uint64_t)index];  // src: GUESS (medium) new element slot

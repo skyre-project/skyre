@@ -137,6 +137,7 @@ void TESLevItem::Destruct() {
 }
 
 // sub_140271c30  name: TESLevItem::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140271c30: TESLevCharacter::Load (form 0x35)
 bool TESLevItem::Load(TESFile* mod /* src: GUESS (high) */) {
     SKD_FN(140271c30);
@@ -165,9 +166,9 @@ bool TESLevItem::Load(TESFile* mod /* src: GUESS (high) */) {
                     mod->ReadData(p, 0x200);
                     self_->SetFormEditorID((const char*)p);
                 } else if (tag == 0x444C564C) {
-                    unsigned char v31 = 0;  // src: GUESS (low) (single byte read from record)
-                    mod->ReadData(&v31, 1);
-                    TESLeveledList_SetChanceNone((char*)&static_cast<TESLeveledList&>(*this), v31);
+                    unsigned char chanceNone = 0;  // src: GUESS (low) (single byte read from record)
+                    mod->ReadData(&chanceNone, 1);
+                    TESLeveledList_SetChanceNone((char*)&static_cast<TESLeveledList&>(*this), chanceNone);
                 }
                 continue;
             }

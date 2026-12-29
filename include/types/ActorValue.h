@@ -10,7 +10,7 @@
 struct ActorValueInfo;  // classhdr: method type
 struct ActorValue {
     SKD_METHOD void FreeActorValues();                  // sub_140445370
-    SKD_METHOD ActorValueInfo* RegisterActorValue(int slot /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, int kind /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */, s64 value /* src: GUESS (medium) */, int count /* src: GUESS (medium) */); // sub_140445550
+    SKD_METHOD ActorValueInfo* RegisterActorValue(int slot /* src: GUESS (medium) */, long long actorValueName /* src: GUESS (low) */, int kind /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */, s64 value /* src: GUESS (medium) */, int count /* src: GUESS (medium) */); // sub_140445550
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];

@@ -236,19 +236,19 @@ LABEL_17:
 
 // sub_140fe2ff0  name: BSMultiStreamInstanceTriShape::AddGroup  // src: LE_MAP (?AddGroup@BSMultiStreamInstanceTriShape@@QAEIPAVBSIStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Locks a global spin-flag, finds or appends a slot in a 0x58-entry pointer array at a1+0x160, sets flags, returns slot index.
-unsigned BSMultiStreamInstanceTriShape::AddGroup(Opaque_140fe2ff0_a2* a2) {
+unsigned BSMultiStreamInstanceTriShape::AddGroup(Opaque_140fe2ff0_a2* stream /* src: GUESS (medium) */) {
     SKD_FN(140fe2ff0);
     Frame f;
     f.lo = 0;
     f.hi = 0;
     f.v15 = 0;
-    BSIOStreamTraits_Read((char*)((Struct_140fe2ff0_a2*)a2)->unk08, &f.lo, 0x24);
+    BSIOStreamTraits_Read((char*)((Struct_140fe2ff0_a2*)stream)->unk08, &f.lo, 0x24);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     BSMultiBoundAABB* mem = (BSMultiBoundAABB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     BSMultiBoundAABB* inst;  // src: GUESS (medium)
     if (mem) {
-        inst = ((BSMultiStreamInstanceTriShape__InstanceGroup*)mem)->InstanceGroup((int*)&f.lo, (int*)((char*)&f.lo + 0xC), true, f.v16, f.v17, (char*)a2, f.v18);
+        inst = ((BSMultiStreamInstanceTriShape__InstanceGroup*)mem)->InstanceGroup((int*)&f.lo, (int*)((char*)&f.lo + 0xC), true, f.v16, f.v17, (char*)stream, f.v18);
     } else {
         inst = 0;
     }
@@ -339,6 +339,7 @@ long long BSMultiStreamInstanceTriShape::AddGroupQueued(Struct_140fe2ae0* owner 
 }
 
 // sub_140fe3320  name: BSMultiStreamInstanceTriShape::AddGroupQueued  // src: LE_MAP (?AddGroupQueued@BSMultiStreamInstanceTriShape@@QAEXIPAGIAAV?$BSTArray@IVBSTArrayHeapAllocator@@@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 10.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_140fe3320 (SkyrimSE.exe 1.7.104.0)
 void BSMultiStreamInstanceTriShape::AddGroupQueued(unsigned int count /* src: GUESS (medium) */, unsigned short* verts /* src: GUESS (medium) */, unsigned int stride /* src: GUESS (medium) */, Opaque_140fe3320_payload* payload /* src: GUESS (low) */, float inflate /* src: GUESS (medium) */) {
     SKD_FN(140fe3320);
@@ -356,26 +357,26 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(unsigned int count /* src: GU
         ptrdiff_t byteStep = 2ULL * static_cast<unsigned int>(stride - 3) + 2;  // src: GUESS (low)
         size_t remaining = count;  // src: GUESS (medium)
         do {
-            float x0 = Float16ToFloat32(cursor[0]) + this->local.translate.x;
-            minX = (x0 < minX) ? x0 : minX;
+            float minCandidateX = Float16ToFloat32(cursor[0]) + this->local.translate.x;
+            minX = (minCandidateX < minX) ? minCandidateX : minX;
 
-            float x1 = Float16ToFloat32(cursor[0]) + this->local.translate.x;
-            maxX = (x1 > maxX) ? x1 : maxX;
+            float maxCandidateX = Float16ToFloat32(cursor[0]) + this->local.translate.x;
+            maxX = (maxCandidateX > maxX) ? maxCandidateX : maxX;
 
-            float y0 = Float16ToFloat32(cursor[1]) + this->local.translate.y;
-            minY = (y0 < minY) ? y0 : minY;
+            float minCandidateY = Float16ToFloat32(cursor[1]) + this->local.translate.y;
+            minY = (minCandidateY < minY) ? minCandidateY : minY;
 
-            float y1 = Float16ToFloat32(cursor[1]) + this->local.translate.y;
-            maxY = (y1 > maxY) ? y1 : maxY;
+            float maxCandidateY = Float16ToFloat32(cursor[1]) + this->local.translate.y;
+            maxY = (maxCandidateY > maxY) ? maxCandidateY : maxY;
 
             cursor += 2;
-            float z0 = Float16ToFloat32(cursor[0]);
-            if (minZ >= z0) {
-                minZ = z0;
+            float minCandidateZ = Float16ToFloat32(cursor[0]);
+            if (minZ >= minCandidateZ) {
+                minZ = minCandidateZ;
             }
-            float z1 = Float16ToFloat32(cursor[0]);
-            if (maxZ <= z1) {
-                maxZ = z1;
+            float maxCandidateZ = Float16ToFloat32(cursor[0]);
+            if (maxZ <= maxCandidateZ) {
+                maxZ = maxCandidateZ;
             }
 
             cursor = reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(cursor) + byteStep);

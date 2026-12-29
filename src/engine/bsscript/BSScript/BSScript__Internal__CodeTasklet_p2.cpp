@@ -83,6 +83,7 @@ __forceinline void releaseArray(long long* arr) {
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 
 // sub_1414d3a80  name: BSScript::Internal::CodeTasklet::HandleArrayGetElement  // src: LE_MAP (?HandleArrayGetElement@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d3a80 -- BSScript::Internal::VirtualMachine / CodeTasklet array element read (ArrayGetElement) opcode
 // handler: decode dst, array, index operands; the index must be an integer variable. The array operand is
 // resolved to its variable (sub_1414d58f0), the element slot is looked up (sub_1414d5b60) and, under the array
@@ -94,13 +95,13 @@ void BSScript__Internal__CodeTasklet::ArrayGetElement(long long* stream /* src: 
     OpcodeArg arr;  // src: GUESS (medium) (array operand)
     OpcodeArg idx;  // src: GUESS (medium) (index operand)
 
-    bool ok1 = BSScript_ByteCode_Argument_ReadBitStream(&dst.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);
-    bool ok2 = BSScript_ByteCode_Argument_ReadBitStream(&arr.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && ok1;
-    bool ok3 = BSScript_ByteCode_Argument_ReadBitStream(&idx.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && ok2;
+    bool isDstRead = BSScript_ByteCode_Argument_ReadBitStream(&dst.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);
+    bool isArrayRead = BSScript_ByteCode_Argument_ReadBitStream(&arr.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && isDstRead;
+    bool isIndexRead = BSScript_ByteCode_Argument_ReadBitStream(&idx.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && isArrayRead;
 
     Variable val;  // src: GUESS (medium) (decoded index value)
 
-    if (ok3 && BSScript_Internal_CodeTasklet_ConvertArgument(this, &idx.type, &val)) {
+    if (isIndexRead && BSScript_Internal_CodeTasklet_ConvertArgument(this, &idx.type, &val)) {
         if (TypeInfo(3).data != val.type.data) {
             char buf[1024];  // src: GUESS (high) (VM log message buffer)
             BSScript_FormatError_9ab10(this->stack, "Array element index must be an integer", 2, buf, 0x400);

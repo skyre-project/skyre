@@ -751,6 +751,7 @@ __forceinline void RemovePart(Actor* actor, const BGSHeadPart* part) {
 }
 
 // sub_14043d490  name: BSFaceGenUtils::AddHeadPartOnActor  // src: LE_MAP (?AddHeadPartOnActor@BSFaceGenUtils@@YAXPAVActor@@PAVBGSHeadPart@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 void BSFaceGenUtils::AddHeadPartOnActor(Actor* self_14043d490, BGSHeadPart* key /* src: GUESS (medium) */) {
     SKD_FN(14043d490);
@@ -767,14 +768,14 @@ void BSFaceGenUtils::AddHeadPartOnActor(Actor* self_14043d490, BGSHeadPart* key 
     bool found;  // src: GUESS (high) set when key is found in list
     s64 item;  // src: GUESS (high) list element compared against key
     char flag;  // src: GUESS (medium) value passed by pointer to sub_14043d930
-    // splitlocal_fix: retail stack record rsp+0x70..0x78 {v18 +0x0, v19 +0x4} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x70..0x78 {updateTime +0x0, updateFlags +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v18[0x0 + 0x10];
     using slf_v18_t0 = float;
-    slf_v18_t0& v18 = *reinterpret_cast<slf_v18_t0*>(slf_v18 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v18_t0) <= 0x4, "splitlocal_fix: v18 overruns its retail slot");
+    slf_v18_t0& updateTime = *reinterpret_cast<slf_v18_t0*>(slf_v18 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v18_t0) <= 0x4, "splitlocal_fix: updateTime overruns its retail slot");
     using slf_v18_t1 = int;
-    slf_v18_t1& v19 = *reinterpret_cast<slf_v18_t1*>(slf_v18 + 0x0 + 0x4);
-    static_assert(sizeof(slf_v18_t1) <= 0x4, "splitlocal_fix: v19 overruns its retail slot");
+    slf_v18_t1& updateFlags = *reinterpret_cast<slf_v18_t1*>(slf_v18 + 0x0 + 0x4);
+    static_assert(sizeof(slf_v18_t1) <= 0x4, "splitlocal_fix: updateFlags overruns its retail slot");
     unsigned long long extHandle;  // src: GUESS (low) extension handle passed to sub_1403c0190
     if (!self)
         return;
@@ -800,9 +801,9 @@ void BSFaceGenUtils::AddHeadPartOnActor(Actor* self_14043d490, BGSHeadPart* key 
             BSFaceGenManager_PrepareHeadPartForShaders(BSFaceGenManager_pInstance, (char*)node, (char*)key, (char*)target);
             BSFaceGenNiNode_FixSkinInstances_39830((char*)node, vt378Result, extHandle, true);
             BSShaderProperty_SetFadeNodeRecurse((void*)headCopy, vt378Result);
-            v19 = 0;
-            v18 = 0.0f;
-            NiAVObject_Update((void**)node, &v18);
+            updateFlags = 0;
+            updateTime = 0.0f;
+            NiAVObject_Update((void**)node, &updateTime);
             g_pMainShadowSceneNode->AddObject((NiAVObject*)headCopy);
         }
     }
@@ -1171,7 +1172,7 @@ char* BSFaceGenUtils::GetAsDDSFile(char* apDest /* name src: FO4_PDB */, const c
 // sub_14043d250  name: BSFaceGenUtils::VerifyFileOkay  // src: FO4_PDB (BSFaceGenUtils::VerifyFileOkay, exact hash of the masked bytes, unique on both sides)
 // Copies Source, strips its extension, builds "<stem><Default>.nif" when a dot exists, and passes the result to sub_140ed4140/sub_140ecd760.
 // static
-char BSFaceGenUtils::VerifyFileOkay(void* Source__p, char a2) {
+char BSFaceGenUtils::VerifyFileOkay(void* Source__p, char mustVerify /* src: GUESS (low) */) {
     SKD_FN(14043d250);
     Opaque_14043d250_Source* Source = (Opaque_14043d250_Source*)Source__p;
     const char* nifPath;  // src: GUESS (medium) output buffer name, NULL when no dot
@@ -1193,7 +1194,7 @@ char BSFaceGenUtils::VerifyFileOkay(void* Source__p, char a2) {
     nifPath = 0;
     resourceId = 0;
     resourceIdTail = 0;
-    if (!a2)
+    if (!mustVerify)
         return 1;
     strcpy_s(Destination, 0x104, (char*)Source);
     dot = (Struct_1401f2c80*)crt_strrchr_a97fe(Destination, 0x2e);

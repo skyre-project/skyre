@@ -1381,6 +1381,7 @@ long long SkyrimVM::DispatchRenderSafeCalls(float seconds /* src: GUESS (low) */
 }
 
 // sub_1409d8600  name: SkyrimVM::ProcessQueuesWithinBudget  // src: GUESS (confidence: medium) (loops until the time budget expires, swapping queue pairs under spinlocks and calling a per-queue pr)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409d8600: processes queued updates within a time budget, swapping double-buffered queues under spinlocks
 void SkyrimVM::ProcessQueuesWithinBudget(float timeBudget /* src: GUESS (medium) */) {
     SKD_FN(1409d8600);
@@ -1413,11 +1414,11 @@ void SkyrimVM::ProcessQueuesWithinBudget(float timeBudget /* src: GUESS (medium)
             }
 
             if (!flag1) {
-                float t1 = slice;  // src: GUESS (low)
+                float firstBudget = slice;  // src: GUESS (low)
                 if (slice <= 0.0f) {
-                    t1 = fUpdateBudgetMS_Papyrus * 0.050000001f;
+                    firstBudget = fUpdateBudgetMS_Papyrus * 0.050000001f;
                 }
-                this->DispatchFunctors((void**)&this->renderSafeQueueToReadFrom, (void**)&this->renderSafeQueueToWriteTo, lock1, t1);
+                this->DispatchFunctors((void**)&this->renderSafeQueueToReadFrom, (void**)&this->renderSafeQueueToWriteTo, lock1, firstBudget);
             }
 
             // swap the user-log map pair under lock2
@@ -1438,27 +1439,28 @@ void SkyrimVM::ProcessQueuesWithinBudget(float timeBudget /* src: GUESS (medium)
             }
 
             if (!flag2) {
-                float t2 = slice;  // src: GUESS (low)
+                float secondBudget = slice;  // src: GUESS (low)
                 if (slice <= 0.0f) {
-                    t2 = fUpdateBudgetMS_Papyrus * 0.050000001f;
+                    secondBudget = fUpdateBudgetMS_Papyrus * 0.050000001f;
                 }
-                this->DispatchFunctors((void**)&this->postRenderQueueToReadFrom, &this->postRenderQueueToWriteTo, lock2, t2);
+                this->DispatchFunctors((void**)&this->postRenderQueueToReadFrom, &this->postRenderQueueToWriteTo, lock2, secondBudget);
             }
         } while (BSPrecisionTimer_GetTimer() - startTicks > budgetTicks);
     }
 }
 
 // sub_1409d8b30  name: SkyrimVM::RemoveHashEntry  // src: GUESS (confidence: medium) (hashes key into bucket table at self+0x8938, unlinks and frees the matching entry under a spinlock, )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409d8b30: removes and destroys a scatter-table entry at self+0x8908 by key *key
 void SkyrimVM::RemoveHashEntry(uint64_t* key /* src: GUESS (medium) */) {
     SKD_FN(1409d8b30);
     SpinLockGuard_1409d8b30 lockGuard((unsigned*)&this->userLogMapLock);
-    unsigned h1;
-    BSCRC32_CRC_8Bytes(&h1, *key);
+    unsigned keyHash;
+    BSCRC32_CRC_8Bytes(&keyHash, *key);
     Entry* table = (Entry*)this->userLogMap.entries;
     if (!table)
         return;
-    Entry* e = &table[h1 & (this->userLogMap.capacity - 1)];
+    Entry* e = &table[keyHash & (this->userLogMap.capacity - 1)];
     if (!e->next)
         return;
     Entry* sentinel = (Entry*)this->userLogMap.sentinel;
@@ -1474,11 +1476,11 @@ void SkyrimVM::RemoveHashEntry(uint64_t* key /* src: GUESS (medium) */) {
         if (obj) {
             ((PolymorphicObject*)obj)->DeletingDtor(1);
         }
-        unsigned h2;
-        BSCRC32_CRC_8Bytes(&h2, *key);
+        unsigned probeHash;
+        BSCRC32_CRC_8Bytes(&probeHash, *key);
         Entry* table2 = (Entry*)this->userLogMap.entries;
         if (table2) {
-            Entry* cur = &table2[h2 & (this->userLogMap.capacity - 1)];
+            Entry* cur = &table2[probeHash & (this->userLogMap.capacity - 1)];
             if (cur->next) {
                 Entry* prev = nullptr;
                 uint64_t target2 = *key;
@@ -1717,6 +1719,7 @@ void SkyrimVM::UnregisterObjectBindings(void* key /* src: GUESS (low) */) {
 }
 
 // sub_1409d96a0  name: SkyrimVM::RegisterSleepEvent  // src: GUESS (confidence: medium) (Refreshes or appends timed entries in registeredSleepEvents array keyed by a3; notifies a1+0x338 on )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409d96a0: add-or-refresh a timer/entry keyed by a3 in the refcounted record array at a1+0x748.
 // Under tag 0x14 and the lock at a1+0x724: if an entry with key a3 exists, update its duration (+0xc) and expiry (+8);
 // otherwise allocate a 0x18-byte record {rc, flag a4, expiry, duration, key}, append it, and notify a1+0x338 (vslot 0x48).
@@ -1746,14 +1749,14 @@ void SkyrimVM::RegisterSleepEvent(float seconds /* src: GUESS (medium) */, long 
             ref.set(e);
         ref.p->duration = dur;
         ref.p->expiry = dur + (int)sub_1409e37f0(this);
-        unsigned n2 = ((*(clib::BSSpinLock*)&this->queuedOnUpdateGameEvents.pad0C)).lockCount;  // src: GUESS (medium)
+        unsigned entryCount = ((*(clib::BSSpinLock*)&this->queuedOnUpdateGameEvents.pad0C)).lockCount;  // src: GUESS (medium)
         unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
-        for (unsigned i = 0; i < n2; ++i) {
+        for (unsigned i = 0; i < entryCount; ++i) {
             if (found != 0xFFFFFFFFu)
                 break;
             found = ((*(Entry_1409d96a0***)arr)[i] == ref.p) ? i : 0xFFFFFFFFu;
         }
-        if (found < n2 && ScriptHeap_SiftUp(arr, found) == found)
+        if (found < entryCount && ScriptHeap_SiftUp(arr, found) == found)
             BSTHeap_SiftDown((clib::BSTArray<void>*)arr, found);
     } else {
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -2134,9 +2137,9 @@ long long SkyrimVM::SwapPostRenderQueueAndWait_Job() {
 
 // sub_1409e12d0  name: SkyrimVM::SendAnimationEventUnregisteredEvent  // src: LE_MAP (?SendAnimationEventUnregisteredEvent@SkyrimVM@@QBEX_KIABVBSFixedStringCI@@@Z, matched by unique string "OnAnimationEventUnregistered")
 // sub_1409e12d0: dispatches OnAnimationEventUnregistered to the VM for a resolved form
-void SkyrimVM::SendAnimationEventUnregisteredEvent(uint64_t a2, unsigned int a3, void* const* a4) {
+void SkyrimVM::SendAnimationEventUnregisteredEvent(uint64_t handle /* src: GUESS (medium) */, unsigned int formId /* src: GUESS (medium) */, void* const* eventArgs /* src: GUESS (medium) */) {
     SKD_FN(1409e12d0);
-    TESForm* form = TESForm_GetFormByNumericID(a3);
+    TESForm* form = TESForm_GetFormByNumericID(formId);
     if (form) {
         TESObjectREFR* ref = form->AsReference2();
         if (ref) {
@@ -2151,8 +2154,8 @@ void SkyrimVM::SendAnimationEventUnregisteredEvent(uint64_t a2, unsigned int a3,
             }
             TagScope_1409e12d0 scope(0x14);
             BSScript__IVirtualMachine* vm = this->impl;
-            AnimationEventArguments args((void*)ref, a4, vm);
-            vm->SendEvent(a2, &g_strOnAnimationEventUnregistered, &args);
+            AnimationEventArguments args((void*)ref, eventArgs, vm);
+            vm->SendEvent(handle, &g_strOnAnimationEventUnregistered, &args);
         }
     }
 }
@@ -2181,14 +2184,14 @@ long long SkyrimVM::StartSaveLoad() {
 
 // sub_1409e1b20  name: SkyrimVM::SaveGame  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; SkyrimVM::SaveGame: saves the scripts if the VM stands still, else it reports the error by the string; the save of the global data calls it)
 // sub_1409e1b20: Papyrus script save-data gate; warns on unfrozen VM, else saves script data via vtable.
-long long SkyrimVM::SaveGame(SaveStorageWrapper* a2 /* src: GUESS (low) */) {
+long long SkyrimVM::SaveGame(SaveStorageWrapper* stream /* src: GUESS (low) */) {
     SKD_FN(1409e1b20);
     long long saveResult /* src: GUESS (medium) */ = SkyrimVM_IsCompletelyFrozen(this);
     if ((unsigned char)saveResult) {
         if (this->saveLoadInterface) {
             // simulatedMode on the global save manager selects whether the script data is kept
             unsigned char unk120Flag /* src: GUESS (medium) */ = pSaveLoadManager->simulatedMode;
-            saveResult = SkyrimVM_SaveGameImpl(this, a2, unk120Flag);  // src: GUESS (low)
+            saveResult = SkyrimVM_SaveGameImpl(this, stream, unk120Flag);  // src: GUESS (low)
             if (!(unsigned char)saveResult)
                 BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)&this->logger, str_ErrorsOccurredWhileSavingThePapyrusSaveGame, 2);
             if (!unk120Flag)
@@ -2198,8 +2201,8 @@ long long SkyrimVM::SaveGame(SaveStorageWrapper* a2 /* src: GUESS (low) */) {
         BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)&this->logger, str_SomeoneTriedToSaveWithoutFreezingThePapyrus, 2);
         char* scriptData /* src: GUESS (medium) */ = (char*)this->saveLoadInterface;
         if (scriptData) {
-            (*(void (**)(void*, void*))(*(char**)scriptData + 0x18))(scriptData, a2);
-            return Stream_WriteU16(a2, 0xFFFF);
+            (*(void (**)(void*, void*))(*(char**)scriptData + 0x18))(scriptData, stream);
+            return Stream_WriteU16(stream, 0xFFFF);
         }
     }
     return saveResult;  // src: GUESS (low)
@@ -2215,6 +2218,7 @@ Struct_1409c33f0* SkyrimVM::GetProfiler() {
 }
 
 // sub_1409e1560  name: SkyrimVM::SendVampireFeedEvent  // src: GUESS (confidence: medium) (builds OnVampireFeed event name and SingleActorArg, then relays it through SkyrimVM::RelayEvent)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409e1560: dispatches OnVampireFeed Papyrus event with SingleActorArgument
 void SkyrimVM::SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, char* actor /* src: GUESS (medium) */) {
     SKD_FN(1409e1560);
@@ -2234,8 +2238,8 @@ void SkyrimVM::SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, ch
     void* handle = (*(void* (**)(void*, unsigned int, void*))(*(char**)policy + 0x20))(policy, formType, form);  // src: GUESS (medium)
 
     ActorPtr ptr(actor);  // src: GUESS (medium)
-    BSScript__IVirtualMachine* vm0 = this->impl;  // src: GUESS (low)
-    SingleActorArg arg(ptr, (void*)vm0);  // src: GUESS (low)
+    BSScript__IVirtualMachine* vmRef = this->impl;  // src: GUESS (low)
+    SingleActorArg arg(ptr, (void*)vmRef);  // src: GUESS (low)
 
     BSScript__IVirtualMachine* vm = this->impl;  // src: GUESS (low)
     vm->SendEvent((uint64_t)handle, &g_strOnVampireFeed, &arg);
@@ -2271,86 +2275,95 @@ void SkyrimVM::DispatchVampirismStateChanged(void* form__p, bool isVampire /* sr
 }
 
 // sub_1409ef718  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: high) (adjustor thunk subtracting 0x120 and forwarding the flag to the SkyrimVM destructor)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Adjustor thunk (-0x120) to sub_1409f0d90.
-void* SkyrimVM::Destruct_1409ef718(char a2) {
+void* SkyrimVM::Destruct_1409ef718(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef718);
-    Opaque_1409ef718_a1* a1 = (Opaque_1409ef718_a1*)this;
-    return SkyrimVM_dtor_f0d90((char*)a1 - 0x120, a2);
+    Opaque_1409ef718_a1* subobject = (Opaque_1409ef718_a1*)this;
+    return SkyrimVM_dtor_f0d90((char*)subobject - 0x120, deleteFlags);
 }
 
 // sub_1409ef7b4  name: SkyrimVM::~SkyrimVM_Adjustor_n0x180  // src: GUESS (confidence: high) (adjustor thunk subtracting 0x180 and forwarding to the named SkyrimVM destructor)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Adjustor thunk (-0x180) to sub_1409f0d90
-void* SkyrimVM::Destruct_1409ef7b4(char a2) {
+void* SkyrimVM::Destruct_1409ef7b4(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef7b4);
-    Opaque_1409ef7b4_a1* a1 = (Opaque_1409ef7b4_a1*)this;
-    return ((SkyrimVM_1409ef7b4 * (*)(void* a1, char a2)) SkyrimVM_dtor_f0d90)((char*)a1 - 0x180, a2);
+    Opaque_1409ef7b4_a1* subobject = (Opaque_1409ef7b4_a1*)this;
+    return ((SkyrimVM_1409ef7b4 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x180, deleteFlags);
 }
 
 // sub_1409ef7e4  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: medium) (adjustor thunk subtracting 0x1A0 and forwarding the flag to the SkyrimVM destructor)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Adjustor thunk (-0x1A0) forwarding to sub_1409f0d90.
-void* SkyrimVM::Destruct_1409ef7e4(char a2) {
+void* SkyrimVM::Destruct_1409ef7e4(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef7e4);
-    BSTEventSink* a1 = (BSTEventSink*)this;
-    return ((SkyrimVM_1409ef7e4 * (*)(void* a1, char a2)) SkyrimVM_dtor_f0d90)((char*)a1 - 0x1A0, a2);
+    BSTEventSink* subobject = (BSTEventSink*)this;
+    return ((SkyrimVM_1409ef7e4 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x1A0, deleteFlags);
 }
 
 // sub_1409ef814  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: high) (adjustor thunk subtracting 0x30 and tail-calling the named SkyrimVM destructor)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Adjustor thunk (-0x30) to sub_1409f0d90
-void* SkyrimVM::Destruct_1409ef814(char a2) {
+void* SkyrimVM::Destruct_1409ef814(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef814);
-    Opaque_1409ef814_a1* a1 = (Opaque_1409ef814_a1*)this;
-    return ((SkyrimVM_1409ef814 * (*)(void* a1, char a2)) SkyrimVM_dtor_f0d90)((char*)a1 - 0x30, a2);
+    Opaque_1409ef814_a1* subobject = (Opaque_1409ef814_a1*)this;
+    return ((SkyrimVM_1409ef814 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x30, deleteFlags);
 }
 
 // sub_1409ef868  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: high) (adjustor thunk subtracting 0x68 and forwarding the deleting-destructor flag to the named ~SkyrimVM)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1409ef868: adjustor thunk (-0x68) to sub_1409f0d90
-void* SkyrimVM::Destruct_1409ef868(char a2) {
+void* SkyrimVM::Destruct_1409ef868(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef868);
-    Opaque_1409ef868_a1* a1 = (Opaque_1409ef868_a1*)this;
-    return ((SkyrimVM_1409ef868 * (*)(void* a1, char a2)) SkyrimVM_dtor_f0d90)((char*)a1 - 0x68, a2);
+    Opaque_1409ef868_a1* subobject = (Opaque_1409ef868_a1*)this;
+    return ((SkyrimVM_1409ef868 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x68, deleteFlags);
 }
 
 // sub_1409ef8a4  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: medium) (adjustor thunk subtracting 0x90 then tail-calling the SkyrimVM scalar deleting destructor)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1409ef8a4: adjustor thunk (-0x90) to scalar deleting destructor sub_1409f0d90
-void* SkyrimVM::Destruct_1409ef8a4(char a2) {
+void* SkyrimVM::Destruct_1409ef8a4(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef8a4);
-    Opaque_1409ef8a4_a1* a1 = (Opaque_1409ef8a4_a1*)this;
-    return ((SkyrimVM_1409ef8a4 * (*)(void* a1, char a2)) SkyrimVM_dtor_f0d90)((char*)a1 - 0x90, a2);
+    Opaque_1409ef8a4_a1* subobject = (Opaque_1409ef8a4_a1*)this;
+    return ((SkyrimVM_1409ef8a4 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x90, deleteFlags);
 }
 
 // sub_1409ef8f8  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: medium) (adjustor thunk subtracting 0xC8 and forwarding the deleting-destructor flag to SkyrimVM::~SkyrimVM)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Adjustor thunk (-0xC8) forwarding to sub_1409f0d90.
-void* SkyrimVM::Destruct_1409ef8f8(char a2) {
+void* SkyrimVM::Destruct_1409ef8f8(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef8f8);
-    BSTEventSink* a1 = (BSTEventSink*)this;
-    return ((SkyrimVM_1409ef8f8 * (*)(void* a1, char a2)) SkyrimVM_dtor_f0d90)((char*)a1 - 0xC8, a2);
+    BSTEventSink* subobject = (BSTEventSink*)this;
+    return ((SkyrimVM_1409ef8f8 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0xC8, deleteFlags);
 }
 
 // sub_1409ef910  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: high) (adjustor thunk subtracting 0xD8 and forwarding the delete flag to the named SkyrimVM destructor)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Adjustor thunk (-0xD8) forwarding to sub_1409f0d90
-void* SkyrimVM::Destruct_1409ef910(char a2) {
+void* SkyrimVM::Destruct_1409ef910(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef910);
-    Opaque_1409ef910_a1* a1 = (Opaque_1409ef910_a1*)this;
-    return ((SkyrimVM_1409ef910 * (*)(void* a1, char a2)) SkyrimVM_dtor_f0d90)((char*)a1 - 0xD8, a2);
+    Opaque_1409ef910_a1* subobject = (Opaque_1409ef910_a1*)this;
+    return ((SkyrimVM_1409ef910 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0xD8, deleteFlags);
 }
 
 // sub_1409ef934  name: SkyrimVM::~SkyrimVM_AdjustorThunk  // src: GUESS (confidence: medium) (adjusts this by -0xF0 and tail-calls the SkyrimVM deleting destructor, with a flag arg)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Adjustor thunk (-0xF0) to sub_1409f0d90
-void* SkyrimVM::Destruct_1409ef934(char a2) {
+void* SkyrimVM::Destruct_1409ef934(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef934);
-    Opaque_1409ef934_a1* a1 = (Opaque_1409ef934_a1*)this;
-    return ((SkyrimVM_1409ef934 * (*)(void* a1, char a2)) SkyrimVM_dtor_f0d90)((char*)a1 - 0xF0, a2);
+    Opaque_1409ef934_a1* subobject = (Opaque_1409ef934_a1*)this;
+    return ((SkyrimVM_1409ef934 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0xF0, deleteFlags);
 }
 
 // sub_1409d8410  name: SkyrimVM::UpdateDebugInterface  // src: GUESS (confidence: low) (forwards a clamped delta-like float to a vtable slot on debugInterface; called from Main::Update)
 // sub_1409d8410: forwards a clamped positive float to vfunc +0x28 on the sub-object at +0x210
-void SkyrimVM::UpdateDebugInterface(float a2) {
+void SkyrimVM::UpdateDebugInterface(float budget /* src: GUESS (medium) */) {
     SKD_FN(1409d8410);
     BSScript__IVirtualMachine* obj = this->impl;
     if (obj) {
-        if (!(a2 > 0.0f))
-            a2 = fExtraTaskletBudgetMS_Papyrus;
-        obj->UpdateTasklets(a2);
+        if (!(budget > 0.0f))
+            budget = fExtraTaskletBudgetMS_Papyrus;
+        obj->UpdateTasklets(budget);
     }
 }
 
@@ -2381,6 +2394,7 @@ unsigned int SkyrimVM::RevertGame() {
 }
 
 // sub_1409e1dd0  name: SkyrimVM::DumpRegisteredObjects  // src: GUESS (confidence: medium) (logs "real-time" and "game-time" update lists under a spinlock, visiting two registered-object conta)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1409e1dd0: log real-time and game-time registered objects under spinlock +0x724
 void SkyrimVM::DumpRegisteredObjects() {
     SKD_FN(1409e1dd0);
@@ -2388,18 +2402,19 @@ void SkyrimVM::DumpRegisteredObjects() {
     DumpVisitor visGame(((char*)this), 1);  // src: GUESS (medium)
     SpinLockGuard_1409e1dd0 lockGuard((unsigned*)&this->queuedOnUpdateEventLock);  // src: GUESS (medium)
 
-    RefObj_1409e1dd0* l1 = (RefObj_1409e1dd0*)this->impl;  // src: GUESS (medium)
-    (*(void (**)(RefObj_1409e1dd0*, const char*, unsigned long long))(l1->vtable)->unk18)(
-        l1, "Objects registered for real-time updates:", 0);
+    RefObj_1409e1dd0* realTimeLog = (RefObj_1409e1dd0*)this->impl;  // src: GUESS (medium)
+    (*(void (**)(RefObj_1409e1dd0*, const char*, unsigned long long))(realTimeLog->vtable)->unk18)(
+        realTimeLog, "Objects registered for real-time updates:", 0);
     sub_1409ea820(&this->queuedOnUpdateEvents, &visReal);
 
-    RefObj_1409e1dd0* l2 = (RefObj_1409e1dd0*)this->impl;  // src: GUESS (medium)
-    (*(void (**)(RefObj_1409e1dd0*, const char*, unsigned long long))(l2->vtable)->unk18)(
-        l2, "Objects registered for game-time updates:", 0);
+    RefObj_1409e1dd0* gameTimeLog = (RefObj_1409e1dd0*)this->impl;  // src: GUESS (medium)
+    (*(void (**)(RefObj_1409e1dd0*, const char*, unsigned long long))(gameTimeLog->vtable)->unk18)(
+        gameTimeLog, "Objects registered for game-time updates:", 0);
     sub_1409ea820(&this->queuedOnUpdateGameEvents, &visGame);
 }
 
 // sub_1409e21e0  name: SkyrimVM::ReloadScripts  // src: GUESS (confidence: medium) (logs "Starting script reload" and SUCCESS/FAILED, freezes VM, reloads listed scripts, optional save/)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409e21e0: reloads VM scripts, optionally freezing/saving/restoring VM state.
 void SkyrimVM::ReloadScripts(void* reloadList__p, bool saveState /* src: GUESS (medium) */) {
     SKD_FN(1409e21e0);
@@ -2437,9 +2452,9 @@ void SkyrimVM::ReloadScripts(void* reloadList__p, bool saveState /* src: GUESS (
         }
         {
             CounterStorage counter;
-            bool ok1 = ((bool (*)(SkyrimVM* a1, void* a2, bool a3))SkyrimVM_SaveGameImpl)(self, &counter, true);  // src: GUESS (medium) first pass result
+            bool counterSaved = ((bool (*)(SkyrimVM* a1, void* a2, bool a3))SkyrimVM_SaveGameImpl)(self, &counter, true);  // src: GUESS (medium) first pass result
             storage = new MemStorage(BSCounterStorage_GetSize((char*)&counter));
-            if (ok1 && ((bool (*)(SkyrimVM* a1, void* a2, bool a3))SkyrimVM_SaveGameImpl)(self, storage, false)) {
+            if (counterSaved && ((bool (*)(SkyrimVM* a1, void* a2, bool a3))SkyrimVM_SaveGameImpl)(self, storage, false)) {
                 success = true;
             } else {
                 success = false;
@@ -2691,6 +2706,7 @@ unsigned char SkyrimVM::Save(BSScript__IHandleReaderWriter* visitor /* src: GUES
 }
 
 // sub_1409e6b70  name: SkyrimVM::LoadEntryMap  // src: GUESS (confidence: low) (reads count-prefixed refcounted entries from a stream under a spinlock into a map at vm+0x8960)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409e6b70: deserializes a map of refcounted dual-set entries under a spinlock
 bool SkyrimVM::LoadEntryMap(BSScript__IHandleReaderWriter* loader /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (medium) */) {
     SKD_FN(1409e6b70);
@@ -2744,11 +2760,11 @@ bool SkyrimVM::LoadEntryMap(BSScript__IHandleReaderWriter* loader /* src: GUESS 
                 if (!ReadU32((char*)stream, &count1) || !ReadU32((char*)stream, &count2)) {
                     ok = false;
                 } else {
-                    unsigned c1 = count1;  // src: GUESS (medium)
-                    unsigned c2 = count2;  // src: GUESS (medium)
+                    unsigned firstCount = count1;  // src: GUESS (medium)
+                    unsigned secondCount = count2;  // src: GUESS (medium)
                     ok = true;
                     int val = 0;  // src: GUESS (low)
-                    for (unsigned i = 0; i < c1; ++i) {
+                    for (unsigned i = 0; i < firstCount; ++i) {
                         ok = SkyrimScript_ReadFormIDFromSave(stream, &val);
                         if (ok)
                             BSTHashSet_Insert(raw->set1, (unsigned*)&val);
@@ -2756,7 +2772,7 @@ bool SkyrimVM::LoadEntryMap(BSScript__IHandleReaderWriter* loader /* src: GUESS 
                             break;
                     }
                     if (ok) {
-                        for (unsigned i = 0; i < c2; ++i) {
+                        for (unsigned i = 0; i < secondCount; ++i) {
                             ok = SkyrimScript_ReadFormIDFromSave(stream, &val);
                             if (ok)
                                 BSTHashSet_Insert(raw->set2, (unsigned*)&val);

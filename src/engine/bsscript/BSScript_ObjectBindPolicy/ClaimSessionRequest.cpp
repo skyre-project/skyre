@@ -63,13 +63,14 @@ struct ClaimSessionRequest_141435180 : BaseRequest {
 }
 
 // sub_141435180  name: ClaimSessionRequest::ClaimSessionRequest  // src: GUESS (confidence: high) (constructs ClaimSessionRequest, builds URL path, sets vtable vtbl_141b160f8)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141435180: constructs claim-session request object via stack URL builder and base sub_14145a330
-void* ClaimSessionRequest::Construct_141435180(const char* a2, void* a3__p) {
+void* ClaimSessionRequest::Construct_141435180(const char* url /* src: GUESS (low) */, void* a3__p) {
     SKD_FN(141435180);
     Opaque_141435180_a1* self = (Opaque_141435180_a1*)this;
-    Opaque_141435180_a3* a3 = (Opaque_141435180_a3*)a3__p;
+    Opaque_141435180_a3* initData = (Opaque_141435180_a3*)a3__p;
     __assume(self != nullptr);
     ClaimSessionRequest_141435180* req = (ClaimSessionRequest_141435180*)self;
-    req->ClaimSessionRequest_141435180::ClaimSessionRequest_141435180(a2, (void**)a3);
+    req->ClaimSessionRequest_141435180::ClaimSessionRequest_141435180(url, (void**)initData);
     return req;
 }

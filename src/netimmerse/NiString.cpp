@@ -811,6 +811,7 @@ char NiString::ToBool(char* out /* src: GUESS (medium) */) {
 }
 
 // sub_14156cd80  name: NiString::ToPoint3  // src: FO4_PDB (order: between 14156cc90 and 14156da90; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 691, here 711)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14156cd80: NiString::ToPoint3 parser
 bool NiString::ToPoint3(float* outPoint /* src: GUESS (medium) */) {
     SKD_FN(14156cd80);
@@ -820,22 +821,22 @@ bool NiString::ToPoint3(float* outPoint /* src: GUESS (medium) */) {
     char* copy = (char*)((void* (*)(void* p /* src: GUESS (low) */))NiString_AllocateAndCopyHandle)(*srcRef);  // src: GUESS (medium)
     Opaque_14156cd80_ctx* ctx;  // src: GUESS (medium)
 
-    NiStr s1(strtok_s(copy, delim, (char**)&ctx));  // src: GUESS (medium)
-    if (!s1.ToFloat(outPoint[0])) {
+    NiStr tokenX(strtok_s(copy, delim, (char**)&ctx));  // src: GUESS (medium)
+    if (!tokenX.ToFloat(outPoint[0])) {
         if (copy)
             ((void (*)(const char* a /* src: GUESS (low) */))crt_NiFree)(copy - 0x18);
         return false;
     }
 
-    NiStr s2(strtok_s(nullptr, delim, (char**)&ctx));  // src: GUESS (medium)
-    if (!s2.ToFloat(outPoint[1])) {
+    NiStr tokenY(strtok_s(nullptr, delim, (char**)&ctx));  // src: GUESS (medium)
+    if (!tokenY.ToFloat(outPoint[1])) {
         if (copy)
             ((void (*)(const char* a /* src: GUESS (low) */))crt_NiFree)(copy - 0x18);
         return false;
     }
 
-    NiStr s3(strtok_s(nullptr, delim, (char**)&ctx));  // src: GUESS (medium)
-    if (!s3.ToFloat(outPoint[2])) {
+    NiStr tokenZ(strtok_s(nullptr, delim, (char**)&ctx));  // src: GUESS (medium)
+    if (!tokenZ.ToFloat(outPoint[2])) {
         if (copy)
             ((void (*)(const char* a /* src: GUESS (low) */))crt_NiFree)(copy - 0x18);
         return false;
@@ -1395,12 +1396,13 @@ char** NiString::Right(char** outPtr /* src: GUESS (medium) */, unsigned int cou
 }
 
 // sub_14156e0a0  name: NiString::operator+=  // src: FO4_PDB (order: between 14156dc50 and 14156e410; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 23, here 23)
-// sub_14156e0a0: calls sub_14156cb40(a1, a2) and returns a1.
-unsigned long long* NiString::sub_14156e0a0(char a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14156e0a0: calls sub_14156cb40(stringRef, appendChar) and returns stringRef.
+unsigned long long* NiString::sub_14156e0a0(char appendChar /* src: GUESS (medium) */) {
     SKD_FN(14156e0a0);
-    unsigned long long* a1 = (unsigned long long*)this;
-    NiString_Concatenate_6cb40(a1, a2);
-    return a1;
+    unsigned long long* stringRef = (unsigned long long*)this;
+    NiString_Concatenate_6cb40(stringRef, appendChar);
+    return stringRef;
 }
 
 // sub_14156e950  name: NiString::CopyOnWrite  // src: FO4_PDB (order: between 14156e630 and 14156f970; same size, bytes alike, no other candidate close; FO4 size 80, here 80)

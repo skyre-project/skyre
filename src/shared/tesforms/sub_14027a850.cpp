@@ -27,6 +27,7 @@ struct Map {
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570: hash
 extern "C" void BSTHashMap_u32_u64_grow_7ae00(Map* m);  // 14027ae00: grow
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14027a850(Map* map /* src: GUESS (high) */, const unsigned* key /* src: GUESS (high) */, const u64* value /* src: GUESS (high) */) {
     unsigned h;  // src: GUESS (medium) hash of key
     BSCRC32_CRC_4Bytes(&h, *key);
@@ -61,9 +62,9 @@ extern "C" unsigned int sub_14027a850(Map* map /* src: GUESS (high) */, const un
                     if (fe->next) fe = 0;
                 } while (!fe);
                 map->free = nfree - 1;
-                unsigned h2;  // src: GUESS (medium) hash of occupant's key
-                BSCRC32_CRC_4Bytes(&h2, slot->key);
-                Entry* home = &tab[h2 & (map->cap - 1)];  // src: GUESS (medium) occupant's home slot
+                unsigned homeHash;  // src: GUESS (medium) hash of occupant's key
+                BSCRC32_CRC_4Bytes(&homeHash, slot->key);
+                Entry* home = &tab[homeHash & (map->cap - 1)];  // src: GUESS (medium) occupant's home slot
                 if (slot == home) {
                     Entry* nx = slot->next;  // src: GUESS (low) saved chain link
                     fe->key = *key;

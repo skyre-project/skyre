@@ -213,20 +213,21 @@ static_assert(offsetof(RayCastInput, filterInfo) == 0x20 && offsetof(RayCastInpu
 }
 
 // sub_1410969c0  name: hkpCachingShapePhantomRay::castRay  // src: LE_MAP (?castRay@hkpCachingShapePhantomRay@@QAEXABUhkpWorldRayCastInput@@AAVhkpRayHitCollector@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 12.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Trace-record bracketed transform/dispatch over self's 16-byte element array (TLS ring).
 void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
     SKD_FN(1410969c0);
     __m128* query /* src: GUESS (low) */ = (__m128*)query__p;
     Opaque_1410969c0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1410969c0_ctx*)ctx__p;
-    // splitlocal_fix: retail stack record rsp+0x20..0x44 {v34 +0x0, v35 +0x20} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x20..0x44 {outPoints +0x0, filterInfo +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v34[0x0 + 0x30];
     using slf_v34_t0 = __m128[2];
-    slf_v34_t0& v34 = *reinterpret_cast<slf_v34_t0*>(slf_v34 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v34_t0) <= 0x20, "splitlocal_fix: v34 overruns its retail slot");
+    slf_v34_t0& outPoints = *reinterpret_cast<slf_v34_t0*>(slf_v34 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v34_t0) <= 0x20, "splitlocal_fix: outPoints overruns its retail slot");
     using slf_v34_t1 = volatile int;
-    slf_v34_t1& v35 = *reinterpret_cast<slf_v34_t1*>(slf_v34 + 0x0 + 0x20);
-    static_assert(sizeof(slf_v34_t1) <= 0x4, "splitlocal_fix: v35 overruns its retail slot");
-    volatile long long v36;
+    slf_v34_t1& filterInfo = *reinterpret_cast<slf_v34_t1*>(slf_v34 + 0x0 + 0x20);
+    static_assert(sizeof(slf_v34_t1) <= 0x4, "splitlocal_fix: filterInfo overruns its retail slot");
+    volatile long long phantomInfo;
 
     // TLS trace ring: slot [1] is the write cursor, [3] the end
     Struct_1410969c0_result* traceRing = (Struct_1410969c0_result*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
@@ -238,16 +239,16 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
         traceRing->unk08 = (unsigned long long)&ringCursor->unk10;
     }
 
-    v35 = ((Struct_1410969c0_query*)query)->unk24;
+    filterInfo = ((Struct_1410969c0_query*)query)->unk24;
     if (*((char*)((Struct_1410969c0_query*)query)->unk20) == 0) {
-        v36 = 0;
+        phantomInfo = 0;
     } else {
-        Struct_1410969c0_t1* t1 = ((Struct_1410969c0_self*)this)->unk10;
-        Struct_1410969c0_t2* t2 = t1->unkD0;
-        if (t2 == 0)
-            v36 = 0;
+        Struct_1410969c0_t1* owner = ((Struct_1410969c0_self*)this)->unk10;
+        Struct_1410969c0_t2* subobject = owner->unkD0;
+        if (subobject == 0)
+            phantomInfo = 0;
         else
-            v36 = (long long)&t2->unk20;
+            phantomInfo = (long long)&subobject->unk20;
     }
 
     (*(void (**)(void*))(((Struct_1410969c0_self*)this)->unk00)->unk58)(((Struct_1410969c0_self*)this));
@@ -261,29 +262,29 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
             char* obj = (char*)elem->unk00;  // src: GUESS (low)
             if (obj) {
                 __m128* xf = (__m128*)elem->unk10;  // src: GUESS (low)
-                __m128 v19 = _mm_sub_ps(*query, xf[3]);
-                __m128 v20 = xf[2];
-                __m128 v21 = xf[1];
-                __m128 v22 = _mm_unpacklo_ps(*xf, v21);
-                __m128 v23 = _mm_movelh_ps(v22, v20);
-                __m128 v24 = _mm_add_ps(
+                __m128 localStart = _mm_sub_ps(*query, xf[3]);
+                __m128 columnZ = xf[2];
+                __m128 columnY = xf[1];
+                __m128 columnXY = _mm_unpacklo_ps(*xf, columnY);
+                __m128 rotStart = _mm_movelh_ps(columnXY, columnZ);
+                __m128 transformedStart = _mm_add_ps(
                     _mm_add_ps(
-                        _mm_mul_ps(_mm_shuffle_ps(_mm_movehl_ps(v23, v22), v20, 0xD4), _mm_shuffle_ps(v19, v19, 0x55)),
-                        _mm_mul_ps(_mm_shuffle_ps(v19, v19, 0), v23)),
-                    _mm_mul_ps(_mm_shuffle_ps(v19, v19, 0xAA), _mm_shuffle_ps(_mm_unpackhi_ps(*xf, v21), v20, 0xE4)));
-                __m128 v25 = query[1];
-                v34[0] = v24;
-                __m128 v26 = _mm_sub_ps(v25, xf[3]);
-                __m128 v27 = xf[1];
-                __m128 v28 = xf[2];
-                __m128 v29 = _mm_unpacklo_ps(*xf, v27);
-                __m128 v30 = _mm_movelh_ps(v29, v28);
-                v34[1] = _mm_add_ps(
+                        _mm_mul_ps(_mm_shuffle_ps(_mm_movehl_ps(rotStart, columnXY), columnZ, 0xD4), _mm_shuffle_ps(localStart, localStart, 0x55)),
+                        _mm_mul_ps(_mm_shuffle_ps(localStart, localStart, 0), rotStart)),
+                    _mm_mul_ps(_mm_shuffle_ps(localStart, localStart, 0xAA), _mm_shuffle_ps(_mm_unpackhi_ps(*xf, columnY), columnZ, 0xE4)));
+                __m128 endPoint = query[1];
+                outPoints[0] = transformedStart;
+                __m128 localEnd = _mm_sub_ps(endPoint, xf[3]);
+                __m128 rowY = xf[1];
+                __m128 rowZ = xf[2];
+                __m128 rowXY = _mm_unpacklo_ps(*xf, rowY);
+                __m128 rotEnd = _mm_movelh_ps(rowXY, rowZ);
+                outPoints[1] = _mm_add_ps(
                     _mm_add_ps(
-                        _mm_mul_ps(_mm_shuffle_ps(_mm_movehl_ps(v30, v29), v28, 0xD4), _mm_shuffle_ps(v26, v26, 0x55)),
-                        _mm_mul_ps(_mm_shuffle_ps(v26, v26, 0), v30)),
-                    _mm_mul_ps(_mm_shuffle_ps(v26, v26, 0xAA), _mm_shuffle_ps(_mm_unpackhi_ps(*xf, v27), v28, 0xE4)));
-                (*(void (**)(void*, __m128*, void*, void*))(*(char**)obj + 0x48))(obj, v34, elem, ctx);
+                        _mm_mul_ps(_mm_shuffle_ps(_mm_movehl_ps(rotEnd, rowXY), rowZ, 0xD4), _mm_shuffle_ps(localEnd, localEnd, 0x55)),
+                        _mm_mul_ps(_mm_shuffle_ps(localEnd, localEnd, 0), rotEnd)),
+                    _mm_mul_ps(_mm_shuffle_ps(localEnd, localEnd, 0xAA), _mm_shuffle_ps(_mm_unpackhi_ps(*xf, rowY), rowZ, 0xE4)));
+                (*(void (**)(void*, __m128*, void*, void*))(*(char**)obj + 0x48))(obj, outPoints, elem, ctx);
             }
             byteOff -= 0x10;
             --loopIndex;
@@ -305,6 +306,7 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
 }
 
 // sub_141096bd0  name: hkpCachingShapePhantomRay::castRay  // src: LE_MAP (?castRay@hkpCachingShapePhantomRay@@QAEXABUhkpWorldRayCastInput@@AAUhkpWorldRayCastOutput@@@Z, matched by unique string "TtrcCachingPhantom")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141096bd0: hkpCachingShapePhantom::castRay
 void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__p) {
     SKD_FN(141096bd0);
@@ -352,24 +354,24 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
                 if (bhkCollisionFilter_pInstance->CompareFilterInfo(input->unk24, collidable->unk2C)) {
                     const __m128* xf = (const __m128*)collidable->unk10;
 
-                    __m128 d0 = _mm_sub_ps(_mm_loadu_ps((const float*)input), _mm_loadu_ps((const float*)&xf[3]));
-                    __m128 r2 = _mm_loadu_ps((const float*)&xf[2]);
-                    __m128 r1 = _mm_loadu_ps((const float*)&xf[1]);
-                    __m128 r0 = _mm_loadu_ps((const float*)&xf[0]);
-                    __m128 u_lo = _mm_unpacklo_ps(r0, r1);
-                    __m128 u_hi = _mm_unpackhi_ps(r0, r1);
-                    __m128 c0 = _mm_movelh_ps(u_lo, r2);
-                    __m128 c1 = _mm_shuffle_ps(_mm_movehl_ps(c0, u_lo), r2, 0xD4);
-                    __m128 c2 = _mm_shuffle_ps(u_hi, r2, 0xE4);
+                    __m128 fromOffset = _mm_sub_ps(_mm_loadu_ps((const float*)input), _mm_loadu_ps((const float*)&xf[3]));
+                    __m128 rowZ = _mm_loadu_ps((const float*)&xf[2]);
+                    __m128 rowY = _mm_loadu_ps((const float*)&xf[1]);
+                    __m128 rowX = _mm_loadu_ps((const float*)&xf[0]);
+                    __m128 u_lo = _mm_unpacklo_ps(rowX, rowY);
+                    __m128 u_hi = _mm_unpackhi_ps(rowX, rowY);
+                    __m128 colX = _mm_movelh_ps(u_lo, rowZ);
+                    __m128 colY = _mm_shuffle_ps(_mm_movehl_ps(colX, u_lo), rowZ, 0xD4);
+                    __m128 colZ = _mm_shuffle_ps(u_hi, rowZ, 0xE4);
 
-                    __m128 p0 = _mm_add_ps(
+                    __m128 startPoint = _mm_add_ps(
                         _mm_add_ps(
-                            _mm_mul_ps(c1, _mm_shuffle_ps(d0, d0, 0x55)),
-                            _mm_mul_ps(_mm_shuffle_ps(d0, d0, 0x00), c0)),
-                        _mm_mul_ps(_mm_shuffle_ps(d0, d0, 0xAA), c2));
-                    localInput.from = p0;
+                            _mm_mul_ps(colY, _mm_shuffle_ps(fromOffset, fromOffset, 0x55)),
+                            _mm_mul_ps(_mm_shuffle_ps(fromOffset, fromOffset, 0x00), colX)),
+                        _mm_mul_ps(_mm_shuffle_ps(fromOffset, fromOffset, 0xAA), colZ));
+                    localInput.from = startPoint;
 
-                    __m128 d1 = _mm_sub_ps(_mm_loadu_ps((const float*)&input->unk10[0]), _mm_loadu_ps((const float*)&xf[3]));
+                    __m128 toOffset = _mm_sub_ps(_mm_loadu_ps((const float*)&input->unk10[0]), _mm_loadu_ps((const float*)&xf[3]));
                     __m128 b_r1 = _mm_loadu_ps((const float*)&xf[1]);
                     __m128 b_r2 = _mm_loadu_ps((const float*)&xf[2]);
                     __m128 b_r0 = _mm_loadu_ps((const float*)&xf[0]);
@@ -385,12 +387,12 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
                     __m128 b_c2 = _mm_shuffle_ps(b_hi, b_r2, 0xE4);
                     localOutput.shapeKeys[0] = -1;
 
-                    __m128 p1 = _mm_add_ps(
+                    __m128 endPoint = _mm_add_ps(
                         _mm_add_ps(
-                            _mm_mul_ps(b_c1, _mm_shuffle_ps(d1, d1, 0x55)),
-                            _mm_mul_ps(_mm_shuffle_ps(d1, d1, 0x00), b_c0)),
-                        _mm_mul_ps(_mm_shuffle_ps(d1, d1, 0xAA), b_c2));
-                    localInput.to = p1;
+                            _mm_mul_ps(b_c1, _mm_shuffle_ps(toOffset, toOffset, 0x55)),
+                            _mm_mul_ps(_mm_shuffle_ps(toOffset, toOffset, 0x00), b_c0)),
+                        _mm_mul_ps(_mm_shuffle_ps(toOffset, toOffset, 0xAA), b_c2));
+                    localInput.to = endPoint;
 
                     char res;  // src: GUESS (medium)
                     ((void (*)(void*, char*, const RayCastInput*, RayCastOutput*))(*(const hkpShape_vtbl**)shape)->castRayImpl)(shape, &res, &localInput, &localOutput);

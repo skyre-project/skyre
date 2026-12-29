@@ -121,13 +121,14 @@ struct MapEntry {
 
 }  // namespace
 
-extern "C" bool sub_140376100(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, unsigned* off /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_140376100(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7, unsigned* off /* src: GUESS (medium) */) {
     char tag[512];  // src: GUESS (high) filled by sub_140344ca0, used as ModelDump%s suffix
     char outPath[272];  // src: GUESS (high) ModelDump<tag>.txt path buffer
     char line[520];  // src: GUESS (high) scratch line for the map dump
 
     tag[0] = 0;
-    if (!self || Script_ParseParameters((char*)self, (char*)data, off, a3, (long long)a4, a5, (long long)a6, tag)) {
+    if (!self || Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)secondRef, scriptObj, (long long)locals, tag)) {
         _InterlockedIncrement(&g_TESDataHandler_CompileFiles_int);
         long counter = g_TESDataHandler_CompileFiles_int;  // src: GUESS (medium) active dump counter
         if (counter < 0)
@@ -179,9 +180,9 @@ extern "C" bool sub_140376100(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
                     break;
                 status = 0;
                 if (streamPtr) {
-                    Struct_140376100_v18* v18 = (Struct_140376100_v18*)cur->val;
-                    if (v18) {
-                        int count = v18->unk10->unk08 - 1;
+                    Struct_140376100_v18* cacheEntry = (Struct_140376100_v18*)cur->val;
+                    if (cacheEntry) {
+                        int count = cacheEntry->unk10->unk08 - 1;
                         crt_sprintf_s_18990(line, 0x208u, "\t%3d\t%s\r\n", count, cur->key);
                         NiBinaryStream_PutS(streamPtr, line);
                     }
@@ -201,10 +202,10 @@ extern "C" bool sub_140376100(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
         sub_140504d50((__int64)&stream, 0);
 
         _InterlockedDecrement(&g_TESDataHandler_CompileFiles_int);
-        long v20 = g_TESDataHandler_CompileFiles_int;
-        if (v20 < 0)
-            v20 = 0;
-        g_TESDataHandler_CompileFiles_int = v20;
+        long pendingCount = g_TESDataHandler_CompileFiles_int;
+        if (pendingCount < 0)
+            pendingCount = 0;
+        g_TESDataHandler_CompileFiles_int = pendingCount;
 
         return true;
     }

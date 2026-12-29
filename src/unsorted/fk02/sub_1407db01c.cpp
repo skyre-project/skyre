@@ -5,6 +5,6 @@
 struct BSTObjectDictionary;
 extern "C" BSTObjectDictionary* BSTObjectDictionary_delete(void* a1, unsigned char a2);  // 1407db040
 
-extern "C" BSTObjectDictionary* sub_1407db01c(PreloadResponsesInitializationPolicy* a1, unsigned char a2) {
-    return BSTObjectDictionary_delete((char*)a1 - 8, a2);
+extern "C" BSTObjectDictionary* sub_1407db01c(PreloadResponsesInitializationPolicy* subobject /* src: GUESS (medium) */, unsigned char deleteFlags /* src: GUESS (medium) */) {
+    return BSTObjectDictionary_delete((char*)subobject - 8, deleteFlags);
 }

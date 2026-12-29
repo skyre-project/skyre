@@ -2,6 +2,7 @@
 // sub_1415c0ba0 -- decode one UTF-8 code point from a std::string at *pos, advance pos
 typedef unsigned long long u64;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" short sub_1415c0ba0(u64* pos /* src: GUESS (high) */, u64* str /* src: GUESS (high) */) {
     u64 cur = *pos;  // src: GUESS (high)
     u64 size = str[2];  // src: GUESS (medium)
@@ -26,14 +27,14 @@ extern "C" short sub_1415c0ba0(u64* pos /* src: GUESS (high) */, u64* str /* src
         *pos = cur + 2;
         return codePoint;  // src: GUESS (low)
     } else if ((lead & 0xF0) == 0xE0) {
-        short hi12 = lead << 0xC;  // src: GUESS (medium)
+        short leadShifted = lead << 0xC;  // src: GUESS (medium)
         u64 idx1 = cur + 1;  // src: GUESS (medium)
         u64* data1 = str;  // src: GUESS (medium)
         if (cur + 1 >= size) idx1 = last;
         if (capacity >= 0x10) data1 = (u64*)*str;
         short byte1 = *((unsigned char*)data1 + idx1) & 0x3F;  // src: GUESS (medium)
         u64 idx2 = cur + 2;  // src: GUESS (medium)
-        short code = (byte1 << 6) | hi12;  // src: GUESS (medium)
+        short code = (byte1 << 6) | leadShifted;  // src: GUESS (medium)
         if (cur + 2 >= size) idx2 = last;
         if (capacity >= 0x10) str = (u64*)*str;
         short byte2 = *((unsigned char*)str + idx2) & 0x3F;  // src: GUESS (medium)
@@ -46,13 +47,13 @@ extern "C" short sub_1415c0ba0(u64* pos /* src: GUESS (high) */, u64* str /* src
         if (capacity >= 0x10) data1 = (u64*)*str;
         short byte1 = *((char*)data1 + idx1);  // src: GUESS (medium)
         u64 idx2 = cur + 2;  // src: GUESS (medium)
-        short hi18 = byte1 << 0xC;  // src: GUESS (medium)
+        short midByteShifted = byte1 << 0xC;  // src: GUESS (medium)
         u64* data2 = str;  // src: GUESS (medium)
         if (cur + 2 >= size) idx2 = last;
         if (capacity >= 0x10) data2 = (u64*)*str;
         short byte2 = *((unsigned char*)data2 + idx2) & 0x3F;  // src: GUESS (medium)
         u64 idx3 = cur + 3;  // src: GUESS (medium)
-        short code = (byte2 << 6) | hi18;  // src: GUESS (medium)
+        short code = (byte2 << 6) | midByteShifted;  // src: GUESS (medium)
         if (cur + 3 >= size) idx3 = last;
         if (capacity >= 0x10) str = (u64*)*str;
         short byte3 = *((unsigned char*)str + idx3) & 0x3F;  // src: GUESS (medium)
@@ -65,13 +66,13 @@ extern "C" short sub_1415c0ba0(u64* pos /* src: GUESS (high) */, u64* str /* src
         if (capacity >= 0x10) data1 = (u64*)*str;
         short byte1 = *((char*)data1 + idx1);  // src: GUESS (medium)
         u64 idx2 = cur + 3;  // src: GUESS (medium)
-        short hi18 = byte1 << 0xC;  // src: GUESS (medium)
+        short midByteShifted = byte1 << 0xC;  // src: GUESS (medium)
         u64* data2 = str;  // src: GUESS (medium)
         if (cur + 3 >= size) idx2 = last;
         if (capacity >= 0x10) data2 = (u64*)*str;
         short byte2 = *((unsigned char*)data2 + idx2) & 0x3F;  // src: GUESS (medium)
         u64 idx3 = cur + 4;  // src: GUESS (medium)
-        short code = (byte2 << 6) | hi18;  // src: GUESS (medium)
+        short code = (byte2 << 6) | midByteShifted;  // src: GUESS (medium)
         if (cur + 4 >= size) idx3 = last;
         if (capacity >= 0x10) str = (u64*)*str;
         short byte3 = *((unsigned char*)str + idx3) & 0x3F;  // src: GUESS (medium)
@@ -85,13 +86,13 @@ extern "C" short sub_1415c0ba0(u64* pos /* src: GUESS (high) */, u64* str /* src
         if (capacity >= 0x10) data1 = (u64*)*str;
         short byte1 = *((char*)data1 + idx1);  // src: GUESS (medium)
         u64 idx2 = cur + 4;  // src: GUESS (medium)
-        short hi24 = byte1 << 0xC;  // src: GUESS (medium)
+        short lateByteShifted = byte1 << 0xC;  // src: GUESS (medium)
         u64* data2 = str;  // src: GUESS (medium)
         if (cur + 4 >= size) idx2 = last;
         if (capacity >= 0x10) data2 = (u64*)*str;
         short byte2 = *((unsigned char*)data2 + idx2) & 0x3F;  // src: GUESS (medium)
         u64 idx3 = cur + 5;  // src: GUESS (medium)
-        short code = (byte2 << 6) | hi24;  // src: GUESS (medium)
+        short code = (byte2 << 6) | lateByteShifted;  // src: GUESS (medium)
         if (cur + 5 >= size) idx3 = last;
         if (capacity >= 0x10) str = (u64*)*str;
         short byte3 = *((unsigned char*)str + idx3) & 0x3F;  // src: GUESS (medium)

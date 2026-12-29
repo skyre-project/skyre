@@ -45,9 +45,10 @@ unsigned* BGSStoryEventMember::Construct_140533d10(unsigned aeType /* name src: 
 }
 
 // sub_140533d70  name: BGSStoryEventMember::QName  // src: FO4_PDB (BGSStoryEventMember::QName; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 char* BGSStoryEventMember::QName() {
     SKD_FN(140533d70);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x8);
-    return (((unsigned long long)(unsigned long long)(t1) != 0) ? t1 : DAT_141b58020);
+    char* nameText = *(char**)(a + 0x8);
+    return (((unsigned long long)(unsigned long long)(nameText) != 0) ? nameText : DAT_141b58020);
 }

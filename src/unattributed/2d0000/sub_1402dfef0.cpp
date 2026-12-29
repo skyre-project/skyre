@@ -69,11 +69,11 @@ extern "C" void BSSoundHandle_SetPosition_c99c0(int*, float, float, float);  // 
 extern "C" void BSSoundHandle_SetOutputModel(int*, BSISoundOutputModel*);  // 140cc97e0
 extern "C" void BSSoundHandle_Play(int*);  // 140cc95d0
 extern "C" void SubtitleManager_ShowSubtitle(void*, void*, void*, bool);  // 140983e80
-extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUESS (medium) */, TESTopic* sourceForm /* src: GUESS (low) */, Actor* p4 /* src: GUESS (low) */, Struct_1402dfef0_descriptor* descriptor /* src: GUESS (low) */) {
+extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUESS (medium) */, TESTopic* sourceForm /* src: GUESS (low) */, Actor* speakerActor /* src: GUESS (low) */, Struct_1402dfef0_descriptor* descriptor /* src: GUESS (low) */) {
     DialogueItem* entry = (DialogueItem*)sub_14016e0c0((long long*)self + 0xe);  // src: GUESS (medium) entry node for self [retyped entry -> DialogueItem: GUESS (confidence: low), read off the code]
     if (entry == 0) {
         if (sourceForm == nullptr) return;
-        entry = sourceForm->CreateDialogueItem((Actor*)self, p4, 0, 0, 0);
+        entry = sourceForm->CreateDialogueItem((Actor*)self, speakerActor, 0, 0, 0);
         self->SetSayToTopic(sourceForm);
         self->SetSayToTopicInfo(entry);
         if (entry == 0) return;
@@ -131,7 +131,7 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
                 }
             }
             bool updateFlag;  // src: GUESS (medium) whether to refresh the audio entry
-            if (((long long)p4) == g_pPlayer || (descriptor != 0 && (descriptor->unk28 & 1) == 0))
+            if (((long long)speakerActor) == g_pPlayer || (descriptor != 0 && (descriptor->unk28 & 1) == 0))
                 updateFlag = true;
             else
                 updateFlag = false;  // src: GUESS (low)

@@ -234,10 +234,10 @@ __int64 BSLightingShaderMaterialFacegen::ClearTextures_141526c20() {
 }
 
 // sub_141526cd0  name: BSLightingShaderMaterialFacegen::ReceiveValuesFromRootMaterial  // src: COMMONLIB (vtable slot 0xa: void ReceiveValuesFromRootMaterial(bool a_skinned, bool a_rimLighting, bool a_softLighting, bool a_backLighting, bool a_MSN) override)
-long long BSLightingShaderMaterialFacegen::ReceiveValuesFromRootMaterial(char a_skinned /* src: GUESS (high) */, char a_rimLighting /* src: GUESS (high) */, char a_softLighting /* src: GUESS (high) */, unsigned char a_backLighting /* src: GUESS (high) */, char a_MSN /* src: GUESS (high) */, void* a7 /* src: GUESS (low) */, void* a8 /* src: GUESS (low) */) {
+long long BSLightingShaderMaterialFacegen::ReceiveValuesFromRootMaterial(char a_skinned /* src: GUESS (high) */, char a_rimLighting /* src: GUESS (high) */, char a_softLighting /* src: GUESS (high) */, unsigned char a_backLighting /* src: GUESS (high) */, char a_MSN /* src: GUESS (high) */, void* extraFlags /* src: GUESS (low) */, void* extraState /* src: GUESS (low) */) {
     SKD_FN(141526cd0);
     // Root call first, then fill in default textures for any slot still empty.
-    long long result = BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(this, a_skinned, a_rimLighting, a_softLighting, a_backLighting, a_MSN, a7, a8);
+    long long result = BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(this, a_skinned, a_rimLighting, a_softLighting, a_backLighting, a_MSN, extraFlags, extraState);
     if (!this->subsurfaceTexture) {
         NiSourceTexture* texture = g_pNiSourceTexture_8;  // src: GUESS (medium) default subsurface texture
         if (texture) {
@@ -272,26 +272,27 @@ BSLightingShaderMaterialFacegen* BSLightingShaderMaterialFacegen::DeletingDtor(u
 }
 
 // sub_141526d80  name: BSLightingShaderMaterialFacegen::GetTextures  // src: COMMONLIB (vtable slot 0xb: void GetTextures(void) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141526d80: packs non-null pointer members of an object into an output array and returns the count.
 unsigned int BSLightingShaderMaterialFacegen::GetTextures(void** out /* src: GUESS (medium) */) {
     SKD_FN(141526d80);
-    void** a1 = (void**)this;
+    void** material = (void**)this;
     unsigned int count = 0;
 
-    if (a1[9])
-        out[count++] = a1[9];
-    if (a1[11])
-        out[count++] = a1[11];
-    if (a1[12])
-        out[count++] = a1[12];
-    if (a1[13])
-        out[count++] = a1[13];
-    if (a1[20])
-        out[count++] = a1[20];
-    if (a1[21])
-        out[count++] = a1[21];
-    if (a1[22])
-        out[count++] = a1[22];
+    if (material[9])
+        out[count++] = material[9];
+    if (material[11])
+        out[count++] = material[11];
+    if (material[12])
+        out[count++] = material[12];
+    if (material[13])
+        out[count++] = material[13];
+    if (material[20])
+        out[count++] = material[20];
+    if (material[21])
+        out[count++] = material[21];
+    if (material[22])
+        out[count++] = material[22];
 
     return count;
 }

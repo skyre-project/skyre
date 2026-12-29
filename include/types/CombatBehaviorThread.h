@@ -49,7 +49,7 @@ struct CombatBehaviorThread {
     static SKD_METHOD void Process();                   // sub_1408d7e70
     static SKD_METHOD void Save(BGSSaveGameBuffer* self, Struct_1408732f0* job /* src: GUESS (low) */); // sub_1408732f0
     SKD_METHOD void Destruct_140872c20();               // sub_140872c20
-    SKD_METHOD bool CheckRelated(const void* a2);       // sub_1408730d0
+    SKD_METHOD bool CheckRelated(const void* other /* src: GUESS (high) */);       // sub_1408730d0
     SKD_METHOD void Abort();                            // sub_140873160
     SKD_METHOD void Unsuspend();                        // sub_140873220
     SKD_METHOD void SetAborted();                       // sub_140873530

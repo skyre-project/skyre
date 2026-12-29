@@ -95,16 +95,17 @@ long long BSIOStreamTraits::Write(Struct_1410114c0* request /* src: GUESS (low) 
 }
 
 // sub_140fe4660  name: BSIOStreamTraits::Seek  // src: FO4_PDB (BSIOStreamTraits::Seek, Diaphora partial match (Local affinity, ratio 0.847), agrees with candidate rank 1)
-// sub_140fe4660 -- call the wrapped object's vfn 0x40(idx, p3, &out); record success in this+8 and return the out value (low 32 bits on success).
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140fe4660 -- call the wrapped object's vfn 0x40(idx, seekInfo, &out); record success in this+8 and return the out value (low 32 bits on success).
 unsigned long long BSIOStreamTraits::Seek(int idx /* src: GUESS (low) index forwarded to wrapped call */, void* p3__p) {
     SKD_FN(140fe4660);
     void*** self /* src: GUESS (medium) wrapper object with wrapped pointer at +0 */ = (void***)this;
-    Opaque_140fe4660_p3* p3 /* src: GUESS (low) argument forwarded to wrapped call */ = (Opaque_140fe4660_p3*)p3__p;
+    Opaque_140fe4660_p3* seekInfo /* src: GUESS (low) argument forwarded to wrapped call */ = (Opaque_140fe4660_p3*)p3__p;
     void* outValue = 0;  // src: GUESS (medium) out-param filled by the wrapped call
     Struct_140fe4660_wrapped* wrapped = (Struct_140fe4660_wrapped*)*self;  // src: GUESS (medium) wrapped object pointer
     unsigned long long result = 0;  // src: GUESS (medium) value returned on failure
     if (wrapped != 0) {
-        int hr = ((int (*)(void*, long long, void*, void*))(*(const BSResource__Stream_vtbl**)wrapped)->DoSeek)(wrapped, idx, p3, &outValue);  // src: GUESS (medium) status code from vfn 0x40
+        int hr = ((int (*)(void*, long long, void*, void*))(*(const BSResource__Stream_vtbl**)wrapped)->DoSeek)(wrapped, idx, seekInfo, &outValue);  // src: GUESS (medium) status code from vfn 0x40
         result = (unsigned long long)outValue;
         if (hr == 0) {
             *((unsigned char*)((Struct_140fe4660_self*)self)->unk08) = 1;  // flag at +8 marks success

@@ -38,24 +38,25 @@ __forceinline void release_ref(unsigned long long p, long d) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140e747a0(Struct_140e747a0_self* self /* src: GUESS (high) */, Opaque_140e747a0_key* key /* src: GUESS (medium) */, Opaque_140e747a0_source* source /* src: GUESS (medium) */, int extra /* src: GUESS (low) */, float valA /* src: GUESS (low) */, float valB /* src: GUESS (low) */, float valC /* src: GUESS (low) */) {
-    // splitlocal_fix: retail stack record rsp+0x28..0x40 {v13 +0x0, v14 +0x8, v15 +0xc, v16 +0x10, v17 +0x14} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x28..0x40 {sourceString +0x0, firstFloat +0x8, secondFloat +0xc, thirdFloat +0x10, extraCode +0x14} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x8 + 0x20];
     using slf_v13_t0 = unsigned long long;
-    slf_v13_t0& v13 = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v13_t0) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
+    slf_v13_t0& sourceString = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v13_t0) <= 0x8, "splitlocal_fix: sourceString overruns its retail slot");
     using slf_v13_t1 = float;
-    slf_v13_t1& v14 = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v13_t1) <= 0x4, "splitlocal_fix: v14 overruns its retail slot");
+    slf_v13_t1& firstFloat = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v13_t1) <= 0x4, "splitlocal_fix: firstFloat overruns its retail slot");
     using slf_v13_t2 = float;
-    slf_v13_t2& v15 = *reinterpret_cast<slf_v13_t2*>(slf_v13 + 0x8 + 0xc);
-    static_assert(sizeof(slf_v13_t2) <= 0x4, "splitlocal_fix: v15 overruns its retail slot");
+    slf_v13_t2& secondFloat = *reinterpret_cast<slf_v13_t2*>(slf_v13 + 0x8 + 0xc);
+    static_assert(sizeof(slf_v13_t2) <= 0x4, "splitlocal_fix: secondFloat overruns its retail slot");
     using slf_v13_t3 = float;
-    slf_v13_t3& v16 = *reinterpret_cast<slf_v13_t3*>(slf_v13 + 0x8 + 0x10);
-    static_assert(sizeof(slf_v13_t3) <= 0x4, "splitlocal_fix: v16 overruns its retail slot");
+    slf_v13_t3& thirdFloat = *reinterpret_cast<slf_v13_t3*>(slf_v13 + 0x8 + 0x10);
+    static_assert(sizeof(slf_v13_t3) <= 0x4, "splitlocal_fix: thirdFloat overruns its retail slot");
     using slf_v13_t4 = int;
-    slf_v13_t4& v17 = *reinterpret_cast<slf_v13_t4*>(slf_v13 + 0x8 + 0x14);
-    static_assert(sizeof(slf_v13_t4) <= 0x4, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v13_t4& extraCode = *reinterpret_cast<slf_v13_t4*>(slf_v13 + 0x8 + 0x14);
+    static_assert(sizeof(slf_v13_t4) <= 0x4, "splitlocal_fix: extraCode overruns its retail slot");
     unsigned long long tmpRef /* src: GUESS (low) */, keyRef /* src: GUESS (medium) */;
     char result /* src: GUESS (medium) */;
     long minusOne /* src: GUESS (high) */ = -1;
@@ -66,15 +67,15 @@ extern "C" char sub_140e747a0(Struct_140e747a0_self* self /* src: GUESS (high) *
         result = 0;
     } else {
         Opaque_140e747a0_srcRef* srcRef /* src: GUESS (low) */ = (Opaque_140e747a0_srcRef*)GString_ctor_fc990(&tmpRef, source);
-        GString_ctor_fc640((GString*)&v13, srcRef);
-        v14 = valA;
-        v16 = valC;
-        v15 = valB;
-        v17 = extra;
+        GString_ctor_fc640((GString*)&sourceString, srcRef);
+        firstFloat = valA;
+        thirdFloat = valC;
+        secondFloat = valB;
+        extraCode = extra;
         release_ref(tmpRef, minusOne);
-        HashMap_FindOrInsert_748f0(self->unk18, &keyRef, &v13);
+        HashMap_FindOrInsert_748f0(self->unk18, &keyRef, &sourceString);
         result = 1;
-        release_ref(v13, minusOne);
+        release_ref(sourceString, minusOne);
     }
     release_ref(keyRef, minusOne);
     return result;

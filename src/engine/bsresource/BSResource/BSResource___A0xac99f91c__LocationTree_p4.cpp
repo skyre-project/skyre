@@ -20,13 +20,13 @@ typedef int (*Fn)(void* self, void* a2, void* a3, void* a4);
 // sub_140ed1c20 -- LocationTree vtable slot: run the first child location's vtable slot 0x30 (child at +0x10);
 // if there is no first child, or it returned non-zero, run the same slot on the second child (+0x18)
 // and return its result. Otherwise the first child's result (0) is returned.
-int BSResource___A0xac99f91c__LocationTree::FindInChildren_140ed1c20(void* a2, void* a3, void* a4) {
+int BSResource___A0xac99f91c__LocationTree::FindInChildren_140ed1c20(void* query /* src: GUESS (low) */, void* firstExtra /* src: GUESS (low) */, void* secondExtra /* src: GUESS (low) */) {
     SKD_FN(140ed1c20);
     int result = 0;  // src: GUESS (medium) (holds the first child's return value)
     BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->lhs;  // src: GUESS (medium) (child at +0x10)
-    if (!firstChild || (result = ((int (*)(void*, void*, void*, void*))(*(const BSResource__Location_vtbl**)firstChild)->DoGetInfo1)(firstChild, a2, a3, a4), result)) {
+    if (!firstChild || (result = ((int (*)(void*, void*, void*, void*))(*(const BSResource__Location_vtbl**)firstChild)->DoGetInfo1)(firstChild, query, firstExtra, secondExtra), result)) {
         LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->rhs;  // src: GUESS (medium) (child at +0x18)
-        if (secondChild) return ((int (*)(void*, void*, void*, void*))(*(const BSResource__Location_vtbl**)secondChild)->DoGetInfo1)(secondChild, a2, a3, a4);
+        if (secondChild) return ((int (*)(void*, void*, void*, void*))(*(const BSResource__Location_vtbl**)secondChild)->DoGetInfo1)(secondChild, query, firstExtra, secondExtra);
     }
     return result;
 }

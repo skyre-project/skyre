@@ -193,22 +193,23 @@ void Json__BuiltStyledStreamWriter::unindent() {
 }
 
 // sub_140a92680  name: Json::BuiltStyledStreamWriter::writeValue  // src: FO4_PDB (?writeValue@BuiltStyledStreamWriter@Json@@AEAAXAEBVValue@2@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 3.4)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140a92680: formats and outputs command-line option help/description strings to an ostream
 void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
     SKD_FN(140a92680);
-    Struct_140a92680_a2* a2 = (Struct_140a92680_a2*)a2__p;
+    Struct_140a92680_a2* jsonNode = (Struct_140a92680_a2*)a2__p;
     if ((unsigned int)this->commentStyle == 0)
         return;
 
-    Struct_140a92680_v4* v4 = (Struct_140a92680_v4*)a2->unk10;
-    if (!v4)
+    Struct_140a92680_v4* comments = (Struct_140a92680_v4*)jsonNode->unk10;
+    if (!comments)
         return;
 
-    const char* s1 = (const char*)v4->unk08;
-    if (s1) {
+    const char* leadingComment = (const char*)comments->unk08;
+    if (leadingComment) {
         {
             StdStrNoReset tmp1;
-            tmp1.s.from_cstr(s1);
+            tmp1.s.from_cstr(leadingComment);
             StdStr* ins = tmp1.s.insert_space_front();
             {
                 StdStr tmp2;
@@ -216,10 +217,10 @@ void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
                 std_Insert_string(this->sout, tmp2.c_str(), tmp2.size);
             }
         }
-        v4 = (Struct_140a92680_v4*)a2->unk10;
+        comments = (Struct_140a92680_v4*)jsonNode->unk10;
     }
 
-    if (v4 && v4->unk10) {
+    if (comments && comments->unk10) {
         if (this->indentationSize) {
             StdStr* prefix = (StdStr*)&this->indentString;
             std::ostream* os = (std::ostream*)std_write_78a60(this->sout, 0x0A);
@@ -228,25 +229,25 @@ void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
             if (prefix->res >= 0x10)
                 pstr = prefix->ptr;
             std_Insert_string(os, pstr, plen);
-            v4 = (Struct_140a92680_v4*)a2->unk10;
+            comments = (Struct_140a92680_v4*)jsonNode->unk10;
         }
 
         StdStrNoReset tmp3;
-        const char* s2;
+        const char* trailingComment;
         size_t len2;
-        if (v4 && (s2 = (const char*)v4->unk10) != nullptr) {
+        if (comments && (trailingComment = (const char*)comments->unk10) != nullptr) {
             tmp3.s.init_empty();
             size_t n = -1;
             do {
                 ++n;
-            } while (s2[n]);
+            } while (trailingComment[n]);
             len2 = n;
         } else {
             tmp3.s.init_empty();
             len2 = 0;
-            s2 = str_141b58020;
+            trailingComment = str_141b58020;
         }
-        std_string_assign_0d1b0(&tmp3.s, s2, len2);
+        std_string_assign_0d1b0(&tmp3.s, trailingComment, len2);
         std_Insert_string(this->sout, tmp3.s.c_str(), tmp3.s.size);
     }
 }

@@ -258,31 +258,32 @@ unsigned int NativeFunction5::MarshallAndDispatch_140a166e0(int* objectHandle /*
 }
 
 // sub_140a16960  name: BSScript::NativeFunction5<BGSKeyword,bool,BGSLocation *,TESObjectREFR *,TESObjectREFR *,unsigned int,unsigned int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Papyrus native function binder thunk (3 object/handle args, 2 int args, bool return)
 bool NativeFunction5::CallNativeFunction_Bool_3Obj_2Int(int* objHandle /* src: GUESS (low) */, void* vmCtx /* src: GUESS (medium) */, unsigned int funcId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* args__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* args = (BSScript__StackFrame*)args__p;
     SKD_FN(140a16960);
     unsigned int typeTag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)args->parent, (unsigned long long)args);  // src: GUESS (medium)
-    long long arg0 = ((long long (*)(char*, unsigned, unsigned, void*))BSScript_TypeTraits_BGSLocation_GetFromStackFrame)((char*)args, 0, typeTag, vmCtx);  // src: GUESS (low)
-    unsigned long long arg1 = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))sub_1409fdfd0)((unsigned long long*)args, 1, typeTag, vmCtx);  // src: GUESS (low)
-    unsigned long long arg2 = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))sub_1409fdfd0)((unsigned long long*)args, 2, typeTag, vmCtx);  // src: GUESS (low)
+    long long location = ((long long (*)(char*, unsigned, unsigned, void*))BSScript_TypeTraits_BGSLocation_GetFromStackFrame)((char*)args, 0, typeTag, vmCtx);  // src: GUESS (low)
+    unsigned long long objectOne = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))sub_1409fdfd0)((unsigned long long*)args, 1, typeTag, vmCtx);  // src: GUESS (low)
+    unsigned long long objectTwo = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))sub_1409fdfd0)((unsigned long long*)args, 2, typeTag, vmCtx);  // src: GUESS (low)
 
     unsigned int argc = args->size;  // src: GUESS (medium)
-    unsigned int arg3;  // src: GUESS (low)
+    unsigned int firstUint;  // src: GUESS (low)
     if (argc > 3) {
         int* argVar = (int*)((BSScript__Stack*)args->parent)->GetStackFrameVariable(args, (void*)3, typeTag);  // src: GUESS (low)
-        arg3 = GetUInt(argVar);
+        firstUint = GetUInt(argVar);
         argc = args->size;
     } else {
-        arg3 = 0;
+        firstUint = 0;
     }
 
-    unsigned int arg4;  // src: GUESS (low)
+    unsigned int secondUint;  // src: GUESS (low)
     if (argc > 4) {
         int* argVar = (int*)((BSScript__Stack*)args->parent)->GetStackFrameVariable(args, (void*)4, typeTag);  // src: GUESS (low)
-        arg4 = GetUInt(argVar);
+        secondUint = GetUInt(argVar);
     } else {
-        arg4 = 0;
+        secondUint = 0;
     }
 
     typedef bool (*Fn)(void*, unsigned int, long long, long long, unsigned long long, unsigned long long, unsigned int, unsigned int);
@@ -291,7 +292,7 @@ bool NativeFunction5::CallNativeFunction_Bool_3Obj_2Int(int* objHandle /* src: G
     if (!target)
         return false;
 
-    bool ret = native(vmCtx, funcId, target, arg0, arg1, arg2, arg3, arg4);  // src: GUESS (medium)
+    bool ret = native(vmCtx, funcId, target, location, objectOne, objectTwo, firstUint, secondUint);  // src: GUESS (medium)
     {
         Variant_140a16960 retVal(ret);  // src: GUESS (medium)
         BSScript_Variable_Assign(result, &retVal.d0);
@@ -332,16 +333,17 @@ NativeFunction5* NativeFunction5::DeletingDtor_Global_StringBoolBoolBoolBool(uns
 }
 
 // sub_140a2dba0  name: BSScript::NativeFunction5<BSScript::StaticFunctionTag,TESObjectREFR *,BGSListForm *,float,float,float,float>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140a2dba0: Papyrus native function binder thunk (1 form + 4 floats -> return value)
 bool NativeFunction5::MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GUESS (low) */, void* vm, unsigned stackID, unsigned long long* retVal, char** frame) {
     SKD_FN(140a2dba0);
     unsigned baseOffset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned count = ((Struct_140a2dba0_frame*)frame)->unk38;  // src: GUESS (medium)
-    Opaque_140a2dba0_arg0* arg0 = 0;  // form argument, null unless arg0 resolves to a valid object  // src: GUESS (medium)
+    Opaque_140a2dba0_arg0* listForm = 0;  // form argument, null unless listForm resolves to a valid object  // src: GUESS (medium)
 
     if (count != 0) {
         unsigned* var0 = (unsigned*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, nullptr, baseOffset);  // src: GUESS (medium)
-        arg0 = 0;
+        listForm = 0;
         if (GetVarType_140a2dba0(var0) == 1) {
             BSScript__Object* obj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(var0);  // src: GUESS (medium)
             if (obj) {
@@ -355,7 +357,7 @@ bool NativeFunction5::MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GU
                         SkyrimScript__HandlePolicy* policy2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
                         if (policy2->IsHandleLoaded((uint64_t)handle)) {
                             SkyrimScript__HandlePolicy* policy3 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
-                            arg0 = (Opaque_140a2dba0_arg0*)policy3->GetObjectForHandle(0x5B, (uint64_t)handle);
+                            listForm = (Opaque_140a2dba0_arg0*)policy3->GetObjectForHandle(0x5B, (uint64_t)handle);
                         }
                     }
                 }
@@ -364,52 +366,52 @@ bool NativeFunction5::MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GU
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
     }
 
-    float arg1;  // src: GUESS (medium)
-    float arg4 = 0.0f;  // src: GUESS (medium)
+    float firstFloat;  // src: GUESS (medium)
+    float fourthFloat = 0.0f;  // src: GUESS (medium)
     if (count > 1) {
         Struct_140a2dba0_var1* var1 = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)1, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2dba0((unsigned*)var1) == 4)
-            arg1 = var1->unk08;
+            firstFloat = var1->unk08;
         else
-            arg1 = 0.0f;
+            firstFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
     } else {
-        arg1 = 0.0f;
+        firstFloat = 0.0f;
     }
 
-    float arg2;  // src: GUESS (medium)
+    float secondFloat;  // src: GUESS (medium)
     if (count > 2) {
         Struct_140a2dba0_var1* var2 = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)2, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2dba0((unsigned*)var2) == 4)
-            arg2 = var2->unk08;
+            secondFloat = var2->unk08;
         else
-            arg2 = 0.0f;
+            secondFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
     } else {
-        arg2 = 0.0f;
+        secondFloat = 0.0f;
     }
 
-    float arg3;  // src: GUESS (medium)
+    float thirdFloat;  // src: GUESS (medium)
     if (count > 3) {
         Struct_140a2dba0_var1* var3 = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)3, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2dba0((unsigned*)var3) == 4)
-            arg3 = var3->unk08;
+            thirdFloat = var3->unk08;
         else
-            arg3 = 0.0f;
+            thirdFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
     } else {
-        arg3 = 0.0f;
+        thirdFloat = 0.0f;
     }
 
     if (count > 4) {
         Struct_140a2dba0_var1* var4 = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)4, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2dba0((unsigned*)var4) == 4)
-            arg4 = var4->unk08;
+            fourthFloat = var4->unk08;
     }
 
     typedef void* (*CallbackFn)(void*, unsigned, void*, void*, float, float, float, float);
     CallbackFn cb = (CallbackFn)this->stub;  // native callback stored on this  // src: GUESS (medium)
-    void* res = cb(vm, stackID, 0, arg0, arg1, arg2, arg3, arg4);  // src: GUESS (medium)
+    void* res = cb(vm, stackID, 0, listForm, firstFloat, secondFloat, thirdFloat, fourthFloat);  // src: GUESS (medium)
 
     TempVar tmp(res, vm);  // src: GUESS (medium)
     BSScript_Variable_Assign(retVal, tmp.data);
@@ -417,6 +419,7 @@ bool NativeFunction5::MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GU
 }
 
 // sub_140a2ded0  name: BSScript::NativeFunction5<StaticFunctionTag,TESObjectREFR*,TESForm*,float,float,float,float>::MarshallAndDispatch  // src: COMMONLIB (NativeFunctionBase vtable slot 0x16: bool MarshallAndDispatch(Variable&, VirtualMachine&, VMStackID, Variable&, const StackFrame&); class from RTTI, vtbl_1419a0098)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Unpacks (TESForm* (form type 0), float x4) from the stack frame, calls the global native at +0x50 as
 // fn(vm, stackID, 0, form, f1, f2, f3, f4) and packs the returned TESObjectREFR* into the result variable
 // (sub_140a29480). Always returns true.
@@ -424,11 +427,11 @@ bool NativeFunction5::MarshallAndDispatch(void* unusedArg /* src: GUESS (low) */
     SKD_FN(140a2ded0);
     unsigned baseOffset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (low)
     unsigned count = ((Struct_140a2dba0_frame*)frame)->unk38;  // src: GUESS (low)
-    Opaque_140a2ded0_arg0* arg0 = 0;  // src: GUESS (medium)
+    Opaque_140a2ded0_arg0* form = 0;  // src: GUESS (medium)
 
     if (count != 0) {
         unsigned* argVar = (unsigned*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, nullptr, baseOffset);  // src: GUESS (medium)
-        arg0 = 0;
+        form = 0;
         if (GetVarType_140a2ded0(argVar) == 1) {
             Opaque_140a2ded0_obj* obj = (Opaque_140a2ded0_obj*)*(char**)BSScript_Variable_AsObjectReference(argVar);  // src: GUESS (medium)
             if (obj) {
@@ -442,7 +445,7 @@ bool NativeFunction5::MarshallAndDispatch(void* unusedArg /* src: GUESS (low) */
                         SkyrimScript__HandlePolicy* policy2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
                         if (policy2->IsHandleLoaded((uint64_t)handle)) {
                             SkyrimScript__HandlePolicy* policy3 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
-                            arg0 = (Opaque_140a2ded0_arg0*)policy3->GetObjectForHandle(0, (uint64_t)handle);
+                            form = (Opaque_140a2ded0_arg0*)policy3->GetObjectForHandle(0, (uint64_t)handle);
                         }
                     }
                 }
@@ -451,52 +454,52 @@ bool NativeFunction5::MarshallAndDispatch(void* unusedArg /* src: GUESS (low) */
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
     }
 
-    float arg1;  // src: GUESS (low)
-    float arg4 = 0.0f;  // src: GUESS (low)
+    float firstFloat;  // src: GUESS (low)
+    float fourthFloat = 0.0f;  // src: GUESS (low)
     if (count > 1) {
         Struct_140a2dba0_var1* argVar = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)1, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2ded0((unsigned*)argVar) == 4)
-            arg1 = argVar->unk08;
+            firstFloat = argVar->unk08;
         else
-            arg1 = 0.0f;
+            firstFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
     } else {
-        arg1 = 0.0f;
+        firstFloat = 0.0f;
     }
 
-    float arg2;  // src: GUESS (low)
+    float secondFloat;  // src: GUESS (low)
     if (count > 2) {
         Struct_140a2dba0_var1* argVar = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)2, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2ded0((unsigned*)argVar) == 4)
-            arg2 = argVar->unk08;
+            secondFloat = argVar->unk08;
         else
-            arg2 = 0.0f;
+            secondFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
     } else {
-        arg2 = 0.0f;
+        secondFloat = 0.0f;
     }
 
-    float arg3;  // src: GUESS (low)
+    float thirdFloat;  // src: GUESS (low)
     if (count > 3) {
         Struct_140a2dba0_var1* argVar = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)3, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2ded0((unsigned*)argVar) == 4)
-            arg3 = argVar->unk08;
+            thirdFloat = argVar->unk08;
         else
-            arg3 = 0.0f;
+            thirdFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
     } else {
-        arg3 = 0.0f;
+        thirdFloat = 0.0f;
     }
 
     if (count > 4) {
         Struct_140a2dba0_var1* argVar = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)4, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2ded0((unsigned*)argVar) == 4)
-            arg4 = argVar->unk08;
+            fourthFloat = argVar->unk08;
     }
 
     typedef void* (*CallbackFn)(void*, unsigned, void*, void*, float, float, float, float);
     CallbackFn cb = (CallbackFn)this->stub;  // src: GUESS (medium)
-    void* res = cb(vm, stackID, 0, arg0, arg1, arg2, arg3, arg4);  // src: GUESS (medium)
+    void* res = cb(vm, stackID, 0, form, firstFloat, secondFloat, thirdFloat, fourthFloat);  // src: GUESS (medium)
 
     TempVar_140a2ded0 tmp(res, vm);  // src: GUESS (medium)
     BSScript_Variable_Assign(retVal, tmp.data);

@@ -162,9 +162,10 @@ static_assert(sizeof(RawTransformCopy) == 0x34, "NiTransform copy is 0x34 bytes"
 }
 
 // sub_1415525b0  name: BSSkyShader::SetupGeometry  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of BSShader; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415525b0: sets up shader constant buffers, matrices, textures, and render states for pass rendering
 void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
-    BSRenderPass* a2 = a2__p;
+    BSRenderPass* renderPass = a2__p;
     SKD_FN(1415525b0);
     (void)((void*)this);
     BSShaderProgramData* vsGroup = (BSShaderProgramData*)BSGraphics_pDefaultContext;
@@ -188,8 +189,8 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
         psBufPair->unk08 = (uint64_t)mapOut[0];
     }
 
-    BSGeometry* geom = a2->geometry;
-    Struct_1415525b0_prop* prop = (Struct_1415525b0_prop*)a2->shaderProperty;
+    BSGeometry* geom = renderPass->geometry;
+    Struct_1415525b0_prop* prop = (Struct_1415525b0_prop*)renderPass->shaderProperty;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     uint32_t passMode = tlsBase->unk9F0;
 
@@ -233,14 +234,14 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
     g_BSGraphics_UpdateCameraState_float_2 = g_BSGraphics_State_UpdateCameraState_float_2;
 
     RawTransformCopy prevXf;
-    __m128 m0 = _mm_loadu_ps((const float*)&geom->previousWorld);
-    uint32_t m2 = *(uint32_t*)&geom->previousWorld.rotate.entry[2][2];
-    __m128 m1 = _mm_loadu_ps((const float*)&geom->previousWorld.rotate.entry[1][1]);
-    *(uint32_t*)&prevXf.rot[8] = m2;
-    _mm_storeu_ps(&prevXf.rot[0], m0);
-    __m128 m3 = _mm_loadu_ps((const float*)&geom->previousWorld.translate.x);
-    _mm_storeu_ps(&prevXf.rot[4], m1);
-    _mm_storeu_ps(&prevXf.pos[0], m3);
+    __m128 prevWorldFirst = _mm_loadu_ps((const float*)&geom->previousWorld);
+    uint32_t prevWorldLast = *(uint32_t*)&geom->previousWorld.rotate.entry[2][2];
+    __m128 prevWorldMiddle = _mm_loadu_ps((const float*)&geom->previousWorld.rotate.entry[1][1]);
+    *(uint32_t*)&prevXf.rot[8] = prevWorldLast;
+    _mm_storeu_ps(&prevXf.rot[0], prevWorldFirst);
+    __m128 prevWorldTranslate = _mm_loadu_ps((const float*)&geom->previousWorld.translate.x);
+    _mm_storeu_ps(&prevXf.rot[4], prevWorldMiddle);
+    _mm_storeu_ps(&prevXf.pos[0], prevWorldTranslate);
 
     float matPrevWorld[16];
     NiTransform_ToCameraRelativeMatrix(matPrevWorld, &prevXf);

@@ -360,6 +360,7 @@ void BSPlatform__BSBNETFile__marketplaceDownload::ParseDelimitedRecord(char* rec
 }
 
 // sub_141295360  name: BSBNETFile::DownloadFile  // src: GUESS (confidence: medium) (builds a download context from path and URL, then calls bnet::NetworkHelper::DownloadFile and return)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141295360 - BSBNETFile::marketplaceDownload::marketplaceModDownload::DownloadFile
 uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* basePath /* src: GUESS (medium) */, void* callback__p) {
     SKD_FN(141295360);
@@ -394,17 +395,17 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
         uint64_t chunkSz = sub_1412b71a0();
 
         dlCtx->unk00 = nullptr;
-        BSStr_141295360* s1 = (BSStr_141295360*)((void**)dlCtx + 1);
-        s1->data = nullptr;
-        s1->len = 0;
-        BSString_Set_0d710((BSStr*)s1, pathCstr, 0);
+        BSStr_141295360* destPath = (BSStr_141295360*)((void**)dlCtx + 1);
+        destPath->data = nullptr;
+        destPath->len = 0;
+        BSString_Set_0d710((BSStr*)destPath, pathCstr, 0);
 
         dlCtx->unk18 = nullptr;
         dlCtx->unk20 = (void*)chunkSz;
-        BSStr_141295360* s2 = (BSStr_141295360*)((void**)dlCtx + 5);
-        s2->data = nullptr;
-        s2->len = 0;
-        BSString_Set_0d710((BSStr*)s2, urlCstr, 0);
+        BSStr_141295360* dlUrl = (BSStr_141295360*)((void**)dlCtx + 5);
+        dlUrl->data = nullptr;
+        dlUrl->len = 0;
+        BSString_Set_0d710((BSStr*)dlUrl, urlCstr, 0);
 
         dlCtx->unk38 = userField;
 
@@ -560,6 +561,7 @@ __int64 BSPlatform__BSBNETFile__marketplaceDownload::GetFolderPaths(char** out /
 }
 
 // sub_141296550  name: FormatV2Record  // src: GUESS (confidence: low) (reads 0x88 flag to pick one of two format strings, then fills fields and calls sub_140127190 as a si)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141296550: formats a V2 record from a 0x88-byte descriptor into the sink a2 via sub_140127190.
 void* BSPlatform__BSBNETFile__marketplaceDownload::sub_141296550(void* sink /* src: GUESS (medium) */) {
     SKD_FN(141296550);
@@ -580,9 +582,9 @@ void* BSPlatform__BSBNETFile__marketplaceDownload::sub_141296550(void* sink /* s
     if (this->unk80.data) optA80 = this->unk80.data;
     if (this->unk70.data) optD70 = this->unk70.data;
     if (this->unk58.data) optE58 = this->unk58.data;
-    char* field48 = (char*)(*(void**)&this->unk48);  // src: GUESS (low)
+    char* label = (char*)(*(void**)&this->unk48);  // src: GUESS (low)
     char* pick48 = str_Empty_19;  // src: GUESS (low)
-    if (field48) pick48 = field48;
+    if (label) pick48 = label;
     if (this->unk30) optF30 = (char*)(*(void**)&this->unk30);
     char* name8 = str_Empty_19;  // src: GUESS (low)
     if (this->fileName.data) name8 = this->fileName.data;

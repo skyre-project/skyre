@@ -12,7 +12,7 @@ struct BSScript__IVirtualMachine;  // classhdr: method type
 struct BSMemStorage;  // classhdr: method type
 struct BSScript__Array {
     SKD_METHOD void Destruct_14149bce0();               // sub_14149bce0
-    SKD_METHOD void CastToString(char* a2, unsigned int a3, bool a4); // sub_14149bd30
+    SKD_METHOD void CastToString(char* buffer /* src: GUESS (medium) */, unsigned int capacity /* src: GUESS (medium) */, bool a4); // sub_14149bd30
     SKD_METHOD void PreSave(BSScript__IVMSaveLoadInterface* context /* src: GUESS (low) */); // sub_14149bf80
     SKD_METHOD bool SaveArray(SaveStorageWrapper* storage /* src: GUESS (low) */, BSScript__IVMSaveLoadInterface* serializer /* src: GUESS (medium) */, BSScript__IVirtualMachine* log /* src: GUESS (medium) */); // sub_14149c050
     static SKD_METHOD long long LoadArray(void* array__p, BSMemStorage* reader /* src: GUESS (low) */, BSScript__IVMSaveLoadInterface* source /* src: GUESS (medium) */, BSScript__IVirtualMachine* log /* src: GUESS (medium) */, bool* flag /* src: GUESS (low) */); // sub_14149c130

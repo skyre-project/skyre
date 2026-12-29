@@ -133,7 +133,7 @@ extern "C" unsigned int sub_1402b9730(char* a, char* b);
 
 // sub_1401f9210  name: BGSConstructCellsMap::AddCellForm  // src: FO4_PDB (?AddCellForm@BGSConstructCellsMap@@QEAAXPEAVTESObjectCELL@@PEAVTESForm@@II@Z, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 3.3)
 // Hash-table lookup/insert keyed by u32 pair; inserts 0x30/0x38-byte nodes and dispatches to sub_1401f8d60.
-unsigned BGSConstructCellsMap::AddCellForm(TESForm* form /* src: GUESS (medium) */, Actor* otherForm /* src: GUESS (low) */, unsigned arg4 /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
+unsigned BGSConstructCellsMap::AddCellForm(TESForm* form /* src: GUESS (medium) */, Actor* otherForm /* src: GUESS (low) */, unsigned variantIndex /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1401f9210);
     clib::BSTScatterTable* pairMap /* src: GUESS (low) */ = (clib::BSTScatterTable*)this;
     unsigned hashKey;  // src: GUESS (low)
@@ -217,7 +217,7 @@ unsigned BGSConstructCellsMap::AddCellForm(TESForm* form /* src: GUESS (medium) 
     }
 
     if (((char*)form) != (char*)otherForm)
-        return BGSConstructFormsMap_AddForm((char*)node2, otherForm, arg4, flags);
+        return BGSConstructFormsMap_AddForm((char*)node2, otherForm, variantIndex, flags);
     unsigned result = flags | 1u;
     *(unsigned*)&node2->unk30 |= result;
     return result;
@@ -225,7 +225,7 @@ unsigned BGSConstructCellsMap::AddCellForm(TESForm* form /* src: GUESS (medium) 
 
 // sub_1401f9440  name: BGSConstructCellsMap::AddCellForm  // src: FO4_PDB (?AddCellForm@BGSConstructCellsMap@@QEAAXPEAVTESWorldSpace@@HHPEAVTESForm@@II@Z, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 3.6)
 // Lookup-or-create node pair keyed by two 16-bit ids, then tail-dispatch to sub_1401f8d60.
-long long BGSConstructCellsMap::AddCellForm_1401f9440(TESWorldSpace* unused2 /* src: GUESS (low) */, unsigned keyA /* src: GUESS (medium) */, unsigned keyB /* src: GUESS (medium) */, TESForm* arg5 /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int arg7 /* src: GUESS (low) */) {
+long long BGSConstructCellsMap::AddCellForm_1401f9440(TESWorldSpace* unused2 /* src: GUESS (low) */, unsigned keyA /* src: GUESS (medium) */, unsigned keyB /* src: GUESS (medium) */, TESForm* cellForm /* src: GUESS (low) */, int cellFlags /* src: GUESS (low) */, int cellExtraFlags /* src: GUESS (low) */) {
     SKD_FN(1401f9440);
     clib::BSTScatterTable* self /* src: GUESS (medium) */ = (clib::BSTScatterTable*)this;
     unsigned short keyBLo = keyB;  // src: GUESS (medium)
@@ -307,5 +307,5 @@ long long BGSConstructCellsMap::AddCellForm_1401f9440(TESWorldSpace* unused2 /* 
         ((void (*)(char* self, unsigned* key, void** val, unsigned* out))BSTScatterTable_Insert_fcf80)((char*)nodeATable, &hashA, (void**)&newNode, &bucketIdx);
     }
     // tail-dispatch to ResolveFormReferenceStatus (sub_1401f8d60)
-    return ((long long (*)(void* obj, TESForm* a5, int a6, int a7))BGSConstructFormsMap_AddForm)(nodeB, arg5, arg6, arg7);
+    return ((long long (*)(void* obj, TESForm* a5, int a6, int a7))BGSConstructFormsMap_AddForm)(nodeB, cellForm, cellFlags, cellExtraFlags);
 }

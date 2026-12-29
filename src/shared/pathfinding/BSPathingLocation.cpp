@@ -932,6 +932,7 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
 }
 
 // sub_1411b75a0  name: BSPathingLocation::ResolveToClosestNavmeshAndTriangle  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411b75a0 -- resolve a navmesh location (pos +0, navmesh info +0x10 or worldspace/cell
 //   +0x18, triangle +0x28): after normalising (sub_1411b83e0), succeed at once if it already has
 //   a triangle; otherwise gather the candidate navmeshes (the bound one, or all of the space via
@@ -984,12 +985,12 @@ bool BSPathingLocation::ResolveToClosestNavmeshAndTriangle(FindTriangleForLocati
                 done = true;
             } else {
                 unsigned short* t = m.p->tris + (unsigned long long)tri * 8;
-                float* v0 = m.p->verts + (unsigned long long)t[0] * 3;
-                float* v1 = m.p->verts + (unsigned long long)t[1] * 3;
-                float* v2 = m.p->verts + (unsigned long long)t[2] * 3;
-                float dz = loc->z - (v1[2] + v0[2] + v2[2]) * 0.333333f;
-                float dy = loc->y - (v1[1] + v0[1] + v2[1]) * 0.333333f;
-                float dx = loc->x - (v1[0] + v0[0] + v2[0]) * 0.333333f;
+                float* vertexA = m.p->verts + (unsigned long long)t[0] * 3;
+                float* vertexB = m.p->verts + (unsigned long long)t[1] * 3;
+                float* vertexC = m.p->verts + (unsigned long long)t[2] * 3;
+                float dz = loc->z - (vertexB[2] + vertexA[2] + vertexC[2]) * 0.333333f;
+                float dy = loc->y - (vertexB[1] + vertexA[1] + vertexC[1]) * 0.333333f;
+                float dx = loc->x - (vertexB[0] + vertexA[0] + vertexC[0]) * 0.333333f;
                 float h = dx * dx + dy * dy;
                 float w = dz >= 0.0f ? 5.0f : 10.0f;
                 float d = dz * w * dz + h;

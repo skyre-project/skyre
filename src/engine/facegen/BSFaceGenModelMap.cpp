@@ -218,16 +218,17 @@ bool BSFaceGenModelMap::Erase(unsigned long long* key /* src: GUESS (high) */) {
 }
 
 // sub_140436690  name: BSFaceGenModelMap::SetAt  // src: FO4_PDB (?SetAt@BSFaceGenModelMap@@AEAA_NAEBVBSFixedString@@AEBV?$NiPointer@VEntry@BSFaceGenModelMap@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 3.7)
-unsigned char BSFaceGenModelMap::SetAt_140436690(void* arg2__p, volatile long** arg3 /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+unsigned char BSFaceGenModelMap::SetAt_140436690(void* arg2__p, volatile long** entryRef /* src: GUESS (low) */) {
     SKD_FN(140436690);
     Struct_140436690_self* self /* src: GUESS (medium) */ = (Struct_140436690_self*)this;
-    Opaque_140436690_arg2* arg2 /* src: GUESS (low) */ = (Opaque_140436690_arg2*)arg2__p;
+    Opaque_140436690_arg2* keyName /* src: GUESS (low) */ = (Opaque_140436690_arg2*)arg2__p;
     char* lock = (char*)&self->lock;  // src: GUESS (medium)
     char unusedOut;  // src: GUESS (low) out-param passed to forwarder, value never read
     unsigned char result;  // src: GUESS (medium)
     try {
         BSReadWriteLock_LockForWrite(lock);
-        result = BSTScatterTable_Insert_36870(&self->unk08, arg2, arg3, &unusedOut);
+        result = BSTScatterTable_Insert_36870(&self->unk08, keyName, entryRef, &unusedOut);
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);
     } catch (...) {

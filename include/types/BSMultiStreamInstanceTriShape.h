@@ -152,12 +152,12 @@ struct BSMultiStreamInstanceTriShape : public BSInstanceTriShape {
     SKD_METHOD void* OnVisible(NiCullingProcess* proc, unsigned flags /* src: GUESS (medium) */);           // sub_140fe3940
     SKD_METHOD unsigned int CopyMembers(BSMultiStreamInstanceTriShape* dst /* src: GUESS (medium) */, NiCloningProcess* cloning /* src: GUESS (low) */); // sub_140fe2330
     SKD_METHOD unsigned AddGroup(Struct_140fe2ae0* instanceDesc /* src: GUESS (low) */, void* instanceData /* src: GUESS (low) */);         // sub_140fe2ae0
-    SKD_METHOD unsigned AddGroup(Opaque_140fe2ff0_a2* a2);        // sub_140fe2ff0
+    SKD_METHOD unsigned AddGroup(Opaque_140fe2ff0_a2* stream /* src: GUESS (medium) */);        // sub_140fe2ff0
     SKD_METHOD long long AddGroupQueued(Struct_140fe2ae0* owner /* src: GUESS (low) */, void* data /* src: GUESS (low) */, void* extra /* src: GUESS (low) */);   // sub_140fe31b0
     SKD_METHOD void AddGroupQueued(unsigned int count /* src: GUESS (medium) */, unsigned short* verts /* src: GUESS (medium) */, unsigned int stride /* src: GUESS (medium) */, Opaque_140fe3320_payload* payload /* src: GUESS (low) */, float inflate /* src: GUESS (medium) */);      // sub_140fe3320
     SKD_METHOD long long SaveGroup(unsigned int instanceIndex /* src: GUESS (medium) */, char* resource /* src: GUESS (low) */, unsigned int instanceId /* src: GUESS (low) */, char swapBytes /* src: GUESS (medium) */);         // sub_140fe3870
     SKD_METHOD unsigned long long AddGroupQueued(char* srcRecord /* src: GUESS (low) */, unsigned long long entryTag /* src: GUESS (low) */);             // sub_140fe3610
-    SKD_METHOD __int64 AddGroup_140fe2c80(unsigned int numInstances /* src: GUESS (high) */, unsigned short* instanceData /* src: GUESS (high) */, int arg3 /* src: GUESS (medium) */, float arg4 /* src: GUESS (medium) */); // sub_140fe2c80
+    SKD_METHOD __int64 AddGroup_140fe2c80(unsigned int numInstances /* src: GUESS (high) */, unsigned short* instanceData /* src: GUESS (high) */, int stride /* src: GUESS (medium) */, float inflate /* src: GUESS (medium) */); // sub_140fe2c80
     static SKD_METHOD unsigned ProcessGroupAttachQueue(); // sub_140fe3b80
     SKD_METHOD void* Destruct_140fe4280(unsigned int flags); // sub_140fe4280
     static SKD_METHOD void RemoveFromGroupAttachQueue(BSMultiStreamInstanceTriShape* self); // sub_140fe3d60

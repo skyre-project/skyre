@@ -53,7 +53,7 @@ extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce
 extern "C" char BSTHashMap_InsertOrUpdate_fcad0(void* self, void* key, void* pv17, void* pv18);  // 1401fcad0
 extern "C" long long BGSConstructCellBlocksMap_AddCellForm(void* a, TESObjectCELL* b, Actor* c, int d, int e);  // 1401f96b0
 
-extern "C" long long sub_1401f9cb0(clib::BSTScatterTable* self /* src: GUESS (medium) */, TESObjectCELL* src /* src: GUESS (low) */, Actor* ctx /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */, int arg5 /* src: GUESS (low) */) {
+extern "C" long long sub_1401f9cb0(clib::BSTScatterTable* self /* src: GUESS (medium) */, TESObjectCELL* src /* src: GUESS (low) */, Actor* ctx /* src: GUESS (low) */, int depthHint /* src: GUESS (low) */, int flagHint /* src: GUESS (low) */) {
     TESWorldSpace* keySource = 0;  // src: GUESS (low) (object at src+0x128 when src+0x40 flag clear)
     unsigned long long hashOut;  // src: GUESS (low) (hash result, later reused for node pointer)
     unsigned long long nodeRef;  // src: GUESS (low) (out-param for sub_1401fcad0)
@@ -100,5 +100,5 @@ extern "C" long long sub_1401f9cb0(clib::BSTScatterTable* self /* src: GUESS (me
         nodeRef = (unsigned long long)result;
         BSTHashMap_InsertOrUpdate_fcad0(mapBase, &keyDword, &nodeRef, &hashOut);
     }
-    return BGSConstructCellBlocksMap_AddCellForm(result, src, ctx, arg4, arg5);
+    return BGSConstructCellBlocksMap_AddCellForm(result, src, ctx, depthHint, flagHint);
 }

@@ -103,7 +103,7 @@ struct RaceSexMenu : public IMenu, public MenuEventHandler {
     SKD_METHOD bool ProcessButton_14096b480(void* buttonEvent__p); // sub_14096b480
     SKD_METHOD void ResetPlayer3D();                    // sub_14096bcf0
     SKD_METHOD long long OnTintingDataChanged();        // sub_14096be70
-    SKD_METHOD void FindTintIndex(TESNPC* a2, unsigned int a3, float* a4, float* a5); // sub_1409713a0
+    SKD_METHOD void FindTintIndex(TESNPC* targetNpc /* src: GUESS (medium) */, unsigned int tintType /* src: GUESS (medium) */, float* outPresetIndex /* src: GUESS (medium) */, float* outWeightIndex /* src: GUESS (medium) */); // sub_1409713a0
     static SKD_METHOD long long Create();               // sub_140973750
     static SKD_METHOD void RefreshHeadParts();          // sub_14096ab10
     SKD_METHOD long long ChangeName_140969430();        // sub_140969430

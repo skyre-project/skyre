@@ -46,14 +46,14 @@ extern "C" unsigned int BSSystemFile_DoWrite(void* state, void* p, unsigned long
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140ec3260  name: BSSystemFileStorage::BSSystemFileStorage  // src: FO4_PDB (??0BSSystemFileStorage@@QEAA@PEBDW4AccessMode@BSSystemFile@@W4OpenMode@2@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 12.2)
-// sub_140ec3260 -- BSSystemFileStorage constructor(self, a2 unused, mode): zero the storage base
+// sub_140ec3260 -- BSSystemFileStorage constructor(self, path unused, mode): zero the storage base
 // fields (+8/+0xc/+0x10/+0x18; base cleanup is sub_140ec1680), install the class vtable, construct the
 // member at +0x20 (ctor sub_140ebfd70 / dtor sub_140ebfdc0) and derive three flag bytes:
 //   +0x30 = mode < 2, +0x31 = (mode-1) < 2, +0x32 = (member.word0 & 0x5fffffff) == 0.
-void* BSSystemFileStorage::Construct(void* a2 /* src: GUESS (low) */, unsigned mode /* src: GUESS (medium) */, unsigned a4 /* src: GUESS (low) */) {
+void* BSSystemFileStorage::Construct(void* path /* src: GUESS (low) */, unsigned mode /* src: GUESS (medium) */, unsigned openMode /* src: GUESS (low) */) {
     SKD_FN(140ec3260);
     Storage* self = (Storage*)this;
-    return new (self) Storage(a2, mode, a4);
+    return new (self) Storage(path, mode, openMode);
 }
 
 // sub_140ec32f0  name: BSSystemFileStorage::~BSSystemFileStorage  // src: FO4_PDB (order: between 140ec2130 and 140ec3340; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 42, here 41)

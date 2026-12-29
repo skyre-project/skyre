@@ -17,6 +17,7 @@ extern "C" uint8_t DAT_141a7a7d1[];
 extern "C" uint8_t DAT_141a7a7d2[];
 extern "C" uint8_t DAT_141a7a7d3[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14103ce40(Opaque_14103b290_self* ctx /* src: GUESS (low) */, const BC7BlockEncodeParams* block /* src: GUESS (medium) */, const int32_t* colors /* src: GUESS (medium) */, uint64_t* indices /* src: GUESS (medium) */, float* errors /* src: GUESS (medium) */) {
     int32_t palette[2][16][3];  // src: GUESS (medium) per-subset palette entries
 
@@ -37,10 +38,10 @@ extern "C" void sub_14103ce40(Opaque_14103b290_self* ctx /* src: GUESS (low) */,
         {
             size_t subset = str_Empty_18[((partition_base + (const uint8_t)block->partitionIndex) << 4) + i];  // src: GUESS (medium)
             indices[i + 0] = 0;
-            float dx0 = (float)pixels[0] - (float)palette[subset][0][0];  // src: GUESS (medium)
-            float dy0 = (float)pixels[1] - (float)palette[subset][0][1];  // src: GUESS (medium)
-            float dz0 = (float)pixels[2] - (float)palette[subset][0][2];  // src: GUESS (medium)
-            float best_dist = (dy0 * dy0 + dx0 * dx0) + dz0 * dz0;  // src: GUESS (medium)
+            float firstDiffX = (float)pixels[0] - (float)palette[subset][0][0];  // src: GUESS (medium)
+            float firstDiffY = (float)pixels[1] - (float)palette[subset][0][1];  // src: GUESS (medium)
+            float firstDiffZ = (float)pixels[2] - (float)palette[subset][0][2];  // src: GUESS (medium)
+            float best_dist = (firstDiffY * firstDiffY + firstDiffX * firstDiffX) + firstDiffZ * firstDiffZ;  // src: GUESS (medium)
             uint8_t entry_idx = 1;  // src: GUESS (medium)
             if (entry_count > 1) {
                 do {
@@ -64,10 +65,10 @@ extern "C" void sub_14103ce40(Opaque_14103b290_self* ctx /* src: GUESS (low) */,
         {
             size_t subset = ByteTable_00000000_7[((partition_base + (const uint8_t)block->partitionIndex) << 4) + i];  // src: GUESS (medium)
             indices[i + 1] = 0;
-            float dx0 = (float)pixels[3] - (float)palette[subset][0][0];  // src: GUESS (medium)
-            float dy0 = (float)pixels[4] - (float)palette[subset][0][1];  // src: GUESS (medium)
-            float dz0 = (float)pixels[5] - (float)palette[subset][0][2];  // src: GUESS (medium)
-            float best_dist = (dy0 * dy0 + dx0 * dx0) + dz0 * dz0;  // src: GUESS (medium)
+            float firstDiffX = (float)pixels[3] - (float)palette[subset][0][0];  // src: GUESS (medium)
+            float firstDiffY = (float)pixels[4] - (float)palette[subset][0][1];  // src: GUESS (medium)
+            float firstDiffZ = (float)pixels[5] - (float)palette[subset][0][2];  // src: GUESS (medium)
+            float best_dist = (firstDiffY * firstDiffY + firstDiffX * firstDiffX) + firstDiffZ * firstDiffZ;  // src: GUESS (medium)
             uint8_t entry_idx = 1;  // src: GUESS (medium)
             if (entry_count > 1) {
                 do {
@@ -91,10 +92,10 @@ extern "C" void sub_14103ce40(Opaque_14103b290_self* ctx /* src: GUESS (low) */,
         {
             size_t subset = ByteTable_00000000_8[((partition_base + (const uint8_t)block->partitionIndex) << 4) + i];  // src: GUESS (medium)
             indices[i + 2] = 0;
-            float dx0 = (float)pixels[6] - (float)palette[subset][0][0];  // src: GUESS (medium)
-            float dy0 = (float)pixels[7] - (float)palette[subset][0][1];  // src: GUESS (medium)
-            float dz0 = (float)pixels[8] - (float)palette[subset][0][2];  // src: GUESS (medium)
-            float best_dist = (dy0 * dy0 + dx0 * dx0) + dz0 * dz0;  // src: GUESS (medium)
+            float firstDiffX = (float)pixels[6] - (float)palette[subset][0][0];  // src: GUESS (medium)
+            float firstDiffY = (float)pixels[7] - (float)palette[subset][0][1];  // src: GUESS (medium)
+            float firstDiffZ = (float)pixels[8] - (float)palette[subset][0][2];  // src: GUESS (medium)
+            float best_dist = (firstDiffY * firstDiffY + firstDiffX * firstDiffX) + firstDiffZ * firstDiffZ;  // src: GUESS (medium)
             uint8_t entry_idx = 1;  // src: GUESS (medium)
             if (entry_count > 1) {
                 do {
@@ -118,10 +119,10 @@ extern "C" void sub_14103ce40(Opaque_14103b290_self* ctx /* src: GUESS (low) */,
         {
             size_t subset = ByteTable_00000000_9[((partition_base + (const uint8_t)block->partitionIndex) << 4) + i];  // src: GUESS (medium)
             indices[i + 3] = 0;
-            float dx0 = (float)pixels[9] - (float)palette[subset][0][0];  // src: GUESS (medium)
-            float dy0 = (float)pixels[10] - (float)palette[subset][0][1];  // src: GUESS (medium)
-            float dz0 = (float)pixels[11] - (float)palette[subset][0][2];  // src: GUESS (medium)
-            float best_dist = (dy0 * dy0 + dx0 * dx0) + dz0 * dz0;  // src: GUESS (medium)
+            float firstDiffX = (float)pixels[9] - (float)palette[subset][0][0];  // src: GUESS (medium)
+            float firstDiffY = (float)pixels[10] - (float)palette[subset][0][1];  // src: GUESS (medium)
+            float firstDiffZ = (float)pixels[11] - (float)palette[subset][0][2];  // src: GUESS (medium)
+            float best_dist = (firstDiffY * firstDiffY + firstDiffX * firstDiffX) + firstDiffZ * firstDiffZ;  // src: GUESS (medium)
             uint8_t entry_idx = 1;  // src: GUESS (medium)
             if (entry_count > 1) {
                 do {

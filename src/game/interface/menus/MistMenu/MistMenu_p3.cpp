@@ -110,14 +110,15 @@ long long MistMenu::GetProbeDelta(void* out__p) {
 }
 
 // sub_1409669d0  name: MistMenu::ComputeClampedBoundsRatio  // src: GUESS (confidence: low) (reads self+0xC0 handle and node bounds, clamps to [-1,1], writes span ratios to out)
-long long MistMenu::ComputeClampedBoundsRatio(u64* a2 /* src: GUESS (high) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+long long MistMenu::ComputeClampedBoundsRatio(u64* outRatio /* src: GUESS (high) */) {
     SKD_FN(1409669d0);
-    Struct_1409669d0_a1* a1 /* src: GUESS (high) */ = (Struct_1409669d0_a1*)this;
-    Struct_1409669d0_a1* self = a1;
-    float* out = (float*)a2;  // src: GUESS (medium) (output pair written at the end)
+    Struct_1409669d0_a1* mistSelf /* src: GUESS (high) */ = (Struct_1409669d0_a1*)this;
+    Struct_1409669d0_a1* self = mistSelf;
+    float* out = (float*)outRatio;  // src: GUESS (medium) (output pair written at the end)
     Struct_1409669d0_handleData* handleData;  // src: GUESS (low) (object at self+0xC0, fields 0x28/0xC read below)
     float lo[3], hi[3];  // src: GUESS (medium) (lo/hi are the two bounds passed to sub_140ef0970)
-    *a2 = NiPoint2_ZERO;
+    *outRatio = NiPoint2_ZERO;
     lo[0] = NiPoint3_ZERO;
     lo[1] = g_HighProcessData_ctor_float;
     lo[2] = g_HighProcessData_ctor_float_2;

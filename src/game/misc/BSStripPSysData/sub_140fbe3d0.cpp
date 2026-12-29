@@ -29,6 +29,7 @@ inline float AngleOf(float dot) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140fbe3d0(float** prev, float* entry, float* pos, float width, float* edgesOut, float* axesOut,
                               float* dirOut) {
     float* prevDir = prev[0];  // src: GUESS (high) (prev[0], the previous segment direction)
@@ -71,43 +72,43 @@ extern "C" bool sub_140fbe3d0(float** prev, float* entry, float* pos, float widt
         dx -= entry[0];
         dirOut[0] = dx;
         dy -= entry[1];
-        float t13 = dx * 0.9950372f;
-        float t11 = dx * -0.09950372f;
+        float tangentDepth = dx * 0.9950372f;
+        float tangentLateral = dx * -0.09950372f;
         dirOut[1] = dy;
         dz -= entry[2];
         dirOut[2] = dz;
-        float t12 = dz * 0.09950372f - dy * 0.9950372f;
-        float len = Sqrt(dx * dx * 0.990099f + t12 * t12 + dx * dx * 0.00990099f);
+        float tangentVertical = dz * 0.09950372f - dy * 0.9950372f;
+        float len = Sqrt(dx * dx * 0.990099f + tangentVertical * tangentVertical + dx * dx * 0.00990099f);
         if (len > 1e-6f) {
             float inv = 1.0f / len;
-            t12 *= inv;
-            t13 *= inv;
-            t11 *= inv;
+            tangentVertical *= inv;
+            tangentDepth *= inv;
+            tangentLateral *= inv;
         } else {
-            t12 = 0.0f;
-            t13 = 0.0f;
-            t11 = 0.0f;
+            tangentVertical = 0.0f;
+            tangentDepth = 0.0f;
+            tangentLateral = 0.0f;
         }
-        float c14 = t13 * dz - t11 * dy;
-        float c15 = t11 * dx - t12 * dz;
-        float c10 = t12 * dy - t13 * dx;
-        float len2 = Sqrt(c15 * c15 + c14 * c14 + c10 * c10);
+        float axisOneX = tangentDepth * dz - tangentLateral * dy;
+        float axisOneY = tangentLateral * dx - tangentVertical * dz;
+        float axisOneZ = tangentVertical * dy - tangentDepth * dx;
+        float len2 = Sqrt(axisOneY * axisOneY + axisOneX * axisOneX + axisOneZ * axisOneZ);
         if (len2 > 1e-6f) {
             float inv = 1.0f / len2;
-            c14 *= inv;
-            c15 *= inv;
-            c10 *= inv;
+            axisOneX *= inv;
+            axisOneY *= inv;
+            axisOneZ *= inv;
         } else {
-            c14 = 0.0f;
-            c15 = 0.0f;
-            c10 = 0.0f;
+            axisOneX = 0.0f;
+            axisOneY = 0.0f;
+            axisOneZ = 0.0f;
         }
-        r1x = c14;
-        r1y = c15;
-        r1z = c10;
-        r2x = t12;
-        r2y = t13;
-        r2z = t11;
+        r1x = axisOneX;
+        r1y = axisOneY;
+        r1z = axisOneZ;
+        r2x = tangentVertical;
+        r2y = tangentDepth;
+        r2z = tangentLateral;
         goto tail;
     } else {
         float dy = pos[1] - entry[1];

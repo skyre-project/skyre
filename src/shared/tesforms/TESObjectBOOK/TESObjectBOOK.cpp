@@ -486,7 +486,7 @@ long long TESObjectBOOK::GetDefaultKeyword_14027fe20() {
 
 // sub_14027ffd0  name: TESObjectBOOK::Activate  // src: COMMONLIB (vtable slot 0x37: bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount) override)
 // sub_14027ffd0: builds a 0x38-byte query record via vtable getters and sub_140907290, then releases through sub_140cde6a0; else-branch forwards via vtable slot 0x660.
-bool TESObjectBOOK::Activate(TESObjectREFR* targetRef__p /* src: GUESS (high) */, TESObjectREFR* activatorRef__p /* src: GUESS (high) */, uint8_t arg3__p /* src: GUESS (medium) */, TESBoundObject* targetCount__p /* src: GUESS (low) */, int32_t a6) {
+bool TESObjectBOOK::Activate(TESObjectREFR* targetRef__p /* src: GUESS (high) */, TESObjectREFR* activatorRef__p /* src: GUESS (high) */, uint8_t arg3__p /* src: GUESS (medium) */, TESBoundObject* targetCount__p /* src: GUESS (low) */, int32_t itemCount /* src: GUESS (medium) */) {
     SKD_FN(14027ffd0);
     TESObjectREFR* targetRef = targetRef__p;
     TESObjectREFR* activatorRef = activatorRef__p;
@@ -553,7 +553,7 @@ bool TESObjectBOOK::Activate(TESObjectREFR* targetRef__p /* src: GUESS (high) */
                 formRef = activatorRef;
             if (formRef) {
                 char isForced = 1;  // src: GUESS (low)
-                ((void (*)(char*, char*, unsigned int, unsigned int, char))(*(const Actor_vtbl**)formRef)->PickUpObject)((char*)formRef, (char*)targetRef, a6, 0, isForced);  // class: GUESS (confidence: medium) (read, not recorded)
+                ((void (*)(char*, char*, unsigned int, unsigned int, char))(*(const Actor_vtbl**)formRef)->PickUpObject)((char*)formRef, (char*)targetRef, itemCount, 0, isForced);  // class: GUESS (confidence: medium) (read, not recorded)
             }
         }
     }
@@ -784,12 +784,13 @@ void TESObjectBOOK::SetTeaches(SpellItem* spell) {
 }
 
 // sub_14027ff40  name: TESObjectBOOK::ItemCard_GetFlaggedPointer  // src: GUESS (confidence: low) (returns field at +0x118 only when bit 2 of byte +0x110 is set, else null; no class clues)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Returns the pointer at +0x118 if bit 2 at +0x110 is set, otherwise null.
 void* TESObjectBOOK::ItemCard_GetFlaggedPointer() {
     SKD_FN(14027ff40);
-    const Struct_14027ff40_a1* a1 = (const Struct_14027ff40_a1*)this;
-    if (((const char)a1->unk110 & 4) != 0)
-        return (void* const)a1->unk118;
+    const Struct_14027ff40_a1* book = (const Struct_14027ff40_a1*)this;
+    if (((const char)book->unk110 & 4) != 0)
+        return (void* const)book->unk118;
     else
         return nullptr;
 }

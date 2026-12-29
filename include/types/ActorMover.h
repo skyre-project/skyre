@@ -41,7 +41,7 @@ struct ActorMover {
     SKD_METHOD unsigned char SetGoal(void* a);                 // sub_14078fca0
     SKD_METHOD char SetGoal(long long recordA /* src: GUESS (low) */, TESObjectCELL* recordB /* src: GUESS (low) */, TESWorldSpace* recordC /* src: GUESS (low) */, float scale /* src: GUESS (low) */, long long applyCtx /* src: GUESS (low) */);              // sub_14078fd60
     SKD_METHOD bool SetGoal(TESObjectREFR* obj /* src: GUESS (medium) */, float f /* src: GUESS (low) */, Opaque_14078ffb0_extra* extra /* src: GUESS (low) */);               // sub_14078ffb0
-    SKD_METHOD __int64 SetStaticPath(char* arg2 /* src: GUESS (low) */, char** outPtr /* src: GUESS (low) */); // sub_140790310
+    SKD_METHOD __int64 SetStaticPath(char* pathData /* src: GUESS (low) */, char** outPtr /* src: GUESS (low) */); // sub_140790310
     SKD_METHOD void StopMoving(float speedScale /* src: GUESS (medium) */);       // sub_140790400
     SKD_METHOD long long StartTimedEffect(float x /* src: GUESS (low) */, float duration /* src: GUESS (medium) */, float arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */); // sub_140790970
     SKD_METHOD bool GetNextTeleportDoorOnLoadedPath(unsigned* outValue /* src: GUESS (medium) */, Opaque_140792260_outRecord* outRecord /* src: GUESS (medium) */); // sub_140792260
@@ -52,7 +52,7 @@ struct ActorMover {
     SKD_METHOD unsigned char SetRefCountedTarget(void** srcRef /* src: GUESS (medium) */); // sub_1407924b0
     SKD_METHOD unsigned char Actor_CallWithRefGuard(void* refSlot__p); // sub_140792510
     SKD_METHOD unsigned char Actor_CallWithRefCountedCopy(void** srcPtr /* src: GUESS (medium) */); // sub_140792570
-    SKD_METHOD __int64 SendPositionRequest(float* pos /* src: GUESS (medium) */, float angleDeg /* src: GUESS (medium) */, float arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */); // sub_140790830
+    SKD_METHOD __int64 SendPositionRequest(float* pos /* src: GUESS (medium) */, float angleDeg /* src: GUESS (medium) */, float turnSpeedIn /* src: GUESS (low) */, float turnSpeedOut /* src: GUESS (low) */); // sub_140790830
     SKD_METHOD bool RequestRotateActor(float* targetPos /* src: GUESS (medium) */, float angleThreshold /* src: GUESS (medium) */); // sub_140790ef0
     SKD_METHOD unsigned char DidPathingFail();          // sub_140791750
     SKD_METHOD unsigned char IsPathingComplete();       // sub_140791800
@@ -64,11 +64,11 @@ struct ActorMover {
     SKD_METHOD bool IsPathing();                        // sub_140791c00
     SKD_METHOD char IsPathValid();                      // sub_140791db0
     SKD_METHOD bool RequestRotateActor(float targetHeading /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */);   // sub_140790c30
-    static SKD_METHOD void BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, TESObjectCELL* arg4 /* src: GUESS (low) */, void* arg5 /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p); // sub_1407925d0
+    static SKD_METHOD void BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, void* position /* src: GUESS (low) */, TESObjectCELL* cell /* src: GUESS (low) */, void* worldSpace /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p); // sub_1407925d0
     static __declspec(noinline) void BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, Struct_1411b6f20* dest /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p);           // sub_140792650
-    SKD_METHOD unsigned long long SetGoalAndAngle(void* a2 /* src: GUESS (low) */, int a3 /* src: GUESS (low) */, TESWorldSpace* a4 /* src: GUESS (low) */, float a5 /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) passed as tolerance to sub_140792650 */, float a7 /* src: GUESS (low) */, void* trav__p); // sub_140790020
+    SKD_METHOD unsigned long long SetGoalAndAngle(void* goalPos /* src: GUESS (low) */, int goalCellId /* src: GUESS (low) */, TESWorldSpace* goalWorld /* src: GUESS (low) */, float goalRange /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) passed as tolerance to sub_140792650 */, float goalSlack /* src: GUESS (low) */, void* trav__p); // sub_140790020
     SKD_METHOD unsigned char SetGoalAndAngle_140790180(TESObjectREFR* request /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, float valueAt54 /* src: GUESS (low) */, void* trav__p); // sub_140790180
-    SKD_METHOD __int64 ComputeDistanceFromPathAndGoal(Struct_1411b6f20* arg2 /* src: GUESS (low) */, void* arg3__p); // sub_140792160
+    SKD_METHOD __int64 ComputeDistanceFromPathAndGoal(Struct_1411b6f20* targetLocation /* src: GUESS (low) */, void* arg3__p); // sub_140792160
     SKD_METHOD bool HasLookAtTarget();                  // sub_140790a90
     SKD_METHOD bool IsRequestComplete(long long* queryKey /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */); // sub_1407918b0
     SKD_METHOD bool IsRequestCompleteResend(long long* expectedId /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */); // sub_1407919f0

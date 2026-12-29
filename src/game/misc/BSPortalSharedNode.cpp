@@ -260,9 +260,10 @@ BSPortalSharedNode* BSPortalSharedNode::DeletingDtor(unsigned int flags) {
 }
 
 // sub_140fe9c20  name: BSPortalSharedNode::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140fe9c20: BSPortalSharedNode::CreateClone — allocates and constructs a 0x148 BSPortalSharedNode copying +0x140.
 void* BSPortalSharedNode::CreateClone_140fe9c20() {
     SKD_FN(140fe9c20);
-    BSPortalSharedNode* a1 = this;
-    return new BSPortalSharedNode_140fe9c20((*(void**)&a1->portal));
+    BSPortalSharedNode* sourceNode = this;
+    return new BSPortalSharedNode_140fe9c20((*(void**)&sourceNode->portal));
 }

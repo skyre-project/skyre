@@ -2,6 +2,6 @@
 // Adjustor thunk (-0x18) to sub_140df3ff0
 extern "C" void* GFxLog_dtor(void* a1, char a2);  // 140df3ff0
 
-extern "C" void** sub_140df3c64(char* a1, char a2) {
-    return (void**)GFxLog_dtor(a1 - 0x18, a2);
+extern "C" void** sub_140df3c64(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return (void**)GFxLog_dtor(subobject - 0x18, deleteFlags);
 }

@@ -88,7 +88,7 @@ struct NativeFunction3 {
     SKD_METHOD NativeFunction3* Construct_TESFaction(long long funcName /* src: GUESS (medium) */, long long funcClass /* src: GUESS (medium) */, long long owner /* src: GUESS (medium) */, long long* argRef /* src: GUESS (low) */); // sub_140a36160
     SKD_METHOD NativeFunction3* DeletingDtor_Actor_TESFormBoolBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a0d1f0
     SKD_METHOD NativeFunction3* DeletingDtor_BGSReferenceEffect(unsigned int flags /* src: GUESS (medium) */); // sub_140a1cce0
-    SKD_METHOD unsigned int MarshallAndDispatch(void* ctx /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* outValue__p, unsigned long long* query__p /* src: GUESS (medium) */); // sub_140a1cf60
+    SKD_METHOD unsigned int MarshallAndDispatch(void* ctx /* src: GUESS (low) */, void* vm /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* outValue__p, unsigned long long* query__p /* src: GUESS (medium) */); // sub_140a1cf60
     SKD_METHOD NativeFunction3* DeletingDtor_Global_StringStringUInt_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a21770
     SKD_METHOD char MarshallAndDispatch(void* ignored /* src: GUESS (low) */, void* cbArg0 /* src: GUESS (medium) */, unsigned cbArg1 /* src: GUESS (medium) */, void* outResult /* src: GUESS (medium) */, char* argList__p /* src: GUESS (medium) */); // sub_140a22430
     SKD_METHOD NativeFunction3* DeletingDtor_Global_TESObjectREFRFloatFloat(unsigned int flags /* src: GUESS (high) */); // sub_140a2a9b0

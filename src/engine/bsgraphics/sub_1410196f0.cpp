@@ -45,6 +45,7 @@ inline void normalize(float* v /* src: GUESS (high) */) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410196f0(unsigned triangleCount /* src: GUESS (high) */,
                               const unsigned short* indices /* src: GUESS (high) */,
                               unsigned vertexCount /* src: GUESS (high) */,
@@ -60,27 +61,27 @@ extern "C" void sub_1410196f0(unsigned triangleCount /* src: GUESS (high) */,
     memset(acc, 0, (unsigned)(vertexCount * 12u));
 
     for (unsigned i = 0; i < triangleCount; ++i) {
-        unsigned short i0 = indices[3 * i], i1 = indices[3 * i + 1];  // src: GUESS (medium) (triangle vertex indices)
-        if (i0 == i1) continue;  // skip degenerate triangle
-        unsigned short i2 = indices[3 * i + 2];  // src: GUESS (medium) (triangle vertex index)
-        if (i1 == i2 || i0 == i2) continue;  // skip degenerate triangle
-        float u1 = UV[2 * i1];  // src: GUESS (low) (UV delta)
-        float v1 = UV[2 * i1 + 1] - UV[2 * i0 + 1];  // src: GUESS (low) (UV delta)
-        float v2 = UV[2 * i2 + 1] - UV[2 * i0 + 1];  // src: GUESS (low) (UV delta)
-        float r = kFloat_1_copy10 / ((u1 - UV[2 * i0]) * v2 - (UV[2 * i2] - UV[2 * i0]) * v1);  // src: GUESS (medium) (inverse UV determinant)
-        const float* p0 = P + 3 * i0;  // src: GUESS (medium) (triangle corner position)
-        const float* p1 = P + 3 * i1;  // src: GUESS (medium) (triangle corner position)
-        const float* p2 = P + 3 * i2;  // src: GUESS (medium) (triangle corner position)
-        float tx = (((p1[0] - p0[0]) * v2) - ((p2[0] - p0[0]) * v1)) * r;  // src: GUESS (medium) (triangle tangent x)
-        float ty = (((p1[1] - p0[1]) * v2) - ((p2[1] - p0[1]) * v1)) * r;  // src: GUESS (medium) (triangle tangent y)
-        float tz = ((p1[2] - p0[2]) * v2) - ((p2[2] - p0[2]) * v1);  // src: GUESS (medium) (triangle tangent z)
+        unsigned short firstVertex = indices[3 * i], i1 = indices[3 * i + 1];  // src: GUESS (medium) (triangle vertex indices)
+        if (firstVertex == i1) continue;  // skip degenerate triangle
+        unsigned short thirdVertex = indices[3 * i + 2];  // src: GUESS (medium) (triangle vertex index)
+        if (i1 == thirdVertex || firstVertex == thirdVertex) continue;  // skip degenerate triangle
+        float secondU = UV[2 * i1];  // src: GUESS (low) (UV delta)
+        float deltaVSecond = UV[2 * i1 + 1] - UV[2 * firstVertex + 1];  // src: GUESS (low) (UV delta)
+        float deltaVThird = UV[2 * thirdVertex + 1] - UV[2 * firstVertex + 1];  // src: GUESS (low) (UV delta)
+        float r = kFloat_1_copy10 / ((secondU - UV[2 * firstVertex]) * deltaVThird - (UV[2 * thirdVertex] - UV[2 * firstVertex]) * deltaVSecond);  // src: GUESS (medium) (inverse UV determinant)
+        const float* firstPosition = P + 3 * firstVertex;  // src: GUESS (medium) (triangle corner position)
+        const float* secondPosition = P + 3 * i1;  // src: GUESS (medium) (triangle corner position)
+        const float* thirdPosition = P + 3 * thirdVertex;  // src: GUESS (medium) (triangle corner position)
+        float tx = (((secondPosition[0] - firstPosition[0]) * deltaVThird) - ((thirdPosition[0] - firstPosition[0]) * deltaVSecond)) * r;  // src: GUESS (medium) (triangle tangent x)
+        float ty = (((secondPosition[1] - firstPosition[1]) * deltaVThird) - ((thirdPosition[1] - firstPosition[1]) * deltaVSecond)) * r;  // src: GUESS (medium) (triangle tangent y)
+        float tz = ((secondPosition[2] - firstPosition[2]) * deltaVThird) - ((thirdPosition[2] - firstPosition[2]) * deltaVSecond);  // src: GUESS (medium) (triangle tangent z)
         tz = tz * r;
-        float* a0 = acc + 3 * i0;  // src: GUESS (medium) (accumulator for corner 0)
+        float* firstAccum = acc + 3 * firstVertex;  // src: GUESS (medium) (accumulator for corner 0)
         float* a1p = acc + 3 * i1;  // src: GUESS (medium) (accumulator for corner 1)
-        float* a2p = acc + 3 * i2;  // src: GUESS (medium) (accumulator for corner 2)
-        a0[0] = tx + a0[0];
-        a0[1] = ty + a0[1];
-        a0[2] = tz + a0[2];
+        float* a2p = acc + 3 * thirdVertex;  // src: GUESS (medium) (accumulator for corner 2)
+        firstAccum[0] = tx + firstAccum[0];
+        firstAccum[1] = ty + firstAccum[1];
+        firstAccum[2] = tz + firstAccum[2];
         a1p[0] = tx + a1p[0];
         a1p[1] = ty + a1p[1];
         a1p[2] = tz + a1p[2];
@@ -115,11 +116,11 @@ extern "C" void sub_1410196f0(unsigned triangleCount /* src: GUESS (high) */,
             *(float*)&t->unk08 = tz;
             float ny = *(const float*)&n->unk04, nz = *(const float*)&n->unk08;  // src: GUESS (medium) (normal y and z)
             float m = ty * nz;  // src: GUESS (low) (cross product term)
-            float e1 = (nz * tx) - (tz * ((const float*)n)[0]);  // src: GUESS (low) (cross product component)
-            float e2 = (ty * ((const float*)n)[0]) - (ny * tx);  // src: GUESS (low) (cross product component)
+            float crossY = (nz * tx) - (tz * ((const float*)n)[0]);  // src: GUESS (low) (cross product component)
+            float crossZ = (ty * ((const float*)n)[0]) - (ny * tx);  // src: GUESS (low) (cross product component)
             b[0] = (tz * ny) - m;
-            b[1] = e1;
-            b[2] = e2;
+            b[1] = crossY;
+            b[2] = crossZ;
             normalize((float*)t);
             normalize(b);
             ++k;

@@ -48,7 +48,7 @@ struct BSAnimationGraphManager : public BSTEventSinkT<BSAnimationGraphEvent>, pu
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char GetClipInfoFromEvent(int flags /* src: GUESS (low) */, long long scope /* src: GUESS (low) */, Struct_140547a50* outArr /* src: GUESS (medium) */); // sub_140547a50
     SKD_METHOD unsigned int sub_140549d10(char* ctx /* src: GUESS (low) */); // sub_140549d10
-    SKD_METHOD int sub_14054baf0(char*** a2 /* src: GUESS (medium) */); // sub_14054baf0
+    SKD_METHOD int sub_14054baf0(char*** ownerSlot /* src: GUESS (medium) */); // sub_14054baf0
     SKD_METHOD void RemoveTypedEntries(long long** ctx /* src: GUESS (low) */); // sub_14054bcd0
     SKD_METHOD int sub_140550ec0(long long* outKey /* src: GUESS (low) */); // sub_140550ec0
     SKD_METHOD void GetRefAtIndex(char** outRef /* src: GUESS (medium) */); // sub_140766cf0
@@ -63,7 +63,7 @@ struct BSAnimationGraphManager : public BSTEventSinkT<BSAnimationGraphEvent>, pu
     SKD_METHOD char RemoveDependentManager(void* other /* src: GUESS (low) */, void* src /* src: GUESS (low) */); // sub_140bc0fc0
     SKD_METHOD bool Save(AnimationStreamSaveGame* visitor /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */);  // sub_140bc1100
     SKD_METHOD unsigned char Load(AnimationStreamLoadGame* visitor /* src: GUESS (medium) */);                // sub_140bc1230
-    SKD_METHOD BSEventNotifyControl ProcessEvent(BSAnimationGraphEvent* arg2 /* src: GUESS (low) */);              // sub_140bc15e0
+    SKD_METHOD BSEventNotifyControl ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (low) */);              // sub_140bc15e0
     SKD_METHOD unsigned char SendEventToSubManagers(unsigned long long* visitCtx /* src: GUESS (low) */); // sub_140bc1600
     SKD_METHOD bool AddSubGraphManager(char** handle /* src: GUESS (medium) */, bool lockOnAdd /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_140bc1d80
     SKD_METHOD unsigned char ReconcileBoundChannels(char* ptrList__p /* src: GUESS (high) */, clib::BSTArray<void>* a3); // sub_140bc22d0
@@ -77,12 +77,12 @@ struct BSAnimationGraphManager : public BSTEventSinkT<BSAnimationGraphEvent>, pu
     SKD_METHOD unsigned char QueryAnimations(float f /* src: GUESS (low) */, void* other /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, int slot /* src: GUESS (low) */); // sub_140bc1770
     SKD_METHOD bool RegisterSubGraph(volatile int** handleSlot /* src: GUESS (medium) */, unsigned char doNotify /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_140bc1c10
     SKD_METHOD BSAnimationGraphManager* Construct_140bc00b0(void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_140bc00b0
-    SKD_METHOD void* DeletingDtor(unsigned int a2);             // sub_140bc3c30
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);             // sub_140bc3c30
     SKD_METHOD void ForEachGraph(void* visitor);        // sub_1405dac30
     SKD_METHOD void ForEachAnimationGraph(void* args__p);      // sub_140765350
     SKD_METHOD bool IsChannelRegistered(void* key__p);  // sub_140bc0bf0
     SKD_METHOD bool RevertManager();                    // sub_140bc14e0
-    SKD_METHOD unsigned char AddDependentManager_140bc2df0(unsigned long long* a2, void* a3__p); // sub_140bc2df0
+    SKD_METHOD unsigned char AddDependentManager_140bc2df0(unsigned long long* managerRef /* src: GUESS (medium) */, void* a3__p); // sub_140bc2df0
     SKD_METHOD BSAnimationGraphManager* Construct_140bebd90(void* owner__p, unsigned n /* src: GUESS (low) */); // sub_140bebd90
     SKD_METHOD __int64 ForEachElement();                // sub_140bc1a80
     SKD_METHOD void* RefArray_RemoveMatchedAndTransfer(void* a2__p, void* a3__p); // sub_140bc3410

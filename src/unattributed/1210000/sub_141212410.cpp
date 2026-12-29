@@ -44,6 +44,7 @@ __forceinline void CopyRecord(Entry* dst, const Entry* src) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141212410(Table* self /* src: GUESS (high) */) {
     unsigned int oldCap = self->capacity;  // src: GUESS (medium)
     Entry* oldEntries = self->entries;  // src: GUESS (medium)
@@ -72,12 +73,12 @@ extern "C" void sub_141212410(Table* self /* src: GUESS (high) */) {
         for (Entry* cur = oldEntries; oldCap; ++cur) {  // src: GUESS (medium)
             --oldCap;
             if (cur->next != nullptr) {
-                unsigned int h1;  // src: GUESS (medium)
-                BSCRC32_CRC_8Bytes(&h1, cur->key);
+                unsigned int keyHash;  // src: GUESS (medium)
+                BSCRC32_CRC_8Bytes(&keyHash, cur->key);
                 Entry* table = self->entries;  // src: GUESS (medium)
                 if (table) {
                     unsigned int mask = self->capacity - 1;  // src: GUESS (medium)
-                    Entry* target = &table[h1 & mask];  // src: GUESS (medium)
+                    Entry* target = &table[keyHash & mask];  // src: GUESS (medium)
                     if (target->next == nullptr) {
                         *target = *cur;
                         target->next = self->sentinel;
@@ -98,9 +99,9 @@ extern "C" void sub_141212410(Table* self /* src: GUESS (high) */) {
                             self->freeCount = freeCnt - 1;
                         }
 
-                        unsigned int h2;  // src: GUESS (medium)
-                        BSCRC32_CRC_8Bytes(&h2, target->key);
-                        Entry* head = &table[h2 & (self->capacity - 1)];  // src: GUESS (medium)
+                        unsigned int homeHash;  // src: GUESS (medium)
+                        BSCRC32_CRC_8Bytes(&homeHash, target->key);
+                        Entry* head = &table[homeHash & (self->capacity - 1)];  // src: GUESS (medium)
                         if (target == head) {
                             CopyRecord(freeSlot, cur);
                             freeSlot->next = target->next;

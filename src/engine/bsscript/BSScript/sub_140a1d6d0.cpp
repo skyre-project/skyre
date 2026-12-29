@@ -96,6 +96,7 @@ struct RecGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140a1d6d0(unsigned long long* result /* src: GUESS (medium) */, TESQuest* form /* src: GUESS (medium) */, BSScript__IVirtualMachine* vm /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: vm -> BSScript__IVirtualMachine)
     int nrvo = 0;
     result[0] = 0;
@@ -109,9 +110,9 @@ extern "C" unsigned long long* sub_140a1d6d0(unsigned long long* result /* src: 
 
     Struct_140a1d6d0_objHandle* objHandle;  // src: GUESS (medium) (handle or tagged sentinel from the lookup)
     {
-        PtrGuard g1;
-        bool ok = vm->GetScriptObjectType2(0x4D, &g1.p);
-        RefObj* refObj = g1.p;  // src: GUESS (medium) (ref-counted object returned by the lookup)
+        PtrGuard typeHolder;
+        bool ok = vm->GetScriptObjectType2(0x4D, &typeHolder.p);
+        RefObj* refObj = typeHolder.p;  // src: GUESS (medium) (ref-counted object returned by the lookup)
         if (ok) {
             uintptr_t tmp = 0;
             if (refObj) {
@@ -132,43 +133,43 @@ extern "C" unsigned long long* sub_140a1d6d0(unsigned long long* result /* src: 
     if ((unsigned int)(uintptr_t)objHandle < 0x10 || (unsigned int)((uintptr_t)objHandle - 0xB) <= 4 || ((uintptr_t)objHandle & 1) != 0)
         objHandle = 0;
 
-    RecGuard v23(0);
+    RecGuard boundObject(0);
     BSScript__IObjectHandlePolicy* ctx = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();  // src: GUESS (low) (context from vm getter)
     void* typeObj = (void*)ctx->GetHandleForObject(0x4D, form);  // src: GUESS (low) (type lookup result)
     // an object that is already bound (+0xE0 succeeds) goes straight to the variant (retail +0x11a jne +0x20f)
-    if (!vm->FindBoundObject((uint64_t)typeObj, (const char*)(*(uintptr_t*)&objHandle->unk08), &v23.p) &&
-        vm->CreateObject2(&objHandle->unk08, &v23.p)) {
-        if (v23.p) {
+    if (!vm->FindBoundObject((uint64_t)typeObj, (const char*)(*(uintptr_t*)&objHandle->unk08), &boundObject.p) &&
+        vm->CreateObject2(&objHandle->unk08, &boundObject.p)) {
+        if (boundObject.p) {
             BSScript__IObjectHandlePolicy* ctxB = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();  // src: GUESS (low) (second context from vm getter)
-            unsigned int v22 = 0;
+            unsigned int typeFlags = 0;
             {
-                PtrGuard g2;
-                RefObj* v13 = nullptr;
-                RefObj* v14 = (RefObj*)((Struct_140a1d6d0_p*)v23.p)->unk08;
-                if (v14) {
-                    v13 = v14;
-                    _InterlockedIncrement(&v14->rc);
-                    g2.p = v14;
+                PtrGuard objectHolder;
+                RefObj* objectRef = nullptr;
+                RefObj* rawObject = (RefObj*)((Struct_140a1d6d0_p*)boundObject.p)->unk08;
+                if (rawObject) {
+                    objectRef = rawObject;
+                    _InterlockedIncrement(&rawObject->rc);
+                    objectHolder.p = rawObject;
                 }
-                if (vm->GetTypeIDForScriptObject(&v13->unk08, &v22)) {
-                    void* v15 = (void*)ctxB->GetHandleForObject(0x4D, (void*)form);
-                    if (ctxB->HandleIsType(v22, (uint64_t)v15) ||
-                        v15 == (void*)ctxB->EmptyHandle()) {
-                        BSScript__ObjectBindPolicy* v16 = (BSScript__ObjectBindPolicy*)(char*)vm->GetObjectBindPolicy1();
-                        v16->BindObject(&v23.p, v15);
+                if (vm->GetTypeIDForScriptObject(&objectRef->unk08, &typeFlags)) {
+                    void* targetHandle = (void*)ctxB->GetHandleForObject(0x4D, (void*)form);
+                    if (ctxB->HandleIsType(typeFlags, (uint64_t)targetHandle) ||
+                        targetHandle == (void*)ctxB->EmptyHandle()) {
+                        BSScript__ObjectBindPolicy* bindPolicy = (BSScript__ObjectBindPolicy*)(char*)vm->GetObjectBindPolicy1();
+                        bindPolicy->BindObject(&boundObject.p, targetHandle);
                     }
                 }
             }
         }
     }
-    if (v23.p) {
+    if (boundObject.p) {
         {
-            Variant v21;
-            v21.d[0] = (uintptr_t)objHandle;
-            v21.d[1] = 0;
-            BSScript_Variable_Assign(result, v21.d);
+            Variant resultVariant;
+            resultVariant.d[0] = (uintptr_t)objHandle;
+            resultVariant.d[1] = 0;
+            BSScript_Variable_Assign(result, resultVariant.d);
         }
-        BSScript_Variable_FromObject_90830(result, &v23.p);
+        BSScript_Variable_FromObject_90830(result, &boundObject.p);
     }
 
     return result;

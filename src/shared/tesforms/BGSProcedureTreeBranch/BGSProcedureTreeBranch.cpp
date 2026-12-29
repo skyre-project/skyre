@@ -209,11 +209,11 @@ BGSProcedureTreeBranch* BGSProcedureTreeBranch::Construct() {
 }
 
 // sub_140458eb0  name: BGSProcedureTreeBranch::`scalar deleting destructor'  // src: FO4_PDB (order: between 140458e70 and 140458f40; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
-// sub_140458eb0: calls sub_14048a880; if (a2 & 1) calls thunk sub_1415a743c(this, 0x30); returns this.
-long long BGSProcedureTreeBranch::DeletingDtor(unsigned int a2) {
+// sub_140458eb0: calls sub_14048a880; if (deleteFlags & 1) calls thunk sub_1415a743c(this, 0x30); returns this.
+long long BGSProcedureTreeBranch::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140458eb0);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x30u);
     return ((long long)this);
 }

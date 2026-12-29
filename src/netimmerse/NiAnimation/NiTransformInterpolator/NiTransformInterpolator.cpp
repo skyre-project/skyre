@@ -866,13 +866,13 @@ uint32_t NiTransformInterpolator::GetKeyType_140f63ae0(uint16_t index) {
 
 // sub_140f63b30  name: NiTransformInterpolator::GetKeyContent  // src: FO4_PDB (NiTransformInterpolator::GetKeyContent, exact hash of the masked bytes, unique on both sides)
 // sub_140f63b30: maps 16-bit code (0 -> 1, 1 -> 2, 2 -> 0, default -> 6)
-unsigned int NiTransformInterpolator::GetKeyContent_140f63b30(uint16_t a2) {
+unsigned int NiTransformInterpolator::GetKeyContent_140f63b30(uint16_t keyCode /* src: GUESS (medium) */) {
     SKD_FN(140f63b30);
-    if (!a2)
+    if (!keyCode)
         return 1;
-    if (a2 == 1)
+    if (keyCode == 1)
         return 2;
-    if (a2 == 2)
+    if (keyCode == 2)
         return 0;
     return 6;
 }

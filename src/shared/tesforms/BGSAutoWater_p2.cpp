@@ -152,6 +152,7 @@ struct UpdateArg {
 }
 
 // sub_1405220c0  name: BGSAutoWater::GeneratePlaceableWater  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405220c0: creates and attaches a cell multi-bound /lod node hierarchy and queues it on the cell
 void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* cell /* src: GUESS (high) */, NiAVObject* rootNode /* src: GUESS (medium) */) {
     SKD_FN(1405220c0);
@@ -163,11 +164,11 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* cell /* src: GUESS (hig
 
     float z = TESObjectCELL_GetExteriorWaterHeight(cell);
     Vec3 tmp1;
-    Struct_1405220c0_p1* p1 = (Struct_1405220c0_p1*)TESObjectLAND_GetWorldOffsetForBlock((char*)cell->GetLand(), (char*)&tmp1);
-    float y = p1->unk04;
+    Struct_1405220c0_p1* blockOffsetY = (Struct_1405220c0_p1*)TESObjectLAND_GetWorldOffsetForBlock((char*)cell->GetLand(), (char*)&tmp1);
+    float y = blockOffsetY->unk04;
     Vec3 tmp2;
-    Struct_1405220c0_p1* p2 = (Struct_1405220c0_p1*)TESObjectLAND_GetWorldOffsetForBlock((char*)cell->GetLand(), (char*)&tmp2);
-    float x = p2->unk00;
+    Struct_1405220c0_p1* blockOffsetX = (Struct_1405220c0_p1*)TESObjectLAND_GetWorldOffsetForBlock((char*)cell->GetLand(), (char*)&tmp2);
+    float x = blockOffsetX->unk00;
 
     Struct_1405220c0_vtbl8* vtbl8 = (Struct_1405220c0_vtbl8*)*(void**)placeable;
     TESObjectACTI* name = TESWaterForm_GetProceduralWater((char*)cell->GetWaterType());

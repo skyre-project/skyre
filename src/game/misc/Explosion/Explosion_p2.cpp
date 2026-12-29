@@ -627,6 +627,7 @@ void Explosion::InitHavok() {
 }
 
 // sub_1407e65b0  name: Explosion::ApplyForces  // src: FO4_PDB (order: between 1407e5ee0 and 1407e6850; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 608, here 659)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407e65b0: iterates cell objects and runs sub_1407e8080 on qualifying references
 void Explosion::ApplyForces() {
     SKD_FN(1407e65b0);
@@ -650,13 +651,13 @@ void Explosion::ApplyForces() {
                     if (refNode) {
                         baseNode = (bhkRefObject*)refNode->unk18;
                         if (baseNode) {
-                            Struct_1407e65b0_v11* v11 = (Struct_1407e65b0_v11*)baseNode->referencedObject;
-                            Struct_1407e65b0_v12* v12 = (Struct_1407e65b0_v12*)(v11 ? (char*)&v11->unk20 : nullptr);
-                            unsigned v13 = 0;
-                            if (v11 && v12) {
-                                v13 = v12->unk2C;
+                            Struct_1407e65b0_v11* baseObject = (Struct_1407e65b0_v11*)baseNode->referencedObject;
+                            Struct_1407e65b0_v12* subobject = (Struct_1407e65b0_v12*)(baseObject ? (char*)&baseObject->unk20 : nullptr);
+                            unsigned rawFormType = 0;
+                            if (baseObject && subobject) {
+                                rawFormType = subobject->unk2C;
                             }
-                            formType = v13 & 0x7F;
+                            formType = rawFormType & 0x7F;
                         } else {
                             formType = 0;
                         }
@@ -852,16 +853,16 @@ bool Explosion::CheckInit3D() {
         if (((pSaveLoadGame->globalFlags >> 1) & 1) == 0) {
             unsigned* causePtr = (unsigned*)this->GetActorCause();  // src: GUESS (confidence: medium)
             unsigned causeHandle = causePtr ? *causePtr : BSUntypedPointerHandle_16_10_hNull;
-            RefGuard_1407e9090 g54;
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&causeHandle, &g54.p);
-            Character* character = (Character*)g54.p;
+            RefGuard_1407e9090 causeGuard;
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&causeHandle, &causeGuard.p);
+            Character* character = (Character*)causeGuard.p;
             if (character && character->currentProcess) {
                 unsigned unkFC = this->explodedRefHandle;
-                RefGuard_1407e9090 g60;
-                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&unkFC, &g60.p);
+                RefGuard_1407e9090 explodedGuard;
+                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&unkFC, &explodedGuard.p);
                 Self* currentProcess = (Self*)character->currentProcess;
-                unsigned v30 = sub_140261310((char*)this->data.objectReference);
-                AIProcess_SetActorsDetectionEvent(currentProcess, character, (const unsigned*)pos, v30, (Ref*)g60.p);
+                unsigned detectionLevel = sub_140261310((char*)this->data.objectReference);
+                AIProcess_SetActorsDetectionEvent(currentProcess, character, (const unsigned*)pos, detectionLevel, (Ref*)explodedGuard.p);
             }
 
             int* sound01 = (int*)&this->sound01;
@@ -879,15 +880,15 @@ bool Explosion::CheckInit3D() {
                 for (size_t i = 0; i < 2; ++i) {
                     Struct_1407e9090_v38* soundForm = (Struct_1407e9090_v38*)soundForms[i];
                     if (soundForm) {
-                        int* v39 = soundHandles[i];
+                        int* soundSlot = soundHandles[i];
                         BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
-                        audioManager->GetSoundHandle(v39, &soundForm->unk20, 0x10);
+                        audioManager->GetSoundHandle(soundSlot, &soundForm->unk20, 0x10);
                         NiNode* node = (NiNode*)TESObjectREFR_Get3D2(this);
                         if (node) {
-                            BSSoundHandle_SetPosition_c99c0(v39, pos[0], this->data.location.y, this->data.location.z);
-                            BSSoundHandle_SetObjectToFollow(v39, node);
+                            BSSoundHandle_SetPosition_c99c0(soundSlot, pos[0], this->data.location.y, this->data.location.z);
+                            BSSoundHandle_SetObjectToFollow(soundSlot, node);
                         }
-                        BSSoundHandle_Play(v39);
+                        BSSoundHandle_Play(soundSlot);
                     }
                 }
             }
@@ -898,12 +899,12 @@ bool Explosion::CheckInit3D() {
 
             TESObjectCELL* parentCell = this->parentCell;
             if (parentCell && ((this->flags >> 5) & 1) != 0) {
-                float v53[4];
-                v53[0] = pos[0];
-                v53[1] = pos[1];
-                v53[2] = pos[2];
-                v53[2] = TESObjectCELL_GetExteriorWaterHeight(parentCell);
-                float v44 = this->radius / fExplosionSplashRadius;
+                float splashPosition[4];
+                splashPosition[0] = pos[0];
+                splashPosition[1] = pos[1];
+                splashPosition[2] = pos[2];
+                splashPosition[2] = TESObjectCELL_GetExteriorWaterHeight(parentCell);
+                float splashScale = this->radius / fExplosionSplashRadius;
                 float angle = GetRandomFloat01();
                 __m128 sc = sincosf_a8050(angle);
                 __m128 cosv = _mm_shuffle_ps(sc, sc, 1);
@@ -914,7 +915,7 @@ bool Explosion::CheckInit3D() {
                 rot.m[3] = _mm_cvtss_f32(_mm_xor_ps(sc, kMask_AllS_copy3));
                 rot.m[4] = _mm_cvtss_f32(cosv);
                 _mm_storeu_ps(&rot.m[5], kVec4_0_0_0_1);
-                BSTempEffectParticle_Spawn_aeaf0(((char*)g_pPlayer->parentCell), fOne, sExplosionSplashParticles, &rot, v53, v44, 7, 0);
+                BSTempEffectParticle_Spawn_aeaf0(((char*)g_pPlayer->parentCell), fOne, sExplosionSplashParticles, &rot, splashPosition, splashScale, 7, 0);
 
                 SoundHandle soundHandle;
                 soundHandle.id = 0xFFFFFFFFu;
@@ -923,15 +924,15 @@ bool Explosion::CheckInit3D() {
                 BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
                 audioManager->GetSoundHandleByName(&soundHandle.id, "CWaterExplosionSplash", 0x11);
                 if (BSSoundHandle_IsValid((int*)&soundHandle)) {
-                    BSSoundHandle_SetPosition_c99c0((int*)&soundHandle, v53[0], v53[1], v53[2]);
+                    BSSoundHandle_SetPosition_c99c0((int*)&soundHandle, splashPosition[0], splashPosition[1], splashPosition[2]);
                     BSSoundHandle_Play((int*)&soundHandle);
                 }
             }
         }
 
         if (bReflectExplosions_Water) {
-            unsigned v69;
-            unsigned* handle = this->GetHandle(&v69);
+            unsigned handleOut;
+            unsigned* handle = this->GetHandle(&handleOut);
             struct Functor {
                 void* vptr;
                 void* data;

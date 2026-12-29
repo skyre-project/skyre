@@ -105,10 +105,10 @@ void ActorEquipManager::EquipObject(Actor* actor /* src: GUESS (medium) */, TESB
 
 // sub_1406dcb00  name: ActorEquipManager::UnequipObject  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1406dcb00 - acquire the reentrant global spinlock (owner tid @143243eb0,
-// count/flag @143243eb4), resolve a handler for param_4/param_6, swap the TLS
+// count/flag @143243eb4), resolve a handler for param_4/handSlot, swap the TLS
 // "current context" slot (module TLS +0x680), invoke sub_1406df300 with the
 // built arg record, then restore TLS and release the lock. Returns record+0x24.
-unsigned long long ActorEquipManager::UnequipObject(Actor* actor /* src: GUESS (medium) */, TESBoundObject* item /* src: GUESS (medium) */, BaseExtraList* list /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, long long param_6, unsigned char queue /* src: GUESS (medium) */, unsigned char force /* src: GUESS (medium) */, unsigned char silent /* src: GUESS (medium) */, unsigned char applyNow /* src: GUESS (medium) */, s64 slotToReplace /* src: GUESS (medium) */) {
+unsigned long long ActorEquipManager::UnequipObject(Actor* actor /* src: GUESS (medium) */, TESBoundObject* item /* src: GUESS (medium) */, BaseExtraList* list /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, long long handSlot /* src: GUESS (medium) */, unsigned char queue /* src: GUESS (medium) */, unsigned char force /* src: GUESS (medium) */, unsigned char silent /* src: GUESS (medium) */, unsigned char applyNow /* src: GUESS (medium) */, s64 slotToReplace /* src: GUESS (medium) */) {
     SKD_FN(1406dcb00);
     Struct_1406de5c0* self /* src: GUESS (medium) */ = (Struct_1406de5c0*)this;
     if (actor == nullptr || item == nullptr)
@@ -134,8 +134,8 @@ unsigned long long ActorEquipManager::UnequipObject(Actor* actor /* src: GUESS (
     // `if (!v18) v18 = sub_1406dd720(...)` -- the default slot is ALSO taken when a4 is null (cover3, 2026-11-22: with
     // a4 = 0 and a6 = 0 ours unequipped without a slot, so `equipspell <spell> right` over a weapon left the stale
     // hand entry (middle-high +0x260) pointing at the freed ExtraDataList -> crash in sub_14017e840 next frame)
-    long long h = param_6;
-    if (list != nullptr && param_6 == 0) {
+    long long h = handSlot;
+    if (list != nullptr && handSlot == 0) {
         if (((char (*)(BaseExtraList*, int, int))ExtraDataList_IsWorn)(list, 0, 1)) {
             h = BGSEquipSlot_GetLeftHandSlot();
         } else if (((ExtraDataList*)list)->IsWorn(0, 0)) {

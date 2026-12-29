@@ -298,7 +298,7 @@ extern "C" void* bhkWorld_GetGravity(void*);  // 141049b50
 
 // sub_140866260  name: CombatUtilities::GetFacingTarget  // src: LE_MAP (order: between 140865ce0 and 140866880, callees or strings agree)
 // static
-Actor* CombatUtilities::GetFacingTarget(Actor* self, float maxDist, BGSAttackData* arg3) {
+Actor* CombatUtilities::GetFacingTarget(Actor* self, float maxDist, BGSAttackData* attackData /* src: GUESS (medium) */) {
     SKD_FN(140866260);
     unsigned targetHandle = self->currentCombatTarget;  // src: GUESS (high)
     char* outTarget = nullptr;  // src: GUESS (high)
@@ -311,7 +311,7 @@ Actor* CombatUtilities::GetFacingTarget(Actor* self, float maxDist, BGSAttackDat
 
     Actor* combatTarget = (Actor*)(curTargetRef.p);  // src: GUESS (high)
     if (combatTarget) {
-        if (CombatUtilities::IsTargetWithinStrikeAngle(self, (TESObjectREFR*)combatTarget, (float*)&self->data.location, (float*)&combatTarget->data.location, (char*)arg3, (*(float*)&kFloat_1_copy10), nullptr, 1) && ((float (*)(Actor* a, Actor* b, char flag, char* c))::CombatUtilities_GetDistanceBetweenFacingActors)(self, combatTarget, 1, nullptr) <= maxDist) {
+        if (CombatUtilities::IsTargetWithinStrikeAngle(self, (TESObjectREFR*)combatTarget, (float*)&self->data.location, (float*)&combatTarget->data.location, (char*)attackData, (*(float*)&kFloat_1_copy10), nullptr, 1) && ((float (*)(Actor* a, Actor* b, char flag, char* c))::CombatUtilities_GetDistanceBetweenFacingActors)(self, combatTarget, 1, nullptr) <= maxDist) {
             outTarget = (char*)combatTarget;
         }
     } else {
@@ -336,7 +336,7 @@ Actor* CombatUtilities::GetFacingTarget(Actor* self, float maxDist, BGSAttackDat
                         if (((char*)candidate) != ((char*)self) && (!candidate->IsDead(0) || ((char*)self) == (char*)g_pPlayer) && (void*)candidate->Get3D2() != nullptr && (!mountRef.p || mountRef.p != (char*)candidate) && ((float (*)(Actor* a, Actor* b, char flag, char* c))::CombatUtilities_GetDistanceBetweenFacingActors)(self, candidate, 0, mountRef.p) <= maxDist) {
                             unsigned bits = 0x7F7FFFFF;
                             float val = *(float*)&bits;
-                            if (CombatUtilities::IsTargetWithinStrikeAngle(self, (TESObjectREFR*)candidate, (float*)&self->data.location, (float*)&candidate->data.location, (char*)arg3, one, &val, 1) && val <= bestScore) {
+                            if (CombatUtilities::IsTargetWithinStrikeAngle(self, (TESObjectREFR*)candidate, (float*)&self->data.location, (float*)&candidate->data.location, (char*)attackData, one, &val, 1) && val <= bestScore) {
                                 bestScore = val;
                                 bestTarget = (char*)candidate;
                             }
@@ -354,7 +354,7 @@ Actor* CombatUtilities::GetFacingTarget(Actor* self, float maxDist, BGSAttackDat
             unsigned bits = 0x7F7FFFFF;
             float playerScore = *(float*)&bits;  // src: GUESS (medium)
             PlayerCharacter* playerRef2 = g_pPlayer;  // src: GUESS (low)
-            unsigned char ok = CombatUtilities::IsTargetWithinStrikeAngle(self, (TESObjectREFR*)playerRef2, (float*)&self->data.location, (float*)&playerRef2->data.location, (char*)arg3, one, &playerScore, 1);  // src: GUESS (low)
+            unsigned char ok = CombatUtilities::IsTargetWithinStrikeAngle(self, (TESObjectREFR*)playerRef2, (float*)&self->data.location, (float*)&playerRef2->data.location, (char*)attackData, one, &playerScore, 1);  // src: GUESS (low)
             if (dist <= maxDist && ok) {
                 playerRef = (char*)g_pPlayer;
                 if (bestScore >= playerScore) {
@@ -508,7 +508,7 @@ bool CombatUtilities::IsActorUsingSpells(Actor* self) {
 
 // sub_14086b240  name: CombatUtilities::CalculateAttackRange  // src: LE_MAP (?CalculateAttackRange@CombatUtilities@@SAMPAVActor@@PAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
-float CombatUtilities::CalculateAttackRange(Actor* self_14086b240, Actor* a2 /* src: GUESS (medium) */) {
+float CombatUtilities::CalculateAttackRange(Actor* self_14086b240, Actor* otherActor /* src: GUESS (medium) */) {
     SKD_FN(14086b240);
     Actor* const self = (Actor*)self_14086b240;  // src: GUESS (medium) -- actor the function works on
     AIProcess* process;  // src: GUESS (medium) -- self->currentProcess
@@ -559,7 +559,7 @@ LABEL_12:
     }
 LABEL_16:
     if (result > 0.0f) {
-        bonus = ::CombatUtilities_GetAttackerTargetExtents(self, a2);
+        bonus = ::CombatUtilities_GetAttackerTargetExtents(self, otherActor);
         result = result + bonus;
     }
     return result;

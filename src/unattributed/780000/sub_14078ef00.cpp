@@ -9,9 +9,9 @@ extern "C" float DAT_1420a8de0;
 extern "C" float DAT_141b5be28;
 extern "C" unsigned int sub_14078f360(void* p);
 
-extern "C" void sub_14078ef00(Opaque_14078ef00_self* self /* src: GUESS (medium) */, unsigned int a2 /* src: GUESS (low) */) {
-    if (a2) {
-        float scaled = (float)(long long)a2 * fCrimeGoldSkillPenaltyMult;  // src: GUESS (medium)
+extern "C" void sub_14078ef00(Opaque_14078ef00_self* self /* src: GUESS (medium) */, unsigned int amount /* src: GUESS (low) */) {
+    if (amount) {
+        float scaled = (float)(long long)amount * fCrimeGoldSkillPenaltyMult;  // src: GUESS (medium)
         float scaledInt = (float)(int)scaled;  // src: GUESS (medium)
         if (scaled - scaledInt < 0.0f)
             scaledInt = scaledInt - kFloat_1_copy10;

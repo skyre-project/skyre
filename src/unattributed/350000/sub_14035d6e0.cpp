@@ -47,11 +47,11 @@ static_assert(sizeof(Struct_14035d6e0_resultObj) == 0x28, "Struct_14035d6e0_resu
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" long long TESFullName_SetFullName(TESFullName* target /* src: GUESS (low) */, const char* name /* src: GUESS (low) */);  // 14036dd20
 
-extern "C" char sub_14035d6e0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* a4, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (low) */) {
+extern "C" char sub_14035d6e0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (low) */) {
     TESObjectREFR* dispatchObj = 0;  // src: GUESS (medium) set only when obj type byte is 0x3e
     Struct_14035d6e0_resultObj* pmessage /* name src: FO4_PDB */ = 0;  // name was: resultObj (GUESS medium) out-param of Script::ParseParameters
     if (obj) {
-        char ok = Script_ParseParameters(self, (char*)data, off, obj, a4, script, ctx, &pmessage);  // src: GUESS (medium)
+        char ok = Script_ParseParameters(self, (char*)data, off, obj, secondRef, script, ctx, &pmessage);  // src: GUESS (medium)
         if (!ok)
             return ok;  // src: GUESS (low)
         if (pmessage) {

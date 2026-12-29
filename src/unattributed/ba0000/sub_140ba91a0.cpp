@@ -120,6 +120,7 @@ struct StackCtx {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140ba91a0(hkpCharacterProxy* self /* src: GUESS (medium) */, Struct_140ba91a0_inputState* inputState /* src: GUESS (low) */, Opaque_140ba91a0_extraA* extraA /* src: GUESS (low) */, Opaque_140ba91a0_extraB* extraB /* src: GUESS (low) */) {  // src: GUESS (confidence: medium) (read off the code: self -> hkpCharacterProxy)
     Struct_140ba91a0_owner* owner = (Struct_140ba91a0_owner*)self->shapePhantom;  // src: GUESS (medium)
     StackCtx ctx;  // src: GUESS (medium)
@@ -176,10 +177,10 @@ extern "C" void sub_140ba91a0(hkpCharacterProxy* self /* src: GUESS (medium) */,
             do {
                 char* arr = (char*)owner->unk1A0;  // src: GUESS (medium)
                 u64* obj = (u64*)*(char**)(arr + off);  // src: GUESS (medium)
-                Opaque_140ba91a0_arg3* arg3 = (Opaque_140ba91a0_arg3*)*(void**)(arr + off + 8);  // src: GUESS (low)
+                Opaque_140ba91a0_arg3* entryExtra = (Opaque_140ba91a0_arg3*)*(void**)(arr + off + 8);  // src: GUESS (low)
                 typedef void (*VFn)(char*, char*, void*, StackCtx*, void*, void*);
                 VFn fn = *(VFn*)(*obj + 0x28);  // src: GUESS (low)
-                fn((char*)obj, (char*)&owner->unk20, arg3, &ctx, extraA, extraB);
+                fn((char*)obj, (char*)&owner->unk20, entryExtra, &ctx, extraA, extraB);
                 --i;
                 off -= 0x10;
             } while (i >= 0);

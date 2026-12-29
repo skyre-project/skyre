@@ -375,6 +375,7 @@ void NiBSBoneLODController::SaveBinary(NiStream* stream__p /* src: GUESS (medium
 }
 
 // sub_140feb960  name: NiBSBoneLODController::IsEqual  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1c of NiObject; 169 of 171 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140feb960: deep-compare two objects' pointer-array slots via vfunc +0xE0
 bool NiBSBoneLODController::IsEqual(NiObject* other__p /* src: GUESS (medium) */) {
     SKD_FN(140feb960);
@@ -409,9 +410,9 @@ bool NiBSBoneLODController::IsEqual(NiObject* other__p /* src: GUESS (medium) */
         if (selfEntry->unk0C != 0) {
             j = 0;
             for (;;) {
-                char* o1 = ((char**)selfEntry->unk00)[j];  // src: GUESS (medium) element from this's sub-array
-                Opaque_140feb960_o2* o2 = (Opaque_140feb960_o2*)((char**)otherEntry->unk00)[j];  // src: GUESS (medium) matching element from other's sub-array
-                if (!(*(char (**)(void*, void*))(*(char**)o1 + 0xE0))(o1, o2))
+                char* ownChild = ((char**)selfEntry->unk00)[j];  // src: GUESS (medium) element from this's sub-array
+                Opaque_140feb960_o2* otherChild = (Opaque_140feb960_o2*)((char**)otherEntry->unk00)[j];  // src: GUESS (medium) matching element from other's sub-array
+                if (!(*(char (**)(void*, void*))(*(char**)ownChild + 0xE0))(ownChild, otherChild))
                     return 0;
                 if (++j >= (unsigned int)selfEntry->unk0C)
                     break;

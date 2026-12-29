@@ -81,6 +81,7 @@ struct ScrapArr {
 static_assert(sizeof(ScrapArr) == 0x30 && offsetof(ScrapArr, count) == 0x18 && offsetof(ScrapArr, heap) == 0x20, "record");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141066a90(BSFadeNode* self /* src: GUESS (medium) */, Opaque_141066a90_arg2* arg2 /* src: GUESS (low) */, Opaque_141066a90_refsA* refsA /* src: GUESS (low) */, Opaque_141066a90_refsB* refsB /* src: GUESS (low) */) {
     // ONE stack record (retail rsp+0x48): a BSScrapArray {ScrapHeap, data} v17 +0, capacity v18 +0x10, size +0x18
     // (rsp+0x60, passed to 0970/0c10), then +0x20 a pointer and +0x28 a short (rsp+0x68/+0x70, read back after
@@ -130,11 +131,11 @@ extern "C" void sub_141066a90(BSFadeNode* self /* src: GUESS (medium) */, Opaque
                 if (entryHolder) {
                     RayCastHitResult* entryTarget = (RayCastHitResult*)entryHolder->sceneObject;  // src: GUESS (medium)
                     if (entryTarget) {
-                        NiRefObject* rc2 = (NiRefObject*)entryTarget->hitObject;
-                        if (rc2) {
+                        NiRefObject* entryRefObj = (NiRefObject*)entryTarget->hitObject;
+                        if (entryRefObj) {
                             entryTarget->hitObject = 0;
-                            if (_InterlockedExchangeAdd((volatile long*)&rc2->_refCount, -1) == 1)
-                                rc2->DeleteThis();
+                            if (_InterlockedExchangeAdd((volatile long*)&entryRefObj->_refCount, -1) == 1)
+                                entryRefObj->DeleteThis();
                         }
                         Struct_141066a90_detachedOwner* detachedOwner2 = (Struct_141066a90_detachedOwner*)entryTarget->hitObject;  // src: GUESS (medium)
                         if (detachedOwner2 && (char*)detachedOwner2->unk10 != (char*)entryTarget)

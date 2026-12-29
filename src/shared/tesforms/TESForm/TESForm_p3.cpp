@@ -816,10 +816,11 @@ void TESForm::SetFlag0x2000(bool set) {
 }
 
 // sub_1401e6050  name: TESForm::SetMaster  // src: FO4_PDB (TESForm::SetMaster; confidence: medium; stands at the same place in 1 paired function; size 1.33)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int TESForm::SetMaster(char* b) {
     SKD_FN(1401e6050);
     char* a = (char*)this;
-    unsigned int t1 = *(unsigned int*)(a + 0x10);
-    *(unsigned int*)(a + 0x10) = (((unsigned char)(unsigned long long)(b) == 0) ? (unsigned int)(t1 & 0xfffffffeu) : (unsigned int)(t1 | 0x1u));
-    return (unsigned int)(t1 & 0xfffffffeu);
+    unsigned int oldFlags = *(unsigned int*)(a + 0x10);
+    *(unsigned int*)(a + 0x10) = (((unsigned char)(unsigned long long)(b) == 0) ? (unsigned int)(oldFlags & 0xfffffffeu) : (unsigned int)(oldFlags | 0x1u));
+    return (unsigned int)(oldFlags & 0xfffffffeu);
 }

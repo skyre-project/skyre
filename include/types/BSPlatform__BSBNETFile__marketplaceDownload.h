@@ -30,7 +30,7 @@ struct BSPlatform__BSBNETFile__marketplaceDownload : public BSPlatform__BSBNETFi
     SKD_METHOD __int64 GetFolderPaths(char** out /* src: GUESS (medium) */); // sub_141296500
     SKD_METHOD void* sub_141296550(void* sink /* src: GUESS (medium) */); // sub_141296550
     SKD_METHOD bool HasSize();                          // sub_141295f80
-    SKD_METHOD void Ctor(bool a2, void* a3__p, unsigned long long a4); // sub_1412948f0
+    SKD_METHOD void Ctor(bool shouldFree /* src: GUESS (low) */, void* a3__p, unsigned long long a4); // sub_1412948f0
 };
 
 static_assert(sizeof(BSPlatform__BSBNETFile__marketplaceDownload) == 0xB0, "BSPlatform__BSBNETFile__marketplaceDownload layout");

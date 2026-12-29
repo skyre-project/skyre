@@ -429,7 +429,7 @@ NiPSysMeshEmitter* NiPSysMeshEmitter::Construct() {
 
 // sub_140fb3860  name: NiPSysMeshEmitter::ComputeInitialPositionAndVelocity  // src: LE_MAP (?ComputeInitialPositionAndVelocity@NiPSysMeshEmitter@@UAEXAAVNiPoint3@@0@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140fb3860: pick random entry from table at +0x78 (count +0x84) and dispatch to sub_140fb3920 when mode +0xA4 is 1 or 3.
-void NiPSysMeshEmitter::ComputeInitialPositionAndVelocity(void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */) {
+void NiPSysMeshEmitter::ComputeInitialPositionAndVelocity(void* outPosition /* src: GUESS (low) */, void* outVelocity /* src: GUESS (low) */) {
     SKD_FN(140fb3860);
     unsigned count = this->geomEmitterArray.size;  // src: GUESS (medium)
     if (this->geomEmitterArray.size) {
@@ -442,7 +442,7 @@ void NiPSysMeshEmitter::ComputeInitialPositionAndVelocity(void* arg2 /* src: GUE
             if (entry) {
                 unsigned mode = this->emissionType;  // src: GUESS (medium)
                 if (mode == 1 || mode == 3)
-                    this->SampleMeshTriangle((BSTriShape*)entry, (float*)arg2, (float*)arg3);
+                    this->SampleMeshTriangle((BSTriShape*)entry, (float*)outPosition, (float*)outVelocity);
             }
         }
     }

@@ -2514,10 +2514,10 @@ bool BSScript__Internal__VirtualMachine::PopPendingEvent(char* out /* src: GUESS
 // sub_1414bcb20: under the object's recursive lock (+0x9318), register an entry for the current stack id
 // (+0x9380) via sub_1414bcd00, advance the id, then keep advancing while the id is already present in the
 // id->ref hash table (+0x9348), logging a warning each time.
-void BSScript__Internal__VirtualMachine::CreateStack(int a2, void** a3, void* a4) {
+void BSScript__Internal__VirtualMachine::CreateStack(int stackType /* src: GUESS (medium) */, void** callbackFunctor /* src: GUESS (medium) */, void* stackRef /* src: GUESS (medium) */) {
     SKD_FN(1414bcb20);
     LockGuard guard((unsigned*)&this->runningStacksLock);
-    this->GetOrCreateStack(this->nextStackID, a2, a3, (volatile long**)a4);
+    this->GetOrCreateStack(this->nextStackID, stackType, callbackFunctor, (volatile long**)stackRef);
     unsigned id = ++*(int*)&this->nextStackID;
     RefSlot ref;
     char Buffer[1024];
@@ -3492,6 +3492,7 @@ AFTER_LOOPS:
 }
 
 // sub_1414c0150  name: BSScript::Internal::VirtualMachine::LoadStackTable  // src: LE_MAP (?LoadStackTable@VirtualMachine@Internal@BSScript@@AAE_NABVBSStorage@@AAIAA_N@Z, matched by unique string "warning: stack id %d already used - checking nex...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1414c0150: BSScript::Internal::VirtualMachine::LoadAllStacks
 unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* saveFile /* src: GUESS (medium) */, unsigned int* outStackCount /* src: GUESS (medium) */, unsigned char* outFailed /* src: GUESS (low) */) {
     SKD_FN(1414c0150);
@@ -3719,10 +3720,10 @@ unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* sa
                             unsigned int hash2 = 0;
                             ++*nextIdPtr;
                             BSCRC32_CRC_4Bytes(&hash2, (unsigned int)*nextIdPtr);
-                            Entry* tb2 = (Entry*)self_->allRunningStacks.entries;
-                            if (tb2 == nullptr)
+                            Entry* probeTable = (Entry*)self_->allRunningStacks.entries;
+                            if (probeTable == nullptr)
                                 break;
-                            Entry* slot2 = tb2 + (hash2 & (self_->allRunningStacks.capacity - 1));
+                            Entry* slot2 = probeTable + (hash2 & (self_->allRunningStacks.capacity - 1));
                             if (slot2->next == nullptr)
                                 break;
                             Entry* sentinel2 = (Entry*)self_->allRunningStacks.sentinel;
@@ -3737,12 +3738,12 @@ unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* sa
                             if (notFound2)
                                 break;
 
-                            volatile long* s2 = slot2->val;
-                            if (s2 != existingStack) {
+                            volatile long* probedStack = slot2->val;
+                            if (probedStack != existingStack) {
                                 volatile long* oldS = existingStack;
-                                existingStack = s2;
-                                if (s2 != nullptr)
-                                    _InterlockedIncrement(s2);
+                                existingStack = probedStack;
+                                if (probedStack != nullptr)
+                                    _InterlockedIncrement(probedStack);
                                 if (oldS != nullptr) {
                                     if (_InterlockedExchangeAdd(oldS, -1) == 1) {
                                         ((BSScript__Stack*)oldS)->Dtor();
@@ -3795,6 +3796,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* sa
 }
 
 // sub_1414c0920  name: BSScript::Internal::VirtualMachine::SaveObjects  // src: LE_MAP (?SaveObjects@VirtualMachine@Internal@BSScript@@ABE_NAAVBSStorage@@@Z, matched by unique string "Unable to write objects to save game")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414c0920: serializes active object table entries and extra objects via sub_1414ce020.
 bool BSScript__Internal__VirtualMachine::SaveObjects(SaveStorageWrapper* stream /* src: GUESS (medium) */) {
     SKD_FN(1414c0920);
@@ -3859,8 +3861,8 @@ bool BSScript__Internal__VirtualMachine::SaveObjects(SaveStorageWrapper* stream 
     }
 
     if (ok) {
-        BSScript__IObjectHandlePolicy* p90 = this->handlePolicy;  // src: GUESS (medium)
-        u64 k = p90->EmptyHandle();  // src: GUESS (medium) VMHandle
+        BSScript__IObjectHandlePolicy* objectPolicy = this->handlePolicy;  // src: GUESS (medium)
+        u64 k = objectPolicy->EmptyHandle();  // src: GUESS (medium) VMHandle
         ok = true;
 
         SaveCtx ctx;  // src: GUESS (medium)

@@ -1003,29 +1003,30 @@ struct ArrRef {
 struct Variant_1414d5d40;
 
 // sub_1414d0030  name: BSScript::Internal::CodeTasklet::HandleFAdd  // src: LE_MAP (?HandleFAdd@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by unique string "Cannot do float addition on non-floats")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d0030: Papyrus VM float addition instruction handler
 void BSScript__Internal__CodeTasklet::HandleFloatAdd(long long* stream /* src: GUESS (low) */) {
     SKD_FN(1414d0030);
-    Operand op1;
-    Operand op2;
-    Operand op3;
+    Operand destOperand;
+    Operand firstOperand;
+    Operand secondOperand;
 
     // All three operands are fetched before any type check; ok gates the whole op.
-    bool ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&op1.type, stream, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0;
-    ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&op2.type, stream, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0 && ok;
-    ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&op3.type, stream, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0 && ok;
+    bool ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&destOperand.type, stream, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0;
+    ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&firstOperand.type, stream, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0 && ok;
+    ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&secondOperand.type, stream, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0 && ok;
 
     Variable var1;
     Variable var2;
 
     if (ok &&
-        (unsigned char)this->SerializeArg(&op2.type, (unsigned long long)&var1.v) &&
-        (unsigned char)this->SerializeArg(&op3.type, (unsigned long long)&var2.v)) {
+        (unsigned char)this->SerializeArg(&firstOperand.type, (unsigned long long)&var1.v) &&
+        (unsigned char)this->SerializeArg(&secondOperand.type, (unsigned long long)&var2.v)) {
         if (var1.v.type == TypeInfo(4).data && var2.v.type == TypeInfo(4).data) {
-            float f1 = var1.GetFloat();
-            float f2 = var2.GetFloat();
-            Variable res(f2 + f1);
-            this->AssignVariable((int*)&op1.type, (unsigned long long*)&res.v, false, false, 0);
+            float firstFloat = var1.GetFloat();
+            float secondFloat = var2.GetFloat();
+            Variable res(secondFloat + firstFloat);
+            this->AssignVariable((int*)&destOperand.type, (unsigned long long*)&res.v, false, false, 0);
         } else {
             char buf[1024];
             BSScript_FormatError_9ab10((long long)this->stack, "Cannot do float addition on non-floats", 2, buf, 0x400u);
@@ -1035,6 +1036,7 @@ void BSScript__Internal__CodeTasklet::HandleFloatAdd(long long* stream /* src: G
 }
 
 // sub_1414d0310  name: BSScript::Internal::CodeTasklet::HandleISubtract  // src: LE_MAP (?HandleISubtract@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by unique string "Cannot do integer subtraction on non-integers")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d0310 — BSScript::Internal::VirtualMachine / CodeTasklet integer subtract (ISub) opcode handler
 void BSScript__Internal__CodeTasklet::OpISubtract(long long* stream /* src: GUESS (medium) */) {
     SKD_FN(1414d0310);
@@ -1043,14 +1045,14 @@ void BSScript__Internal__CodeTasklet::OpISubtract(long long* stream /* src: GUES
     OpcodeArg_1414d0310 src2;  // src: GUESS (medium)
 
     // bit counts for the operand decoder: localVarBitCount, memberVarBitCount
-    bool ok1 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dst.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);  // src: GUESS (medium)
-    bool ok2 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src1.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && ok1;  // src: GUESS (medium)
-    bool ok3 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src2.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && ok2;  // src: GUESS (medium)
+    bool isDstRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dst.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);  // src: GUESS (medium)
+    bool isFirstSrcRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src1.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && isDstRead;  // src: GUESS (medium)
+    bool isSecondSrcRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src2.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && isFirstSrcRead;  // src: GUESS (medium)
 
     Variable_1414d0310 val1;  // src: GUESS (medium)
     Variable_1414d0310 val2;  // src: GUESS (medium)
 
-    if (ok3 &&
+    if (isSecondSrcRead &&
         ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &src1.type, &val1) &&
         ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &src2.type, &val2)) {
         if (TypeInfo_1414d0310(3).data == val1.type.data && TypeInfo_1414d0310(3).data == val2.type.data) {
@@ -1065,6 +1067,7 @@ void BSScript__Internal__CodeTasklet::OpISubtract(long long* stream /* src: GUES
 }
 
 // sub_1414d05d0  name: BSScript::Internal::CodeTasklet::HandleFSubtract  // src: LE_MAP (?HandleFSubtract@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by unique string "Cannot do float subtraction on non-floats")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BSScript::Internal::CodeTasklet::opFSub (sub_1414d05d0)
 void BSScript__Internal__CodeTasklet::opFSub(long long* argList /* src: GUESS (low) */) {
     SKD_FN(1414d05d0);
@@ -1073,14 +1076,14 @@ void BSScript__Internal__CodeTasklet::opFSub(long long* argList /* src: GUESS (l
     Operand_1414d05d0 opSrc1;  // src: GUESS (medium)
     Operand_1414d05d0 opSrc2;  // src: GUESS (medium)
 
-    bool ok1 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&opDest.kind, argList, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);  // src: GUESS (medium)
-    bool ok2 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&opSrc1.kind, argList, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && ok1;  // src: GUESS (medium)
-    bool ok3 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&opSrc2.kind, argList, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && ok2;  // src: GUESS (medium)
+    bool isDstRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&opDest.kind, argList, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);  // src: GUESS (medium)
+    bool isFirstSrcRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&opSrc1.kind, argList, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && isDstRead;  // src: GUESS (medium)
+    bool isSecondSrcRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&opSrc2.kind, argList, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && isFirstSrcRead;  // src: GUESS (medium)
 
     Variable_1414d05d0 val1;  // src: GUESS (medium)
     Variable_1414d05d0 val2;  // src: GUESS (medium)
 
-    if (ok3 &&
+    if (isSecondSrcRead &&
         ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, unsigned long long param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &opSrc1.kind, (unsigned long long)&val1) &&
         ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, unsigned long long param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &opSrc2.kind, (unsigned long long)&val2)) {
         if (IsFloatType(val1) && IsFloatType(val2)) {
@@ -1097,27 +1100,28 @@ void BSScript__Internal__CodeTasklet::opFSub(long long* argList /* src: GUESS (l
 }
 
 // sub_1414d08b0  name: BSScript::Internal::CodeTasklet::HandleIMultiply  // src: LE_MAP (?HandleIMultiply@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by unique string "Cannot do integer multiplication on non-integers")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d08b0: Papyrus VM integer multiplication instruction handler
 void BSScript__Internal__CodeTasklet::OpIntegerMultiply(long long* frame /* src: GUESS (low) */) {
     SKD_FN(1414d08b0);
-    Operand_1414d08b0 op1;  // src: GUESS (medium)
-    Operand_1414d08b0 op2;  // src: GUESS (medium)
-    Operand_1414d08b0 op3;  // src: GUESS (medium)
+    Operand_1414d08b0 destOperand;  // src: GUESS (medium)
+    Operand_1414d08b0 leftOperand;  // src: GUESS (medium)
+    Operand_1414d08b0 rightOperand;  // src: GUESS (medium)
 
     // operand flags at +0x3D/+0x3E are passed through to the decoder
-    bool ok /* src: GUESS (medium) */ = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&op1.type, frame, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount);
-    ok = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&op2.type, frame, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) && ok;
-    ok = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&op3.type, frame, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) && ok;
+    bool ok /* src: GUESS (medium) */ = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&destOperand.type, frame, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount);
+    ok = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&leftOperand.type, frame, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) && ok;
+    ok = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&rightOperand.type, frame, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) && ok;
 
     Variant_1414d08b0 lhsVar;  // src: GUESS (medium)
     Variant_1414d08b0 rhsVar;  // src: GUESS (medium)
 
     if (ok &&
-        ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, unsigned long long param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &op2.type, (unsigned long long)&lhsVar) &&
-        ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, unsigned long long param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &op3.type, (unsigned long long)&rhsVar)) {
+        ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, unsigned long long param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &leftOperand.type, (unsigned long long)&lhsVar) &&
+        ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, unsigned long long param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &rightOperand.type, (unsigned long long)&rhsVar)) {
         if (TypeInfo_1414d08b0(3) == lhsVar.GetType() && TypeInfo_1414d08b0(3) == rhsVar.GetType()) {
             Variant_1414d08b0 res(lhsVar.GetInt() * rhsVar.GetInt());  // src: GUESS (medium)
-            this->AssignVariable((int*)&op1.type, (unsigned long long*)&res, false, false, 0);
+            this->AssignVariable((int*)&destOperand.type, (unsigned long long*)&res, false, false, 0);
         } else {
             // both operands must be integers; report the error to the VM log
             char serrorText[1024] /* name src: FO4_PDB */;
@@ -1128,6 +1132,7 @@ void BSScript__Internal__CodeTasklet::OpIntegerMultiply(long long* frame /* src:
 }
 
 // sub_1414d0b70  name: BSScript::Internal::CodeTasklet::HandleFMultiply  // src: LE_MAP (?HandleFMultiply@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by unique string "Cannot do float multiplication on non-floats")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d0b70 -- BSScript::Internal::VirtualMachine / CodeTasklet float multiply (FMul) opcode handler:
 // decode dst, src1, src2 operands, resolve both sources and, when both are floats, store src1 * src2 in dst;
 // otherwise report "Cannot do float multiplication on non-floats".
@@ -1138,14 +1143,14 @@ void BSScript__Internal__CodeTasklet::FMul(long long* stream /* src: GUESS (medi
     OpcodeArg_1414d0b70 src2;  // src: GUESS (medium) second source operand
 
     // bit counts at 0x3D/0x3E gate operand decoding
-    bool ok1 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dst.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);  // src: GUESS (medium)
-    bool ok2 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src1.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && ok1;  // src: GUESS (medium)
-    bool ok3 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src2.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && ok2;  // src: GUESS (medium)
+    bool isDstRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dst.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);  // src: GUESS (medium)
+    bool isFirstSrcRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src1.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && isDstRead;  // src: GUESS (medium)
+    bool isSecondSrcRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src2.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && isFirstSrcRead;  // src: GUESS (medium)
 
     Variable_1414d0b70 val1;  // src: GUESS (medium) resolved first source
     Variable_1414d0b70 val2;  // src: GUESS (medium) resolved second source
 
-    if (ok3 &&
+    if (isSecondSrcRead &&
         ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &src1.type, &val1) &&
         ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &src2.type, &val2)) {
         if (TypeInfo_1414d0b70(4).data == val1.type.data && TypeInfo_1414d0b70(4).data == val2.type.data) {
@@ -1160,6 +1165,7 @@ void BSScript__Internal__CodeTasklet::FMul(long long* stream /* src: GUESS (medi
 }
 
 // sub_1414d1120  name: BSScript::Internal::CodeTasklet::HandleFDivide  // src: LE_MAP (?HandleFDivide@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by unique string "Cannot do float division on non-floats")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d1120: Papyrus VM FDiv opcode handler
 void BSScript__Internal__CodeTasklet::OpFDiv(long long* stream /* src: GUESS (medium) */) {
     SKD_FN(1414d1120);
@@ -1167,21 +1173,21 @@ void BSScript__Internal__CodeTasklet::OpFDiv(long long* stream /* src: GUESS (me
     Operand_1414d1120 src1;  // src: GUESS (medium)
     Operand_1414d1120 src2;  // src: GUESS (medium)
 
-    bool ok1 = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&dst.type, stream, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) != 0;  // src: GUESS (medium)
-    bool ok2 = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&src1.type, stream, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) && ok1;  // src: GUESS (medium)
-    bool ok3 = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&src2.type, stream, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) && ok2;  // src: GUESS (medium)
+    bool isDstRead = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&dst.type, stream, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) != 0;  // src: GUESS (medium)
+    bool isFirstSrcRead = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&src1.type, stream, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) && isDstRead;  // src: GUESS (medium)
+    bool isSecondSrcRead = (uint8_t)BSScript_ByteCode_Argument_ReadBitStream(&src2.type, stream, *(uint8_t*)&this->localVarBitCount, *(uint8_t*)&this->memberVarBitCount) && isFirstSrcRead;  // src: GUESS (medium)
 
     Variable_1414d1120 val1;  // src: GUESS (medium)
     Variable_1414d1120 val2;  // src: GUESS (medium)
 
-    if (ok3 && (uint8_t)this->SerializeArg(&src1.type, (unsigned long long)&val1.v) &&
+    if (isSecondSrcRead && (uint8_t)this->SerializeArg(&src1.type, (unsigned long long)&val1.v) &&
         (uint8_t)this->SerializeArg(&src2.type, (unsigned long long)&val2.v)) {
         const char* errMsg;  // src: GUESS (medium)
         if (val1.IsRawFloat() && val2.IsRawFloat()) {
-            float f1 = val1.GetFloat();  // src: GUESS (medium)
-            float f2 = val2.GetFloat();  // src: GUESS (medium)
-            if (fabsf(f2) >= 0.0001f) {
-                Variable_1414d1120 res(f1 / f2);  // src: GUESS (medium)
+            float dividend = val1.GetFloat();  // src: GUESS (medium)
+            float divisor = val2.GetFloat();  // src: GUESS (medium)
+            if (fabsf(divisor) >= 0.0001f) {
+                Variable_1414d1120 res(dividend / divisor);  // src: GUESS (medium)
                 this->AssignVariable((int*)&dst.type, (unsigned long long*)&res.v, false, false, 0);
                 return;
             }
@@ -1228,6 +1234,7 @@ void BSScript__Internal__CodeTasklet::ExecuteAssignOp(long long* ctx /* src: GUE
 }
 
 // sub_1414d1a10  name: BSScript::Internal::CodeTasklet::HandleFNegate  // src: LE_MAP (?HandleFNegate@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by unique string "Cannot do float negation on a non-float")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d1a10 -- BSScript::Internal::VirtualMachine / CodeTasklet float negate (FNeg) opcode handler:
 // decode dst, src operands, resolve the source and, when it is a float, store -src in dst; otherwise report
 // "Cannot do float negation on a non-float".
@@ -1237,12 +1244,12 @@ void BSScript__Internal__CodeTasklet::HandleFNeg(long long* stream /* src: GUESS
     OpcodeArg_1414d1a10 src;  // src: GUESS (medium)
 
     // Bit-width settings for the operand decoder: localVarBitCount and memberVarBitCount.
-    bool ok1 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dst.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);
-    bool ok2 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && ok1;
+    bool isDstRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dst.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);
+    bool isSrcRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && isDstRead;
 
     Variable_1414d1a10 val;  // src: GUESS (medium)
 
-    if (ok2 && ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &src.type, &val)) {
+    if (isSrcRead && ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &src.type, &val)) {
         if (TypeInfo_1414d1a10(4).data == val.type.data) {
             // Float operand: store the negated value into dst.
             Variable_1414d1a10 res(-val.GetFloat());  // src: GUESS (medium)
@@ -1256,22 +1263,23 @@ void BSScript__Internal__CodeTasklet::HandleFNeg(long long* stream /* src: GUESS
 }
 
 // sub_1414d23f0  name: BSScript::Internal::CodeTasklet::HandleCompareLTE  // src: LE_MAP (order: between 1414d1e60 and 1414d2c90, callees or strings agree)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d23f0: Papyrus VM CmpLe instruction handler
 void BSScript__Internal__CodeTasklet::CmpLE(long long* stream /* src: GUESS (low) (bitstream cursor passed to the token decoder) */) {
     SKD_FN(1414d23f0);
-    Operand_1414d23f0 op1;  // src: GUESS (medium) (operand slot, written by sub_1414a23a0)
-    Operand_1414d23f0 op2;  // src: GUESS (medium) (operand slot, second source)
-    Operand_1414d23f0 op3;  // src: GUESS (medium) (operand slot, third source)
+    Operand_1414d23f0 destOperand;  // src: GUESS (medium) (operand slot, written by sub_1414a23a0)
+    Operand_1414d23f0 leftOperand;  // src: GUESS (medium) (operand slot, second source)
+    Operand_1414d23f0 rightOperand;  // src: GUESS (medium) (operand slot, third source)
 
     // localVarBitCount / memberVarBitCount widths drive the token decoder
-    bool ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&op1.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) != 0;
-    ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&op2.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) != 0 && ok;
-    ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&op3.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) != 0 && ok;
+    bool ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&destOperand.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) != 0;
+    ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&leftOperand.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) != 0 && ok;
+    ok = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&rightOperand.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) != 0 && ok;
 
-    Variant_1414d23f0 lhs;  // src: GUESS (medium) (resolved value of op2, left side of compare)
-    Variant_1414d23f0 rhs;  // src: GUESS (medium) (resolved value of op3, right side of compare)
+    Variant_1414d23f0 lhs;  // src: GUESS (medium) (resolved value of leftOperand, left side of compare)
+    Variant_1414d23f0 rhs;  // src: GUESS (medium) (resolved value of rightOperand, right side of compare)
 
-    if (ok && (unsigned char)this->SerializeArg(&op2.type, (unsigned long long)&lhs) && (unsigned char)this->SerializeArg(&op3.type, (unsigned long long)&rhs)) {
+    if (ok && (unsigned char)this->SerializeArg(&leftOperand.type, (unsigned long long)&lhs) && (unsigned char)this->SerializeArg(&rightOperand.type, (unsigned long long)&rhs)) {
         const char* err = nullptr;  // src: GUESS (medium) (error message for invalid compare)
         if (rhs.type == lhs.type) {
             if (lhs.IsArray()) {
@@ -1285,14 +1293,14 @@ void BSScript__Internal__CodeTasklet::CmpLE(long long* stream /* src: GUESS (low
                 } else {
                     int cmp = this->CompareVariants((unsigned*)&lhs, (unsigned*)&rhs);  // src: GUESS (medium) (three-way compare result)
                     Variant_1414d23f0 tmp(cmp <= 0);  // src: GUESS (medium) (boolean result of lhs <= rhs)
-                    this->AssignVariable((int*)&op1.type, (unsigned long long*)&tmp, false, false, 0);
+                    this->AssignVariable((int*)&destOperand.type, (unsigned long long*)&tmp, false, false, 0);
                     return;
                 }
             }
         } else {
             if (!lhs.type || !rhs.type) {
                 Variant_1414d23f0 tmp(false);  // src: GUESS (medium) (result is false when either side is empty)
-                this->AssignVariable((int*)&op1.type, (unsigned long long*)&tmp, false, false, 0);
+                this->AssignVariable((int*)&destOperand.type, (unsigned long long*)&tmp, false, false, 0);
                 return;
             }
             err = "Cannot compare non-identical types";
@@ -1357,6 +1365,7 @@ void BSScript__Internal__CodeTasklet::OpGreaterThan_1414d29b0(void* insn /* src:
 }
 
 // sub_1414d3140  name: BSScript::Internal::CodeTasklet::HandleStrCat  // src: LE_MAP (?HandleStrCat@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by unique string "Cannot concatenate non-strings")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d3140: Papyrus VM string concatenation opcode handler
 void BSScript__Internal__CodeTasklet::OpcodeStrCat(long long* opArgs /* src: GUESS (low) */) {
     SKD_FN(1414d3140);
@@ -1364,14 +1373,14 @@ void BSScript__Internal__CodeTasklet::OpcodeStrCat(long long* opArgs /* src: GUE
     Operand_1414d3140 opSrc1;  // src: GUESS (medium)
     Operand_1414d3140 opSrc2;  // src: GUESS (medium)
 
-    bool ok1 = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&opDst.type, opArgs, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0;
-    bool ok2 = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&opSrc1.type, opArgs, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0 && ok1;
-    bool ok3 = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&opSrc2.type, opArgs, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0 && ok2;
+    bool isDstRead = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&opDst.type, opArgs, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0;
+    bool isFirstSrcRead = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&opSrc1.type, opArgs, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0 && isDstRead;
+    bool isSecondSrcRead = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&opSrc2.type, opArgs, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0 && isFirstSrcRead;
 
     ScopedVariant val1;  // src: GUESS (medium)
     ScopedVariant val2;  // src: GUESS (medium)
 
-    if (ok3 &&
+    if (isSecondSrcRead &&
         (unsigned char)this->SerializeArg(&opSrc1.type, (unsigned long long)&val1) &&
         (unsigned char)this->SerializeArg(&opSrc2.type, (unsigned long long)&val2)) {
         const char* errMsg;  // src: GUESS (medium)
@@ -1404,17 +1413,18 @@ void BSScript__Internal__CodeTasklet::OpcodeStrCat(long long* opArgs /* src: GUE
 }
 
 // sub_1414d3470  name: BSScript::Internal::CodeTasklet::HandleArrayCreate  // src: LE_MAP (?HandleArrayCreate@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by unique string "Array size of %d is too large, must be %u or sma...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d3470: Papyrus VM CreateArray opcode handler
 void BSScript__Internal__CodeTasklet::CreateArray(long long* ctx /* src: GUESS (low) */) {
     SKD_FN(1414d3470);
-    Operand_1414d3470 op1;
-    Operand_1414d3470 op2;
+    Operand_1414d3470 destOperand;
+    Operand_1414d3470 sizeOperand;
 
-    bool b1 = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&op1.type, ctx, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0;
-    bool b2 = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&op2.type, ctx, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) && b1;
+    bool isDstRead = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&destOperand.type, ctx, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) != 0;
+    bool isSizeRead = (unsigned char)BSScript_ByteCode_Argument_ReadBitStream(&sizeOperand.type, ctx, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount) && isDstRead;
 
     Variable_1414d3470 varSize;
-    if (b2 && (unsigned char)this->SerializeArg(&op2.type, (unsigned long long)&varSize)) {
+    if (isSizeRead && (unsigned char)this->SerializeArg(&sizeOperand.type, (unsigned long long)&varSize)) {
         TypeInfo_1414d3470 intType(3);
         if (intType.data != varSize.type.data) {
             char errBuf1[1024];
@@ -1438,7 +1448,7 @@ void BSScript__Internal__CodeTasklet::CreateArray(long long* ctx /* src: GUESS (
                 TypeInfo_1414d3470* destVar = nullptr;
                 char out1[16];
                 char out2[8];
-                bool ok = this->ResolveVariableTarget((int*)&op1.type, out2, out1, (long long*)&destVar) != 0;
+                bool ok = this->ResolveVariableTarget((int*)&destOperand.type, out2, out1, (long long*)&destVar) != 0;
                 Variable_1414d3470 newVar;
                 if (ok) {
                     if (destVar) {
@@ -1466,7 +1476,7 @@ void BSScript__Internal__CodeTasklet::CreateArray(long long* ctx /* src: GUESS (
                         }
                     }
                     if (ok) {
-                        this->AssignVariable((int*)&op1.type, (unsigned long long*)&newVar, false, false, 0);
+                        this->AssignVariable((int*)&destOperand.type, (unsigned long long*)&newVar, false, false, 0);
                     }
                 }
             }
@@ -1475,6 +1485,7 @@ void BSScript__Internal__CodeTasklet::CreateArray(long long* ctx /* src: GUESS (
 }
 
 // sub_1414d3850  name: BSScript::Internal::CodeTasklet::HandleArrayLength  // src: LE_MAP (?HandleArrayLength@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, matched by unique string "Cannot get the length of of a non-array variable")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d3850 -- BSScript::Internal::VirtualMachine / CodeTasklet array length (ArrayLength) opcode handler:
 // decode dst, src operands, resolve the source and, when it is an array variable, store the array's element count
 // (u32 at +0x10 of the array object, 0 for a null array) in dst; otherwise report
@@ -1485,12 +1496,12 @@ void BSScript__Internal__CodeTasklet::OpArrayLength(long long* stream /* src: GU
     OpcodeArg_1414d3850 src;  // src: GUESS (medium) operand source
 
     // bit counts for the operand decoder come from the tasklet's header fields
-    bool ok1 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dst.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);  // src: GUESS (medium)
-    bool ok2 = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && ok1;  // src: GUESS (medium)
+    bool dstRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&dst.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount);  // src: GUESS (medium)
+    bool srcRead = ((bool (*)(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4))BSScript_ByteCode_Argument_ReadBitStream)(&src.type, stream, (unsigned char)this->localVarBitCount, (unsigned char)this->memberVarBitCount) && dstRead;  // src: GUESS (medium)
 
     Variable_1414d3850 val;  // src: GUESS (medium) resolved source value
 
-    if (ok2 && ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &src.type, &val)) {
+    if (srcRead && ((bool (*)(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, void* param_3))BSScript_Internal_CodeTasklet_ConvertArgument)(this, &src.type, &val)) {
         if (isArrayType((unsigned)val.type.data)) {
             Struct_14149c330* arr = (Struct_14149c330*)*BSScript_Variable_AsArrayReference((unsigned int*)&val);  // src: GUESS (medium) array object
             unsigned len;  // src: GUESS (high) element count
@@ -1873,6 +1884,7 @@ unsigned long long* BSScript__Internal__CodeTasklet::CastVariant(
 }
 
 // sub_1414d54c0  name: BSScript::Internal::CodeTasklet::ConvertArgument  // src: LE_MAP (?ConvertArgument@CodeTasklet@Internal@BSScript@@ABE_NABVArgument@ByteCode@3@AAVVariable@3@@Z, matched by unique string "Argument variable "%s" was not successfully look...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414d54c0 -- serialize one Papyrus call argument (arg) into a JSON
 //   value (jsonOut), dispatched on the arg type (*arg). 0 none, 1 unresolved
 //   variable (logs an error via sprintf_s + sub_14149ab10/141499d90), 2 string,
@@ -1884,9 +1896,9 @@ unsigned long long BSScript__Internal__CodeTasklet::SerializeArg(unsigned* arg /
     unsigned long long local_res10 = 0;
     unsigned long long local_res20;
     unsigned long long jv[2];  // one 16-byte JSON value {type, payload} (retail v16/v17): callees take &jv
-    char local_838[8];
+    char fixedCopy[8];
     char serrorText[1024] /* name src: FO4_PDB */;
-    char local_428[0x420];  // retail Buffer[1056]: the narrow sprintf_s below writes up to 0x400 chars
+    char messageBuf[0x420];  // retail Buffer[1056]: the narrow sprintf_s below writes up to 0x400 chars
     u64 retVal = 1;  // src: GUESS (high) (returned 1 on success, 0 on error)
     long long payload;  // src: GUESS (medium) (value handed to the append call)
 
@@ -1897,8 +1909,8 @@ unsigned long long BSScript__Internal__CodeTasklet::SerializeArg(unsigned* arg /
     case 1:
         BSFixedString_ctor_b1040((void**)&local_res10, (void* const*)InputEvent_QUserEvent_7eed0());
         BSScript_ByteCode_Argument_GetVarName(arg, (const char**)&local_res10);
-        crt_sprintf_s_18990(local_428, 0x400, "Argument variable \"%s\" was not successfully looked up", (const char*)local_res10);
-        ((void (*)(unsigned long long, void*, int, void*, unsigned long long))BSScript_FormatError_9ab10)(*(unsigned long long*)&this->stack, local_428, 2, serrorText, 0x400);
+        crt_sprintf_s_18990(messageBuf, 0x400, "Argument variable \"%s\" was not successfully looked up", (const char*)local_res10);
+        ((void (*)(unsigned long long, void*, int, void*, unsigned long long))BSScript_FormatError_9ab10)(*(unsigned long long*)&this->stack, messageBuf, 2, serrorText, 0x400);
         ((BSScript__ErrorLogger*)*(unsigned long long*)&this->errorLogger)->RecordError(serrorText, 2);
         retVal = 0;
         BSFixedString_Release((clib::BSFixedString*)&local_res10);
@@ -1906,12 +1918,12 @@ unsigned long long BSScript__Internal__CodeTasklet::SerializeArg(unsigned* arg /
     case 2:
         BSFixedString_ctor_b1040((void**)&local_res20, (void* const*)InputEvent_QUserEvent_7eed0());
         BSScript_ByteCode_Argument_GetStringLiteral(arg, &local_res20);
-        BSFixedString_ctor_b1040((void**)local_838, (void* const*)&local_res20);  // copy from the fixed string (retail &v22)
+        BSFixedString_ctor_b1040((void**)fixedCopy, (void* const*)&local_res20);  // copy from the fixed string (retail &v22)
         jv[0] = 2;
         jv[1] = 0;
         local_res10 = 1;
-        BSScript_Variable_FromString((unsigned int*)jv, (void* const*)local_838);
-        BSFixedString_Release((clib::BSFixedString*)local_838);
+        BSScript_Variable_FromString((unsigned int*)jv, (void* const*)fixedCopy);
+        BSFixedString_Release((clib::BSFixedString*)fixedCopy);
         BSScript_Variable_Assign((unsigned long long*)jsonOut, jv);
         BSScript_Variable_Cleanup(jv);
         BSFixedString_Release((clib::BSFixedString*)&local_res20);

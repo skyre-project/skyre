@@ -11,26 +11,27 @@ float NiInterpScalar::Linear(float t, float a, float b) {
 }
 
 // sub_140f98b20  name: NiInterpScalar::AdjustBezier  // src: LE_MAP (?AdjustBezier@NiInterpScalar@@SAXMMAAMMM0MM00@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f98b20: evaluates and rescales Hermite tangents when splitting a cubic curve segment
 // static
 // body: MUDCRAB (gamebryo/nianimation/NiInterpScalar_f98b20.cpp)
-void NiInterpScalar::AdjustBezier(float y0, float t0, float* m0, float y1, float t1, float* m1, float t, float /*y: decl_audit -- the 8th argument is a float both callers store with movss at [rsp+0x38]; retail never reads the slot.*/, float* mL, float* mR) {
+void NiInterpScalar::AdjustBezier(float startValue /* src: GUESS (medium) */, float startTime /* src: GUESS (medium) */, float* startSlope /* src: GUESS (medium) */, float endValue /* src: GUESS (medium) */, float endTime /* src: GUESS (medium) */, float* endSlope /* src: GUESS (medium) */, float t, float /*y: decl_audit -- the 8th argument is a float both callers store with movss at [rsp+0x38]; retail never reads the slot.*/, float* mL, float* mR) {
     SKD_FN(140f98b20);
-    float valueChange = y1 - y0;
-    float duration = t1 - t0;
-    float durationBefore = t - t0;
-    float durationAfter = t1 - t;
+    float valueChange = endValue - startValue;
+    float duration = endTime - startTime;
+    float durationBefore = t - startTime;
+    float durationAfter = endTime - t;
     float u = durationBefore / duration;
 
     // the cubic and quadratic coefficients of the old segment
-    float c3 = -2.0f * valueChange + *m0 + *m1;
-    float c2 = 3.0f * valueChange - 2.0f * *m0 - *m1;
+    float cubicTerm = -2.0f * valueChange + *startSlope + *endSlope;
+    float quadraticTerm = 3.0f * valueChange - 2.0f * *startSlope - *endSlope;
 
     // the slope at the new key, per unit of time, then scaled to each side
-    *mL = ((3.0f * c3 * u + 2.0f * c2) * u + *m0) / duration;
+    *mL = ((3.0f * cubicTerm * u + 2.0f * quadraticTerm) * u + *startSlope) / duration;
     *mR = *mL * durationAfter;
     *mL *= durationBefore;
 
-    *m0 *= durationBefore / duration;
-    *m1 *= durationAfter / duration;
+    *startSlope *= durationBefore / duration;
+    *endSlope *= durationAfter / duration;
 }

@@ -439,11 +439,11 @@ bhkRefObject* bhkListShape::Construct(void* initArg /* src: GUESS (low) */) {
 }
 
 // sub_141069ad0  name: bhkListShape::~bhkListShape  // src: COMMONLIB (vtable slot 0x0: ~bhkListShape() override)
-// sub_141069ad0: calls sub_1410b4ac0(a1); if (a2 & 1) sub_1415a743c(a1, 0x30); returns a1.
-bhkListShape* bhkListShape::DeletingDtor(unsigned int a2) {
+// sub_141069ad0: calls sub_1410b4ac0(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x30); returns a1.
+bhkListShape* bhkListShape::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141069ad0);
     ((void (*)(void*))bhkListShape_ScalarDeletingDtor)(this);
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x30u);
     return this;
 }
@@ -466,6 +466,7 @@ long long bhkListShape::LoadBinary_1410b44e0(NiStream* stream /* src: GUESS (hig
 }
 
 // sub_1410b4580  name: bhkListShape::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410b4580: rebuild self's pointer array from the stream's source list under a TLS tag, then finalize via sub_141082d50.
 void bhkListShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410b4580);
@@ -478,8 +479,8 @@ void bhkListShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     arr->unk10 = 0;
     int cap = arr->unk14;  // src: GUESS (medium)
     if (cap >= 0) {
-        unsigned n8 = (cap & 0x3fffffff) * 8;  // src: GUESS (low)
-        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, arr->unk08, n8);
+        unsigned bufBytes = (cap & 0x3fffffff) * 8;  // src: GUESS (low)
+        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, arr->unk08, bufBytes);
     }
     arr->unk08 = 0;
     arr->unk14 = 0x80000000u;
@@ -546,90 +547,91 @@ long long bhkListShape::RegisterStreamables_1410b4730(NiStream* stream /* src: G
 }
 
 // sub_1410b47c0  name: bhkListShape::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Swaps a record's buffers with temporaries, runs the dispatch chain, then frees the buffers via the allocator vtable.
 long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
     SKD_FN(1410b47c0);
     try {
-        int v22[2];
-        Struct_1410b47c0_rec* rec = (Struct_1410b47c0_rec*)this->CreateCinfo((bool*)v22);  // src: GUESS (medium)
-        // splitlocal_fix: retail stack record rsp+0x38..0x44 {v16 +0x0, v17 +0x8} as ONE object (were separate locals)
+        int cinfoFlags[2];
+        Struct_1410b47c0_rec* rec = (Struct_1410b47c0_rec*)this->CreateCinfo((bool*)cinfoFlags);  // src: GUESS (medium)
+        // splitlocal_fix: retail stack record rsp+0x38..0x44 {savedPtrA +0x0, savedCountA +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v16[0x8 + 0x20];
         using slf_v16_t0 = long long;
-        slf_v16_t0& v16 = *reinterpret_cast<slf_v16_t0*>(slf_v16 + 0x8 + 0x0);
-        static_assert(sizeof(slf_v16_t0) <= 0x8, "splitlocal_fix: v16 overruns its retail slot");
+        slf_v16_t0& savedPtrA = *reinterpret_cast<slf_v16_t0*>(slf_v16 + 0x8 + 0x0);
+        static_assert(sizeof(slf_v16_t0) <= 0x8, "splitlocal_fix: savedPtrA overruns its retail slot");
         using slf_v16_t1 = int;
-        slf_v16_t1& v17 = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x8 + 0x8);
-        static_assert(sizeof(slf_v16_t1) <= 0x4, "splitlocal_fix: v17 overruns its retail slot");
-        v16 = 0;
-        v17 = 0;
-        // slf_extend: v18 [rsp+0x44] = record slf_v16 + 0xc (retail); was a stand-alone local outside the record
+        slf_v16_t1& savedCountA = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x8 + 0x8);
+        static_assert(sizeof(slf_v16_t1) <= 0x4, "splitlocal_fix: savedCountA overruns its retail slot");
+        savedPtrA = 0;
+        savedCountA = 0;
+        // slf_extend: savedCapA [rsp+0x44] = record slf_v16 + 0xc (retail); was a stand-alone local outside the record
         using slf_v16_t2 = int;
-        slf_v16_t2& v18 = *reinterpret_cast<slf_v16_t2*>(slf_v16 + 0x8 + 0xc);
-        static_assert(sizeof(slf_v16_t2) <= 0x4, "slf_extend: v18 overruns its retail slot");
-        v18 = 0x80000000;
+        slf_v16_t2& savedCapA = *reinterpret_cast<slf_v16_t2*>(slf_v16 + 0x8 + 0xc);
+        static_assert(sizeof(slf_v16_t2) <= 0x4, "slf_extend: savedCapA overruns its retail slot");
+        savedCapA = 0x80000000;
         char* buf = (char*)rec->unk08;  // src: GUESS (medium)
         rec->unk08 = 0;
-        // slf_extend: v19 [rsp+0x48] = record slf_v16 + 0x10 (retail); was a stand-alone local outside the record
+        // slf_extend: savedBufPtr [rsp+0x48] = record slf_v16 + 0x10 (retail); was a stand-alone local outside the record
         using slf_v16_t3 = long long;
-        slf_v16_t3& v19 = *reinterpret_cast<slf_v16_t3*>(slf_v16 + 0x8 + 0x10);
-        static_assert(sizeof(slf_v16_t3) <= 0x8, "slf_extend: v19 overruns its retail slot");
-        v19 = (long long)buf;
-        int v24 = rec->unk10;
-        int v6 = v24;
+        slf_v16_t3& savedBufPtr = *reinterpret_cast<slf_v16_t3*>(slf_v16 + 0x8 + 0x10);
+        static_assert(sizeof(slf_v16_t3) <= 0x8, "slf_extend: savedBufPtr overruns its retail slot");
+        savedBufPtr = (long long)buf;
+        int elemCount = rec->unk10;
+        int elemCountSaved = elemCount;
         rec->unk10 = 0;
-        // slf_extend: v20 [rsp+0x50] = record slf_v16 + 0x18 (retail); was a stand-alone local outside the record
+        // slf_extend: savedCountB [rsp+0x50] = record slf_v16 + 0x18 (retail); was a stand-alone local outside the record
         using slf_v16_t4 = int;
-        slf_v16_t4& v20 = *reinterpret_cast<slf_v16_t4*>(slf_v16 + 0x8 + 0x18);
-        static_assert(sizeof(slf_v16_t4) <= 0x4, "slf_extend: v20 overruns its retail slot");
-        v20 = v6;
-        int v7 = rec->unk14;
+        slf_v16_t4& savedCountB = *reinterpret_cast<slf_v16_t4*>(slf_v16 + 0x8 + 0x18);
+        static_assert(sizeof(slf_v16_t4) <= 0x4, "slf_extend: savedCountB overruns its retail slot");
+        savedCountB = elemCountSaved;
+        int savedCapB = rec->unk14;
         rec->unk14 = 0x80000000;
-        // slf_extend: v21 [rsp+0x54] = record slf_v16 + 0x1c (retail); was a stand-alone local outside the record
+        // slf_extend: savedCapCopy [rsp+0x54] = record slf_v16 + 0x1c (retail); was a stand-alone local outside the record
         using slf_v16_t5 = int;
-        slf_v16_t5& v21 = *reinterpret_cast<slf_v16_t5*>(slf_v16 + 0x8 + 0x1c);
-        static_assert(sizeof(slf_v16_t5) <= 0x4, "slf_extend: v21 overruns its retail slot");
-        v21 = v7;
-        long long v8 = rec->unk18;
-        rec->unk18 = v16;
-        v16 = v8;
+        slf_v16_t5& savedCapCopy = *reinterpret_cast<slf_v16_t5*>(slf_v16 + 0x8 + 0x1c);
+        static_assert(sizeof(slf_v16_t5) <= 0x4, "slf_extend: savedCapCopy overruns its retail slot");
+        savedCapCopy = savedCapB;
+        long long savedDataPtr = rec->unk18;
+        rec->unk18 = savedPtrA;
+        savedPtrA = savedDataPtr;
         int t = rec->unk20;
-        rec->unk20 = v17;
-        v17 = t;
+        rec->unk20 = savedCountA;
+        savedCountA = t;
         t = rec->unk24;
-        rec->unk24 = v18;
-        v18 = t;
+        rec->unk24 = savedCapA;
+        savedCapA = t;
         if (stream->saveLittleEndian != 1) {
-            int v9 = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
-            ByteSwapDWordArray((long long)rec, v9, (__m128i*)&rec->unk18);
-            ByteSwapDWordArray((long long)rec, v9, (__m128i*)&rec->unk08);
+            int swapCount = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
+            ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->unk18);
+            ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->unk08);
         }
-        unsigned v23 = v24;
+        unsigned writeCount = elemCount;
         NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
-        v24 = 4;
-        *(int*)&out->_absoluteCurrentPos += (((int (*)(char*, unsigned int*, int, int*, int))out->_writeFn))((char*)out, &v23, 4, &v24, 1);
-        for (unsigned i = 0; i < v23; ++i) {
+        elemCount = 4;
+        *(int*)&out->_absoluteCurrentPos += (((int (*)(char*, unsigned int*, int, int*, int))out->_writeFn))((char*)out, &writeCount, 4, &elemCount, 1);
+        for (unsigned i = 0; i < writeCount; ++i) {
             Struct_1410b47c0_child* child = (Struct_1410b47c0_child*)*(char**)(buf + 8LL * (int)i);  // src: GUESS (low)
-            NiObject* v13;
+            NiObject* linkObj;
             if (child)
-                v13 = (NiObject*)child->unk10;
+                linkObj = (NiObject*)child->unk10;
             else
-                v13 = 0;
-            stream->SaveLinkID(v13);
+                linkObj = 0;
+            stream->SaveLinkID(linkObj);
         }
         this->bhkShape::SaveBinary(stream);
-        long long result = SaveHkArrayUInt32(stream, &v16);
+        long long result = SaveHkArrayUInt32(stream, &savedPtrA);
         if (stream->saveLittleEndian != 1) {
-            int v15 = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
-            ByteSwapDWordArray((long long)rec, v15, (__m128i*)&rec->unk18);
-            ByteSwapDWordArray((long long)rec, v15, (__m128i*)&rec->unk08);
+            int swapCountB = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
+            ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->unk18);
+            ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->unk08);
         }
-        v17 = 0;
-        if (v18 >= 0)
-            result = ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, (void*)v16, 4 * v18);
-        v16 = 0;
-        v18 = 0x80000000;
-        if (v7 >= 0)
-            return ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, buf, 8 * v7);
+        savedCountA = 0;
+        if (savedCapA >= 0)
+            result = ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, (void*)savedPtrA, 4 * savedCapA);
+        savedPtrA = 0;
+        savedCapA = 0x80000000;
+        if (savedCapB >= 0)
+            return ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, buf, 8 * savedCapB);
         return result;
     } catch (...) {
         throw;
@@ -752,59 +754,60 @@ void bhkListShape::Init_1410b4e40(char* ctorArgs /* src: GUESS (low) */) {
 }
 
 // sub_1410b4ff0  name: bhkListShape::LoadCInfo  // src: GUESS (confidence: high) (by vtable slot: slot 0x2d of bhkSerializable; 2 of 2 other sourced functions in this slot have the name)
-// sub_1410b4ff0: serialize 7 4-byte fields through stream at a2+0x298
-unsigned int bhkListShape::LoadCInfo(NiStream* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1410b4ff0: serialize 7 4-byte fields through stream at inStream+0x298
+unsigned int bhkListShape::LoadCInfo(NiStream* inStream /* src: GUESS (medium) */) {
     SKD_FN(1410b4ff0);
     int ioLen0;  // src: GUESS (low)
     int ioLen1;  // src: GUESS (low)
-    int field2 = 0;  // src: GUESS (low)
-    int field3 = 0;  // src: GUESS (low)
-    NiBinaryStream* stream0 = a2->iStr;  // src: GUESS (medium)
+    int firstWord = 0;  // src: GUESS (low)
+    int secondWord = 0;  // src: GUESS (low)
+    NiBinaryStream* stream0 = inStream->iStr;  // src: GUESS (medium)
     int startPos = stream0->tell();  // src: GUESS (medium)
     bhkSerializable* fieldBuf = (bhkSerializable*)this->CreateCinfo((bool*)&ioLen0);  // src: GUESS (low)
 
-    NiBinaryStream* streamBuf = a2->iStr;  // src: GUESS (medium)
+    NiBinaryStream* streamBuf = inStream->iStr;  // src: GUESS (medium)
     ioLen1 = 4;
     int bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, fieldBuf, 4, &ioLen1, 1);  // src: GUESS (medium)
     ioLen0 = 4;
     *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = a2->iStr;
+    streamBuf = inStream->iStr;
     bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &ioLen1, 4, &ioLen0, 1);
     ioLen0 = 4;
     *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = a2->iStr;
-    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &field2, 4, &ioLen0, 1);
+    streamBuf = inStream->iStr;
+    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &firstWord, 4, &ioLen0, 1);
     ioLen0 = 4;
     *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = a2->iStr;
-    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &field3, 4, &ioLen0, 1);
+    streamBuf = inStream->iStr;
+    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &secondWord, 4, &ioLen0, 1);
     ioLen0 = 4;
     *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = a2->iStr;
+    streamBuf = inStream->iStr;
     bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &ioLen1, 4, &ioLen0, 1);
     ioLen0 = 4;
     *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = a2->iStr;
-    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &field2, 4, &ioLen0, 1);
+    streamBuf = inStream->iStr;
+    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &firstWord, 4, &ioLen0, 1);
     ioLen0 = 4;
     *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    streamBuf = a2->iStr;
-    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &field3, 4, &ioLen0, 1);
+    streamBuf = inStream->iStr;
+    bytesDone = (((int (*)(void*, void*, int, int*, int))streamBuf->_readFn))(streamBuf, &secondWord, 4, &ioLen0, 1);
     *(int*)&streamBuf->_absoluteCurrentPos += bytesDone;
 
-    NiBinaryStream* streamEnd = a2->iStr;  // src: GUESS (low)
+    NiBinaryStream* streamEnd = inStream->iStr;  // src: GUESS (low)
     return (int)streamEnd->tell() - startPos;
 }
 
 // sub_1410b5190  name: bhkListShape::CopyMembers  // src: LE_MAP (by vtable slot, confidence: high: slot 0x32 of bhkShape; 6 of 6 other sourced functions in this slot have the name)
 // sub_1410b5190: iterate container from vfunc+0x178; replace entries via vfuncs +0x1a8/+0xb8; tail-call sub_141082e70.
-void bhkListShape::CopyMembers(bhkListShape* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */) {
+void bhkListShape::CopyMembers(bhkListShape* otherList /* src: GUESS (low) */, void* cloneContext /* src: GUESS (low) */) {
     SKD_FN(1410b5190);
     int entryIndex = 0;  // src: GUESS (medium)
     char containerOut;  // src: GUESS (low) out-param for the container getter
@@ -817,16 +820,16 @@ void bhkListShape::CopyMembers(bhkListShape* arg2 /* src: GUESS (low) */, void* 
                 bhkShape* child = (bhkShape*)entry->unk10;  // src: GUESS (medium)
                 if (child) {
                     // replace the child with its substitute unless the vfunc +0x1a8 check accepts it
-                    if (!((unsigned char (*)(void*, void*))(*(bhkShape_vtbl**)child)->CanShare)(child, arg3))
+                    if (!((unsigned char (*)(void*, void*))(*(bhkShape_vtbl**)child)->CanShare)(child, cloneContext))
                         *(long long*)(byteOffset + container->unk08) =
-                            ((Struct_1410b5190_arg3*)(child->CreateClone(arg3)))->unk10;
+                            ((Struct_1410b5190_arg3*)(child->CreateClone(cloneContext)))->unk10;
                 }
             }
             ++entryIndex;
             byteOffset += 8;
         } while (entryIndex < container->unk10);
     }
-    this->bhkShape::CopyMembers(arg2, arg3);
+    this->bhkShape::CopyMembers(otherList, cloneContext);
 }
 
 // sub_1410b5250  name: bhkListShape::CanShare  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x35 of bhkShape; the LE vtable of the class has 51 slots, here 55; between two slots with known names the same number is open, and this is the function there)

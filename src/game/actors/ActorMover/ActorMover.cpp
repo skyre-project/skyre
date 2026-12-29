@@ -465,7 +465,7 @@ bool ActorMover::SetGoal(TESObjectREFR* obj /* src: GUESS (medium) */, float f /
 }
 
 // sub_140790310  name: ActorMover::SetStaticPath  // src: LE_MAP (?SetStaticPath@ActorMover@@QAE_NABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@AAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-__int64 ActorMover::SetStaticPath(char* arg2 /* src: GUESS (low) */, char** outPtr /* src: GUESS (low) */) {
+__int64 ActorMover::SetStaticPath(char* pathData /* src: GUESS (low) */, char** outPtr /* src: GUESS (low) */) {
     SKD_FN(140790310);
     unsigned char result = 0;  // src: GUESS (medium) returned success flag
     RefHold holdRef;  // src: GUESS (medium) releases the counted reference on scope exit
@@ -477,10 +477,10 @@ __int64 ActorMover::SetStaticPath(char* arg2 /* src: GUESS (low) */, char** outP
     if (obj) {
         IMovementSetGoal* queryResult = (IMovementSetGoal*)(char*)((IMovementControllerRegisterInterface*)obj)->GetInterface_3((void*)IMovementSetGoal_TypeString);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
         if (queryResult) {
-            BSPathing_MakeSimpleRequestFromPath(BSPathing_pInstance, arg2, outPtr);
+            BSPathing_MakeSimpleRequestFromPath(BSPathing_pInstance, pathData, outPtr);
             if (*outPtr) {
                 BSPathingRequest_SetActorAvoidanceParametersNoActor(*outPtr);
-                queryResult->SetPath(arg2, outPtr);
+                queryResult->SetPath(pathData, outPtr);
                 result = 1;
             }
         }

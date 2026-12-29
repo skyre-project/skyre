@@ -74,10 +74,10 @@ long long bhkCharControllerShape::Init(void* src /* src: GUESS (low) */) {
 
 // sub_1410c91d0  name: bhkCharControllerShape::~bhkCharControllerShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkCharControllerShape, by order between named slots)
 // sub_1410c91d0: call sub_1410ae250(this, flags); if (flags & 1) sub_1415a743c(this, 0x28); return this.
-bhkCharControllerShape* bhkCharControllerShape::DeletingDtor(unsigned int a2) {
+bhkCharControllerShape* bhkCharControllerShape::DeletingDtor(unsigned int freeFlags /* src: GUESS (high) */) {
     SKD_FN(1410c91d0);
-    unsigned char deleteFlags = a2;  // src: GUESS (confidence: medium)
-    bhkConvexVerticesShape_dtor_ae250(this, a2);
+    unsigned char deleteFlags = freeFlags;  // src: GUESS (confidence: medium)
+    bhkConvexVerticesShape_dtor_ae250(this, freeFlags);
     if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
     return this;

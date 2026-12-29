@@ -44,6 +44,7 @@ __forceinline void CopyEntryValue(Entry* dst, const Entry* src) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140fd2b20(ScatterTable* self) {
     uint32_t oldCap = self->capacity;
     Entry* oldTable = self->table;
@@ -78,12 +79,12 @@ extern "C" void sub_140fd2b20(ScatterTable* self) {
             do {
                 --oldCap;
                 if (cur->next) {
-                    unsigned h1;
-                    BSCRC32_GenerateCRC_e2240(&h1, cur->key, 0);
+                    unsigned hash;
+                    BSCRC32_GenerateCRC_e2240(&hash, cur->key, 0);
                     Entry* tbl = self->table;
                     if (tbl) {
                         uint32_t mask = self->capacity - 1;
-                        Entry* target = &tbl[h1 & mask];
+                        Entry* target = &tbl[hash & mask];
                         if (!target->next) {
                             *target = *cur;
                             target->next = self->sentinel;
@@ -103,9 +104,9 @@ extern "C" void sub_140fd2b20(ScatterTable* self) {
                                 self->freeCount = fc - 1;
                             }
 
-                            unsigned h2;
-                            BSCRC32_GenerateCRC_e2240(&h2, target->key, 0);
-                            Entry* natural = &tbl[h2 & (self->capacity - 1)];
+                            unsigned homeHash;
+                            BSCRC32_GenerateCRC_e2240(&homeHash, target->key, 0);
+                            Entry* natural = &tbl[homeHash & (self->capacity - 1)];
                             if (target == natural) {
                                 CopyEntryValue(freeSlot, cur);
                                 freeSlot->next = target->next;

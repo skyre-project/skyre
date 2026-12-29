@@ -196,6 +196,7 @@ __int64 TransitionState::SetTarget(s64* newRef /* src: GUESS (medium) */, float 
 }
 
 // sub_1405591d0  name: TransitionState::Update  // src: LE_MAP (?Update@TransitionState@@MAEXAAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0x3 of TransitionState)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405591d0: interpolates quaternion rotation and translation onto a node and updates completion pointer
 void TransitionState::Update_1405591d0(void* outRef__p) {
     SKD_FN(1405591d0);
@@ -231,22 +232,22 @@ void TransitionState::Update_1405591d0(void* outRef__p) {
 
         float* dst = (float*)node.ptr;  // src: GUESS (medium)
         float x = q.f[1];  // src: GUESS (low)
-        float x2 = x * 2.0f;  // src: GUESS (low)
+        float xDouble = x * 2.0f;  // src: GUESS (low)
         float y = q.f[2];  // src: GUESS (low)
-        float y2 = y * 2.0f;  // src: GUESS (low)
+        float yDouble = y * 2.0f;  // src: GUESS (low)
         float z = q.f[3];  // src: GUESS (low)
-        float z2 = z * 2.0f;  // src: GUESS (low)
+        float zDouble = z * 2.0f;  // src: GUESS (low)
         float w = q.f[0];  // src: GUESS (low)
 
-        float wx = w * x2;  // src: GUESS (low)
-        float wy = w * y2;  // src: GUESS (low)
-        float wz = w * z2;  // src: GUESS (low)
-        float xx = x * x2;  // src: GUESS (low)
-        float xy = x * y2;  // src: GUESS (low)
-        float xz = x * z2;  // src: GUESS (low)
-        float yy = y * y2;  // src: GUESS (low)
-        float yz = y * z2;  // src: GUESS (low)
-        float zz = z * z2;  // src: GUESS (low)
+        float wx = w * xDouble;  // src: GUESS (low)
+        float wy = w * yDouble;  // src: GUESS (low)
+        float wz = w * zDouble;  // src: GUESS (low)
+        float xx = x * xDouble;  // src: GUESS (low)
+        float xy = x * yDouble;  // src: GUESS (low)
+        float xz = x * zDouble;  // src: GUESS (low)
+        float yy = y * yDouble;  // src: GUESS (low)
+        float yz = y * zDouble;  // src: GUESS (low)
+        float zz = z * zDouble;  // src: GUESS (low)
 
         ((NiAVObject*)dst)->local.rotate.entry[0][0] = 1.0f - (zz + yy);
         ((NiAVObject*)dst)->local.rotate.entry[1][0] = xy + wz;

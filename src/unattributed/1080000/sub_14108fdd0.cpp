@@ -23,10 +23,10 @@ struct Struct_14108fdd0_obj {
 };
 static_assert(sizeof(Struct_14108fdd0_obj) == 0x20, "Struct_14108fdd0_obj layout");
 }
-extern "C" int sub_14108fdd0(Struct_14108fdd0_self* self, Opaque_14108fdd0_a2* a2 /* src: GUESS (low) */) {
+extern "C" int sub_14108fdd0(Struct_14108fdd0_self* self, Opaque_14108fdd0_a2* buffer /* src: GUESS (low) */) {
     Struct_14108fdd0_obj* obj = (Struct_14108fdd0_obj*)self->unk2A0;
     int count = 0x40;  // src: GUESS (medium) in/out count passed by pointer, starts at 0x40
-    int result = (((int (*)(void*, void*, int, int*, int))obj->unk18))(obj, a2, 0x40, &count, 1);  // src: GUESS (medium)
+    int result = (((int (*)(void*, void*, int, int*, int))obj->unk18))(obj, buffer, 0x40, &count, 1);  // src: GUESS (medium)
     obj->unk08 += result;
     return result;
 }

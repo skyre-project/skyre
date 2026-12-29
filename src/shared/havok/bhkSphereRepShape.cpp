@@ -11,10 +11,10 @@ extern "C" int DAT_1433378c8;
 
 // sub_1402f9620  name: bhkSphereRepShape::~bhkSphereRepShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkSphereRepShape, by order between named slots)
 // sub_1402f9620: call sub_141083b90; if (flags & 1) sub_1415a743c(this, 0x28); return this
-bhkSphereRepShape* bhkSphereRepShape::DeletingDtor_1402f9620(unsigned int a2) {
+bhkSphereRepShape* bhkSphereRepShape::DeletingDtor_1402f9620(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f9620);
     bhkSphereRepShape_dtor_83b90(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28u);
     return this;
 }

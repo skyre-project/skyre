@@ -52,6 +52,7 @@ extern "C" bool sub_140ce0d50(void* arr, unsigned int want, unsigned int front, 
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" bool BSTArray_resize_9ee30(void* self, unsigned int n);  // 14039ee30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14039d0e0(Struct_14039d0e0_dstTable* dstTable /* src: GUESS (medium) */, Struct_14039d0e0_srcTable* srcTable /* src: GUESS (medium) */) {
     unsigned long long recordIdx = 0;  // src: GUESS (low)
     if (dstTable->unk20) {
@@ -87,17 +88,17 @@ extern "C" long long sub_14039d0e0(Struct_14039d0e0_dstTable* dstTable /* src: G
     }
     if (srcTable->unk18) {
         do {
-            unsigned long long v16 = 8 * recordIdx;  // src: GUESS (low)
-            char* s = *(char**)((char*)srcTable->unk08 + v16);  // src: GUESS (medium)
-            u64 v17 = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (low)
+            unsigned long long byteOffset = 8 * recordIdx;  // src: GUESS (low)
+            char* s = *(char**)((char*)srcTable->unk08 + byteOffset);  // src: GUESS (medium)
+            u64 length = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (low)
             do
-                ++v17;
-            while (s[v17]);
+                ++length;
+            while (s[length]);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* v18 = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, v17 + 1, 0, false);  // src: GUESS (low)
-            strcpy_s(v18, v17 + 1, s);
-            *(char**)((char*)dstTable->unk08 + v16) = v18;
+            char* newName = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, length + 1, 0, false);  // src: GUESS (low)
+            strcpy_s(newName, length + 1, s);
+            *(char**)((char*)dstTable->unk08 + byteOffset) = newName;
             recordIdx = (unsigned)(recordIdx + 1);
         } while ((unsigned)recordIdx < srcTable->unk18);
     }

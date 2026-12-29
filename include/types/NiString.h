@@ -48,7 +48,7 @@ struct NiString {
     SKD_METHOD long long FindReverse(char searchChar /* src: GUESS (medium) */); // sub_14156be60
     SKD_METHOD __int64 FindOneOf(const char* charSet /* src: GUESS (medium) */, unsigned int startOffset /* src: GUESS (medium) */); // sub_14156beb0
     SKD_METHOD char** Right(char** outPtr /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_14156c160
-    SKD_METHOD unsigned long long* sub_14156e0a0(char a2); // sub_14156e0a0
+    SKD_METHOD unsigned long long* sub_14156e0a0(char appendChar /* src: GUESS (medium) */); // sub_14156e0a0
     SKD_METHOD void CopyOnWrite(char force /* src: GUESS (medium) */); // sub_14156e950
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

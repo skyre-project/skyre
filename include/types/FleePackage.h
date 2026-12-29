@@ -120,7 +120,7 @@ struct FleePackage : public TESPackage {
     uint8_t busehorse[4];                     // 114  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) FleePackage::busehorse (last flag saved before the two handles in both games)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FleePackage* Construct(TESForm* target /* src: GUESS (high) */, Opaque_1407b9ad0_arg3* arg3 /* src: GUESS (low) */, Opaque_1407b9ad0_arg4* arg4 /* src: GUESS (low) */);           // sub_1407b9ad0
+    SKD_METHOD FleePackage* Construct(TESForm* target /* src: GUESS (high) */, Opaque_1407b9ad0_arg3* cell /* src: GUESS (low) */, Opaque_1407b9ad0_arg4* destinationCell /* src: GUESS (low) */);           // sub_1407b9ad0
     SKD_METHOD unsigned int SetRefFleeTo(TESObjectREFR* refr /* src: GUESS (medium) */);        // sub_1407bad70
     SKD_METHOD long long SetTeleportDoor(TESObjectREFR* ref /* src: GUESS (medium) */);    // sub_1407bb140
     SKD_METHOD char* CreateAvoidNodeArray();            // sub_1407bb190

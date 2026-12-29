@@ -215,12 +215,12 @@ void* ValueModifierEffect::ModifyOnUpdate(float delta /* src: GUESS (high) */) {
 }
 
 // sub_1405e73c0  name: ValueModifierEffect::Update  // src: COMMONLIB (vtable slot 0x4: void Update(float a_delta) override)
-// sub_1405e73c0: if vcall+0xE0(self) then vcall+0xE8(self, a2); then sub_1405bd8f0(self, a2) (tail call).
-void ValueModifierEffect::Update(float a2) {
+// sub_1405e73c0: if vcall+0xE0(self) then vcall+0xE8(self, deltaTime); then sub_1405bd8f0(self, deltaTime) (tail call).
+void ValueModifierEffect::Update(float deltaTime /* src: GUESS (high) */) {
     SKD_FN(1405e73c0);
     if (this->ShouldModifyOnUpdate())
-        this->ModifyOnUpdate(a2);  // retail: xmm1 = a2
-    ((DetectLifeEffect*)this)->Update_1405bd8f0(a2);
+        this->ModifyOnUpdate(deltaTime);  // retail: xmm1 = deltaTime
+    ((DetectLifeEffect*)this)->Update_1405bd8f0(deltaTime);
 }
 
 // sub_1405e7430  name: ValueModifierEffect::ModifyOnFinish  // src: COMMONLIB (vtable slot 0x1f: virtual void ModifyOnFinish(Actor* a_caster, Actor* a_target, float a_value))

@@ -519,6 +519,7 @@ __forceinline void announceVisual(ActiveEffectView* self, char* targetRef, bool 
 }
 
 // sub_1405baa30  name: ActiveEffect::ActiveEffect  // src: FO4_PDB (ActiveEffect::ActiveEffect, vtref sim 0.81)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405baa30 -- ActiveEffect constructor
 ActiveEffect* ActiveEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* source /* src: GUESS (medium) */) {
     SKD_FN(1405baa30);
@@ -550,13 +551,13 @@ ActiveEffect* ActiveEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_P
     this->magnitude = EffectItem_GetMagnitude(source);
 
     EffectSetting* effData = (EffectSetting*)((Struct_1405baa30_source*)source)->unk10;  // src: GUESS (medium) (source's data block)
-    float f8 = 0.0f;  // src: GUESS (low) (scratch float)
-    float f9;  // src: GUESS (low) (base magnitude)
+    float taperValue = 0.0f;  // src: GUESS (low) (scratch float)
+    float taperTime;  // src: GUESS (low) (base magnitude)
     if ((effData->data.flags & 0x600) == 0)
-        f9 = effData->data.taperDuration;
+        taperTime = effData->data.taperDuration;
     else
-        f9 = 0.0f;
-    this->duration = (float)EffectItem_GetDuration(source) + f9;
+        taperTime = 0.0f;
+    this->duration = (float)EffectItem_GetDuration(source) + taperTime;
 
     unsigned eff;  // src: GUESS (low) (form id of ref)
     unsigned local_res10;  // src: GUESS (low) (out value of lookup)
@@ -579,8 +580,8 @@ ActiveEffect* ActiveEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_P
     unsigned mflags = mgef->data.flags;  // src: GUESS (medium) (magic effect flags)
     if (!test_bit1(mflags)) {
         if ((mflags & 0x600) == 0)
-            f8 = mgef->data.taperDuration;
-        if (fabsf(f8) > 0.0001f) {
+            taperValue = mgef->data.taperDuration;
+        if (fabsf(taperValue) > 0.0001f) {
             flags &= ~0x200u;
             goto set_flags;
         }
@@ -980,6 +981,7 @@ uint64_t ActiveEffect::GetVisualsTarget_1405bb070() {
 }
 
 // sub_1405bb470  name: ActiveEffect::EvaluateConditions  // src: LE_MAP (?EvaluateConditions@ActiveEffect@@QAEXM_N@Z, matched by call graph: the one unmatched callee of a matched caller)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405bb470: ActiveEffect time-sliced check -- once per whole step of the (lazily initialised) scale
 // factor, or when forced, asks the caster's magic target whether a displace effect is applicable and caches
 // the result in the state word at +0x80 (-1 = no target / invalid).
@@ -1014,9 +1016,9 @@ void ActiveEffect::EvaluateConditions_1405bb470(float delta /* src: GUESS (mediu
     // unforced calls only proceed when the step crosses a whole scale boundary
     if (!force) {
         float cur = this->elapsedSeconds;  // src: GUESS (medium)
-        float f1 = floorf(cur * g_ActiveEffect_EvaluateConditions_bb470_float);
-        float f2 = floorf((cur + delta) * g_ActiveEffect_EvaluateConditions_bb470_float);
-        if (f1 == f2)
+        float startStep = floorf(cur * g_ActiveEffect_EvaluateConditions_bb470_float);
+        float endStep = floorf((cur + delta) * g_ActiveEffect_EvaluateConditions_bb470_float);
+        if (startStep == endStep)
             return;
     }
 
@@ -1029,8 +1031,8 @@ void ActiveEffect::EvaluateConditions_1405bb470(float delta /* src: GUESS (mediu
     TESObjectREFR* r = t->GetTargetStatsObject();  // src: GUESS (low)
     int result = 0;  // src: GUESS (medium)
     if (TESCondition_IsTrue_a6e20(&owner->conditions, r, ref.p)) {
-        MagicTarget* t2 = this->target;  // src: GUESS (medium)
-        if (!t2) {
+        MagicTarget* displaceTarget = this->target;  // src: GUESS (medium)
+        if (!displaceTarget) {
             result = 1;
         } else {
             FindAppropriateDisplaceEffect v;
@@ -1038,7 +1040,7 @@ void ActiveEffect::EvaluateConditions_1405bb470(float delta /* src: GUESS (mediu
             v.f08 = this->displacementSpell;
             v.f10 = this->spell;
             v.flag = 0;
-            t2->VisitEffects((SkyrimVM__EffectEventRelayFunctor*)&v);
+            displaceTarget->VisitEffects((SkyrimVM__EffectEventRelayFunctor*)&v);
             if (!v.flag)
                 result = 1;
         }
@@ -1358,10 +1360,11 @@ void ActiveEffect::UpdateEffect(float delta /* src: GUESS (high) */) {
 }
 
 // sub_1405bb950  name: ActiveEffect::EnableAudioVisuals  // src: FO4_PDB (ActiveEffect::EnableAudioVisuals; confidence: medium; stands at the same place in 1 paired function; size 1.29)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int ActiveEffect::EnableAudioVisuals(char* b) {
     SKD_FN(1405bb950);
     char* a = (char*)this;
-    unsigned int t1 = *(unsigned int*)(a + 0x7c);
-    *(unsigned int*)(a + 0x7c) = (((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(t1 & 0xfffffffbu) : (unsigned int)(t1 | 0x4u)) & 0xfffffffdu) : (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(t1 & 0xfffffffbu) : (unsigned int)(t1 | 0x4u)) | 0x2u)) & 0xfffffff7u) : (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(t1 & 0xfffffffbu) : (unsigned int)(t1 | 0x4u)) & 0xfffffffdu) : (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(t1 & 0xfffffffbu) : (unsigned int)(t1 | 0x4u)) | 0x2u)) | 0x8u));
-    return (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(t1 & 0xfffffffbu) : (unsigned int)(t1 | 0x4u)) & 0xfffffffdu) : (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(t1 & 0xfffffffbu) : (unsigned int)(t1 | 0x4u)) | 0x2u)) & 0xfffffff7u);
+    unsigned int oldFlags = *(unsigned int*)(a + 0x7c);
+    *(unsigned int*)(a + 0x7c) = (((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(oldFlags & 0xfffffffbu) : (unsigned int)(oldFlags | 0x4u)) & 0xfffffffdu) : (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(oldFlags & 0xfffffffbu) : (unsigned int)(oldFlags | 0x4u)) | 0x2u)) & 0xfffffff7u) : (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(oldFlags & 0xfffffffbu) : (unsigned int)(oldFlags | 0x4u)) & 0xfffffffdu) : (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(oldFlags & 0xfffffffbu) : (unsigned int)(oldFlags | 0x4u)) | 0x2u)) | 0x8u));
+    return (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(oldFlags & 0xfffffffbu) : (unsigned int)(oldFlags | 0x4u)) & 0xfffffffdu) : (unsigned int)((((unsigned char)(unsigned long long)(b) != 0) ? (unsigned int)(oldFlags & 0xfffffffbu) : (unsigned int)(oldFlags | 0x4u)) | 0x2u)) & 0xfffffff7u);
 }

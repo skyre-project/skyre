@@ -259,6 +259,7 @@ __forceinline void relObj(char* o) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */, char* mesh /* src: GUESS (medium) */, BSNavmeshObstacleUndoData* block /* src: GUESS (medium) */, clib::BSTArray<void>* borders /* src: GUESS (medium) */) {
     *(char**)&self_->navmesh = mesh;
     *(char**)&self_->unk50 = (char*)block;
@@ -281,27 +282,27 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
         Struct_14124c220_t* t = (Struct_14124c220_t*)&((Struct_BSNavmesh_triangles_data_el_2*)(*(char**)&((BSNavmesh*)self_->navmesh)->triangles.data))[rec->unk00];
         t->unk0C &= 0xfffffeffu;
         unsigned f = t->unk0C;
-        unsigned short l0 = ((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.data))[i].unk06;
+        unsigned short linkFirst = ((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.data))[i].unk06;
         if (rec->unk02)
             f |= 1;
         else
             f &= 0xfffffffeu;
         t->unk0C = f;
-        t->unk06 = l0;
+        t->unk06 = linkFirst;
         rec = (Struct_14124c220_rec*)&((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.data))[i];
-        unsigned short l1 = rec->unk08;
+        unsigned short linkSecond = rec->unk08;
         if (rec->unk03)
             t->unk0C |= 2;
         else
             t->unk0C &= 0xfffffffdu;
-        t->unk08 = l1;
+        t->unk08 = linkSecond;
         rec = (Struct_14124c220_rec*)&((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.data))[i];
-        unsigned short l2 = rec->unk0A;
+        unsigned short linkThird = rec->unk0A;
         if (rec->unk04)
             t->unk0C |= 4;
         else
             t->unk0C &= 0xfffffffbu;
-        t->unk0A = l2;
+        t->unk0A = linkThird;
     }
 
     // 3: set bit 0x20 on the block's triangle id range [d28, d28 + d2c)
@@ -400,10 +401,10 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
         char* L = (char*)self_->unk50;
         unsigned short tri = ((Struct_14124c220_data_el_b*)(((BSNavmeshObstacleUndoData*)L)->savedTriangleLinks.data))[m].unk00;
         unsigned* fl = (unsigned*)&((Struct_BSNavmesh_triangles_data_el_2*)(*(char**)&((BSNavmesh*)self_->navmesh)->triangles.data))[tri].unk0C;
-        unsigned short v74 = ((*fl >> 13) & 7) - 1;
-        if (v74 > 7)
-            v74 = 7;
-        *fl = (*fl & 0xffff1fffu) | ((unsigned)v74 << 13);
+        unsigned short rotateCount = ((*fl >> 13) & 7) - 1;
+        if (rotateCount > 7)
+            rotateCount = 7;
+        *fl = (*fl & 0xffff1fffu) | ((unsigned)rotateCount << 13);
     }
 
     // 9: erase the block's triangle-id range from the mesh's scatter table (mesh+0xe8)
@@ -484,20 +485,20 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
             } while (!occupied);
         }
         while ((char*)cur != ownEnd) {
-            Opaque_14124c220_v104* v104 = 0;
-            Opaque_14124c220_v104* v89 = 0;
+            Opaque_14124c220_v104* insertHold = 0;
+            Opaque_14124c220_v104* releaseHold = 0;
             unsigned short key = 0;
             if (cur) {
                 key = *(unsigned short*)cur;
-                Struct_14124c220_v90* v90 = (Struct_14124c220_v90*)cur->unk08;
-                if (v90) {
-                    v89 = (Opaque_14124c220_v104*)v90;
-                    _InterlockedIncrement((volatile long*)&v90->unk08);
-                    v104 = (Opaque_14124c220_v104*)v90;
+                Struct_14124c220_v90* nodeHold = (Struct_14124c220_v90*)cur->unk08;
+                if (nodeHold) {
+                    releaseHold = (Opaque_14124c220_v104*)nodeHold;
+                    _InterlockedIncrement((volatile long*)&nodeHold->unk08);
+                    insertHold = (Opaque_14124c220_v104*)nodeHold;
                 }
             }
-            BSTScatterTable_Insert_bfd30(*(char**)&((BSNavmesh*)self_->navmesh)->triangleToObstacleMap + 8, &key, &v104);
-            relObj((char*)v89);
+            BSTScatterTable_Insert_bfd30(*(char**)&((BSNavmesh*)self_->navmesh)->triangleToObstacleMap + 8, &key, &insertHold);
+            relObj((char*)releaseHold);
             do
                 ++cur;
             while ((char*)cur < curEnd && !cur->unk10);

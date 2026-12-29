@@ -12,10 +12,10 @@ extern "C" void Actor_SetFlag6AndReset3D(void* obj, bool flag);  // 140741980
 extern "C" PlayerCharacter* DAT_143230778;
 
 // Wrapper around Script::ParseParameters; on success, passes whether the first parsed value is nonzero to DAT_143230778's handler.
-extern "C" char sub_1403647f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_1403647f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     unsigned parsedValues[6];  // src: GUESS (medium)
     parsedValues[0] = 0;
-    char parsed = Script_ParseParameters(self, (char*)data, off, arg3, arg4, arg5, arg6, parsedValues);  // src: GUESS (medium)
+    char parsed = Script_ParseParameters(self, (char*)data, off, reference, secondRef, scriptObj, locals, parsedValues);  // src: GUESS (medium)
     if (parsed) {
         Actor_SetFlag6AndReset3D(g_pPlayer, parsedValues[0] != 0);
         return 1;

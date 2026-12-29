@@ -53,6 +53,7 @@ typedef void (*UpdateFn)(void*, float);
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1416134c0(GridContainer* self, float delta /* src: GUESS (medium) */, float* yOffset /* src: GUESS (medium) */) {
     GridItem** begin = self->begin;
     int64_t count = self->end - begin;  // src: GUESS (high)
@@ -77,16 +78,16 @@ extern "C" void sub_1416134c0(GridContainer* self, float delta /* src: GUESS (me
                     float targetX = (float)(i % 4) * self->colWidth + 800.0f;  // src: GUESS (high)
                     float targetY = (float)(i / 4) * self->rowHeight + *yOffset + baseY;  // src: GUESS (high)
                     if (fn == &UI_listEntry_MoveCenterTo) {
-                        float x0 = item->left;  // src: GUESS (medium)
-                        float y0 = item->top;  // src: GUESS (medium)
-                        float x1 = item->right;  // src: GUESS (medium)
-                        float y1 = item->bottom;  // src: GUESS (medium)
-                        float dx = targetX - (x0 + x1) * 0.5f;  // src: GUESS (medium)
-                        float dy = targetY - (y0 + y1) * 0.5f;  // src: GUESS (medium)
-                        item->left = x0 + dx;
-                        item->right = x1 + dx;
-                        item->top = y0 + dy;
-                        item->bottom = y1 + dy;
+                        float itemLeft = item->left;  // src: GUESS (medium)
+                        float itemTop = item->top;  // src: GUESS (medium)
+                        float itemRight = item->right;  // src: GUESS (medium)
+                        float itemBottom = item->bottom;  // src: GUESS (medium)
+                        float dx = targetX - (itemLeft + itemRight) * 0.5f;  // src: GUESS (medium)
+                        float dy = targetY - (itemTop + itemBottom) * 0.5f;  // src: GUESS (medium)
+                        item->left = itemLeft + dx;
+                        item->right = itemRight + dx;
+                        item->top = itemTop + dy;
+                        item->bottom = itemBottom + dy;
                     } else {
                         fn(item, targetX, targetY);
                         begin = self->begin;
@@ -106,16 +107,16 @@ extern "C" void sub_1416134c0(GridContainer* self, float delta /* src: GUESS (me
             float targetY = (float)self->activeRow * self->rowHeight + *yOffset + baseY;  // src: GUESS (high)
             float targetX = (float)self->activeCol * self->colWidth + 800.0f;  // src: GUESS (high)
             if (fn == &UI_listEntry_MoveCenterTo) {
-                float x0 = item->left;  // src: GUESS (medium)
-                float y0 = item->top;  // src: GUESS (medium)
-                float x1 = item->right;  // src: GUESS (medium)
-                float y1 = item->bottom;  // src: GUESS (medium)
-                float dx = targetX - (x0 + x1) * 0.5f;  // src: GUESS (medium)
-                float dy = targetY - (y0 + y1) * 0.5f;  // src: GUESS (medium)
-                item->left = x0 + dx;
-                item->right = x1 + dx;
-                item->top = y0 + dy;
-                item->bottom = y1 + dy;
+                float itemLeft = item->left;  // src: GUESS (medium)
+                float itemTop = item->top;  // src: GUESS (medium)
+                float itemRight = item->right;  // src: GUESS (medium)
+                float itemBottom = item->bottom;  // src: GUESS (medium)
+                float dx = targetX - (itemLeft + itemRight) * 0.5f;  // src: GUESS (medium)
+                float dy = targetY - (itemTop + itemBottom) * 0.5f;  // src: GUESS (medium)
+                item->left = itemLeft + dx;
+                item->right = itemRight + dx;
+                item->top = itemTop + dy;
+                item->bottom = itemBottom + dy;
             } else {
                 fn(item, targetX, targetY);
                 begin = self->begin;

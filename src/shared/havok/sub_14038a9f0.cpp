@@ -102,6 +102,7 @@ __forceinline NiObj* CastProp(Node1402fa190* ctrl /* src: GUESS (medium) */) {
 }  // namespace
 
 // root: top of the 3-level node chain (root -> node2 -> node3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14038a9f0(NiObj* root /* src: GUESS (medium) */) {
     bool res = false;  // src: GUESS (medium)
     if (!root)
@@ -130,28 +131,28 @@ extern "C" bool sub_14038a9f0(NiObj* root /* src: GUESS (medium) */) {
         return false;
 
     Node1402fa190* ctrl1 = GetCtrl((char*)node1);  // src: GUESS (medium)
-    bhkCollisionObject* t2 = (bhkCollisionObject*)((NiAVObject*)node2)->GetBhkCollisionObject();  // src: GUESS (low)
-    Node1402fa190* ctrl2 = t2 ? bhkCollisionObject_func((char*)t2) : nullptr;  // src: GUESS (medium)
+    bhkCollisionObject* collisionObject = (bhkCollisionObject*)((NiAVObject*)node2)->GetBhkCollisionObject();  // src: GUESS (low)
+    Node1402fa190* ctrl2 = collisionObject ? bhkCollisionObject_func((char*)collisionObject) : nullptr;  // src: GUESS (medium)
 
     NiObj* prop2 = CastProp(ctrl2);  // src: GUESS (medium)
 
-    void** t3 = (void**)node3->GetBhkCollisionObject();  // src: GUESS (low)
-    Node1402fa190* ctrl3 = t3 ? bhkCollisionObject_func((char*)t3) : nullptr;  // src: GUESS (medium)
+    void** leafCollision = (void**)node3->GetBhkCollisionObject();  // src: GUESS (low)
+    Node1402fa190* ctrl3 = leafCollision ? bhkCollisionObject_func((char*)leafCollision) : nullptr;  // src: GUESS (medium)
 
     NiObj* prop3 = CastProp(ctrl3);  // src: GUESS (medium)
 
     void* dummy;  // src: GUESS (low)  // out-param for Virt178
     if (((Struct_14038a9f0_ctrl2*)ctrl2)->unk38 != 0) {
-        NiObj* c1 = (NiObj*)NiDynamicCast(bhkLimitedHingeConstraint_ms_RTTI, *(char**)((Struct_14038a9f0_ctrl2*)ctrl2)->unk28);  // src: GUESS (medium)
-        if (c1) {
-            void** ptr = c1->Virt178(&dummy);  // src: GUESS (low)
+        NiObj* hingeConstraint = (NiObj*)NiDynamicCast(bhkLimitedHingeConstraint_ms_RTTI, *(char**)((Struct_14038a9f0_ctrl2*)ctrl2)->unk28);  // src: GUESS (medium)
+        if (hingeConstraint) {
+            void** ptr = hingeConstraint->Virt178(&dummy);  // src: GUESS (low)
             if (!ptr)
                 ptr = (void**)8;
             found = *ptr;
         } else if (((Struct_14038a9f0_ctrl2*)ctrl2)->unk38 != 0) {
-            NiObj* c2 = (NiObj*)NiDynamicCast(bhkMalleableConstraint_ms_RTTI, *(char**)((Struct_14038a9f0_ctrl2*)ctrl2)->unk28);  // src: GUESS (medium)
-            if (c2) {
-                void** ptr = c2->Virt178(&dummy);  // src: GUESS (low)
+            NiObj* malleableConstraint = (NiObj*)NiDynamicCast(bhkMalleableConstraint_ms_RTTI, *(char**)((Struct_14038a9f0_ctrl2*)ctrl2)->unk28);  // src: GUESS (medium)
+            if (malleableConstraint) {
+                void** ptr = malleableConstraint->Virt178(&dummy);  // src: GUESS (low)
                 if (!ptr)
                     ptr = (void**)8;
                 Struct_14038a9f0_sub* sub = (Struct_14038a9f0_sub*)*ptr;  // src: GUESS (low)

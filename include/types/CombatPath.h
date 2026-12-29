@@ -63,7 +63,7 @@ struct CombatPath : public CombatObject {
     CombatProjectileAimController* pathController; // 30  (retail code: CombatProjectileAimController)  // src: FO4_PDB +0x30 (old: unk30)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatPath* DeletingDtor(unsigned int a2);       // sub_14085e100
+    SKD_METHOD CombatPath* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14085e100
     SKD_METHOD CombatPath* Construct(Actor* src /* src: GUESS (medium) (source actor passed to CombatPath ctor) */);           // sub_1408d8ba0
     __declspec(noinline) void Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /* src: GUESS (low) */, void* lockArg4 /* src: GUESS (low) */);           // sub_1408d8c20
     SKD_METHOD void Queue();                            // sub_1408d8fd0
@@ -81,7 +81,7 @@ struct CombatPath : public CombatObject {
     __declspec(noinline) void Stop();                   // sub_1408d91d0
     static SKD_METHOD float CalculateSpeed(Actor* self /* src: GUESS (medium) */, int index /* src: GUESS (low) */, int mode /* src: GUESS (low) */); // sub_1408d9bb0
     SKD_METHOD void GetSpeedName(char* outBuf /* src: GUESS (medium) */, unsigned int bufSize /* src: GUESS (high) */); // sub_1408d9f10
-    SKD_METHOD void SetSpeed_1408d95e0(int a2);         // sub_1408d95e0
+    SKD_METHOD void SetSpeed_1408d95e0(int speedIndex /* src: GUESS (medium) */);         // sub_1408d95e0
 };
 
 static_assert(sizeof(CombatPath) == 0x38, "CombatPath layout");

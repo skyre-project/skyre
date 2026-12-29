@@ -70,6 +70,7 @@ struct TransformData {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_140f24f30(
     float distance /* src: GUESS (low) */,
     Struct_140f24f30_objA* objA /* src: GUESS (medium) */,
@@ -85,22 +86,22 @@ extern "C" __int64 sub_140f24f30(
     TransformData td;  // src: GUESS (low)
 
     if ((uint32_t)rootA->collisionMode > 1u) {
-        __m128 t0 = _mm_loadu_ps((const float*)&objA->unk8C);  // src: GUESS (low)
+        __m128 firstVector = _mm_loadu_ps((const float*)&objA->unk8C);  // src: GUESS (low)
         tagA = objA->unk9C;
         owner = rootB;
-        __m128 t1 = _mm_loadu_ps((const float*)&objA->unk7C);  // src: GUESS (low)
+        __m128 secondVector = _mm_loadu_ps((const float*)&objA->unk7C);  // src: GUESS (low)
         rootB = rootA;
-        td.v22 = t0;
+        td.v22 = firstVector;
         extra = _mm_loadu_ps((const float*)&objA->unkA0);
-        td.v21 = t1;
+        td.v21 = secondVector;
     } else {
-        __m128 t0 = _mm_loadu_ps((const float*)&objB->unk7C);  // src: GUESS (low)
+        __m128 firstVector = _mm_loadu_ps((const float*)&objB->unk7C);  // src: GUESS (low)
         tagA = objB->unk9C;
         owner = rootA;
-        __m128 t1 = _mm_loadu_ps((const float*)&objB->unk8C);  // src: GUESS (low)
-        td.v21 = t0;
+        __m128 secondVector = _mm_loadu_ps((const float*)&objB->unk8C);  // src: GUESS (low)
+        td.v21 = firstVector;
         extra = _mm_loadu_ps((const float*)&objB->unkA0);
-        td.v22 = t1;
+        td.v22 = secondVector;
     }
     _mm_storeu_ps((float*)td.v24, extra);
     td.v23 = tagA;

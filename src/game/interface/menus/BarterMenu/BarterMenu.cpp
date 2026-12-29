@@ -695,13 +695,14 @@ void BarterMenu::Destruct() {
 }
 
 // sub_140900580  name: BarterMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140900580: BarterMenu::ProcessMessage (UIMessage handler for BarterMenu)
-__int64 BarterMenu::ProcessMessage(UIMessage* a2) {
+__int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */) {
     SKD_FN(140900580);
     TagScope tagScope(0x46);
     unsigned int res = 0;
 
-    switch (a2->type) {
+    switch (message->type) {
     case 1: {
         g_pInventory3DManager->Begin3D(1);
         GFxVal itemListVal;
@@ -756,13 +757,13 @@ __int64 BarterMenu::ProcessMessage(UIMessage* a2) {
         BGSEntryPoint_HandleEntryPoint(0x3C, (Obj*)g_pPlayer, (char*)actor, &sellMult);
 
         float minBuy = fMinBuyMult;
-        float b1 = (minBuy > buyMult) ? minBuy : buyMult;
+        float boundedBuy = (minBuy > buyMult) ? minBuy : buyMult;
         float one = kFloat_1_copy10;
-        buyMult = (b1 > one) ? b1 : one;
+        buyMult = (boundedBuy > one) ? boundedBuy : one;
 
         float maxSell = fMaxSellMult;
-        float s1 = (maxSell < sellMult) ? maxSell : sellMult;
-        sellMult = (s1 < one) ? s1 : one;
+        float boundedSell = (maxSell < sellMult) ? maxSell : sellMult;
+        sellMult = (boundedSell < one) ? boundedSell : one;
 
         {
             GFxVal vBuy((double)buyMult);
@@ -791,51 +792,51 @@ __int64 BarterMenu::ProcessMessage(UIMessage* a2) {
         SendHUDMessage_PopHUDMode("InventoryMode");
         g_pInventory3DManager->End3D();
 
-        ItemList* p30 = this->itemList;
-        if (p30) {
-            ItemList_ClearItems((char*)p30);
-            void* movieView = p30->view;  // src: GUESS (confidence: medium)
+        ItemList* activeList = this->itemList;
+        if (activeList) {
+            ItemList_ClearItems((char*)activeList);
+            void* movieView = activeList->view;  // src: GUESS (confidence: medium)
             if (movieView) {
                 ((void (*)(void*))(*(const GFxMovieView_vtbl**)movieView)->Release)(movieView);  // class: GUESS (confidence: medium) (read, not recorded)
             }
-            p30->view = nullptr;
-            if (p30->items.data) {
-                BSTArrayHeapAllocator_Deallocate((void**)&p30->items);
-                p30->items.size = 0;
+            activeList->view = nullptr;
+            if (activeList->items.data) {
+                BSTArrayHeapAllocator_Deallocate((void**)&activeList->items);
+                activeList->items.size = 0;
             } else {
-                BSTArrayBase_dtor_e0ca0(&p30->items.size);
+                BSTArrayBase_dtor_e0ca0(&activeList->items.size);
             }
-            BSTArrayHeapAllocator_dtor(&p30->items);
-            ((GFxVal*)&p30->entryList)->ClearForOverwrite();
-            ((GFxVal*)&p30->root)->ClearForOverwrite();
-            movieView = p30->view;
+            BSTArrayHeapAllocator_dtor(&activeList->items);
+            ((GFxVal*)&activeList->entryList)->ClearForOverwrite();
+            ((GFxVal*)&activeList->root)->ClearForOverwrite();
+            movieView = activeList->view;
             if (movieView) {
                 ((void (*)(void*))(*(const GFxMovieView_vtbl**)movieView)->Release)(movieView);  // class: GUESS (confidence: medium) (read, not recorded)
             }
-            operator_delete_sized(p30, 0x58);
+            operator_delete_sized(activeList, 0x58);
         }
 
-        ItemCard* p38 = this->itemCard;
-        if (p38) {
-            void* v38 = p38->view;
-            if (v38) {
-                ((void (*)(void*))(*(const GFxMovieView_vtbl**)v38)->Release)(v38);  // class: GUESS (confidence: medium) (read, not recorded)
+        ItemCard* cardPanel = this->itemCard;
+        if (cardPanel) {
+            void* cardView = cardPanel->view;
+            if (cardView) {
+                ((void (*)(void*))(*(const GFxMovieView_vtbl**)cardView)->Release)(cardView);  // class: GUESS (confidence: medium) (read, not recorded)
             }
-            FreeBlockAndNull((void**)&p38->shoutRecoveryText);
-            FreeBlockAndNull((void**)&p38->infoText);
-            ((GFxVal*)p38)->ClearForOverwrite();
-            operator_delete_sized(p38, 0x40);
+            FreeBlockAndNull((void**)&cardPanel->shoutRecoveryText);
+            FreeBlockAndNull((void**)&cardPanel->infoText);
+            ((GFxVal*)cardPanel)->ClearForOverwrite();
+            operator_delete_sized(cardPanel, 0x40);
         }
 
-        MenuItemEntry* p40 = (MenuItemEntry*)this->bottomBar;
-        if (p40) {
-            ((GFxVal*)p40)->ClearForOverwrite();
-            operator_delete_sized(p40, 0x18);
+        MenuItemEntry* bottomBarEntry = (MenuItemEntry*)this->bottomBar;
+        if (bottomBarEntry) {
+            ((GFxVal*)bottomBarEntry)->ClearForOverwrite();
+            operator_delete_sized(bottomBarEntry, 0x18);
         }
         break;
     }
     case 7: {
-        Struct_140900580_msgData* msgData = (Struct_140900580_msgData*)*(char**)&a2->data;
+        Struct_140900580_msgData* msgData = (Struct_140900580_msgData*)*(char**)&message->data;
         if (msgData) {
             uint64_t ev = msgData->unk18;
             UserEvents* uis = g_pUserEvents;
@@ -851,7 +852,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* a2) {
         break;
     }
     case 8: {
-        Struct_140900580_msgData* msgData = (Struct_140900580_msgData*)*(char**)&a2->data;
+        Struct_140900580_msgData* msgData = (Struct_140900580_msgData*)*(char**)&message->data;
         if (msgData) {
             unsigned int handle = msgData->unk10;
             if (handle == hPlayer || handle == BarterMenu_hVendorRef) {
@@ -928,7 +929,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* a2) {
         break;
     }
     case 12: {
-        Struct_140900580_msgData* msgData = (Struct_140900580_msgData*)*(char**)&a2->data;
+        Struct_140900580_msgData* msgData = (Struct_140900580_msgData*)*(char**)&message->data;
         if (!msgData) break;
         double d = sub_140942450((char*)&msgData->unk10);
         unsigned char handled = 1;
@@ -961,7 +962,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* a2) {
     }
     default: {
         if (g_pInventory3DManager->zoomDistance == 0.0f) {
-            res = this->IMenu::ProcessMessage(a2);
+            res = this->IMenu::ProcessMessage(message);
         }
         break;
     }
@@ -1213,16 +1214,17 @@ void BarterMenu::UpdateItem3D() {
 }
 
 // sub_140901840  name: BarterMenu::GetRawDealWarningString  // src: EXE (FxDelegate callback "GetRawDealWarningString" registered by sub_140901060, vtable slot of that class)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140901840: formats a price string and dispatches an FxResponseArgs<1> Scaleform response
 void BarterMenu::GetRawDealWarningString() {
     SKD_FN(140901840);
-    Struct_140901840_a1* a1 = (Struct_140901840_a1*)this;
-    Struct_140901840_v3* v3 = (Struct_140901840_v3*)a1->unk18;
-    if (!v3)
+    Struct_140901840_a1* delegateArgs = (Struct_140901840_a1*)this;
+    Struct_140901840_v3* vendor = (Struct_140901840_v3*)delegateArgs->unk18;
+    if (!vendor)
         return;
-    if (a1->unk30 != 1)
+    if (delegateArgs->unk30 != 1)
         return;
-    Struct_140901840_args* args = (Struct_140901840_args*)a1->unk28;
+    Struct_140901840_args* args = (Struct_140901840_args*)delegateArgs->unk28;
     if ((args->unk08 & 0x8F) != 3)
         return;
 
@@ -1232,8 +1234,8 @@ void BarterMenu::GetRawDealWarningString() {
     FormatString_27190(
         &str,
         sNotEnoughVendorGold,
-        (unsigned int)(int)a1->unk28->unk10,
-        v3->unk9C);
+        (unsigned int)(int)delegateArgs->unk28->unk10,
+        vendor->unk9C);
 
     {
         const char* s = str.c_str();
@@ -1244,5 +1246,5 @@ void BarterMenu::GetRawDealWarningString() {
         }
     }
 
-    FxDelegateArgs_Respond((FxDelegateArgs*)a1, &resp);
+    FxDelegateArgs_Respond((FxDelegateArgs*)delegateArgs, &resp);
 }

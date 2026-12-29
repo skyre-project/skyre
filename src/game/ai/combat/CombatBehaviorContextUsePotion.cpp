@@ -24,13 +24,14 @@ struct CombatInventoryItemMagicT;
 extern "C" long long* CombatBehaviorContextMagic_ctor(void*, CombatInventoryItemMagicT*);
 
 // sub_1408d7dc0  name: CombatBehaviorContextUsePotion::SaveGame  // src: FO4_PDB (?SaveGame@CombatBehaviorContextUsePotion@@QEBAXPEAVBGSSaveFormBuffer@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 2.1 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 long long CombatBehaviorContextUsePotion::SaveGame(BGSSaveGameBuffer* arg /* src: GUESS (low) */) {
     SKD_FN(1408d7dc0);
     Struct_1408b4f40* self /* src: GUESS (medium) */ = (Struct_1408b4f40*)this;
     // Base serializer runs first, then the tag is written from the field at +0x20.
     CombatBehaviorContextMagic_SaveGame(self, arg);
-    unsigned long long field20 = self->unk20;  // src: GUESS (low)
-    return ((long long (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)arg, field20, 0u);
+    unsigned long long tagFormId = self->unk20;  // src: GUESS (low)
+    return ((long long (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)arg, tagFormId, 0u);
 }
 
 // sub_1408d7e00  name: CombatBehaviorContextUsePotion::LoadGame  // src: FO4_PDB (?LoadGame@CombatBehaviorContextUsePotion@@QEAAXPEAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 6.7)

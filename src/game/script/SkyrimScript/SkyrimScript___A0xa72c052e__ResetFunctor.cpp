@@ -145,9 +145,9 @@ bool SkyrimScript___A0xa72c052e__ResetFunctor::Save(void* other /* src: GUESS (l
 
 // sub_140a44440  name: SkyrimScript::`anonymous namespace'::ResetFunctor::Load  // src: LE_MAP (order: between 140a44130 and 140a446e0, callees or strings agree)
 // body: MUDCRAB (unmapped/support/FreeFunction_a44440.cpp)
-bool SkyrimScript___A0xa72c052e__ResetFunctor::Matches(void* a2) {
+bool SkyrimScript___A0xa72c052e__ResetFunctor::Matches(void* stream /* src: GUESS (medium) */) {
     SKD_FN(140a44440);
-    bool matched = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)a2) && SkyrimScript_LoadObjectReferenceHandle(a2, &this->objectToResetHandle[0]) && SkyrimScript_LoadObjectReferenceHandle(a2, &this->targetObjectHandle[0]);  // src: GUESS (medium)
+    bool matched = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) && SkyrimScript_LoadObjectReferenceHandle(stream, &this->objectToResetHandle[0]) && SkyrimScript_LoadObjectReferenceHandle(stream, &this->targetObjectHandle[0]);  // src: GUESS (medium)
     // Swap the cached debug interface at +0x18 for the VM's current one, keeping refcounts balanced.
     BSScript__IVirtualMachine* cachedInterface = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)
     BSScript__IVirtualMachine* currentInterface = GameVM_pInstance->impl;  // src: GUESS (medium)

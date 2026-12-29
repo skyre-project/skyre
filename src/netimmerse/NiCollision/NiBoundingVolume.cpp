@@ -75,22 +75,23 @@ __int64 NiBoundingVolume::FindIntersect(float deltaTime /* src: GUESS (medium) *
 }
 
 // sub_140f25dc0  name: NiBoundingVolume::TestTriIntersect  // src: FO4_PDB (NiBoundingVolume::TestTriIntersect, Diaphora partial match (Local affinity, ratio 0.802), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Vtable-slot-3 index dispatch: idx = obj->vt[3](obj); tail-jump table[idx](idx, obj, a3, a4).
 // static
 __int64 NiBoundingVolume::TestTriIntersect(float unused /* src: GUESS (low) */, void* self /* src: GUESS (medium) */, void* arg3__p, void* arg4__p) {
     SKD_FN(140f25dc0);
-    Opaque_140f25dc0_arg3* arg3 /* src: GUESS (low) */ = (Opaque_140f25dc0_arg3*)arg3__p;
-    Opaque_140f25dc0_arg4* arg4 /* src: GUESS (low) */ = (Opaque_140f25dc0_arg4*)arg4__p;
+    Opaque_140f25dc0_arg3* triQueryPoint /* src: GUESS (low) */ = (Opaque_140f25dc0_arg3*)arg3__p;
+    Opaque_140f25dc0_arg4* triQueryRadius /* src: GUESS (low) */ = (Opaque_140f25dc0_arg4*)arg4__p;
     (void)unused;
     int idx = (*(int (**)(void*))(*(char**)self + 0x18))(self);  // src: GUESS (medium)
-    return ((__int64 (*)(__int64, void*, void*, void*))NiBoundingVolume_ms_pfnTriTestFuncTable[idx])(idx, self, arg3, arg4);
+    return ((__int64 (*)(__int64, void*, void*, void*))NiBoundingVolume_ms_pfnTriTestFuncTable[idx])(idx, self, triQueryPoint, triQueryRadius);
 }
 
 // sub_140f25e20  name: NiBoundingVolume::FindTriIntersect  // src: FO4_PDB (NiBoundingVolume::FindTriIntersect, Diaphora partial match (Local affinity, ratio 0.823), agrees with candidate rank 1)
 // sub_140f25e20: calls the test for the kind of bounding volume (virtual slot 0x18 says which) with all of its own arguments
 // static
-char NiBoundingVolume::FindTriIntersect(float time /* src: GUESS (low) */, void* volume__p, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8, void* a9, char a10, void* a11, void* a12) {
+char NiBoundingVolume::FindTriIntersect(float time /* src: GUESS (low) */, void* volume__p, void* queryPoint /* src: GUESS (low) */, void* queryRadius /* src: GUESS (low) */, void* queryNormal /* src: GUESS (low) */, void* queryNear /* src: GUESS (low) */, void* queryFar /* src: GUESS (low) */, void* querySpeed /* src: GUESS (low) */, void* queryOrigin /* src: GUESS (low) */, char queryFlag /* src: GUESS (low) */, void* resultPoint /* src: GUESS (low) */, void* resultNormal /* src: GUESS (low) */) {
     SKD_FN(140f25e20);
     const Struct_140f25e20_volume* volume /* src: GUESS (medium) */ = (const Struct_140f25e20_volume*)volume__p;
-    return NiBoundingVolume_ms_pfnTriFindFuncTable[volume->GetType()](time, volume, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+    return NiBoundingVolume_ms_pfnTriFindFuncTable[volume->GetType()](time, volume, queryPoint, queryRadius, queryNormal, queryNear, queryFar, querySpeed, queryOrigin, queryFlag, resultPoint, resultNormal);
 }

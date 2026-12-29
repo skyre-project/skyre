@@ -60,6 +60,7 @@ extern "C" float DAT_141b5be80;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5bdd0;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_14035f470(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */ /* src: GUESS (low) */, double* afReturnValue /* name src: FO4_PDB */ /* src: GUESS (low) */, unsigned* auiOffset /* name src: FO4_PDB */) {
     // Out-param: ParseParameters writes the parsed float here.
     float refraction = 0.0f;  // src: GUESS (medium) out-param of sub_140344ca0
@@ -84,9 +85,9 @@ extern "C" char sub_14035f470(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 (*(void (**)(void*))(actor->unk00)->unk708)(actor);
                 float pa = GetSetting_fInvisibilityMaxRefraction();  // src: GUESS (low)
                 float pb = GetSetting_fInvisibilityMinRefraction();  // src: GUESS (low)
-                float t7 = weight * kFloat_0p01_copy3;  // src: GUESS (low)
-                float x8 = (kFloat_1_copy10 - t7) * (pa - pb) + pb;  // src: GUESS (low)
-                ((Actor*)actor)->SetRefraction(true, x8);
+                float blendFactor = weight * kFloat_0p01_copy3;  // src: GUESS (low)
+                float blendedRefraction = (kFloat_1_copy10 - blendFactor) * (pa - pb) + pb;  // src: GUESS (low)
+                ((Actor*)actor)->SetRefraction(true, blendedRefraction);
             } else {
                 // Setter at vslot +0x618; a non-positive value disables and calls +0x700.
                 void (*setter)(void*, bool, float) = *(void (**)(void*, bool, float))(actor->unk00)->unk618;  // src: GUESS (medium)

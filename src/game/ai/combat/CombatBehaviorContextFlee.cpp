@@ -553,6 +553,7 @@ unsigned int CombatBehaviorContextFlee::CheckShouldFlee() {
 }
 
 // sub_14089f020  name: CombatBehaviorContextFlee::AddFleeAvoidNodes  // src: LE_MAP (?AddFleeAvoidNodes@CombatBehaviorContextFlee@@SAXPAVCombatPath@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // static
 void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius /* src: GUESS (medium) */) {
     SKD_FN(14089f020);
@@ -572,23 +573,23 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
             }
             unsigned handle = handleId;  // src: GUESS (low) (copy of handleId passed to the resolver)
             TESObjectREFR* handleObj = listHead;  // src: GUESS (low) (copy of listHead)
-            // splitlocal_fix: retail stack record rsp+0x30..0x40 {v15 +0x0, v16 +0x8} as ONE object (were separate locals)
+            // splitlocal_fix: retail stack record rsp+0x30..0x40 {anchorRef +0x0, anchorPtr +0x8} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v15[0x0 + 0x10];
             using slf_v15_t0 = char*;
-            slf_v15_t0& v15 = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x0 + 0x0);
-            static_assert(sizeof(slf_v15_t0) <= 0x8, "splitlocal_fix: v15 overruns its retail slot");
+            slf_v15_t0& anchorRef = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x0 + 0x0);
+            static_assert(sizeof(slf_v15_t0) <= 0x8, "splitlocal_fix: anchorRef overruns its retail slot");
             using slf_v15_t1 = char*;
-            slf_v15_t1& v16 = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x8);
-            static_assert(sizeof(slf_v15_t1) <= 0x8, "splitlocal_fix: v16 overruns its retail slot");
-            v15 = 0;
+            slf_v15_t1& anchorPtr = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x8);
+            static_assert(sizeof(slf_v15_t1) <= 0x8, "splitlocal_fix: anchorPtr overruns its retail slot");
+            anchorRef = 0;
             Struct_14089f020_heldRef* heldRef = 0;  // src: GUESS (low) (reference held for release at the end)
             if (handleId) {
-                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &v15);
-                heldRef = (Struct_14089f020_heldRef*)v15;
-                listHead = (TESObjectREFR*)v15;
-                v16 = v15;
+                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &anchorRef);
+                heldRef = (Struct_14089f020_heldRef*)anchorRef;
+                listHead = (TESObjectREFR*)anchorRef;
+                anchorPtr = anchorRef;
             } else {
-                v16 = (char*)listHead;
+                anchorPtr = (char*)listHead;
             }
             char pos[24];  // src: GUESS (low) (position/location output of sub_1402f0b70)
             listHead->GetWorldLocation(pos);
@@ -625,7 +626,7 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
                     }
                     ++idx;
                 } while (idx < list->unk18);
-                heldRef = (Struct_14089f020_heldRef*)v15;
+                heldRef = (Struct_14089f020_heldRef*)anchorRef;
             }
             if (heldRef) {
                 long old = _InterlockedExchangeAdd((volatile long*)&heldRef->unk28, -1);

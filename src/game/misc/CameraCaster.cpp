@@ -325,6 +325,7 @@ struct CollisionInput {
 }
 
 // sub_1405574f0  name: CameraCaster::Pick  // src: LE_MAP (?Pick@CameraCaster@@QAE_NPAVbhkWorld@@ABVNiPoint3@@AAV3@AAUhkpRootCdPoint@@AAPAVActor@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 12.7, gap 10.2)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405574f0 -- Havok linear cast used for camera/line-of-sight picking. Scales the from/to points (fromPt, toPt) into
 // Havok units, repositions the collidable of *collidableRef, casts it through owner's world into a stack
 // hkpAllCdPointTempCollector (8 inline 0x40-byte points) and walks the hits: skips hits whose owner is flagged,
@@ -385,8 +386,8 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
         ent = 0;
         in.ent = 0;
     }
-    Struct_1405574f0_o2* o2 = (Struct_1405574f0_o2*)*(char**)&((bhkRefObject*)collidableRef->unk00)->referencedObject;
-    char* coll = o2 ? (char*)&o2->unk20 : 0;
+    Struct_1405574f0_o2* pickObject = (Struct_1405574f0_o2*)*(char**)&((bhkRefObject*)collidableRef->unk00)->referencedObject;
+    char* coll = pickObject ? (char*)&pickObject->unk20 : 0;
     ahkpWorld* world = (ahkpWorld*)owner->GetWorld1();
     hkpWorld_LinearCast(world, coll, &in, &col, &col);
     if (ent && ent->unk430) bhkWorld_UnlockForRead((char*)ent->unk430);
@@ -512,6 +513,7 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
 }
 
 // sub_140557ad0  name: CameraCaster::KeepOutOfCharacter  // src: LE_MAP (?KeepOutOfCharacter@CameraCaster@@QAE_NPAVActor@@AAVNiPoint3@@MM@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 7.4 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140557ad0: tests collision / distance proximity for an object against a target point and radius
 bool CameraCaster::KeepOutOfCharacter(Actor* actor /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, float zMargin /* src: GUESS (low) */) {
     SKD_FN(140557ad0);
@@ -599,9 +601,9 @@ bool CameraCaster::KeepOutOfCharacter(Actor* actor /* src: GUESS (medium) */, fl
             typedef void (*AgentFunc)(char*, char*, CollisionInput*, hkpAllCdPointTempCollector*);
             AgentFunc fn = *(AgentFunc*)&((Struct_140557ad0_dispatcher_el*)((Struct_140557ad0_dispatcher_h*)dispatcher)->unkAC0)[(__int64)agentIdx].unk00[0];
             if (fn) {
-                Struct_140557ad0_p27* p27 = (Struct_140557ad0_p27*)*(char**)&target->referencedObject;
-                char** p28 = p27 ? (char**)&p27->unk20 : nullptr;
-                Struct_140557ad0_agentRecord* agentRecord = (Struct_140557ad0_agentRecord*)(p28 ? *p28 : nullptr);  // src: GUESS (low)
+                Struct_140557ad0_p27* targetObject = (Struct_140557ad0_p27*)*(char**)&target->referencedObject;
+                char** agentField = targetObject ? (char**)&targetObject->unk20 : nullptr;
+                Struct_140557ad0_agentRecord* agentRecord = (Struct_140557ad0_agentRecord*)(agentField ? *agentField : nullptr);  // src: GUESS (low)
 
                 // temporarily set the agent's radius for this query, restore afterwards
                 float oldRadius = agentRecord->unk20;

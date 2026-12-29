@@ -165,12 +165,12 @@ void GamePlayFormulas::CalculatePotionDurationMagnitude(float* outDamage /* src:
 // sub_140421440  name: GamePlayFormulas::CalcImpactShaderAmount  // src: FO4_PDB (GamePlayFormulas::CalcImpactShaderAmount, exact hash of the masked bytes, unique on both sides)
 // Linear interpolation over [0, DAT_1420aa4f0] between DAT_1420aa520 and DAT_1420aa508.
 // static
-float GamePlayFormulas::CalcImpactShaderAmount(float a1) {
+float GamePlayFormulas::CalcImpactShaderAmount(float distance /* src: GUESS (medium) */) {
     SKD_FN(140421440);
     float max_val = fImpactShaderMaxDistance;
-    if (a1 > max_val)
+    if (distance > max_val)
         return 0.0f;
-    return (1.0f - a1 / max_val) * (fImpactShaderMaxMagnitude - fImpactShaderMinMagnitude) + fImpactShaderMinMagnitude;
+    return (1.0f - distance / max_val) * (fImpactShaderMaxMagnitude - fImpactShaderMinMagnitude) + fImpactShaderMinMagnitude;
 }
 
 // sub_140421650  name: GamePlayFormulas::GetSweetSpotAngle  // src: FO4_PDB (order: between 140421440 and 140421800; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 130, here 155)
@@ -239,9 +239,9 @@ float GamePlayFormulas::GetPickBreakSeconds(float skill /* src: GUESS (medium) *
 // sub_140421830  name: GamePlayFormulas::GetRechargeSkillUsage  // src: FO4_PDB (order: between 140421800 and 140421920; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 16, here 16)
 // sub_140421830: scales a float by global DAT_1420aaa30.
 // static
-float GamePlayFormulas::GetRechargeSkillUsage(float a1) {
+float GamePlayFormulas::GetRechargeSkillUsage(float baseUsage /* src: GUESS (low) */) {
     SKD_FN(140421830);
-    return fSkillUsageRechargeMult * a1;
+    return fSkillUsageRechargeMult * baseUsage;
 }
 
 // sub_140421850  name: GamePlayFormulas::CalculateEnchantingPower  // src: FO4_PDB (order: between 140421800 and 140421920; position, no other candidate close, 2 direct neighbours paired; FO4 size 87, here 75)
@@ -269,9 +269,9 @@ float GamePlayFormulas::CalculateEnchantingCost(float value /* src: GUESS (low) 
 // sub_140421920  name: GamePlayFormulas::CalculateAlchemyPower  // src: FO4_PDB (GamePlayFormulas::CalculateAlchemyPower, exact hash of the masked bytes, unique on both sides)
 // Scales a percentage factor by global multiplier settings (DAT_1420aaad8 and DAT_1420aaac0)
 // static
-float GamePlayFormulas::CalculateAlchemyPower(float a1) {
+float GamePlayFormulas::CalculateAlchemyPower(float percent /* src: GUESS (medium) */) {
     SKD_FN(140421920);
-    return ((a1 * 0.01f) * (fAlchemySkillFactor - 1.0f) + 1.0f) * fAlchemyIngredientInitMult;
+    return ((percent * 0.01f) * (fAlchemySkillFactor - 1.0f) + 1.0f) * fAlchemyIngredientInitMult;
 }
 
 // sub_140421a40  name: GamePlayFormulas::CalculateItemHealthDamageBonus  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; GamePlayFormulas::CalculateItemHealthDamageBonus: maps the health of an item between two game settings to a damage bonus, 0 at least; one float as parameter as in the LE signature; the smithing menu shows it)
@@ -327,19 +327,20 @@ float GamePlayFormulas::CalculateItemHealthArmorBonus(float value /* src: GUESS 
 }
 
 // sub_140421c40  name: GamePlayFormulas::GetSkillTrainingCost  // src: FO4_PDB (GamePlayFormulas::GetSkillTrainingCost, exact hash of the masked bytes, unique on both sides)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Tiered threshold multiplier calculation
 // static
-float GamePlayFormulas::GetSkillTrainingCost(unsigned int a1) {
+float GamePlayFormulas::GetSkillTrainingCost(unsigned int skill /* src: GUESS (medium) */) {
     SKD_FN(140421c40);
-    unsigned int v1 = 1;
-    if (a1 <= iTrainingJourneymanSkill) {
-        v1 = iTrainingJourneymanCost;
-    } else if (a1 <= iTrainingExpertSkill) {
-        v1 = iTrainingExpertCost;
-    } else if (a1 <= iTrainingMasterSkill) {
-        v1 = iTrainingMasterCost;
+    unsigned int costTier = 1;
+    if (skill <= iTrainingJourneymanSkill) {
+        costTier = iTrainingJourneymanCost;
+    } else if (skill <= iTrainingExpertSkill) {
+        costTier = iTrainingExpertCost;
+    } else if (skill <= iTrainingMasterSkill) {
+        costTier = iTrainingMasterCost;
     }
-    return ((float)v1 * fTrainingMultCost * (float)a1) + fTrainingBaseCost;
+    return ((float)costTier * fTrainingMultCost * (float)skill) + fTrainingBaseCost;
 }
 
 // sub_140421420  name: GamePlayFormulas::ConvertIntToScaledFloat  // src: GUESS (confidence: low) (single body casts int to float and multiplies by a global constant; no class context)

@@ -249,36 +249,36 @@ BSScript__LinkerProcessor* BSScript__LinkerProcessor::LinkerProcessor(SkyrimScri
 void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src: FO4_PDB */, char abForceReload /* name src: FO4_PDB */) {
     SKD_FN(1414dece0);
     RefGuard guard;
-    volatile long* v49 = nullptr;
-    unsigned char cachedTypeRef = BSTHashMap_GetAt_ca0d0((char*)this->classMap, asName, &v49);
-    volatile long* v7 = v49;
+    volatile long* typeInfoRef = nullptr;
+    unsigned char cachedTypeRef = BSTHashMap_GetAt_ca0d0((char*)this->classMap, asName, &typeInfoRef);
+    volatile long* currentType = typeInfoRef;
     char stack_dummy;
 
-    if (!cachedTypeRef || !v7) {
+    if (!cachedTypeRef || !currentType) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_1414e31f0* typeBlock = (Struct_1414e31f0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
         volatile long* newTypeInfo = typeBlock ? (volatile long*)sub_1414e31f0((char*)typeBlock, (void* const*)asName) : nullptr;
-        if (newTypeInfo != v7) {
-            volatile long* oldTypeInfo = v7;
+        if (newTypeInfo != currentType) {
+            volatile long* oldTypeInfo = currentType;
             if (newTypeInfo)
                 _InterlockedIncrement(newTypeInfo);
-            v7 = newTypeInfo;
-            v49 = newTypeInfo;
+            currentType = newTypeInfo;
+            typeInfoRef = newTypeInfo;
             if (oldTypeInfo) {
                 if (_InterlockedExchangeAdd(oldTypeInfo, -1) == 1) {
                     BSScript_ObjectTypeInfo_dtor((char*)oldTypeInfo);
                     operator_delete_sized((void*)oldTypeInfo, 0x38);
                 }
-                v7 = v49;
+                currentType = typeInfoRef;
             }
         }
-        BSTHashMap_Insert_c5840((Map*)((Struct_1414dece0_classMap*)this->classMap)->unk08, (void**)asName, (long**)&v49, &stack_dummy);
+        BSTHashMap_Insert_c5840((Map*)((Struct_1414dece0_classMap*)this->classMap)->unk08, (void**)asName, (long**)&typeInfoRef, &stack_dummy);
     }
 
-    unsigned int state_bits = v7[8] & 3;
+    unsigned int state_bits = currentType[8] & 3;
     if (state_bits == 0 || (abForceReload && state_bits != 1)) {
-        BSScript_ObjectTypeInfo_Clear((char*)v7, 1);
+        BSScript_ObjectTypeInfo_Clear((char*)currentType, 1);
 
         StateObj st;
         sub_1414e2d20(st.v52);
@@ -286,8 +286,8 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
         BSFixedString_assign_b11e0(&st.v53, (char**)asName);
         st.v55 = 0;
 
-        v7[8] &= ~2;
-        v7[8] |= 1;
+        currentType[8] &= ~2;
+        currentType[8] |= 1;
 
         ContextObj ctx;
         BSScript_UnlinkedTypes_Object_Ctor(ctx.v78);
@@ -330,73 +330,73 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
             st.v58 = 0;
 
             u64 offset = 0;
-            u64 v18 = 0;
-            u64 v19 = ctx.v79;
-            u64 v80 = ctx.v80;
-            u64 v21;
-            if (v80) {
-                v18 = v80 + 0x18ULL * (unsigned int)v19;
-                char v20 = 0;
-                offset = v80;
+            u64 tableEnd = 0;
+            u64 entryCount = ctx.v79;
+            u64 tableBase = ctx.v80;
+            u64 tableStop;
+            if (tableBase) {
+                tableEnd = tableBase + 0x18ULL * (unsigned int)entryCount;
+                char isEntryFound = 0;
+                offset = tableBase;
                 do {
-                    if (offset >= v18)
+                    if (offset >= tableEnd)
                         break;
                     if (((Struct_1414dece0_v17*)offset)->unk10)
-                        v20 = 1;
+                        isEntryFound = 1;
                     else
                         offset += 0x18;
-                } while (!v20);
-                if (v80)
-                    v21 = v80 + 0x18ULL * (unsigned int)v19;
+                } while (!isEntryFound);
+                if (tableBase)
+                    tableStop = tableBase + 0x18ULL * (unsigned int)entryCount;
                 else
-                    v21 = 0;
+                    tableStop = 0;
             } else {
-                v21 = 0;
+                tableStop = 0;
             }
 
-            while (offset != v21) {
+            while (offset != tableStop) {
                 UserFlagTable_InsertOrAssign_a7760(st.v56, (unsigned long long*)offset, (unsigned char*)&((Struct_1414dece0_v17*)offset)->unk08[0], &stack_dummy);
                 do {
                     offset += 0x18;
-                } while (offset < v18 && !((Struct_1414dece0_v17*)offset)->unk10);
+                } while (offset < tableEnd && !((Struct_1414dece0_v17*)offset)->unk10);
             }
 
-            unsigned char v22 = this->ConvertInitialValues((BSScript__UnlinkedTypes__Object*)ctx.v78, st.v52);
-            char v23 = st.v52[0];
-            if (!v22)
-                v23 = 0;
-            st.v52[0] = v23;
+            unsigned char isInitialsConverted = this->ConvertInitialValues((BSScript__UnlinkedTypes__Object*)ctx.v78, st.v52);
+            char linkedAfterInit = st.v52[0];
+            if (!isInitialsConverted)
+                linkedAfterInit = 0;
+            st.v52[0] = linkedAfterInit;
 
             BSScrapHashTable_Allocate(st.v67, (ctx.v85 - ctx.v86) * 2 - ctx.v88 + ctx.v87);
 
-            bool v24 = BSScript_LinkerProcessor_ConvertProperties((long long)this, (long long)ctx.v78, (long long)st.v52);
-            char v25 = st.v52[0];
-            if (!v24)
-                v25 = 0;
-            st.v52[0] = v25;
+            bool isPropertiesConverted = BSScript_LinkerProcessor_ConvertProperties((long long)this, (long long)ctx.v78, (long long)st.v52);
+            char linkedAfterProps = st.v52[0];
+            if (!isPropertiesConverted)
+                linkedAfterProps = 0;
+            st.v52[0] = linkedAfterProps;
 
-            unsigned char v26 = BSScript_LinkerProcessor_ConvertStaticFunctions((long long)this, ctx.v78, st.v52);
-            char v27 = st.v52[0];
-            if (!v26)
-                v27 = 0;
-            st.v52[0] = v27;
+            unsigned char isStaticsConverted = BSScript_LinkerProcessor_ConvertStaticFunctions((long long)this, ctx.v78, st.v52);
+            char linkedAfterStatics = st.v52[0];
+            if (!isStaticsConverted)
+                linkedAfterStatics = 0;
+            st.v52[0] = linkedAfterStatics;
 
             unsigned char convertState = BSScript_LinkerProcessor_ConvertState((char*)this, ctx.v78, sEmptyStateNameC_3, st.v52);
-            char v29 = st.v52[0];
+            char linkedAfterState = st.v52[0];
             if (!convertState)
-                v29 = 0;
-            st.v52[0] = v29;
+                linkedAfterState = 0;
+            st.v52[0] = linkedAfterState;
 
-            unsigned int v30 = ctx.v89 - ctx.v90;
-            if (v30 != 0 && st.v74 == 0 && st.v70 == 0) {
+            unsigned int pendingCount = ctx.v89 - ctx.v90;
+            if (pendingCount != 0 && st.v74 == 0 && st.v70 == 0) {
                 unsigned int remaining = 1;
                 int i = 0x1F;
-                if (v30 > 1) {
+                if (pendingCount > 1) {
                     do {
                         if (!i--)
                             break;
                         remaining += remaining;
-                    } while (remaining < v30);
+                    } while (remaining < pendingCount);
                 }
                 Struct_1414dece0_v34* memory = (Struct_1414dece0_v34*)ScrapHeap_Allocate(st.v73, 0x18ULL * remaining, 8);
                 st.v74 = (u64)memory;
@@ -416,88 +416,88 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
             }
 
             u64* srcCursor = nullptr;
-            u64 v37 = 0;
-            u64* v38 = ctx.v91;
-            if (v38) {
-                v37 = (u64)(v38 + 3ULL * ctx.v89);
-                char v39 = 0;
-                srcCursor = v38;
+            u64 stateEnd = 0;
+            u64* stateTable = ctx.v91;
+            if (stateTable) {
+                stateEnd = (u64)(stateTable + 3ULL * ctx.v89);
+                char isStateFound = 0;
+                srcCursor = stateTable;
                 do {
-                    if ((u64)srcCursor >= v37)
+                    if ((u64)srcCursor >= stateEnd)
                         break;
                     if (((Struct_Holder_cap_el*)srcCursor)->unk10)
-                        v39 = 1;
+                        isStateFound = 1;
                     else
                         srcCursor += 3;
-                } while (!v39);
+                } while (!isStateFound);
             }
 
             while (true) {
-                u64* v40 = v38 ? (v38 + 3ULL * ctx.v89) : nullptr;
-                if (srcCursor == v40)
+                u64* stateStop = stateTable ? (stateTable + 3ULL * ctx.v89) : nullptr;
+                if (srcCursor == stateStop)
                     break;
-                Opaque_1414dece0_v41* v41 = (Opaque_1414dece0_v41*)InputEvent_QUserEvent_7eed0();
-                void* v50;
-                BSFixedString_ctor_b1040(&v50, (void* const*)v41);
+                Opaque_1414dece0_v41* emptyName = (Opaque_1414dece0_v41*)InputEvent_QUserEvent_7eed0();
+                void* stateName;
+                BSFixedString_ctor_b1040(&stateName, (void* const*)emptyName);
                 if (srcCursor)
-                    BSFixedString_assign_b11e0((char**)&v50, (char**)srcCursor);
-                unsigned char v42 = BSScript_LinkerProcessor_ConvertState((char*)this, ctx.v78, &v50, st.v52);
-                char v43 = st.v52[0];
-                if (!v42)
-                    v43 = 0;
-                st.v52[0] = v43;
-                BSFixedString_Release((clib::BSFixedString*)&v50);
+                    BSFixedString_assign_b11e0((char**)&stateName, (char**)srcCursor);
+                unsigned char isStateConverted = BSScript_LinkerProcessor_ConvertState((char*)this, ctx.v78, &stateName, st.v52);
+                char linkedAfterEach = st.v52[0];
+                if (!isStateConverted)
+                    linkedAfterEach = 0;
+                st.v52[0] = linkedAfterEach;
+                BSFixedString_Release((clib::BSFixedString*)&stateName);
                 do {
                     srcCursor += 3;
-                } while ((u64)srcCursor < v37 && !((Struct_Holder_cap_el*)srcCursor)->unk10);
-                v38 = ctx.v91;
+                } while ((u64)srcCursor < stateEnd && !((Struct_Holder_cap_el*)srcCursor)->unk10);
+                stateTable = ctx.v91;
             }
 
-            if ((v7[8] & 3) == 3) {
+            if ((currentType[8] & 3) == 3) {
                 IAllocatorFunctor allocatorFunctor;
                 allocatorFunctor.vtbl = vtbl_1417efb40;
                 allocatorFunctor.alloc = &this->objectsToTypecheck;
-                unsigned int v44 = BSTArrayBase_AddUninitialized(&this->objectsToTypechecksSize, &allocatorFunctor, ((Struct_1414dece0_this*)this)->unk58, 8);
+                unsigned int typecheckIndex = BSTArrayBase_AddUninitialized(&this->objectsToTypechecksSize, &allocatorFunctor, ((Struct_1414dece0_this*)this)->unk58, 8);
                 allocatorFunctor.vtbl = vtbl_1417e1408;
-                if (v44 != 0xFFFFFFFF) {
-                    BSFixedString_ctor_b1040(&((void**)(((Struct_1414dece0_this*)this)->unk50))[v44], &ctx.v81);
+                if (typecheckIndex != 0xFFFFFFFF) {
+                    BSFixedString_ctor_b1040(&((void**)(((Struct_1414dece0_this*)this)->unk50))[typecheckIndex], &ctx.v81);
                 }
             }
         } else {
             st.v52[0] = 0;
         }
 
-        BSScript_ObjectTypeInfo_CopyFromLinkedData((char*)v7, st.v52, (u64)this->errorHandler);
+        BSScript_ObjectTypeInfo_CopyFromLinkedData((char*)currentType, st.v52, (u64)this->errorHandler);
         BSScript_UnlinkedTypes_Object_Dtor(ctx.v78);
 
-        u64 v74 = st.v74;
-        unsigned int v45;
-        if (v74) {
-            v45 = st.v70;
-            if (v45) {
-                u64* cursor = (u64*)(v74 + 0x10);
+        u64 pendingBlock = st.v74;
+        unsigned int pendingLeft;
+        if (pendingBlock) {
+            pendingLeft = st.v70;
+            if (pendingLeft) {
+                u64* cursor = (u64*)(pendingBlock + 0x10);
                 do {
-                    --v45;
+                    --pendingLeft;
                     if (*cursor) {
-                        u64 v47 = *(cursor - 1);
-                        if (v47) {
-                            BSScript_Array_Clear((char*)(v47 + 8));
-                            u64 base = v47 - 8;
+                        u64 pendingArray = *(cursor - 1);
+                        if (pendingArray) {
+                            BSScript_Array_Clear((char*)(pendingArray + 8));
+                            u64 base = pendingArray - 8;
                             ScrapHeap_Deallocate(*(char**)base, base);
                         }
                         *cursor = 0;
                         BSFixedString_Release((clib::BSFixedString*)((char*)cursor - 0x10));
                     }
                     cursor += 3;
-                } while (v45);
-                v45 = st.v70;
+                } while (pendingLeft);
+                pendingLeft = st.v70;
             }
         } else {
-            v45 = 0;
+            pendingLeft = 0;
             st.v70 = 0;
         }
-        st.v71 = v45;
-        st.v72 = v45;
+        st.v71 = pendingLeft;
+        st.v72 = pendingLeft;
 
         SkyrimScript_ObjectBindPolicy_ClearAttachedTable(st.v76);
         BSFixedString_Release((clib::BSFixedString*)st.v75);
@@ -511,20 +511,20 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
         BSFixedString_Release((clib::BSFixedString*)st.v61);
         BSScrapHashMap_Clear_dc520(st.v56);
 
-        volatile long* v48 = st.v54;
-        if (v48) {
-            if (_InterlockedExchangeAdd(v48, -1) == 1) {
-                BSScript_ObjectTypeInfo_dtor((char*)v48);
-                operator_delete_sized((void*)v48, 0x38);
+        volatile long* releaseRef = st.v54;
+        if (releaseRef) {
+            if (_InterlockedExchangeAdd(releaseRef, -1) == 1) {
+                BSScript_ObjectTypeInfo_dtor((char*)releaseRef);
+                operator_delete_sized((void*)releaseRef, 0x38);
             }
-            v7 = v49;
+            currentType = typeInfoRef;
         }
         BSFixedString_Release((clib::BSFixedString*)&st.v53);
     }
 
-    if (_InterlockedExchangeAdd(v7, -1) == 1) {
-        BSScript_ObjectTypeInfo_dtor((char*)v49);
-        operator_delete_sized((void*)v49, 0x38);
+    if (_InterlockedExchangeAdd(currentType, -1) == 1) {
+        BSScript_ObjectTypeInfo_dtor((char*)typeInfoRef);
+        operator_delete_sized((void*)typeInfoRef, 0x38);
     }
 }
 

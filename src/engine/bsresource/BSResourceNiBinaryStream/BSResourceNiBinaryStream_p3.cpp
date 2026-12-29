@@ -115,20 +115,20 @@ __int64 BSResourceNiBinaryStream::Read(__int64 dest /* src: GUESS (low) */, unsi
 
 // sub_140f018a0  name: BSResourceNiBinaryStream::Read  // src: GUESS (confidence: medium) (forwards to buffer or stream vfunc+0x38, advances position at +0x30 by bytes done)
 // sub_140f018a0: forward read/advance to child object (or vfunc+0x38) and accumulate count at +0x30
-long long BSResourceNiBinaryStream::Read_140f018a0(long long arg2 /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */) {
+long long BSResourceNiBinaryStream::Read_140f018a0(long long dest /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140f018a0);
     long long bytesDone = 0;  // src: GUESS (medium)
     long long advanced = 0;  // src: GUESS (medium)
     Struct_140f02100* buffer = this->buffer;
     if (buffer) {
-        BSBufferedStream_Write(buffer, (void*)arg2, *(long long*)&this->streamPos, flags, &advanced);
+        BSBufferedStream_Write(buffer, (void*)dest, *(long long*)&this->streamPos, flags, &advanced);
         bytesDone = advanced;
         *(long long*)&this->streamPos += advanced;
     } else {
         // stream object only advances when its flag byte at +0x10 is set
         Struct_140f012f0* stream = (Struct_140f012f0*)this->stream;
         if (*(char*)&stream->unk10 & 1) {
-            (*(void (**)(void*, long long, unsigned int, long long*))((Struct_140f018a0_unk00*)stream->unk00)->unk38)(stream, arg2, flags, &advanced);
+            (*(void (**)(void*, long long, unsigned int, long long*))((Struct_140f018a0_unk00*)stream->unk00)->unk38)(stream, dest, flags, &advanced);
             bytesDone = advanced;
         }
         *(long long*)&this->streamPos += bytesDone;

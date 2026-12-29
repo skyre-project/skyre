@@ -195,25 +195,26 @@ struct Elem32 {
 }
 
 // sub_140502ce0  name: PathBuilderHide::BuildHidePath  // src: LE_MAP (?BuildHidePath@PathBuilderHide@@YA_NABV?$BSTSmartPointer@VPathingRequestHide@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140502ce0: navmesh pathfinding query and triangle center computation
 // static
 bool PathBuilderHide::BuildHidePath(void* a1__p, void* a2__p) {
     SKD_FN(140502ce0);
-    Struct_140502ce0_a1* a1 = (Struct_140502ce0_a1*)a1__p;
-    Struct_140502ce0_a1* a2 = (Struct_140502ce0_a1*)a2__p;
+    Struct_140502ce0_a1* pathRequest = (Struct_140502ce0_a1*)a1__p;
+    Struct_140502ce0_a1* pathSolution = (Struct_140502ce0_a1*)a2__p;
     bool res = false;
     // sub_1411b6f20 is BSPathingLocation::GetNavMeshAndTriangle
-    if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)&a1->unk00->unk10)) {
+    if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)&pathRequest->unk00->unk10)) {
         RefPtr meshRef;  // src: GUESS (medium) navmesh ref from triangle lookup
         uint16_t triIndex = 0xFFFF;  // src: GUESS (medium) triangle index out-param
-        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&a1->unk00->unk10, &meshRef.p, &triIndex)) {
+        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&pathRequest->unk00->unk10, &meshRef.p, &triIndex)) {
             PathNode startNode;  // src: GUESS (medium) start location for the query
             startNode.unk10 = 0;
             startNode.unk18 = 0;
             startNode.mesh = (char*)meshRef.p;
             startNode.tri = triIndex;
 
-            float* pPos = (float*)a1->unk00;
+            float* pPos = (float*)pathRequest->unk00;
             float startPos[4];  // src: GUESS (medium) start position copied from location
             startPos[0] = pPos[4];
             startPos[1] = pPos[5];
@@ -226,7 +227,7 @@ bool PathBuilderHide::BuildHidePath(void* a1__p, void* a2__p) {
             navSingleton->GetAllLoadedNavmeshes2((long long)&navList);
 
             ScrapArr ctxBuf;  // src: GUESS (low) backing storage for ctxObj
-            Obj47 ctxObj((char*)a1->unk00, &navList, &ctxBuf);  // src: GUESS (low) query context
+            Obj47 ctxObj((char*)pathRequest->unk00, &navList, &ctxBuf);  // src: GUESS (low) query context
 
             ScrapArr pathElems;  // src: GUESS (medium) result elements, stride 0x20
             ReserveScrap(pathElems, 0x20, 0x20);
@@ -257,28 +258,28 @@ bool PathBuilderHide::BuildHidePath(void* a1__p, void* a2__p) {
                 size_t idx2 = 3ULL * triPtr[2];
                 endPos[0] += verts2[idx2];
                 endPos[1] += verts2[idx2 + 1];
-                float z2 = verts2[idx2 + 2];
+                float heightC = verts2[idx2 + 2];
 
                 float scale = kFloat_0p333333;
                 endPos[0] *= scale;
                 endPos[1] *= scale;
-                endPos[2] = (z2 + endPos[2]) * scale;
+                endPos[2] = (heightC + endPos[2]) * scale;
 
-                Struct_141204a20* out1 = (Struct_141204a20*)a2->unk00;
-                Opaque_140502ce0_r1* r1 = (Opaque_140502ce0_r1*)BSNavmesh_QNavmeshInfo(startNode.mesh);
-                sub_1404fae40((char*)out1, startPos, r1);
+                Struct_141204a20* out1 = (Struct_141204a20*)pathSolution->unk00;
+                Opaque_140502ce0_r1* startNavInfo = (Opaque_140502ce0_r1*)BSNavmesh_QNavmeshInfo(startNode.mesh);
+                sub_1404fae40((char*)out1, startPos, startNavInfo);
 
-                Struct_141204a20* out2 = (Struct_141204a20*)a2->unk00;
-                Opaque_140502ce0_r2* r2 = (Opaque_140502ce0_r2*)BSNavmesh_QNavmeshInfo((char*)mesh);
-                sub_1404fae40((char*)out2, endPos, r2);
+                Struct_141204a20* out2 = (Struct_141204a20*)pathSolution->unk00;
+                Opaque_140502ce0_r2* endNavInfo = (Opaque_140502ce0_r2*)BSNavmesh_QNavmeshInfo((char*)mesh);
+                sub_1404fae40((char*)out2, endPos, endNavInfo);
 
-                BSPathingSolution_SetLoadedVirtualNodeIndices((char*)a2->unk00, nullptr, (char*)1);
+                BSPathingSolution_SetLoadedVirtualNodeIndices((char*)pathSolution->unk00, nullptr, (char*)1);
 
                 u64 navInfo;  // src: GUESS (low) out-param from sub_1411cbfd0
-                BSPathingRequest_GetSmoothingParameters(a1->unk00, &navInfo);
+                BSPathingRequest_GetSmoothingParameters(pathRequest->unk00, &navInfo);
 
                 Obj46 ctxAux(&pathElems, &navInfo);  // src: GUESS (low) auxiliary query context
-                res = BSPathing_RunWaterAndLedgeSplitPath(BSPathing_pInstance, a1->unk00, a2->unk00, &ctxAux, startPos, endPos, &pathElems, &pathAux);
+                res = BSPathing_RunWaterAndLedgeSplitPath(BSPathing_pInstance, pathRequest->unk00, pathSolution->unk00, &ctxAux, startPos, endPos, &pathElems, &pathAux);
             }
         }
     }

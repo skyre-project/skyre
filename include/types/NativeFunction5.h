@@ -95,9 +95,9 @@ struct NativeFunction5 {
     SKD_METHOD NativeFunction5* DeletingDtor_TESObjectREFR_TESObjectREFRStringFloatFloatFloat(unsigned int freeMemory /* src: GUESS (low) */); // sub_140a55c50
     SKD_METHOD NativeFunction5* DeletingDtor_TESObjectREFR_StringStringTESObjectREFRStringString_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a55c90
     SKD_METHOD NativeFunction5* DeletingDtor_TESObjectREFR_TESObjectREFRFloatFloatFloatBool_ToBool(unsigned int flags); // sub_140a55cd0
-    SKD_METHOD bool InvokeStringBool4(void* target /* src: GUESS (low) */, void* a3, unsigned int flags /* src: GUESS (low) */, unsigned long long* outVar /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */);           // sub_140a2e1f0
+    SKD_METHOD bool InvokeStringBool4(void* target /* src: GUESS (low) */, void* vm /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* outVar /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */);           // sub_140a2e1f0
     SKD_METHOD NativeFunction5* Construct_140a29db0(const char* name /* src: GUESS (high) */, const char* cls /* src: GUESS (high) */, void* target /* src: GUESS (medium) */, void** objRef /* src: GUESS (low) */); // sub_140a29db0
-    SKD_METHOD NativeFunction5* Construct_140a29f30(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long a4, long long* paramArgs /* src: GUESS (low) */); // sub_140a29f30
+    SKD_METHOD NativeFunction5* Construct_140a29f30(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */, long long* paramArgs /* src: GUESS (low) */); // sub_140a29f30
 };
 
 static_assert(sizeof(NativeFunction5) == 0x58, "NativeFunction5 layout");

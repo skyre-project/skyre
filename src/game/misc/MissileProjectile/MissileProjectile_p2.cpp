@@ -622,6 +622,7 @@ struct Node1402fa190;
 extern "C" void bhkWorldObject_UpdateCFilter(bhkWorldObject* self);  // 141047ba0
 
 // sub_1407f43a0  name: MissileProjectile::ProcessStick  // src: LE_MAP (?ProcessStick@MissileProjectile@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407f43a0 (SkyrimSE.exe 1.7.104.0) -- MissileProjectile: attach/settle the projectile 3D on impact
 // Reconstructed from the retail asm (frame rbp = rsp+0x100; node ref kept in the r9 home slot rbp+0x178).
 void MissileProjectile::ProcessStick() {
@@ -674,9 +675,9 @@ void MissileProjectile::ProcessStick() {
     if (hitRef) {
         Projectile_TurnOffParticles((char*)this, 0);
         if (!((char (*)(char*))(*(Actor_vtbl**)hitRef)->IsChild)((char*)hitRef)) {
-            TESAmmo* s2 = this->ammoSource;  // src: GUESS (low)
-            if (s2 && ((~(s2->data_110.flags >> 1)) & 1) != 0) {
-                BGSKeywordForm* form = &static_cast<BGSKeywordForm&>(*s2);  // src: GUESS (low)
+            TESAmmo* ammoRecord = this->ammoSource;  // src: GUESS (low)
+            if (ammoRecord && ((~(ammoRecord->data_110.flags >> 1)) & 1) != 0) {
+                BGSKeywordForm* form = &static_cast<BGSKeywordForm&>(*ammoRecord);  // src: GUESS (low)
                 if (*(int*)Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
                     crt_Init_thread_header((int*)Papyrus_ObjectReference_Say_guard);
                     if (*(int*)Papyrus_ObjectReference_Say_guard == -1) {
@@ -711,10 +712,10 @@ void MissileProjectile::ProcessStick() {
             if (!impact->hitBone) Projectile_ImpactData_FindClosestBone((char*)impact);
             if (impact->hitBone) {
                 if (collision) {
-                    Struct_1407f43a0_c10* c10 = collision->unk10;  // src: GUESS (low)
-                    Struct_1407f43a0_c20* c20 = (Struct_1407f43a0_c20*)(c10 ? (char*)&c10->unk20 : nullptr);  // src: GUESS (low)
+                    Struct_1407f43a0_c10* collisionOwner = collision->unk10;  // src: GUESS (low)
+                    Struct_1407f43a0_c20* filterInfo = (Struct_1407f43a0_c20*)(collisionOwner ? (char*)&collisionOwner->unk20 : nullptr);  // src: GUESS (low)
                     unsigned int filter = 0;  // src: GUESS (medium)
-                    if (c10 && c20) filter = c20->unk2C;
+                    if (collisionOwner && filterInfo) filter = filterInfo->unk2C;
                     filter |= 0x4000;
                     if (Actor_GetCharController((char*)hitRef)) {
                         bhkCharacterController* race = (bhkCharacterController*)Actor_GetCharController((char*)hitRef);  // src: GUESS (medium)
@@ -747,8 +748,8 @@ void MissileProjectile::ProcessStick() {
 
                 Xf tmp;  // src: GUESS (medium)
                 Xf* r = (Xf*)NiTransform_times((float*)&inv, (float*)&tmp, (float*)&world);  // src: GUESS (medium)
-                __m128 r0 = _mm_loadu_ps(&r->m[0]);  // src: GUESS (medium)
-                __m128 r1 = _mm_loadu_ps(&r->m[4]);  // src: GUESS (medium)
+                __m128 matrixFirst = _mm_loadu_ps(&r->m[0]);  // src: GUESS (medium)
+                __m128 matrixSecond = _mm_loadu_ps(&r->m[4]);  // src: GUESS (medium)
                 int r8v = *(int*)&r->m[8];  // src: GUESS (low)
                 float lx = r->t[0], ly = r->t[1], lz = r->t[2];  // src: GUESS (medium)
                 float ls = r->s;  // src: GUESS (medium)
@@ -789,8 +790,8 @@ void MissileProjectile::ProcessStick() {
                 ((Struct_1407f43a0_node*)node)->unk6C = lx;
                 ((Struct_1407f43a0_node*)node)->unk70 = ly;
                 ((Struct_1407f43a0_node*)node)->unk74 = lz;
-                _mm_storeu_ps((float*)&((NiAVObject*)node)->local.rotate.entry[0][0], r0);
-                _mm_storeu_ps((float*)&((NiAVObject*)node)->local.rotate.entry[1][1], r1);
+                _mm_storeu_ps((float*)&((NiAVObject*)node)->local.rotate.entry[0][0], matrixFirst);
+                _mm_storeu_ps((float*)&((NiAVObject*)node)->local.rotate.entry[1][1], matrixSecond);
                 ((Struct_1407f43a0_node*)node)->unk68 = r8v;
                 ((Struct_1407f43a0_node*)node)->unk78 =
                     _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(ls), _mm_loadu_ps((const float*)kMask_AllA)));

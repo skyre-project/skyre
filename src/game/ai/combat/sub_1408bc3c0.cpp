@@ -164,6 +164,7 @@ struct SelfObj {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1408bc3c0(SelfObj* self /* src: GUESS (high) */) {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_1408bc3c0_ctx0* ctx0 = (Struct_1408bc3c0_ctx0*)tls->unk6A0;
@@ -183,14 +184,14 @@ extern "C" void sub_1408bc3c0(SelfObj* self /* src: GUESS (high) */) {
 
     RefObj8* curTarget = self->target;
     if (curTarget) {
-        Struct_1408bc3c0_c0* c0 = (Struct_1408bc3c0_c0*)tls->unk6A0;
-        Struct_1408bc3c0_c20* c20 = (Struct_1408bc3c0_c20*)((Struct_1408bc3c0_unk158_2*)c0->unk158)->unk20;
+        Struct_1408bc3c0_c0* tlsBlock = (Struct_1408bc3c0_c0*)tls->unk6A0;
+        Struct_1408bc3c0_c20* targetCtx = (Struct_1408bc3c0_c20*)((Struct_1408bc3c0_unk158_2*)tlsBlock->unk158)->unk20;
         Actor* actor = nullptr;  // src: GUESS (medium) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
         unsigned int handle = 0;  // src: GUESS (medium)
-        if (c20->unkC8 != 0) {
-            actor = (Actor*)c20->unkD0;
+        if (targetCtx->unkC8 != 0) {
+            actor = (Actor*)targetCtx->unkD0;
         } else {
-            handle = c20->unk28;
+            handle = targetCtx->unk28;
         }
 
         HandlePair hp;
@@ -215,13 +216,13 @@ extern "C" void sub_1408bc3c0(SelfObj* self /* src: GUESS (high) */) {
         searchPolicy.f10 = pos->f10;
         searchPolicy.f18 = negOne;
 
-        RefObj8* t2 = self->target;  // src: GUESS (medium)
+        RefObj8* destTarget = self->target;  // src: GUESS (medium)
         CombatPathDestinationLocation destLoc;
         destLoc.f10 = 0;
         destLoc.f18 = 0;
-        destLoc.target = t2;
-        if (t2) {
-            _InterlockedIncrement(&t2->rc);
+        destLoc.target = destTarget;
+        if (destTarget) {
+            _InterlockedIncrement(&destTarget->rc);
             actor = savedActor;
         }
         destLoc.f28 = 0;
@@ -251,8 +252,8 @@ extern "C" void sub_1408bc3c0(SelfObj* self /* src: GUESS (high) */) {
     }
 
     if (!self->path) {
-        char* c0 = (char*)tls->unk6A0;
-        CombatBehaviorThread_SetStatus(c0, (char*)1);
-        CombatBehaviorThread_Ascend(c0);
+        char* tlsBlock = (char*)tls->unk6A0;
+        CombatBehaviorThread_SetStatus(tlsBlock, (char*)1);
+        CombatBehaviorThread_Ascend(tlsBlock);
     }
 }

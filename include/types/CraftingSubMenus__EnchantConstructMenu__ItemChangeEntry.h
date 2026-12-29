@@ -41,7 +41,7 @@ struct CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry : public Crafting
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry* Destruct_14091d930(unsigned int flag /* src: GUESS (medium) */); // sub_14091d930
     SKD_METHOD void PopulateGFxMembers(Struct_140923860* ctx /* src: GUESS (low) */); // sub_140923860
-    SKD_METHOD unsigned int Show3D_140926bb0(bool a2);  // sub_140926bb0
+    SKD_METHOD unsigned int Show3D_140926bb0(bool shouldLoad /* src: GUESS (medium) */);  // sub_140926bb0
 };
 
 static_assert(sizeof(CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry) == 0x20, "CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry layout");

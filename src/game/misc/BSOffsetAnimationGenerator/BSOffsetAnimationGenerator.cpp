@@ -359,6 +359,7 @@ long long BSOffsetAnimationGenerator::CreateInstance() {
 }
 
 // sub_140bb4a30  name: BSOffsetAnimationGenerator::getChildren  // src: LE_MAP (?getChildren@BSOffsetAnimationGenerator@@UAEXHAAUChildrenInfo@hkbNode@@@Z, matched by vtable slot 0x9 of BSOffsetAnimationGenerator)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void** BSOffsetAnimationGenerator::getChildren(Opaque_140bb4a30_otherRef* otherRef /* src: GUESS (low) */, Struct_140bb4a30* arrHolder /* src: GUESS (medium) */) {
     SKD_FN(140bb4a30);
     int count = sub_140bb5530((char*)this, (char*)otherRef);  // src: GUESS (medium)
@@ -374,8 +375,8 @@ void** BSOffsetAnimationGenerator::getChildren(Opaque_140bb4a30_otherRef* otherR
     }
     arr->unk08 = countCopy;
     Struct_140bb4a30_q* q = (Struct_140bb4a30_q*)arrHolder->unk00;  // src: GUESS (low)
-    Struct_140bb4a30_m2* m2 = (Struct_140bb4a30_m2*)q->unk00;  // src: GUESS (low)
-    m2->unk00 = this->defaultGenerator;
+    Struct_140bb4a30_m2* firstChild = (Struct_140bb4a30_m2*)q->unk00;  // src: GUESS (low)
+    firstChild->unk00 = this->defaultGenerator;
     q = (Struct_140bb4a30_q*)arrHolder->unk00;
     q->unk00->unk0A = 1;
     arrHolder->unk0A = 1;
@@ -423,7 +424,7 @@ fail:
 
 // sub_140bb4b70  name: BSOffsetAnimationGenerator::Update  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of hkbNode; the name our header has for it from CommonLib; LE: update)
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* BSOffsetAnimationGenerator::Update(Struct_140bb4e00* a2) {
+void* BSOffsetAnimationGenerator::Update(Struct_140bb4e00* updateContext /* src: GUESS (medium) */) {
     SKD_FN(140bb4b70);
     Struct_140bb4b70_result* v = (Struct_140bb4b70_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bb4b70_cur* cur = (Struct_140bb4b70_cur*)v->unk08;
@@ -451,18 +452,18 @@ void* BSOffsetAnimationGenerator::Update(Struct_140bb4e00* a2) {
         }
     }
     if (!IAnimationClipLoaderSingleton_pInstance ||
-        ((unsigned char (*)(void*, void*, unsigned short))(*(const AnimationFileManagerSingleton_vtbl**)IAnimationClipLoaderSingleton_pInstance)->SetupBindingForIndexImpl)(IAnimationClipLoaderSingleton_pInstance, a2, animationBindingIndex)) {  // class: GUESS (confidence: medium) (read, not recorded)
+        ((unsigned char (*)(void*, void*, unsigned short))(*(const AnimationFileManagerSingleton_vtbl**)IAnimationClipLoaderSingleton_pInstance)->SetupBindingForIndexImpl)(IAnimationClipLoaderSingleton_pInstance, updateContext, animationBindingIndex)) {  // class: GUESS (confidence: medium) (read, not recorded)
         this->userData = 0xC;
     L12:
-        this->SetupOffset(a2);
+        this->SetupOffset(updateContext);
     }
     Struct_140bb4b70_result* result = (Struct_140bb4b70_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bb4b70_result* savedResult = result;
     Struct_140bb4b70_v14* unk08 = (Struct_140bb4b70_v14*)savedResult->unk08;
     if ((unsigned long long)unk08 < savedResult->unk18) {
         unk08->unk00 = str_Et;
-        unsigned long long t2 = __rdtsc();
-        unk08->unk08 = t2;
+        unsigned long long endTicks = __rdtsc();
+        unk08->unk08 = endTicks;
         savedResult->unk08 = (unsigned long long)&unk08->unk10;
     }
     return result;

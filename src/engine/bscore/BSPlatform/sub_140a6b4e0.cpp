@@ -10,6 +10,7 @@ extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst /* src: GUESS (lo
 extern "C" void sub_14057fb30(void* p /* src: GUESS (low) */);
 extern "C" void sub_140a76bb0(void* ent /* src: GUESS (low) */, BSPlatformNamedEntryArray* arr /* src: GUESS (low) */, char flag /* src: GUESS (low) */);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a6b4e0(Struct_140a6aac0* ctx /* src: GUESS (low) */, const char** nameKey /* src: GUESS (medium) */, BSPlatformNamedEntryArray* entries /* src: GUESS (medium) */) {
     unsigned entryIndex = 0;  // src: GUESS (high)
     for (entryIndex = 0; entryIndex < entries->count; entryIndex = entryIndex + 1) {
@@ -19,14 +20,14 @@ extern "C" void sub_140a6b4e0(Struct_140a6aac0* ctx /* src: GUESS (low) */, cons
         if (*entry)
             candidate = *entry;
         long long keyDelta = candidate - keyCursor;  // src: GUESS (medium)
-        int c2, diff;  // src: GUESS (low)
+        int nameChar, diff;  // src: GUESS (low)
         do {
-            c2 = (unsigned char)keyCursor[keyDelta];
-            diff = *(unsigned char*)keyCursor - c2;
+            nameChar = (unsigned char)keyCursor[keyDelta];
+            diff = *(unsigned char*)keyCursor - nameChar;
             if (diff)
                 break;
             ++keyCursor;
-        } while (c2);
+        } while (nameChar);
         if (!diff) {
             char copyBuf[56];  // src: GUESS (low)
             BSPlatform_ContentId_ContentId_Copy(copyBuf, entry + 9);

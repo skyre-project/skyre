@@ -210,6 +210,7 @@ extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408854b0  name: CombatBehaviorBackoff::Enter  // src: FO4_PDB (order: between 140884a10 and 140885e80; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 974, here 844)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408854b0: evaluates and creates a combat retreat/back-away path for a pair of actors from TLS combat context
 void CombatBehaviorBackoff::Enter() {
     SKD_FN(1408854b0);
@@ -282,12 +283,12 @@ void CombatBehaviorBackoff::Enter() {
         CombatAIFormulas_CalcAdvanceRanges(actor1, actor2, &extraDist, &unusedOut);
         dist += extraDist;
 
-        float z1 = actor1->data.location.z;  // src: GUESS (medium)
-        float dz = z1 - actor2->data.location.z;  // src: GUESS (medium)
-        float y1 = actor1->data.location.y;  // src: GUESS (medium)
-        float dy = y1 - actor2->data.location.y;  // src: GUESS (medium)
-        float x1 = actor1->data.location.x;  // src: GUESS (medium)
-        float dx = x1 - actor2->data.location.x;  // src: GUESS (medium)
+        float startZ = actor1->data.location.z;  // src: GUESS (medium)
+        float dz = startZ - actor2->data.location.z;  // src: GUESS (medium)
+        float startY = actor1->data.location.y;  // src: GUESS (medium)
+        float dy = startY - actor2->data.location.y;  // src: GUESS (medium)
+        float startX = actor1->data.location.x;  // src: GUESS (medium)
+        float dx = startX - actor2->data.location.x;  // src: GUESS (medium)
 
         Vec3 delta;  // src: GUESS (medium)
         delta.x = dx;
@@ -302,9 +303,9 @@ void CombatBehaviorBackoff::Enter() {
 
             // Target sits on the far side of actor1 from actor2.
             Vec3 targetPos;  // src: GUESS (medium)
-            targetPos.x = delta.x * scale + x1;
-            targetPos.y = delta.y * scale + y1;
-            targetPos.z = delta.z * scale + z1;
+            targetPos.x = delta.x * scale + startX;
+            targetPos.y = delta.y * scale + startY;
+            targetPos.z = delta.z * scale + startZ;
 
             float radius = CombatPath_CalculateSpeed_d9bb0((char*)actor1, 1, 1);  // src: GUESS (low)
             CombatController* navState = (CombatController*)(((Struct_1408854b0_unk158_b*)(((Struct_1408854b0_combat_tls6a0*)combat_tls6a0)->unk158))->unk20);  // src: GUESS (medium)
@@ -327,6 +328,7 @@ void CombatBehaviorBackoff::Enter() {
 }
 
 // sub_140885810  name: CombatBehaviorBackoff::Update  // src: FO4_PDB (order: between 140884a10 and 140885e80; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 615, here 558)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140885810: updates procedure state and checks actor/target distance on timer expiry.
 void CombatBehaviorBackoff::Update() {
     SKD_FN(140885810);
@@ -349,22 +351,22 @@ void CombatBehaviorBackoff::Update() {
         Struct_140885810_innerCtx* innerCtx = (Struct_140885810_innerCtx*)((Struct_140885810_unk158*)threadCtx->unk158)->unk20;  // src: GUESS (medium)
 
         TESObjectREFR* actor1;  // src: GUESS (medium) [retyped actor1 -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-        unsigned h1;  // src: GUESS (medium)
+        unsigned actorId;  // src: GUESS (medium)
         if (innerCtx->unkC8 != 0) {
             actor1 = (TESObjectREFR*)innerCtx->unkD0;
-            h1 = 0;
+            actorId = 0;
         } else {
-            h1 = innerCtx->unk28;
+            actorId = innerCtx->unk28;
             actor1 = nullptr;
         }
 
-        CachedHandlePair hp1;  // src: GUESS (medium)
-        hp1.handle = h1;
-        hp1.ptr = (char*)actor1;
+        CachedHandlePair actorPair;  // src: GUESS (medium)
+        actorPair.handle = actorId;
+        actorPair.ptr = (char*)actor1;
 
         CachedActorRef ref1;  // src: GUESS (medium)
-        if (h1 != 0) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.handle, &ref1.ref.p);
+        if (actorId != 0) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorPair.handle, &ref1.ref.p);
             actor1 = (TESObjectREFR*)ref1.ref.p;
             ref1.ptr = (char*)actor1;
             threadCtx = (Struct_140885810_threadCtx*)tls_6a0;
@@ -374,22 +376,22 @@ void CombatBehaviorBackoff::Update() {
 
         Struct_140885810_innerCtx2* innerCtx2 = (Struct_140885810_innerCtx2*)((Struct_140885810_unk158*)threadCtx->unk158)->unk20;  // src: GUESS (medium)
         Struct_140885810_actor2* actor2;  // src: GUESS (medium)
-        unsigned h2;  // src: GUESS (medium)
+        unsigned otherId;  // src: GUESS (medium)
         if (innerCtx2->unkC8 != 0) {
             actor2 = (Struct_140885810_actor2*)innerCtx2->unkD8;
-            h2 = 0;
+            otherId = 0;
         } else {
-            h2 = innerCtx2->unk2C;
+            otherId = innerCtx2->unk2C;
             actor2 = nullptr;
         }
 
-        CachedHandlePair hp2;  // src: GUESS (medium)
-        hp2.handle = h2;
-        hp2.ptr = (char*)actor2;
+        CachedHandlePair otherPair;  // src: GUESS (medium)
+        otherPair.handle = otherId;
+        otherPair.ptr = (char*)actor2;
 
         CachedActorRef ref2;  // src: GUESS (medium)
-        if (h2 != 0) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.handle, &ref2.ref.p);
+        if (otherId != 0) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&otherPair.handle, &ref2.ref.p);
             actor2 = (Struct_140885810_actor2*)ref2.ref.p;
             ref2.ptr = (char*)actor2;
         } else {

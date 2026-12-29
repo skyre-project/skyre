@@ -461,6 +461,7 @@ char* TESLeveledList::AddLeveledObject(unsigned short key /* src: GUESS (medium)
 }
 
 // sub_1401e8d20  name: TESLeveledList::CalculateCurrentForm  // src: LE_MAP (?CalculateCurrentForm@TESLeveledList@@QAEXGAAPAVTESForm@@AAGAAPAVContainerItemExtra@@_NH3@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 5.2)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1401e8d20 -- weighted pick from a table of 0x18-byte entries (u16 weight/level at +10, selection span at +8, item at +0,
 // aux ptr at +0x10): computes a target level (random between two linear fits when the +0x11 flag is set, else clamped to the
 // caller level), scans the entries to find the eligible window, picks one entry at random inside it and, for nested containers
@@ -468,7 +469,7 @@ char* TESLeveledList::AddLeveledObject(unsigned short key /* src: GUESS (medium)
 void TESLeveledList::CalculateCurrentForm(unsigned short level, long long* out_item, short* out_n, long long* out_aux, char recurse, int mode, char clampToPlayer) {
     SKD_FN(1401e8d20);
     TESLeveledList* const self_ = this;
-    unsigned uVar20 = 0;
+    unsigned windowWeight = 0;
     *out_item = 0;
     *out_n = 0;
     *out_aux = 0;
@@ -481,105 +482,105 @@ void TESLeveledList::CalculateCurrentForm(unsigned short level, long long* out_i
         unsigned r = BSRandom_UnsignedInt((unsigned*)rng, 0xffffffff);
         if (r % 100 < (unsigned)chance) return;
     }
-    unsigned uVar5 = level;
-    unsigned uVar6;
+    unsigned baseLevel = level;
+    unsigned targetLevel;
     if ((this->llFlags & 8) == 0) {
-        uVar6 = uVar5;
+        targetLevel = baseLevel;
         if (clampToPlayer != 0) {
             unsigned short pl = Actor_GetLevel(g_pPlayer);
-            if ((unsigned)pl < (unsigned)level) uVar6 = pl;
+            if ((unsigned)pl < (unsigned)level) targetLevel = pl;
         }
     } else {
         unsigned short pl = Actor_GetLevel(g_pPlayer);
-        float fVar23 = fSpecialLootWeighting;
-        float fVar24 = fSpecialLootMaxPCLevelMult * (float)pl + fSpecialLootMaxPCLevelBase + fSpecialLootMaxZoneLevelBase;
-        float fVar25 = fSpecialLootMinPCLevelMult * (float)pl + fSpecialLootMinPCLevelBase + fSpecialLootMinZoneLevelBase + fSpecialLootMinZoneLevelMult * (float)uVar5;
-        float fVar22 = fSpecialLootMaxZoneLevelMult * (float)uVar5;
+        float lootExponent = fSpecialLootWeighting;
+        float maxLevel = fSpecialLootMaxPCLevelMult * (float)pl + fSpecialLootMaxPCLevelBase + fSpecialLootMaxZoneLevelBase;
+        float minLevel = fSpecialLootMinPCLevelMult * (float)pl + fSpecialLootMinPCLevelBase + fSpecialLootMinZoneLevelBase + fSpecialLootMinZoneLevelMult * (float)baseLevel;
+        float maxZoneLevel = fSpecialLootMaxZoneLevelMult * (float)baseLevel;
         void* rng = GetSharedRandomGenerator();
         unsigned rv = BSRandom_UnsignedInt((unsigned*)rng, 0xffffffff);
-        fVar23 = powf((float)rv * 2.3283064e-10f, fVar23);
-        uVar6 = (unsigned)(int)(fVar23 * ((fVar24 + fVar22) - fVar25) + fVar25);
+        lootExponent = powf((float)rv * 2.3283064e-10f, lootExponent);
+        targetLevel = (unsigned)(int)(lootExponent * ((maxLevel + maxZoneLevel) - minLevel) + minLevel);
     }
-    unsigned uVar18;
-    if ((((this->llFlags & 1) != 0) && (mode == 0)) || (uVar18 = uVar6, mode == 1)) {
+    unsigned levelFloor;
+    if ((((this->llFlags & 1) != 0) && (mode == 0)) || (levelFloor = targetLevel, mode == 1)) {
         int iv = ((long long (*)(void*))(*(const TESLeveledList_vtbl**)(this))->GetLevDifferenceMax)(this);
-        uVar18 = 0xffffffff;
-        if (iv != 0) uVar18 = uVar5 - iv;
+        levelFloor = 0xffffffff;
+        if (iv != 0) levelFloor = baseLevel - iv;
     }
     long long tbl = (long long)this->entries.unk00;
-    bool bVar21 = mode == 2;
-    unsigned long long uVar13 = 0xffffffff;
-    unsigned long long uVar17 = 1;
+    bool exactMatch = mode == 2;
+    unsigned long long pickIndex = 0xffffffff;
+    unsigned long long eligibleCount = 1;
     bool bVar2 = false;
     if (tbl != 0) {
-        unsigned long long uVar14 = 0;
-        unsigned uVar5b = uVar20;
+        unsigned long long entryIndex = 0;
+        unsigned uVar5b = windowWeight;
         if (self_->numEntries != 0) {
-            unsigned uVar8;
-            unsigned char bVar3;
+            unsigned windowStart;
+            unsigned char nextIndex;
             do {
-                uVar8 = uVar13;
-                char cVar15 = uVar17;
+                windowStart = pickIndex;
+                char runLength = eligibleCount;
                 if ((char)uVar5b != 0) break;
-                char cVar19 = uVar14;
-                unsigned short uVar4 = ((Struct_TESLeveledList_entries_unk00_el*)tbl)[uVar14].unk0A;
-                unsigned uVar11 = uVar4;
-                unsigned uVar9 = uVar18;
-                uVar8 = uVar20;
-                if ((int)uVar6 < (int)(unsigned)uVar4) {
-                    if (bVar21) {
-                        if (uVar18 == uVar6) {
-                            cVar15 = 1;
-                            uVar13 = 0xffffffff;
+                char previousIndex = entryIndex;
+                unsigned short entryLevel = ((Struct_TESLeveledList_entries_unk00_el*)tbl)[entryIndex].unk0A;
+                unsigned entryLevelWide = entryLevel;
+                unsigned bestLevel = levelFloor;
+                windowStart = windowWeight;
+                if ((int)targetLevel < (int)(unsigned)entryLevel) {
+                    if (exactMatch) {
+                        if (levelFloor == targetLevel) {
+                            runLength = 1;
+                            pickIndex = 0xffffffff;
                         }
-                        uVar8 = 0;
-                        if (uVar18 != uVar6) uVar8 = uVar20;
-                        uVar9 = uVar4;
-                        if (uVar18 != uVar6) uVar9 = uVar18;
-                        bVar21 = false;
-                        uVar6 = uVar11;
+                        windowStart = 0;
+                        if (levelFloor != targetLevel) windowStart = windowWeight;
+                        bestLevel = entryLevel;
+                        if (levelFloor != targetLevel) bestLevel = levelFloor;
+                        exactMatch = false;
+                        targetLevel = entryLevelWide;
                         goto lab;
                     }
                     uVar5b = 1;
-                    uVar14 = uVar13;
+                    entryIndex = pickIndex;
                 } else {
                 lab:
-                    uVar18 = uVar9;
-                    if ((uVar11 <= uVar8) || ((uVar8 != 0 && bVar2))) {
-                        uVar17 = (unsigned long long)(unsigned char)(cVar15 + 1);
-                        uVar14 = uVar13;
-                        uVar20 = uVar8;
+                    levelFloor = bestLevel;
+                    if ((entryLevelWide <= windowStart) || ((windowStart != 0 && bVar2))) {
+                        eligibleCount = (unsigned long long)(unsigned char)(runLength + 1);
+                        entryIndex = pickIndex;
+                        windowWeight = windowStart;
                     } else {
-                        uVar17 = 1;
-                        uVar20 = uVar4;
-                        if ((int)uVar9 <= (int)uVar11) bVar2 = true;
+                        eligibleCount = 1;
+                        windowWeight = entryLevel;
+                        if ((int)bestLevel <= (int)entryLevelWide) bVar2 = true;
                     }
                 }
-                uVar8 = uVar14;
-                bVar3 = cVar19 + 1;
-                uVar13 = uVar14;
-                uVar14 = bVar3;
-            } while (bVar3 < self_->numEntries);
-            if (uVar8 < 0x100) {
+                windowStart = entryIndex;
+                nextIndex = previousIndex + 1;
+                pickIndex = entryIndex;
+                entryIndex = nextIndex;
+            } while (nextIndex < self_->numEntries);
+            if (windowStart < 0x100) {
                 void* rng = GetSharedRandomGenerator();
-                uVar13 = BSRandom_UnsignedInt((unsigned*)rng, 0xffffffff);  // retail edx = -1
-                uVar13 = (int)((uVar13 & 0xffffffff) % uVar17) + uVar8;
-                Struct_1401e8d20_item* item = (Struct_1401e8d20_item*)((Struct_TESLeveledList_entries_unk00_el*)tbl)[uVar13].unk00;
-                short sVar16 = ((Struct_TESLeveledList_entries_unk00_el*)tbl)[uVar13].unk08;
-                long long aux = ((Struct_TESLeveledList_entries_unk00_el*)tbl)[uVar13].unk10;
+                pickIndex = BSRandom_UnsignedInt((unsigned*)rng, 0xffffffff);  // retail edx = -1
+                pickIndex = (int)((pickIndex & 0xffffffff) % eligibleCount) + windowStart;
+                Struct_1401e8d20_item* item = (Struct_1401e8d20_item*)((Struct_TESLeveledList_entries_unk00_el*)tbl)[pickIndex].unk00;
+                short entryCount = ((Struct_TESLeveledList_entries_unk00_el*)tbl)[pickIndex].unk08;
+                long long aux = ((Struct_TESLeveledList_entries_unk00_el*)tbl)[pickIndex].unk10;
                 unsigned char bt;
                 if (item != 0 && (bt = item->unk1A - 0x2c, bt < 0x27) &&
                     ((0x4000000201ULL >> ((unsigned long long)bt & 0x3f) & 1) != 0) && ((&item->unk30) != nullptr && recurse != 0)) {
                     TESLeveledList* sub = (TESLeveledList*)&item->unk30;
                     item = 0;
-                    short n2 = 0;
+                    short nestedCount = 0;
                     long long aux2 = 0;
-                    sub->CalculateCurrentForm(local_level, (long long*)&item, &n2, &aux2, recurse, mode, clampToPlayer);
-                    sVar16 = sVar16 * n2;
+                    sub->CalculateCurrentForm(local_level, (long long*)&item, &nestedCount, &aux2, recurse, mode, clampToPlayer);
+                    entryCount = entryCount * nestedCount;
                     if (aux2 != 0) aux = aux2;
                 }
                 *local_item = (long long)item;
-                *local_n = sVar16;
+                *local_n = entryCount;
                 *out_aux = aux;
             }
         }
@@ -587,6 +588,7 @@ void TESLeveledList::CalculateCurrentForm(unsigned short level, long long* out_i
 }
 
 // sub_1401e90f0  name: TESLeveledList::CalculateCurrentFormList  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1401e90f0 - recursively enumerate a leveled-list / container's resolved
 // contents into the caller's accumulator (outList). Picks the count (clamped to
 // the entry's max level reqLevel+0x12 table), rolls the leveled list (chance
@@ -644,22 +646,22 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
 
     char result = ((VF)(*(const TESLeveledList_vtbl**)((long long*)this))->GetMultCalc)((long long*)this);  // class: RECORDED (receiver seen in the original game)
     if (result == '\0') {
-        long long *local_78 = 0, *local_80 = 0;
+        long long *pickedItem = 0, *pickedAux = 0;
         short local_res10 = 0;
         if ((this->llFlags & 4) == 0) {
-            ((void (*)(TESLeveledList*, unsigned short, long long**, short*, long long**, int, int, unsigned char))TESLeveledList_CalculateCurrentForm)(this, clampedLevel, &local_78, &local_res10, &local_80, 0, mode, flag);  // src: GUESS (low)
-            long long* plVar3 = local_78;
-            short sVar1 = local_res10;
-            if (local_78 != 0 && (count = savedCount, local_res10 != 0)) {
-                result = ((Struct_1401e90f0_local_78*)local_78)->unk1A;
-                if ((result == ',' || result == '5' || result == 'R') && local_78 + 6 != 0) {
-                    ((TESLeveledList*)&((Struct_1401e90f0_local_78*)local_78)->unk30[0])->CalculateCurrentFormList(level, local_res10, (long long)&anchor, mode, flag);  // src: GUESS (low)
+            ((void (*)(TESLeveledList*, unsigned short, long long**, short*, long long**, int, int, unsigned char))TESLeveledList_CalculateCurrentForm)(this, clampedLevel, &pickedItem, &local_res10, &pickedAux, 0, mode, flag);  // src: GUESS (low)
+            long long* pickedForm = pickedItem;
+            short pickedCount = local_res10;
+            if (pickedItem != 0 && (count = savedCount, local_res10 != 0)) {
+                result = ((Struct_1401e90f0_local_78*)pickedItem)->unk1A;
+                if ((result == ',' || result == '5' || result == 'R') && pickedItem + 6 != 0) {
+                    ((TESLeveledList*)&((Struct_1401e90f0_local_78*)pickedItem)->unk30[0])->CalculateCurrentFormList(level, local_res10, (long long)&anchor, mode, flag);  // src: GUESS (low)
                     count = savedCount;
                 } else {
-                    result = ((VF)(*(const TESForm_vtbl**)local_78)->IsBoundObject)(local_78);  // class: RECORDED (receiver seen in the original game)
+                    result = ((VF)(*(const TESForm_vtbl**)pickedItem)->IsBoundObject)(pickedItem);  // class: RECORDED (receiver seen in the original game)
                     count = savedCount;
                     if (result != '\0') {
-                        TESLeveledList_AddCalcedObject(&anchor, plVar3, sVar1, (long long)local_80);
+                        TESLeveledList_AddCalcedObject(&anchor, pickedForm, pickedCount, (long long)pickedAux);
                         count = savedCount;
                     }
                 }
@@ -667,28 +669,28 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
         } else {
             long long u = (long long)GetSharedRandomGenerator();
             unsigned roll = BSRandom_UnsignedInt((unsigned*)u, 0xffffffff);  // src: GUESS (low)
-            unsigned char bVar6 = ((VF)(*(const TESLeveledList_vtbl**)((long long*)this))->GetChanceNone)((long long*)this);  // class: RECORDED (receiver seen in the original game)
+            unsigned char entryIndex = ((VF)(*(const TESLeveledList_vtbl**)((long long*)this))->GetChanceNone)((long long*)this);  // class: RECORDED (receiver seen in the original game)
             long long itemTable;
-            if ((unsigned)bVar6 <= roll % 100 && (itemTable = (long long)this->entries.unk00, itemTable != 0) &&
-                (bVar6 = 0, count = savedCount, (char)this->numEntries != '\0')) {
+            if ((unsigned)entryIndex <= roll % 100 && (itemTable = (long long)this->entries.unk00, itemTable != 0) &&
+                (entryIndex = 0, count = savedCount, (char)this->numEntries != '\0')) {
                 do {
-                    unsigned long long idx = bVar6;
-                    long long* plVar3 = *(long long**)&((Struct_1401e90f0_itemTable_el*)itemTable)[idx].unk00;
-                    short sVar1 = ((Struct_1401e90f0_itemTable_el*)itemTable)[idx].unk08;
-                    long long u2 = ((Struct_1401e90f0_itemTable_el*)itemTable)[idx].unk10;
-                    if (plVar3 != 0 && sVar1 != 0) {
-                        unsigned char bVar7 = ((Struct_1401e90f0_local_78*)plVar3)->unk1A - 0x2c;
-                        if (bVar7 < 0x27 && (0x4000000201ULL >> (bVar7 & 0x3f) & 1) != 0 && plVar3 + 6 != 0) {
-                            ((TESLeveledList*)&((Struct_1401e90f0_local_78*)plVar3)->unk30[0])->CalculateCurrentFormList(level, sVar1, (long long)&anchor, mode, flag);  // src: GUESS (low)
+                    unsigned long long idx = entryIndex;
+                    long long* pickedForm = *(long long**)&((Struct_1401e90f0_itemTable_el*)itemTable)[idx].unk00;
+                    short pickedCount = ((Struct_1401e90f0_itemTable_el*)itemTable)[idx].unk08;
+                    long long entryAux = ((Struct_1401e90f0_itemTable_el*)itemTable)[idx].unk10;
+                    if (pickedForm != 0 && pickedCount != 0) {
+                        unsigned char formTypeOffset = ((Struct_1401e90f0_local_78*)pickedForm)->unk1A - 0x2c;
+                        if (formTypeOffset < 0x27 && (0x4000000201ULL >> (formTypeOffset & 0x3f) & 1) != 0 && pickedForm + 6 != 0) {
+                            ((TESLeveledList*)&((Struct_1401e90f0_local_78*)pickedForm)->unk30[0])->CalculateCurrentFormList(level, pickedCount, (long long)&anchor, mode, flag);  // src: GUESS (low)
                         } else {
-                            result = ((VF)(*(const TESForm_vtbl**)plVar3)->IsBoundObject)(plVar3);  // class: RECORDED (receiver seen in the original game)
+                            result = ((VF)(*(const TESForm_vtbl**)pickedForm)->IsBoundObject)(pickedForm);  // class: RECORDED (receiver seen in the original game)
                             if (result != '\0')
-                                TESLeveledList_AddCalcedObject(&anchor, plVar3, sVar1, u2);
+                                TESLeveledList_AddCalcedObject(&anchor, pickedForm, pickedCount, entryAux);
                         }
                     }
-                    bVar6 = bVar6 + 1;
+                    entryIndex = entryIndex + 1;
                     count = savedCount;
-                } while (bVar6 < this->numEntries);
+                } while (entryIndex < this->numEntries);
             }
         }
         unsigned long long i = 0;
@@ -704,19 +706,19 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
     } else if (count != 0) {
         unsigned long long cnt = count;
         do {
-            long long *local_80 = 0, *local_78 = 0;
-            unsigned short rs18 = 0;
-            ((void (*)(TESLeveledList*, unsigned short, long long**, short*, long long**, int, int, unsigned char))TESLeveledList_CalculateCurrentForm)(this, clampedLevel, &local_80, (short*)&rs18, &local_78, 0, mode, flag);  // src: GUESS (low)
-            long long* plVar3 = local_80;
-            unsigned short uv = rs18;
-            if (local_80 != 0 && rs18 != 0) {
-                result = ((Struct_1401e90f0_local_78*)local_80)->unk1A;
-                if ((result == ',' || result == '5' || result == 'R') && local_80 + 6 != 0) {
-                    ((TESLeveledList*)&((Struct_1401e90f0_local_78*)local_80)->unk30[0])->CalculateCurrentFormList(level, rs18, (long long)&anchor, mode, flag);  // src: GUESS (low)
+            long long *pickedAux = 0, *pickedItem = 0;
+            unsigned short rolledCount = 0;
+            ((void (*)(TESLeveledList*, unsigned short, long long**, short*, long long**, int, int, unsigned char))TESLeveledList_CalculateCurrentForm)(this, clampedLevel, &pickedAux, (short*)&rolledCount, &pickedItem, 0, mode, flag);  // src: GUESS (low)
+            long long* pickedForm = pickedAux;
+            unsigned short uv = rolledCount;
+            if (pickedAux != 0 && rolledCount != 0) {
+                result = ((Struct_1401e90f0_local_78*)pickedAux)->unk1A;
+                if ((result == ',' || result == '5' || result == 'R') && pickedAux + 6 != 0) {
+                    ((TESLeveledList*)&((Struct_1401e90f0_local_78*)pickedAux)->unk30[0])->CalculateCurrentFormList(level, rolledCount, (long long)&anchor, mode, flag);  // src: GUESS (low)
                 } else {
-                    result = ((VF)(*(const TESForm_vtbl**)local_80)->IsBoundObject)(local_80);  // class: RECORDED (receiver seen in the original game)
+                    result = ((VF)(*(const TESForm_vtbl**)pickedAux)->IsBoundObject)(pickedAux);  // class: RECORDED (receiver seen in the original game)
                     if (result != '\0')
-                        TESLeveledList_AddCalcedObject(&anchor, plVar3, uv, (long long)local_78);
+                        TESLeveledList_AddCalcedObject(&anchor, pickedForm, uv, (long long)pickedItem);
                 }
             }
             cnt = cnt - 1;
@@ -956,20 +958,22 @@ void TESLeveledList::CombineCalcedObjects(void* self__p, void* list__p) {
 }
 
 // sub_1401e9fc0  name: TESLeveledList::GetFormAsLeveledList  // src: FO4_PDB (?GetFormAsLeveledList@TESLeveledList@@SAPEAV1@PEAVTESForm@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 8.6 above the next one)
-// sub_1401e9fc0: returns a1 + 0x30 for form types 0x2C, 0x35, or 0x52, else nullptr
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1401e9fc0: returns form + 0x30 for form types 0x2C, 0x35, or 0x52, else nullptr
 // static
 void* TESLeveledList::GetFormAsLeveledList(void* a1__p) {
     SKD_FN(1401e9fc0);
-    Struct_1401e9fc0_a1* a1 = (Struct_1401e9fc0_a1*)a1__p;
-    if (a1) {
-        unsigned char t = a1->unk1A;
+    Struct_1401e9fc0_a1* form = (Struct_1401e9fc0_a1*)a1__p;
+    if (form) {
+        unsigned char t = form->unk1A;
         if (t == 0x2C || t == 0x35 || t == 0x52)
-            return ((Struct_1401e9fc0_a1_2*)a1)->unk30;
+            return ((Struct_1401e9fc0_a1_2*)form)->unk30;
     }
     return 0;
 }
 
 // sub_1401e9ff0  name: TESLeveledList::RemoveAllScriptAddedLeveledObjects  // src: LE_MAP (?RemoveAllScriptAddedLeveledObjects@TESLeveledList@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // flags: -Ot -EHs
 // sub_1401e9ff0: compacts a 0x18-byte entry array (count at +0x12, array at +8, with the array
 // cookie 8 bytes before it): entries whose address appears in the skip list at +0x18 (count at
@@ -989,10 +993,10 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
             unsigned long long hi;  // src: GUESS (low)
             unsigned long long lo = _umul128(keepCount, 0x18ull, &hi);  // src: GUESS (low)
             u64 sz = hi ? ~0ull : lo;  // src: GUESS (low)
-            unsigned long long sz2 = sz + 8;  // src: GUESS (low)  -- +8 cookie, saturating
-            if (sz2 < sz)
-                sz2 = ~0ull;
-            Struct_1401e9ff0_mem* mem = (Struct_1401e9ff0_mem*)mm_alloc(sz2);  // src: GUESS (medium)
+            unsigned long long allocSize = sz + 8;  // src: GUESS (low)  -- +8 cookie, saturating
+            if (allocSize < sz)
+                allocSize = ~0ull;
+            Struct_1401e9ff0_mem* mem = (Struct_1401e9ff0_mem*)mm_alloc(allocSize);  // src: GUESS (medium)
             if (mem) {
                 mem->unk00 = keepCount;
                 newArr = (char*)&mem->unk08;

@@ -61,6 +61,7 @@ bhkWindListener* bhkWindListener::Construct() {
 }
 
 // sub_14105d860  name: bhkWindListener::Update  // src: LE_MAP (?Update@bhkWindListener@@UAEXM@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: bhkWindListener::Update (src: FNV_XBOX_PDB))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14105d860: per-frame wobble for each entry of the circular list at a1+0x10 (node: next at +0, payload at +0x10
 // whose +0x10 is a rigid body): build a rotation from the Y axis and a wrapped angle (vfunc +0x50 of a1 twice, the
 // second call with DAT_141839e64), rotate (0, scaled magnitude, 0) by it and apply the result to the body through its
@@ -77,8 +78,8 @@ void bhkWindListener::Update(float dt /* src: GUESS (medium) */) {
     do {
         hkpEntity* body = (hkpEntity*)(node->unk10)->unk10;  // src: GUESS (medium) rigid body of entry
         float (*getf)(char*, float) = ((float (*)(char*, float))(*(const bhkWindListener_vtbl**)this)->GetRandom);  // src: GUESS (medium) vfunc +0x50 getter; class: GUESS (confidence: medium) (read, not recorded)
-        float r0 = getf((char*)this, *(float*)g_Havok_SetTimestepParams_float);  // src: GUESS (low) first sampled value
-        float m = r0 + *(float*)g_Havok_SetTimestepParams_float * *(float*)kFloat_0p25;  // src: GUESS (low) raw magnitude
+        float randomMag = getf((char*)this, *(float*)g_Havok_SetTimestepParams_float);  // src: GUESS (low) first sampled value
+        float m = randomMag + *(float*)g_Havok_SetTimestepParams_float * *(float*)kFloat_0p25;  // src: GUESS (low) raw magnitude
         m = m > 0.0f ? m : 0.0f;
         float cap = *(float*)g_CollisionLayerTable_Rebuild_float;  // src: GUESS (low) magnitude cap
         float mag = (cap < m ? cap : m) * steps;  // src: GUESS (medium) scaled magnitude

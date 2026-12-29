@@ -4,6 +4,6 @@
 // sub_140dc87e0: the shared destructor; resets the vtables, tears down members and conditionally frees the object.
 extern "C" char* GASPrototype_GASTextFormatObject_GASEnvironment_delete(char* self /* src: GUESS (high) */, char flag /* src: GUESS (high) */);  // 140dc87e0
 
-extern "C" char* sub_140dc878c(char* a1 /* src: GUESS (high) (secondary subobject pointer) */, char flag /* src: GUESS (medium) (the second argument is in dl; retail's thunk never writes it, so it is forwarded as is) */) {
-    return GASPrototype_GASTextFormatObject_GASEnvironment_delete(a1 - 0x20, flag);
+extern "C" char* sub_140dc878c(char* subobject /* src: GUESS (high) (secondary subobject pointer) */, char flag /* src: GUESS (medium) (the second argument is in dl; retail's thunk never writes it, so it is forwarded as is) */) {
+    return GASPrototype_GASTextFormatObject_GASEnvironment_delete(subobject - 0x20, flag);
 }

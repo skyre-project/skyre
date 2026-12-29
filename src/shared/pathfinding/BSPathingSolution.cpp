@@ -688,6 +688,7 @@ unsigned BSPathingSolution::GetClassType() {
 }
 
 // sub_1411d7930  name: BSPathingSolution::Clear  // src: FO4_PDB (BSPathingSolution::Clear, grow rv6 G3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411d7930: clears the small-array at +0x08 (0x38-byte items) and heap array at +0x90 (0x48-byte items) under TLS tag 0x4E
 void BSPathingSolution::Clear() {
     SKD_FN(1411d7930);
@@ -712,16 +713,16 @@ void BSPathingSolution::Clear() {
         (self->unk80) = 0;
     }
 
-    char* p2 = (char*)self->unk90;
-    if (p2) {
+    char* nodeCursor = (char*)self->unk90;
+    if (nodeCursor) {
         unsigned count2 = self->unkA0;
         if (count2) {
-            size_t n2 = count2;
+            size_t remaining = count2;
             do {
-                BSPathingNode_dtor(p2);
-                p2 += 0x48;
-                --n2;
-            } while (n2);
+                BSPathingNode_dtor(nodeCursor);
+                nodeCursor += 0x48;
+                --remaining;
+            } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(&self->unk90);
         self->unkA0 = 0;
@@ -808,23 +809,24 @@ float BSPathingSolution::ComputeTotalPathLength() {
 }
 
 // sub_1411d95d0  name: BSPathingSolution::GetPrevAndNextNodeIndex  // src: FO4_PDB (order: between 1411d8c20 and 1411d9670; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 149, here 143)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1411d95d0: computes floor/exact index pair from float position (out: *a = index, *b = index+1 style), with sub_141203bc0 element test
 int BSPathingSolution::GetPrevAndNextNodeIndex(float x, int* a, int* b) {
     SKD_FN(1411d95d0);
     MovementPathData* self = (MovementPathData*)this;
-  int v5 = self->flags;
-  if (x == (float)(unsigned int)(v5 - 1)) {
-    *a = v5 - 2;
+  int nodeTotal = self->flags;
+  if (x == (float)(unsigned int)(nodeTotal - 1)) {
+    *a = nodeTotal - 2;
     int r = self->flags - 1;
     *b = r;
     return r;
   }
   *a = x;
   if (x - (float)(int)x == 0.0f) {
-    char* v8 = (char*)&self->points;
+    char* pointBase = (char*)&self->points;
     if (self->pointCount >= 0)
-      v8 = *(char**)v8;
-    if (BSVirtualPathingNode_IsVirtualTeleportDoorNode((char*)ARRAY_ELEMENT(Struct_1408e0290_a1_el, v8, (unsigned)(int)x)))
+      pointBase = *(char**)pointBase;
+    if (BSVirtualPathingNode_IsVirtualTeleportDoorNode((char*)ARRAY_ELEMENT(Struct_1408e0290_a1_el, pointBase, (unsigned)(int)x)))
       --*a;
   }
   int r = *a + 1;
@@ -953,12 +955,13 @@ int BSPathingSolution::GetVirtualPathingNodeIndex(char* record /* src: GUESS (me
 }
 
 // sub_1411c7090  name: BSPathingSolution::GetLastNode  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSPathingSolution::GetLastNode: gives the last of the 0x20 byte entries' nodes at 90, null without nodes; the smoothing takes the end of the path from it)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1411c7090: return last 0x48-byte element in array at +0x90 (size at +0xA0), or null if empty
 void* BSPathingSolution::GetLastNode_1411c7090() {
     SKD_FN(1411c7090);
-    Struct_1411c7090* a1 = (Struct_1411c7090*)this;
-    unsigned int count = a1->unkA0;
+    Struct_1411c7090* solution = (Struct_1411c7090*)this;
+    unsigned int count = solution->unkA0;
     if (!count)
         return 0;
-    return ((Struct_1411c7090_unk90_el*)a1->unk90)[count - 1].unk00;
+    return ((Struct_1411c7090_unk90_el*)solution->unk90)[count - 1].unk00;
 }

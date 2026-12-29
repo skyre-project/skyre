@@ -546,6 +546,7 @@ BSProceduralLightningController* BSProceduralLightningController::Construct() {
 }
 
 // sub_140ffcd80  name: BSProceduralLightningController::~BSProceduralLightningController  // src: FO4_PDB (order: between 140ffca50 and 140ffcec0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 274, here 299)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void BSProceduralLightningController::Destruct_140ffcd80() {
     SKD_FN(140ffcd80);
     SelfGuard g{(char*)this};
@@ -558,9 +559,9 @@ void BSProceduralLightningController::Destruct_140ffcd80() {
         ((PolymorphicObject*)holder)->DeletingDtor(1u);
     *(void**)&base->unkA0[28] = 0;
     CRT_EHVectorDestructorIterator(&base->unkA0[13], 8, 9, (void (*)(void*))RcSmartPtr_Release);
-    NiRefObject* rc100 = (NiRefObject*)base->unkA0[12];  // src: GUESS (low) (refcounted, release on last ref)
-    if (rc100 && _InterlockedExchangeAdd((volatile long*)&rc100->_refCount, -1) == 1)
-        rc100->DeleteThis();
+    NiRefObject* ownedRef = (NiRefObject*)base->unkA0[12];  // src: GUESS (low) (refcounted, release on last ref)
+    if (ownedRef && _InterlockedExchangeAdd((volatile long*)&ownedRef->_refCount, -1) == 1)
+        ownedRef->DeleteThis();
     if (base->unkA0[9]) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&base->unkA0[9]);
         *(unsigned int*)&base->unkA0[11] = 0;
@@ -1018,11 +1019,11 @@ BSProceduralLightningController* BSProceduralLightningController::CreateObject()
 
 // sub_140ffd7d0  name: BSProceduralLightningController::GetInterpolatorID  // src: COMMONLIB (vtable slot 0x30: const char* GetInterpolatorID(std::uint16_t a_index = 0) override)
 // sub_140ffd7d0: table lookup by 16-bit index into DAT_1420cfb80 (9 entries)
-void* BSProceduralLightningController::GetInterpolatorID_140ffd7d0(uint16_t a2) {
+void* BSProceduralLightningController::GetInterpolatorID_140ffd7d0(uint16_t interpIndex /* src: GUESS (high) */) {
     SKD_FN(140ffd7d0);
     (void)this;
-    if (a2 < 9u)
-        return ((void**)BSProceduralLightningController_InterpolatorTypesA)[a2];
+    if (interpIndex < 9u)
+        return ((void**)BSProceduralLightningController_InterpolatorTypesA)[interpIndex];
     return nullptr;
 }
 

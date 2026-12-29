@@ -255,15 +255,16 @@ struct bhkPoseArray_1410c33d0 : NiRefObjectBase {
 }
 
 // sub_1410c2700  name: bhkPoseArray::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410c2700: deserializes two arrays (an array of 8-byte elements and an array of BSTArray<0x30-byte elements>) from a stream.
-void bhkPoseArray::Load(NiStream* a2) {
+void bhkPoseArray::Load(NiStream* loadStream /* src: GUESS (medium) */) {
     SKD_FN(1410c2700);
     TagScope outerTag(0x36);
 
     NiObject_LoadBinary();
 
     // first stream read: bone count is written into tmp1 and reused below
-    Struct_1410c2700_stream1* stream1 = (Struct_1410c2700_stream1*)*(char**)&a2->iStr;  // src: GUESS (medium)
+    Struct_1410c2700_stream1* stream1 = (Struct_1410c2700_stream1*)*(char**)&loadStream->iStr;  // src: GUESS (medium)
     unsigned tmp1 = 4;  // src: GUESS (low)
     stream1->unk08 += (*(unsigned(__fastcall**)(char*, char*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream1)->unk10)(
         (char*)stream1, (char*)&this->numBones, 4, &tmp1, 1);
@@ -274,10 +275,10 @@ void bhkPoseArray::Load(NiStream* a2) {
     }
 
     for (unsigned i = 0; i < this->numBones; ++i) {  // src: GUESS (medium)
-        a2->LoadFixedString((long long*)(&((unsigned long long*)this->boneNameA)[i]));
+        loadStream->LoadFixedString((long long*)(&((unsigned long long*)this->boneNameA)[i]));
     }
 
-    Struct_1410c2700_stream1* stream2 = (Struct_1410c2700_stream1*)*(char**)&a2->iStr;  // src: GUESS (medium)
+    Struct_1410c2700_stream1* stream2 = (Struct_1410c2700_stream1*)*(char**)&loadStream->iStr;  // src: GUESS (medium)
     tmp1 = 4;
     stream2->unk08 += (*(unsigned(__fastcall**)(char*, char*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream2)->unk10)(
         (char*)stream2, (char*)&this->numPose, 4, &tmp1, 1);
@@ -290,11 +291,11 @@ void bhkPoseArray::Load(NiStream* a2) {
     for (unsigned j = 0; j < this->numPose; ++j) {  // src: GUESS (medium)
         Arr24* item = new Arr24();  // src: GUESS (medium)
         ((Arr24**)this->poseA)[j] = item;
-        Struct_1410c2700_v22* v22 = (Struct_1410c2700_v22*)((char**)this->poseA)[j];  // src: GUESS (medium)
+        Struct_1410c2700_v22* poseItem = (Struct_1410c2700_v22*)((char**)this->poseA)[j];  // src: GUESS (medium)
 
         TagScope innerTag(0x36);
 
-        Struct_1410c2700_stream1* stream3 = (Struct_1410c2700_stream1*)*(char**)&a2->iStr;  // src: GUESS (medium)
+        Struct_1410c2700_stream1* stream3 = (Struct_1410c2700_stream1*)*(char**)&loadStream->iStr;  // src: GUESS (medium)
         unsigned tmp2 = 4;  // src: GUESS (low)
         stream3->unk08 += (*(unsigned(__fastcall**)(char*, unsigned*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream3)->unk10)(
             (char*)stream3, &tmp1, 4, &tmp2, 1);
@@ -303,15 +304,15 @@ void bhkPoseArray::Load(NiStream* a2) {
         unsigned want = tmp1;  // src: GUESS (medium)
         unsigned curSize;  // src: GUESS (low)
         unsigned curCap;  // src: GUESS (low)
-        if (!want || (curSize = v22->unk10, want == curSize) || (curCap = v22->unk08, want <= curCap) || (curCap ? BSTArrayHeapAllocator_Reallocate((void**)v22, want, curSize, 0, 0, 0x30) : BSTArrayHeapAllocator_Allocate((void**)v22, want, 0x30))) {
-            v22->unk10 = want;
+        if (!want || (curSize = poseItem->unk10, want == curSize) || (curCap = poseItem->unk08, want <= curCap) || (curCap ? BSTArrayHeapAllocator_Reallocate((void**)poseItem, want, curSize, 0, 0, 0x30) : BSTArrayHeapAllocator_Allocate((void**)poseItem, want, 0x30))) {
+            poseItem->unk10 = want;
         }
 
         unsigned n = tmp1;  // src: GUESS (low)
         if (n) {
             unsigned k = 0;  // src: GUESS (medium)
             do {
-                sub_141094f30(a2, (__m128*)(v22->unk00)[k].unk00);
+                sub_141094f30(loadStream, (__m128*)(poseItem->unk00)[k].unk00);
                 ++k;
             } while (k < tmp1);
         }

@@ -56,6 +56,7 @@ Mat __vectorcall MatrixMultiply(Mat a, const float* b);
 }
 
 // sub_1404acf60  name: BSTempEffectGeometryDecal::GetXMProjection  // src: FO4_PDB (?GetXMProjection@BSTempEffectGeometryDecal@@QEAAXAEAUXMMATRIX@DirectX@@AEAT__m128@@1@Z, matched within its source file (tools: small pool), confidence: medium: score 13.9, gap 9.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1404acf60: computes world OBB transform and local AABB min/max
 void BSTempEffectGeometryDecal::GetXMProjection(void* outRows__p, void* outMax__p, void* outMin__p) {
     SKD_FN(1404acf60);
@@ -69,19 +70,19 @@ void BSTempEffectGeometryDecal::GetXMProjection(void* outRows__p, void* outMax__
 
     // attachedGeometry (BSGeometry*) at +0x38; its transform block is read via byte offsets
     const Struct_1404acf60_geomXform* geomXform = (Struct_1404acf60_geomXform*)*(const char**)&this->attachedGeometry;  // src: GUESS (medium)
-    __m128 w0 = load_vec3((const char*)&geomXform->unk7C);
-    __m128 w1 = load_vec3((const char*)&geomXform->unk88);
-    __m128 w2 = load_vec3((const char*)&geomXform->unk94);
-    __m128 w3 = kVec4_0_0_0_1_copy4;
+    __m128 worldAxisX = load_vec3((const char*)&geomXform->unk7C);
+    __m128 worldAxisY = load_vec3((const char*)&geomXform->unk88);
+    __m128 worldAxisZ = load_vec3((const char*)&geomXform->unk94);
+    __m128 worldW = kVec4_0_0_0_1_copy4;
 
     __m128 extent = load_vec3((char*)&this->direction.x);  // src: GUESS (high) (direction field)
     __m128 t_ext = _mm_add_ps(
         _mm_add_ps(
             _mm_add_ps(
-                _mm_mul_ps(_mm_shuffle_ps(extent, extent, 0x55), w1),
-                _mm_mul_ps(_mm_shuffle_ps(extent, extent, 0x00), w0)),
-            _mm_mul_ps(_mm_shuffle_ps(extent, extent, 0xAA), w2)),
-        w3);
+                _mm_mul_ps(_mm_shuffle_ps(extent, extent, 0x55), worldAxisY),
+                _mm_mul_ps(_mm_shuffle_ps(extent, extent, 0x00), worldAxisX)),
+            _mm_mul_ps(_mm_shuffle_ps(extent, extent, 0xAA), worldAxisZ)),
+        worldW);
 
     *outMax = t_ext;
     *outMin = _mm_sub_ps(_mm_setzero_ps(), t_ext);
@@ -91,23 +92,23 @@ void BSTempEffectGeometryDecal::GetXMProjection(void* outRows__p, void* outMax__
     m_stack.r2 = load_vec3((char*)&this->rotation.entry[2][0]);
     m_stack.r3 = kVec4_0_0_0_1_copy4;
 
-    Mat w_mat = {w0, w1, w2, w3};
+    Mat w_mat = {worldAxisX, worldAxisY, worldAxisZ, worldW};
     Mat res1 = MatrixMultiply(w_mat, (const float*)&m_stack);
 
     __m128 origin = load_vec3((char*)&this->origin.x);  // src: GUESS (high) (origin field)
     __m128 t_pos = _mm_add_ps(
         _mm_add_ps(
             _mm_add_ps(
-                _mm_mul_ps(_mm_shuffle_ps(origin, origin, 0x00), w0),
-                _mm_mul_ps(_mm_shuffle_ps(origin, origin, 0x55), w1)),
-            _mm_mul_ps(_mm_shuffle_ps(origin, origin, 0xAA), w2)),
-        w3);
+                _mm_mul_ps(_mm_shuffle_ps(origin, origin, 0x00), worldAxisX),
+                _mm_mul_ps(_mm_shuffle_ps(origin, origin, 0x55), worldAxisY)),
+            _mm_mul_ps(_mm_shuffle_ps(origin, origin, 0xAA), worldAxisZ)),
+        worldW);
 
     __m128 mask_980 = kMask_FFF0_copy3;
-    __m128 id3 = _mm_or_ps(_mm_andnot_ps(mask_980, kVec4_0_0_0_1_copy4), _mm_and_ps(t_pos, mask_980));
+    __m128 translatedRow = _mm_or_ps(_mm_andnot_ps(mask_980, kVec4_0_0_0_1_copy4), _mm_and_ps(t_pos, mask_980));
 
     m_stack = res1;
-    Mat id_mat = {kVec4_1_0_0_0_copy3, kVec4_0_1_0_0_copy2, kVec4_0_0_1_0_copy2, id3};
+    Mat id_mat = {kVec4_1_0_0_0_copy3, kVec4_0_1_0_0_copy2, kVec4_0_0_1_0_copy2, translatedRow};
     Mat res2 = MatrixMultiply(id_mat, (const float*)&m_stack);
 
     __m128 inv_s = _mm_div_ss(_mm_load_ss(&kFloat_1_copy10), _mm_load_ss((const float*)&this->width));

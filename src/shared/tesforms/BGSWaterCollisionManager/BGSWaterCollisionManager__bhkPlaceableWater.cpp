@@ -364,9 +364,10 @@ void BGSWaterCollisionManager__bhkPlaceableWater::Update(float timeStep /* src: 
 }
 
 // sub_1402f8c0c  name: BGSWaterCollisionManager::bhkPlaceableWater::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BGSWaterCollisionManager::BGSWaterUpdateI; 1 of 1 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1402f8c0c: adjustor thunk (-0x20) to sub_1402f9440
-BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager__bhkPlaceableWater::sub_1402f8c0c(unsigned int a2) {
+BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager__bhkPlaceableWater::sub_1402f8c0c(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f8c0c);
-    Opaque_1402f8c0c_a1* a1 = (Opaque_1402f8c0c_a1*)this;
-    return BGSWaterCollisionManager_bhkPlaceableWater_delete_f9440((char*)a1 - 0x20, a2);
+    Opaque_1402f8c0c_a1* subobject = (Opaque_1402f8c0c_a1*)this;
+    return BGSWaterCollisionManager_bhkPlaceableWater_delete_f9440((char*)subobject - 0x20, deleteFlags);
 }

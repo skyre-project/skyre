@@ -195,6 +195,7 @@ long long BSInputDeviceManager::Update() {
 }
 
 // sub_140cf90c0  name: BSInputDeviceManager::BSInputDeviceManager  // src: GUESS (confidence: medium) (returns self, builds an input event pool and six CreateInputDevice objects, initializes static table)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140cf90c0: input-manager style constructor: three paired members x2, a one-time static table init (vector-constructed
 // arrays at DAT_143275f98..), six device objects created via sub_140d6eba0 (AddRef'd), and a flag byte stored on DAT_1431a5690.
 char* BSInputDeviceManager::Construct_140cf90c0() {
@@ -268,8 +269,8 @@ char* BSInputDeviceManager::Construct_140cf90c0() {
         } while (deviceIndex < 6);
         bool flag = true;  // src: GUESS (medium)
         if (!((BSWin32SystemUtility*)(BSWin32SystemUtility_func()))->isRunningOnSteamDeck) {
-            long long* d1 = (long long*)((Struct_140cf90c0_self*)this)->unk70;  // src: GUESS (low)
-            if (!d1 || !((BSIInputDevice*)d1)->IsEnabled())
+            long long* inputHandle = (long long*)((Struct_140cf90c0_self*)this)->unk70;  // src: GUESS (low)
+            if (!inputHandle || !((BSIInputDevice*)inputHandle)->IsEnabled())
                 flag = false;
         }
         ((Struct_140cf90c0_DAT_1431a5690*)ControlMap_pInstance)->unk129 = flag;

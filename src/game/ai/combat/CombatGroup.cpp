@@ -1508,14 +1508,15 @@ float CombatGroup::GetAverageEntryWeight(char* target /* src: GUESS (medium) */)
 }
 
 // sub_140821560  name: CombatGroup::CheckRemoveCombatTarget  // src: LE_MAP (?CheckRemoveCombatTarget@CombatGroup@@AAE_NPAVCombatTarget@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140821560: checks actor combat/detection timers, proximity to other targets, and actor state flags
 bool CombatGroup::CheckRemoveCombatTarget(void* target__p) {
     SKD_FN(140821560);
     Struct_140821560_target* target /* src: GUESS (low) */ = (Struct_140821560_target*)target__p;
     bool result = false;  // src: GUESS (medium) (return value of the forget check)
-    RefGuard_140821560 g1;  // src: GUESS (medium) (holds the resolved target reference)
-    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(target, &g1.p);
-    Struct_140821560_targetRef* targetRef = (Struct_140821560_targetRef*)g1.p;  // src: GUESS (medium)
+    RefGuard_140821560 targetGuard;  // src: GUESS (medium) (holds the resolved target reference)
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(target, &targetGuard.p);
+    Struct_140821560_targetRef* targetRef = (Struct_140821560_targetRef*)targetGuard.p;  // src: GUESS (medium)
     if (targetRef) {
         if (!test_bit1(target->unkA6))
             goto LABEL_24;
@@ -1542,9 +1543,9 @@ bool CombatGroup::CheckRemoveCombatTarget(void* target__p) {
                     uintptr_t offset = 0;  // src: GUESS (medium) (byte offset of the current 12-byte entry)
                     for (;;) {
                         unsigned handle = *(unsigned*)(offset + (uintptr_t)this->memberArray.data);  // src: GUESS (medium)
-                        RefGuard_140821560 g2;  // src: GUESS (medium) (holds the resolved other reference)
-                        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &g2.p);
-                        Actor* otherRef = (Actor*)g2.p;  // src: GUESS (medium) [retyped otherRef -> Actor: GUESS (confidence: medium), read off the code]
+                        RefGuard_140821560 memberGuard;  // src: GUESS (medium) (holds the resolved other reference)
+                        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &memberGuard.p);
+                        Actor* otherRef = (Actor*)memberGuard.p;  // src: GUESS (medium) [retyped otherRef -> Actor: GUESS (confidence: medium), read off the code]
                         if (otherRef && (char*)otherRef != (char*)targetRef && otherRef->IsInActiveCombat()) {
                             unsigned pos2[6];  // src: GUESS (low) (sub_1402f0b70 writes a qword at +0x10)
                             otherRef->GetWorldLocation(pos2);
@@ -1555,9 +1556,9 @@ bool CombatGroup::CheckRemoveCombatTarget(void* target__p) {
                         offset += 0xC;
                         if (idx >= count)
                             goto LABEL_29;
-                        targetRef = (Struct_140821560_targetRef*)g1.p;
+                        targetRef = (Struct_140821560_targetRef*)targetGuard.p;
                     }
-                    targetRef = (Struct_140821560_targetRef*)g1.p;
+                    targetRef = (Struct_140821560_targetRef*)targetGuard.p;
                 LABEL_24:
                     if (((*(uint32_t*)&this->searchCount) == 0 || fCombatStealthPointMax > target->unk08) &&
                         (targetRef->unkC8 & 0x1E00000) != 0x600000 &&

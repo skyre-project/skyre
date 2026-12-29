@@ -266,6 +266,7 @@ void BeamProjectile::Process3D() {
 }
 
 // sub_1407dffe0  name: BeamProjectile::UpdateImpl  // src: COMMONLIB (vtable slot 0xab: void UpdateImpl(float a_delta) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407dffe0: updates camera/actor node transform and position from target handle
 void BeamProjectile::UpdateImpl() {
     SKD_FN(1407dffe0);
@@ -275,10 +276,10 @@ void BeamProjectile::UpdateImpl() {
 
     MagicItem* castSpell = this->spell;  // src: GUESS (medium) (spell cast-type check)
     if (castSpell && ((unsigned int (*)(void*))(*(const MagicItem_vtbl**)(castSpell))->GetCastingType)(castSpell) == 2) {
-        float f1 = this->livingTime;
-        Struct_1407dffe0_p40* p40 = (Struct_1407dffe0_p40*)this->data.objectReference;
-        float f0 = p40->unkF4;
-        if (f1 > f0 + f0) {
+        float elapsed = this->livingTime;
+        Struct_1407dffe0_p40* objectData = (Struct_1407dffe0_p40*)this->data.objectReference;
+        float duration = objectData->unkF4;
+        if (elapsed > duration + duration) {
             this->flags |= 0x20u;
         } else {
             this->flags &= ~0x20u;
@@ -338,11 +339,11 @@ void BeamProjectile::UpdateImpl() {
 
         {
             Matrix33 tmp1;
-            Matrix33* r1 = (Matrix33*)NiMatrix3_times((const float*)&this->followOffset, (float*)&tmp1, (const float*)&mat);
-            *(Matrix33*)&node3D->local.rotate.entry[0] = *r1;
+            Matrix33* rotatedMatrix = (Matrix33*)NiMatrix3_times((const float*)&this->followOffset, (float*)&tmp1, (const float*)&mat);
+            *(Matrix33*)&node3D->local.rotate.entry[0] = *rotatedMatrix;
             Matrix33 tmp2;
-            float* r2 = NiMatrix3_times((const float*)&this->followOffset, (float*)&tmp2, (const float*)&mat);
-            this->SetProjectileOrientation(r2);
+            float* orientation = NiMatrix3_times((const float*)&this->followOffset, (float*)&tmp2, (const float*)&mat);
+            this->SetProjectileOrientation(orientation);
         }
 
     after_mat:
@@ -417,11 +418,12 @@ BSEventNotifyControl BeamProjectile::ProcessEvent() {
 }
 
 // sub_1407e0460  name: BeamProjectile::AddImpact  // src: COMMONLIB (vtable slot 0xbd: void AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::int32_t a_arg6, std::uint32_t a_arg7) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407e0460: gated update of a1 (distance-to-point sqrt stored at +0x198) after sub_140800410 succeeds.
 long long BeamProjectile::AddImpact(TESObjectREFR* ref /* src: GUESS (medium) */, int* targetLoc__p /* src: GUESS (medium) */, int* a4__p /* src: GUESS (low) */, long long collidable__p /* src: GUESS (medium) */, unsigned arg6__p /* src: GUESS (medium) */, int arg7__p /* src: GUESS (low) */) {
     SKD_FN(1407e0460);
     float* targetLoc = (float*)targetLoc__p;
-    long long a4 = (long long)a4__p;
+    long long velocity = (long long)a4__p;
     Struct_1408002d0* collidable = (Struct_1408002d0*)collidable__p;
     int arg6 = arg6__p;
     char arg7 = arg7__p;
@@ -436,7 +438,7 @@ long long BeamProjectile::AddImpact(TESObjectREFR* ref /* src: GUESS (medium) */
     pos.y = targetLoc[1];
     pos.p = (char*)this;
     BSTEventSource_SendEvent_e11c0((char*)&this->sinks, &pos);
-    long long added = Projectile_AddImpact(this, ref, targetLoc, (int*)a4, (char*)collidable, arg6, arg7);  // src: GUESS (medium) - AddImpact result
+    long long added = Projectile_AddImpact(this, ref, targetLoc, (int*)velocity, (char*)collidable, arg6, arg7);  // src: GUESS (medium) - AddImpact result
     if (added) {
         // Range is the distance from the owner's stored location to the impact point.
         float dx = targetLoc[0] - this->data.location.x;  // src: GUESS (medium)

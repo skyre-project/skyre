@@ -289,54 +289,56 @@ void BSMultiBoundOBB::GetVertices(float* corners /* src: GUESS (medium) */) {
 }
 
 // sub_140fcfb20  name: BSMultiBoundOBB::CheckBound  // src: COMMONLIB (vtable slot 0x28: bool CheckBound(NiBound const&) override)
-// sub_140fcfb20: BSMultiBoundOBB-style classify of a sphere a2 = (x,y,z,radius) against the box a1.
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_140fcfb20: BSMultiBoundOBB-style classify of a sphere sphere = (x,y,z,radius) against the box a1.
 // a1: center @+0x1c, +0x20, +0x24; half-extents @+0x2c/+0x30/+0x34; rotation 3x3 @+0x40..0x60 (row-major, stride 4);
 // byte @+0x64 = "axis aligned" -> use the AABB test sub_140fceba0.  Otherwise separating-axis test on the three box
 // axes: for each axis the projected |center distance| is compared with (halfExtent -/+ r).
 // Returns 0 = outside, 1 = intersects, 2 = sphere fully inside.
-unsigned BSMultiBoundOBB::CheckBound(float* a2) {
+unsigned BSMultiBoundOBB::CheckBound(float* sphere /* src: GUESS (high) */) {
     SKD_FN(140fcfb20);
     if (*(unsigned char*)&this->isAxisAligned)
-        return this->BSMultiBoundAABB::CheckBound(a2);
+        return this->BSMultiBoundAABB::CheckBound(sphere);
 
-    float sy = a2[1];
-    float r = a2[3];
+    float sy = sphere[1];
+    float r = sphere[3];
     float cy = this->center.y;
-    float sz = a2[2];
+    float sz = sphere[2];
     float cz = this->center.z;
-    float sx = *a2;
+    float sx = *sphere;
     float hx = this->size.x;
 
-    float d0 = Abs(((sy * this->rotation.entry[1][0] + sx * this->rotation.entry[0][0]) + sz * this->rotation.entry[2][0]) -
+    float distOnAxisX = Abs(((sy * this->rotation.entry[1][0] + sx * this->rotation.entry[0][0]) + sz * this->rotation.entry[2][0]) -
                    ((cy * this->rotation.entry[1][0] + this->center.x * this->rotation.entry[0][0]) + cz * this->rotation.entry[2][0]));
-    bool ov = Le0(d0 - (hx + r));
-    bool in = Le0(d0 - (hx - r));
+    bool ov = Le0(distOnAxisX - (hx + r));
+    bool in = Le0(distOnAxisX - (hx - r));
     if (!in && !ov)
         return 0;
 
     float hy = this->size.y;
-    float d1 = Abs((this->rotation.entry[1][1] * sy + this->rotation.entry[0][1] * sx + this->rotation.entry[2][1] * sz) -
+    float distOnAxisY = Abs((this->rotation.entry[1][1] * sy + this->rotation.entry[0][1] * sx + this->rotation.entry[2][1] * sz) -
                    ((this->rotation.entry[1][1] * cy + this->rotation.entry[0][1] * this->center.x) + this->rotation.entry[2][1] * cz));
     if (in)
-        in &= Le0(d1 - (hy - r));
-    bool ov1 = ov && Le0(d1 - (hy + r));
-    if (!in && !ov1)
+        in &= Le0(distOnAxisY - (hy - r));
+    bool overlapXY = ov && Le0(distOnAxisY - (hy + r));
+    if (!in && !overlapXY)
         return 0;
 
-    bool ov2 = false;
+    bool overlapXYZ = false;
     float hz = this->size.z;
-    float d2 = Abs(((sy * this->rotation.entry[1][2] + this->rotation.entry[0][2] * sx) + sz * this->rotation.entry[2][2]) -
+    float distOnAxisZ = Abs(((sy * this->rotation.entry[1][2] + this->rotation.entry[0][2] * sx) + sz * this->rotation.entry[2][2]) -
                    ((cy * this->rotation.entry[1][2] + this->rotation.entry[0][2] * this->center.x) + cz * this->rotation.entry[2][2]));
     if (in)
-        in = Le0(d2 - (hz - r));
-    if (Le0(d2 - (hz + r)))
-        ov2 = ov1;
+        in = Le0(distOnAxisZ - (hz - r));
+    if (Le0(distOnAxisZ - (hz + r)))
+        overlapXYZ = overlapXY;
     if (in)
         return 2;
-    return ov2;
+    return overlapXYZ;
 }
 
 // sub_140fcfd90  name: BSMultiBoundOBB::CheckBound  // src: COMMONLIB (vtable slot 0x27: bool CheckBound(BSMultiBound const&) override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140fcfd90: dispatch on virtual state of a2->+0x18; plane-test scan of 8 entries (fabs-threshold check), else vtable callbacks.
 long long BSMultiBoundOBB::CheckBound_140fcfd90(BSMultiBound* other /* src: GUESS (medium) */) {
     SKD_FN(140fcfd90);
@@ -380,13 +382,13 @@ long long BSMultiBoundOBB::CheckBound_140fcfd90(BSMultiBound* other /* src: GUES
     }
 
     BSMultiBoundAABB* shape4 = (BSMultiBoundAABB*)(*(char**)&other->data);  // src: GUESS (low)
-    __m128 z2 = _mm_setzero_ps();  // src: GUESS (low) (zeroed plane block)
-    planes[0] = z2;
-    planes[1] = z2;
-    planes[2] = z2;
-    planes[3] = z2;
-    planes[4] = z2;
-    planes[5] = z2;
+    __m128 zeroVector = _mm_setzero_ps();  // src: GUESS (low) (zeroed plane block)
+    planes[0] = zeroVector;
+    planes[1] = zeroVector;
+    planes[2] = zeroVector;
+    planes[3] = zeroVector;
+    planes[4] = zeroVector;
+    planes[5] = zeroVector;
     shape4->GetVertices((float*)planes);  // src: GUESS (low)
     for (int k = 0; k < 3; k++)  // src: GUESS (low) (axis index)
         NiPlane_ctor_f7430(scratch + k * 0x10);
@@ -474,9 +476,9 @@ char BSMultiBoundOBB::CompletelyWithinFrustum_140fd0410(void* frustum /* src: GU
 // (sub_140ef7430) that are otherwise unused; kept.
 bool BSMultiBoundOBB::GetWithinPoint(void* a2__p) {
     SKD_FN(140fd0510);
-    float* a2 = (float*)a2__p;
+    float* testPoint = (float*)a2__p;
     if (*(unsigned char*)&this->isAxisAligned)
-        return this->BSMultiBoundAABB::GetWithinPoint(a2);
+        return this->BSMultiBoundAABB::GetWithinPoint(testPoint);
 
     __declspec(align(16)) char buf[0x30];
     for (int i = 0; i < 3; ++i)
@@ -485,11 +487,11 @@ bool BSMultiBoundOBB::GetWithinPoint(void* a2__p) {
     float centerY = *(float*)&this->center.y;
     float centerX = *(float*)&this->center.x;
     float centerZ = *(float*)&this->center.z;
-    float pointX = a2[0];
-    float pointZ = a2[2];
+    float pointX = testPoint[0];
+    float pointZ = testPoint[2];
     float axisBX = *(float*)&this->rotation.entry[0][1];
     float centerAlongC = (centerY * *(float*)&this->rotation.entry[1][2] + centerX * *(float*)&this->rotation.entry[0][2]) + centerZ * *(float*)&this->rotation.entry[2][2];
-    float pointY = a2[1];
+    float pointY = testPoint[1];
     float centerAlongB = (centerY * *(float*)&this->rotation.entry[1][1] + centerX * axisBX) + centerZ * *(float*)&this->rotation.entry[2][1];
 
     return !(fabsf(((*(float*)&this->rotation.entry[1][0] * pointY + *(float*)&this->rotation.entry[0][0] * pointX) + *(float*)&this->rotation.entry[2][0] * pointZ) - ((*(float*)&this->center.y * *(float*)&this->rotation.entry[1][0] + centerX * *(float*)&this->rotation.entry[0][0]) + centerZ * *(float*)&this->rotation.entry[2][0])) - *(float*)&this->size.x > 0.01f) && !(fabsf(((pointY * *(float*)&this->rotation.entry[1][1] + axisBX * pointX) + pointZ * *(float*)&this->rotation.entry[2][1]) - centerAlongB) - *(float*)&this->size.y > 0.01f) && !(fabsf(((pointX * *(float*)&this->rotation.entry[0][2] + pointY * *(float*)&this->rotation.entry[1][2]) + pointZ * *(float*)&this->rotation.entry[2][2]) - centerAlongC) - *(float*)&this->size.z > 0.01f);

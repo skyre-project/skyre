@@ -99,6 +99,7 @@ struct TempVec {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1405979b0(Opaque_1405979b0_rec* rec /* src: GUESS (medium) */) {
     BSStr name;  // src: GUESS (medium) (name string from record lookup)
     Rec tempRec;  // src: GUESS (medium) (scratch copy of input record)
@@ -157,8 +158,8 @@ extern "C" void sub_1405979b0(Opaque_1405979b0_rec* rec /* src: GUESS (medium) *
         if (count != 0) {
         copy_last:
             ArrayElem* lastElem = &arr[count - 1];  // src: GUESS (high) (last active entry)
-            const char* s0 = lastElem->str0.data ? lastElem->str0.data : defStr;  // src: GUESS (medium)
-            BSString_Set_0d710(&g_StaticInit_NameTable_data, s0, 0);
+            const char* lastName = lastElem->str0.data ? lastElem->str0.data : defStr;  // src: GUESS (medium)
+            BSString_Set_0d710(&g_StaticInit_NameTable_data, lastName, 0);
             g_MissingContent_CancelAndClear_qword_3 = lastElem->field10;
             if (lastElem->str18.data) {
                 defStr = lastElem->str18.data;

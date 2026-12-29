@@ -34,6 +34,7 @@ struct Table {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140f0cc10(Table* self) {
     uint32_t oldSize = self->size;  // src: GUESS (medium) current bucket count
     Entry* oldTable = self->table;  // src: GUESS (medium) current bucket array
@@ -64,12 +65,12 @@ extern "C" void sub_140f0cc10(Table* self) {
         Entry* p = oldTable;  // src: GUESS (medium) cursor over old entries
         for (; oldSize; --oldSize, ++p) {
             if (p->next != nullptr) {
-                unsigned h1;  // src: GUESS (low) hash of key
-                BSCRC32_CRC_4Bytes(&h1, p->key);
+                unsigned hash;  // src: GUESS (low) hash of key
+                BSCRC32_CRC_4Bytes(&hash, p->key);
                 Entry* tbl = self->table;  // src: GUESS (medium) new bucket array
                 if (tbl) {
                     uint32_t mask = self->size - 1;  // src: GUESS (high) size is a power of two
-                    Entry* target = &tbl[h1 & mask];  // src: GUESS (medium) home bucket
+                    Entry* target = &tbl[hash & mask];  // src: GUESS (medium) home bucket
                     if (target->next == nullptr) {
                         *target = *p;
                         target->next = self->sentinel;
@@ -90,9 +91,9 @@ extern "C" void sub_140f0cc10(Table* self) {
                             self->freeCount = fc - 1;
                         }
 
-                        unsigned h2;  // src: GUESS (low) hash of occupant key
-                        BSCRC32_CRC_4Bytes(&h2, target->key);
-                        Entry* Natural = &tbl[h2 & (self->size - 1)];  // src: GUESS (medium) occupant's home bucket
+                        unsigned homeHash;  // src: GUESS (low) hash of occupant key
+                        BSCRC32_CRC_4Bytes(&homeHash, target->key);
+                        Entry* Natural = &tbl[homeHash & (self->size - 1)];  // src: GUESS (medium) occupant's home bucket
                         if (target == Natural) {
                             if (freeSlot) {
                                 *freeSlot = *p;

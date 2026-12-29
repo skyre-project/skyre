@@ -101,8 +101,8 @@ void UI_element::Destruct() {
 // sub_1415e7a50 -- UI_element-family constructor (vtable 141b59808):
 //   fields: +8 u16=0x101, +0xa u8=1, +0xc/+0x14 qword=0, +0x30 parent=0, +0x38..0x48 inline 3-ptr vector
 //   member (zeroed; its dtor sub_14012c560 is the unwind action => -2 frame), then sub_1415e7620(this, parent)
-//   links it to the parent, +0x28 = arg3, rect {+0xc,+0x10,+0x14,+0x18} = *arg4, +0x50 = 0x10.
-void* UI_element::Construct(void* parent /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */, const float* rect /* src: GUESS (medium) */) {
+//   links it to the parent, +0x28 = elementType, rect {+0xc,+0x10,+0x14,+0x18} = *arg4, +0x50 = 0x10.
+void* UI_element::Construct(void* parent /* src: GUESS (medium) */, unsigned elementType /* src: GUESS (low) */, const float* rect /* src: GUESS (medium) */) {
     SKD_FN(1415e7a50);
-    return new ((void*)this) UIElem(parent, arg3, rect);
+    return new ((void*)this) UIElem(parent, elementType, rect);
 }

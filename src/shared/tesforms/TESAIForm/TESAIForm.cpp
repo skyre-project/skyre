@@ -283,6 +283,7 @@ float TESAIForm::GetConfidenceLevel(float a) {
 }
 
 // sub_1401de970  name: TESAIForm::SetAggression  // src: FO4_PDB (TESAIForm::SetAggression; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: low) (named from their use)
 unsigned int TESAIForm::SetAggression(char* b, char* c) {
     SKD_FN(1401de970);
     char* a = (char*)this;
@@ -294,15 +295,16 @@ unsigned int TESAIForm::SetAggression(char* b, char* c) {
     if ((unsigned long long)(unsigned long long)((a - 0xb0)) == 0) {
         return (unsigned int)((unsigned int)((unsigned char)(unsigned long long)(b)) & 0x3u);
     }
-    char* t1 = *(char**)((a - 0xb0));
-    return ((unsigned int (*)(char*, unsigned long long))((const TESForm_vtbl*)t1)->AddChange)((a - 0xb0), (unsigned long long)(0x8u));
+    char* owner = *(char**)((a - 0xb0));
+    return ((unsigned int (*)(char*, unsigned long long))((const TESForm_vtbl*)owner)->AddChange)((a - 0xb0), (unsigned long long)(0x8u));
     // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // sub_1401dead0  name: TESAIForm::GetConfidence  // src: FO4_PDB (TESAIForm::GetConfidence; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: low) (named from their use)
 unsigned char TESAIForm::GetConfidence() {
     SKD_FN(1401dead0);
     char* a = (char*)this;
-    unsigned int t1 = *(unsigned int*)(a + 0x8);
-    return (unsigned char)((unsigned char)((unsigned int)(t1 >> 2)) & 0x7u);
+    unsigned int flagWord = *(unsigned int*)(a + 0x8);
+    return (unsigned char)((unsigned char)((unsigned int)(flagWord >> 2)) & 0x7u);
 }

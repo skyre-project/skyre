@@ -202,9 +202,9 @@ void UISaveLoadManager::ResetSaveList() {
 
 // sub_140990340  name: UISaveLoadManager::PrepSaveGameScreenshot  // src: LE_MAP (?PrepSaveGameScreenshot@UISaveLoadManager@@QAE_NABVFxDelegateArgs@@@Z, matched by unique string "dateString")
 // sub_140990340: populates GFxValue save-game metadata (corrupt, obsolete, name, raceName, level, playTime, dateString)
-char UISaveLoadManager::PrepSaveGameScreenshot(FxDelegateArgs* a2) {
+char UISaveLoadManager::PrepSaveGameScreenshot(FxDelegateArgs* delegateArgs /* src: GUESS (medium) */) {
     SKD_FN(140990340);
-    Struct_140990340_args* args = (Struct_140990340_args*)a2->_args;
+    Struct_140990340_args* args = (Struct_140990340_args*)delegateArgs->_args;
     unsigned int idx = args->unk10;
     BGSSaveLoadFileEntry* elem = nullptr;
 
@@ -226,10 +226,10 @@ char UISaveLoadManager::PrepSaveGameScreenshot(FxDelegateArgs* a2) {
         }
     }
 
-    if (a2->_numArgs <= 1)
+    if (delegateArgs->_numArgs <= 1)
         return 0;
 
-    const GFxVal* srcArgs = (const GFxVal*)a2->_args;
+    const GFxVal* srcArgs = (const GFxVal*)delegateArgs->_args;
     // FIX 2026-11-21 (ui2): the target is the SECOND argument (retail +0xdb: type [args+0x20], value [args+0x28],
     // interface [args+0x18]); the draft copied type/value of args[0] and the interface of args[1] -> SetMember on a
     // null interface ("Show All Saves" crash after sub_140d702d0 was written, sub_140cf8350+0x54).
@@ -275,7 +275,7 @@ char UISaveLoadManager::PrepSaveGameScreenshot(FxDelegateArgs* a2) {
             FileTimeToSystemTime(&localFt, &st);
             FormatString_27190(&str, "%d/%d/%d", st.wMonth, st.wDay, st.wYear % 100u);
             const char* cstr = str.data ? str.data : "";
-            GFxMovieView_CreateString(a2->_movieView, &prop, (char*)cstr);
+            GFxMovieView_CreateString(delegateArgs->_movieView, &prop, (char*)cstr);
         } else {
             prop.Clear();
         }

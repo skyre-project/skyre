@@ -120,6 +120,7 @@ struct ScrapFunctor {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1412398a0(BSPathSmootherPOVSearch* self /* src: GUESS (medium) */, PathArray* path /* src: GUESS (high) */, unsigned int segIndex /* src: GUESS (high) */, bool useFirst /* src: GUESS (medium) */) {
     PathElem* segs = path->data;  // src: GUESS (medium)
     size_t off = (size_t)segIndex * 0x38;  // src: GUESS (medium)
@@ -196,15 +197,15 @@ extern "C" void sub_1412398a0(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
         outY = 0.0f;
     }
 
-    float t1, t2;  // src: GUESS (low)
+    float crossTermA, t2;  // src: GUESS (low)
     if (useFirst) {
-        t1 = inX * outY;
+        crossTermA = inX * outY;
         t2 = inY * outX;
     } else {
-        t1 = inY * outX;
+        crossTermA = inY * outX;
         t2 = inX * outY;
     }
-    float cross = t1 - t2;  // src: GUESS (medium)
+    float cross = crossTermA - t2;  // src: GUESS (medium)
     float dot = inX * outX + inY * outY;  // src: GUESS (medium)
 
     // keep only sharp corners; endpoints of an open path always qualify

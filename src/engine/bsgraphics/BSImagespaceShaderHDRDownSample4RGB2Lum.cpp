@@ -97,18 +97,19 @@ BSImagespaceShaderHDRDownSample4RGB2Lum* BSImagespaceShaderHDRDownSample4RGB2Lum
 }
 
 // sub_14150a3b0  name: BSImagespaceShaderHDRDownSample4RGB2Lum::GetShaderMacros  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xd of BSImagespaceShader; the name our header has for it from CommonLib)
-// Populates a 4-entry shader macro table (DOWNSAMPLE, LUM, RGB2LUM, NULL) into a2 and returns a2.
-void** BSImagespaceShaderHDRDownSample4RGB2Lum::GetShaderMacros_14150a3b0(void** a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+// Populates a 4-entry shader macro table (DOWNSAMPLE, LUM, RGB2LUM, NULL) into macroTable and returns macroTable.
+void** BSImagespaceShaderHDRDownSample4RGB2Lum::GetShaderMacros_14150a3b0(void** macroTable /* src: GUESS (high) */) {
     SKD_FN(14150a3b0);
-    void* a1 = (void*)this;
-    (void)a1;
-    a2[0] = str_DOWNSAMPLE;
-    a2[1] = str_4_2;
-    a2[2] = str_LUM;
-    a2[3] = str_Empty_19;
-    a2[4] = str_RGB2LUM;
-    a2[5] = str_Empty_19;
-    a2[6] = 0;
-    a2[7] = 0;
-    return a2;
+    void* owner = (void*)this;
+    (void)owner;
+    macroTable[0] = str_DOWNSAMPLE;
+    macroTable[1] = str_4_2;
+    macroTable[2] = str_LUM;
+    macroTable[3] = str_Empty_19;
+    macroTable[4] = str_RGB2LUM;
+    macroTable[5] = str_Empty_19;
+    macroTable[6] = 0;
+    macroTable[7] = 0;
+    return macroTable;
 }

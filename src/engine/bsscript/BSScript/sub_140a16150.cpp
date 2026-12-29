@@ -180,14 +180,15 @@ struct StoryEventAndWait : NFBase {
 
 typedef void (*RegFn)(void*, void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a16150(void** vm /* src: GUESS (medium) */) {
     s64 outA;  // src: GUESS (low)
     long long outB[3];  // src: GUESS (low)
     TagScope outer;
     outer.old = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x19;
-    StoryEvent* f1 = new StoryEvent(((unsigned long long*)vm), &outA, outB);
-    ((BSScript__IVirtualMachine*)(*vm))->BindNativeMethod((void*)f1);
-    StoryEventAndWait* f2 = new StoryEventAndWait(((unsigned long long*)vm), &outA, outB);
-    ((BSScript__IVirtualMachine*)(*vm))->BindNativeMethod((void*)f2);
+    StoryEvent* storyEventFunc = new StoryEvent(((unsigned long long*)vm), &outA, outB);
+    ((BSScript__IVirtualMachine*)(*vm))->BindNativeMethod((void*)storyEventFunc);
+    StoryEventAndWait* storyEventWaitFunc = new StoryEventAndWait(((unsigned long long*)vm), &outA, outB);
+    ((BSScript__IVirtualMachine*)(*vm))->BindNativeMethod((void*)storyEventWaitFunc);
 }

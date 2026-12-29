@@ -150,11 +150,11 @@ void* PointerArrayImplementation::getClass() {
     return this->dataClass;
 }
 
-// sub_140c5d680  name: PointerArrayImplementation::PointerArrayImplementation  // src: GUESS (confidence: medium) (sets vtable, grow-size 0xFFFF and capacity fields, stores a2 and refcount-bumps a3 at +0x28)
+// sub_140c5d680  name: PointerArrayImplementation::PointerArrayImplementation  // src: GUESS (confidence: medium) (sets vtable, grow-size 0xFFFF and capacity fields, stores a2 and refcount-bumps classDict at +0x28)
 // sub_140c5d680: PointerArrayImplementation constructor
-void* PointerArrayImplementation::Construct_140c5d680(hkPooledAllocator* a2, hkDataClassDict* a3) {
+void* PointerArrayImplementation::Construct_140c5d680(hkPooledAllocator* a2, hkDataClassDict* classDict /* src: GUESS (medium) */) {
     SKD_FN(140c5d680);
-    void* self = (void*)this;  // src: GUESS (confidence: low) (read off the code: a3 -> hkDataClassDict)
+    void* self = (void*)this;  // src: GUESS (confidence: low) (read off the code: classDict -> hkDataClassDict)
     PointerArrayImplementation* p = (PointerArrayImplementation*)self;
     *reinterpret_cast<uint64_t*>((char*)&p->memSizeAndFlags) = 0xFFFF;
     p->elements = 0;
@@ -162,9 +162,9 @@ void* PointerArrayImplementation::Construct_140c5d680(hkPooledAllocator* a2, hkD
     p->capacityAndFlags = 0x80000000u;
     *reinterpret_cast<void**>((char*)((Struct_140c5d680_p*)p)->unk00) = vtbl_141a18288;
     p->allocator = a2;
-    if (a3) {
-        ++*reinterpret_cast<uint32_t*>(&a3->count);
+    if (classDict) {
+        ++*reinterpret_cast<uint32_t*>(&classDict->count);
     }
-    p->dataClass = a3;
+    p->dataClass = classDict;
     return self;
 }

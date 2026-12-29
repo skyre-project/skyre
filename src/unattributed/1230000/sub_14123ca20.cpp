@@ -10,11 +10,11 @@ struct Opaque_14123ca20_a2;
 extern "C" bool sub_14123df60(void* a1, void* a2);
 extern "C" bool IsPseudoAngleAfter(void* a1, void* a2);  // 14123dfd0
 
-extern "C" int sub_14123ca20(Opaque_14123ca20_a1* a1, Opaque_14123ca20_a2* a2) {
+extern "C" int sub_14123ca20(Opaque_14123ca20_a1* firstAngle /* src: GUESS (low) */, Opaque_14123ca20_a2* secondAngle /* src: GUESS (low) */) {
     int res = 0;
-    if (sub_14123df60(a1, a2))
+    if (sub_14123df60(firstAngle, secondAngle))
         return 1;
-    if (IsPseudoAngleAfter(a1, a2))
+    if (IsPseudoAngleAfter(firstAngle, secondAngle))
         res = -1;
     return res;
 }

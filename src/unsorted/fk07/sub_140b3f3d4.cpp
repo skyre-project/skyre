@@ -4,6 +4,6 @@
 
 extern "C" void* hkpTriSampledHeightFieldCollection_dtor_3f720(void* a1, char a2);  // 140b3f720
 
-extern "C" void* sub_140b3f3d4(hkpShapeContainer* a1, char a2) {
-    return hkpTriSampledHeightFieldCollection_dtor_3f720((char*)a1 - 0x20, a2);
+extern "C" void* sub_140b3f3d4(hkpShapeContainer* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkpTriSampledHeightFieldCollection_dtor_3f720((char*)subobject - 0x20, deleteFlags);
 }

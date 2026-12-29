@@ -231,11 +231,12 @@ NiObject* bhkRigidBodyT::CreateClone(void* source__p /* src: GUESS (medium) */) 
 }
 
 // sub_141081200  name: bhkRigidBodyT::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void bhkRigidBodyT::LoadBinary(NiStream* stream) {
     SKD_FN(141081200);
-    char v5;
+    char createdFlag;
     this->LoadBinary_1410568d0(stream);
-    __m128* result = (__m128*)this->CreateCinfo((bool*)&v5);
+    __m128* result = (__m128*)this->CreateCinfo((bool*)&createdFlag);
     if (*(unsigned int*)(&stream->header) < 0x2Fu)
         result[5] = _mm_mul_ps(*(const __m128*)kVec4_0p1, result[5]);
     return;
@@ -283,6 +284,7 @@ void bhkRigidBodyT::SetPosition(void* position /* src: GUESS (high) */) {
 }
 
 // sub_1410815c0  name: bhkRigidBodyT::SetPositionAndRotation  // src: COMMONLIB (vtable slot 0x37: void SetPositionAndRotation(hkVector4& a_position, hkQuaternion& a_rotation) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410815c0: bhkRigidBodyT quaternion/transform combine. With A = *(this+0x50), C = *(this+0x40), B = *a3 and
 // bw = B.w: qv = 2*((A_d2*B_c9 - A_c9*B_d2)*bw + (bw*bw + DAT_1419ba520)*A + dot3(A,B)*B) + *a2, and
 // V = (C_d2*B_c9 - C_c9*B_d2 + bw*C + C.w*B | C*B - dot3(C,B) in lane 3), ov = V * (0.5*rsqrt(|V|^2)*(1 - |V|^2*rsqrt^2));
@@ -292,16 +294,16 @@ void bhkRigidBodyT::SetPositionAndRotation(char* a_position /* src: GUESS (mediu
     __m128 a = _mm_loadu_ps((const float*)this->translation);
     __m128 b = _mm_loadu_ps((const float*)a_rotation);
     __m128 p = _mm_mul_ps(a, b);
-    __m128 t0 = _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p);
-    __m128 t3 = _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), t0);
-    t3 = _mm_shuffle_ps(t3, t3, 0);
-    __m128 X = _mm_mul_ps(t3, b);
+    __m128 pairSumA = _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p);
+    __m128 pairSumB = _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), pairSumA);
+    pairSumB = _mm_shuffle_ps(pairSumB, pairSumB, 0);
+    __m128 X = _mm_mul_ps(pairSumB, b);
 
-    __m128 b1 = _mm_shuffle_ps(b, b, 0xc9);
-    __m128 b2 = _mm_shuffle_ps(b, b, 0xd2);
+    __m128 bShuffleA = _mm_shuffle_ps(b, b, 0xc9);
+    __m128 bShuffleB = _mm_shuffle_ps(b, b, 0xd2);
     __m128 bw = _mm_shuffle_ps(b, b, 0xff);
-    __m128 N = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(a, a, 0xd2), b1),
-                          _mm_mul_ps(_mm_shuffle_ps(a, a, 0xc9), b2));
+    __m128 N = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(a, a, 0xd2), bShuffleA),
+                          _mm_mul_ps(_mm_shuffle_ps(a, a, 0xc9), bShuffleB));
     N = _mm_mul_ps(N, bw);
     __m128 Y = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(bw, bw), _mm_load_ps((const float*)kVec4_Neg0p5)), a);
     __m128 c = _mm_loadu_ps((const float*)this->rotation);
@@ -313,30 +315,30 @@ void bhkRigidBodyT::SetPositionAndRotation(char* a_position /* src: GUESS (mediu
     __m128 qvs;
     _mm_storeu_ps((float*)&qvs, qv);
 
-    __m128 cz = _mm_mul_ps(_mm_shuffle_ps(c, c, 0xd2), b1);
-    __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(c, c, 0xc9), b2);
-    __m128 M = _mm_add_ps(_mm_sub_ps(cz, c2), bwc);
+    __m128 cz = _mm_mul_ps(_mm_shuffle_ps(c, c, 0xd2), bShuffleA);
+    __m128 cShuffleB = _mm_mul_ps(_mm_shuffle_ps(c, c, 0xc9), bShuffleB);
+    __m128 M = _mm_add_ps(_mm_sub_ps(cz, cShuffleB), bwc);
     __m128 cw = _mm_shuffle_ps(_mm_shuffle_ps(c, c, 0xff), _mm_shuffle_ps(c, c, 0xff), 0);
     M = _mm_add_ps(M, _mm_mul_ps(cw, b));
     __m128 E = _mm_mul_ps(c, b);
-    __m128 e0 = _mm_add_ss(_mm_shuffle_ps(E, E, 0x55), E);
-    __m128 e1 = _mm_add_ss(_mm_shuffle_ps(E, E, 0xaa), e0);
-    e1 = _mm_shuffle_ps(e1, e1, 0);
-    __m128 F = _mm_sub_ps(E, e1);
+    __m128 eSumA = _mm_add_ss(_mm_shuffle_ps(E, E, 0x55), E);
+    __m128 eSumB = _mm_add_ss(_mm_shuffle_ps(E, E, 0xaa), eSumA);
+    eSumB = _mm_shuffle_ps(eSumB, eSumB, 0);
+    __m128 F = _mm_sub_ps(E, eSumB);
 
     __m128 V = _mm_shuffle_ps(M, _mm_unpackhi_ps(M, F), 0xc4);
     __m128 sq = _mm_mul_ps(V, V);
-    __m128 s1 = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4e), sq);
-    __m128 s2 = _mm_add_ps(_mm_shuffle_ps(s1, s1, 0xb1), s1);
-    __m128 s = _mm_shuffle_ps(s2, s2, 0);
+    __m128 sqPartA = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4e), sq);
+    __m128 sqPartB = _mm_add_ps(_mm_shuffle_ps(sqPartA, sqPartA, 0xb1), sqPartA);
+    __m128 s = _mm_shuffle_ps(sqPartB, sqPartB, 0);
 
     // reciprocal-sqrt refinement (one Newton step) of |V|^2
     __m128 r = _mm_rsqrt_ss(s);
     __m128 mask = _mm_cmpeq_ss(s, _mm_setzero_ps());
     __m128 one = _mm_load_ss(&kFloat_3_copy2);
     __m128 half = _mm_load_ss(&kFloat_0p5_copy3);
-    __m128 t4 = _mm_mul_ss(_mm_mul_ss(s, r), r);
-    __m128 corr = _mm_mul_ss(_mm_mul_ss(half, r), _mm_sub_ss(one, t4));
+    __m128 corrPow = _mm_mul_ss(_mm_mul_ss(s, r), r);
+    __m128 corr = _mm_mul_ss(_mm_mul_ss(half, r), _mm_sub_ss(one, corrPow));
     __m128 sel = _mm_andnot_ps(mask, corr);
     sel = _mm_shuffle_ps(sel, sel, 0);
     __m128 ov = _mm_mul_ps(sel, V);
@@ -398,25 +400,26 @@ bhkRigidBodyT* bhkRigidBodyT::DeletingDtor(unsigned int flags /* src: GUESS (med
 }
 
 // sub_141081520  name: bhkRigidBodyT::SetRotation  // src: COMMONLIB (vtable slot 0x36: void SetRotation(hkQuaternion& a_rotation) override)
-// sub_141081520: multiplies quaternion at self+0x40 by *a2 and forwards to sub_1410589b0
-void bhkRigidBodyT::SetRotation_141081520(const float* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141081520: multiplies quaternion at self+0x40 by *newRotPtr and forwards to sub_1410589b0
+void bhkRigidBodyT::SetRotation_141081520(const float* newRotPtr /* src: GUESS (medium) */) {
     SKD_FN(141081520);
     bhkRigidBody* self = (bhkRigidBody*)this;
-    __m128 q2 = _mm_loadu_ps(a2);
-    __m128 q1 = _mm_loadu_ps((const float*)&((Struct_141081520_a0*)self)->unk40[0]);
+    __m128 newRot = _mm_loadu_ps(newRotPtr);
+    __m128 curRot = _mm_loadu_ps((const float*)&((Struct_141081520_a0*)self)->unk40[0]);
 
-    __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(q1, q1, 0xD2), _mm_shuffle_ps(q2, q2, 0xC9));
-    __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(q1, q1, 0xC9), _mm_shuffle_ps(q2, q2, 0xD2));
-    __m128 cross = _mm_sub_ps(c1, c2);
+    __m128 crossTermA = _mm_mul_ps(_mm_shuffle_ps(curRot, curRot, 0xD2), _mm_shuffle_ps(newRot, newRot, 0xC9));
+    __m128 crossTermB = _mm_mul_ps(_mm_shuffle_ps(curRot, curRot, 0xC9), _mm_shuffle_ps(newRot, newRot, 0xD2));
+    __m128 cross = _mm_sub_ps(crossTermA, crossTermB);
 
-    __m128 w2 = _mm_shuffle_ps(q2, q2, 0xFF);
-    w2 = _mm_shuffle_ps(w2, w2, 0x00);
-    __m128 w1 = _mm_shuffle_ps(q1, q1, 0xFF);
-    w1 = _mm_shuffle_ps(w1, w1, 0x00);
+    __m128 newW = _mm_shuffle_ps(newRot, newRot, 0xFF);
+    newW = _mm_shuffle_ps(newW, newW, 0x00);
+    __m128 curW = _mm_shuffle_ps(curRot, curRot, 0xFF);
+    curW = _mm_shuffle_ps(curW, curW, 0x00);
 
-    __m128 vec = _mm_add_ps(_mm_add_ps(cross, _mm_mul_ps(w2, q1)), _mm_mul_ps(w1, q2));
+    __m128 vec = _mm_add_ps(_mm_add_ps(cross, _mm_mul_ps(newW, curRot)), _mm_mul_ps(curW, newRot));
 
-    __m128 prod = _mm_mul_ps(q1, q2);
+    __m128 prod = _mm_mul_ps(curRot, newRot);
     __m128 sum_xy = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0x55), prod);
     __m128 dot = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0xAA), sum_xy);
     dot = _mm_shuffle_ps(dot, dot, 0x00);

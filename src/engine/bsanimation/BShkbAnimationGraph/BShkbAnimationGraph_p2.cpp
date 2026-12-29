@@ -108,29 +108,30 @@ struct Holder {
 extern "C" void* GetGlobal_c5160();
 
 // sub_140bd3b70  name: BShkbAnimationGraph::InitRagdollImpl  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of BSIRagdollDriver; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140bd3b70: guarded record copy into heap block, helper dispatch, TLS-tagged release path.
 void* BShkbAnimationGraph::InitRagdollImpl() {
     SKD_FN(140bd3b70);
     void* result = _AddressOfReturnAddress();  // src: GUESS (low) decompiler return-address seed
     if (this->characterInstance.unk30 && this->characterInstance.unk50) {
         this->ResetRagdoll();
-        Guard g17;  // src: GUESS (low) guarded alloc result holder
-        hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter((char*)&g17, (char*)&this->characterInstance, (unsigned long long)this->behaviorGraph, 0);
-        char* record = g17.p;  // src: GUESS (medium) heap block returned by the guarded alloc
-        Guard g15;  // src: GUESS (low) guard for the written block
-        g15.p = record;
-        g15.f = 0;
+        Guard outputGuard;  // src: GUESS (low) guarded alloc result holder
+        hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter((char*)&outputGuard, (char*)&this->characterInstance, (unsigned long long)this->behaviorGraph, 0);
+        char* record = outputGuard.p;  // src: GUESS (medium) heap block returned by the guarded alloc
+        Guard poseBuf;  // src: GUESS (low) guard for the written block
+        poseBuf.p = record;
+        poseBuf.f = 0;
         char* src = (char*)this->characterInstance.unk88;  // src: GUESS (medium) source record copied in
         short offset = ((Struct_140bd3b70_record*)record)->unk14;  // src: GUESS (medium) write offset inside block
         _mm_storeu_si128((__m128i*)(record + offset), _mm_loadu_si128((const __m128i*)src));
         _mm_storeu_si128((__m128i*)(record + offset + 0x10), _mm_loadu_si128((const __m128i*)(src + 0x10)));
         _mm_storeu_si128((__m128i*)(record + offset + 0x20), _mm_loadu_si128((const __m128i*)(src + 0x20)));
         int count;  // src: GUESS (medium) entry count, zero when header count <= 2
-        if (((Struct_140bd3b70_p*)g15.p)->unk04 <= 2)
+        if (((Struct_140bd3b70_p*)poseBuf.p)->unk04 <= 2)
             count = 0;
         else
-            count = ((Struct_140bd3b70_p*)g15.p)->unk32;
-        char* dst = g15.p + ((Struct_140bd3b70_p*)g15.p)->unk34;  // src: GUESS (medium) destination inside block
+            count = ((Struct_140bd3b70_p*)poseBuf.p)->unk32;
+        char* dst = poseBuf.p + ((Struct_140bd3b70_p*)poseBuf.p)->unk34;  // src: GUESS (medium) destination inside block
         unsigned int byteCount = 0x30 * count;  // src: GUESS (medium) 0x30-byte entries
         Opaque_140bd3b70_base* base = (Opaque_140bd3b70_base*)hkbCharacter_accessPoseLocal((char*)&this->characterInstance);  // src: GUESS (low) base pointer from helper
         hkString_memCpy(dst, (char*)base, (char*)(unsigned long long)byteCount);
@@ -142,13 +143,13 @@ void* BShkbAnimationGraph::InitRagdollImpl() {
             world2 = 0;
         char buffer[0x50];  // src: GUESS (low) stack struct passed to sub_140acae30
         hkbContext_ctor(buffer, &this->characterInstance, world2, 0, 0);
-        result = hkbRagdollDriver_driveToPose((char*)this->characterInstance.unk30, 0.0f, buffer, &g15);
-        if (g15.f) {
-            char* tagged = g15.p;  // src: GUESS (medium) block to release on TLS path
+        result = hkbRagdollDriver_driveToPose((char*)this->characterInstance.unk30, 0.0f, buffer, &poseBuf);
+        if (poseBuf.f) {
+            char* tagged = poseBuf.p;  // src: GUESS (medium) block to release on TLS path
             Struct_140bd3b70_tlsData* tlsData = (Struct_140bd3b70_tlsData*)TlsGetValue(*(unsigned int*)hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread data
             hkMemoryAllocator_SizedHeaderFree(tlsData->unk58, tagged);
         }
-        if (!g17.f) {
+        if (!outputGuard.f) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) memory manager heap, ScrapHeap::Deallocate target
@@ -159,30 +160,31 @@ void* BShkbAnimationGraph::InitRagdollImpl() {
 }
 
 // sub_140bcd150  name: BShkbAnimationGraph::ResetRagdollState  // src: GUESS (confidence: medium) (resets two sentinel floats -FLT_MAX, clears per-entry flags in two arrays, sits beside AddRagdollToW)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bcd150: resets state fields and clears entry flags in the two arrays at +0x220 and +0x228
 void BShkbAnimationGraph::ResetRagdollState() {
     SKD_FN(140bcd150);
-    Holder* h1 = (Holder*)(this->generatorOutputs[0]);
+    Holder* firstOutput = (Holder*)(this->generatorOutputs[0]);
     (*(uint32_t*)&this->interpolationTimeOffsets[0]) = 0xFF7FFFFFu;
     (*(uint32_t*)&this->interpolationTimeOffsets[1]) = 0xFF7FFFFFu;
     (*(uint64_t*)&this->interpolationAmounts) = 0;
 
-    if (h1 && this->generatorOutputs[1]) {
-        for (int i = 0; i < h1->data->count; ++i) {
-            h1->data->entries[i].f8 = 0;
-            h1->data->entries[i].fC &= ~1u;
-            if ((h1->data->entries[i].fC & 6u) != 0) {
-                h1->data->entries[i].f2 = 0;
+    if (firstOutput && this->generatorOutputs[1]) {
+        for (int i = 0; i < firstOutput->data->count; ++i) {
+            firstOutput->data->entries[i].f8 = 0;
+            firstOutput->data->entries[i].fC &= ~1u;
+            if ((firstOutput->data->entries[i].fC & 6u) != 0) {
+                firstOutput->data->entries[i].f2 = 0;
             }
         }
         *(uint16_t*)((char*)(((Holder*)(this->generatorOutputs[0])))->data + 0x32) = 0;
 
-        Holder* h2 = (Holder*)(this->generatorOutputs[1]);
-        for (int i = 0; i < h2->data->count; ++i) {
-            h2->data->entries[i].f8 = 0;
-            h2->data->entries[i].fC &= ~1u;
-            if ((h2->data->entries[i].fC & 6u) != 0) {
-                h2->data->entries[i].f2 = 0;
+        Holder* secondOutput = (Holder*)(this->generatorOutputs[1]);
+        for (int i = 0; i < secondOutput->data->count; ++i) {
+            secondOutput->data->entries[i].f8 = 0;
+            secondOutput->data->entries[i].fC &= ~1u;
+            if ((secondOutput->data->entries[i].fC & 6u) != 0) {
+                secondOutput->data->entries[i].f2 = 0;
             }
         }
         *(uint16_t*)((char*)(((Holder*)(this->generatorOutputs[1])))->data + 0x32) = 0;
@@ -197,12 +199,12 @@ BSFadeNode* BShkbAnimationGraph::GetRootNode() {
 
 // sub_140bd0660  name: BShkbAnimationGraph::GetProjectDBEntry  // src: GUESS (confidence: medium) (takes int16 index, bounds-checks against projectDBData count at +0x50, returns 32-byte element from )
 // Bounds-checked lookup of a 32-byte element in the array at *(a1 + 0x200) + 0x40.
-void* BShkbAnimationGraph::GetProjectDBEntry(int16_t a2) {
+void* BShkbAnimationGraph::GetProjectDBEntry(int16_t slotIndex /* src: GUESS (medium) */) {
     SKD_FN(140bd0660);
-    if (a2 >= 0) {
+    if (slotIndex >= 0) {
         ShkbGraphVariableStore* arr = (ShkbGraphVariableStore*)this->projectDBData;
-        if ((uint32_t)(int32_t)a2 < arr->animationSlots.size) {
-            return (char*)&((Struct_140bd0660_a1_el*)arr->animationSlots.data)[(uint64_t)(uint32_t)(int32_t)a2];
+        if ((uint32_t)(int32_t)slotIndex < arr->animationSlots.size) {
+            return (char*)&((Struct_140bd0660_a1_el*)arr->animationSlots.data)[(uint64_t)(uint32_t)(int32_t)slotIndex];
         }
     }
     return GetGlobal_c5160();

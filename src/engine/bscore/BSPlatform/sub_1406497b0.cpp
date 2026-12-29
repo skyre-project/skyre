@@ -21,7 +21,7 @@ struct StateGuard {
 };
 }
 
-extern "C" void sub_1406497b0(Struct_1406497b0_self* self /* src: GUESS (low) */, int arg2 /* src: GUESS (low) */, unsigned char arg3 /* src: GUESS (low) */) {
+extern "C" void sub_1406497b0(Struct_1406497b0_self* self /* src: GUESS (low) */, int code /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */) {
     StateGuard g{(char*)self};
     void** obj = (void**)self->unk40;
     if (obj) {
@@ -36,8 +36,8 @@ extern "C" void sub_1406497b0(Struct_1406497b0_self* self /* src: GUESS (low) */
             self->unk40 = 0;
             invoker = clone;
         }
-        int arg3Copy = arg3;  // src: GUESS (low) (copy of arg3 passed by address)
-        int arg2Copy = arg2;  // src: GUESS (low) (copy of arg2 passed by address)
+        int arg3Copy = flags;  // src: GUESS (low) (copy of flags passed by address)
+        int arg2Copy = code;  // src: GUESS (low) (copy of code passed by address)
         if (!invoker) {
             std_Xbad_function_call();
         }

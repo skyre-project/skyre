@@ -16,11 +16,11 @@ struct OutSlot {
 extern "C" void PathCurve_EvaluateSegmentPoint(void* self, float a2, void* out);  // 1411b6510
 extern "C" long long sub_1411b5fa0(void* self, void** pp, float f1, float f2, bool b, long long a5, long long a6, float f7);
 
-extern "C" long long sub_1411b52c0(Opaque_1411b52c0_self* self /* src: GUESS (medium) */, float f1 /* src: GUESS (low) */, float f2 /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, long long a5 /* src: GUESS (low) */, long long a6 /* src: GUESS (low) */, float a7 /* src: GUESS (low) */) {
+extern "C" long long sub_1411b52c0(Opaque_1411b52c0_self* self /* src: GUESS (medium) */, float segmentPos /* src: GUESS (low) */, float limit /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, long long a5 /* src: GUESS (low) */, long long a6 /* src: GUESS (low) */, float a7 /* src: GUESS (low) */) {
     OutSlot out;  // src: GUESS (medium) zeroed result slot filled by 6510
     out.p = 0;
     out.n = 0;
-    PathCurve_EvaluateSegmentPoint(self, f1, &out);  // retail: f1 stays in xmm1
+    PathCurve_EvaluateSegmentPoint(self, segmentPos, &out);  // retail: segmentPos stays in xmm1
     Opaque_1411b52c0_slot_ptr* slot_ptr = (Opaque_1411b52c0_slot_ptr*)&out;  // src: GUESS (medium) pointer to out slot passed as pp
-    return sub_1411b5fa0(self, (void**)&slot_ptr, f1, f2, flag, a5, a6, a7);
+    return sub_1411b5fa0(self, (void**)&slot_ptr, segmentPos, limit, flag, a5, a6, a7);
 }

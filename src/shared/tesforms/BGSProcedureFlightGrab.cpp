@@ -512,17 +512,17 @@ long long BGSProcedureFlightGrab::UpdateExecState(Struct_14045c070* args /* src:
 }
 
 // sub_14046d6e0  name: BGSProcedureFlightGrab::Process  // src: LE_MAP (?Process@BGSProcedureFlightGrab@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureFlightGrab)
-// sub_14046d6e0: dispatches on (*a2)->field_34 to sub_14046da20 (0..1) or sub_14046de80 (2..3)
-void BGSProcedureFlightGrab::Process_14046d6e0(Struct_14045c070* a2) {
+// sub_14046d6e0: dispatches on (*context)->field_34 to sub_14046da20 (0..1) or sub_14046de80 (2..3)
+void BGSProcedureFlightGrab::Process_14046d6e0(Struct_14045c070* context /* src: GUESS (medium) */) {
     SKD_FN(14046d6e0);
-    switch (((Struct_14046d6e0_unk00*)a2->params)->unk34) {
+    switch (((Struct_14046d6e0_unk00*)context->params)->unk34) {
     case 0:
     case 1:
-        BGSProcedureFlightGrab_ProcessHigh(this, a2);
+        BGSProcedureFlightGrab_ProcessHigh(this, context);
         break;
     case 2:
     case 3:
-        BGSProcedureFlightGrab_ProcessLow(this, a2);
+        BGSProcedureFlightGrab_ProcessLow(this, context);
         break;
     default:
         break;
@@ -634,22 +634,22 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
                         _InterlockedIncrement(&procObj->refCount);
                     }
 
-                    ProcObj* v31 = procObj;
+                    ProcObj* requestHolder = procObj;
                     if (procObj) {
                         _InterlockedIncrement(&procObj->refCount);
                     }
 
                     TESObjectCELL* cell = (TESObjectCELL*)(*(void**)&actor->parentCell);
                     TESWorldSpace* worldSpace = actor->GetWorldSpace();
-                    actor->BuildRequest(&v31, &actor->data.location, cell, worldSpace, -1.0f, nullptr);
-                    ReleaseRef((RefObj*)v31);
+                    actor->BuildRequest(&requestHolder, &actor->data.location, cell, worldSpace, -1.0f, nullptr);
+                    ReleaseRef((RefObj*)requestHolder);
 
-                    unsigned v36;
-                    ((Struct_14046da20_procObj*)procObj)->unk100 = *actor->GetHandle(&v36);
+                    unsigned actorHandle;
+                    ((Struct_14046da20_procObj*)procObj)->unk100 = *actor->GetHandle(&actorHandle);
                     ((Struct_14046da20_procObj*)procObj)->unk128 = 0x46;
 
-                    unsigned v37;
-                    ((Struct_14046da20_procObj*)procObj)->unk12C = *((TESObjectREFR*)handleGuard.p)->GetHandle(&v37);  // src: GUESS (low)
+                    unsigned targetRefHandle;
+                    ((Struct_14046da20_procObj*)procObj)->unk12C = *((TESObjectREFR*)handleGuard.p)->GetHandle(&targetRefHandle);  // src: GUESS (low)
 
                     Struct_14046da20_v23* indexedEntryResolved = (Struct_14046da20_v23*)((char* (*)(char* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 1, *(void**)&args->params->unk10);
                     uint8_t flag = 0;
@@ -658,12 +658,12 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
                     }
                     ((Struct_14046da20_procObj*)procObj)->unk158 = flag;
 
-                    Opaque_14046da20_v32* v32 = (Opaque_14046da20_v32*)procObj;
+                    Opaque_14046da20_v32* goalHolder = (Opaque_14046da20_v32*)procObj;
                     _InterlockedIncrement(&procObj->refCount);
-                    bool v24 = Actor_SetPathfindingGoal_a56b0(actor, (char**)&v32);
-                    ReleaseRef0((RefObj*)v32);
+                    bool goalSet = Actor_SetPathfindingGoal_a56b0(actor, (char**)&goalHolder);
+                    ReleaseRef0((RefObj*)goalHolder);
 
-                    if (v24) {
+                    if (goalSet) {
                         RefObj* reloadedOwner = (RefObj*)state->owner;
                         _InterlockedIncrement(&procObj->refCount);
                         state->owner = procObj;
@@ -682,6 +682,7 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
 }
 
 // sub_14046de80  name: BGSProcedureFlightGrab::ProcessLow  // src: FO4_PDB (order: between 14046d710 and 14046e260; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 923, here 927)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14046de80: actor package / combat target procedure setup and registration
 void BGSProcedureFlightGrab::ProcessLow(Struct_14045c070* args /* src: GUESS (low) */) {
     SKD_FN(14046de80);
@@ -705,14 +706,14 @@ void BGSProcedureFlightGrab::ProcessLow(Struct_14045c070* args /* src: GUESS (lo
         if (cur) {
             unsigned typeId = (*(unsigned (**)(RefObj_14046de80*))(cur->vftable + 1))(cur);  // src: GUESS (medium)
             if (typeId == PathingRequestFly_GetClassType()) {
-                SmartPtr sp1(*(RefObj_14046de80**)Actor_QMovementControllerNPC((char*)actor));
-                if (sp1.p) {
-                    void** subObj = (void**)(*(void* (**)(RefObj_14046de80*, void*))(sp1.p->vftable + 3))(sp1.p, IMovementQueryPathingState_TypeString);  // src: GUESS (low)
+                SmartPtr movementRef(*(RefObj_14046de80**)Actor_QMovementControllerNPC((char*)actor));
+                if (movementRef.p) {
+                    void** subObj = (void**)(*(void* (**)(RefObj_14046de80*, void*))(movementRef.p->vftable + 3))(movementRef.p, IMovementQueryPathingState_TypeString);  // src: GUESS (low)
                     if (subObj) {
-                        SmartPtr sp2;
-                        ((void (*)(void*, RefObj_14046de80**))((const IMovementQueryPathingState_vtbl*)((void**)*subObj))->GetCurrentRequest)(subObj, &sp2.p);  // class: GUESS (confidence: medium) (read, not recorded)
-                        if (sp2.p && (RefObj_14046de80*)pkgData->owner == sp2.p) {
-                            unsigned res = ((unsigned (*)(void*, RefObj_14046de80**))((const IMovementQueryPathingState_vtbl*)((void**)*subObj))->DidRequestComplete)(subObj, &sp2.p);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+                        SmartPtr currentRef;
+                        ((void (*)(void*, RefObj_14046de80**))((const IMovementQueryPathingState_vtbl*)((void**)*subObj))->GetCurrentRequest)(subObj, &currentRef.p);  // class: GUESS (confidence: medium) (read, not recorded)
+                        if (currentRef.p && (RefObj_14046de80*)pkgData->owner == currentRef.p) {
+                            unsigned res = ((unsigned (*)(void*, RefObj_14046de80**))((const IMovementQueryPathingState_vtbl*)((void**)*subObj))->DidRequestComplete)(subObj, &currentRef.p);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                             if (res == 1) {
                                 needNew = false;
                                 Actor* target = (Actor*)((hg.p[0x1A] == 0x3E) ? hg.p : nullptr);  // src: GUESS (low)
@@ -721,7 +722,7 @@ void BGSProcedureFlightGrab::ProcessLow(Struct_14045c070* args /* src: GUESS (lo
                                 }
                                 BGSProcessContext_SetNodeSucceeded(args);
                             } else {
-                                unsigned res2 = ((unsigned (*)(void*, RefObj_14046de80**))((const IMovementQueryPathingState_vtbl*)((void**)*subObj))->DidRequestFail)(subObj, &sp2.p);  // class: GUESS (confidence: medium) (read, not recorded)
+                                unsigned res2 = ((unsigned (*)(void*, RefObj_14046de80**))((const IMovementQueryPathingState_vtbl*)((void**)*subObj))->DidRequestFail)(subObj, &currentRef.p);  // class: GUESS (confidence: medium) (read, not recorded)
                                 needNew = (res2 == 1);
                             }
                         }
@@ -752,9 +753,9 @@ void BGSProcedureFlightGrab::ProcessLow(Struct_14045c070* args /* src: GUESS (lo
             {
                 SmartPtr spArg1((RefObj_14046de80*)pkgData->owner);
                 TESObjectREFR* handleBase = (TESObjectREFR*)(hg.p);  // src: GUESS (low)
-                TESObjectCELL* arg4 = (TESObjectCELL*)(*(void**)&handleBase->parentCell);  // src: GUESS (low)
-                TESWorldSpace* arg5 = handleBase->GetWorldSpace();  // src: GUESS (low)
-                actor->BuildRequest(&spArg1.p, &handleBase->data.location, arg4, arg5, kFloat_Max, nullptr);
+                TESObjectCELL* cell = (TESObjectCELL*)(*(void**)&handleBase->parentCell);  // src: GUESS (low)
+                TESWorldSpace* worldSpace = handleBase->GetWorldSpace();  // src: GUESS (low)
+                actor->BuildRequest(&spArg1.p, &handleBase->data.location, cell, worldSpace, kFloat_Max, nullptr);
             }
 
             Struct_14046de80_bytePtr* bytePtr = (Struct_14046de80_bytePtr*)((Struct_14046de80_owner*)pkgData->owner)->unk83;  // src: GUESS (low)

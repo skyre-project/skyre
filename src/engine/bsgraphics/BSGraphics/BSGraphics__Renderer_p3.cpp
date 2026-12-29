@@ -318,42 +318,43 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
 }
 
 // sub_14100ad40  name: BSGraphics::Renderer::CreateCubeMapRenderTargetSlot  // src: GUESS (confidence: medium) (called by CreateCubeMapRenderTarget; builds a texture descriptor, then six per-face views and a cube)
+// locals: src: GUESS (confidence: medium) (named from their use)
 long long BSGraphics__Renderer::CreateCubeMapRenderTargetSlot(unsigned int index /* src: GUESS (medium) */, long long a3, unsigned int* params /* src: GUESS (medium) */) {
     SKD_FN(14100ad40);
     Struct_14100ad40_self* self /* src: GUESS (high) */ = (Struct_14100ad40_self*)this;
     char* manager = self->unk48;  // src: GUESS (medium)
-    RecA r0;
-    r0.x0 = params[0];
-    r0.x1 = params[1];
+    RecA texDesc;
+    texDesc.x0 = params[0];
+    texDesc.x1 = params[1];
     Struct_14100ad40_slot* slot = (Struct_14100ad40_slot*)&((Struct_14100ad40_self_el*)self)[(unsigned long long)index];  // src: GUESS (medium)
-    r0.x4 = params[2];
-    r0.x2 = 1;
-    r0.x3 = 6;
-    r0.x5 = 1;
-    r0.x6 = 0;
-    r0.x7 = 0x28;
-    r0.x8 = 4;
+    texDesc.x4 = params[2];
+    texDesc.x2 = 1;
+    texDesc.x3 = 6;
+    texDesc.x5 = 1;
+    texDesc.x6 = 0;
+    texDesc.x7 = 0x28;
+    texDesc.x8 = 4;
     u64 idx = index;  // src: GUESS (low)
-    ((void (*)(void*, void*, long long, void*))(*(ID3D11Device_vtbl**)manager)->CreateTexture2D)(manager, &r0, 0, &slot->unk2738);
+    ((void (*)(void*, void*, long long, void*))(*(ID3D11Device_vtbl**)manager)->CreateTexture2D)(manager, &texDesc, 0, &slot->unk2738);
     long long tableOff = 8 * (long long)idx + 0x4e8;  // src: GUESS (low)
-    RecB r1;
-    r1.a = r0.x4;
+    RecB viewDesc;
+    viewDesc.a = texDesc.x4;
     int i = 0;  // src: GUESS (medium)
-    r1.b = 5;
-    r1.d = 1;
+    viewDesc.b = 5;
+    viewDesc.d = 1;
     do {
         long long handle = slot->unk2738;  // src: GUESS (medium)
-        r1.c = i;
-        ((void (*)(void*, long long, RecB*, char*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateRenderTargetView)(BSGraphics_pDevice, handle, &r1, (char*)&((unsigned long long*)self)[tableOff + i]);
+        viewDesc.c = i;
+        ((void (*)(void*, long long, RecB*, char*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateRenderTargetView)(BSGraphics_pDevice, handle, &viewDesc, (char*)&((unsigned long long*)self)[tableOff + i]);
         i++;
     } while (i < 6);
-    RecC r2;
-    r2.a = r0.x4;
+    RecC srvDesc;
+    srvDesc.a = texDesc.x4;
     long long handle2 = slot->unk2738;  // src: GUESS (medium)
-    r2.d = 0;
-    r2.b = 9;
-    r2.c = 1;
-    return ((long long (*)(void*, long long, RecC*, char*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateShaderResourceView)(BSGraphics_pDevice, handle2, &r2, (char*)((Struct_14100ad40_slot_2*)slot)->unk2770);
+    srvDesc.d = 0;
+    srvDesc.b = 9;
+    srvDesc.c = 1;
+    return ((long long (*)(void*, long long, RecC*, char*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateShaderResourceView)(BSGraphics_pDevice, handle2, &srvDesc, (char*)((Struct_14100ad40_slot_2*)slot)->unk2770);
 }
 
 // sub_14100d990  name: BSGraphics::Renderer::CreateRenderTexture  // src: COMMONLIB (CommonLibSSE-po3)
@@ -457,16 +458,17 @@ void BSGraphics__Renderer::SetCSTextureMode(unsigned idx /* src: GUESS (medium) 
 }
 
 // sub_14100a460  name: BSGraphics::Renderer::RestorePreviousClearColor  // src: FO4_PDB (BSGraphics::Renderer::RestorePreviousClearColor; confidence: medium; stands at the same place in 1 paired function; size 0.5)
+// locals: src: GUESS (confidence: medium) (named from their use)
 float BSGraphics__Renderer::RestorePreviousClearColor() {
     SKD_FN(14100a460);
     char* a = (char*)this;
-    float t1 = *(float*)(DAT_143331f20);
-    *(float*)(a + 0x27d8) = t1;
-    float t2 = *(float*)(DAT_143331f24);
-    *(float*)(a + 0x27dc) = t2;
-    float t3 = *(float*)(DAT_143331f28);
-    *(float*)(a + 0x27e0) = t3;
-    float t4 = *(float*)(DAT_143331f2c);
-    *(float*)(a + 0x27e4) = t4;
-    return t3;
+    float clearR = *(float*)(DAT_143331f20);
+    *(float*)(a + 0x27d8) = clearR;
+    float clearG = *(float*)(DAT_143331f24);
+    *(float*)(a + 0x27dc) = clearG;
+    float clearB = *(float*)(DAT_143331f28);
+    *(float*)(a + 0x27e0) = clearB;
+    float clearA = *(float*)(DAT_143331f2c);
+    *(float*)(a + 0x27e4) = clearA;
+    return clearB;
 }

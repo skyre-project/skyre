@@ -68,10 +68,10 @@ struct MovementHandlerAgentDirectControl : public MovementHandlerAgent {
     SKD_METHOD void SetRotationSpeed(uint32_t* vec /* src: GUESS (medium) vec3 source */); // sub_1407a2fa0
     SKD_METHOD void RegisterWithController_1407a2a40(unsigned long long b); // sub_1407a2a40
     SKD_METHOD void* GetAgentType_1407a2b00();          // sub_1407a2b00
-    SKD_METHOD void SetMovementSpeed(float a2);         // sub_1407a2f40
-    SKD_METHOD void RampToMovementDirection(void* a2__p, float a3); // sub_1407a3020
+    SKD_METHOD void SetMovementSpeed(float speed /* src: GUESS (high) */);         // sub_1407a2f40
+    SKD_METHOD void RampToMovementDirection(void* a2__p, float rampTime /* src: GUESS (medium) */); // sub_1407a3020
     SKD_METHOD void RampToMovementSpeed(float value /* src: GUESS (low) */, float rate /* src: GUESS (low) */); // sub_1407a3260
-    SKD_METHOD void RampToRotationSpeed(const uint32_t* a2, float value /* src: GUESS (low) */); // sub_1407a3300
+    SKD_METHOD void RampToRotationSpeed(const uint32_t* multiplier /* src: GUESS (medium) */, float value /* src: GUESS (low) */); // sub_1407a3300
     SKD_METHOD float GetMovementSpeed();                // sub_1407a2e10
 };
 

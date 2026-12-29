@@ -216,6 +216,7 @@ static __forceinline void set_btn_color(char* btn, unsigned int col) {
 }
 
 // sub_14161f520  name: UI_topBar::InitLayout  // src: GUESS (confidence: medium) (builds title/status labels and image objects, lays out child widgets, sets callbacks and colors; the)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14161f520: UI_topBar layout and child widget initialization
 void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
     SKD_FN(14161f520);
@@ -226,8 +227,8 @@ void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
     u64* title_str = StringInternMap_GetOrInsert("Marketplace Title");
     UIComponent_SetLabelText(lbl1, (const char*)title_str);
 
-    float c65 = kFloat_65;
-    if (lbl1->fontSize != c65) {
+    float titleFontSize = kFloat_65;
+    if (lbl1->fontSize != titleFontSize) {
         DebugText* p = lbl1->debugText;
         if (p)
             GRefCountNTSImpl_Release(p);
@@ -235,9 +236,9 @@ void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
         lbl1->fontSize = 65.0f;
     }
 
-    Q16 r1;
-    _mm_storeu_ps(&r1.x, kVec4_18_10_368_100);
-    UI_Button3* btn1 = sub_141606f20(this, (void**)lbl1, &r1);
+    Q16 titleRect;
+    _mm_storeu_ps(&titleRect.x, kVec4_18_10_368_100);
+    UI_Button3* btn1 = sub_141606f20(this, (void**)lbl1, &titleRect);
 
     set_btn_callback((char*)btn1, (void*)sub_14161f100, this);
     set_btn_color((char*)btn1, 0xffbbbbbb);
@@ -245,7 +246,7 @@ void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
     UI_Text* lbl2 = (UI_Text*)create_text_label();
     UIComponent_SetLabelText(lbl2, "0");
 
-    if (lbl2->fontSize != c65) {
+    if (lbl2->fontSize != titleFontSize) {
         DebugText* p = lbl2->debugText;
         if (p)
             GRefCountNTSImpl_Release(p);
@@ -297,16 +298,16 @@ void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
 tex1_done:
     img2->unkB0 = tex1;
     float def_sz = kFloat_50;
-    float w1 = def_sz;
-    float h1 = def_sz;
+    float imageWidth = def_sz;
+    float imageHeight = def_sz;
     if (tex1) {
-        h1 = tex1->height;
-        w1 = tex1->width;
+        imageHeight = tex1->height;
+        imageWidth = tex1->width;
     }
     Rect r_img2;
     *(u64*)&r_img2.x = 0;
-    r_img2.w = w1;
-    r_img2.h = h1;
+    r_img2.w = imageWidth;
+    r_img2.h = imageHeight;
     (*(void (**)(void*, Rect*))(img2->unk00)->unk40)(img2, &r_img2);
 
     float x_pos = kFloat_95 - (*(float*)&this->unk68);
@@ -338,9 +339,9 @@ tex1_done:
     if ((char*)old_child != (char*)lbl2) {
         if (old_child) {
             ((void (*)(void*, void*))(*(UI_Button3_vtbl**)container)->vfD)(container, old_child);  // retail: rdx = old child [obj+0x68]
-            UI_Text3* c2 = container->unk68;
-            if (c2) {
-                ((void (*)(void*, unsigned int))(*(UI_Text3_vtbl**)c2)->vf0)(c2, 1);
+            UI_Text3* oldChildText = container->unk68;
+            if (oldChildText) {
+                ((void (*)(void*, unsigned int))(*(UI_Text3_vtbl**)oldChildText)->vf0)(oldChildText, 1);
             }
         }
         *(char**)&container->unk68 = (char*)lbl2;
@@ -412,9 +413,9 @@ tex1_done:
             lbl3->unk9C = 2;
         }
 
-        Q16 r3;
-        _mm_storeu_ps(&r3.x, kVec4_1300_40_2500_185);
-        UI_Button3* btn3 = sub_141606f20(this, (void**)lbl3, &r3);
+        Q16 warningRect;
+        _mm_storeu_ps(&warningRect.x, kVec4_1300_40_2500_185);
+        UI_Button3* btn3 = sub_141606f20(this, (void**)lbl3, &warningRect);
         if (btn3->unk94 != 0xccff00ff) {
             *(unsigned int*)&btn3->unk94 = 0xccff00ff;
         }
@@ -436,16 +437,16 @@ tex1_done:
 tex2_done:
     Struct_14161f520_img_main* img_main = (Struct_14161f520_img_main*)this->unk60;
     img_main->unkB0 = tex2;
-    float h2 = def_sz;
-    float w2 = def_sz;
+    float bannerHeight = def_sz;
+    float bannerWidth = def_sz;
     if (tex2) {
-        h2 = tex2->height;
-        w2 = tex2->width;
+        bannerHeight = tex2->height;
+        bannerWidth = tex2->width;
     }
     Rect r_main;
     *(u64*)&r_main.x = 0;
-    r_main.w = w2;
-    r_main.h = h2;
+    r_main.w = bannerWidth;
+    r_main.h = bannerHeight;
     (*(void (**)(void*, Rect*))(img_main->unk00)->unk40)(img_main, &r_main);
 
     _mm_storeu_ps(&r_main.x, kVec4_0_0_3840_160);

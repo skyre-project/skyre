@@ -471,6 +471,7 @@ void bhkLiquidAction::Destruct() {
 }
 
 // sub_1410bdfe0  name: bhkLiquidAction::Update  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x32 of bhkAction; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410bdfe0 -- (self, float dt). Body = self+0x10 (action) -> +0x30 (entity) -> +0x18 (bhk body); none -> clear
 // +0x50 and return. Without a 3D (+0x20) the entity's NiAVObject is registered first (sub_1410bddf0). Position (game
 // units = Havok * 69.99125) and linear velocity (entity +0x230). While no current point is stored (+0x38, compared
@@ -600,8 +601,8 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
                         Struct_1410bdfe0_oa* oa = nd->unk10->unk10;  // src: GUESS (low)
                         Struct_1410bdfe0_oe* oe = (Struct_1410bdfe0_oe*)(oa ? (char*)oa->unk30 : 0);  // src: GUESS (low)
                         char* ob = oe ? (char*)oe->unk18 : 0;  // src: GUESS (low)
-                        alignas(16) char t2[0x10];  // src: GUESS (low)
-                        __m128 o = _mm_loadu_ps((const float*)(*(const __m128* (**)(char*, void*))(*(char**)ob + 0x198))(ob, t2));  // src: GUESS (medium)
+                        alignas(16) char posBuf[0x10];  // src: GUESS (low)
+                        __m128 o = _mm_loadu_ps((const float*)(*(const __m128* (**)(char*, void*))(*(char**)ob + 0x198))(ob, posBuf));  // src: GUESS (medium)
                         float ddy = py - o.m128_f32[1] * toGame;  // src: GUESS (medium)
                         float ddx = px - o.m128_f32[0] * toGame;  // src: GUESS (medium)
                         float ddz = pz - o.m128_f32[2] * toGame;  // src: GUESS (medium)
@@ -774,10 +775,10 @@ void bhkLiquidAction::SaveBinary_1410bed30(NiStream* stream /* src: GUESS (mediu
 
 // sub_1410bf2a0  name: bhkLiquidAction::~bhkLiquidAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkLiquidAction, by order between named slots)
 // sub_1410bf2a0: call sub_1410bdad0(self); if (flag & 1) sub_1415a743c(self, 0x58); return self.
-bhkLiquidAction* bhkLiquidAction::DeletingDtor(unsigned int a2) {
+bhkLiquidAction* bhkLiquidAction::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1410bf2a0);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x58);
     return this;
 }

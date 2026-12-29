@@ -1228,13 +1228,14 @@ unsigned char InventoryChanges::ContainsBoundObject(TESBoundObject* key /* src: 
 }
 
 // sub_14022c310  name: InventoryChanges::AddItem  // src: LE_MAP (?AddItem@InventoryChanges@@QAEXPAVTESBoundObject@@PAVExtraDataList@@HPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: medium: score 23.7, gap 7.4)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14022c310 -- add `count` (a4, default 1) of base form a2 to the changes container `this`
 //   (this[0] = list of entry records {baseForm, extraListHead, count@+0x10}; this[1] = owner ref;
 //   +0x10/+0x14 float pair, +0x18/+0x19 flag bytes), optionally with a caller-supplied extra-data
 //   list a3 (0x20 object; one is created when a3 is null). Looks up / creates the entry for a2,
 //   merges the extra list into the entry's list, prunes an emptied entry and fires change records
 //   through sub_140241aa0()/sub_1402411a0 when the owner is an actor (0x3e). TLS alloc-tag 0x62.
-void InventoryChanges::AddItem(TESForm* baseForm /* src: GUESS (high) */, void** extraList /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, TESObjectREFR* a5) {
+void InventoryChanges::AddItem(TESForm* baseForm /* src: GUESS (high) */, void** extraList /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, TESObjectREFR* fromRef /* src: GUESS (low) */) {
     SKD_FN(14022c310);
     TagScope_14022c310 tag(0x62);
     this->changed = true;
@@ -1282,14 +1283,14 @@ void InventoryChanges::AddItem(TESForm* baseForm /* src: GUESS (high) */, void**
     {
         char* o = (char*)this->owner;
         Struct_14022c310_act* act = (Struct_14022c310_act*)((o && o[0x1a] == 0x3e) ? o : 0);
-        if (a5 && act) {
-            AIProcess* f8 = (AIProcess*)act->unkF8;
-            if (f8) {
-                InventoryEntryData* pl = AIProcess_GetBothHands(f8);
+        if (fromRef && act) {
+            AIProcess* actorProcess = (AIProcess*)act->unkF8;
+            if (actorProcess) {
+                InventoryEntryData* pl = AIProcess_GetBothHands(actorProcess);
                 if (pl && ((char*)baseForm) == (char*)((void**)pl)[0]) {
                     if (baseForm->formType == 0x29) {
-                        InventoryEntryData* x = AIProcess_GetCurrentWeapon(f8, 1);
-                        InventoryEntryData* y = f8->GetCurrentWeapon(0);
+                        InventoryEntryData* x = AIProcess_GetCurrentWeapon(actorProcess, 1);
+                        InventoryEntryData* y = actorProcess->GetCurrentWeapon(0);
                         if (x) x->countDelta += addCount;
                         if (y) y->countDelta += addCount;
                     }
@@ -1311,16 +1312,16 @@ void InventoryChanges::AddItem(TESForm* baseForm /* src: GUESS (high) */, void**
     }
 
     if (extra) {
-        int s83, s84;
-        char s85[8];
-        if (*ExtraDataList_GetContainerReferenceHandle(extra, &s83)) {
+        int handleTag, s84;
+        char handleBytes[8];
+        if (*ExtraDataList_GetContainerReferenceHandle(extra, &handleTag)) {
             int* r = ExtraDataList_GetContainerReferenceHandle(extra, &s84);
             Struct_14022c310_ref* ref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(r, &ref);
             if (ref) {
                 TESObjectREFR* o = this->owner;
                 if (o)
-                    ExtraDataList_SetReferenceHandle(&ref->unk70, o->GetHandle((unsigned*)s85));
+                    ExtraDataList_SetReferenceHandle(&ref->unk70, o->GetHandle((unsigned*)handleBytes));
             }
             if (ref) {
                 // release: lock dec of the refcount at +0x28; low 10 bits zero -> vtbl[1](this+0x20)
@@ -1354,37 +1355,37 @@ void InventoryChanges::AddItem(TESForm* baseForm /* src: GUESS (high) */, void**
         if (!ExtraDataList_GetOwner(extra)) {
             Struct_14022c310_v68* l = (Struct_14022c310_v68*)((InventoryEntryData*)entry)->extraLists;
             if (l && BSSimpleList_CountItems(l) && ExtraDataList_HasLeveledItem(l->unk00)) {
-                Struct_14022c310_v68* l2 = (Struct_14022c310_v68*)((InventoryEntryData*)entry)->extraLists;
-                ExtraDataList_SetCount(l2->unk00, ExtraDataList_GetCount_648f0((BaseExtraList*)(l2->unk00)) + (short)addCount);
+                Struct_14022c310_v68* chainCopy = (Struct_14022c310_v68*)((InventoryEntryData*)entry)->extraLists;
+                ExtraDataList_SetCount(chainCopy->unk00, ExtraDataList_GetCount_648f0((BaseExtraList*)(chainCopy->unk00)) + (short)addCount);
                 goto L144;
             }
         }
     }
     if (!extra) goto L160;
     {
-        InventoryEntryData* v52 = (InventoryEntryData*)((InventoryEntryData*)entry)->extraLists;
-        if (v52) {
-            char v53 = 1;
+        InventoryEntryData* entryChain = (InventoryEntryData*)((InventoryEntryData*)entry)->extraLists;
+        if (entryChain) {
+            char matchPending = 1;
             for (;;) {
-                TESBoundObject* v54 = v52->object;
-                if (!v54) break;
-                if (!v53) break;
-                if (ExtraDataList_CompareListForContainer(extra, v54, 0) || ExtraDataList_CompareListForContainer(v54, extra, 0)) {
-                    v52 = (InventoryEntryData*)v52->extraLists;
-                    if (!v52) break;
+                TESBoundObject* listNode = entryChain->object;
+                if (!listNode) break;
+                if (!matchPending) break;
+                if (ExtraDataList_CompareListForContainer(extra, listNode, 0) || ExtraDataList_CompareListForContainer(listNode, extra, 0)) {
+                    entryChain = (InventoryEntryData*)entryChain->extraLists;
+                    if (!entryChain) break;
                     continue;
                 }
-                ExtraDataList_SetCount(v54, ExtraDataList_GetCount_648f0((BaseExtraList*)v54) + (short)addCount);
-                if (!v54->sourceFiles.array) {
-                    listRemove<ExtraDataList_dtor_c6f30>((void**)((InventoryEntryData*)entry)->extraLists, v54);
-                    freeExtra(v54);
+                ExtraDataList_SetCount(listNode, ExtraDataList_GetCount_648f0((BaseExtraList*)listNode) + (short)addCount);
+                if (!listNode->sourceFiles.array) {
+                    listRemove<ExtraDataList_dtor_c6f30>((void**)((InventoryEntryData*)entry)->extraLists, listNode);
+                    freeExtra(listNode);
                 }
                 // merged into an existing list: retail re-enters the loop on the same node
                 // with the flag cleared, which ends it
-                v53 = 0;
+                matchPending = 0;
                 break;
             }
-            if (v53) {
+            if (matchPending) {
                 if (*(void**)&((ExtraDataList*)extra)->_extraData.data) {
                     pushFront((void**)((InventoryEntryData*)entry)->extraLists, extra);
                     goto L160;
@@ -1406,45 +1407,45 @@ L144:
     extra = 0;
 
 L160: {
-    int v66 = 0;
+    int baseCount = 0;
     TESContainer* ctx;
     if (this->owner && (ctx = this->owner->GetCalcLevel()) != 0)
-        v66 = TESContainer_GetObjectCount(ctx, baseForm);
-    int v67;
-    if (entry->unk10 >= 0 || v66 > 0) {
+        baseCount = TESContainer_GetObjectCount(ctx, baseForm);
+    int combinedCount;
+    if (entry->unk10 >= 0 || baseCount > 0) {
         if (((char*)((void**)entry)[0])[0x1a] == 0x2a) {
-            InventoryEntryData* v68 = (InventoryEntryData*)((InventoryEntryData*)entry)->extraLists;
-            if (v68) {
-                while (v68->object) {
-                    if (ExtraDataList_IsWorn((BaseExtraList*)(v68->object), 1, 0)) {
-                        InventoryEntryData* v69 = (InventoryEntryData*)((InventoryEntryData*)entry)->extraLists;
-                        BaseExtraList* v70 = 0;
+            InventoryEntryData* scanNode = (InventoryEntryData*)((InventoryEntryData*)entry)->extraLists;
+            if (scanNode) {
+                while (scanNode->object) {
+                    if (ExtraDataList_IsWorn((BaseExtraList*)(scanNode->object), 1, 0)) {
+                        InventoryEntryData* wornScan = (InventoryEntryData*)((InventoryEntryData*)entry)->extraLists;
+                        BaseExtraList* wornExtra = 0;
                         do {
-                            if (!v69) break;
-                            BaseExtraList* v71 = (BaseExtraList*)(v69->object);
-                            if (!v71) break;
-                            if (((ExtraDataList*)v71)->IsWorn(0, 0)) v70 = v71;
-                            v69 = (InventoryEntryData*)v69->extraLists;
-                        } while (!v70);
-                        if (ExtraDataList_HasExtra(v70, 0x24)) {
-                            unsigned short v72 = *(unsigned short*)&entry->unk10 + addCount;
-                            ExtraDataList_SetCount(InventoryEntryData_GetWornExtra(entry, 0), v72);
+                            if (!wornScan) break;
+                            BaseExtraList* wornEntry = (BaseExtraList*)(wornScan->object);
+                            if (!wornEntry) break;
+                            if (((ExtraDataList*)wornEntry)->IsWorn(0, 0)) wornExtra = wornEntry;
+                            wornScan = (InventoryEntryData*)wornScan->extraLists;
+                        } while (!wornExtra);
+                        if (ExtraDataList_HasExtra(wornExtra, 0x24)) {
+                            unsigned short updatedCount = *(unsigned short*)&entry->unk10 + addCount;
+                            ExtraDataList_SetCount(InventoryEntryData_GetWornExtra(entry, 0), updatedCount);
                         }
                         break;
                     }
-                    v68 = (InventoryEntryData*)v68->extraLists;
-                    if (!v68) break;
+                    scanNode = (InventoryEntryData*)scanNode->extraLists;
+                    if (!scanNode) break;
                 }
             }
         }
-        v67 = addCount + entry->unk10;
-        entry->unk10 = v67;
+        combinedCount = addCount + entry->unk10;
+        entry->unk10 = combinedCount;
     } else {
         entry->unk10 = addCount;
-        v67 = addCount;
+        combinedCount = addCount;
     }
     void** lst = (void**)((InventoryEntryData*)entry)->extraLists;
-    if (lst && !*(void**)&((clib::BSSimpleList<ExtraDataList*>*)lst)->next && !lst[0] && !v67) {
+    if (lst && !*(void**)&((clib::BSSimpleList<ExtraDataList*>*)lst)->next && !lst[0] && !combinedCount) {
         if (actorOwner) {
             ChangeRec r;
             r.a = actorOwner;
@@ -1475,7 +1476,7 @@ L92:
         extra = 0;
     }
     if (!this->isInitializingLeveledItems) {
-        this->SendContainerChangedEvent((BaseExtraList*)extra, a5, baseForm, addCount);
+        this->SendContainerChangedEvent((BaseExtraList*)extra, fromRef, baseForm, addCount);
         if (actorOwner && entry) {
             ChangeRec r;
             r.a = actorOwner;
@@ -2656,6 +2657,7 @@ void InventoryChanges::VisitEntriesByType(void* visitor__p, unsigned entryType /
 }
 
 // sub_140237be0  name: InventoryChanges::ProcessPendingEntries  // src: GUESS (confidence: low) (walks outer/inner entry lists of self, calls RemoveItem to place matched entries and SendInventoryUp)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140237be0: two-stage walk over a nested list. For each outer node, scans its
 // inner chain with sub_140164630(entry, 1, 0); on a hit runs a two-pass retry
 // (sub_140164630 with the pass flag, sub_1401648f0 for the key, sub_140232330 to
@@ -2675,33 +2677,33 @@ void InventoryChanges::ProcessPendingEntries() {
                 if (ownerRef->formType == '>')
                     child = (Actor*)ownerRef;
                 if (child != 0 && child->currentProcess != 0) {
-                    AIProcess* lVar9 = child->currentProcess;  // src: COMMONLIB (Actor::currentProcess)
-                    u64 lVar8 = AIProcess_GetEquippedLeftHand((long long)lVar9);
-                    bool bVar4 = true;  // src: GUESS (low)
-                    if (lVar8 == 0 && AIProcess_GetEquippedRightHand((long long)lVar9) == 0)
-                        bVar4 = false;
+                    AIProcess* actorProcess = child->currentProcess;  // src: COMMONLIB (Actor::currentProcess)
+                    u64 leftHandItem = AIProcess_GetEquippedLeftHand((long long)actorProcess);
+                    bool hadEquipped = true;  // src: GUESS (low)
+                    if (leftHandItem == 0 && AIProcess_GetEquippedRightHand((long long)actorProcess) == 0)
+                        hadEquipped = false;
                     child->currentProcess->ClearEquippedHandItems();
-                    if (bVar4)
+                    if (hadEquipped)
                         ((void (*)(Actor*, int))(*(Actor_vtbl**)child)->OnItemEquipped)(child, 0);
                 }
             }
             return;
         }
 
-        u64 uVar11 = 0;  // src: GUESS (low)
+        u64 pendingKey = 0;  // src: GUESS (low)
         Struct_140237be0_innerHead* innerHead = (Struct_140237be0_innerHead*)node->unk00;  // src: GUESS (medium)
         bool found = false;  // src: GUESS (medium)
-        Actor* uVar10 = 0;  // src: GUESS (low) (the owner when it is an Actor)
+        Actor* placedActor = 0;  // src: GUESS (low) (the owner when it is an Actor)
         if (innerHead != 0) {
             for (Struct_140237be0_node* child = (Struct_140237be0_node*)innerHead->unk08;
                  child != 0 && child->unk00 != 0;
                  child = child->unk08) {
                 if (((bool (*)(long long a, bool b, bool c))ExtraDataList_IsWorn)((long long)child->unk00, true, false)) {
                     found = true;
-                    TESObjectREFR* uVar3 = this->owner;  // src: GUESS (low)
-                    uVar10 = (Actor*)uVar11;
-                    if (uVar3 != 0 && uVar3->formType == '>')
-                        uVar10 = (Actor*)uVar3;
+                    TESObjectREFR* ownerLink = this->owner;  // src: GUESS (low)
+                    placedActor = (Actor*)pendingKey;
+                    if (ownerLink != 0 && ownerLink->formType == '>')
+                        placedActor = (Actor*)ownerLink;
                     break;
                 }
             }
@@ -2711,35 +2713,35 @@ void InventoryChanges::ProcessPendingEntries() {
             continue;
         }
 
-        char cVar5 = 0;  // src: GUESS (low)
+        char placedFlag = 0;  // src: GUESS (low)
         char local_res10 = 0;  // src: GUESS (medium)
-        int iVar13 = 0;  // src: GUESS (medium)
+        int passIndex = 0;  // src: GUESS (medium)
         u64 uVar11b = 0;  // src: GUESS (low)
         do {
-            if (cVar5 != 0)
+            if (placedFlag != 0)
                 break;
-            iVar13 = uVar11b;
+            passIndex = uVar11b;
             for (Struct_140237be0_node* child = (Struct_140237be0_node*)innerHead->unk08; child != 0;
                  child = child->unk08) {
-                ExtraDataList* lVar9 = (ExtraDataList*)child->unk00;  // src: GUESS (low) (an entry's extra list)
-                if (lVar9 != 0 && ((bool (*)(long long a, bool b, bool c))ExtraDataList_IsWorn)((long long)lVar9, false, iVar13 != 0)) {
-                    unsigned short sVar7 = ((unsigned short (*)(long long a))ExtraDataList_GetCount_648f0)((long long)lVar9);  // src: GUESS (low)
+                ExtraDataList* actorProcess = (ExtraDataList*)child->unk00;  // src: GUESS (low) (an entry's extra list)
+                if (actorProcess != 0 && ((bool (*)(long long a, bool b, bool c))ExtraDataList_IsWorn)((long long)actorProcess, false, passIndex != 0)) {
+                    unsigned short shortCount = ((unsigned short (*)(long long a))ExtraDataList_GetCount_648f0)((long long)actorProcess);  // src: GUESS (low)
                     // retail 0x140237d3d: rbx = [r13] (the entry's object) is read ONCE, before sub_140232330, and
                     // reused for sub_14098dea0 -- sub_140232330 can free the entry, so re-reading *innerHead afterwards
                     // read freed memory (caught by BOOT_GUARDHEAP_READS on the Riverwood route, 2026-11-07)
                     TESBoundObject* obj = (TESBoundObject*)(innerHead->unk00);  // src: GUESS (medium)
-                    cVar5 = InventoryChanges_RemoveWorn(this, &local_res10, (unsigned long long)obj, sVar7, (unsigned long long)uVar10, 0, iVar13 != 0);
-                    if (!cVar5 && uVar10 != 0 && uVar10->currentProcess != 0)
-                        uVar10->currentProcess->RemoveQueuedItemWithDeletedExtra(uVar10, lVar9);
-                    SendUIMessage_SendInventoryUpdateMessage((unsigned long long)uVar10, obj);
-                    cVar5 = local_res10;
+                    placedFlag = InventoryChanges_RemoveWorn(this, &local_res10, (unsigned long long)obj, shortCount, (unsigned long long)placedActor, 0, passIndex != 0);
+                    if (!placedFlag && placedActor != 0 && placedActor->currentProcess != 0)
+                        placedActor->currentProcess->RemoveQueuedItemWithDeletedExtra(placedActor, actorProcess);
+                    SendUIMessage_SendInventoryUpdateMessage((unsigned long long)placedActor, obj);
+                    placedFlag = local_res10;
                     break;
                 }
             }
-            uVar11b = iVar13 + 1U;
-        } while (iVar13 + 1U < 2);
+            uVar11b = passIndex + 1U;
+        } while (passIndex + 1U < 2);
 
-        if (cVar5 == 0)
+        if (placedFlag == 0)
             node = node->unk08;
         else
             node = (Struct_140237be0_node*)this->entryList;
@@ -2933,6 +2935,7 @@ void InventoryChanges::Redress(Actor* owner /* src: GUESS (medium) */) {
 }
 
 // sub_1402383b0  name: InventoryChanges::GetCount  // src: GUESS (confidence: medium) (sums entry-list counts plus base-container items, deletes empty entries, called by GetInventoryItemC)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1402383b0 -- InventoryChanges::<GetCount>(this, includeAll, flag): total item count over the entry list
 // (this+0: BSSimpleList node {InventoryEntryData*, next}; this+8: owner REFR). Phase 1 adds the owner's base-container
 // items that have no list entry (skipping leveled lists); phase 2 sums the entries (count delta + extra-list rules)
@@ -2955,8 +2958,8 @@ unsigned int InventoryChanges::GetCount(unsigned char includeAll /* src: GUESS (
             do {
                 ContainerObject* ent = (ContainerObject*)*ents;
                 Opaque_1402383b0_lev* lev = (Opaque_1402383b0_lev*)RTDynamicCast_a97da(ent->object, 0, desc_1420dba80, desc_1420e0118, 0);
-                char* c2 = this->owner ? (char*)((TESObjectREFR*)*(char**)&this->owner)->GetCalcLevel() : nullptr;
-                int cnt = ((unsigned int (*)(const void* self, const void* key))TESContainer_GetObjectCount)(c2, ent->object);
+                char* containerPtr = this->owner ? (char*)((TESObjectREFR*)*(char**)&this->owner)->GetCalcLevel() : nullptr;
+                int cnt = ((unsigned int (*)(const void* self, const void* key))TESContainer_GetObjectCount)(containerPtr, ent->object);
                 bool proceed = false;
                 if (includeAll) {
                     proceed = true;
@@ -3922,11 +3925,11 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* targetForm /* src: GUESS
 
 // sub_14023b540  name: InventoryChanges::GetItemValueTotal  // src: GUESS (confidence: low) (two helper calls share a zeroed int out-param; caller ServePrisonTime suggests a count or value quer)
 // sub_14023b540: zero an int out-param, call sub_140239f10 then return sub_14023a5a0's result.
-long long InventoryChanges::GetItemValueTotal(TESObjectREFR* a2, TESObjectREFR* a3) {
+long long InventoryChanges::GetItemValueTotal(TESObjectREFR* sourceRef /* src: GUESS (medium) */, TESObjectREFR* destRef /* src: GUESS (medium) */) {
     SKD_FN(14023b540);
     int outValue = 0;  // src: GUESS (medium) out-param shared by both calls
-    this->TransferAllItems(0, (float*)&outValue, a2, a3, false, false, false);
-    return (long long)this->TransferAllItems_14023a5a0(0, (float*)&outValue, 0, a2, a3, false, false, false);
+    this->TransferAllItems(0, (float*)&outValue, sourceRef, destRef, false, false, false);
+    return (long long)this->TransferAllItems_14023a5a0(0, (float*)&outValue, 0, sourceRef, destRef, false, false, false);
 }
 
 // sub_14023b5c0  name: InventoryChanges::AddOwnershipToAllItems  // src: LE_MAP (?AddOwnershipToAllItems@InventoryChanges@@QAEXPAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 3.7)

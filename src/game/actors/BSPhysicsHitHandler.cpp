@@ -131,6 +131,7 @@ struct Actor;
 extern "C" unsigned long long sub_1407dc760(Actor* obj);
 
 // sub_1407dc2e0  name: BSPhysicsHitHandler::Hit  // src: LE_MAP (?Hit@BSPhysicsHitHandler@@QAE_NV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BA@$09@@@@ABVHitData@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 7.5)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407dc2e0 -- find (or claim) a 0x20-byte slot keyed by a handle in the array object at a1
 // (+8 capacity, +0x10 storage, +0xb0 count).  A hit reuses the slot; otherwise the first slot
 // whose key equals the "empty" marker (DAT_14219e55c) is claimed, and the referenced actor (if
@@ -205,16 +206,16 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
         char* base = SlotBase((char*)this);
         unsigned long long off = (unsigned long long)found << 5;
         ((Struct_1407dc2e0_base*)((char*)base + off))->unk18 = *handle;
-        float f1 = ((float*)slotData)[1], f2 = ((float*)slotData)[2];
+        float slotX = ((float*)slotData)[1], f2 = ((float*)slotData)[2];
         base = SlotBase((char*)this);
         *(unsigned*)(base + off) = slotData[0];
-        ((Struct_1407dc2e0_base*)((char*)base + off))->unk04 = f1;
+        ((Struct_1407dc2e0_base*)((char*)base + off))->unk04 = slotX;
         ((Struct_1407dc2e0_base*)((char*)base + off))->unk08 = f2;
-        f1 = ((float*)slotData)[4];
+        slotX = ((float*)slotData)[4];
         f2 = ((float*)slotData)[5];
         base = SlotBase((char*)this);
         ((Struct_1407dc2e0_base*)((char*)base + off))->unk0C = slotData[3];
-        ((Struct_1407dc2e0_base*)((char*)base + off))->unk10 = f1;
+        ((Struct_1407dc2e0_base*)((char*)base + off))->unk10 = slotX;
         ((Struct_1407dc2e0_base*)((char*)base + off))->unk14 = f2;
         base = SlotBase((char*)this);
         ((Struct_1407dc2e0_base*)((char*)base + off))->unk1C = 0xFFFFFFFF;

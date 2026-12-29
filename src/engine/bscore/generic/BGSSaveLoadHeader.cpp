@@ -163,11 +163,11 @@ typedef int (*ReadFn)(char*, char*, unsigned int, int*, int);
 // sub_14061e9e0  name: BGSSaveLoadHeader::SaveHeader  // src: LE_MAP (?SaveHeader@BGSSaveLoadHeader@@SAXPAVBGSSaveLoadFile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14061e9e0: writes the savegame header via BGSSaveGameBuffer
 // static
-unsigned int BGSSaveLoadHeader::SaveHeader(BSSaveDataSystemUtilityFile* a1) {
+unsigned int BGSSaveLoadHeader::SaveHeader(BSSaveDataSystemUtilityFile* saveFile /* src: GUESS (medium) */) {
     SKD_FN(14061e9e0);
-    int startPos = a1->auxTrueFilePos;
+    int startPos = saveFile->auxTrueFilePos;
     if (startPos == -1)
-        startPos = a1->trueFilePos;
+        startPos = saveFile->trueFilePos;
 
     const char* magic = pSaveGameHeaderString;
     size_t len = -1;
@@ -177,7 +177,7 @@ unsigned int BGSSaveLoadHeader::SaveHeader(BSSaveDataSystemUtilityFile* a1) {
 
     int count = 1;
     typedef int(__fastcall * WriteFn)(char*, const char*, unsigned int, int*, int);
-    *(int*)&a1->_absoluteCurrentPos += (((WriteFn)(unsigned long long)a1->_writeFn))((char*)a1, magic, len, &count, 1);
+    *(int*)&saveFile->_absoluteCurrentPos += (((WriteFn)(unsigned long long)saveFile->_writeFn))((char*)saveFile, magic, len, &count, 1);
 
     SaveBufGuard saveBuf;
 
@@ -230,8 +230,8 @@ unsigned int BGSSaveLoadHeader::SaveHeader(BSSaveDataSystemUtilityFile* a1) {
     if (bOutputSaveGameScreenshot_SaveGame != 0) {
         strcpy_s(bmpPath, 0x104, sLocalSavePath_General);
         const char* subPath = "";
-        if (((Struct_14061e9e0_a1_2*)a1)->unkBB0 != nullptr)
-            subPath = (const char*)(((Struct_14061e9e0_a1_2*)a1)->unkBB0);
+        if (((Struct_14061e9e0_a1_2*)saveFile)->unkBB0 != nullptr)
+            subPath = (const char*)(((Struct_14061e9e0_a1_2*)saveFile)->unkBB0);
         strcat_s(bmpPath, 0x104, subPath);
         strcat_s(bmpPath, 0x104, ".bmp");
     }
@@ -250,26 +250,27 @@ unsigned int BGSSaveLoadHeader::SaveHeader(BSSaveDataSystemUtilityFile* a1) {
     WriteData(&saveBuf.buf, &shotDims[0], 4);
     WriteData(&saveBuf.buf, &shotDims[1], 4);
 
-    uint16_t ver = (((Struct_14061e9e0_a1_2*)a1)->unkBC8);
+    uint16_t ver = (((Struct_14061e9e0_a1_2*)saveFile)->unkBC8);
     WriteData(&saveBuf.buf, &ver, 2);
 
-    BGSSaveGameBuffer_Save_39990(&saveBuf.buf, a1);
+    BGSSaveGameBuffer_Save_39990(&saveBuf.buf, saveFile);
 
     if (shotDims[0] != g_BGSSaveLoadHeader_SaveHeader_qword[0] || shotDims[1] != g_BGSSaveLoadHeader_SaveHeader_qword[1]) {
         RefObj* tmp2 = sp.p;
         if (tmp2)
             _InterlockedIncrement(&tmp2->refCount);
-        sub_140665eb0(&tmp2, saveBuf.buf.writtenSize, a1);
+        sub_140665eb0(&tmp2, saveBuf.buf.writtenSize, saveFile);
     }
 
-    int endPos = a1->auxTrueFilePos;
+    int endPos = saveFile->auxTrueFilePos;
     if (endPos == -1)
-        endPos = a1->trueFilePos;
+        endPos = saveFile->trueFilePos;
 
     return endPos - startPos;
 }
 
 // sub_14061ee40  name: BGSSaveLoadHeader::LoadHeaderData  // src: FO4_PDB (?LoadHeaderData@BGSSaveLoadHeader@@SAXPEAVBGSSaveLoadFile@@AEAVBGSSaveLoadFileEntry@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 3.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_14061ee40: TLS-tagged read/validate pass over a1 into a2 (retail 1.7.104.0).
 // static
 void BGSSaveLoadHeader::LoadHeaderData(BSSaveDataSystemUtilityFile* src /* src: GUESS (medium) */, BGSSaveLoadFileEntry* dst /* src: GUESS (medium) */) {
@@ -295,14 +296,14 @@ void BGSSaveLoadHeader::LoadHeaderData(BSSaveDataSystemUtilityFile* src /* src: 
     unsigned char* p = (unsigned char*)buf;  // src: GUESS (medium)
     // compare buf against DAT_1420b53d8 byte by byte
     ptrdiff_t delta = pSaveGameHeaderString - (char*)buf;  // src: GUESS (medium)
-    int c0, diff;  // src: GUESS (low)
+    int expectedByte, diff;  // src: GUESS (low)
     do {
-        c0 = p[delta];
-        diff = *p - c0;
+        expectedByte = p[delta];
+        diff = *p - expectedByte;
         if (diff)
             break;
         ++p;
-    } while (c0);
+    } while (expectedByte);
     if (!diff)
         BGSLoadGameBuffer_Load_378a0((BGSLoadGameBuffer*)entry, src);
     *tagSlot = prevTag;

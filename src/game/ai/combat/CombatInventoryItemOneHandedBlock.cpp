@@ -90,15 +90,15 @@ CombatInventoryItem* CombatInventoryItemOneHandedBlock::Clone() {
 }
 
 // sub_14082e1e0  name: CombatInventoryItemOneHandedBlock::CheckShouldEquip  // src: LE_MAP (?CheckShouldEquip@CombatInventoryItemOneHandedBlock@@UBE_NPAVCombatController@@@Z, matched by vtable slot 0xf of CombatInventoryItemOneHandedBlock)
-// sub_14082e1e0: returns true when a2's dispatch object (via sub_140823510) reports state 1 and flag bits 0xFD are set.
-unsigned int CombatInventoryItemOneHandedBlock::CheckShouldEquip(Struct_14082e1e0* a2 /* src: GUESS (low) */) {
+// sub_14082e1e0: returns true when context's dispatch object (via sub_140823510) reports state 1 and flag bits 0xFD are set.
+unsigned int CombatInventoryItemOneHandedBlock::CheckShouldEquip(Struct_14082e1e0* context /* src: GUESS (low) */) {
     SKD_FN(14082e1e0);
     (void)((void*)this);
-    if (CombatController_IsFleeing(a2))
+    if (CombatController_IsFleeing(context))
         return (unsigned int)(bool)(false);
     BGSEquipSlot* dispatchCtx = (BGSEquipSlot*)(BGSEquipSlot_GetRightHandSlot());  // src: GUESS (low)
-    int dispatchKey = sub_140825340(a2->unk10, dispatchCtx);  // src: GUESS (low)
-    CombatInventoryItem* dispatchItem = CombatEquipment_GetItem(((Struct_14082e1e0_unk10*)a2->unk10)->unk148, dispatchKey);  // src: GUESS (medium)
+    int dispatchKey = sub_140825340(context->unk10, dispatchCtx);  // src: GUESS (low)
+    CombatInventoryItem* dispatchItem = CombatEquipment_GetItem(((Struct_14082e1e0_unk10*)context->unk10)->unk148, dispatchKey);  // src: GUESS (medium)
     if (!dispatchItem)
         return (unsigned int)(bool)(false);
     if (((unsigned (*)(void*))(*(const CombatInventoryItem_vtbl**)(dispatchItem))->GetType)(dispatchItem) != 1)

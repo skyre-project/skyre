@@ -478,30 +478,31 @@ long long MovementAgentPathFollowerStandard::StartPlayStartIdleState(long long s
 
 // sub_1411d0530  name: MovementAgentPathFollowerStandard::StartPath  // src: GUESS (confidence: medium) (forwards a request to a callee with this-relative fields, stores a state object at +0x148, sets stat)
 // sub_1411d0530: forwards to sub_141246b70 with this-relative fields, stores state at +0x148/+0x118, returns callee result
-unsigned long long MovementAgentPathFollowerStandard::StartPath(Opaque_1411d0530_a2* a2 /* src: GUESS (low) */) {
+unsigned long long MovementAgentPathFollowerStandard::StartPath(Opaque_1411d0530_a2* request /* src: GUESS (low) */) {
     SKD_FN(1411d0530);
     IPathFollowerState* subobj = (IPathFollowerState*)&this->unkA0;  // src: GUESS (low) (offset +0xA0 is not in the header, kept as raw pointer)
-    u64 callResult = PathFollower_SetTargetLocation((char*)subobj, (char*)a2, (char*)&this->unkE8, 0.0f, (unsigned long long)&this->stoppedMovingFunctor);  // src: GUESS (medium)
+    u64 callResult = PathFollower_SetTargetLocation((char*)subobj, (char*)request, (char*)&this->unkE8, 0.0f, (unsigned long long)&this->stoppedMovingFunctor);  // src: GUESS (medium)
     this->currentState = subobj;
     this->state = 9;
     return callResult;  // src: GUESS (low)
 }
 
 // sub_1411d0ee0  name: MovementAgentPathFollowerStandard::PickPathStartIdle  // src: FO4_PDB (?PickPathStartIdle@MovementAgentPathFollowerStandard@@AEAA_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411d0ee0: evaluates actor/ragdoll state, runs solver sub_141234c40, and allocates/initialises 0xF8-byte result at +0x130
 bool MovementAgentPathFollowerStandard::PickPathStartIdle() {
     SKD_FN(1411d0ee0);
-    MovementControllerNPC* p108 = this->registerInterface;
-    if (!p108) {
+    MovementControllerNPC* controller = this->registerInterface;
+    if (!controller) {
         return false;
     }
 
     typedef void* (*VFunc18)(void*, void*);
-    IMovementSelectIdle* nodeA = (IMovementSelectIdle*)((IMovementControllerRegisterInterface*)p108)->GetInterface_3((void*)IMovementSelectIdle_TypeString);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-    p108 = this->registerInterface;
-    Opaque_1411d0ee0_nodeB* nodeB = (Opaque_1411d0ee0_nodeB*)((IMovementControllerRegisterInterface*)p108)->GetInterface_3((void*)MovementManager_CurrentMovementStateInterfaceName);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-    p108 = this->registerInterface;
-    Opaque_1411d0ee0_nodeC* nodeC = (Opaque_1411d0ee0_nodeC*)(((IMovementControllerRegisterInterface*)p108)->GetInterface_3((void*)IMovementQueryActorAvoidance_TypeString));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+    IMovementSelectIdle* nodeA = (IMovementSelectIdle*)((IMovementControllerRegisterInterface*)controller)->GetInterface_3((void*)IMovementSelectIdle_TypeString);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+    controller = this->registerInterface;
+    Opaque_1411d0ee0_nodeB* nodeB = (Opaque_1411d0ee0_nodeB*)((IMovementControllerRegisterInterface*)controller)->GetInterface_3((void*)MovementManager_CurrentMovementStateInterfaceName);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+    controller = this->registerInterface;
+    Opaque_1411d0ee0_nodeC* nodeC = (Opaque_1411d0ee0_nodeC*)(((IMovementControllerRegisterInterface*)controller)->GetInterface_3((void*)IMovementQueryActorAvoidance_TypeString));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
 
     if (!nodeA || !nodeB) {
         return false;
@@ -513,23 +514,23 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() {
     BSPathingRequest* ctx = (BSPathingRequest*)*(char**)&this->request;  // src: GUESS (low)
     IMovementParameters* follower = ctx->defaultParameters;  // src: GUESS (low)
 
-    float f100 = this->lastParameter;
-    float f154 = this->nextActionParameter;
+    float startParameter = this->lastParameter;
+    float endParameter = this->nextActionParameter;
     float blendRadius = 0.0f;  // src: GUESS (low)
     float scaleA = 0.0f;  // src: GUESS (low)
 
-    if (f100 < f154) {
-        blendRadius = ((BSPathingSolution*)((MovementAgentPathFollowerStandard*)this->path))->ComputeDistanceBetweenParameters(f100, f154);
-        f100 = this->lastParameter;
+    if (startParameter < endParameter) {
+        blendRadius = ((BSPathingSolution*)((MovementAgentPathFollowerStandard*)this->path))->ComputeDistanceBetweenParameters(startParameter, endParameter);
+        startParameter = this->lastParameter;
     }
 
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(pathPoint.x * pathPoint.x + pathPoint.y * pathPoint.y + pathPoint.z * pathPoint.z)));
-    float threshold = BSPathingSolution_FindMinimumTurnRadius(this->path, f100, len);  // src: GUESS (low)
+    float threshold = BSPathingSolution_FindMinimumTurnRadius(this->path, startParameter, len);  // src: GUESS (low)
 
-    IMovementState* p10 = (IMovementState*)*(void**)&this->movementState;
+    IMovementState* radiusSource = (IMovementState*)*(void**)&this->movementState;
     typedef float (*VFunc48)(void*);
-    float f48 = p10->DoGetMovementRadius();
-    bool isFar = (fAvoidanceDistanceRadiusMult_Pathfinding * f48) >= threshold;  // src: GUESS (low)
+    float radius = radiusSource->DoGetMovementRadius();
+    bool isFar = (fAvoidanceDistanceRadiusMult_Pathfinding * radius) >= threshold;  // src: GUESS (low)
 
     typedef bool (*VFunc08Bool)(void*);
     bool hasIdle = nodeC && ((bool (*)(void*))(*(const IMovementQueryActorAvoidance_vtbl**)nodeC)->AreActorsToAvoidCloseBy)(nodeC);  // src: GUESS (low)
@@ -537,19 +538,19 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() {
     typedef float (*VFuncFloat)(void*);
     if (!isFar && !hasIdle) {
         IMovementInterface* movementIface = (IMovementInterface*)(*(void**)&this->movementState);  // src: GUESS (confidence: medium)
-        float s1 = follower->GetMaxSpeed();
-        scaleA = IMovementState_DenormalizeSpeed((void**)movementIface, s1);
+        float maxSpeed = follower->GetMaxSpeed();
+        scaleA = IMovementState_DenormalizeSpeed((void**)movementIface, maxSpeed);
     }
 
     IMovementState* moveState = (IMovementState*)(*(void**)&this->movementState);  // src: GUESS (confidence: medium)
-    float s2 = follower->GetDeceleration();
-    float v15 = IMovementState_DenormalizeAcceleration(moveState, s2);  // src: GUESS (low)
+    float deceleration = follower->GetDeceleration();
+    float acceleration = IMovementState_DenormalizeAcceleration(moveState, deceleration);  // src: GUESS (low)
 
     bool found = MovementSelectIdleUtils_SelectClosestIdleToPath(  // src: GUESS (medium) closest-idle solver result
         nodeB, nodeA,
         reinterpret_cast<char*>(this) + 0x28,
         scaleA,
-        v15,
+        acceleration,
         blendRadius,
         this->nextActionSpeed,
         &pathPoint,
@@ -1045,11 +1046,12 @@ unsigned int MovementAgentPathFollowerStandard::SelectIdleResultDecRef() {
 }
 
 // sub_1411cfde0  name: MovementAgentPathFollowerStandard::GetHandlerAgentType  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of IMovementHandlerAgent; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: low) (named from their use)
 void MovementAgentPathFollowerStandard::GetHandlerAgentType() {
     SKD_FN(1411cfde0);
     char* a = (char*)this;
-    char* t1 = ((Struct_1411cfde0_a*)a)[-1].unk00;
-    ((void (*)(char*))((const MovementAgent_vtbl*)t1)->GetAgentType)((a - 0x40));  // class: GUESS (confidence: medium) (read, not recorded)
+    char* owner = ((Struct_1411cfde0_a*)a)[-1].unk00;
+    ((void (*)(char*))((const MovementAgent_vtbl*)owner)->GetAgentType)((a - 0x40));  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 

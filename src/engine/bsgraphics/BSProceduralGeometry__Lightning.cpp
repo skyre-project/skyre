@@ -220,19 +220,20 @@ static_assert(sizeof(Struct_141006bd0_self) == 0x8, "Struct_141006bd0_self layou
 }
 
 // sub_141005c70  name: BSProceduralGeometry::Lightning::operator==  // src: FO4_PDB (BSProceduralGeometry::Lightning::operator==, exact hash of the masked bytes, unique on both sides)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_141005c70: compares five float fields (+0x00..+0x10) and two byte fields (+0x18, +0x19) for equality.
 // static
 bool BSProceduralGeometry__Lightning::sub_141005c70(void* a1__p, void* a2__p) {
     SKD_FN(141005c70);
-    const Record* a1 = (const Record*)a1__p;
-    const Record* a2 = (const Record*)a2__p;
-    if (a1->f0 == a2->f0 &&
-        a1->f1 == a2->f1 &&
-        a1->f2 == a2->f2 &&
-        a1->f3 == a2->f3 &&
-        a1->f4 == a2->f4 &&
-        a1->b0 == a2->b0 &&
-        a1->b1 == a2->b1) {
+    const Record* lhs = (const Record*)a1__p;
+    const Record* rhs = (const Record*)a2__p;
+    if (lhs->f0 == rhs->f0 &&
+        lhs->f1 == rhs->f1 &&
+        lhs->f2 == rhs->f2 &&
+        lhs->f3 == rhs->f3 &&
+        lhs->f4 == rhs->f4 &&
+        lhs->b0 == rhs->b0 &&
+        lhs->b1 == rhs->b1) {
         return true;
     }
     return false;
@@ -353,6 +354,7 @@ bool BSProceduralGeometry__Lightning::CreateInstance(const uint16_t* spec /* src
 }
 
 // sub_141006000  name: BSProceduralGeometry::Lightning::Process  // src: LE_MAP (?Process@Lightning@BSProceduralGeometry@@YAXABUProcessParams@12@AAVInstance@12@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141006000 -- lightning bolt mesh: fill the vertex positions / texture coordinates / colours of every branch and
 // the bounding sphere (beam spells; callers sub_140ffcec0 +0x70a / +0x81c and sub_140ffe8f0). Written from the retail
 // asm (2161 bytes); Hex-Rays agrees except that it shows the random number signed (retail: mov edi,eax; cvtsi2ss xmm2,rdi).
@@ -398,28 +400,28 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
             float gen = (float)(int)((Struct_141006000_e*)e)->unk0A;  // src: GUESS (medium)
             unsigned short n = 1u << (((Struct_141006000_e*)e)->unk06 & 31);  // src: GUESS (medium)
             unsigned rnd = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xFFFFFFFFu);  // src: GUESS (medium)
-            float p5 = crt_powf(half, gen);  // src: GUESS (low)
-            float p25 = crt_powf(kFloat_0p25, gen);  // src: GUESS (low)
-            unsigned n32 = n;  // src: GUESS (medium)
-            float inv = one / (float)(int)n32;  // src: GUESS (medium)
-            float len = p25 * (((float)rnd * kFloat_4p656613em10 - one) * arParams->unk04) + p5 * arParams->unk00;  // src: GUESS (medium)
+            float halfPow = crt_powf(half, gen);  // src: GUESS (low)
+            float quarterPow = crt_powf(kFloat_0p25, gen);  // src: GUESS (low)
+            unsigned segmentCount = n;  // src: GUESS (medium)
+            float inv = one / (float)(int)segmentCount;  // src: GUESS (medium)
+            float len = quarterPow * (((float)rnd * kFloat_4p656613em10 - one) * arParams->unk04) + halfPow * arParams->unk00;  // src: GUESS (medium)
             float step = inv * len;  // src: GUESS (medium)
             float w = crt_powf(arParams->unk0C, gen) * arParams->unk08 * half;  // src: GUESS (medium)
 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            unsigned np1 = n32 + 1;  // src: GUESS (medium)
-            float* line = (float*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(8ull * n32 + 8, 8);  // src: GUESS (medium)
-            if (np1 != 0) {
+            unsigned ringCount = segmentCount + 1;  // src: GUESS (medium)
+            float* line = (float*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(8ull * segmentCount + 8, 8);  // src: GUESS (medium)
+            if (ringCount != 0) {
                 unsigned short k = 0;  // src: GUESS (medium)
                 do {
                     unsigned i = k;  // src: GUESS (medium)
                     ++k;
                     line[2 * i] = NiPoint2_ZERO;
                     line[2 * i + 1] = g_PlayerControls_Ctor_float;
-                } while ((unsigned)k < np1);
+                } while ((unsigned)k < ringCount);
             }
-            float amp = p5 * arParams->unk10;  // src: GUESS (medium)
+            float amp = halfPow * arParams->unk10;  // src: GUESS (medium)
             BSProceduralGeometry_Lightning_OffsetHelper(line, 0, n, amp);
 
             int parent = ((Struct_141006000_e*)e)->unk00;  // src: GUESS (medium)
@@ -428,9 +430,9 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
                 Struct_141006000_pe* pe = (Struct_141006000_pe*)&((Struct_141005640_unk40_el*)arInstance->unk40)[(unsigned long long)(unsigned)parent];  // src: GUESS (medium)
                 unsigned long long pbase = pe->unk04;  // src: GUESS (medium)
                 unsigned range = 1u << ((pe->unk06 - 1) & 31);  // src: GUESS (medium)
-                unsigned k4 = BSRandom_UnsignedInt(GetSharedRandomGenerator(), range) << 2;  // src: GUESS (medium)
-                float* b = (float*)&((Struct_141006000_pos_el*)pos)[((unsigned long long)(k4 + 1) + pbase)];  // src: GUESS (medium)
-                float* a = (float*)&((Struct_141006000_pos_el*)pos)[((unsigned long long)k4 + pbase)];  // src: GUESS (medium)
+                unsigned randomSegment = BSRandom_UnsignedInt(GetSharedRandomGenerator(), range) << 2;  // src: GUESS (medium)
+                float* b = (float*)&((Struct_141006000_pos_el*)pos)[((unsigned long long)(randomSegment + 1) + pbase)];  // src: GUESS (medium)
+                float* a = (float*)&((Struct_141006000_pos_el*)pos)[((unsigned long long)randomSegment + pbase)];  // src: GUESS (medium)
                 cx = (a[0] + b[0]) * half;
                 cy = (a[1] + b[1]) * half;
                 cz = (a[2] + b[2]) * half;
@@ -488,7 +490,7 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
                 fade = true;
             else
                 fade = false;
-            float invsq = one / (float)(int)(n32 * n32);  // src: GUESS (medium)
+            float invsq = one / (float)(int)(segmentCount * segmentCount);  // src: GUESS (medium)
             {
                 unsigned short k = 1;  // src: GUESS (medium)
                 if (k < n) {
@@ -522,7 +524,7 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
             _mm_storeu_ps(cp + 12, first);
             __m128 last = _mm_loadu_ps(cs);  // src: GUESS (medium)
             rad = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(rad), _mm_set_ss(hl)));
-            float* q = cp + (unsigned long long)(n32 * 4) * 4;  // src: GUESS (medium)
+            float* q = cp + (unsigned long long)(segmentCount * 4) * 4;  // src: GUESS (medium)
             _mm_storeu_ps(q, last);
             _mm_storeu_ps(q + 4, last);
             _mm_storeu_ps(q + 8, last);
@@ -555,21 +557,21 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
                 float mx = (v[0] + v[3]) * half;  // src: GUESS (medium)
                 float dz = s * mz - mz;  // src: GUESS (medium)
                 float dx = s * mx - mx;  // src: GUESS (medium)
-                float x0 = v[0] + dx;  // src: GUESS (medium)
+                float frontX = v[0] + dx;  // src: GUESS (medium)
                 v[2] = dz + v[2];
-                v[0] = x0;
-                float z1 = dz + v[5];  // src: GUESS (medium)
-                float x1 = dx + v[3];  // src: GUESS (medium)
-                v[5] = z1;
-                v[3] = x1;
-                float x2 = dx + v[6];  // src: GUESS (medium)
-                float z2 = dz + v[8];  // src: GUESS (medium)
-                v[6] = x2;
-                v[8] = z2;
-                float x3 = dx + v[9];  // src: GUESS (medium)
-                float z3 = dz + v[11];  // src: GUESS (medium)
-                v[9] = x3;
-                v[11] = z3;
+                v[0] = frontX;
+                float rightZ = dz + v[5];  // src: GUESS (medium)
+                float rightX = dx + v[3];  // src: GUESS (medium)
+                v[5] = rightZ;
+                v[3] = rightX;
+                float leftX = dx + v[6];  // src: GUESS (medium)
+                float leftZ = dz + v[8];  // src: GUESS (medium)
+                v[6] = leftX;
+                v[8] = leftZ;
+                float backX = dx + v[9];  // src: GUESS (medium)
+                float backZ = dz + v[11];  // src: GUESS (medium)
+                v[9] = backX;
+                v[11] = backZ;
             } while (i < cnt);
         }
         br = arInstance->unk38 * arParams->unk14;
@@ -584,12 +586,12 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
 }
 
 // sub_1410068c0  name: BSProceduralGeometry::Lightning::GetBranchSubdivisions  // src: FO4_PDB (order: between 141006000 and 141007970; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 15, here 15)
-// Returns (a1 - 1) if a1 > 1, otherwise 0.
+// Returns (branchSegments - 1) if branchSegments > 1, otherwise 0.
 // static
-unsigned int BSProceduralGeometry__Lightning::GetBranchSubdivisions(unsigned short a1) {
+unsigned int BSProceduralGeometry__Lightning::GetBranchSubdivisions(unsigned short branchSegments /* src: GUESS (medium) */) {
     SKD_FN(1410068c0);
-    if (a1 > 1)
-        return a1 - 1;
+    if (branchSegments > 1)
+        return branchSegments - 1;
     return 0;
 }
 

@@ -194,6 +194,7 @@ extern "C" void sub_1405985d0(void);
 extern "C" void sub_140597d50(void);
 
 // sub_140577690  name: ModManager::LoadPNGIntoScaleformTexture  // src: FO4_PDB (?LoadPNGIntoScaleformTexture@ModManager@@YAXPEAUDownloadImageRequest@1@PEAVDownloadedTextureData@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.7, gap 5.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140577690: decodes an image buffer (3/4-channel, optional vertical flip), uploads texture, and invokes completion callback.
 // static
 void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, void* target__p) {
@@ -331,20 +332,20 @@ void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, voi
         uint32_t flags = target->unk08 & 0x8F;
         if (flags - 6 <= 2) {
             GFxVal val;
-            const char* s0 = (const char*)req->unk00;
-            const char* arg3 = s0 ? s0 : defStr;
-            if (GFxValue_ObjectInterface_GetMember((void**)target->unk00, (VObj*)target->unk10, (void*)arg3, (char*)&val, flags == 8)) {
-                const char* s1 = (const char*)req->unk10;
-                if (s1)
-                    defStr = s1;
+            const char* memberName = (const char*)req->unk00;
+            const char* memberKey = memberName ? memberName : defStr;
+            if (GFxValue_ObjectInterface_GetMember((void**)target->unk00, (VObj*)target->unk10, (void*)memberKey, (char*)&val, flags == 8)) {
+                const char* textureName = (const char*)req->unk10;
+                if (textureName)
+                    defStr = textureName;
                 const char* argName = defStr;
                 bool hasTex = (texture != nullptr);
-                int64_t arg78 = req->unk78;
+                int64_t callbackContext = req->unk78;
                 void* fn = req->unk70;
                 if (!fn)
                     std_Xbad_function_call();
                 (*(void(__fastcall**)(void*, int64_t*, bool*, const char**, GFxVal*))(*(char**)fn + 0x10))(
-                    fn, &arg78, &hasTex, &argName, &val);
+                    fn, &callbackContext, &hasTex, &argName, &val);
             }
         }
     }

@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct DirectX__BC4_UNORM {
-    SKD_METHOD float DecodeFromIndex(size_t a2);        // sub_141039d60
+    SKD_METHOD float DecodeFromIndex(size_t paletteIndex /* src: GUESS (medium) */);        // sub_141039d60
 };

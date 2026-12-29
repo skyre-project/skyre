@@ -38,6 +38,7 @@ struct Buf {
 };
 
 // sub_1410aae70  name: bhkCompressedMeshShape::WriteCountedArray  // src: GUESS (confidence: medium) (writes an element count, then 4*count payload bytes via a stream vtable at self+0x2A0; returns total)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1410aae70: vtable-driven count/payload write on self->+0x2a0; returns 4*count+4
 int bhkCompressedMeshShape::WriteCountedArray(void* buf__p) {
     SKD_FN(1410aae70);
@@ -48,10 +49,10 @@ int bhkCompressedMeshShape::WriteCountedArray(void* buf__p) {
     int itemSize = 4;  // src: GUESS (low) in/out size passed by pointer
     io->unk08 += (*(int (**)(void*, int*, int, int*, int))((Struct_1410aae70_io_2*)io)->unk18)(io, &count, 4, &itemSize, 1);
     if (count > 0) {
-        Struct_1410aae70_io* io2 = (Struct_1410aae70_io*)((Struct_1410aae70_this*)this)->unk2A0;  // src: GUESS (low) stream/writer object
+        Struct_1410aae70_io* payloadStream = (Struct_1410aae70_io*)((Struct_1410aae70_this*)this)->unk2A0;  // src: GUESS (low) stream/writer object
         Opaque_1410aae70_payload* payload = (Opaque_1410aae70_payload*)buf->data;  // src: GUESS (medium) payload to write
         itemSize = 4;
-        io2->unk08 += (*(int (**)(void*, void*, int, int*, int))((Struct_1410aae70_io_2*)io2)->unk18)(io2, payload, 4 * count, &itemSize, 1);
+        payloadStream->unk08 += (*(int (**)(void*, void*, int, int*, int))((Struct_1410aae70_io_2*)payloadStream)->unk18)(payloadStream, payload, 4 * count, &itemSize, 1);
     }
     return 4 * count + 4;
 }

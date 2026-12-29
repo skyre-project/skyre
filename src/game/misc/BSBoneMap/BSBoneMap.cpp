@@ -282,7 +282,7 @@ BSBoneMap* BSBoneMap::Construct_140ff39b0() {
 
 // sub_140ff3a00  name: BSBoneMap::BSBoneMap  // src: FO4_PDB (order: between 140ff37f0 and 140ff3f80; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 102, here 114)
 // sub_140ff3a00: BSBoneMap-style ctor: base init, vtable store, field init, register self+0x18 via sub_140ff3ea0, return self.
-BSBoneMap* BSBoneMap::Construct_140ff3a00(BSBoneMap* a2) {
+BSBoneMap* BSBoneMap::Construct_140ff3a00(BSBoneMap* boneMap /* src: GUESS (medium) */) {
     SKD_FN(140ff3a00);
     Struct_140ff3a00_self* self = (Struct_140ff3a00_self*)this;
     try {
@@ -294,7 +294,7 @@ BSBoneMap* BSBoneMap::Construct_140ff3a00(BSBoneMap* a2) {
         r->unk18 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
         r->unk28 = 0;
         void* rootArg = r;  // src: GUESS (confidence: low)
-        BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(a2, &rootArg);
+        BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(boneMap, &rootArg);
     } catch (...) {
         throw;
     }

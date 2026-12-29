@@ -779,6 +779,7 @@ __int64 NiBlendInterpolator::GuaranteeTimeRange_140f5cb00(float startTime /* src
 }
 
 // sub_140f5cba0  name: NiBlendInterpolator::NiBlendInterpolator  // src: FO4_PDB (order: between 140f5cb00 and 140f5ccf0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 308, here 315)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Ctor for NiBlendInterpolator-derived object: init fields, optional array alloc of a4 x 0x20-byte elements.
 long long NiBlendInterpolator::Construct_140f5cba0(char flag /* src: GUESS (low) */, float value /* src: GUESS (low) */, unsigned char count /* src: GUESS (medium) */) {
     SKD_FN(140f5cba0);
@@ -804,11 +805,11 @@ long long NiBlendInterpolator::Construct_140f5cba0(char flag /* src: GUESS (low)
         u64 hi;  // src: GUESS (low)
         unsigned long long lo = _umul128(0x20, n, &hi);
         u64 sz = hi ? ~0ULL : lo;  // src: GUESS (low)
-        unsigned long long sz8 = sz + 8;  // src: GUESS (low)
-        if (sz8 < sz) sz8 = ~0ULL;
+        unsigned long long allocBytes = sz + 8;  // src: GUESS (low)
+        if (allocBytes < sz) allocBytes = ~0ULL;
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140f5cba0_block* block = (Struct_140f5cba0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz8, 0, 0);  // src: GUESS (medium)
+        Struct_140f5cba0_block* block = (Struct_140f5cba0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium)
         if (block) {
             block->unk00 = n;
             elements = (char*)&block->unk08;

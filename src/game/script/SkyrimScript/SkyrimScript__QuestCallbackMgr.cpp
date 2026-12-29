@@ -1139,19 +1139,21 @@ SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::Construct(char f
 }
 
 // sub_1409cb0d4  name: SkyrimScript::QuestCallbackMgr::`vector deleting destructor'  // src: LE_MAP (??_EQuestCallbackMgr@SkyrimScript@@W3AEPAXI@Z, matched by vtable slot 0x0 of SkyrimScript::QuestCallbackMgr (+0x8))
+// locals: src: GUESS (confidence: high) (named from their use)
 // Adjustor thunk (-8) to sub_1409cb120.
-SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::sub_1409cb0d4(char a2) {
+SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::sub_1409cb0d4(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409cb0d4);
-    void** a1 = (void**)this;
-    return SkyrimScript_QuestCallbackMgr_delete_cb120(a1 - 1, a2);
+    void** subobject = (void**)this;
+    return SkyrimScript_QuestCallbackMgr_delete_cb120(subobject - 1, deleteFlags);
 }
 
 // sub_1409cb0e0  name: SkyrimScript::QuestCallbackMgr::`vector deleting destructor'  // src: LE_MAP (??_EQuestCallbackMgr@SkyrimScript@@W7AEPAXI@Z, matched by vtable slot 0x0 of SkyrimScript::QuestCallbackMgr (+0x10))
+// locals: src: GUESS (confidence: high) (named from their use)
 // Adjustor thunk (-0x10) to sub_1409cb120
-SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::sub_1409cb0e0(char a2) {
+SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::sub_1409cb0e0(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409cb0e0);
-    Opaque_1409cb0e0_a1* a1 = (Opaque_1409cb0e0_a1*)this;
-    return ((SkyrimScript__QuestCallbackMgr * (*)(void* a1, char a2)) SkyrimScript_QuestCallbackMgr_delete_cb120)((char*)a1 - 0x10, a2);
+    Opaque_1409cb0e0_a1* subobject = (Opaque_1409cb0e0_a1*)this;
+    return ((SkyrimScript__QuestCallbackMgr * (*)(void* subobject, char deleteFlags)) SkyrimScript_QuestCallbackMgr_delete_cb120)((char*)subobject - 0x10, deleteFlags);
 }
 
 // sub_1409c7060  name: SkyrimScript::QuestCallbackMgr::SaveGame  // src: LE_MAP (?SaveGame@QuestCallbackMgr@SkyrimScript@@QBE_NAAVBSStorage@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 11.7, 2.4 above the next one)
@@ -1162,8 +1164,8 @@ bool SkyrimScript__QuestCallbackMgr::SaveGame(BSMemStorage* memStorage) {
     Struct_1409c7060_a1* object /* src: GUESS (low) */ = (Struct_1409c7060_a1*)this;
     bool ok;
     {
-        SpinLockGuardNullable g1;
-        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&g1.lock, ((Struct_1409c7060_a1_2*)object)->unk1C);
+        SpinLockGuardNullable lockGuard;
+        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockGuard.lock, ((Struct_1409c7060_a1_2*)object)->unk1C);
 
         unsigned int count = object->unk34 - object->unk38;
         if (*(char*)&memStorage->swapBytes) {
@@ -1239,10 +1241,11 @@ void SkyrimScript__QuestCallbackMgr::RemoveEventHandler(unsigned key /* src: GUE
 }
 
 // sub_1409c7330  name: SkyrimScript::QuestCallbackMgr::Load  // src: GUESS (confidence: low) (reads three lock-guarded sections from a stream, filling refcounted tables at a1+0x1C/0x58/0x90; own)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409c7330: deserializes three locked table sections from a stream into refcounted entries
 bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
     SKD_FN(1409c7330);
-    Stream_1409c7330* a2 = (Stream_1409c7330*)a2__p;
+    Stream_1409c7330* stream = (Stream_1409c7330*)a2__p;
     uint32_t count1 = 0;
     int key1 = 0;
     bool ok;
@@ -1251,13 +1254,13 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
         LockGuard1 guard1((volatile unsigned long*)&this->questStartCallbacksLock);
 
         uint32_t tmp66;
-        ok = ReadU32(a2, &count1, &tmp66);
+        ok = ReadU32(stream, &count1, &tmp66);
 
         volatile long* ptr1 = nullptr;
         uint32_t i1 = 0;
         if (count1 > 0) {
             while (ok) {
-                ok = SkyrimScript_ReadFormIDFromSave(a2, &key1);
+                ok = SkyrimScript_ReadFormIDFromSave(stream, &key1);
                 if (ok) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -1284,7 +1287,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
 
                     uint32_t subCount = 0;
                     uint32_t tmp67;
-                    ok = ReadU32(a2, &subCount, &tmp67);
+                    ok = ReadU32(stream, &subCount, &tmp67);
                     uint32_t j = 0;
                     if (subCount > 0) {
                         while (ok) {
@@ -1292,7 +1295,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                             item.b0 = 0;
                             *(uint64_t*)&item.d4 = 0;
                             item.p10 = nullptr;
-                            ok = sub_1409cb800(&item, a2) != 0;
+                            ok = sub_1409cb800(&item, stream) != 0;
                             if (ok) {
                                 Struct_1409c7330_arr* arr = (Struct_1409c7330_arr*)(ptr1 + 2);
                                 IAllocatorFunctor func;
@@ -1337,11 +1340,11 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
         AcquireSpinLock_1409c7330((SpinLock_1409c7330*)&this->questStageCallbacksLock, &lock2Slot);
 
         uint32_t tmp68;
-        ok = ReadU32(a2, &count1, &tmp68);
+        ok = ReadU32(stream, &count1, &tmp68);
 
         volatile long* ptr2 = nullptr;
         for (uint32_t j = 0; j < count1 && ok; ++j) {
-            ok = SkyrimScript_ReadFormIDFromSave(a2, &key1);
+            ok = SkyrimScript_ReadFormIDFromSave(stream, &key1);
             if (ok) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -1369,7 +1372,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                     }
                 }
 
-                ok = sub_1409c8ed0((char*)ptr2, a2);
+                ok = sub_1409c8ed0((char*)ptr2, stream);
                 if (ok)
                     BSTScatterTable_InsertOrAssign_ca870((Table_1409c7330*)((char*)SCATTER_BODY(&this->questStageCallbacks)), (const unsigned int*)&key1, &ptr2);
             }
@@ -1387,13 +1390,13 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
 
             int key3 = 0;
             uint32_t tmp69;
-            ok = ReadU32(a2, &count1, &tmp69);
+            ok = ReadU32(stream, &count1, &tmp69);
 
             volatile long* ptr3 = nullptr;
-            uint32_t i3 = 0;
+            uint32_t entry = 0;
             if (count1 > 0) {
                 while (ok) {
-                    ok = SkyrimScript_ReadFormIDFromSave(a2, &key3);
+                    ok = SkyrimScript_ReadFormIDFromSave(stream, &key3);
                     if (ok) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -1420,7 +1423,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
 
                         uint32_t subCount = 0;
                         uint32_t tmp70;
-                        ok = ReadU32(a2, &subCount, &tmp70);
+                        ok = ReadU32(stream, &subCount, &tmp70);
                         uint32_t j = 0;
                         if (subCount > 0) {
                             while (ok) {
@@ -1428,7 +1431,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                                 item.b0 = 0;
                                 *(uint64_t*)&item.d4 = 0;
                                 item.p10 = nullptr;
-                                ok = sub_1409cb800(&item, a2) != 0;
+                                ok = sub_1409cb800(&item, stream) != 0;
                                 if (ok) {
                                     Struct_1409c7330_arr* arr = (Struct_1409c7330_arr*)(ptr3 + 2);
                                     IAllocatorFunctor func;
@@ -1458,7 +1461,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                         if (ok)
                             BSTHashMap_InsertOrUpdate_ca490((char*)&this->eventProcessedCallbacks[0], (unsigned*)&key3, &ptr3);
                     }
-                    if (++i3 >= count1)
+                    if (++entry >= count1)
                         break;
                 }
             }

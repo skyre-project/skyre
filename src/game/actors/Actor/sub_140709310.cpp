@@ -275,6 +275,7 @@ __forceinline char* pathAlloc(char* pk /* src: GUESS (medium) */, char** Q /* sr
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* actor /* src: GUESS (medium) */) {
     TESPackage* pk = self->GetPackageThatIsRunning();  // src: GUESS (medium) -- follow package data
     if (!pk || (char)pk->packData.packType != 0x16)
@@ -291,10 +292,10 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
     }
     char locked = (((Struct_140709310_pk*)pk)->unk111);  // src: GUESS (medium)
     if (!locked && pk->packTarg) {
-        unsigned h0;
-        if (*PackageTarget_GetTargReference((char*)pk->packTarg, &h0)) {
-            unsigned h1;
-            unsigned* hp = PackageTarget_GetTargReference((char*)pk->packTarg, &h1);  // src: GUESS (medium)
+        unsigned firstDestHandle;
+        if (*PackageTarget_GetTargReference((char*)pk->packTarg, &firstDestHandle)) {
+            unsigned secondDestHandle;
+            unsigned* hp = PackageTarget_GetTargReference((char*)pk->packTarg, &secondDestHandle);  // src: GUESS (medium)
             char* t = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, &t);
             if (t)
@@ -470,9 +471,9 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                     FleePackage_SetTeleportDoor((char*)pk, 0);
                 refRelease(f);
             }
-            unsigned hf2 = (((Struct_140709310_pk*)pk)->unk10C);  // rbp-0x3c  src: GUESS (low)
-            Opaque_140709310_f2* f2 = 0;  // rbp-0x20  src: GUESS (low)
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hf2, (char**)&f2);
+            unsigned followSlotHandle = (((Struct_140709310_pk*)pk)->unk10C);  // rbp-0x3c  src: GUESS (low)
+            Opaque_140709310_f2* followRefHolder = 0;  // rbp-0x20  src: GUESS (low)
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&followSlotHandle, (char**)&followRefHolder);
             float val = 0.0f;  // rbp-0x74  src: GUESS (medium) -- swim depth
             bool swim = Actor_IsPathValid(actor);  // src: GUESS (medium) -- actor is swimming
             {
@@ -484,7 +485,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
             if (!Actor_IsPathingComplete(actor) && (!swim || !(val > 50.0f) || val >= 100.0f)) {
                 (((Struct_140709310_pk*)pk)->unk112) = 0;
                 *(unsigned int*)&(((Struct_140709310_pk*)pk)->unk104) = 0;
-                refRelease((char*)f2);
+                refRelease((char*)followRefHolder);
                 goto tail;
             }
             Struct_140709310_S* S = 0;  // rsp+0x50  src: GUESS (medium) -- new request
@@ -511,10 +512,10 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
             if (!fail) {
                 (((Struct_140709310_pk*)pk)->unk112) = 0;
                 *(unsigned int*)&(((Struct_140709310_pk*)pk)->unk104) = 0;
-                refRelease((char*)f2);
+                refRelease((char*)followRefHolder);
                 goto tail;
             }
-            refRelease((char*)f2);
+            refRelease((char*)followRefHolder);
             goto done;
         }
 
@@ -532,9 +533,9 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                 goto done;
             }
         }
-        unsigned hf3 = (((Struct_140709310_pk*)pk)->unk10C);  // rbp-0x38  src: GUESS (low)
-        TESObjectREFR* f3 = 0;  // rbp-0x60  src: GUESS (medium) -- follow ref
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hf3, (char**)&f3);
+        unsigned followRefHandle = (((Struct_140709310_pk*)pk)->unk10C);  // rbp-0x38  src: GUESS (low)
+        TESObjectREFR* followRefFinal = 0;  // rbp-0x60  src: GUESS (medium) -- follow ref
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&followRefHandle, (char**)&followRefFinal);
         if (tgt) {
             PathingRequestFlee* m = (PathingRequestFlee*)MemoryManager_Allocate_0b9f0(0x108);
             PathingRequestFlee* R = (PathingRequestFlee*)(m ? (char*)m->Construct_1404f4e80() : 0);  // held at rbp+0x40  src: GUESS (medium) -- new request
@@ -589,19 +590,19 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
             niReleaseN(tp);
             niReleaseN(mc);
             niRelease((char*)R);
-        } else if ((char*)f3 == PLAYER) {
+        } else if ((char*)followRefFinal == PLAYER) {
             FleePackage_SetRefFleeTo((char*)pk, 0);
-        } else if (f3 && actor->GetDistanceSqFromReference(f3, false, false) > 25600.0f) {
-            TESObjectCELL* fcell = f3->parentCell;  // src: GUESS (medium) -- follow ref's cell
-            TESWorldSpace* ws = f3->GetWorldSpace();  // src: GUESS (low) -- worldspace
-            if (!Actor_SetPathfindingGoal_a57e0(actor, &f3->data.location.x, fcell, ws, 0.0f, 0))
+        } else if (followRefFinal && actor->GetDistanceSqFromReference(followRefFinal, false, false) > 25600.0f) {
+            TESObjectCELL* fcell = followRefFinal->parentCell;  // src: GUESS (medium) -- follow ref's cell
+            TESWorldSpace* ws = followRefFinal->GetWorldSpace();  // src: GUESS (low) -- worldspace
+            if (!Actor_SetPathfindingGoal_a57e0(actor, &followRefFinal->data.location.x, fcell, ws, 0.0f, 0))
                 FleePackage_SetRefFleeTo((char*)pk, 0);
         } else {
             self->SetupSpecialIdle(actor, 0x40, 0, 1, 0, 0);
             (((Struct_140709310_pk*)pk)->unk112) = 1;
             (((Struct_140709310_pk*)pk)->unk104) = DELTA + (((Struct_140709310_pk*)pk)->unk104);
         }
-        refRelease((char*)f3);
+        refRelease((char*)followRefFinal);
     }
 
 done:

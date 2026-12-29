@@ -302,6 +302,7 @@ extern "C" extern BGSSaveLoadManager* DAT_143223e60;
 extern "C" extern float DAT_142077960, DAT_142077978;
 
 // sub_14019ef60  name: TES::TES  // src: LE_MAP (??0TES@@QAE@PADPAVNiNode@@1PAVSky@@1@Z, LE matcher callerprop pair, its LE name = the FO4 name (name key); FO4 side agrees: none (LE pair already landed))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14019ef60 -- TES (world/cell manager) constructor. Initialises the three sub-objects
 // (lock/array pairs), the multiple-inheritance vtables, zeroes the member block, builds the
 // system-event adapter, loads the grid-size dependent globals and allocates the cell-grid
@@ -409,10 +410,10 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     Struct_14019ef60_old78* old78 = (Struct_14019ef60_old78*)self->gridCells;
     if (old78) ((PolymorphicObject*)old78)->DeletingDtor(1);
     GridCellArray* m = (GridCellArray*)MMAlloc(0x30);
-    GridCellArray* o78 = 0;
-    if (m) o78 = m->Construct();
-    *(void**)&self->gridCells = o78;
-    o78->Init(true);
+    GridCellArray* gridArray = 0;
+    if (m) gridArray = m->Construct();
+    *(void**)&self->gridCells = gridArray;
+    gridArray->Init(true);
 
     unsigned savedMid = *tls;
     *tls = 0xc;
@@ -474,9 +475,9 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     *(RefObj**)&self->objLight = rp;
     if (rp && _InterlockedExchangeAdd(&rp->rc, -1) == 1) ((NiRefObject*)rp)->DeleteThis();  // retail slot 1 (DeleteThis)
 
-    Opaque_14019ef60_c100* c100 = (Opaque_14019ef60_c100*)(char*)self->sky;
+    Opaque_14019ef60_c100* skyObject = (Opaque_14019ef60_c100*)(char*)self->sky;
     Opaque_14019ef60_res* res = 0;
-    if (c100 != 0 && (void*)((Sky*)c100)->atmosphere != 0) res = (Opaque_14019ef60_res*)Atmosphere_GetFog((void*)((Sky*)c100)->atmosphere);
+    if (skyObject != 0 && (void*)((Sky*)skyObject)->atmosphere != 0) res = (Opaque_14019ef60_res*)Atmosphere_GetFog((void*)((Sky*)skyObject)->atmosphere);
     *(u64*)&self->objFog = (u64)res;
     self->worldSpace = 0;
     self->unk290.__vftable = 0;
@@ -696,6 +697,7 @@ unsigned int TES::GetLandMaterialType(void* landParams /* src: GUESS (low) */) {
 }
 
 // sub_1401a6130  name: TES::GetWaterHeight  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401a6130 -- ground height under a position for the loaded world: ask the given cell (or
 // the attached world / current cell); when the cell cannot answer, probe the 3x3 neighbouring
 // cells under the world cell-table lock. Returns the height (-FLT_MAX = none).
@@ -703,17 +705,17 @@ float TES::GetWaterHeight(void* pos, char* cell) {
     SKD_FN(1401a6130);
     unsigned ftmp = 0xff7fffff;
     float ret = *(float*)&ftmp;
-    float h1;
+    float cellHeight;
     if (cell == 0) {
         if (*(u64*)&this->worldSpace == 0) goto probe;
         if (*(u64*)&this->interiorCell != 0) {
-            TESObjectCELL_GetWaterHeight((void*)this->interiorCell, pos, &h1);
-            return h1;
+            TESObjectCELL_GetWaterHeight((void*)this->interiorCell, pos, &cellHeight);
+            return cellHeight;
         }
         cell = (char*)TESWorldSpace_GetCellFromWorldCoord((void*)this->worldSpace, pos);
         if (cell == 0) return this->worldSpace->lodWaterHeight;
     } else {
-        if (TESObjectCELL_GetWaterHeight(cell, pos, &h1) != 0) return h1;
+        if (TESObjectCELL_GetWaterHeight(cell, pos, &cellHeight) != 0) return cellHeight;
         if ((*(u8*)&((TESObjectCELL*)cell)->cellFlags & 1) != 0) return ret;
     }
     ret = TESObjectCELL_GetExteriorWaterHeight(cell);
@@ -728,16 +730,16 @@ probe:
             gx = gx & 0xffff;
             gy = gy & 0xffff;
         }
-        float h2 = 0.0f;
-        unsigned xs0 = gx - 1;
+        float neighborHeight = 0.0f;
+        unsigned firstX = gx - 1;
         int xEnd = (short)gx + 2;
-        int xi = (short)xs0;
+        int xi = (short)firstX;
         if (xi < xEnd) {
-            unsigned ys0 = gy - 1;
-            short ysave = ys0;
+            unsigned firstY = gy - 1;
+            short ysave = firstY;
             int yEnd = (short)gy + 2;
             do {
-                unsigned ys = (short)ys0;
+                unsigned ys = (short)firstY;
                 if ((int)ys < yEnd) {
                     do {
                         Opaque_1401a6130_world* world = (Opaque_1401a6130_world*)(char*)this->worldSpace;
@@ -762,14 +764,14 @@ probe:
                         }
                         if (found != 0 &&
                             (((found->formFlags >> 3) & 1) != 0 || h10_tlsFlag5d8 != 0) &&
-                            (char*)found != cell && found->GetWaterHeight((const float*)pos, &h2) != 0)
-                            return h2;
+                            (char*)found != cell && found->GetWaterHeight((const float*)pos, &neighborHeight) != 0)
+                            return neighborHeight;
                         ys = (unsigned short)((short)ys + 1);
                     } while ((short)ys < yEnd);
-                    ys0 = (unsigned short)ysave;
+                    firstY = (unsigned short)ysave;
                 }
-                xs0 = (unsigned short)((short)xs0 + 1);
-                xi = (short)xs0;
+                firstX = (unsigned short)((short)firstX + 1);
+                xi = (short)firstX;
             } while (xi < xEnd);
         }
     }
@@ -871,7 +873,7 @@ TES* TES::DeletingDtor(unsigned int flag) {
 // sub_1401a6540 -- enter/leave the "loading freeze" (pause world updates while cells stream in).
 // freeze != 0: guard re-entry, pause systems, snapshot UI/audio state, set DAT_14219e5f6.
 // freeze == 0: resume systems, restore input maps / UI, sleep-pump twice and clear the flag.
-u64 TES::ShowLoadingMenu(BGSLocation* arg, unsigned char arg3, char flag4) {
+u64 TES::ShowLoadingMenu(BGSLocation* arg, unsigned char messageFlags /* src: GUESS (low) */, char flag4) {
     SKD_FN(1401a6540);
     char freeze = (char)this;
     unsigned* tagSlot;  // src: GUESS (medium) thread-local tag slot (h10_tlsAllocTag)
@@ -895,10 +897,10 @@ u64 TES::ShowLoadingMenu(BGSLocation* arg, unsigned char arg3, char flag4) {
         savedTag = *tagSlot;
         *tagSlot = 0x46;
         UI_CloseAllMenus(UI_pInstance);
-        QueueUIMessage(1, arg, arg3);
+        QueueUIMessage(1, arg, messageFlags);
         *tagSlot = savedTag;
         UI_ProcessMessages(UI_pInstance);
-        if (flag4 != 0) QueueUIMessage(0, arg, arg3);
+        if (flag4 != 0) QueueUIMessage(0, arg, messageFlags);
         TES_SetLoadingFreezeWorker(1);
         TES_bLoadingMenuOpen = 1;
         ImageSpaceManager_SetUnderwaterBaseData(ImageSpaceManager_pInstance, 0);

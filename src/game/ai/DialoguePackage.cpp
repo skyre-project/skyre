@@ -114,11 +114,11 @@ __forceinline void* vcall(char* o) {
 }
 
 // sub_14049e850  name: DialoguePackage::~DialoguePackage  // src: COMMONLIB (vtable slot 0x0: ~DialoguePackage() override)
-// sub_14049e850: calls sub_1407b8f10((DialoguePackage*)()); if (a2 & 1) sub_1415a743c(a1, 0x100); returns a1.
-DialoguePackage* DialoguePackage::DeletingDtor(unsigned int a2) {
+// sub_14049e850: calls sub_1407b8f10((DialoguePackage*)()); if (deleteFlags & 1) sub_1415a743c(a1, 0x100); returns a1.
+DialoguePackage* DialoguePackage::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14049e850);
     DialoguePackage_dtor_b8f10(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x100u);
     return this;
 }
@@ -283,19 +283,21 @@ void** DialoguePackage::Destruct_1407b8f10() {
 }
 
 // sub_1407b9430  name: DialoguePackage::GetActorStartedConversation  // src: FO4_PDB (DialoguePackage::GetActorStartedConversation; confidence: high; stands at the same place in 2 paired functions; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 char* DialoguePackage::GetActorStartedConversation(char* b) {
     SKD_FN(1407b9430);
     char* a = (char*)this;
-    unsigned int t1 = *(unsigned int*)(a + 0xe8);
-    *(unsigned int*)(b) = t1;
+    unsigned int handle = *(unsigned int*)(a + 0xe8);
+    *(unsigned int*)(b) = handle;
     return b;
 }
 
 // sub_1407b9450  name: DialoguePackage::GetTargetOfConversation  // src: FO4_PDB (DialoguePackage::GetTargetOfConversation; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 char* DialoguePackage::GetTargetOfConversation(char* b) {
     SKD_FN(1407b9450);
     char* a = (char*)this;
-    unsigned int t1 = *(unsigned int*)(a + 0xec);
-    *(unsigned int*)(b) = t1;
+    unsigned int targetHandle = *(unsigned int*)(a + 0xec);
+    *(unsigned int*)(b) = targetHandle;
     return b;
 }

@@ -36,6 +36,6 @@ struct BGSCreatedObjectManager {
     SKD_METHOD void Destruct_14063e5f0();               // sub_14063e5f0
     SKD_METHOD void ClearAllData();                     // sub_14063e6b0
     static SKD_METHOD void InitEnchantment(TESForm* self /* src: GUESS (high) */, TESForm* other /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_14063f870
-    SKD_METHOD void LoadPotion(BGSLoadGameBuffer* a2, unsigned char a3); // sub_14063fcd0
+    SKD_METHOD void LoadPotion(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */, unsigned char useSecondMap /* src: GUESS (medium) */); // sub_14063fcd0
     SKD_METHOD Struct_14063e910* Construct_14063e520(); // sub_14063e520
 };

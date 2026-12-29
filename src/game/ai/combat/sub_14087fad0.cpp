@@ -110,6 +110,7 @@ struct HandlePair {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
     Struct_14086f8c0* tlsBase = (Struct_14086f8c0*)unk_tls6a0;  // src: GUESS (low)
     Struct_14087fad0* ctxA = (Struct_14087fad0*)((Struct_14087fad0_unk158*)tlsBase->unk158)->unk20;  // src: GUESS (low)
@@ -161,8 +162,8 @@ extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
             long long unkVal = *(long long*)Actor_GetCurrentAttackData((char*)refB);  // src: GUESS (low)
             if (CombatUtilities::IsTargetWithinStrikeAngle(refB, (TESObjectREFR*)refA, (float*)&refB->data.location, (float*)(refA + 0x54), (char*)unkVal, fCombatBlockAttackStrikeAngleMult, nullptr, 0)) {
                 float scale = fCombatBlockAttackReachMult;  // src: GUESS (low)
-                TESObjectWEAP* arg2 = refB->GetCurrentWeapon(0);  // src: GUESS (low)
-                float dist = CombatUtilities_GetWeaponReach((char*)refB, arg2) * scale;  // src: GUESS (low)
+                TESObjectWEAP* currentWeapon = refB->GetCurrentWeapon(0);  // src: GUESS (low)
+                float dist = CombatUtilities_GetWeaponReach((char*)refB, currentWeapon) * scale;  // src: GUESS (low)
                 Struct_14087fad0_cfgBlock* cfgBlock = (Struct_14087fad0_cfgBlock*)((Struct_14087fad0_x20*)(((Struct_14087fad0_unk158_b*)(((Struct_14087fad0_unk_tls6a0*)unk_tls6a0)->unk158))->unk20))->unk10;  // src: GUESS (low)
                 float thresh = cfgBlock->unk1A8 + dist;  // src: GUESS (low)
                 float threshSq = thresh * thresh;  // src: GUESS (low)

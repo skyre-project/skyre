@@ -17,15 +17,16 @@ extern "C" int BSResource_ComputeMappedCRC32(void*, const char*, int, const char
 extern "C" void sub_140ce2220(void*);
 
 // sub_140ed3eb0  name: ArchivePathKey::ArchivePathKey  // src: GUESS (confidence: high) (constructor-shaped; fills nameHash/extWord/dirHash fields and returns this; CRC32 over stem, packed )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ed3eb0 -- archive path key ctor: { u32 nameHash; u32 extWord; dirHash... } from a directory string (dirPath, trailing
-// slash stripped, hashed into a1+8 via sub_140ce2480 with the lower-case table) and a file-name string (fileName): CRC32 over the
-// stem (up to the final '.') and a packed 4-char little-endian extension word (lower-cased). Returns a1.
+// slash stripped, hashed into resultKey+8 via sub_140ce2480 with the lower-case table) and a file-name string (fileName): CRC32 over the
+// stem (up to the final '.') and a packed 4-char little-endian extension word (lower-cased). Returns resultKey.
 char* ArchivePathKey::Construct_140ed3eb0(const char* dirPath /* src: GUESS (high) */, const char* fileName /* src: GUESS (high) */) {
     SKD_FN(140ed3eb0);
-    Struct_140ed3eb0_a1* a1 = (Struct_140ed3eb0_a1*)this;
+    Struct_140ed3eb0_a1* resultKey = (Struct_140ed3eb0_a1*)this;
     int extWord = 0;  // src: GUESS (high) packed 4-char extension, stored at +4
-    *(unsigned long long*)&a1->unk00 = 0;
-    *(int*)&a1->unk08 = 0;
+    *(unsigned long long*)&resultKey->unk00 = 0;
+    *(int*)&resultKey->unk08 = 0;
     if (dirPath) {
         int curCh = *dirPath;  // src: GUESS (low)
         const char* strEnd = dirPath;  // src: GUESS (low)
@@ -47,7 +48,7 @@ char* ArchivePathKey::Construct_140ed3eb0(const char* dirPath /* src: GUESS (hig
             }
         }
         void* dirLowerTbl = BSResource_EntryDB_GetSingleton();  // src: GUESS (low) lower-case table
-        BSResource_ComputeMappedCRC32(&a1->unk08, dirPath, dirEnd - dirPath, (const char*)dirLowerTbl);
+        BSResource_ComputeMappedCRC32(&resultKey->unk08, dirPath, dirEnd - dirPath, (const char*)dirLowerTbl);
     }
     if (fileName) {
         char* lowerTbl = BSResource_EntryDB_GetSingleton();  // src: GUESS (medium) lower-case table
@@ -77,25 +78,25 @@ char* ArchivePathKey::Construct_140ed3eb0(const char* dirPath /* src: GUESS (hig
                 char firstCh = *stemStart;  // src: GUESS (low)
                 const char* extP = stemStart + 1;  // src: GUESS (medium) first char after the dot
                 if (firstCh == 0x2e && extP < fileName) {
-                    long long e0 = *extP;  // src: GUESS (low) extension char 0
+                    long long extFirstChar = *extP;  // src: GUESS (low) extension char 0
                     const char* e1P = extP + 1;  // src: GUESS (low)
-                    extWord = (char)lowerTbl[e0];
+                    extWord = (char)lowerTbl[extFirstChar];
                     if (e1P < fileName) {
-                        long long e1 = *e1P;  // src: GUESS (low) extension char 1
+                        long long extSecondChar = *e1P;  // src: GUESS (low) extension char 1
                         const char* e2P = e1P + 1;  // src: GUESS (low)
-                        extWord |= (int)(char)lowerTbl[e1] << 8;
+                        extWord |= (int)(char)lowerTbl[extSecondChar] << 8;
                         if (e2P < fileName) {
-                            long long e2 = *e2P;  // src: GUESS (low) extension char 2
+                            long long extThirdChar = *e2P;  // src: GUESS (low) extension char 2
                             const char* e3P = e2P + 1;  // src: GUESS (low)
-                            extWord |= (int)(char)lowerTbl[e2] << 0x10;
+                            extWord |= (int)(char)lowerTbl[extThirdChar] << 0x10;
                             if (e3P < fileName) extWord |= (int)(char)lowerTbl[*e3P] << 0x18;
                         }
                     }
                 }
             }
         }
-        a1->unk00 = crc;
-        a1->unk04 = extWord;
+        resultKey->unk00 = crc;
+        resultKey->unk04 = extWord;
     }
-    return (char*)a1;
+    return (char*)resultKey;
 }

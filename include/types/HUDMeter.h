@@ -42,7 +42,7 @@ struct HUDMeter : public HUDObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD HUDMeter* Construct(void** sourceSlot /* src: GUESS (medium) */);           // sub_140937ba0
-    SKD_METHOD HUDMeter* DeletingDtor(unsigned int a2);         // sub_14093c020
+    SKD_METHOD HUDMeter* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);         // sub_14093c020
     SKD_METHOD void SetPercent(char forceRefresh /* src: GUESS (medium) */); // sub_140937c30
 };
 

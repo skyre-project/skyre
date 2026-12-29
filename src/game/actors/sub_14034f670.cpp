@@ -14,7 +14,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420df628[];
 
-extern "C" char sub_14034f670(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_14034f670(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (low) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* activeScript /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
     struct L {
         int a;
         int b;
@@ -23,7 +23,7 @@ extern "C" char sub_14034f670(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     parseResult.a = -1;
     parseResult.b = -1;
     parseResult.c = 0;
-    Script_ParseParameters((char*)self, (char*)data, (unsigned*)offset, obj, (long long)a4, a5, (long long)a6, (long long)&parseResult.c, &parseResult.a, &parseResult.b);
+    Script_ParseParameters((char*)self, (char*)data, (unsigned*)offset, obj, (long long)sourceRef, activeScript, (long long)locals, (long long)&parseResult.c, &parseResult.a, &parseResult.b);
     Actor* actor = (Actor*)(RTDynamicCast_a97da(obj, 0, (void*)TESObjectREFR_TypeDescriptor, (void*)Actor_TypeDescriptor, 0));  // src: GUESS (medium)
     if (actor && !static_cast<MagicTarget&>(*actor).IsInvulnerable()) {
         if ((void*)actor == g_pPlayer) {

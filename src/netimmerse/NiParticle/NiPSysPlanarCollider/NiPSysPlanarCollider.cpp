@@ -362,6 +362,7 @@ long long NiPSysPlanarCollider::Update(float time /* src: GUESS (medium) */, NiP
 }
 
 // sub_140fb68d0  name: NiPSysPlanarCollider::SetResolveConstants  // src: LE_MAP (?SetResolveConstants@NiPSysPlanarCollider@@UAEXXZ, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fb68d0 -- NiPSysPlanarCollider: refresh the cached plane. Runs when the cached plane (+0x70) is still the
 // default one, or when the collider object's (+0x40) or the particle system's (+0x30 -> +0x20) world transform differs
 // from the copies kept at +0xb0 / +0xe4 (sub_140ef5bc0 = NiTransform !=). The plane normal is X axis (+0x50) x Y axis
@@ -400,10 +401,10 @@ void NiPSysPlanarCollider::UpdatePlane() {
     }
 
     if (needUpdate) {
-        NiPoint3* pt80 = (NiPoint3*)&this->position;  // src: GUESS (confidence: medium) (read off the code: member none)
-        pt80->x = NiPoint3_ZERO;
-        pt80->y = g_HighProcessData_ctor_float;
-        pt80->z = g_HighProcessData_ctor_float_2;
+        NiPoint3* planePosition = (NiPoint3*)&this->position;  // src: GUESS (confidence: medium) (read off the code: member none)
+        planePosition->x = NiPoint3_ZERO;
+        planePosition->y = g_HighProcessData_ctor_float;
+        planePosition->z = g_HighProcessData_ctor_float_2;
         _mm_storeu_ps((float*)&this->rotation, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
         _mm_storeu_ps(&this->rotation.entry[1][1], _mm_loadu_ps((const float*)g_Sun_Update_float));
         ((Struct_140fb68d0_this*)this)->unkAC = (g_Sun_Update_float_2);
@@ -471,9 +472,9 @@ void NiPSysPlanarCollider::UpdatePlane() {
             NiTransform combined;
             NiTransform_times((float*)&invParent, (float*)&combined, (float*)&nodeTrans);
 
-            pt80->x = combined.m_Translate.x;
-            pt80->y = combined.m_Translate.y;
-            pt80->z = combined.m_Translate.z;
+            planePosition->x = combined.m_Translate.x;
+            planePosition->y = combined.m_Translate.y;
+            planePosition->z = combined.m_Translate.z;
             _mm_storeu_ps((float*)&this->rotation, _mm_loadu_ps(&combined.m_Rotate[0]));
             _mm_storeu_ps(&this->rotation.entry[1][1], _mm_loadu_ps(&combined.m_Rotate[4]));
             this->rotation.entry[2][2] = combined.m_Rotate[8];
@@ -509,7 +510,7 @@ void NiPSysPlanarCollider::UpdatePlane() {
         this->halfSqScaledWidth = (extX * extX) * 0.25f;
         this->halfSqScaledHeight = (extY * extY) * 0.25f;
 
-        NiPlane* resPlane = NiPlane_ctor_f74a0(&tmpPlane, &norm, pt80);
+        NiPlane* resPlane = NiPlane_ctor_f74a0(&tmpPlane, &norm, planePosition);
         *(NiPlane*)&this->plane.normal.x = *resPlane;
     }
 

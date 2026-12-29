@@ -4,6 +4,6 @@
 struct PlayerCharacter;
 extern "C" PlayerCharacter* PlayerCharacter_dtor_69500(PlayerCharacter* a1, char a2);  // 140769500
 
-extern "C" PlayerCharacter* sub_1407692d8(char* a1, char a2) {
-    return PlayerCharacter_dtor_69500((PlayerCharacter*)(a1 - 0x2C8), a2);
+extern "C" PlayerCharacter* sub_1407692d8(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return PlayerCharacter_dtor_69500((PlayerCharacter*)(subobject - 0x2C8), deleteFlags);
 }

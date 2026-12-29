@@ -124,7 +124,7 @@ struct BSTempEffectDebris : public BSTempEffect {
     SKD_METHOD long long Construct_1404aa290(TESObjectCELL* parent /* src: GUESS (low) */, float initArg /* src: GUESS (low) */, void* fileName /* src: GUESS (medium) */, long long refData /* src: GUESS (low) */, int* extra /* src: GUESS (low) */, float* direction /* src: GUESS (medium) */, float* position /* src: GUESS (low) */, float* scale /* src: GUESS (low) */, float radius /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char forceFlag /* src: GUESS (medium) */); // sub_1404aa290
     SKD_METHOD BSTempEffectDebris* Construct_1404aa3d0(TESObjectCELL* owner /* src: GUESS (low) */, float lifetime /* src: GUESS (medium) */, char* debrisFileName /* src: GUESS (medium) */, long long debrisData /* src: GUESS (low) */, int* debrisCounter /* src: GUESS (low) */, char* modelPath /* src: GUESS (low) */, float* initPos /* src: GUESS (low) */, float* initRot /* src: GUESS (low) */, float scale /* src: GUESS (low) */, char flags /* src: GUESS (low) */, char unk40Init /* src: GUESS (medium) */); // sub_1404aa3d0
     SKD_METHOD void** Cleanup();                        // sub_1404aa490
-    SKD_METHOD BSTempEffectDebris* DeletingDtor(unsigned int a2);       // sub_1404aae00
+    SKD_METHOD BSTempEffectDebris* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1404aae00
     SKD_METHOD void InitHavok(Actor* tagStr /* src: GUESS (low) */); // sub_1404aa630
     static SKD_METHOD void AddtoDebrisCounter(void* abDebrisObject__p); // sub_1404aa870
     static SKD_METHOD void RemoveFromDebrisCounter(void* abDebrisObject__p); // sub_1404aa8f0

@@ -57,6 +57,7 @@ struct Opaque_1401996e0_s2;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
 extern "C" TESModel* GetModelForBoundObject(TESBoundObject*, TESObjectREFR*);  // 14019ce40
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_1401996e0(clib::BSTScatterTableBody* queue /* src: GUESS (medium) */, Struct_1401996e0_request* request /* src: GUESS (medium) */) {
     char noCollision = 1;  // src: GUESS (medium)
     int* entries = (int*)queue->entries;  // src: GUESS (medium)
@@ -65,16 +66,16 @@ extern "C" char sub_1401996e0(clib::BSTScatterTableBody* queue /* src: GUESS (me
     if (entries != 0) {
         entriesEnd = entries + (unsigned long long)queue->capacity * 6;
         cursor = entries;
-        char c11 = 0;
+        char previousFound = 0;
         do {
             if (entriesEnd <= cursor) break;
-            char c2 = 1;
+            char foundEntry = 1;
             if (((Struct_1401996e0_cursor*)cursor)->unk10 == 0) {
                 cursor = cursor + 6;
-                c2 = c11;
+                foundEntry = previousFound;
             }
-            c11 = c2;
-            if (c2 != 0) break;
+            previousFound = foundEntry;
+            if (foundEntry != 0) break;
         } while (true);
     }
 
@@ -107,9 +108,9 @@ extern "C" char sub_1401996e0(clib::BSTScatterTableBody* queue /* src: GUESS (me
                             (*(long long (**)(long long*))(*boundTarget + 0x20))(boundTarget) != 0 &&
                             (pendingNoCollision = 1,
                              (*(long long (**)(long long))(*(long long*)((long long*)request)[2] + 0x20))(((long long*)request)[2]) != 0)) {
-                            Opaque_1401996e0_s2* s2 = (Opaque_1401996e0_s2*)(*(long long (**)(long long))(*(long long*)((long long*)request)[2] + 0x20))(((long long*)request)[2]);  // src: GUESS (low)
-                            Opaque_1401996e0_s1* s1 = (Opaque_1401996e0_s1*)(*(long long (**)(long long*))(*boundTarget + 0x20))(boundTarget);  // src: GUESS (low)
-                            if (_stricmp((char*)s1, (char*)s2) == 0) {
+                            Opaque_1401996e0_s2* requestName = (Opaque_1401996e0_s2*)(*(long long (**)(long long))(*(long long*)((long long*)request)[2] + 0x20))(((long long*)request)[2]);  // src: GUESS (low)
+                            Opaque_1401996e0_s1* boundName = (Opaque_1401996e0_s1*)(*(long long (**)(long long*))(*boundTarget + 0x20))(boundTarget);  // src: GUESS (low)
+                            if (_stricmp((char*)boundName, (char*)requestName) == 0) {
                                 pendingNoCollision = 0;
                                 request->unk1D = 1;
                             }

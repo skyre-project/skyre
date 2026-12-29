@@ -8,7 +8,7 @@
 
 struct BSMultiIndexTriShape;  // classhdr: method type
 struct BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection {
-    SKD_METHOD long long sub_141534b80(BSMultiIndexTriShape* a2); // sub_141534b80
+    SKD_METHOD long long sub_141534b80(BSMultiIndexTriShape* triShape /* src: GUESS (medium) */); // sub_141534b80
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];

@@ -135,6 +135,7 @@ __forceinline void ReleaseGFxStringData(unsigned long long raw) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, Struct_141180f60* taskState /* src: GUESS (low) */, Struct_141182f20_entries* entries /* src: GUESS (low) */) {
     RefObj* stateC = nullptr;
     char* stateBag = (char*)&taskState->unk10;
@@ -156,10 +157,10 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
     RefObj* tmp5 = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 5);
     if (tmp5) {
         RefCountImpl_Release(tmp5);
-        RefObj* s5 = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 5);
-        imgLoader = s5;
-        if (s5)
-            RefCountImpl_AddRef((char*)s5);
+        RefObj* loaderRef = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 5);
+        imgLoader = loaderRef;
+        if (loaderRef)
+            RefCountImpl_AddRef((char*)loaderRef);
         if (imgLoader)
             RefCountImpl_Release(imgLoader);
     }
@@ -177,8 +178,8 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
                 GString_ToLower((unsigned long long*)strPtr, &lowerStr);
 
                 Opaque_141182f20_sub1* sub1 = nullptr;
-                Struct_140cfea00* s1 = (Struct_140cfea00*)GString_Substring(&lowerStr, (void**)&sub1, 0, 6);
-                int cmp1 = strcmp((const char*)((s1->unk00 & ~3ULL) + 0xC), "img://");
+                Struct_140cfea00* protocolPrefix = (Struct_140cfea00*)GString_Substring(&lowerStr, (void**)&sub1, 0, 6);
+                int cmp1 = strcmp((const char*)((protocolPrefix->unk00 & ~3ULL) + 0xC), "img://");
                 ReleaseGFxStringData((unsigned long long)sub1);
 
                 bool isImgProtocol;
@@ -186,8 +187,8 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
                     isImgProtocol = true;
                 } else {
                     Opaque_141182f20_sub2* sub2 = nullptr;
-                    Struct_140cfea00* s2 = (Struct_140cfea00*)GString_Substring(&lowerStr, (void**)&sub2, 0, 8);
-                    int cmp2 = strcmp((const char*)((s2->unk00 & ~3ULL) + 0xC), "imgps://");
+                    Struct_140cfea00* altProtocolPrefix = (Struct_140cfea00*)GString_Substring(&lowerStr, (void**)&sub2, 0, 8);
+                    int cmp2 = strcmp((const char*)((altProtocolPrefix->unk00 & ~3ULL) + 0xC), "imgps://");
                     ReleaseGFxStringData((unsigned long long)sub2);
                     isImgProtocol = (cmp2 == 0);
                 }
@@ -293,18 +294,18 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
             dst->unk44 = dst->unk44 - ((origH - 20.0f) + baseLineY);
 
             float* m = *(float**)(base + offset);
-            float m0 = scaleX * m[12];
-            float m1 = scaleX * m[13];
-            float m2 = scaleX * m[14];
-            m[12] = m0;
-            float m3 = scaleY * m[15];
-            m[13] = m1;
-            float m4 = scaleY * m[16];
-            float m5 = scaleY * m[17];
-            m[15] = m3;
-            m[16] = m4;
-            m[14] = m2;
-            m[17] = m5;
+            float scaledA = scaleX * m[12];
+            float scaledB = scaleX * m[13];
+            float scaledTx = scaleX * m[14];
+            m[12] = scaledA;
+            float scaledC = scaleY * m[15];
+            m[13] = scaledB;
+            float scaledD = scaleY * m[16];
+            float scaledTy = scaleY * m[17];
+            m[15] = scaledC;
+            m[16] = scaledD;
+            m[14] = scaledTx;
+            m[17] = scaledTy;
 
             self->unk1C8 |= 2u;
             if (imgDesc)

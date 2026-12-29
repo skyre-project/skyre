@@ -100,10 +100,10 @@ bool NiBlendQuaternionInterpolator::IsEqual(NiObject* pkObject /* name src: FO4_
 
 // sub_140f74da0  name: NiBlendQuaternionInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiBlendQuaternionInterpolator@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiBlendQuaternionInterpolator::~NiBlendQuaternionInterpolator (src: FNV_XBOX_PDB))
 // Scalar deleting destructor: runs base dtor, frees 0x58-byte object if flag bit 0 set, returns this.
-NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator::DeletingDtor(unsigned int a2) {
+NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f74da0);
     this->NiBlendInterpolator::Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x58);
     return this;
 }

@@ -247,35 +247,36 @@ unsigned int JournalMenu::PostDisplay_1409ac480() {
 }
 
 // sub_1409ac4d0  name: JournalMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409ac4d0: registers UI Scaleform callbacks with BSFixedString names
 void JournalMenu::Accept(FxDelegateHandler__CallbackProcessor* processor__p) {
     SKD_FN(1409ac4d0);
     Processor* processor /* src: GUESS (high) */ = (Processor*)processor__p;
     (void)((void*)((IMenu*)this));
     {
-        BSString s1("RequestPlayerInfo");
-        processor->Register(&s1, (void*)JournalMenu_RequestPlayerInfo);
+        BSString requestName("RequestPlayerInfo");
+        processor->Register(&requestName, (void*)JournalMenu_RequestPlayerInfo);
     }
     {
-        BSString s2("RememberCurrentTabIndex");
-        processor->Register(&s2, (void*)sub_1409acc00);
+        BSString rememberName("RememberCurrentTabIndex");
+        processor->Register(&rememberName, (void*)sub_1409acc00);
     }
     {
-        BSString s3("PlaySound");
-        processor->Register(&s3, (void*)PlayMenuAcceptSound);
+        BSString soundName("PlaySound");
+        processor->Register(&soundName, (void*)PlayMenuAcceptSound);
     }
     {
-        BSString s4("CloseMenu");
-        processor->Register(&s4, (void*)JournalMenu_CloseMenu);
+        BSString closeName("CloseMenu");
+        processor->Register(&closeName, (void*)JournalMenu_CloseMenu);
     }
     BSWin32SystemUtility_func();
     if (!ReturnFalse_99440()) {
-        BSString s5("ShouldShowMod");
-        processor->Register(&s5, (void*)JournalMenu_ShouldShowMod);
+        BSString showModName("ShouldShowMod");
+        processor->Register(&showModName, (void*)JournalMenu_ShouldShowMod);
     }
     {
-        BSString s6("myLog");
-        processor->Register(&s6, (void*)EmptyFunction_acd40);
+        BSString logName("myLog");
+        processor->Register(&logName, (void*)EmptyFunction_acd40);
     }
 }
 

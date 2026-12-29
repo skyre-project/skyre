@@ -2191,10 +2191,10 @@ done:
 
 // sub_140314930  name: TESWorldSpace::~TESWorldSpace  // src: COMMONLIB (vtable slot 0x0: ~TESWorldSpace() override)
 // sub_140314930: calls sub_14030afe0(this); if (flag & 1) sub_1415a743c(this, 0x358); returns this.
-TESWorldSpace* TESWorldSpace::DeletingDtor(unsigned int a2) {
+TESWorldSpace* TESWorldSpace::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140314930);
     TESWorldSpace_dtor_0afe0(this);
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x358u);
     return this;
 }
@@ -2660,11 +2660,12 @@ TESWorldSpace* TESWorldSpace::GetParentWorldSimple() {
 }
 
 // sub_14030e100  name: TESWorldSpace::GetHideMapMarkers  // src: FO4_PDB (order: between 14030d0e0 and 14030e3b0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 53, here 53)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Checks if the vector/plane fields at +0x1A4..+0x1B0 equal (-1.0f, 0.0f, 0.0f, 0.0f).
 bool TESWorldSpace::GetHideMapMarkers() {
     SKD_FN(14030e100);
-    const float* a1 = (const float*)this;
-    if (((TESWorldSpace*)a1)->worldMapOffsetData.mapOffsetX == 0.0f && ((TESWorldSpace*)a1)->worldMapOffsetData.mapOffsetY == 0.0f && ((TESWorldSpace*)a1)->worldMapOffsetData.mapOffsetZ == 0.0f && ((TESWorldSpace*)a1)->worldMapOffsetData.mapScale == -1.0f)
+    const float* spaceRec = (const float*)this;
+    if (((TESWorldSpace*)spaceRec)->worldMapOffsetData.mapOffsetX == 0.0f && ((TESWorldSpace*)spaceRec)->worldMapOffsetData.mapOffsetY == 0.0f && ((TESWorldSpace*)spaceRec)->worldMapOffsetData.mapOffsetZ == 0.0f && ((TESWorldSpace*)spaceRec)->worldMapOffsetData.mapScale == -1.0f)
         return true;
     return false;
 }

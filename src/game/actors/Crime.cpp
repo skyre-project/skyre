@@ -307,7 +307,7 @@ Struct_1407b6cb0* Crime::Construct_1407b6cb0() {
 // sub_1407b6d60 -- record constructor: zero the head, construct the sub-objects at +0x28 / +0x38 /
 // +0x6c, fill identity fields from the arguments, take a sequence number from DAT_14219e570+0x18,
 // and pack a flags dword at +0x50 from three queries on DAT_1421a05d0.
-unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record id */, unsigned* p3 /* src: GUESS (low) first identity source */, unsigned* p4 /* src: GUESS (low) second identity source */, TESObjectWEAP* p5 /* src: GUESS (low) stored pointer */, unsigned p6 /* src: GUESS (low) stored dword */, void* p7 /* src: GUESS (low) stored pointer */) {
+unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record id */, unsigned* criminalHandle /* src: GUESS (low) first identity source */, unsigned* victimHandle /* src: GUESS (low) second identity source */, TESObjectWEAP* stolenObject /* src: GUESS (low) stored pointer */, unsigned crimeKind /* src: GUESS (low) stored dword */, void* ownerRecord /* src: GUESS (low) stored pointer */) {
     SKD_FN(1407b6d60);
     Crime* self = (Crime*)this;
     (*(unsigned long long*)&self->unk08) = 0;
@@ -321,12 +321,12 @@ unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record i
     ((void (*)(void*))BSReadWriteLock_ctor)((unsigned*)self + 0x1b);
     ((unsigned*)self)[1] = id;
     ((unsigned*)self)[0] = 0;
-    ((unsigned*)self)[3] = *p4;
-    *(unsigned int*)&(*(unsigned long long*)&self->unk08) = *p3;
+    ((unsigned*)self)[3] = *victimHandle;
+    *(unsigned int*)&(*(unsigned long long*)&self->unk08) = *criminalHandle;
     self->unk10 = 0;
-    self->objectStolen = p5;
-    ((unsigned*)self)[8] = p6;
-    self->ownership = p7;
+    self->objectStolen = stolenObject;
+    ((unsigned*)self)[8] = crimeKind;
+    self->ownership = ownerRecord;
     int seqNum = (ProcessLists_pInstance->nextCrimeNumber);  // src: GUESS (medium) sequence number from global counter
     ProcessLists_pInstance->nextCrimeNumber = seqNum + 1;
     ((unsigned*)self)[0x12] = seqNum;

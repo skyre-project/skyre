@@ -184,7 +184,7 @@ struct BSParticleShaderProperty : public BSShaderProperty {
     SKD_METHOD void* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_141533a60
     SKD_METHOD void UpdateGeometryBounds();             // sub_141533780
     SKD_METHOD void RemoveRefItemFromArray(void* item__p); // sub_1415335a0
-    SKD_METHOD void FillParticleVertexBuffer(void* a2__p, unsigned int a3); // sub_141533870
+    SKD_METHOD void FillParticleVertexBuffer(void* a2__p, unsigned int particleCount /* src: GUESS (medium) */); // sub_141533870
     SKD_METHOD void SetSubObjectsEnabled(bool enable);  // sub_141532f60
 };
 

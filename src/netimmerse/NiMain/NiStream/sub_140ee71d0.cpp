@@ -24,19 +24,20 @@ struct Scrap {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140ee71d0(NiStreamData* s /* src: GUESS (medium) */) {
     unsigned short count;  // src: GUESS (medium) (class count read from stream)
-    unsigned c0 = 2;  // src: GUESS (low) (read cursor/size for count)
-    Rd(s->in, &count, 2, &c0);
+    unsigned countSize = 2;  // src: GUESS (low) (read cursor/size for count)
+    Rd(s->in, &count, 2, &countSize);
     Scrap tab(8ull * count);
     void** table = (void**)tab.p;  // src: GUESS (medium) (create fn pointers per class index)
     for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high) (loop over classes)
         unsigned len;  // src: GUESS (high) (length prefix of class name)
         char src[320];  // src: GUESS (medium) (class name buffer)
-        unsigned c1 = 4;  // src: GUESS (low) (read size for length prefix)
-        Rd(s->in, &len, 4, &c1);
-        unsigned c2 = 1;  // src: GUESS (low) (read size for name bytes)
-        Rd(s->in, src, len, &c2);
+        unsigned lengthSize = 4;  // src: GUESS (low) (read size for length prefix)
+        Rd(s->in, &len, 4, &lengthSize);
+        unsigned byteSize = 1;  // src: GUESS (low) (read size for name bytes)
+        Rd(s->in, src, len, &byteSize);
         src[len] = 0;
         PtrMap* m = NiStream_ms_pkLoaders;  // src: GUESS (medium) (create-function registry)
         Node* n = m->buckets[m->Hash(src)];  // src: GUESS (medium) (hash bucket chain)
@@ -57,8 +58,8 @@ extern "C" bool sub_140ee71d0(NiStreamData* s /* src: GUESS (medium) */) {
     for (unsigned j = 0; j < s->objs.cap; ++j) {  // src: GUESS (high) (loop over object slots)
         bool nullable = false;  // src: GUESS (high) (bit 15 of class index)
         unsigned short w;  // src: GUESS (medium) (class index read from stream)
-        unsigned c3 = 2;  // src: GUESS (low) (read size for class index)
-        Rd(s->in, &w, 2, &c3);
+        unsigned indexSize = 2;  // src: GUESS (low) (read size for class index)
+        Rd(s->in, &w, 2, &indexSize);
         if (w & 0x8000) {
             nullable = true;
             w &= 0x7fff;

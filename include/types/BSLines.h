@@ -127,7 +127,7 @@ struct BSLines : public BSGeometry {
     SKD_METHOD void Destruct();                         // sub_141570c50
     SKD_METHOD BSLines* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141570cb0
     SKD_METHOD __int64 CopyMembers_141570b30(Struct_140efc040* dst /* src: GUESS (low) */, NiCloningProcess* extra /* src: GUESS (low) */); // sub_141570b30
-    SKD_METHOD void* CreateClone_1415709f0(NiCloningProcess* a2); // sub_1415709f0
+    SKD_METHOD void* CreateClone_1415709f0(NiCloningProcess* cloningProcess /* src: GUESS (high) */); // sub_1415709f0
 };
 
 static_assert(sizeof(BSLines) == 0x160, "BSLines layout");

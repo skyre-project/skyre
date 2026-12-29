@@ -107,9 +107,10 @@ ActorMediator* ActorMediator::DeletingDtor(unsigned int flags /* src: GUESS (med
 }
 
 // sub_1406dfbc0  name: ActorMediator::DoAction  // src: LE_MAP (?DoAction@ActorMediator@@QAE_NAAVBGSActionData@@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406dfbc0 -- evaluate visibility/registration for ref param_2; on a successful show, bind
 //   its two cached BSFixedStrings (thread-safe-static default) and run the show vcall (vtbl+0x28).
-unsigned long long ActorMediator::DoAction(TESActionData* ref /* src: GUESS (medium) */, unsigned long long unused3 /* src: GUESS (low) */, BGSActionData* arg4 /* src: GUESS (low) */) {
+unsigned long long ActorMediator::DoAction(TESActionData* ref /* src: GUESS (medium) */, unsigned long long unused3 /* src: GUESS (low) */, BGSActionData* actionData /* src: GUESS (low) */) {
     SKD_FN(1406dfbc0);
     if (ref->source != nullptr) {
         unsigned char ownedResult = IAnimationGraphManagerHolder_HasAnimationGraphManager((IAnimationGraphManagerHolder*)((long long)ref->source + 0x38));  // src: GUESS (medium)
@@ -129,7 +130,7 @@ unsigned long long ActorMediator::DoAction(TESActionData* ref /* src: GUESS (med
     unsigned char result = 0;  // src: GUESS (medium)
     if (!ok) {
         if ((*(unsigned char*)&ref->flags & 1) == 0)
-            ActorStateManager_SetStates(g_ActorMediator_ptr, (long long*)ref, 0, (unsigned long long)arg4);
+            ActorStateManager_SetStates(g_ActorMediator_ptr, (long long*)ref, 0, (unsigned long long)actionData);
         return result;
     }
 
@@ -146,7 +147,7 @@ unsigned long long ActorMediator::DoAction(TESActionData* ref /* src: GUESS (med
         ref->flags &= 0xfffffffc;
         // thread-local epoch slot used by the thread-safe static guard
         int* epoch = (int*)(*(long long*)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8) + 0x2a08);  // src: GUESS (low)
-        char s10[8];  // src: GUESS (low)
+        char firstEventName[8];  // src: GUESS (low)
         if (*epoch < PathFollowerStatePlayIdle_LoadGame_guard) {
             _Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
             if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
@@ -155,10 +156,10 @@ unsigned long long ActorMediator::DoAction(TESActionData* ref /* src: GUESS (med
                 _Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
             }
         }
-        BSFixedString_ctor_b1040(s10, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
-        BSFixedString_assign_b11e0(&ref->animEvent, s10);
-        BSFixedString_Release(s10);
-        char s18[8];  // src: GUESS (low)
+        BSFixedString_ctor_b1040(firstEventName, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+        BSFixedString_assign_b11e0(&ref->animEvent, firstEventName);
+        BSFixedString_Release(firstEventName);
+        char secondEventName[8];  // src: GUESS (low)
         if (*epoch < PathFollowerStatePlayIdle_LoadGame_guard) {
             _Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
             if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
@@ -167,9 +168,9 @@ unsigned long long ActorMediator::DoAction(TESActionData* ref /* src: GUESS (med
                 _Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
             }
         }
-        BSFixedString_ctor_b1040(s18, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
-        BSFixedString_assign_b11e0(&ref->targetAnimEvent, s18);
-        BSFixedString_Release(s18);
+        BSFixedString_ctor_b1040(secondEventName, &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
+        BSFixedString_assign_b11e0(&ref->targetAnimEvent, secondEventName);
+        BSFixedString_Release(secondEventName);
         return ((unsigned long long (*)(void*))(*(TESActionData_vtbl**)ref)->Process)(ref);
     }
     return result;

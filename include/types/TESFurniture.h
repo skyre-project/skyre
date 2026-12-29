@@ -161,7 +161,7 @@ struct TESFurniture : public TESObjectACTI {
     SKD_METHOD unsigned SetEntryPointValue(unsigned key /* src: GUESS (high) */, unsigned long long val /* src: GUESS (high) */); // sub_14026ee20
     SKD_METHOD unsigned SetEntryAuxByKey(unsigned key /* src: GUESS (medium) */, unsigned aux /* src: GUESS (medium) */); // sub_14026efc0
     SKD_METHOD int GetAvailableEntryPoints(Struct_14026f100* form /* src: GUESS (medium) */, int key /* src: GUESS (medium) */); // sub_14026f100
-    SKD_METHOD void Visualize(NiObjectNET* a2 /* src: GUESS (medium) */);               // sub_14026f900
+    SKD_METHOD void Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */);               // sub_14026f900
     SKD_METHOD long long UpdateKeywordCacheFlag();      // sub_14026fc90
     SKD_METHOD bool QMustExitToTalk();                  // sub_14026e6e0
     SKD_METHOD bool IsSpecial();                        // sub_14026e700

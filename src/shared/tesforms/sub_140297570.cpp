@@ -46,6 +46,7 @@ __forceinline float Dist2(const float* r, const float* c) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_140297570(clib::BSTScatterTableBody* refSet /* src: GUESS (medium) */, Query* query /* src: GUESS (medium) */) {
     Entry* it = 0;  // src: GUESS (medium) (current bucket entry)
     Entry* endEntry = 0;  // src: GUESS (medium) (one past last entry)
@@ -66,13 +67,13 @@ extern "C" unsigned sub_140297570(clib::BSTScatterTableBody* refSet /* src: GUES
         Struct_140297570_refr* refr = 0;  // src: GUESS (high) (resolved reference)
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &refr);
         if (refr) {
-            float r1 = query->radius;  // src: GUESS (medium) (first sphere radius)
-            if (r1 == FLT_MAX || Dist2((float*)refr, query->centre) < r1 * r1) {
-                float r2 = query->radius2;  // src: GUESS (medium) (second sphere radius)
-                const float* c1 = query->centre;  // src: GUESS (medium) (first sphere centre)
-                const float* c2 = query->centre2;  // src: GUESS (medium) (second sphere centre)
-                if (r2 == FLT_MAX || (r1 == r2 && c2[0] == c1[0] && c2[1] == c1[1] && c2[2] == c1[2]) ||
-                    Dist2((float*)refr, c2) < r2 * r2) {
+            float firstRadius = query->radius;  // src: GUESS (medium) (first sphere radius)
+            if (firstRadius == FLT_MAX || Dist2((float*)refr, query->centre) < firstRadius * firstRadius) {
+                float secondRadius = query->radius2;  // src: GUESS (medium) (second sphere radius)
+                const float* firstCentre = query->centre;  // src: GUESS (medium) (first sphere centre)
+                const float* secondCentre = query->centre2;  // src: GUESS (medium) (second sphere centre)
+                if (secondRadius == FLT_MAX || (firstRadius == secondRadius && secondCentre[0] == firstCentre[0] && secondCentre[1] == firstCentre[1] && secondCentre[2] == firstCentre[2]) ||
+                    Dist2((float*)refr, secondCentre) < secondRadius * secondRadius) {
                     if (!query->filter || query->filter((float*)refr, query->ctx))
                         result = 0;
                 }

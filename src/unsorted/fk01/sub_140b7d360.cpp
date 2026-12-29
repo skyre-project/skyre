@@ -16,10 +16,11 @@ struct Struct_140b7d360_p {
 static_assert(sizeof(Struct_140b7d360_p) == 0xC, "Struct_140b7d360_p layout");
 }
 
-extern "C" hkpContactPointProperties* /* src: LE_MAP */ sub_140b7d360(hkpSimpleConstraintContactMgr* a1, uint16_t a2) {
-    uint16_t v = ((const uint8_t*)a1->contactConstraintData.idMgrA.values.data)[a2];
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpContactPointProperties* /* src: LE_MAP */ sub_140b7d360(hkpSimpleConstraintContactMgr* contactManager /* src: GUESS (medium) */, uint16_t pointIndex /* src: GUESS (medium) */) {
+    uint16_t v = ((const uint8_t*)contactManager->contactConstraintData.idMgrA.values.data)[pointIndex];
     if (v == 0xFF)
         return nullptr;
-    Struct_140b7d360_p* p = (Struct_140b7d360_p*)a1->contactConstraintData.atom;
+    Struct_140b7d360_p* p = (Struct_140b7d360_p*)contactManager->contactConstraintData.atom;
     return (hkpContactPointProperties*)(&((char*)p)[32ULL * p->unk06 + 0x30] + (int16_t)v * (int)p->unk0A);
 }

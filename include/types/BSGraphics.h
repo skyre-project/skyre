@@ -29,7 +29,7 @@ struct BSGraphics {
     static SKD_METHOD void InitializeGlobalTables();    // sub_1402a6af0
     static SKD_METHOD void SetupBufferedScreenshot(void* slot__p, unsigned int mode /* src: GUESS (low) */); // sub_140665d30
     static SKD_METHOD long Create3DTexture(char* table /* src: GUESS (medium) */, unsigned slot /* src: GUESS (medium) */, long long reserved /* src: GUESS (low) */, int width /* src: GUESS (medium) */, int height /* src: GUESS (medium) */, int depth /* src: GUESS (medium) */, int usage /* src: GUESS (medium) */, int format /* src: GUESS (medium) */); // sub_14100abb0
-    static SKD_METHOD void UpdatePerFrameConstants(long long a1, char a2); // sub_14100ae80
+    static SKD_METHOD void UpdatePerFrameConstants(long long a1, char flags /* src: GUESS (medium) */); // sub_14100ae80
     static SKD_METHOD void* CreateGeometryBuffers(void* ctx__p, NiStream* stream /* src: GUESS (medium) */, size_t stride /* src: GUESS (low) */, int count /* src: GUESS (low) */, unsigned int dataCount /* src: GUESS (low) */); // sub_14100b530
     static SKD_METHOD BSGraphicsBufferPairRecord* CreateVertexIndexBuffers(void* owner__p, const void* vertexSrc /* src: GUESS (medium) */, unsigned int vertexBytes /* src: GUESS (medium) */, __int64 userData /* src: GUESS (low) */, const void* indexSrc /* src: GUESS (medium) */, unsigned int indexCount /* src: GUESS (medium) */); // sub_14100b770
     static SKD_METHOD void SetPixelShader(void* unused /* src: GUESS (high) */, void* target__p); // sub_141010290

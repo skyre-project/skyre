@@ -151,6 +151,7 @@ extern "C" unsigned int FindFirstCollisionNode(NiRefObject* a, void* b);  // 141
 extern "C" int DoFindBones_call(BSTreeNode* a, void* arr);  // 1414e9ae0
 
 // sub_140440330  name: UpdateBranchAnimations_Impl  // src: LE_MAP (?UpdateBranchAnimations_Impl@@YAXPAVBSTreeNode@@ABUOBJ_TREE@@PBUBoneData@@PBVNiMatrix3@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140440330: per-particle orientation update. For each particle i in [a1.+0x174, min(a1.+0x1b0,
 // start+count)): builds a quaternion from two sub_140ef8a60 axis rotations (angle scaled by a
 // sine-table wobble through sub_14043fdb0), converts it to a 3x3 rotation matrix and multiplies it
@@ -177,27 +178,27 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
     if (limit < end)
         end = limit;
     float Ca = g_BSTreeManager_UpdateTreeAnimations_float, Cb = g_BSTreeManager_UpdateTreeAnimations_float_2, Cc = g_BSTreeManager_UpdateTreeAnimations_float_3;
-    float v13 = ((Ca * this->world.rotate.entry[0][1]) + (Cb * this->world.rotate.entry[1][1])) + (Cc * this->world.rotate.entry[2][1]);
-    float v14 = ((Cb * this->world.rotate.entry[1][0]) + (Ca * this->world.rotate.entry[0][0])) + (Cc * this->world.rotate.entry[2][0]);
-    float v12 = (float)(long long)start;
-    float v74 = v12;
-    float nv13 = -v13;
+    float rotatedDirX = ((Ca * this->world.rotate.entry[0][1]) + (Cb * this->world.rotate.entry[1][1])) + (Cc * this->world.rotate.entry[2][1]);
+    float rotatedDirY = ((Cb * this->world.rotate.entry[1][0]) + (Ca * this->world.rotate.entry[0][0])) + (Cc * this->world.rotate.entry[2][0]);
+    float startFloat = (float)(long long)start;
+    float indexFloat = startFloat;
+    float negRotatedDirX = -rotatedDirX;
     if (start < end) {
-        u64 v16 = 8ull * start;
-        float* v17 = (float*)&((Struct_140440330_particles_el*)particles)[start].unk30[0];
-        unsigned v18 = end - start;
+        u64 matrixOffset = 8ull * start;
+        float* particleSlot = (float*)&((Struct_140440330_particles_el*)particles)[start].unk30[0];
+        unsigned remaining = end - start;
         const float K0 = ((Struct_140440330_DAT_1420b0a80*)bTreesReceiveShadows_Display)->unk10;
         const float K1 = ((Struct_140440330_DAT_1420b0a80*)bTreesReceiveShadows_Display)->unk14;
         const float K2 = ((Struct_140440330_DAT_1420b0a80*)bTreesReceiveShadows_Display)->unk18;
         do {
-            unsigned idx = *(unsigned*)v17;
+            unsigned idx = *(unsigned*)particleSlot;
             float* M = (float*)&((Struct_140440330_matrixTable_el*)matrixTable)[idx];
-            float v80[4], v79[4];
-            v80[0] = ((K0 * M[0]) + (K1 * M[1])) + (K2 * M[2]);
-            v80[1] = ((K1 * M[4]) + (K0 * M[3])) + (K2 * M[5]);
-            v80[2] = ((K1 * M[7]) + (K0 * M[6])) + (K2 * M[8]);
-            float px = v17[-3];
-            float py = v17[-2];
+            float coeffRow[4], v79[4];
+            coeffRow[0] = ((K0 * M[0]) + (K1 * M[1])) + (K2 * M[2]);
+            coeffRow[1] = ((K1 * M[4]) + (K0 * M[3])) + (K2 * M[5]);
+            coeffRow[2] = ((K1 * M[7]) + (K0 * M[6])) + (K2 * M[8]);
+            float px = particleSlot[-3];
+            float py = particleSlot[-2];
             float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((px * px) + (py * py))));
             float nx, ny;
             if (len > 0.000001f) {
@@ -208,10 +209,10 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
                 nx = 0.0f;
                 ny = 0.0f;
             }
-            v79[0] = (nv13 * M[0]) + (v14 * M[1]);
-            v79[1] = (v14 * M[4]) + (nv13 * M[3]);
-            v79[2] = (v14 * M[7]) + (nv13 * M[6]);
-            float d = (v14 * nx) + (v13 * ny);
+            v79[0] = (negRotatedDirX * M[0]) + (rotatedDirY * M[1]);
+            v79[1] = (rotatedDirY * M[4]) + (negRotatedDirX * M[3]);
+            v79[2] = (rotatedDirY * M[7]) + (negRotatedDirX * M[6]);
+            float d = (rotatedDirY * nx) + (rotatedDirX * ny);
             float t;
             if (!(params[4] < params[3]) && !(params[4] > params[3])) {
                 t = params[4];
@@ -223,27 +224,27 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
                 t = Min(t, params[4]);
             }
             float sel = (d > 0.0f) ? params[6] : params[7];
-            float a25 = params[5];
-            int ti = (int)(v12 * 81.487328f) & 0x1ff;
-            float v33 = (g_UpdateBranchAnimations_Impl_data[ti] + this->runningTime) * timeScale;
-            float r1 = GetWindNoise(v33 * sel, 2);
-            float r2 = GetWindNoise(v33 * params[8], 2);
+            float scaleMax = params[5];
+            int ti = (int)(startFloat * 81.487328f) & 0x1ff;
+            float phase = (g_UpdateBranchAnimations_Impl_data[ti] + this->runningTime) * timeScale;
+            float noiseA = GetWindNoise(phase * sel, 2);
+            float noiseB = GetWindNoise(phase * params[8], 2);
             Vec4 outA, outB;
-            NiQuaternion_ctor_f8a60(outA.f, r1 * t, v79);
-            NiQuaternion_ctor_f8a60(outB.f, r2 * a25, v80);
+            NiQuaternion_ctor_f8a60(outA.f, noiseA * t, v79);
+            NiQuaternion_ctor_f8a60(outB.f, noiseB * scaleMax, coeffRow);
             __m128 quat;
             NiQuaternion_Slerp(&quat, _mm_cvtss_f32(_mm_andnot_ps(_mm_set_ss(-0.0f), _mm_set_ss(d))), outB.f, outA.f);
-            float q0 = ((float*)&quat)[0], q1 = ((float*)&quat)[1], q2 = ((float*)&quat)[2], q3 = ((float*)&quat)[3];
+            float quatFirst = ((float*)&quat)[0], q1 = ((float*)&quat)[1], q2 = ((float*)&quat)[2], q3 = ((float*)&quat)[3];
             float a = q1 * 2.0f, b = q3 * 2.0f, c = q2 * 2.0f;
-            float A11 = q1 * a, A01 = q0 * a, A33 = q3 * b, A13 = q1 * b, A22 = q2 * c;
-            float A23 = q2 * b, A02 = q0 * c, A12 = q1 * c, A03 = q0 * b;
+            float A11 = q1 * a, A01 = quatFirst * a, A33 = q3 * b, A13 = q1 * b, A22 = q2 * c;
+            float A23 = q2 * b, A02 = quatFirst * c, A12 = q1 * c, A03 = quatFirst * b;
             float ra = 1.0f - (A33 + A22);
             float rb = 1.0f - (A33 + A11);
             float rc = 1.0f - (A22 + A11);
             float p = A13 + A02, q = A13 - A02, s = A12 - A03, u = A12 + A03, v = A23 + A01, w = A23 - A01;
-            float N0 = v17[-12], N1 = v17[-11], N2 = v17[-10], N3 = v17[-9], N4 = v17[-8];
-            float N5 = v17[-7], N6 = v17[-6], N7 = v17[-5], N8 = v17[-4];
-            float* out = (float*)(*(char**)((char*)(*(void**)&this->branchBones) + v16) + 0x48);
+            float N0 = particleSlot[-12], N1 = particleSlot[-11], N2 = particleSlot[-10], N3 = particleSlot[-9], N4 = particleSlot[-8];
+            float N5 = particleSlot[-7], N6 = particleSlot[-6], N7 = particleSlot[-5], N8 = particleSlot[-4];
+            float* out = (float*)(*(char**)((char*)(*(void**)&this->branchBones) + matrixOffset) + 0x48);
             float M8 = ((N5 * v) + (N2 * q)) + (N8 * rc);
             out[0] = ((N0 * ra) + (N3 * s)) + (N6 * p);
             out[1] = ((N4 * s) + (N1 * ra)) + (N7 * p);
@@ -255,21 +256,22 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
             out[7] = ((N4 * v) + (N1 * q)) + (N7 * rc);
             out[8] = M8;
             result = *(unsigned*)&M8;
-            v17 += 13;
-            v16 += 8;
-            v74 = v74 + 1.0f;
-            v12 = v74;
-            --v18;
-        } while (v18);
+            particleSlot += 13;
+            matrixOffset += 8;
+            indexFloat = indexFloat + 1.0f;
+            startFloat = indexFloat;
+            --remaining;
+        } while (remaining);
     }
     return result;
 }
 
 // sub_1414e8b50  name: BSTreeNode::CreateClone  // src: FO4_PDB (BSTreeNode::CreateClone, vttail_end sim 0.80)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Lazy-init singleton alloc+construct, copy 3 fields from a1 into new object, return it.
 NiObject* BSTreeNode::CreateClone(void* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(1414e8b50);
-    unsigned long long arg2 = (unsigned long long)arCloneData;
+    unsigned long long cloneData = (unsigned long long)arCloneData;
     BSTreeNode* newNode;  // src: GUESS (medium)
     try {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -279,7 +281,7 @@ NiObject* BSTreeNode::CreateClone(void* arCloneData /* name src: FO4_PDB */) {
             newNode = mem->Construct();  // placement-construct a node in the block; src: GUESS (low)
         else
             newNode = 0;
-        ((void (*)(char*, char*, unsigned long long))&sub_1414e8810)((char*)this, (char*)newNode, arg2);
+        ((void (*)(char*, char*, unsigned long long))&sub_1414e8810)((char*)this, (char*)newNode, cloneData);
         BSTArray_BSTreeBone_Assign(&this->trunkBones, &newNode->trunkBones);  // src: GUESS (low)
         BSTArray_BSTreeBone_Assign(&this->branchBones, &newNode->branchBones);  // src: GUESS (low)
         // copy the three trailing fields into the new node
@@ -462,12 +464,12 @@ void BSTreeNode::Destruct() {
 
 // sub_1414e93d0  name: BSTreeNode::OnVisible  // src: LE_MAP (by vtable slot, confidence: high: slot 0x34 of NiAVObject; 20 of 20 other functions with a known name in this slot have it)
 // sub_1414e93d0: conditional state-flag update after sub_1414e89d0 ((BSLeafAnimNode*)(size 108))
-void BSTreeNode::OnVisible(BSCullingProcess* context /* src: GUESS (low) */, unsigned long long arg3 /* src: GUESS (low) */) {
+void BSTreeNode::OnVisible(BSCullingProcess* context /* src: GUESS (low) */, unsigned long long cullFlags /* src: GUESS (low) */) {
     SKD_FN(1414e93d0);
     BSCullingProcess* stateSrc = context;  // src: GUESS (low) byte at +0x121 gates the update
     if (!stateSrc->isShadowPass || !bDisableHighTreeShadow_Display ||
         (this->worldBound.center.z - g_Main_DrawWorld_Init_float_7) <= fMaxHeightShadowCastingTrees_Display) {
-        this->BSLeafAnimNode::OnVisible((NiCullingProcess*)context, arg3);
+        this->BSLeafAnimNode::OnVisible((NiCullingProcess*)context, cullFlags);
         NiSwitchNode* switchNode = this->switchNode;  // src: GUESS (medium) child switch node
         if (switchNode) {
             if (switchNode->index > 0) {

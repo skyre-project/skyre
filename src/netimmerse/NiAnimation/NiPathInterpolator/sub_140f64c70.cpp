@@ -17,6 +17,7 @@ __forceinline bool CallBaseIsEqual(__int64 base /* src: GUESS (medium) */, __int
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140f64c70(NiPathInterpolator* self, NiPathInterpolator* pkObject /* name src: FO4_PDB */) {
     if (!CallBaseIsEqual((__int64)self, (__int64)pkObject))
         return false;
@@ -58,25 +59,25 @@ extern "C" bool sub_140f64c70(NiPathInterpolator* self, NiPathInterpolator* pkOb
     if (((*(uint8_t*)&pkObject->flags ^ *(uint8_t*)&self->flags) & 1) != 0)
         return false;
 
-    uint16_t f2 = pkObject->flags;  // src: GUESS (low)
-    uint16_t f1 = self->flags;  // src: GUESS (low)
+    uint16_t rhsFlags = pkObject->flags;  // src: GUESS (low)
+    uint16_t selfFlags = self->flags;  // src: GUESS (low)
 
-    if (((((uint8_t)f2 >> 1) ^ ((uint8_t)f1 >> 1)) & 1) != 0)
+    if (((((uint8_t)rhsFlags >> 1) ^ ((uint8_t)selfFlags >> 1)) & 1) != 0)
         return false;
 
     if (self->bankDir != pkObject->bankDir)
         return false;
 
-    if (((((uint8_t)f2 >> 2) ^ ((uint8_t)f1 >> 2)) & 1) != 0)
+    if (((((uint8_t)rhsFlags >> 2) ^ ((uint8_t)selfFlags >> 2)) & 1) != 0)
         return false;
 
-    if (((((uint8_t)f2 >> 3) ^ ((uint8_t)f1 >> 3)) & 1) != 0)
+    if (((((uint8_t)rhsFlags >> 3) ^ ((uint8_t)selfFlags >> 3)) & 1) != 0)
         return false;
 
-    if (((((uint8_t)f2 >> 4) ^ ((uint8_t)f1 >> 4)) & 1) != 0)
+    if (((((uint8_t)rhsFlags >> 4) ^ ((uint8_t)selfFlags >> 4)) & 1) != 0)
         return false;
 
-    if (((((uint8_t)f2 >> 5) ^ ((uint8_t)f1 >> 5)) & 1) != 0)
+    if (((((uint8_t)rhsFlags >> 5) ^ ((uint8_t)selfFlags >> 5)) & 1) != 0)
         return false;
 
     if (pkObject->maxBankAngle != self->maxBankAngle)
@@ -88,7 +89,7 @@ extern "C" bool sub_140f64c70(NiPathInterpolator* self, NiPathInterpolator* pkOb
     if (self->followAxis != pkObject->followAxis)
         return false;
 
-    if (((((uint8_t)f2 >> 6) ^ ((uint8_t)f1 >> 6)) & 1) != 0)
+    if (((((uint8_t)rhsFlags >> 6) ^ ((uint8_t)selfFlags >> 6)) & 1) != 0)
         return false;
 
     return true;

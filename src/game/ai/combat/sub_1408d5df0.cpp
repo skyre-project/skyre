@@ -54,11 +54,12 @@ struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" CombatPathBuilderOpen* CombatPathBuilderOpen_ctor(void* self, void* refs, void* a2);  // 1408e1620
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" CombatPathBuilderT* sub_1408d5df0(PathingRequest* pathingRequest, Opaque_1408d5df0_a2* arspSolution /* name src: FO4_PDB */) {
     int cleanupFlags = 0;
     void* result;
-    long long v12 = 0, curPathingRequest = 0;
-    long long v16 = 0, heldRequest = 0;
+    long long openHold = 0, curPathingRequest = 0;
+    long long standardHold = 0, heldRequest = 0;
     Struct_1408d5df0_v10* copy;
     Struct_1408d5df0_v10* releasedRequest;
 
@@ -69,19 +70,19 @@ extern "C" CombatPathBuilderT* sub_1408d5df0(PathingRequest* pathingRequest, Opa
         if (result) {
             heldRequest = (long long)pathingRequest;
             _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
-            v16 = (long long)pathingRequest;
+            standardHold = (long long)pathingRequest;
             _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
             cleanupFlags = 3;
-            ((CombatPathBuilderStandard*)result)->Construct(&v16, (volatile long**)arspSolution);
+            ((CombatPathBuilderStandard*)result)->Construct(&standardHold, (volatile long**)arspSolution);
             *(void**)result = CombatPathBuilderT_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard_CombatPa_vftable;
         } else {
             result = 0;
         }
         if ((cleanupFlags & 2) != 0) {
             cleanupFlags &= ~2;
-            copy = (Struct_1408d5df0_v10*)v16;
-            if (v16) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d5df0_v16*)v16)->unk08, -1) == 1)
+            copy = (Struct_1408d5df0_v10*)standardHold;
+            if (standardHold) {
+                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d5df0_v16*)standardHold)->unk08, -1) == 1)
                     ((PolymorphicObject*)copy)->DeletingDtor(1);
             }
         }
@@ -97,19 +98,19 @@ extern "C" CombatPathBuilderT* sub_1408d5df0(PathingRequest* pathingRequest, Opa
         if (result) {
             curPathingRequest = (long long)pathingRequest;
             _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
-            v12 = (long long)pathingRequest;
+            openHold = (long long)pathingRequest;
             _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
             cleanupFlags = 0xC;
-            CombatPathBuilderOpen_ctor(result, &v12, arspSolution);
+            CombatPathBuilderOpen_ctor(result, &openHold, arspSolution);
             *(void**)result = CombatPathBuilderT_CombatPathBuilderOpen_CombatPathingGoalPolicyFindCover_CombatPathi_vftable;
         } else {
             result = 0;
         }
         if ((cleanupFlags & 8) != 0) {
             cleanupFlags &= ~8;
-            copy = (Struct_1408d5df0_v10*)v12;
-            if (v12) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d5df0_v16*)v12)->unk08, -1) == 1)
+            copy = (Struct_1408d5df0_v10*)openHold;
+            if (openHold) {
+                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d5df0_v16*)openHold)->unk08, -1) == 1)
                     ((PolymorphicObject*)copy)->DeletingDtor(1);
             }
         }

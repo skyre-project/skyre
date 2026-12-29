@@ -51,7 +51,7 @@ struct BSImagespaceShaderDepthOfFieldMaskedFogged : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderDepthOfFieldMaskedFogged* Destruct_141508240(unsigned int flags /* src: GUESS (medium) */); // sub_141508240
-    SKD_METHOD void** GetShaderMacros_14150a0a0(void** a2); // sub_14150a0a0
+    SKD_METHOD void** GetShaderMacros_14150a0a0(void** macroTable /* src: GUESS (high) */); // sub_14150a0a0
 };
 
 static_assert(sizeof(BSImagespaceShaderDepthOfFieldMaskedFogged) == 0x1A8, "BSImagespaceShaderDepthOfFieldMaskedFogged layout");

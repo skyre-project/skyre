@@ -124,19 +124,20 @@ struct ScriptValue {
 }
 
 // sub_140a58f50  name: BSScript::NativeFunction1<TESObjectREFR,void,TESForm *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140a58f50: vfunc dispatch on a1+0x50 with flag result, then Variant temp copy-out and release
 // body: MUDCRAB (bsscript/NativeFunction1_a58f50.cpp)
 bool NativeFunction1::CallWithResult(unsigned* owner /* src: GUESS (low) */, unsigned long long ctx /* src: GUESS (low) */, unsigned int kind /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* slot__p /* src: GUESS (low) */) {
     SKD_FN(140a58f50);
     BSScript__StackFrame* slot = (BSScript__StackFrame*)slot__p;
     unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)slot->parent, (unsigned long long)slot);
-    long long arg0 = ((long long (*)(void*, int, unsigned, unsigned long long))BSScript_TypeTraits_TESForm_GetFromStackFrame)(slot, 0, page, ctx);
+    long long form = ((long long (*)(void*, int, unsigned, unsigned long long))BSScript_TypeTraits_TESForm_GetFromStackFrame)(slot, 0, page, ctx);
     typedef void (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;
     bool success = true;
     void* base = (void*)((long long (*)(unsigned*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((unsigned*)owner, (void*)ctx);
     if (base) {
-        callback((void*)ctx, kind, base, arg0);
+        callback((void*)ctx, kind, base, form);
     } else {
         success = false;
     }

@@ -24,14 +24,15 @@ TESCameraState* TESCameraState::DeletingDtor(unsigned int flags /* src: GUESS (h
 }
 
 // sub_14024a090  name: TESCameraState::Update  // src: COMMONLIB (vtable slot 0x3: virtual void Update(BSTSmartPointer<TESCameraState>& a_nextState))
-// Reset intrusive ref-counted pointer at *a2, deleting via vfunc[0](obj, 1) when refcount hits 0.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Reset intrusive ref-counted pointer at *nextState, deleting via vfunc[0](obj, 1) when refcount hits 0.
 void TESCameraState::Update_14024a090(void* a2__p) {
     SKD_FN(14024a090);
-    RefObj** a2 = (RefObj**)a2__p;
+    RefObj** nextState = (RefObj**)a2__p;
     (void)this;
-    RefObj* obj = *a2;
+    RefObj* obj = *nextState;
     if (obj) {
-        *a2 = nullptr;
+        *nextState = nullptr;
         if (_InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
             ((PolymorphicObject*)obj)->DeletingDtor(1);
         }

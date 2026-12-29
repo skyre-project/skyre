@@ -166,10 +166,10 @@ NiTriShapeData* NiTriShapeData::Construct_140f17410(int unk2 /* src: GUESS (low)
 
 // sub_140f174a0  name: NiTriShapeData::NiTriShapeData  // src: FO4_PDB (order: between 140f17410 and 140f17520; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 123, here 112)
 // sub_140f174a0: NiTriShapeData ctor wrapper; base init via sub_140f1efc0, sets vtable, +0x70 = 3*a6, +0x78 = a7.
-NiTriShapeData* NiTriShapeData::Construct_140f174a0(int flags /* src: GUESS (low) */, NiPoint3* a3 /* src: GUESS (low) */, void* a4 /* src: GUESS (low) */, void* a5 /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */) {
+NiTriShapeData* NiTriShapeData::Construct_140f174a0(int flags /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, void* colors /* src: GUESS (low) */, void* texcoords /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */) {
     SKD_FN(140f174a0);
     // base ctor is NiTriBasedGeomData::NiTriBasedGeomData (sub_140f1efc0)
-    this->Construct_140f1efc0(flags, a3, 0, a4, a5, (unsigned short)(a5 != 0), 0, (unsigned short)triangleCount);  // src: GUESS (low)
+    this->Construct_140f1efc0(flags, vertices, 0, colors, texcoords, (unsigned short)(texcoords != 0), 0, (unsigned short)triangleCount);  // src: GUESS (low)
     (*(void**)this) = NiTriShapeData_vftable;
     this->triListLength = 3 * triangleCount;  // 3 indices per triangle
     this->pusTriList = triList;
@@ -177,10 +177,10 @@ NiTriShapeData* NiTriShapeData::Construct_140f174a0(int flags /* src: GUESS (low
 }
 
 // sub_140f17520  name: NiTriShapeData::NiTriShapeData  // src: FO4_PDB (order: between 140f172f0 and 140f177f0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 129, here 123)
-NiTriShapeData* NiTriShapeData::Construct_140f17520(int arg2 /* src: GUESS (low) */, NiPoint3* arg3 /* src: GUESS (low) */, NiPoint3* arg4 /* src: GUESS (low) */, void* arg5 /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int triCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */) {
+NiTriShapeData* NiTriShapeData::Construct_140f17520(int flags /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, NiPoint3* normals /* src: GUESS (low) */, void* texcoords /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int triCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */) {
     SKD_FN(140f17520);
-    // nz flag is set when arg5 is non-null; the 0 in the z slot is passed unchanged
-    this->Construct_140f1efc0(arg2, arg3, arg4, nullptr, arg5, (unsigned short)(arg5 != 0), arg6, (unsigned short)triCount);
+    // nz flag is set when texcoords is non-null; the 0 in the z slot is passed unchanged
+    this->Construct_140f1efc0(flags, vertices, normals, nullptr, texcoords, (unsigned short)(texcoords != 0), arg6, (unsigned short)triCount);
     (*(void**)this) = NiTriShapeData_vftable;
     this->triListLength = 3 * triCount;
     this->pusTriList = triList;
@@ -189,9 +189,9 @@ NiTriShapeData* NiTriShapeData::Construct_140f17520(int arg2 /* src: GUESS (low)
 
 // sub_140f175b0  name: NiTriShapeData::NiTriShapeData  // src: FO4_PDB (order: between 140f172f0 and 140f177f0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 115, here 109)
 // sub_140f175b0: NiTriShapeData ctor -- base init via sub_140f1efc0, sets vtable, count (3*a5) at +0x70, a6 at +0x78.
-NiTriShapeData* NiTriShapeData::Construct_140f175b0(int arg2 /* src: GUESS (low) */, NiPoint3* arg3 /* src: GUESS (low) */, void* geomData /* src: GUESS (low) */, int count /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */) {
+NiTriShapeData* NiTriShapeData::Construct_140f175b0(int flags /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, void* geomData /* src: GUESS (low) */, int count /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */) {
     SKD_FN(140f175b0);
-    this->Construct_140f1efc0(arg2, arg3, nullptr, nullptr, geomData, geomData != 0, 0, count);  // src: GUESS (low)
+    this->Construct_140f1efc0(flags, vertices, nullptr, nullptr, geomData, geomData != 0, 0, count);  // src: GUESS (low)
     (*(void**)this) = NiTriShapeData_vftable;
     this->triListLength = 3 * count;  // triangle index count = 3 per tri
     this->pusTriList = triList;
@@ -221,9 +221,9 @@ NiTriShapeData* NiTriShapeData::Construct_140f176a0(int flags /* src: GUESS (low
 
 // sub_140f17710  name: NiTriShapeData::NiTriShapeData  // src: FO4_PDB (order: between 140f172f0 and 140f177f0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 108, here 102)
 // sub_140f17710: NiTriShapeData-style ctor; init base, set vtable, store 3*triangleCount at +0x70 and triList at +0x78; returns this.
-NiTriShapeData* NiTriShapeData::Construct_140f17710(int flags /* src: GUESS (low) */, NiPoint3* a3 /* src: GUESS (low) */, NiPoint3* a4 /* src: GUESS (low) */, int a5 /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, long long triList /* src: GUESS (medium) */) {
+NiTriShapeData* NiTriShapeData::Construct_140f17710(int flags /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, NiPoint3* normals /* src: GUESS (low) */, int a5 /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, long long triList /* src: GUESS (medium) */) {
     SKD_FN(140f17710);
-    this->Construct_140f1efc0(flags, a3, a4, 0, 0, 0, a5, (unsigned short)triangleCount);
+    this->Construct_140f1efc0(flags, vertices, normals, 0, 0, 0, a5, (unsigned short)triangleCount);
     (*(void**)this) = NiTriShapeData_vftable;  // vtable pointer lives at offset 0
     this->triListLength = 3 * triangleCount;  // 3 indices per triangle
     this->pusTriList = (void*)triList;  // same 8-byte store as before
@@ -277,6 +277,7 @@ NiTriShapeData* NiTriShapeData::DeletingDtor(unsigned int flags /* src: GUESS (m
 }
 
 // sub_140f1f0a0  name: NiTriShapeData::CalculateNormals  // src: GAMEBRYO_SRC (NiTriBasedGeomData virtual CalculateNormals, NiTriShapeData override; slot 0x29 of vtbl_141a4eb30)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned long long NiTriShapeData::CalculateNormals_140f1f0a0() {
     SKD_FN(140f1f0a0);
     this->CreateNormals(1);
@@ -287,19 +288,19 @@ unsigned long long NiTriShapeData::CalculateNormals_140f1f0a0() {
     if (nTri) {
         u64 left = nTri;
         do {
-            u64 i1 = tri[1];
-            u64 i2 = tri[2];
-            u64 i0 = tri[0];
+            u64 secondVertex = tri[1];
+            u64 thirdVertex = tri[2];
+            u64 firstVertex = tri[0];
             tri += 3;
-            float* p0 = pos + 3 * i0;
-            float* p1 = pos + 3 * i1;
-            float* p2 = pos + 3 * i2;
-            float e2y = p2[1] - p1[1];
-            float e2z = p2[2] - p1[2];
-            float e1x = p1[0] - p0[0];
-            float e1y = p1[1] - p0[1];
-            float e2x = p2[0] - p1[0];
-            float e1z = p1[2] - p0[2];
+            float* firstPos = pos + 3 * firstVertex;
+            float* secondPos = pos + 3 * secondVertex;
+            float* thirdPos = pos + 3 * thirdVertex;
+            float e2y = thirdPos[1] - secondPos[1];
+            float e2z = thirdPos[2] - secondPos[2];
+            float e1x = secondPos[0] - firstPos[0];
+            float e1y = secondPos[1] - firstPos[1];
+            float e2x = thirdPos[0] - secondPos[0];
+            float e1z = secondPos[2] - firstPos[2];
             float nx = (e2z * e1y) - (e2y * e1z);
             float ny = (e2x * e1z) - (e2z * e1x);
             float nz = (e2y * e1x) - (e2x * e1y);
@@ -325,25 +326,25 @@ unsigned long long NiTriShapeData::CalculateNormals_140f1f0a0() {
             nx *= inv;
             ny *= inv;
             nz *= inv;
-            float* n0 = nrm + 3 * i0;
-            float* n1 = nrm + 3 * i1;
-            float* n2 = nrm + 3 * i2;
-            float t0 = nx + n0[0];
-            float t1 = ny + n0[1];
-            n0[0] = t0;
-            n0[1] = t1;
-            n0[2] = nz + n0[2];
-            t0 = nx + n1[0];
-            t1 = ny + n1[1];
-            n1[0] = t0;
-            n1[1] = t1;
-            n1[2] = nz + n1[2];
-            t0 = nx + n2[0];
-            t1 = ny + n2[1];
-            float t2 = nz + n2[2];
-            n2[0] = t0;
-            n2[1] = t1;
-            n2[2] = t2;
+            float* firstNormal = nrm + 3 * firstVertex;
+            float* secondNormal = nrm + 3 * secondVertex;
+            float* thirdNormal = nrm + 3 * thirdVertex;
+            float sumX = nx + firstNormal[0];
+            float sumY = ny + firstNormal[1];
+            firstNormal[0] = sumX;
+            firstNormal[1] = sumY;
+            firstNormal[2] = nz + firstNormal[2];
+            sumX = nx + secondNormal[0];
+            sumY = ny + secondNormal[1];
+            secondNormal[0] = sumX;
+            secondNormal[1] = sumY;
+            secondNormal[2] = nz + secondNormal[2];
+            sumX = nx + thirdNormal[0];
+            sumY = ny + thirdNormal[1];
+            float sumZ = nz + thirdNormal[2];
+            thirdNormal[0] = sumX;
+            thirdNormal[1] = sumY;
+            thirdNormal[2] = sumZ;
             --left;
         } while (left);
     }
@@ -378,15 +379,15 @@ NiTriShapeData* NiTriShapeData::CreateObject() {
 // Virtual (slot 44 of NiTriShapeData, vtable 141a4eb30); used by code that walks the triangles of old-style NiTriShape geometry
 // (collision / decal / picking on NiTriShape meshes).
 // body: MUDCRAB (gamebryo/nimain/NiTriShapeData_f17880.cpp)
-void NiTriShapeData::GetTriangleIndices_140f17880(unsigned short triangle, unsigned short* i0, unsigned short* i1, unsigned short* i2) {
+void NiTriShapeData::GetTriangleIndices_140f17880(unsigned short triangle, unsigned short* vertexA /* src: GUESS (high) */, unsigned short* vertexB /* src: GUESS (high) */, unsigned short* vertexC /* src: GUESS (high) */) {
     SKD_FN(140f17880);
     unsigned int firstIndex = 3 * triangle;
     unsigned int secondIndex = firstIndex + 1;
     unsigned int thirdIndex = secondIndex + 1;
     const unsigned short* indices = (const unsigned short*)this->pusTriList;
-    *i0 = indices[firstIndex];
-    *i1 = indices[secondIndex];
-    *i2 = indices[thirdIndex];
+    *vertexA = indices[firstIndex];
+    *vertexB = indices[secondIndex];
+    *vertexC = indices[thirdIndex];
 }
 
 // sub_140f17860  name: NiTriShapeData::GetTriList  // src: GUESS (confidence: high) (reads the field at that offset; nothing else happens)

@@ -122,12 +122,12 @@ struct TaskNode {
 
 }  // namespace
 
-extern "C" int sub_1405152e0(Struct_1405137e0* a1, const char* a2, Struct_1405152e0_a3* a3, Struct_1405108c0* a4, int a5, uint64_t* a6) {
+extern "C" int sub_1405152e0(Struct_1405137e0* loaderQueue /* src: GUESS (medium) */, const char* entryPath /* src: GUESS (medium) */, Struct_1405152e0_a3* queuedEntry /* src: GUESS (medium) */, Struct_1405108c0* holderRef /* src: GUESS (medium) */, int queueOffset /* src: GUESS (medium) */, uint64_t* taskHandle /* src: GUESS (medium) */) {
     unsigned int state = 0;
-    int res = sub_140515680(a1, a3, &state);
-    char* old = (char*)a4->unk00;
-    if ((char*)a3 != old) {
-        a4->unk00 = a3;
+    int res = sub_140515680(loaderQueue, queuedEntry, &state);
+    char* old = (char*)holderRef->unk00;
+    if ((char*)queuedEntry != old) {
+        holderRef->unk00 = queuedEntry;
         BSResource_ReleaseEntryRef_14e00((QueuedTerrainDowngradeLink*)old);
     }
     if (state != 1) {
@@ -137,16 +137,16 @@ extern "C" int sub_1405152e0(Struct_1405137e0* a1, const char* a2, Struct_140515
     for (;;) {
         bool allocated = false;
         {
-            FixedStrTemp tmpStr(a2);
+            FixedStrTemp tmpStr(entryPath);
             unsigned int spin1 = 0;
             unsigned int spin2 = 0;
-            int32_t count = a1->unk6168;
+            int32_t count = loaderQueue->unk6168;
             int32_t prevCount;
             int32_t nextCount;
             for (;;) {
                 prevCount = count;
                 nextCount = count ? (count - 1) : 0;
-                count = _InterlockedCompareExchange((volatile long*)&a1->unk6168, nextCount, count);
+                count = _InterlockedCompareExchange((volatile long*)&loaderQueue->unk6168, nextCount, count);
                 if (count == prevCount)
                     break;
                 if (spin2 >= 0x2710) {
@@ -158,7 +158,7 @@ extern "C" int sub_1405152e0(Struct_1405137e0* a1, const char* a2, Struct_140515
             }
 
             if (prevCount) {
-                volatile int64_t* slot = &((volatile int64_t*)(&a1->unk5168))[(uint64_t)(uint32_t)nextCount];
+                volatile int64_t* slot = &((volatile int64_t*)(&loaderQueue->unk5168))[(uint64_t)(uint32_t)nextCount];
                 int64_t ptr = *slot;
                 int64_t prevPtr;
                 for (;;) {
@@ -176,35 +176,35 @@ extern "C" int sub_1405152e0(Struct_1405137e0* a1, const char* a2, Struct_140515
                 }
                 allocated = true;
                 _mm_mfence();
-                a3->unk10 = prevPtr;
+                queuedEntry->unk10 = prevPtr;
                 __assume(prevPtr != 0);
-                new ((void*)prevPtr) TaskNode(a6, (void* const*)&tmpStr.data);
+                new ((void*)prevPtr) TaskNode(taskHandle, (void* const*)&tmpStr.data);
             }
         }
 
         if (allocated) {
-            uint32_t qIdx = (a1->unk120 + (uint32_t)a5) & 7;
-            Struct_1405152e0_q* q = (Struct_1405152e0_q*)((Struct_1405152e0_a1_el*)a1)[(uint64_t)qIdx].unk00;
-            if (a3) {
+            uint32_t qIdx = (loaderQueue->unk120 + (uint32_t)queueOffset) & 7;
+            Struct_1405152e0_q* q = (Struct_1405152e0_q*)((Struct_1405152e0_a1_el*)loaderQueue)[(uint64_t)qIdx].unk00;
+            if (queuedEntry) {
                 while (_InterlockedCompareExchange((volatile long*)&q->unk60, 1, 0) != 0) {
                     Sleep(0);
                 }
                 _mm_mfence();
-                *(char**)q->unk70 = (char*)a3;
-                q->unk70 = &a3->unk18;
+                *(char**)q->unk70 = (char*)queuedEntry;
+                q->unk70 = &queuedEntry->unk18;
                 *(volatile int32_t*)q->unk60 = 0;
                 _mm_mfence();
             }
             return res;
         }
 
-        _m_prefetchw(&a1->unk120);
+        _m_prefetchw(&loaderQueue->unk120);
         int32_t idx;
         do {
-            idx = a1->unk120;
-        } while (_InterlockedCompareExchange((volatile long*)&a1->unk120, (idx + 1) & 7, idx) != idx);
+            idx = loaderQueue->unk120;
+        } while (_InterlockedCompareExchange((volatile long*)&loaderQueue->unk120, (idx + 1) & 7, idx) != idx);
 
-        Struct_1405152e0_q* q = (Struct_1405152e0_q*)((Struct_1405152e0_a1_el*)a1)[(uint64_t)(uint32_t)idx].unk00;
+        Struct_1405152e0_q* q = (Struct_1405152e0_q*)((Struct_1405152e0_a1_el*)loaderQueue)[(uint64_t)(uint32_t)idx].unk00;
         Opaque_1405152e0_head* head = nullptr;
         void** tail = nullptr;
         bool popped = false;
@@ -251,13 +251,13 @@ extern "C" int sub_1405152e0(Struct_1405137e0* a1, const char* a2, Struct_140515
             tail = moreTail;
         }
 
-        ((void* (*)(long long, void**, char**))SortLinkedListByKey_12330)((long long)&q->unk60, (void**)&head, (char**)(&a4));
+        ((void* (*)(long long, void**, char**))SortLinkedListByKey_12330)((long long)&q->unk60, (void**)&head, (char**)(&holderRef));
         Struct_1405152e0_cur* cur = (Struct_1405152e0_cur*)head;
         if (cur) {
             do {
                 Opaque_1405152e0_next* next = (Opaque_1405152e0_next*)cur->unk18;
                 cur->unk18 = nullptr;
-                BSResource_ReleaseQueueEntryRef(a1, cur);
+                BSResource_ReleaseQueueEntryRef(loaderQueue, cur);
                 cur = (Struct_1405152e0_cur*)next;
             } while (cur);
         }

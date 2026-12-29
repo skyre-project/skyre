@@ -140,13 +140,14 @@ struct Obj_140fc0220 {
 }
 
 // sub_140fbfa40  name: BSPSysInheritVelocityModifier::CreateClone  // src: FO4_PDB (BSPSysInheritVelocityModifier::CreateClone, vttail_end sim 0.77)
+// locals: src: GUESS (confidence: high) (named from their use)
 // NiPSysModifier subclass CreateClone (alloc 0x60 under tag 0x42, ctor sub_140fbfec0, CopyMembers)
 NiObject* BSPSysInheritVelocityModifier::CreateClone(void* aw3__p /* src: GUESS (low) */) {
     SKD_FN(140fbfa40);
-    NiCloningProcess* aw3 = (NiCloningProcess*)aw3__p;
+    NiCloningProcess* cloningProcess = (NiCloningProcess*)aw3__p;
     TagScope scope(0x42);  // tag active while the clone is allocated
     Struct_140fbfa40_dst* dst = (Struct_140fbfa40_dst*)(new Obj60());  // src: GUESS (medium) new clone object
-    this->CopyMembers((NiPSysModifier*)dst, aw3);
+    this->CopyMembers((NiPSysModifier*)dst, cloningProcess);
     // trailing three members are copied as raw 32-bit values
     dst->unk54 = *(uint32_t*)&this->chanceToInherit;
     dst->unk58 = *(uint32_t*)&this->velocityMultiplier;

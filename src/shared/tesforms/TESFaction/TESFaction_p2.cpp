@@ -243,10 +243,11 @@ bool TESFaction::Load(TESFile* file /* src: COMMONLIB */) {
 }
 
 // sub_1403b5570  name: TESFaction::RemoveResistArrestTimeStamp  // src: FO4_PDB (TESFaction::RemoveResistArrestTimeStamp; confidence: medium; stands at the same place in 1 paired function; size 0.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 float TESFaction::RemoveResistArrestTimeStamp() {
     SKD_FN(1403b5570);
     char* a = (char*)this;
-    float t1 = *(float*)(DAT_1417f4248);
-    *(float*)(a + 0xf8) = t1;
-    return t1;
+    float timeStamp = *(float*)(DAT_1417f4248);
+    *(float*)(a + 0xf8) = timeStamp;
+    return timeStamp;
 }

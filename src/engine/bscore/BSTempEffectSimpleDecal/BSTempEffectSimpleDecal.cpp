@@ -1027,6 +1027,7 @@ void BSTempEffectSimpleDecal::Finalize3D(NiAVObject* geomNode /* src: GUESS (med
 }
 
 // sub_1404b3210  name: BSTempEffectSimpleDecal::ProcessShapeTriangles  // src: GUESS (confidence: medium) (Method on decal taking BSTriShape; loops triangles, computes face/unpacked normals, feeds per-triang)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404b3210: triangle mesh geometry iteration and normal unpacking
 void BSTempEffectSimpleDecal::ProcessShapeTriangles(BSTriShape* shape /* src: GUESS (medium) */) {
     SKD_FN(1404b3210);
@@ -1081,61 +1082,61 @@ void BSTempEffectSimpleDecal::ProcessShapeTriangles(BSTriShape* shape /* src: GU
     __m128 verts[9];
 
     do {
-        unsigned int i0 = indexBuf[triIndex++];
-        unsigned int i1 = indexBuf[triIndex++];
-        unsigned int i2 = indexBuf[triIndex++];
+        unsigned int vertexIndexA = indexBuf[triIndex++];
+        unsigned int vertexIndexB = indexBuf[triIndex++];
+        unsigned int vertexIndexC = indexBuf[triIndex++];
 
-        unsigned int off0 = i0 * stride;
-        __m128 p0 = _mm_loadu_ps((const float*)(vertexData + off0));
-        unsigned int off1 = i1 * stride;
-        __m128 p1 = _mm_loadu_ps((const float*)(vertexData + off1));
-        unsigned int off2 = i2 * stride;
-        __m128 p2 = _mm_loadu_ps((const float*)(vertexData + off2));
+        unsigned int off0 = vertexIndexA * stride;
+        __m128 vertexPosA = _mm_loadu_ps((const float*)(vertexData + off0));
+        unsigned int off1 = vertexIndexB * stride;
+        __m128 vertexPosB = _mm_loadu_ps((const float*)(vertexData + off1));
+        unsigned int off2 = vertexIndexC * stride;
+        __m128 vertexPosC = _mm_loadu_ps((const float*)(vertexData + off2));
 
-        __m128 d1 = _mm_sub_ps(p1, p0);
-        __m128 d2 = _mm_sub_ps(p2, p0);
-        __m128 s1 = _mm_shuffle_ps(d1, d1, 0xC9);
-        __m128 s2 = _mm_shuffle_ps(d2, d2, 0xD2);
+        __m128 edgeAB = _mm_sub_ps(vertexPosB, vertexPosA);
+        __m128 edgeAC = _mm_sub_ps(vertexPosC, vertexPosA);
+        __m128 shuffledEdgeAB = _mm_shuffle_ps(edgeAB, edgeAB, 0xC9);
+        __m128 shuffledEdgeAC = _mm_shuffle_ps(edgeAC, edgeAC, 0xD2);
         __m128 cross = _mm_and_ps(
             _mm_sub_ps(
-                _mm_mul_ps(s2, s1),
-                _mm_mul_ps(_mm_shuffle_ps(s2, s2, 0xD2), _mm_shuffle_ps(s1, s1, 0xC9))),
+                _mm_mul_ps(shuffledEdgeAC, shuffledEdgeAB),
+                _mm_mul_ps(_mm_shuffle_ps(shuffledEdgeAC, shuffledEdgeAC, 0xD2), _mm_shuffle_ps(shuffledEdgeAB, shuffledEdgeAB, 0xC9))),
             kMask_FFF0_copy4);
 
         dir = cross;
-        indices[0] = i0;
-        indices[1] = i1;
-        indices[2] = i2;
-        verts[0] = p0;
-        verts[1] = p1;
-        verts[2] = p2;
+        indices[0] = vertexIndexA;
+        indices[1] = vertexIndexB;
+        indices[2] = vertexIndexC;
+        verts[0] = vertexPosA;
+        verts[1] = vertexPosB;
+        verts[2] = vertexPosC;
 
         if (normalMask) {
             float scale = kFloat_0p003921569;
             float bias = (*(const float*)&kFloat_1_copy10);
 
-            unsigned int n0 = *(unsigned int*)(normalData + off0);
-            float n0x = (float)(uint8_t)(n0)*scale;
+            unsigned int normalPackedA = *(unsigned int*)(normalData + off0);
+            float n0x = (float)(uint8_t)(normalPackedA)*scale;
             n0x = (n0x + n0x) - bias;
-            float n0y = (float)(uint8_t)(n0 >> 8) * scale;
+            float n0y = (float)(uint8_t)(normalPackedA >> 8) * scale;
             n0y = (n0y + n0y) - bias;
-            float n0z = (float)(uint8_t)(n0 >> 16) * scale;
+            float n0z = (float)(uint8_t)(normalPackedA >> 16) * scale;
             n0z = (n0z + n0z) - bias;
 
-            unsigned int n1 = *(unsigned int*)(normalData + off1);
-            float n1x = (float)(uint8_t)(n1)*scale;
+            unsigned int normalPackedB = *(unsigned int*)(normalData + off1);
+            float n1x = (float)(uint8_t)(normalPackedB)*scale;
             n1x = (n1x + n1x) - bias;
-            float n1y = (float)(uint8_t)(n1 >> 8) * scale;
+            float n1y = (float)(uint8_t)(normalPackedB >> 8) * scale;
             n1y = (n1y + n1y) - bias;
-            float n1z = (float)(uint8_t)(n1 >> 16) * scale;
+            float n1z = (float)(uint8_t)(normalPackedB >> 16) * scale;
             n1z = (n1z + n1z) - bias;
 
-            unsigned int n2 = *(unsigned int*)(normalData + off2);
-            float n2x = (float)(uint8_t)(n2)*scale;
+            unsigned int normalPackedC = *(unsigned int*)(normalData + off2);
+            float n2x = (float)(uint8_t)(normalPackedC)*scale;
             n2x = (n2x + n2x) - bias;
-            float n2y = (float)(uint8_t)(n2 >> 8) * scale;
+            float n2y = (float)(uint8_t)(normalPackedC >> 8) * scale;
             n2y = (n2y + n2y) - bias;
-            float n2z = (float)(uint8_t)(n2 >> 16) * scale;
+            float n2z = (float)(uint8_t)(normalPackedC >> 16) * scale;
             n2z = (n2z + n2z) - bias;
 
             normals[0] = _mm_movelh_ps(_mm_unpacklo_ps(_mm_set_ss(n0x), _mm_set_ss(n0y)), _mm_set_ss(n0z));
@@ -1464,6 +1465,7 @@ void BSTempEffectSimpleDecal::LoadDecal(BGSLoadGameBuffer* stream /* src: GUESS 
 }
 
 // sub_1404b2b90  name: BSTempEffectSimpleDecal::AddPolygon  // src: LE_MAP (?AddPolygon@BSTempEffectSimpleDecal@@QAE_NIPAHPAVNiPoint3@@PBV2@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 7.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // decal: owning decal object; its buffers live at fixed offsets (0x100..0x178)
 // sub_1404b2b90: appends polygon vertices/normals/colors and triangle-fan indices into decal ScrapHeap buffers
 bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (medium) */, int* idxs /* src: GUESS (medium) */, void* pos__p, char* normals /* src: GUESS (medium) */) {
@@ -1533,23 +1535,23 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
                     normBuf[voff + 1] = ny;
                     normBuf[voff + 2] = nz;
 
-                    __m128 c0 = _mm_load_ss((float*)&this->color);
-                    __m128 c1 = _mm_load_ss(&this->color.green);
-                    __m128 c2 = _mm_load_ss(&this->color.blue);
+                    __m128 colorRow = _mm_load_ss((float*)&this->color);
+                    __m128 colorGreen = _mm_load_ss(&this->color.green);
+                    __m128 colorBlue = _mm_load_ss(&this->color.blue);
                     float dot = ny * this->direction2.y + nx * this->direction2.x + nz * this->direction2.z;
                     float lenSq = ny * ny + nx * nx + nz * nz;
                     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
                     float alpha = (dot / len - BSTempEffectSimpleDecal_fDecalEpsilon) * scale;
                     __m128 ca = _mm_max_ss(_mm_set_ss(alpha), zero);
 
-                    c0 = _mm_shuffle_ps(c0, c0, 0xE1);
-                    c0 = _mm_move_ss(c0, c1);
-                    c0 = _mm_shuffle_ps(c0, c0, 0xC6);
-                    c0 = _mm_move_ss(c0, c2);
-                    c0 = _mm_shuffle_ps(c0, c0, 0x27);
-                    c0 = _mm_move_ss(c0, ca);
-                    c0 = _mm_shuffle_ps(c0, c0, 0x39);
-                    _mm_storeu_ps((float*)&((Struct_BSTempEffectSimpleDecal_unk130_el*)this->buildColors)[vidx], c0);
+                    colorRow = _mm_shuffle_ps(colorRow, colorRow, 0xE1);
+                    colorRow = _mm_move_ss(colorRow, colorGreen);
+                    colorRow = _mm_shuffle_ps(colorRow, colorRow, 0xC6);
+                    colorRow = _mm_move_ss(colorRow, colorBlue);
+                    colorRow = _mm_shuffle_ps(colorRow, colorRow, 0x27);
+                    colorRow = _mm_move_ss(colorRow, ca);
+                    colorRow = _mm_shuffle_ps(colorRow, colorRow, 0x39);
+                    _mm_storeu_ps((float*)&((Struct_BSTempEffectSimpleDecal_unk130_el*)this->buildColors)[vidx], colorRow);
 
                     *idxPtr = (int16_t)curVtx;
                     curVtx = (uint16_t)(curVtx + 1);
@@ -1614,23 +1616,23 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
                     normBuf[voff + 1] = ny;
                     normBuf[voff + 2] = nz;
 
-                    __m128 c0 = _mm_load_ss((float*)&this->color);
-                    __m128 c1 = _mm_load_ss(&this->color.green);
-                    __m128 c2 = _mm_load_ss(&this->color.blue);
+                    __m128 colorRow = _mm_load_ss((float*)&this->color);
+                    __m128 colorGreen = _mm_load_ss(&this->color.green);
+                    __m128 colorBlue = _mm_load_ss(&this->color.blue);
                     float dot = ny * this->direction2.y + nx * this->direction2.x + nz * this->direction2.z;
                     float lenSq = ny * ny + nx * nx + nz * nz;
                     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
                     float alpha = (dot / len - BSTempEffectSimpleDecal_fDecalEpsilon) * scale;
                     __m128 ca = _mm_max_ss(_mm_set_ss(alpha), zero);
 
-                    c0 = _mm_shuffle_ps(c0, c0, 0xE1);
-                    c0 = _mm_move_ss(c0, c1);
-                    c0 = _mm_shuffle_ps(c0, c0, 0xC6);
-                    c0 = _mm_move_ss(c0, c2);
-                    c0 = _mm_shuffle_ps(c0, c0, 0x27);
-                    c0 = _mm_move_ss(c0, ca);
-                    c0 = _mm_shuffle_ps(c0, c0, 0x39);
-                    _mm_storeu_ps((float*)&((Struct_BSTempEffectSimpleDecal_unk130_el*)this->buildColors)[vidx], c0);
+                    colorRow = _mm_shuffle_ps(colorRow, colorRow, 0xE1);
+                    colorRow = _mm_move_ss(colorRow, colorGreen);
+                    colorRow = _mm_shuffle_ps(colorRow, colorRow, 0xC6);
+                    colorRow = _mm_move_ss(colorRow, colorBlue);
+                    colorRow = _mm_shuffle_ps(colorRow, colorRow, 0x27);
+                    colorRow = _mm_move_ss(colorRow, ca);
+                    colorRow = _mm_shuffle_ps(colorRow, colorRow, 0x39);
+                    _mm_storeu_ps((float*)&((Struct_BSTempEffectSimpleDecal_unk130_el*)this->buildColors)[vidx], colorRow);
 
                     curVtx = storedVtx;
                     *idxPtr = curVtx;
@@ -1650,17 +1652,17 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
     uint16_t* idxOut = &((uint16_t*)this->buildTriangleIndices)[(int64_t)(curTris * 3)];
     this->planes.basePlaneStates = curTris - 2 + vertLeft;
     if (vertLeft > 2) {
-        uint16_t* p2 = (uint16_t*)(idxPtr + 2);
-        uint16_t* p1 = (uint16_t*)(idxPtr + 1);
+        uint16_t* idxPtrThird = (uint16_t*)(idxPtr + 2);
+        uint16_t* idxPtrSecond = (uint16_t*)(idxPtr + 1);
         u64 triCount = vertLeft - 2;
         u64 outIdx = 0;
         do {
             idxOut[outIdx] = *(uint16_t*)idxPtr;
-            idxOut[outIdx + 1] = *p1;
-            idxOut[outIdx + 2] = *p2;
+            idxOut[outIdx + 1] = *idxPtrSecond;
+            idxOut[outIdx + 2] = *idxPtrThird;
             outIdx += 3;
-            p1 += 2;
-            p2 += 2;
+            idxPtrSecond += 2;
+            idxPtrThird += 2;
         } while (--triCount);
     }
     this->planes.activePlanes = (int16_t)curVtx;

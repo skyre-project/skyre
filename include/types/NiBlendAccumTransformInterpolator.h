@@ -142,7 +142,7 @@ struct NiBlendAccumTransformInterpolator : public NiBlendInterpolator {
     unsigned char _pad_71[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiBlendAccumTransformInterpolator* DeletingDtor(unsigned int a2);       // sub_140f6a130
+    SKD_METHOD NiBlendAccumTransformInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f6a130
     SKD_METHOD long long CreateClone(long long extra /* src: GUESS (low) */);           // sub_140f6a910
     SKD_METHOD long long Init(NiStream* owner /* src: GUESS (medium) */); // sub_140f6ae40
     SKD_METHOD long long Destruct();                    // sub_140f6b010

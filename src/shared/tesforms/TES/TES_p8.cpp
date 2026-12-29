@@ -446,14 +446,15 @@ long long TES::GetLandTexture(float* pos) {
 }
 
 // sub_1401a5a60  name: TES::TestSegmentAboveTerrain  // src: GUESS (confidence: medium) (marches a->b in fixed steps calling GetLandHeight, returns false on dip below ground)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401a5a60 -- march a segment a->b in steps of `step`, querying the ground height under
 // each sample (sub_1401a53d0). Returns true when the segment stays at/above the ground; the
 // last clear sample is written to `out`.
 bool TES::TestSegmentAboveTerrain(float* a /* src: GUESS (medium) */, float* b /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, float step /* src: GUESS (medium) */) {
     SKD_FN(1401a5a60);
     float dy = b[1] - a[1];  // src: GUESS (low)
-    float x0 = a[0];  // src: GUESS (low)
-    float dx = b[0] - x0;  // src: GUESS (low)
+    float startX = a[0];  // src: GUESS (low)
+    float dx = b[0] - startX;  // src: GUESS (low)
     float dz = b[2] - a[2];  // src: GUESS (low)
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));  // src: GUESS (medium) segment length
     float nz;  // src: GUESS (low) per-step z component
@@ -470,13 +471,13 @@ bool TES::TestSegmentAboveTerrain(float* a /* src: GUESS (medium) */, float* b /
     }
     int i = 0;  // src: GUESS (high) loop counter
     float count = len / step;  // src: GUESS (medium) number of steps
-    out[0] = x0;
+    out[0] = startX;
     out[1] = a[1];
     out[2] = a[2];
     dx = dx * step;
     dy = dy * step;
     nz = nz * step;
-    float fx = x0;  // src: GUESS (low) running x of the sample
+    float fx = startX;  // src: GUESS (low) running x of the sample
     if (0 < (int)count) {
         do {
             // step doubles as the ground-height slot that sub_1401a53d0 writes through &step

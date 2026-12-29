@@ -4,6 +4,6 @@
 #include "types/TESNPC.h"
 struct TESNPC;
 
-extern "C" TESNPC* sub_1403cba9c(BGSOverridePackCollection* self, char a2) {
-    return ((TESNPC*)((char*)self - 0x160))->DeletingDtor(a2);
+extern "C" TESNPC* sub_1403cba9c(BGSOverridePackCollection* self, char deleteFlags /* src: GUESS (medium) */) {
+    return ((TESNPC*)((char*)self - 0x160))->DeletingDtor(deleteFlags);
 }

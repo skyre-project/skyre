@@ -332,10 +332,10 @@ long long BSPortalGraphEntry::GetVisibilityFromMap(NiNode* key /* src: GUESS (me
 }
 
 // sub_140fdb1f0  name: BSPortalGraphEntry::~BSPortalGraphEntry  // src: COMMONLIB (vtable slot 0x0: ~BSPortalGraphEntry() override)
-BSPortalGraphEntry* BSPortalGraphEntry::DeletingDtor(unsigned int a2) {
+BSPortalGraphEntry* BSPortalGraphEntry::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fdb1f0);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x140);
     return this;
 }

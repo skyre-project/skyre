@@ -31,6 +31,7 @@ struct LockRel {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409f7bb0(BSTEventSource* self /* src: GUESS (medium) */, __int64 item /* src: GUESS (medium) */) {
     if (!item)
         return;
@@ -42,10 +43,10 @@ extern "C" void sub_1409f7bb0(BSTEventSource* self /* src: GUESS (medium) */, __
     int moveCount;  // src: GUESS (medium) -- elements to shift on removal
     unsigned foundIdx2;  // src: GUESS (medium) -- index in +0x00 array, 0xFFFFFFFF = not found
     unsigned count2;  // src: GUESS (medium) -- element count at +0x10
-    unsigned i2;  // src: GUESS (low) -- loop index
+    unsigned sinkIndex;  // src: GUESS (low) -- loop index
     unsigned foundIdx3;  // src: GUESS (medium) -- index in +0x18 array, 0xFFFFFFFF = not found
     unsigned count3;  // src: GUESS (medium) -- element count at +0x28
-    unsigned i3;  // src: GUESS (low) -- loop index
+    unsigned registerIndex;  // src: GUESS (low) -- loop index
     if (self->notifying) {
         foundIdx = 0xFFFFFFFF;
         count = self->pendingUnregisters.size;
@@ -67,12 +68,12 @@ extern "C" void sub_1409f7bb0(BSTEventSource* self /* src: GUESS (medium) */, __
     } else {
         foundIdx2 = 0xFFFFFFFF;
         count2 = self->sinks.size;
-        i2 = 0;
+        sinkIndex = 0;
         if (count2) {
             while (foundIdx2 == 0xFFFFFFFF) {
-                if (((__int64*)self->sinks.data)[i2] == item)
-                    foundIdx2 = i2;
-                if (++i2 >= count2) {
+                if (((__int64*)self->sinks.data)[sinkIndex] == item)
+                    foundIdx2 = sinkIndex;
+                if (++sinkIndex >= count2) {
                     if (foundIdx2 == 0xFFFFFFFF)
                         goto LABEL_17;
                     break;
@@ -84,12 +85,12 @@ extern "C" void sub_1409f7bb0(BSTEventSource* self /* src: GUESS (medium) */, __
 LABEL_17:
     foundIdx3 = 0xFFFFFFFF;
     count3 = self->pendingRegisters.size;
-    i3 = 0;
+    registerIndex = 0;
     if (count3) {
         while (foundIdx3 == 0xFFFFFFFF) {
-            if (((__int64*)self->pendingRegisters.data)[i3] == item)
-                foundIdx3 = i3;
-            if (++i3 >= count3) {
+            if (((__int64*)self->pendingRegisters.data)[registerIndex] == item)
+                foundIdx3 = registerIndex;
+            if (++registerIndex >= count3) {
                 if (foundIdx3 == 0xFFFFFFFF)
                     goto LABEL_26;
                 break;

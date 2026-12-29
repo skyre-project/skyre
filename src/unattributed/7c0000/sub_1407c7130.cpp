@@ -36,6 +36,7 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" unsigned char LoadBSResponseFromTxt(void*, void*, void*);  // 1407c77d0
 extern "C" char BSTHashMap_Insert_b8910(void*, void*, void*, void*);  // 1406b8910
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1407c7130(void* unusedArg /* src: GUESS (high) */, Opaque_1407c7130_owner* owner /* src: GUESS (medium) */) {
     (void)unusedArg;
     void* lookupArgs[3];  // src: GUESS (medium) (args for the guarded lookup)
@@ -49,16 +50,16 @@ extern "C" void* sub_1407c7130(void* unusedArg /* src: GUESS (high) */, Opaque_1
     refObj = 0;
     singleton = FixedStrings_GetSingleton();
     if (LoadBSResponseFromTxt(&singleton->actorResponse, lookupArgs, &refObj)) {
-        FixedStrings* s1 = FixedStrings_GetSingleton();
+        FixedStrings* actorStrings = FixedStrings_GetSingleton();
         target = (clib::BSTScatterTableBody*)((Struct_1407c7130_owner*)owner)->unk08;
-        BSTHashMap_Insert_b8910(target, &s1->actorResponse, &refObj, &tmp1);
+        BSTHashMap_Insert_b8910(target, &actorStrings->actorResponse, &refObj, &tmp1);
     } else {
         target = (clib::BSTScatterTableBody*)((Struct_1407c7130_owner*)owner)->unk08;
     }
-    FixedStrings* s2 = FixedStrings_GetSingleton();
-    if (LoadBSResponseFromTxt(&s2->playerCharacterResponse, lookupArgs, &refObj)) {
-        FixedStrings* s3 = FixedStrings_GetSingleton();
-        BSTHashMap_Insert_b8910(target, &s3->playerCharacterResponse, &refObj, &tmp2);
+    FixedStrings* playerStrings = FixedStrings_GetSingleton();
+    if (LoadBSResponseFromTxt(&playerStrings->playerCharacterResponse, lookupArgs, &refObj)) {
+        FixedStrings* insertStrings = FixedStrings_GetSingleton();
+        BSTHashMap_Insert_b8910(target, &insertStrings->playerCharacterResponse, &refObj, &tmp2);
     }
     void* result = refObj;
     if (refObj) {

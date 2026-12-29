@@ -972,6 +972,7 @@ long long DirectX::GetMetadataFromDDSMemory(MemoryManager* manager /* src: GUESS
 }
 
 // sub_141022030  name: DirectX::LoadFromDDSMemory  // src: FO4_PDB (DirectX::LoadFromDDSMemory, exact hash of the masked bytes, unique on both sides)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141022030: validate, probe header (sub_141023a00), bind (sub_141020b60), finish (sub_1410233e0), copy result out.
 // static
 int DirectX::LoadFromDDSMemory(MemoryManager* blob /* src: GUESS (medium) */, unsigned long long blobSize /* src: GUESS (medium) */, int parseFlags /* src: GUESS (low) */, void* outResult__p, long long* ctx /* src: GUESS (low) */) {
@@ -999,14 +1000,14 @@ int DirectX::LoadFromDDSMemory(MemoryManager* blob /* src: GUESS (medium) */, un
             int finishResult = DirectX_CopyImage((char*)blob + headerSize, blobSize - headerSize, probeOut, parseFlags & 1, probeFlags, (void*)extraPtr, bindCtx);  // src: GUESS (low)
             if (finishResult >= 0) {
                 if (outResult) {
-                    __m128i t0 = probeOut[0];  // src: GUESS (low)
-                    __m128i t1 = probeOut[1];  // src: GUESS (low)
-                    __m128i t2 = probeOut[2];  // src: GUESS (low)
-                    s64 t3 = *(s64*)&probeOut[3];
-                    _mm_storeu_si128((__m128i*)outResult, t0);
-                    _mm_storeu_si128((__m128i*)&outResult->unk10, t1);
-                    _mm_storeu_si128((__m128i*)&outResult->unk20, t2);
-                    outResult->unk30 = t3;
+                    __m128i resultFirst = probeOut[0];  // src: GUESS (low)
+                    __m128i resultSecond = probeOut[1];  // src: GUESS (low)
+                    __m128i resultThird = probeOut[2];  // src: GUESS (low)
+                    s64 resultFourth = *(s64*)&probeOut[3];
+                    _mm_storeu_si128((__m128i*)outResult, resultFirst);
+                    _mm_storeu_si128((__m128i*)&outResult->unk10, resultSecond);
+                    _mm_storeu_si128((__m128i*)&outResult->unk20, resultThird);
+                    outResult->unk30 = resultFourth;
                 }
                 return 0;
             }
@@ -1359,22 +1360,22 @@ int32_t DirectX::_EncodeDDSHeader(void* metadata__p, uint32_t flags /* src: GUES
 }
 
 // sub_141023de0  name: DirectX::_FindLegacyFormat  // src: FO4_PDB (DirectX::_FindLegacyFormat, exact hash of the masked bytes, unique on both sides)
-// Maps bit flags in a1 to an integer index (0..7).
+// Maps bit flags in flags to an integer index (0..7).
 // static
-unsigned int DirectX::_FindLegacyFormat(unsigned int a1) {
+unsigned int DirectX::_FindLegacyFormat(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141023de0);
     unsigned int result = 0;
-    if (a1 & 0x8)
-        return (a1 & 0x800) ? 5 : 4;
-    if (a1 & 0x10)
+    if (flags & 0x8)
+        return (flags & 0x800) ? 5 : 4;
+    if (flags & 0x10)
         return 1;
-    if (a1 & 0x200)
+    if (flags & 0x200)
         return 2;
-    if (a1 & 0x400)
+    if (flags & 0x400)
         return 3;
-    if (a1 & 0x100)
+    if (flags & 0x100)
         return 6;
-    if (a1 & 0x80)
+    if (flags & 0x80)
         result = 7;
     return result;
 }
@@ -1459,6 +1460,7 @@ int DirectX::GetMetadataFromWICFile(void* path /* src: GUESS (medium) */, int fl
 }
 
 // sub_141026430  name: DirectX::LoadFromWICMemory  // src: FO4_PDB (order: between 141025300 and 141027540; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 544, here 520)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Opens a COM-style stream/handle via vtable chain, parses into out-block, copies to a4 on success.
 // Return values are HRESULTs: 0x80070057 = E_INVALIDARG, 0x800700DF = file too large, 0x80004002 = E_NOINTERFACE.
 // static
@@ -1475,7 +1477,7 @@ int DirectX::LoadFromWICMemory(void* input__p, size_t size /* src: GUESS (medium
     void* innerBlk;  // src: GUESS (medium)
     unsigned int size32;  // src: GUESS (high)
     int hr;  // src: GUESS (high)
-    int hr2;  // src: GUESS (high)
+    int decodeHr;  // src: GUESS (high)
 
     handles[1] = -2;
     size32 = size;
@@ -1506,11 +1508,11 @@ int DirectX::LoadFromWICMemory(void* input__p, size_t size /* src: GUESS (medium
                     hr = ((int (*)(unsigned int a3, void* obj, void* obj2, void* out, void* out2))DirectX_DecodeMetadata)(flags, innerObj, innerBlk, parseOut, cookie);  // src: GUESS (low)
                     if (hr >= 0) {
                         if (parseOut[3] > 1u && (flags & 0x10) != 0)
-                            hr2 = DecodeMultiframe(flags, parseOut, innerObj, resultSlot);
+                            decodeHr = DecodeMultiframe(flags, parseOut, innerObj, resultSlot);
                         else
-                            hr2 = sub_141027380(flags, parseOut, cookie, innerBlk, resultSlot);
-                        hr = hr2;
-                        if (hr2 >= 0) {
+                            decodeHr = sub_141027380(flags, parseOut, cookie, innerBlk, resultSlot);
+                        hr = decodeHr;
+                        if (decodeHr >= 0) {
                             if (outBlock) {
                                 outBlock->unk00 = parseOut[0];
                                 outBlock->unk08 = parseOut[1];
@@ -1607,9 +1609,9 @@ int DirectX::_GetWICDither(unsigned filter /* src: GUESS (high) */) {
 // sub_141027e00  name: DirectX::_GetWICInterp  // src: FO4_PDB (DirectX::_GetWICInterp, exact hash of the masked bytes, unique on both sides)
 // sub_141027e00: map bits 20..23 of flag word to index 0..3
 // static
-uint32_t DirectX::_GetWICInterp(uint32_t a1) {
+uint32_t DirectX::_GetWICInterp(uint32_t flags /* src: GUESS (medium) */) {
     SKD_FN(141027e00);
-    uint32_t v = a1 & 0xF00000u;
+    uint32_t v = flags & 0xF00000u;
     if (v == 0x100000u)
         return 0;
     if (v == 0x200000u)
@@ -1661,6 +1663,7 @@ int DirectX::Compress(void* self__p, int stateId /* src: GUESS (low) */, unsigne
 }
 
 // sub_141027f80  name: DirectX::Compress  // src: FO4_PDB (?Compress@DirectX@@YAJPEBUImage@1@_KAEBUTexMetadata@1@W4DXGI_FORMAT@@KMAEAVScratchImage@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 5.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Validates block-compressed image dimensions/format, initializes target container, and processes image slices.
 // static
 int DirectX::Compress_141027f80(void* dims__p, u64 sliceCount /* src: GUESS (medium) */, void* srcDesc__p, int format /* src: GUESS (high) */, unsigned int flags /* src: GUESS (medium) */, float alphaRef /* src: GUESS (medium) */, void* container__p) {
@@ -1685,15 +1688,15 @@ int DirectX::Compress_141027f80(void* dims__p, u64 sliceCount /* src: GUESS (med
     DirectX_ScratchImage_Release((MemoryManager*)container);
 
     ReqData req;  // src: GUESS (medium) init request copied from srcDesc
-    __m128i x0 = _mm_loadu_si128((const __m128i*)((const char*)srcDesc + 0x00));  // src: GUESS (low) packed desc chunk
-    __m128i x1 = _mm_loadu_si128((const __m128i*)&srcDesc->unk10);  // src: GUESS (low) packed desc chunk
-    _mm_storeu_si128(&req.v0, x0);
-    __m128i x2 = _mm_loadu_si128((const __m128i*)&srcDesc->unk20);  // src: GUESS (low) packed desc chunk
-    _mm_storeu_si128(&req.v1, x1);
-    uint64_t x3 = srcDesc->unk30;  // src: GUESS (low) packed desc chunk
-    _mm_storeu_si128(&req.v2, x2);
+    __m128i srcRowA = _mm_loadu_si128((const __m128i*)((const char*)srcDesc + 0x00));  // src: GUESS (low) packed desc chunk
+    __m128i srcRowB = _mm_loadu_si128((const __m128i*)&srcDesc->unk10);  // src: GUESS (low) packed desc chunk
+    _mm_storeu_si128(&req.v0, srcRowA);
+    __m128i srcRowC = _mm_loadu_si128((const __m128i*)&srcDesc->unk20);  // src: GUESS (low) packed desc chunk
+    _mm_storeu_si128(&req.v1, srcRowB);
+    uint64_t srcRowD = srcDesc->unk30;  // src: GUESS (low) packed desc chunk
+    _mm_storeu_si128(&req.v2, srcRowC);
     *((int*)&req.v2 + 3) = format;
-    req.v3 = x3;
+    req.v3 = srcRowD;
 
     int hr = DirectX_ScratchImage_Initialize(container, &req);  // src: GUESS (medium) init result
     if (hr < 0)
@@ -1861,6 +1864,7 @@ int32_t DirectX::Decompress_1410282a0(void* srcImages__p, uint64_t nimages /* sr
 }
 
 // sub_1410291b0  name: DirectX::ComputeMSE  // src: FO4_PDB (?ComputeMSE@DirectX@@YAJAEBUImage@1@0AEAMPEAM@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 3.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410291b0: DirectXTex ComputeMSE wrapper handling compressed DXGI formats
 // static
 int DirectX::ComputeMSE(Struct_141028970* self /* src: GUESS (medium) */, Struct_141028970* image2 /* src: GUESS (medium) */, void* mse__p, void* mseV__p) {
@@ -1881,10 +1885,10 @@ int DirectX::ComputeMSE(Struct_141028970* self /* src: GUESS (medium) */, Struct
                 ScratchImage img2;  // src: GUESS (medium)
                 hr = DirectX_Decompress_28190(image2, 2, &img2.m0);
                 if (hr >= 0) {
-                    char* p1 = (char*)((void* (*)(const void* p, unsigned long long a2, unsigned long long a3, unsigned long long a4))DirectX_ScratchImage_GetImage)(&img1.m0, 0, 0, 0);  // src: GUESS (medium)
-                    char* p2 = (char*)((void* (*)(const void* p, unsigned long long a2, unsigned long long a3, unsigned long long a4))DirectX_ScratchImage_GetImage)(&img2.m0, 0, 0, 0);  // src: GUESS (medium)
-                    if (p1 && p2)
-                        hr = DirectX_ComputeMSE(p1, p2, mse, mseV);
+                    char* pixelsFirst = (char*)((void* (*)(const void* p, unsigned long long a2, unsigned long long a3, unsigned long long a4))DirectX_ScratchImage_GetImage)(&img1.m0, 0, 0, 0);  // src: GUESS (medium)
+                    char* pixelsSecond = (char*)((void* (*)(const void* p, unsigned long long a2, unsigned long long a3, unsigned long long a4))DirectX_ScratchImage_GetImage)(&img2.m0, 0, 0, 0);  // src: GUESS (medium)
+                    if (pixelsFirst && pixelsSecond)
+                        hr = DirectX_ComputeMSE(pixelsFirst, pixelsSecond, mse, mseV);
                     else
                         hr = 0x80004003;
                 }
@@ -1894,9 +1898,9 @@ int DirectX::ComputeMSE(Struct_141028970* self /* src: GUESS (medium) */, Struct
             ScratchImage img1;  // src: GUESS (medium)
             int hr = DirectX_Decompress_28190(self, 2, &img1.m0);  // src: GUESS (medium)
             if (hr >= 0) {
-                char* p1 = (char*)((void* (*)(const void* p, unsigned long long a2, unsigned long long a3, unsigned long long a4))DirectX_ScratchImage_GetImage)(&img1.m0, 0, 0, 0);  // src: GUESS (medium)
-                if (p1)
-                    hr = DirectX_ComputeMSE(p1, image2, mse, mseV);
+                char* pixelsFirst = (char*)((void* (*)(const void* p, unsigned long long a2, unsigned long long a3, unsigned long long a4))DirectX_ScratchImage_GetImage)(&img1.m0, 0, 0, 0);  // src: GUESS (medium)
+                if (pixelsFirst)
+                    hr = DirectX_ComputeMSE(pixelsFirst, image2, mse, mseV);
                 else
                     hr = 0x80004003;
             }
@@ -1907,9 +1911,9 @@ int DirectX::ComputeMSE(Struct_141028970* self /* src: GUESS (medium) */, Struct
             ScratchImage img2;  // src: GUESS (medium)
             int hr = DirectX_Decompress_28190(image2, 2, &img2.m0);  // src: GUESS (medium)
             if (hr >= 0) {
-                char* p2 = (char*)((void* (*)(const void* p, unsigned long long a2, unsigned long long a3, unsigned long long a4))DirectX_ScratchImage_GetImage)(&img2.m0, 0, 0, 0);  // src: GUESS (medium)
-                if (p2)
-                    hr = DirectX_ComputeMSE(self, p2, mse, mseV);
+                char* pixelsSecond = (char*)((void* (*)(const void* p, unsigned long long a2, unsigned long long a3, unsigned long long a4))DirectX_ScratchImage_GetImage)(&img2.m0, 0, 0, 0);  // src: GUESS (medium)
+                if (pixelsSecond)
+                    hr = DirectX_ComputeMSE(self, pixelsSecond, mse, mseV);
                 else
                     hr = 0x80004003;
             }
@@ -2182,6 +2186,7 @@ unsigned int DirectX::_GetConvertFlags(int key /* src: GUESS (high) */) {
 }
 
 // sub_14102c1c0  name: DirectX::_CopyScanline  // src: FO4_PDB (?_CopyScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@K@Z, matched within its source file (tools: small pool), confidence: medium: score 19.3, gap 15.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Pixel-buffer channel fixup used when converting between texture formats: copies dstSize bytes from src
 // (capped by srcCount) into dst -- or, when dst == src, edits in place -- forcing the missing alpha/high bits to
 // "opaque" for the destination format fmt when bit 0 of flags is set:
@@ -2262,9 +2267,9 @@ void DirectX::_CopyScanline(unsigned* dst /* src: GUESS (medium) */, size_t dstS
                 if (copyLen) {
                     size_t remaining = ((copyLen - 1) >> 3) + 1;  // src: GUESS (medium)
                     do {
-                        short px16 = *(short*)src;  // src: GUESS (medium)
+                        short pixelWord = *(short*)src;  // src: GUESS (medium)
                         src += 2;
-                        *(short*)dst = px16;
+                        *(short*)dst = pixelWord;
                         dst += 2;
                         *((short*)dst - 3) = *((short*)src - 3);
                         *((short*)dst - 2) = *((short*)src - 2);
@@ -2449,6 +2454,7 @@ long long DirectX::_SwizzleScanline(unsigned* dst /* src: GUESS (high) */, u64 d
 }
 
 // sub_14102c820  name: DirectX::_ExpandScanline  // src: FO4_PDB (?_ExpandScanline@DirectX@@YA_NPEAX_KW4DXGI_FORMAT@@PEBX12K@Z, matched within its source file (tools: small pool), confidence: medium: score 14.4, gap 12.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14102c820: DirectXTex _ExpandScanline (B5G6R5_UNORM / B5G5R5A1_UNORM -> R8G8B8A8_UNORM)
 // static
 bool DirectX::_ExpandScanline(void* pDestination__p, size_t outSize, int outFormat, void* pSource__p, size_t inSize, int inFormat, uint32_t tflags) {
@@ -2464,10 +2470,10 @@ bool DirectX::_ExpandScanline(void* pDestination__p, size_t outSize, int outForm
             uint32_t* dPtr = reinterpret_cast<uint32_t*>(pDestination);
             for (size_t icount = 0, ocount = 0; (icount < inSize) && (ocount < outSize); icount += 2, ocount += 4) {
                 uint16_t t = *(sPtr++);
-                uint32_t t1 = ((t & 0xf800u) >> 8) | ((t & 0xe000u) >> 13);
-                uint32_t t2 = ((t & 0x07e0u) << 5) | ((t & 0x0600u) >> 1);
-                uint32_t t3 = ((t & 0x001fu) << 19) | ((t & 0x001cu) << 14);
-                *(dPtr++) = t1 | t2 | t3 | 0xff000000u;
+                uint32_t redGreenBits = ((t & 0xf800u) >> 8) | ((t & 0xe000u) >> 13);
+                uint32_t greenBlueBits = ((t & 0x07e0u) << 5) | ((t & 0x0600u) >> 1);
+                uint32_t alphaBits = ((t & 0x001fu) << 19) | ((t & 0x001cu) << 14);
+                *(dPtr++) = redGreenBits | greenBlueBits | alphaBits | 0xff000000u;
             }
             return true;
         }
@@ -2480,11 +2486,11 @@ bool DirectX::_ExpandScanline(void* pDestination__p, size_t outSize, int outForm
             uint32_t* dPtr = reinterpret_cast<uint32_t*>(pDestination);
             for (size_t icount = 0, ocount = 0; (icount < inSize) && (ocount < outSize); icount += 2, ocount += 4) {
                 uint16_t t = *(sPtr++);
-                uint32_t t1 = ((t & 0x7c00u) >> 7) | ((t & 0x7000u) >> 12);
-                uint32_t t2 = ((t & 0x03e0u) << 6) | ((t & 0x0380u) << 1);
-                uint32_t t3 = ((t & 0x001fu) << 19) | ((t & 0x001cu) << 14);
+                uint32_t redGreenBits = ((t & 0x7c00u) >> 7) | ((t & 0x7000u) >> 12);
+                uint32_t greenBlueBits = ((t & 0x03e0u) << 6) | ((t & 0x0380u) << 1);
+                uint32_t alphaBits = ((t & 0x001fu) << 19) | ((t & 0x001cu) << 14);
                 uint32_t ta = (tflags & 0x1u) ? 0xff000000u : ((t & 0x8000u) ? 0xff000000u : 0u);
-                *(dPtr++) = t1 | t2 | t3 | ta;
+                *(dPtr++) = redGreenBits | greenBlueBits | alphaBits | ta;
             }
             return true;
         }
@@ -3411,6 +3417,7 @@ int DirectX::_ConvertFromR32G32B32A32_14102fe40(void* descA__p, int mode /* src:
 }
 
 // sub_14102ff70  name: DirectX::_ConvertFromR32G32B32A32  // src: FO4_PDB (?_ConvertFromR32G32B32A32@DirectX@@YAJPEBUImage@1@_KAEBUTexMetadata@1@W4DXGI_FORMAT@@AEAVScratchImage@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.5, gap 11.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14102ff70: initializes a ScratchImage from a TexMetadata copy and converts each image slice via sub_14102e270.
 // static
 int DirectX::_ConvertFromR32G32B32A32_14102ff70(void* srcImages__p, size_t nimages, void* metadata__p, int format, void* result__p) {
@@ -3423,9 +3430,9 @@ int DirectX::_ConvertFromR32G32B32A32_14102ff70(void* srcImages__p, size_t nimag
 
     DirectX_ScratchImage_Release((MemoryManager*)result);
 
-    TexMetadataReq m2 = *metadata;
-    m2.format = format;
-    int hr = DirectX_ScratchImage_Initialize(result, &m2);
+    TexMetadataReq metaCopy = *metadata;
+    metaCopy.format = format;
+    int hr = DirectX_ScratchImage_Initialize(result, &metaCopy);
     if (hr < 0)
         return hr;
 
@@ -3469,6 +3476,7 @@ int DirectX::_ConvertFromR32G32B32A32_14102ff70(void* srcImages__p, size_t nimag
 }
 
 // sub_141030120  name: DirectX::_ConvertScanline  // src: FO4_PDB (?_ConvertScanline@DirectX@@YAXPEAT__m128@@_KW4DXGI_FORMAT@@2K@Z, matched within its source file (tools: small pool), confidence: medium: score 15.3, gap 12.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141030120: convert an array of float4 pixels between two texture formats: looks both formats up in the 0x49-entry
 // format table (stride 0x18, key = format id, flags at +0x10), then applies (in order) sRGB->linear, range remap /
 // clamp between signed and unsigned-normalized, channel replication swizzles, and linear->sRGB, driven by the
@@ -3485,17 +3493,17 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
 
     unsigned f = flags;
     if (DirectX_IsTypeless_307c0(fmtSrc)) f |= 0x1000000;
-    unsigned f2 = f;
-    if (DirectX_IsTypeless_307c0(fmtDst)) f2 |= 0x2000000;
+    unsigned flagsDstTypeless = f;
+    if (DirectX_IsTypeless_307c0(fmtDst)) flagsDstTypeless |= 0x2000000;
     unsigned aF = A->unk10;
-    unsigned f3 = f2;
-    if (aF & 8) f3 = f2 & 0xfeffffff;
+    unsigned flagsSrcMasked = flagsDstTypeless;
+    if (aF & 8) flagsSrcMasked = flagsDstTypeless & 0xfeffffff;
     unsigned bF = B->unk10;
-    unsigned f4 = f3;
-    if (bF & 8) f4 = f3 & 0xfdffffff;
-    if ((f4 & 0x3000000) == 0x3000000) f4 = 0;
+    unsigned flagsFinal = flagsSrcMasked;
+    if (bF & 8) flagsFinal = flagsSrcMasked & 0xfdffffff;
+    if ((flagsFinal & 0x3000000) == 0x3000000) flagsFinal = 0;
 
-    if (((f4 >> 0x18) & 1) && (aF & 3) && count) {
+    if (((flagsFinal >> 0x18) & 1) && (aF & 3) && count) {
         float(*p)[4] = px;
         long long n = count;
         do {
@@ -3568,8 +3576,8 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
             }
         }
 
-        unsigned b2 = B->unk10;
-        if (((b2 & 0xf0000) == 0x80000) && ((A->unk10 & 0x80000) == 0)) {
+        unsigned bFlagsCopy = B->unk10;
+        if (((bFlagsCopy & 0xf0000) == 0x80000) && ((A->unk10 & 0x80000) == 0)) {
             float(*p)[4] = px;
             for (long long n = count; n; n--, p++) {
                 float x = (*p)[0];
@@ -3578,7 +3586,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
                 (*p)[2] = x;
                 (*p)[3] = x;
             }
-        } else if (((A->unk10 & 0xf0000) == 0x80000) && ((b2 & 0x80000) == 0)) {
+        } else if (((A->unk10 & 0xf0000) == 0x80000) && ((bFlagsCopy & 0x80000) == 0)) {
             float(*p)[4] = px;
             for (long long n = count; n; n--, p++) {
                 float w = (*p)[3];
@@ -3587,7 +3595,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
                 (*p)[2] = w;
                 (*p)[3] = w;
             }
-        } else if (((A->unk10 & 0x70000) == 0x10000) && ((b2 & 0x70000) == 0x70000)) {
+        } else if (((A->unk10 & 0x70000) == 0x10000) && ((bFlagsCopy & 0x70000) == 0x70000)) {
             float(*p)[4] = px;
             for (long long n = count; n; n--, p++) {
                 float x = (*p)[0];
@@ -3600,7 +3608,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
         }
     }
 
-    if (((f4 >> 0x19) & 1) && (*(unsigned char*)&B->unk10 & 3)) {
+    if (((flagsFinal >> 0x19) & 1) && (*(unsigned char*)&B->unk10 & 3)) {
         float(*p)[4] = px;
         for (long long n = count; n; n--, p++) {
             float w = (*p)[3];
@@ -3621,9 +3629,9 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
 // sub_1410307c0  name: DirectX::IsTypeless  // src: FO4_PDB (?IsTypeless@DirectX@@YA_NW4DXGI_FORMAT@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 2.5 above the next one)
 // sub_1410307c0: switch predicate over integer IDs (0x1D..0x63)
 // static
-bool DirectX::IsTypeless(int a1) {
+bool DirectX::IsTypeless(int formatId /* src: GUESS (high) */) {
     SKD_FN(1410307c0);
-    switch (a1) {
+    switch (formatId) {
     case 0x1D:
     case 0x48:
     case 0x4B:
@@ -3693,6 +3701,7 @@ int DirectX::GenerateMipMaps(void* srcImage__p, uint32_t filter, size_t levels, 
 }
 
 // sub_1410317f0  name: DirectX::GenerateMipMaps  // src: FO4_PDB (?GenerateMipMaps@DirectX@@YAJPEBUImage@1@_KAEBUTexMetadata@1@K1AEAVScratchImage@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 4.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410317f0: DirectXTex Compress(const Image*, size_t, const TexMetadata&, DWORD, float, ScratchImage&)
 // static
 long DirectX::GenerateMipMaps_1410317f0(char* images /* src: GUESS (medium) */, size_t nimages /* src: GUESS (medium) */, void* metadata__p, uint32_t flags /* src: GUESS (medium) */, size_t mipLevels /* src: GUESS (medium) */, void* cImages__p) {
@@ -3719,11 +3728,11 @@ long DirectX::GenerateMipMaps_1410317f0(char* images /* src: GUESS (medium) */, 
     void* bcFunc[2];  // src: GUESS (medium) block-compression function pair
     bool isBC = sub_1410208c0(fmt, bcFunc);  // src: GUESS (medium)
 
-    TexMetadata_1410317f0 m2 = *metadata;  // src: GUESS (medium) metadata copy with new mip count
+    TexMetadata_1410317f0 metaCopy = *metadata;  // src: GUESS (medium) metadata copy with new mip count
     if (isBC) {
         size_t mips = mipLevels;  // src: GUESS (low)
-        m2.mipLevels = mips;
-        int hr = DirectX_ScratchImage_Initialize(cImages, &m2);  // src: GUESS (high) HRESULT
+        metaCopy.mipLevels = mips;
+        int hr = DirectX_ScratchImage_Initialize(cImages, &metaCopy);  // src: GUESS (high) HRESULT
         if (hr < 0)
             return hr;
 
@@ -3741,10 +3750,10 @@ long DirectX::GenerateMipMaps_1410317f0(char* images /* src: GUESS (medium) */, 
         }
         return 0;
     } else {
-        m2.mipLevels = mipLevels;
-        m2.format = 2;
+        metaCopy.mipLevels = mipLevels;
+        metaCopy.format = 2;
         ScratchImage_1410317f0 temp;  // src: GUESS (medium) intermediate scratch image
-        int hr = DirectX_ScratchImage_Initialize(&temp, &m2);  // src: GUESS (high) HRESULT
+        int hr = DirectX_ScratchImage_Initialize(&temp, &metaCopy);  // src: GUESS (high) HRESULT
         if (hr >= 0) {
             size_t item = 0;  // src: GUESS (medium)
             if (metadata->arraySize) {

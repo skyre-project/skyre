@@ -156,13 +156,13 @@ ZoneEntry* ZoneEntry::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 
 // sub_1403f6cd0  name: ZoneEntry::ZoneEntry  // src: FO4_PDB (ZoneEntry::ZoneEntry, Diaphora partial match (Same low complexity and names, ratio 0.728), agrees with candidate rank 1)
 // sub_1403f6cd0: ZoneEntry constructor
-ZoneEntry* ZoneEntry::Construct_1403f6cd0(const uint32_t* a2, void* a3) {
+ZoneEntry* ZoneEntry::Construct_1403f6cd0(const uint32_t* handleSource /* src: GUESS (medium) */, void* collidableObj /* src: GUESS (medium) */) {
     SKD_FN(1403f6cd0);
-    uint32_t val = *a2;
+    uint32_t val = *handleSource;
     *(void**)this = vtbl_141863ee8;
     this->unk08 = 0;
     this->unk10 = nullptr;
-    this->collidable = a3;
+    this->collidable = collidableObj;
     this->refHandle = val;
     this->targets = nullptr;
     return this;

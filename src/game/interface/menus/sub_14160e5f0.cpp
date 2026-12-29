@@ -40,17 +40,17 @@ extern "C" void* DAT_14369ae18;
 extern "C" void* DAT_14369ade0;
 extern "C" void* DAT_14369aff8;
 
-extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* a1) {
+extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* eventBlock /* src: GUESS (medium) */) {
     UIImageTextureSlot* target = 0;  // src: GUESS (low)
-    float* fa = (float*)a1;  // src: GUESS (medium) float view of the node header
-    if (*(unsigned int*)a1 == 6) {
+    float* fa = (float*)eventBlock;  // src: GUESS (medium) float view of the node header
+    if (*(unsigned int*)eventBlock == 6) {
         float centerX = (fa[4] + fa[2]) * 0.5f;  // src: GUESS (low) midpoint of two rect edges
         float rect[4];  // src: GUESS (medium) rect as left, bottom, right, top
         rect[0] = fa[1] + 20.0f;
         rect[1] = centerX - 1.5f;
         rect[3] = centerX + 1.5f;
         rect[2] = fa[3] - 20.0f;
-        sub_1415d3280(a1->unk48);
+        sub_1415d3280(eventBlock->unk48);
         UIMenuListNode* cursor = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (medium) linked-list walk
         UIImageTextureSlot* found = 0;  // src: GUESS (medium) entry with type tag 5
         if (cursor) {
@@ -77,18 +77,18 @@ extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* a1) {
         if (g_MenuManager_UpdateViewportLayout_int_6 > 0)
             --g_MenuManager_UpdateViewportLayout_int_6;
     }
-    __int64 ret = *(unsigned int*)a1;  // src: GUESS (medium) dispatch type
+    __int64 ret = *(unsigned int*)eventBlock;  // src: GUESS (medium) dispatch type
     switch ((unsigned)ret) {
     case 2:
     case 0: {
-        void** pair = (void**)a1->unk28;  // src: GUESS (low) pair of object pointers
+        void** pair = (void**)eventBlock->unk28;  // src: GUESS (low) pair of object pointers
         void* first = *pair;  // src: GUESS (low)
         return ((__int64 (*)(void*))((*(void***)first)[2]))(first);
     }
     case 5: {
         float rightEdge = fa[5];  // src: GUESS (low)
-        Opaque_14160e5f0_node* node = (Opaque_14160e5f0_node*)a1->unk48;  // src: GUESS (low)
-        unsigned halfExtent = ((unsigned int*)a1)[0x14] >> 1;  // src: GUESS (low)
+        Opaque_14160e5f0_node* node = (Opaque_14160e5f0_node*)eventBlock->unk48;  // src: GUESS (low)
+        unsigned halfExtent = ((unsigned int*)eventBlock)[0x14] >> 1;  // src: GUESS (low)
         float width = (float)(__int64)halfExtent;  // src: GUESS (low)
         float rect[4];  // src: GUESS (medium) rect as left, bottom, right, top
         rect[1] = fa[6] + 20.0f;
@@ -107,14 +107,14 @@ extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* a1) {
         }
     l22:
         sub_1415d38f0(rect, target);
-        void*** pairPtr = (void***)a1->unk28;  // src: GUESS (low)
+        void*** pairPtr = (void***)eventBlock->unk28;  // src: GUESS (low)
         void** second = pairPtr[1];  // src: GUESS (low)
         ((void (*)(void*))((*(void***)second)[2]))(second);
         sub_1415d3220();
         return 0;
     }
     case 4: {
-        void** pair = (void**)a1->unk28;  // src: GUESS (low) pair of object pointers
+        void** pair = (void**)eventBlock->unk28;  // src: GUESS (low) pair of object pointers
         void* first = *pair;  // src: GUESS (low)
         ((void (*)(void*))((*(void***)first)[2]))(first);
         void** second = (void**)pair[1];  // src: GUESS (low)

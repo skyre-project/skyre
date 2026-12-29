@@ -577,6 +577,7 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
 }
 
 // sub_14046ff60  name: BGSProcedureFollowExecState::LoadGame  // src: LE_MAP (?LoadGame@BGSProcedureFollowExecState@@UAEXPAVBGSLoadFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x7 of BGSProcedureFollowExecState)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_14046ff60: deserializes package target/location/object fields and weather/sound state from a save stream
 void BGSProcedureFollowExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14046ff60);
@@ -652,11 +653,11 @@ void BGSProcedureFollowExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
     ReadByteFlag((char*)stream, (char*)&this->warnToLeave);
     ReadByteFlag((char*)stream, (char*)((Struct_14046fc90_this*)this)->unk40);
 
-    float f38 = this->followRadiusMax;
-    float f34 = this->followRadiusMin;
-    if (f38 < f34) {
-        this->followRadiusMin = f38;
-        this->followRadiusMax = f34;
+    float maxRadius = this->followRadiusMax;
+    float minRadius = this->followRadiusMin;
+    if (maxRadius < minRadius) {
+        this->followRadiusMin = maxRadius;
+        this->followRadiusMax = minRadius;
     }
 }
 
@@ -682,7 +683,7 @@ unsigned int BGSProcedureFollowExecState::InitLoadGame(Struct_140470370* apLoadG
 // One step of "follow somebody". Ends the procedure when the leader is gone or a place given in the package is reached or left;
 // otherwise keeps the follower on the way: once the last path is done and the leader is further off than allowed, it asks for a new one.
 // locals: src: GUESS (confidence: high) (named from their use)
-void BGSProcedureFollowExecState::ProcessLow(char** context /* src: GUESS (medium) */, char a3) {
+void BGSProcedureFollowExecState::ProcessLow(char** context /* src: GUESS (medium) */, char forceFlag /* src: GUESS (medium) */) {
     SKD_FN(140471dd0);
     Actor* const follower = *(Actor**)*context;
     RefHandleGuard leaderPointer;
@@ -721,7 +722,7 @@ void BGSProcedureFollowExecState::ProcessLow(char** context /* src: GUESS (mediu
     const bool isFarOff = follower->GetDistanceSqFromReference(leader, false, false) > this->followRadiusMax * this->followRadiusMax;
     const bool endsAtLocation = this->endWhenFollowerAtLocation || this->endWhenLeaderAtLocation || this->endWhenLeaderLeavesLocation;
     if (!isFarOff && !endsAtLocation) return;
-    if (BGSProcedureBase_MountOrDismountHorse(context, a3)) return;
+    if (BGSProcedureBase_MountOrDismountHorse(context, forceFlag)) return;
 
     TagScope tag(0x4E);
     NiPtrGuard request((char*)new AllocObj());

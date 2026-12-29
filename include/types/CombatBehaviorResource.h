@@ -41,7 +41,7 @@ struct CombatBehaviorResource : public NiRefObject {
     SKD_METHOD void ClearOwner(char* expectedKey /* src: GUESS (medium) */);    // sub_140871ab0
     SKD_METHOD CombatBehaviorResource* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140872810
     SKD_METHOD void** Destruct();                       // sub_140871700
-    SKD_METHOD void* Construct_140871650(char* a2, void* const* a3); // sub_140871650
+    SKD_METHOD void* Construct_140871650(char* owner /* src: GUESS (medium) */, void* const* fixedName /* src: GUESS (medium) */); // sub_140871650
     SKD_METHOD void ReleaseResource(char* target /* src: GUESS (high) */); // sub_140871950
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_140871b50
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream); // sub_140871c90

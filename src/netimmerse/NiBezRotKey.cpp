@@ -261,20 +261,21 @@ bool NiBezRotKey::Equal(float* lhs /* src: GUESS (low) */, float* rhs /* src: GU
 }
 
 // sub_140f8f970  name: NiBezRotKey::FillDerivedVals  // src: LE_MAP (?FillDerivedVals@NiBezRotKey@@KAXPAVNiAnimationKey@@IE@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f8f970: computes 16-byte tangents across an array of 0x24-byte keyframe elements.
 // static
-void NiBezRotKey::FillDerivedVals(void* a1__p, unsigned int a2, unsigned char a3) {
+void NiBezRotKey::FillDerivedVals(void* a1__p, unsigned int elemCount /* src: GUESS (medium) */, unsigned char elemStride /* src: GUESS (medium) */) {
     SKD_FN(140f8f970);
-    Elem* a1 = (Elem*)a1__p;
-    if (a2 >= 2) {
-        NiRotKey_FillDerivedVals(a1, a2, a3);
+    Elem* elemArray = (Elem*)a1__p;
+    if (elemCount >= 2) {
+        NiRotKey_FillDerivedVals(elemArray, elemCount, elemStride);
         Vec4 tmp;
-        a1[0].out = *(Vec4*)NiQuaternion_Intermediate(&tmp, &a1[0].val, &a1[0].val, &a1[1].val);
-        unsigned int last = a2 - 1;
+        elemArray[0].out = *(Vec4*)NiQuaternion_Intermediate(&tmp, &elemArray[0].val, &elemArray[0].val, &elemArray[1].val);
+        unsigned int last = elemCount - 1;
         for (unsigned int i = 1; i < last; ++i) {
-            a1[i].out = *(Vec4*)NiQuaternion_Intermediate(&tmp, &a1[i - 1].val, &a1[i].val, &a1[i + 1].val);
+            elemArray[i].out = *(Vec4*)NiQuaternion_Intermediate(&tmp, &elemArray[i - 1].val, &elemArray[i].val, &elemArray[i + 1].val);
         }
-        a1[last].out = *(Vec4*)NiQuaternion_Intermediate(&tmp, &a1[a2 - 2].val, &a1[last].val, &a1[last].val);
+        elemArray[last].out = *(Vec4*)NiQuaternion_Intermediate(&tmp, &elemArray[elemCount - 2].val, &elemArray[last].val, &elemArray[last].val);
     }
 }
 

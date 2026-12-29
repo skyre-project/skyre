@@ -310,14 +310,14 @@ struct ScatterEntry {
 // sub_140494ec0: dispatch on the procedure mode: rec = *a2 (the package execution record: actor at +0, mode dword at +0x34);
 // when the actor has a process (+0xf8): mode 0 -> sub_140495370, modes 1..3 -> sub_140495d10 (both tail calls, rcx / rdx / r8
 // passed on). Retail +0 `mov r9,[rdx]`, +3 `mov rax,[r9]`, +6 `cmp qword [rax+0xf8],0`, +0x10 `mov eax,[r9+0x34]`.
-long long BGSProcedureWanderExecState::Process(char*** recPtr /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */) {
+long long BGSProcedureWanderExecState::Process(char*** recPtr /* src: GUESS (medium) */, long long passThrough /* src: GUESS (low) */) {
     SKD_FN(140494ec0);
     Struct_14045c650* rec = (Struct_14045c650*)*recPtr;  // src: GUESS (high) execution record behind recPtr
     Struct_14046f1f0* actor = (Struct_14046f1f0*)rec->unk00;  // src: GUESS (high) actor is record +0
     if (actor->unkF8) {  // process present: dispatch on mode
         unsigned mode = rec->unk34;  // src: GUESS (high) mode dword at record +0x34
-        if (mode == 0) return ::BGSProcedureWanderExecState_ProcessHigh((char*)this, recPtr, arg3);
-        if (mode - 1 <= 2) return BGSProcedureWanderExecState_ProcessLow((char*)this, recPtr, arg3);
+        if (mode == 0) return ::BGSProcedureWanderExecState_ProcessHigh((char*)this, recPtr, passThrough);
+        if (mode - 1 <= 2) return BGSProcedureWanderExecState_ProcessLow((char*)this, recPtr, passThrough);
         return mode - 1;
     }
     return (long long)actor;
@@ -408,8 +408,8 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
 // `al` of whichever path ran (retail quirk; the one caller forwards it).
 char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
     SKD_FN(140495370);
-    float v77[4];
-    float v90[4];
+    float groundPoint[4];
+    float facePoint[4];
     alignas(16) char buffer[0x30];
     alignas(16) char evaluationContext[0xc0];
 
@@ -468,14 +468,14 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
             if (shouldTrack) {
                 PathingRequest* pathRequest = (PathingRequest*)*(char**)&this->pathRequest;
                 if (((Struct_140495370_v34*)pathRequest)->unk13A) {
-                    v77[0] = pathRequest->goal.location.location.x;
-                    v77[1] = pathRequest->goal.location.location.y;
-                    v77[2] = pathRequest->goal.location.location.z;
-                    bool v35 = false;
+                    groundPoint[0] = pathRequest->goal.location.location.x;
+                    groundPoint[1] = pathRequest->goal.location.location.y;
+                    groundPoint[2] = pathRequest->goal.location.location.z;
+                    bool swimming = false;
                     if (actor->GetRelevantWaterHeight() > actor->data.location.z && Actor_SwimsOnly((char*)actor))
-                        v35 = true;
+                        swimming = true;
                     float t = static_cast<ActorValueOwner&>(*actor).GetActorValue(0x3a);
-                    bool v98 = (t > 0.0f || t < 0.0f);
+                    bool adjustsSwim = (t > 0.0f || t < 0.0f);
                     r = BGSProcedureBase_MountOrDismountHorse((char**)actorHandle, flag);
                     if (r)
                         return r;
@@ -483,15 +483,15 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                     if (!r)
                         return r;
                     const float k = *(float*)kFloat_2p328306em10;
-                    if (v35) {
-                        float waterHeight = TES_GetWaterHeight(*(char**)g_tes, v77, nullptr);
-                        float v37 = v77[2];
+                    if (swimming) {
+                        float waterHeight = TES_GetWaterHeight(*(char**)g_tes, groundPoint, nullptr);
+                        float originalZ = groundPoint[2];
                         float rnd = Rand01() * k;
-                        v77[2] = rnd * (v37 - waterHeight) + waterHeight;
-                    } else if (v98) {
-                        float waterHeight = TES_GetWaterHeight(*(char**)g_tes, v77, nullptr);
-                        if (!(v77[2] >= waterHeight))
-                            v77[2] = waterHeight;
+                        groundPoint[2] = rnd * (originalZ - waterHeight) + waterHeight;
+                    } else if (adjustsSwim) {
+                        float waterHeight = TES_GetWaterHeight(*(char**)g_tes, groundPoint, nullptr);
+                        if (!(groundPoint[2] >= waterHeight))
+                            groundPoint[2] = waterHeight;
                     }
                     float h = actor->GetBoundRadius();
                     float x = h * F(0x3fa00000);
@@ -499,49 +499,49 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                     unsigned saved = core1_tlsAllocTag;
                     core1_tlsAllocTag = 0x4e;
                     MakeEffect(((char*)this));
-                    BSPathingRequest* v85 = (BSPathingRequest*)*(char**)&this->pathRequest;
-                    AddRef((char*)v85);
+                    BSPathingRequest* pathHolder = (BSPathingRequest*)*(char**)&this->pathRequest;
+                    AddRef((char*)pathHolder);
                     TESObjectCELL* cell = (TESObjectCELL*)(*(void**)&actor->parentCell);
                     TESWorldSpace* worldSpace = actor->GetWorldSpace();
-                    actor->BuildRequest(&v85, v77, cell, worldSpace, arg, nullptr);
-                    Release((char*)v85);
+                    actor->BuildRequest(&pathHolder, groundPoint, cell, worldSpace, arg, nullptr);
+                    Release((char*)pathHolder);
                     char* eff = *(char**)&this->pathRequest;
                     ((Struct_140495370_eff*)eff)->unk83 = (((Struct_140495370_eff*)eff)->unk83 & 0xfd) | 1;
-                    BSPathingRequest* v47 = (BSPathingRequest*)*(char**)&this->pathRequest;
-                    SetFlag(v47, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
+                    BSPathingRequest* flagRequest = (BSPathingRequest*)*(char**)&this->pathRequest;
+                    SetFlag(flagRequest, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
 
-                    float* v48 = (float*)target;
-                    float v49 = v48[1] - v77[1];
-                    float v50 = v48[0] - v77[0];
-                    float v51 = Sqrt(v50 * v50 + v49 * v49);
-                    float v33 = 0.0f;
-                    float v53;
-                    if (v51 <= 0.000001f) {
-                        v53 = 0.0f;
+                    float* targetPosition = (float*)target;
+                    float deltaY = targetPosition[1] - groundPoint[1];
+                    float deltaX = targetPosition[0] - groundPoint[0];
+                    float distanceXY = Sqrt(deltaX * deltaX + deltaY * deltaY);
+                    float dirX = 0.0f;
+                    float dirY;
+                    if (distanceXY <= 0.000001f) {
+                        dirY = 0.0f;
                     } else {
-                        float inv = 1.0f / v51;
-                        v33 = inv * v50;
-                        v53 = inv * v49;
+                        float inv = 1.0f / distanceXY;
+                        dirX = inv * deltaX;
+                        dirY = inv * deltaY;
                     }
                     float ang = Rand01() * F(0x2fc90fdb) - *(float*)kFloat_0p7853982;
                     __m128 sc = sincosf_a8050(ang, 0, 0.0f);
-                    float v57 = _mm_cvtss_f32(sc);
-                    float v58 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
-                    float v59 = v58 * v53 - v57 * v33;
+                    float cosAngle = _mm_cvtss_f32(sc);
+                    float sinAngle = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+                    float rotatedDirY = sinAngle * dirY - cosAngle * dirX;
                     float rnd2 = Rand01() * k;
-                    float z = v48[2];
-                    float y = rnd2 * v59 * maxDistance + v48[1];
-                    v90[0] = (v58 * v33 + v57 * v53) * rnd2 * maxDistance + v48[0];
-                    v90[1] = y;
-                    v90[2] = z;
-                    BSPathingGoal_SetPointToFace((char*)&((PathingRequest*)(*(char**)&this->pathRequest))->goal.targetPoint.x, v90, *(float*)fDefaultAngleTolerance * *(float*)kFloat_0p01745329, 1);
-                    BSPathingRequest* v86 = (BSPathingRequest*)*(char**)&this->pathRequest;
-                    AddRef((char*)v86);
-                    bool v66 = Actor_SetPathfindingGoal_a56b0(actor, (char**)&v86);
-                    Release((char*)v86);
-                    if (v66) {
+                    float z = targetPosition[2];
+                    float y = rnd2 * rotatedDirY * maxDistance + targetPosition[1];
+                    facePoint[0] = (sinAngle * dirX + cosAngle * dirY) * rnd2 * maxDistance + targetPosition[0];
+                    facePoint[1] = y;
+                    facePoint[2] = z;
+                    BSPathingGoal_SetPointToFace((char*)&((PathingRequest*)(*(char**)&this->pathRequest))->goal.targetPoint.x, facePoint, *(float*)fDefaultAngleTolerance * *(float*)kFloat_0p01745329, 1);
+                    BSPathingRequest* goalHolder = (BSPathingRequest*)*(char**)&this->pathRequest;
+                    AddRef((char*)goalHolder);
+                    bool goalAccepted = Actor_SetPathfindingGoal_a56b0(actor, (char**)&goalHolder);
+                    Release((char*)goalHolder);
+                    if (goalAccepted) {
                         float tv = 1.0f;
-                        if (!v35)
+                        if (!swimming)
                             tv = AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(actor));
                         this->delayTimer = tv;
                     }
@@ -559,24 +559,24 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                 if (mem)
                     pathingRequestClosePoint = mem->Construct_1404f2240();
                 AddRef((char*)pathingRequestClosePoint);
-                void* t0 = Pathing_MakePathingLocation_d7410(Pathing_pInstance, buffer, target, actor);
-                BSPathingLocation_assign(&pathingRequestClosePoint->start, t0);
+                void* startLocation = Pathing_MakePathingLocation_d7410(Pathing_pInstance, buffer, target, actor);
+                BSPathingLocation_assign(&pathingRequestClosePoint->start, startLocation);
                 BSPathingLocation_dtor_b6ab0(buffer);
                 pathingRequestClosePoint->goal.location.flags |= 2;
                 *(unsigned int*)&pathingRequestClosePoint->minDistance = *(unsigned*)&this->minDist;
-                void* t1 = Pathing_MakePathingLocation_d71a0(Pathing_pInstance, evaluationContext, actor);
-                BSPathingLocation_assign(&pathingRequestClosePoint->minDistLoc[0], t1);
+                void* minDistSource = Pathing_MakePathingLocation_d71a0(Pathing_pInstance, evaluationContext, actor);
+                BSPathingLocation_assign(&pathingRequestClosePoint->minDistLoc[0], minDistSource);
                 BSPathingLocation_dtor_b6ab0(evaluationContext);
                 pathingRequestClosePoint->maxDistance = maxDistance;
                 pathingRequestClosePoint->preferredTrisOnly = ((Struct_140495370_a0*)this)->unk20;
                 SetFlag(pathingRequestClosePoint, 0x10, sub_140673b20((char*)actor) != 0);
                 SetFlag(pathingRequestClosePoint, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
                 pathingRequestClosePoint->stochastic = 1;
-                PathingRequestClosePoint* v88 = pathingRequestClosePoint;
+                PathingRequestClosePoint* closePointHolder = pathingRequestClosePoint;
                 AddRef((char*)pathingRequestClosePoint);
-                r = Actor_SetPathfindingGoal_a56b0(actor, (char**)&v88);
-                if (v88)
-                    Release((char*)v88);
+                r = Actor_SetPathfindingGoal_a56b0(actor, (char**)&closePointHolder);
+                if (closePointHolder)
+                    Release((char*)closePointHolder);
                 BSPathingRequest* old = (BSPathingRequest*)*(char**)&this->pathRequest;
                 AddRef((char*)pathingRequestClosePoint);
                 *(char**)&this->pathRequest = (char*)pathingRequestClosePoint;
@@ -596,25 +596,25 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
             unsigned saved = core1_tlsAllocTag;
             core1_tlsAllocTag = 0x4e;
             MakeEffect(((char*)this));
-            BSPathingRequest* v83 = (BSPathingRequest*)*(char**)&this->pathRequest;
-            AddRef((char*)v83);
+            BSPathingRequest* effectRequest = (BSPathingRequest*)*(char**)&this->pathRequest;
+            AddRef((char*)effectRequest);
             IAIWorldLocation* o = (IAIWorldLocation*)*(char**)&this->location;
             Struct_140495d10* vt = (Struct_140495d10*)*(char***)o;
-            float f50 = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)o)->GetRadius)((char*)o);
-            TESForm* r48 = (TESForm*)((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetWorldSpace)((char*)o);
-            TESObjectCELL* r40 = (TESObjectCELL*)(((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetParentCell)((char*)o));
-            Opaque_140495370_r38* r38 = (Opaque_140495370_r38*)((void* (*)(char*))(*(IAIWorldLocation_vtbl**)o)->GetLocationCoord)((char*)o);
-            actor->BuildRequest(&v83, r38, r40, r48, f50, nullptr);
-            Release((char*)v83);
+            float searchRadius = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)o)->GetRadius)((char*)o);
+            TESForm* targetWorld = (TESForm*)((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetWorldSpace)((char*)o);
+            TESObjectCELL* targetCell = (TESObjectCELL*)(((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetParentCell)((char*)o));
+            Opaque_140495370_r38* targetCoord = (Opaque_140495370_r38*)((void* (*)(char*))(*(IAIWorldLocation_vtbl**)o)->GetLocationCoord)((char*)o);
+            actor->BuildRequest(&effectRequest, targetCoord, targetCell, targetWorld, searchRadius, nullptr);
+            Release((char*)effectRequest);
             char* eff = *(char**)&this->pathRequest;
             ((Struct_140495370_eff*)eff)->unk83 = (((Struct_140495370_eff*)eff)->unk83 & 0xfe) | 2;
-            BSPathingRequest* v26 = (BSPathingRequest*)*(char**)&this->pathRequest;
-            SetFlag(v26, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
-            BSPathingRequest* v84 = (BSPathingRequest*)*(char**)&this->pathRequest;
-            AddRef((char*)v84);
-            bool v28 = Actor_SetPathfindingGoal_a56b0(actor, (char**)&v84);
-            Release((char*)v84);
-            if (v28)
+            BSPathingRequest* wanderRequest = (BSPathingRequest*)*(char**)&this->pathRequest;
+            SetFlag(wanderRequest, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
+            BSPathingRequest* wanderHolder = (BSPathingRequest*)*(char**)&this->pathRequest;
+            AddRef((char*)wanderHolder);
+            bool goalOk = Actor_SetPathfindingGoal_a56b0(actor, (char**)&wanderHolder);
+            Release((char*)wanderHolder);
+            if (goalOk)
                 *(float*)&this->delayTimer = AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(actor));
             r = saved;
             core1_tlsAllocTag = saved;

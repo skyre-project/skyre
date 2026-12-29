@@ -210,13 +210,14 @@ struct ModFunctor {
 }
 
 // sub_1409278f0  name: CraftingSubMenus::AlchemyMenu::UpdatePotion  // src: GUESS (confidence: medium) (sorts the effects of the chosen ingredients +0x118 by value, matches them with sub_140923da0 / sub_140922b60, creates the potion or poison with sub_14063f270 / sub_14063f320 and hands it to sub_1409265a0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409278f0: with two or more chosen ingredients, build the effect list of the mix and the created item (the default
 // item +0x178 when nothing matches); the previous created form is released at the end (sub_14063f650).
 // Read line by line against the retail asm (2026-11-25); it was a trap stub (choosing the second ingredient crashed).
 void CraftingSubMenus__AlchemyMenu::UpdatePotion() {
     SKD_FN(1409278f0);
-    TESForm* v2 = nullptr;  // src: GUESS (medium) created potion
-    PotionPtr v44;  // src: GUESS (medium)
+    TESForm* previewForm = nullptr;  // src: GUESS (medium) created potion
+    PotionPtr createdPotion;  // src: GUESS (medium)
     if (this->selectedIndexCount >= 2u) {
         ScrapArr arr1;
         unsigned int i = 0;
@@ -304,19 +305,19 @@ void CraftingSubMenus__AlchemyMenu::UpdatePotion() {
                 }
             }
             if (flag)
-                BGSCreatedObjectManager_AddPoison(BGSCreatedObjectManager_pInstance, &v44.p, &arr2);
+                BGSCreatedObjectManager_AddPoison(BGSCreatedObjectManager_pInstance, &createdPotion.p, &arr2);
             else
-                BGSCreatedObjectManager_AddPotion(BGSCreatedObjectManager_pInstance, (long long)&v44.p, (long long)&arr2);
+                BGSCreatedObjectManager_AddPotion(BGSCreatedObjectManager_pInstance, (long long)&createdPotion.p, (long long)&arr2);
         }
-        if (!v44.p) {
+        if (!createdPotion.p) {
             AlchemyItem* defPotion = this->unknownPotion;
             if (defPotion) {
                 if (CheckForm((char*)defPotion) && defPotion->formType == 0x2E)
                     BGSCreatedObjectManager_IncrementRef(BGSCreatedObjectManager_pInstance, defPotion);
-                v44.p = (char*)defPotion;
+                createdPotion.p = (char*)defPotion;
             }
         }
-        v2 = (TESForm*)v44.p;
+        previewForm = (TESForm*)createdPotion.p;
     }
-    CraftingSubMenus_AlchemyMenu_SetPreviewItem(this, v2);
+    CraftingSubMenus_AlchemyMenu_SetPreviewItem(this, previewForm);
 }

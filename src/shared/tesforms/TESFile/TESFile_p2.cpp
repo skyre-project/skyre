@@ -37,6 +37,7 @@ extern "C" __declspec(dllimport) void* __stdcall LocalFree(void*);
 extern "C" unsigned DAT_142078250;
 extern "C" void TESFile_SeekRaw(TESFile* self, unsigned a, unsigned b);  // 1401cfcf0
 extern "C" void TESForm_ChunkIDToString(unsigned id, void* out, int mode);  // 1401e5ce0
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define U32(o) (*(unsigned*)(s + (o)))
 
 // sub_1401cac40  name: TESFile::CloseTES  // src: COMMONLIB (CommonLibSSE-po3)
@@ -66,8 +67,8 @@ char TESFile::CloseTES(char force /* src: GUESS (medium) */) {
                     int sz = s->auxTrueFilePos;  // src: GUESS (low)
                     if (sz == -1) sz = s->trueFilePos;
                     node->unk04 = sz - node->unk18;
-                    void** h2 = (void**)this->file;  // src: GUESS (medium)
-                    ((void (*)(void*, int, int))(*(const BSFile_vtbl**)h2)->seek_6)(h2, node->unk18, kInt32_0);  // class: GUESS (confidence: medium) (read, not recorded)
+                    void** streamFile = (void**)this->file;  // src: GUESS (medium)
+                    ((void (*)(void*, int, int))(*(const BSFile_vtbl**)streamFile)->seek_6)(streamFile, node->unk18, kInt32_0);  // class: GUESS (confidence: medium) (read, not recorded)
                     this->EasyWrite(node, 0x18);
                 }
             } else {

@@ -1971,6 +1971,7 @@ void Actor::CollectNodeSubtree(NiNode* node /* src: GUESS (medium) (vtbl +0x18 p
 }
 
 // sub_140697510  name: Actor::ExplodeLimb  // src: FO4_PDB (order: between 140696d20 and 1406990e0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 692, here 846)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstruct sub_140697510 (SkyrimSE.exe 1.7.104.0)
 NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* src__p, void* xform__p, bool launch /* src: GUESS (low) */) {
     SKD_FN(140697510);
@@ -2061,9 +2062,9 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
                         float tfOut[20];
                         float* mulRes = NiTransform_times(tfA.mat, tfOut, (float*)&src->unk7C);
 
-                        __m128 r0 = _mm_loadu_ps(&mulRes[0]);
-                        __m128 r1 = _mm_loadu_ps(&mulRes[4]);
-                        uint32_t r2 = *(uint32_t*)&mulRes[8];
+                        __m128 rotationHead = _mm_loadu_ps(&mulRes[0]);
+                        __m128 rotationMid = _mm_loadu_ps(&mulRes[4]);
+                        uint32_t rotationTail = *(uint32_t*)&mulRes[8];
                         float px = mulRes[9];
                         float py = mulRes[10];
                         float pz = mulRes[11];
@@ -2071,9 +2072,9 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
                         effectNode->local.translate.x = px;
                         effectNode->local.translate.y = py;
                         effectNode->local.translate.z = pz;
-                        _mm_storeu_ps((float*)&effectNode->local, r0);
-                        _mm_storeu_ps(&effectNode->local.rotate.entry[1][1], r1);
-                        *(uint32_t*)&effectNode->local.rotate.entry[2][2] = r2;
+                        _mm_storeu_ps((float*)&effectNode->local, rotationHead);
+                        _mm_storeu_ps(&effectNode->local.rotate.entry[1][1], rotationMid);
+                        *(uint32_t*)&effectNode->local.rotate.entry[2][2] = rotationTail;
 
                         __m128 v = _mm_load_ss(&((Struct_140697510_item*)item)->unkEC);
                         v = _mm_and_ps(v, kMask_AllA);
@@ -2810,11 +2811,12 @@ long long Actor::UpdateCachedFactionData() {
 }
 
 // sub_14069d160  name: Actor::GetActorAggression  // src: FO4_PDB (order: between 14069d0d0 and 14069d190; position, no other candidate close, 1 direct neighbour paired; FO4 size 40, here 28)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14069d160: vslot 1 of the object at self+0xb8 called with 0, result truncated to int.
 int Actor::GetActorAggression() {
     SKD_FN(14069d160);
-    float fVar1 = static_cast<ActorValueOwner&>(*this).GetActorValue(0);
-    return fVar1;
+    float aggression = static_cast<ActorValueOwner&>(*this).GetActorValue(0);
+    return aggression;
 }
 
 // sub_14069d1c0  name: Actor::GetActorConfidence  // src: FO4_PDB (order: between 14069d190 and 14069d1f0; position, no other candidate close, 2 direct neighbours paired; FO4 size 43, here 31)
@@ -2827,7 +2829,7 @@ int Actor::GetActorConfidence() {
 
 // sub_14069d1f0  name: Actor::AddRemoveRelationsonOwnershipFactionsToPlayer  // src: FO4_PDB (order: between 14069d0d0 and 14069d340; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 319, here 317)
 // Reconstruct sub_14069d1f0
-void Actor::AddRemoveRelationsonOwnershipFactionsToPlayer(bool useFirstSink /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */) {
+void Actor::AddRemoveRelationsonOwnershipFactionsToPlayer(bool useFirstSink /* src: GUESS (low) */, int relationRank /* src: GUESS (low) */) {
     SKD_FN(14069d1f0);
     SmallArray128 handles;  // src: GUESS (low)
     // Pointer at +0x40 of the actor (the reference's base object).
@@ -2846,9 +2848,9 @@ void Actor::AddRemoveRelationsonOwnershipFactionsToPlayer(bool useFirstSink /* s
         // Bit 15 of the flags word at +0x58 selects which entries get forwarded.
         if ((entry->unk58 >> 15) & 1) {
             if (useFirstSink) {
-                sub_14075aec0(g_pPlayer, (TESFaction*)handles.data()[i], arg3);  // src: GUESS (low)
+                sub_14075aec0(g_pPlayer, (TESFaction*)handles.data()[i], relationRank);  // src: GUESS (low)
             } else {
-                sub_14075af80(g_pPlayer, reinterpret_cast<unsigned long long>(handles.data()[i]), arg3);  // src: GUESS (low)
+                sub_14075af80(g_pPlayer, reinterpret_cast<unsigned long long>(handles.data()[i]), relationRank);  // src: GUESS (low)
             }
         }
     }

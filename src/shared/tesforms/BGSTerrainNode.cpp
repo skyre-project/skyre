@@ -1030,6 +1030,7 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
 }
 
 // sub_140518070  name: BGSTerrainNode::UpdateBlocks  // src: LE_MAP (?UpdateBlocks@BGSTerrainNode@@QAE_NABVNiPoint3@@_N111@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140518070: terrain/quad-tree node LOD update and state transition
 bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFlag /* src: GUESS (low) */, bool forceFlag /* src: GUESS (low) */, bool updateFlag /* src: GUESS (low) */, bool refreshFlag /* src: GUESS (low) */) {
     SKD_FN(140518070);
@@ -1123,12 +1124,12 @@ bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFl
         }
 
         if (((self->nodeState >> 7) & 1) != 0) {
-            Struct_140518070* p10 = self->blockHandle;  // src: GUESS (low)
-            BGSDistantObjectBlock* p28 = (BGSDistantObjectBlock*)p10->unk28;  // src: GUESS (low)
-            if (p28 && keepFlag) {
-                p28->node->flags &= ~1u;
+            Struct_140518070* block = self->blockHandle;  // src: GUESS (low)
+            BGSDistantObjectBlock* distantBlock = (BGSDistantObjectBlock*)block->unk28;  // src: GUESS (low)
+            if (distantBlock && keepFlag) {
+                distantBlock->node->flags &= ~1u;
             } else {
-                p28->node->flags |= 1u;
+                distantBlock->node->flags |= 1u;
             }
         }
     }
@@ -2141,10 +2142,10 @@ char BGSTerrainNode::CheckNodeVisible(TESObjectCELL* cell /* src: GUESS (medium)
     Struct_14051cfc0* landData;
     short curCellY, offsetX, index;
     int columnKey, cellKey;
-    unsigned v16;
+    unsigned cellMapKey;
     char result;
     bool i;
-    Struct_14051cfc0* v7;
+    Struct_14051cfc0* visibilityData;
 
     result = 0;
     // bail out early when the global gates are set
@@ -2158,9 +2159,9 @@ char BGSTerrainNode::CheckNodeVisible(TESObjectCELL* cell /* src: GUESS (medium)
             (TESObjectCELL_GetDataXandY(cell, &savedY, &v22), savedY >= (int)0xfffffff8) ||
             v22 <= 0x16) {
             if (flag) {
-                v7 = (Struct_14051cfc0*)TESObjectCELL_GetVisibilityData(cell);
-                if (v7)
-                    return BitArray_TestRecordBit(v7, this);
+                visibilityData = (Struct_14051cfc0*)TESObjectCELL_GetVisibilityData(cell);
+                if (visibilityData)
+                    return BitArray_TestRecordBit(visibilityData, this);
             } else {
                 TESObjectCELL_GetDataXandY(cell, &v24, &cellY);
                 curCellY = cellY;
@@ -2179,15 +2180,15 @@ char BGSTerrainNode::CheckNodeVisible(TESObjectCELL* cell /* src: GUESS (medium)
                 index = 0xFFFF;
                 cellKey = ((int)offsetX << 0x10) + columnKey;
                 while (1) {
-                    v16 = (unsigned)cellKey | (unsigned short)(curCellY + index);
+                    cellMapKey = (unsigned)cellKey | (unsigned short)(curCellY + index);
                     unk08 = 0;
                     ((void (*)(void* lock))BSReadWriteLock_LockForRead)(((char*)CellMapLock));
-                    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, v16);
+                    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, cellMapKey);
                     entries = (char*)worldSpace->cellMap.entries;
                     if (entries) {
                         unk10 = &((Struct_140519e30_v19*)entries)[(unsigned long long)((unsigned)hash & (unsigned)((int)worldSpace->cellMap.capacity - 1))];
                         for (i = unk10->unk10 == nullptr; !i; i = ((char*)unk10 == (char*)worldSpace->cellMap.sentinel)) {
-                            if (unk10->unk00 == v16) {
+                            if (unk10->unk00 == cellMapKey) {
                                 unk08 = (TESObjectCELL*)unk10->unk08;
                                 break;
                             }

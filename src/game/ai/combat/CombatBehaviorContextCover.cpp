@@ -93,30 +93,31 @@ __forceinline HandleOrPtr GetSlot1(CombatController* proc) {
 }
 
 // sub_1408d3180  name: CombatBehaviorContextCover::CheckCoverLocation  // src: LE_MAP (?CheckCoverLocation@CombatBehaviorContextCover@@QBE_NXZ, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 5.4)
-// Checks distance, view cone, and line-of-sight between the TLS actor/target pair and *a1.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Checks distance, view cone, and line-of-sight between the TLS actor/target pair and *coverBase.
 unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
     SKD_FN(1408d3180);
-    void** a1 = (void**)this;
+    void** coverBase = (void**)this;
     bool result = true;
-    if ((*a1)) {
+    if ((*coverBase)) {
         Struct_1408d3180_tlsObj* tlsObj = (Struct_1408d3180_tlsObj*)tls_6a0;
         Opaque_140875d90_mgr3* proc0 = (Opaque_140875d90_mgr3*)(tlsObj->unk158)->unk20;
-        HandleOrPtr hp0 = GetSlot0((CombatController*)proc0);
+        HandleOrPtr firstSlotPair = GetSlot0((CombatController*)proc0);
 
         Opaque_1408d3180_ref0* ref0 = nullptr;
         Opaque_1408d3180_ptr0* ptr0;
-        RefPairGuard g0(hp0);
-        ref0 = (Opaque_1408d3180_ref0*)g0.ref;
-        ptr0 = (Opaque_1408d3180_ptr0*)g0.ptr;
+        RefPairGuard firstSlotGuard(firstSlotPair);
+        ref0 = (Opaque_1408d3180_ref0*)firstSlotGuard.ref;
+        ptr0 = (Opaque_1408d3180_ptr0*)firstSlotGuard.ptr;
 
         tlsObj = (Struct_1408d3180_tlsObj*)tls_6a0;
         Opaque_140875d90_mgr3* proc1 = (Opaque_140875d90_mgr3*)(tlsObj->unk158)->unk20;
-        HandleOrPtr hp1 = GetSlot1((CombatController*)proc1);
+        HandleOrPtr secondSlotPair = GetSlot1((CombatController*)proc1);
 
-        RefPairGuard g1(hp1);
-        TESObjectREFR* ptr1 = (TESObjectREFR*)(g1.ptr);
+        RefPairGuard secondSlotGuard(secondSlotPair);
+        TESObjectREFR* ptr1 = (TESObjectREFR*)(secondSlotGuard.ptr);
 
-        Struct_140815060* target = (Struct_140815060*)*a1;
+        Struct_140815060* target = (Struct_140815060*)*coverBase;
         float dz = ptr1->data.location.z - target->unk74;
         float dy = ptr1->data.location.y - target->unk70;
         float dx = ptr1->data.location.x - target->unk6C;
@@ -128,8 +129,8 @@ unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
 
         if ((minDist * minDist) > distSq ||
             (maxDist * maxDist) < distSq ||
-            (Actor_IsPointInViewCone((Actor*)ptr1, (char*)*a1 + 0x6C, 1.5707964f) &&
-             !CombatCoverUtilities_CheckCoverSafe(*a1, &ptr1->data.location))) {
+            (Actor_IsPointInViewCone((Actor*)ptr1, (char*)*coverBase + 0x6C, 1.5707964f) &&
+             !CombatCoverUtilities_CheckCoverSafe(*coverBase, &ptr1->data.location))) {
             result = false;
         }
     }

@@ -808,6 +808,7 @@ LockpickingMenu* LockpickingMenu::DeletingDtor(unsigned int flags /* src: GUESS 
 }
 
 // sub_14094eb10  name: LockpickingMenu::CreateSweetSpot  // src: LE_MAP (?CreateSweetSpot@LockpickingMenu@@IAEXXZ, matched by unique string "UpdateSweetSpot")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14094eb10: calculates lockpicking sweet-spot/unlock angles and invokes "UpdateSweetSpot"
 void LockpickingMenu::CreateSweetSpot() {
     SKD_FN(14094eb10);
@@ -826,9 +827,9 @@ void LockpickingMenu::CreateSweetSpot() {
     float maxBound = maxAngle - halfSweet;
 
     unsigned* rng1 = static_cast<unsigned*>(GetSharedRandomGenerator());
-    unsigned r1 = BSRandom_UnsignedInt(rng1, 0xFFFFFFFFu);
+    unsigned centerRoll = BSRandom_UnsignedInt(rng1, 0xFFFFFFFFu);
     *reinterpret_cast<float*>((char*)&this->sweetSpotCenter) =
-        ((maxBound - minBound) * static_cast<float>(static_cast<int64_t>(r1)) * 2.3283064365386963e-10f) + minBound;
+        ((maxBound - minBound) * static_cast<float>(static_cast<int64_t>(centerRoll)) * 2.3283064365386963e-10f) + minBound;
 
     float pickOffset = 0.0f;
     BGSEntryPoint_HandleEntryPoint(0x3F, (*(Obj**)&g_pPlayer), &pickOffset);
@@ -837,26 +838,26 @@ void LockpickingMenu::CreateSweetSpot() {
         float hi = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(center + pickOffset), _mm_set_ss(maxBound)));
         float lo = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(center - pickOffset), _mm_set_ss(minBound)));
         unsigned* rng2 = static_cast<unsigned*>(GetSharedRandomGenerator());
-        unsigned r2 = BSRandom_UnsignedInt(rng2, 0xFFFFFFFFu);
+        unsigned pickRoll = BSRandom_UnsignedInt(rng2, 0xFFFFFFFFu);
         this->pickAngle =
-            ((hi - lo) * static_cast<float>(static_cast<int64_t>(r2)) * 2.3283064365386963e-10f) + lo;
+            ((hi - lo) * static_cast<float>(static_cast<int64_t>(pickRoll)) * 2.3283064365386963e-10f) + lo;
     }
 
     this->pickBreakSecs = GamePlayFormulas_GetPickBreakSeconds(skill, (*(unsigned int*)&LockpickingMenu_eLockLevel_S), 1.0f);
 
     FxResponseArgs3 resp;
     {
-        GFxValueTemp v0(static_cast<double>(*reinterpret_cast<float*>((char*)&this->sweetSpotCenter)));
+        GFxValueTemp centerNum(static_cast<double>(*reinterpret_cast<float*>((char*)&this->sweetSpotCenter)));
         resp.index = 2;
-        v0.AssignTo(resp.args[1]);
+        centerNum.AssignTo(resp.args[1]);
     }
     {
-        GFxValueTemp v1(static_cast<double>(this->sweetSpotLength));
-        resp.Add(v1);
+        GFxValueTemp lengthNum(static_cast<double>(this->sweetSpotLength));
+        resp.Add(lengthNum);
     }
     {
-        GFxValueTemp v2(static_cast<double>(this->partialPickLength));
-        resp.Add(v2);
+        GFxValueTemp partialNum(static_cast<double>(this->partialPickLength));
+        resp.Add(partialNum);
     }
 
     ((long long (*)(void* ctx, int* val, Provider* prov))FxValue_AssignAndInvokeCall)(

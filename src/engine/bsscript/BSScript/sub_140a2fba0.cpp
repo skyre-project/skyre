@@ -67,6 +67,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" u64* sub_140a2fba0(u64* out /* src: GUESS (high) */, u64 typeInfo /* src: GUESS (medium) */, BSScript__IVirtualMachine* vm /* src: GUESS (high) */) {
     out[0] = 0;
     *(unsigned*)out = 0;
@@ -111,8 +112,8 @@ extern "C" u64* sub_140a2fba0(u64* out /* src: GUESS (high) */, u64 typeInfo /* 
             u64 handle2 = (u64)(void*)((BSScript__IObjectHandlePolicy*)policy2)->GetHandleForObject(0, (void*)typeInfo);  // src: GUESS (medium)
             if (((BSScript__IObjectHandlePolicy*)policy2)->HandleIsType(typeId, handle2) ||
                 handle2 == (u64)(void*)((BSScript__IObjectHandlePolicy*)policy2)->EmptyHandle()) {  // class: GUESS (confidence: medium) (read, not recorded)
-                BSScript__ObjectBindPolicy* vm2 = (BSScript__ObjectBindPolicy*)(vm->GetObjectBindPolicy1());  // src: GUESS (medium)
-                vm2->BindObject(&foundObj, (void*)handle2);
+                BSScript__ObjectBindPolicy* bindPolicy = (BSScript__ObjectBindPolicy*)(vm->GetObjectBindPolicy1());  // src: GUESS (medium)
+                bindPolicy->BindObject(&foundObj, (void*)handle2);
             }
         }
         if (objRc && _InterlockedExchangeAdd(&objRc->unk00, -1) == 1) {

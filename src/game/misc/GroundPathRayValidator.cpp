@@ -68,10 +68,11 @@ bool GroundPathRayValidator::ValidateZDelta_141241420(float* origin /* src: GUES
 }
 
 // sub_141241490  name: GroundPathRayValidator::ValidateCastResult  // src: FO4_PDB (order: between 14123f9e0 and 141241770; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 29, here 29)
-// sub_141241490: |a3.float[+0x20] - a2.float[+0xC]| < 180.0
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_141241490: |endAngle.float[+0x20] - startAngle.float[+0xC]| < 180.0
 bool GroundPathRayValidator::ValidateCastResult_141241490(void* a2__p, void* a3__p) {
     SKD_FN(141241490);
-    Struct_141241490_a2* a2 = (Struct_141241490_a2*)a2__p;
-    Struct_141241490_a3* a3 = (Struct_141241490_a3*)a3__p;
-    return fabsf(a3->unk20 - a2->unk0C) < 180.0f;
+    Struct_141241490_a2* startAngle = (Struct_141241490_a2*)a2__p;
+    Struct_141241490_a3* endAngle = (Struct_141241490_a3*)a3__p;
+    return fabsf(endAngle->unk20 - startAngle->unk0C) < 180.0f;
 }

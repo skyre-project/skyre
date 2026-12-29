@@ -53,19 +53,19 @@ void* MovementMessagePathEvent::Destruct_141236d90() {
 }
 
 // sub_141236de0  name: MovementMessagePathEvent::Write  // src: FO4_PDB (order: between 141236d90 and 1412371b0; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 17, here 17)
-// sub_141236de0: tail-call virtual +0x60 on a2 with (a1 + 0x10)
-long long MovementMessagePathEvent::Write_141236de0(PathingStreamSaveGame* a2) {
+// sub_141236de0: tail-call virtual +0x60 on writer with (a1 + 0x10)
+long long MovementMessagePathEvent::Write_141236de0(PathingStreamSaveGame* writer /* src: GUESS (high) */) {
     SKD_FN(141236de0);
     MovementMessagePathCleared* self = (MovementMessagePathCleared*)this;
-    return ((long long (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(a2))->DoWritePathingRequest)(a2, &(self->request));
+    return ((long long (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(writer))->DoWritePathingRequest)(writer, &(self->request));
 }
 
 // sub_141236e00  name: MovementMessagePathEvent::Read  // src: FO4_PDB (order: between 141236d90 and 1412371b0; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 17, here 17)
-// Forwards (char*)a1 + 0x10 to virtual method +0x68 on a2.
-uint64_t MovementMessagePathEvent::Read_141236e00(PathingStreamLoadGame* a2) {
+// Forwards (char*)a1 + 0x10 to virtual method +0x68 on reader.
+uint64_t MovementMessagePathEvent::Read_141236e00(PathingStreamLoadGame* reader /* src: GUESS (high) */) {
     SKD_FN(141236e00);
     MovementMessagePathFailed* self = (MovementMessagePathFailed*)this;
-    return ((uint64_t (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoReadPathingRequest)(a2, &self->request);
+    return ((uint64_t (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoReadPathingRequest)(reader, &self->request);
 }
 
 // sub_141236e50  name: MovementMessagePathEvent::MovementMessagePathEvent  // src: FO4_PDB (order: between 141236d90 and 1412371b0; same size, bytes alike, no other candidate close; FO4 size 40, here 40)

@@ -11,7 +11,7 @@
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, long long a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" long long DAT_1431df300;
 
-extern "C" char sub_140359e90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, int* a8) {
+extern "C" char sub_140359e90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (medium) */, Script* activeScript /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* a7, int* parseOffset /* src: GUESS (medium) */) {
     Actor* form = 0;  // src: GUESS (medium) (object with type byte 0x3e) [retyped form -> Actor: GUESS (confidence: low), read off the code]
     if (obj->formType == 0x3e)
         form = (Actor*)obj;
@@ -20,7 +20,7 @@ extern "C" char sub_140359e90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     long long* outPtr = 0;  // src: GUESS (low) (out param filled by ParseParameters)
     long long outVal = 0;  // src: GUESS (low) (second out param)
     int status = 0;  // src: GUESS (low) (ParseParameters status code)
-    if (Script_ParseParameters((char*)self, (char*)data, (unsigned*)a8, (long long)obj, (long long)a4, a5, (long long)a6, &outPtr, &status, &outVal)) {
+    if (Script_ParseParameters((char*)self, (char*)data, (unsigned*)parseOffset, (long long)obj, (long long)sourceRef, activeScript, (long long)locals, &outPtr, &status, &outVal)) {
         unsigned mode = (unsigned)status <= 2u ? (unsigned)status : 0u;  // src: GUESS (low) (clamped to 0..2)
         form->SetSelectedPower(outPtr);
         form->Shout((TESShout*)outPtr, mode, (Actor*)outVal);

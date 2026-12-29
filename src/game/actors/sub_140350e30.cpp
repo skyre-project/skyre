@@ -44,9 +44,9 @@ extern "C" ProcessLists* DAT_14219e570;
 extern "C" char* DAT_1431df300;
 extern "C" char* DAT_143230778;
 
-extern "C" bool sub_140350e30(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* outTime /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
+extern "C" bool sub_140350e30(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* outTime /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
     Actor* target = nullptr;  // src: GUESS (medium) (out param of ParseParameters) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
-    if (!Script_ParseParameters(self, (char*)data, off, refr, arg4, script, ctx, &target))
+    if (!Script_ParseParameters(self, (char*)data, off, refr, sourceRef, script, ctx, &target))
         return false;
 
     if (!refr || ((char*)refr) == TESObjectREFR_pPlayerRefr)

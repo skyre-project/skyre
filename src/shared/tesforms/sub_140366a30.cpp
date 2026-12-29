@@ -13,6 +13,7 @@ struct TESObjectREFR;
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140366a30(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     BGSScene* target = 0;  // src: GUESS (medium) resolved object written by ParseParameters [retyped target -> BGSScene: GUESS (confidence: low), read off the code]
     if (!Script_ParseParameters(apParameters, (char*)data, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &target))
@@ -22,9 +23,9 @@ extern "C" char sub_140366a30(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         if (base) {
             // Gate: flag bit 0 set, bit 7 clear, and the pointer at +0x248 is null.
             if ((*(char*)&base->data.flags & 1) != 0 && (((unsigned char)*(char*)&base->data.flags) >> 7 & 1) == 0 && !base->promoteTask) {
-                BGSScene* p3;  // src: GUESS (confidence: low) (read off the code: p3 -> BGSScene)
-                unsigned long long p4;
-                target->SetSceneActive(1, p3, (TESQuest*)p4);
+                BGSScene* scene;  // src: GUESS (confidence: low) (read off the code: scene -> BGSScene)
+                unsigned long long quest;
+                target->SetSceneActive(1, scene, (TESQuest*)quest);
             }
         }
     }

@@ -13,7 +13,7 @@ struct TESFile;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSTopicSubtypeUnion {
-    SKD_METHOD TESTopicInfo* GetTopicInfo(Actor* arg2 /* src: GUESS (low) */, Actor* arg3 /* src: GUESS (low) */, unsigned char* outFlag /* src: GUESS (medium) */); // sub_1403ae570
+    SKD_METHOD TESTopicInfo* GetTopicInfo(Actor* firstKey /* src: GUESS (low) */, Actor* secondKey /* src: GUESS (low) */, unsigned char* outFlag /* src: GUESS (medium) */); // sub_1403ae570
     SKD_METHOD void InitItem(TESForm* ctx /* src: GUESS (low) */); // sub_1403ae6c0
     SKD_METHOD void Load(TESFile* file);                // sub_1403ae730
     SKD_METHOD unsigned long long SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1403ae840

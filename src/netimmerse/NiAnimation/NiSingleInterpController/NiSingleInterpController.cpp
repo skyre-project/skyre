@@ -180,10 +180,10 @@ long long NiSingleInterpController::CopyMembers_140f62de0(NiSingleInterpControll
 
 // sub_140f62ff0  name: NiSingleInterpController::GetInterpolatorIndexFx  // src: FO4_PDB (NiSingleInterpController::GetInterpolatorIndexFx, Diaphora partial match (Local affinity, ratio 0.903), agrees with candidate rank 1)
 // sub_140f62ff0: compares object handle at *(*(rcx + 0x38) + 0x10) against *rdx
-uint16_t NiSingleInterpController::GetInterpolatorIndexFx_140f62ff0(const u64* a2) {
+uint16_t NiSingleInterpController::GetInterpolatorIndexFx_140f62ff0(const u64* targetKey /* src: GUESS (medium) */) {
     SKD_FN(140f62ff0);
     NiTimeController* timeController = (NiTimeController*)this;
-    if (*(const uint64_t*)((const uintptr_t)timeController->target + 0x10) == (const uint64_t)(*a2))
+    if (*(const uint64_t*)((const uintptr_t)timeController->target + 0x10) == (const uint64_t)(*targetKey))
         return 0;
     return kInt16_65535;
 }

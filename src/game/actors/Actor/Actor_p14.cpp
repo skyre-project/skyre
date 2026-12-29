@@ -875,6 +875,7 @@ unsigned int Actor::UpdateFlag0x2000() {
 }
 
 // sub_1406b13d0  name: Actor::CanPlayAnimationGraphAction  // src: GUESS (confidence: low) (checks three FixedStrings graph variables via GetGraphVariableBool under a lock, returns true only i)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406b13d0: checks object state and validates active camera state entries under lock
 bool Actor::CanPlayAnimationGraphAction() {
     SKD_FN(1406b13d0);
@@ -896,15 +897,15 @@ bool Actor::CanPlayAnimationGraphAction() {
                 if (idx < obj->graphs.size) {
                     char* base = (*(int*)&obj->graphs.capacity) < 0 ? (char*)&obj->graphs.data : (char*)obj->graphs.data;
                     Struct_1406b13d0_entry* entry = ARRAY_ELEMENT(Struct_1406b13d0_entry, base, idx);
-                    FixedStrings* s1 = FixedStrings_GetSingleton();
-                    BShkbAnimationGraph_GetGraphVariableBool((char*)entry->unk00, (unsigned long long*)(&s1->bIsSynced), &variableFound, 0);
+                    FixedStrings* syncVarName = FixedStrings_GetSingleton();
+                    BShkbAnimationGraph_GetGraphVariableBool((char*)entry->unk00, (unsigned long long*)(&syncVarName->bIsSynced), &variableFound, 0);
                     // fall through to the next graph variable until one is found
                     if (!variableFound) {
-                        FixedStrings* s2 = FixedStrings_GetSingleton();
-                        BShkbAnimationGraph_GetGraphVariableBool((char*)entry->unk00, (unsigned long long*)(&s2->bSpeedSynced), &variableFound, 0);
+                        FixedStrings* speedVarName = FixedStrings_GetSingleton();
+                        BShkbAnimationGraph_GetGraphVariableBool((char*)entry->unk00, (unsigned long long*)(&speedVarName->bSpeedSynced), &variableFound, 0);
                         if (!variableFound) {
-                            FixedStrings* s3 = FixedStrings_GetSingleton();
-                            BShkbAnimationGraph_GetGraphVariableBool((char*)entry->unk00, (unsigned long long*)(&s3->bDisableInterp), &variableFound, 0);
+                            FixedStrings* interpVarName = FixedStrings_GetSingleton();
+                            BShkbAnimationGraph_GetGraphVariableBool((char*)entry->unk00, (unsigned long long*)(&interpVarName->bDisableInterp), &variableFound, 0);
                         }
                     }
                 }
@@ -920,6 +921,7 @@ bool Actor::CanPlayAnimationGraphAction() {
 }
 
 // sub_1406b2330  name: Actor::ReparentWeaponHelper  // src: LE_MAP (?ReparentWeaponHelper@Actor@@IAEXPBVTESObjectWEAP@@_NPAVNiAVObject@@1@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 4.3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406b2330: type-dispatch helper that walks a sub-object table and updates a flag word.
 void Actor::ReparentWeaponHelper(TESObjectWEAP* state /* src: GUESS (low) */, char clearFlag /* src: GUESS (medium) */, void* obj__p, char useAltPath /* src: GUESS (medium) */) {
     SKD_FN(1406b2330);
@@ -954,8 +956,8 @@ void Actor::ReparentWeaponHelper(TESObjectWEAP* state /* src: GUESS (low) */, ch
         char* kindEntry = sub_1402887e0((int)(signed char)state->weaponData.animationType);  // src: GUESS (medium)
         if (BSFixedString_NotEqual((const char**)kindEntry, 0)) {
             if (useAltPath) {
-                FixedStrings* fs2 = FixedStrings_GetSingleton();  // src: GUESS (medium)
-                NiObject* subObj2 = BSUtilities_GetObjectByName(obj, &fs2->shield, true);  // src: GUESS (medium)
+                FixedStrings* shieldStrings = FixedStrings_GetSingleton();  // src: GUESS (medium)
+                NiObject* subObj2 = BSUtilities_GetObjectByName(obj, &shieldStrings->shield, true);  // src: GUESS (medium)
                 if (subObj2) {
                     NiNode* table2 = subObj2->AsNode();  // src: GUESS (medium)
                     if (table2) {
@@ -975,8 +977,8 @@ void Actor::ReparentWeaponHelper(TESObjectWEAP* state /* src: GUESS (low) */, ch
             } else {
                 unsigned char kind2 = state->weaponData.animationType;  // src: GUESS (medium)
                 if (kind2 == 8) {
-                    FixedStrings* fs3 = FixedStrings_GetSingleton();  // src: GUESS (medium)
-                    NiObject* subObj3 = BSUtilities_GetObjectByName(obj, &fs3->weapon, true);  // src: GUESS (medium)
+                    FixedStrings* weaponStrings = FixedStrings_GetSingleton();  // src: GUESS (medium)
+                    NiObject* subObj3 = BSUtilities_GetObjectByName(obj, &weaponStrings->weapon, true);  // src: GUESS (medium)
                     if (subObj3) {
                         NiNode* table3 = subObj3->AsNode();  // src: GUESS (medium)
                         if (table3) {
@@ -1423,7 +1425,7 @@ long long Actor::LookupAndDispatch(BGSKeyword* key /* src: GUESS (low) */, void*
 }
 
 // sub_1406b6790  name: Actor::QueryMovementControllerHook  // src: GUESS (confidence: low) (reads self->movementController, calls a vtable hook with a query record, returns its result)
-unsigned int Actor::QueryMovementControllerHook(TESIdleForm* a2, void* a3__p, void* a4__p) {
+unsigned int Actor::QueryMovementControllerHook(TESIdleForm* idleForm /* src: GUESS (low) */, void* a3__p, void* a4__p) {
     SKD_FN(1406b6790);
     Opaque_1406b6720_arg3* a3 = (Opaque_1406b6720_arg3*)a3__p;
     Opaque_1406b6720_arg4* a4 = (Opaque_1406b6720_arg4*)a4__p;
@@ -1452,12 +1454,12 @@ unsigned int Actor::QueryMovementControllerHook(TESIdleForm* a2, void* a3__p, vo
     recordTail = 0;
     Opaque_1406b6790_src* src = (Opaque_1406b6790_src*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) source list
     // recneighbour: smartPtr [retail rsp+0xa8 = rbp-0x58] is the smart pointer at +0x58 of the record &record[8] (retail rsp+0x50)
-    // that sub_140799110 assigns through its 4th argument (sub_140eb11e0(a4 + 0x58, a2)); as a separate local the
+    // that sub_140799110 assigns through its 4th argument (sub_140eb11e0(a4 + 0x58, idleForm)); as a separate local the
     // callee wrote 8 bytes past our 0x50-byte array and released whatever stack value it found there.
     char(&smartPtr)[0x18] = *reinterpret_cast<char(*)[0x18]>(slf_record + 0x8 + 0x58);  // src: GUESS (medium) smart pointer
     BSFixedString_ctor_b1040((void**)smartPtr, (void* const*)src);
-    if (sub_1403b98d0(this, a2, &scrap, 0xFFFFFFFFu)) {
-        if (MovementControllerNPC_InitMovementParams(this, &a2->animEventName, &scrap, &record[8])) {
+    if (sub_1403b98d0(this, idleForm, &scrap, 0xFFFFFFFFu)) {
+        if (MovementControllerNPC_InitMovementParams(this, &idleForm->animEventName, &scrap, &record[8])) {
             MovementControllerNPC* movementCtrl = this->movementController;  // src: GUESS (medium) from header member
             if (movementCtrl) {
                 IMovementSetTweener* handler = (IMovementSetTweener*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(movementCtrl))->GetInterface_3)(movementCtrl, IMovementSetTweener_TypeString);  // src: GUESS (low) hook object
@@ -1688,13 +1690,14 @@ void Actor::ProcessExtraDataList_1406b7260() {
 }
 
 // sub_1406b72c0  name: Actor::UpdateSprinting  // src: LE_MAP (?UpdateSprinting@Actor@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 3.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406b72c0: queues weapon/ammo models for an actor's worn/inventory items into an ExtraQueuedItemDropper
 void Actor::QueueWornItemModels() {
     SKD_FN(1406b72c0);
-    TESObjectREFR* a1 = this;
-    if (((char*)a1) == TESObjectREFR_pPlayerRefr)
+    TESObjectREFR* actor = this;
+    if (((char*)actor) == TESObjectREFR_pPlayerRefr)
         return;
-    Struct_1406b72c0_baseForm* baseForm = (Struct_1406b72c0_baseForm*)*(char**)&a1->data.objectReference;  // src: GUESS (medium)
+    Struct_1406b72c0_baseForm* baseForm = (Struct_1406b72c0_baseForm*)*(char**)&actor->data.objectReference;  // src: GUESS (medium)
     if (!baseForm)
         return;
     Struct_1406b72c0_extData* extData = (Struct_1406b72c0_extData*)baseForm->unk1E8;  // src: GUESS (low)
@@ -1703,24 +1706,24 @@ void Actor::QueueWornItemModels() {
     if (!extData->unk58)
         return;
 
-    sub_1406b7260((char*)a1);
+    sub_1406b7260((char*)actor);
     Obj18* dropper = new Obj18();  // src: GUESS (medium)
     Obj38* keyHolder = new Obj38();  // src: GUESS (low)
     IntrusivePtr_Assign((long long*)&dropper->h, (long long*)keyHolder);
 
     AutoQueued aq(dropper->h);
     QueueCtx ctx;
-    int itemFlag = TESActorBase_GetSex(a1->data.objectReference);  // src: GUESS (low)
+    int itemFlag = TESActorBase_GetSex(actor->data.objectReference);  // src: GUESS (low)
     ctx.q = &aq;
     ctx.flag = itemFlag;
 
-    char* ext58 = *(char**)(*(char**)((char*)a1->data.objectReference + 0x1E8) + 0x58);  // src: GUESS (low)
+    char* ext58 = *(char**)(*(char**)((char*)actor->data.objectReference + 0x1E8) + 0x58);  // src: GUESS (low)
     char* modelRoot = ext58 ? (ext58 + 0x208) : nullptr;  // src: GUESS (low)
     if (modelRoot)
         sub_1406b78f0(modelRoot, (char*)&ctx);
 
-    if (a1->GetCalcLevel()) {
-        InventoryChanges* invList = (InventoryChanges*)ExtraDataList_GetSeedIndex(&a1->extraList);  // src: GUESS (low) [retyped invList -> InventoryChanges: GUESS (confidence: medium), read off the code]
+    if (actor->GetCalcLevel()) {
+        InventoryChanges* invList = (InventoryChanges*)ExtraDataList_GetSeedIndex(&actor->extraList);  // src: GUESS (low) [retyped invList -> InventoryChanges: GUESS (confidence: medium), read off the code]
         if (invList) {
             Arr* arr = (Arr*)InventoryChanges_GetOwnerContainer((char*)invList);  // src: GUESS (low)
             unsigned int count = arr->size;  // src: GUESS (medium)
@@ -1769,7 +1772,7 @@ void Actor::QueueWornItemModels() {
         }
     }
 
-    ExtraDataList_Add((char*)&a1->extraList, dropper);
+    ExtraDataList_Add((char*)&actor->extraList, dropper);
 }
 
 // sub_1406ba3b0  name: Actor::ResetRefCountedEntries  // src: GUESS (confidence: low) (releases refcounted pointers at 16-byte stride, frees array via sub_140ce11f0, zeroes count, called )

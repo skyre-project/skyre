@@ -23,12 +23,12 @@ struct BSResource___A0xac99f91c__LocationTree {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource___A0xac99f91c__LocationTree* Destruct_140ed0ce0(char flags /* src: GUESS (high) */); // sub_140ed0ce0
-    SKD_METHOD int Lookup(void* path /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, bool arg5 /* src: GUESS (low) */); // sub_140ed13b0
+    SKD_METHOD int Lookup(void* path /* src: GUESS (medium) */, void* firstExtra /* src: GUESS (low) */, void* secondExtra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */); // sub_140ed13b0
     SKD_METHOD int LookupFile(void* path /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */); // sub_140ed16b0
     SKD_METHOD int FindInChildren(void* arg /* src: GUESS (low) */); // sub_140ed18a0
     SKD_METHOD int FindLocation(void* ctx /* src: GUESS (low) */, void* query /* src: GUESS (low) */); // sub_140ed1bc0
-    SKD_METHOD int TryChildLocations(void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */); // sub_140ed1f20
-    SKD_METHOD int FindInChildren_140ed1c20(void* a2, void* a3, void* a4); // sub_140ed1c20
+    SKD_METHOD int TryChildLocations(void* query /* src: GUESS (low) */, void* context /* src: GUESS (low) */); // sub_140ed1f20
+    SKD_METHOD int FindInChildren_140ed1c20(void* query /* src: GUESS (low) */, void* firstExtra /* src: GUESS (low) */, void* secondExtra /* src: GUESS (low) */); // sub_140ed1c20
 };
 
 static_assert(sizeof(BSResource___A0xac99f91c__LocationTree) == 0x20, "BSResource___A0xac99f91c__LocationTree layout");

@@ -535,6 +535,7 @@ void HUDNotifications::CleanUp() {
 }
 
 // sub_140936de0  name: HUDNotifications::Update  // src: COMMONLIB (vtable slot 0x1: void Update() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140936de0: processes queued HUD notifications and invokes CanShowNotification / ShowNotification on the HUD menu GFxMovieView
 void HUDNotifications::Update() {
     SKD_FN(140936de0);
@@ -562,17 +563,17 @@ void HUDNotifications::Update() {
                     size_t off = 0;
                     const char* defStr = &(*(char*)&str_Empty_19);
                     while (idx < it->objectivesCount) {
-                        const char* s1 = *(const char**)((char*)it->objectivesData + off);
-                        if (!s1) s1 = defStr;
+                        const char* objectiveText = *(const char**)((char*)it->objectivesData + off);
+                        if (!objectiveText) objectiveText = defStr;
                         {
-                            GFxValue v1(s1);
-                            GFxValue_ObjectInterface_SetElement((long long*)hud->objectives.objectInterface, hud->objectives.value, slot, (__int64)&v1);
+                            GFxValue textElem(objectiveText);
+                            GFxValue_ObjectInterface_SetElement((long long*)hud->objectives.objectInterface, hud->objectives.value, slot, (__int64)&textElem);
                         }
-                        const char* s2 = ((Struct_140936de0_objectivesData*)((char*)it->objectivesData + off))->unk10;
-                        if (!s2) s2 = defStr;
+                        const char* objectiveDetail = ((Struct_140936de0_objectivesData*)((char*)it->objectivesData + off))->unk10;
+                        if (!objectiveDetail) objectiveDetail = defStr;
                         {
-                            GFxValue v2(s2);
-                            GFxValue_ObjectInterface_SetElement((long long*)hud->objectives.objectInterface, hud->objectives.value, slot + 1, (__int64)&v2);
+                            GFxValue detailElem(objectiveDetail);
+                            GFxValue_ObjectInterface_SetElement((long long*)hud->objectives.objectInterface, hud->objectives.value, slot + 1, (__int64)&detailElem);
                         }
                         ++idx;
                         slot += 2;
@@ -676,6 +677,7 @@ void HUDNotifications::Update() {
 }
 
 // sub_140937570  name: HUDNotifications::ProcessMessage  // src: COMMONLIB (vtable slot 0x2: bool ProcessMessage(UIMessage* a_message) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140937570 - quest-notification letter list: given a message record (a2), either rewrites the text of the
 // existing matching entry (types 0x11..0x13) or builds a new 0x60-byte entry (name, description, icon string,
 // sub-object, type, key, timestamp) and appends it to the entry array at this+0x28.
@@ -740,8 +742,8 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
     sub_14093b590((char*)&rec);
     rec.key0 = (unsigned long long)msgRec->quest;
     rec.key1 = (unsigned long long)msgRec->wordOfPower;
-    const char* nm2 = msgRec->text.data ? (char*)msgRec->text.data : str_Empty_19;
-    BSString_Set_0d710(&rec.name, nm2, 0);
+    const char* entryText = msgRec->text.data ? (char*)msgRec->text.data : str_Empty_19;
+    BSString_Set_0d710(&rec.name, entryText, 0);
     rec.type = msgRec->type;
     rec.expiry = appTimer + iObjectivesWaitTime_Interface;
     char ok = 1;
@@ -805,8 +807,8 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
         BSStr& tB = tp.b;
         initStr(&tA);
         initStr(&tB);
-        const char* nm3 = msgRec->text.data ? (char*)msgRec->text.data : str_Empty_19;
-        BSString_Set_0d710(&tA, nm3, 0);
+        const char* letterText = msgRec->text.data ? (char*)msgRec->text.data : str_Empty_19;
+        BSString_Set_0d710(&tA, letterText, 0);
         int ty = msgRec->type;
         if (ty == 0x12)
             BSString_Set_0d710(&tB, sHUDCompleted, 0);
@@ -826,8 +828,8 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
         break;
     case 0x1A: {
         Struct_140937570_p* p = (Struct_140937570_p*)BGSDefaultObjectManager_GetDefaultObject(9);
-        char* v6 = p ? (char*)&p->unk20 : nullptr;
-        if ((char*)g_pBSMusicManager->current != v6) {
+        char* musicTrack = p ? (char*)&p->unk20 : nullptr;
+        if ((char*)g_pBSMusicManager->current != musicTrack) {
             switch (msgRec->typeData) {
             case 1:
                 BSFixedString_assign_b11e0(&rec.icon, g_strMUSDiscoveryCity);

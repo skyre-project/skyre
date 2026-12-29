@@ -283,6 +283,7 @@ int NiBound::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
 }
 
 // sub_140efe640  name: NiBound::ComputeFromData  // src: LE_MAP (?ComputeFromData@NiBound@@QAEXHPBVNiPoint3@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 8.5 above the next one)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140efe640 -- bounding sphere of n 3-float points: center = (min+max)/2 per axis, radius = sqrt(max squared distance to the
 // center); empty input yields {DAT_14331c458, DAT_14331c45c, DAT_14331c460, 0}. (Retail's loops are compiler-vectorized.)
 void NiBound::ComputeFromData(int n /* src: GUESS (high) */, float* p /* src: GUESS (high) */) {
@@ -323,9 +324,9 @@ void NiBound::ComputeFromData(int n /* src: GUESS (high) */, float* p /* src: GU
         float dx = p[i * 3] - cx;  // src: GUESS (medium) offset from center x
         float dy = p[i * 3 + 1] - cy;  // src: GUESS (medium) offset from center y
         float dz = p[i * 3 + 2] - cz;  // src: GUESS (medium) offset from center z
-        float d2 = dy * dy + dx * dx + dz * dz;  // src: GUESS (medium) squared distance
-        if (d2 <= m) d2 = m;
-        m = d2;
+        float distSquared = dy * dy + dx * dx + dz * dz;  // src: GUESS (medium) squared distance
+        if (distSquared <= m) distSquared = m;
+        m = distSquared;
     }
     out[3] = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(m)));
 }

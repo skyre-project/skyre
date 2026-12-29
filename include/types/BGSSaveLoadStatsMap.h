@@ -59,13 +59,13 @@ struct BGSSaveLoadStatsMap : public NiTMap {
     SKD_METHOD void OutputSaveLoadStats(int flag /* src: GUESS (low) */); // sub_140633440
     SKD_METHOD long long CloseFile();                   // sub_140633600
     SKD_METHOD void BuildStatsMap();                    // sub_140633c40
-    SKD_METHOD void AddUnloadedForm(TESForm* form, unsigned int* a3); // sub_1406339a0
+    SKD_METHOD void AddUnloadedForm(TESForm* form, unsigned int* saveFlags /* src: GUESS (medium) */); // sub_1406339a0
     SKD_METHOD void OutputStats();                      // sub_140634210
     SKD_METHOD long long SaveForm(TESForm* request /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, Struct_1406397e0* outRecord /* src: GUESS (medium) */); // sub_140635870
     SKD_METHOD unsigned int GetCompressedSize(FormSaveRecord* in /* src: GUESS (medium) */); // sub_140635910
     SKD_METHOD void WriteFile_140635b60(const char* s); // sub_140635b60
     SKD_METHOD void AddMiscSaveStat(const char* name /* src: GUESS (high) */, unsigned int valueA /* src: GUESS (medium) */, unsigned int valueB /* src: GUESS (medium) */); // sub_140635bb0
-    SKD_METHOD void AddForm(int a2, TESForm* a3, unsigned int key, int a5, unsigned int a6, int a7, unsigned int a8, unsigned int a9, char a10, char a11); // sub_140633630
+    SKD_METHOD void AddForm(int itemKind /* src: GUESS (low) */, TESForm* itemForm /* src: GUESS (low) */, unsigned int key, int rawWeight /* src: GUESS (low) */, unsigned int rawCount /* src: GUESS (low) */, int rawSize /* src: GUESS (low) */, unsigned int rawOffset /* src: GUESS (low) */, unsigned int rawLimit /* src: GUESS (low) */, char flagStorage /* src: GUESS (low) */, char flagAvailable /* src: GUESS (low) */); // sub_140633630
 };
 
 static_assert(sizeof(BGSSaveLoadStatsMap) == 0x40, "BGSSaveLoadStatsMap layout");

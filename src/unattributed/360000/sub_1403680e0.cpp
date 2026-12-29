@@ -15,7 +15,7 @@ extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, 
 extern "C" TESFaction* Actor_GetCrimeTrackingFaction(Actor* self);  // 14067ea40
 extern "C" PlayerCharacter* DAT_143230778;
 
-extern "C" char sub_1403680e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* obj, TESObjectREFR* a4, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7, int* off /* src: GUESS (low) */) {
+extern "C" char sub_1403680e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* obj, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7, int* off /* src: GUESS (low) */) {
     if (!obj)
         return 1;
     TESForm* actorForm = 0;  // src: GUESS (medium) -- form that passed the 0x3e type check
@@ -26,7 +26,7 @@ extern "C" char sub_1403680e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     TESFaction* paramObj = 0;  // src: GUESS (low) -- out value of script param parsing [retyped paramObj -> TESFaction: GUESS (confidence: low), read off the code]
     int flag50 = 0;  // src: GUESS (low)
     int flag80 = 0;  // src: GUESS (low)
-    Script_ParseParameters((char*)self, (char*)data, (unsigned*)off, obj, (long long)a4, script, (long long)ctx, &paramObj, &flag50, &flag80);
+    Script_ParseParameters((char*)self, (char*)data, (unsigned*)off, obj, (long long)secondRef, script, (long long)ctx, &paramObj, &flag50, &flag80);
     TESFaction* target = paramObj;  // src: GUESS (low)
     if (!target) {
         target = Actor_GetCrimeTrackingFaction((Actor*)actorForm);

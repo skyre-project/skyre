@@ -404,14 +404,15 @@ unsigned int BGSUnloadedFormBuffer::CopyData(void* dst /* src: GUESS (medium) */
 }
 
 // sub_14063ad10  name: BGSUnloadedFormBuffer::FillLoadFormBuffer  // src: FO4_PDB (order: between 14063ac50 and 14063b0a0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 277, here 449)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Decompiled function sub_14063ad10 (SkyrimSE.exe 1.7.104.0)
-void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer* a2) {
+void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer* loadState /* src: GUESS (medium) */) {
     SKD_FN(14063ad10);
-    Struct_14063ad10_a1* a1 = (Struct_14063ad10_a1*)this;
+    Struct_14063ad10_a1* source = (Struct_14063ad10_a1*)this;
     TagScope outerTag(0x5B);
 
-    unsigned char* p = (unsigned char*)a1->buffer;
-    a2->version = p[1];
+    unsigned char* p = (unsigned char*)source->buffer;
+    loadState->version = p[1];
     unsigned int shift = *p >> 6;
     p += 2;
 
@@ -423,31 +424,31 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer* a2) {
 
     if (!uncompSize) {
         unsigned int reqSize = compSize;
-        if (a2->bufferCapacity < reqSize) {
-            u64 oldBuf = (u64)a2->buffer;
+        if (loadState->bufferCapacity < reqSize) {
+            u64 oldBuf = (u64)loadState->buffer;
             if (oldBuf) {
-                ((ScrapHeap*)a2->bufferScrapHeap)->Deallocate(oldBuf);
-                a2->buffer = 0;
-                a2->bufferScrapHeap = 0;
+                ((ScrapHeap*)loadState->bufferScrapHeap)->Deallocate(oldBuf);
+                loadState->buffer = 0;
+                loadState->bufferScrapHeap = 0;
             }
-            a2->bufferCapacity = reqSize;
+            loadState->bufferCapacity = reqSize;
             {
                 TagScope innerTag(0x5B);
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
-                a2->bufferScrapHeap = heap;
-                a2->buffer = heap->Allocate(reqSize, 8);
+                loadState->bufferScrapHeap = heap;
+                loadState->buffer = heap->Allocate(reqSize, 8);
             }
         }
-        crt_memcpy_s_0c240(a2->buffer, reqSize, p, reqSize);
-        a2->bufferSize = reqSize;
-        a2->bufferPosition = 0;
+        crt_memcpy_s_0c240(loadState->buffer, reqSize, p, reqSize);
+        loadState->bufferSize = reqSize;
+        loadState->bufferPosition = 0;
     } else {
-        a2->SetBufferSize(uncompSize);
-        BGSSaveLoadUtilities_DecompressBuffer(p, compSize, a2->buffer, uncompSize);
+        loadState->SetBufferSize(uncompSize);
+        BGSSaveLoadUtilities_DecompressBuffer(p, compSize, loadState->buffer, uncompSize);
     }
 
-    MMFree(a1->buffer);
-    a1->buffer = nullptr;
+    MMFree(source->buffer);
+    source->buffer = nullptr;
 }

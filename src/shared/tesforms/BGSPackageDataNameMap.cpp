@@ -373,14 +373,15 @@ __int64 BGSPackageDataNameMap::Load(TESFile* file /* src: GUESS (medium) */) {
 }
 
 // sub_14044ce20  name: BGSPackageDataNameMap::GetName  // src: FO4_PDB (BGSPackageDataNameMap::GetName, Diaphora partial match (Same constants related matches, ratio 0.610) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14044ce20: look up string name by byte key in 16-byte entry array, returning "<unknown>" if not found
 // Draft fk04 checked line by line against the retail asm (2026-11-25); it was a trap stub.
-const char* BGSPackageDataNameMap::GetName(unsigned char a2) {
+const char* BGSPackageDataNameMap::GetName(unsigned char byteKey /* src: GUESS (medium) */) {
     SKD_FN(14044ce20);
-    Arr* a1 = (Arr*)this;
-    unsigned int idx = FindKey(a1, &a2);
+    Arr* table = (Arr*)this;
+    unsigned int idx = FindKey(table, &byteKey);
     if (idx != 0xFFFFFFFF)
-        return a1->data[idx].name;
+        return table->data[idx].name;
     return str_Unknown_copy2;
 }
 

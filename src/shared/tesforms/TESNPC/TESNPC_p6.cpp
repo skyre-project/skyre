@@ -641,10 +641,11 @@ bool TESNPC::HasAssociationType(BGSAssociationType* target) {
 }
 
 // sub_1403bf540  name: TESNPC::GetDefaultPackList  // src: FO4_PDB (TESNPC::GetDefaultPackList; confidence: medium; stands at the same place in 1 paired function; size 0.75)
+// locals: src: GUESS (confidence: medium) (named from their use)
 char* TESNPC::GetDefaultPackList() {
     SKD_FN(1403bf540);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x228);
-    if ((unsigned long long)(unsigned long long)(t1) != 0) { return t1;
-    } return ((char*(*)(unsigned long long))BGSDefaultObjectManager_GetDefaultObject)((unsigned long long)((unsigned int)(unsigned long long)((t1 + 0x20))));
+    char* defaultPackList = *(char**)(a + 0x228);
+    if ((unsigned long long)(unsigned long long)(defaultPackList) != 0) { return defaultPackList;
+    } return ((char*(*)(unsigned long long))BGSDefaultObjectManager_GetDefaultObject)((unsigned long long)((unsigned int)(unsigned long long)((defaultPackList + 0x20))));
 }

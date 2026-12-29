@@ -4,6 +4,6 @@
 struct Opaque_1403cbacc_self;
 struct TESNPC;
 
-extern "C" TESNPC* sub_1403cbacc(Opaque_1403cbacc_self* self, char a2) {
-    return ((TESNPC*)((char*)self - 0xA0))->DeletingDtor(a2);
+extern "C" TESNPC* sub_1403cbacc(Opaque_1403cbacc_self* self, char deleteFlags /* src: GUESS (medium) */) {
+    return ((TESNPC*)((char*)self - 0xA0))->DeletingDtor(deleteFlags);
 }

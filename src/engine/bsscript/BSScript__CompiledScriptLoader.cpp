@@ -272,6 +272,7 @@ void* BSScript__CompiledScriptLoader::Clone() {
 }
 
 // sub_1414a42c0  name: BSScript::CompiledScriptLoader::GetClass  // src: FO4_PDB (order: between 1414a4270 and 1414a4620; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 458, here 537)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414a42c0 -- CompiledScriptLoader::Load(this, const char* className, UnlinkedTypes::Object* out) -> bool (vslot 3), the whole
 // .pex parse: clear *out, Open the store, ReadHeader, ReadStringTable, ReadDebugInfo, ReadUserFlags, then ReadObjects for the
 // named class; always frees the string table and closes the store. Returns true only when every step succeeded and the logger's
@@ -313,8 +314,8 @@ bool BSScript__CompiledScriptLoader::Load(const char* name /* src: GUESS (high) 
     ok = true;
 L5:
     BSScript_CompiledScriptLoader_FreeStringTable(this->readableStringTable);
-    SkyrimScript__Store* st2 = this->scriptStore;  // src: GUESS (medium)
-    if (st2) st2->Close();
+    SkyrimScript__Store* storeToClose = this->scriptStore;  // src: GUESS (medium)
+    if (storeToClose) storeToClose->Close();
     return ok && BSScript_ErrorLogger_GetThreadErrorCount_9a2d0(this->errorHandler) == warn0 && BSScript_ErrorLogger_GetThreadErrorCount_9a1f0(this->errorHandler) == err0;
 }
 

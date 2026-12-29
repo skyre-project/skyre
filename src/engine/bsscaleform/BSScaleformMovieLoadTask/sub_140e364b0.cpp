@@ -25,6 +25,7 @@ struct CssArgs {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e364b0(void* unused /* src: GUESS (high) */, ElemArray* elems /* src: GUESS (medium) */, CssArgs* args /* src: GUESS (medium) */) {
     (void)unused;
     CssPropItem* items = args->items;
@@ -40,32 +41,32 @@ extern "C" void sub_140e364b0(void* unused /* src: GUESS (high) */, ElemArray* e
     if (type == 0 || (type == 1 && items[idx].len > 2)) {
         const uint16_t* str = items[idx].str;
         uint64_t len = items[idx].len;
-        const char* s1 = "none";
+        const char* expectedNone = "none";
         // Type 1 values carry a 2-unit quoted prefix that is skipped.
         u64 adj_len = (type == 1) ? (len - 2) : len;
-        u64 n1 = 4;
+        u64 noneCompareLen = 4;
         const uint16_t* adj_str = (type == 1) ? (str + 1) : str;
-        const uint16_t* p1 = adj_str;
+        const uint16_t* noneCursor = adj_str;
         if (adj_len < 4)
-            n1 = adj_len;
+            noneCompareLen = adj_len;
         // Case-insensitive compare of the value against "none".
-        if (n1 != 0) {
-            u64 orig_n1 = n1;
-            int c1, c2;
+        if (noneCompareLen != 0) {
+            u64 orig_n1 = noneCompareLen;
+            int textChar, c2;
             do {
-                c1 = G_towlower(*p1++);
-                c2 = G_towlower(*s1++);
-                if (--n1 == 0 || c1 == 0)
+                textChar = G_towlower(*noneCursor++);
+                c2 = G_towlower(*expectedNone++);
+                if (--noneCompareLen == 0 || textChar == 0)
                     break;
-                if (c1 != c2)
+                if (textChar != c2)
                     goto diff1;
-            } while (*s1 != 0);
+            } while (*expectedNone != 0);
             int cmp1;
-            if (c1 == c2 && (n1 != 0 || *s1 != 0)) {
+            if (textChar == c2 && (noneCompareLen != 0 || *expectedNone != 0)) {
                 cmp1 = (int)orig_n1 - 4;
             } else {
             diff1:
-                cmp1 = c1 - c2;
+                cmp1 = textChar - c2;
             }
             if (cmp1 == 0) {
                 if (elems->size > 0) {
@@ -77,28 +78,28 @@ extern "C" void sub_140e364b0(void* unused /* src: GUESS (high) */, ElemArray* e
                 return;
             }
         }
-        u64 n2 = 9;
-        const char* s2 = "underline";
+        u64 underlineCompareLen = 9;
+        const char* expectedUnderline = "underline";
         if (adj_len < 9)
-            n2 = adj_len;
+            underlineCompareLen = adj_len;
         // Same case-insensitive compare against "underline".
-        if (n2 != 0) {
-            u64 orig_n2 = n2;
-            int c1, c2;
+        if (underlineCompareLen != 0) {
+            u64 orig_n2 = underlineCompareLen;
+            int textChar, c2;
             do {
-                c1 = G_towlower(*adj_str++);
-                c2 = G_towlower(*s2++);
-                if (--n2 == 0 || c1 == 0)
+                textChar = G_towlower(*adj_str++);
+                c2 = G_towlower(*expectedUnderline++);
+                if (--underlineCompareLen == 0 || textChar == 0)
                     break;
-                if (c1 != c2)
+                if (textChar != c2)
                     goto diff2;
-            } while (*s2 != 0);
+            } while (*expectedUnderline != 0);
             int cmp2;
-            if (c1 == c2 && (n2 != 0 || *s2 != 0)) {
+            if (textChar == c2 && (underlineCompareLen != 0 || *expectedUnderline != 0)) {
                 cmp2 = (int)orig_n2 - 9;
             } else {
             diff2:
-                cmp2 = c1 - c2;
+                cmp2 = textChar - c2;
             }
             if (cmp2 == 0 && elems->size > 0) {
                 do {

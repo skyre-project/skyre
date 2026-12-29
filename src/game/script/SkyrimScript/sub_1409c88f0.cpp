@@ -239,22 +239,23 @@ struct FunctorGuard {
 
 }  // namespace
 
-extern "C" bool sub_1409c88f0(Struct_1409c88f0_a1* a1, unsigned a2, unsigned a3, RefObj* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_1409c88f0(Struct_1409c88f0_a1* owner /* src: GUESS (medium) */, unsigned tableKey /* src: GUESS (medium) */, unsigned itemId /* src: GUESS (medium) */, RefObj* object /* src: GUESS (medium) */) {
     void* scratch;
     EntryPtr ptr;
-    unsigned elemId = a3;  // src: GUESS (medium)
-    uint16_t v6 = a2;
+    unsigned elemId = itemId;  // src: GUESS (medium)
+    uint16_t shortKey = tableKey;
 
-    if (!BSTScrapHashMap_Find_cb430((char*)&a1->unk08, &a2, (long long*)&ptr.p) || !ptr.p) {
-        TESForm* form = TESForm_GetFormByNumericID(a1->unk04);  // src: GUESS (medium)
+    if (!BSTScrapHashMap_Find_cb430((char*)&owner->unk08, &tableKey, (long long*)&ptr.p) || !ptr.p) {
+        TESForm* form = TESForm_GetFormByNumericID(owner->unk04);  // src: GUESS (medium)
         if (form->formType == 0x4D) {
             {
-                EntryPtr tmp(new Entry(form, v6, &scratch));
+                EntryPtr tmp(new Entry(form, shortKey, &scratch));
                 ptr.Assign(tmp.p);
             }
             char outFlag[3];
-            BSTScatterTable_Insert_ca680(&a1->unk10, &a2, &ptr.p, outFlag);
-            elemId = a3;
+            BSTScatterTable_Insert_ca680(&owner->unk10, &tableKey, &ptr.p, outFlag);
+            elemId = itemId;
         }
         if (!ptr.p) {
             return false;
@@ -262,7 +263,7 @@ extern "C" bool sub_1409c88f0(Struct_1409c88f0_a1* a1, unsigned a2, unsigned a3,
     }
 
     {
-        ElemItem item(elemId, a4);
+        ElemItem item(elemId, object);
         ArrayHeap* heap = &ptr.p->arrHeap;
         unsigned idx;
         {
@@ -271,9 +272,9 @@ extern "C" bool sub_1409c88f0(Struct_1409c88f0_a1* a1, unsigned a2, unsigned a3,
         }
         Struct_1409c88f0_dst* dst = &((Struct_1409c88f0_dst*)heap->data)[(uint64_t)idx];
         dst->unk00 = elemId;
-        dst->unk08 = a4;
-        if (a4) {
-            _InterlockedIncrement(&a4->refCount);
+        dst->unk08 = object;
+        if (object) {
+            _InterlockedIncrement(&object->refCount);
         }
     }
 

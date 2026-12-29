@@ -4,6 +4,6 @@
 struct BGSPlayerMusicChanger;
 extern "C" BGSPlayerMusicChanger* BGSPlayerMusicChanger_delete(void* a1, char a2);  // 1405eaf20
 
-extern "C" BGSPlayerMusicChanger* sub_1405eaedc(void** a1, char a2) {
-    return BGSPlayerMusicChanger_delete(a1 - 1, a2);
+extern "C" BGSPlayerMusicChanger* sub_1405eaedc(void** subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return BGSPlayerMusicChanger_delete(subobject - 1, deleteFlags);
 }

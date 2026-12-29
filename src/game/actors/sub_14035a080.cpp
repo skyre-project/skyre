@@ -26,14 +26,14 @@ extern "C" char DAT_14183e3b0[];
 extern "C" char DAT_1417f95a0[];
 
 // Parses the shout argument; on success equips it via ActorEquipManager::EquipShout.
-extern "C" char sub_14035a080(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* scriptArg /* src: GUESS (medium) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_14035a080(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* scriptArg /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (medium) */, Script* activeScript /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* a7, unsigned* off /* src: GUESS (medium) */) {
     char* shoutArg = 0;  // src: GUESS (medium) (char '>' at +0x1a marks valid arg)
     if (((char*)scriptArg)[0x1a] == 0x3e)
         shoutArg = (char*)scriptArg;
     if (!shoutArg)
         return 1;
     TESShout* shoutOut = 0;  // src: GUESS (medium) (out param of ParseParameters)
-    if (Script_ParseParameters(self, (char*)data, off, scriptArg, a4, a5, a6, &shoutOut)) {
+    if (Script_ParseParameters(self, (char*)data, off, scriptArg, sourceRef, activeScript, locals, &shoutOut)) {
         ActorEquipManager_EquipShout(ActorEquipManager_pInstance, (Actor*)shoutArg, shoutOut);
         char* teb = (char*)__readgsqword(0x58);  // src: GUESS (high) (TEB pointer from gs:[0x58])
         char* threadBlock = *(char**)(teb + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS slot block)

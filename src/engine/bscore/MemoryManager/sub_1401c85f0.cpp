@@ -55,6 +55,7 @@ inline Entry* FreeSlot_1401c85f0(Table* self, Entry* table) {
 }  // namespace
 
 // body: MUDCRAB (unmapped/support/FreeFunction_1c85f0.cpp)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1401c85f0(Table* self) {
     // grow capacity by doubling; an empty table starts at 8 slots
     unsigned int oldCap = self->capacity;  // src: GUESS (medium)
@@ -82,12 +83,12 @@ extern "C" void sub_1401c85f0(Table* self) {
         Entry* cur = oldEntries;  // src: GUESS (medium)
         while (oldCap--) {
             if (cur->next) {
-                unsigned int h1;  // src: GUESS (low)
-                BSCRC32_CRC_4Bytes(&h1, cur->key);
+                unsigned int hash;  // src: GUESS (low)
+                BSCRC32_CRC_4Bytes(&hash, cur->key);
                 Entry* table = self->entries;  // src: GUESS (medium)
                 if (table) {
                     unsigned int mask = self->capacity - 1;  // src: GUESS (medium)
-                    Entry* slot = &table[h1 & mask];  // src: GUESS (medium)
+                    Entry* slot = &table[hash & mask];  // src: GUESS (medium)
                     if (!slot->next) {
                         *slot = *cur;
                         slot->next = self->sentinel;
@@ -96,9 +97,9 @@ extern "C" void sub_1401c85f0(Table* self) {
                         // collision: take a free slot from the back of the table
                         Entry* freeSlot = FreeSlot_1401c85f0(self, table);  // src: GUESS (low)
 
-                        unsigned int h2;  // src: GUESS (low)
-                        BSCRC32_CRC_4Bytes(&h2, slot->key);
-                        Entry* head = &table[h2 & (self->capacity - 1)];  // src: GUESS (medium)
+                        unsigned int homeHash;  // src: GUESS (low)
+                        BSCRC32_CRC_4Bytes(&homeHash, slot->key);
+                        Entry* head = &table[homeHash & (self->capacity - 1)];  // src: GUESS (medium)
                         if (slot == head) {
                             if (!freeSlot) {
                                 *_errno() = 0x16;

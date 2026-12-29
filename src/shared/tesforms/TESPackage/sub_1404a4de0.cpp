@@ -94,6 +94,7 @@ __forceinline Ref* resolve(Selector* sel /* src: GUESS (medium) */, Ref* ref /* 
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1404a4de0(Selector* sel /* src: GUESS (medium) */, Ref* ref /* src: GUESS (medium) */,
                               Ref* other /* src: GUESS (medium) */, bool* out /* src: GUESS (high) */) {
     *out = false;
@@ -101,10 +102,10 @@ extern "C" bool sub_1404a4de0(Selector* sel /* src: GUESS (medium) */, Ref* ref 
     if (resolved && ((TESBoundObject*)(((TESObjectREFR*)resolved)->data.objectReference))->formType == 0x18) {
         TESTrapListener* lockLink = (TESTrapListener*)TESTrapListener_GetListener_07aa0(resolved);  // src: GUESS (low)
         if (lockLink) {
-            char t0[4];  // src: GUESS (low)
-            char t1[4];  // src: GUESS (low)
-            Opaque_1404a4de0_posA* posA = (Opaque_1404a4de0_posA*)TESObjectREFR_GetHandle_f60c0(resolved, t0);  // src: GUESS (low)
-            *out = sub_140407cc0(lockLink, TESObjectREFR_GetHandle_f60c0(other, t1), posA);
+            char firstBuf[4];  // src: GUESS (low)
+            char secondBuf[4];  // src: GUESS (low)
+            Opaque_1404a4de0_posA* posA = (Opaque_1404a4de0_posA*)TESObjectREFR_GetHandle_f60c0(resolved, firstBuf);  // src: GUESS (low)
+            *out = sub_140407cc0(lockLink, TESObjectREFR_GetHandle_f60c0(other, secondBuf), posA);
         }
         return true;
     }

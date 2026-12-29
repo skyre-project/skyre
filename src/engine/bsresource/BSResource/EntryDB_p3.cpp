@@ -160,7 +160,7 @@ extern "C" void BSTaskPool_dtor(void* self);  // 140fca770
 // sub_14050d9c0  name: BSResource::EntryDB<BGSBttDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
 // sub_14050d9c0: cloned from sub_140fcaaf0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains the 8 per-bucket intrusive lists at +0x130..+0x1f0 into sub_14050e210, then runs teardown (sub_14050e550/sub_14050d5f0/sub_140ecd4c0) and optional sub_1415a743c.
-void* EntryDB::DeletingDtor_14050d9c0(unsigned int a2 /* src: GUESS (low) */) {
+void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(14050d9c0);
     Struct_14050d9c0_base* base = (Struct_14050d9c0_base*)this;  // src: GUESS (medium)
     base->unk00 = BSResource_EntryDB_BGSBttDB_DBTraits_vftable;
@@ -221,7 +221,7 @@ void* EntryDB::DeletingDtor_14050d9c0(unsigned int a2 /* src: GUESS (low) */) {
     BSResource_EntryDB_BGSBttDB_DB_pInstance = 0;
     DerivedObj_dtor(&base->unkD0);  // src: GUESS (low)
     BSResource_IEntryDB_dtor_cd4c0((void**)base);  // src: GUESS (low)
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(base, 0x8250);
     return base;  // src: GUESS (low)
 }

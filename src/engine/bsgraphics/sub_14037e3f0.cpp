@@ -15,11 +15,11 @@ extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418438f0[];
 
-extern "C" char sub_14037e3f0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedArg7 /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
+extern "C" char sub_14037e3f0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* container /* src: GUESS (low) */, Script* scriptObject /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedArg7 /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
     char renderTargetBuf[512];  // src: GUESS (medium) (passed as ctx to ParseParameters)
     char outputString[512];  // src: GUESS (medium) (ParseParameters output compared to Default)
     crt_memset(renderTargetBuf, 0, 0x200);
-    if (self && Script_ParseParameters((char*)self, (char*)data, (unsigned*)off, a3, (long long)a4, a5, (long long)ctx, outputString, renderTargetBuf) && _stricmp(outputString, str_Empty_19) == 0)
+    if (self && Script_ParseParameters((char*)self, (char*)data, (unsigned*)off, reference, (long long)container, scriptObject, (long long)ctx, outputString, renderTargetBuf) && _stricmp(outputString, str_Empty_19) == 0)
         ConsoleLog_PrintLine(g_pConsoleLog, str_ShowRenderTargetsUsedInTheCompositeProcess);
     return 1;
 }

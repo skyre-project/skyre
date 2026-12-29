@@ -80,6 +80,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (medium) */,
                                 Struct_1406fe930_target* target /* src: GUESS (medium) */,
                                 char* ref /* src: GUESS (medium) */,
@@ -129,32 +130,32 @@ extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (mediu
         p->unk16C = newPos[2];
     } else {
         Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->unk10;
-        float t174 = p->unk174;
-        if (t174 >= thresh_high) {
+        float holdTimer = p->unk174;
+        if (holdTimer >= thresh_high) {
             p->unk164 = newPos[0];
             p->unk168 = newPos[1];
             p->unk16C = newPos[2];
             self->unk10->unk174 = 0;
         } else {
-            float t170 = p->unk170;
-            if (t170 >= t_max && t174 >= thresh_low) {
+            float offsetTimer = p->unk170;
+            if (offsetTimer >= t_max && holdTimer >= thresh_low) {
                 // Jitter the tracked position around newPos and reroll the timer
                 float neg_spread = -spread;
                 float dy = BSRandom_Float(neg_spread, spread);
                 float dx = BSRandom_Float(neg_spread, spread);
-                Struct_1406fe930_tracker* p2 = (Struct_1406fe930_tracker*)self->unk10;
+                Struct_1406fe930_tracker* trackerRecord = (Struct_1406fe930_tracker*)self->unk10;
                 float ny = dy + newPos[1];
                 float nz = newPos[2];
-                p2->unk164 = dx + newPos[0];
-                p2->unk16C = nz;
-                p2->unk168 = ny;
+                trackerRecord->unk164 = dx + newPos[0];
+                trackerRecord->unk16C = nz;
+                trackerRecord->unk168 = ny;
                 float nt = BSRandom_Float(t_min, t_max);
                 *(float*)((char*)self->unk10 + 0x170) = nt;
                 self->unk10->unk174 = 0;
-            } else if (t170 < t_max) {
-                p->unk170 = t170 + appTimer_2;
+            } else if (offsetTimer < t_max) {
+                p->unk170 = offsetTimer + appTimer_2;
             } else {
-                p->unk174 = t174 + appTimer_2;
+                p->unk174 = holdTimer + appTimer_2;
             }
         }
     }

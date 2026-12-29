@@ -19,7 +19,7 @@ struct Opaque_141558fa0_a1;
 extern "C" void* DAT_1432309e0;
 extern "C" long long sub_141562800(void* a, BSIStream* b, void* c, void* d);
 
-extern "C" char sub_141558fa0(Opaque_141558fa0_a1* a1, BSIStream* a2) {
-    sub_141562800(g_BSShaderManager_Free_ptr, a2, ((Struct_141558fa0_a1*)a1)->unk28, ((Struct_141558fa0_a1*)a1)->unk58);
+extern "C" char sub_141558fa0(Opaque_141558fa0_a1* shaderObj /* src: GUESS (low) */, BSIStream* streamIn /* src: GUESS (low) */) {
+    sub_141562800(g_BSShaderManager_Free_ptr, streamIn, ((Struct_141558fa0_a1*)shaderObj)->unk28, ((Struct_141558fa0_a1*)shaderObj)->unk58);
     return 1;
 }

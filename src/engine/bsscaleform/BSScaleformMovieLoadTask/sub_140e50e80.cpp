@@ -60,6 +60,7 @@ struct IterState {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140e50e80(BSTask* textCtx /* src: GUESS (medium) */, uint64_t targetPos /* src: GUESS (medium) */, float* outRect /* src: GUESS (high) */, uint32_t* outLineIdx /* src: GUESS (high) */, uint32_t* outGlyphIdx /* src: GUESS (high) */, bool countVisibleOnly /* src: GUESS (low) */, uint32_t* outFlags /* src: GUESS (high) */) {
     GFxTextDocView_ForceReformat((void*)*(long long*)&textCtx->unk10);
     uint32_t lineIdx = GFxTextDocView_GetLineIndexOfChar((void*)*(long long*)&textCtx->unk10, targetPos);  // src: GUESS (high)
@@ -91,22 +92,22 @@ extern "C" bool sub_140e50e80(BSTask* textCtx /* src: GUESS (medium) */, uint64_
         uintptr_t end = it.end;  // src: GUESS (medium)
         if (!p || (uintptr_t)p >= end)
             break;
-        uint16_t w2 = p[2];  // src: GUESS (low)
-        if (w2 >= 0x1000u)
+        uint16_t glyphInfo = p[2];  // src: GUESS (low)
+        if (glyphInfo >= 0x1000u)
             break;
-        uint16_t w3 = p[3];  // src: GUESS (low)
-        if (((w3 >> 8) & 1u) != 0)
+        uint16_t glyphFlags = p[3];  // src: GUESS (low)
+        if (((glyphFlags >> 8) & 1u) != 0)
             break;
 
         int32_t adv = p[1];  // src: GUESS (low)
-        if (((uint8_t)w3 >> 6) & 1u)
+        if (((uint8_t)glyphFlags >> 6) & 1u)
             adv = -adv;
 
         uint32_t pend = it.pending;  // src: GUESS (low)
         accumAdv += adv;
         ++glyphIdx;
         if (!pend) {
-            pend = w2 >> 12;
+            pend = glyphInfo >> 12;
             it.pending = pend;
         }
         p += 4;
@@ -126,11 +127,11 @@ extern "C" bool sub_140e50e80(BSTask* textCtx /* src: GUESS (medium) */, uint64_
             if (!p || (uintptr_t)p >= end)
                 break;
             int32_t adv = p[1];  // src: GUESS (low)
-            uint16_t w3 = p[3];  // src: GUESS (low)
-            if (((uint8_t)w3 >> 6) & 1u)
+            uint16_t glyphFlags = p[3];  // src: GUESS (low)
+            if (((uint8_t)glyphFlags >> 6) & 1u)
                 adv = -adv;
             accumAdv += adv;
-            if (!countVisibleOnly || (((uint8_t)w3 >> 2) & 1u) == 0)
+            if (!countVisibleOnly || (((uint8_t)glyphFlags >> 2) & 1u) == 0)
                 charCount += p[2] >> 12;
 
             uint32_t pend = it.pending;  // src: GUESS (low)
@@ -159,18 +160,18 @@ extern "C" bool sub_140e50e80(BSTask* textCtx /* src: GUESS (medium) */, uint64_
         curAdv = adv;
     }
 
-    float x0 = (float)line->unk0C + (float)accumAdv;  // src: GUESS (medium)
-    outRect[0] = x0;
-    float y0 = line->unk10;  // src: GUESS (medium)
-    outRect[2] = x0 + curAdv;
-    outRect[1] = y0;
+    float glyphLeft = (float)line->unk0C + (float)accumAdv;  // src: GUESS (medium)
+    outRect[0] = glyphLeft;
+    float lineTop = line->unk10;  // src: GUESS (medium)
+    outRect[2] = glyphLeft + curAdv;
+    outRect[1] = lineTop;
 
     int32_t h;  // src: GUESS (medium)
     if ((line->unk00 >> 31) != 0)
         h = line->unk16;
     else
         h = line->unk18;
-    outRect[3] = (float)h + y0;
+    outRect[3] = (float)h + lineTop;
 
     if (outLineIdx)
         *outLineIdx = lineIdx;

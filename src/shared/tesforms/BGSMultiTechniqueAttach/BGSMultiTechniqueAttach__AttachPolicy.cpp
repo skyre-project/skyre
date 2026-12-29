@@ -86,6 +86,7 @@ BGSMultiTechniqueAttach* BGSMultiTechniqueAttach__AttachPolicy::Destruct_1401f7c
 }
 
 // sub_1401f8320  name: BGSMultiTechniqueAttach::AttachPolicy::Process  // src: LE_MAP (?Process@AttachPolicy@BGSMultiTechniqueAttach@@EAE_NAAPAV?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@AAURefAttachTechniqueInput@@@Z, matched by vtable slot 0x1 of BGSMultiTechniqueAttach::AttachPolicy)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401f8320: resolves a list of matching child objects under a3 and dispatches per-item callbacks; returns whether a3's ref-object reports no flag at +0x124.
 bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name src: FO4_PDB */, Struct_1401f8320* arData /* name src: FO4_PDB */) {
     SKD_FN(1401f8320);
@@ -150,16 +151,16 @@ bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name
         }
         BSFadeNode* flagVal = (BSFadeNode*)BSFadeNode_FindParentFadeNode((long long*)arData->unk08);  // src: GUESS (low)
         if (flagVal) {
-            char** it2 = 0;  // src: GUESS (low)
+            char** childItem = 0;  // src: GUESS (low)
             if (*(int*)(*arpAttachObjsA + 0x10))
-                it2 = *(char***)*arpAttachObjsA;
+                childItem = *(char***)*arpAttachObjsA;
             for (;;) {
                 unsigned long long count2 = *(unsigned int*)(*arpAttachObjsA + 0x10);  // src: GUESS (low)
                 char** end2 = count2 ? *(char***)*arpAttachObjsA + count2 : 0;  // src: GUESS (low)
-                if (it2 == end2)
+                if (childItem == end2)
                     break;
-                BSShaderProperty_SetFadeNodeRecurse(*it2, flagVal);
-                ++it2;
+                BSShaderProperty_SetFadeNodeRecurse(*childItem, flagVal);
+                ++childItem;
             }
         }
     }

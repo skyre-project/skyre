@@ -71,14 +71,14 @@ struct TagScope {
 };
 }
 
-extern "C" __int64 sub_1409b5c20(Struct_1409b5c20_a1* a1 /* src: GUESS (low) */, int a2 /* src: GUESS (medium) */, volatile long** a3 /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1409b5c20(Struct_1409b5c20_a1* table /* src: GUESS (low) */, int lookupId /* src: GUESS (medium) */, volatile long** slotRef /* src: GUESS (medium) */) {
     __int64 ok;  // src: GUESS (medium) (return of sub_1409b7860, tested as bool)
-    int key;  // src: GUESS (medium) (copy of a2, address taken)
+    int key;  // src: GUESS (medium) (copy of lookupId, address taken)
     __int64 outObj;  // src: GUESS (medium) (object passed to sub_1409b6a90)
-    key = a2;
-    ok = sub_1409b7860(a1, &key, a3);  // src: GUESS (low)
+    key = lookupId;
+    ok = sub_1409b7860(table, &key, slotRef);  // src: GUESS (low)
     // Only build a new object when the lookup failed or the slot is empty.
-    if (!(char)ok || !*a3) {
+    if (!(char)ok || !*slotRef) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread slot table)
         TagScope tag((unsigned*)&tls->allocTag);  // src: GUESS (medium) (TLS tag slot)
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -100,11 +100,11 @@ extern "C" __int64 sub_1409b5c20(Struct_1409b5c20_a1* a1 /* src: GUESS (low) */,
         } else {
             obj = 0;
         }
-        volatile Struct_1409b5c20_prevRef* prevRef = (Struct_1409b5c20_prevRef*)*a3;  // src: GUESS (medium) (previous value of the slot)
-        if ((volatile long*)obj != *a3) {
+        volatile Struct_1409b5c20_prevRef* prevRef = (Struct_1409b5c20_prevRef*)*slotRef;  // src: GUESS (medium) (previous value of the slot)
+        if ((volatile long*)obj != *slotRef) {
             if (obj)
                 _InterlockedIncrement((volatile long*)obj);
-            *a3 = (volatile long*)obj;
+            *slotRef = (volatile long*)obj;
             // Release the previous reference; free it when this was the last one.
             if (prevRef && _InterlockedExchangeAdd(&prevRef->unk00, 0xFFFFFFFF) == 1) {
                 ReleaseEntryArray_b7200((char*)&prevRef->unk10);
@@ -118,7 +118,7 @@ extern "C" __int64 sub_1409b5c20(Struct_1409b5c20_a1* a1 /* src: GUESS (low) */,
                 ((void (*)(void*))operator_delete_sized)(obj);
             }
         }
-        BSTHashMap_Insert_b6a90(&a1->unk08, &key, a3, &outObj);
+        BSTHashMap_Insert_b6a90(&table->unk08, &key, slotRef, &outObj);
     }
     return ok;  // src: GUESS (low)
 }

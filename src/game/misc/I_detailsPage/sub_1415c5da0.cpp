@@ -144,6 +144,7 @@ struct FuncStorage {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415c5da0(Struct_1415c5da0_page* page /* src: GUESS (low) owner page holding the dialog pointer at +0x200 */) {
     DialogYesNo* dlg = new DialogYesNo();  // src: GUESS (medium) new yes/no dialog instance
     page->unk200 = dlg;
@@ -175,23 +176,23 @@ extern "C" void sub_1415c5da0(Struct_1415c5da0_page* page /* src: GUESS (low) ow
     __m128 xmm_local;
     _mm_storeu_ps((float*)&xmm_local, kVec4_1320_630_2520_1530);
 
-    FuncStorage f1;  // src: GUESS (medium) callback storage for yes handler
-    FuncStorage f2;  // src: GUESS (medium) callback storage for no handler
-    f1.slots[0] = vtbl_141b58418;
-    f1.slots[1] = (void*)&sub_1415c5530;
-    f1.slots[2] = page;
-    f1.slots[7] = &f1;
+    FuncStorage noCallback;  // src: GUESS (medium) callback storage for yes handler
+    FuncStorage yesCallback;  // src: GUESS (medium) callback storage for no handler
+    noCallback.slots[0] = vtbl_141b58418;
+    noCallback.slots[1] = (void*)&sub_1415c5530;
+    noCallback.slots[2] = page;
+    noCallback.slots[7] = &noCallback;
 
-    f2.slots[0] = vtbl_141b58418;
-    f2.slots[1] = (void*)&sub_1415c5660;
-    f2.slots[2] = page;
-    f2.slots[7] = &f2;
+    yesCallback.slots[0] = vtbl_141b58418;
+    yesCallback.slots[1] = (void*)&sub_1415c5660;
+    yesCallback.slots[2] = page;
+    yesCallback.slots[7] = &yesCallback;
 
     const char* cstr = str.buf;  // src: GUESS (medium) C string view of the message
     if (str.res >= 0x10)
         cstr = str.ptr;
 
-    UI_DialogYesNo_InitChildWidgets((char*)page->unk200, (long long)&xmm_local, (long long)cstr, (char*)&f2, (char*)&f1);
+    UI_DialogYesNo_InitChildWidgets((char*)page->unk200, (long long)&xmm_local, (long long)cstr, (char*)&yesCallback, (char*)&noCallback);
 
     UI_DialogYesNo* val = (UI_DialogYesNo*)page->unk200;  // src: GUESS (medium) dialog to enqueue
     Struct_1415c5da0_vec* vec = (Struct_1415c5da0_vec*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (low) dialog queue vector

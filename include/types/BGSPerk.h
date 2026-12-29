@@ -114,7 +114,7 @@ struct BGSPerk : public TESForm, public TESFullName, public TESDescription, publ
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long InitItemImpl_140396bf0();      // sub_140396bf0
-    SKD_METHOD void ApplyPerk(Actor* arg /* src: GUESS (medium) */, unsigned char p3 /* src: GUESS (low) */, unsigned char p4 /* src: GUESS (low) */);             // sub_140397640
+    SKD_METHOD void ApplyPerk(Actor* arg /* src: GUESS (medium) */, unsigned char removeKind /* src: GUESS (low) */, unsigned char applyKind /* src: GUESS (low) */);             // sub_140397640
     SKD_METHOD int BuildDescriptionString(char* dst /* src: GUESS (medium) */, unsigned int dstCap /* src: GUESS (medium) */, __int64 label /* src: GUESS (low) */, __int64 suffix /* src: GUESS (low) */); // sub_140397900
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403981e0
     SKD_METHOD bool IsPerkAttainable(TESObjectREFR* ctx /* src: GUESS (low) */); // sub_1403974c0

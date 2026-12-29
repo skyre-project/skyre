@@ -8,5 +8,5 @@
 
 struct hkgpConvexHullImpl {
     SKD_METHOD void** Destruct_1410f9c70();             // sub_1410f9c70
-    SKD_METHOD float getSpan(void* a2__p, float* a3, float* a4); // sub_1410fff20
+    SKD_METHOD float getSpan(void* a2__p, float* spanMin /* src: GUESS (low) */, float* spanMax /* src: GUESS (low) */); // sub_1410fff20
 };

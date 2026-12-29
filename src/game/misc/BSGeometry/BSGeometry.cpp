@@ -890,6 +890,7 @@ void* BSGeometry::InitRTTI() {
 }
 
 // sub_140fea5d0  name: BSGeometry::InterpolateSkinPartitions  // src: GUESS (confidence: medium) (lerps vertex streams of two skin partitions by weight, masked per part, then rebuilds the buffer nod)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fea5d0: interpolates vertex stream data between two geometry objects by factor a3 under part mask a4
 bool BSGeometry::InterpolateSkinPartitions(BSGeometry* other /* src: GUESS (medium) */, float weight /* src: GUESS (high) */, unsigned int partMask /* src: GUESS (high) */) {
     SKD_FN(140fea5d0);
@@ -925,28 +926,28 @@ bool BSGeometry::InterpolateSkinPartitions(BSGeometry* other /* src: GUESS (medi
                 unsigned long long rem = count;
                 do {
                     if (partMask & mask) {
-                        Struct_140fea5d0_s1* s1 = (Struct_140fea5d0_s1*)*(void**)(cur2 + diff);
-                        Opaque_140fea5d0_s2* s2 = (Opaque_140fea5d0_s2*)*(void**)cur2;
-                        StreamPair* pair1 = AllocPair(s1);
-                        StreamPair* pair2 = AllocPair(s2);
+                        Struct_140fea5d0_s1* selfPartition = (Struct_140fea5d0_s1*)*(void**)(cur2 + diff);
+                        Opaque_140fea5d0_s2* otherPartition = (Opaque_140fea5d0_s2*)*(void**)cur2;
+                        StreamPair* pair1 = AllocPair(selfPartition);
+                        StreamPair* pair2 = AllocPair(otherPartition);
 
                         char* base1 = (char*)pair1->data;
                         char* base2 = (char*)pair2->data;
-                        unsigned int elemStride = (s1->unk10 << 2) & 0x3C;
+                        unsigned int elemStride = (selfPartition->unk10 << 2) & 0x3C;
                         unsigned int idx = 0;
                         if (((Struct_140fea5d0_cur2*)((char*)cur2 + diff))[-1].unk20 > 0) {
                             unsigned short* idx2 = ((Struct_140fea5d0_cur2_b*)cur2)[-1].unk00;
-                            __m128 w2 = _mm_set_ss(1.0f - weight);
-                            w2 = _mm_shuffle_ps(w2, w2, 0);
-                            __m128 w1 = _mm_set_ss(weight);
-                            w1 = _mm_shuffle_ps(w1, w1, 0);
+                            __m128 otherWeight = _mm_set_ss(1.0f - weight);
+                            otherWeight = _mm_shuffle_ps(otherWeight, otherWeight, 0);
+                            __m128 selfWeight = _mm_set_ss(weight);
+                            selfWeight = _mm_shuffle_ps(selfWeight, selfWeight, 0);
                             do {
                                 unsigned short* idx1 = ((Struct_140fea5d0_cur2*)((char*)cur2 + diff))[-1].unk00;
                                 unsigned int off1 = (unsigned int)idx1[idx] * elemStride;
                                 unsigned int off2 = (unsigned int)idx2[idx] * elemStride;
                                 __m128 vecA = _mm_loadu_ps((const float*)(base1 + off1));  // src: GUESS (confidence: low)
                                 __m128 vecB = _mm_loadu_ps((const float*)(base2 + off2));  // src: GUESS (confidence: low)
-                                __m128 res = _mm_add_ps(_mm_mul_ps(w1, vecA), _mm_mul_ps(w2, vecB));
+                                __m128 res = _mm_add_ps(_mm_mul_ps(selfWeight, vecA), _mm_mul_ps(otherWeight, vecB));
                                 char* dst = (char*)buf.ptr + off1;
                                 _mm_store_ss((float*)dst, res);
                                 _mm_store_ss((float*)&((Struct_140fea5d0_dst*)dst)->unk04[0], _mm_shuffle_ps(res, res, 0x55));

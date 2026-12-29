@@ -26,7 +26,7 @@ struct RetailAF {
 };
 }
 extern "C" float DAT_14324430c;
-extern "C" unsigned long long sub_14018d300(clib::BSTArray<void>* arr /* src: GUESS (high) */, int key /* src: GUESS (medium) */, Actor* p3 /* src: GUESS (low) */, float t /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_14018d300(clib::BSTArray<void>* arr /* src: GUESS (high) */, int key /* src: GUESS (medium) */, Actor* sourceLink /* src: GUESS (low) */, float t /* src: GUESS (medium) */) {
     // BSTArrayBase::ReserveSlot: returns slot index, or 0xffffffff on failure
     unsigned i = BSTArrayBase_AddUninitialized(&arr->size, AddrOf(RetailAF{BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)arr}), arr->capacity, 0xc);  // src: GUESS (medium)
     unsigned long long r = i;  // src: GUESS (medium) slot index
@@ -34,10 +34,10 @@ extern "C" unsigned long long sub_14018d300(clib::BSTArray<void>* arr /* src: GU
         char* d = (char*)arr->data;  // src: GUESS (medium) entry base
         *(unsigned*)&((Struct_14018d300_14018d300_el*)d)[r].unk00 = 0;
         *(unsigned*)&((Struct_14018d300_14018d300_el*)d)[r].unk08 = 0xff7fffff;
-        if (p3 != 0) {
+        if (sourceLink != 0) {
             s64 tmp;  // src: GUESS (low)
             // TESObjectREFR::GetHandle-style resolve of the actor into a value pointer
-            unsigned* v = ((Actor*)p3)->GetActorHandle((unsigned*)&tmp);  // src: GUESS (low) resolved value pointer
+            unsigned* v = ((Actor*)sourceLink)->GetActorHandle((unsigned*)&tmp);  // src: GUESS (low) resolved value pointer
             *(unsigned*)&((Struct_14018d300_14018d300_el*)d)[r].unk00 = *v;
         }
         ((Struct_14018d300_14018d300_el*)d)[r].unk04 = key;

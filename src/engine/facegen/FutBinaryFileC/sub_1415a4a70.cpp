@@ -58,6 +58,7 @@ __forceinline int16_t Quantize(double x) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1415a4a70(
     Stream* stream,
     uint32_t hdr0 /* src: GUESS (low) */,
@@ -68,18 +69,18 @@ extern "C" bool sub_1415a4a70(
     FloatArray* arr2,
     FloatArray* arr3,
     FloatArray* arr4) {
-    uint32_t c1 = arr1->count;
-    uint32_t c2 = arr2->count;
-    uint32_t c3 = arr3->count;
-    uint32_t c4 = arr4->count;
+    uint32_t firstCount = arr1->count;
+    uint32_t secondCount = arr2->count;
+    uint32_t thirdCount = arr3->count;
+    uint32_t fourthCount = arr4->count;
 
     // header ints are written first, then each array's count
     if (!stream->vtbl->Write(stream, &hdr0, 4, 1) ||
         !stream->vtbl->Write(stream, &hdr1, 4, 1) ||
-        !stream->vtbl->Write(stream, &c1, 4, 1) ||
-        !stream->vtbl->Write(stream, &c2, 4, 1) ||
-        !stream->vtbl->Write(stream, &c3, 4, 1) ||
-        !stream->vtbl->Write(stream, &c4, 4, 1) ||
+        !stream->vtbl->Write(stream, &firstCount, 4, 1) ||
+        !stream->vtbl->Write(stream, &secondCount, 4, 1) ||
+        !stream->vtbl->Write(stream, &thirdCount, 4, 1) ||
+        !stream->vtbl->Write(stream, &fourthCount, 4, 1) ||
         !stream->vtbl->Write(stream, &hdr2, 4, 1) ||
         !stream->vtbl->Write(stream, &hdr3, 4, 1)) {
         return false;
@@ -87,43 +88,43 @@ extern "C" bool sub_1415a4a70(
 
     ShortVec buf;
 
-    if (c1) {
-        std_vector_short_std_allocator_short_resize(&buf, c1);
-        for (uint32_t i = 0; i < c1; ++i) {
+    if (firstCount) {
+        std_vector_short_std_allocator_short_resize(&buf, firstCount);
+        for (uint32_t i = 0; i < firstCount; ++i) {
             double val = (double)arr1->data[(uint64_t)arr1->stride * i] * 1000.0 + 0.5;
             buf.first[i] = Quantize(val);
         }
-        if (!stream->vtbl->Write(stream, buf.first, 2, c1))
+        if (!stream->vtbl->Write(stream, buf.first, 2, firstCount))
             return false;
     }
 
-    if (c2) {
-        std_vector_short_std_allocator_short_resize(&buf, c2);
-        for (uint32_t i = 0; i < c2; ++i) {
+    if (secondCount) {
+        std_vector_short_std_allocator_short_resize(&buf, secondCount);
+        for (uint32_t i = 0; i < secondCount; ++i) {
             double val = (double)arr2->data[(uint64_t)arr2->stride * i] * 1000.0 + 0.5;
             buf.first[i] = Quantize(val);
         }
-        if (!stream->vtbl->Write(stream, buf.first, 2, c2))
+        if (!stream->vtbl->Write(stream, buf.first, 2, secondCount))
             return false;
     }
 
-    if (c3) {
-        std_vector_short_std_allocator_short_resize(&buf, c3);
-        for (uint32_t i = 0; i < c3; ++i) {
+    if (thirdCount) {
+        std_vector_short_std_allocator_short_resize(&buf, thirdCount);
+        for (uint32_t i = 0; i < thirdCount; ++i) {
             double val = (double)arr3->data[(uint64_t)arr3->stride * i] * 1000.0 + 0.5;
             buf.first[i] = Quantize(val);
         }
-        if (!stream->vtbl->Write(stream, buf.first, 2, c3))
+        if (!stream->vtbl->Write(stream, buf.first, 2, thirdCount))
             return false;
     }
 
-    if (c4) {
-        std_vector_short_std_allocator_short_resize(&buf, c4);
-        for (uint32_t i = 0; i < c4; ++i) {
+    if (fourthCount) {
+        std_vector_short_std_allocator_short_resize(&buf, fourthCount);
+        for (uint32_t i = 0; i < fourthCount; ++i) {
             double val = (double)arr4->data[(uint64_t)arr4->stride * i] * 1000.0 + 0.5;
             buf.first[i] = Quantize(val);
         }
-        if (!stream->vtbl->Write(stream, buf.first, 2, c4))
+        if (!stream->vtbl->Write(stream, buf.first, 2, fourthCount))
             return false;
     }
 

@@ -318,61 +318,61 @@ bool BSFlattenedBoneTree_GetBoneByName(void* a1, void* key, long long* out);
 unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);
 
 void* sub_14021d170(
-    BipedAnim* a1,
-    NiNode* a2,
-    Obj* a3,
-    int a4,
-    char a5,
+    BipedAnim* biped /* src: GUESS (medium) */,
+    NiNode* container /* src: GUESS (medium) */,
+    Obj* parentNode /* src: GUESS (medium) */,
+    int partIndex /* src: GUESS (medium) */,
+    char hideFlag /* src: GUESS (medium) */,
     int /*a6*/,
-    RefObject* a7) {
+    RefObject* replacement /* src: GUESS (medium) */) {
     EhGuard ehGuard;
-    ptrdiff_t idx = a4;
+    ptrdiff_t idx = partIndex;
     uint16_t validCount = 0;
     RefObject* spObj = nullptr;
     void* resultNode = nullptr;
     void* savedNode = nullptr;
-    void* targetNode = a3;
+    void* targetNode = parentNode;
     RefObject* spTex = nullptr;
     Struct_14021d170_refEntry* refEntry = nullptr;
 
-    BSPointerHandleManagerInterface_GetSmartPointer(&a1->actorRef, (char**)&refEntry);
+    BSPointerHandleManagerInterface_GetSmartPointer(&biped->actorRef, (char**)&refEntry);
     if (!refEntry) {
         goto cleanup;
     }
 
     {
         Opaque_14021d170_hasData* hasData = (Opaque_14021d170_hasData*)refEntry->unk40;
-        a2->CompactChildren();
+        container->CompactChildren();
 
         RefObject* curObj = spObj;
-        if (curObj != a7) {
+        if (curObj != replacement) {
             RefObject* oldObj = curObj;
-            if (a7) {
-                _InterlockedIncrement(&a7->refCount);
+            if (replacement) {
+                _InterlockedIncrement(&replacement->refCount);
             }
-            curObj = a7;
-            spObj = a7;
+            curObj = replacement;
+            spObj = replacement;
             ReleaseRef(oldObj);
             curObj = spObj;
         }
 
         if (!curObj) {
-            Struct_14021d170_slot* slot = (Struct_14021d170_slot*)((Struct_14021d170_a1_el*)a1)[idx].unk20;
+            Struct_14021d170_slot* slot = (Struct_14021d170_slot*)((Struct_14021d170_a1_el*)biped)[idx].unk20;
             if (slot && (slot->unk23 & 1) != 0) {
-                sub_14021bab0((char*)a1, idx, &spObj);
+                sub_14021bab0((char*)biped, idx, &spObj);
             }
         }
 
-        a2->local.translate.x = NiPoint3_ZERO;
-        a2->local.translate.y = g_HighProcessData_ctor_float;
-        a2->local.translate.z = g_HighProcessData_ctor_float_2;
+        container->local.translate.x = NiPoint3_ZERO;
+        container->local.translate.y = g_HighProcessData_ctor_float;
+        container->local.translate.z = g_HighProcessData_ctor_float_2;
 
         unsigned int i = 0;
         do {
-            if (i >= a2->children.freeIdx) {
+            if (i >= container->children.freeIdx) {
                 break;
             }
-            void* child = ((void**)a2->children.data)[i];
+            void* child = ((void**)container->children.data)[i];
             if (child) {
                 Struct_14021d170_geom* geom = (Struct_14021d170_geom*)((NiObject*)child)->AsGeometry();
                 if (geom && geom->unk130 != nullptr) {
@@ -382,7 +382,7 @@ void* sub_14021d170(
             ++i;
         } while (validCount < 2);
 
-        if (a3 && validCount >= 2) {
+        if (parentNode && validCount >= 2) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             }
@@ -394,14 +394,14 @@ void* sub_14021d170(
             resultNode = rawNode;
             savedNode = rawNode;
             targetNode = rawNode;
-            ((NiNode*)a3)->AttachChild((NiAVObject*)rawNode, true);
+            ((NiNode*)parentNode)->AttachChild((NiAVObject*)rawNode, true);
         }
 
         FixedStrings* tls0 = FixedStrings_GetSingleton();
-        Struct_14021d170_entry* entry = (Struct_14021d170_entry*)a2->GetExtraData((long long*)&tls0->dvpg);
+        Struct_14021d170_entry* entry = (Struct_14021d170_entry*)container->GetExtraData((long long*)&tls0->dvpg);
         if (entry) {
             FixedStrings* tls1 = FixedStrings_GetSingleton();
-            char* cloneObj = (char*)BSUtilities_GetObjectByName(a3, &tls1->weapon, true);
+            char* cloneObj = (char*)BSUtilities_GetObjectByName(parentNode, &tls1->weapon, true);
             if (cloneObj) {
                 FixedStrings* tls2 = FixedStrings_GetSingleton();
                 NiObjectNET_RemoveExtraData(cloneObj, (long long*)&tls2->dvpg);
@@ -410,14 +410,14 @@ void* sub_14021d170(
             NiObjectNET_AddExtraData_eac90(cloneObj, (long long*)&tls3->dvpg, entry);
 
             unsigned int j = 0;
-            if (a2->children.freeIdx != 0) {
+            if (container->children.freeIdx != 0) {
                 do {
-                    void* child = ((void**)a2->children.data)[j];
+                    void* child = ((void**)container->children.data)[j];
                     Opaque_14021d170_geom1* geom1 = (Opaque_14021d170_geom1*)((NiObject*)child)->AsGeometry();
                     if (geom1) {
                         Struct_14021d170_geom2* geom2 = (Struct_14021d170_geom2*)((NiObject*)child)->AsGeometry();
                         if (geom2->unk130 != nullptr) {
-                            void* item = ((void**)a2->children.data)[j];
+                            void* item = ((void**)container->children.data)[j];
                             if (MemoryManager_Instance_uiinitFence != 2) {
                                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                             }
@@ -436,12 +436,12 @@ void* sub_14021d170(
                         }
                     }
                     ++j;
-                } while (j < a2->children.freeIdx);
+                } while (j < container->children.freeIdx);
                 resultNode = savedNode;
             }
         }
 
-        unsigned int initCap = a2->children.freeIdx;
+        unsigned int initCap = container->children.freeIdx;
         ScrapArray scrap;
         scrap.allocator = nullptr;
         scrap.data = nullptr;
@@ -455,9 +455,9 @@ void* sub_14021d170(
         funcInit.vftbl = &vtbl_1417e1408;
 
         unsigned int k = 0;
-        if (a2->children.freeIdx != 0) {
+        if (container->children.freeIdx != 0) {
             do {
-                RefObject* child = ((RefObject**)a2->children.data)[k];
+                RefObject* child = ((RefObject**)container->children.data)[k];
                 if (child) {
                     char* geom = (char*)((NiObject*)child)->AsGeometry();
                     if (!geom) {
@@ -470,7 +470,7 @@ void* sub_14021d170(
                             scrap.data[slotIdx] = child;
                             _InterlockedIncrement(&child->refCount);
                         }
-                        a2->DetachChild2((NiAVObject*)child);
+                        container->DetachChild2((NiAVObject*)child);
                         goto next_iter;
                     }
 
@@ -507,10 +507,10 @@ void* sub_14021d170(
                 }
 
                 {
-                    int curHandle = a1->actorRef;
+                    int curHandle = biped->actorRef;
                     VisitorCtx ctx;
-                    ctx.idx = a4;
-                    ctx.base = (char*)&a1->objects[0];
+                    ctx.idx = partIndex;
+                    ctx.base = (char*)&biped->objects[0];
                     ctx.handle = curHandle;
                     unsigned int stopFlag = 0;
 
@@ -554,7 +554,7 @@ void* sub_14021d170(
                                 out.ptr = nullptr;
                                 out.index = -1;
                                 char* item = *(char**)((char*)itemArr + byteOff);
-                                if (BSFlattenedBoneTree_GetBoneByName(a1->root, item + 0x10, (long long*)&out)) {
+                                if (BSFlattenedBoneTree_GetBoneByName(biped->root, item + 0x10, (long long*)&out)) {
                                     if (out.index < 0) {
                                         Struct_14021d170_p* p = (Struct_14021d170_p*)out.ptr;
                                         *(char**)((char*)((Struct_14021d170_unk130*)prop)->unk28 + byteOff) = (char*)p;
@@ -579,7 +579,7 @@ void* sub_14021d170(
                                         } while (itemName[len] != '\0');
                                         _strnicmp(childName, itemName, len);
                                     }
-                                    NiNode* mgr = a1->root;
+                                    NiNode* mgr = biped->root;
                                     ((void (*)(void*, char*, bool))(*(NiNode_vtbl**)mgr)->AttachChild)(
                                         mgr, *(char**)((char*)itemArr + byteOff), true);
                                 }
@@ -589,7 +589,7 @@ void* sub_14021d170(
                         }
 
                         if (targetNode) {
-                            ((Struct_14021d170_unk130*)prop)->unk20 = a3;
+                            ((Struct_14021d170_unk130*)prop)->unk20 = parentNode;
                             ((NiNode*)targetNode)->AttachChild((NiAVObject*)child, true);
                         }
 
@@ -605,17 +605,17 @@ void* sub_14021d170(
                             isMatch = true;
                         }
                     rtti_done:
-                        BipedAnim_HideShowSkinParts((char*)a1, child, isMatch ? prop : nullptr, a4, a5);
+                        BipedAnim_HideShowSkinParts((char*)biped, child, isMatch ? prop : nullptr, partIndex, hideFlag);
                     }
                 }
 
             next_iter:
                 ++k;
-            } while (k < a2->children.freeIdx);
+            } while (k < container->children.freeIdx);
             resultNode = savedNode;
         }
 
-        a2->CompactChildren();
+        container->CompactChildren();
 
         if (scrap.data) {
             if (scrap.size != 0) {

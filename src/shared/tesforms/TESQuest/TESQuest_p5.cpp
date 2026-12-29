@@ -2702,23 +2702,24 @@ unsigned short TESQuest::GetCurrentStage() {
 }
 
 // sub_1403d1b30  name: TESQuest::SaveGame  // src: COMMONLIB (vtable slot 0xe: void SaveGame(BGSSaveFormBuffer* a_buf) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403d1b30: serializes form fields, simple lists, scatter tables, and sub-records into BGSSaveFormBuffer
-void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* a2) {
+void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* writer /* src: GUESS (medium) */) {
     SKD_FN(1403d1b30);
-    this->TESForm::SaveGame((BGSSaveFormBuffer*)a2);
+    this->TESForm::SaveGame((BGSSaveFormBuffer*)writer);
 
-    uint32_t flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)a2)->unk1B);
+    uint32_t flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B);
     if (test_bit(flags, 1)) {
-        SaveBytes((char*)a2, &this->data.flags, 2);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)a2)->unk1B);
+        SaveBytes((char*)writer, &this->data.flags, 2);
+        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B);
     }
     if (test_bit(flags, 2)) {
-        SaveBytes((char*)a2, &this->data, 4);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)a2)->unk1B);
+        SaveBytes((char*)writer, &this->data, 4);
+        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B);
     }
     if (static_cast<int32_t>(flags) < 0) {
         unsigned count = 0;
-        unsigned offset = a2->StartVariableSizedValue();
+        unsigned offset = writer->StartVariableSizedValue();
         ListNode_1403d1b30* node = reinterpret_cast<ListNode_1403d1b30*>((char*)&this->executedStages);
         if (node) {
             do {
@@ -2726,53 +2727,53 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* a2) {
                 if (item) {
                     uint16_t w = *reinterpret_cast<uint16_t*>(item);
                     uint8_t b = *(uint8_t*)(item + 2) & 1;
-                    SaveBytes((char*)a2, &w, 2);
-                    SaveBytes((char*)a2, &b, 1);
+                    SaveBytes((char*)writer, &w, 2);
+                    SaveBytes((char*)writer, &b, 1);
                     ++count;
                 }
                 node = node->next;
             } while (node);
         }
-        BGSSaveGameBuffer_WriteVariableSizedInt(a2, count, offset, 0);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)a2)->unk1B);
+        BGSSaveGameBuffer_WriteVariableSizedInt(writer, count, offset, 0);
+        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B);
     }
     if (test_bit(flags, 29)) {
         unsigned count = 0;
-        unsigned offset = a2->StartVariableSizedValue();
+        unsigned offset = writer->StartVariableSizedValue();
         ListNode_1403d1b30* node = reinterpret_cast<ListNode_1403d1b30*>((char*)&this->objectives);
         if (node) {
             do {
                 char* item = node->item;
                 if (item) {
-                    int32_t v24 = *(int8_t*)(item + 0x1F);
-                    if (v24) {
-                        uint32_t v23 = *(uint16_t*)(item + 0x1C);
-                        SaveBytes((char*)a2, &v23, 4);
-                        SaveBytes((char*)a2, &v24, 4);
+                    int32_t stepFlag = *(int8_t*)(item + 0x1F);
+                    if (stepFlag) {
+                        uint32_t stepId = *(uint16_t*)(item + 0x1C);
+                        SaveBytes((char*)writer, &stepId, 4);
+                        SaveBytes((char*)writer, &stepFlag, 4);
                         ++count;
                     }
                 }
                 node = node->next;
             } while (node);
         }
-        BGSSaveGameBuffer_WriteVariableSizedInt(a2, count, offset, 0);
-        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)a2)->unk1B);
+        BGSSaveGameBuffer_WriteVariableSizedInt(writer, count, offset, 0);
+        flags = *reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B);
     }
     if (test_bit(flags, 28)) {
         SpinLockGuard guard(reinterpret_cast<unsigned*>((char*)&this->aliasAccessLock));
 
         bool has248 = this->promoteTask != nullptr;
-        SaveBytes((char*)a2, &has248, 1);
+        SaveBytes((char*)writer, &has248, 1);
 
         uint32_t count1 = this->refAliasMap.capacity - this->refAliasMap.free;
-        SaveBytes((char*)a2, &count1, 4);
+        SaveBytes((char*)writer, &count1, 4);
         if (count1) {
-            BGSSaveGameBuffer* ctx = a2;
+            BGSSaveGameBuffer* ctx = writer;
             TESQuest_SaveAliasReferenceMap((char*)SCATTER_BODY(&this->refAliasMap), &ctx);
         }
 
         uint32_t count2 = this->aliasedLocMap.capacity - this->aliasedLocMap.free;
-        SaveBytes((char*)a2, &count2, 4);
+        SaveBytes((char*)writer, &count2, 4);
         if (count2) {
             TableEntry* cur = nullptr;
             TableEntry* end = nullptr;
@@ -2797,8 +2798,8 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* a2) {
             while (cur != end2) {
                 uint64_t val = cur->val;
                 uint32_t key = cur->key;
-                SaveBytes((char*)a2, &key, 4);
-                SaveFormId((char*)a2, val);
+                SaveBytes((char*)writer, &key, 4);
+                SaveFormId((char*)writer, val);
                 do {
                     ++cur;
                 } while (cur < end && !cur->next);
@@ -2808,30 +2809,30 @@ void TESQuest::SaveGame_1403d1b30(BGSSaveGameBuffer* a2) {
         uint8_t has240 = 0;
         if (this->startEventData) {
             has240 = 1;
-            SaveBytes((char*)a2, &has240, 1);
-            BGSStoryEvent_SaveGame(this->startEventData, a2);
+            SaveBytes((char*)writer, &has240, 1);
+            BGSStoryEvent_SaveGame(this->startEventData, writer);
         } else {
-            SaveBytes((char*)a2, &has240, 1);
+            SaveBytes((char*)writer, &has240, 1);
         }
     }
-    if (test_bit(*reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)a2)->unk1B), 27)) {
-        SaveBytes((char*)a2, &this->currentInstanceID, 4);
+    if (test_bit(*reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B), 27)) {
+        SaveBytes((char*)writer, &this->currentInstanceID, 4);
         char* arr = (char*)&this->instanceData;
         uint32_t cnt = arr ? this->instanceData.size : 0;
-        BGSSaveGameBuffer_SaveVariableSizedValue(a2, cnt, nullptr, nullptr);
+        BGSSaveGameBuffer_SaveVariableSizedValue(writer, cnt, nullptr, nullptr);
         if (cnt) {
             size_t off = 0;
             u64 rem = cnt;
             do {
                 Opaque_1403d1b30_elem* elem = (Opaque_1403d1b30_elem*)*reinterpret_cast<char**>(*reinterpret_cast<char**>(arr) + off);
-                BGSQuestInstanceText_SaveGame((char*)elem, a2);
+                BGSQuestInstanceText_SaveGame((char*)elem, writer);
                 off += 8;
                 --rem;
             } while (rem);
         }
     }
-    if (test_bit(*reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)a2)->unk1B), 26)) {
-        SaveBytes((char*)a2, &this->alreadyRun, 1);
+    if (test_bit(*reinterpret_cast<uint32_t*>((char*)((Struct_1403d1b30_a2*)writer)->unk1B), 26)) {
+        SaveBytes((char*)writer, &this->alreadyRun, 1);
     }
 }
 

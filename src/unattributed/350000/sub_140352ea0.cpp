@@ -9,11 +9,11 @@ struct TESObjectREFR;
 extern "C" bool ReturnTrue_30720();  // 140330720
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
-extern "C" char sub_140352ea0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_140352ea0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* outValue /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     int outVals[6];  // src: GUESS (medium) (passed as vararg, slot 0 read below)
     outVals[0] = 0;
-    char parsed = Script_ParseParameters(self, (char*)data, off, a3, a4, a5, a6, outVals);  // src: GUESS (medium) (parse result, true means parameters parsed)
+    char parsed = Script_ParseParameters(self, (char*)data, off, reference, secondRef, scriptObj, locals, outVals);  // src: GUESS (medium) (parse result, true means parameters parsed)
     if (parsed)
-        return ((bool (*)(long long, long long, long long, long long))ReturnTrue_30720)(0, outVals[0], 0, (long long)arg7);  // handler gets the parsed out value
+        return ((bool (*)(long long, long long, long long, long long))ReturnTrue_30720)(0, outVals[0], 0, (long long)outValue);  // handler gets the parsed out value
     return parsed;  // src: GUESS (low) (parse failed, propagate false)
 }

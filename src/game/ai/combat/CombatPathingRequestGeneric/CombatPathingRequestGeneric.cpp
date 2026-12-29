@@ -997,13 +997,13 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPat
 
 // sub_1408a48d0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::SetupSearch  // src: LE_MAP (?SetupSearch@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@UAE_NPAVCombatNavmeshSearch@@@Z, matched by vtable slot 0x7 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@)
 // sub_1408a48d0: gate on sub_1408e4e40; fill two vtable-allocated records from a1 fields (0x118..0x13F).
-unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFlee(void** a2 /* src: GUESS (low) */) {
+unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFlee(void** dispatch /* src: GUESS (low) */) {
     SKD_FN(1408a48d0);
     bool gateOpen = CombatPathingRequest_SetupSearch();  // src: GUESS (medium)
     if (gateOpen) {
-        Struct_14088c5d0_vt* vtbl = (Struct_14088c5d0_vt*)*a2;  // src: GUESS (medium)
+        Struct_14088c5d0_vt* vtbl = (Struct_14088c5d0_vt*)*dispatch;  // src: GUESS (medium)
         unsigned recordKindA = CombatPathingGoalPolicyFlee_GetClassType();  // src: GUESS (low)
-        Struct_1408a48d0_recordA* recordA = (Struct_1408a48d0_recordA*)(((void* (*)(void*, unsigned int))vtbl->unk30))(a2, recordKindA);  // src: GUESS (low)
+        Struct_1408a48d0_recordA* recordA = (Struct_1408a48d0_recordA*)(((void* (*)(void*, unsigned int))vtbl->unk30))(dispatch, recordKindA);  // src: GUESS (low)
         if (recordA) {
             recordA->unk00 = this->unk118;
             recordA->unk04 = this->unk11C;
@@ -1011,9 +1011,9 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFle
             recordA->unk0C = this->unk124;
             recordA->unk10 = ((Struct_1408a48d0_this*)this)->unk128;
         }
-        Struct_14088c5d0_vt* vtblB = (Struct_14088c5d0_vt*)*a2;  // src: GUESS (medium)
+        Struct_14088c5d0_vt* vtblB = (Struct_14088c5d0_vt*)*dispatch;  // src: GUESS (medium)
         unsigned recordKindB = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (low)
-        Opaque_1408a48d0_recordB* recordB = (Opaque_1408a48d0_recordB*)(((void* (*)(void*, unsigned int))vtblB->unk38))(a2, recordKindB);  // src: GUESS (low)
+        Opaque_1408a48d0_recordB* recordB = (Opaque_1408a48d0_recordB*)(((void* (*)(void*, unsigned int))vtblB->unk38))(dispatch, recordKindB);  // src: GUESS (low)
         if (recordB) {
             _mm_storeu_ps((float*)recordB, _mm_loadu_ps(&((Struct_1408a48d0_this*)this)->unk130));
         }
@@ -1262,6 +1262,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPat
 }
 
 // sub_1408c0970  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>::SetupSearch  // src: LE_MAP (?SetupSearch@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@@@UAE_NPAVCombatNavmeshSearch@@@Z, matched by vtable slot 0x7 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408c0970: vtable dispatch on a2 via sub_1408c22c0/sub_140861130, copies 16 bytes from this+0x150 to result, returns sub_1408e4e40().
 unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyReturnToCombatArea(void** obj /* src: GUESS (low) */) {
     SKD_FN(1408c0970);
@@ -1274,9 +1275,9 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyRet
         if (first)
             // this+0x118 lies past the end of the generated header (last known member ends at 0x118)
             CombatPathingGoalPolicyReturnToCombatArea_assign(first, ((Struct_140895120_this*)this)->unk118);
-        Struct_14088c5d0_vt* vt2 = (Struct_14088c5d0_vt*)*obj;
+        Struct_14088c5d0_vt* secondDispatch = (Struct_14088c5d0_vt*)*obj;
         unsigned secondArg = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (low)
-        Opaque_1408c0970_second* second = (Opaque_1408c0970_second*)(((void* (*)(void*, unsigned int))vt2->unk38))(obj, secondArg);  // src: GUESS (low)
+        Opaque_1408c0970_second* second = (Opaque_1408c0970_second*)(((void* (*)(void*, unsigned int))secondDispatch->unk38))(obj, secondArg);  // src: GUESS (low)
         if (second)
             // this+0x150 is also beyond the header's known layout; copied as a raw 16-byte block
             _mm_storeu_si128((__m128i*)second, _mm_loadu_si128((__m128i*)((Struct_140895120_this*)this)->unk150));
@@ -1359,6 +1360,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPat
 }
 
 // sub_1408ccc60  name: CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>::SetupSearch  // src: LE_MAP (?SetupSearch@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@UAE_NPAVCombatNavmeshSearch@@@Z, matched by vtable slot 0x7 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicySearchWander(void** obj /* src: GUESS (medium) */) {
     SKD_FN(1408ccc60);
     bool gateOpen = CombatPathingRequest_SetupSearch();  // src: GUESS (medium)
@@ -1369,8 +1371,8 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicySea
         if (result)
             CombatPathingGoalPolicySearchWander_assign(result, ((Struct_14085edb0_this*)this)->unk118);  // 0x118 is past the shared prefix struct; offset kept as-is
         Struct_14088c5d0_vt* vtbl2 = (Struct_14088c5d0_vt*)*obj;  // src: GUESS (medium)
-        unsigned arg2 = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (low)
-        Opaque_1408ccc60_result2* result2 = (Opaque_1408ccc60_result2*)(((void* (*)(void*, unsigned int))vtbl2->unk38))(obj, arg2);  // src: GUESS (low)
+        unsigned secondArg = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (low)
+        Opaque_1408ccc60_result2* result2 = (Opaque_1408ccc60_result2*)(((void* (*)(void*, unsigned int))vtbl2->unk38))(obj, secondArg);  // src: GUESS (low)
         if (result2)
             _mm_storeu_ps((float*)result2, _mm_loadu_ps(&((Struct_14085edb0_this*)this)->unk148));  // 0x148 is past the prefix struct too
     }
@@ -1416,6 +1418,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPat
 }
 
 // sub_1408cd470  name: CombatPathingRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::SetupSearch  // src: LE_MAP (?SetupSearch@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@UAE_NPAVCombatNavmeshSearch@@@Z, matched by vtable slot 0x7 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408cd470: gated vtable dispatch on a2 with a 16-byte copy from a1+0x158 into the result.
 unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicySearch(void** dispatch /* src: GUESS (low) */) {
     SKD_FN(1408cd470);
@@ -1429,8 +1432,8 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicySea
             CombatPathingGoalPolicySearch_assign(result30, ((Struct_1408cd470_this*)this)->goalData);  // CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindAttackLocation
         Struct_14088c5d0_vt* vtbl2 = (Struct_14088c5d0_vt*)*dispatch;  // src: GUESS (high)
         // sub_140861130 is CombatPathingSearchPolicyStandard_GetTypeId
-        unsigned arg38 = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (low)
-        Opaque_1408cd470_result38* result38 = (Opaque_1408cd470_result38*)((void* (*)(void*, unsigned int))((const CombatNavmeshSearch_vtbl*)vtbl2)->GetSearchPolicy)(dispatch, arg38);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
+        unsigned searchPolicyArg = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (low)
+        Opaque_1408cd470_result38* result38 = (Opaque_1408cd470_result38*)((void* (*)(void*, unsigned int))((const CombatNavmeshSearch_vtbl*)vtbl2)->GetSearchPolicy)(dispatch, searchPolicyArg);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
         // 16-byte copy of this+0x158 into the slot-0x38 result
         if (result38)
             _mm_storeu_si128((__m128i*)result38, _mm_loadu_si128((__m128i const*)((Struct_1408cd470_this*)this)->unk158));
@@ -1481,9 +1484,9 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPat
 
 // sub_1408d5b90  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>::SetupSearch  // src: LE_MAP (?SetupSearch@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindCover@@VCombatPathingSearchPolicyStandard@@@@UAE_NPAVCombatNavmeshSearch@@@Z, matched by vtable slot 0x7 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindCover@@VCombatPathingSearchPolicyStandard@@)
 // sub_1408d5b90: conditionally swap a refcounted pointer slot on obj (vt+0x30 lookup) and store a 16-byte value from self+0x120 into the vt+0x38 result; returns sub_1408e4e40 result.
-unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFindCover(void** a2 /* src: GUESS (low) */) {
+unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFindCover(void** policyObj /* src: GUESS (low) */) {
     SKD_FN(1408d5b90);
-    Struct_1408d5b90_obj* obj = (Struct_1408d5b90_obj*)a2;
+    Struct_1408d5b90_obj* obj = (Struct_1408d5b90_obj*)policyObj;
     bool ok = CombatPathingRequest_SetupSearch();  // src: GUESS (medium) (returned as the result)
     if (ok) {
         Struct_14088c5d0_vt* vtbl = (Struct_14088c5d0_vt*)obj->unk00;  // src: GUESS (medium) (object's vtable pointer)

@@ -44,7 +44,7 @@ struct NiSphereTriIntersector : public NiIntersector {
     float invRadiusSqr;                       // 6C  // src: FNV_XBOX_PDB
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiSphereTriIntersector* Construct(NiSphereBV* sphere /* src: GUESS (medium) */, float* pt0 /* src: GUESS (medium) */, float* pt1 /* src: GUESS (medium) */, float* pt2 /* src: GUESS (medium) */, float arg6 /* src: GUESS (low) */, float arg7 /* src: GUESS (low) */, float arg8 /* src: GUESS (low) */, int arg9 /* src: GUESS (low) */);           // sub_140f49d30
+    SKD_METHOD NiSphereTriIntersector* Construct(NiSphereBV* sphere /* src: GUESS (medium) */, float* triFirst /* src: GUESS (medium) */, float* triSecond /* src: GUESS (medium) */, float* triThird /* src: GUESS (medium) */, float maxTime /* src: GUESS (low) */, float derivStep /* src: GUESS (low) */, float pseudoThreshold /* src: GUESS (low) */, int iterLimit /* src: GUESS (low) */);           // sub_140f49d30
     SKD_METHOD float Pseudodistance(float* vecA /* src: GUESS (low) */, float* vecB /* src: GUESS (low) */, float scale /* src: GUESS (low) */);            // sub_140f49ec0
     SKD_METHOD NiSphereTriIntersector* DeletingDtor(unsigned int flag /* src: GUESS (medium) */); // sub_140f4a090
 };

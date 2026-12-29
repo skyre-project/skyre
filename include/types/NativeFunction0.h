@@ -136,10 +136,10 @@ struct NativeFunction0 {
     SKD_METHOD NativeFunction0* DeletingDtor_BGSLocation(unsigned int flags /* src: GUESS (medium) */); // sub_140a185e0
     SKD_METHOD char MarshallAndDispatch_BGSLocation(int* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame /* name src: FO4_PDB */); // sub_140a18b90
     SKD_METHOD NativeFunction0* DeletingDtor_BGSMusicType(unsigned int flags /* src: GUESS (medium) */); // sub_140a1b210
-    SKD_METHOD long long MarshallAndDispatch_140a1b420(int* target /* src: GUESS (low) */, long long a3, unsigned int a4, long long a5, long long* slot__p /* src: GUESS (low) */);           // sub_140a1b420
+    SKD_METHOD long long MarshallAndDispatch_140a1b420(int* target /* src: GUESS (low) */, long long context /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, long long outValue /* src: GUESS (low) */, long long* slot__p /* src: GUESS (low) */);           // sub_140a1b420
     SKD_METHOD NativeFunction0* DeletingDtor_BGSRefAlias_ToTESObjectREFR(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a1c050
     SKD_METHOD NativeFunction0* DeletingDtor_BGSRefAlias(unsigned int flags); // sub_140a1c090
-    SKD_METHOD char MarshallAndDispatch_BGSRefAlias_ToTESObjectREFR(int* lookupKey /* src: GUESS (low) */, long long a3, unsigned int flags /* src: GUESS (low) */, void* outValue /* src: GUESS (medium) */, unsigned long long* keyRef__p /* src: GUESS (low) */); // sub_140a1c270
+    SKD_METHOD char MarshallAndDispatch_BGSRefAlias_ToTESObjectREFR(int* lookupKey /* src: GUESS (low) */, long long context /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* outValue /* src: GUESS (medium) */, unsigned long long* keyRef__p /* src: GUESS (low) */); // sub_140a1c270
     SKD_METHOD unsigned int MarshallAndDispatch_BGSRefAlias(int* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame__p /* name src: FO4_PDB */); // sub_140a1c310
     SKD_METHOD NativeFunction0* DeletingDtor_BGSScene_ToTESQuest(unsigned int flags /* src: GUESS (high) */); // sub_140a1d980
     SKD_METHOD NativeFunction0* DeletingDtor_BGSScene(unsigned int flags);  // sub_140a1d9c0
@@ -261,7 +261,7 @@ struct NativeFunction0 {
     SKD_METHOD unsigned int MarshallAndDispatch_TESQuest(int* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame__p /* name src: FO4_PDB */);  // sub_140a61930
     SKD_METHOD char MarshallAndDispatch_TESQuest_ToBool(int* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame__p /* name src: FO4_PDB */); // sub_140a61a60
     SKD_METHOD NativeFunction0* DeletingDtor_TESTopic(unsigned int flags /* src: GUESS (high) */); // sub_140a634e0
-    SKD_METHOD __int64 MarshallAndDispatch_140a636f0(int* arg2 /* src: GUESS (low) */, __int64 a3, unsigned int a4, __int64 a5, __int64* slot__p /* src: GUESS (medium) */);           // sub_140a636f0
+    SKD_METHOD __int64 MarshallAndDispatch_140a636f0(int* receiver /* src: GUESS (low) */, __int64 vm /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, __int64 a5, __int64* slot__p /* src: GUESS (medium) */);           // sub_140a636f0
     SKD_METHOD NativeFunction0* DeletingDtor_TESTopicInfo(unsigned int flags /* src: GUESS (medium) */); // sub_140a63bd0
     __declspec(noinline) char MarshallAndDispatch_TESTopicInfo(int* argVariant /* src: GUESS (low) */, void* vm /* src: GUESS (low) */, unsigned stackID /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, unsigned long long* args__p /* src: GUESS (low) */); // sub_140a63c20
     SKD_METHOD NativeFunction0* DeletingDtor_Global_ToUInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a64750

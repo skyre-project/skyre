@@ -30,6 +30,7 @@ extern "C" __m128 DAT_1419ba670;
 extern "C" void hkMatrix3_TransformVector(void* out, const void* p, const void* q);  // 140aa7140
 
 // sub_1410812b0  name: bhkRigidBodyT::GetPosition  // src: COMMONLIB (vtable slot 0x33: void GetPosition(hkVector4& a_outPosition) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410812b0: quaternion-transform vector at +0x50 and subtract from child +0x1A0
 void* bhkRigidBodyT::GetPosition(void* outPosition__p) {
     SKD_FN(1410812b0);
@@ -44,15 +45,15 @@ void* bhkRigidBodyT::GetPosition(void* outPosition__p) {
         __m128 vq = _mm_mul_ps(translation, rotation);
         __m128 q_zxy = _mm_shuffle_ps(rotation, rotation, 0xD2);
         __m128 qw = _mm_shuffle_ps(rotation, rotation, 0xFF);
-        __m128 d0 = _mm_add_ss(_mm_shuffle_ps(vq, vq, 0x55), vq);
-        __m128 d1 = _mm_add_ss(_mm_shuffle_ps(vq, vq, 0xAA), d0);
-        __m128 c1 = _mm_mul_ps(q_yzx, _mm_shuffle_ps(translation, translation, 0xD2));
-        __m128 c2 = _mm_mul_ps(q_zxy, _mm_shuffle_ps(translation, translation, 0xC9));
+        __m128 dotA = _mm_add_ss(_mm_shuffle_ps(vq, vq, 0x55), vq);
+        __m128 dotB = _mm_add_ss(_mm_shuffle_ps(vq, vq, 0xAA), dotA);
+        __m128 crossA = _mm_mul_ps(q_yzx, _mm_shuffle_ps(translation, translation, 0xD2));
+        __m128 crossB = _mm_mul_ps(q_zxy, _mm_shuffle_ps(translation, translation, 0xC9));
         __m128 base = _mm_loadu_ps(&child->unk1A0);
-        __m128 dot_q = _mm_mul_ps(_mm_shuffle_ps(d1, d1, 0x00), rotation);
-        __m128 cross_w = _mm_mul_ps(_mm_sub_ps(c1, c2), qw);
-        __m128 w2 = _mm_add_ps(_mm_mul_ps(qw, qw), kVec4_Neg0p5);
-        __m128 term = _mm_add_ps(_mm_mul_ps(w2, translation), dot_q);
+        __m128 dot_q = _mm_mul_ps(_mm_shuffle_ps(dotB, dotB, 0x00), rotation);
+        __m128 cross_w = _mm_mul_ps(_mm_sub_ps(crossA, crossB), qw);
+        __m128 wTerm = _mm_add_ps(_mm_mul_ps(qw, qw), kVec4_Neg0p5);
+        __m128 term = _mm_add_ps(_mm_mul_ps(wTerm, translation), dot_q);
         __m128 sum = _mm_add_ps(cross_w, term);
         _mm_storeu_ps((float*)outPosition, _mm_sub_ps(base, _mm_add_ps(sum, sum)));
         return outPosition;  // src: GUESS (low)

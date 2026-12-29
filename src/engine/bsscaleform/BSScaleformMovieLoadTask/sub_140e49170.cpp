@@ -91,6 +91,7 @@ using InsertFn = uint64_t(__fastcall*)(void*, const void*, uint64_t, uint64_t, i
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) */, int op /* src: GUESS (medium) */, Struct_140e49170_args* args /* src: GUESS (medium) */) {
     u64 zero = 0;  // src: GUESS (low)
     uint64_t result = 0;  // src: GUESS (medium)
@@ -142,13 +143,13 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         return 1;
     }
     case 4: {
-        uint64_t p0 = args->unk00;
-        uint64_t p1 = args->unk08;
-        uint64_t hi = p0;
-        uint64_t lo = p1;
-        if (p0 <= p1) {
-            hi = p1;
-            lo = p0;
+        uint64_t firstPos = args->unk00;
+        uint64_t secondPos = args->unk08;
+        uint64_t hi = firstPos;
+        uint64_t lo = secondPos;
+        if (firstPos <= secondPos) {
+            hi = secondPos;
+            lo = firstPos;
         }
         result = hi - lo;
         delPos = lo;
@@ -157,12 +158,12 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         goto do_delete;
     }
     case 5: {
-        uint64_t p0 = args->unk00;
+        uint64_t firstPos = args->unk00;
         uint64_t lo = args->unk08;
-        uint64_t hi = p0;
-        if (p0 <= lo) {
+        uint64_t hi = firstPos;
+        if (firstPos <= lo) {
             hi = lo;
-            lo = p0;
+            lo = firstPos;
         }
         if ((self->unk170) != 0) {
             uint64_t curLen = StyledText_GetTextLength(self->unk10);
@@ -179,13 +180,13 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         goto do_delete;
     }
     case 6: {
-        uint64_t p0 = args->unk00;
+        uint64_t firstPos = args->unk00;
         uint64_t lo = args->unk08;
-        uint64_t hi = p0;
+        uint64_t hi = firstPos;
         uint64_t count = args->unk18;
-        if (p0 <= lo) {
+        if (firstPos <= lo) {
             hi = lo;
-            lo = p0;
+            lo = firstPos;
         }
         if ((self->unk170) != 0) {
             uint64_t curLen = StyledText_GetTextLength(self->unk10);
@@ -204,13 +205,13 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         goto do_delete;
     }
     case 7: {
-        uint64_t p0 = args->unk00;
+        uint64_t firstPos = args->unk00;
         uint64_t maxIns = ~0ULL;
         uint64_t lo = args->unk08;
-        uint64_t hi = p0;
-        if (p0 <= lo) {
+        uint64_t hi = firstPos;
+        if (firstPos <= lo) {
             hi = lo;
-            lo = p0;
+            lo = firstPos;
         }
         outOff = hi;
         if ((self->unk170) != 0) {

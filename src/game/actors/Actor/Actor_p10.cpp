@@ -1036,14 +1036,14 @@ __forceinline void AccusePlayer(Actor* victim, CrimeRecord* crime) {
 // Somebody attacks this actor. If that is a crime, it is written down, those who see it learn of it, and the attacker gets into trouble with the faction that
 // counts crimes here: that of the victim, or that of a guard who has seen it.
 // locals: src: GUESS (confidence: high) (named from their use)
-void Actor::AttackAlarm(Actor* victim /* the attacker */, char a3 /* a lesser crime? */, int a4) {
+void Actor::AttackAlarm(Actor* victim /* the attacker */, char isMinorCrime /* src: GUESS (medium) */ /* a lesser crime? */, int crimeKind /* src: GUESS (medium) */) {
     SKD_FN(140682ed0);
     using namespace attack_alarm;
     Actor* const attacker = victim;
     char* const self = (char*)this;
     if (!this->currentProcess) return;
     TESFaction* const faction = (TESFaction*)Actor_GetCrimeTrackingFaction(self);
-    if (!IsCrime(this, attacker, a4)) return;
+    if (!IsCrime(this, attacker, crimeKind)) return;
     const unsigned short gold = faction ? faction->crimeData.crimevalues.assaultCrimeGold : 0;
     if (Actor_GetIgnoreCrime((long long*)self, kAttack, (long long)attacker, (long long*)self, gold)) {
         if (IsPlayer(attacker) && IsNoticedBy(this, attacker)) Actor_SetAngryAtPlayer(self, 1);
@@ -1080,7 +1080,7 @@ void Actor::AttackAlarm(Actor* victim /* the attacker */, char a3 /* a lesser cr
         BGSAssualtActorEvent_ctor(event, self, (char*)attacker, (long long)this->GetCurrentLocation(), isReported);
         ((BGSStoryEventManager*)BGSStoryEventManager_func())->AddEvent_Impl(BGSAssualtActorEvent_uiIndex, event);
     }
-    if (a3)
+    if (isMinorCrime)
         Actor_AddFactionMinorCrime((long long)self, 1);
     else
         Actor_AddFactionMajorCrime((long long)self, 1);
@@ -1140,16 +1140,17 @@ unsigned char Actor::IsArrestingActor() {
 
 // sub_1406845f0  name: Actor::WarpActorAndFollowers  // src: FO4_PDB (order: between 140684520 and 140685930; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 194, here 180)
 // sub_1406845f0 -- forwarding wrapper: when either target (p5/p6) is set, run the pre-step sub_140677370 and forward all 8 arguments to sub_140684740.
-void Actor::WarpActorAndFollowers(void* arg2 /* src: GUESS (low) */, float arg3 /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, TESObjectCELL* target1 /* src: GUESS (medium) */, TESWorldSpace* target2 /* src: GUESS (medium) */, unsigned char flag7 /* src: GUESS (low) */, unsigned char flag8 /* src: GUESS (low) */, unsigned char flag9 /* src: GUESS (low) */) {
+void Actor::WarpActorAndFollowers(void* position /* src: GUESS (low) */, float arg3 /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, TESObjectCELL* target1 /* src: GUESS (medium) */, TESWorldSpace* target2 /* src: GUESS (medium) */, unsigned char flag7 /* src: GUESS (low) */, unsigned char flag8 /* src: GUESS (low) */, unsigned char flag9 /* src: GUESS (low) */) {
     SKD_FN(1406845f0);
     // Pre-step runs only when a target is set; it takes flag9 in place of flag7/flag8.
     if (target1 != 0 || target2 != 0) {
-        Actor_WarpTo(this, arg2, arg3, arg4, (long long)target1, (long long)target2, flag9);
-        this->WarpFollowers((float*)arg2, arg3, arg4, target1, target2, flag7, flag8);
+        Actor_WarpTo(this, position, arg3, arg4, (long long)target1, (long long)target2, flag9);
+        this->WarpFollowers((float*)position, arg3, arg4, target1, target2, flag7, flag8);
     }
 }
 
 // sub_140684f20  name: Actor::CollectFollowers  // src: FO4_PDB (order: between 140684520 and 140685930; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 614, here 641)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140684f20 -- breadth-first gather into the scrap array `scrap`: seed it with `seed`, then for each collected object
 // walk its child list (sub_140162d00 on +0x70, children fetched with sub_1402676c0) and append every child that has
 // its +0xF8 member set and is not already present (children handled as ref-counted smart pointers; the scrap array
@@ -1192,8 +1193,8 @@ bool Actor::CollectFollowers(void* scrap__p) {
                             add:
                                 Ref tmp(child.p);  // src: GUESS (low)
                                 Ref copy(tmp);  // src: GUESS (low)
-                                Functor fn2(((char*)scrap));  // src: GUESS (low)
-                                unsigned slot2 = BSTArrayBase_AddUninitialized(&scrap->unk18, &fn2, scrap->unk10, 8);  // src: GUESS (medium)
+                                Functor appendFunctor(((char*)scrap));  // src: GUESS (low)
+                                unsigned slot2 = BSTArrayBase_AddUninitialized(&scrap->unk18, &appendFunctor, scrap->unk10, 8);  // src: GUESS (medium)
                                 if (slot2 != 0xFFFFFFFFu) {
                                     Ref copy2(copy);  // src: GUESS (low)
                                     ((char**)scrap->unk08)[slot2] = copy2.p;
@@ -1250,6 +1251,7 @@ float Actor::ComputeOffsetForFollowers() {
 }
 
 // sub_140685290  name: Actor::ComputeOffsetForFollowers  // src: LE_MAP (?ComputeOffsetForFollowers@Actor@@QAEMABV?$BSScrapArray@PAVActor@@@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140685290 -- sum over the item list at a2 (+8 array of ptrs, count +0x18) of (item->+0xc0 vtbl[9]() * 2 + pad), minus the first item's value plus self's value.
 float Actor::ComputeOffsetForFollowers(void* itemList__p, float pad /* src: GUESS (medium) */) {
     SKD_FN(140685290);
@@ -1267,11 +1269,11 @@ float Actor::ComputeOffsetForFollowers(void* itemList__p, float pad /* src: GUES
         } while (i < (unsigned int)itemList->unk18);
     }
     ActorState* first = (ActorState*)(*(char**)itemList->unk08 + 0xc0);  // src: GUESS (medium) [retyped first -> ActorState: GUESS (confidence: medium), read off the code]
-    float f0 = ((float (*)(void*))(*(ActorState_vtbl**)first)->DoGetMovementRadius)(first);  // src: GUESS (medium)
+    float firstRadius = ((float (*)(void*))(*(ActorState_vtbl**)first)->DoGetMovementRadius)(first);  // src: GUESS (medium)
     ActorState* me = &static_cast<ActorState&>(*this);  // src: GUESS (medium) [retyped me -> ActorState: GUESS (confidence: medium), read off the code]
-    sum -= f0;
-    float f1 = ((float (*)(void*))(*(ActorState_vtbl**)me)->DoGetMovementRadius)(me);  // src: GUESS (medium)
-    return sum + f1;
+    sum -= firstRadius;
+    float ownRadius = ((float (*)(void*))(*(ActorState_vtbl**)me)->DoGetMovementRadius)(me);  // src: GUESS (medium)
+    return sum + ownRadius;
 }
 
 // sub_140685930  name: Actor::GetFlightRadius  // src: FO4_PDB (Actor::GetFlightRadius, loose hash (mnemonics + operand kinds), unique on both sides)

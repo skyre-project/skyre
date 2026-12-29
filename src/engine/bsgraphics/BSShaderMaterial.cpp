@@ -112,8 +112,8 @@ bool BSShaderMaterial::DoIsCopy(BSShaderMaterial* other /* src: GUESS (medium) *
 }
 
 // sub_1415757c0  name: BSShaderMaterial::ComputeCRC32  // src: COMMONLIB (vtable slot 0x4: virtual std::uint32_t ComputeCRC32(void))
-// sub_1415757c0: build 6-dword record from a1 fields and a2, call sub_140ce2510, return result
-unsigned int BSShaderMaterial::ComputeCRC32(int a2) {
+// sub_1415757c0: build 6-dword record from a1 fields and extra, call sub_140ce2510, return result
+unsigned int BSShaderMaterial::ComputeCRC32(int extra /* src: GUESS (low) */) {
     SKD_FN(1415757c0);
     struct Rec {
         float a;
@@ -129,7 +129,7 @@ unsigned int BSShaderMaterial::ComputeCRC32(int a2) {
     v.b = this->texCoordOffset[0].y;
     v.c = this->texCoordScale[0].x;
     v.d = this->texCoordScale[0].y;
-    v.e = a2;
+    v.e = extra;
     v.f = 0;
     BSCRC32_GenerateCRC_e2510(&r, (const char*)&v, 0x18);
     return r;

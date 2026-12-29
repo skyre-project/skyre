@@ -45,15 +45,16 @@ namespace {
 extern "C" char* NiQuaternion_ctor_f8a30(char* q, float w, float x, float y, float z);
 
 // sub_140ef9250  name: NiQuaternion::FromRotation  // src: LE_MAP (?FromRotation@NiQuaternion@@QAEXABVNiMatrix3@@@Z, matched by call graph: the one unmatched callee of a matched caller)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ef9250 -- 3x3 rotation matrix (row-major floats, rdx) -> quaternion (w,x,y,z in out[0..3], rcx). Classic trace method:
 // if trace > 0: w = sqrt(trace+1)/2, xyz = (m7-m5, m2-m6, m3-m1) * (0.5/sqrt(trace+1)); else pick the largest diagonal i
-// (i=1 if m0<m4 else 0, then 2 if m[4i] < m8), j=next[i], k=next[j] (table DAT_1420cf028), root = sqrt(m[4i]-m[4j]-m[4k]+1),
+// (i=1 if m0<m4 else 0, then 2 if m[4i] < diagonalZ), j=next[i], k=next[j] (table DAT_1420cf028), root = sqrt(m[4i]-m[4j]-m[4k]+1),
 // q[i] = root/2, w = (m[3k+j]-m[3j+k])*0.5/root, q[j] = (m[3i+j]+m[3j+i])*s, q[k] = (m[3i+k]+m[3k+i])*s.
 void NiQuaternion::FromRotation(const float* m /* src: GUESS (high) (3x3 row-major matrix) */) {
     SKD_FN(140ef9250);
     NiQuaternion* q /* src: GUESS (high) (output quaternion, 4 floats) */ = this;
-    float m8 = m[8];  // src: GUESS (high) (matrix element [2][2])
-    float trace = m[0] + m[4] + m8;  // src: GUESS (high) (sum of diagonal)
+    float diagonalZ = m[8];  // src: GUESS (high) (matrix element [2][2])
+    float trace = m[0] + m[4] + diagonalZ;  // src: GUESS (high) (sum of diagonal)
     if (0.0f < trace) {
         float root = sqrtf_(trace + 1.0f);  // src: GUESS (high) (sqrt(trace+1))
         float scale = 0.5f / root;  // src: GUESS (high) (0.5/root)
@@ -66,7 +67,7 @@ void NiQuaternion::FromRotation(const float* m /* src: GUESS (high) (3x3 row-maj
     // pick the largest diagonal element as the quaternion axis
     unsigned i = 0;  // src: GUESS (medium) (index of largest diagonal element)
     if (m[0] < m[4]) i = 1;
-    if (m[i * 4] < m8) i = 2;
+    if (m[i * 4] < diagonalZ) i = 2;
     unsigned j = NiQuaternion_FromRotation_next[i];  // src: GUESS (medium) (next axis after i)
     unsigned k = NiQuaternion_FromRotation_next[(int)j];  // src: GUESS (medium) (next axis after j)
     float* qv[3];  // src: GUESS (medium) (output slots q[1..3])
@@ -82,22 +83,23 @@ void NiQuaternion::FromRotation(const float* m /* src: GUESS (high) (3x3 row-maj
 }
 
 // sub_1402fbdf0  name: NiQuaternion::ToRotation  // src: FO4_PDB (NiQuaternion::ToRotation, grow rv6 G1)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Turns a unit quaternion into a rotation matrix.
 void NiQuaternion::ToRotation(clib::NiMatrix3* rotation) {
     SKD_FN(1402fbdf0);
     const clib::NiQuaternion* self = (const clib::NiQuaternion*)this;
     const float w = self->w, x = self->x, y = self->y, z = self->z;
-    const float x2 = x + x, y2 = y + y, z2 = z + z;
+    const float twiceX = x + x, twiceY = y + y, twiceZ = z + z;
     auto& entry = rotation->entry;
-    entry[0][0] = 1.0f - (z * z2 + y * y2);
-    entry[0][1] = x * y2 - w * z2;
-    entry[0][2] = x * z2 + w * y2;
-    entry[1][0] = x * y2 + w * z2;
-    entry[1][1] = 1.0f - (z * z2 + x * x2);
-    entry[1][2] = y * z2 - w * x2;
-    entry[2][0] = x * z2 - w * y2;
-    entry[2][1] = y * z2 + w * x2;
-    entry[2][2] = 1.0f - (y * y2 + x * x2);
+    entry[0][0] = 1.0f - (z * twiceZ + y * twiceY);
+    entry[0][1] = x * twiceY - w * twiceZ;
+    entry[0][2] = x * twiceZ + w * twiceY;
+    entry[1][0] = x * twiceY + w * twiceZ;
+    entry[1][1] = 1.0f - (z * twiceZ + x * twiceX);
+    entry[1][2] = y * twiceZ - w * twiceX;
+    entry[2][0] = x * twiceZ - w * twiceY;
+    entry[2][1] = y * twiceZ + w * twiceX;
+    entry[2][2] = 1.0f - (y * twiceY + x * twiceX);
 }
 
 // sub_140ef8a60  name: NiQuaternion::NiQuaternion  // src: LE_MAP (??0NiQuaternion@@QAE@MABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -203,13 +205,13 @@ void* NiQuaternion::Log(void* out__p, float* quat /* src: GUESS (medium) */) {
 
 // sub_140ef8f90  name: NiQuaternion::Squad  // src: FO4_PDB (order: between 140ef8b30 and 140ef9020; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 124, here 123)
 // sub_140ef8f90: computes two sub_140ef8b30 partials and blends them with weight 2t(1-t) into a1.
-void NiQuaternion::Squad(float t /* src: GUESS (medium) */, float* p0 /* src: GUESS (low) */, float* p1 /* src: GUESS (low) */, float* q1 /* src: GUESS (low) */, float* q0 /* src: GUESS (low) */) {
+void NiQuaternion::Squad(float t /* src: GUESS (medium) */, float* startTangent /* src: GUESS (low) */, float* endTangent /* src: GUESS (low) */, float* endQuat /* src: GUESS (low) */, float* startQuat /* src: GUESS (low) */) {
     SKD_FN(140ef8f90);
     __m128* out /* src: GUESS (medium) */ = (__m128*)this;
     __m128 partialA;  // src: GUESS (low)
     __m128 partialB;  // src: GUESS (low)
-    NiQuaternion_Slerp(&partialA, t, p0, q0);
-    NiQuaternion_Slerp(&partialB, t, p1, q1);
+    NiQuaternion_Slerp(&partialA, t, startTangent, startQuat);
+    NiQuaternion_Slerp(&partialB, t, endTangent, endQuat);
     NiQuaternion_Slerp(out, (t + t) * (kFloat_1_copy10 - t), &partialA, &partialB);
 }
 
@@ -326,25 +328,26 @@ int NiQuaternion::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
 }
 
 // sub_140ef96e0  name: NiQuaternion::operator*=  // src: FO4_PDB (NiQuaternion::operator*=, grow rv6 G1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140ef96e0: SSE 4-component cross/quaternion-style product of *a1 and a3 into *a2; returns a2.
 void* NiQuaternion::sub_140ef96e0(void* out__p, float* rhs /* src: GUESS (medium) */) {
     SKD_FN(140ef96e0);
     __m128* out /* src: GUESS (medium) */ = (__m128*)out__p;
     float rhsZ = rhs[2];  // src: GUESS (medium)
-    __m128 t0 = _mm_load_ss(rhs);  // src: GUESS (medium)
+    __m128 productW = _mm_load_ss(rhs);  // src: GUESS (medium)
     float lhsY = _mm_shuffle_ps(*((__m128*)this), *((__m128*)this), 0x55).m128_f32[0];  // src: GUESS (medium)
     float lhsZ = _mm_shuffle_ps(*((__m128*)this), *((__m128*)this), 0xAA).m128_f32[0];  // src: GUESS (medium)
     float lhsW = _mm_shuffle_ps(*((__m128*)this), *((__m128*)this), 0xFF).m128_f32[0];  // src: GUESS (medium)
     float rhsY = rhs[1];  // src: GUESS (medium)
-    t0.m128_f32[0] = (float)((float)((float)(t0.m128_f32[0] * (*((__m128*)this)).m128_f32[0]) - (float)(rhsY * lhsY)) - (float)(rhsZ * lhsZ)) - (float)(rhs[3] * lhsW);
+    productW.m128_f32[0] = (float)((float)((float)(productW.m128_f32[0] * (*((__m128*)this)).m128_f32[0]) - (float)(rhsY * lhsY)) - (float)(rhsZ * lhsZ)) - (float)(rhs[3] * lhsW);
     // Rotate lanes so the next component lines up with lane 0.
-    __m128 t1 = _mm_shuffle_ps(t0, t0, 0xE1);  // src: GUESS (medium)
-    t1.m128_f32[0] = (float)((float)((float)(*rhs * lhsY) + (float)(rhsY * (*((__m128*)this)).m128_f32[0])) + (float)(rhs[3] * lhsZ)) - (float)(rhsZ * lhsW);
-    __m128 t2 = _mm_shuffle_ps(t1, t1, 0xC6);  // src: GUESS (medium)
-    t2.m128_f32[0] = (float)((float)((float)(rhsZ * (*((__m128*)this)).m128_f32[0]) + (float)(*rhs * lhsZ)) + (float)(rhsY * lhsW)) - (float)(rhs[3] * lhsY);
-    __m128 t3 = _mm_shuffle_ps(t2, t2, 0x27);  // src: GUESS (medium)
-    t3.m128_f32[0] = (float)((float)((float)(*rhs * lhsW) + (float)(rhs[3] * (*((__m128*)this)).m128_f32[0])) + (float)(rhsZ * lhsY)) - (float)(rhsY * lhsZ);
-    *out = _mm_shuffle_ps(t3, t3, 0x39);
+    __m128 productX = _mm_shuffle_ps(productW, productW, 0xE1);  // src: GUESS (medium)
+    productX.m128_f32[0] = (float)((float)((float)(*rhs * lhsY) + (float)(rhsY * (*((__m128*)this)).m128_f32[0])) + (float)(rhs[3] * lhsZ)) - (float)(rhsZ * lhsW);
+    __m128 productY = _mm_shuffle_ps(productX, productX, 0xC6);  // src: GUESS (medium)
+    productY.m128_f32[0] = (float)((float)((float)(rhsZ * (*((__m128*)this)).m128_f32[0]) + (float)(*rhs * lhsZ)) + (float)(rhsY * lhsW)) - (float)(rhs[3] * lhsY);
+    __m128 productZ = _mm_shuffle_ps(productY, productY, 0x27);  // src: GUESS (medium)
+    productZ.m128_f32[0] = (float)((float)((float)(*rhs * lhsW) + (float)(rhs[3] * (*((__m128*)this)).m128_f32[0])) + (float)(rhsZ * lhsY)) - (float)(rhsY * lhsZ);
+    *out = _mm_shuffle_ps(productZ, productZ, 0x39);
     return out;  // src: GUESS (low)
 }
 

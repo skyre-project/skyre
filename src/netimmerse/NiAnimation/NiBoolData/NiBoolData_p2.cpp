@@ -90,7 +90,7 @@ void NiBoolData::ReplaceAnim(void* buf /* src: GUESS (medium) */, int count /* s
 
 // sub_140f75330  name: NiBoolData::GetSequenceData  // src: FO4_PDB (NiBoolData::GetSequenceData, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))
 // Refcounted out-pointer swap: fetch shared ref, run helpers, replace *a4 with it, release old/temp refs.
-__int64 NiBoolData::GetSequenceData(float t0 /* src: GUESS (low) */, float t1 /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */) {
+__int64 NiBoolData::GetSequenceData(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */) {
     SKD_FN(140f75330);
     __int64 ret;  // src: GUESS (medium)
     NiObject* sharedRef;  // src: GUESS (medium)
@@ -114,7 +114,7 @@ __int64 NiBoolData::GetSequenceData(float t0 /* src: GUESS (low) */, float t1 /*
     if (keyCount) {
         args[0] = 0;
         argCount = 0;
-        NiAnimationKey_CopySequence(5, this->type, this->pkKeys, keyCount, t0, t1, args, &argCount);
+        NiAnimationKey_CopySequence(5, this->type, this->pkKeys, keyCount, startTime, endTime, args, &argCount);
         ret = NiBoolData_ReplaceAnim(sharedRef, (void*)args[0], argCount, this->type);  // src: GUESS (low)
     }
     oldRef = (Struct_140f75330_oldRef*)*outRef;

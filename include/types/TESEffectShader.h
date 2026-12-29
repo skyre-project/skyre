@@ -114,10 +114,10 @@ struct TESEffectShader : public TESForm {
     SKD_METHOD TESEffectShader* Construct();            // sub_14026b240
     SKD_METHOD void Destruct();                         // sub_14026b310
     SKD_METHOD unsigned int InitItemImpl_14026b760();   // sub_14026b760
-    SKD_METHOD void* PrepareParticleShader(NiSourceTexture* a2 /* src: GUESS (low) */, NiSourceTexture* a3 /* src: GUESS (low) */, bool reuseCached /* src: GUESS (medium) */);        // sub_14026b820
+    SKD_METHOD void* PrepareParticleShader(NiSourceTexture* texture /* src: GUESS (low) */, NiSourceTexture* otherTexture /* src: GUESS (low) */, bool reuseCached /* src: GUESS (medium) */);        // sub_14026b820
     SKD_METHOD void SetupParticleShader(BSParticleShaderProperty* shader /* src: GUESS (high) */, NiAlphaProperty* alphaProperty /* src: GUESS (high) */, NiSourceTexture* particleTexture /* src: GUESS (high) */, NiSourceTexture* paletteTexture /* src: GUESS (high) */); // sub_14026bb70
     SKD_METHOD unsigned int StartEffectShader(void* root /* src: GUESS (medium) */, Struct_14026c600* filterObj /* src: GUESS (medium) */, unsigned char onlyFlagged /* src: GUESS (medium) */);        // sub_14026c600
-    SKD_METHOD void AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (medium) */, float arg3 /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float time /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_14026c830
+    SKD_METHOD void AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (medium) */, float timeStep /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float time /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_14026c830
     SKD_METHOD float AnimateEdgeEffectAlpha(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */, float z /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_14026cef0
     SKD_METHOD TESEffectShader* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14026d350
     SKD_METHOD void StopParticleEmitter(BSParticleShaderCollisionEmitter* emitter /* src: GUESS (medium) */); // sub_14026c030

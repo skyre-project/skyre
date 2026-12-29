@@ -22,6 +22,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  //
 extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 extern "C" void BSScatterTable_Resize_c5b40(void*);  // 1409c5b40
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1409c4eb0(SkyrimScript__Profiler* self /* src: GUESS (high) */, u64* key /* src: GUESS (high) */, u64* val /* src: GUESS (high) */, Opaque_1409c4eb0_unused* unused /* src: GUESS (low) */) {
     unsigned hash;  // src: GUESS (medium) -- hash of *key
     BSCRC32_CRC_8Bytes(&hash, *key);
@@ -57,9 +58,9 @@ extern "C" int sub_1409c4eb0(SkyrimScript__Profiler* self /* src: GUESS (high) *
                 freeSlot = cand;
             } while (!freeSlot);
             self->lock.owningThread = freeCount - 1;
-            unsigned h2;  // src: GUESS (medium) -- hash of occupant key
-            BSCRC32_CRC_8Bytes(&h2, *home);
-            u64* homeOfOcc = entries + 3ull * (h2 & (((Struct_1409c4eb0_self*)self)->unk04 - 1));  // src: GUESS (medium) -- occupant's home bucket
+            unsigned homeHash;  // src: GUESS (medium) -- hash of occupant key
+            BSCRC32_CRC_8Bytes(&homeHash, *home);
+            u64* homeOfOcc = entries + 3ull * (homeHash & (((Struct_1409c4eb0_self*)self)->unk04 - 1));  // src: GUESS (medium) -- occupant's home bucket
             if (home == homeOfOcc) {
                 u64 next = home[2];  // src: GUESS (medium) -- old chain link
                 BSFixedString_ctor_b1040(freeSlot, key);

@@ -350,6 +350,7 @@ struct NiDefaultAVObjectPalette_140f00380 : BaseObj {
 }
 
 // sub_140eff980  name: NiDefaultAVObjectPalette::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject([[maybe_unused]] NiStream& a_stream) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140eff980: re-keys scatter table entries whose key string differs from value->name
 void NiDefaultAVObjectPalette::LinkObject() {
     SKD_FN(140eff980);
@@ -391,21 +392,21 @@ void NiDefaultAVObjectPalette::LinkObject() {
             if (cur) {
                 BSFixedString_assign_b11e0(const_cast<char**>(&keyCopy.data), reinterpret_cast<char**>(cur));
                 const Struct_140eff980_valObj* valObj = (Struct_140eff980_valObj*)cur->val;  // src: GUESS (medium)
-                const uint8_t* p1 = reinterpret_cast<const uint8_t*>(keyCopy.data);  // src: GUESS (low)
-                if (p1 && valObj) {
+                const uint8_t* keyCursor = reinterpret_cast<const uint8_t*>(keyCopy.data);  // src: GUESS (low)
+                if (keyCursor && valObj) {
                     const char* newName = (const char* const)valObj->unk10;  // src: GUESS (medium)
                     if (newName) {
-                        ptrdiff_t diff = reinterpret_cast<const uint8_t*>(newName) - p1;  // src: GUESS (low)
+                        ptrdiff_t diff = reinterpret_cast<const uint8_t*>(newName) - keyCursor;  // src: GUESS (low)
                         int cmp = 0;  // src: GUESS (low)
-                        int c2 = 0;  // src: GUESS (low)
+                        int newNameChar = 0;  // src: GUESS (low)
                         do {
-                            int c1 = *p1;  // src: GUESS (low)
-                            c2 = p1[diff];
-                            cmp = c1 - c2;
+                            int keyChar = *keyCursor;  // src: GUESS (low)
+                            newNameChar = keyCursor[diff];
+                            cmp = keyChar - newNameChar;
                             if (cmp != 0)
                                 break;
-                            ++p1;
-                        } while (c2 != 0);
+                            ++keyCursor;
+                        } while (newNameChar != 0);
 
                         if (cmp != 0) {
                             const char* valCopy = newName;  // src: GUESS (medium)

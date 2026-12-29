@@ -81,6 +81,7 @@ struct SkipJumpFunctor {  // SkipJumpNode
 }
 
 // sub_14122fb60  name: MovementPathManagerAgentAvoidBox::Update  // src: FO4_PDB (order: between 14122fac0 and 1412302c0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1920, here 1702)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14122fb60: movement path-manager agent step (state machine on a1+0x30). Returns a result code (0..4).
 //   state 0: query the path interface (a1+0x28 -> DAT_143350950), fetch the target record from the mover (a1+0x10),
 //            fill the follow record at a1+0x38 (plus speed limits a1+0x68/+0x6c, heading a1+0x70), apply the path
@@ -103,16 +104,16 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
         BSPathingLocation_ctor_b65c0(rec56);
         IMovementState* mover = (IMovementState*)this->movementState;
         ((void (*)(void*, void*))(*(const IMovementState_vtbl**)mover)->DoGetPathingLocation)(mover, rec56);
-        void* v20 = *(void**)BSPathingLocation_GetCell(rec56);
-        addref((MovementMessage*)v20);
-        void* held = v20;
-        if (v20 && ((BSPathingCell*)v20)->QAttached()) {
-            float v22 = ((IMovementState*)(*(void**)&this->movementState))->DoGetMovementSpeed();
+        void* cell = *(void**)BSPathingLocation_GetCell(rec56);
+        addref((MovementMessage*)cell);
+        void* held = cell;
+        if (cell && ((BSPathingCell*)cell)->QAttached()) {
+            float speed = ((IMovementState*)(*(void**)&this->movementState))->DoGetMovementSpeed();
             float spd = IMovementState_DenormalizeAcceleration((void*)this->movementState, this->normalizedDeceleration);
-            float v36 = 0.0f;
-            float v58 = 0.0f;
+            float stopTime = 0.0f;
+            float stopDistance = 0.0f;
             if (spd > 5.0f)
-                MovementUtils_ComputeTimeAndDistanceToStop(v22, spd, &v36, &v58);
+                MovementUtils_ComputeTimeAndDistanceToStop(speed, spd, &stopTime, &stopDistance);
             mover = (IMovementState*)this->movementState;
             float t = mover->DoGetMovementWidth();
             this->avoidBoxQueryRadius = (float)(t * 0.5f) * 0.80000001f;
@@ -121,57 +122,57 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
             this->avoidBoxQueryHeightOffset = t * 0.25f;
             Struct_14122fb60_follow* follow = (Struct_14122fb60_follow*)&this->unk38;  // follow record // src: GUESS (medium)
             BSPathingLocation_assign(follow, rec56);
-            float v40[4];
-            ((long long*)v40)[0] = 0;
-            v40[2] = 0.0f;
+            float euler[4];
+            ((long long*)euler)[0] = 0;
+            euler[2] = 0.0f;
             mover = (IMovementState*)this->movementState;
-            mover->DoGetEulerAngles((clib::NiPoint3*)v40);
-            this->avoidBoxQueryZAngle = v40[2];
-            float v34[4];
-            ((long long*)v34)[0] = 0;
-            v34[2] = 0.0f;
-            float v59 = 0.0f;
-            if (((IMovementQueryPathFollowing*)pathIface)->GetStoppingPoint(v34, &v59)) {
+            mover->DoGetEulerAngles((clib::NiPoint3*)euler);
+            this->avoidBoxQueryZAngle = euler[2];
+            float stopPoint[4];
+            ((long long*)stopPoint)[0] = 0;
+            stopPoint[2] = 0.0f;
+            float stopParameter = 0.0f;
+            if (((IMovementQueryPathFollowing*)pathIface)->GetStoppingPoint(stopPoint, &stopParameter)) {
                 mover = (IMovementState*)this->movementState;
                 float h = mover->DoGetMovementLength();
-                v58 = v58 + (float)(h * 0.5f);
-                float v42[4];
-                v42[0] = v34[0];
-                v42[1] = v34[1];
-                v42[2] = v34[2];
-                float v38[4];
-                v38[0] = *(float*)NiPoint3_ZERO;
-                v38[1] = *(float*)g_HighProcessData_ctor_float;
-                v38[2] = *(float*)g_HighProcessData_ctor_float_2;
-                float v26 = v59;
-                if (v26 >= v58) {
-                    if (((char (*)(void*, float, float*, float*))(*(const IMovementQueryPathFollowing_vtbl**)pathIface)->FindPointOnPath)(pathIface, v58, v42, v38)) {
+                stopDistance = stopDistance + (float)(h * 0.5f);
+                float pathPoint[4];
+                pathPoint[0] = stopPoint[0];
+                pathPoint[1] = stopPoint[1];
+                pathPoint[2] = stopPoint[2];
+                float direction[4];
+                direction[0] = *(float*)NiPoint3_ZERO;
+                direction[1] = *(float*)g_HighProcessData_ctor_float;
+                direction[2] = *(float*)g_HighProcessData_ctor_float_2;
+                float limitParameter = stopParameter;
+                if (limitParameter >= stopDistance) {
+                    if (((char (*)(void*, float, float*, float*))(*(const IMovementQueryPathFollowing_vtbl**)pathIface)->FindPointOnPath)(pathIface, stopDistance, pathPoint, direction)) {
                         goto label68;
                     }
                 }
-                v58 = v26;
+                stopDistance = limitParameter;
             label68:
                 alignas(16) char rec57[0x50];
-                Opaque_1408e1ff0_startRef* nrec = (Opaque_1408e1ff0_startRef*)BSPathingLocation_ctor_b6950(rec57, v42, rec56);
+                Opaque_1408e1ff0_startRef* nrec = (Opaque_1408e1ff0_startRef*)BSPathingLocation_ctor_b6950(rec57, pathPoint, rec56);
                 BSPathingLocation_assign(follow, nrec);
                 BSPathingLocation_dtor_b6ab0(rec57);
                 SkipJumpFunctor sj;
                 sj.vtbl = SkipJumpNode_vftable;
-                sj.dist = v58;
+                sj.dist = stopDistance;
                 sj.node = follow;
-                sj.pt = v38;
+                sj.pt = direction;
                 sj.flag = 0;
                 ((void (*)(void*, void*))(*(const IMovementQueryPathFollowing_vtbl**)pathIface)->IterateOverNextNodes)(pathIface, &sj);
-                float x6 = follow->unk00;
-                float x7 = follow->unk04;
-                float v60 = follow->unk08;
-                BSPathing_GetNavMeshZForLocation(*(void**)BSPathing_pInstance, (float*)follow, &v60);
-                float v46[4];
-                v46[0] = x6;
-                v46[1] = x7;
-                v46[2] = v60;
-                BSPathingLocation_SetLocation(follow, v46);
-                this->avoidBoxQueryZAngle = NiPoint3_GetZAngleFromVector(v38);
+                float targetX = follow->unk00;
+                float targetY = follow->unk04;
+                float targetZ = follow->unk08;
+                BSPathing_GetNavMeshZForLocation(*(void**)BSPathing_pInstance, (float*)follow, &targetZ);
+                float adjustedPoint[4];
+                adjustedPoint[0] = targetX;
+                adjustedPoint[1] = targetY;
+                adjustedPoint[2] = targetZ;
+                BSPathingLocation_SetLocation(follow, adjustedPoint);
+                this->avoidBoxQueryZAngle = NiPoint3_GetZAngleFromVector(direction);
                 IMovementQueryPathFollowing_INodeVisitor_dtor((void**)&sj);
             }
             sub_141210b40(*(void**)MovementAvoidBoxManager_pInstance, this->unk20, (const float*)follow, &this->unk78);
@@ -203,50 +204,50 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
     // state 1
     void* resultObj = 0;  // consumed path result object // src: GUESS (medium)
     if (_InterlockedCompareExchange((volatile long*)&this->avoidBoxResultState, -1, 1) == 1) {
-        int v32 = this->unk78;
+        int resultState = this->unk78;
         void* src = this->avoidBoxResultDoor;
         if (src != resultObj) {
             addref((MovementMessage*)src);
             resultObj = src;
         }
         _InterlockedExchange((volatile long*)&this->avoidBoxResultState, 0);
-        if (v32 != 1) {
+        if (resultState != 1) {
             result = 1;
             if (*bAvoidBoxTriggersFailure_Pathfinding)
                 result = 4;
         }
         this->state = 0;
-        if (v32 != 1 && resultObj && !((BSPathingDoor*)resultObj)->IsClosing() &&
+        if (resultState != 1 && resultObj && !((BSPathingDoor*)resultObj)->IsClosing() &&
             !((BSPathingCell*)resultObj)->QAttached()) {
             if (((BSPathingDoor*)resultObj)->IsClosed() && this->canOpenDoors) {
-                PathingLockData* a0 = this->lockData;
-                if (!a0 || a0->CanTraverse_3(&resultObj)) {
-                    void* v37 = 0;
-                    char r = ((BSPathingDoor*)resultObj)->GetOtherSideDoor(&v37);
+                PathingLockData* pathLock = this->lockData;
+                if (!pathLock || pathLock->CanTraverse_3(&resultObj)) {
+                    void* otherDoor = 0;
+                    char r = ((BSPathingDoor*)resultObj)->GetOtherSideDoor(&otherDoor);
                     MovementControllerNPC* m = this->registerInterface;
                     if (r) {
-                        void* v17 = ((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)m)->GetInterface_3)(m, IMovementQueryPathFollowing_TypeString);
-                        if (v17) {
+                        void* pathQuery = ((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)m)->GetInterface_3)(m, IMovementQueryPathFollowing_TypeString);
+                        if (pathQuery) {
                             TeleportFunctor tf;
                             tf.vtbl = IsTeleportDoorOnPath_vftable;
-                            tf.pv37 = &v37;
+                            tf.pv37 = &otherDoor;
                             tf.flag = 0;
-                            ((void (*)(void*, void*))(*(const IMovementQueryPathFollowing_vtbl**)v17)->IterateOverNextNodes)(v17, &tf);
+                            ((void (*)(void*, void*))(*(const IMovementQueryPathFollowing_vtbl**)pathQuery)->IterateOverNextNodes)(pathQuery, &tf);
                             if (tf.flag)
                                 result = 0;
                             IMovementQueryPathFollowing_INodeVisitor_dtor((void**)&tf);
                         }
                     } else if (m) {
-                        IMovementMessageInterface* v12 = (IMovementMessageInterface*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)m)->GetInterface_3)(m, IMovementMessageInterface_TypeString);
-                        if (v12) {
+                        IMovementMessageInterface* messageSink = (IMovementMessageInterface*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)m)->GetInterface_3)(m, IMovementMessageInterface_TypeString);
+                        if (messageSink) {
                             MovementMessageActivateDoor* mem = (MovementMessageActivateDoor*)MemoryManager_Allocate_0b9f0(0x20);
                             if (mem)
                                 newMsg = mem->Construct((Struct_1412040c0*)(&resultObj));
                             addref(newMsg);
-                            MovementMessageActivateDoor* v44 = newMsg;
+                            MovementMessageActivateDoor* postedMessage = newMsg;
                             addref(newMsg);
-                            v12->PostMessage(&v44);
-                            release(v44);
+                            messageSink->PostMessage(&postedMessage);
+                            release(postedMessage);
                             result = 2;
                             this->state = 2;
                             void* old = this->lastDoor;
@@ -259,7 +260,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
                             release(newMsg);
                         }
                     }
-                    release((MovementMessage*)v37);
+                    release((MovementMessage*)otherDoor);
                 }
             } else if (((char (*)(void*))(*(const BSPathingDoor_vtbl**)resultObj)->IsOpen)(resultObj)) {  // class: GUESS (confidence: medium) (read, not recorded)
                 result = 3;

@@ -456,17 +456,18 @@ int Calendar::ComputeDaysbetween(int fromDay /* src: GUESS (low) */, int fromMon
 }
 
 // sub_140646bb0  name: Calendar::SetRawDaysPassed  // src: FO4_PDB (Calendar::SetRawDaysPassed, Diaphora partial match (Same KOKA hash and constants, ratio 0.958), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140646bb0: stores floor of **(float**)((char*)this + 0x28)[0x34] into *(float*)((char*)this + 0x3c)
 void Calendar::SetRawDaysPassed() {
     SKD_FN(140646bb0);
-    Struct_140645ef0* a1 = (Struct_140645ef0*)this;
-    Struct_140646bb0_p* p = (Struct_140646bb0_p*)a1->unk28;
+    Struct_140645ef0* calendar = (Struct_140645ef0*)this;
+    Struct_140646bb0_p* p = (Struct_140646bb0_p*)calendar->unk28;
     __m128 v = _mm_set_ss(p->unk34);
     int i = _mm_cvttss_si32(v);
     if (i != (int)0x80000000u && (float)i != _mm_cvtss_f32(v)) {
         v = _mm_cvt_si2ss(v, i - (_mm_movemask_ps(_mm_unpacklo_ps(v, v)) & 1));
     }
-    ((Struct_140646bb0_a1*)a1)->unk3C = _mm_cvtss_f32(v);
+    ((Struct_140646bb0_a1*)calendar)->unk3C = _mm_cvtss_f32(v);
 }
 
 // sub_140645fa0  name: Calendar::GetMonth  // src: LE_MAP (matched by hand, confidence: medium: body, callers; Calendar::GetMonth: gives the value of the global gameMonth as a whole number, 7 without it)

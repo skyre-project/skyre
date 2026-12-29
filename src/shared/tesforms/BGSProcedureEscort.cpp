@@ -572,10 +572,11 @@ long long BGSProcedureEscort::Process(void** arContext /* name src: FO4_PDB */) 
 }
 
 // sub_140466c20  name: BGSProcedureEscort::InitFollowers  // src: FO4_PDB (order: between 140465730 and 140467090; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1160, here 1122)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140466c20: processes actor package target list or single target and dispatches package actions
 void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
     SKD_FN(140466c20);
-    BGSProcedureEscort* v3 = this;
+    BGSProcedureEscort* escort = this;
     Actor* actor /* src: GUESS (medium) */ = (Actor*)(**pkgData);
     if ((int)actor->Actor::GetProcessLevel() > 1) {
         (*(void(__fastcall**)(char*, unsigned long long))(*(void***)(&static_cast<ActorState&>(*actor)) + 0x14))((char*)&static_cast<ActorState&>(*actor), 0);
@@ -583,11 +584,11 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
         unsigned int flags /* src: GUESS (low) */ = actor->actorState1.lifeState;
         if (Actor_IsInSittingSleepingState((char*)actor, 0)) {
             actor->InitiateGetUpPackage();
-            v3 = this;
+            escort = this;
         } else {
             if ((flags & 0x3C000) != 0)
                 return;
-            v3 = this;
+            escort = this;
         }
     }
 
@@ -597,30 +598,30 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
 
     long long pathData /* src: GUESS (low) */ = (long long)currentProcess->GetPackageThatIsRunning();
     Struct_140466c20* listData /* src: GUESS (low) */ = (Struct_140466c20*)(pkgData[1]);
-    char* v8 = (char*)&v3->parameters;
-    char* v9 = (char*)BGSProcedureBase_ParameterArray_GetParam(v8, 0, (Struct_14044bcd0*)(*pkgData)[2]);
-    char* v11 = v9 ? (v9 - 8) : nullptr;
+    char* inputs = (char*)&escort->parameters;
+    char* targetSlot = (char*)BGSProcedureBase_ParameterArray_GetParam(inputs, 0, (Struct_14044bcd0*)(*pkgData)[2]);
+    char* targetLocation = targetSlot ? (targetSlot - 8) : nullptr;
     int limit /* src: GUESS (low) */ = 1;
-    Struct_140466c20_v13* v13 = (Struct_140466c20_v13*)BGSProcedureBase_ParameterArray_GetParam(v8, 1u, (Struct_14044bcd0*)(*pkgData)[2]);
+    Struct_140466c20_v13* limitInput = (Struct_140466c20_v13*)BGSProcedureBase_ParameterArray_GetParam(inputs, 1u, (Struct_14044bcd0*)(*pkgData)[2]);
 
     float radiusA /* src: GUESS (low) */;
-    Struct_140466c20_v14* v14 = (Struct_140466c20_v14*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 4u, (Struct_14044bcd0*)(*pkgData)[2]);
-    if (v14) {
-        radiusA = v14->unk10;
+    Struct_140466c20_v14* radiusInput = (Struct_140466c20_v14*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 4u, (Struct_14044bcd0*)(*pkgData)[2]);
+    if (radiusInput) {
+        radiusA = radiusInput->unk10;
     } else {
         radiusA = (*(float(__fastcall**)(void*))(*(void***)listData->execState + 0xA))(listData->execState);
     }
 
     float radiusB /* src: GUESS (low) */;
-    Struct_140466c20_v14* v17 = (Struct_140466c20_v14*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 5u, (Struct_14044bcd0*)(*pkgData)[2]);
-    if (v17) {
-        radiusB = v17->unk10;
+    Struct_140466c20_v14* heightInput = (Struct_140466c20_v14*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 5u, (Struct_14044bcd0*)(*pkgData)[2]);
+    if (heightInput) {
+        radiusB = heightInput->unk10;
     } else {
         radiusB = (*(float(__fastcall**)(void*))(*(void***)listData->execState + 0xA))(listData->execState) + 100.0f;
     }
 
-    if (v13)
-        limit = v13->unk10;
+    if (limitInput)
+        limit = limitInput->unk10;
     int remaining /* src: GUESS (medium) */ = limit - listData->unk20;
     unsigned int lastHandle /* src: GUESS (low) */ = BSUntypedPointerHandle_16_10_hNull;
 
@@ -628,7 +629,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
     pairBuf.a = actor;
     pairBuf.b = (*pkgData)[1];
 
-    Opaque_140466c20_list* list /* src: GUESS (medium) */ = (Opaque_140466c20_list*)(*(void*(__fastcall**)(char*))(*(void***)v11 + 0xB))(v11);
+    Opaque_140466c20_list* list /* src: GUESS (medium) */ = (Opaque_140466c20_list*)(*(void*(__fastcall**)(char*))(*(void***)targetLocation + 0xB))(targetLocation);
     if (list) {
         char* begin /* src: GUESS (medium) */;
         char* end /* src: GUESS (medium) */;
@@ -667,11 +668,11 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
                                 lastHandle = handle;
                                 AIProcess_SetEscortingPlayer((char*)currentProcess, 1);
                             } else {
-                                char* v31 = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (Struct_14044bcd0*)(*pkgData)[2]);
-                                BGSPackageDataLocation* v32 = (BGSPackageDataLocation*)(v31 ? (v31 - 8) : nullptr);
-                                Struct_140466c20_v33* v33 = (Struct_140466c20_v33*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 6u, (Struct_14044bcd0*)(*pkgData)[2]);
-                                unsigned char flag /* src: GUESS (low) */ = v33 ? ((v33->unk08 >> 1) & 1) : 0;
-                                this->CreateFollower((Actor*)target, actor, v32, (TESPackage*)pathData, radiusA, radiusB, flag);
+                                char* followSlot = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (Struct_14044bcd0*)(*pkgData)[2]);
+                                BGSPackageDataLocation* followLocation = (BGSPackageDataLocation*)(followSlot ? (followSlot - 8) : nullptr);
+                                Struct_140466c20_v33* mountInput = (Struct_140466c20_v33*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 6u, (Struct_14044bcd0*)(*pkgData)[2]);
+                                unsigned char flag /* src: GUESS (low) */ = mountInput ? ((mountInput->unk08 >> 1) & 1) : 0;
+                                this->CreateFollower((Actor*)target, actor, followLocation, (TESPackage*)pathData, radiusA, radiusB, flag);
                                 if (lastHandle == BSUntypedPointerHandle_16_10_hNull)
                                     lastHandle = handle;
                             }
@@ -686,7 +687,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
         pairSingle.a = actor;
         pairSingle.b = (*pkgData)[1];
         unsigned int handleSingle /* src: GUESS (medium) */;
-        (*(void(__fastcall**)(char*, unsigned int*, HandlePair*))(*(void***)v11 + 4))(v11, &handleSingle, &pairSingle);
+        (*(void(__fastcall**)(char*, unsigned int*, HandlePair*))(*(void***)targetLocation + 4))(targetLocation, &handleSingle, &pairSingle);
         {
             RefGuard g;
             BSPointerHandleManagerInterface_GetSmartPointer(&handleSingle, &g.p);
@@ -810,13 +811,13 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
     {
         ScopedBuf93 scopedBuf((void*)mgr, (void*)point, (void*)targetCell, (void*)targetWorldSpace);
 
-        char*** v17 = targets;
-        char* v18 = (char*)&this->parameters;
+        char*** targetCtx = targets;
+        char* inputs = (char*)&this->parameters;
 
-        Struct_140465810_v19* indexedEntryResolved = (Struct_140465810_v19*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(v18, 3u, (*v17)[2]);
-        float v20 = indexedEntryResolved ? indexedEntryResolved->unk10 : 0.0f;
+        Struct_140465810_v19* indexedEntryResolved = (Struct_140465810_v19*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(inputs, 3u, (*targetCtx)[2]);
+        float waitRange = indexedEntryResolved ? indexedEntryResolved->unk10 : 0.0f;
 
-        Struct_140465810_v19* radiusInput = (Struct_140465810_v19*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(v18, 4u, (*v17)[2]);
+        Struct_140465810_v19* radiusInput = (Struct_140465810_v19*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(inputs, 4u, (*targetCtx)[2]);
         float unk10;
         if (radiusInput) {
             unk10 = radiusInput->unk10;
@@ -825,13 +826,13 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
             unk10 = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)c)->GetRadius)(c);
         }
 
-        Struct_140465810_v19* heightInput = (Struct_140465810_v19*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(v18, 5u, (*v17)[2]);
-        float v25;
+        Struct_140465810_v19* heightInput = (Struct_140465810_v19*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(inputs, 5u, (*targetCtx)[2]);
+        float heightLimit;
         if (heightInput) {
-            v25 = heightInput->unk10;
+            heightLimit = heightInput->unk10;
         } else {
             char* c = (char*)aiData->unk08;
-            v25 = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)c)->GetRadius)(c) + kFloat_100;
+            heightLimit = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)c)->GetRadius)(c) + kFloat_100;
         }
 
         float unk3C = kFloat_Max;
@@ -851,25 +852,25 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                     if (((object->unk10 >> 11) & 1) == 0) {
                         if ((char*)object != TESObjectREFR_pPlayerRefr) {
                             Struct_140465810_v34* unkF8 = object->unkF8;
-                            Opaque_140465810_v35* v35 = (Opaque_140465810_v35*)(unkF8 ? (char*)unkF8->unk20 : nullptr);
-                            if (!unkF8 || !v35 || !TESPackage_GetIsCreated((char*)v35) || !Actor_IsFollowing_9ff80((long long)object, actor)) {
-                                char* v36 = ((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 2u, (*v17)[2]);
-                                BGSPackageDataLocation* packageDataLocation = (BGSPackageDataLocation*)(v36 ? (v36 - 8) : nullptr);
-                                Struct_140465810_v38* v38 = (Struct_140465810_v38*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*targets)[2]);
-                                unsigned char flag38 = v38 ? ((v38->unk08 >> 1) & 1) : 0;
-                                this->CreateFollower((Actor*)object, actor, packageDataLocation, procId, unk10, v25, flag38);
-                                v17 = targets;
+                            Opaque_140465810_v35* followPackage = (Opaque_140465810_v35*)(unkF8 ? (char*)unkF8->unk20 : nullptr);
+                            if (!unkF8 || !followPackage || !TESPackage_GetIsCreated((char*)followPackage) || !Actor_IsFollowing_9ff80((long long)object, actor)) {
+                                char* packageSlot = ((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 2u, (*targetCtx)[2]);
+                                BGSPackageDataLocation* packageDataLocation = (BGSPackageDataLocation*)(packageSlot ? (packageSlot - 8) : nullptr);
+                                Struct_140465810_v38* mountInput = (Struct_140465810_v38*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*targets)[2]);
+                                unsigned char flag38 = mountInput ? ((mountInput->unk08 >> 1) & 1) : 0;
+                                this->CreateFollower((Actor*)object, actor, packageDataLocation, procId, unk10, heightLimit, flag38);
+                                targetCtx = targets;
                             }
                         }
 
                         unsigned int flt_max_bits = 0x7F7FFFFF;
-                        float v74 = *(float*)&flt_max_bits;
-                        char v97 = 0;
-                        bool v39 = AIProcess_ShouldWaitForEscortTarget(process, actor, (char*)object, scopedBuf.buf, v20, &foundFlag, &v97, &aiData->unk38, &v74);
-                        if (v97) {
+                        float candidateDist = *(float*)&flt_max_bits;
+                        char wasUpdated = 0;
+                        bool shouldWait = AIProcess_ShouldWaitForEscortTarget(process, actor, (char*)object, scopedBuf.buf, waitRange, &foundFlag, &wasUpdated, &aiData->unk38, &candidateDist);
+                        if (wasUpdated) {
                             updated_min = true;
-                            unk3C = (v74 < unk3C) ? v74 : unk3C;
-                            aiData->unk36 = v39;
+                            unk3C = (candidateDist < unk3C) ? candidateDist : unk3C;
+                            aiData->unk36 = shouldWait;
                         }
 
                         PathingRequest* pathingRequest = nullptr;
@@ -882,9 +883,9 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                     }
                     ++cursor;
                 } else {
-                    Opaque_140465810_v84* v84 = (Opaque_140465810_v84*)cursor;
-                    Opaque_140465810_v91* v91 = nullptr;
-                    cursor = (unsigned*)*sub_140468130(array, (void**)&v91, (char**)&v84);
+                    Opaque_140465810_v84* handleSlot = (Opaque_140465810_v84*)cursor;
+                    Opaque_140465810_v91* newSlot = nullptr;
+                    cursor = (unsigned*)*sub_140468130(array, (void**)&newSlot, (char**)&handleSlot);
                     unsigned int reloadedSize = array->size;
                     handlesEnd = reloadedSize ? (array->data + reloadedSize) : nullptr;
                 }
@@ -901,13 +902,13 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
         IAIWorldLocation* c5_1 = (IAIWorldLocation*)aiData->unk08;
         if (c5_1->IsRefAt(actor)) {
             if (!aiData->unk36) {
-                Struct_14045c650* v41 = (Struct_14045c650*)*v17;
-                void* v90[2];
-                v90[0] = v41->unk00;
-                v90[1] = v41->unk18;
-                ((void (*)(void*, void*))(*(const IProcedureTreeExecState_vtbl**)aiData)->CleanUp)(aiData, v90);  // class: GUESS (confidence: medium) (read, not recorded)
+                Struct_14045c650* ctxState = (Struct_14045c650*)*targetCtx;
+                void* cleanupPair[2];
+                cleanupPair[0] = ctxState->unk00;
+                cleanupPair[1] = ctxState->unk18;
+                ((void (*)(void*, void*))(*(const IProcedureTreeExecState_vtbl**)aiData)->CleanUp)(aiData, cleanupPair);  // class: GUESS (confidence: medium) (read, not recorded)
                 AIProcess_SetCurrentActionComplete(process, 1);
-                BGSProcessContext_SetNodeSucceeded(v17);
+                BGSProcessContext_SetNodeSucceeded(targetCtx);
             }
         } else {
             if (Actor_GetRequiresIdleStop(actor)) {
@@ -917,49 +918,49 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
             if (aiData->unk36) {
                 if (actor->IsPathing()) {
                     char* c5_5 = (char*)aiData->unk28;
-                    int v43 = ((PathingRequest*)c5_5)->GetType();  // class: GUESS (confidence: medium) (read, not recorded)
-                    if (v43 != PathingRequestStopMoving_GetClassType() && v43 != PathingRequestRotate_GetClassType()) {
+                    int requestType = ((PathingRequest*)c5_5)->GetType();  // class: GUESS (confidence: medium) (read, not recorded)
+                    if (requestType != PathingRequestStopMoving_GetClassType() && requestType != PathingRequestRotate_GetClassType()) {
                         actor->StopMoving(kFloat_1_copy10, nullptr, nullptr);
                     }
                 } else if (((bool (*)(Actor* a1))Actor_IsPathingComplete)(actor) && array->size > 0) {
                     TESObjectREFR* refr = nullptr;
                     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(array->data, (char**)&refr);
-                    TESObjectREFR* v45 = refr;
-                    if (v45) {
+                    TESObjectREFR* leaderRef = refr;
+                    if (leaderRef) {
                         PathingRequest* pathingRequest = nullptr;
-                        float v88[4];
-                        v88[0] = v45->data.location.x;
-                        v88[1] = v45->data.location.y;
-                        v88[2] = v45->data.location.z;
-                        Actor_RequestRotate_a5d60(actor, v88, kFloat_0p08726647, &pathingRequest);
+                        float leaderPos[4];
+                        leaderPos[0] = leaderRef->data.location.x;
+                        leaderPos[1] = leaderRef->data.location.y;
+                        leaderPos[2] = leaderRef->data.location.z;
+                        Actor_RequestRotate_a5d60(actor, leaderPos, kFloat_0p08726647, &pathingRequest);
                         BSTSmartPointer_PathingRequest_assign((char**)&aiData->unk28, pathingRequest);
                         if (pathingRequest) {
                             ReleaseRef8((char*)pathingRequest);
-                            v45 = refr;
+                            leaderRef = refr;
                         }
                     }
-                    ReleaseHandleRef((char*)v45);
+                    ReleaseHandleRef((char*)leaderRef);
                 }
 
                 aiData->unk30 = fAIEscortStartStopDelayTime;
-                PathingRequest* v81 = nullptr;
-                Actor_GetCurrentPathingRequest(actor, &v81);
-                BSTSmartPointer_PathingRequest_assign((char**)&aiData->unk28, v81);
-                ReleaseRef8((char*)v81);
+                PathingRequest* requestNow = nullptr;
+                Actor_GetCurrentPathingRequest(actor, &requestNow);
+                BSTSmartPointer_PathingRequest_assign((char**)&aiData->unk28, requestNow);
+                ReleaseRef8((char*)requestNow);
             } else {
                 unsigned char containsHandle = ContainsHandle(array, &hPlayer);
                 AIProcess_SetEscortingPlayer((char*)process, containsHandle);
 
-                Struct_140465810_v19* v50 = (Struct_140465810_v19*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 8u, (*v17)[2]);
-                float v51 = v50 ? v50->unk10 : kFloat_250;
+                Struct_140465810_v19* speedInput = (Struct_140465810_v19*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 8u, (*targetCtx)[2]);
+                float maxSpeed = speedInput ? speedInput->unk10 : kFloat_250;
 
-                bool v52 = containsHandle && ((v51 + aiData->unk3C) < aiData->unk38);
+                bool shouldRun = containsHandle && ((maxSpeed + aiData->unk3C) < aiData->unk38);
 
                 IAIWorldLocation* c_sub = (IAIWorldLocation*)aiData->unk08;
-                float v53 = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)c_sub)->GetRadius)(c_sub);
-                unsigned int collisionResponse = AIProcess_CalculateMoveMode(process, (long long*)actor, 0.0f, v53, v53 * kFloat_2_copy2, 0, 0);
+                float moveRadius = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)c_sub)->GetRadius)(c_sub);
+                unsigned int collisionResponse = AIProcess_CalculateMoveMode(process, (long long*)actor, 0.0f, moveRadius, moveRadius * kFloat_2_copy2, 0, 0);
 
-                if (v52) {
+                if (shouldRun) {
                     collisionResponse = (collisionResponse & ~0x40u) | 0x80u;
                 } else if (foundFlag) {
                     collisionResponse = (collisionResponse & ~0x80u) | 0x40u;
@@ -975,9 +976,9 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                     if (((bool (*)(Actor* self, char force))Actor_IsInSittingSleepingState)(actor, 0)) {
                         actor->InitiateGetUpPackage();
                     } else if (!aiData->unk36) {
-                        Struct_140465810_v38* v57 = (Struct_140465810_v38*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*v17)[2]);
-                        char v58 = (v57 && ((v57->unk08 >> 1) & 1) != 0) ? 1 : 0;
-                        if (!BGSProcedureBase_MountOrDismountHorse((char**)v17, v58) && BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter_pInstance)) {
+                        Struct_140465810_v38* mountFlagInput = (Struct_140465810_v38*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*targetCtx)[2]);
+                        char mountFlag = (mountFlagInput && ((mountFlagInput->unk08 >> 1) & 1) != 0) ? 1 : 0;
+                        if (!BGSProcedureBase_MountOrDismountHorse((char**)targetCtx, mountFlag) && BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter_pInstance)) {
                             unsigned int* tls_slot = &core1_tlsAllocTag;
                             unsigned int old_tag = *tls_slot;
                             *tls_slot = 0x4E;
@@ -987,19 +988,19 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                             if (pathingRequest) {
                                 _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
                             }
-                            BSPathingRequest* v85 = pathingRequest;
+                            BSPathingRequest* builtRequest = pathingRequest;
                             if (pathingRequest) {
                                 _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
                             }
 
                             IAIWorldLocation* iaiWorldLocation = (IAIWorldLocation*)aiData->unk08;
-                            float v64 = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)iaiWorldLocation)->GetRadius)(iaiWorldLocation);
+                            float requestRadius = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)iaiWorldLocation)->GetRadius)(iaiWorldLocation);
                             TESForm* form = (TESForm*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)iaiWorldLocation)->GetWorldSpace)(iaiWorldLocation);
                             TESObjectCELL* cell = (TESObjectCELL*)iaiWorldLocation->GetParentCell();
-                            NiPoint3* v66 = iaiWorldLocation->GetLocationCoord();
+                            NiPoint3* requestPoint = iaiWorldLocation->GetLocationCoord();
 
-                            actor->BuildRequest(&v85, v66, cell, form, v64, nullptr);
-                            ReleaseRef8((char*)v85);
+                            actor->BuildRequest(&builtRequest, requestPoint, cell, form, requestRadius, nullptr);
+                            ReleaseRef8((char*)builtRequest);
 
                             if (containsHandle) {
                                 pathingRequest->actorAttributes.data |= 0x80u;
@@ -1013,16 +1014,16 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                                 pathingRequest->searchParameters.flags &= ~8u;
                             }
 
-                            BSPathingRequest* v86 = pathingRequest;
+                            BSPathingRequest* goalRequest = pathingRequest;
                             _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
-                            Actor_SetPathfindingGoal_a56b0(actor, (char**)&v86);
-                            ReleaseRef8((char*)v86);
+                            Actor_SetPathfindingGoal_a56b0(actor, (char**)&goalRequest);
+                            ReleaseRef8((char*)goalRequest);
 
                             aiData->unk30 = fAIEscortStartStopDelayTime;
 
-                            char* v83 = nullptr;
-                            Actor_GetCurrentPathingRequest(actor, &v83);
-                            if ((char*)pathingRequest == v83) {
+                            char* currentReq = nullptr;
+                            Actor_GetCurrentPathingRequest(actor, &currentReq);
+                            if ((char*)pathingRequest == currentReq) {
                                 char* unk28 = (char*)aiData->unk28;
                                 if ((char*)pathingRequest != unk28) {
                                     _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
@@ -1030,7 +1031,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                                     ReleaseRef8(unk28);
                                 }
                             }
-                            ReleaseRef8(v83);
+                            ReleaseRef8(currentReq);
                             ReleaseRef8((char*)pathingRequest);
 
                             *tls_slot = old_tag;
@@ -1073,21 +1074,21 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
             }
 
             Struct_1404662f0_v11* radiusInput = (Struct_1404662f0_v11*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(inputs, 4u, (*object)[2]);
-            float v14;
+            float followRadius;
             if (radiusInput) {
-                v14 = radiusInput->unk10;
+                followRadius = radiusInput->unk10;
             } else {
                 char* subObj = (char*)state->unk08;
-                v14 = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)subObj)->GetRadius)(subObj);  // class: GUESS (confidence: medium) (read, not recorded)
+                followRadius = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)subObj)->GetRadius)(subObj);  // class: GUESS (confidence: medium) (read, not recorded)
             }
 
             Struct_1404662f0_v11* heightInput = (Struct_1404662f0_v11*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(inputs, 5u, (*object)[2]);
-            float v17;
+            float followHeight;
             if (heightInput) {
-                v17 = heightInput->unk10;
+                followHeight = heightInput->unk10;
             } else {
                 char* subObj = (char*)state->unk08;
-                v17 = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)subObj)->GetRadius)(subObj) + kFloat_100;  // class: GUESS (confidence: medium) (read, not recorded)
+                followHeight = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)subObj)->GetRadius)(subObj) + kFloat_100;  // class: GUESS (confidence: medium) (read, not recorded)
             }
 
             float pathLength = 0.0f;
@@ -1098,27 +1099,27 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
 
             IAIWorldLocation* iaiWorldLocation = (IAIWorldLocation*)state->unk08;
             NiPoint3* point = iaiWorldLocation->GetLocationCoord();
-            float v64[3];
-            v64[0] = point->x;
-            v64[1] = point->y;
-            v64[2] = point->z;
+            float targetPoint[3];
+            targetPoint[0] = point->x;
+            targetPoint[1] = point->y;
+            targetPoint[2] = point->z;
 
             TESObjectCELL* cell = (TESObjectCELL*)(iaiWorldLocation->GetParentCell());
             TESForm* form = (TESForm*)((void* (*)(char*))(*(IAIWorldLocation_vtbl**)iaiWorldLocation)->GetWorldSpace)((char*)iaiWorldLocation);
 
             BoundObj104 boundObj(Pathing_pInstance, (char*)actor);
-            BoundObj48 boundPath(Pathing_pInstance, v64, (void*)cell, (void*)form);
+            BoundObj48 boundPath(Pathing_pInstance, targetPoint, (void*)cell, (void*)form);
 
             bool pathFound = false;
             int copy = 0;
             Pathing_pInstance->ComputeLowPathDistance(&boundObj, &boundPath, &pathLength);
 
-            uint32_t** v61 = (uint32_t**)&state->unk10;
+            uint32_t** handleList = (uint32_t**)&state->unk10;
             uint32_t unk20 = state->unk20;
-            uint32_t* cursor = unk20 ? *v61 : nullptr;
-            uint32_t* v26 = unk20 ? (*v61 + unk20) : nullptr;
+            uint32_t* cursor = unk20 ? *handleList : nullptr;
+            uint32_t* listEnd = unk20 ? (*handleList + unk20) : nullptr;
 
-            if (cursor != v26) {
+            if (cursor != listEnd) {
                 do {
                     RefrPtr refrPtr;
                     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(cursor, &refrPtr.p);
@@ -1127,8 +1128,8 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
                         if (((target->formFlags >> 11) & 1) == 0) {
                             if (((char*)target) == g_pPlayer) {
                                 if (actor->IsSameBaseObject((long long*)target, 0)) {
-                                    BoundObj104 v75(Pathing_pInstance, (char*)target);
-                                    Pathing_pInstance->ComputeLowPathDistance(&v75, &boundPath, &secondLength);
+                                    BoundObj104 targetBound(Pathing_pInstance, (char*)target);
+                                    Pathing_pInstance->ComputeLowPathDistance(&targetBound, &boundPath, &secondLength);
                                     if (actor->GetDistanceSqFromReference(target, false, true) > (unk10 * unk10)) {
                                         int cur = (uint8_t)pathFound;
                                         if (secondLength > pathLength) {
@@ -1143,41 +1144,41 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
                                 }
                             } else {
                                 AIProcess* aiProcess = (AIProcess*)(*(char**)&target->currentProcess);
-                                long long v33 = 0;
-                                if (!aiProcess || (v33 = (long long)aiProcess->GetPackageThatIsRunning()) == 0 || !TESPackage_GetIsCreated((char*)v33) || !target->IsFollowing(actor)) {
-                                    char* v34 = ((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 2u, (*object)[2]);
-                                    unsigned long long v35 = v34 ? (unsigned long long)(v34 - 8) : 0ULL;
-                                    Struct_1404662f0_v36* v36 = (Struct_1404662f0_v36*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*object)[2]);
-                                    unsigned char flag6 = v36 ? ((v36->unk08 >> 1) & 1) : (unsigned char)(uintptr_t)v36;
-                                    this->CreateFollower(target, actor, (BGSPackageDataLocation*)v35, currentPackage, v14, v17, flag6);
+                                long long targetPackage = 0;
+                                if (!aiProcess || (targetPackage = (long long)aiProcess->GetPackageThatIsRunning()) == 0 || !TESPackage_GetIsCreated((char*)targetPackage) || !target->IsFollowing(actor)) {
+                                    char* locationSlot = ((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 2u, (*object)[2]);
+                                    unsigned long long locationBase = locationSlot ? (unsigned long long)(locationSlot - 8) : 0ULL;
+                                    Struct_1404662f0_v36* mountInput = (Struct_1404662f0_v36*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*object)[2]);
+                                    unsigned char flag6 = mountInput ? ((mountInput->unk08 >> 1) & 1) : (unsigned char)(uintptr_t)mountInput;
+                                    this->CreateFollower(target, actor, (BGSPackageDataLocation*)locationBase, currentPackage, followRadius, followHeight, flag6);
                                     pathFound = (copy != 0);
                                 }
                             }
                         }
                         ++cursor;
                     } else {
-                        uint32_t* v29 = *v61;
-                        int v30 = cursor - v29;
-                        uint32_t v31;
+                        uint32_t* listStart = *handleList;
+                        int cursorIndex = cursor - listStart;
+                        uint32_t remainingCount;
                         if (*lastUpdate == 1) {
-                            v31 = 1;
-                            if (v29) {
+                            remainingCount = 1;
+                            if (listStart) {
                                 *lastUpdate = 0;
-                                v31 = 0;
+                                remainingCount = 0;
                             }
                         } else {
-                            BSTArrayBase_MoveItems(lastUpdate, (char*)v29, v30, v30 + 1, *lastUpdate - v30 - 1, 4);
-                            v31 = --(*lastUpdate);
+                            BSTArrayBase_MoveItems(lastUpdate, (char*)listStart, cursorIndex, cursorIndex + 1, *lastUpdate - cursorIndex - 1, 4);
+                            remainingCount = --(*lastUpdate);
                         }
-                        if (v31) {
-                            cursor = *v61 + (uint32_t)v30;
-                            v26 = *v61 + v31;
+                        if (remainingCount) {
+                            cursor = *handleList + (uint32_t)cursorIndex;
+                            listEnd = *handleList + remainingCount;
                         } else {
                             cursor = nullptr;
-                            v26 = nullptr;
+                            listEnd = nullptr;
                         }
                     }
-                } while (cursor != v26);
+                } while (cursor != listEnd);
 
                 if (pathFound) {
                     ((Call6a6050Fn)Actor_StopMoving)((long long)actor, kFloat_1_copy10);
@@ -1189,40 +1190,40 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
             if (!targetChanged) {
                 char* subObj = (char*)state->unk08;
                 if (((IAIWorldLocation*)subObj)->IsRefAt(actor)) {
-                    uint32_t v79 = *lastUpdate;
+                    uint32_t startCount = *lastUpdate;
                     uint32_t index = 0;
-                    uint32_t v40 = *((uint32_t*)v61 + 4);
-                    uint32_t* srcCursor = v40 ? *v61 : nullptr;
-                    uint32_t* v42 = v40 ? (*v61 + v40) : nullptr;
-                    for (; srcCursor != v42; ++srcCursor) {
+                    uint32_t sourceCount = *((uint32_t*)handleList + 4);
+                    uint32_t* srcCursor = sourceCount ? *handleList : nullptr;
+                    uint32_t* sourceEnd = sourceCount ? (*handleList + sourceCount) : nullptr;
+                    for (; srcCursor != sourceEnd; ++srcCursor) {
                         RefrPtr refrPtr;
                         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(srcCursor, &refrPtr.p);
-                        Actor* v43 = (Actor*)(refrPtr.p);
-                        if (v43) {
+                        Actor* sourceActor = (Actor*)(refrPtr.p);
+                        if (sourceActor) {
                             IAIWorldLocation* subObj2 = (IAIWorldLocation*)state->unk08;
-                            if (((v43->formFlags >> 11) & 1) != 0 || subObj2->IsRefAt(v43)) {
+                            if (((sourceActor->formFlags >> 11) & 1) != 0 || subObj2->IsRefAt(sourceActor)) {
                                 ++index;
                             } else {
-                                AIProcess* aiProcess = (AIProcess*)(*(char**)&v43->currentProcess);
-                                long long v45 = 0;
-                                if (!aiProcess || (v45 = (long long)aiProcess->GetPackageThatIsRunning()) == 0 || !TESPackage_GetIsCreated((char*)v45) || !v43->IsFollowing(actor)) {
-                                    char* v46 = ((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 2u, (*object)[2]);
-                                    unsigned long long v47 = v46 ? (unsigned long long)(v46 - 8) : 0ULL;
-                                    Struct_1404662f0_v36* v48 = (Struct_1404662f0_v36*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*object)[2]);
-                                    unsigned char flag6 = v48 ? ((v48->unk08 >> 1) & 1) : (unsigned char)(uintptr_t)v48;
-                                    this->CreateFollower(v43, actor, (BGSPackageDataLocation*)v47, currentPackage, v14, v17, flag6);
+                                AIProcess* aiProcess = (AIProcess*)(*(char**)&sourceActor->currentProcess);
+                                long long sourcePackage = 0;
+                                if (!aiProcess || (sourcePackage = (long long)aiProcess->GetPackageThatIsRunning()) == 0 || !TESPackage_GetIsCreated((char*)sourcePackage) || !sourceActor->IsFollowing(actor)) {
+                                    char* sourceLocationSlot = ((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 2u, (*object)[2]);
+                                    unsigned long long sourceLocation = sourceLocationSlot ? (unsigned long long)(sourceLocationSlot - 8) : 0ULL;
+                                    Struct_1404662f0_v36* pathMountInput = (Struct_1404662f0_v36*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*object)[2]);
+                                    unsigned char flag6 = pathMountInput ? ((pathMountInput->unk08 >> 1) & 1) : (unsigned char)(uintptr_t)pathMountInput;
+                                    this->CreateFollower(sourceActor, actor, (BGSPackageDataLocation*)sourceLocation, currentPackage, followRadius, followHeight, flag6);
                                 }
                             }
                         }
                     }
-                    if (index >= v79) {
+                    if (index >= startCount) {
                         ((void (*)(AIProcess* a1, bool a2))AIProcess_SetCurrentActionComplete)(process, true);
                         ((Call6a6050Fn)Actor_StopMoving)((long long)actor, kFloat_1_copy10);
                         BGSProcessContext_SetNodeSucceeded(object);
-                        Struct_14045c650* v49 = (Struct_14045c650*)*object;
+                        Struct_14045c650* procCtx = (Struct_14045c650*)*object;
                         char* pair[2];
-                        pair[0] = (char*)v49->unk00;
-                        pair[1] = (char*)v49->unk18;
+                        pair[0] = (char*)procCtx->unk00;
+                        pair[1] = (char*)procCtx->unk18;
                         ((void (*)(char*, char**))(*(const IProcedureTreeExecState_vtbl**)state)->CleanUp)((char*)state, pair);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
                     return;
@@ -1232,42 +1233,42 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
                 }
             }
 
-            Struct_1404662f0_v36* v50 = (Struct_1404662f0_v36*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*object)[2]);
-            char v51 = v50 ? (char)((v50->unk08 >> 1) & 1) : 0;
-            if (!BGSProcedureBase_MountOrDismountHorse((char**)object, v51)) {
-                Struct_1404662f0_v53* v53 = (Struct_1404662f0_v53*)(new AllocObj100());
-                NiRefPtr v53Guard(((char*)v53));
+            Struct_1404662f0_v36* mountCheck = (Struct_1404662f0_v36*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*object)[2]);
+            char mountFlag = mountCheck ? (char)((mountCheck->unk08 >> 1) & 1) : 0;
+            if (!BGSProcedureBase_MountOrDismountHorse((char**)object, mountFlag)) {
+                Struct_1404662f0_v53* newRequest = (Struct_1404662f0_v53*)(new AllocObj100());
+                NiRefPtr v53Guard(((char*)newRequest));
                 {
-                    NiRefPtr v68(((char*)v53));
+                    NiRefPtr requestHolder(((char*)newRequest));
                     char* subObj = (char*)state->unk08;
-                    float v54 = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)subObj)->GetRadius)(subObj);  // class: GUESS (confidence: medium) (read, not recorded)
-                    actor->BuildRequest(&v68.p, v64, cell, form, v54, nullptr);
+                    float stopRadius = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)subObj)->GetRadius)(subObj);  // class: GUESS (confidence: medium) (read, not recorded)
+                    actor->BuildRequest(&requestHolder.p, targetPoint, cell, form, stopRadius, nullptr);
                 }
                 if (((bool (*)(void* a1, void* a2))ContainsHandle)(&state->unk10, &(*(unsigned int*)&hPlayer))) {
-                    v53->unkD0 |= 0x80u;
+                    newRequest->unkD0 |= 0x80u;
                 } else {
-                    v53->unkD0 &= ~0x80u;
+                    newRequest->unkD0 &= ~0x80u;
                 }
                 if (state->unk35) {
-                    v53->unkBA |= 8u;
+                    newRequest->unkBA |= 8u;
                 } else {
-                    v53->unkBA &= ~8u;
+                    newRequest->unkBA &= ~8u;
                 }
                 {
-                    NiRefPtr v69;
-                    v69.p = (char*)v53;
-                    _InterlockedIncrement((volatile long*)&v53->unk08);
-                    Actor_SetPathfindingGoal_a56b0(actor, &v69.p);
+                    NiRefPtr goalHolder;
+                    goalHolder.p = (char*)newRequest;
+                    _InterlockedIncrement((volatile long*)&newRequest->unk08);
+                    Actor_SetPathfindingGoal_a56b0(actor, &goalHolder.p);
                 }
                 state->unk30 = fAIEscortStartStopDelayTime;
                 {
-                    NiRefPtr v62;
-                    Actor_GetCurrentPathingRequest(actor, &v62.p);
-                    if ((char*)v53 == v62.p) {
+                    NiRefPtr currentHolder;
+                    Actor_GetCurrentPathingRequest(actor, &currentHolder.p);
+                    if ((char*)newRequest == currentHolder.p) {
                         Struct_1404662f0_v57* unk28 = (Struct_1404662f0_v57*)state->unk28;
-                        if ((char*)v53 != (char*)unk28) {
-                            _InterlockedIncrement((volatile long*)&v53->unk08);
-                            state->unk28 = v53;
+                        if ((char*)newRequest != (char*)unk28) {
+                            _InterlockedIncrement((volatile long*)&newRequest->unk08);
+                            state->unk28 = newRequest;
                             if (unk28) {
                                 if (_InterlockedExchangeAdd((volatile long*)&unk28->unk08, -1) == 1) {
                                     ((PolymorphicObject*)unk28)->DeletingDtor(1);

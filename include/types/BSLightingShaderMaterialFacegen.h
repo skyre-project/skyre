@@ -60,7 +60,7 @@ struct BSLightingShaderMaterialFacegen : public BSLightingShaderMaterialBase {
     SKD_METHOD void Destruct();                         // sub_1415267a0
     SKD_METHOD long long OnLoadTextureSet(void* unused /* src: GUESS (low) */, volatile long* textureSet /* src: GUESS (medium) */);           // sub_141526b00
     SKD_METHOD __int64 ClearTextures_141526c20();       // sub_141526c20
-    SKD_METHOD long long ReceiveValuesFromRootMaterial(char a_skinned /* src: GUESS (high) */, char a_rimLighting /* src: GUESS (high) */, char a_softLighting /* src: GUESS (high) */, unsigned char a_backLighting /* src: GUESS (high) */, char a_MSN /* src: GUESS (high) */, void* a7 /* src: GUESS (low) */, void* a8 /* src: GUESS (low) */);           // sub_141526cd0
+    SKD_METHOD long long ReceiveValuesFromRootMaterial(char a_skinned /* src: GUESS (high) */, char a_rimLighting /* src: GUESS (high) */, char a_softLighting /* src: GUESS (high) */, unsigned char a_backLighting /* src: GUESS (high) */, char a_MSN /* src: GUESS (high) */, void* extraFlags /* src: GUESS (low) */, void* extraState /* src: GUESS (low) */);           // sub_141526cd0
     SKD_METHOD BSLightingShaderMaterialFacegen* DeletingDtor(unsigned flags);       // sub_141528e80
 };
 

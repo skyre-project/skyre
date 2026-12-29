@@ -69,7 +69,7 @@ struct IAnimationGraphManagerHolder {
     SKD_METHOD bool HasAnimationGraphManager();         // sub_140552eb0
     SKD_METHOD unsigned char SaveAnimationGraphManager(void** owner /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_140553030
     SKD_METHOD char LoadAnimationGraphManager(char** target /* src: GUESS (low) */);   // sub_140553160
-    SKD_METHOD unsigned char GetGraphVariableNiPoint3(void* arg2 /* src: GUESS (low) */, Opaque_140553430_arg3* arg3 /* src: GUESS (low) */); // sub_140553430
+    SKD_METHOD unsigned char GetGraphVariableNiPoint3(void* variableName /* src: GUESS (low) */, Opaque_140553430_arg3* outPoint /* src: GUESS (low) */); // sub_140553430
     SKD_METHOD unsigned char SetGraphVariableBool(void* variableName /* src: GUESS (medium) */, unsigned char value /* src: GUESS (medium) */); // sub_140553560
     SKD_METHOD unsigned char SetGraphVariableInt(void* variableName /* src: GUESS (low) */, unsigned int value /* src: GUESS (high) */); // sub_140553580
     SKD_METHOD bool SetGraphVariable(void* graphVariableName /* src: GUESS (medium) */, float value /* src: GUESS (medium) */);      // sub_1405535a0

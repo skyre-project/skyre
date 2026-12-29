@@ -35,11 +35,12 @@ extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char*
 extern "C" char DAT_143220e80[];
 extern "C" char DAT_141b58020[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140611980(Struct_140611980_key* key /* src: GUESS (medium) */) {
     unsigned entryIndex = 0;  // src: GUESS (medium) loop counter, capped at 0xBE
     Struct_140611980_entry* entry = (Struct_140611980_entry*)g_InitStaticEntryTable_data;  // src: GUESS (medium) current table entry
     for (;; ++entry) {
-        // ONE 0x28 record at retail rsp0-0x40: ids (+0x0), BSString s1 (+0x8), BSString s2 (+0x18); sub_14125ad10
+        // ONE 0x28 record at retail rsp0-0x40: ids (+0x0), BSString primaryName (+0x8), BSString secondaryName (+0x18); sub_14125ad10
         // destroys the whole record
         struct {
             unsigned ids[2];
@@ -50,27 +51,27 @@ extern "C" char* sub_140611980(Struct_140611980_key* key /* src: GUESS (medium) 
         unsigned(&ids)[2] = rec.ids;  // src: GUESS (medium) alias of rec.ids
         ids[0] = key->unk00;
         ids[1] = key->unk04;
-        LocStr& s1 = rec.s1;  // src: GUESS (medium) first key string
-        s1.p = nullptr;
-        s1.n = 0;
+        LocStr& primaryName = rec.s1;  // src: GUESS (medium) first key string
+        primaryName.p = nullptr;
+        primaryName.n = 0;
         const char* name1Src = str_Empty_19;  // src: GUESS (medium) default string when key+8 is empty
         if (key->unk08)
             name1Src = (char*)key->unk08;
-        BSString_Set_0d710((BSStr*)&s1, name1Src, 0);
-        LocStr& s2 = rec.s2;  // src: GUESS (medium) second key string
-        s2.p = nullptr;
-        s2.n = 0;
+        BSString_Set_0d710((BSStr*)&primaryName, name1Src, 0);
+        LocStr& secondaryName = rec.s2;  // src: GUESS (medium) second key string
+        secondaryName.p = nullptr;
+        secondaryName.n = 0;
         const char* name2Src = str_Empty_19;  // src: GUESS (medium) default string when key+0x18 is empty
         if (key->unk18)
             name2Src = (char*)key->unk18;
-        BSString_Set_0d710((BSStr*)&s2, name2Src, 0);
+        BSString_Set_0d710((BSStr*)&secondaryName, name2Src, 0);
         const char* entryName = str_Empty_19;  // src: GUESS (medium) entry name, defaulted if empty
         if (entry->unk08)
             entryName = entry->unk08;
         const char* recName = str_Empty_19;  // src: GUESS (medium) record name, defaulted if empty
-        if (s1.p)
-            recName = s1.p;
-        bool namesEqual = entryName ? _stricmp(recName, entryName) == 0 : s1.p == nullptr;  // src: GUESS (medium) name comparison result
+        if (primaryName.p)
+            recName = primaryName.p;
+        bool namesEqual = entryName ? _stricmp(recName, entryName) == 0 : primaryName.p == nullptr;  // src: GUESS (medium) name comparison result
         bool match = namesEqual && ids[0] == *(unsigned*)entry;  // src: GUESS (medium) key and name both match
         BSPlatform_ContentId_dtor((char*)&rec);
         if (match)

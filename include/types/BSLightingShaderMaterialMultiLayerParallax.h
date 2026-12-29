@@ -66,9 +66,9 @@ struct BSLightingShaderMaterialMultiLayerParallax : public BSLightingShaderMater
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSLightingShaderMaterialMultiLayerParallax* Ctor(); // sub_1415281a0
     SKD_METHOD void Destruct();                         // sub_141528210
-    SKD_METHOD long long OnLoadTextureSet(void* arg1 /* src: GUESS (low) */, volatile long* newTextureSet /* src: GUESS (medium) */);           // sub_1415285a0
+    SKD_METHOD long long OnLoadTextureSet(void* loadContext /* src: GUESS (low) */, volatile long* newTextureSet /* src: GUESS (medium) */);           // sub_1415285a0
     SKD_METHOD long long ClearTextures_1415286c0();     // sub_1415286c0
-    SKD_METHOD __int64 ReceiveValuesFromRootMaterial(char skinned /* src: GUESS (low) */, char rimLighting /* src: GUESS (low) */, char softLighting /* src: GUESS (low) */, unsigned char backLighting /* src: GUESS (low) */, char msn /* src: GUESS (low) */, void* arg7 /* src: GUESS (low) */, void* arg8 /* src: GUESS (low) */);           // sub_141528770
+    SKD_METHOD __int64 ReceiveValuesFromRootMaterial(char skinned /* src: GUESS (low) */, char rimLighting /* src: GUESS (low) */, char softLighting /* src: GUESS (low) */, unsigned char backLighting /* src: GUESS (low) */, char msn /* src: GUESS (low) */, void* extraFlags /* src: GUESS (low) */, void* extraState /* src: GUESS (low) */);           // sub_141528770
     SKD_METHOD BSLightingShaderMaterialMultiLayerParallax* DeletingDtor(unsigned flags);       // sub_141529070
     SKD_METHOD unsigned int GetTextures_141528820(uint64_t* out /* src: GUESS (medium) */); // sub_141528820
 };

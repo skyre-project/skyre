@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140e5fcf0_self) == 0x18, "Struct_140e5fcf0_self layo
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void GArrayDataBase_Reserve_8_5f700(void*, void*, unsigned long long);  // 140e5f700
 
-extern "C" void sub_140e5fcf0(Struct_140e5fcf0_self* self /* src: GUESS (medium) */, Opaque_140e5fcf0_arg2* arg2 /* src: GUESS (low) */, unsigned long long newCount /* src: GUESS (medium) */) {
+extern "C" void sub_140e5fcf0(Struct_140e5fcf0_self* self /* src: GUESS (medium) */, Opaque_140e5fcf0_arg2* heapAddress /* src: GUESS (low) */, unsigned long long newCount /* src: GUESS (medium) */) {
     unsigned long long size = self->unk08;  // src: GUESS (medium)
     if (newCount < size) {
         void** base = (void**)self->unk00;  // src: GUESS (medium)
@@ -33,11 +33,11 @@ extern "C" void sub_140e5fcf0(Struct_140e5fcf0_self* self /* src: GUESS (medium)
         }
         // shrink reallocation when the count falls below a quarter of capacity
         if (newCount < (self->unk10) >> 1) {
-            GArrayDataBase_Reserve_8_5f700(self, arg2, newCount);
+            GArrayDataBase_Reserve_8_5f700(self, heapAddress, newCount);
         }
     } else if (newCount >= self->unk10) {
         // grow with 25% headroom
-        GArrayDataBase_Reserve_8_5f700(self, arg2, newCount + (newCount >> 2));
+        GArrayDataBase_Reserve_8_5f700(self, heapAddress, newCount + (newCount >> 2));
     }
     self->unk08 = newCount;
 }

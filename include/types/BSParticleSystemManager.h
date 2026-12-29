@@ -151,7 +151,7 @@ struct BSParticleSystemManager : public NiNode {
     SKD_METHOD NiAVObject* GetMasterParticleSystem(unsigned idx /* src: GUESS (medium) */); // sub_140ff0350
     SKD_METHOD void AddEmitter(unsigned int id /* src: GUESS (medium) type ID used as table index */, BSValueNode* obj /* src: GUESS (medium) ref-counted object to dispatch */); // sub_140fef9d0
     SKD_METHOD long long ClearAllParticles();           // sub_140fefb50
-    SKD_METHOD __int64 UpdateChild(__int64 arg2 /* src: GUESS (low) */, unsigned int slot /* src: GUESS (medium) */); // sub_140fefc00
+    SKD_METHOD __int64 UpdateChild(__int64 updateData /* src: GUESS (low) */, unsigned int slot /* src: GUESS (medium) */); // sub_140fefc00
     SKD_METHOD void UpdateAll(void* data__p);           // sub_140fefca0
     static SKD_METHOD BSMasterParticleSystem* MakeMasterParticleSystem(NiParticleSystem* self /* src: GUESS (high) */); // sub_140ff0020
     SKD_METHOD char IsValidMasterParticleSystem();      // sub_140ff00d0

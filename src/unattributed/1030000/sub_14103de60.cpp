@@ -35,6 +35,7 @@ struct RGB {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14103de60(const Struct_14103de60_block* block /* src: GUESS (low) */, size_t index /* src: GUESS (low) */, RGB* out /* src: GUESS (medium) */) {
     // endpoint pair selected by block header bytes [5] and [6]
     const int* endpoints = (const int*)((Struct_14103de60_block_el*)block)[(index + 2ULL * (const uint8_t)block->unk06)].unk00;  // src: GUESS (medium)
@@ -56,11 +57,11 @@ extern "C" void sub_14103de60(const Struct_14103de60_block* block /* src: GUESS 
 
     // 6-bit weighted blend of the two endpoints per channel, rounded
     for (uint64_t i = 0; i < count; ++i) {
-        int w0 = weights[i];  // src: GUESS (medium)
-        out[i].r = ((uint32_t)((64 - w0) * endpoints[4] + w0 * endpoints[7] + 32)) >> 6;
-        int w1 = weights[i];  // src: GUESS (medium)
-        out[i].g = ((uint32_t)((64 - w1) * endpoints[5] + w1 * endpoints[8] + 32)) >> 6;
-        int w2 = weights[i];  // src: GUESS (medium)
-        out[i].b = ((uint32_t)((64 - w2) * endpoints[6] + w2 * endpoints[9] + 32)) >> 6;
+        int weightRed = weights[i];  // src: GUESS (medium)
+        out[i].r = ((uint32_t)((64 - weightRed) * endpoints[4] + weightRed * endpoints[7] + 32)) >> 6;
+        int weightGreen = weights[i];  // src: GUESS (medium)
+        out[i].g = ((uint32_t)((64 - weightGreen) * endpoints[5] + weightGreen * endpoints[8] + 32)) >> 6;
+        int weightBlue = weights[i];  // src: GUESS (medium)
+        out[i].b = ((uint32_t)((64 - weightBlue) * endpoints[6] + weightBlue * endpoints[9] + 32)) >> 6;
     }
 }

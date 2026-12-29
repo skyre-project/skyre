@@ -79,34 +79,35 @@ struct LocalFunctor {
 }
 
 // sub_1406dda60  name: DisplacedItems::SaveGame  // src: LE_MAP (?SaveGame@DisplacedItems@@QAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.9, gap 8.4)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1406dda60: serializes an array of 24-byte entries and their linked lists to BGSSaveGameBuffer
 // Draft fk04 checked line by line against the retail asm (2026-11-26); it was a trap stub.
-void DisplacedItems::SaveGame(BGSSaveGameBuffer* a2) {
+void DisplacedItems::SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (high) */) {
     SKD_FN(1406dda60);
-    EntryArray* a1 = (EntryArray*)this;
-    unsigned int count = a1->size;
-    a2->SaveDataEndian(&count, 4u);
+    EntryArray* entries = (EntryArray*)this;
+    unsigned int count = entries->size;
+    buffer->SaveDataEndian(&count, 4u);
 
-    for (Entry* it = a1->begin(); it != a1->end(); ++it) {
+    for (Entry* it = entries->begin(); it != entries->end(); ++it) {
         ListNode head;
-        a2->WriteTag3(it->f0);
+        buffer->WriteTag3(it->f0);
 
         char* p = it->f8;
         head.item = p ? p : nullptr;
 
         unsigned int n = 0;
-        unsigned int off = a2->StartVariableSizedValue();
+        unsigned int off = buffer->StartVariableSizedValue();
         ListNode* curr = &head;
         do {
             if (curr->item) {
-                ExtraDataList_SaveGame(curr->item, a2);
+                ExtraDataList_SaveGame(curr->item, buffer);
                 ++n;
             }
             curr = curr->next;
         } while (curr);
 
-        BGSSaveGameBuffer_WriteVariableSizedInt((char*)a2, n, off, 0);
-        a2->WriteTag3(it->f10);
+        BGSSaveGameBuffer_WriteVariableSizedInt((char*)buffer, n, off, 0);
+        buffer->WriteTag3(it->f10);
     }
 }
 

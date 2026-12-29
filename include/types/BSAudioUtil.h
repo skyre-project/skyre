@@ -9,8 +9,8 @@
 // a namespace in the original
 struct BSAudioUtil {
     static SKD_METHOD unsigned ClampFadeTimeSeconds(float x); // sub_140cd4860
-    static SKD_METHOD uint16_t ClampAttenDecibels(float a1); // sub_140cd48c0
+    static SKD_METHOD uint16_t ClampAttenDecibels(float decibels /* src: GUESS (medium) */); // sub_140cd48c0
     static SKD_METHOD unsigned DecibelsToMillibels(float fraction /* src: GUESS (medium) */); // sub_140cd48a0
     static SKD_METHOD unsigned short ClampFadeTimeMS(char* a); // sub_140cd4840
-    static SKD_METHOD int BSAudioUtil_SecondsToMilliseconds(float a1); // sub_140cd4820
+    static SKD_METHOD int BSAudioUtil_SecondsToMilliseconds(float seconds /* src: GUESS (high) */); // sub_140cd4820
 };

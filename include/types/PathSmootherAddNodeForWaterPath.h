@@ -8,7 +8,7 @@
 #include "skd_ints.h"
 
 struct PathSmootherAddNodeForWaterPath {
-    SKD_METHOD void* Construct_1412416e0(long long ptr40 /* src: GUESS (low) */, long long ptr48 /* src: GUESS (low) */, long long ptr50 /* src: GUESS (low) */, long long ptr20 /* src: GUESS (low) */, long long ptr28 /* src: GUESS (low) */, long long ptr30 /* src: GUESS (low) */, float f38 /* src: GUESS (low) */, float scale /* src: GUESS (low) */); // sub_1412416e0
+    SKD_METHOD void* Construct_1412416e0(long long ptr40 /* src: GUESS (low) */, long long ptr48 /* src: GUESS (low) */, long long ptr50 /* src: GUESS (low) */, long long ptr20 /* src: GUESS (low) */, long long ptr28 /* src: GUESS (low) */, long long ptr30 /* src: GUESS (low) */, float planeDist /* src: GUESS (low) */, float scale /* src: GUESS (low) */); // sub_1412416e0
     SKD_METHOD char sub_141241770(float* record /* src: GUESS (medium) */); // sub_141241770
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

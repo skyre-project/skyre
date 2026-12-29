@@ -143,6 +143,7 @@ __forceinline void CopyRec(Rec* dst, const Rec* src) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140a6bf00(Struct_140a6bf00_ctx* ctx /* src: GUESS (low) */, int mode /* src: GUESS (low) */,
                                   u64 unused3 /* src: GUESS (low) */, clib::BSTArray<void>* srcList /* src: GUESS (low) */) {
     (void)unused3;
@@ -176,7 +177,7 @@ extern "C" uint64_t sub_140a6bf00(Struct_140a6bf00_ctx* ctx /* src: GUESS (low) 
                 unsigned elemIdx = 0;  // src: GUESS (medium)
                 if (arrBase.size) {
                     char* elemBase = arrAlloc.data;  // src: GUESS (medium)
-                    char* s1 = temp.s1.data;
+                    char* srcName = temp.s1.data;
                     while (true) {
                         size_t off = 0x28ULL * elemIdx;
                         Rec* elem = (Rec*)(elemBase + off);
@@ -184,15 +185,15 @@ extern "C" uint64_t sub_140a6bf00(Struct_140a6bf00_ctx* ctx /* src: GUESS (low) 
                         if (elem->s1.data)
                             elemName = elem->s1.data;
                         const char* tempName = str_Empty_19;  // src: GUESS (low)
-                        if (s1)
-                            tempName = s1;
+                        if (srcName)
+                            tempName = srcName;
                         if (elemName) {
                             int cmp = _stricmp(tempName, elemName);
                             elemBase = arrAlloc.data;
-                            s1 = temp.s1.data;
+                            srcName = temp.s1.data;
                             if (cmp != 0)
                                 goto next_elem;
-                        } else if (s1) {
+                        } else if (srcName) {
                             goto next_elem;
                         }
                         if (temp.a == elem->a) {

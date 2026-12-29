@@ -109,7 +109,7 @@ struct AIProcess {
     SKD_METHOD unsigned long long SetupSpecialIdle(Actor* actor /* src: GUESS (medium) */, unsigned actionType /* src: GUESS (low) */, TESForm* target /* src: GUESS (medium) */, char runConditions /* src: GUESS (low) */, char skipIdleCheck /* src: GUESS (low) */, long long preferredHandle /* src: GUESS (low) */); // sub_1406f0a20
     SKD_METHOD void StopCurrentIdle(Actor* actor, char instantly); // sub_1406f0e30
     SKD_METHOD void RandomlyPlaySpecialIdles(Actor* target /* src: GUESS (high) */); // sub_1406f22f0
-    SKD_METHOD void Update3DModel_Impl(long long* param_2); // sub_1406f6720
+    SKD_METHOD void Update3DModel_Impl(long long* actor /* src: GUESS (medium) */); // sub_1406f6720
     SKD_METHOD void ClearMuzzleFlashes();               // sub_1406ff380
     SKD_METHOD char ProcessWanderOneHour_High(Actor* actor /* src: GUESS (medium) */); // sub_1407197d0
     SKD_METHOD char RunTravelPackage(Actor* actor /* src: GUESS (medium) */); // sub_140719f70
@@ -121,7 +121,7 @@ struct AIProcess {
     SKD_METHOD __int64 SetHeadtrackTarget(Actor* animObject /* src: GUESS (medium) */, __int64 value /* src: GUESS (medium) */); // sub_140723510
     SKD_METHOD void KnockParalyze(Actor* obj);          // sub_140723620
     SKD_METHOD void KnockExplosion(long long* ref /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, float magnitude /* src: GUESS (medium) */); // sub_1407237c0
-    SKD_METHOD void ProcessPursue_MiddleHigh(Actor* a2);         // sub_14072d690
+    SKD_METHOD void ProcessPursue_MiddleHigh(Actor* subject /* src: GUESS (medium) */);         // sub_14072d690
     SKD_METHOD char ProcessEatOneHour_MiddleHigh(Actor* key /* src: GUESS (medium) */); // sub_140731ec0
     SKD_METHOD void GetItemsInSlot(BGSEquipSlot* key /* src: GUESS (medium) */, clib::BSScrapArray<void>* out /* src: GUESS (low) */);              // sub_1406eb000
     SKD_METHOD long long ProcessSandBox_Low(Actor* actor /* src: GUESS (medium) */);       // sub_1406ee150
@@ -130,7 +130,7 @@ struct AIProcess {
     SKD_METHOD void SetActorsDetectionEvent(void*, const unsigned* pos /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */, TESObjectREFR* ref__p); // sub_1406f2560
     SKD_METHOD void ClearFurniture(Actor* refr /* src: GUESS (low) */); // sub_14071fec0
     SKD_METHOD void UpdateMiddleHighTargetLocation();   // sub_1406f12d0
-    SKD_METHOD void ProcessSandman(Actor* a2 /* src: GUESS (medium) */);        // sub_1406f1bf0
+    SKD_METHOD void ProcessSandman(Actor* actor /* src: GUESS (medium) */);        // sub_1406f1bf0
     SKD_METHOD void CheckForExpiredDetectionEvent();    // sub_1406f26e0
     SKD_METHOD float GetLightLevel();                   // sub_1406ff470
     SKD_METHOD int* GetLookAtTargetHandle(int* out /* src: GUESS (high) */); // sub_1406ff4b0
@@ -156,7 +156,7 @@ struct AIProcess {
     SKD_METHOD unsigned GetFadeState();                 // sub_1406fe000
     SKD_METHOD float GetFadeAlpha();                    // sub_1406fe5d0
     SKD_METHOD void ClearDialogHeadTrackTarget(unsigned char flag /* src: GUESS (medium) */); // sub_1406fe850
-    SKD_METHOD long long* CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium) */, TESObjectREFR* param_3); // sub_1406ff550
+    SKD_METHOD long long* CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium) */, TESObjectREFR* knownRef /* src: GUESS (medium) */); // sub_1406ff550
     SKD_METHOD void UpdateDetection(Actor* a /* src: GUESS (low) */, Actor* b /* src: GUESS (low) */);         // sub_1406ffa90
     SKD_METHOD unsigned char AimAtTarget(TESObjectREFR* obj, TESObjectREFR* target /* src: GUESS (medium) (aim target, was p3) */, char flag /* src: GUESS (low) (selects offset scale variant) */, float angleLimit /* src: GUESS (low) (was p5; passed to constrained move) */);       // sub_1406ffc40
     SKD_METHOD float GetRegenDelay(int which /* src: GUESS (high) */); // sub_140700140
@@ -184,7 +184,7 @@ struct AIProcess {
     SKD_METHOD void SetRagdollPenetrationUtil(long long* newRef /* src: GUESS (medium) */); // sub_1407221c0
     SKD_METHOD NiAVObject* GetHeadNode();             // sub_140727440
     SKD_METHOD void UpdateMiddleLow(Actor* actor);      // sub_1406ec020
-    SKD_METHOD void StartNewPackage(Actor* a2 /* src: GUESS (medium) */, TESPackage* package /* src: GUESS (high) */);  // sub_1406fd3e0
+    SKD_METHOD void StartNewPackage(Actor* actor /* src: GUESS (medium) */, TESPackage* package /* src: GUESS (high) */);  // sub_1406fd3e0
     SKD_METHOD unsigned* GetHeadtrackTarget(unsigned* out /* src: GUESS (medium) */); // sub_1406ff050
     SKD_METHOD void ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */); // sub_140715c20
     SKD_METHOD void ProcessFollow_Low(Actor* actor /* src: GUESS (medium) */);   // sub_1406eca70
@@ -195,8 +195,8 @@ struct AIProcess {
     SKD_METHOD void ProcessTravel_High(Actor* a2, unsigned char a3, unsigned char a4, unsigned a5, unsigned char a6);    // sub_14070ae70
     SKD_METHOD bool ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low) (gates the notify-arrive call) */); // sub_14070dce0
     SKD_METHOD void LoadGame(Actor* a2, BGSLoadGameBuffer* a3);           // sub_1406f9370
-    SKD_METHOD float* GetCurrentDestinationCoordinate(float* a2, Actor* a3, bool a4); // sub_1406e8920
-    SKD_METHOD TESWorldSpace* GetCurrentDestinationWorldSpace(Actor* a2); // sub_1406e9020
+    SKD_METHOD float* GetCurrentDestinationCoordinate(float* outPos /* src: GUESS (low) */, Actor* subject /* src: GUESS (low) */, bool useInterrupt /* src: GUESS (low) */); // sub_1406e8920
+    SKD_METHOD TESWorldSpace* GetCurrentDestinationWorldSpace(Actor* actor /* src: GUESS (low) */); // sub_1406e9020
     SKD_METHOD void SetTarget(Actor* apActor /* name src: FO4_PDB */, unsigned* ahRef /* name src: FO4_PDB */);       // sub_1406e9750
     SKD_METHOD ActorPackageData* GetInstanceDataThatIsRunning(); // sub_1406e9a20
     SKD_METHOD long long GetCurrentPackage_1406e9a50(); // sub_1406e9a50
@@ -218,13 +218,13 @@ struct AIProcess {
     SKD_METHOD float GetAlphaMult();                    // sub_1407270a0
     SKD_METHOD NiAVObject* GetFaceTargetSourceNode();   // sub_140728e30
     SKD_METHOD void FindBedChairs(TESObjectREFR* origin /* src: GUESS (medium) */, char flag /* src: GUESS (low) */, char* altRef /* src: GUESS (low) */);          // sub_14072b070
-    SKD_METHOD void UpdateMiddleHigh(Actor* a2, float a3);        // sub_14072c6b0
-    SKD_METHOD int ProcessFollow_MiddleHigh(Actor* a2 /* src: GUESS (medium) actor */, bool a3, unsigned short a4); // sub_14072d040
-    SKD_METHOD bool ProcessFollowOneHour_MiddleHigh(Actor* a2, bool a3); // sub_14072d370
+    SKD_METHOD void UpdateMiddleHigh(Actor* subjectActor /* src: GUESS (low) */, float frameTime /* src: GUESS (low) */);        // sub_14072c6b0
+    SKD_METHOD int ProcessFollow_MiddleHigh(Actor* a2 /* src: GUESS (medium) actor */, bool advance /* src: GUESS (low) */, unsigned short moveMode /* src: GUESS (low) */); // sub_14072d040
+    SKD_METHOD bool ProcessFollowOneHour_MiddleHigh(Actor* actor /* src: GUESS (low) */, bool advance /* src: GUESS (low) */); // sub_14072d370
     SKD_METHOD void ProcessSandBox_MiddleHigh(Actor* actor); // sub_1407300e0
     SKD_METHOD void ProcessMovementBlocked(Actor* arg); // sub_140730910
     SKD_METHOD char ProcessEscortOneHour_MiddleHigh(TESObjectREFR* reference); // sub_1407311a0
-    SKD_METHOD void ProcessEat_MiddleHigh(char* actor, char* a3); // sub_1407319d0
+    SKD_METHOD void ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (medium) */); // sub_1407319d0
     SKD_METHOD void CreateFollowforEscort(Actor* actor /* src: GUESS (medium) */, TESPackage* pkg /* src: GUESS (medium) */);      // sub_1406e9350
     SKD_METHOD void ProcessCustom(Actor* actor /* src: GUESS (high) */, bool force /* src: GUESS (medium) */, bool noAdvance /* src: GUESS (medium) */, float dt /* src: GUESS (medium) */);       // sub_1406ee580
     SKD_METHOD void CleanUpAfterProcessUseWeapon(Actor* actor /* src: GUESS (medium) */); // sub_14071a170
@@ -251,7 +251,7 @@ struct AIProcess {
     SKD_METHOD void SetEvaluatingPackageFlag(char on /* src: GUESS (medium) */); // sub_1406eaad0
     SKD_METHOD TESBoundObject* GetEquippedItem(BGSEquipSlot* key /* src: GUESS (medium) (passed to sub_14038f910 as the match key) */);        // sub_1406eaf60
     SKD_METHOD void SetIdleLingerFlag(char flag /* src: GUESS (medium) */); // sub_1406eb840
-    SKD_METHOD bool ProcessActivate_Low(Actor* a2, bool a3);           // sub_1406ed650
+    SKD_METHOD bool ProcessActivate_Low(Actor* subjectActor /* src: GUESS (low) */, bool doActivate /* src: GUESS (low) */);           // sub_1406ed650
     SKD_METHOD void MoveToHigh();                       // sub_1406f0370
     SKD_METHOD void MoveToMiddleHigh();                 // sub_1406f04f0
     SKD_METHOD void MoveToMiddleLow();                  // sub_1406f0650
@@ -277,7 +277,7 @@ struct AIProcess {
     SKD_METHOD unsigned GetHighProcessUnk368();         // sub_1406f51c0
     __declspec(noinline) void ClearLastHitData();                 // sub_140727a40
     SKD_METHOD bool GetReactedToDeadBody(int* key /* src: GUESS (medium) */); // sub_140727bf0
-    SKD_METHOD unsigned long long EnterCombat(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, Struct_140818d00* arg4 /* src: GUESS (low) */);       // sub_1406f5520
+    SKD_METHOD unsigned long long EnterCombat(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, Struct_140818d00* combatTeam /* src: GUESS (low) */);       // sub_1406f5520
     SKD_METHOD void StartCombatFleePackage(TESObjectREFR* target /* src: GUESS (low) */, Actor* extra /* src: GUESS (low) */);         // sub_1406f5730
     SKD_METHOD unsigned int CalculateMoveMode(Actor* ref /* src: GUESS (low) */, float camDistance /* src: GUESS (low) */, float minDistance /* src: GUESS (low) */, float maxDistance /* src: GUESS (low) */, char forceFlag /* src: GUESS (medium) */, char groupFlag /* src: GUESS (low) */);        // sub_1406f59a0
     SKD_METHOD float GetProcedureEvalTimer();           // sub_1406f5e80
@@ -291,9 +291,9 @@ struct AIProcess {
     SKD_METHOD __int64 GetLocationOffsetByWaterLevel(TESObjectREFR* actor /* src: GUESS (medium) (passed to Actor::GetAdjustedPosition) */); // sub_1406f6420
     SKD_METHOD int GetAnimAction();                     // sub_1406f6470
     SKD_METHOD char IsTalking(Actor* target /* src: GUESS (medium) */);                 // sub_1406f70a0
-    SKD_METHOD void FinishLoadGame(BGSLoadFormBuffer* a2); // sub_1406fc370
+    SKD_METHOD void FinishLoadGame(BGSLoadFormBuffer* loadBuffer /* src: GUESS (medium) */); // sub_1406fc370
     SKD_METHOD void ChangePackage(Actor* refSource /* src: GUESS (low) */, TESPackage* package /* src: GUESS (medium) */);          // sub_1406fd590
-    SKD_METHOD void ProcessGuardWarn(Actor* arg2 /* src: GUESS (low) */); // sub_1406fda00
+    SKD_METHOD void ProcessGuardWarn(Actor* target /* src: GUESS (low) */); // sub_1406fda00
     SKD_METHOD char* GetLeveledSpells(TESObjectREFR* ref /* src: GUESS (high) */, bool includeType1 /* src: GUESS (low) */); // sub_1406fdae0
     SKD_METHOD unsigned GetHighProcessField1FC();       // sub_1406fde30
     SKD_METHOD void NotifyGuardAboutActivation(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (low) */, char* expectedRef /* src: GUESS (low) */, char scanBoth /* src: GUESS (low) */); // sub_1406fde70
@@ -357,7 +357,7 @@ struct AIProcess {
     SKD_METHOD void SetupCharacterControllerForSitSleep(TESObjectREFR* obj /* src: GUESS (medium) */, TESForm* form /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */); // sub_14072b3f0
     SKD_METHOD int ProcessAlarm_MiddleHigh(Actor* actor /* src: GUESS (high) */); // sub_14072fee0
     SKD_METHOD void ProcessBuyObject_MiddleHigh(Actor* actor /* src: GUESS (high) */); // sub_140731f20
-    SKD_METHOD void ProcessDialogue_MiddleHigh(Actor* a2);    // sub_140732460
+    SKD_METHOD void ProcessDialogue_MiddleHigh(Actor* actor /* src: GUESS (medium) */);    // sub_140732460
     SKD_METHOD void ClearEquippedHandItems();           // sub_1406eb430
     SKD_METHOD void RemoveQueuedItemWithDeletedExtra(Actor* actor, void* extra__p); // sub_140721270
     SKD_METHOD NiNode* GetHeldItemNode(char** ref);     // sub_1407214c0
@@ -380,10 +380,10 @@ struct AIProcess {
     SKD_METHOD void SetItemBeingUsed(unsigned long long b); // sub_1406e9890
     SKD_METHOD void SetCurrentPackage(TESPackage* target /* src: GUESS (low) */, Actor* ctx /* src: GUESS (low) */); // sub_1406e9970
     SKD_METHOD unsigned int GetRunOnceProcedureIndex_1406e9a00(); // sub_1406e9a00
-    SKD_METHOD void ProcessFollow(Actor* actor, bool a3, int a4, bool a5); // sub_1406e9cd0
+    SKD_METHOD void ProcessFollow(Actor* actor, bool a3, int flags /* src: GUESS (low) */, bool a5); // sub_1406e9cd0
     SKD_METHOD void ProcessTravel(Actor* actor, bool a3, bool a4, unsigned long long a5, bool a6); // sub_1406e9fd0
     SKD_METHOD void ClearAcquireList();                 // sub_1406ea070
-    SKD_METHOD void ClearObjectFromAcquireList(int a2); // sub_1406ea1f0
+    SKD_METHOD void ClearObjectFromAcquireList(int formId /* src: GUESS (medium) */); // sub_1406ea1f0
     SKD_METHOD unsigned long long ClearObjectFromAcquireList_1406ea540(TESObjectREFR* key /* src: GUESS (medium) */); // sub_1406ea540
     SKD_METHOD void MoveRider(Actor* obj);              // sub_1406ea800
     SKD_METHOD void ClearCachedActorValues();           // sub_1406eaf40
@@ -391,11 +391,11 @@ struct AIProcess {
     SKD_METHOD void ClearEquippedItem(TESBoundObject* key /* src: GUESS (medium) */, BGSEquipSlot* typeForm /* src: GUESS (medium) */); // sub_1406eb260
     SKD_METHOD void SetEndAlarm(unsigned char b);       // sub_1406eb4f0
     SKD_METHOD unsigned char SetupPathFinding(Actor* obj, void* a, TESObjectCELL* b, TESWorldSpace* c); // sub_1406eb870
-    SKD_METHOD void BuildMultiTargetObjectList(Actor* a2, TESObjectREFR* a3, int a4); // sub_1406eb9f0
+    SKD_METHOD void BuildMultiTargetObjectList(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* container /* src: GUESS (medium) */, int itemType /* src: GUESS (medium) */); // sub_1406eb9f0
     SKD_METHOD void ProcessGuardStartTravelToLocation(Actor* actor /* src: GUESS (high) */, GuardActorPackageData* outReq /* src: GUESS (medium) */); // sub_1406eee60
     SKD_METHOD HighProcessData* SetPickNewIdle(char value /* src: GUESS (low) */); // sub_1406f1280
     SKD_METHOD char* GetLastSeenLocation();             // sub_1406f1390
-    SKD_METHOD char ProcessActivateOneHour(Actor* a2);  // sub_1406f13b0
+    SKD_METHOD char ProcessActivateOneHour(Actor* actor /* src: GUESS (medium) */);  // sub_1406f13b0
     SKD_METHOD void RunQueuedAnimationActionAndAdjustments(Actor* actor /* src: GUESS (medium) */); // sub_1406f31a0
     SKD_METHOD float GetBreathTimer();                  // sub_1406f5220
     SKD_METHOD void SaveWeaponLastPos(bool first, void* v__p); // sub_1406f6690
@@ -407,7 +407,7 @@ struct AIProcess {
     SKD_METHOD bool DoesFadeProhibitAction();           // sub_1406fe020
     SKD_METHOD void FadeAndDelete(Actor* actor /* src: GUESS (high) */); // sub_1406fe170
     SKD_METHOD void RemoveHeadTrackTarget(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_1406fee40
-    SKD_METHOD uint32_t* GetDoorActivated(uint32_t* a2); // sub_1406ff1b0
+    SKD_METHOD uint32_t* GetDoorActivated(uint32_t* outHandle /* src: GUESS (high) */); // sub_1406ff1b0
     SKD_METHOD float GetDeathForce();                   // sub_1406ff1e0
     SKD_METHOD HighProcessData* ClearDeathForce();      // sub_1406ff230
     SKD_METHOD void ClearDetection();                   // sub_1406ffbe0
@@ -428,10 +428,10 @@ struct AIProcess {
     SKD_METHOD void ProcessBuyObject_High(Actor* actor); // sub_140714090
     SKD_METHOD char CheckIfHasObject_High(Actor* target /* src: GUESS (low) */, int mode /* src: GUESS (low) */); // sub_140714c60
     SKD_METHOD void ProcessClearMountPosition_High(Actor* actor /* src: GUESS (high) */); // sub_1407152c0
-    SKD_METHOD void ProcessAvoidArea_High(TESObjectREFR* a2); // sub_140715850
-    SKD_METHOD void ProcessUseIdleMarker_High(Actor* a2, TESObjectREFR* a3); // sub_140716bf0
+    SKD_METHOD void ProcessAvoidArea_High(TESObjectREFR* subjectRef /* src: GUESS (medium) */); // sub_140715850
+    SKD_METHOD void ProcessUseIdleMarker_High(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* furnitureRef /* src: GUESS (medium) */); // sub_140716bf0
     SKD_METHOD void ProcessAccompany_High(TESObjectREFR* target /* src: GUESS (medium) */); // sub_140717eb0
-    SKD_METHOD void ProcessWander_High(Actor* a2, float* a3, float a4); // sub_140718dd0
+    SKD_METHOD void ProcessWander_High(Actor* actor /* src: GUESS (medium) */, float* destination /* src: GUESS (medium) */, float searchRadius /* src: GUESS (medium) */); // sub_140718dd0
     SKD_METHOD void ProcessSleep_High(Actor* actor);    // sub_1407199e0
     SKD_METHOD char FireAtObject(Actor* ctx /* src: GUESS (low) */, char* state /* src: GUESS (low) */); // sub_14071a2d0
     SKD_METHOD void ProcessRemoveWorn(Actor* child /* src: GUESS (medium) */, unsigned char postHook /* src: GUESS (medium) */); // sub_1407202f0
@@ -442,20 +442,20 @@ struct AIProcess {
     SKD_METHOD char SetAnimationEventResponse(void* newRef__p); // sub_140721780
     SKD_METHOD unsigned char RemoveQueuedAnimationGetupEvents(Actor* actor /* src: GUESS (medium) */); // sub_140722bf0
     SKD_METHOD float GetPitch();                        // sub_1407233d0
-    SKD_METHOD void ClearKnockState(Actor* a2);         // sub_140723ff0
+    SKD_METHOD void ClearKnockState(Actor* knockedActor /* src: GUESS (medium) */);         // sub_140723ff0
     SKD_METHOD unsigned long long GetAutomaticShotsToFire(Actor* target /* src: GUESS (medium) */); // sub_140724450
     SKD_METHOD void* GetActorMountEntryPosition();      // sub_140725be0
     SKD_METHOD void* GetLastBoundWeapon();              // sub_140726fc0
     SKD_METHOD char ShouldCheckFlare(void* list__p, int mask /* src: GUESS (medium) */); // sub_140727130
     SKD_METHOD void StoreDamageNodes(BSFadeNode* refr /* src: GUESS (low) */, BGSBodyPartData* source /* src: GUESS (low) */); // sub_1407272c0
-    SKD_METHOD void StoreDismemberedLimbNode(int a2, NiNode* a3); // sub_1407273d0
-    SKD_METHOD NiNode* GetDamageNode(int a2);           // sub_140727420
+    SKD_METHOD void StoreDismemberedLimbNode(int slotIndex /* src: GUESS (high) */, NiNode* limbNode /* src: GUESS (high) */); // sub_1407273d0
+    SKD_METHOD NiNode* GetDamageNode(int index /* src: GUESS (high) */);           // sub_140727420
     SKD_METHOD void* UpdateDeferredHideDismemberedLimbs(Actor* ctx /* src: GUESS (low) */, float deltaTime /* src: GUESS (medium) */); // sub_1407277f0
     SKD_METHOD void* GetLastHitData();                  // sub_140727ae0
     SKD_METHOD __int64 AddActorToDeadBodyArray(unsigned int* value /* src: GUESS (medium) */); // sub_140727c70
     SKD_METHOD long long RemovePerkEntry(unsigned char* form /* src: GUESS (medium) */); // sub_1407282d0
     SKD_METHOD void ApplyPerksFromBase(TESObjectREFR* eventRef /* src: GUESS (low) */); // sub_140728490
-    SKD_METHOD void SaveCharController(BGSSaveGameBuffer* a2); // sub_1407287b0
+    SKD_METHOD void SaveCharController(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium) */); // sub_1407287b0
     SKD_METHOD void UpdateTimers(Actor* self /* src: GUESS (high) */, float deltaTime /* src: GUESS (high) */); // sub_140728ec0
     SKD_METHOD void DispelCommandedActor(void* arCommandedActorData__p); // sub_14072a660
     SKD_METHOD void SetupAnimationForSitSleep(Actor* secondary /* src: GUESS (low) */, void* primary__p); // sub_14072b7b0
@@ -474,7 +474,7 @@ struct AIProcess {
     SKD_METHOD char ActivateLastDoor(Actor* target /* src: GUESS (low) */); // sub_1406f6e40
     SKD_METHOD void FadeOut(Actor* actor, TESObjectREFR* reference, bool open /* src: GUESS (medium) */); // sub_1406fe0b0
     SKD_METHOD void* GetDeathForceDirection();          // sub_1406ff250
-    SKD_METHOD bool CheckforNewPackage_High(Actor* p2, char p3); // sub_14070d050
+    SKD_METHOD bool CheckforNewPackage_High(Actor* actor /* src: GUESS (medium) */, char force /* src: GUESS (medium) */); // sub_14070d050
     SKD_METHOD void ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, unsigned arg); // sub_140721c50
     SKD_METHOD void LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_140728ae0
     SKD_METHOD bool CheckforNewPackage_MiddleHigh(Actor* obj, char flag); // sub_14072ef10
@@ -512,17 +512,17 @@ struct AIProcess {
     SKD_METHOD void* GetHighProcessUnk358();            // sub_1406f5140
     SKD_METHOD uint8_t fk03_GetParentByte472();         // sub_1406f63a0
     SKD_METHOD bool CanForceGreet(Actor* candidate /* src: GUESS (medium) */); // sub_1406f6560
-    SKD_METHOD void* FaceGenKeyframe_GetSubBlockOrDefault(bool a2); // sub_1406f66f0
+    SKD_METHOD void* FaceGenKeyframe_GetSubBlockOrDefault(bool useAltBlock /* src: GUESS (high) */); // sub_1406f66f0
     SKD_METHOD unsigned* GetLastExtDoorActivated(unsigned* out /* src: GUESS (medium) */); // sub_1406f6de0
     SKD_METHOD TESTopicInfo* GetDialogueSpeakerRef();   // sub_1406f6fe0
     SKD_METHOD float GetDialogueDistanceOrZero();       // sub_1406f7020
     SKD_METHOD float ActorProcessData_GetFloat3AC();    // sub_1406fd960
     SKD_METHOD void FadeAndDisable(Actor* actor, void* p3__p, void* p4__p); // sub_1406fe110
     SKD_METHOD TESForm* GetCurrentProcessIdle();        // sub_1406ff3e0
-    SKD_METHOD HighProcessData* SetHighSlotIfUnset(int a2, int16_t a3); // sub_1406ffeb0
+    SKD_METHOD HighProcessData* SetHighSlotIfUnset(int slotIndex /* src: GUESS (high) */, int16_t newIndex /* src: GUESS (high) */); // sub_1406ffeb0
     SKD_METHOD TESShout* GetHighProcessTarget();        // sub_140700060
     SKD_METHOD void fk03_SetSubObjectFloatByIndex(int index, float value); // sub_140700180
-    SKD_METHOD void SetRegenDelay(int a2, float a3);    // sub_1407001c0
+    SKD_METHOD void SetRegenDelay(int regenKind /* src: GUESS (high) */, float delaySeconds /* src: GUESS (high) */);    // sub_1407001c0
     SKD_METHOD void* GetAttackData();                   // sub_140700c60
     SKD_METHOD uint32_t GetPlayerActionReactionType();  // sub_140700e70
     SKD_METHOD void RefreshLockedState(Actor* arg /* src: GUESS (low) */); // sub_140701cf0

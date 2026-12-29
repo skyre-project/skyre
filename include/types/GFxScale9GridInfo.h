@@ -54,7 +54,7 @@ struct GFxScale9GridInfo {
     uint64_t unk178;                          // 178
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void GFxScale9GridInfo_Scale9Grid_TransformPoint(float* a2, float* a3); // sub_140deefe0
+    SKD_METHOD void GFxScale9GridInfo_Scale9Grid_TransformPoint(float* pointX /* src: GUESS (medium) */, float* pointY /* src: GUESS (medium) */); // sub_140deefe0
 };
 
 static_assert(sizeof(GFxScale9GridInfo) == 0x180, "GFxScale9GridInfo layout");

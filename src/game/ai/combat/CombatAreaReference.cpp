@@ -264,29 +264,30 @@ CombatAreaReference* CombatAreaReference::DeletingDtor(unsigned int flags /* src
 }
 
 // sub_14080f690  name: CombatAreaReference::CombatAreaReference  // src: EXE (stores the vtables NiRefObject -> CombatAreaRadius -> CombatAreaReference into its object in this order (RTTI))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // CombatAreaHoldPosition constructor
-CombatAreaHoldPosition* CombatAreaReference::Construct_14080f690(CombatController* a2, void* a3__p, float a4) {
+CombatAreaHoldPosition* CombatAreaReference::Construct_14080f690(CombatController* ownerController /* src: GUESS (medium) */, void* a3__p, float standardRadius /* src: GUESS (medium) */) {
     SKD_FN(14080f690);
     CombatAreaHoldPosition* self = (CombatAreaHoldPosition*)this;
-    const Struct_14080f690_a3* a3 = (const Struct_14080f690_a3*)a3__p;
+    const Struct_14080f690_a3* spec = (const Struct_14080f690_a3*)a3__p;
     (*(void**)self) = vtbl_1417fffb8;
     self->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
 
     (*(void**)self) = vtbl_1419447f8;
-    self->combatController = a2;
+    self->combatController = ownerController;
     self->owner = 0;
     self->updateTimer = 0;
     self->priority = 1;
     *(uint16_t*)&self->isEnabled = 0x101;
-    *(uint32_t*)&self->location.x = a3->unk00;
-    *(uint32_t*)&self->location.y = a3->unk04;
-    *(uint32_t*)&self->location.z = a3->unk08;
-    self->locationSpace = a3->unk10;
+    *(uint32_t*)&self->location.x = spec->unk00;
+    *(uint32_t*)&self->location.y = spec->unk04;
+    *(uint32_t*)&self->location.z = spec->unk08;
+    self->locationSpace = spec->unk10;
     _ReadWriteBarrier();
 
     (*(void**)self) = vtbl_141944860;
-    self->combatAreaStandardRadius = a4;
+    self->combatAreaStandardRadius = standardRadius;
     *(uint64_t*)&self->refHandle = 0;
     *(uint32_t*)&self->updateRefTimer.targetTime = 0;
     _ReadWriteBarrier();

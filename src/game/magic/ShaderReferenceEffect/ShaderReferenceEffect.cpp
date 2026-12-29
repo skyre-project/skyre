@@ -1085,6 +1085,7 @@ unsigned int ShaderReferenceEffect::Init_1405de6b0() {
 }
 
 // sub_1405de900  name: ShaderReferenceEffect::Update  // src: COMMONLIB (vtable slot 0x28: bool Update(float a_arg1) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405de900: ShaderReferenceEffect::Update
 unsigned int ShaderReferenceEffect::Update_1405de900(float dt /* src: GUESS (medium) */) {
     SKD_FN(1405de900);
@@ -1172,8 +1173,8 @@ unsigned int ShaderReferenceEffect::Update_1405de900(float dt /* src: GUESS (med
                         }
                     }
 
-                    char arg5 = (this->finished && timeDone) ? 1 : 0;
-                    float rem = TESEffectShader_AnimateEdgeEffectAlpha((float*)this->effectData, accum, dt, this->alphaTimer, arg5);
+                    char isFinishing = (this->finished && timeDone) ? 1 : 0;
+                    float rem = TESEffectShader_AnimateEdgeEffectAlpha((float*)this->effectData, accum, dt, this->alphaTimer, isFinishing);
                     bool allDone = finished;
                     if (rem > 0.0f) {
                         allDone = false;
@@ -1197,40 +1198,40 @@ unsigned int ShaderReferenceEffect::Update_1405de900(float dt /* src: GUESS (med
 
                 if (this->effectShaderData != nullptr && this->pushCount == 0) {
                     float t12c = this->effectShaderAge;
-                    bool arg6 = this->finished && (t12c >= sub_14026d000(this->effectData));
-                    TESEffectShader_AnimateEffectShader(this->effectData, (char*)this->effectShaderData, dt, this->alphaTimer, t12c, arg6);
+                    bool isFadeComplete = this->finished && (t12c >= sub_14026d000(this->effectData));
+                    TESEffectShader_AnimateEffectShader(this->effectData, (char*)this->effectShaderData, dt, this->alphaTimer, t12c, isFadeComplete);
 
-                    EffectShaderRuntimeData* p110 = (EffectShaderRuntimeData*)this->effectShaderData;
-                    p110->fillAlpha *= scale;
-                    p110 = (EffectShaderRuntimeData*)this->effectShaderData;
-                    p110->edgeAlpha *= scale;
-                    p110 = (EffectShaderRuntimeData*)this->effectShaderData;
-                    if (p110->edgeFadeAlpha > 0.0f || p110->unk50 > 0.0f || !timeDone) {
+                    EffectShaderRuntimeData* shaderState = (EffectShaderRuntimeData*)this->effectShaderData;
+                    shaderState->fillAlpha *= scale;
+                    shaderState = (EffectShaderRuntimeData*)this->effectShaderData;
+                    shaderState->edgeAlpha *= scale;
+                    shaderState = (EffectShaderRuntimeData*)this->effectShaderData;
+                    if (shaderState->edgeFadeAlpha > 0.0f || shaderState->unk50 > 0.0f || !timeDone) {
                         finished = false;
                     }
                 }
 
-                uint32_t n70 = this->addonObjects.size;
-                if (n70 != 0) {
-                    bool b40 = this->finished;
-                    TESEffectShader* p108 = this->effectData;
-                    float d1 = b40 ? -p108->data.addonModelsFadeOutTime : p108->data.addonModelsFadeInTime;
-                    float step1 = (fabsf(d1) <= 0.0001f) ? 1.0f : (dt / d1);
+                uint32_t addonCount = this->addonObjects.size;
+                if (addonCount != 0) {
+                    bool wasFinished = this->finished;
+                    TESEffectShader* shaderForm = this->effectData;
+                    float fadeTime = wasFinished ? -shaderForm->data.addonModelsFadeOutTime : shaderForm->data.addonModelsFadeInTime;
+                    float step1 = (fabsf(fadeTime) <= 0.0001f) ? 1.0f : (dt / fadeTime);
                     float addonAlphaNew = sse_max(sse_min(step1 + this->addonAlpha, 1.0f), 0.0f);  // src: GUESS (confidence: medium)
                     this->addonAlpha = addonAlphaNew;
                     if (addonAlphaNew > 0.0f) {
                         finished = false;
                     }
 
-                    float d2 = b40 ? -p108->data.addonModelsScaleOutTime : p108->data.addonModelsScaleInTime;
-                    float step2 = (fabsf(d2) <= 0.0001f) ? 1.0f : (dt / d2);
+                    float scaleTime = wasFinished ? -shaderForm->data.addonModelsScaleOutTime : shaderForm->data.addonModelsScaleInTime;
+                    float step2 = (fabsf(scaleTime) <= 0.0001f) ? 1.0f : (dt / scaleTime);
                     float addonScaleNew = sse_max(sse_min(step2 + this->addonScale, 1.0f), 0.0f);  // src: GUESS (confidence: medium)
                     this->addonScale = addonScaleNew;
 
-                    float baseVal = sse_max(b40 ? p108->data.addonModelsScaleEnd : p108->data.addonModelsScaleStart, 0.01f);
+                    float baseVal = sse_max(wasFinished ? shaderForm->data.addonModelsScaleEnd : shaderForm->data.addonModelsScaleStart, 0.01f);
                     float finalVal = fabsf((1.0f - baseVal) * addonScaleNew + baseVal);
 
-                    if (n70 != 0) {
+                    if (addonCount != 0) {
                         do {
                             NiObject* elem = (NiObject*)((char**)this->addonObjects.data)[(size_t)idx];
                             NiAVObject* sub = elem->AsNode();
@@ -1709,27 +1710,28 @@ bool ShaderReferenceEffect::DetachImpl_1405e0000() {
 }
 
 // sub_1405e07b0  name: ShaderReferenceEffect::StartParticleShaders  // src: LE_MAP (?StartParticleShaders@ShaderReferenceEffect@@AAEXXZ, matched by unique string "ParticleShader Geometry")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405e07b0: initializes particle shader geometry, emitter batches, and debris models
 void ShaderReferenceEffect::StartParticleShaders() {
     SKD_FN(1405e07b0);
     ShaderReferenceEffect* self = this;
-    BSFadeNode* v2 = (BSFadeNode*)((ReferenceEffect*)self)->GetAttachRoot();
-    ReferenceEffectController* v3 = self->controller;
-    bool v4 = v3 ? v3->GetIsRootActor() : false;
-    bool v108 = v4;
+    BSFadeNode* attachRoot = (BSFadeNode*)((ReferenceEffect*)self)->GetAttachRoot();
+    ReferenceEffectController* refController = self->controller;
+    bool isRootActor = refController ? refController->GetIsRootActor() : false;
+    bool useNodeFilter = isRootActor;
 
     RefGuard_1405e07b0 refGuard;
     BSPointerHandleManagerInterface_GetSmartPointer(&self->target, &refGuard.p);
-    TESForm* v74 = (TESForm*)refGuard.p;
-    if (v74) {
-        char* v6 = (v74->formType == 0x3E) ? (char*)v74 : nullptr;
-        if (v6 && !v4) {
-            v108 = (self->controller == nullptr);
+    TESForm* targetForm = (TESForm*)refGuard.p;
+    if (targetForm) {
+        char* targetActor = (targetForm->formType == 0x3E) ? (char*)targetForm : nullptr;
+        if (targetActor && !isRootActor) {
+            useNodeFilter = (self->controller == nullptr);
         }
     }
 
-    PlayerCharacter* g778 = (PlayerCharacter*)(*(char**)&g_pPlayer);
-    if ((char*)v74 == ((char*)g778) && ((TESObjectREFR*)g778)->Get3D1(0)) {
+    PlayerCharacter* player = (PlayerCharacter*)(*(char**)&g_pPlayer);
+    if ((char*)targetForm == ((char*)player) && ((TESObjectREFR*)player)->Get3D1(0)) {
         Struct_1405e07b0_r* r = (Struct_1405e07b0_r*)(char *)((TESObjectREFR*)g_pPlayer)->Get3D1(false);
         if ((r->unkF4 & 1) == 0) {
             self->flags |= 1u;
@@ -1738,8 +1740,8 @@ void ShaderReferenceEffect::StartParticleShaders() {
         }
     }
 
-    ReferenceEffectController* v7 = self->controller;
-    if ((!v7 || v7->GetDoParticles()) &&
+    ReferenceEffectController* particleController = self->controller;
+    if ((!particleController || particleController->GetDoParticles()) &&
         (((self->effectData->data.flags) >> 3) & 1) == 0) {
         if (!self->lastRootNode) {
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1759,45 +1761,45 @@ void ShaderReferenceEffect::StartParticleShaders() {
                 FixedStringTemp fs("ParticleShader Geometry");
                 NiObjectNET_SetName((char*)self->lastRootNode, &fs.data);
             }
-            Struct_1405e07b0_f8* f8 = (Struct_1405e07b0_f8*)self->lastRootNode;
-            _mm_storeu_ps(&((Struct_1405e07b0_f8_2*)f8)->unk48, _mm_loadu_ps(&NiMatrix3_IDENTITY[0]));
-            _mm_storeu_ps(&((Struct_1405e07b0_f8_2*)f8)->unk58, _mm_loadu_ps(&NiMatrix3_IDENTITY[4]));
-            f8->unk68 = *(uint32_t*)&NiMatrix3_IDENTITY[8];
+            Struct_1405e07b0_f8* particleNode = (Struct_1405e07b0_f8*)self->lastRootNode;
+            _mm_storeu_ps(&((Struct_1405e07b0_f8_2*)particleNode)->unk48, _mm_loadu_ps(&NiMatrix3_IDENTITY[0]));
+            _mm_storeu_ps(&((Struct_1405e07b0_f8_2*)particleNode)->unk58, _mm_loadu_ps(&NiMatrix3_IDENTITY[4]));
+            particleNode->unk68 = *(uint32_t*)&NiMatrix3_IDENTITY[8];
         }
 
-        ReferenceEffectController* v13 = self->controller;
-        bool v14 = v13 && v13->GetParticlesUseLocalSpace();
+        ReferenceEffectController* localSpaceController = self->controller;
+        bool usesLocalSpace = localSpaceController && localSpaceController->GetParticlesUseLocalSpace();
 
         if (self->particleShaders.size == 0) {
-            TESEffectShader* p108 = self->effectData;
-            __m128 m0 = _mm_load_ss(&p108->data.particleShaderFullParticleBirthRatio);
-            m0 = _mm_max_ss(m0, _mm_load_ss(&p108->data.particleShaderPersistantParticleCount));
-            int v15 = _mm_cvtt_ss2si(m0);
+            TESEffectShader* shaderForm = self->effectData;
+            __m128 particleEstimate = _mm_load_ss(&shaderForm->data.particleShaderFullParticleBirthRatio);
+            particleEstimate = _mm_max_ss(particleEstimate, _mm_load_ss(&shaderForm->data.particleShaderPersistantParticleCount));
+            int totalParticles = _mm_cvtt_ss2si(particleEstimate);
 
             BSTArrayAllocatorFunctorImage rawFunc = {vtbl_1417e16e8, (char*)&self->particleShaders};
-            BSTArrayBase_SetAllocSize(&self->particleShaders.size, &rawFunc, self->particleShaders.capacity, v15 / 0x4E, 0x10);
+            BSTArrayBase_SetAllocSize(&self->particleShaders.size, &rawFunc, self->particleShaders.capacity, totalParticles / 0x4E, 0x10);
 
-            if (v15 > 0) {
-                unsigned char notV14 = !v14;
-                for (int i = 0; i < v15; i += 0x4E) {
-                    Struct_1405e07b0_v18* v18 = (Struct_1405e07b0_v18*)self->effectData->PrepareParticleShader(self->particleShaderTexture, self->particlePaletteTexture, notV14);
-                    if (v18) {
-                        _InterlockedIncrement((volatile long*)&v18->unk08);
+            if (totalParticles > 0) {
+                unsigned char notV14 = !usesLocalSpace;
+                for (int i = 0; i < totalParticles; i += 0x4E) {
+                    Struct_1405e07b0_v18* particleShader = (Struct_1405e07b0_v18*)self->effectData->PrepareParticleShader(self->particleShaderTexture, self->particlePaletteTexture, notV14);
+                    if (particleShader) {
+                        _InterlockedIncrement((volatile long*)&particleShader->unk08);
                     }
-                    ReferenceEffectController* v19 = self->controller;
-                    if (v19) {
-                        float* v20 = (float*)v19->GetWindPoint();
-                        if (NiPoint3_ZERO != v20[0] || g_HighProcessData_ctor_float != v20[1] || g_HighProcessData_ctor_float_2 != v20[2]) {
-                            ReferenceEffectController* c30 = self->controller;
-                            uint32_t* v21 = (uint32_t*)c30->GetWindPoint();
-                            v18->unk17C = v21[0];
-                            v18->unk180 = v21[1];
-                            v18->unk184 = v21[2];
+                    ReferenceEffectController* windController = self->controller;
+                    if (windController) {
+                        float* windPoint = (float*)windController->GetWindPoint();
+                        if (NiPoint3_ZERO != windPoint[0] || g_HighProcessData_ctor_float != windPoint[1] || g_HighProcessData_ctor_float_2 != windPoint[2]) {
+                            ReferenceEffectController* windSourceController = self->controller;
+                            uint32_t* windPointBits = (uint32_t*)windSourceController->GetWindPoint();
+                            particleShader->unk17C = windPointBits[0];
+                            particleShader->unk180 = windPointBits[1];
+                            particleShader->unk184 = windPointBits[2];
                         }
                     }
-                    char* v72 = (char*)v18;
-                    if (v18) {
-                        _InterlockedIncrement((volatile long*)&v18->unk08);
+                    char* pendingShader = (char*)particleShader;
+                    if (particleShader) {
+                        _InterlockedIncrement((volatile long*)&particleShader->unk08);
                     }
                     unsigned idx;
                     {
@@ -1805,39 +1807,39 @@ void ShaderReferenceEffect::StartParticleShaders() {
                         idx = BSTArrayBase_AddUninitialized(&self->particleShaders.size, &af, self->particleShaders.capacity, 0x10);
                     }
                     if (idx != 0xFFFFFFFF) {
-                        Struct_1405e07b0_v23* v23 = (Struct_1405e07b0_v23*)v72;
-                        if (v23) {
-                            _InterlockedIncrement((volatile long*)&v23->unk08);
+                        Struct_1405e07b0_v23* slotShader = (Struct_1405e07b0_v23*)pendingShader;
+                        if (slotShader) {
+                            _InterlockedIncrement((volatile long*)&slotShader->unk08);
                         }
                         Struct_1405e07b0_cur* slot = &((Struct_1405e07b0_cur*)self->particleShaders.data)[idx];
-                        slot->unk00 = v23;
-                        if (v23) {
-                            _InterlockedIncrement((volatile long*)&v23->unk08);
+                        slot->unk00 = slotShader;
+                        if (slotShader) {
+                            _InterlockedIncrement((volatile long*)&slotShader->unk08);
                         }
                         slot->unk08 = nullptr;
-                        ReleaseRef((char*)v23);
+                        ReleaseRef((char*)slotShader);
                     }
-                    ReleaseRef(v72);
-                    ReleaseRef((char*)v18);
+                    ReleaseRef(pendingShader);
+                    ReleaseRef((char*)particleShader);
                 }
             }
         }
 
         for (unsigned j = 0; j < self->particleShaders.size; ++j) {
-            char* v27 = (char*)self->particleShaders.data;
-            Struct_1405e07b0_v28* v28 = (Struct_1405e07b0_v28*)((Struct_ShaderReferenceEffect_particleShaders_data_el*)v27)[j].unk00;
-            if (v14) {
-                v28->unk88 = 0;
-                v27 = (char*)self->particleShaders.data;
+            char* shaderEntries = (char*)self->particleShaders.data;
+            Struct_1405e07b0_v28* shaderProperty = (Struct_1405e07b0_v28*)((Struct_ShaderReferenceEffect_particleShaders_data_el*)shaderEntries)[j].unk00;
+            if (usesLocalSpace) {
+                shaderProperty->unk88 = 0;
+                shaderEntries = (char*)self->particleShaders.data;
             }
-            Struct_1405e07b0_v29* v29 = (Struct_1405e07b0_v29*)self->CreateEmitter((BSShaderProperty*)v28);
-            char* v30 = ((Struct_ShaderReferenceEffect_particleShaders_data_el*)v27)[j].unk08;
-            if (v30 != (char*)v29) {
-                if (v29) {
-                    _InterlockedIncrement((volatile long*)&v29->unk08);
+            Struct_1405e07b0_v29* particleBatch = (Struct_1405e07b0_v29*)self->CreateEmitter((BSShaderProperty*)shaderProperty);
+            char* oldEmitter = ((Struct_ShaderReferenceEffect_particleShaders_data_el*)shaderEntries)[j].unk08;
+            if (oldEmitter != (char*)particleBatch) {
+                if (particleBatch) {
+                    _InterlockedIncrement((volatile long*)&particleBatch->unk08);
                 }
-                ((Struct_ShaderReferenceEffect_particleShaders_data_el*)v27)[j].unk08 = (char*)v29;
-                ReleaseRef(v30);
+                ((Struct_ShaderReferenceEffect_particleShaders_data_el*)shaderEntries)[j].unk08 = (char*)particleBatch;
+                ReleaseRef(oldEmitter);
             }
         }
         ((ReferenceEffect*)self)->UpdatePosition();
@@ -1854,51 +1856,51 @@ void ShaderReferenceEffect::StartParticleShaders() {
                 TESEffectShader_StopParticleEmitter(self->effectData, (BSParticleShaderCollisionEmitter*)((Struct_1405e07b0_arr_el*)(*arr))[i].unk08);
             }
             ShaderReferenceEffect_ClearRefPairArray((char*)&self->particleShaders, true);
-            char* f8 = (char*)self->lastRootNode;
-            if (f8) {
-                NiAVObject_AttachParent((NiAVObject*)f8, nullptr);
+            char* particleNode = (char*)self->lastRootNode;
+            if (particleNode) {
+                NiAVObject_AttachParent((NiAVObject*)particleNode, nullptr);
             }
-            f8 = (char*)self->lastRootNode;
-            if (f8) {
+            particleNode = (char*)self->lastRootNode;
+            if (particleNode) {
                 self->lastRootNode = nullptr;
-                ReleaseRef(f8);
+                ReleaseRef(particleNode);
             }
         }
     }
 
-    TESEffectShader* v37 = self->effectData;
-    if ((*(uint8_t*)&v37->data.flags & 1) == 0) {
-        void* v38 = self->effectShaderData;
-        if (!v38) {
-            v38 = TESEffectShader_CreateEffectShaderData(v37, v2, self->fillTexture, self->holesTexture, self->paletteTexture);
-            *(void**)&self->effectShaderData = v38;
-            v37 = self->effectData;
+    TESEffectShader* effectForm = self->effectData;
+    if ((*(uint8_t*)&effectForm->data.flags & 1) == 0) {
+        void* shaderInstance = self->effectShaderData;
+        if (!shaderInstance) {
+            shaderInstance = TESEffectShader_CreateEffectShaderData(effectForm, attachRoot, self->fillTexture, self->holesTexture, self->paletteTexture);
+            *(void**)&self->effectShaderData = shaderInstance;
+            effectForm = self->effectData;
         }
-        if (v108) {
+        if (useNodeFilter) {
             void* fn = (void*)sub_1405e1850;
-            if (((v37->data.flags >> 10) & 1) != 0) {
+            if (((effectForm->data.flags >> 10) & 1) != 0) {
                 fn = (void*)CombinedNodeFilterFunction;
             }
-            ((Struct_ShaderReferenceEffect_shaderData*)v38)->unk08 = fn;
-            v38 = self->effectShaderData;
-            v37 = self->effectData;
+            ((Struct_ShaderReferenceEffect_shaderData*)shaderInstance)->unk08 = fn;
+            shaderInstance = self->effectShaderData;
+            effectForm = self->effectData;
         }
-        TESEffectShader_StartEffectShader(v37, v2, v38, 0);
+        TESEffectShader_StartEffectShader(effectForm, attachRoot, shaderInstance, 0);
     }
 
     if (self->addonObjects.size == 0) {
-        Struct_1405e07b0_p108* p108 = (Struct_1405e07b0_p108*)self->effectData;
-        if (p108 && p108->unk118 && self->particleShaders.size > 0) {
-            char* v41 = ((Struct_1405de900_data*)self->particleShaders.data)->unk08;
-            if (v41 && ((unsigned int (*)(char *))(*(ParticleShaderTargets_vtbl**)v41)->GetCount)(v41)) {  // class: GUESS (confidence: low) (read, not recorded)
+        Struct_1405e07b0_p108* shaderForm = (Struct_1405e07b0_p108*)self->effectData;
+        if (shaderForm && shaderForm->unk118 && self->particleShaders.size > 0) {
+            char* debrisTargets = ((Struct_1405de900_data*)self->particleShaders.data)->unk08;
+            if (debrisTargets && ((unsigned int (*)(char *))(*(ParticleShaderTargets_vtbl**)debrisTargets)->GetCount)(debrisTargets)) {  // class: GUESS (confidence: low) (read, not recorded)
                 DebrisTable table;
                 Struct_1405e07b0_cur* cur = (Struct_1405e07b0_cur*)((Struct_1405e07b0_addonModels*)self->effectData->data.addonModels)->unk28;
-                char** v43 = (char**)self->modelHandles.data;
-                if (v43) {
+                char** handleCursor = (char**)self->modelHandles.data;
+                if (handleCursor) {
                     uint32_t n = self->modelHandles.size;
                     if (n) {
-                        for (uint64_t k = n; k != 0; --k, ++v43) {
-                            sub_14020c650(*v43);
+                        for (uint64_t k = n; k != 0; --k, ++handleCursor) {
+                            sub_14020c650(*handleCursor);
                         }
                     }
                     BSTArrayHeapAllocator_Deallocate(&self->modelHandles);
@@ -1946,12 +1948,12 @@ void ShaderReferenceEffect::StartParticleShaders() {
                     sub_14020c650((char*)toFree);
                 }
 
-                char* v51 = ((Struct_1405de900_data*)self->particleShaders.data)->unk08;
-                if (v51 && ((unsigned int (*)(char *))(*(ParticleShaderTargets_vtbl**)v51)->GetCount)(v51)) {  // class: GUESS (confidence: low) (read, not recorded)
-                    unsigned v5 = 0;
+                char* addonTargets = ((Struct_1405de900_data*)self->particleShaders.data)->unk08;
+                if (addonTargets && ((unsigned int (*)(char *))(*(ParticleShaderTargets_vtbl**)addonTargets)->GetCount)(addonTargets)) {  // class: GUESS (confidence: low) (read, not recorded)
+                    unsigned targetIndex = 0;
                     do {
-                        char* v54 = ((char * (*)(char *, unsigned int))(*(ParticleShaderTargets_vtbl**)v51)->GetAt)(v51, v5);  // class: GUESS (confidence: low) (read, not recorded)
-                        if (((NiObject*)v54)->AsNode()) {  // class: GUESS (confidence: medium) (read, not recorded)
+                        char* targetNode = ((char * (*)(char *, unsigned int))(*(ParticleShaderTargets_vtbl**)addonTargets)->GetAt)(addonTargets, targetIndex);  // class: GUESS (confidence: low) (read, not recorded)
+                        if (((NiObject*)targetNode)->AsNode()) {  // class: GUESS (confidence: medium) (read, not recorded)
                             uint32_t tw = table.totalWeight;
                             ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
                             int epoch = tlsBase->initThreadEpoch;
@@ -1986,8 +1988,8 @@ void ShaderReferenceEffect::StartParticleShaders() {
                             sub_14020c650(nullptr);
 
                             if (chosen) {
-                                NiAVObject* c28 = (NiAVObject*)chosen->unk28;
-                                if (c28) {
+                                NiAVObject* chosenModel = (NiAVObject*)chosen->unk28;
+                                if (chosenModel) {
                                     CloneParams cp;
                                     cp.a1 = 0;
                                     cp.a2 = 0;
@@ -2003,22 +2005,22 @@ void ShaderReferenceEffect::StartParticleShaders() {
                                     cp.f6c = 0x3F800000;
                                     cp.f68 = 0x3F800000;
 
-                                    NiAVObject* v61 = (NiAVObject*)NiObject_Clone_dc920(c28, &cp);
+                                    NiAVObject* clonedModel = (NiAVObject*)NiObject_Clone_dc920(chosenModel, &cp);
                                     if (TaskQueueInterface_ShouldUseTaskQueue()) {
-                                        Struct_140667100* g650 = (Struct_140667100*)(*(void**)&TaskQueueInterface_pInstance);
-                                        char* p2 = (char *)((NiObject*)v54)->AsNode();  // class: GUESS (confidence: medium) (read, not recorded)
-                                        TaskQueueInterface_QueueNodeAttach(g650, (char*)v61, p2, 1, 0);
+                                        Struct_140667100* taskQueue = (Struct_140667100*)(*(void**)&TaskQueueInterface_pInstance);
+                                        char* parentNode = (char *)((NiObject*)targetNode)->AsNode();  // class: GUESS (confidence: medium) (read, not recorded)
+                                        TaskQueueInterface_QueueNodeAttach(taskQueue, (char*)clonedModel, parentNode, 1, 0);
                                     } else {
-                                        char* p2 = (char *)((NiObject*)v54)->AsNode();  // class: GUESS (confidence: medium) (read, not recorded)
-                                        ((NiNode*)p2)->AttachChild(v61, 1);
+                                        char* parentNode = (char *)((NiObject*)targetNode)->AsNode();  // class: GUESS (confidence: medium) (read, not recorded)
+                                        ((NiNode*)parentNode)->AttachChild(clonedModel, 1);
                                     }
                                     *(uint32_t*)&self->addonAlpha = 0;
-                                    __m128 m1 = _mm_load_ss((const float*)((char*)self->effectData + offsetof(TESEffectShader, data.addonModelsScaleStart)));
-                                    m1 = _mm_max_ss(m1, _mm_load_ss(&kFloat_0p01_copy3));
-                                    float fval = _mm_cvtss_f32(m1);
+                                    __m128 initialScale = _mm_load_ss((const float*)((char*)self->effectData + offsetof(TESEffectShader, data.addonModelsScaleStart)));
+                                    initialScale = _mm_max_ss(initialScale, _mm_load_ss(&kFloat_0p01_copy3));
+                                    float fval = _mm_cvtss_f32(initialScale);
                                     self->addonScale = fval;
-                                    v61->local.scale = fval;
-                                    NiTimeController_StartAnimations((char*)v61);
+                                    clonedModel->local.scale = fval;
+                                    NiTimeController_StartAnimations((char*)clonedModel);
 
                                     unsigned idx3;
                                     {
@@ -2026,8 +2028,8 @@ void ShaderReferenceEffect::StartParticleShaders() {
                                         idx3 = BSTArrayBase_AddUninitialized(&self->addonObjects.size, &af, self->addonObjects.capacity, 8);
                                     }
                                     if (idx3 != 0xFFFFFFFF) {
-                                        ((char**)self->addonObjects.data)[idx3] = (char*)v61;
-                                        _InterlockedIncrement((volatile long*)&v61->_refCount);
+                                        ((char**)self->addonObjects.data)[idx3] = (char*)clonedModel;
+                                        _InterlockedIncrement((volatile long*)&clonedModel->_refCount);
                                     }
                                     BSTArrayBase_ClearAndDeallocate((char*)&cp.b0);
                                     NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&cp.a0);
@@ -2035,8 +2037,8 @@ void ShaderReferenceEffect::StartParticleShaders() {
                             }
                             sub_14020c650((char*)chosen);
                         }
-                        ++v5;
-                    } while (v5 < ((unsigned int (*)(char *))(*(ParticleShaderTargets_vtbl**)v51)->GetCount)(v51));  // class: GUESS (confidence: low) (read, not recorded)
+                        ++targetIndex;
+                    } while (targetIndex < ((unsigned int (*)(char *))(*(ParticleShaderTargets_vtbl**)addonTargets)->GetCount)(addonTargets));  // class: GUESS (confidence: low) (read, not recorded)
                 }
             }
         }
@@ -2136,10 +2138,10 @@ BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProp
 
 // sub_1405e2100  name: ShaderReferenceEffect::~ShaderReferenceEffect  // src: COMMONLIB (vtable slot 0x0: ~ShaderReferenceEffect() override)
 // sub_1405e2100: calls sub_1405de540((ShaderReferenceEffect*)self); if (flag & 1) sub_1415a743c(self, 0x138); returns self
-ShaderReferenceEffect* ShaderReferenceEffect::DeletingDtor(unsigned int a2) {
+ShaderReferenceEffect* ShaderReferenceEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405e2100);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x138u);
     return this;
 }

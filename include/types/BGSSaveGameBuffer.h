@@ -59,11 +59,11 @@ struct BGSSaveGameBuffer {
     SKD_METHOD void WriteVariableSizedInt(unsigned value /* src: GUESS (medium) */, unsigned offset /* src: GUESS (medium) */); // sub_140639de0
     SKD_METHOD void* SaveData(const float* src /* src: GUESS (medium) */);                  // sub_140639f80
     SKD_METHOD void SaveDataToBuffer(void* src /* src: GUESS (medium) */, uint32_t n /* src: GUESS (medium) */, uint32_t off /* src: GUESS (medium) */); // sub_140639ff0
-    SKD_METHOD void ExpandBuffer(unsigned minCapacity /* src: GUESS (high) */, void* param_3, void* param_4);   // sub_14063a070
+    SKD_METHOD void ExpandBuffer(unsigned minCapacity /* src: GUESS (high) */, void* unusedFirst /* src: GUESS (medium) */, void* unusedSecond /* src: GUESS (medium) */);   // sub_14063a070
     SKD_METHOD void ShiftBuffer(unsigned offset /* src: GUESS (medium) */, int delta /* src: GUESS (medium) */); // sub_14063a1d0
     SKD_METHOD void SaveLiveEntries();                  // sub_14029b540
     SKD_METHOD void WriteTag3(unsigned long long other, unsigned flags = 0 /* src: GUESS (low) */); // sub_140639b00
-    SKD_METHOD void WriteObjectHandle(unsigned* handle /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */); // sub_140442be0
+    SKD_METHOD void WriteObjectHandle(unsigned* handle /* src: GUESS (medium) */, unsigned formSaveFlags /* src: GUESS (low) */); // sub_140442be0
     SKD_METHOD bool WriteMovementRecord(void* target /* src: GUESS (low) */, void* record__p, unsigned char flags /* src: GUESS (low) */); // sub_1407dab90
     SKD_METHOD void WriteRefHandle(unsigned* handle /* src: GUESS (high) */, unsigned int flags /* src: GUESS (low) */); // sub_14017ad80
     SKD_METHOD void* WriteTaggedPair(void* pair__p);    // sub_1408a6320

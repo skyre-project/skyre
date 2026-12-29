@@ -42,7 +42,7 @@ struct NavMeshSearchMaxCost : public BSNavmeshSearch {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NavMeshSearchMaxCost* Construct_1404f0140(void* self /* src: GUESS (low) */, void* unk1C0 /* src: GUESS (low) */, void* unk1B8 /* src: GUESS (low) */);           // sub_1404f0140
     SKD_METHOD NavMeshSearchMaxCost* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1404f09a0
-    SKD_METHOD uint8_t BuildNodePath_1404f01e0(void* startPoint__p, Struct_1411b6f20* refr /* src: GUESS (medium) */, NavmeshPathResult* a4 /* src: GUESS (low) */, Struct_1404f01e0* triOut /* src: GUESS (low) */); // sub_1404f01e0
+    SKD_METHOD uint8_t BuildNodePath_1404f01e0(void* startPoint__p, Struct_1411b6f20* refr /* src: GUESS (medium) */, NavmeshPathResult* pathOutput /* src: GUESS (low) */, Struct_1404f01e0* triOut /* src: GUESS (low) */); // sub_1404f01e0
     SKD_METHOD uint32_t* FindClosestPoint(uint32_t* outVec /* src: GUESS (medium) */, void* a3, void* fromRef__p, uint32_t* srcVec /* src: GUESS (medium) */, void* toRef__p, float maxCost /* src: GUESS (medium) */); // sub_1404f0530
     SKD_METHOD unsigned char IsGoalNode_1404f08d0(void* b__p); // sub_1404f08d0
 };

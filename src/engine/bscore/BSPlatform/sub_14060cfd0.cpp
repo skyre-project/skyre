@@ -47,6 +47,7 @@ struct KGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_14060cfd0(char*** catalog /* src: GUESS (medium) */, char* dataPath /* src: GUESS (high) */) {
     const char* Default = str_Empty_19;  // src: GUESS (low) fallback name from global
     BS name;  // src: GUESS (medium) lower-cased file name
@@ -81,9 +82,9 @@ extern "C" int sub_14060cfd0(char*** catalog /* src: GUESS (medium) */, char* da
                     char* fileBase = sepSlash ? sepSlash + 1 : (char*)nameForBase;  // src: GUESS (medium)
                     if (sub_14159a0a0(fileBase)) {
                         KGuard k;  // src: GUESS (low) guard for the copied key
-                        char k2[0x30];  // src: GUESS (low) copied key storage
+                        char keyBuf[0x30];  // src: GUESS (low) copied key storage
                         sub_1406041b0(k.d, path.data ? path.data : Default);
-                        Opaque_14060cfd0_keyCopy* keyCopy = (Opaque_14060cfd0_keyCopy*)BSPlatform_ContentId_ContentId_Copy(k2, k.d);  // src: GUESS (low)
+                        Opaque_14060cfd0_keyCopy* keyCopy = (Opaque_14060cfd0_keyCopy*)BSPlatform_ContentId_ContentId_Copy(keyBuf, k.d);  // src: GUESS (low)
                         sub_140608470((InstalledContent*)**catalog, name.data ? name.data : Default, path.data ? path.data : Default, keyCopy);
                     } else {
                         BSPlatform_AddNameValueEntry_08580((InstalledContent*)**catalog, name.data ? name.data : Default, path.data ? path.data : Default);

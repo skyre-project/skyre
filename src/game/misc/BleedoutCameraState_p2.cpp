@@ -125,6 +125,7 @@ static_assert(sizeof(Struct_1408f4370_src) == 0xB0, "Struct_1408f4370_src layout
 }
 
 // sub_1408f3d40  name: BleedoutCameraState::Update  // src: COMMONLIB (vtable slot 0x3: void Update(BSTSmartPointer<TESCameraState>& a_nextState) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1408f3d40 (camera state update / collision step)
 void BleedoutCameraState::Update() {
     SKD_FN(1408f3d40);
@@ -182,18 +183,18 @@ void BleedoutCameraState::Update() {
                 }
                 NiQuaternion_FromEulerAnglesXYZ(quat, this->pitch, 0.0f, camHeading + this->yaw);
             }
-            float x2 = quat[1] * 2.0f;
-            float y2 = quat[2] * 2.0f;
-            float z2 = quat[3] * 2.0f;
-            float wx = quat[0] * x2;
-            float wy = quat[0] * y2;
-            float wz = quat[0] * z2;
-            float xx = quat[1] * x2;
-            float xy = quat[1] * y2;
-            float xz = quat[1] * z2;
-            float yy = quat[2] * y2;
-            float yz = quat[2] * z2;
-            float zz = quat[3] * z2;
+            float doubledX = quat[1] * 2.0f;
+            float doubledY = quat[2] * 2.0f;
+            float doubledZ = quat[3] * 2.0f;
+            float wx = quat[0] * doubledX;
+            float wy = quat[0] * doubledY;
+            float wz = quat[0] * doubledZ;
+            float xx = quat[1] * doubledX;
+            float xy = quat[1] * doubledY;
+            float xz = quat[1] * doubledZ;
+            float yy = quat[2] * doubledY;
+            float yz = quat[2] * doubledZ;
+            float zz = quat[3] * doubledZ;
 
             this->rotationMtx.entry[0][0] = 1.0f - (zz + yy);
             this->rotationMtx.entry[1][0] = xy + wz;

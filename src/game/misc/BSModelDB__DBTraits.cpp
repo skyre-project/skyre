@@ -200,6 +200,7 @@ static_assert(sizeof(Struct_140fc8ac0_slot) == 0x8, "Struct_140fc8ac0_slot layou
 }
 
 // sub_140fc86e0  name: BSModelDB::DBTraits::Create  // src: LE_MAP (?Create@DBTraits@BSModelDB@@SAXAAV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@PBDABUArgsType@12@AAV?$NiPointer@VNiNode@@@@AAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // BSStream loader and scene node builder for sub_140fc86e0
 // static
 void BSModelDB__DBTraits::Create(long long* streamSrc /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */, BSResourceOpenContext* ctx /* src: GUESS (medium) */, void* outNode__p, long long extra /* src: GUESS (low) */) {
@@ -208,21 +209,21 @@ void BSModelDB__DBTraits::Create(long long* streamSrc /* src: GUESS (medium) */,
     char* tlsBase = ((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     TagGuard tagGuard(tlsBase);
 
-    StreamPtr sp1(streamSrc);
+    StreamPtr streamHolder(streamSrc);
     BSStream stream;
 
     unsigned int* tlsField = (unsigned int*)(tlsBase + 0x9E0);  // src: GUESS (low)
     unsigned int savedField = *tlsField;  // src: GUESS (low)
     *tlsField = ctx->unk04;
 
-    unsigned char loaded = BSStream_Load((char*)&stream, path, (void**)sp1.data);  // src: GUESS (medium)
+    unsigned char loaded = BSStream_Load((char*)&stream, path, (void**)streamHolder.data);  // src: GUESS (medium)
     if (stream.count == 0) {
         RCObj* rcObj = nullptr;  // src: GUESS (medium)
         if ((unsigned int)BSFixedString_length(&BSModelDB_ErrorObjectName) &&
             !BSResource_OpenFileAtLocation(BSModelDB_ErrorObjectName, &rcObj, false, nullptr)) {
-            StreamPtr sp2((long long*)&rcObj);
+            StreamPtr errorStreamHolder((long long*)&rcObj);
             BSStream_FreeAllObjects((char*)&stream);
-            loaded = BSStream_Load((char*)&stream, BSModelDB_ErrorObjectName, (void**)sp2.data);
+            loaded = BSStream_Load((char*)&stream, BSModelDB_ErrorObjectName, (void**)errorStreamHolder.data);
         }
         RCObj* rc = rcObj;  // src: GUESS (medium)
         if (rc) {

@@ -12,6 +12,7 @@ struct NameArr {
 };
 
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" BSPlatformNamedEntry* sub_140a76ee0(char* name /* src: GUESS (high) */, NameArr* arr /* src: GUESS (high) */) {
     unsigned count = arr->count;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)
@@ -26,15 +27,15 @@ extern "C" BSPlatformNamedEntry* sub_140a76ee0(char* name /* src: GUESS (high) *
         if (entry->name)
             entryName = (const char*)entry->name;
         long long offset = name - entryName;  // src: GUESS (medium)
-        int c1, diff;  // src: GUESS (medium)
+        int compareChar, diff;  // src: GUESS (medium)
         // byte-wise string compare; stops at first mismatch or NUL
         do {
-            c1 = (unsigned char)entryName[offset];
-            diff = (unsigned char)*entryName - c1;
+            compareChar = (unsigned char)entryName[offset];
+            diff = (unsigned char)*entryName - compareChar;
             if (diff)
                 break;
             ++entryName;
-        } while (c1);
+        } while (compareChar);
         if (!diff)
             break;
         index = index + 1;

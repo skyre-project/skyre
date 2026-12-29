@@ -640,7 +640,7 @@ void BGSSaveLoadStatsMap::BuildStatsMap() {
 // sub_1406339a0  name: BGSSaveLoadStatsMap::AddUnloadedForm  // src: FO4_PDB (order: between 140633600 and 140634210; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 424, here 651)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406339a0: serialises a form into a BGSSaveFormBuffer, logs the save entry, and releases its temporary ref handle if temporary.
-void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* a3) {
+void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* saveFlags /* src: GUESS (medium) */) {
     SKD_FN(1406339a0);
     TESObjectREFR* refr = (*(const TESForm_vtbl**)(form))->AsReference2(form);
     if (refr) {
@@ -654,14 +654,14 @@ void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* a3) {
     BGSSaveLoadGame_InitForms(pSaveLoadGame, false);
 
     SaveFormBuffer buf;
-    unsigned int v10 = *a3;
+    unsigned int saveKind = *saveFlags;
     buf.unk14 = 0;
     unsigned int formType = form->formType;
     unsigned int formID = form->formID;
-    unsigned char v13 = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
-    BGSSaveFormBuffer_SetHeader((char*)&buf, (void*)(uintptr_t)formID, v10, formType, v13);
+    unsigned char minorVersion = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
+    BGSSaveFormBuffer_SetHeader((char*)&buf, (void*)(uintptr_t)formID, saveKind, formType, minorVersion);
     buf.form28 = form;
-    BGSSaveLoadInitialData_SaveInitialData(&buf, form, v10);
+    BGSSaveLoadInitialData_SaveInitialData(&buf, form, saveKind);
     (*(const TESForm_vtbl**)(form))->SaveGame(form, &buf);
     unsigned int compressedSize = BGSSaveLoadStatsMap_GetCompressedSize(((Opaque_1406339a0_a1*)this), (char*)&buf);
     unsigned char unk20 = buf.unk20;
@@ -669,7 +669,7 @@ void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* a3) {
     unsigned int reloadedFormType = form->formType;
     unsigned int reloadedFormID = form->formID;
     unsigned int overhead = BGSSaveFormBuffer_GetOverhead((char*)&buf);
-    BGSSaveLoadStatsMap_AddForm(((Opaque_1406339a0_a1*)this), reloadedFormID, form, reloadedFormType, *a3, unk14, compressedSize, overhead, 0, unk20, true);
+    BGSSaveLoadStatsMap_AddForm(((Opaque_1406339a0_a1*)this), reloadedFormID, form, reloadedFormType, *saveFlags, unk14, compressedSize, overhead, 0, unk20, true);
 
     if (refr) {
         _InterlockedIncrement((volatile long*)&refr->_refCount);

@@ -108,12 +108,12 @@ void** bhkConvexSweepShape::Construct_1410ac510() {
 }
 
 // sub_1410ac640  name: bhkConvexSweepShape::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
-// Fetches or lazily allocates the 0x18-byte record at a1+0x18 under a TLS tag scope; sets *a2 = (record was null).
-void* bhkConvexSweepShape::GetOrCreateSerializable(bool* a2) {
+// Fetches or lazily allocates the 0x18-byte record at a1+0x18 under a TLS tag scope; sets *wasNull = (record was null).
+void* bhkConvexSweepShape::GetOrCreateSerializable(bool* wasNull /* src: GUESS (high) */) {
     SKD_FN(1410ac640);
     TagScope tag(0x35);
     bhkSerializable* result;  // src: GUESS (medium)
-    *a2 = this->serializable == nullptr;
+    *wasNull = this->serializable == nullptr;
     if (this->serializable) {
         result = this->serializable;
     } else {
@@ -135,11 +135,11 @@ void* bhkConvexSweepShape::GetOrCreateSerializable(bool* a2) {
 }
 
 // sub_1410ac720  name: bhkConvexSweepShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410ac720: under a TLS tag scope (0x35), if a2 and a1->+0x18 is set, lazily init the heap and release the pointer, then clear it.
-void bhkConvexSweepShape::KillCinfo(bool a2) {
+// sub_1410ac720: under a TLS tag scope (0x35), if freeRecord and a1->+0x18 is set, lazily init the heap and release the pointer, then clear it.
+void bhkConvexSweepShape::KillCinfo(bool freeRecord /* src: GUESS (high) */) {
     SKD_FN(1410ac720);
     TagScope_1410ac720 tag(0x35);
-    if (a2) {
+    if (freeRecord) {
         bhkSerializable* serializablePtr = this->serializable;  // src: GUESS (medium)
         if (serializablePtr) {
             if (MemoryManager_Instance_uiinitFence != 2)

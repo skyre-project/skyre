@@ -655,17 +655,18 @@ struct DummyEH {
 }
 
 // sub_1414b1a80  name: BSScript::Internal::VirtualMachine::CalculateFullReloadList  // src: COMMONLIB (IVirtualMachine vtable slot 0x13: void CalculateFullReloadList(void) const, VirtualMachine vtbl_141b299e8; retail takes two more arguments)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Under alloc tag 0x14 and the VM lock (+0xc0): builds a scrap-allocated work list and an empty hash set on the
 // stack, hands the set to sub_1414c3f20(vm + 0x160, &set) under a second (recursive) hold of the same lock, then
-// calls sub_1414cac60(&{vm, a2, a3}, entry) for every occupied 0x10-byte entry of the hash set in a2 (entries
+// calls sub_1414cac60(&{vm, reloadSet, a3}, entry) for every occupied 0x10-byte entry of the hash set in reloadSet (entries
 // +0x28, capacity +0xc, occupied when entry+8 != 0), and tears the locals down.
 // NOTE: DAT_1420d65f0 (the hash-set sentinel) has no initdata label yet (regenerate initdata).
 void BSScript__Internal__VirtualMachine::CalculateFullReloadList_1414b1a80(char* a2__p, char* a3) {
-    clib::BSTScatterTable* a2 = (clib::BSTScatterTable*)a2__p;
+    clib::BSTScatterTable* reloadSet = (clib::BSTScatterTable*)a2__p;
     SKD_FN(1414b1a80);
     TagScope tag(0x14);
     SpinLockGuard outer((unsigned*)&this->typeInfoLock);
-    Locals loc((char*)this, (char*)a2, a3);
+    Locals loc((char*)this, (char*)reloadSet, a3);
     {
         struct {
             char* set;
@@ -681,9 +682,9 @@ void BSScript__Internal__VirtualMachine::CalculateFullReloadList_1414b1a80(char*
     Struct_1414b1a80_it* it = 0;
     char* end = 0;
     char* stop;
-    char* entries = (char*)a2->entries;
+    char* entries = (char*)reloadSet->entries;
     if (entries) {
-        end = entries + (unsigned long long)a2->capacity * 0x10;
+        end = entries + (unsigned long long)reloadSet->capacity * 0x10;
         bool found = false;
         it = (Struct_1414b1a80_it*)entries;
         do {
@@ -694,7 +695,7 @@ void BSScript__Internal__VirtualMachine::CalculateFullReloadList_1414b1a80(char*
             else
                 ++it;
         } while (!found);
-        stop = entries + (unsigned long long)a2->capacity * 0x10;
+        stop = entries + (unsigned long long)reloadSet->capacity * 0x10;
     } else {
         stop = 0;
     }
@@ -774,10 +775,11 @@ unsigned int BSScript__Internal__VirtualMachine::SetPropertyValue_1414b2de0(unsi
 }
 
 // sub_1414b3800  name: BSScript::Internal::VirtualMachine::SendEvent  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x24 of BSScript::IVirtualMachine; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BSScript VM: under the table lock (this+0x93a0) look up a2 in the map at +0x93a8 and copy the found tagged pointers
 // into a scrap array of ref-counted objects (resizing it to the result count), release the lock, then call the VM
 // virtual at +0x138 once per collected object (this, &obj, a3, a4, &outRef) and drop the references.
-void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned long long key /* src: GUESS (medium) */, unsigned long long arg3 /* src: GUESS (low) */, unsigned long long arg4 /* src: GUESS (low) */) {
+void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned long long key /* src: GUESS (medium) */, unsigned long long eventPayload /* src: GUESS (low) */, unsigned long long eventContext /* src: GUESS (low) */) {
     SKD_FN(1414b3800);
     unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (low)
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)
@@ -799,29 +801,29 @@ void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned l
             unsigned count = found.size;  // src: GUESS (medium)
             bool resized = true;
             if (count == 0) {
-                unsigned long long* v10 = collected.data;  // src: GUESS (low)
-                if (v10 && collected.size) {
+                unsigned long long* refSlot = collected.data;  // src: GUESS (low)
+                if (refSlot && collected.size) {
                     unsigned n = collected.size;
                     do {
-                        BSScript_Object_ReleaseHeld((void**)(v10++));
+                        BSScript_Object_ReleaseHeld((void**)(refSlot++));
                         --n;
                     } while (n);
                 }
             } else if (count != collected.size) {
                 if (count <= collected.cap) {
                     if (count < collected.size) {
-                        unsigned long long* v15 = collected.data + count;  // src: GUESS (low)
+                        unsigned long long* excessSlot = collected.data + count;  // src: GUESS (low)
                         if (collected.size != count) {
                             unsigned long long n = collected.size - count;
                             do {
-                                BSScript_Object_ReleaseHeld((void**)(v15++));
+                                BSScript_Object_ReleaseHeld((void**)(excessSlot++));
                                 --n;
                             } while (n);
                         }
                     } else {
-                        void* v13 = collected.data + collected.size;  // src: GUESS (low)
+                        void* fillStart = collected.data + collected.size;  // src: GUESS (low)
                         if (count != collected.size)
-                            memset(v13, 0, 8ull * (count - collected.size));
+                            memset(fillStart, 0, 8ull * (count - collected.size));
                     }
                 } else {
                     bool ok;  // src: GUESS (low)
@@ -832,9 +834,9 @@ void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned l
                     if (!ok) {
                         resized = false;
                     } else {
-                        void* v13 = collected.data + collected.size;  // src: GUESS (low)
+                        void* fillStart = collected.data + collected.size;  // src: GUESS (low)
                         if (count != collected.size)
-                            memset(v13, 0, 8ull * (count - collected.size));
+                            memset(fillStart, 0, 8ull * (count - collected.size));
                     }
                 }
             }
@@ -870,7 +872,7 @@ void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned l
     if (collected.size) {
         unsigned idx = 0;  // src: GUESS (medium)
         do {
-            this->DispatchMethodCall1(collected.data + idx++, (void*)arg3, (void*)arg4, &outRef);
+            this->DispatchMethodCall1(collected.data + idx++, (void*)eventPayload, (void*)eventContext, &outRef);
         } while (idx < collected.size);
     }
     if (outRef && _InterlockedExchangeAdd((volatile long*)&outRef->unk08, -1) == 1)
@@ -893,33 +895,34 @@ void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned l
 }
 
 // sub_1414b40e0  name: BSScript::Internal::VirtualMachine::DispatchMethodCall  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x27 of BSScript::IVirtualMachine; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414b40e0: Papyrus VM member function call dispatch
 unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* src /* src: GUESS (medium) */, void* const* funcName /* src: GUESS (low) */, void* argsSrc /* src: GUESS (low) */, void** handler /* src: GUESS (low) */) {
     SKD_FN(1414b40e0);
     bool res = false;
     Struct_1414b40e0_boundObj* boundObj = (Struct_1414b40e0_boundObj*)*src;  // src: GUESS (medium)
     if (boundObj) {
-        TypeInfoPtr v26;
-        volatile long* v11 = (volatile long*)boundObj->unk08;
-        if (v11) {
-            _InterlockedIncrement(v11);
-            v26.p = v11;
+        TypeInfoPtr receiver;
+        volatile long* refCount = (volatile long*)boundObj->unk08;
+        if (refCount) {
+            _InterlockedIncrement(refCount);
+            receiver.p = refCount;
             boundObj = (Struct_1414b40e0_boundObj*)*src;
         }
-        TypeInfoPtr v29;
-        FuncPtr v25;
-        unsigned char ok = ::BSScript_Internal_VirtualMachine_GetMethod(this, &v26.p, (void*)funcName, (void**)&boundObj->unk10, &v29.p, &v25.p);
-        void* f = v25.p;
+        TypeInfoPtr methodOwner;
+        FuncPtr method;
+        unsigned char ok = ::BSScript_Internal_VirtualMachine_GetMethod(this, &receiver.p, (void*)funcName, (void**)&boundObj->unk10, &methodOwner.p, &method.p);
+        void* f = method.p;
         if (ok && f) {
             if (((BSScript__IFunction*)f)->GetIsEmpty()) {  // class: RECORDED (receiver seen in the original game)
                 void* cb = *handler;
                 if (cb) {
                     Opaque_1414b40e0_defVal* defVal = (Opaque_1414b40e0_defVal*)BSScript_GetNoneVariable();
-                    unsigned long long v30[2];
-                    v30[0] = 0;
-                    v30[1] = 0;
-                    BSScript_Variable_Assign(v30, (unsigned long long*)defVal);
-                    ((void (*)(void*, unsigned long long*))(*(const BSScript__IStackCallbackFunctor_vtbl**)cb)->operator_)(cb, v30);  // class: GUESS (confidence: medium) (read, not recorded)
+                    unsigned long long callbackResult[2];
+                    callbackResult[0] = 0;
+                    callbackResult[1] = 0;
+                    BSScript_Variable_Assign(callbackResult, (unsigned long long*)defVal);
+                    ((void (*)(void*, unsigned long long*))(*(const BSScript__IStackCallbackFunctor_vtbl**)cb)->operator_)(cb, callbackResult);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
                 res = true;
             } else {
@@ -929,14 +932,14 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* s
                 {
                     ScrapVariantArray arr;
                     if (((bool (*)(void*, ScrapArray*))(*(const BSScript__IFunctionArguments_vtbl**)argsSrc)->operator_)(argsSrc, &arr)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                        TempVariant v35(src, (char*)this);
+                        TempVariant receiverCopy(src, (char*)this);
                         Opaque_1414b40e0_mem* mem = (Opaque_1414b40e0_mem*)MemoryManager_Allocate_0b9f0(0x50);
-                        char* task = mem ? RawFuncCallQuery_ctor((char*)mem, 0, &v26.p, funcName, (unsigned long long*)&v35, (char*)&arr) : nullptr;
-                        TaskletPtr v28(task);
-                        StackPtr v27;
-                        this->CreateStack(0, handler, &v27.p);
-                        BSScript__Stack* stk = (BSScript__Stack*)v27.p;
-                        if (stk && BSScript_Internal_VirtualMachine_QueueFunctionCall((char*)this, (char*)stk, &v28.p)) {
+                        char* task = mem ? RawFuncCallQuery_ctor((char*)mem, 0, &receiver.p, funcName, (unsigned long long*)&receiverCopy, (char*)&arr) : nullptr;
+                        TaskletPtr queuedTask(task);
+                        StackPtr callStack;
+                        this->CreateStack(0, handler, &callStack.p);
+                        BSScript__Stack* stk = (BSScript__Stack*)callStack.p;
+                        if (stk && BSScript_Internal_VirtualMachine_QueueFunctionCall((char*)this, (char*)stk, &queuedTask.p)) {
                             res = true;
                         } else {
                             res = false;
@@ -946,7 +949,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* s
                                 0x400,
                                 "error: Unable to call member function %s on object %s due to stack creation failure or queue full, call ignored.",
                                 *funcName,
-                                ((Struct_1414b40e0_v26_p*)v26.p)->unk08);
+                                ((Struct_1414b40e0_v26_p*)receiver.p)->unk08);
                             BSScript_ErrorLogger_PostError_99d90((char*)this->errorLogger, buffer, 2);
                             this->CleanupStackRequest((char*)stk);
                         }
@@ -1151,7 +1154,7 @@ void BSScript__Internal__VirtualMachine::ReleaseTaggedBindingsForKey(unsigned lo
 // sub_1414b5fc0  name: BSScript::Internal::VirtualMachine::InitObjectProperties  // src: FO4_PDB (order: between 1414b3ca0 and 1414b9b10; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2861, here 2186)
 // sub_1414b5fc0: Papyrus VM object property initializer from creation property list
 // locals: src: GUESS (confidence: medium) (named from their use)
-unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(unsigned int** a2, char* typeInfo /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
+unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(unsigned int** holder /* src: GUESS (medium) */, char* typeInfo /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1414b5fc0);
     Struct_1414b5fc0_a1* machine = (Struct_1414b5fc0_a1*)this;
     DummyEH eh;
@@ -1159,17 +1162,17 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
     unsigned oldTag = *tlsSlot;
     *tlsSlot = 0x16;
 
-    if (!*a2) {
+    if (!*holder) {
         *tlsSlot = oldTag;
         return 0;
     }
 
     BSScript__Internal__VirtualMachine* vmThis = (BSScript__Internal__VirtualMachine*)((char*)machine - 0x10);  // src: GUESS (medium) (passed as 'this' to the VM helpers)
     Variant_1414b5fc0 argVal;  // src: GUESS (medium) (filled by sub_1414c9aa0)
-    BSScript_Value_ctor((char*)&argVal, (long long*)a2, vmThis);
+    BSScript_Value_ctor((char*)&argVal, (long long*)holder, vmThis);
 
     Owner_1414b5fc0* ownerObj = nullptr;  // src: GUESS (medium) (object whose name is used in messages)
-    Owner_1414b5fc0* owner = *(Owner_1414b5fc0**)&((Struct_1414b5fc0_a2*)(*a2))->unk08;
+    Owner_1414b5fc0* owner = *(Owner_1414b5fc0**)&((Struct_1414b5fc0_a2*)(*holder))->unk08;
     if (owner) {
         _InterlockedIncrement(&owner->refCount);
         ownerObj = owner;
@@ -1194,7 +1197,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
 
     char Buffer[1024];
     char buffer[1024];
-    char v74[1024];
+    char errorText[1024];
     char secondText[1024];
     char var440[1024];
 
@@ -1233,19 +1236,19 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
         if (!BSScript_Internal_VirtualMachine_GetProperty(vmThis, (Owner_1414b2de0**)&ownerObj, propName, &propRef, (Rec_1414b2de0*)&propRec)) {
             crt_sprintf_s_18990(Buffer, 0x400, "%s does not have a property named %s, property skipped.", ownerObj->name, propName);
             BSScript_ErrorLogger_PostError_99d90(machine->unk70, Buffer, 1);
-            unsigned int v22 = **a2;
-            if (v22 >> 3)
-                **a2 = (v22 & 7) | (8 * (v22 >> 3) - 8);
+            unsigned int packedHeader = **holder;
+            if (packedHeader >> 3)
+                **holder = (packedHeader & 7) | (8 * (packedHeader >> 3) - 8);
         } else if (propRec.flags == 1) {
             crt_sprintf_s_18990(buffer, 0x400, "Property %s on object %s is read-only, property skipped.", propName, ownerObj->name);
             BSScript_ErrorLogger_PostError_99d90(machine->unk70, buffer, 1);
-            unsigned int v22 = **a2;
-            if (v22 >> 3)
-                **a2 = (v22 & 7) | (8 * (v22 >> 3) - 8);
+            unsigned int packedHeader = **holder;
+            if (packedHeader >> 3)
+                **holder = (packedHeader & 7) | (8 * (packedHeader >> 3) - 8);
         } else {
             unsigned long long type = propRec.type;
-            bool v24 = (propVal.type == type);
-            if (!v24) {
+            bool isTypeMatch = (propVal.type == type);
+            if (!isTypeMatch) {
                 unsigned int curType = type;
                 if (curType >= 0x10) {
                     bool isOdd = (curType - 0xB <= 4) || ((curType & 1) != 0);
@@ -1264,37 +1267,37 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                         if ((unsigned int)type < 0x10 || ((unsigned int)type - 0xB <= 4) || ((type & 1) != 0)) {
                             v23_ptr = nullptr;
                         }
-                        volatile long* v51 = v23_ptr;
+                        volatile long* targetType = v23_ptr;
                         if (v23_ptr)
                             _InterlockedIncrement(v23_ptr);
 
                         typedef bool(__fastcall * VFuncF8)(void*, unsigned*, volatile long**, void**);
-                        v24 = vmThis->CastObject((void*)variantPayloadPointer, (void*)&v51, (void*)&scriptObject);
-                        if (v24) {
-                            BSScript_Variable_FromObject_908f0((long long*)&propVal, (long long*)&scriptObject, (long long*)&v51);
+                        isTypeMatch = vmThis->CastObject((void*)variantPayloadPointer, (void*)&targetType, (void*)&scriptObject);
+                        if (isTypeMatch) {
+                            BSScript_Variable_FromObject_908f0((long long*)&propVal, (long long*)&scriptObject, (long long*)&targetType);
                         }
-                        volatile long* v28 = v51;
-                        if (v28 && _InterlockedExchangeAdd(v28, -1) == 1) {
-                            BSScript_ObjectTypeInfo_dtor((char*)v28);
-                            operator_delete_sized((void*)v28, 0x38);
+                        volatile long* castRef = targetType;
+                        if (castRef && _InterlockedExchangeAdd(castRef, -1) == 1) {
+                            BSScript_ObjectTypeInfo_dtor((char*)castRef);
+                            operator_delete_sized((void*)castRef, 0x38);
                         }
-                        BSScript__Object* v29 = scriptObject;
-                        if (v29 && !BSScript_Object_DecRef(v29)) {
-                            BSScript_Object_Dtor(v29);
+                        BSScript__Object* castObject = scriptObject;
+                        if (castObject && !BSScript_Object_DecRef(castObject)) {
+                            BSScript_Object_Dtor(castObject);
                             if (MemoryManager_Instance_uiinitFence != 2)
                                 MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, v29, false);
+                            MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, castObject, false);
                         }
                     }
                 }
             }
 
-            if (!v24) {
+            if (!isTypeMatch) {
                 crt_sprintf_s_18990(var440, 0x400, "The type of property %s on object %s does not match the passed-in type at creation, property skipped.", propName, ownerObj->name);
                 BSScript_ErrorLogger_PostError_99d90(machine->unk70, var440, 1);
-                unsigned int v40 = **a2;
-                if (v40 >> 3)
-                    **a2 = (v40 & 7) | (8 * (v40 >> 3) - 8);
+                unsigned int typeHeader = **holder;
+                if (typeHeader >> 3)
+                    **holder = (typeHeader & 7) | (8 * (typeHeader >> 3) - 8);
             } else if (propRec.idx == 0xFFFFFFFF) {
                 ScrapArray_1414b5fc0 scrapArr;  // src: GUESS (medium) (temporary Variant_1414b5fc0 array for the setter args)
                 scrapArr.unk0 = nullptr;
@@ -1304,12 +1307,12 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                 BSTArrayBase_ctor((char*)&scrapArr.size);
                 scrapArr.size = 0;
 
-                void* v70[2];
-                v70[0] = &vtbl_1417efb40;
-                v70[1] = &scrapArr;
-                char v30 = BSTArrayBase_InitialReserve(&scrapArr.size, (void***)v70, 1, 0x10);
-                v70[0] = &vtbl_1417e1408;
-                if (v30) {
+                void* allocator[2];
+                allocator[0] = &vtbl_1417efb40;
+                allocator[1] = &scrapArr;
+                char isReserved = BSTArrayBase_InitialReserve(&scrapArr.size, (void***)allocator, 1, 0x10);
+                allocator[0] = &vtbl_1417e1408;
+                if (isReserved) {
                     Variant_1414b5fc0* elem = (Variant_1414b5fc0*)scrapArr.data;
                     elem->type = 0;
                     *(unsigned int*)&elem->type = 0;
@@ -1335,16 +1338,16 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                 if (tmpObj && _InterlockedExchangeAdd((volatile long*)&tmpObj->unk08, -1) == 1) {
                     ((PolymorphicObject*)tmpObj)->DeletingDtor(1);
                 }
-                volatile long* v35 = stackRef;
-                if (!v35 || !BSScript_Internal_VirtualMachine_QueueFunctionCall((char*)vmThis, (char*)v35, (char**)&stackObj)) {
+                volatile long* queuedStack = stackRef;
+                if (!queuedStack || !BSScript_Internal_VirtualMachine_QueueFunctionCall((char*)vmThis, (char*)queuedStack, (char**)&stackObj)) {
                     crt_sprintf_s_18990(secondText, 0x400, "error: Unable to call the setter for property %s on object %s due to stack creation failure or queue full, property skipped.", propName, ownerObj->name);
                     BSScript_ErrorLogger_PostError_99d90(machine->unk70, secondText, 2);
-                    unsigned int v36 = **a2;
-                    if (v36 >> 3)
-                        **a2 = (v36 & 7) | (8 * (v36 >> 3) - 8);
-                    BSScript_Internal_VirtualMachine_CleanUpStack((char*)vmThis, (char*)v35);
+                    unsigned int setterHeader = **holder;
+                    if (setterHeader >> 3)
+                        **holder = (setterHeader & 7) | (8 * (setterHeader >> 3) - 8);
+                    BSScript_Internal_VirtualMachine_CleanUpStack((char*)vmThis, (char*)queuedStack);
                 }
-                if (v35 && _InterlockedExchangeAdd(v35, -1) == 1) {
+                if (queuedStack && _InterlockedExchangeAdd(queuedStack, -1) == 1) {
                     BSScript_Stack_Dtor((char*)stackRef);
                     operator_delete_sized((void*)stackRef, 0xA0);
                 }
@@ -1366,15 +1369,15 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                 }
                 ((void (*)(void* a))BSTArrayBase_dtor_e0ca0)(&scrapArr.size);
             } else {
-                if ((**a2 & 4) != 0) {
-                    BSScript_Variable_Assign((unsigned long long*)&((Struct_1414b5fc0_a2_el*)(*a2))[((unsigned long long)propRec.idx + 3)], (unsigned long long*)&propVal);
+                if ((**holder & 4) != 0) {
+                    BSScript_Variable_Assign((unsigned long long*)&((Struct_1414b5fc0_a2_el*)(*holder))[((unsigned long long)propRec.idx + 3)], (unsigned long long*)&propVal);
                 } else {
-                    crt_sprintf_s_18990(v74, 0x400, "error: Cannot set property %s on object %s because the object is flagged as invalid, property skipped.", propName, ownerObj->name);
-                    BSScript_ErrorLogger_PostError_99d90(machine->unk70, v74, 2);
+                    crt_sprintf_s_18990(errorText, 0x400, "error: Cannot set property %s on object %s because the object is flagged as invalid, property skipped.", propName, ownerObj->name);
+                    BSScript_ErrorLogger_PostError_99d90(machine->unk70, errorText, 2);
                 }
-                unsigned int v22 = **a2;
-                if (v22 >> 3)
-                    **a2 = (v22 & 7) | (8 * (v22 >> 3) - 8);
+                unsigned int packedHeader = **holder;
+                if (packedHeader >> 3)
+                    **holder = (packedHeader & 7) | (8 * (packedHeader >> 3) - 8);
             }
         }
 
@@ -1402,15 +1405,15 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
     if (flags) {
         u64 remaining = flags;
         do {
-            unsigned int v45 = **a2;
-            if (v45 >> 3)
-                **a2 = (v45 & 7) | (8 * (v45 >> 3) - 8);
+            unsigned int flagHeader = **holder;
+            if (flagHeader >> 3)
+                **holder = (flagHeader & 7) | (8 * (flagHeader >> 3) - 8);
             --remaining;
         } while (remaining);
     }
 
-    if ((**a2 & 0xFFFFFFF8) == 0) {
-        BSScript_Internal_VirtualMachine_CallOnInit((char*)vmThis, a2);
+    if ((**holder & 0xFFFFFFF8) == 0) {
+        BSScript_Internal_VirtualMachine_CallOnInit((char*)vmThis, holder);
     }
 
     if (ownerObj && _InterlockedExchangeAdd(&ownerObj->refCount, -1) == 1) {

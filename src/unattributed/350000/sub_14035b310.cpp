@@ -44,14 +44,14 @@ struct RefGuard {
 };
 }
 
-extern "C" char sub_14035b310(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* a2 /* src: GUESS (low) */, TESObjectREFR* a3 /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* outId /* src: GUESS (medium) */) {
+extern "C" char sub_14035b310(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* a2 /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* outId /* src: GUESS (medium) */) {
     char scratch[8];  // src: GUESS (medium) scratch buffer for the cast helper
     Struct_14035b310_handleOut* handleOut = 0;  // src: GUESS (medium) receives the ref-counted handle
     unsigned int handleId;  // src: GUESS (medium) id read from the handle
     int logId = 0;  // src: GUESS (medium) value passed to the log call
     char* outBuf = (char*)outId;  // src: GUESS (medium) output buffer alias
     *outId = 0;
-    Opaque_14035b310_actor* actor = (Opaque_14035b310_actor*)RTDynamicCast_a97da(a3, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (high) RTTI cast to Actor
+    Opaque_14035b310_actor* actor = (Opaque_14035b310_actor*)RTDynamicCast_a97da(reference, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (high) RTTI cast to Actor
     handleId = 0;
     if (actor) {
         char* handleBase = Actor_GetCurrentPackageTarget((Actor*)actor, scratch);  // src: GUESS (medium)

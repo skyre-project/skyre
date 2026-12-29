@@ -329,6 +329,7 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
 }
 
 // sub_1411ff100  name: BSNavmeshSearchFilters::CanCrossEdge  // src: FO4_PDB (BSNavmeshSearchFilters::CanCrossEdge, grow rv6 G1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name src: FO4_PDB */, float* arfInOutCost /* name src: FO4_PDB */) {
     SKD_FN(1411ff100);
     unsigned long long owner = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk30;  // src: GUESS (medium)
@@ -372,8 +373,8 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
         float dy = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk10 - c[1];  // src: GUESS (low)
         float dx = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk0C - c[0];  // src: GUESS (low)
         float dz = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk14 - c[2];  // src: GUESS (low)
-        float d2 = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (low)
-        if (!(radius2 >= d2))
+        float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (low)
+        if (!(radius2 >= distSq))
             return 0;
     }
     unsigned edgeIndex = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk28;  // src: GUESS (medium)

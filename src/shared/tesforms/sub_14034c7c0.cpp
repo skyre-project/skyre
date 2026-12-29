@@ -17,7 +17,7 @@ extern "C" bool Script_GetValue(void* outValue, void* data, void* offset, TESObj
 extern "C" bool BGSMessage_IsValidMessageText(const char* fmt);  // 140324370: has format specifiers
 extern "C" void FormatString_27190(BSString* out, const char* fmt, ...);  // 140127190: BSString::SPrintf
 
-extern "C" bool sub_14034c7c0(void* /*unused*/, const u8* data, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, void* /*unused*/, u32* offset, const char* fmt, BSString* out) {
+extern "C" bool sub_14034c7c0(void* /*unused*/, const u8* data, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, void* /*unused*/, u32* offset, const char* fmt, BSString* out) {
     // Argument count is a 16-bit value stored in the compiled script data.
     short count = *reinterpret_cast<const short*>(data + *offset);  // src: GUESS (medium)
     *offset += 2;
@@ -25,7 +25,7 @@ extern "C" bool sub_14034c7c0(void* /*unused*/, const u8* data, TESObjectREFR* a
     memset(args, 0, sizeof(args));
     for (short i = 0; i < count; ++i) {  // src: GUESS (high)
         args[i] = 0;
-        if (!Script_GetValue(&args[i], (void*)data, offset, a3, a4, a5, a6, true))
+        if (!Script_GetValue(&args[i], (void*)data, offset, reference, secondRef, scriptObj, locals, true))
             return false;
     }
     if (BGSMessage_IsValidMessageText(fmt))

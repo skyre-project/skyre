@@ -212,11 +212,12 @@ void UpdateStarText::Destruct() {
 }
 
 // sub_140981940  name: UpdateStarText::UpdateStarText  // src: GUESS (confidence: high) (placement-new of UpdateStarText, sets vtable, copies GFxValue array, caller is UpdatePerkText)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140981940: UpdateStarText constructor
-void* UpdateStarText::Construct_140981940(void* a2__p, void* const* a3) {
+void* UpdateStarText::Construct_140981940(void* a2__p, void* const* targetPtrs /* src: GUESS (low) */) {
     SKD_FN(140981940);
     void* self = (void*)this;
-    const Opaque_140981940_a2* a2 = (const Opaque_140981940_a2*)a2__p;
+    const Opaque_140981940_a2* entryArray = (const Opaque_140981940_a2*)a2__p;
     __assume(self != nullptr);
-    return new (self) UpdateStarText_140981940((const ValueArray*)a2, (RefTarget* const*)a3);
+    return new (self) UpdateStarText_140981940((const ValueArray*)entryArray, (RefTarget* const*)targetPtrs);
 }

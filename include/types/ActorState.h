@@ -70,7 +70,7 @@ struct ActorState : public IMovementState {
     SKD_METHOD char DoSetMoveMode(unsigned short bits /* src: GUESS (medium) */);    // sub_1406e1490
     SKD_METHOD bool DoSetMoveModeBits(uint16_t flags);  // sub_1406e14b0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf);   // sub_1406e1550
-    SKD_METHOD void LoadGame(BGSLoadGameBuffer* a2);    // sub_1406e17f0
+    SKD_METHOD void LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */);    // sub_1406e17f0
     SKD_METHOD unsigned short DoGetMoveMode();          // sub_1406e14f0
 };
 

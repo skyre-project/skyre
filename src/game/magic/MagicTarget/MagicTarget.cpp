@@ -794,12 +794,13 @@ bool MagicTarget::HasMagicEffectWithKeyword(BGSKeyword* keyword /* src: GUESS (m
 }
 
 // sub_1405d1da0  name: MagicTarget::AddTarget  // src: COMMONLIB (vtable slot 0x1: virtual bool AddTarget(AddTargetData& a_targetData))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405d1da0 — actor/package event handler with ref-handle lookup and notification
 bool MagicTarget::AddTarget(void** arData /* name src: FO4_PDB */) {
     SKD_FN(1405d1da0);
     // Bail out early when the target is already handled and the gating checks pass.
-    Struct_1405d1da0_p2* p2 = (Struct_1405d1da0_p2*)*(void**)&((MagicTargetData*)arData)->effect;  // src: GUESS (medium)
-    Struct_1405d1da0_inner* inner = p2->effectSetting;  // src: GUESS (medium)
+    Struct_1405d1da0_p2* effectRecord = (Struct_1405d1da0_p2*)*(void**)&((MagicTargetData*)arData)->effect;  // src: GUESS (medium)
+    Struct_1405d1da0_inner* inner = effectRecord->effectSetting;  // src: GUESS (medium)
     if ((!inner || inner->unkDC != 0) &&
         !((MagicItem*)((MagicTargetData*)arData)->magicItem)->IgnoresResistance() &&
         !((MagicItem*)((MagicTargetData*)arData)->magicItem)->GetNoAbsorb() &&
@@ -811,9 +812,9 @@ bool MagicTarget::AddTarget(void** arData /* name src: FO4_PDB */) {
     if (src) {
         Struct_1405d1da0_inner* innerData = (Struct_1405d1da0_inner*)((Struct_1405d1da0_arData*)*(void**)&((MagicTargetData*)arData)->effect)->unk10;  // src: GUESS (low)
         unsigned h1Tmp;  // src: GUESS (low)
-        unsigned* h1 = src->GetHandle(&h1Tmp);  // src: GUESS (low)
+        unsigned* sourceHandle = src->GetHandle(&h1Tmp);  // src: GUESS (low)
         RefPtr ref1;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h1, &ref1.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(sourceHandle, &ref1.p);
 
         unsigned h2Val;  // src: GUESS (low)
         if (arData[0]) {
@@ -863,6 +864,7 @@ bool MagicTarget::AddTarget(void** arData /* name src: FO4_PDB */) {
 }
 
 // sub_1405d2080  name: MagicTarget::UpdateTarget  // src: LE_MAP (?UpdateTarget@MagicTarget@@QAEXM@Z, LE matcher callgraph pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405d2080: updates active magic effects on a MagicTarget and flushes queued dispel requests
 void MagicTarget::UpdateTarget(float delta) {
     SKD_FN(1405d2080);
@@ -917,14 +919,14 @@ void MagicTarget::UpdateTarget(float delta) {
                         }
 
                         if (!count) {
-                            ListNode* it2 = (ListNode*)((MagicTarget*)target)->GetActiveEffectList();  // src: GUESS (medium) (second scan of target effects)
+                            ListNode* listNode = (ListNode*)((MagicTarget*)target)->GetActiveEffectList();  // src: GUESS (medium) (second scan of target effects)
                             bool found = false;  // src: GUESS (medium) (linked item of type 10 found)
-                            if (it2) {
+                            if (listNode) {
                                 do {
                                     if (found) {
                                         break;
                                     }
-                                    Struct_1405d2080_other* other = (Struct_1405d2080_other*)it2->item;  // src: GUESS (medium) (scanned effect)
+                                    Struct_1405d2080_other* other = (Struct_1405d2080_other*)listNode->item;  // src: GUESS (medium) (scanned effect)
                                     MagicItem* otherItem = (MagicItem*)(other ? other->unk40 : nullptr);  // src: GUESS (medium) (scanned effect's magic item)
                                     if (otherItem &&
                                         (unsigned int)otherItem->GetSpellType() == 10) {
@@ -932,8 +934,8 @@ void MagicTarget::UpdateTarget(float delta) {
                                             found = true;
                                         }
                                     }
-                                    it2 = it2->next;
-                                } while (it2);
+                                    listNode = listNode->next;
+                                } while (listNode);
                             }
 
                             if (!found && magicItem->unk140 != nullptr) {
@@ -1398,18 +1400,19 @@ long long MagicTarget::FindEffect(long long key0 /* src: GUESS (low) */, s64 key
 }
 
 // sub_1405d2da0  name: MagicTarget::FindEffect  // src: FO4_PDB (?FindEffect@MagicTarget@@QEAAPEAVActiveEffect@@W4ArchetypeID@EffectArchetypes@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 3.3)
-char* MagicTarget::FindEffect_1405d2da0(int a2, bool a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+char* MagicTarget::FindEffect_1405d2da0(int archetype /* src: GUESS (medium) */, bool includeInactive /* src: GUESS (medium) */) {
     SKD_FN(1405d2da0);
-    char* a1 = (char*)this;
+    char* magicTarget = (char*)this;
     char* rsi = 0;
-    Struct_1405d2da0_rdi* rdi = (Struct_1405d2da0_rdi*)((MagicTarget*)a1)->GetActiveEffectList();
+    Struct_1405d2da0_rdi* rdi = (Struct_1405d2da0_rdi*)((MagicTarget*)magicTarget)->GetActiveEffectList();
     if (!rdi)
         return 0;
     do {
         if (rsi)
             break;
         Struct_1405d2da0_rbx* rbx = (Struct_1405d2da0_rbx*)rdi->unk00;
-        if (rbx && *(int*)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)rbx)) + 0xC0) == a2 && (a3 || (rbx->unk7C & 0x8000) == 0))
+        if (rbx && *(int*)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)rbx)) + 0xC0) == archetype && (includeInactive || (rbx->unk7C & 0x8000) == 0))
             rsi = (char*)rbx;
         rdi = (Struct_1405d2da0_rdi*)rdi->unk08;
     } while (rdi);

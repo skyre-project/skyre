@@ -149,10 +149,10 @@ extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* a1, bhkSeriali
 
 // sub_1403f9410  name: bhkUnaryAction::~bhkUnaryAction  // src: COMMONLIB (vtable slot 0x0: ~bhkUnaryAction() override)
 // sub_1403f9410: call sub_141090bb0(this); if (flags & 1) sub_1415a743c(this, 0x20); return this
-bhkUnaryAction* bhkUnaryAction::DeletingDtor_1403f9410(unsigned int a2) {
+bhkUnaryAction* bhkUnaryAction::DeletingDtor_1403f9410(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403f9410);
     bhkUnaryAction_dtor_90bb0(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x20u);
     return this;
 }

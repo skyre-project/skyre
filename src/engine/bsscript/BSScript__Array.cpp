@@ -178,33 +178,34 @@ void BSScript__Array::Destruct_14149bce0() {
 }
 
 // sub_14149bd30  name: BSScript::Array::CastToString  // src: LE_MAP (?CastToString@Array@BSScript@@QBEXPADI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Formats an array of elements into a bracketed string "[a, b, ...]" under a spinlock.
-void BSScript__Array::CastToString(char* a2, unsigned int a3, bool a4) {
+void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsigned int capacity /* src: GUESS (medium) */, bool a4) {
     SKD_FN(14149bd30);
-    BSScript__Array* a1 = this;
-    unsigned int rem = a3 - 6;
-    if (a3 > rem) {
-        BSSpinLockGuard lockGuard(*(BSSpinLock*)a1->elementsLock);
+    BSScript__Array* array = this;
+    unsigned int rem = capacity - 6;
+    if (capacity > rem) {
+        BSSpinLockGuard lockGuard(*(BSSpinLock*)array->elementsLock);
 
-        *a2 = '[';
-        char* dst = a2 + 1;
+        *buffer = '[';
+        char* dst = buffer + 1;
         *dst = '\0';
 
-        ScrapPtr buf(a3, 8);
+        ScrapPtr buf(capacity, 8);
         Opaque_14149bd30_tmp* tmp = (Opaque_14149bd30_tmp*)buf.ptr;
 
         bool truncated = false;
         unsigned int i = 0;
-        if ((((Struct_14149bd30_a1_3*)a1)->unk10) > 0) {
+        if ((((Struct_14149bd30_a1_3*)array)->unk10) > 0) {
             do {
                 if (truncated)
                     break;
 
-                BSScript_Variable_CastToString((char*)a1 + ((unsigned long long)(i + 2) << 4), tmp, a3, 1, a4);
+                BSScript_Variable_CastToString((char*)array + ((unsigned long long)(i + 2) << 4), tmp, capacity, 1, a4);
 
                 size_t len = strlen((char*)tmp);
                 unsigned int extra = (i != 0 ? 2u : 0u) + (unsigned int)len;
-                unsigned int limit = (i == (((Struct_14149bd30_a1_3*)a1)->unk10) - 1) ? (rem - 2) : (rem - 7);
+                unsigned int limit = (i == (((Struct_14149bd30_a1_3*)array)->unk10) - 1) ? (rem - 2) : (rem - 7);
                 truncated = extra >= limit;
 
                 if (i != 0) {
@@ -226,12 +227,12 @@ void BSScript__Array::CastToString(char* a2, unsigned int a3, bool a4) {
 
                 ++i;
                 dst += step;
-            } while (i < (((Struct_14149bd30_a1_3*)a1)->unk10));
+            } while (i < (((Struct_14149bd30_a1_3*)array)->unk10));
         }
 
         *(unsigned short*)dst = ']';
-    } else if (a3 != 0) {
-        strcpy_s(a2, a3, asc_14185FC10);
+    } else if (capacity != 0) {
+        strcpy_s(buffer, capacity, asc_14185FC10);
     }
 }
 

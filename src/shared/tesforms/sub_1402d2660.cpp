@@ -149,6 +149,7 @@ __forceinline bool TestBit3(unsigned v) {
 // `ObjPtr a2` by value, MSVC x64 passed the 8-byte dtor-only struct in rdx itself (a2.p = &caller_slot)
 // Returns "keep visiting" in the full eax (retail mov eax,1; sub_1402b8ed0 compares eax == 1): a char return left
 // the refcount xadd result in the upper bits and the cell's ref walk stopped after its first reference
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_1402d2660(Struct_1402d2660_ctx* ctx /* src: GUESS (low) */, Struct_1402d2660_refSlot* refSlot /* src: GUESS (medium) */) {
     ObjPtr held;  // src: GUESS (medium) (scoped ref holder released on return)
     held.p = (char*)refSlot->unk00;
@@ -196,14 +197,14 @@ extern "C" int sub_1402d2660(Struct_1402d2660_ctx* ctx /* src: GUESS (low) */, S
             Mat3x3* xform = (Mat3x3*)refObj->GetOrientation((Struct_1402da3d0*)&tmp);  // src: GUESS (medium) (node transform)
             tmp = *xform;
 
-            float c0 = NiPoint3_UNIT_Y;
-            float c1 = g_BSCubeMapCamera_SetFace_float_4;
-            float c2 = g_BSCubeMapCamera_SetFace_float_5;
+            float localX = NiPoint3_UNIT_Y;
+            float localY = g_BSCubeMapCamera_SetFace_float_4;
+            float localZ = g_BSCubeMapCamera_SetFace_float_5;
 
             Vec3 dir;  // src: GUESS (medium) (light direction after transform)
-            dir.x = tmp.m[0][0] * c0 + tmp.m[0][1] * c1 + tmp.m[0][2] * c2;
-            dir.y = tmp.m[1][0] * c0 + tmp.m[1][1] * c1 + tmp.m[1][2] * c2;
-            dir.z = tmp.m[2][0] * c0 + tmp.m[2][1] * c1 + tmp.m[2][2] * c2;
+            dir.x = tmp.m[0][0] * localX + tmp.m[0][1] * localY + tmp.m[0][2] * localZ;
+            dir.y = tmp.m[1][0] * localX + tmp.m[1][1] * localY + tmp.m[1][2] * localZ;
+            dir.z = tmp.m[2][0] * localX + tmp.m[2][1] * localY + tmp.m[2][2] * localZ;
 
             float scale = TESObjectREFR_GetScale(held.p);  // src: GUESS (high) (TESObjectREFR::GetScale)
             dir.x *= scale;

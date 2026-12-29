@@ -44,6 +44,7 @@ struct Rel {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_140a6d280* sub_140a6ff20(Struct_140a6caa0* self /* src: GUESS (medium) */, Struct_140a6ff20_record* record /* src: GUESS (medium) */) {
     unsigned index = 0;  // src: GUESS (medium) loop index over table entries
     Rel rel = {(char*)record};  // src: GUESS (low) RAII cleanup of record string
@@ -53,13 +54,13 @@ extern "C" Struct_140a6d280* sub_140a6ff20(Struct_140a6caa0* self /* src: GUESS 
                 unsigned char key[0x8];
                 unsigned char recName[0x10];
                 unsigned char s2[0x10];
-            } v15_ff;  // frame_fix: retail frame object v15 (v15,s1,s2), class 14
+            } v15_ff;  // frame_fix: retail frame object v15 (v15,s1,secondName), class 14
             typedef unsigned v15_ff_t[2];
             v15_ff_t& key = *reinterpret_cast<v15_ff_t*>(v15_ff.key);  // src: GUESS (medium) lookup key pair
             typedef StrH s1_ff_t;
             s1_ff_t& recName = *reinterpret_cast<s1_ff_t*>(v15_ff.recName);  // src: GUESS (medium) record name string
             typedef StrH s2_ff_t;
-            s2_ff_t& s2 = *reinterpret_cast<s2_ff_t*>(v15_ff.s2);  // src: GUESS (low) second string
+            s2_ff_t& secondName = *reinterpret_cast<s2_ff_t*>(v15_ff.s2);  // src: GUESS (low) second string
             key[0] = record->unk00;
             key[1] = record->unk04;
             recName.p = nullptr;
@@ -67,11 +68,11 @@ extern "C" Struct_140a6d280* sub_140a6ff20(Struct_140a6caa0* self /* src: GUESS 
             char* src1 = (char*)record->unk08;
             if (!src1) src1 = str_Empty_19;
             BSString_Set_0d710(&recName, src1, 0);
-            s2.p = nullptr;
-            s2.n = 0;
+            secondName.p = nullptr;
+            secondName.n = 0;
             char* src2 = (char*)record->unk18;
             if (!src2) src2 = str_Empty_19;
-            BSString_Set_0d710(&s2, src2, 0);
+            BSString_Set_0d710(&secondName, src2, 0);
             unsigned long long offset = (unsigned long long)index << 7;  // src: GUESS (medium) entries are 0x80 bytes
             Struct_140a6ff20_entry* entry = (Struct_140a6ff20_entry*)(offset + (unsigned long long)((*(void**)&self->unk118)));  // src: GUESS (medium) entry pointer
             const char* entryName = (const char*)entry->unk08;  // src: GUESS (medium) entry name string

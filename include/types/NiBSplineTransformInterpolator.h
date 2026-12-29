@@ -201,7 +201,7 @@ struct NiBSplineTransformInterpolator {
     SKD_METHOD unsigned int CopyMembers(NiBSplineTransformInterpolator* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f7b320
     SKD_METHOD NiBSplineTransformInterpolator* Construct_140f7b710(NiObject* ctorArg1 /* src: GUESS (low) */, int value50 /* src: GUESS (low) */, int value54 /* src: GUESS (low) */, int value58 /* src: GUESS (low) */, NiObject* ctorArg3 /* src: GUESS (low) */); // sub_140f7b710
     SKD_METHOD NiBSplineTransformInterpolator* Construct_140f7b7b0(void* src__p); // sub_140f7b7b0
-    SKD_METHOD NiBSplineTransformInterpolator* Destruct_140f7be60(unsigned int a2); // sub_140f7be60
+    SKD_METHOD NiBSplineTransformInterpolator* Destruct_140f7be60(unsigned int deleteFlags /* src: GUESS (high) */); // sub_140f7be60
     SKD_METHOD void* Construct_140f7b600();             // sub_140f7b600
     static SKD_METHOD void* Create();                   // sub_140f7bd60
     SKD_METHOD uint32_t GetControlHandle_140f7bd00(uint16_t index); // sub_140f7bd00

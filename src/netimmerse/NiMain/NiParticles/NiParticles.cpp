@@ -341,19 +341,20 @@ NiParticles* NiParticles::DeletingDtor(unsigned int freeMemory /* src: GUESS (me
 }
 
 // sub_140f04cc0  name: NiParticles::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f04cc0: NiParticles::CreateClone
-void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* a2) {
+void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: GUESS (medium) */) {
     SKD_FN(140f04cc0);
-    NiParticles* a1 = (NiParticles*)this;
+    NiParticles* source = (NiParticles*)this;
     TagScope tag(0x3D);
 
     Struct_140f04cc0_clone* clone = (Struct_140f04cc0_clone*)(new NiParticles_140f04cc0());
-    BSGeometry_CopyMembers(a1, clone, a2);
+    BSGeometry_CopyMembers(source, clone, cloneContext);
 
-    clone->unk160 = a1->farFadeBegin;
-    clone->unk162 = a1->farFadeEnd;
-    clone->unk164 = a1->nearFadeBegin;
-    clone->unk166 = a1->nearFadeEnd;
+    clone->unk160 = source->farFadeBegin;
+    clone->unk162 = source->farFadeEnd;
+    clone->unk164 = source->nearFadeBegin;
+    clone->unk166 = source->nearFadeEnd;
 
     Opaque_140f04cc0_oldData* oldData = (Opaque_140f04cc0_oldData*)clone->unk138;
     if (oldData) {
@@ -361,11 +362,11 @@ void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* a2) {
         (*(void (**)(void*, void*))(*(char**)mgr + 0x90))(mgr, oldData);
     }
 
-    void* srcData = (*(void**)&a1->rendererData);
+    void* srcData = (*(void**)&source->rendererData);
     if (srcData) {
         void* mgr = IRendererResourceManager_pInstance;
         (*(void (**)(void*, void*))(*(char**)mgr + 0x88))(mgr, srcData);
-        clone->unk138 = (*(void**)&a1->rendererData);
+        clone->unk138 = (*(void**)&source->rendererData);
     }
 
     return clone;
@@ -393,16 +394,16 @@ NiParticles* NiParticles::CreateObject() {
 }
 
 // sub_140f055e0  name: NiParticles::UpdateGlobalEmissionScale  // src: FO4_PDB (NiParticles::UpdateGlobalEmissionScale, exact hash of the masked bytes, unique on both sides)
-// sub_140f055e0: swap DAT_14331d858 with 0 (atomic); store (a1/old)^2 into DAT_1420cf0b0, or 1.0f when old <= a1.
+// sub_140f055e0: swap DAT_14331d858 with 0 (atomic); store (targetCount/old)^2 into DAT_1420cf0b0, or 1.0f when old <= targetCount.
 // static
-void NiParticles::UpdateGlobalEmissionScale(unsigned int a1 /* src: GUESS (low) */) {
+void NiParticles::UpdateGlobalEmissionScale(unsigned int targetCount /* src: GUESS (low) */) {
     SKD_FN(140f055e0);
     // Atomically take the counter value and reset it to 0.
     unsigned int old = (unsigned int)_InterlockedExchange(NiParticles_uiParticlesUpdatedThisFrameS, 0);  // src: GUESS (medium)
-    if (old <= a1) {
+    if (old <= targetCount) {
         NiParticles_fGlobalEmissionScaleS[0] = 1.0f;
     } else {
-        float ratio = (float)(long long)a1 / (float)(long long)old;  // src: GUESS (medium)
+        float ratio = (float)(long long)targetCount / (float)(long long)old;  // src: GUESS (medium)
         NiParticles_fGlobalEmissionScaleS[0] = ratio * ratio;
     }
 }

@@ -265,7 +265,7 @@ struct Hazard : public TESObjectREFR {
     SKD_METHOD void KillNow();                          // sub_1407eec00
     SKD_METHOD char CheckInit3D();                      // sub_1407eec90
     SKD_METHOD void Kill();                             // sub_1407edef0
-    SKD_METHOD void SetActorCause_1407ee740(unsigned int* a2); // sub_1407ee740
+    SKD_METHOD void SetActorCause_1407ee740(unsigned int* causeHandle /* src: GUESS (medium) */); // sub_1407ee740
     SKD_METHOD long long AttachLight();                 // sub_1407ee770
     static SKD_METHOD void QueuedClear(ShaderReferenceEffect* self); // sub_1407ee940
     SKD_METHOD long long FindTargets();                 // sub_1407eeab0

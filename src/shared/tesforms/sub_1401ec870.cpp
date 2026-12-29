@@ -16,14 +16,14 @@ struct Struct_1401ec870_self {
 static_assert(sizeof(Struct_1401ec870_self) == 0x20, "Struct_1401ec870_self layout");
 }
 extern "C" void TESModelTextureSwap_InitItem(TESModelTextureSwap*, void*);  // 1401ed110
-extern "C" void sub_1401ec870(Struct_1401ec870_self* self, BGSHeadPart* p2 /* src: GUESS (low) */) {
+extern "C" void sub_1401ec870(Struct_1401ec870_self* self, BGSHeadPart* headPart /* src: GUESS (low) */) {
     // count at +0x18, entry array pointer at +8
     if (self->unk18 != 0) {
         char* entries = (char*)self->unk08;  // src: GUESS (medium)
         s64 byteOffset = 0;  // src: GUESS (high)
         unsigned long long remaining = self->unk18;  // src: GUESS (medium)
         do {
-            TESModelTextureSwap_InitItem((TESModelTextureSwap*)*(void**)(entries + byteOffset), p2);
+            TESModelTextureSwap_InitItem((TESModelTextureSwap*)*(void**)(entries + byteOffset), headPart);
             byteOffset += 8;
             remaining--;
         } while (remaining != 0);

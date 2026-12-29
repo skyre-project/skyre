@@ -8,5 +8,5 @@
 
 struct CombatPathT;  // classhdr: method type
 struct CombatPathDestinationNone {
-    SKD_METHOD void* SetupRequest(CombatPathT* a2 /* src: GUESS (medium) */); // sub_1408db820
+    SKD_METHOD void* SetupRequest(CombatPathT* pathOwner /* src: GUESS (medium) */); // sub_1408db820
 };

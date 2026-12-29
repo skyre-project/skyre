@@ -165,7 +165,7 @@ struct NiTransformInterpolator : public NiKeyBasedInterpolator {
     static SKD_METHOD NiTransformInterpolator* CreateObject(); // sub_140f63620
     SKD_METHOD uint16_t GetKeyCount_140f63a90(uint16_t channel /* src: GUESS (medium) */); // sub_140f63a90
     SKD_METHOD uint32_t GetKeyType_140f63ae0(uint16_t index); // sub_140f63ae0
-    SKD_METHOD unsigned int GetKeyContent_140f63b30(uint16_t a2); // sub_140f63b30
+    SKD_METHOD unsigned int GetKeyContent_140f63b30(uint16_t keyCode /* src: GUESS (medium) */); // sub_140f63b30
     static SKD_METHOD void* Create();                   // sub_140f64340
 };
 

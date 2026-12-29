@@ -227,16 +227,17 @@ extern "C" float GetAspectRatioAdjustedValue_703b0(void*);  // 1411703b0
 extern "C" float GetAspectRatioAdjustedValue_70400(void*);  // 141170400
 
 // sub_140993880  name: LocalMapMenu::ResetMarkers  // src: LE_MAP (?ResetMarkers@LocalMapMenu@@QAEXXZ, matched by unique string "PlayerLocationMarkerType")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_140993880 (MapMenu marker list rebuild and GFx array update).
 void LocalMapMenu::ResetMarkers() {
     SKD_FN(140993880);
-    LocalMapMenu* a1 = this;
+    LocalMapMenu* menu = this;
     int stateBits = 0;
     u64 tmpSlot = 0;
 
-    char** arr = *(char***)a1;
+    char** arr = *(char***)menu;
     if (arr) {
-        unsigned int count = a1->markerCount;
+        unsigned int count = menu->markerCount;
         if (count) {
             u64 rem = count;
             char** cur = arr;
@@ -251,19 +252,19 @@ void LocalMapMenu::ResetMarkers() {
                 --rem;
             } while (rem);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)a1);
-        a1->markerCount = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)menu);
+        menu->markerCount = 0;
     }
 
-    if ((a1->markerDataType & 0x8F) == 7) {
-        GFxValue_ObjectInterface_RemoveElements(a1->markerDataInterface, (char*)a1->unk28, 0, -1);
+    if ((menu->markerDataType & 0x8F) == 7) {
+        GFxValue_ObjectInterface_RemoveElements(menu->markerDataInterface, (char*)menu->unk28, 0, -1);
     }
 
-    if (!a1->isLocalMapShown)
+    if (!menu->isLocalMapShown)
         return;
-    if (!a1->movieView)
+    if (!menu->movieView)
         return;
-    if (((a1->mapClipType & 0x8F) - 6) > 2)
+    if (((menu->mapClipType & 0x8F) - 6) > 2)
         return;
 
     ListNode* listHead = nullptr;
@@ -389,9 +390,9 @@ void LocalMapMenu::ResetMarkers() {
                     LocalMapMenu_CollectCellMarkers(&cell2->unk90, &pCtx);
                     UnlockSpin((char*)lockGuard2);
 
-                    ListNode* h2 = listHead;
-                    ListNode* it = h2 ? h2->next : nullptr;
-                    if (it != h2) {
+                    ListNode* keepHead = listHead;
+                    ListNode* it = keepHead ? keepHead->next : nullptr;
+                    if (it != keepHead) {
                         float negMask = kMask_AllS_copy3;
                         float scaleFactor = kFloat_0p01_copy3;
                         do {
@@ -445,7 +446,7 @@ void LocalMapMenu::ResetMarkers() {
                                 if (keep) {
                                     unsigned int handleOut = 0;
                                     unsigned int* pHandle = ((TESObjectREFR*)refr)->GetHandle(&handleOut);
-                                    BSTArray_AppendAndInit((char*)a1, (int*)pHandle, 0, 1);
+                                    BSTArray_AppendAndInit((char*)menu, (int*)pHandle, 0, 1);
                                 }
                             }
                             it = it->next;
@@ -464,15 +465,15 @@ void LocalMapMenu::ResetMarkers() {
     }
 
     {
-        ListNode* h3 = listHead;
-        ListNode* it = h3 ? h3->next : nullptr;
-        while (it != h3) {
+        ListNode* fallbackHead = listHead;
+        ListNode* it = fallbackHead ? fallbackHead->next : nullptr;
+        while (it != fallbackHead) {
             TESObjectREFR* refr = (TESObjectREFR*)it->refr;
             if (refr) {
                 unsigned int handleOut = 0;
                 unsigned int* pHandle = refr->GetHandle(&handleOut);
-                BSTArray_AppendAndInit((char*)a1, (int*)pHandle, 0, 1);
-                h3 = listHead;
+                BSTArray_AppendAndInit((char*)menu, (int*)pHandle, 0, 1);
+                fallbackHead = listHead;
             }
             it = it->next;
         }
@@ -482,21 +483,21 @@ after_markers:
     sub_140995be0((char**)&listHead);
 
     char* str1 = sPlayerSetMarkerName;
-    unsigned int id1 = BSUntypedPointerHandle_16_10_hNull;
+    unsigned int markerHandle = BSUntypedPointerHandle_16_10_hNull;
     void* heapFunc1[2];
     heapFunc1[0] = &vtbl_1417e16e8;
-    heapFunc1[1] = a1;
-    unsigned int idx1 = BSTArrayBase_AddUninitialized(&a1->markerCount, (IAllocatorFunctor*)heapFunc1, a1->unk08, 0x38);
+    heapFunc1[1] = menu;
+    unsigned int idx1 = BSTArrayBase_AddUninitialized(&menu->markerCount, (IAllocatorFunctor*)heapFunc1, menu->unk08, 0x38);
     heapFunc1[0] = &vtbl_1417e1408;
     if (idx1 != 0xFFFFFFFF) {
-        char* elem = *(char**)a1 + 0x38ULL * idx1;
-        unsigned int tmpId = id1;
+        char* elem = *(char**)menu + 0x38ULL * idx1;
+        unsigned int tmpId = markerHandle;
         sub_140999200(elem, &tmpId, 2, 1, str1);
     }
 
     int dummyOut[2];
-    sub_140999c60(dummyOut, (long long*)a1);
-    MapMenu_AddMarkersWithoutDuplicates((TargetList*)a1, (InputArray*)(g_pPlayer + 0x590), 1);
+    sub_140999c60(dummyOut, (long long*)menu);
+    MapMenu_AddMarkersWithoutDuplicates((TargetList*)menu, (InputArray*)(g_pPlayer + 0x590), 1);
 
     FullNameObj fnSrc;
     MapMarkerData_ctor(&fnSrc);
@@ -514,30 +515,30 @@ after_markers:
         fnCopy.w12 = fnSrc.w12;
         tmpSlot = (u64)&fnCopy;
 
-        int id2 = hPlayer;
+        int playerHandle = hPlayer;
         void* heapFunc2[2];
         heapFunc2[0] = &vtbl_1417e16e8;
-        heapFunc2[1] = a1;
-        unsigned int idx2 = BSTArrayBase_AddUninitialized(&a1->markerCount, (IAllocatorFunctor*)heapFunc2, a1->unk08, 0x38);
+        heapFunc2[1] = menu;
+        unsigned int idx2 = BSTArrayBase_AddUninitialized(&menu->markerCount, (IAllocatorFunctor*)heapFunc2, menu->unk08, 0x38);
         heapFunc2[0] = &vtbl_1417e1408;
         if (idx2 != 0xFFFFFFFF) {
             char buf[272];
             TESFullName* res = TESFullName_ctor_95970(buf, &fnCopy);
-            char* elem = *(char**)a1 + 0x38ULL * idx2;
-            int tmpId2 = id2;
+            char* elem = *(char**)menu + 0x38ULL * idx2;
+            int tmpId2 = playerHandle;
             sub_140999120(elem, &tmpId2, res, 3);
             ((MapMarkerData*)res)->Destruct();
         }
     }
 
-    if ((a1->markerDataType & 0x8F) == 7) {
-        unsigned int total = a1->markerCount;
-        GFxValue_ObjectInterface_SetArraySize((long long)a1->markerDataInterface, a1->unk28, total * 3);
+    if ((menu->markerDataType & 0x8F) == 7) {
+        unsigned int total = menu->markerCount;
+        GFxValue_ObjectInterface_SetArraySize((long long)menu->markerDataInterface, menu->unk28, total * 3);
         unsigned int i = 0;
-        if (a1->markerCount) {
+        if (menu->markerCount) {
             unsigned int slotIdx = 2;
             do {
-                Struct_140993880_elem* elem = (Struct_140993880_elem*)(*(char**)a1 + 0x38ULL * i);
+                Struct_140993880_elem* elem = (Struct_140993880_elem*)(*(char**)menu + 0x38ULL * i);
                 char** pName = (char**)sub_14099a4d0((char*)elem);
                 char* nameStr = SkipIDTagPrefix(pName);
 
@@ -545,7 +546,7 @@ after_markers:
                 vName.unk0 = nullptr;
                 vName.type = 4;
                 vName.str = nameStr;
-                GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, slotIdx - 2, (__int64)&vName);
+                GFxValue_ObjectInterface_SetElement((long long*)menu->markerDataInterface, menu->unk28, slotIdx - 2, (__int64)&vName);
                 if (vName.type & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(vName.unk0, (char*)&vName, (int*)vName.raw);
                 }
@@ -555,7 +556,7 @@ after_markers:
                 vType.unk0 = nullptr;
                 vType.type = 3;
                 vType.num = mType;
-                GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, slotIdx - 1, (__int64)&vType);
+                GFxValue_ObjectInterface_SetElement((long long*)menu->markerDataInterface, menu->unk28, slotIdx - 1, (__int64)&vType);
                 if (vType.type & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(vType.unk0, (char*)&vType, (int*)vType.raw);
                 }
@@ -565,40 +566,40 @@ after_markers:
                 vFlag.unk0 = nullptr;
                 vFlag.type = 2;
                 vFlag.b = flag;
-                GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, slotIdx, (__int64)&vFlag);
+                GFxValue_ObjectInterface_SetElement((long long*)menu->markerDataInterface, menu->unk28, slotIdx, (__int64)&vFlag);
                 if (vFlag.type & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(vFlag.unk0, (char*)&vFlag, (int*)vFlag.raw);
                 }
 
                 ++i;
                 slotIdx += 3;
-            } while (i < a1->markerCount);
+            } while (i < menu->markerCount);
         }
     }
 
     GFxVal vNumMarkers;
     vNumMarkers.unk0 = nullptr;
     vNumMarkers.type = 3;
-    vNumMarkers.num = a1->markerCount;
+    vNumMarkers.num = menu->markerCount;
     GFxValue_ObjectInterface_Invoke(
-        (void**)a1->mapClipInterface,
-        a1->mapClipObject,
+        (void**)menu->mapClipInterface,
+        menu->mapClipObject,
         0,
         "SetNumMarkers",
         (char*)&vNumMarkers,
         1,
-        (a1->mapClipType & 0x8F) == 8);
+        (menu->mapClipType & 0x8F) == 8);
 
     GFxVal vPlayerLoc;
     vPlayerLoc.unk0 = nullptr;
     vPlayerLoc.type = 3;
     vPlayerLoc.num = kDouble_66;
     GFxValue_ObjectInterface_SetMember(
-        (void**)a1->mapClipInterface,
-        a1->mapClipObject,
+        (void**)menu->mapClipInterface,
+        menu->mapClipObject,
         "PlayerLocationMarkerType",
         &vPlayerLoc,
-        (a1->mapClipType & 0x8F) == 8);
+        (menu->mapClipType & 0x8F) == 8);
     if (vPlayerLoc.type & 0x40) {
         GFxValue_ObjectInterface_ObjectRelease(vPlayerLoc.unk0, (char*)&vPlayerLoc, (int*)vPlayerLoc.raw);
     }

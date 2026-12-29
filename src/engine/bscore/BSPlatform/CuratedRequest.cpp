@@ -89,11 +89,12 @@ struct CuratedRequest_14135a930 : RequestBase {
 }
 
 // sub_14135a930  name: CuratedRequest::CuratedRequest  // src: GUESS (confidence: medium) (placement-new of CuratedRequest; builds "/ugcmods/v2/curated" request and adds hardware_platforms ar)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14135a930: builds a "/ugcmods/v2/curated" request and attaches hardware_platforms JSON array
 void* CuratedRequest::Construct_14135a930(void* a2__p) {
     SKD_FN(14135a930);
-    void* a1 = (void*)this;
-    CuratedInput* a2 = (CuratedInput*)a2__p;
-    __assume(a1 != nullptr);
-    return new (a1) CuratedRequest_14135a930(a2);
+    void* self = (void*)this;
+    CuratedInput* input = (CuratedInput*)a2__p;
+    __assume(self != nullptr);
+    return new (self) CuratedRequest_14135a930(input);
 }

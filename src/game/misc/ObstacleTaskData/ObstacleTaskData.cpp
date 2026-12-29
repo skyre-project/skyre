@@ -469,6 +469,7 @@ char ObstacleTaskData::AddOperation(Struct_1404cdfb0* key /* src: GUESS (high) *
 }
 
 // sub_1404d5d20  name: ObstacleTaskData::Process  // src: LE_MAP (?Process@ObstacleTaskData@@UAEXXZ, matched by vtable slot 0x2 of ObstacleTaskData; was: ObstacleTaskData::Process (src: FNV_XBOX_PDB))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404d5d20: rebuilds an obstacle task's per-entry results.  Under alloc tag 0x4f: fetches the owner's
 // path object (sub_1411eaa10 -> +0x30), creates a fresh 0x140-byte helper (kept as a refcounted pointer at
 // +0x38), sorts the 24-byte entry array (+0x40, size +0x50) and re-evaluates every entry by kind
@@ -480,8 +481,8 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
     if (BSNavmeshInfo_GetNavMesh((char*)this->info, (char**)&this->srcMesh)) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* v30 = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);  // src: GUESS (low)
-        Struct_1404d5d20_helper* helper = (Struct_1404d5d20_helper*)(v30 ? (char*)NavMesh_ctor(v30) : 0);  // src: GUESS (medium)
+        char* scratchRef = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);  // src: GUESS (low)
+        Struct_1404d5d20_helper* helper = (Struct_1404d5d20_helper*)(scratchRef ? (char*)NavMesh_ctor(scratchRef) : 0);  // src: GUESS (medium)
         Struct_1404d5d20_newRef* newRef = (Struct_1404d5d20_newRef*)(helper ? (char*)&helper->unk28 : 0);  // src: GUESS (medium)
         char* oldRef = (char*)this->newNavMesh;  // src: GUESS (medium)
         if ((char*)newRef != oldRef) {
@@ -491,12 +492,12 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
             if (oldRef)
                 relObj(oldRef, offsetof(NiRefObject, _refCount));
         }
-        char* p30 = (char*)this->srcMesh;  // src: GUESS (low)
-        char* p38 = (char*)this->newNavMesh;  // src: GUESS (low)
-        Struct_1404d5d20_pathRef* pathRef = (Struct_1404d5d20_pathRef*)(p38 ? p38 - 0x28 : 0);  // src: GUESS (medium)
+        char* sourceMesh = (char*)this->srcMesh;  // src: GUESS (low)
+        char* targetMesh = (char*)this->newNavMesh;  // src: GUESS (low)
+        Struct_1404d5d20_pathRef* pathRef = (Struct_1404d5d20_pathRef*)(targetMesh ? targetMesh - 0x28 : 0);  // src: GUESS (medium)
         if (pathRef)
             _InterlockedIncrement((volatile long*)&pathRef->unk30);
-        NavMesh_CopyFrom(p30 ? p30 - 0x28 : 0, (char**)&pathRef);
+        NavMesh_CopyFrom(sourceMesh ? sourceMesh - 0x28 : 0, (char**)&pathRef);
         unsigned entryCount = this->operations.size;  // src: GUESS (medium)
         if (entryCount > 1)
             QuickSortRecords_d65d0((long long*)&this->operations, ObstacleTaskData_SortOperationsFunction, 0, entryCount - 1);
@@ -520,13 +521,13 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
             case 0x30: {
                 Struct_1404d5680_entries* owner = entry->unk00;  // src: GUESS (medium)
                 PathingDoor* formRef = Pathing_MakePathingDoor(Pathing_pInstance, ((Struct_1404d5d20_unk10*)owner->unk10)->unk10);  // src: GUESS (medium)
-                v30 = (char*)formRef;
+                scratchRef = (char*)formRef;
                 if (formRef)
                     _InterlockedIncrement((volatile long*)&formRef->_refCount);
-                ok = BSNavmesh_AddClosedDoor(this->newNavMesh, &v30, (char*)(*(void**)&this->operations) + off);
+                ok = BSNavmesh_AddClosedDoor(this->newNavMesh, &scratchRef, (char*)(*(void**)&this->operations) + off);
                 ((Struct_1404d5d20_unk40*)((char*)(*(void**)&this->operations) + off))->unk0C = (ok == 0);
-                if (v30)
-                    relObj(v30, offsetof(NiRefObject, _refCount));
+                if (scratchRef)
+                    relObj(scratchRef, offsetof(NiRefObject, _refCount));
                 continue;
             }
             case 0x40: {

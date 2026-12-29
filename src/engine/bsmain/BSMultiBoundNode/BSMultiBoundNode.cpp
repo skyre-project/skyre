@@ -339,8 +339,9 @@ long long BSMultiBoundNode::UpdateWorldBound_140ff2f50() {
 }
 
 // sub_140ff3080  name: BSMultiBoundNode::UpdateDownwardPass  // src: COMMONLIB (vtable slot 0x2c: void UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstructed: builds a transform block from a1 fields, dispatches vcalls, calls sub_140ee24d0, updates flags at a1+0x30.
-int BSMultiBoundNode::UpdateDownwardPass_140ff3080(NiUpdateData* ctx /* src: GUESS (medium) */, unsigned arg2 /* src: GUESS (low) */) {
+int BSMultiBoundNode::UpdateDownwardPass_140ff3080(NiUpdateData* ctx /* src: GUESS (medium) */, unsigned passFlags /* src: GUESS (low) */) {
     SKD_FN(140ff3080);
     // Block handed to the bound shape's vcall at +0x170: two quaternion-like rows plus a tail.
     struct Blk {
@@ -355,37 +356,37 @@ int BSMultiBoundNode::UpdateDownwardPass_140ff3080(NiUpdateData* ctx /* src: GUE
         BSMultiBoundShape* boundShape = multiBound->data;  // src: GUESS (medium)
         if (boundShape) {
             if (((ctx->flags >> 3) & 1) == 0) {
-                float f88 = this->world.rotate.entry[1][0];  // src: GUESS (low)
+                float rotateBA = this->world.rotate.entry[1][0];  // src: GUESS (low)
                 float fA0 = this->world.translate.x;  // src: GUESS (low)
                 float fA8 = this->world.translate.z;  // src: GUESS (low)
                 float fA4 = this->world.translate.y;  // src: GUESS (low)
                 float f7C = this->world.rotate.entry[0][0];  // src: GUESS (low)
                 float f8C = this->world.rotate.entry[1][1];  // src: GUESS (low)
-                float f98 = this->world.rotate.entry[2][1];  // src: GUESS (low)
-                float f80 = this->world.rotate.entry[0][1];  // src: GUESS (low)
-                float f90 = this->world.rotate.entry[1][2];  // src: GUESS (low)
+                float rotateCB = this->world.rotate.entry[2][1];  // src: GUESS (low)
+                float rotateAB = this->world.rotate.entry[0][1];  // src: GUESS (low)
+                float rotateBC = this->world.rotate.entry[1][2];  // src: GUESS (low)
                 float f9C = this->world.rotate.entry[2][2];  // src: GUESS (low)
-                float f84 = this->world.rotate.entry[0][2];  // src: GUESS (low)
-                float f94 = this->world.rotate.entry[2][0];  // src: GUESS (low)
+                float rotateAC = this->world.rotate.entry[0][2];  // src: GUESS (low)
+                float rotateCA = this->world.rotate.entry[2][0];  // src: GUESS (low)
                 float invScale = 1.0f / this->world.scale;  // src: GUESS (medium)
                 blk.q0[0] = f7C;
-                blk.q0[1] = f88;
-                blk.q0[2] = f94;
-                blk.q0[3] = f80;
+                blk.q0[1] = rotateBA;
+                blk.q0[2] = rotateCA;
+                blk.q0[3] = rotateAB;
                 blk.q1[0] = f8C;
-                blk.q1[1] = f98;
-                blk.q1[2] = f84;
-                blk.q1[3] = f90;
+                blk.q1[1] = rotateCB;
+                blk.q1[2] = rotateAC;
+                blk.q1[3] = rotateBC;
                 blk.tail[0] = f9C;
-                blk.tail[1] = -((((fA4 * f88) + (fA0 * f7C)) + (fA8 * f94)) * invScale);
-                blk.tail[2] = -((((fA4 * f8C) + (fA0 * f80)) + (fA8 * f98)) * invScale);
-                blk.tail[3] = -((((fA4 * f90) + (fA0 * f84)) + (fA8 * f9C)) * invScale);
+                blk.tail[1] = -((((fA4 * rotateBA) + (fA0 * f7C)) + (fA8 * rotateCA)) * invScale);
+                blk.tail[2] = -((((fA4 * f8C) + (fA0 * rotateAB)) + (fA8 * rotateCB)) * invScale);
+                blk.tail[3] = -((((fA4 * rotateBC) + (fA0 * rotateAC)) + (fA8 * f9C)) * invScale);
                 blk.tail[4] = invScale;
                 boundShape->MoveToWorld(&blk);
             }
         }
     }
-    this->NiNode::UpdateDownwardPass(ctx, arg2);
+    this->NiNode::UpdateDownwardPass(ctx, passFlags);
     BSMultiBound* multiBoundPost = this->multiBound;  // src: GUESS (medium)
     if (multiBoundPost) {
         BSMultiBoundShape* boundShapePost = multiBoundPost->data;  // src: GUESS (medium)

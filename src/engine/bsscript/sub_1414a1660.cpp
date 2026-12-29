@@ -65,64 +65,65 @@ struct TypeObj {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1414a1660(TypeObj** lhs /* src: GUESS (medium) */, TypeObj** rhs /* src: GUESS (medium) */) {
-    TypeObj* p1 = *lhs;
-    if (!p1)
+    TypeObj* lhsHead = *lhs;
+    if (!lhsHead)
         return *rhs == nullptr;  // src: GUESS (low)
     if (!*rhs)
         return false;
 
     Opaque_1414a1660_tmp1* tmp1;
     Opaque_1414a1660_tmp2* tmp2;
-    Struct_1414a1660_r1* r2 = (Struct_1414a1660_r1*)((*(void***(__fastcall**)(TypeObj*, void**))((char*)((*rhs)->vtbl) + 0x20))(*rhs, (void**)&tmp1));  // src: GUESS (low)
-    Struct_1414a1660_r1* r1 = (Struct_1414a1660_r1*)((*(void***(__fastcall**)(TypeObj*, void**))((char*)(p1->vtbl) + 0x20))(p1, (void**)&tmp2));
-    if (r2->unk00 != r1->unk00)
+    Struct_1414a1660_r1* rhsRec = (Struct_1414a1660_r1*)((*(void***(__fastcall**)(TypeObj*, void**))((char*)((*rhs)->vtbl) + 0x20))(*rhs, (void**)&tmp1));  // src: GUESS (low)
+    Struct_1414a1660_r1* lhsRec = (Struct_1414a1660_r1*)((*(void***(__fastcall**)(TypeObj*, void**))((char*)(lhsHead->vtbl) + 0x20))(lhsHead, (void**)&tmp2));
+    if (rhsRec->unk00 != lhsRec->unk00)
         return false;
 
-    TypeObj* q2 = *rhs;  // src: GUESS (low)
-    unsigned int c1 = (*(unsigned int(__fastcall**)(TypeObj*))((char*)((*lhs)->vtbl) + 0x28))(*lhs);
-    if (c1 != (*(unsigned int(__fastcall**)(TypeObj*))((char*)(q2->vtbl) + 0x28))(q2))
+    TypeObj* rhsHandle = *rhs;  // src: GUESS (low)
+    unsigned int lhsCount = (*(unsigned int(__fastcall**)(TypeObj*))((char*)((*lhs)->vtbl) + 0x28))(*lhs);
+    if (lhsCount != (*(unsigned int(__fastcall**)(TypeObj*))((char*)(rhsHandle->vtbl) + 0x28))(rhsHandle))
         return false;
 
-    TypeObj* q3 = *rhs;  // src: GUESS (low)
-    uint8_t f1 = (*(uint8_t(__fastcall**)(TypeObj*))((char*)((*lhs)->vtbl) + 0x40))(*lhs);
-    if (f1 != (*(uint8_t(__fastcall**)(TypeObj*))((char*)(q3->vtbl) + 0x40))(q3))
+    TypeObj* rhsFlagObj = *rhs;  // src: GUESS (low)
+    uint8_t lhsFlag = (*(uint8_t(__fastcall**)(TypeObj*))((char*)((*lhs)->vtbl) + 0x40))(*lhs);
+    if (lhsFlag != (*(uint8_t(__fastcall**)(TypeObj*))((char*)(rhsFlagObj->vtbl) + 0x40))(rhsFlagObj))
         return false;
 
-    TypeObj* q4 = *rhs;  // src: GUESS (low)
-    uint8_t g1 = (*(uint8_t(__fastcall**)(TypeObj*))((char*)((*lhs)->vtbl) + 0x48))(*lhs);
-    if (g1 != (*(uint8_t(__fastcall**)(TypeObj*))((char*)(q4->vtbl) + 0x48))(q4))
+    TypeObj* rhsOptObj = *rhs;  // src: GUESS (low)
+    uint8_t lhsOption = (*(uint8_t(__fastcall**)(TypeObj*))((char*)((*lhs)->vtbl) + 0x48))(*lhs);
+    if (lhsOption != (*(uint8_t(__fastcall**)(TypeObj*))((char*)(rhsOptObj->vtbl) + 0x48))(rhsOptObj))
         return false;
 
     bool eq = true;
     for (unsigned int i = 0; i < (*(unsigned int(__fastcall**)(TypeObj*))((char*)((*lhs)->vtbl) + 0x28))(*lhs); ++i) {
-        FixedStr s1;
-        FixedStr s2;
-        uint64_t v1 = 0;
-        uint64_t v2 = 0;
-        (*(void(__fastcall**)(TypeObj*, unsigned int, void**, uint64_t*))((char*)((*lhs)->vtbl) + 0x30))(*lhs, i, &s1.data, &v1);
-        (*(void(__fastcall**)(TypeObj*, unsigned int, void**, uint64_t*))((char*)((*rhs)->vtbl) + 0x30))(*rhs, i, &s2.data, &v2);
-        eq = (s1.data == s2.data && v2 == v1);
+        FixedStr lhsStr;
+        FixedStr rhsStr;
+        uint64_t lhsPayload = 0;
+        uint64_t rhsPayload = 0;
+        (*(void(__fastcall**)(TypeObj*, unsigned int, void**, uint64_t*))((char*)((*lhs)->vtbl) + 0x30))(*lhs, i, &lhsStr.data, &lhsPayload);
+        (*(void(__fastcall**)(TypeObj*, unsigned int, void**, uint64_t*))((char*)((*rhs)->vtbl) + 0x30))(*rhs, i, &rhsStr.data, &rhsPayload);
+        eq = (lhsStr.data == rhsStr.data && rhsPayload == lhsPayload);
         if (!eq)
             return eq;
     }
 
     if (eq && !(*(uint8_t(__fastcall**)(TypeObj*))((char*)((*lhs)->vtbl) + 0x40))(*lhs)) {
-        TypeObj* o1 = *lhs;
-        TypeObj* o2 = *rhs;  // src: GUESS (low)
-        int n2 = (int)o2->endIdx - (int)o2->startIdx;
-        int n1 = (int)o1->endIdx - (int)o1->startIdx;
-        eq = (n1 == n2);
+        TypeObj* lhsObj = *lhs;
+        TypeObj* rhsObj = *rhs;  // src: GUESS (low)
+        int rhsSpan = (int)rhsObj->endIdx - (int)rhsObj->startIdx;
+        int lhsSpan = (int)lhsObj->endIdx - (int)lhsObj->startIdx;
+        eq = (lhsSpan == rhsSpan);
         unsigned int j = 0;
-        if (n1 == n2) {
-            while (j < (unsigned int)o1->endIdx - (unsigned int)o1->startIdx) {
-                FixedStr s1;
-                FixedStr s2;
+        if (lhsSpan == rhsSpan) {
+            while (j < (unsigned int)lhsObj->endIdx - (unsigned int)lhsObj->startIdx) {
+                FixedStr lhsStr;
+                FixedStr rhsStr;
 
-                unsigned int idx1 = (unsigned int)o1->startIdx + j;
-                void** e1;
-                if (idx1 < (unsigned int)o1->endIdx) {
-                    e1 = (void**)(o1->entries + ((uint64_t)idx1 << 4));
+                unsigned int idx1 = (unsigned int)lhsObj->startIdx + j;
+                void** lhsEntry;
+                if (idx1 < (unsigned int)lhsObj->endIdx) {
+                    lhsEntry = (void**)(lhsObj->entries + ((uint64_t)idx1 << 4));
                 } else {
                     if (BSScript_Internal_StackIndexMap_GetIndex_guard > boot_tls2a08) {
                         crt_Init_thread_header(&BSScript_Internal_StackIndexMap_GetIndex_guard);
@@ -133,15 +134,15 @@ extern "C" bool sub_1414a1660(TypeObj** lhs /* src: GUESS (medium) */, TypeObj**
                             crt_Init_thread_footer(&BSScript_Internal_StackIndexMap_GetIndex_guard);
                         }
                     }
-                    e1 = &BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString;
+                    lhsEntry = &BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString;
                 }
-                s1.assign(e1);
-                Opaque_1414a1660_val1* val1 = (Opaque_1414a1660_val1*)e1[1];
+                lhsStr.assign(lhsEntry);
+                Opaque_1414a1660_val1* val1 = (Opaque_1414a1660_val1*)lhsEntry[1];
 
-                unsigned int idx2 = (unsigned int)o2->startIdx + j;
-                void** e2;
-                if (idx2 < (unsigned int)o2->endIdx) {
-                    e2 = (void**)(o2->entries + ((uint64_t)idx2 << 4));
+                unsigned int idx2 = (unsigned int)rhsObj->startIdx + j;
+                void** rhsEntry;
+                if (idx2 < (unsigned int)rhsObj->endIdx) {
+                    rhsEntry = (void**)(rhsObj->entries + ((uint64_t)idx2 << 4));
                 } else {
                     if (BSScript_Internal_StackIndexMap_GetIndex_guard > boot_tls2a08) {
                         crt_Init_thread_header(&BSScript_Internal_StackIndexMap_GetIndex_guard);
@@ -152,10 +153,10 @@ extern "C" bool sub_1414a1660(TypeObj** lhs /* src: GUESS (medium) */, TypeObj**
                             crt_Init_thread_footer(&BSScript_Internal_StackIndexMap_GetIndex_guard);
                         }
                     }
-                    e2 = &BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString;
+                    rhsEntry = &BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString;
                 }
-                s2.assign(e2);
-                eq = (s1.data == s2.data && e2[1] == val1);
+                rhsStr.assign(rhsEntry);
+                eq = (lhsStr.data == rhsStr.data && rhsEntry[1] == val1);
                 ++j;
                 if (!eq)
                     return false;
@@ -163,8 +164,8 @@ extern "C" bool sub_1414a1660(TypeObj** lhs /* src: GUESS (medium) */, TypeObj**
         }
         if (!eq)
             return false;
-        unsigned int h2 = BSScript_ByteCode_PackedInstructionStream_GetChecksum(o2->tail48);
-        return BSScript_ByteCode_PackedInstructionStream_GetChecksum(o1->tail48) == h2;
+        unsigned int rhsCheck = BSScript_ByteCode_PackedInstructionStream_GetChecksum(rhsObj->tail48);
+        return BSScript_ByteCode_PackedInstructionStream_GetChecksum(lhsObj->tail48) == rhsCheck;
     }
 
     return eq;

@@ -46,6 +46,7 @@ struct ScrapBuf {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_140fea340(NiObject* streamA /* src: GUESS (low) */, BSTriShape* streamB /* src: GUESS (low) */, float blend /* src: GUESS (medium) */) {
     if (streamA && blend > 0.0f && blend <= 1.0f && streamB) {
         BSTriShape* geomA = streamA->AsTriShape();  // src: GUESS (low)
@@ -65,8 +66,8 @@ extern "C" bool sub_140fea340(NiObject* streamA /* src: GUESS (low) */, BSTriSha
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
         Struct_140fea340_tmpB* tmpB = (Struct_140fea340_tmpB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-        uint64_t v11 = (uint64_t)vertsB->rawVertexData;
-        tmpB->unk00 = v11;
+        uint64_t sourceVerts = (uint64_t)vertsB->rawVertexData;
+        tmpB->unk00 = sourceVerts;
         tmpB->unk08 = (uint64_t)vertsB->rawIndexData;
 
         uint64_t srcPtrA = tmpA[0];  // src: GUESS (low)
@@ -81,7 +82,7 @@ extern "C" bool sub_140fea340(NiObject* streamA /* src: GUESS (low) */, BSTriSha
             __m128 weight = _mm_set_ss(blend);
             weight = _mm_shuffle_ps(weight, weight, 0);
             const char* pA = (const char*)srcPtrA;
-            const char* pB = (const char*)v11;
+            const char* pB = (const char*)sourceVerts;
             do {
                 unsigned int offset = i * loopStride;
                 __m128 va = _mm_loadu_ps((const float*)(pA + offset));

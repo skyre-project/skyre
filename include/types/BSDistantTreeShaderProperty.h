@@ -136,7 +136,7 @@ struct BSDistantTreeShaderProperty : public BSShaderProperty {
     uint64_t unkA8;                           // A8  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSDistantTreeShaderProperty* DeletingDtor(unsigned int a2);       // sub_141558e70
+    SKD_METHOD BSDistantTreeShaderProperty* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141558e70
     SKD_METHOD BSDistantTreeShaderProperty* Construct_141558a80();           // sub_141558a80
     SKD_METHOD void** Destruct();                       // sub_141558b40
     SKD_METHOD void* GetRenderPasses_ShadowMapOrMask_141558dc0(void* b, unsigned int c, void* d); // sub_141558dc0

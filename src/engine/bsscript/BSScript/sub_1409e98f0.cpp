@@ -80,6 +80,7 @@ struct ScopedVariant {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_1409e98f0(unsigned long long* out /* src: GUESS (medium) */,
                                              TESForm* key /* src: GUESS (low) */,
                                              BSScript__Internal__VirtualMachine* handle /* src: GUESS (low) */) {
@@ -132,15 +133,15 @@ extern "C" unsigned long long* sub_1409e98f0(unsigned long long* out /* src: GUE
             char* subsystem2 = ((char* (*)(char*))(*(const BSScript__Internal__VirtualMachine_vtbl**)((char*)handle))->GetObjectHandlePolicy1)((char*)handle);  // src: GUESS (low) second service object; class: GUESS (confidence: medium) (read, not recorded)
             unsigned slot = 0;  // src: GUESS (low) index out-param of the query below
             {
-                RefPtr sp2;
+                RefPtr recHolder;
                 RefObj* rec = *reinterpret_cast<RefObj**>(obj.p + 8);  // src: GUESS (low) record referenced by obj
                 if (rec) {
                     _InterlockedIncrement(&rec->rc);
-                    sp2.p = rec;
+                    recHolder.p = rec;
                 }
-                bool ok3 = ((bool (*)(char*, char*, unsigned int*))(*(const BSScript__Internal__VirtualMachine_vtbl**)((char*)handle))->GetTypeIDForScriptObject)(  // class: GUESS (confidence: medium) (read, not recorded)
-                    (char*)handle, reinterpret_cast<char*>(sp2.p) + 8, &slot);
-                if (ok3) {
+                bool isTypeKnown = ((bool (*)(char*, char*, unsigned int*))(*(const BSScript__Internal__VirtualMachine_vtbl**)((char*)handle))->GetTypeIDForScriptObject)(  // class: GUESS (confidence: medium) (read, not recorded)
+                    (char*)handle, reinterpret_cast<char*>(recHolder.p) + 8, &slot);
+                if (isTypeKnown) {
                     void* container = (*reinterpret_cast<void* (**)(char*, unsigned, void*)>(  // src: GUESS (low)
                         *reinterpret_cast<char**>(subsystem2) + 0x20))(subsystem2, 0x2A, key);  // src: GUESS (low) container for the slot
                     bool matched = (*reinterpret_cast<bool (**)(char*, unsigned, void*)>(  // src: GUESS (low)

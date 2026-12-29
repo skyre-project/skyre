@@ -14,26 +14,27 @@ extern "C" char DAT_1417eab80[];
 extern "C" char DAT_14181fe60[];
 extern "C" BSTriShape* BSTriShape_Create(int, const void*, unsigned int, const NiPoint3*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" BSTriShape* sub_1411b37b0(float x /* src: GUESS (high) */, float y /* src: GUESS (high) */,
                                      float w /* src: GUESS (high) */, float h /* src: GUESS (high) */) {
     int layout[4];  // src: GUESS (medium)
     __m128i uv[2];  // src: GUESS (medium)
     float pos[12];  // src: GUESS (medium)
-    float x0 = (x + x) - 1.0f;  // src: GUESS (medium)
-    float y0 = 1.0f - (y + y);  // src: GUESS (medium)
-    float y1 = y0 - (h + h);  // src: GUESS (medium)
-    float x1 = (w + w) + x0;  // src: GUESS (medium)
-    pos[0] = x0;
-    pos[1] = y0;
+    float left = (x + x) - 1.0f;  // src: GUESS (medium)
+    float top = 1.0f - (y + y);  // src: GUESS (medium)
+    float bottom = top - (h + h);  // src: GUESS (medium)
+    float right = (w + w) + left;  // src: GUESS (medium)
+    pos[0] = left;
+    pos[1] = top;
     pos[2] = 0;
-    pos[3] = x0;
-    pos[4] = y1;
+    pos[3] = left;
+    pos[4] = bottom;
     pos[5] = 0;
-    pos[6] = x1;
-    pos[7] = y1;
+    pos[6] = right;
+    pos[7] = bottom;
     pos[8] = 0;
-    pos[9] = x1;
-    pos[10] = y0;
+    pos[9] = right;
+    pos[10] = top;
     pos[11] = 0;
     layout[0] = 0x10000;
     layout[1] = 2;

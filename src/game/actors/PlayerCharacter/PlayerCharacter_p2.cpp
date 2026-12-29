@@ -2163,6 +2163,7 @@ void PlayerCharacter::ReparentWeapon(TESObjectWEAP* targetData /* src: GUESS (lo
 }
 
 // sub_14074a530  name: PlayerCharacter::GetEyeVector  // src: COMMONLIB (vtable slot 0xc2: virtual void GetEyeVector(NiPoint3& a_origin, NiPoint3& a_direction, bool a_includeCameraOffset))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14074a530: aim/offset blend of a2 (3 floats), builds two transform vectors via virtual + callees, writes 3 floats to a3 and tail-calls sub_1402b6540.
 void PlayerCharacter::GetEyeVector(float* origin /* src: GUESS (low) */, float* direction /* src: GUESS (low) */, bool includeCameraOffset /* src: GUESS (low) */) {
     SKD_FN(14074a530);
@@ -2213,10 +2214,10 @@ void PlayerCharacter::GetEyeVector(float* origin /* src: GUESS (low) */, float* 
     float product[12];  // src: GUESS (low)
     float* res = NiMatrix3_times(rotA, product, rotB);  // src: GUESS (low)
     __m128 packed = _mm_loadu_ps(res + 4);  // src: GUESS (low)
-    float x0 = res[1];  // src: GUESS (low)
+    float directionX = res[1];  // src: GUESS (low)
     direction[1] = _mm_cvtss_f32(packed);
     direction[2] = _mm_cvtss_f32(_mm_shuffle_ps(packed, packed, 0xFF));
-    direction[0] = x0;
+    direction[0] = directionX;
     NiPoint3_Unitize(direction);  // src: GUESS (low)
 }
 
@@ -2723,13 +2724,14 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
 }
 
 // sub_140750450  name: PlayerCharacter::FinishLoadGame  // src: COMMONLIB (vtable slot 0x11: void FinishLoadGame(BGSLoadFormBuffer* a_buf) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140750450: Actor post-load / state initialization routine
 void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     SKD_FN(140750450);
-    BGSLoadFormBuffer* a2 = a2__p;
-    ((void (*)(char*, char*))Character_FinishLoadGame)((char*)this, (char*)a2);
+    BGSLoadFormBuffer* buffer = a2__p;
+    ((void (*)(char*, char*))Character_FinishLoadGame)((char*)this, (char*)buffer);
 
-    if ((a2->changeFlags >> 4) & 1) {
+    if ((buffer->changeFlags >> 4) & 1) {
         float v = (float)(this->refScale) * kFloat_0p01_copy3;
         this->SetScale(v);
     }
@@ -3135,6 +3137,7 @@ char* PlayerCharacter::GetResponseString() {
 }
 
 // sub_140777c00  name: PlayerCharacter::ApplyAutoAimActor  // src: FO4_PDB (order: between 140776c90 and 140778bb0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 4139, here 3355)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140777c00: computes actor/weapon aim pitch and yaw adjustments
 void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (low) */, NiNode* refr /* src: GUESS (medium) */, float* outYaw /* src: GUESS (medium) */, float* outPitch /* src: GUESS (medium) */, float* originPos /* src: GUESS (medium) */, float yawOffset /* src: GUESS (low) */, float pitchOffset /* src: GUESS (low) */) {
     SKD_FN(140777c00);
@@ -3189,9 +3192,9 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
             float zDiff = ((Struct_140777c00_p*)altRef.p)->unk5C - this->data.location.z;
             dy = ((Struct_140777c00_p*)altRef.p)->unk58 - this->data.location.y;
             dx = ((Struct_140777c00_p*)altRef.p)->unk54 - this->data.location.x;
-            float h1 = Actor_GetHeight((void**)altRef.p);
-            float h2 = Actor_GetHeight((void**)this);
-            dz = (h1 - h2) + zDiff;
+            float targetHeight = Actor_GetHeight((void**)altRef.p);
+            float ownHeight = Actor_GetHeight((void**)this);
+            dz = (targetHeight - ownHeight) + zDiff;
         } else {
             if ((*(float*)&NiPoint3_ZERO) != this->bulletAutoAim.x ||
                 g_HighProcessData_ctor_float != this->bulletAutoAim.y ||

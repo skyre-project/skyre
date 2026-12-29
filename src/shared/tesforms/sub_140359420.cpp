@@ -22,14 +22,14 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_14183dfe0[];
 
-extern "C" char sub_140359420(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (high) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_140359420(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (high) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     ScriptParseSlots scriptVars;  // src: GUESS (medium) out-values filled by parser
     float parsedA, parsedB, parsedC;  // src: GUESS (low) float outputs of parser
     scriptVars.slot[0] = 0;
     parsedA = 0.0f;
     parsedB = 0.0f;
     parsedC = 0.0f;
-    bool result = Script_ParseParameters((char*)self, (char*)data, off, (long long)form, (long long)a4, script, (long long)ctx, (void*)&scriptVars, &parsedA, &parsedB, &parsedC);  // src: GUESS (medium) parser success flag
+    bool result = Script_ParseParameters((char*)self, (char*)data, off, (long long)form, (long long)secondRef, script, (long long)ctx, (void*)&scriptVars, &parsedA, &parsedB, &parsedC);  // src: GUESS (medium) parser success flag
     if (result) {
         // Form must be absent or movable for the script result to apply
         if (!form || form->CanBeMoved()) {

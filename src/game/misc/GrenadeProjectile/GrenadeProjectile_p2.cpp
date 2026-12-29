@@ -161,18 +161,19 @@ __forceinline char* ResolveNodeRef(char* arg) {
 }
 
 // sub_1407ec990  name: GrenadeProjectile::AddImpact  // src: COMMONLIB (vtable slot 0xbd: void AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::int32_t a_arg6, std::uint32_t a_arg7) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407ec990: projectile/beam reflection and initialization
-long long GrenadeProjectile::AddImpact(TESObjectREFR* ref, int* a3, int* a4, char* a5, unsigned a6, bool a7) {
+long long GrenadeProjectile::AddImpact(TESObjectREFR* ref, int* targetLoc /* src: GUESS (medium) */, int* velocity /* src: GUESS (medium) */, char* collidable /* src: GUESS (medium) */, unsigned a6, bool a7) {
     SKD_FN(1407ec990);
     // a1 is the projectile; the same object viewed as Projectile
     Projectile* const self_ = this;
     if (this->impacts.next || this->impacts.item)
         return 0;
 
-    if (!Projectile_IsValidImpact(ref, a5, self_, self_->data.objectReference))
+    if (!Projectile_IsValidImpact(ref, collidable, self_, self_->data.objectReference))
         return 0;
 
-    long long res = self_->Projectile::AddImpact(ref, a3, a4, (long long)a5, a6, (unsigned char)a7);
+    long long res = self_->Projectile::AddImpact(ref, targetLoc, velocity, (long long)collidable, a6, (unsigned char)a7);
     if (res) {
         if (ref) {
             // Only reflect when the hit reference has form type 0x3E
@@ -209,9 +210,9 @@ long long GrenadeProjectile::AddImpact(TESObjectREFR* ref, int* a3, int* a4, cha
                 Vec3 vecB;  // src: GUESS (low)
                 float n8c = node->world.rotate.entry[1][1];  // src: GUESS (low)
                 vecB.x = -node->world.rotate.entry[0][1];
-                float n98 = -node->world.rotate.entry[2][1];  // src: GUESS (low)
+                float reflectZ = -node->world.rotate.entry[2][1];  // src: GUESS (low)
                 vecB.y = -n8c;
-                vecB.z = n98;
+                vecB.z = reflectZ;
 
                 NiPoint3_Normalize_ece60(&vecB.x);
                 NiPoint3_Normalize_ece60(posDir + 3);
@@ -248,6 +249,7 @@ long long GrenadeProjectile::AddImpact(TESObjectREFR* ref, int* a3, int* a4, cha
 }
 
 // sub_1407ebe00  name: GrenadeProjectile::ReportCollision  // src: LE_MAP (?ReportCollision@GrenadeProjectile@@QAEXABVhkpContactPointEvent@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.3, 6.3 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1407ebe00 (physics contact / collision handler for actors/references)
 void GrenadeProjectile::ReportCollision(void* contact__p) {
     SKD_FN(1407ebe00);
@@ -296,18 +298,18 @@ void GrenadeProjectile::ReportCollision(void* contact__p) {
         norm.x *= neg;
         norm.y *= neg;
         norm.z *= neg;
-        Struct_1407ebe00_c0* c0 = contact->unk08;
-        contactInfo = (char*)((Struct_1407ebe00_c0_2*)c0)->unk20;
-        if (c0->unk139 > 0) {
+        Struct_1407ebe00_c0* bodyInfoA = contact->unk08;
+        contactInfo = (char*)((Struct_1407ebe00_c0_2*)bodyInfoA)->unk20;
+        if (bodyInfoA->unk139 > 0) {
             shapeKey = *(unsigned int*)contact->unk50;
         }
     } else if (contactRefB.p && (*(uint64_t(__fastcall**)(char*))(*(uintptr_t*)contactRefB.p + 0x478))(contactRefB.p)) {
         targetRef = contactRefA.p;
-        Struct_1407ebe00_c1* c1 = contact->unk10;
-        contactInfo = (char*)&c1->unk20;
-        if (c1->unk139 > 0) {
-            Struct_1407ebe00_c0* c0 = contact->unk08;
-            uint8_t idx = c0->unk139;
+        Struct_1407ebe00_c1* bodyInfoB = contact->unk10;
+        contactInfo = (char*)&bodyInfoB->unk20;
+        if (bodyInfoB->unk139 > 0) {
+            Struct_1407ebe00_c0* bodyInfoA = contact->unk08;
+            uint8_t idx = bodyInfoA->unk139;
             shapeKey = ((unsigned int*)contact->unk50)[idx];
         }
     }
@@ -318,14 +320,14 @@ void GrenadeProjectile::ReportCollision(void* contact__p) {
     if (targetRef) {
         char* targetActor = (targetRef[0x1A] == 0x3E) ? targetRef : nullptr;  // src: GUESS (medium) (type byte check 0x3E)
         if (targetActor && contact->unk08 && contact->unk10) {
-            Struct_1410942c0* p30 = (Struct_1410942c0*)contact->unk30;
-            p30->unk13 |= 8;
+            Struct_1410942c0* contactData = (Struct_1410942c0*)contact->unk30;
+            contactData->unk13 |= 8;
         }
         unsigned* pHandle2 = (unsigned int*)self->unk148;  // src: GUESS (medium) (handle pointer at self+0x148)
         if (pHandle2 && *pHandle2) {
-            unsigned h2 = *pHandle2;  // src: GUESS (medium) (handle value)
+            unsigned trackedHandle = *pHandle2;  // src: GUESS (medium) (handle value)
             RefPtr currentRef;  // src: GUESS (medium) (ref currently tracked)
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h2, &currentRef.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&trackedHandle, &currentRef.p);
             bool updateTime = false;  // src: GUESS (medium) (set when the time should be refreshed)
             if (currentRef.p == targetRef) {
                 updateTime = true;

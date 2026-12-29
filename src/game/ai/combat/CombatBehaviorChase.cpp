@@ -330,6 +330,7 @@ static_assert(sizeof(Struct_1408983c0_oldSlot2) == 0xC, "Struct_1408983c0_oldSlo
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_140897b80  name: CombatBehaviorChase::Enter  // src: LE_MAP (?Enter@CombatBehaviorChase@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140897b80: initializes combat approach target speed/movement controllers and pathing request
 void CombatBehaviorChase::Enter() {
     SKD_FN(140897b80);
@@ -420,10 +421,10 @@ void CombatBehaviorChase::Enter() {
             PathGoal goal;
             goal.unk10 = 0;
             goal.unk18 = 0;
-            RefObject* s1 = *(RefObject**)&this->targetLocationSearch;  // src: GUESS (medium)
-            goal.target = s1;
-            if (s1) {
-                _InterlockedIncrement(&s1->refCount);
+            RefObject* searchRef = *(RefObject**)&this->targetLocationSearch;  // src: GUESS (medium)
+            goal.target = searchRef;
+            if (searchRef) {
+                _InterlockedIncrement(&searchRef->refCount);
             }
             goal.unk28 = 0;
 

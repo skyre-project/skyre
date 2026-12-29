@@ -187,16 +187,17 @@ Journal_QuestsTab* Journal_QuestsTab::DeletingDtor(unsigned int flags /* src: GU
 }
 
 // sub_1409a1540  name: Journal_QuestsTab::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_cbReg) override)
-// sub_1409a1540: registers 5 quest-menu Scaleform callbacks on the handler table in a2
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1409a1540: registers 5 quest-menu Scaleform callbacks on the handler table in handlerTable
 void Journal_QuestsTab::Accept_1409a1540(void* a2__p) {
     SKD_FN(1409a1540);
-    HandlerReg* a2 = (HandlerReg*)a2__p;
+    HandlerReg* handlerTable = (HandlerReg*)a2__p;
     (void)((void*)this);
-    a2->Register(GFxStr(str_RequestQuestsData), reinterpret_cast<void*>(&Journal_QuestsTab_RequestQuestsData));
-    a2->Register(GFxStr(str_RequestObjectivesData), reinterpret_cast<void*>(&Journal_QuestsTab_RequestObjectivesData));
-    a2->Register(GFxStr(str_ToggleQuestActiveStatus), reinterpret_cast<void*>(&Journal_QuestsTab_ToggleQuestActiveStatus));
-    a2->Register(GFxStr(str_ShowTargetOnMap), reinterpret_cast<void*>(&Journal_QuestsTab_ShowTargetOnMap));
-    a2->Register(GFxStr(str_ToggleShowMiscObjectives), reinterpret_cast<void*>(&sub_1409a2910));
+    handlerTable->Register(GFxStr(str_RequestQuestsData), reinterpret_cast<void*>(&Journal_QuestsTab_RequestQuestsData));
+    handlerTable->Register(GFxStr(str_RequestObjectivesData), reinterpret_cast<void*>(&Journal_QuestsTab_RequestObjectivesData));
+    handlerTable->Register(GFxStr(str_ToggleQuestActiveStatus), reinterpret_cast<void*>(&Journal_QuestsTab_ToggleQuestActiveStatus));
+    handlerTable->Register(GFxStr(str_ShowTargetOnMap), reinterpret_cast<void*>(&Journal_QuestsTab_ShowTargetOnMap));
+    handlerTable->Register(GFxStr(str_ToggleShowMiscObjectives), reinterpret_cast<void*>(&sub_1409a2910));
 }
 
 // sub_1409a2d60  name: Journal_QuestsTab::ShowTargetOnMap  // src: EXE (FxDelegate callback "ShowTargetOnMap" registered by sub_1409a1540, vtable slot of that class)

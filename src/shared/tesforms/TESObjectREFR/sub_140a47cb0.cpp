@@ -41,18 +41,19 @@ extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallba
 extern "C" void ProcessLists_AddTempEffect(ProcessLists* a, BSTempEffect* b);  // 140784ad0
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 
-extern "C" void sub_140a47cb0(BSScript__Internal__VirtualMachine* a1, unsigned a2, TESObjectREFR* a3, s64* a4, Opaque_140a47cb0_a5* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140a47cb0(BSScript__Internal__VirtualMachine* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (medium) */, s64* keyPointer /* src: GUESS (medium) */, Opaque_140a47cb0_a5* boneLabel /* src: GUESS (medium) */) {
     BSTerrainEffect* effectMem;  // src: GUESS (medium) raw 0xb8-byte allocation for the effect
-    unsigned v24;
-    void* v21;  // src: GUESS (low) handle slot passed to sub_140eb1040
-    NiNode* v20;  // src: GUESS (medium) node ref kept for release
+    unsigned handleOut;
+    void* boneString;  // src: GUESS (low) handle slot passed to sub_140eb1040
+    NiNode* anchorNode;  // src: GUESS (medium) node ref kept for release
     NiNode* attachedRef;  // src: GUESS (medium) ref-counted node attached to the effect
     BSTerrainEffect* effect;  // src: GUESS (medium) BSTerrainEffect instance
     unsigned filterInfo;  // src: GUESS (low) layer value read from +2 of collision filter info
-    s64 v14;
-    unsigned* v16;
+    s64 keyValue;
+    unsigned* handleWords;
     unsigned char ok;  // src: GUESS (medium) result of the effect's init virtual call
-    Actor* p;  // src: GUESS (low) form path if a3 looks like a form tag [retyped p -> Actor: GUESS (confidence: medium), read off the code]
+    Actor* p;  // src: GUESS (low) form path if sourceRef looks like a form tag [retyped p -> Actor: GUESS (confidence: medium), read off the code]
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -63,27 +64,27 @@ extern "C" void sub_140a47cb0(BSScript__Internal__VirtualMachine* a1, unsigned a
     else
         effect = nullptr;
     p = nullptr;
-    if (((char*)a3)[0x1a] == 0x3e)
-        p = (Actor*)a3;
+    if (((char*)sourceRef)[0x1a] == 0x3e)
+        p = (Actor*)sourceRef;
     if (p)
         filterInfo = *(unsigned short*)((char*)p->GetCollisionFilter((unsigned*)&effectMem) + 2);
     else
         filterInfo = 0;
-    v14 = *a4;
-    v16 = a3->GetHandle(&v24);
-    ok = effect->SetupTerrainEffect(v14, v16, filterInfo);
+    keyValue = *keyPointer;
+    handleWords = sourceRef->GetHandle(&handleOut);
+    ok = effect->SetupTerrainEffect(keyValue, handleWords, filterInfo);
     if (ok) {
-        v20 = nullptr;
+        anchorNode = nullptr;
         if (effect->model) {
-            Opaque_140a47cb0_t* t = (Opaque_140a47cb0_t*)BSFixedString_ctor_b1040(&v21, a5);
+            Opaque_140a47cb0_t* t = (Opaque_140a47cb0_t*)BSFixedString_ctor_b1040(&boneString, boneLabel);
             NiNode* nodeRef = BSUtilities_GetObjectByName(effect->model, t, true);  // src: GUESS (low)
             if (nodeRef) {
                 // take a reference on the node before handing it to the effect
                 _InterlockedIncrement((volatile long*)&nodeRef->_refCount);
                 attachedRef = nodeRef;
-                v20 = nodeRef;
+                anchorNode = nodeRef;
             }
-            BSFixedString_Release(&v21);
+            BSFixedString_Release(&boneString);
             if (attachedRef)
                 effect->SetFollowNode((volatile long*)attachedRef);
         }
@@ -91,10 +92,10 @@ extern "C" void sub_140a47cb0(BSScript__Internal__VirtualMachine* a1, unsigned a
         if (attachedRef) {
             // drop our reference; free the node when the last one goes
             if (_InterlockedExchangeAdd((volatile long*)&attachedRef->_refCount, -1) == 1)
-                v20->DeleteThis();
+                anchorNode->DeleteThis();
         }
     } else {
         ((void (*)(void*, int))(*(BSTerrainEffect_vtbl**)effect)->__vecDelDtor)(effect, 1);
-        SkyrimScript_LogFormError(a3, str_CouldNotSetUpTerrainEffect, a1, a2, 2);
+        SkyrimScript_LogFormError(sourceRef, str_CouldNotSetUpTerrainEffect, vm, stackId, 2);
     }
 }

@@ -143,6 +143,7 @@ extern "C" void CombatPath_Update(void* s);  // 1408d8da0
 extern "C" unsigned int DAT_14369a278;
 
 // sub_1408a9550  name: CombatBehaviorDiveBomb::Enter  // src: FO4_PDB (?Enter@CombatBehaviorDiveBomb@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 18.5, gap 14.6)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408a9550: sets up dive-bomb trajectory and attaches a DiveBombSpeedController
 void CombatBehaviorDiveBomb::Enter() {
     SKD_FN(1408a9550);
@@ -220,8 +221,8 @@ void CombatBehaviorDiveBomb::Enter() {
     // perpendicular basis vectors for the random spread
     float cz = nx * g_BSCubeMapCamera_SetFace_float_7 - ny * g_BSCubeMapCamera_SetFace_float_6;
     float cy = nz * g_BSCubeMapCamera_SetFace_float_6 - nx * g_BSCubeMapCamera_SetFace_float_8;
-    float cx1 = ny * g_BSCubeMapCamera_SetFace_float_8;
-    float cx2 = nz * g_BSCubeMapCamera_SetFace_float_7;
+    float crossLeft = ny * g_BSCubeMapCamera_SetFace_float_8;
+    float crossRight = nz * g_BSCubeMapCamera_SetFace_float_7;
 
     Struct_1408a9550_subCtx* subCtx = (Struct_1408a9550_subCtx*)*(char**)(*(char**)(((Struct_1408a9550_tls_6a0*)tls_6a0)->unk158 + 0x20) + 0x10);  // src: GUESS (medium)
     float speedBase = subCtx->unk1A0;  // src: GUESS (low)
@@ -234,7 +235,7 @@ void CombatBehaviorDiveBomb::Enter() {
     float randScale = speedScaled * kFloat_4p656613em10 * (float)randVal - speedScaled;  // src: GUESS (medium)
     float offZ = randScale * cz;
     float offY = randScale * cy;
-    float offX = (cx1 - cx2) * randScale;
+    float offX = (crossLeft - crossRight) * randScale;
 
     pos.x += offX;
     pos.y += offY;

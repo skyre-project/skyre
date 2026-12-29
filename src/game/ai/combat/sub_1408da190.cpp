@@ -123,10 +123,10 @@ typedef void (*VfDtor)(void*, int);
 typedef void (*VfRel)(void*);
 }
 
-extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque_1408da190_param_2* param_2, Opaque_1408da190_param_3* param_3, Opaque_1408da190_param_4* param_4) {
+extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque_1408da190_param_2* param_2, Opaque_1408da190_param_3* resolveFlags /* src: GUESS (medium) */, Opaque_1408da190_param_4* resolveContext /* src: GUESS (medium) */) {
     PathingLockData* pathJob = 0;  // src: GUESS (medium)
     Struct_1408da190_actorRef* actorRef = 0;  // src: GUESS (medium) -- smart-pointer result of the handle lookup
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((long long*)self + 2, (long long*)&actorRef, (void*)param_3, (void*)param_4);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((long long*)self + 2, (long long*)&actorRef, (void*)resolveFlags, (void*)resolveContext);
     Struct_1408da190_actor* actor = (Struct_1408da190_actor*)actorRef;  // src: GUESS (medium)
     if (actorRef == 0)
         return;

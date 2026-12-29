@@ -467,12 +467,13 @@ int BSResource__CacheDrive__Task::SetDestStreamSize(void* objRef__p, long long a
 }
 
 // sub_140eda0f0  name: BSResource::CacheDrive::Task::CopyStreamData  // src: GUESS (confidence: medium) (copies chunks src-to-dst via vtable read/write, handles pause events and mutex-based sync, no owning)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140eda0f0: copies stream data between endpoints with pause/resume synchronization
-uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData(void* a2__p, volatile long** a3, volatile long** a4, u64* a5) {
+uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData(void* a2__p, volatile long** destStream /* src: GUESS (low) */, volatile long** srcStream /* src: GUESS (low) */, u64* listener /* src: GUESS (low) */) {
     SKD_FN(140eda0f0);
-    Struct_140eda0f0_a1* a1 = (Struct_140eda0f0_a1*)this;
-    Struct_140eda0f0_a2* a2 = (Struct_140eda0f0_a2*)a2__p;
-    volatile long* src = *a4;
+    Struct_140eda0f0_a1* copyTask = (Struct_140eda0f0_a1*)this;
+    Struct_140eda0f0_a2* request = (Struct_140eda0f0_a2*)a2__p;
+    volatile long* src = *srcStream;
     _m_prefetchw(src + 4);
     long old;
     do {
@@ -483,26 +484,26 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
     if (res != 0)
         return res;
 
-    uint64_t ctx = a2->unk00;
-    uint64_t remaining = (uint64_t)a4[1];
-    uint64_t chunkSize = a2->unk18;
+    uint64_t ctx = request->unk00;
+    uint64_t remaining = (uint64_t)srcStream[1];
+    uint64_t chunkSize = request->unk18;
     size_t bytesRead = 0;
     size_t bytesWritten = 0;
 
-    (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*a5) + 0x10))(*a5, ctx);
+    (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x10))(*listener, ctx);
 
     if (remaining != 0) {
         while (true) {
-            if (res != 0 || a1->unk38 != 0)
+            if (res != 0 || copyTask->unk38 != 0)
                 goto cleanup;
 
-            volatile long* s = *a4;
+            volatile long* s = *srcStream;
             if ((s[4] & 1) != 0) {
                 bytesRead = 0;
             } else {
                 int r = (*(int(__fastcall**)(volatile long*, uint64_t, uint64_t, volatile long*))(*(uint64_t*)s + 0x30))(
-                    s, a2->unk10, chunkSize, a4[2]);
-                s = *a4;
+                    s, request->unk10, chunkSize, srcStream[2]);
+                s = *srcStream;
                 bytesRead = 0;
                 if (r == 0) {
                     if ((*(int(__fastcall**)(volatile long*, uint64_t*, bool))(*(uint64_t*)s + 0x50))(
@@ -510,15 +511,15 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
                         bytesRead = 0;
                     } else {
                         size_t n = bytesRead;
-                        a4[2] = (volatile long*)((char*)a4[2] + n);
-                        volatile long* d = *a3;
+                        srcStream[2] = (volatile long*)((char*)srcStream[2] + n);
+                        volatile long* d = *destStream;
                         if ((d[4] & 1) != 0 &&
                             (*(int(__fastcall**)(volatile long*, uint64_t, uint64_t, uint64_t*))(*(uint64_t*)d + 0x38))(
-                                d, a2->unk10, n, &bytesWritten) == 0 &&
+                                d, request->unk10, n, &bytesWritten) == 0 &&
                             bytesWritten == bytesRead) {
-                            (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*a5) + 0x18))(*a5, a2->unk00);
+                            (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x18))(*listener, request->unk00);
                             remaining -= bytesRead;
-                            if (a1->unk39 == 0)
+                            if (copyTask->unk39 == 0)
                                 goto notify_progress;
                             goto check_pause;
                         }
@@ -526,35 +527,35 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
                 }
             }
 
-            BSResource_CacheDrive_VMessage(str_CopyErrorS, *(uint64_t*)(*a5 + 0x18));
-            (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*a5) + 0x28))(*a5, a2->unk00);
+            BSResource_CacheDrive_VMessage(str_CopyErrorS, *(uint64_t*)(*listener + 0x18));
+            (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x28))(*listener, request->unk00);
             res = 3;
-            if (a1->unk39 == 0) {
+            if (copyTask->unk39 == 0) {
             notify_progress:
-                (*(void(__fastcall**)(uint8_t*, uint64_t))(*(uint64_t*)a1 + 0x28))((uint8_t*)a1, remaining);
+                (*(void(__fastcall**)(uint8_t*, uint64_t))(*(uint64_t*)copyTask + 0x28))((uint8_t*)copyTask, remaining);
             }
 
         check_pause:
-            if ((*(volatile long*)a2->unk48 & 1) != 0) {
-                volatile long* flag = (volatile long*)a2->unk48;
+            if ((*(volatile long*)request->unk48 & 1) != 0) {
+                volatile long* flag = (volatile long*)request->unk48;
                 _m_prefetchw(flag);
                 long f;
                 do {
                     f = *flag;
                 } while (f != _InterlockedCompareExchange(flag, f | 2, f));
 
-                ReleaseMutex((HANDLE)a2->unk40);
+                ReleaseMutex((HANDLE)request->unk40);
                 do {
-                    WaitForSingleObject((HANDLE)a2->unk38, 0xFFFFFFFF);
-                } while ((*(volatile long*)a2->unk48 & 1) != 0);
-                WaitForSingleObject((HANDLE)a2->unk40, 0xFFFFFFFF);
+                    WaitForSingleObject((HANDLE)request->unk38, 0xFFFFFFFF);
+                } while ((*(volatile long*)request->unk48 & 1) != 0);
+                WaitForSingleObject((HANDLE)request->unk40, 0xFFFFFFFF);
 
-                volatile long* flag2 = (volatile long*)a2->unk48;
+                volatile long* flag2 = (volatile long*)request->unk48;
                 _m_prefetchw(flag2);
-                long f2;
+                long resumeFlag;
                 do {
-                    f2 = *flag2;
-                } while (f2 != _InterlockedCompareExchange(flag2, f2 & ~2, f2));
+                    resumeFlag = *flag2;
+                } while (resumeFlag != _InterlockedCompareExchange(flag2, resumeFlag & ~2, resumeFlag));
             }
 
             if (remaining == 0) {
@@ -565,14 +566,14 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
         }
     }
 
-    if (a1->unk38 == 0) {
-        BSResource_CacheDrive_VMessage(str_OnCompleteS, *(uint64_t*)(*a5 + 0x18));
-        EmptyFunction_dbc10(a2->unk00);
-        (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*a5) + 0x20))(*a5, a2->unk00);
+    if (copyTask->unk38 == 0) {
+        BSResource_CacheDrive_VMessage(str_OnCompleteS, *(uint64_t*)(*listener + 0x18));
+        EmptyFunction_dbc10(request->unk00);
+        (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x20))(*listener, request->unk00);
     }
 
 cleanup:
-    volatile long* dst = *a3;
+    volatile long* dst = *destStream;
     _m_prefetchw(dst + 4);
     long d_old;
     do {
@@ -580,7 +581,7 @@ cleanup:
     } while (d_old != _InterlockedCompareExchange(dst + 4, d_old & ~0xE, d_old));
     (*(void(__fastcall**)(volatile long*))(*(uint64_t*)dst + 0x10))(dst);
 
-    volatile long* src2 = *a4;
+    volatile long* src2 = *srcStream;
     _m_prefetchw(src2 + 4);
     long s_old;
     do {

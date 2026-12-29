@@ -206,11 +206,11 @@ struct TagScope_1410edd40 {
 }
 
 // sub_1410bd120  name: bhkBinaryAction::~bhkBinaryAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBinaryAction, by order between named slots)
-// sub_1410bd120: calls sub_1410eda80(a1); if (a2 & 1) sub_1415a743c(a1, 0x20); returns a1.
-bhkBinaryAction* bhkBinaryAction::DeletingDtor_1410bd120(unsigned int a2) {
+// sub_1410bd120: calls sub_1410eda80(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x20); returns a1.
+bhkBinaryAction* bhkBinaryAction::DeletingDtor_1410bd120(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1410bd120);
     bhkBinaryAction_dtor_eda80(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x20);
     return this;
 }
@@ -251,7 +251,7 @@ void bhkBinaryAction::LinkObject(NiStream* stream /* src: GUESS (medium) */) {
 
 // sub_1410ed920  name: bhkBinaryAction::RegisterStreamables  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1a of NiObject; 107 of 109 other sourced functions in this slot have the name)
 // sub_1410ed920: if a1->[0x10]->[0x38]->[0x18] is non-null, call its vtable slot 0xD0; then tail-call sub_1410827c0(a1, a2).
-__int64 bhkBinaryAction::Deactivate(NiStream* arg2 /* src: GUESS (low) */) {
+__int64 bhkBinaryAction::Deactivate(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410ed920);
     Struct_1410ed920_inner* inner = (Struct_1410ed920_inner*)this->referencedObject;  // src: GUESS (medium) referencedObject at 0x10
     if (inner)
@@ -261,7 +261,7 @@ __int64 bhkBinaryAction::Deactivate(NiStream* arg2 /* src: GUESS (low) */) {
         if (obj)
             (*(void (**)(void*))(*(char**)obj + 0xD0))(obj);
     }
-    return ((__int64 (*)(__int64, __int64))bhkSerializable_RegisterStreamables)((__int64)this, (__int64)arg2);
+    return ((__int64 (*)(__int64, __int64))bhkSerializable_RegisterStreamables)((__int64)this, (__int64)stream);
 }
 
 // sub_1410ed970  name: bhkBinaryAction::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
@@ -286,6 +286,7 @@ void bhkBinaryAction::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
 }
 
 // sub_1410eda00  name: bhkBinaryAction::IsEqual  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1c of NiObject; 169 of 171 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: high) (named from their use)
 bool bhkBinaryAction::IsEqual(NiObject* other /* src: GUESS (medium) */) {
     SKD_FN(1410eda00);
     // base NiObject equality must hold first
@@ -296,11 +297,11 @@ bool bhkBinaryAction::IsEqual(NiObject* other /* src: GUESS (medium) */) {
     long long lhsRefField30 = lhsRef ? lhsRef->unk30 : 0;  // src: GUESS (medium)
     Struct_1410eda00_lhsRef* rhsRef = (Struct_1410eda00_lhsRef*)((Struct_1410eda00_q*)q)->unk10;  // src: GUESS (medium) (referenced object of other)
     long long rhsRefField30 = rhsRef ? rhsRef->unk30 : 0;  // src: GUESS (medium)
-    bool eq1 = lhsRefField30 == rhsRefField30;  // src: GUESS (medium)
+    bool sameFirstField = lhsRefField30 == rhsRefField30;  // src: GUESS (medium)
     long long lhsRefField38 = lhsRef ? lhsRef->unk38 : 0;  // src: GUESS (medium)
     long long rhsRefField38 = rhsRef ? rhsRef->unk38 : 0;  // src: GUESS (medium)
-    bool eq2 = lhsRefField38 == rhsRefField38;  // src: GUESS (medium)
-    return eq1 & eq2;
+    bool sameSecondField = lhsRefField38 == rhsRefField38;  // src: GUESS (medium)
+    return sameFirstField & sameSecondField;
 }
 
 // sub_1410eda80  name: bhkBinaryAction::~bhkBinaryAction  // src: GUESS (confidence: medium) (sets vtable, calls base dtor, decrements a static counter, tail-calls bhkAction deleting dtor)

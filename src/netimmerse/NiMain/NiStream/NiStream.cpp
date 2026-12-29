@@ -806,11 +806,12 @@ unsigned NiStream::ReadMultipleLinkIDs() {
 }
 
 // sub_140ee57a0  name: NiStream::UnregisterPostProcessFunction  // src: FO4_PDB (NiStream::UnregisterPostProcessFunction, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.837), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ee57a0: remove entry from NiTArray at singleton DAT_14331c508
 // static
 void NiStream::UnregisterPostProcessFunction(void* a1__p) {
     SKD_FN(140ee57a0);
-    Opaque_140ee57a0_a1* a1 = (Opaque_140ee57a0_a1*)a1__p;
+    Opaque_140ee57a0_a1* callback = (Opaque_140ee57a0_a1*)a1__p;
     NiTArray* arr = NiStream_ms_pkPostProcessFunctions;
     uint32_t i = 0;
     uint32_t n = arr->firstFreeEntry;
@@ -818,7 +819,7 @@ void NiStream::UnregisterPostProcessFunction(void* a1__p) {
         return;
 
     void** data = arr->data;
-    while (data[i] != a1) {
+    while (data[i] != callback) {
         if (++i >= n)
             return;
     }

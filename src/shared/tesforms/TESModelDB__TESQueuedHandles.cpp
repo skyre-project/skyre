@@ -46,11 +46,12 @@ void TESModelDB__TESQueuedHandles::AttachToOwner(TESModel* apTESModel /* name sr
 }
 
 // sub_140152460  name: TESModelDB::TESQueuedHandles::~TESQueuedHandles`adjustor{56}'  // src: EXE (slot 0 of TESModelDB::TESQueuedHandles's vtable for its +0x38 subobject (RTTI); adjustor thunk: this-0x38 then jmp sub_1401528e0 = TESModelDB::TESQueuedHandles::~TESQueuedHandles; target named by EXE [RTTI TESModelDB::TESQueuedHandles; scalar deleting destructor slot 0 of vtb)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140152460: adjustor thunk (-0x38) to sub_1401528e0
-TESModelDB__TESQueuedHandles* TESModelDB__TESQueuedHandles::Destruct_140152460(char a2) {
+TESModelDB__TESQueuedHandles* TESModelDB__TESQueuedHandles::Destruct_140152460(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140152460);
-    Opaque_140152460_a1* a1 = (Opaque_140152460_a1*)this;
-    return TESModelDB_TESQueuedHandles_dtor_528e0((char*)a1 - 0x38, a2);
+    Opaque_140152460_a1* queuedHandles = (Opaque_140152460_a1*)this;
+    return TESModelDB_TESQueuedHandles_dtor_528e0((char*)queuedHandles - 0x38, deleteFlags);
 }
 
 // sub_1401d17f0  name: TESModelDB__TESQueuedHandles::PrepareAndForward  // src: GUESS (confidence: low) (calls sub_1401d1510 on obj then tail-returns sub_140fc98c0; thin wrapper, no class context)

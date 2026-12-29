@@ -314,11 +314,12 @@ Struct_14085bd20* CombatTargetMap::Construct_14085bd20() {
 }
 
 // sub_14085be50  name: CombatTargetMap::FindTargetReservations  // src: FO4_PDB (?FindTargetReservations@CombatTargetMap@@QEBA_NIV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@IAEAV?$BSScrapArray@VCombatTargetLocationAngle@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 6.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14085be50: locked hash-table lookup of key a2; calls sub_14085aad0 on the found or newly built entry, then unlocks.
-bool CombatTargetMap::FindTargetReservations(unsigned key /* src: GUESS (high) */, int* keyRef /* src: GUESS (low) */, int a4 /* src: GUESS (low) */, void* a5__p) {
+bool CombatTargetMap::FindTargetReservations(unsigned key /* src: GUESS (high) */, int* keyRef /* src: GUESS (low) */, int maxSlots /* src: GUESS (low) */, void* a5__p) {
     SKD_FN(14085be50);
     clib::BSTScatterTable* self /* src: GUESS (high) */ = (clib::BSTScatterTable*)this;
-    Opaque_14085be50_a5* a5 /* src: GUESS (low) */ = (Opaque_14085be50_a5*)a5__p;
+    Opaque_14085be50_a5* outList /* src: GUESS (low) */ = (Opaque_14085be50_a5*)a5__p;
     char* lock = (char*)((Struct_14085be50_self*)self)->unk30;  // src: GUESS (medium)
     UnlockGuard unlockGuard{lock};  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(lock);
@@ -334,7 +335,7 @@ bool CombatTargetMap::FindTargetReservations(unsigned key /* src: GUESS (high) *
             do {
                 if (node->unk00 == key) {
                     int keyCopy = *keyRef;  // src: GUESS (medium)
-                    result = CombatTargetReservation_FindTargetReservations(node->unk08, &keyCopy, a4, a5);
+                    result = CombatTargetReservation_FindTargetReservations(node->unk08, &keyCopy, maxSlots, outList);
                     return result;
                 }
                 node = (Struct_14085be50_node*)node->unk10;
@@ -354,7 +355,7 @@ bool CombatTargetMap::FindTargetReservations(unsigned key /* src: GUESS (high) *
         BSTArrayHeapAllocator_ctor(arrData);
         BSTArrayBase_ctor(arrBuf);
         slotKey = *keyRef;
-        result = CombatTargetReservation_FindTargetReservations(&keyVal, &slotKey, a4, a5);
+        result = CombatTargetReservation_FindTargetReservations(&keyVal, &slotKey, maxSlots, outList);
         if (arrData[0]) {
             BSTArrayHeapAllocator_Deallocate(arrData);
             *(int*)arrBuf = 0;
@@ -401,26 +402,27 @@ found:
 }
 
 // sub_14085c300  name: CombatTargetMap::UnreserveTarget  // src: FO4_PDB (?UnreserveTarget@CombatTargetMap@@QEAAXPEAVCombatTargetLocation@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 6.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14085c300: removes an entry from a bucketed array in a lock-protected scatter table, deleting and unlinking the bucket if emptied.
-void CombatTargetMap::UnreserveTarget(CombatTargetLocation* a2) {
+void CombatTargetMap::UnreserveTarget(CombatTargetLocation* location /* src: GUESS (medium) */) {
     SKD_FN(14085c300);
-    Struct_140859230* a1 = (Struct_140859230*)this;
-    SpinLockGuard guard((char*)&a1->lock[0]);
+    Struct_140859230* map = (Struct_140859230*)this;
+    SpinLockGuard guard((char*)&map->lock[0]);
 
-    uint32_t key = a2->targetID;
+    uint32_t key = location->targetID;
     unsigned hash;
     BSCRC32_CRC_4Bytes(&hash, key);
 
-    TableNode* table = (TableNode*)a1->unk28;
+    TableNode* table = (TableNode*)map->unk28;
     if (table) {
-        TableNode* node = &table[hash & (a1->unk0C - 1)];
-        for (bool empty = (node->next == nullptr); !empty; empty = (node == (TableNode*)a1->unk18)) {
+        TableNode* node = &table[hash & (map->unk0C - 1)];
+        for (bool empty = (node->next == nullptr); !empty; empty = (node == (TableNode*)map->unk18)) {
             if (node->key == key) {
                 BucketObj* b = node->val;
                 uint32_t idx = 0;
                 if (b->size > 0) {
                     Elem* elems = b->data;
-                    while ((char*)elems[idx].f10 != (char*)a2) {
+                    while ((char*)elems[idx].f10 != (char*)location) {
                         if (++idx >= b->size)
                             goto check_empty;
                     }
@@ -430,21 +432,21 @@ void CombatTargetMap::UnreserveTarget(CombatTargetLocation* a2) {
                 if (b->size == 0) {
                     delete b;
 
-                    uint32_t key2 = a2->targetID;
+                    uint32_t key2 = location->targetID;
                     BSCRC32_CRC_4Bytes(&hash, key2);
-                    TableNode* table2 = (TableNode*)a1->unk28;
+                    TableNode* table2 = (TableNode*)map->unk28;
                     if (table2) {
-                        TableNode* cur = &table2[hash & (a1->unk0C - 1)];
+                        TableNode* cur = &table2[hash & (map->unk0C - 1)];
                         if (cur->next != nullptr) {
                             TableNode* prev = nullptr;
                             while (cur->key != key2) {
                                 prev = cur;
                                 cur = cur->next;
-                                if (cur == (TableNode*)a1->unk18)
+                                if (cur == (TableNode*)map->unk18)
                                     return;
                             }
                             TableNode* nextNode = cur->next;
-                            TableNode* sentinel = (TableNode*)a1->unk18;
+                            TableNode* sentinel = (TableNode*)map->unk18;
                             if (nextNode == sentinel) {
                                 if (prev)
                                     prev->next = sentinel;
@@ -460,7 +462,7 @@ void CombatTargetMap::UnreserveTarget(CombatTargetLocation* a2) {
                                 }
                                 nextNode->next = nullptr;
                             }
-                            ++a1->unk10;
+                            ++map->unk10;
                         }
                     }
                 }
@@ -526,22 +528,23 @@ LABEL_17:
 }
 
 // sub_14085bfa0  name: CombatTargetMap::CanReserveTarget  // src: FO4_PDB (?CanReserveTarget@CombatTargetMap@@QEBA_NIV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEBVCombatTargetLocationAngle@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 4.0 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14085bfa0: lock scatter table, query scrap array of angle entries, and test angular delta threshold.
-bool CombatTargetMap::CanReserveTarget(unsigned int a2, int* a3, float* a4) {
+bool CombatTargetMap::CanReserveTarget(unsigned int reserveKey /* src: GUESS (medium) */, int* refKey /* src: GUESS (medium) */, float* windowRange /* src: GUESS (medium) */) {
     SKD_FN(14085bfa0);
-    Struct_14085bd20* a1 = (Struct_14085bd20*)this;
-    LockGuard_14085bfa0 guard((unsigned*)&a1->lock);
+    Struct_14085bd20* lockedMap = (Struct_14085bd20*)this;
+    LockGuard_14085bfa0 guard((unsigned*)&lockedMap->lock);
 
     unsigned int hash;
-    BSCRC32_CRC_4Bytes(&hash, a2);
+    BSCRC32_CRC_4Bytes(&hash, reserveKey);
 
-    char* table = (char*)a1->unk28;
+    char* table = (char*)lockedMap->unk28;
     if (table) {
-        Struct_14085bfa0_bucket* bucket = &((Struct_14085bfa0_bucket*)table)[(hash & ((unsigned int)a1->unk0C - 1))];
-        for (bool empty = (bucket->unk10 == nullptr); !empty; empty = ((char*)bucket == (char*)a1->unk18)) {
-            if (bucket->unk00 == a2) {
+        Struct_14085bfa0_bucket* bucket = &((Struct_14085bfa0_bucket*)table)[(hash & ((unsigned int)lockedMap->unk0C - 1))];
+        for (bool empty = (bucket->unk10 == nullptr); !empty; empty = ((char*)bucket == (char*)lockedMap->unk18)) {
+            if (bucket->unk00 == reserveKey) {
                 Struct_14085bfa0_node* node = (Struct_14085bfa0_node*)bucket->unk08;
-                int target = *a3;
+                int target = *refKey;
                 bool res = false;
 
                 ScrapArray arr;
@@ -567,7 +570,7 @@ bool CombatTargetMap::CanReserveTarget(unsigned int a2, int* a3, float* a4) {
                         unsigned int i = 0;
                         while (true) {
                             if (!entries[i].ptr) {
-                                float diff = a4[0] - entries[i].angle;
+                                float diff = windowRange[0] - entries[i].angle;
                                 if (diff != 0.0f) {
                                     if (diff < 0.0f) {
                                         if (diff <= -3.1415927f)
@@ -578,7 +581,7 @@ bool CombatTargetMap::CanReserveTarget(unsigned int a2, int* a3, float* a4) {
                                     }
                                 }
                                 float abs_diff = fabsf(diff);
-                                if (entries[i].limit - (abs_diff + abs_diff) > a4[1]) {
+                                if (entries[i].limit - (abs_diff + abs_diff) > windowRange[1]) {
                                     res = true;
                                     break;
                                 }

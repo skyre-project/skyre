@@ -694,14 +694,14 @@ void* AIProcess::GetDeathForceDirection() {
 }
 
 // sub_14070d050  name: AIProcess::CheckforNewPackage_High  // src: LE_MAP (?CheckforNewPackage_High@AIProcess@@AAE_NPAVActor@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14070d050 -- per-frame "refresh combat/pathing state" step for P (this) on target p2:
+// sub_14070d050 -- per-frame "refresh combat/pathing state" step for P (this) on target actor:
 // bail when the state object (P[2]) is disabled (+0x459) or the target's +0xc8&0x3c000 mode is not one of
 // {0,0xc000,0x1c000}, or the extra gates trip; otherwise poll sub_140645fe0(DAT_1421a05d0) as a time key and,
 // unless it is unchanged and the cooldown at +0x2a4 is still positive, recompute via sub_1406ece20 and
 // reset the cooldown (DAT_1420a0eb0).  Both timers (+0x2a4/+0x2ac) are decremented by the frame delta
 // DAT_143275608.  If recomputed, notify and (when bit 21 of the sub-object flags turned off) tear down the
 // target's cached extra-data entry (type 5) via sub_14068ab80.
-bool AIProcess::CheckforNewPackage_High(Actor* p2, char p3) {
+bool AIProcess::CheckforNewPackage_High(Actor* actor /* src: GUESS (medium) */, char force /* src: GUESS (medium) */) {
     SKD_FN(14070d050);
     long long* P = (long long*)this;
     Struct_14070d050_subAfter* subObj = (Struct_14070d050_subAfter*)&((AIProcess*)P)->currentPackage.packageLock.owningThread;  // src: GUESS (medium)
@@ -709,22 +709,22 @@ bool AIProcess::CheckforNewPackage_High(Actor* p2, char p3) {
     unsigned char subFlagBit21 = 0;  // src: GUESS (medium) (bit 21 of sub-object flags)
     if (subObj != 0) subFlagBit21 = (subObj->unk24 >> 0x15) & 1;
     unsigned char recomputed = 0;  // src: GUESS (high) (returned from sub_1406ece20)
-    if ((*(long long*)&((AIProcess*)P)->high == 0 || ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->unk459 == 0) && p2 != 0) {
-        unsigned targetFlags = p2->actorState1.lifeState;  // src: GUESS (high) (target +0xc8 mode bits)
+    if ((*(long long*)&((AIProcess*)P)->high == 0 || ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->unk459 == 0) && actor != 0) {
+        unsigned targetFlags = actor->actorState1.lifeState;  // src: GUESS (high) (target +0xc8 mode bits)
         if (((targetFlags & 0x3c000) != 0 && (targetFlags & 0x3c000) != 0xc000 && (targetFlags & 0x3c000) != 0x1c000) ||
-            (AIProcess_GetRunOncePackage(P) != 0 && p3 == 0) || sub_140727080(P) != 0)
+            (AIProcess_GetRunOncePackage(P) != 0 && force == 0) || sub_140727080(P) != 0)
             return false;
         if (AIProcess_GetRunOncePackage(P) != 0) {
             TESPackage* pkgSub = AIProcess_GetRunOncePackage(P);  // src: GUESS (low) [retyped pkgSub -> TESPackage: GUESS (confidence: medium), read off the code]
             unsigned char subType = pkgSub->packData.packType;  // src: GUESS (medium)
             if (subType > 0x29 || ((KMASK >> (((long long)(char)subType) & 0x3f)) & 1) == 0)
-                AIProcess_ClearRunOncePackage((AIProcess*)P, p2);
+                AIProcess_ClearRunOncePackage((AIProcess*)P, actor);
         }
         float timeKey = Calendar_GetHour(Calendar_pInstance);  // src: GUESS (medium)
         Struct_14070d050_stateObj* stateObj;  // src: GUESS (medium)
-        if (p3 != 0 || *(long long*)&((AIProcess*)P)->currentPackage.package == 0 || (stateObj = (Struct_14070d050_stateObj*)*(long long*)&((AIProcess*)P)->high, stateObj->packageEvalTimer <= 0.0f) ||
+        if (force != 0 || *(long long*)&((AIProcess*)P)->currentPackage.package == 0 || (stateObj = (Struct_14070d050_stateObj*)*(long long*)&((AIProcess*)P)->high, stateObj->packageEvalTimer <= 0.0f) ||
             *(int*)P[0] != (int)timeKey) {
-            recomputed = AIProcess_CheckforNewPackage_Priv(P, p2, p3);
+            recomputed = AIProcess_CheckforNewPackage_Priv(P, actor, force);
             *(int*)P[0] = timeKey;
             ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->packageEvalTimer = fEvaluatePackageTimer;
             stateObj = (Struct_14070d050_stateObj*)*(long long*)&((AIProcess*)P)->high;
@@ -736,18 +736,18 @@ bool AIProcess::CheckforNewPackage_High(Actor* p2, char p3) {
             if (pkgSub != 0) {
                 unsigned char subType = pkgSub->packData.packType;  // src: GUESS (medium)
                 if (subType > 0x29 || ((KMASK >> (((long long)(char)subType) & 0x3f)) & 1) == 0)
-                    AIProcess_ClearRunOncePackage((AIProcess*)P, p2);
+                    AIProcess_ClearRunOncePackage((AIProcess*)P, actor);
             }
-            MiddleHighUtil_ClearShootingAction((void*)*(long long*)&((AIProcess*)P)->middleHigh, p2);
-            p2->RememberPackageStartLocation();
+            MiddleHighUtil_ClearShootingAction((void*)*(long long*)&((AIProcess*)P)->middleHigh, actor);
+            actor->RememberPackageStartLocation();
             ((Struct_14070d050_P*)*(long long*)&((AIProcess*)P)->high)->sandBoxLocation = 0;
             Struct_14070d050_subAfter* subAfter = (Struct_14070d050_subAfter*)&((AIProcess*)P)->currentPackage.packageLock.owningThread;  // src: GUESS (low)
             if (*(long long*)&((AIProcess*)P)->currentPackage.package == 0) subAfter = 0;
             if (subFlagBit21 != 0 && subAfter != 0 && ((subAfter->unk24 >> 0x15) & 1) == 0) {
-                long long* cachedEntry = (long long*)Actor_GetBestWeapon(p2, 5);  // src: GUESS (medium)
+                long long* cachedEntry = (long long*)Actor_GetBestWeapon(actor, 5);  // src: GUESS (medium)
                 if (cachedEntry != 0) {
                     if (*cachedEntry != 0 && ((Struct_14070d050_cachedEntry*)(*cachedEntry))->unk1A == 0x29 && ItemChange_GetWorn((InventoryEntryData*)cachedEntry) == 0)
-                        ActorEquipManager_EquipObject_dc220(ActorEquipManager_pInstance, p2, cachedEntry, 1, 0);
+                        ActorEquipManager_EquipObject_dc220(ActorEquipManager_pInstance, actor, cachedEntry, 1, 0);
                     InventoryEntryData_dtor(cachedEntry);
                     operator_delete_sized(cachedEntry, 0x18);
                 }
@@ -852,6 +852,7 @@ void AIProcess::ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, 
 }
 
 // sub_140728ae0  name: AIProcess::LoadCharController  // src: LE_MAP (?LoadCharController@AIProcess@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140728ae0 -- load-game deserialiser for the physics/state block of this->+8->+0x250 (call it S) from
 // the stream p2 (reader sub_140637e70(stream, dst, size)): two bytes widened to dwords at S+0x200/+0x21c, a
 // flag dword at S+0x218 (when bit 11 is set a position vector scaled by 0.0142875 is applied through
@@ -865,12 +866,12 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
     if (self->middleHigh == nullptr) return;
     Struct_140728ae0_physics* physics = (Struct_140728ae0_physics*)(F_(char*, F_(char*, self, 8), 0x250));  // src: GUESS (medium) (block at +0x250)
     if (physics == 0) return;
-    unsigned char b1 = 0;  // src: GUESS (low) (first widened byte)
-    stream->LoadDataEndian(&b1, 1);
-    physics->unk200 = b1;
-    unsigned char b2 = 0;  // src: GUESS (low) (second widened byte)
-    stream->LoadDataEndian(&b2, 1);
-    physics->unk21C = b2;
+    unsigned char stateByte = 0;  // src: GUESS (low) (first widened byte)
+    stream->LoadDataEndian(&stateByte, 1);
+    physics->unk200 = stateByte;
+    unsigned char modeByte = 0;  // src: GUESS (low) (second widened byte)
+    stream->LoadDataEndian(&modeByte, 1);
+    physics->unk21C = modeByte;
     unsigned fl = 0;  // src: GUESS (medium) (flag dword, bit 11 tested)
     stream->LoadDataEndian(&fl, 4);
     physics->unk218 = fl;
@@ -925,6 +926,7 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
 }
 
 // sub_14072ef10  name: AIProcess::CheckforNewPackage_MiddleHigh  // src: LE_MAP (?CheckforNewPackage_MiddleHigh@AIProcess@@AAE_NPAVActor@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14072ef10 -- (P, obj, flag): "reset behaviour" step.  Rejects objects that fail the sub_1406a15e0 /
 // sub_140681d60 / sub_140696a40 gates or whose +0xc8 mode is not one of {0,0xc000,0x1c000}.  Refreshes the
 // owner's list (sub_1406e0210 / sub_1406f3ef0), stamps the time key, evaluates sub_1406ece20(P, obj, flag), and
@@ -968,20 +970,20 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
             long long v = head->unk00;  // src: GUESS (low) (current list entry)
             if (v != 0) {
                 operator_delete_sized((void*)v, 0x28);
-                Struct_14072ef10* p4 = (Struct_14072ef10*)(long long)((AIProcess*)P)->objects.next;  // src: GUESS (low) (next node)
-                if (p4 != 0 || head->unk00 != 0) {
+                Struct_14072ef10* nextEntry = (Struct_14072ef10*)(long long)((AIProcess*)P)->objects.next;  // src: GUESS (low) (next node)
+                if (nextEntry != 0 || head->unk00 != 0) {
                     Struct_14072ef10_head* prev = head;  // src: GUESS (low) (previous node while unlinking)
                     Struct_14072ef10_head* cur = head;  // src: GUESS (low) (node being compared)
                     while (cur != 0) {
                         if (cur->unk00 == v) {
                             if (cur == head) {
-                                if (p4 == 0) {
+                                if (nextEntry == 0) {
                                     head->unk00 = 0;
                                 } else {
-                                    P->unk68 = p4->unk08;
-                                    head->unk00 = p4->unk00;
-                                    p4->unk08 = 0;
-                                    BSSimpleList_delete_35990(p4, 1);
+                                    P->unk68 = nextEntry->unk08;
+                                    head->unk00 = nextEntry->unk00;
+                                    nextEntry->unk08 = 0;
+                                    BSSimpleList_delete_35990(nextEntry, 1);
                                 }
                             } else {
                                 prev->unk08 = cur->unk08;
@@ -1000,10 +1002,10 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
             // Re-register obj with the process controller (form type 0x2b).
             TESNPC* controller = (TESNPC*)(*(char**)&obj->data.objectReference);  // src: GUESS (medium) (process controller)
             if (controller == 0 || (char)controller->formType != 0x2b) controller = 0;
-            Struct_14070d050_subAfter* s2 = (Struct_14070d050_subAfter*)((long long*)P + 3);  // src: GUESS (low) (sub-record at P+0x18)
-            if ((long long)((AIProcess*)P)->currentPackage.package == 0) s2 = 0;
+            Struct_14070d050_subAfter* subobject = (Struct_14070d050_subAfter*)((long long*)P + 3);  // src: GUESS (low) (sub-record at P+0x18)
+            if ((long long)((AIProcess*)P)->currentPackage.package == 0) subobject = 0;
             unsigned char reRegFlag = 1;  // src: GUESS (low) (registration flag)
-            if (s2 != 0 && ((s2->unk24 >> 0x15) & 1) != 0) reRegFlag = 0;
+            if (subobject != 0 && ((subobject->unk24 >> 0x15) & 1) != 0) reRegFlag = 0;
             if (controller != 0) TESNPC_InitDefaultWorn(controller, obj, 1, reRegFlag, 0, 1);
         }
         obj->RememberPackageStartLocation();

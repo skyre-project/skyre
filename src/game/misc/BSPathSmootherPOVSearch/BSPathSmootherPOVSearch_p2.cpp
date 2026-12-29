@@ -414,11 +414,12 @@ void* BSPathSmootherPOVSearch::Destruct_14123e0b0(unsigned int flags) {
 }
 
 // sub_14123bfb0  name: BSPathSmootherPOVSearch::CheckAndAddNodeConnections  // src: FO4_PDB (matched by hand, confidence: medium: body, callers; BSPathSmootherPOVSearch::CheckAndAddNodeConnections: goes over the nodes from an index on, tests the way to each and stops after a number of failures; called by the search with 4 failures)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Iterates a pointer array from index a3 to count a2->[0x18], calling sub_14123b930 on non-null entries, counting failures up to a6.
-void BSPathSmootherPOVSearch::CheckAndAddNodeConnections(void* list__p, unsigned startIndex /* src: GUESS (medium) */, PathSmootherPovSearchState* arg4 /* src: GUESS (low) */, void* arg5__p, unsigned maxFailures /* src: GUESS (medium) */) {
+void BSPathSmootherPOVSearch::CheckAndAddNodeConnections(void* list__p, unsigned startIndex /* src: GUESS (medium) */, PathSmootherPovSearchState* searchState /* src: GUESS (low) */, void* arg5__p, unsigned maxFailures /* src: GUESS (medium) */) {
     SKD_FN(14123bfb0);
     Struct_14123bfb0_list* list /* src: GUESS (medium) */ = (Struct_14123bfb0_list*)list__p;
-    Opaque_14123bfb0_arg5* arg5 /* src: GUESS (low) */ = (Opaque_14123bfb0_arg5*)arg5__p;
+    Opaque_14123bfb0_arg5* resultArray /* src: GUESS (low) */ = (Opaque_14123bfb0_arg5*)arg5__p;
     unsigned entryCount = list->unk18;  // src: GUESS (medium)
     unsigned failureCount = 0;  // src: GUESS (medium)
     unsigned index = startIndex;  // src: GUESS (medium)
@@ -428,7 +429,7 @@ void BSPathSmootherPOVSearch::CheckAndAddNodeConnections(void* list__p, unsigned
             if (failureCount >= maxFailures)
                 break;
             Opaque_14123bfb0_entry* entry = (Opaque_14123bfb0_entry*)*(void**)((char*)list->unk08 + entryOffset);  // src: GUESS (medium)
-            if (!entry || !BSPathSmootherPOVSearch_CheckAndAddNodeConnection(this, arg4, entry, arg5))
+            if (!entry || !BSPathSmootherPOVSearch_CheckAndAddNodeConnection(this, searchState, entry, resultArray))
                 ++failureCount;
             ++index;
             entryOffset += 8;

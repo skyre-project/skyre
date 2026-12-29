@@ -46,9 +46,9 @@ struct MovementMessageJump : public MovementMessage, public IPathFollowerAction 
     SKD_METHOD void Destruct();                         // sub_14121b310
     SKD_METHOD bool Prepare(Struct_14121b450* arUpdateData /* name src: FO4_PDB */, float* arOutPrepareData /* name src: FO4_PDB */);            // sub_14121b450
     SKD_METHOD MovementMessageJump* DeletingDtor(unsigned int flags);       // sub_14121b4e0
-    SKD_METHOD MovementMessageJump* Construct_14121b2e0(float a2); // sub_14121b2e0
+    SKD_METHOD MovementMessageJump* Construct_14121b2e0(float jumpHeight /* src: GUESS (medium) */); // sub_14121b2e0
     static SKD_METHOD int GetClassType();               // sub_14121b360
-    SKD_METHOD int64_t Read_14121b410(PathingStreamLoadGame* a2); // sub_14121b410
+    SKD_METHOD int64_t Read_14121b410(PathingStreamLoadGame* reader /* src: GUESS (high) */); // sub_14121b410
     SKD_METHOD bool Execute_14121b4a0(void* a2__p, float* out /* src: GUESS (medium) */); // sub_14121b4a0
 };
 

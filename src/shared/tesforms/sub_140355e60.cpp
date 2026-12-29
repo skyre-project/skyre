@@ -51,53 +51,54 @@ struct Slot24 {
 };
 }
 
-extern "C" char sub_140355e60(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* arg7 /* src: GUESS (low) */, int* outOffset /* src: GUESS (medium) */) {
-    // splitlocal_fix: retail stack record rsp+0x80..0xa0 {v17 +0x0, v18 +0x8, v19 +0x10, v20 +0x18} as ONE object (were separate locals)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_140355e60(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) */, int* outOffset /* src: GUESS (medium) */) {
+    // splitlocal_fix: retail stack record rsp+0x80..0xa0 {targetRef +0x0, firstLocRef +0x8, secondLocRef +0x10, v20 +0x18} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x20];
     using slf_v17_t0 = char*;
-    slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v17_t0& targetRef = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: targetRef overruns its retail slot");
     using slf_v17_t1 = char*;
-    slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v17_t1) <= 0x8, "splitlocal_fix: v18 overruns its retail slot");
+    slf_v17_t1& firstLocRef = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v17_t1) <= 0x8, "splitlocal_fix: firstLocRef overruns its retail slot");
     using slf_v17_t2 = char*;
-    slf_v17_t2& v19 = *reinterpret_cast<slf_v17_t2*>(slf_v17 + 0x0 + 0x10);
-    static_assert(sizeof(slf_v17_t2) <= 0x8, "splitlocal_fix: v19 overruns its retail slot");
+    slf_v17_t2& secondLocRef = *reinterpret_cast<slf_v17_t2*>(slf_v17 + 0x0 + 0x10);
+    static_assert(sizeof(slf_v17_t2) <= 0x8, "splitlocal_fix: secondLocRef overruns its retail slot");
     using slf_v17_t3 = char*;
     slf_v17_t3& v20 = *reinterpret_cast<slf_v17_t3*>(slf_v17 + 0x0 + 0x18);
     static_assert(sizeof(slf_v17_t3) <= 0x8, "splitlocal_fix: v20 overruns its retail slot");
-    v17 = 0;
-    v18 = 0;
-    v19 = 0;
+    targetRef = 0;
+    firstLocRef = 0;
+    secondLocRef = 0;
     v20 = 0;
     unsigned char flag = 1;
     unsigned char byte0 = 0;
-    bool result = Script_ParseParameters((char*)self, (char*)data, (unsigned*)outOffset, form, (long long)a4, a5, (long long)a6, &v17, &v20, &v18, &v19, &flag, &byte0);
+    bool result = Script_ParseParameters((char*)self, (char*)data, (unsigned*)outOffset, form, (long long)secondRef, scriptObj, (long long)locals, &targetRef, &v20, &firstLocRef, &secondLocRef, &flag, &byte0);
     if (!result)
         return result;
-    if (!form || !v17 || (form->formFlags & 0x800) || (((Struct_140355e60_v17*)v17)->unk10 & 0x800))
+    if (!form || !targetRef || (form->formFlags & 0x800) || (((Struct_140355e60_v17*)targetRef)->unk10 & 0x800))
         return 1;
     PackageLocation* slotA /* src: GUESS (medium) */ = 0;
     PackageLocation* slotB /* src: GUESS (medium) */ = 0;
-    Slot24 v22;
-    Slot24 v21;
-    if (v18) {
-        slotA = (PackageLocation*)v22.d;
-        PackageLocation_SetLocReference((PackageLocation*)v22.d, (TESObjectREFR*)v18);
+    Slot24 firstLocation;
+    Slot24 secondLocation;
+    if (firstLocRef) {
+        slotA = (PackageLocation*)firstLocation.d;
+        PackageLocation_SetLocReference((PackageLocation*)firstLocation.d, (TESObjectREFR*)firstLocRef);
     }
-    if (v19) {
-        slotB = (PackageLocation*)v21.d;
-        PackageLocation_SetLocReference((PackageLocation*)v21.d, (TESObjectREFR*)v19);
+    if (secondLocRef) {
+        slotB = (PackageLocation*)secondLocation.d;
+        PackageLocation_SetLocReference((PackageLocation*)secondLocation.d, (TESObjectREFR*)secondLocRef);
     }
     Actor* actor /* src: GUESS (medium) */ = 0;  // src: GUESS (confidence: low) (read off the code: actor -> Actor)
     if (form->formType == FormType::kActorCharacter)
         actor = (Actor*)form;
     Actor* targetObj /* src: GUESS (medium) */ = 0;
-    if (v17 && ((Struct_140355e60_v17*)v17)->unk1A == 0x3e)
-        targetObj = (Actor*)v17;
+    if (targetRef && ((Struct_140355e60_v17*)targetRef)->unk1A == 0x3e)
+        targetObj = (Actor*)targetRef;
     // Bail out to the activate path when either side is unusable or already flagged.
     if (!actor || !targetObj || (actor->formFlags & 0x800) || (targetObj->formFlags & 0x800) || (actor->actorState1.lifeState & 0x3c000) == 0x1c000) {
-        form->ActivateRef(v17, 0, 0, 1, 0);
+        form->ActivateRef(targetRef, 0, 0, 1, 0);
     } else if (actor != (Actor*)g_pPlayer) {
         actor->InitiateDialogue(targetObj, slotA, slotB);
         Struct_140355e60_handle* handle /* src: GUESS (low) */ = (Struct_140355e60_handle*)Actor_GetCurrentPackage_a15c0(actor);

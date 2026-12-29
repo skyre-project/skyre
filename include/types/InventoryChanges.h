@@ -66,7 +66,7 @@ struct InventoryChanges {
     SKD_METHOD void InitScripts();                      // sub_140232ac0
     SKD_METHOD char HasQuestItem();                     // sub_140234c20
     SKD_METHOD unsigned char ContainsBoundObject(TESBoundObject* key /* src: GUESS (medium) */); // sub_1401e0a10
-    SKD_METHOD void AddItem(TESForm* baseForm /* src: GUESS (high) */, void** extraList /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, TESObjectREFR* a5); // sub_14022c310
+    SKD_METHOD void AddItem(TESForm* baseForm /* src: GUESS (high) */, void** extraList /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, TESObjectREFR* fromRef /* src: GUESS (low) */); // sub_14022c310
     SKD_METHOD long long* RemoveEntry(long long key /* src: GUESS (medium) */); // sub_14022d220
     SKD_METHOD void AddContainerItems(TESContainer* container /* src: GUESS (high) */, TESQuest* extraSource /* src: GUESS (low) */, int aux /* src: GUESS (low) */); // sub_14022d340
     SKD_METHOD void AddAliasContainerObject(char* formData /* src: GUESS (low) */, int count /* src: GUESS (low) */, char* extraSrc /* src: GUESS (low) */, TESQuest* aliasData /* src: GUESS (low) */, int aliasFlags /* src: GUESS (low) */); // sub_14022d5e0
@@ -96,7 +96,7 @@ struct InventoryChanges {
     SKD_METHOD uint64_t* TransferAllItems_14023a5a0(long long unusedArg2 /* src: GUESS (high) */, float* totalWeight /* src: GUESS (high) */, bool arg4Flag /* src: GUESS (low) */, TESObjectREFR* targetRef /* src: GUESS (medium) */, TESObjectREFR* extraKeyArg /* src: GUESS (low) */, bool useReason1 /* src: GUESS (low) */, bool allowExtraData /* src: GUESS (medium) */, bool flag9 /* src: GUESS (low) */); // sub_14023a5a0
     SKD_METHOD bool ProcessEntryNode(void* foundEntry__p, unsigned long long* outEntry /* src: GUESS (low) */, void* itemSlot__p, void* nodeSlot__p, bool* altSetFlag /* src: GUESS (low) */, bool* setFlag /* src: GUESS (low) */, int* remainingCount /* src: GUESS (medium) */, char* baseForm /* src: GUESS (medium) */, bool skipIfQuestAlias /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */, long long extraData /* src: GUESS (low) */, bool useEquipMode /* src: GUESS (low) */, bool allowSwap /* src: GUESS (low) */, bool forceRemove /* src: GUESS (low) */); // sub_14023a960
     SKD_METHOD void RemoveStolenItems(TESObjectREFR* targetForm /* src: GUESS (low) */, TESObjectREFR* filterRef /* src: GUESS (low) */, long long ownerId /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */);   // sub_14023b240
-    SKD_METHOD long long GetItemValueTotal(TESObjectREFR* a2, TESObjectREFR* a3); // sub_14023b540
+    SKD_METHOD long long GetItemValueTotal(TESObjectREFR* sourceRef /* src: GUESS (medium) */, TESObjectREFR* destRef /* src: GUESS (medium) */); // sub_14023b540
     SKD_METHOD void AddOwnershipToAllItems(TESForm* arg /* src: GUESS (low) */); // sub_14023b5c0
     SKD_METHOD unsigned int CalculateTotalWeight(char flag2 /* src: GUESS (low) */, char flag3 /* src: GUESS (low) */); // sub_14023ba70
     SKD_METHOD float GetEquippedWeight(Actor* ctx /* src: GUESS (low) */);   // sub_14023bd30
@@ -115,8 +115,8 @@ struct InventoryChanges {
     SKD_METHOD void* GetBestFood();                     // sub_1402398b0
     SKD_METHOD void* GetBestArmor(TESForm* candidate /* src: GUESS (medium) */, unsigned int slot /* src: GUESS (high) */, bool preferExisting /* src: GUESS (low) */); // sub_140236360
     static SKD_METHOD long long AddObjectsToReference(void* inv__p, TESForm* target /* src: GUESS (high) */, char flag /* src: GUESS (medium) */); // sub_14023bee0
-    SKD_METHOD void CompletelyRemoveWornItem(void* list__p, Actor* a3 /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */); // sub_14023f770
-    SKD_METHOD void CreateCopyofList(void* a2__p, TESObjectREFR* a3, char a4); // sub_14023d080
+    SKD_METHOD void CompletelyRemoveWornItem(void* list__p, Actor* wearer /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */); // sub_14023f770
+    SKD_METHOD void CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /* src: GUESS (medium) */, char skipQuestItems /* src: GUESS (medium) */); // sub_14023d080
     SKD_METHOD void SetHealthOnItem(void* key /* src: GUESS (medium) */, ExtraDataList* existing /* src: GUESS (medium) */, float value /* src: GUESS (low) */); // sub_14023ee00
     SKD_METHOD BaseExtraList* WearingObject(TESBoundObject* key /* src: GUESS (high) */, unsigned char flagA /* src: GUESS (medium) */, unsigned char flagB /* src: GUESS (medium) */); // sub_140234260
     SKD_METHOD void* GetBestWeapon(void* actor, float* outScore, int kind, int slot, bool tryCached); // sub_140235ab0

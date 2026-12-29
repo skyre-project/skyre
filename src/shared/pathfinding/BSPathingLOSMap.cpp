@@ -441,13 +441,14 @@ long long BSPathingLOSMap::GetArrayForNavMesh(unsigned int key /* src: GUESS (me
 }
 
 // sub_141203110  name: BSPathingLOSMap::ClearUnseenTriangles  // src: FO4_PDB (?ClearUnseenTriangles@BSPathingLOSMap@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 7.4 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Clamps non-positive bytes in a buffer at +0x30 (size at +0x50) to 0x7F.
 void BSPathingLOSMap::ClearUnseenTriangles() {
     SKD_FN(141203110);
-    Obj141203110* a1 = (Obj141203110*)this;
-    for (unsigned int i = 0; i < a1->count; ++i) {
-        if (a1->data[i] <= 0) {
-            a1->data[i] = 0x7F;
+    Obj141203110* losMap = (Obj141203110*)this;
+    for (unsigned int i = 0; i < losMap->count; ++i) {
+        if (losMap->data[i] <= 0) {
+            losMap->data[i] = 0x7F;
         }
     }
 }

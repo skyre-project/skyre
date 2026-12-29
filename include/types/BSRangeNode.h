@@ -139,7 +139,7 @@ struct BSRangeNode : public BSNiNode {
     SKD_METHOD char IsEqual_140fdd6e0(NiObject* rhs /* src: GUESS (medium) */); // sub_140fdd6e0
     SKD_METHOD BSRangeNode* Construct();                // sub_140fdd7e0
     SKD_METHOD unsigned long long ParseNameRange();     // sub_140fdd8c0
-    SKD_METHOD BSRangeNode* DeletingDtor(unsigned int a2);       // sub_140fdd9c0
+    SKD_METHOD BSRangeNode* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fdd9c0
     SKD_METHOD unsigned char SetCurrent(unsigned char value /* src: GUESS (medium) */);       // sub_140fdd820
     static SKD_METHOD BSRangeNode* CreateObject();      // sub_140fdd750
 };

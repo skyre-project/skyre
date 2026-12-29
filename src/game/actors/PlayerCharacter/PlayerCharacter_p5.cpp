@@ -2440,12 +2440,12 @@ void PlayerCharacter::RecordBowUseTimestamp() {
 // sub_140751a50: actor placement raycast and sphere phantom collision test. Draft fk06 checked line by line against the retail asm
 // (2026-11-26: Havok allocator objects called through their own address, the setting 0x1420a9af8 read at +8, aligned constant loads,
 // a declaration that did not compile); it was a trap stub (dropped items fell back to 50 units ahead).
-bool PlayerCharacter::GetDropPoint(const int16_t* a2, float* a3, bool a4, bool a5) {
+bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (medium) */, float* dropPoint /* src: GUESS (medium) */, bool hasRotations /* src: GUESS (medium) */, bool isSweeping /* src: GUESS (medium) */) {
     SKD_FN(140751a50);
     GuardFrame ehGuard{0};
     (void)ehGuard;
 
-    float baseRadius = TESBoundObject_GetBoundSize(a2) * 2.0f;
+    float baseRadius = TESBoundObject_GetBoundSize(boundObject) * 2.0f;
     bhkCharacterController* hkChar = (bhkCharacterController*)CallGetsub_140675310((char*)g_pPlayer);
     float charRadius = bhkCharacterController_GetRadius(hkChar) * 69.991249f;
     float scaleFactor = ((Struct_140751a50_DAT_1420a9af8*)Setting_fPlayerDropDistance)->unk08;
@@ -2461,7 +2461,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* a2, float* a3, bool a4, bool a
     float negSinVal;
     float cosVal2;
 
-    if (a5) {
+    if (isSweeping) {
         float angle = this->dropAngleMod;
         halfRadius = baseRadius * 0.5f;
         if (angle != 0.0f) {
@@ -2494,7 +2494,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* a2, float* a3, bool a4, bool a
     }
 
     bool found = false;
-    int maxIter = a4 ? 10 : 0;
+    int maxIter = hasRotations ? 10 : 0;
     int iter = 0;
 
     while (iter <= maxIter) {
@@ -2589,18 +2589,18 @@ bool PlayerCharacter::GetDropPoint(const int16_t* a2, float* a3, bool a4, bool a
             float offX = dirX * hitDist;
             float offY = dirY * hitDist;
             float offZ = (dirZ * hitDist) + origin.z;
-            a3[0] = origin.x + offX;
-            a3[1] = origin.y + offY;
-            a3[2] = offZ;
+            dropPoint[0] = origin.x + offX;
+            dropPoint[1] = origin.y + offY;
+            dropPoint[2] = offZ;
             float horizDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((offY * offY) + (offX * offX))));
             canTestPhantom = ((horizDist - sphereRad) - charRadius) > 0.0f;
         } else {
             float fullDist = halfRadius + distBase;
             float posZ = (fullDist * dirZ) + origin.z;
             float posY = (fullDist * dirY) + origin.y;
-            a3[0] = (fullDist * dirX) + origin.x;
-            a3[1] = posY;
-            a3[2] = posZ;
+            dropPoint[0] = (fullDist * dirX) + origin.x;
+            dropPoint[1] = posY;
+            dropPoint[2] = posZ;
             canTestPhantom = true;
             sphereRad = halfRadius;
         }
@@ -2657,11 +2657,11 @@ bool PlayerCharacter::GetDropPoint(const int16_t* a2, float* a3, bool a4, bool a
             cinfo.collisionFilterInfo = filterInfo2;
 
             __m128 posVec = _mm_setzero_ps();
-            posVec = _mm_move_ss(posVec, _mm_set_ss(a3[0] * hkScale));
+            posVec = _mm_move_ss(posVec, _mm_set_ss(dropPoint[0] * hkScale));
             posVec = _mm_shuffle_ps(posVec, posVec, 0xE1);
-            posVec = _mm_move_ss(posVec, _mm_set_ss(a3[1] * hkScale));
+            posVec = _mm_move_ss(posVec, _mm_set_ss(dropPoint[1] * hkScale));
             posVec = _mm_shuffle_ps(posVec, posVec, 0xC6);
-            posVec = _mm_move_ss(posVec, _mm_set_ss(a3[2] * hkScale));
+            posVec = _mm_move_ss(posVec, _mm_set_ss(dropPoint[2] * hkScale));
             posVec = _mm_shuffle_ps(posVec, posVec, 0xC9);
             cinfo.position = posVec;
 
@@ -2736,11 +2736,11 @@ bool PlayerCharacter::GetDropPoint(const int16_t* a2, float* a3, bool a4, bool a
         }
     }
 
-    if (!found && a4) {
-        a3[0] = this->data.location.x;
-        a3[1] = this->data.location.y;
+    if (!found && hasRotations) {
+        dropPoint[0] = this->data.location.x;
+        dropPoint[1] = this->data.location.y;
         float zOff = halfRadius < 64.0f ? halfRadius : 64.0f;
-        a3[2] = zOff + this->data.location.z;
+        dropPoint[2] = zOff + this->data.location.z;
         return true;
     }
     return found;
@@ -3327,6 +3327,7 @@ void PlayerCharacter::RemoveAllActionsForObject(TESObjectREFR* target /* src: GU
 }
 
 // sub_140757090  name: PlayerCharacter::UpdateIdleDOF  // src: GUESS (confidence: medium) (creates or removes a DOF image-space modifier, tracks player pose changes to reset an idle timer, an)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140757090: updates camera/actor idle timer and interpolates blend value
 void PlayerCharacter::UpdateIdleDOF() {
     SKD_FN(140757090);
@@ -3345,28 +3346,28 @@ void PlayerCharacter::UpdateIdleDOF() {
         TESObjectREFR* p = (TESObjectREFR*)(*(char**)&g_pPlayer);  // src: GUESS (medium)
         bool moved = false;  // src: GUESS (high)
         float threshRot = fDDOFAngleThreshold_Display * 0.017453292f;  // src: GUESS (medium)
-        float r0 = p->data.angle.x;  // src: GUESS (medium)
-        float r1 = p->data.angle.y;  // src: GUESS (medium)
-        float r2 = p->data.angle.z;  // src: GUESS (medium)
-        float p0 = p->data.location.x;  // src: GUESS (medium)
-        float p1 = p->data.location.y;  // src: GUESS (medium)
-        float p2 = p->data.location.z;  // src: GUESS (medium)
+        float angleX = p->data.angle.x;  // src: GUESS (medium)
+        float angleY = p->data.angle.y;  // src: GUESS (medium)
+        float angleZ = p->data.angle.z;  // src: GUESS (medium)
+        float posX = p->data.location.x;  // src: GUESS (medium)
+        float posY = p->data.location.y;  // src: GUESS (medium)
+        float posZ = p->data.location.z;  // src: GUESS (medium)
 
-        if (fabsf(r0 - this->dynamicDOFLastAngle.x) >= threshRot ||
-            fabsf(r1 - this->dynamicDOFLastAngle.y) >= threshRot ||
-            fabsf(r2 - this->dynamicDOFLastAngle.z) >= threshRot ||
-            fabsf(p0 - this->dynamicDOFLastPosition.x) >= fDDOFPositionThreshold_Display ||
-            fabsf(p1 - this->dynamicDOFLastPosition.y) >= fDDOFPositionThreshold_Display ||
-            fabsf(p2 - this->dynamicDOFLastPosition.z) >= fDDOFPositionThreshold_Display) {
+        if (fabsf(angleX - this->dynamicDOFLastAngle.x) >= threshRot ||
+            fabsf(angleY - this->dynamicDOFLastAngle.y) >= threshRot ||
+            fabsf(angleZ - this->dynamicDOFLastAngle.z) >= threshRot ||
+            fabsf(posX - this->dynamicDOFLastPosition.x) >= fDDOFPositionThreshold_Display ||
+            fabsf(posY - this->dynamicDOFLastPosition.y) >= fDDOFPositionThreshold_Display ||
+            fabsf(posZ - this->dynamicDOFLastPosition.z) >= fDDOFPositionThreshold_Display) {
             moved = true;
         }
 
-        this->dynamicDOFLastPosition.x = p0;
-        this->dynamicDOFLastPosition.y = p1;
-        this->dynamicDOFLastPosition.z = p2;
-        this->dynamicDOFLastAngle.x = r0;
-        this->dynamicDOFLastAngle.y = r1;
-        this->dynamicDOFLastAngle.z = r2;
+        this->dynamicDOFLastPosition.x = posX;
+        this->dynamicDOFLastPosition.y = posY;
+        this->dynamicDOFLastPosition.z = posZ;
+        this->dynamicDOFLastAngle.x = angleX;
+        this->dynamicDOFLastAngle.y = angleY;
+        this->dynamicDOFLastAngle.z = angleZ;
 
         if (moved && g_PlayerCharacter_UpdateIdleDOF_flag) {
             this->dynamicDOFFocusTime = 0.0f;
@@ -3447,6 +3448,7 @@ void PlayerCharacter::RemoveNote(__int64 key) {
 }
 
 // sub_140757700  name: PlayerCharacter::UpdatePickRef  // src: FO4_PDB (?UpdatePickRef@PlayerCharacter@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140757700: crosshair/target pick update and HUD notification
 void PlayerCharacter::UpdatePickRef() {
     SKD_FN(140757700);
@@ -3473,18 +3475,18 @@ void PlayerCharacter::UpdatePickRef() {
 
     PlayerCamera* camMgr = PlayerCamera_pInstance;  // src: GUESS (medium) camera manager
     unsigned tmp1;
-    unsigned* h1 = ((Actor*)this)->GetActorHandle(&tmp1);  // src: GUESS (low) target handle
-    PlayerCamera* c2 = PlayerCamera_pInstance;  // src: GUESS (medium) camera manager
-    if (*h1 == camMgr->cameraTarget && (void*)c2->currentState == (void*)c2->cameraStates[0]) {
-        c2->GetCameraPosition(&pos.x, 0, 0);
+    unsigned* actorHandle = ((Actor*)this)->GetActorHandle(&tmp1);  // src: GUESS (low) target handle
+    PlayerCamera* pickCamera = PlayerCamera_pInstance;  // src: GUESS (medium) camera manager
+    if (*actorHandle == camMgr->cameraTarget && (void*)pickCamera->currentState == (void*)pickCamera->cameraStates[0]) {
+        pickCamera->GetCameraPosition(&pos.x, 0, 0);
     } else {
-        c2->GetCameraPosition((unsigned*)&pos.x);
-        PlayerCamera* c3 = PlayerCamera_pInstance;  // src: GUESS (medium) camera
-        TESCameraState* state = c3->currentState;  // src: GUESS (medium) camera state
+        pickCamera->GetCameraPosition((unsigned*)&pos.x);
+        PlayerCamera* cameraCopy = PlayerCamera_pInstance;  // src: GUESS (medium) camera
+        TESCameraState* state = cameraCopy->currentState;  // src: GUESS (medium) camera state
         bool ok = state && (state->id >= 9u);  // src: GUESS (low) state mode test
         if (ok && (((PlayerCharacter*)(*(long long**)&g_pPlayer))->playerFlags.dragonRideTargetLocked & 4) == 0) {
             Vec3_140757700 off = {0.0f, 0.0f, 0.0f};  // src: GUESS (low) camera offset
-            sub_1408f9030((char*)c3, (char*)&off, true);
+            sub_1408f9030((char*)cameraCopy, (char*)&off, true);
             pos.x += off.x;
             pos.y += off.y;
             pos.z += off.z;
@@ -3497,10 +3499,10 @@ void PlayerCharacter::UpdatePickRef() {
     int oldHandle = pick->target;  // src: GUESS (medium) previous pick handle
     unsigned char oldFlag = pick->isCollisionPointOnNavmesh;  // src: GUESS (low) previous flag
 
-    TESObjectCELL* p60 = this->parentCell;  // src: GUESS (medium) parent cell
-    if (!p60)
+    TESObjectCELL* playerCell = this->parentCell;  // src: GUESS (medium) parent cell
+    if (!playerCell)
         return;
-    bhkWorld* cell = p60->GetbhkWorld();  // src: GUESS (medium) bhkWorld of parent cell
+    bhkWorld* cell = playerCell->GetbhkWorld();  // src: GUESS (medium) bhkWorld of parent cell
     if (!cell)
         return;
 

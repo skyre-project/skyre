@@ -159,14 +159,15 @@ BSAnimationGraphManager* BSAnimationGraphManager::Construct_140bc00b0(void* ctx 
 }
 
 // sub_140bc3c30  name: BSAnimationGraphManager::~BSAnimationGraphManager  // src: COMMONLIB (vtable slot 0x0: ~BSAnimationGraphManager() override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140bc3c30: call sub_140bc0280(this); if (flags & 1) sub_1415a743c(this, 0xb8); return this.
-void* BSAnimationGraphManager::DeletingDtor(unsigned int a2) {
+void* BSAnimationGraphManager::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140bc3c30);
-    Mgr* a1 = (Mgr*)this;
-    BSAnimationGraphManager_dtor_c0280(a1);
-    if ((a2 & 1) != 0)
-        operator_delete_sized(a1, 0xb8);
-    return a1;
+    Mgr* object = (Mgr*)this;
+    BSAnimationGraphManager_dtor_c0280(object);
+    if ((deleteFlags & 1) != 0)
+        operator_delete_sized(object, 0xb8);
+    return object;
 }
 
 // sub_140bebd90  name: BSAnimationGraphManager::BSAnimationGraphManager  // src: GUESS (confidence: high) (returns self after base init sub_140bec6b0, stores owner at +0x18, zeroes +0x20 and bumpedChannels)

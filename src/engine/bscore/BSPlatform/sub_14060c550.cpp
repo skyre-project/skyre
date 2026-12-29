@@ -107,14 +107,14 @@ inline void Append(PathStr& s /* src: GUESS (medium) */, const char* name /* src
 }
 }
 
-extern "C" void sub_14060c550(void** a1, Struct_14060a920* a2, Struct_14060c550_a3* a3, void* a4, unsigned long long a5, bool a6) {
+extern "C" void sub_14060c550(void** catalog /* src: GUESS (low) */, Struct_14060a920* listPath /* src: GUESS (low) */, Struct_14060c550_a3* keyRec /* src: GUESS (low) */, void* recBuf /* src: GUESS (low) */, unsigned long long sizeLimit /* src: GUESS (low) */, bool keepFlag /* src: GUESS (low) */) {
     NameArray names;  // src: GUESS (medium)
     names.a = 0;
     names.data = nullptr;
     names.cap = 0;
     BSTArrayBase_ctor(&names.size);
     long long total = 0;  // src: GUESS (medium)
-    ReadNameList((const char*)a2, &names);
+    ReadNameList((const char*)listPath, &names);
 
     for (unsigned i = 0; i < names.size; ++i) {  // src: GUESS (high)
         PathStr path;  // src: GUESS (medium)
@@ -144,8 +144,8 @@ extern "C" void sub_14060c550(void** a1, Struct_14060a920* a2, Struct_14060c550_
         if (err == 0) total += size;
     }
 
-    sub_140608660(*a1, a3, a4, a5, &names, (void*)total, a6);
-    BSResource_DeleteFile(a2);
+    sub_140608660(*catalog, keyRec, recBuf, sizeLimit, &names, (void*)total, keepFlag);
+    BSResource_DeleteFile(listPath);
     if (names.data) {
         char** e = names.data;  // src: GUESS (medium)
         for (u64 n = names.size; n != 0; --n) {  // src: GUESS (medium)
@@ -156,6 +156,6 @@ extern "C" void sub_14060c550(void** a1, Struct_14060a920* a2, Struct_14060c550_
         names.size = 0;
     }
     BSTArrayBase_dtor_e0ca0(&names.size);
-    BSPlatform_ContentId_dtor(a3);
-    FreeBlockAndNull_Member08(a4);
+    BSPlatform_ContentId_dtor(keyRec);
+    FreeBlockAndNull_Member08(recBuf);
 }

@@ -35,13 +35,13 @@ struct Frame {
 };
 }
 
-extern "C" char sub_140351e70(SCRIPT_PARAMETER* params /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* self /* src: GUESS (medium) object with vfunc +0x380 */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) unused */, unsigned* off /* src: GUESS (low) */) {
+extern "C" char sub_140351e70(SCRIPT_PARAMETER* params /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* self /* src: GUESS (medium) object with vfunc +0x380 */, TESObjectREFR* otherRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* arg7 /* src: GUESS (low) unused */, unsigned* off /* src: GUESS (low) */) {
     Frame f;  // src: GUESS (low) local frame for the sound call
     f.handle = 0xFFFFFFFFu;
     f.record = 0;
     f.flag = 0;
     f.pad = 0;
-    if (!Script_ParseParameters(params, (char*)data, off, self, a4, a5, a6, &f.record))
+    if (!Script_ParseParameters(params, (char*)data, off, self, otherRef, scriptObj, locals, &f.record))
         return 0;
     if (self) {
         // vfunc +0x380 gates the update; a non-null result means the sound should be driven

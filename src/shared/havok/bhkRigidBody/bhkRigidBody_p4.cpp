@@ -73,7 +73,7 @@ __forceinline bool chain_has(RttiLink* p, void* target) {
 
 // sub_141059050  name: bhkRigidBody::Activate  // src: GUESS (confidence: medium) (calls hkpEntity::Activate on the referenced object, brackets it with acquire/release guards, then di)
 // Calls a vfunc-chained subobject method with the release-guard pair around it (sub_141059050).
-void bhkRigidBody::Activate(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */) {
+void bhkRigidBody::Activate(long long callArgFirst /* src: GUESS (low) */, long long callArgSecond /* src: GUESS (low) */) {
     SKD_FN(141059050);
     Struct_141059050_refObj* refObj = (Struct_141059050_refObj*)this->referencedObject;  // src: GUESS (medium) subobject behind the refcounted pointer at +0x10
     if (!refObj) return;
@@ -84,7 +84,7 @@ void bhkRigidBody::Activate(long long arg2 /* src: GUESS (low) */, long long arg
         if (userData) bhkWorld_LockForWrite((char*)userData);
     }
     hkpEntity_Activate((char*)refObj);
-    (*(void (**)(void*, long long, long long))(refObj->unk150 + 0xa0))(&refObj->unk150, arg2, arg3);
+    (*(void (**)(void*, long long, long long))(refObj->unk150 + 0xa0))(&refObj->unk150, callArgFirst, callArgSecond);
 }
 
 // sub_141059220  name: bhkRigidBody::AddLinkedObject  // src: GUESS (confidence: medium) (RTTI-checks obj against two classes, appends to self+0x28 array, add-refs; called from LinkObject)

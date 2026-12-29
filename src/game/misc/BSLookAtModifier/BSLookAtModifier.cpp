@@ -645,6 +645,7 @@ BSLookAtModifier* BSLookAtModifier::DeletingDtor(__int64 flagBits /* src: GUESS 
 }
 
 // sub_140bba2e0  name: BSLookAtModifier::BSLookAtModifier  // src: LE_MAP (??0BSLookAtModifier@@IAE@ABV0@@Z, matched by the vtables it references: BSLookAtModifier,hkbModifier)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140bba2e0: BSLookAtModifier copy constructor (a1 = new object, a2 = source). Base copy sub_140adbd30, then the
 // hkbModifier vtable is stored and immediately replaced by BSLookAtModifier's; plain fields are copied, the two
 // hkArray-style arrays at +0x58 (count +0x60, capacity|flags +0x64) and +0x68 (count +0x70, flags +0x74) of 0x40-byte
@@ -687,12 +688,12 @@ void* BSLookAtModifier::Construct_140bba2e0(BSLookAtModifier* mod /* name src: F
     self->unkC8 = mod->timeStep;
     self->unkD0 = 0;
     self->unk30 = 0;
-    int n0 = mod->bonesSize;  // src: GUESS (medium) source array count
+    int bonesCount = mod->bonesSize;  // src: GUESS (medium) source array count
     CopyArray((char*)self, (char*)mod, offsetof(BSLookAtModifier, bonesData));
-    self->unk60 = n0;
-    int n1 = mod->eyeBonesSize;  // src: GUESS (medium) source array count
+    self->unk60 = bonesCount;
+    int eyeBonesCount = mod->eyeBonesSize;  // src: GUESS (medium) source array count
     CopyArray((char*)self, (char*)mod, offsetof(BSLookAtModifier, eyeBonesData));
-    self->unk70 = n1;
+    self->unk70 = eyeBonesCount;
     return self;
 }
 

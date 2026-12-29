@@ -1,11 +1,12 @@
 // name: TweenerPair::SetTargetState  // src: GUESS (confidence: low) (stores a bool, then retargets two float interpolation tracks with set durations and delays)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Updates two float interpolation fields on an object based on a boolean state flag.
 #include "types/ViewAllEntry.h"
 #include <stdint.h>
 
-extern "C" void sub_1416261a0(ViewAllEntry* self, bool a2) {
-    ((char*)self)[0x108] = a2;
-    float target1 = a2 ? 1.0f : 0.0f;
+extern "C" void sub_1416261a0(ViewAllEntry* self, bool active /* src: GUESS (low) */) {
+    ((char*)self)[0x108] = active;
+    float target1 = active ? 1.0f : 0.0f;
 
     if (target1 != self->unk114) {
         float cur1 = self->unk10C;
@@ -31,7 +32,7 @@ extern "C" void sub_1416261a0(ViewAllEntry* self, bool a2) {
     float delay2;
     float val2;
 
-    if (a2) {
+    if (active) {
         target2 = 1.0f;
         dur2 = 0.22f;
         delay2 = 0.015000001f;

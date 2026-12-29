@@ -157,10 +157,10 @@ bool FileFinder::AccessFile(const char* path /* src: GUESS (medium) */, int flag
 // sub_140eb31f0  name: FileFinder::GetFile  // src: LE_MAP (?GetFile@FileFinder@@SAPAVNiFile@@PBDW4OpenMode@2@II@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140eb31f0: resolve/create a BSFile-style object for a path (cached-slot or lookup path), then invoke vslot 0x40
 // static
-long long FileFinder::GetFile(const char* path /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */, unsigned a3 /* src: GUESS (low) */, unsigned depth /* src: GUESS (low) */) {
+long long FileFinder::GetFile(const char* path /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */, unsigned requestSize /* src: GUESS (low) */, unsigned depth /* src: GUESS (low) */) {
     SKD_FN(140eb31f0);
     char out[784];  // src: GUESS (medium) (resolved-path output buffer passed to lookup)
-    unsigned long long size = a3;  // src: GUESS (low) (widened copy of a3, passed on as a size)
+    unsigned long long size = requestSize;  // src: GUESS (low) (widened copy of requestSize, passed on as a size)
     char* file = 0;  // src: GUESS (medium) (object returned/used for the vslot 0x40 call)
     if (FileFinder_pFinder) {
         if (mode == 1) {

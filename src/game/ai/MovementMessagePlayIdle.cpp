@@ -165,21 +165,21 @@ long long MovementMessagePlayIdle::Write(PathingStreamSaveGame* target /* src: G
 }
 
 // sub_14121aa70  name: MovementMessagePlayIdle::Read  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of MovementMessage; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
-// Dispatches via a2's vtable to fill a temp slot, updates this->+0x10 and this->+0x18, then tail-calls a2->vtbl[0x78].
-__int64 MovementMessagePlayIdle::Read(PathingStreamLoadGame* a2 /* src: GUESS (low) */) {
+// Dispatches via reader's vtable to fill a temp slot, updates this->+0x10 and this->+0x18, then tail-calls reader->vtbl[0x78].
+__int64 MovementMessagePlayIdle::Read(PathingStreamLoadGame* reader /* src: GUESS (low) */) {
     SKD_FN(14121aa70);
     {
         Slot tmp;  // src: GUESS (medium)
         tmp.v = 0;
         {
             Slot copy;  // src: GUESS (medium)
-            ((void (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(a2))->DoRead)(a2, &tmp);
+            ((void (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(reader))->DoRead)(reader, &tmp);
             BSFixedString_ctor_b1040((void**)&copy, (void* const*)&tmp);
             BSFixedString_assign_b11e0((char**)&this->animEventName, (char**)&copy);
         }
     }
-    MovementCorrection_Read(&this->correction[0], a2);
-    return ((__int64 (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(a2))->DoReadPlayIdleResult)(a2, &this->requester);
+    MovementCorrection_Read(&this->correction[0], reader);
+    return ((__int64 (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(reader))->DoReadPlayIdleResult)(reader, &this->requester);
 }
 
 // sub_14121ab30  name: MovementMessagePlayIdle::~MovementMessagePlayIdle  // src: GUESS (confidence: high) (scalar dtor, flag&1 frees)

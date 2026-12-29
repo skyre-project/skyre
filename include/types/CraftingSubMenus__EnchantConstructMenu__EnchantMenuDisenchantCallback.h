@@ -30,7 +30,7 @@ struct CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback : p
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback* Destruct_14091d7d0(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14091d7d0
-    SKD_METHOD void Run_14091ce80(bool a2);             // sub_14091ce80
+    SKD_METHOD void Run_14091ce80(bool isConfirmed /* src: GUESS (medium) */);             // sub_14091ce80
 };
 
 static_assert(sizeof(CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback) == 0x18, "CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback layout");

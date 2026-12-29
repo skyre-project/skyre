@@ -69,7 +69,7 @@ struct UI_element {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_1415e7980
-    SKD_METHOD void* Construct(void* parent /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */, const float* rect /* src: GUESS (medium) */);           // sub_1415e7a50
+    SKD_METHOD void* Construct(void* parent /* src: GUESS (medium) */, unsigned elementType /* src: GUESS (low) */, const float* rect /* src: GUESS (medium) */);           // sub_1415e7a50
     SKD_METHOD __int64 RemovePointerFromArray(void* item /* src: GUESS (medium) */); // sub_1415e7470
     SKD_METHOD void sub_1415e7590(uint64_t value /* src: GUESS (medium) */); // sub_1415e7590
     SKD_METHOD void SetParent(char* parent__p /* src: GUESS (high) */); // sub_1415e7620

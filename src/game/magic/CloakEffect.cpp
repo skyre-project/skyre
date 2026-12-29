@@ -211,6 +211,7 @@ void CloakEffect::Update(float a_delta /* src: GUESS (high) */) {
 }
 
 // sub_1405c41b0  name: CloakEffect::FindTargets  // src: LE_MAP (?FindTargets@CloakEffect@@IAEXM@Z, matched by call graph: the one unmatched callee of a matched caller)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405c41b0: CloakEffect update and area target magic application
 void CloakEffect::ApplyAreaEffects(float afSecondsElapsed /* name src: FO4_PDB */) {
     SKD_FN(1405c41b0);
@@ -244,8 +245,8 @@ void CloakEffect::ApplyAreaEffects(float afSecondsElapsed /* name src: FO4_PDB *
             Struct_1405c41b0_ref* ref = (Struct_1405c41b0_ref*)((char**)arr.s.data)[i];
             RefPtr refGuard(((char*)ref));
             if (ref && (char*)ref != (char*)caster) {
-                Struct_140155440* f10 = (Struct_140155440*)item->GetCostliestEffectItem(5, 0);
-                CloakFunctor cb(vtbl_1418f6748, (void*)f10);
+                Struct_140155440* costliestEffect = (Struct_140155440*)item->GetCostliestEffectItem(5, 0);
+                CloakFunctor cb(vtbl_1418f6748, (void*)costliestEffect);
                 uint32_t count = item->effects.size;
                 if (count) {
                     MagicTarget* magicTarget = (MagicTarget*)&ref->unkA0;
@@ -253,14 +254,14 @@ void CloakEffect::ApplyAreaEffects(float afSecondsElapsed /* name src: FO4_PDB *
                     do {
                         void** effects = (void**)item->effects.data;
                         cb.field8 = effects[idx];
-                        TESBoundObject* f18 = (TESBoundObject*)*(void**)&this->source;
+                        TESBoundObject* boundObject = (TESBoundObject*)*(void**)&this->source;
                         Opaque_1405c41b0_eff* eff = (Opaque_1405c41b0_eff*)effects[idx];
 
                         CastData cd;
                         cd.caster = caster;
                         cd.magicItem = item;
                         cd.effect = eff;
-                        cd.field18 = f18;
+                        cd.field18 = boundObject;
                         cd.callback = 0;
                         cd.unk28 = 0;
                         cd.f30 = NiPoint3_ZERO;

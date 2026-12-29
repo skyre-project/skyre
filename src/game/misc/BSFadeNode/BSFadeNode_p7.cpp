@@ -17,12 +17,12 @@ extern "C" unsigned int bhkRagdollPenetrationUtil_AddIfNotBlocked(void* a, BSFad
 extern "C" unsigned int sub_141061340(BSFadeNode*, void* p2);
 
 // sub_141061340  name: VisitNodeTreeRecursive  // src: GUESS (confidence: low) (recursive walk of child array at +0x118 with count +0x122, early-out on callback result 1)
-// sub_141061340 -- recursive visitor: the initial result is sub_141061860(p2, self); 2 is a skip (return 0);
+// sub_141061340 -- recursive visitor: the initial result is sub_141061860(context, self); 2 is a skip (return 0);
 // otherwise walk self's child array (vt[3]() node, count word +0x122, array +0x118), early out on 1.
-unsigned int BSFadeNode::sub_141061340(void* p2) {
+unsigned int BSFadeNode::sub_141061340(void* context /* src: GUESS (low) */) {
     SKD_FN(141061340);
     if (this == 0) return 0;
-    unsigned int ret = bhkRagdollPenetrationUtil_AddIfNotBlocked(p2, this);
+    unsigned int ret = bhkRagdollPenetrationUtil_AddIfNotBlocked(context, this);
     if (ret == 2) return 0;
     // vt[3] yields the child-list owner node for this object
     Struct_141061340_node* node = (Struct_141061340_node*)(char*)this->AsNode();
@@ -34,7 +34,7 @@ unsigned int BSFadeNode::sub_141061340(void* p2) {
     do {
         if (ret == 1) return ret;
         BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->unk118 + byteOff);
-        ret = ::sub_141061340(child, p2);
+        ret = ::sub_141061340(child, context);
         byteOff += 8;
         ++idx;
     } while (idx < childCount);

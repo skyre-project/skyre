@@ -1432,11 +1432,12 @@ __int64 TESObjectREFR::RebuildEnableLine(char skipAttach /* src: GUESS (medium) 
 }
 
 // sub_140302bc0  name: TESObjectREFR::IsActivatingChildren  // src: FO4_PDB (order: between 1403016e0 and 140302bf0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 30, here 27)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140302bc0: returns (float at this+0x70 as read by sub_140169100) > 0.
 bool TESObjectREFR::IsActivatingChildren() {
     SKD_FN(140302bc0);
-    float fVar1 = ExtraDataList_GetActivateChildrenTimer((void*)&this->extraList);
-    return 0.0f < fVar1;
+    float timer = ExtraDataList_GetActivateChildrenTimer((void*)&this->extraList);
+    return 0.0f < timer;
 }
 
 // sub_140302d50  name: TESObjectREFR::UpdateChildActivates  // src: FO4_PDB (order: between 140302bf0 and 140302ec0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 341, here 353)
@@ -1522,37 +1523,38 @@ long long TESObjectREFR::AttachToParentRef3D() {
 }
 
 // sub_1403037b0  name: TESObjectREFR::AttachAllChildRef3D  // src: FO4_PDB (?AttachAllChildRef3D@TESObjectREFR@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 15.1, gap 5.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403037b0: walks handle list at this+0x70, dispatches per node, releases refs.
 int TESObjectREFR::AttachAllChildRef3D() {
     SKD_FN(1403037b0);
-    Struct_1403037b0_v2* v2 = (Struct_1403037b0_v2*)ExtraDataList_GetAttachRefChildren(&this->extraList);
-    Struct_1403037b0_v3_1403037b0* v3 = (Struct_1403037b0_v3_1403037b0*)v2;
-    if (v2 && (v2->unk08 || v2->unk00)) {
+    Struct_1403037b0_v2* childList = (Struct_1403037b0_v2*)ExtraDataList_GetAttachRefChildren(&this->extraList);
+    Struct_1403037b0_v3_1403037b0* childCursor = (Struct_1403037b0_v3_1403037b0*)childList;
+    if (childList && (childList->unk08 || childList->unk00)) {
         char* slot[1];
-        Opaque_1403037b0_v4* v4 = (Opaque_1403037b0_v4*)BSFixedString_ctor_b0f90(slot, (const char*)(*(void**)&sRefAttachNodeName));
+        Opaque_1403037b0_v4* attachName = (Opaque_1403037b0_v4*)BSFixedString_ctor_b0f90(slot, (const char*)(*(void**)&sRefAttachNodeName));
         NiAVObject* obj = this->Get3D2();
-        NiNode* v7 = (NiNode*)((unsigned long long (*)(Obj* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj*)obj, v4, true);  // src: GUESS (confidence: low) (read off the code: v7 -> NiNode)
+        NiNode* attachPoint = (NiNode*)((unsigned long long (*)(Obj* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj*)obj, attachName, true);  // src: GUESS (confidence: low) (read off the code: attachPoint -> NiNode)
         BSFixedString_Release((clib::BSFixedString*)slot);
-        NiNode* v7p = v7;
+        NiNode* v7p = attachPoint;
         if (v7p) {
-            NiNode* v8 = v7p->AsNode();
-            v2 = (Struct_1403037b0_v2*)v8;
-            if (v8) {
+            NiNode* attachNode = v7p->AsNode();
+            childList = (Struct_1403037b0_v2*)attachNode;
+            if (attachNode) {
                 do {
-                    TESObjectREFR* v12 = 0;
-                    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)((unsigned*)v3, (char**)&v12);
-                    TESObjectREFR* v9 = v12;
-                    if (v9) {
-                        NiAVObject* vf = v9->Get3D2();
-                        ((void (*)(void* a, TESObjectREFR* b, NiAVObject* c))sub_1403044d0)(v8, v9, vf);
+                    TESObjectREFR* childRef = 0;
+                    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)((unsigned*)childCursor, (char**)&childRef);
+                    TESObjectREFR* child = childRef;
+                    if (child) {
+                        NiAVObject* vf = child->Get3D2();
+                        ((void (*)(void* a, TESObjectREFR* b, NiAVObject* c))sub_1403044d0)(attachNode, child, vf);
                     }
-                    v3 = v3->unk08;
-                    Ref g{((char*)v9)};
-                } while (v3);
+                    childCursor = childCursor->unk08;
+                    Ref g{((char*)child)};
+                } while (childCursor);
             }
         }
     }
-    return (char)(uintptr_t)v2;
+    return (char)(uintptr_t)childList;
 }
 
 // sub_14038d7f0  name: BGSEntryPointFunction::MultiplyOnePlusActorValueMultFunction  // src: FO4_PDB (?MultiplyOnePlusActorValueMultFunction@BGSEntryPointFunction@@KAXPEAVTESObjectREFR@@W4ENTRY_POINT_FUNCTION_TYPE@1@EPEAPEAXPEAX@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 5.1)
@@ -1712,68 +1714,69 @@ __int64 TESObjectREFR::Actor_SetFlag20State(char enable /* src: GUESS (medium) *
 }
 
 // sub_1406ef680  name: `anonymous namespace'::EvaluateGenericLocation  // src: LE_MAP (?EvaluateGenericLocation@?A0xe93ff110@@YA_NPAVTESObjectREFR@@J@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406ef680: validity/visit check on a1 against a2 record, iterating up to count matches.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1406ef680: validity/visit check on a1 against criteria record, iterating up to count matches.
 char TESObjectREFR::EvaluateAliasFillCriteria(void* a2__p) {
     SKD_FN(1406ef680);
-    Struct_1406ef680_a2* a2 = (Struct_1406ef680_a2*)a2__p;  // src: GUESS (confidence: medium) (read off the code: this -> TESObjectREFR)
+    Struct_1406ef680_a2* criteria = (Struct_1406ef680_a2*)a2__p;  // src: GUESS (confidence: medium) (read off the code: this -> TESObjectREFR)
     TESObjectREFR* const self_ = this;
-    TESObjectREFR* v21 = this;
-    if (!a2) return 1;
-    Actor* v4 = (Actor*)(a2->unk00);
+    TESObjectREFR* candidate = this;
+    if (!criteria) return 1;
+    Actor* actor = (Actor*)(criteria->unk00);
     if (!this) return 0;
-    unsigned v5 = self_->formFlags;
-    if ((v5 & 0x20) != 0 || (v5 & 0x4000) != 0 || (v5 & 0x800) != 0)
+    unsigned flags = self_->formFlags;
+    if ((flags & 0x20) != 0 || (flags & 0x4000) != 0 || (flags & 0x800) != 0)
         return 0;
-    if (v4->IsChild() && !Actor_CanChildUseObject(v4, self_))
+    if (actor->IsChild() && !Actor_CanChildUseObject(actor, self_))
         return 0;
-    if (v4->currentProcess == nullptr)
+    if (actor->currentProcess == nullptr)
         return 1;
 
-    TESBoundObject* v7 = self_->data.objectReference;
-    unsigned v8 = a2->unk08;
-    int v9 = 0;
-    TESObjectREFR* v10 = 0;
-    unsigned char v11 = v7->formType;
-    if (self_->formType == FormType::kActorCharacter) v10 = this;
-    bool v12;
-    char* v13 = 0;
+    TESBoundObject* baseObject = self_->data.objectReference;
+    unsigned packageType = criteria->unk08;
+    int index = 0;
+    TESObjectREFR* characterRef = 0;
+    unsigned char baseType = baseObject->formType;
+    if (self_->formType == FormType::kActorCharacter) characterRef = this;
+    bool isMatch;
+    char* targetObject = 0;
     bool cond = false;
-    if (v8 && TESPackage::FormMatchesPackageObjectType(v7, v8)) {
+    if (packageType && TESPackage::FormMatchesPackageObjectType(baseObject, packageType)) {
         cond = true;
     } else {
-        v13 = (char*)a2->unk30;
-        if (v13 && v13 == (char*)self_->data.objectReference) cond = true;
+        targetObject = (char*)criteria->unk30;
+        if (targetObject && targetObject == (char*)self_->data.objectReference) cond = true;
     }
     if (cond) {
-        v12 = (((unsigned char (*)(char*, int))(*(const TESObjectREFR_vtbl**)(self_))->IsDead)((char*)this, 0) == 0);
+        isMatch = (((unsigned char (*)(char*, int))(*(const TESObjectREFR_vtbl**)(self_))->IsDead)((char*)this, 0) == 0);
     } else {
-        if (a2->unk08) goto label20;
-        v12 = (v13 == 0);
+        if (criteria->unk08) goto label20;
+        isMatch = (targetObject == 0);
     }
-    if (v12) {
+    if (isMatch) {
         TESObjectREFR_SetTargeted(self_, true);
-        BSScrapArray_Append((char*)&a2->unk10, (long long*)&v21);
+        BSScrapArray_Append((char*)&criteria->unk10, (long long*)&candidate);
     }
 label20:
-    if ((v10 && (char*)this != g_pPlayer) || v11 == 0x1c) {
-        int v14 = self_->GetInventoryItemCount(0, true);
-        if (v14 > 0) {
+    if ((characterRef && (char*)this != g_pPlayer) || baseType == 0x1c) {
+        int itemCount = self_->GetInventoryItemCount(0, true);
+        if (itemCount > 0) {
             do {
-                InventoryEntryData* v16 = (InventoryEntryData*)self_->GetInventoryItemAt(v9, false);
-                if (v16) {
-                    if (!v16->HasMatchingExtraList()) {
-                        unsigned v17 = a2->unk08;
-                        char* v19 = (char*)a2->unk30;
-                        if ((v17 && TESPackage_FormMatchesPackageObjectType((long long*)*(char**)v16, v17)) || v19 == *(char**)v16 || (!a2->unk08 && !a2->unk38 && !v19)) {
+                InventoryEntryData* entry = (InventoryEntryData*)self_->GetInventoryItemAt(index, false);
+                if (entry) {
+                    if (!entry->HasMatchingExtraList()) {
+                        unsigned wantedType = criteria->unk08;
+                        char* wantedObject = (char*)criteria->unk30;
+                        if ((wantedType && TESPackage_FormMatchesPackageObjectType((long long*)*(char**)entry, wantedType)) || wantedObject == *(char**)entry || (!criteria->unk08 && !criteria->unk38 && !wantedObject)) {
                             TESObjectREFR_SetTargeted(self_, true);
-                            BSScrapArray_Append((char*)&a2->unk10, (long long*)&v21);
+                            BSScrapArray_Append((char*)&criteria->unk10, (long long*)&candidate);
                         }
                     }
-                    InventoryEntryData_dtor((char*)v16);
-                    operator_delete_sized(v16, 0x18);
+                    InventoryEntryData_dtor((char*)entry);
+                    operator_delete_sized(entry, 0x18);
                 }
-                ++v9;
-            } while (v9 < v14);
+                ++index;
+            } while (index < itemCount);
         }
     }
     return 0;
@@ -1806,13 +1809,14 @@ unsigned TESObjectREFR::AllocateAndCopyEntry(void* record__p) {
 }
 
 // sub_140734960  name: `anonymous namespace'::EvaluateReferenceforSitSleep  // src: FO4_PDB (?EvaluateReferenceforSitSleep@?A0x55b126f2@@YA_NPEAVTESObjectREFR@@_J@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
-// sub_140734960: guarded validation of (a1, a2) with list scan, callee gates, and a final sub_1406efc70 notify; always returns 0.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140734960: guarded validation of (a1, criteria) with list scan, callee gates, and a final sub_1406efc70 notify; always returns 0.
 char TESObjectREFR::TryRegisterInteractionCandidate(void* a2__p) {
     SKD_FN(140734960);
-    Struct_140734960_a2* a2 = (Struct_140734960_a2*)a2__p;
+    Struct_140734960_a2* criteria = (Struct_140734960_a2*)a2__p;
     TESObjectREFR* const self = this;  // src: GUESS (medium) (this is the reference being registered)
     TESObjectREFR* refHandle = this;  // src: GUESS (low) (value passed to sub_1406efc70 as out)
-    if (!a2)
+    if (!criteria)
         return 0;
     if (!this)
         return 0;
@@ -1820,17 +1824,17 @@ char TESObjectREFR::TryRegisterInteractionCandidate(void* a2__p) {
     if ((formFlags & 0x20) != 0 || (formFlags & 0x4000) != 0 || (formFlags & 0x800) != 0)
         return 0;
     {
-        Actor* obj = (Actor*)(a2->unk00);  // src: GUESS (medium) (object held in a2 slot 0)
+        Actor* obj = (Actor*)(criteria->unk00);  // src: GUESS (medium) (object held in criteria slot 0)
         if (obj->IsChild() && !((unsigned char (*)(Actor* a, TESObjectREFR* b))Actor_CanChildUseObject)(obj, self))
             return 0;
     }
-    unsigned int entryCount = a2->unk20;  // src: GUESS (medium) (list count at +0x20)
+    unsigned int entryCount = criteria->unk20;  // src: GUESS (medium) (list count at +0x20)
     u64 index = 0;  // src: GUESS (medium) (scan loop index)
     unsigned int foundIndex = 0xFFFFFFFF;  // src: GUESS (medium) (match position, 0xFFFFFFFF = none)
     if (!entryCount)
         goto L14;
     while (foundIndex == 0xFFFFFFFF) {
-        if (((long long*)a2->unk10)[index] == (long long)this)
+        if (((long long*)criteria->unk10)[index] == (long long)this)
             foundIndex = index;
         index = (unsigned int)(index + 1);
         if ((unsigned int)index >= entryCount) {
@@ -1845,22 +1849,22 @@ L14:
         return 0;
     if (!TESObjectREFR_HasFreeMarker(self, false))
         return 0;
-    if (!self->IsAnOwner((long long*)a2->unk00, 1, 0))
+    if (!self->IsAnOwner((long long*)criteria->unk00, 1, 0))
         return 0;
-    long long baseRef = (long long)((TESObjectREFR*)a2->unk00)->GetSpace();  // src: GUESS (medium) (result of GetBaseRef on a2's object)
+    long long baseRef = (long long)((TESObjectREFR*)criteria->unk00)->GetSpace();  // src: GUESS (medium) (result of GetBaseRef on criteria's object)
     if ((long long)self->GetSpace() != baseRef)
         return 0;
     TESFurniture* objectRef = (TESFurniture*)(*(long long*)&self->data.objectReference);  // src: GUESS (medium) (reference field of self)
-    if (a2->unk28) {
+    if (criteria->unk28) {
         if (TESFurniture_CanSitOn(objectRef))
             goto L22;
-        if (a2->unk28)
+        if (criteria->unk28)
             return 0;
     }
     if (!TESFurniture_CanSleepOn(objectRef))
         return 0;
 L22:
-    ((void (*)(void* self, long long* out))BSScrapArray_Append)(&a2->unk08, (long long*)&refHandle);
+    ((void (*)(void* self, long long* out))BSScrapArray_Append)(&criteria->unk08, (long long*)&refHandle);
     return 0;
 }
 

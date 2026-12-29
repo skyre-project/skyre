@@ -119,7 +119,7 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD void ClearAllObstacles();                // sub_1404c9450
     SKD_METHOD void RemoveObstacleForReference(TESObjectREFR* keyRef /* src: GUESS (medium) */); // sub_1404c9730
     SKD_METHOD void QueueUpdateAllObstacle();           // sub_1404c9e40
-    SKD_METHOD int PrintDebugText(char* a2);            // sub_1404ca3e0
+    SKD_METHOD int PrintDebugText(char* output /* src: GUESS (medium) */);            // sub_1404ca3e0
     SKD_METHOD bool IsDoorInLists(void* key__p);        // sub_1404cad50
     SKD_METHOD void QueueTasks();                       // sub_1404cb8f0
     SKD_METHOD char DeleteCurrentTasks();               // sub_1404cd150

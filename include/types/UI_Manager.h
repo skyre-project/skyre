@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct UI_Manager {
-    SKD_METHOD char* Construct_1415f0720(int a2);       // sub_1415f0720
+    SKD_METHOD char* Construct_1415f0720(int menuMode /* src: GUESS (low) */);       // sub_1415f0720
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint64_t unk00;                          // 00

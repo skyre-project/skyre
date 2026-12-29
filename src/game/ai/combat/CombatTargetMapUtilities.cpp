@@ -161,6 +161,7 @@ static inline float wrap(float a) {
 }
 
 // sub_14085ca40  name: CombatTargetMapUtilities::ReserveCurrentLocation  // src: LE_MAP (?ReserveCurrentLocation@CombatTargetMapUtilities@@SA_NPAVActor@@0AAV?$NiPointer@VCombatTargetLocation@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 bool CombatTargetMapUtilities::ReserveCurrentLocation(TESObjectREFR* self, TESObjectREFR* target /* src: GUESS (medium) */, volatile long** outRef /* src: GUESS (medium) */) {
     SKD_FN(14085ca40);
@@ -171,13 +172,13 @@ bool CombatTargetMapUtilities::ReserveCurrentLocation(TESObjectREFR* self, TESOb
     d[1] = actor->data.location.y - target->data.location.y;
     d[2] = actor->data.location.z - target->data.location.z;
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d[0] * d[0] + d[1] * d[1] + d[2] * d[2])));  // src: GUESS (medium)
-    float t0 = fCombatTargetLocationRadiusSizeMult;  // src: GUESS (low)
-    float s0 = ((Actor*)actor)->GetBoundRadius();  // Actor::GetBoundRadius
-    float w1 = s0 * 2.0f * t0;  // src: GUESS (low)
-    float t1 = fCombatTargetLocationWidthSizeMult;  // src: GUESS (low)
-    float s1 = Actor_GetActorWidthOrRefDiameter(actor);  // src: GUESS (low)
-    float m = s1 * t1;  // src: GUESS (low)
-    float w = (m > w1 ? m : w1) / dist;  // src: GUESS (medium) -- angular half-width
+    float radiusMult = fCombatTargetLocationRadiusSizeMult;  // src: GUESS (low)
+    float boundRadius = ((Actor*)actor)->GetBoundRadius();  // Actor::GetBoundRadius
+    float radiusWidth = boundRadius * 2.0f * radiusMult;  // src: GUESS (low)
+    float widthMult = fCombatTargetLocationWidthSizeMult;  // src: GUESS (low)
+    float widthDiameter = Actor_GetActorWidthOrRefDiameter(actor);  // src: GUESS (low)
+    float m = widthDiameter * widthMult;  // src: GUESS (low)
+    float w = (m > radiusWidth ? m : radiusWidth) / dist;  // src: GUESS (medium) -- angular half-width
     float hi = fCombatTargetLocationWidthMax * 0.017453292f;  // src: GUESS (medium) -- degrees to radians
     float lo = fCombatTargetLocationWidthMin * 0.017453292f;  // src: GUESS (medium) -- degrees to radians
     if (!(w > hi)) {
@@ -195,13 +196,13 @@ bool CombatTargetMapUtilities::ReserveCurrentLocation(TESObjectREFR* self, TESOb
     float half = w * 0.5f;  // src: GUESS (medium)
     win[2] = wrap(head - half);
     win[3] = wrap(half + head);
-    int in1 = pos;  // src: GUESS (low)
-    if (sub_14085bfa0(((Struct_14085ca40_DAT_143254a78*)pCombatManager)->unk38, target->formID, &in1, win)) {
+    int searchKey = pos;  // src: GUESS (low)
+    if (sub_14085bfa0(((Struct_14085ca40_DAT_143254a78*)pCombatManager)->unk38, target->formID, &searchKey, win)) {
         Tmp t;
         Pathing_MakePathingLocation_d71a0(Pathing_pInstance, t.d, (Actor*)target);
         if (CombatUtilities_CheckNavmeshLocation(t.d, (float*)actor + 0x15)) {
-            int in2 = pos;  // src: GUESS (low)
-            CombatTargetLocation* newRef = (CombatTargetLocation*)CombatTargetMap_ReserveTarget(((Struct_14085ca40_DAT_143254a78*)pCombatManager)->unk38, target->formID, &in2, win);  // src: GUESS (low)
+            int reserveKeyCopy = pos;  // src: GUESS (low)
+            CombatTargetLocation* newRef = (CombatTargetLocation*)CombatTargetMap_ReserveTarget(((Struct_14085ca40_DAT_143254a78*)pCombatManager)->unk38, target->formID, &reserveKeyCopy, win);  // src: GUESS (low)
             NiRefObject* old = (NiRefObject*)*outRef;  // src: GUESS (medium) -- previously stored ref
             if ((volatile long*)old != (volatile long*)newRef) {
                 if (newRef) _InterlockedIncrement((volatile long*)&newRef->_refCount);

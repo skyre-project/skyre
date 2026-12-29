@@ -170,9 +170,9 @@ NiSpotLight* NiSpotLight::Construct() {
 }
 
 // sub_140f16500  name: NiSpotLight::UpdateWorldData  // src: FO4_PDB (order: between 140f164b0 and 140f16540; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 47, here 53)
-__int64 NiSpotLight::UpdateWorldData(long long a2) {
+__int64 NiSpotLight::UpdateWorldData(long long updateData /* src: GUESS (medium) */) {
     SKD_FN(140f16500);
-    NiPointLight_UpdateWorldData(this, a2);
+    NiPointLight_UpdateWorldData(this, updateData);
     // cached fields read from the world transform block (offsets 0x7C, 0x88, 0x94)
     this->worldDirX = *(uint32_t*)&this->world;
     this->worldDirY = *(uint32_t*)(((unsigned char*)&this->world) + 0x0C);

@@ -35,9 +35,10 @@ int NiSphere::SaveBinary(NiStream* nifStream /* src: GUESS (medium) */) {
 }
 
 // sub_140f49c00  name: NiSphere::Vector4_IsEqual  // src: GUESS (confidence: medium) (compares four floats pairwise with exact equality, returns bool; folder gives no class owner)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Compares two 4-float vectors for equality.
-bool NiSphere::NiSphere_Vector4_IsEqual(const float* a2) {
+bool NiSphere::NiSphere_Vector4_IsEqual(const float* otherVec /* src: GUESS (medium) */) {
     SKD_FN(140f49c00);
-    const float* a1 = (const float*)this;
-    return a2[0] == a1[0] && a2[1] == a1[1] && a2[2] == a1[2] && a2[3] == a1[3];
+    const float* selfVec = (const float*)this;
+    return otherVec[0] == selfVec[0] && otherVec[1] == selfVec[1] && otherVec[2] == selfVec[2] && otherVec[3] == selfVec[3];
 }

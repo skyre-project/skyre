@@ -103,15 +103,15 @@ char NiOBBRoot::TestCollision(NiOBBRoot* other /* src: GUESS (medium) */, void* 
 
 // sub_140f26210  name: NiOBBRoot::FindCollisions  // src: FO4_PDB (NiOBBRoot::FindCollisions, vtable sim 0.73)
 // Thunk: if other==self return 0; else tail-call tree's vtbl[3] with forwarded args and the changeStamp fields.
-long long NiOBBRoot::FindCollisions(NiOBBRoot* other /* src: GUESS (high) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, void* arg5 /* src: GUESS (low) */, void* arg6 /* src: GUESS (low) */, unsigned arg7 /* src: GUESS (low) */, unsigned arg8 /* src: GUESS (low) */, unsigned long long arg9 /* src: GUESS (low) */) {
+long long NiOBBRoot::FindCollisions(NiOBBRoot* other /* src: GUESS (high) */, void* queryBuffer /* src: GUESS (low) */, void* queryNormal /* src: GUESS (low) */, void* queryOut /* src: GUESS (low) */, void* queryFlags /* src: GUESS (low) */, unsigned stampA /* src: GUESS (low) */, unsigned stampB /* src: GUESS (low) */, unsigned long long queryLimit /* src: GUESS (low) */) {
     SKD_FN(140f26210);
     typedef long long (*Fn)(void*, void*, void*, void*, void*, void*, unsigned, unsigned, unsigned, unsigned, unsigned long long);
     if (this == other)
         return 0;
     // tree is a NiOBBNode whose layout is not in our headers, so its vtable is read raw
     NiOBBNode* obj = this->tree;  // src: GUESS (medium)
-    return ((Fn)(*(const NiOBBNode_vtbl**)obj)->FindCollisions)(obj, other->tree, arg3, arg4, arg5, arg6, arg7, arg8,  // class: GUESS (confidence: medium) (read, not recorded)
-                                                                this->changeStamp, other->changeStamp, arg9);
+    return ((Fn)(*(const NiOBBNode_vtbl**)obj)->FindCollisions)(obj, other->tree, queryBuffer, queryNormal, queryOut, queryFlags, stampA, stampB,  // class: GUESS (confidence: medium) (read, not recorded)
+                                                                this->changeStamp, other->changeStamp, queryLimit);
 }
 
 // sub_140f262a0  name: NiOBBRoot::`scalar deleting destructor'  // src: FO4_PDB (NiOBBRoot::`scalar deleting destructor', vtable sim 0.81)

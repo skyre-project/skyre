@@ -52,7 +52,7 @@ struct BSGrassShader : public BSShader {
     SKD_METHOD void SetupGeometry(BSRenderPass* renderState__p /* src: GUESS (low) */, unsigned int renderFlags /* src: GUESS (medium) */);         // sub_141522870
     SKD_METHOD BSGrassShader* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_141523590
     SKD_METHOD char RegisterShaderTables(BSIStream* renderPass /* src: GUESS (low) */); // sub_1415224f0
-    SKD_METHOD void SetupMaterial_141522810(BSLightingShaderMaterialBase* a2); // sub_141522810
+    SKD_METHOD void SetupMaterial_141522810(BSLightingShaderMaterialBase* material /* src: GUESS (high) */); // sub_141522810
 };
 
 static_assert(sizeof(BSGrassShader) == 0x90, "BSGrassShader layout");

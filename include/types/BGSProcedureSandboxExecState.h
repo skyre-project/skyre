@@ -98,7 +98,7 @@ struct BGSProcedureSandboxExecState : public BGSTypedItem {
     SKD_METHOD void** Destruct();                       // sub_14047df30
     SKD_METHOD void CleanUp(void** arContext /* name src: FO4_PDB */);           // sub_14047e090
     SKD_METHOD unsigned long long RecycleChildren();    // sub_14047e0d0
-    SKD_METHOD void ProcessHigh(unsigned long long** a2); // sub_14047e230
+    SKD_METHOD void ProcessHigh(unsigned long long** context /* src: GUESS (low) */); // sub_14047e230
     SKD_METHOD void ProcessLow(char*** targetHolder /* src: GUESS (medium) */);       // sub_14047eee0
     SKD_METHOD void SetProcedureAndTarget(uint64_t** srcPair /* src: GUESS (low) */, int newStateId /* src: GUESS (medium) */, int* stateWord /* src: GUESS (medium) */); // sub_14047f370
     SKD_METHOD bool UpdateIsActorAtLocation(Actor* actor /* src: GUESS (high) */, float radiusIn /* src: GUESS (medium) */); // sub_14047fb20
@@ -113,11 +113,11 @@ struct BGSProcedureSandboxExecState : public BGSTypedItem {
     SKD_METHOD unsigned char MoveToNextLocation();      // sub_14047f670
     SKD_METHOD char IsActivityFinished(char* outFlag /* src: GUESS (medium) */);    // sub_14047f760
     SKD_METHOD bool IsActivityActive();                 // sub_14047f820
-    SKD_METHOD long long ForgetTargetAndPickProcedure(Struct_14047d950* arg2 /* src: GUESS (low) */, Actor* arg3 /* src: GUESS (low) */); // sub_14047ff10
+    SKD_METHOD long long ForgetTargetAndPickProcedure(Struct_14047d950* procedureContext /* src: GUESS (low) */, Actor* targetActor /* src: GUESS (low) */); // sub_14047ff10
     SKD_METHOD bool IsExecutionAllowed(Actor* target /* src: GUESS (low) */); // sub_140480d80
     SKD_METHOD bool ShouldPickNewProcedure(char* actor /* src: GUESS (high) */); // sub_140480dd0
     SKD_METHOD unsigned int ReleaseReservations();      // sub_140482320
-    static SKD_METHOD char EvaluateReferenceforUse(TESObjectREFR* self, char** a2); // sub_140481120
+    static SKD_METHOD char EvaluateReferenceforUse(TESObjectREFR* self, char** searchPair /* src: GUESS (high) */); // sub_140481120
     SKD_METHOD void SetUpNextActivity();                // sub_14047f8d0
 };
 

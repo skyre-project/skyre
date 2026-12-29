@@ -295,13 +295,13 @@ BSGeometry* NiPoint3Interpolator::GetSequenceInterpolator(float startTime /* src
 }
 
 // sub_140f852a0  name: NiPoint3Interpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiPoint3Interpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPoint3Interpolator; was: NiPoint3Interpolator::~NiPoint3Interpolator (src: FNV_XBOX_PDB))
-NiPoint3Interpolator* NiPoint3Interpolator::DeletingDtor(unsigned int a2) {
+NiPoint3Interpolator* NiPoint3Interpolator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f852a0);
     NiPosData* p = this->point3Data;
     if (p && _InterlockedExchangeAdd((volatile long*)(&p->_refCount), -1) == 1)
         p->DeleteThis();
     NiKeyBasedInterpolator_dtor_6e600((void**)this);
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x38);
     return this;
 }
@@ -365,14 +365,15 @@ unsigned int NiPoint3Interpolator::GetKeyStride_140f84f10() {
 }
 
 // sub_140f84f30  name: NiPoint3Interpolator::GetChannelPosed  // src: LE_MAP (?GetChannelPosed@NiPoint3Interpolator@@UBE_NG@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f84f30: check null at +0x28 and vec3 at +0x18 != DAT_1420cf2c0
 bool NiPoint3Interpolator::GetChannelPosed_140f84f30() {
     SKD_FN(140f84f30);
-    const NiPoint3Interpolator* a1 = (const NiPoint3Interpolator*)this;
-    if ((const uint64_t)(*(unsigned long long*)&a1->point3Data) == 0 &&
-        (*(const float*)((const char*)a1 + 0x18) != NiInterpolator_INVALID_POINT3 ||
-         *(const float*)((const char*)a1 + 0x1c) != g_NiBlendPoint3Interpolator_Update3_float ||
-         *(const float*)((const char*)a1 + 0x20) != g_NiBlendPoint3Interpolator_Update3_float_2)) {
+    const NiPoint3Interpolator* selfInterp = (const NiPoint3Interpolator*)this;
+    if ((const uint64_t)(*(unsigned long long*)&selfInterp->point3Data) == 0 &&
+        (*(const float*)((const char*)selfInterp + 0x18) != NiInterpolator_INVALID_POINT3 ||
+         *(const float*)((const char*)selfInterp + 0x1c) != g_NiBlendPoint3Interpolator_Update3_float ||
+         *(const float*)((const char*)selfInterp + 0x20) != g_NiBlendPoint3Interpolator_Update3_float_2)) {
         return true;
     }
     return false;

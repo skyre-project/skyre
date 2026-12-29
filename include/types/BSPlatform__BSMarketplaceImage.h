@@ -29,7 +29,7 @@ struct BSPlatform__BSMarketplaceImage : public BSPlatform__BSBNETImage {
     SKD_METHOD char MatchesMarketplaceImage(char* obj /* src: GUESS (low) */); // sub_1412ebc50
     SKD_METHOD bool ResetPathToDefault();               // sub_1412ec090
     SKD_METHOD bool HasNonEmptyBSString();      // sub_1412ec2d0
-    SKD_METHOD int64_t MediaImageDownload_1412eacb0(int a2, int a3, void* a4__p); // sub_1412eacb0
+    SKD_METHOD int64_t MediaImageDownload_1412eacb0(int requestWidth /* src: GUESS (medium) */, int requestHeight /* src: GUESS (medium) */, void* a4__p); // sub_1412eacb0
 };
 
 static_assert(sizeof(BSPlatform__BSMarketplaceImage) == 0x50, "BSPlatform__BSMarketplaceImage layout");

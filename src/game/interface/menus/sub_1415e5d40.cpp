@@ -20,12 +20,12 @@ struct Struct_1415e5d40_self {
 static_assert(sizeof(Struct_1415e5d40_self) == 0x80, "Struct_1415e5d40_self layout");
 }
 extern "C" char DAT_141b5a398[];
-extern "C" long long sub_1415e5d40(Struct_1415e5d40_self* self /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */) {
+extern "C" long long sub_1415e5d40(Struct_1415e5d40_self* self /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, long long layoutHint /* src: GUESS (low) */) {
     void*** subObj = (void***)self->unk78->unk08;  // src: GUESS (medium) sub-object at [0x78]->[8]
     void** vtbl = *subObj;  // src: GUESS (medium) vtable pointer of subObj
     if (vtbl == (void**)Sizing_mpBoxSizer_vftable) {
         typedef long long (*F1)(void*, int, long long, int, int, int);
-        return ((F1)vtbl[0xE])(subObj, 0, arg3, 1, 0, 0);
+        return ((F1)vtbl[0xE])(subObj, 0, layoutHint, 1, 0, 0);
     } else {
         typedef long long (*F2)(void*, int);
         return ((F2)vtbl[0x13])(subObj, 1);

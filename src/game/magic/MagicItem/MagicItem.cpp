@@ -792,6 +792,7 @@ void MagicItem::Preload() {
 }
 
 // sub_140150e80  name: MagicItem::ForAllPreloadables  // src: FO4_PDB (order: between 140150df0 and 140151510; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 671, here 680)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140150e80 -- visit the model/animation resource handles of a magic item with a visitor
 // (visitor vtable slot 0 takes a resource entry, slot 1 takes an effect's base record).
 // `self` is the item (effect-item pointer array at +0x58, count at +0x68); sub_140150aa0(self)
@@ -831,9 +832,9 @@ void MagicItem::ForAllPreloadables(char* visitor /* src: GUESS (medium) */) {
         if (head != 0) {
             char* r = sub ? ((Struct_140150e80_sub*)sub)->unk20 : ((Struct_140150e80_owner*)owner)->unkF0;
             if (BSFixedString_length(r + 0x38) != 0) {
-                Opaque_140150e80_r2* r2 = (Opaque_140150e80_r2*)(((Struct_140150e80_owner*)owner)->unk120 == 0 ? ((Struct_140150e80_owner*)owner)->unkF0
+                Opaque_140150e80_r2* namedForm = (Opaque_140150e80_r2*)(((Struct_140150e80_owner*)owner)->unk120 == 0 ? ((Struct_140150e80_owner*)owner)->unkF0
                                                                                                                : ((Struct_140150e80_x120*)(((Struct_140150e80_owner_b*)owner)->unk120))->unk20);
-                Visit0(visitor, (char*)static_cast<TESFullName*>((MagicItem*)(char*)r2));
+                Visit0(visitor, (char*)static_cast<TESFullName*>((MagicItem*)(char*)namedForm));
             }
         }
         if (simple)
@@ -986,7 +987,7 @@ void MagicItem::Traverse(MagicItemDataCollector* visitor /* src: GUESS (low) */)
 }
 
 // sub_140152660  name: MagicItem::~MagicItem  // src: COMMONLIB (vtable slot 0x0: ~MagicItem() override)
-MagicItem* MagicItem::DeletingDtor(unsigned int a2 /* src: GUESS (high) free-self flag bit 0 */) {
+MagicItem* MagicItem::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) free-self flag bit 0 */) {
     SKD_FN(140152660);
     (*(void**)this) = MagicItem_vftable;
     (*(void**)&static_cast<TESFullName&>(*this)) = MagicItem_vftable_TESFullName;
@@ -1013,7 +1014,7 @@ MagicItem* MagicItem::DeletingDtor(unsigned int a2 /* src: GUESS (high) free-sel
     BSFixedString_Release(&this->fullName);
     (*(void**)&static_cast<TESFullName&>(*this)) = BaseFormComponent_vftable;
     TESObject_dtor_76980((void**)this);
-    if (a2 & 1)
+    if (deleteFlags & 1)
         ((void (*)(void*, unsigned long long))operator_delete_sized)((char*)this, 0x90);
     return this;
 }
@@ -1191,12 +1192,12 @@ void MagicItem::Unload() {
 
 // sub_140151230  name: MagicItem::RemoveEffect  // src: FO4_PDB (order: between 140150df0 and 140151510; position, no other candidate close, 1 direct neighbour paired; FO4 size 293, here 248)
 // sub_140151230: removes an EffectItem from a MagicItem's effect list using FindEqualsFunctor
-void MagicItem::RemoveEffect(char* a2) {
+void MagicItem::RemoveEffect(char* effectItem /* src: GUESS (high) */) {
     SKD_FN(140151230);  // src: GUESS (confidence: low) (read off the code: this -> MagicItem)
     MagicItem* const self_ = this;
     uint32_t idx;
     {
-        FindEqualsFunctor vis(a2);
+        FindEqualsFunctor vis(effectItem);
         uint32_t size = self_->effects.size;
         if (size != 0) {
             void** cur = (void**)self_->effects.data;
@@ -1216,7 +1217,7 @@ void MagicItem::RemoveEffect(char* a2) {
         uint32_t moveCount = tail < 1 ? tail : 1;
         BSTArrayBase_MoveItems(&self_->effects.size, self_->effects.data, idx, curSize - moveCount, moveCount, 8);
         --self_->effects.size;
-        unsigned char hasCost = ((unsigned char (*)(Effect* a))EffectItem_IsHostile)((Effect*)a2);
+        unsigned char hasCost = ((unsigned char (*)(Effect* a))EffectItem_IsHostile)((Effect*)effectItem);
         self_->avEffectSetting = nullptr;
         if (hasCost)
             --*(uint32_t*)&self_->hostileCount;
@@ -1399,13 +1400,14 @@ bool MagicItem::HasEntryWithFlagMask(uint32_t mask) {
 }
 
 // sub_140150dd0  name: MagicItem::IsLoading  // src: FO4_PDB (MagicItem::IsLoading; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int MagicItem::IsLoading() {
     SKD_FN(140150dd0);
     char* a = (char*)this;
-    char* t1 = *(char**)(a + 0x88);
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
+    char* loadRequest = *(char**)(a + 0x88);
+    if ((unsigned long long)(unsigned long long)(loadRequest) == 0) {
         return 0;
     }
-    unsigned int t2 = *(unsigned int*)(t1 + 0xc);
-    return (unsigned int)((t2 != 0x5u));
+    unsigned int loadState = *(unsigned int*)(loadRequest + 0xc);
+    return (unsigned int)((loadState != 0x5u));
 }

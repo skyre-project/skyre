@@ -380,7 +380,7 @@ struct GFxMovieRoot {
     GFxAmpViewStats* DisplayStats;            // 2BE8  // src: SCALEFORM_SDK (type)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void AddVarLoadQueueEntry(GASObject* a2, const char* a3, int a4); // sub_140d43350
+    SKD_METHOD void AddVarLoadQueueEntry(GASObject* targetObject /* src: GUESS (medium) */, const char* varName /* src: GUESS (medium) */, int loadMethod /* src: GUESS (medium) */); // sub_140d43350
     SKD_METHOD unsigned long long GetASTimerMs();       // sub_140d47f90
     SKD_METHOD unsigned int GetNumAlpha0Movies();       // sub_140d48810
     SKD_METHOD unsigned int GetNumAnimatingHiddenMovies(); // sub_140d488a0

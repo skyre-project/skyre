@@ -6,6 +6,6 @@ struct Opaque_1404deebc_a1;
 
 extern "C" Pathing* Pathing_dtor(void* a1, char a2);  // 1404df070
 
-extern "C" Pathing* sub_1404deebc(Opaque_1404deebc_a1* a1, char a2) {
-    return Pathing_dtor((char*)a1 - 0x20, a2);
+extern "C" Pathing* sub_1404deebc(Opaque_1404deebc_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return Pathing_dtor((char*)subobject - 0x20, deleteFlags);
 }

@@ -55,7 +55,7 @@ struct AnimationSystemUtils__QueuedReferenceAnimationTask : public IAnimationGra
     SKD_METHOD AnimationSystemUtils__QueuedReferenceAnimationTask* QueuedReferenceAnimationTask(void** objRef /* src: GUESS (medium) */, long long initArg /* src: GUESS (low) */, unsigned int initFlags /* src: GUESS (low) */); // sub_1405465a0
     SKD_METHOD AnimationSystemUtils__QueuedReferenceAnimationTask* QueuedReferenceAnimationTask_140546620(void** srcRefPtr /* src: GUESS (medium) */, long long initArg /* src: GUESS (low) */, unsigned int initB /* src: GUESS (low) */, unsigned int initC /* src: GUESS (low) */); // sub_140546620
     SKD_METHOD AnimationSystemUtils__QueuedReferenceAnimationTask* Destruct_140546cb0(unsigned char flags /* src: GUESS (low) */); // sub_140546cb0
-    SKD_METHOD AnimationSystemUtils__QueuedReferenceAnimationTask* sub_140546c98(unsigned char a2); // sub_140546c98
+    SKD_METHOD AnimationSystemUtils__QueuedReferenceAnimationTask* sub_140546c98(unsigned char freeFlag /* src: GUESS (medium) */); // sub_140546c98
     SKD_METHOD long long Destruct_14019b650();          // sub_14019b650
 };
 

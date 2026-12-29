@@ -21,10 +21,10 @@ struct RelGuard {
 };
 }
 
-extern "C" int* sub_1407bd380(int* record /* src: GUESS (medium) */, int* source /* src: GUESS (medium) */, int field1 /* src: GUESS (low) */, int field2 /* src: GUESS (low) */) {
+extern "C" int* sub_1407bd380(int* record /* src: GUESS (medium) */, int* source /* src: GUESS (medium) */, int idLow /* src: GUESS (low) */, int idHigh /* src: GUESS (low) */) {
     record[0] = *source;
-    record[1] = field1;
-    record[2] = field2;
+    record[1] = idLow;
+    record[2] = idHigh;
     record[3] = 0;
     char* refObj = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
     BSPointerHandleManagerInterface_GetSmartPointer(record, &refObj);  // src: GUESS (low)

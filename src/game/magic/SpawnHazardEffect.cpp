@@ -133,7 +133,7 @@ SpawnHazardEffect* SpawnHazardEffect::DeletingDtor(unsigned int deleteFlags /* s
 
 // sub_140666d30  name: SpawnHazardEffect::SpawnHazardEffect  // src: LE_MAP (??0SpawnHazardEffect@@QAE@PAVActor@@PAVMagicItem@@PAVEffectItem@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.1, 8.1 above the next one)
 // sub_140666d30: SpawnHazardEffect factory; sets TLS tag, allocs 0xA0 object, binds refcounted context at +0x90.
-SpawnHazardEffect* SpawnHazardEffect::Construct_140666d30(MagicItem* arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */) {
+SpawnHazardEffect* SpawnHazardEffect::Construct_140666d30(MagicItem* spell /* src: GUESS (low) */, long long effectItem /* src: GUESS (low) */) {
     SKD_FN(140666d30);
     TESObjectREFR* ref /* src: GUESS (medium) */ = (TESObjectREFR*)this;
     unsigned* threadTag = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
@@ -143,7 +143,7 @@ SpawnHazardEffect* SpawnHazardEffect::Construct_140666d30(MagicItem* arg2 /* src
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     hazard = (SpawnHazardEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (low)
     if (hazard) {
-        hazard->Construct(ref, arg2, (void*)arg3);  // src: GUESS (low)
+        hazard->Construct(ref, spell, (void*)effectItem);  // src: GUESS (low)
         *(void**)hazard = SpawnHazardEffect_vftable;
         hazard->actorCause = 0;
         hazard->hazard = 0;

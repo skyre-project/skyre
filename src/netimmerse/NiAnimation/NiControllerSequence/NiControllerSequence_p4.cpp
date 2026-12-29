@@ -120,6 +120,7 @@ struct RawElem20 {
 }
 
 // sub_140f5a200  name: NiControllerSequence::ReallocateArrays  // src: FO4_PDB (order: between 140f5a030 and 140f5a540; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 804, here 812)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_140f5a200: reallocates and copies two parallel arrays of 0x20-byte and 0x28-byte elements.
 char NiControllerSequence::ReallocateArrays() {
     SKD_FN(140f5a200);
@@ -135,13 +136,13 @@ char NiControllerSequence::ReallocateArrays() {
     u64 hi = 0;  // src: GUESS (low)
     uint64_t prod20 = _umul128(count64, 0x20, &hi);  // src: GUESS (low)
     if (hi) prod20 = ~0ULL;
-    size_t sz20 = prod20 + 8;  // src: GUESS (medium)
-    if (sz20 < prod20) sz20 = ~0ULL;
+    size_t elemBytesFirst = prod20 + 8;  // src: GUESS (medium)
+    if (elemBytesFirst < prod20) elemBytesFirst = ~0ULL;
 
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
-    uint64_t* raw20 = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz20, 0, false);  // src: GUESS (medium)
+    uint64_t* raw20 = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, elemBytesFirst, 0, false);  // src: GUESS (medium)
     Elem20* newArr20;  // src: GUESS (medium)
     if (raw20) {
         *raw20 = count64;
@@ -153,13 +154,13 @@ char NiControllerSequence::ReallocateArrays() {
 
     uint64_t prod28 = _umul128(count64, 0x28, &hi);  // src: GUESS (low)
     if (hi) prod28 = ~0ULL;
-    size_t sz28 = prod28 + 8;  // src: GUESS (medium)
-    if (sz28 < prod28) sz28 = ~0ULL;
+    size_t elemBytesSecond = prod28 + 8;  // src: GUESS (medium)
+    if (elemBytesSecond < prod28) elemBytesSecond = ~0ULL;
 
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
-    uint64_t* raw28 = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz28, 0, false);  // src: GUESS (medium)
+    uint64_t* raw28 = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, elemBytesSecond, 0, false);  // src: GUESS (medium)
     Elem28* newArr28;  // src: GUESS (medium)
     if (raw28) {
         *raw28 = count64;

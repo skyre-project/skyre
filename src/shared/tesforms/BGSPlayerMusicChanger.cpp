@@ -127,6 +127,7 @@ BGSPlayerMusicChanger* BGSPlayerMusicChanger::DeletingDtor(unsigned int flags /*
 }
 
 // sub_140737360  name: BGSPlayerMusicChanger::ProcessEvent  // src: LE_MAP (?ProcessEvent@BGSPlayerMusicChanger@@UAE?AW4NotifyControl@BSEvent@@ABUBGSActorCellEvent@@PAV?$BSTEventSource@UBGSActorCellEvent@@@@@Z, matched by vtable slot 0x1 of BGSPlayerMusicChanger)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140737360: resolve a[1] to an object, update a1+0x70 and drop a refcounted ref to v14 (RAII guard, -EHs).
 BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(BGSActorCellEvent* handle /* src: GUESS (high) */) {
     SKD_FN(140737360);
@@ -144,30 +145,30 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(BGSActorCellEvent* hand
                 Struct_140737360_oldCell* oldCell = (Struct_140737360_oldCell*)this->lastCellMusic;  // src: GUESS (medium)
                 if ((char*)newCell != (char*)oldCell) {
                     if (oldCell) {
-                        // splitlocal_fix: retail stack record rsp+0x28..0x34 {v10 +0x0, v11 +0x8} as ONE object (were separate locals)
+                        // splitlocal_fix: retail stack record rsp+0x28..0x34 {oldPayload +0x0, oldFlag +0x8} as ONE object (were separate locals)
                         alignas(16) unsigned char slf_v10[0x8 + 0x10];
                         using slf_v10_t0 = char*;
-                        slf_v10_t0& v10 = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x8 + 0x0);
-                        static_assert(sizeof(slf_v10_t0) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
+                        slf_v10_t0& oldPayload = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x8 + 0x0);
+                        static_assert(sizeof(slf_v10_t0) <= 0x8, "splitlocal_fix: oldPayload overruns its retail slot");
                         using slf_v10_t1 = int;
-                        slf_v10_t1& v11 = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x8 + 0x8);
-                        static_assert(sizeof(slf_v10_t1) <= 0x4, "splitlocal_fix: v11 overruns its retail slot");
-                        v10 = (char*)&oldCell->unk20;
-                        v11 = 1;
-                        BSTEventSource_SendEvent_44ca0((char*)&this->musicEventSource, &v10);
+                        slf_v10_t1& oldFlag = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x8 + 0x8);
+                        static_assert(sizeof(slf_v10_t1) <= 0x4, "splitlocal_fix: oldFlag overruns its retail slot");
+                        oldPayload = (char*)&oldCell->unk20;
+                        oldFlag = 1;
+                        BSTEventSource_SendEvent_44ca0((char*)&this->musicEventSource, &oldPayload);
                     }
                     if (newCell) {
-                        // splitlocal_fix: retail stack record rsp+0x38..0x44 {v12 +0x0, v13 +0x8} as ONE object (were separate locals)
+                        // splitlocal_fix: retail stack record rsp+0x38..0x44 {newPayload +0x0, newFlag +0x8} as ONE object (were separate locals)
                         alignas(16) unsigned char slf_v12[0x8 + 0x10];
                         using slf_v12_t0 = char*;
-                        slf_v12_t0& v12 = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
-                        static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
+                        slf_v12_t0& newPayload = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
+                        static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: newPayload overruns its retail slot");
                         using slf_v12_t1 = int;
-                        slf_v12_t1& v13 = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
-                        static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: v13 overruns its retail slot");
-                        v12 = (char*)&newCell->unk20;
-                        v13 = 0;
-                        BSTEventSource_SendEvent_44ca0((char*)&this->musicEventSource, &v12);
+                        slf_v12_t1& newFlag = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
+                        static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: newFlag overruns its retail slot");
+                        newPayload = (char*)&newCell->unk20;
+                        newFlag = 0;
+                        BSTEventSource_SendEvent_44ca0((char*)&this->musicEventSource, &newPayload);
                     }
                     *(char**)&this->lastCellMusic = (char*)newCell;
                 }

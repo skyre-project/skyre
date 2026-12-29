@@ -124,9 +124,10 @@ void** BGSWaterCollisionManager__bhkWaterfall::bhkWaterfall() {
 }
 
 // sub_1402f8c18  name: BGSWaterCollisionManager::bhkWaterfall::~bhkWaterfall`adjustor{32}'  // src: GUESS (confidence: medium) (slot 0 of BGSWaterCollisionManager::bhkWaterfall's vtable for its +0x20 subobject (RTTI); adjustor thunk: this-0x20 then jmp sub_1402f96a0 = BGSWaterCollisionManager__bhkWaterfall::~BGSWaterCollisionManager__bhkWaterfall)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1402f8c18: this-adjusting thunk (-0x20) to sub_1402f96a0
-BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager__bhkWaterfall::Destruct_1402f8c18(char a2) {
+BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager__bhkWaterfall::Destruct_1402f8c18(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f8c18);
-    Opaque_1402f8c18_a1* a1 = (Opaque_1402f8c18_a1*)this;
-    return BGSWaterCollisionManager_bhkWaterfall_delete((char*)a1 - 0x20, a2);
+    Opaque_1402f8c18_a1* subobject = (Opaque_1402f8c18_a1*)this;
+    return BGSWaterCollisionManager_bhkWaterfall_delete((char*)subobject - 0x20, deleteFlags);
 }

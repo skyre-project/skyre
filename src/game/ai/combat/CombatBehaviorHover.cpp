@@ -250,6 +250,7 @@ extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408a9a40  name: CombatBehaviorHover::Enter  // src: FO4_PDB (?Enter@CombatBehaviorHover@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 18.5, gap 10.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Retail 0x1408a9a40 (1962 B), entered through sub_1408b05a0. With the combat context in TLS (+0x6a0): actor and
 // target from the selector (handles +0x28/+0x2c or pointers +0xd0/+0xd8). From the target's position (sub_140869020)
 // the actor-target direction scaled by the selector distance (+0x10 -> +0x1a0) is rotated through N = setting
@@ -261,35 +262,35 @@ long long CombatBehaviorHover::Enter() {
     SKD_FN(1408a9a40);
     CombatBehaviorHover* slots = this;
     CombatThreadContext* sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
-    HandleRef h1;
+    HandleRef actorHolder;
     Character* actor;  // src: GUESS (confidence: medium) (read off the code: actor -> Character)
     if (sel->useActorPointers) {
         actor = (Character*)sel->actor;
-        h1.handle = 0;
+        actorHolder.handle = 0;
     } else {
-        h1.handle = sel->actorHandle;
+        actorHolder.handle = sel->actorHandle;
         actor = nullptr;
     }
-    h1.ptr = (char*)actor;
+    actorHolder.ptr = (char*)actor;
     Character* actorRef = nullptr;
-    if (h1.handle) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1.handle, (char**)&actorRef);
+    if (actorHolder.handle) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorHolder.handle, (char**)&actorRef);
         actor = actorRef;
     }
     sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
-    HandleRef h2;
+    HandleRef targetHolder;
     TESObjectREFR* target;
     if (sel->useActorPointers) {
         target = (TESObjectREFR*)sel->target;
-        h2.handle = 0;
+        targetHolder.handle = 0;
     } else {
-        h2.handle = sel->targetHandle;
+        targetHolder.handle = sel->targetHandle;
         target = nullptr;
     }
-    h2.ptr = (char*)target;
+    targetHolder.ptr = (char*)target;
     TESObjectREFR* targetRef = nullptr;
-    if (h2.handle) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2.handle, (char**)&targetRef);
+    if (targetHolder.handle) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetHolder.handle, (char**)&targetRef);
         target = targetRef;
     }
     ScrapArray goals;

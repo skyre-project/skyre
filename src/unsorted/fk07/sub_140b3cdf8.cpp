@@ -3,6 +3,6 @@
 #include "types/hkpCollidableCollidableFilter.h"
 extern "C" void* hkpCollisionFilter_dtor(void* self, char a2);  // 140b3ce30
 
-extern "C" void* sub_140b3cdf8(hkpCollidableCollidableFilter* self, char a2) {
-    return hkpCollisionFilter_dtor((char*)self - 0x10, a2);
+extern "C" void* sub_140b3cdf8(hkpCollidableCollidableFilter* self, char deleteFlags /* src: GUESS (medium) */) {
+    return hkpCollisionFilter_dtor((char*)self - 0x10, deleteFlags);
 }

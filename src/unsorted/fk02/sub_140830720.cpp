@@ -4,6 +4,6 @@
 struct AutoRegisterCombatMagicCaster;
 extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_delete(void* a1, char a2);  // 14083ea60
 
-extern "C" AutoRegisterCombatMagicCaster* sub_140830720(char* a1, char a2) {
-    return AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_delete(a1 - 0x28, a2);
+extern "C" AutoRegisterCombatMagicCaster* sub_140830720(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_delete(subobject - 0x28, deleteFlags);
 }

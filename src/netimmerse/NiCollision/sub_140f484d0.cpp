@@ -57,8 +57,8 @@ __forceinline float DistanceAt(const LineAndPlane& line, const Segment& segment,
 }
 
 extern "C" float sub_140f484d0(const Segment* segment /* src: GUESS (high) */, const Trigon* parallelogram /* src: GUESS (high) */,
-                               float* t /* src: GUESS (high) */, float* u0 /* src: GUESS (high) */, float* u1 /* src: GUESS (high) */) {
-    ParallelogramSearch search(segment, parallelogram, t, u0, u1);
+                               float* t /* src: GUESS (high) */, float* coordU /* src: GUESS (high) */, float* coordV /* src: GUESS (high) */) {
+    ParallelogramSearch search(segment, parallelogram, t, coordU, coordV);
     const LineAndPlane line(*segment, *parallelogram);
     if (RunsAlongPatch(*segment, *parallelogram) || fabsf(line.Determinant()) < 1e-5f) {
         search.StartAlongU0(search.Edge0(), 0.0f);
@@ -70,10 +70,10 @@ extern "C" float sub_140f484d0(const Segment* segment /* src: GUESS (high) */, c
         return search.sqrDistance;
     }
 
-    line.Solve(t, u0, u1);
+    line.Solve(t, coordU, coordV);
     const float lineT = *t;  // src: GUESS (high)
-    const float lineU0 = *u0;  // src: GUESS (high)
-    const float lineU1 = *u1;  // src: GUESS (high)
+    const float lineU0 = *coordU;  // src: GUESS (high)
+    const float lineU1 = *coordV;  // src: GUESS (high)
     const bool isOutside = search.SearchEdges(lineU0, lineU1);
     if (lineT < 0.0f) {
         if (!isOutside)

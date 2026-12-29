@@ -325,8 +325,8 @@ static_assert(sizeof(Struct_140d52400_base) == 0x2B68, "Struct_140d52400_base la
 
 // sub_140d43350  name: GFxMovieRoot::AddVarLoadQueueEntry  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.683, 4 matched callees agree; declared void GFxMovieRoot::AddVarLoadQueueEntry(GASLoadVarsObject *,char const *,GFxLoadQueueEntry::LoadMethod))
 // sub_140d43350: allocates a 0xD0-byte task node, initializes its string/value fields, and executes or enqueues it
-void GFxMovieRoot::AddVarLoadQueueEntry(GASObject* a2, const char* a3, int a4) {
-    SKD_FN(140d43350);  // src: GUESS (confidence: low) (read off the code: a2 -> GASObject)
+void GFxMovieRoot::AddVarLoadQueueEntry(GASObject* targetObject /* src: GUESS (medium) */, const char* varName /* src: GUESS (medium) */, int loadMethod /* src: GUESS (medium) */) {
+    SKD_FN(140d43350);  // src: GUESS (confidence: low) (read off the code: targetObject -> GASObject)
     int flags = 0;
     unsigned long long strTemp;
     *(unsigned int*)&strTemp = 0;
@@ -334,7 +334,7 @@ void GFxMovieRoot::AddVarLoadQueueEntry(GASObject* a2, const char* a3, int a4) {
     void* heap = this->pHeap;
     Struct_140d3db60* node = (Struct_140d3db60*)(*(char* (**)(void*, uint64_t, uint64_t))(*(char**)heap + 0x50))(heap, 0xD0, 0);
     if (node) {
-        GString_ctor_fc860(&strTemp, a3);
+        GString_ctor_fc860(&strTemp, varName);
         GString_ctor_fc9d0(&node->unk10);
         node->unk20 = nullptr;
         node->unk30 = 0;
@@ -346,7 +346,7 @@ void GFxMovieRoot::AddVarLoadQueueEntry(GASObject* a2, const char* a3, int a4) {
         node->unk08 = 4;
         _ReadWriteBarrier();
         ClearNode20((char*)node);
-        node->unk0C = a4;
+        node->unk0C = loadMethod;
         *(int*)&node->unk18 = -1;
         node->unk00 = nullptr;
         GString_assign_fd1f0(&node->unk10, &strTemp);
@@ -366,7 +366,7 @@ void GFxMovieRoot::AddVarLoadQueueEntry(GASObject* a2, const char* a3, int a4) {
     }
 
     if (node) {
-        GASValue_SetAsObject(&node->unk50, a2);
+        GASValue_SetAsObject(&node->unk50, targetObject);
         RefObj* state = (*(RefObj * (**)(char*, uint64_t))((Struct_140d43350_unk10*)this->unk10)->unk18)((char*)&this->unk10, 0x17);
         if (state) {
             RefCountImpl_Release(state);

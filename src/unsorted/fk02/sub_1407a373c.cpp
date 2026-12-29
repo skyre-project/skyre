@@ -3,6 +3,6 @@
 #include "types/MovementHandlerAgentDirectControl.h"
 extern "C" MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl_delete_a3750(void* a1, char a2);  // 1407a3750
 
-extern "C" MovementHandlerAgentDirectControl* sub_1407a373c(char* a1, char a2) {
-    return MovementHandlerAgentDirectControl_delete_a3750(a1 - 0x18, a2);
+extern "C" MovementHandlerAgentDirectControl* sub_1407a373c(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementHandlerAgentDirectControl_delete_a3750(subobject - 0x18, deleteFlags);
 }

@@ -73,13 +73,14 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (high) */, unsigned idx /* src:
     --c->size;
 }
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ecd110(Struct_140ecd110_self* self, BSTEventSink* p /* src: GUESS (high) */) {
     if (!p) return;
-    BSTEventSink* v16 = p;  // src: GUESS (medium) -- stack copy of p, passed by address to sub_140eca890
+    BSTEventSink* sinkRef = p;  // src: GUESS (medium) -- stack copy of p, passed by address to sub_140eca890
     LockGuard g((char*)((Struct_140ecd110_self_2*)self)->unk48);  // src: GUESS (high) -- RAII guard over the lock at +0x48
     if (self->unk50) {
         Arr* q = (Arr*)((Struct_140ecd110_self_2*)self)->unk30;  // src: GUESS (medium) -- pending-remove list
-        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_Push_ca890(q, &v16);
+        if (Find(q, p) == 0xFFFFFFFFu) BSTArray_Push_ca890(q, &sinkRef);
     } else {
         unsigned idx = Find((Arr*)self, p);  // src: GUESS (medium) -- index in active list
         if (idx != 0xFFFFFFFFu) BSTArrayBase_Erase_cca20(self, idx, 1);

@@ -96,10 +96,10 @@ void ExtraDataList::SetActorPackageData(CustomActorPackageData* pkgData /* src: 
 
 // sub_1401719a0  name: ExtraDataList::NotifyGuardsAboutActivation  // src: FO4_PDB (ExtraDataList::NotifyGuardsAboutActivation, grow rv6 G3)
 // sub_1401719a0 -- under the (alt) list lock, forward to the type-0x78 extra if present.
-void ExtraDataList::NotifyGuardsAboutActivation(TESObjectREFR* p2 /* src: GUESS (low) */, TESObjectREFR* p3 /* src: GUESS (low) */) {
+void ExtraDataList::NotifyGuardsAboutActivation(TESObjectREFR* activator /* src: GUESS (low) */, TESObjectREFR* activatedRef /* src: GUESS (low) */) {
     SKD_FN(1401719a0);
     BaseExtraList* self = (BaseExtraList*)this;
     ListLock2 listLock((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (medium)
     BSExtraData* extra = self->GetExtraByType(0x78);  // src: GUESS (medium)
-    if (extra != 0) ExtraGuardedRefData_NotifyGuardsAboutActivation(extra, p2, p3);
+    if (extra != 0) ExtraGuardedRefData_NotifyGuardsAboutActivation(extra, activator, activatedRef);
 }

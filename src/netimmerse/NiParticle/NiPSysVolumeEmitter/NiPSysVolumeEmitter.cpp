@@ -152,11 +152,11 @@ LABEL_7: {
 
 // sub_140fc0500  name: NiPSysVolumeEmitter::NiPSysVolumeEmitter  // src: LE_MAP (??0NiPSysVolumeEmitter@@IAE@PBDPAVNiAVObject@@MMMMMMVNiColorA@@MMMM@Z, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 11.5)
 // sub_140fc0500: NiPSysVolumeEmitter-style ctor; forwards to base ctor sub_140fa0790 with 0x3E8, stores a3 at +0x70, sets vftable.
-unsigned long long* NiPSysVolumeEmitter::Construct_140fc0500(const char* name /* src: GUESS (medium) */, NiNode* node /* src: GUESS (medium) */, float f4 /* src: GUESS (low) */, float f5 /* src: GUESS (low) */, float f6 /* src: GUESS (low) */, float f7 /* src: GUESS (low) */, float f8 /* src: GUESS (low) */, float f9 /* src: GUESS (low) */, void* vec__p, float f11 /* src: GUESS (low) */, float f12 /* src: GUESS (low) */, float f13 /* src: GUESS (low) */, float f14 /* src: GUESS (low) */) {
+unsigned long long* NiPSysVolumeEmitter::Construct_140fc0500(const char* name /* src: GUESS (medium) */, NiNode* node /* src: GUESS (medium) */, float speed /* src: GUESS (low) */, float speedVariation /* src: GUESS (low) */, float declination /* src: GUESS (low) */, float declinationVariation /* src: GUESS (low) */, float planarAngle /* src: GUESS (low) */, float planarAngleVariation /* src: GUESS (low) */, void* vec__p, float f11 /* src: GUESS (low) */, float f12 /* src: GUESS (low) */, float f13 /* src: GUESS (low) */, float f14 /* src: GUESS (low) */) {
     SKD_FN(140fc0500);
     __m128i* vec /* src: GUESS (low) */ = (__m128i*)vec__p;
     __m128i vecCopy = *vec;  // src: GUESS (low)
-    this->Construct_140fa0790(name, 0x3e8u, f4, f5, f6, f7, f8, f9, (float*)&vecCopy, f11, f12, f13, f14);
+    this->Construct_140fa0790(name, 0x3e8u, speed, speedVariation, declination, declinationVariation, planarAngle, planarAngleVariation, (float*)&vecCopy, f11, f12, f13, f14);
     this->emitterObj = node;  // stored at +0x70
     (*(void**)this) = NiPSysVolumeEmitter_vftable;
     return (unsigned long long*)this;

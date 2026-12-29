@@ -89,6 +89,7 @@ static_assert(sizeof(Struct_141609e00_out) == 0x18, "Struct_141609e00_out layout
 }
 
 // sub_141609e40  name: UIElement::Render  // src: GUESS (confidence: medium) (draws a textured quad or clipped/unclipped primitive from bounds, walks a parent chain at +0x30 for )
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141609e40: UI element render dispatch (clipped/unclipped/textured quad)
 void UI_image2::Render() {
     SKD_FN(141609e40);
@@ -109,49 +110,49 @@ void UI_image2::Render() {
         void* renderer = g_pGRenderer;  // src: GUESS (medium) global renderer instance
         (*(void (**)(void*, TransformBlock*))(*(char**)renderer + 0x80))(renderer, &tf);
 
-        float y1 = this->bottom;  // src: GUESS (low) bounds edge
-        float x1 = this->right;  // src: GUESS (low) bounds edge
-        float y0 = this->top;  // src: GUESS (low) bounds edge
-        float x0 = this->left;  // src: GUESS (low) bounds edge
+        float bottomEdge = this->bottom;  // src: GUESS (low) bounds edge
+        float rightEdge = this->right;  // src: GUESS (low) bounds edge
+        float topEdge = this->top;  // src: GUESS (low) bounds edge
+        float leftEdge = this->left;  // src: GUESS (low) bounds edge
 
         // accumulate offsets along the parent chain
         for (UIDisplayNode* node = this->button3; node; node = node->parent) {
-            x0 += node->offsetX;
-            x1 += node->offsetX;
-            y0 += node->offsetY;
-            y1 += node->offsetY;
+            leftEdge += node->offsetX;
+            rightEdge += node->offsetX;
+            topEdge += node->offsetY;
+            bottomEdge += node->offsetY;
         }
 
         Struct_141609e40_target* target = (Struct_141609e40_target*)this->unkB0;  // src: GUESS (low) render target object
         if (this->unk59) {
-            float a4 = this->unk78;
-            float a3 = this->unk6C;
-            float a2 = this->unk70;
+            float sliceRight = this->unk78;
+            float sliceTop = this->unk6C;
+            float sliceLeft = this->unk70;
             if (this->unk58) {
-                float a5 = this->unk74;
-                target->unk10 = x0;
-                target->unk14 = y0;
-                target->unk18 = x1;
-                target->unk1C = y1;
-                DrawFrameImage(target, a2, a3, a4, a5);
+                float sliceBottom = this->unk74;
+                target->unk10 = leftEdge;
+                target->unk14 = topEdge;
+                target->unk18 = rightEdge;
+                target->unk1C = bottomEdge;
+                DrawFrameImage(target, sliceLeft, sliceTop, sliceRight, sliceBottom);
             } else {
                 float a9 = this->unk84;
                 float a8 = this->unk88;
                 float a7 = this->unk7C;
                 float a6 = this->unk80;
-                float a5 = this->unk74;
-                target->unk10 = x0;
-                target->unk14 = y0;
-                target->unk18 = x1;
-                target->unk1C = y1;
-                DrawFrameImage_four_borders(target, a2, a3, a4, a5, a6, a7, a8, a9);
+                float sliceBottom = this->unk74;
+                target->unk10 = leftEdge;
+                target->unk14 = topEdge;
+                target->unk18 = rightEdge;
+                target->unk1C = bottomEdge;
+                DrawFrameImage_four_borders(target, sliceLeft, sliceTop, sliceRight, sliceBottom, a6, a7, a8, a9);
             }
         } else {
             QuadVertexBlock quad;  // src: GUESS (medium) textured quad vertices
-            quad.x0 = x0;
-            quad.y0 = y0;
-            quad.x1 = x1;
-            quad.y1 = y1;
+            quad.x0 = leftEdge;
+            quad.y0 = topEdge;
+            quad.x1 = rightEdge;
+            quad.y1 = bottomEdge;
             quad.uv = _mm_loadu_ps((const float*)&this->unk8C);
 
             Color4B col;  // src: GUESS (medium) opaque white tint

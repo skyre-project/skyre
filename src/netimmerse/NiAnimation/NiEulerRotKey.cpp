@@ -294,6 +294,7 @@ bool NiEulerRotKey::Insert(float t /* src: GUESS (low) time or delta passed to s
 }
 
 // sub_140f6e150  name: NiEulerRotKey::Interpolate  // src: LE_MAP (?Interpolate@NiEulerRotKey@@KAXMPBVNiAnimationKey@@0PAX@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f6e150: NiAnimation -- evaluate three per-axis float keys at time x (via sub_140f6ecb0), scale each by a
 // constant (0.5), take sin/cos pairs (sub_1415a8050) and combine into a quaternion written to a4[0..3].
 // static
@@ -314,19 +315,19 @@ void NiEulerRotKey::Interpolate(float x /* src: GUESS (medium) evaluation time *
     }
     float scale = *(float*)kFloat_0p5_copy3;  // src: GUESS (high) constant 0.5 per header comment
     // each sub_1415a8050 result gives a sin/cos pair in lanes 0 and 1
-    __m128 sc0 = sincosf_a8050(tmp[0] * scale);  // src: GUESS (low) axis 0 pair
-    float s0 = _mm_cvtss_f32(sc0);  // src: GUESS (low) lane 0 of axis 0
-    float c0 = _mm_cvtss_f32(_mm_shuffle_ps(sc0, sc0, 1));  // src: GUESS (low) lane 1 of axis 0
-    __m128 sc1 = sincosf_a8050(tmp[1] * scale);  // src: GUESS (low) axis 1 pair
-    float s1 = _mm_cvtss_f32(sc1);  // src: GUESS (low) lane 0 of axis 1
-    float c1 = _mm_cvtss_f32(_mm_shuffle_ps(sc1, sc1, 1));  // src: GUESS (low) lane 1 of axis 1
-    __m128 sc2 = sincosf_a8050(tmp[2] * scale);  // src: GUESS (low) axis 2 pair
-    float s2 = _mm_cvtss_f32(sc2);  // src: GUESS (low) lane 0 of axis 2
-    float c2 = _mm_cvtss_f32(_mm_shuffle_ps(sc2, sc2, 1));  // src: GUESS (low) lane 1 of axis 2
-    quat[0] = (c2 * c1) * c0 + (s2 * s1) * s0;
-    quat[1] = (c2 * c1) * s0 - (s2 * s1) * c0;
-    quat[3] = (s2 * c1) * c0 - (c2 * s1) * s0;
-    quat[2] = (c2 * s1) * c0 + (s2 * c1) * s0;
+    __m128 sinCosX = sincosf_a8050(tmp[0] * scale);  // src: GUESS (low) axis 0 pair
+    float sinX = _mm_cvtss_f32(sinCosX);  // src: GUESS (low) lane 0 of axis 0
+    float cosX = _mm_cvtss_f32(_mm_shuffle_ps(sinCosX, sinCosX, 1));  // src: GUESS (low) lane 1 of axis 0
+    __m128 sinCosY = sincosf_a8050(tmp[1] * scale);  // src: GUESS (low) axis 1 pair
+    float sinY = _mm_cvtss_f32(sinCosY);  // src: GUESS (low) lane 0 of axis 1
+    float cosY = _mm_cvtss_f32(_mm_shuffle_ps(sinCosY, sinCosY, 1));  // src: GUESS (low) lane 1 of axis 1
+    __m128 sinCosZ = sincosf_a8050(tmp[2] * scale);  // src: GUESS (low) axis 2 pair
+    float sinZ = _mm_cvtss_f32(sinCosZ);  // src: GUESS (low) lane 0 of axis 2
+    float cosZ = _mm_cvtss_f32(_mm_shuffle_ps(sinCosZ, sinCosZ, 1));  // src: GUESS (low) lane 1 of axis 2
+    quat[0] = (cosZ * cosY) * cosX + (sinZ * sinY) * sinX;
+    quat[1] = (cosZ * cosY) * sinX - (sinZ * sinY) * cosX;
+    quat[3] = (sinZ * cosY) * cosX - (cosZ * sinY) * sinX;
+    quat[2] = (cosZ * sinY) * cosX + (sinZ * cosY) * sinX;
 }
 
 // sub_140f6e310  name: NiEulerRotKey::Equal  // src: LE_MAP (?Equal@NiEulerRotKey@@KA_NABVNiAnimationKey@@0@Z, Diaphora SE-LE pick (sequential run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2)

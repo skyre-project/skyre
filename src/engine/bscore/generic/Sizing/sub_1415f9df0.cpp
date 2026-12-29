@@ -16,11 +16,12 @@ extern "C" float sub_1415fa350(void* p);
 extern "C" float sub_1415fa3e0(void* self);
 extern "C" void* RectSizing_ApplyAnchorMargins(void* self, void* out, const void* in);  // 1415fa1a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415f9df0(clib::BSTArray<void>* self /* src: GUESS (medium) */, RectF* rect /* src: GUESS (medium) */, bool fitInside /* src: GUESS (low) */) {
-    float y2 = rect->y2;  // src: GUESS (medium)
-    float x2 = rect->x2;  // src: GUESS (medium)
-    float x1 = rect->x1;  // src: GUESS (medium)
-    float y1 = rect->y1;  // src: GUESS (medium)
+    float bottom = rect->y2;  // src: GUESS (medium)
+    float right = rect->x2;  // src: GUESS (medium)
+    float left = rect->x1;  // src: GUESS (medium)
+    float top = rect->y1;  // src: GUESS (medium)
 
     uint32_t flags = self->capacity;  // src: GUESS (medium)
     uint32_t flags_and_5 = flags & 5;  // src: GUESS (medium)
@@ -28,15 +29,15 @@ extern "C" void sub_1415f9df0(clib::BSTArray<void>* self /* src: GUESS (medium) 
     // No child: apply margins, and only validate when not fitting inside.
     if (!self->data) {
         if (flags_and_5)
-            y1 += (float)*(int32_t*)&self->size;
+            top += (float)*(int32_t*)&self->size;
         if (flags & 9)
-            y2 -= (float)*(int32_t*)&self->size;
+            bottom -= (float)*(int32_t*)&self->size;
         if (flags & 3)
-            x1 += (float)*(int32_t*)&self->size;
+            left += (float)*(int32_t*)&self->size;
         if (flags & 0x11)
-            x2 -= (float)*(int32_t*)&self->size;
+            right -= (float)*(int32_t*)&self->size;
 
-        if (!fitInside && (x2 < x1 || y2 < y1)) {
+        if (!fitInside && (right < left || bottom < top)) {
             sub_1415fa350(self);
             sub_1415fa3e0(self);
         }
@@ -44,67 +45,67 @@ extern "C" void sub_1415f9df0(clib::BSTArray<void>* self /* src: GUESS (medium) 
     }
 
     if (flags_and_5)
-        y1 += (float)*(int32_t*)&self->size;
+        top += (float)*(int32_t*)&self->size;
     if (flags & 9)
-        y2 -= (float)*(int32_t*)&self->size;
+        bottom -= (float)*(int32_t*)&self->size;
     if (flags & 3)
-        x1 += (float)*(int32_t*)&self->size;
+        left += (float)*(int32_t*)&self->size;
     if (flags & 0x11)
-        x2 -= (float)*(int32_t*)&self->size;
+        right -= (float)*(int32_t*)&self->size;
 
     // Inverted bounds: normalize, then take the solver's result back into rect.
-    if (x2 < x1 || y2 < y1) {
-        if ((x2 - x1) < 0.0f) {
-            float mid = (x2 + x1) * 0.5f;  // src: GUESS (low)
-            x2 = x1;
-            x1 = mid;
+    if (right < left || bottom < top) {
+        if ((right - left) < 0.0f) {
+            float mid = (right + left) * 0.5f;  // src: GUESS (low)
+            right = left;
+            left = mid;
         }
-        if ((y2 - y1) < 0.0f) {
-            float mid = (y2 + y1) * 0.5f;  // src: GUESS (low)
-            y2 = y1;
-            y1 = mid;
+        if ((bottom - top) < 0.0f) {
+            float mid = (bottom + top) * 0.5f;  // src: GUESS (low)
+            bottom = top;
+            top = mid;
         }
         RectF tmpIn;  // src: GUESS (medium)
-        tmpIn.x1 = x1;
-        tmpIn.y1 = y1;
-        tmpIn.x2 = x2;
-        tmpIn.y2 = y2;
+        tmpIn.x1 = left;
+        tmpIn.y1 = top;
+        tmpIn.x2 = right;
+        tmpIn.y2 = bottom;
         RectF tmpOut;  // src: GUESS (medium)
         RectF* res = (RectF*)RectSizing_ApplyAnchorMargins(self, &tmpOut, &tmpIn);  // src: GUESS (medium)
-        float ry2 = res->y2;  // src: GUESS (low)
-        float rx2 = res->x2;  // src: GUESS (low)
-        float ry1 = res->y1;  // src: GUESS (low)
-        float rx1 = res->x1;  // src: GUESS (low)
-        rect->y1 = ry1;
-        rect->x2 = rx2;
-        rect->y2 = ry2;
-        rect->x1 = rx1;
+        float resultBottom = res->y2;  // src: GUESS (low)
+        float resultRight = res->x2;  // src: GUESS (low)
+        float resultTop = res->y1;  // src: GUESS (low)
+        float resultLeft = res->x1;  // src: GUESS (low)
+        rect->y1 = resultTop;
+        rect->x2 = resultRight;
+        rect->y2 = resultBottom;
+        rect->x1 = resultLeft;
     }
 
     void* child = self->data;  // src: GUESS (medium)
-    float w = x2 - x1;  // src: GUESS (medium)
+    float w = right - left;  // src: GUESS (medium)
     float cw = (*(float (**)(void*))(*(char**)child + 0x58))(child);  // src: GUESS (medium)
     float dw = w - cw;  // src: GUESS (medium)
 
     child = self->data;
-    float h = y2 - y1;  // src: GUESS (medium)
+    float h = bottom - top;  // src: GUESS (medium)
     float ch = (*(float (**)(void*))(*(char**)child + 0x60))(child);  // src: GUESS (medium)
     float dh = h - ch;  // src: GUESS (medium)
 
     if (fitInside) {
         child = self->data;
-        float cw2 = (*(float (**)(void*))(*(char**)child + 0x58))(child);  // src: GUESS (medium)
+        float childFitWidth = (*(float (**)(void*))(*(char**)child + 0x58))(child);  // src: GUESS (medium)
         child = self->data;
-        float ch2 = (*(float (**)(void*))(*(char**)child + 0x60))(child);  // src: GUESS (medium)
+        float childFitHeight = (*(float (**)(void*))(*(char**)child + 0x60))(child);  // src: GUESS (medium)
 
         if (dh < 0.0f) {
             if (dw < 0.0f) {
                 if (dh < dw) {
-                    dw = w - (h / ch2) * cw2;
+                    dw = w - (h / childFitHeight) * childFitWidth;
                     dh = 0.0f;
                 } else if (dh > dw) {
                     dw = 0.0f;
-                    dh = h - (w / (cw2 / ch2));
+                    dh = h - (w / (childFitWidth / childFitHeight));
                 }
             } else {
                 dh = 0.0f;
@@ -115,36 +116,36 @@ extern "C" void sub_1415f9df0(clib::BSTArray<void>* self /* src: GUESS (medium) 
     } else {
         if (dw < 0.0f) {
             child = self->data;
-            float cw2 = (*(float (**)(void*))(*(char**)child + 0x58))(child);  // src: GUESS (medium)
-            x2 = cw2 + x1;
+            float childFitWidth = (*(float (**)(void*))(*(char**)child + 0x58))(child);  // src: GUESS (medium)
+            right = childFitWidth + left;
         }
         if (dh < 0.0f) {
             child = self->data;
-            float ch2 = (*(float (**)(void*))(*(char**)child + 0x60))(child);  // src: GUESS (medium)
-            y2 = ch2 + y1;
+            float childFitHeight = (*(float (**)(void*))(*(char**)child + 0x60))(child);  // src: GUESS (medium)
+            bottom = childFitHeight + top;
         }
     }
 
     // Flag bits 5/6/7 pick the alignment offset along each axis.
-    uint32_t f2 = self->capacity;  // src: GUESS (medium)
+    uint32_t alignFlags = self->capacity;  // src: GUESS (medium)
     float ox = 0.0f;  // src: GUESS (medium)
     float oy = dh * 0.5f;  // src: GUESS (medium)
-    if ((uint8_t)(f2 >> 5) & 1) {
+    if ((uint8_t)(alignFlags >> 5) & 1) {
         oy = 0.0f;
         dw = 0.0f;
-    } else if ((uint8_t)(f2 >> 6) & 1) {
+    } else if ((uint8_t)(alignFlags >> 6) & 1) {
         ox = dw * 0.5f;
         dw = ox;
-    } else if ((uint8_t)(f2 >> 7) & 1) {
+    } else if ((uint8_t)(alignFlags >> 7) & 1) {
         ox = dw;
         dw = 0.0f;
     }
 
     child = self->data;
     RectF finalRect;  // src: GUESS (medium)
-    finalRect.x1 = x1 + ox;
-    finalRect.y1 = y1 + oy;
-    finalRect.x2 = x2 - dw;
-    finalRect.y2 = y2 - oy;
+    finalRect.x1 = left + ox;
+    finalRect.y1 = top + oy;
+    finalRect.x2 = right - dw;
+    finalRect.y2 = bottom - oy;
     (*(void (**)(void*, RectF*))(*(char**)child + 0x40))(child, &finalRect);
 }

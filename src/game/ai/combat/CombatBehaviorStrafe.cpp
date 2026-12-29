@@ -176,10 +176,11 @@ extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTre
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_1408c40a0  name: CombatBehaviorStrafe::Enter  // src: LE_MAP (?Enter@CombatBehaviorStrafe@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408c40a0: computes a flanking position around target and assigns a combat movement/action package
 void CombatBehaviorStrafe::Enter() {
     SKD_FN(1408c40a0);
-    s64* a1 = (s64*)this;
+    s64* flankSlot = (s64*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408c40a0_m* mgr = (Struct_1408c40a0_m*)tls->unk6A0;
     Struct_1408c40a0_ctx* ctx = (mgr->unk158)->unk20;
@@ -187,48 +188,48 @@ void CombatBehaviorStrafe::Enter() {
 
     // ctx+0xC8 selects between a live actor pointer and a handle to resolve
     Actor* actor;
-    unsigned h1;
+    unsigned firstId;
     if (ctx->unkC8) {
         actor = (Actor*)ctx->unkD0;
-        h1 = 0;
+        firstId = 0;
     } else {
-        h1 = ctx->unk28;
+        firstId = ctx->unk28;
         actor = nullptr;
     }
 
-    HandleEntry e1;
-    e1.handle = h1;
-    e1.ptr = (char*)actor;
+    HandleEntry firstEntry;
+    firstEntry.handle = firstId;
+    firstEntry.ptr = (char*)actor;
 
-    ActorRefGuard g1;
-    if (h1) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&e1.handle, &g1.ref);
-        actor = (Actor*)g1.ref;
+    ActorRefGuard firstGuard;
+    if (firstId) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstEntry.handle, &firstGuard.ref);
+        actor = (Actor*)firstGuard.ref;
         mgr = (Struct_1408c40a0_m*)tls->unk6A0;
     }
-    g1.ptr = (char*)actor;
+    firstGuard.ptr = (char*)actor;
 
     Struct_1408c40a0_ctx* ctx2 = (mgr->unk158)->unk20;
     Struct_1408c40a0_target* target;
-    unsigned h2;
+    unsigned secondId;
     if (ctx2->unkC8) {
         target = ctx2->unkD8;
-        h2 = 0;
+        secondId = 0;
     } else {
-        h2 = ctx2->unk2C;
+        secondId = ctx2->unk2C;
         target = nullptr;
     }
 
-    HandleEntry e2;
-    e2.handle = h2;
-    e2.ptr = (char*)target;
+    HandleEntry secondEntry;
+    secondEntry.handle = secondId;
+    secondEntry.ptr = (char*)target;
 
-    ActorRefGuard g2;
-    if (h2) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&e2.handle, &g2.ref);
-        target = (Struct_1408c40a0_target*)g2.ref;
+    ActorRefGuard secondGuard;
+    if (secondId) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondEntry.handle, &secondGuard.ref);
+        target = (Struct_1408c40a0_target*)secondGuard.ref;
     }
-    g2.ptr = (char*)target;
+    secondGuard.ptr = (char*)target;
 
     float* targetPos = &target->unk54;
     if (!actor->IsMovementAnimationDriven() && actor->IsPointInViewCone(targetPos, kFloat_1p047198)) {
@@ -280,21 +281,21 @@ void CombatBehaviorStrafe::Enter() {
 
             TESForm* nav = (TESForm*)(((Struct_1408c40a0_unk158_b*)(((Struct_1408c40a0_unk6A0*)tls->unk6A0)->unk158))->unk20);
             flip ^= 1;
-            float f2 = CombatPath_CalculateSpeed_d9bb0((char*)actor, 1, (int)flip + 2);
-            if (CombatController_CheckStraightPath((char*)nav, pos, f2, r)) {
+            float flankSpeed = CombatPath_CalculateSpeed_d9bb0((char*)actor, 1, (int)flip + 2);
+            if (CombatController_CheckStraightPath((char*)nav, pos, flankSpeed, r)) {
                 if (!((Struct_1408c40a0_sourceFiles_array*)nav->sourceFiles.array)->unk09 || CombatController_CheckAim((char*)nav, (long long)pos)) {
                     CombatPathT* pkg = (CombatPathT*)CombatPathUtilities_CreateStraightPath(actor, (int*)pos, kFloat_Neg1_copy2, 1);
-                    void* old = (void*)(*a1);
+                    void* old = (void*)(*flankSlot);
                     if (old != pkg) {
                         if (pkg) {
                             _InterlockedIncrement((volatile long*)&pkg->_refCount);
                         }
-                        *a1 = (long long)pkg;
+                        *flankSlot = (long long)pkg;
                         if (old && _InterlockedExchangeAdd((volatile long*)((Struct_1408c40a0_old*)old)->unk08, -1) == 1) {
                             ((NiRefObject*)old)->DeleteThis();
                         }
                     }
-                    CombatPath_Start((long long*)(*a1));
+                    CombatPath_Start((long long*)(*flankSlot));
                     return;
                 }
             }

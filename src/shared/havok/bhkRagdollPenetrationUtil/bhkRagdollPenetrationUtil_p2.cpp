@@ -793,6 +793,7 @@ void** bhkRagdollPenetrationUtil::Destruct() {
 }
 
 // sub_14105e8f0  name: bhkRagdollPenetrationUtil::Initialize  // src: LE_MAP (?Initialize@bhkRagdollPenetrationUtil@@QAE_NPAVNiAVObject@@H@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14105e8f0 -- rebuild the broad-phase AABB phantoms for the portal/room graph rooted at param_1
 // (generation param_3), under module-TLS tag 0x36. For each connected room (list filled by
 // sub_141061340 into scrap array local_1a8) it collects the member geometry into two TLS-scratch scrap
@@ -814,33 +815,33 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
     unsigned(&local_1a8)[2] = sa_1c0.size;  // src: GUESS (medium) -- room list scrap
     ScrapArr sa_1e0 = {};
     long long &local_1e0 = sa_1e0.a, &lStack_1d8 = sa_1e0.data;
-    unsigned& local_1d0 = sa_1e0.cap;
+    unsigned& outCap = sa_1e0.cap;
     unsigned(&local_1c8)[2] = sa_1e0.size;  // src: GUESS (medium) -- output node scrap
     // the two allocator functors are {vtable, array} pairs (retail stores &sa_1e0 at functor+8; vtable and array were
     // separate locals, so functor+8 was an unrelated slot)
-    Opaque_14105e8f0_local_178* local_178;
-    void* local_158[2];
-    void* local_138[2];
+    Opaque_14105e8f0_local_178* sourceArrayRef;
+    void* allocFunctorA[2];
+    void* allocFunctorB[2];
 
     BSTArrayBase_ctor(local_1a8);
-    local_178 = (Opaque_14105e8f0_local_178*)&sa_1c0;
-    sub_141061340(apRoot, &local_178);
+    sourceArrayRef = (Opaque_14105e8f0_local_178*)&sa_1c0;
+    sub_141061340(apRoot, &sourceArrayRef);
     BSTArrayBase_ctor(local_1c8);
-    bool bVar22 = (local_1a8[0] == 0);  // src: GUESS (low) -- "no live result yet" flag
+    bool initFailed = (local_1a8[0] == 0);  // src: GUESS (low) -- "no live result yet" flag
 
     unsigned idx = 0;  // src: GUESS (medium) -- index into the room list
     if (local_1a8[0] != 0) {
         do {
             Scrap sA = {0, 0, (int)0x80000000, 0, 0x40, 0};  // src: GUESS (medium) -- member geometry scrap
-            s64 a1 = scrapNew(0x200);  // src: GUESS (low)
+            s64 scrapAStart = scrapNew(0x200);  // src: GUESS (low)
             sA.cap = -0x7fffffc0;
-            sA.ptr = a1;
-            sA.local = a1;
+            sA.ptr = scrapAStart;
+            sA.local = scrapAStart;
             Scrap sB = {0, 0, (int)0x80000000, 0, 0x40, 0};  // src: GUESS (medium) -- second geometry scrap
-            s64 b1 = scrapNew(0x200);  // src: GUESS (low)
+            s64 scrapBStart = scrapNew(0x200);  // src: GUESS (low)
             sB.cap = -0x7fffffc0;
-            sB.ptr = b1;
-            sB.local = b1;
+            sB.ptr = scrapBStart;
+            sB.local = scrapBStart;
 
             // retail record rbp+0xc0: +8 = &sB, +0x10 = &sA (sub_141061220 hands both to sub_141061c50's out arrays)
             struct {
@@ -857,49 +858,49 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
             }
 
             {
-                bool bVar2 = false;  // src: GUESS (low) -- "already has a phantom" flag
+                bool alreadyTracked = false;  // src: GUESS (low) -- "already has a phantom" flag
                 if (this->activeSystems.size != 0) {
                     unsigned long long j = 0;  // src: GUESS (low)
                     do {
-                        if (bVar2) break;
+                        if (alreadyTracked) break;
                         long long base = (long long)this->activeSystems.data;  // src: GUESS (medium) -- live node array
-                        Struct_14105e8f0_plVar8* plVar8 = (Struct_14105e8f0_plVar8*)((long long**)base)[j];  // src: GUESS (low)
-                        if (((long long*)lStack_1b8)[(unsigned long long)idx] == plVar8->unk00 &&
-                            sA.count == plVar8->unk08->unk18) {
-                            local_158[0] = vtbl_1417efb40;
-                            local_158[1] = &sa_1e0;
-                            unsigned u = BSTArrayBase_AddUninitialized(local_1c8, local_158, local_1d0, 8);  // src: GUESS (low)
-                            local_158[0] = vtbl_1417e1408;
+                        Struct_14105e8f0_plVar8* activeEntry = (Struct_14105e8f0_plVar8*)((long long**)base)[j];  // src: GUESS (low)
+                        if (((long long*)lStack_1b8)[(unsigned long long)idx] == activeEntry->unk00 &&
+                            sA.count == activeEntry->unk08->unk18) {
+                            allocFunctorA[0] = vtbl_1417efb40;
+                            allocFunctorA[1] = &sa_1e0;
+                            unsigned u = BSTArrayBase_AddUninitialized(local_1c8, allocFunctorA, outCap, 8);  // src: GUESS (low)
+                            allocFunctorA[0] = vtbl_1417e1408;
                             if (u != 0xffffffff) ((long long*)lStack_1d8)[(unsigned long long)u] = ((long long*)base)[j];
-                            bVar2 = true;
+                            alreadyTracked = true;
                         }
                         unsigned nj = (int)j + 1;
                         j = nj;
                     } while ((unsigned)j < this->activeSystems.size);
-                    if (bVar2) {
+                    if (alreadyTracked) {
                         localRel(sB);
                         localRel(sA);
                         goto next;
                     }
                 }
 
-                Struct_14105e8f0_puVar18* puVar18 = 0;  // src: GUESS (medium) -- new room node
+                Struct_14105e8f0_puVar18* newSystem = 0;  // src: GUESS (medium) -- new room node
                 ScrapArr sa_1a0 = {};
                 long long &local_1a0 = sa_1a0.a, &lStack_198 = sa_1a0.data;
                 unsigned& local_190 = sa_1a0.cap;
                 unsigned(&local_188)[2] = sa_1a0.size;  // src: GUESS (low)
                 BSTArrayBase_ctor(local_188);
                 this->FindLeaves(&sA, (clib::BSScrapArray<void>*)&sa_1a0);
-                long long lVar6 = 0;  // src: GUESS (low)
+                long long skeletonRef = 0;  // src: GUESS (low)
                 if (((long long*)lStack_1b8)[(unsigned long long)idx] == 0 || sB.count != sA.count - 1 ||
                     hkaRagdollUtils_reorderForRagdoll(&sA, &sB) == 1) {
-                    bVar22 = true;
+                    initFailed = true;
                 } else {
-                    lVar6 = (long long)this->CreateSkeletonForRagdoll(&sA, (void**)&sB, &sa_1a0);  // retail 0x14105ee5e: r9 = &sa_1a0 (rbp-0x58)
-                    Struct_14105e8f0_lVar7* lVar7 = 0;  // src: GUESS (low)
-                    if (lVar6 != 0) lVar7 = (Struct_14105e8f0_lVar7*)hkaRagdollUtils_createRagdollInstanceFromSkeleton(lVar6, &sA, &sB);
-                    if (lVar7 == 0) {
-                        bVar22 = true;
+                    skeletonRef = (long long)this->CreateSkeletonForRagdoll(&sA, (void**)&sB, &sa_1a0);  // retail 0x14105ee5e: r9 = &sa_1a0 (rbp-0x58)
+                    Struct_14105e8f0_lVar7* instanceRef = 0;  // src: GUESS (low)
+                    if (skeletonRef != 0) instanceRef = (Struct_14105e8f0_lVar7*)hkaRagdollUtils_createRagdollInstanceFromSkeleton(skeletonRef, &sA, &sB);
+                    if (instanceRef == 0) {
+                        initFailed = true;
                     } else {
                         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         Struct_14105e8f0_puVar18* node = (Struct_14105e8f0_puVar18*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) -- room node
@@ -913,12 +914,12 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                             node->unk2C = 0x80000000;
                             node->unk30 = 1;
                         }
-                        puVar18 = node;
-                        puVar18->unk00 = ((long long*)lStack_1b8)[(unsigned long long)idx];
-                        puVar18->unk08 = (long long)lVar7;
+                        newSystem = node;
+                        newSystem->unk00 = ((long long*)lStack_1b8)[(unsigned long long)idx];
+                        newSystem->unk08 = (long long)instanceRef;
                         Struct_14105e8f0_shapeIt* shapeIt = 0;  // src: GUESS (low)
-                        if (*(long long*)lVar7->unk10 != 0)
-                            shapeIt = (Struct_14105e8f0_shapeIt*)*(long long**)&((Struct_14105e8f0_unk10_b*)(*(long long*)lVar7->unk10))->unk10;
+                        if (*(long long*)instanceRef->unk10 != 0)
+                            shapeIt = (Struct_14105e8f0_shapeIt*)*(long long**)&((Struct_14105e8f0_unk10_b*)(*(long long*)instanceRef->unk10))->unk10;
                         // retail +0x63a: xmm6 (max) = DAT_141867490, xmm7 (min) = DAT_141867480 (the empty-AABB seeds), not zero
                         __m128 mx = _mm_load_ps((const float*)kVec4_Neg3p40282e38), mn = _mm_load_ps((const float*)kVec4_3p40282e38);  // src: GUESS (medium) -- combined AABB max/min
                         if (sA.count > 0) {
@@ -927,8 +928,8 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                                 Struct_14105e8f0_sh* sh = (Struct_14105e8f0_sh*)((long long*)sA.ptr)[k];  // src: GUESS (low) -- shape
                                 if (sh->unk20 != 0) {
                                     Struct_14105e8f0_rb* rb = 0;  // src: GUESS (low)
-                                    if (*(long long*)((Struct_14105e8f0_lVar7*)puVar18->unk08)->unk10 != 0)
-                                        rb = (Struct_14105e8f0_rb*)((Struct_14105e8f0_unk10_c*)(*(long long*)((Struct_14105e8f0_lVar7*)puVar18->unk08)->unk10))->unk10;
+                                    if (*(long long*)((Struct_14105e8f0_lVar7*)newSystem->unk08)->unk10 != 0)
+                                        rb = (Struct_14105e8f0_rb*)((Struct_14105e8f0_unk10_c*)(*(long long*)((Struct_14105e8f0_lVar7*)newSystem->unk08)->unk10))->unk10;
                                     if (rb != 0 && rb->unk430 != 0) bhkWorld_LockForRead(rb->unk430);  // retail 0x14105ef89
                                     float obb[8];  // src: GUESS (low) -- shape bounds
                                     ((hkpBroadPhase*)shapeIt->unk88)->getAabb(&sh->unk44, obb);
@@ -966,41 +967,41 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                             _DAT_1433378b0 = _DAT_1433378b0 + 1;
                             ((Struct_14105e8f0_ph*)ph)->unk28 = 0;
                         }
-                        puVar18->unk10 = (long long)ph;
-                        Struct_14105e8f0_lVar7b* lVar7b = (Struct_14105e8f0_lVar7b*)puVar18->unk08;  // src: GUESS (low)
-                        bhkRagdollPenetrationUtil* lVar1 = (bhkRagdollPenetrationUtil*)*(long long*)lVar7b->unk10;  // src: GUESS (low)
-                        long long lVar9 = lVar1 ? (long long)lVar1->activeSystems.data : 0;  // src: GUESS (low)
-                        if (lVar9 != 0) {
-                            long long lVar11 = 0;  // src: GUESS (low)
-                            if (lVar1 != 0 && lVar1->activeSystems.data != nullptr) lVar11 = ((Struct_bhkRagdollPenetrationUtil_activeSystems_data*)lVar1->activeSystems.data)->unk430;
+                        newSystem->unk10 = (long long)ph;
+                        Struct_14105e8f0_lVar7b* lVar7b = (Struct_14105e8f0_lVar7b*)newSystem->unk08;  // src: GUESS (low)
+                        bhkRagdollPenetrationUtil* ownerUtil = (bhkRagdollPenetrationUtil*)*(long long*)lVar7b->unk10;  // src: GUESS (low)
+                        long long ownerSystems = ownerUtil ? (long long)ownerUtil->activeSystems.data : 0;  // src: GUESS (low)
+                        if (ownerSystems != 0) {
+                            long long worldPtr = 0;  // src: GUESS (low)
+                            if (ownerUtil != 0 && ownerUtil->activeSystems.data != nullptr) worldPtr = ((Struct_bhkRagdollPenetrationUtil_activeSystems_data*)ownerUtil->activeSystems.data)->unk430;
                             if (ph != 0) {
-                                ((bhkSerializable*)ph)->MoveToWorld((bhkWorld*)lVar11);
-                                lVar7b = (Struct_14105e8f0_lVar7b*)puVar18->unk08;
+                                ((bhkSerializable*)ph)->MoveToWorld((bhkWorld*)worldPtr);
+                                lVar7b = (Struct_14105e8f0_lVar7b*)newSystem->unk08;
                             }
                         }
-                        long long local_128 = lVar7b->unk40;  // src: GUESS (low)
-                        long long local_118 = ((Struct_14105e8f0_unk10*)puVar18->unk10)->unk10;  // src: GUESS (low)
+                        long long cbOwner = lVar7b->unk40;  // src: GUESS (low)
+                        long long cbWorld = ((Struct_14105e8f0_unk10*)newSystem->unk10)->unk10;  // src: GUESS (low)
                         struct {
                             long long a, b, c;
-                        } cb = {local_128, (long long)this, local_118};  // src: GUESS (low)
+                        } cb = {cbOwner, (long long)this, cbWorld};  // src: GUESS (low)
                         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
                         Struct_14105e8f0_alloc* alloc = (Struct_14105e8f0_alloc*)tls->heap->blockAlloc(0x48);  // src: GUESS (low)
                         alloc->unk08 = 0x48;
                         long long h = hkaDetectRagdollPenetration_ctor(alloc, &cb);  // src: GUESS (low)
-                        puVar18->unk18 = h;
+                        newSystem->unk18 = h;
                         hkaDetectRagdollPenetration_ResetBoneStates((void*)h);
-                        float fVar23 = fDetectionUpdateTimeSec_RagdollAnim * 1000.0f;  // src: GUESS (low) -- timestamp scale
+                        float detectMs = fDetectionUpdateTimeSec_RagdollAnim * 1000.0f;  // src: GUESS (low) -- timestamp scale
                         long long t = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
                         this->detectionTimerStartTime = t;
-                        this->detectionTimerTargetTime = (long long)(fVar23 * BSPrecisionTimer_fFrequencyMS);
+                        this->detectionTimerTargetTime = (long long)(detectMs * BSPrecisionTimer_fFrequencyMS);
                     }
-                    if (lVar6 != 0) hkReferencedObject_RemoveReference(lVar6);
-                    if (puVar18 != 0) {
-                        local_138[0] = vtbl_1417efb40;
-                        local_138[1] = &sa_1e0;
-                        unsigned u = BSTArrayBase_AddUninitialized(local_1c8, local_138, local_1d0, 8);  // src: GUESS (low)
-                        local_138[0] = vtbl_1417e1408;
-                        if (u != 0xffffffff) ((long long**)lStack_1d8)[(unsigned long long)u] = (long long*)puVar18;
+                    if (skeletonRef != 0) hkReferencedObject_RemoveReference(skeletonRef);
+                    if (newSystem != 0) {
+                        allocFunctorB[0] = vtbl_1417efb40;
+                        allocFunctorB[1] = &sa_1e0;
+                        unsigned u = BSTArrayBase_AddUninitialized(local_1c8, allocFunctorB, outCap, 8);  // src: GUESS (low)
+                        allocFunctorB[0] = vtbl_1417e1408;
+                        if (u != 0xffffffff) ((long long**)lStack_1d8)[(unsigned long long)u] = (long long*)newSystem;
                     }
                 }
                 if (lStack_198 != 0) {
@@ -1018,13 +1019,13 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
     }
 
     // reconcile live node list
-    long long lVar7 = lStack_1d8;  // src: GUESS (low)
-    unsigned uVar15 = local_1c8[0];  // src: GUESS (low)
+    long long instanceRef = lStack_1d8;  // src: GUESS (low)
+    unsigned liveNodeCount = local_1c8[0];  // src: GUESS (low)
     if (this->activeSystems.size != 0) {
-        unsigned long long u17 = 0;  // src: GUESS (low)
+        unsigned long long liveIndex = 0;  // src: GUESS (low)
         do {
             bool doRemove;  // src: GUESS (low)
-            if (uVar15 == 0) {
+            if (liveNodeCount == 0) {
                 doRemove = true;
             } else {
                 long long match = -1;  // src: GUESS (low)
@@ -1032,33 +1033,33 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                 do {
                     if ((int)match != -1) break;
                     match = d;
-                    if (((long long*)lVar7)[d] != ((long long*)this->activeSystems.data)[u17]) match = -1;
+                    if (((long long*)instanceRef)[d] != ((long long*)this->activeSystems.data)[liveIndex]) match = -1;
                     d = (unsigned)((int)d + 1);
-                } while ((unsigned)d < uVar15);
+                } while ((unsigned)d < liveNodeCount);
                 doRemove = ((int)match == -1);
             }
             if (doRemove) {
-                Struct_14105e8f0_lv1* lv1 = (Struct_14105e8f0_lv1*)((long long*)this->activeSystems.data)[u17];  // src: GUESS (low) -- stale live node
-                if (lv1 != 0) {
-                    if (lv1->unk08 != 0) hkReferencedObject_RemoveReference(lv1->unk08);
-                    if (lv1->unk18 != 0) hkReferencedObject_RemoveReference(lv1->unk18);
-                    long long* pv = (long long*)lv1->unk10;  // src: GUESS (low) -- phantom
+                Struct_14105e8f0_lv1* staleSystem = (Struct_14105e8f0_lv1*)((long long*)this->activeSystems.data)[liveIndex];  // src: GUESS (low) -- stale live node
+                if (staleSystem != 0) {
+                    if (staleSystem->unk08 != 0) hkReferencedObject_RemoveReference(staleSystem->unk08);
+                    if (staleSystem->unk18 != 0) hkReferencedObject_RemoveReference(staleSystem->unk18);
+                    long long* pv = (long long*)staleSystem->unk10;  // src: GUESS (low) -- phantom
                     if (pv != 0) ((PolymorphicObject*)pv)->DeletingDtor(1);
-                    bhkRagdollPenetrationUtil_ConstrainedSystem_dtor((long long)lv1 + 0x20);
-                    MemoryManager_FreeBlock_0ba70((long long)lv1, 0x38);
-                    lVar7 = lStack_1d8;
-                    uVar15 = local_1c8[0];
+                    bhkRagdollPenetrationUtil_ConstrainedSystem_dtor((long long)staleSystem + 0x20);
+                    MemoryManager_FreeBlock_0ba70((long long)staleSystem, 0x38);
+                    instanceRef = lStack_1d8;
+                    liveNodeCount = local_1c8[0];
                 }
             }
-            u17 = (unsigned)((int)u17 + 1);
-        } while ((unsigned)u17 < this->activeSystems.size);
+            liveIndex = (unsigned)((int)liveIndex + 1);
+        } while ((unsigned)liveIndex < this->activeSystems.size);
     }
 
     BSTArray_AssignFromSpan(&sa_1e0, (unsigned long long)&this->activeSystems.data);
-    int iVar4 = this->activeSystems.size;  // src: GUESS (medium) -- live node count
-    char cVar3 = (iVar4 == 0 && bVar22) ? 1 : 0;  // src: GUESS (low)
-    this->attemptToInitializeNextUpdate = cVar3;
-    if (cVar3 != 0) {
+    int systemCount = this->activeSystems.size;  // src: GUESS (medium) -- live node count
+    char retryFlag = (systemCount == 0 && initFailed) ? 1 : 0;  // src: GUESS (low)
+    this->attemptToInitializeNextUpdate = retryFlag;
+    if (retryFlag != 0) {
         this->initAttempts = this->initAttempts + 1;
         if (this->initAttempts >= 6) {
             this->attemptToInitializeNextUpdate = 0;
@@ -1068,7 +1069,7 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
         this->initAttempts = 0;
     }
 
-    if (iVar4 != 0) {
+    if (systemCount != 0) {
         unsigned long long u = 0;  // src: GUESS (low)
         do {
             sub_141060370((bhkRagdollPenetrationUtil*)((long long*)this->activeSystems.data)[u]);
@@ -1086,10 +1087,11 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
     }
     BSTArrayBase_dtor_e0ca0(local_1a8);
     core1_tlsAllocTag = saved;
-    return iVar4 != 0;
+    return systemCount != 0;
 }
 
 // sub_14105f590  name: bhkRagdollPenetrationUtil::Update  // src: LE_MAP (?Update@bhkRagdollPenetrationUtil@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14105f590: updates ragdoll/skeleton pose and applies Havok rigid-body velocities
 void bhkRagdollPenetrationUtil::Update() {
     SKD_FN(14105f590);
@@ -1211,46 +1213,46 @@ void bhkRagdollPenetrationUtil::Update() {
 
         Struct_14105f590_curEntry* curEntry = (Struct_14105f590_curEntry*)((char**)this->activeSystems.data)[i];
         char* curObj = (char*)curEntry->unk10;
-        Struct_14105f590_b0* b0 = (Struct_14105f590_b0*)*(char**)curEntry->unk08->unk10;
-        char* w0 = b0 ? (char*)b0->unk10 : nullptr;
+        Struct_14105f590_b0* firstBodyRec = (Struct_14105f590_b0*)*(char**)curEntry->unk08->unk10;
+        char* firstWorld = firstBodyRec ? (char*)firstBodyRec->unk10 : nullptr;
         char* objWorld = (char*)((bhkSerializable*)curObj)->GetWorld1();
-        if (w0 != objWorld) {
-            Struct_14105f590_curEntry* e2 = (Struct_14105f590_curEntry*)((char**)this->activeSystems.data)[i];
-            bhkWorldObject* b1 = (bhkWorldObject*)*(char**)e2->unk08->unk10;
-            Opaque_14105f590_w1* w1 = (Opaque_14105f590_w1*)((b1 && b1->referencedObject) ? ((Struct_14105f590_referencedObject*)b1->referencedObject)->unk430 : nullptr);
-            char* o2 = (char*)e2->unk10;
-            ((void (*)(char*, char*))(*(const bhkRigidBody_vtbl**)o2)->MoveToWorld)(o2, (char*)w1);  // class: GUESS (confidence: medium) (read, not recorded)
-            Struct_14105f590_o3* o3 = (Struct_14105f590_o3*)((Struct_14105f590_i_b*)(((char**)this->activeSystems.data)[i]))->unk10;
-            if ((o3->unk28 & 0x10) != 0) {
+        if (firstWorld != objWorld) {
+            Struct_14105f590_curEntry* entryRec = (Struct_14105f590_curEntry*)((char**)this->activeSystems.data)[i];
+            bhkWorldObject* secondBody = (bhkWorldObject*)*(char**)entryRec->unk08->unk10;
+            Opaque_14105f590_w1* secondWorld = (Opaque_14105f590_w1*)((secondBody && secondBody->referencedObject) ? ((Struct_14105f590_referencedObject*)secondBody->referencedObject)->unk430 : nullptr);
+            char* objRigid = (char*)entryRec->unk10;
+            ((void (*)(char*, char*))(*(const bhkRigidBody_vtbl**)objRigid)->MoveToWorld)(objRigid, (char*)secondWorld);  // class: GUESS (confidence: medium) (read, not recorded)
+            Struct_14105f590_o3* boneInfo = (Struct_14105f590_o3*)((Struct_14105f590_i_b*)(((char**)this->activeSystems.data)[i]))->unk10;
+            if ((boneInfo->unk28 & 0x10) != 0) {
                 FreePoseBuf(pose);
                 continue;
             }
         }
 
-        Struct_14105f590_e3* e3 = (Struct_14105f590_e3*)((char**)this->activeSystems.data)[i];
-        uint8_t prevFlag = e3->unk30;
-        Struct_14105f590_b0* b2 = (Struct_14105f590_b0*)*(char**)e3->unk08->unk10;
-        Struct_14105f590_w2* w2 = (Struct_14105f590_w2*)(b2 ? (char*)b2->unk10 : nullptr);
+        Struct_14105f590_e3* prevEntry = (Struct_14105f590_e3*)((char**)this->activeSystems.data)[i];
+        uint8_t prevFlag = prevEntry->unk30;
+        Struct_14105f590_b0* prevBody = (Struct_14105f590_b0*)*(char**)prevEntry->unk08->unk10;
+        Struct_14105f590_w2* prevWorld = (Struct_14105f590_w2*)(prevBody ? (char*)prevBody->unk10 : nullptr);
         {
-            WorldLockGuard guard1(((char*)w2));
-            if (w2 && w2->unk430)
-                bhkWorld_LockForWrite((char*)w2->unk430);
+            WorldLockGuard guard1(((char*)prevWorld));
+            if (prevWorld && prevWorld->unk430)
+                bhkWorld_LockForWrite((char*)prevWorld->unk430);
             char outFlag = 0;
             Struct_14105f590_curE* curE = (Struct_14105f590_curE*)((char**)this->activeSystems.data)[i];
             char* res = hkaDetectRagdollPenetration_detectPenetration(curE->unk18, &outFlag, &pose, &curE->unk20);
             ((char**)this->activeSystems.data)[i][0x30] = (*res != 0);
-            if (w2) {
-                if (w2->unk430)
-                    bhkWorld_UnlockForWrite((char*)w2->unk430);
+            if (prevWorld) {
+                if (prevWorld->unk430)
+                    bhkWorld_UnlockForWrite((char*)prevWorld->unk430);
                 guard1.world = nullptr;
                 guard1.state = 2;
             }
         }
 
-        Struct_14105f590_e4* e4 = (Struct_14105f590_e4*)((char**)this->activeSystems.data)[i];
-        if (e4->unk30) {
-            Struct_14105f590_flagArrPtr* flagArrPtr = (Struct_14105f590_flagArrPtr*)&e4->unk18->unk30;
-            int boneCount = e4->unk08->unk40->unk30;
+        Struct_14105f590_e4* entryState = (Struct_14105f590_e4*)((char**)this->activeSystems.data)[i];
+        if (entryState->unk30) {
+            Struct_14105f590_flagArrPtr* flagArrPtr = (Struct_14105f590_flagArrPtr*)&entryState->unk18->unk30;
+            int boneCount = entryState->unk08->unk40->unk30;
             for (int bIdx = 0; bIdx < boneCount; ++bIdx) {
                 Struct_14105f590_rd* rd = (Struct_14105f590_rd*)((Struct_14105f590_i_b*)(((char**)this->activeSystems.data)[i]))->unk08;
                 int rbIdx = ((int*)rd->unk30)[bIdx];
@@ -1296,9 +1298,9 @@ void bhkRagdollPenetrationUtil::Update() {
 
                     __m128 diffPos = _mm_sub_ps(pos, *(__m128*)((Struct_14105f590_rb_2*)rb)->unk1C0);
                     __m128 angVel = _mm_loadu_ps((const float*)&rb->unk240);
-                    __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(angVel, angVel, 0xC9), _mm_shuffle_ps(diffPos, diffPos, 0xD2));
-                    __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(angVel, angVel, 0xD2), _mm_shuffle_ps(diffPos, diffPos, 0xC9));
-                    __m128 vel = _mm_add_ps(_mm_sub_ps(c1, c2), *(__m128*)((Struct_14105f590_rb_2*)rb)->unk230);
+                    __m128 angularTerm = _mm_mul_ps(_mm_shuffle_ps(angVel, angVel, 0xC9), _mm_shuffle_ps(diffPos, diffPos, 0xD2));
+                    __m128 crossTermB = _mm_mul_ps(_mm_shuffle_ps(angVel, angVel, 0xD2), _mm_shuffle_ps(diffPos, diffPos, 0xC9));
+                    __m128 vel = _mm_add_ps(_mm_sub_ps(angularTerm, crossTermB), *(__m128*)((Struct_14105f590_rb_2*)rb)->unk230);
                     __m128 sq = _mm_mul_ps(vel, vel);
                     float sumSq = _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0x55)) + _mm_cvtss_f32(sq) +
                                   _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0xAA));
@@ -1326,19 +1328,19 @@ void bhkRagdollPenetrationUtil::Update() {
                         imp = minImp;
                     __m128 impVec = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(imp), _mm_set_ss(imp), 0), dir);
 
-                    Struct_14105f590_b0* b3 = (Struct_14105f590_b0*)*((Struct_14105f590_x8*)(((Struct_14105f590_i_c*)(((char**)this->activeSystems.data)[i]))->unk08))->unk10;
-                    Struct_14105f590_w2* w3 = (Struct_14105f590_w2*)(b3 ? (char*)b3->unk10 : nullptr);
+                    Struct_14105f590_b0* impulseBody = (Struct_14105f590_b0*)*((Struct_14105f590_x8*)(((Struct_14105f590_i_c*)(((char**)this->activeSystems.data)[i]))->unk08))->unk10;
+                    Struct_14105f590_w2* impulseWorld = (Struct_14105f590_w2*)(impulseBody ? (char*)impulseBody->unk10 : nullptr);
                     {
-                        WorldLockGuard guard2(((char*)w3));
-                        if (w3 && w3->unk430)
-                            bhkWorld_LockForWrite((char*)w3->unk430);
+                        WorldLockGuard guard2(((char*)impulseWorld));
+                        if (impulseWorld && impulseWorld->unk430)
+                            bhkWorld_LockForWrite((char*)impulseWorld->unk430);
                         hkpEntity_Activate((char*)rb);
                         // vtable slot 0xA0 applies the computed impulse to the body
                         ((void (*)(char*, __m128*, __m128*))(*(const hkpMotion_vtbl**)((char*)&rb->unk150))->applyPointImpulse)(  // class: GUESS (confidence: low) (read, not recorded)
                             (char*)&rb->unk150, &impVec, &pos);
-                        if (w3) {
-                            if (w3->unk430)
-                                bhkWorld_UnlockForWrite((char*)w3->unk430);
+                        if (impulseWorld) {
+                            if (impulseWorld->unk430)
+                                bhkWorld_UnlockForWrite((char*)impulseWorld->unk430);
                             guard2.world = nullptr;
                             guard2.state = 2;
                         }
@@ -1356,7 +1358,7 @@ void bhkRagdollPenetrationUtil::Update() {
                 }
             }
         } else if (prevFlag) {
-            hkaDetectRagdollPenetration_ResetBoneStates(e4->unk18);
+            hkaDetectRagdollPenetration_ResetBoneStates(entryState->unk18);
             sub_141060370((bhkRagdollPenetrationUtil*)((char**)this->activeSystems.data)[i]);
         }
 

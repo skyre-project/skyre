@@ -58,7 +58,7 @@ struct QueuedFile : public IOTask {
     SKD_METHOD unsigned GetChildCount();                // sub_140fc7a10
     SKD_METHOD bool GetAllChildrenFinished();           // sub_140fc7a30
     SKD_METHOD long long Cancel(int previousState /* src: GUESS (medium) */, Opaque_140fc7ca0_unk* unk /* src: GUESS (medium) */);           // sub_140fc7ca0
-    SKD_METHOD QueuedFile* DeletingDtor(unsigned int a2);       // sub_140fc80c0
+    SKD_METHOD QueuedFile* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fc80c0
     SKD_METHOD void SetParent(QueuedReference* newParent /* src: GUESS (high) */); // sub_140fc8190
     SKD_METHOD void QueueMe();                          // sub_140fc7a60
     SKD_METHOD long long CheckFinished();               // sub_140fc7ab0

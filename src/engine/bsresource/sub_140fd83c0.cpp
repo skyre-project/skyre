@@ -61,9 +61,9 @@ extern "C" __declspec(dllimport) void Sleep(unsigned long dwMilliseconds);
 extern "C" char sub_140fd82b0(void* self);
 extern "C" void BSResource_EntryDB_RemoveEntry_64eb0(void* self, void* node, int idx);  // 140664eb0
 
-extern "C" void sub_140fd83c0(void* self /* src: GUESS (medium) */, char param_2 /* src: GUESS (medium) */) {
+extern "C" void sub_140fd83c0(void* self /* src: GUESS (medium) */, char drainAll /* src: GUESS (medium) */) {
     Struct_140fd83c0_base* base = (Struct_140fd83c0_base*)self;  // src: GUESS (medium)
-    if (param_2 == 0) {
+    if (drainAll == 0) {
         sub_140fd82b0(((Struct_140fd83c0_base_2*)base)->unkD0);
         return;
     }

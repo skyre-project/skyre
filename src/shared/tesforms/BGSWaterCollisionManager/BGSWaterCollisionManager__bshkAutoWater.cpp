@@ -194,6 +194,7 @@ void BGSWaterCollisionManager__bshkAutoWater::removeOverlappingCollidable(void* 
 }
 
 // sub_140527480  name: BGSWaterCollisionManager::RefreshCollisionItems  // src: GUESS (confidence: medium) (gathers records from entry array into scrap array, then calls primary vfuncs per item and sub_140525)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140527480: BGSWaterCollisionManager sub-object refresh (this = primary+0x130). Collects the first qword of
 // every 16-byte record of each entry in the array at [this+0x10] (count [this+0x20]; records at inline +8 when the
 // entry's first dword is negative, else at the heap pointer stored at +8; record count at entry+0x18) into a scrap
@@ -212,11 +213,11 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
     Opaque_140527480_arrRef* arrRef = (Opaque_140527480_arrRef*)&arr;  // src: GUESS (medium)
     unsigned(&hdr)[2] = arr.hdr;  // src: GUESS (medium)
     BSTArrayBase_ctor((char*)hdr);
-    Functor f0;  // src: GUESS (medium)
-    f0.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    f0.arr = &arr;
-    BSTArrayBase_InitialReserve(hdr, &f0, n, 8);
-    f0.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+    Functor reserveFunctor;  // src: GUESS (medium)
+    reserveFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    reserveFunctor.arr = &arr;
+    BSTArrayBase_InitialReserve(hdr, &reserveFunctor, n, 8);
+    reserveFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     for (unsigned long long off = 0, c = n; c; off += 8, --c) {  // src: GUESS (medium)
         Struct_140527480_entry* entry = (Struct_140527480_entry*)*(char**)(*(char**)&self->unk10 + off);  // src: GUESS (medium)
         unsigned cnt = entry->unk18;  // src: GUESS (medium)
@@ -227,11 +228,11 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
             p = *(char**)p;
         char* end = (char*)&((Struct_140527480_x_el*)p)[(unsigned long long)cnt];  // src: GUESS (medium)
         for (; p != end; p += 0x10) {
-            Functor f1;  // src: GUESS (medium)
-            f1.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            f1.arr = &arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&hdr[0], &f1, arr.cap, 8);  // src: GUESS (medium)
-            f1.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+            Functor addFunctor;  // src: GUESS (medium)
+            addFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            addFunctor.arr = &arr;
+            unsigned idx = BSTArrayBase_AddUninitialized(&hdr[0], &addFunctor, arr.cap, 8);  // src: GUESS (medium)
+            addFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
             if (idx != 0xFFFFFFFFu)
                 ((void**)arr.data)[(unsigned long long)idx] = *(void**)p;
         }
@@ -296,9 +297,10 @@ BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater
 }
 
 // sub_140527a68  name: BGSWaterCollisionManager::bshkAutoWater::~bshkAutoWater`adjustor{304}'  // src: GUESS (confidence: medium) (slot 0 of BGSWaterCollisionManager::bshkAutoWater's vtable for its +0x130 subobject (RTTI); adjustor thunk: this-0x130 then jmp sub_140527ac0 = BGSWaterCollisionManager__bshkAutoWater::~BGSWaterCollisionManager__bshkAutoWater)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140527a68: adjuster thunk (-0x130) forwarding to sub_140527ac0
-BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater::Destruct_140527a68(unsigned int a2) {
+BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater::Destruct_140527a68(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140527a68);
-    Opaque_140527a68_a1* a1 = (Opaque_140527a68_a1*)this;
-    return BGSWaterCollisionManager_bshkAutoWater_delete((char*)a1 - 0x130, a2);
+    Opaque_140527a68_a1* subobject = (Opaque_140527a68_a1*)this;
+    return BGSWaterCollisionManager_bshkAutoWater_delete((char*)subobject - 0x130, deleteFlags);
 }

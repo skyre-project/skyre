@@ -2583,6 +2583,7 @@ finish:
 }
 
 // sub_140a5db60  name: SkyrimScript::`anonymous namespace'::mem_ObjectReference_RemoveItem  // src: LE_MAP (?mem_ObjectReference_RemoveItem@?A0xfa5e5c7d@SkyrimScript@@YAXPAVIVirtualMachine@BSScript@@IPAVTESObjectREFR@@PAVTESForm@@I_N1@Z, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 9.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140a5db60: removes item(s) (or TESFormList contents) from an actor/container inventory
 void TESForm::RemoveItem(TESObjectMISC* miscItem /* src: GUESS (medium) */, unsigned int itemCount /* src: GUESS (medium) */, bool silent /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */, void* vm__p) {
     SKD_FN(140a5db60);
@@ -2593,9 +2594,9 @@ void TESForm::RemoveItem(TESObjectMISC* miscItem /* src: GUESS (medium) */, unsi
     if (miscItem->IsBoundObject()) {
         singleItem = miscItem;
     } else if (miscItem->formType == 0x35) {
-        InventoryChanges* p1 = (InventoryChanges*)ExtraDataList_GetSeedIndex(((Struct_1402e4d50_this*)this)->unk70);
-        if (p1) {
-            singleItem = (TESObjectMISC*)InventoryChanges_GetLeveledCalculatedBaseObject((void**)p1, miscItem);
+        InventoryChanges* changes = (InventoryChanges*)ExtraDataList_GetSeedIndex(((Struct_1402e4d50_this*)this)->unk70);
+        if (changes) {
+            singleItem = (TESObjectMISC*)InventoryChanges_GetLeveledCalculatedBaseObject((void**)changes, miscItem);
         }
     }
 

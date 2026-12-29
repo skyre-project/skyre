@@ -396,6 +396,7 @@ void BSShadowLight::ClearShadowMapData(unsigned idx /* src: GUESS (medium) */) {
 }
 
 // sub_14155ca00  name: BSShadowLight::UpdateShadowMapCameras  // src: GUESS (confidence: medium) (loops shadow slots, lazily creates NiCamera at slot+0x1A0, sets frustum and per-slot budget)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14155ca00: BSShadowLight: for each shadow-map slot (stride 0xF0 at a1+0x1A0) lazily creates its NiCamera,
 // places/orients it from the light's frame, builds the frustum, and derives the per-slot update budget from the
 // distance to a2.
@@ -409,12 +410,12 @@ void BSShadowLight::UpdateShadowMapCameras(float* target /* src: GUESS (low) */)
     slotBudget[3] = 0.0f;
     do {
         Struct_14155ca00_lightFrame* lightFrame = ((Struct_14155ca00_data*)this->shadowMapDataList.data)->unk40;  // src: GUESS (low)
-        float p0 = lightFrame->unk48;  // src: GUESS (low)
-        float p2 = lightFrame->unk54;  // src: GUESS (low)
-        float p4 = lightFrame->unk60;  // src: GUESS (low)
-        float p1 = lightFrame->unk4C;  // src: GUESS (low)
-        float p3 = lightFrame->unk58;  // src: GUESS (low)
-        float p5 = lightFrame->unk64;  // src: GUESS (low)
+        float frameXx = lightFrame->unk48;  // src: GUESS (low)
+        float frameYx = lightFrame->unk54;  // src: GUESS (low)
+        float frameZx = lightFrame->unk60;  // src: GUESS (low)
+        float frameXy = lightFrame->unk4C;  // src: GUESS (low)
+        float frameYy = lightFrame->unk58;  // src: GUESS (low)
+        float frameZy = lightFrame->unk64;  // src: GUESS (low)
         Struct_14155ca00_slot* slot = (Struct_14155ca00_slot*)&((Struct_14155ca00_this_el*)this)[slotIndex];  // src: GUESS (high)
         if (slot->unk1A0 == nullptr) {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -438,25 +439,25 @@ void BSShadowLight::UpdateShadowMapCameras(float* target /* src: GUESS (low) */)
             dstFrustum[k] = srcFrustum[k];
         float* entry = ((Struct_g_pElem_el*)g_pElem)[slotIndex].unk08;  // src: GUESS (medium)
         float scale = ((NiAVObject*)entry)->worldBound.radius;  // src: GUESS (low)
-        float posX = ((NiAVObject*)entry)->worldBound.center.x - ((p0 * scale) * 1.1f);  // src: GUESS (low)
-        float posY = ((NiAVObject*)entry)->worldBound.center.y - ((p2 * scale) * 1.1f);  // src: GUESS (low)
-        float posZ = ((NiAVObject*)entry)->worldBound.center.z - ((p4 * scale) * 1.1f);  // src: GUESS (low)
+        float posX = ((NiAVObject*)entry)->worldBound.center.x - ((frameXx * scale) * 1.1f);  // src: GUESS (low)
+        float posY = ((NiAVObject*)entry)->worldBound.center.y - ((frameYx * scale) * 1.1f);  // src: GUESS (low)
+        float posZ = ((NiAVObject*)entry)->worldBound.center.z - ((frameZx * scale) * 1.1f);  // src: GUESS (low)
         camera->unk6C = posX;
         camera->unk70 = posY;
         camera->unk74 = posZ;
-        float cross3 = p5 * p2 - p3 * p4;  // src: GUESS (low)
-        float cross2 = p4 * p1 - p0 * p5;  // src: GUESS (low)
-        float cross1 = p3 * p0 - p1 * p2;  // src: GUESS (low)
+        float cross3 = frameZy * frameYx - frameYy * frameZx;  // src: GUESS (low)
+        float cross2 = frameZx * frameXy - frameXx * frameZy;  // src: GUESS (low)
+        float cross1 = frameYy * frameXx - frameXy * frameYx;  // src: GUESS (low)
         camera = (Struct_14155ca00_camera*)slot->unk1A0;
         float* rot = &camera->unk48;  // src: GUESS (medium)
-        rot[0] = p0;
-        rot[1] = p1;
+        rot[0] = frameXx;
+        rot[1] = frameXy;
         rot[2] = cross3;
-        rot[3] = p2;
-        rot[4] = p3;
+        rot[3] = frameYx;
+        rot[4] = frameYy;
         rot[5] = cross2;
-        rot[6] = p4;
-        rot[7] = p5;
+        rot[6] = frameZx;
+        rot[7] = frameZy;
         rot[8] = cross1;
         *((unsigned char*)&frustum[6]) = 1;
         frustum[4] = scale * 0.1f;

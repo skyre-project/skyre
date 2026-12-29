@@ -138,8 +138,9 @@ __forceinline char* GetBase(int cap) noexcept {
 }
 
 // sub_1407dcc30  name: BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl  // src: LE_MAP (?ModifyListenerAttachmentImpl@BSRagdollContactListenerModifierInterface@@EAEXABVhkbContext@@AAVBSRagdollContactListenerModifier@@_N@Z, matched by vtable slot 0x1 of BSRagdollContactListenerModifierInterface)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407dcc30: spinlock-guarded small-array add/remove for a 0x68-byte entry
-void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl_1407dcc30(char* a2, BSRagdollContactListenerModifier* a3, bool a4) {
+void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl_1407dcc30(char* attachment /* src: GUESS (medium) */, BSRagdollContactListenerModifier* modifier /* src: GUESS (medium) */, bool isAttaching /* src: GUESS (medium) */) {
     SKD_FN(1407dcc30);
     (void)((void*)this);
     LockGuard guard((SpinLock*)&g_BSRagdollContactListenerModifierInterface_pSpinLock);
@@ -158,7 +159,7 @@ void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl_140
                 break;
             char* base = (cap < 0) ? localBase : heapBase;
             idx = i;
-            if (*(char**)(base + off + 0x50) != (char*)a3)
+            if (*(char**)(base + off + 0x50) != (char*)modifier)
                 idx = 0xFFFFFFFF;
             ++i;
             off += sizeof(Entry);
@@ -169,7 +170,7 @@ void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl_140
 
         char* checkBase = (cap < 0) ? (char*)&g_BSRagdollContactListenerModifierInterface_data_2 : heapBase;
         size_t elemOff = (size_t)idx * sizeof(Entry);
-        if (*(bool*)(checkBase + elemOff + 0x60) != a4) {
+        if (*(bool*)(checkBase + elemOff + 0x60) != isAttaching) {
             unsigned int rem = n - idx - 1;
             unsigned int moveCount = 1;
             if (rem < 1)
@@ -199,14 +200,14 @@ void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl_140
         if (newIdx != 0xFFFFFFFF) {
             char* base = GetBase(g_BSRagdollContactListenerModifierInterface_data);
             Entry* slot = (Entry*)(base + (size_t)newIdx * sizeof(Entry));
-            new (slot) Entry(a2, (char*)a3, a4);
+            new (slot) Entry(attachment, (char*)modifier, isAttaching);
         }
-        if (!a4) {
-            RefObj* p68 = (RefObj*)a3->bones;
-            if (p68)
-                hkReferencedObject_RemoveReference(p68);
-            a3->bones = nullptr;
-            hkStringPtr_ctor_a77f0((unsigned long long*)&a3->name, 0, 0);  // src: GUESS (confidence: low) (read off the code: member none)
+        if (!isAttaching) {
+            RefObj* previousBones = (RefObj*)modifier->bones;
+            if (previousBones)
+                hkReferencedObject_RemoveReference(previousBones);
+            modifier->bones = nullptr;
+            hkStringPtr_ctor_a77f0((unsigned long long*)&modifier->name, 0, 0);  // src: GUESS (confidence: low) (read off the code: member none)
         }
     }
 }

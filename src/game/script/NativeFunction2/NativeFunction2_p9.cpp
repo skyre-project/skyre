@@ -497,19 +497,20 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESImageSpaceModifier(unsigned in
 }
 
 // sub_140a3aeb0  name: BSScript::NativeFunction2<TESImageSpaceModifier,void,TESImageSpaceModifier *,float>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Papyrus native function dispatch thunk (object + float)
-unsigned int NativeFunction2::MarshallAndDispatch_TESImageSpaceModifier(int* obj /* src: GUESS (medium) */, void* result /* src: GUESS (medium) */, unsigned int a4 /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
+unsigned int NativeFunction2::MarshallAndDispatch_TESImageSpaceModifier(int* obj /* src: GUESS (medium) */, void* result /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a3aeb0);
     unsigned int variantType = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned int argCount = frame->size;  // src: GUESS (medium)
-    long long arg0;  // src: GUESS (medium)
+    long long imageSpaceModifier;  // src: GUESS (medium)
     if (argCount) {
         int* argObj = (int*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 0, variantType);  // src: GUESS (medium)
-        arg0 = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(argObj);
+        imageSpaceModifier = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(argObj);
         argCount = frame->size;
     } else {
-        arg0 = 0;
+        imageSpaceModifier = 0;
     }
     float arg1;  // src: GUESS (medium)
     if (argCount > 1u) {
@@ -527,7 +528,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESImageSpaceModifier(int* obj
     bool ok = true;  // src: GUESS (medium)
     long long target = BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(obj);  // src: GUESS (medium)
     if (target) {
-        nativeFn(result, a4, target, arg0, arg1);
+        nativeFn(result, stackId, target, imageSpaceModifier, arg1);
     } else {
         ok = false;
     }
@@ -619,11 +620,12 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringFloat(int*
 }
 
 // sub_140a5a140  name: BSScript::NativeFunction2<TESObjectREFR,void,Actor *,float>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140a5a140: Papyrus native function binder thunk (1 object + 1 float param, void return)
 unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_ActorFloat(unsigned* handle /* src: GUESS (low) */, char* target /* src: GUESS (low) */, unsigned extra /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (low) */, char** frame /* src: GUESS (low) */) {
     SKD_FN(140a5a140);
     unsigned idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
-    long long arg0 = BSScript_TypeTraits_Actor_GetFromStackFrame((char*)frame, 0, idx);  // src: GUESS (medium)
+    long long actor = BSScript_TypeTraits_Actor_GetFromStackFrame((char*)frame, 0, idx);  // src: GUESS (medium)
     float arg1 = 0.0f;  // src: GUESS (medium)
 
     // second stack variable is the float argument; only read when present
@@ -640,7 +642,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_ActorFloat(unsig
     bool ok = true;  // src: GUESS (medium)
     long long obj = ((long long (*)(unsigned* self))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)(handle);  // src: GUESS (medium)
     if (obj) {
-        fn(target, extra, obj, arg0, arg1);
+        fn(target, extra, obj, actor, arg1);
     } else {
         ok = false;
     }

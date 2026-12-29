@@ -161,6 +161,7 @@ void ShaderReferenceEffect::ClearTextureRequests() {
 }
 
 // sub_1405e03e0  name: ShaderReferenceEffect::RequestTexture  // src: FO4_PDB (order: between 1405e0350 and 1405e05e0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 367, here 277)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405e03e0: if a2->+8 check passes, take a call-out value, insert (value, a3) into a1's BSTArray.
 void ShaderReferenceEffect::RequestTexture(TESTexture* request /* src: GUESS (low) */, void* target /* src: GUESS (low) */) {
     SKD_FN(1405e03e0);
@@ -168,11 +169,11 @@ void ShaderReferenceEffect::RequestTexture(TESTexture* request /* src: GUESS (lo
     if (!request) return;
     char** nameField = (char**)&request->textureName;  // src: GUESS (medium)
     if ((int)BSFixedString_length(nameField) == 0) return;
-    Ref t0;  // src: GUESS (low)
-    BSTextureDB_Request(*nameField, (long long*)&t0.p, true, 0, 3, 0, 0);
+    Ref loadedTexture;  // src: GUESS (low)
+    BSTextureDB_Request(*nameField, (long long*)&loadedTexture.p, true, 0, 3, 0, 0);
     Ref item;  // src: GUESS (medium)
-    item.p = t0.p;
-    t0.p = 0;
+    item.p = loadedTexture.p;
+    loadedTexture.p = 0;
     Pack pk;  // src: GUESS (low)
     pk.ref = (char*)&item.p;
     pk.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

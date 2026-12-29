@@ -243,6 +243,7 @@ void NiTLargeObjectArray::ClearObjectArray() {
 }
 
 // sub_140eea120  name: NiTLargeArray<BSFixedString,NiTNewInterface<BSFixedString> >::SetSize  // src: FO4_PDB (NiTLargeArray<BSFixedString,NiTNewInterface<BSFixedString> >::SetSize, confidence: medium; stands at the same place in 1 paired function; 5 neighbours of the same source file paired; size 0.97; callees same 3, other 3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140eea120 -- resize the capacity of a BSFixedString array {+8 data, +0x10 capacity, +0x14 size,
 // +0x18 non-empty count}.  Shrinking resets the dropped non-empty slots to the empty string (un-counting
 // them); the data is reallocated (sub_140ee9880 -> array-new with element-count cookie), live entries
@@ -264,8 +265,8 @@ void NiTLargeObjectArray::Resize(unsigned newCap /* src: GUESS (high) */) {
                 emptyVal = *emptyRef;
             }
             if (liveVal != emptyVal) {
-                FixedStr t2;
-                Opaque_140eea120_emptyRef2* emptyRef2 = (Opaque_140eea120_emptyRef2*)BSFixedString_ctor_b0f90(&t2, nullptr);  // src: GUESS (medium)
+                FixedStr emptyFixed;
+                Opaque_140eea120_emptyRef2* emptyRef2 = (Opaque_140eea120_emptyRef2*)BSFixedString_ctor_b0f90(&emptyFixed, nullptr);  // src: GUESS (medium)
                 BSFixedString_MoveAssign((char*)this->_data + byteOff, emptyRef2);
                 --this->_size;
             }
@@ -287,8 +288,8 @@ void NiTLargeObjectArray::Resize(unsigned newCap /* src: GUESS (high) */) {
             } while (copyIdx < size);
         }
         for (; size < this->_capacity; ++size) {
-            FixedStr t3;
-            Opaque_140eea120_emptyRef3* emptyRef3 = (Opaque_140eea120_emptyRef3*)BSFixedString_ctor_b0f90(&t3, nullptr);  // src: GUESS (medium)
+            FixedStr emptySlot;
+            Opaque_140eea120_emptyRef3* emptyRef3 = (Opaque_140eea120_emptyRef3*)BSFixedString_ctor_b0f90(&emptySlot, nullptr);  // src: GUESS (medium)
             BSFixedString_MoveAssign(&((unsigned long long*)this->_data)[size], emptyRef3);
         }
     } else {

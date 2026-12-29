@@ -131,6 +131,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" LoginMenu__loginMenu* LoginMenu_loginMenu_dtor_7b830(void** a1, char a2);
 
 // sub_14057b4a0  name: LoginMenu::loginMenu::Call  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of GFxFunctionHandler; 3 of 3 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14057b4a0: Scaleform function handler dispatch for BNet quick-account and login operations
 void LoginMenu__loginMenu::HandleGFxFunction(Opaque_14057b4a0_params__p* params__p) {
     SKD_FN(14057b4a0);
@@ -213,8 +214,8 @@ void LoginMenu__loginMenu::HandleGFxFunction(Opaque_14057b4a0_params__p* params_
         BNetAccountMenu_ShowSpinner((long long)"$Creating quick account...");
         QuickAccountObj qa;
         const char** pStr = (const char**)&args[0].Value;
-        const char* s1 = (((args[0].Type >> 6) & 1) != 0) ? *(const char**)*pStr : *pStr;
-        BSString_Set_0d710(&g_LoginMenu_ResetGlobals_pBSStr_2, s1, 0);
+        const char* accountName = (((args[0].Type >> 6) & 1) != 0) ? *(const char**)*pStr : *pStr;
+        BSString_Set_0d710(&g_LoginMenu_ResetGlobals_pBSStr_2, accountName, 0);
         if (((args[0].Type >> 6) & 1) != 0)
             pStr = (const char**)*pStr;
         BSString_Set_0d710(&qa.str0, *pStr, 0);
@@ -325,9 +326,10 @@ void LoginMenu__loginMenu::Destruct_14057def0() {
 }
 
 // sub_14057b484  name: LoginMenu::loginMenu::~loginMenu`adjustor{48}'  // src: COMMONLIB (slot 0x0 of GRefCountImplCore: virtual ~GRefCountImplCore() = default; class LoginMenu::loginMenu by the exe's RTTI, vtbl_1418ef410+0x0)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_14057b484: adjuster thunk (-0x30) to sub_14057b830
-LoginMenu__loginMenu* LoginMenu__loginMenu::Destruct_14057b484(char a2) {
+LoginMenu__loginMenu* LoginMenu__loginMenu::Destruct_14057b484(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14057b484);
-    void** a1 = (void**)this;
-    return LoginMenu_loginMenu_dtor_7b830(a1 - 6, a2);
+    void** subobject = (void**)this;
+    return LoginMenu_loginMenu_dtor_7b830(subobject - 6, deleteFlags);
 }

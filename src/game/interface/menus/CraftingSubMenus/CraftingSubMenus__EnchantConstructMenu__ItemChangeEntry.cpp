@@ -90,9 +90,9 @@ void CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry::PopulateGFxMembers
 
 // sub_140926bb0  name: CraftingSubMenus::EnchantConstructMenu::ItemChangeEntry::Show3D  // src: LE_MAP (?Show3D@ItemChangeEntry@EnchantConstructMenu@CraftingSubMenus@@UAEX_N@Z, matched by vtable slot 0x2 of CraftingSubMenus::EnchantConstructMenu::ItemChangeEntry)
 // sub_140926bb0: dispatches to sub_14093ddd0 (with [rcx+0x18] in rdx) or sub_14093e1c0 on global DAT_1432309f8
-unsigned int CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry::Show3D_140926bb0(bool a2) {
+unsigned int CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry::Show3D_140926bb0(bool shouldLoad /* src: GUESS (medium) */) {
     SKD_FN(140926bb0);
-    if (a2)
+    if (shouldLoad)
         return Inventory3DManager_LoadInventoryItem_3ddd0((char*)g_pInventory3DManager, this->data);
     else
         return g_pInventory3DManager->UnloadInventoryItem();

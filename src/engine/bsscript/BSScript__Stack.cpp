@@ -669,6 +669,7 @@ struct Struct_14149e420_v26_a {
 }
 
 // sub_14149e420  name: BSScript::Stack::PopFrame  // src: LE_MAP (?PopFrame@Stack@BSScript@@QAE_NXZ, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Pops the head node (self+0x60) of a pending-node list: notifies the owner (+0x10, vslot 0x20) with the node's
 // ref-counted descriptor, unlinks/frees the node, trims the block-table entries (self+0x18/+0x20, 16-byte
 // records) it spanned and zeroes its storage. Runs under allocation tag 0x14.
@@ -692,11 +693,11 @@ char BSScript__Stack::PopFrame() {
                         Struct_14149e420_nodeData* nodeData = (Struct_14149e420_nodeData*)*(char**)&self->unk60;  // src: GUESS (medium)
                         Struct_14149e420* owner = self->unk10;  // src: GUESS (medium)
                         Struct_14149e660* obj = owner->unk00;  // src: GUESS (medium)
-                        __int64 r1 = ((long long (*)(volatile long*))(*(const BSScript__IFunction_vtbl**)rc)->GetName)(rc);  // class: GUESS (confidence: medium) (read, not recorded)
-                        __int64 r2 = ((long long (*)(volatile long*))(*(const BSScript__IFunction_vtbl**)rcHeld)->GetStateName)(rcHeld);  // class: GUESS (confidence: medium) (read, not recorded)
-                        __int64 r3 = ((long long (*)(volatile long*))(*(const BSScript__IFunction_vtbl**)rcHeld)->GetObjectTypeName)(rcHeld);  // class: GUESS (confidence: medium) (read, not recorded)
+                        __int64 functionName = ((long long (*)(volatile long*))(*(const BSScript__IFunction_vtbl**)rc)->GetName)(rc);  // class: GUESS (confidence: medium) (read, not recorded)
+                        __int64 stateName = ((long long (*)(volatile long*))(*(const BSScript__IFunction_vtbl**)rcHeld)->GetStateName)(rcHeld);  // class: GUESS (confidence: medium) (read, not recorded)
+                        __int64 objectTypeName = ((long long (*)(volatile long*))(*(const BSScript__IFunction_vtbl**)rcHeld)->GetObjectTypeName)(rcHeld);  // class: GUESS (confidence: medium) (read, not recorded)
                         (*(void(__fastcall**)(void*, unsigned, unsigned, void*, __int64, __int64, __int64))(&((BSScript__IProfilePolicy_vtbl*)obj)->StackFramePopped))(  // class: GUESS (confidence: medium) (read, not recorded)
-                            owner, self->unk80, self->unk58 - 1, &nodeData->unk28, r3, r2, r1);
+                            owner, self->unk80, self->unk58 - 1, &nodeData->unk28, objectTypeName, stateName, functionName);
                     }
                     if (rcHeld && _InterlockedExchangeAdd(rcHeld + 2, -1) == 1)
                         ((PolymorphicObject*)rcHeldCopy)->DeletingDtor(1);
@@ -724,21 +725,21 @@ char BSScript__Stack::PopFrame() {
                     if (!self->unk50)
                         break;
                     int mode = self->unk18;  // src: GUESS (low)
-                    char* v22 = (char*)&self->unk20;
+                    char* blockTable = (char*)&self->unk20;
                     if (mode >= 0)
-                        v22 = *blockArr;
-                    char** v23 = (char**)&self->unk20;
+                        blockTable = *blockArr;
+                    char** blockSlots = (char**)&self->unk20;
                     if (mode >= 0)
-                        v23 = blockArr;
-                    unsigned long long v24 = 2ull * i;
-                    int v25 = **(int**)&((int**)v22)[v24];
-                    char** v26 = v23;
+                        blockSlots = blockArr;
+                    unsigned long long slotIndex = 2ull * i;
+                    int startOffset = **(int**)&((int**)blockTable)[slotIndex];
+                    char** sizeSlots = blockSlots;
                     if (mode >= 0)
-                        v26 = (char**)self->unk20;
-                    bytes += *(unsigned*)&((Struct_14149e420_v26_a*)v26)->unk08[v24].unk00 - v25;
+                        sizeSlots = (char**)self->unk20;
+                    bytes += *(unsigned*)&((Struct_14149e420_v26_a*)sizeSlots)->unk08[slotIndex].unk00 - startOffset;
                     if (mode >= 0)
-                        v23 = (char**)self->unk20;
-                    ((void (*)(void*, void*))(*(const BSScript__IMemoryPagePolicy_vtbl**)self->unk08)->DisposePage)(self->unk08, &((unsigned long long*)v23)[v24]);  // class: GUESS (confidence: medium) (read, not recorded)
+                        blockSlots = (char**)self->unk20;
+                    ((void (*)(void*, void*))(*(const BSScript__IMemoryPagePolicy_vtbl**)self->unk08)->DisposePage)(self->unk08, &((unsigned long long*)blockSlots)[slotIndex]);  // class: GUESS (confidence: medium) (read, not recorded)
                     BSTSmallArray_PopBack(&self->unk18);
                 }
                 if (bytes && trimFrom) {
@@ -827,6 +828,7 @@ __int64 BSScript__Stack::ResolveTableEntry(long long kind /* src: GUESS (low) */
 }
 
 // sub_14149edc0  name: BSScript::Stack::PreSave  // src: LE_MAP (?PreSave@Stack@BSScript@@QBEXAAVIVMSaveLoadInterface@2@ABVIVirtualMachine@2@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14149edc0: iterates a linked list at +0x60, serializing/processing node entries and segmented buffer spans
 void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterface /* name src: FO4_PDB */, BSScript__IVirtualMachine* akVM /* name src: FO4_PDB */) {
     SKD_FN(14149edc0);
@@ -842,18 +844,18 @@ void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterfac
         BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)((uintptr_t)node->unk18 + 8));
 
         void* obj10 = node->unk10;  // src: GUESS (medium) child object
-        void* const* v9 = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x10))(obj10);
-        BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)v9);
+        void* const* typeName = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x10))(obj10);
+        BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)typeName);
 
         obj10 = node->unk10;
-        void* const* v10 = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x08))(obj10);
-        BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)v10);
+        void* const* objectName = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x08))(obj10);
+        BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)objectName);
 
         obj10 = node->unk10;
         if (!(*(uint8_t(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x48))(obj10)) {
             obj10 = node->unk10;
-            void* const* v11 = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x18))(obj10);
-            BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)v11);
+            void* const* stateName = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x18))(obj10);
+            BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)stateName);
         }
 
         {
@@ -923,19 +925,19 @@ void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterfac
                     spanBase = *spanTab;
                 uint32_t off = 0x10 * i - *(uint32_t*)(spanBase + 0x10ULL * spanIdx) + (uint32_t)(uintptr_t)node + 0x3C;  // src: GUESS (low) running offset
                 while (true) {
-                    uintptr_t* t1 = spanTab;  // src: GUESS (low) span table alias
+                    uintptr_t* spanSource = spanTab;  // src: GUESS (low) span table alias
                     if (mode >= 0)
-                        t1 = (uintptr_t*)list->unk20;
-                    if ((uintptr_t)off + 0x10 <= *(uint32_t*)t1[2 * spanIdx])
+                        spanSource = (uintptr_t*)list->unk20;
+                    if ((uintptr_t)off + 0x10 <= *(uint32_t*)spanSource[2 * spanIdx])
                         break;
-                    uintptr_t* t2 = spanTab;  // src: GUESS (low) span table alias
+                    uintptr_t* spanStart = spanTab;  // src: GUESS (low) span table alias
                     if (mode >= 0)
-                        t2 = (uintptr_t*)list->unk20;
-                    uint32_t startVal = *(uint32_t*)t2[2 * spanIdx];  // src: GUESS (low) span start
-                    uintptr_t* t3 = spanTab;  // src: GUESS (low) span table alias
+                        spanStart = (uintptr_t*)list->unk20;
+                    uint32_t startVal = *(uint32_t*)spanStart[2 * spanIdx];  // src: GUESS (low) span start
+                    uintptr_t* spanEnd = spanTab;  // src: GUESS (low) span table alias
                     if (mode >= 0)
-                        t3 = (uintptr_t*)list->unk20;
-                    off += (uint32_t)t3[2 * spanIdx + 1] - startVal;
+                        spanEnd = (uintptr_t*)list->unk20;
+                    off += (uint32_t)spanEnd[2 * spanIdx + 1] - startVal;
                     ++spanIdx;
                     if (mode >= 0)
                         spanTab = (uintptr_t*)&list->unk20;
@@ -952,12 +954,13 @@ void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterfac
 }
 
 // sub_14149f110  name: BSScript::Stack::SaveStack  // src: LE_MAP (?SaveStack@Stack@BSScript@@QBE_NAAVBSStorage@@ABVIVMSaveLoadInterface@2@ABVIVirtualMachine@2@ABVIStackCallbackSaveInterface@2@@Z, matched by unique string "Internal stack frame count doesn't match actual ...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14149f110: serializes a script stack and its frames to a stream.
 bool BSScript__Stack::SaveStack(BSMemStorage* arkStorage /* name src: FO4_PDB */, BSScript__IVMSaveLoadInterface* akSaveLoadInterface /* name src: FO4_PDB */, BSScript__Internal__VirtualMachine* akVM /* name src: FO4_PDB */, void* akStackCallbackSaveInterface /* name src: FO4_PDB */) {
     SKD_FN(14149f110);
     Struct_14149f110_stack* stack /* src: GUESS (medium) */ = (Struct_14149f110_stack*)this;
     unsigned char b;
-    bool ok1;
+    bool isHeaderWritten;
 
     b = stack->unk68;
     if (arkStorage->useStreamBuffer && arkStorage->streamBuffer) {
@@ -980,19 +983,19 @@ bool BSScript__Stack::SaveStack(BSMemStorage* arkStorage /* name src: FO4_PDB */
     }
 
     if (BSScript_Variable_WriteVariable(&stack->unk70, arkStorage, (char*)akSaveLoadInterface)) {
-        ok1 = true;
+        isHeaderWritten = true;
         goto after1;
     }
 fail1:
-    ok1 = false;
+    isHeaderWritten = false;
 after1:
     bool has98 = (stack->unk98 != nullptr);
     unsigned char flags = has98 ? 1 : 0;
     if (stack->unk88 != nullptr)
         flags |= 2;
 
-    bool ok2;
-    if (!ok1)
+    bool isFlagsWritten;
+    if (!isHeaderWritten)
         goto fail2;
 
     b = flags;
@@ -1010,21 +1013,21 @@ after1:
         if (!BSStorage_PrepareStreamBuffer((Stream*)arkStorage, 1u)) {
             Struct_14149f110_buf* buf = (Struct_14149f110_buf*)*(char**)&arkStorage->streamBuffer;  // src: GUESS (medium)
             *(*(unsigned char**)&buf->unk10)++ = b;
-            ok2 = true;
+            isFlagsWritten = true;
             goto after2;
         }
     } else if (!arkStorage->Write(1u, &b)) {
-        ok2 = true;
+        isFlagsWritten = true;
         goto after2;
     }
 fail2:
-    ok2 = false;
+    isFlagsWritten = false;
 after2:
     Struct_14149f110_head* head = (Struct_14149f110_head*)stack->unk98;  // src: GUESS (medium)
     if (head) {
-        if (!ok2 || BSStream_WriteUInt32((char*)arkStorage, head->unk80))
+        if (!isFlagsWritten || BSStream_WriteUInt32((char*)arkStorage, head->unk80))
             return false;
-    } else if (!ok2) {
+    } else if (!isFlagsWritten) {
         return false;
     }
 
@@ -1093,6 +1096,7 @@ after2:
 }
 
 // sub_14149f7c0  name: BSScript::Stack::LoadStack  // src: LE_MAP (?LoadStack@Stack@BSScript@@QAE_NABVBSStorage@@AAVIVMSaveLoadInterface@2@AAVIVirtualMachine@2@ABVIStackCallbackSaveInterface@2@AA_N@Z, matched by unique string "Failed to create and set up tasklet for stack %u...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14149f7c0: loads a BSScript::Internal::CodeTasklet / stack and its frames from a save game stream
 bool BSScript__Stack::LoadStack(BSMemStorage* stream /* src: GUESS (medium) */, BSScript__IVMSaveLoadInterface* vm /* src: GUESS (low) */, BSScript__IVirtualMachine* log /* src: GUESS (medium) */, void* loader /* src: GUESS (low) */, bool* okOut /* src: GUESS (medium) */) {
     SKD_FN(14149f7c0);
@@ -1100,35 +1104,35 @@ bool BSScript__Stack::LoadStack(BSMemStorage* stream /* src: GUESS (medium) */, 
     TagScope_14149f7c0 tagScope(0x14);
 
     unsigned char b = 0;  // src: GUESS (medium) last header byte read
-    bool ok1 = false;  // src: GUESS (medium) first byte valid
-    unsigned char v29;
-    if (stream->Read(1, &v29) == 0) {
-        b = v29;
+    bool isKindValid = false;  // src: GUESS (medium) first byte valid
+    unsigned char kindByte;
+    if (stream->Read(1, &kindByte) == 0) {
+        b = kindByte;
         if (b < 9u)
-            ok1 = true;
+            isKindValid = true;
     }
     stack->unk68 = b;
 
-    bool ok2 = false;  // src: GUESS (medium) second byte valid
-    unsigned char v30;
-    if (ok1 && stream->Read(1, &v30) == 0) {
-        b = v30;
+    bool isModeValid = false;  // src: GUESS (medium) second byte valid
+    unsigned char modeByte;
+    if (isKindValid && stream->Read(1, &modeByte) == 0) {
+        b = modeByte;
         if (b < 3u)
-            ok2 = true;
+            isModeValid = true;
     }
     (stack->unk6C) = b;
 
     bool* pFlag = okOut;  // src: GUESS (medium) success flag passed back to caller
     char flags;  // src: GUESS (medium) feature bits from stream
     bool ok = false;  // src: GUESS (high) running load-success state
-    char v31;
-    unsigned char v32;
-    if (ok2 &&
+    char flagsByte;
+    unsigned char extraByte;
+    if (isModeValid &&
         BSScript_Variable_ReadVariable(&stack->unk70[0], stream, vm, log, pFlag) &&
-        stream->Read(1, &v31) == 0) {
-        flags = v31;
-        if (stream->Read(1, &v32) == 0) {
-            b = v32;
+        stream->Read(1, &flagsByte) == 0) {
+        flags = flagsByte;
+        if (stream->Read(1, &extraByte) == 0) {
+            b = extraByte;
             if (b < 3u) {
                 ok = true;
                 goto after_header;
@@ -1145,14 +1149,14 @@ after_header:
 
     if (flags & 1) {
         unsigned int id = 0;  // src: GUESS (medium) object id read from stream
-        volatile unsigned int v34 = 0;
-        unsigned int v36;
-        if (ok && stream->Read(4, &v36) == 0) {
-            id = v36;
-            v34 = v36;
+        volatile unsigned int idCopy = 0;
+        unsigned int rawId;
+        if (ok && stream->Read(4, &rawId) == 0) {
+            id = rawId;
+            idCopy = rawId;
             if (((unsigned char*)stream)[0xC]) {
-                v34 = _byteswap_ulong(v34);
-                id = v34;
+                idCopy = _byteswap_ulong(idCopy);
+                id = idCopy;
             }
             ok = true;
         } else {
@@ -1184,10 +1188,10 @@ after_header:
             if (!ok)
                 goto done;
 
-            unsigned int v38;
-            int readErr = stream->Read(4, &v38);
+            unsigned int rawSize;
+            int readErr = stream->Read(4, &rawSize);
             if (readErr == 0) {
-                frameSize = v38;
+                frameSize = rawSize;
                 if (((unsigned char*)stream)[0xC])
                     frameSize = _byteswap_ulong(frameSize);
             }

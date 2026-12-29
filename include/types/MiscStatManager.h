@@ -12,8 +12,8 @@ struct BGSLoadGameBuffer;  // classhdr: method type
 struct MiscStatManager {
     static SKD_METHOD void SaveGame(BGSSaveGameBuffer* self);                         // sub_140665490
     static SKD_METHOD void KillSDM();                   // sub_14024a0f0
-    static SKD_METHOD unsigned int SetVal(void* a1__p, unsigned int a2); // sub_14024a1b0
-    static SKD_METHOD bool QueryStat(const void** a1, uint32_t* a2); // sub_14024a450
+    static SKD_METHOD unsigned int SetVal(void* a1__p, unsigned int amount /* src: GUESS (low) */); // sub_14024a1b0
+    static SKD_METHOD bool QueryStat(const void** statKey /* src: GUESS (medium) */, uint32_t* output /* src: GUESS (medium) */); // sub_14024a450
     static SKD_METHOD void AddStat(void* a__p, void* b__p, void* c__p, void* d__p, bool e); // sub_14024a4b0
     static SKD_METHOD void SetStat(void* a__p, void* b__p, void* c__p, void* d__p, bool e); // sub_14024a4e0
     static SKD_METHOD bool GetValue(unsigned long long* astrID /* name src: FO4_PDB */, unsigned int* arVal /* name src: FO4_PDB */); // sub_14024a600

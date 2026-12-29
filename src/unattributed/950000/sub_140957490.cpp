@@ -45,6 +45,7 @@ __forceinline void CopyRecord(ScatterNode* dst, const ScatterNode* src) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140957490(ScatterTable* self) {
     uint32_t oldCap = self->capacity;
     ScatterNode* oldTable = self->table;
@@ -73,12 +74,12 @@ extern "C" void sub_140957490(ScatterTable* self) {
         ScatterNode* cur = oldTable;
         for (; oldCap; --oldCap, ++cur) {
             if (cur->next != nullptr) {
-                unsigned h1;
-                BSCRC32_CRC_8Bytes(&h1, cur->key);
+                unsigned entryHash;
+                BSCRC32_CRC_8Bytes(&entryHash, cur->key);
                 ScatterNode* tbl = self->table;
                 if (tbl) {
                     uint32_t mask = self->capacity - 1;
-                    ScatterNode* slot = &tbl[h1 & mask];
+                    ScatterNode* slot = &tbl[entryHash & mask];
                     if (slot->next != nullptr) {
                         uint32_t freeCnt = self->freeCount;
                         ScatterNode* freeNode = nullptr;
@@ -96,9 +97,9 @@ extern "C" void sub_140957490(ScatterTable* self) {
                             self->freeCount = freeCnt - 1;
                         }
 
-                        unsigned h2;
-                        BSCRC32_CRC_8Bytes(&h2, slot->key);
-                        ScatterNode* head = &tbl[h2 & (self->capacity - 1)];
+                        unsigned slotHash;
+                        BSCRC32_CRC_8Bytes(&slotHash, slot->key);
+                        ScatterNode* head = &tbl[slotHash & (self->capacity - 1)];
                         if (slot == head) {
                             CopyRecord(freeNode, cur);
                             freeNode->next = slot->next;

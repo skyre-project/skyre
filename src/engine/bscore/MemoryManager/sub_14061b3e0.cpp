@@ -36,6 +36,7 @@ struct ScatterTable {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14061b3e0(ScatterTable* self) {
     uint32_t oldSize = self->size;  // src: GUESS (medium)
     Entry* oldTable = self->table;  // src: GUESS (medium)
@@ -65,12 +66,12 @@ extern "C" void sub_14061b3e0(ScatterTable* self) {
         for (; oldSize; ++cur) {
             --oldSize;
             if (cur->next != nullptr) {
-                unsigned h1;  // src: GUESS (medium) (hash of cur->key)
-                BSCRC32_CRC_4Bytes(&h1, cur->key);
+                unsigned hash;  // src: GUESS (medium) (hash of cur->key)
+                BSCRC32_CRC_4Bytes(&hash, cur->key);
                 Entry* tbl = self->table;  // src: GUESS (medium)
                 if (tbl) {
                     uint32_t mask = self->size - 1;  // src: GUESS (medium)
-                    Entry* bucket = tbl + (h1 & mask);  // src: GUESS (medium)
+                    Entry* bucket = tbl + (hash & mask);  // src: GUESS (medium)
                     if (bucket->next != nullptr) {
                         uint32_t fc = self->freeCount;  // src: GUESS (medium)
                         Entry* freeEntry = nullptr;  // src: GUESS (medium) (free slot for displaced entry)
@@ -88,9 +89,9 @@ extern "C" void sub_14061b3e0(ScatterTable* self) {
                             self->freeCount = fc - 1;
                         }
 
-                        unsigned h2;  // src: GUESS (medium) (hash of bucket->key)
-                        BSCRC32_CRC_4Bytes(&h2, bucket->key);
-                        Entry* prev = tbl + (h2 & (self->size - 1));  // src: GUESS (medium) (home bucket of occupant)
+                        unsigned homeHash;  // src: GUESS (medium) (hash of bucket->key)
+                        BSCRC32_CRC_4Bytes(&homeHash, bucket->key);
+                        Entry* prev = tbl + (homeHash & (self->size - 1));  // src: GUESS (medium) (home bucket of occupant)
                         if (bucket == prev) {
                             if (!freeEntry) {
                                 *_errno() = 0x16;

@@ -169,7 +169,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     SKD_METHOD void ResetAllMultiBoundNodes(BSCullingProcess* cullProcess /* src: GUESS (medium) */, char* unusedA3 /* src: GUESS (low) */, bool allowRefWalk /* src: GUESS (low) */);    // sub_1401a9df0
     SKD_METHOD BSEventNotifyControl ProcessEvent(PositionPlayerEvent* state /* src: GUESS (high) */);        // sub_1401aa380
     SKD_METHOD TES* DeletingDtor(unsigned int flag);            // sub_1401b4660
-    SKD_METHOD unsigned long long ShowLoadingMenu(BGSLocation* arg, unsigned char arg3, char flag4); // sub_1401a6540
+    SKD_METHOD unsigned long long ShowLoadingMenu(BGSLocation* arg, unsigned char messageFlags /* src: GUESS (low) */, char flag4); // sub_1401a6540
     SKD_METHOD void PurgeBufferedCells();               // sub_1401a1da0
     SKD_METHOD void LoadInterior(TESObjectCELL* newCell__p /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */); // sub_1401a28a0
     static SKD_METHOD void CancelMasterFileLoads();     // sub_1401a4670
@@ -185,7 +185,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     SKD_METHOD unsigned long long* GetGridCellForCell(char* ref /* src: GUESS (medium) */);     // sub_1401a3aa0
     SKD_METHOD __int64 RunAnimations(__int64 arg /* src: GUESS (low) */);     // sub_1401a3e40
     SKD_METHOD __int64 ProcessLoadedCells(__int64 flag /* src: GUESS (medium) */); // sub_1401a3ea0
-    SKD_METHOD void SetAtmosphere(TESObjectCELL* p2);      // sub_1401a3f40
+    SKD_METHOD void SetAtmosphere(TESObjectCELL* cell /* src: GUESS (medium) */);      // sub_1401a3f40
     SKD_METHOD void TestCell(Struct_1401a4170* cell /* src: GUESS (medium) */);   // sub_1401a4170
     SKD_METHOD unsigned long long LoadAllGrass();                 // sub_1401a46c0
     SKD_METHOD long long RemoveAllGrass();               // sub_1401a47e0
@@ -203,7 +203,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     SKD_METHOD void AdjustKeyedCounter(unsigned long long key /* src: GUESS (medium) lookup key */, unsigned long long delta /* src: GUESS (medium) counter adjustment */); // sub_1401a4a30
     SKD_METHOD bool GetLandNormal(float* pos /* src: GUESS (medium) */, unsigned* out /* src: GUESS (medium) (float bits written) */, void* extra /* src: GUESS (low) */);       // sub_1401a5510
     SKD_METHOD char GetLandColor(float* pos /* src: GUESS (high) */, void* context /* src: GUESS (low) */);          // sub_1401a5650
-    SKD_METHOD float GetLandFriction(void* a2 /* src: GUESS (low) */); // sub_1401a5a00
+    SKD_METHOD float GetLandFriction(void* position /* src: GUESS (low) */); // sub_1401a5a00
     SKD_METHOD float GetLandTextureFriction(void* context /* src: GUESS (low) */); // sub_1401a5a30
     SKD_METHOD long long InitModelsToLoad(int mode /* src: GUESS (low) */); // sub_1401a6400
     SKD_METHOD void SortExteriorBuffer();               // sub_1401a6bf0
@@ -229,7 +229,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     SKD_METHOD unsigned int FreeInteriorBuffer(char checkInterior /* src: GUESS (low) */); // sub_1401ab660
     SKD_METHOD unsigned long long FreeExteriorBuffer(unsigned char flag /* src: GUESS (medium) */, unsigned long long matchValue /* src: GUESS (low) */);     // sub_1401ab800
     SKD_METHOD void HideUnneededLandPasses();           // sub_1401ab970
-    SKD_METHOD int VisitCellsInRadius(Opaque_1401ac180_a2* a2 /* src: GUESS (low) */, float* center /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, unsigned char flagA /* src: GUESS (low) */, unsigned char flagB /* src: GUESS (low) */); // sub_1401ac180
+    SKD_METHOD int VisitCellsInRadius(Opaque_1401ac180_a2* visitor /* src: GUESS (low) */, float* center /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, unsigned char flagA /* src: GUESS (low) */, unsigned char flagB /* src: GUESS (low) */); // sub_1401ac180
     SKD_METHOD void UpdateCellAnimations(float dt /* src: GUESS (high) */); // sub_1401a1500
     SKD_METHOD bool AllCellsInGridLoaded(TESWorldSpace* world, int cx, int cy);   // sub_1401aa880
     SKD_METHOD void GridArrayLoad();                    // sub_1401ab080
@@ -288,12 +288,12 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     SKD_METHOD void ClearSimpleListItems();             // sub_1401a4900
     SKD_METHOD void* GetThreadLocalSingleton(void* context__p, TESWorldSpace* cached /* src: GUESS (medium) */); // sub_1401a71c0
     SKD_METHOD long long ClearPersistentRef3DInLoadedCells(); // sub_1401a7320
-    SKD_METHOD void QueueEventIfValid(TESForm* a2);     // sub_1401a73c0
+    SKD_METHOD void QueueEventIfValid(TESForm* form /* src: GUESS (high) */);     // sub_1401a73c0
     SKD_METHOD long long CleanupTemporaryParticleCache(); // sub_1401a9160
     static SKD_METHOD unsigned int RangedNodeVisibilityChangedCB(void* node__p, unsigned char includeHidden /* src: GUESS (medium) */); // sub_1401aa050
     SKD_METHOD bool FindFormInSphere(void* form__p, float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (high) */, void* outPtr__p); // sub_1401aa650
     SKD_METHOD bool IsPointerInQueueArray(void* a2__p); // sub_1401ab430
-    SKD_METHOD bool IsCellQueued(TESObjectCELL* a2);    // sub_1401ab720
+    SKD_METHOD bool IsCellQueued(TESObjectCELL* cell /* src: GUESS (medium) */);    // sub_1401ab720
     SKD_METHOD unsigned long long Pick_1401a6fd0(float* pos /* src: GUESS (medium) */, char useCell /* src: GUESS (medium) */); // sub_1401a6fd0
     SKD_METHOD void CleanUpUnusedTextures(char* b);     // sub_1401a14e0
     SKD_METHOD void IncrementPlaceableWaterCount();     // sub_1401aa2d0

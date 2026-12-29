@@ -426,13 +426,13 @@ void ExtraFactionChanges::AddFactionChanges(void* src__p) {
 
 // sub_140185a00  name: ExtraFactionChanges::SetEntryFlagByKey  // src: GUESS (confidence: low) (linear scan over key/flag entries, sets flag on the matching key, returns found)
 // sub_140185a00: find entry matching key in array and set its flag byte
-bool ExtraFactionChanges::SetEntryFlagByKey(TESFaction* faction, bool a3) {
+bool ExtraFactionChanges::SetEntryFlagByKey(TESFaction* faction, bool isFlagged /* src: GUESS (low) */) {
     SKD_FN(140185a00);
     Container* object /* src: GUESS (low) */ = (Container*)this;
     bool found = false;
     for (Entry* it = object->begin(); !found && object->end() != it; ++it) {
         if (it->key == faction) {
-            it->flag = a3;
+            it->flag = isFlagged;
             found = true;
         }
     }

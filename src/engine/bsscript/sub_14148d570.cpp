@@ -24,6 +24,7 @@ struct Tab {
     Ent* ents;
 };
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14148d570(Tab* t) {
     unsigned oldcap = t->cap;
     Ent* old = t->ents;
@@ -72,9 +73,9 @@ extern "C" void sub_14148d570(Tab* t) {
                             } while (fe == 0);
                             t->freeCnt--;
                         }
-                        unsigned h2;
-                        BSCRC32_CRC_8Bytes(&h2, slot->key);
-                        Ent* home = &tab[(t->cap - 1) & h2];
+                        unsigned occupantHash;
+                        BSCRC32_CRC_8Bytes(&occupantHash, slot->key);
+                        Ent* home = &tab[(t->cap - 1) & occupantHash];
                         // collision: the occupying entry is foreign to this bucket, so relocate it to a free slot
                         if (slot == home) {
                             if (fe == 0) {

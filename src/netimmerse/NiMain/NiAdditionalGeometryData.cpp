@@ -188,21 +188,22 @@ struct NiAdditionalGeometryData_140f1d3c0 {
 }
 
 // sub_140f1b910  name: NiAdditionalGeometryData::LoadBinary  // src: FO4_PDB (NiAdditionalGeometryData::LoadBinary, vttail_end sim 0.83)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Stream-deserialize a 12-byte record table into a1+0x18 (count a1+0x16), then tail-call sub_140f1cba0.
 void NiAdditionalGeometryData::LoadBinary(NiStream* a2__p /* src: GUESS (low) */) {
     SKD_FN(140f1b910);
-    NiStream* a2 = a2__p;
+    NiStream* loadStream = a2__p;
     unsigned long long scratch;  // src: GUESS (low) read buffer / size slot
     unsigned hasTail;  // src: GUESS (low) flag read from stream
     unsigned count32;  // src: GUESS (medium) record count as read
     unsigned readSize;  // src: GUESS (low) size argument for reads
     NiObject_LoadBinary();
-    NiBinaryStream* stream = a2->iStr;  // src: GUESS (medium) stream object at +0x298
+    NiBinaryStream* stream = loadStream->iStr;  // src: GUESS (medium) stream object at +0x298
     *(unsigned*)&scratch = 2;
     int bytesRead = rdl(stream, &this->vertexCount, 2, (unsigned*)&scratch);  // src: GUESS (low)
     *(int*)&stream->_absoluteCurrentPos += bytesRead;
     *(unsigned*)&scratch = 4;
-    stream = a2->iStr;
+    stream = loadStream->iStr;
     bytesRead = rdl(stream, &count32, 4, (unsigned*)&scratch);
     *(int*)&stream->_absoluteCurrentPos += bytesRead;
     unsigned char cnt = count32;
@@ -230,52 +231,52 @@ void NiAdditionalGeometryData::LoadBinary(NiStream* a2__p /* src: GUESS (low) */
         this->dataStreamEntries = table;
         unsigned i;  // src: GUESS (medium) record index
         for (i = 0; i < this->dataStreamCount; ++i) {
-            stream = a2->iStr;
+            stream = loadStream->iStr;
             readSize = 4;
             char* rec = (char*)((Struct_140f1b910_unk18_el*)this->dataStreamEntries)[(size_t)i].unk00;  // src: GUESS (medium) current record
             bytesRead = rdl(stream, &scratch, 4, &readSize);
             readSize = 4;
             *(int*)&stream->_absoluteCurrentPos += bytesRead;
             rec[1] = (unsigned char)scratch;
-            stream = a2->iStr;
+            stream = loadStream->iStr;
             bytesRead = rdl(stream, &scratch, 4, &readSize);
             readSize = 4;
             *(int*)&stream->_absoluteCurrentPos += bytesRead;
             rec[2] = (unsigned char)scratch;
-            stream = a2->iStr;
+            stream = loadStream->iStr;
             bytesRead = rdl(stream, rec + 4, 4, &readSize);
             readSize = 4;
             *(int*)&stream->_absoluteCurrentPos += bytesRead;
-            stream = a2->iStr;
+            stream = loadStream->iStr;
             bytesRead = rdl(stream, &scratch, 4, &readSize);
             readSize = 4;
             *(int*)&stream->_absoluteCurrentPos += bytesRead;
             rec[3] = (unsigned char)scratch;
-            stream = a2->iStr;
+            stream = loadStream->iStr;
             bytesRead = rdl(stream, &scratch, 4, &readSize);
             readSize = 4;
             *(int*)&stream->_absoluteCurrentPos += bytesRead;
-            stream = a2->iStr;
+            stream = loadStream->iStr;
             bytesRead = rdl(stream, rec + 8, 4, &readSize);
             readSize = 1;
             *(int*)&stream->_absoluteCurrentPos += bytesRead;
-            stream = a2->iStr;
+            stream = loadStream->iStr;
             bytesRead = rdl(stream, rec, 1, &readSize);
             *(int*)&stream->_absoluteCurrentPos += bytesRead;
         }
     }
-    stream = a2->iStr;
+    stream = loadStream->iStr;
     hasTail = 0;
     *(unsigned*)&scratch = 4;
     long long ret = rdl(stream, &hasTail, 4, (unsigned*)&scratch);
     *(int*)&stream->_absoluteCurrentPos += (int)ret;
     if (hasTail) {
-        stream = a2->iStr;
+        stream = loadStream->iStr;
         readSize = 1;
         ret = rdl(stream, &scratch, 1, &readSize);
         *(int*)&stream->_absoluteCurrentPos += (int)ret;
         if ((unsigned char)scratch)
-            return (void)(NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary((char*)&this->dataBlockDataBlockSize, (char*)a2, this->dataStreamEntries,
+            return (void)(NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary((char*)&this->dataBlockDataBlockSize, (char*)loadStream, this->dataStreamEntries,
                                                                              this->dataStreamCount, this->vertexCount));
     }
     return;  // src: GUESS (low)

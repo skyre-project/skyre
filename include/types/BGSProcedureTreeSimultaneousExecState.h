@@ -53,7 +53,7 @@ struct BGSProcedureTreeSimultaneousExecState : public BGSTypedItem {
     SKD_METHOD long long GetDialogueTopicSelection();   // sub_14045ac40
     SKD_METHOD long long GetHoldPositionLocation();     // sub_14045ad00
     SKD_METHOD void RecycleChildren();                  // sub_14045b090
-    SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, CustomActorPackageData* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_14048c1a0
+    SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, CustomActorPackageData* packageData /* src: GUESS (low) */, void* saveExtra /* src: GUESS (low) */); // sub_14048c1a0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */, CustomActorPackageData* apCustomData /* name src: FO4_PDB */); // sub_14048c280
     SKD_METHOD long long InitLoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */);   // sub_14048c460
 };

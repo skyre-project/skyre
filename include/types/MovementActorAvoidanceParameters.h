@@ -16,5 +16,5 @@ struct MovementActorAvoidanceParameters {
     SKD_METHOD void AddActor(int value /* src: GUESS (high) */); // sub_141244f60
     SKD_METHOD unsigned int CopyTo(void* dst__p);       // sub_141245210
     SKD_METHOD __int64 WriteUInt32Array(PathingStreamSaveGame* target /* src: GUESS (low) */); // sub_1412450e0
-    SKD_METHOD int64_t BSTSmallArray_uint32_Read(PathingStreamLoadGame* a2); // sub_141245180
+    SKD_METHOD int64_t BSTSmallArray_uint32_Read(PathingStreamLoadGame* reader /* src: GUESS (medium) */); // sub_141245180
 };

@@ -15,10 +15,10 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" char desc_1420de278[];
 extern "C" char desc_1420df628[];
 
-extern "C" char sub_14035cc80(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unused /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
+extern "C" char sub_14035cc80(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unused /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
     int flag;  // src: GUESS (medium)
     flag = 0;
-    char parseOk = Script_ParseParameters(self, (char*)data, off, owner, a4, script, ctx, &flag);  // src: GUESS (medium)
+    char parseOk = Script_ParseParameters(self, (char*)data, off, owner, sourceRef, script, ctx, &flag);  // src: GUESS (medium)
     if (parseOk) {
         if (owner) {
             Actor* castPtr = (Actor*)RTDynamicCast_a97da(owner, 0, desc_1420de278, desc_1420df628, 0);  // src: GUESS (medium)

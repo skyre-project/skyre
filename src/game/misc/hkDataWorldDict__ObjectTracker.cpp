@@ -154,26 +154,27 @@ extern "C" int hkSerializeMultiMap_removeByIndex_61c00(void* a, unsigned long lo
 extern "C" void hkSerializeMultiMap_insert_61700(char* a, unsigned long long b, void* c);  // 140c61700
 
 // sub_140c60fb0  name: hkDataWorldDict::ObjectTracker::getTrackedStructArrays  // src: LE_MAP (?getTrackedStructArrays@ObjectTracker@hkDataWorldDict@@QAEXPAVhkDataClassDict@@HAAV?$hkArray@PAVhkDataArrayImpl@@UhkContainerTempAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140c60fb0: collects multimap values for key a2 into array a4, optionally recursing on sub-keys
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_140c60fb0: collects multimap values for key classKey into array outArrays, optionally recursing on sub-keys
 void hkDataWorldDict__ObjectTracker::getTrackedStructArrays(void* a2__p, unsigned int baseClass /* src: GUESS (medium) */, void* a4__p) {
     SKD_FN(140c60fb0);
     hkDataWorldDict__ObjectTracker* object /* src: GUESS (low) */ = this;
-    Opaque_140c60fb0_a2* a2 = (Opaque_140c60fb0_a2*)a2__p;
-    ArrData* a4 = (ArrData*)a4__p;
-    int idx = sub_140c60ae0(&object->arraysFromClass, a2);
+    Opaque_140c60fb0_a2* classKey = (Opaque_140c60fb0_a2*)a2__p;
+    ArrData* outArrays = (ArrData*)a4__p;
+    int idx = sub_140c60ae0(&object->arraysFromClass, classKey);
     if (idx != -1) {
         do {
             Node* base = (Node*)object->arraysFromClass;
-            a4->push_back(base[idx].val);
+            outArrays->push_back(base[idx].val);
             idx = ((Node*)object->arraysFromClass)[idx].next;
         } while (idx != -1);
     }
     if (baseClass) {
-        int subIdx = hkSerializeMultiMap_getFirstIndex_60ad0(&object->subclasses, a2);
+        int subIdx = hkSerializeMultiMap_getFirstIndex_60ad0(&object->subclasses, classKey);
         if (subIdx != -1) {
             Node* base = (Node*)object->subclasses;
             do {
-                hkDataWorldDict_ObjectTracker_getTrackedStructArrays(object, (Opaque_140c60fb0_a2*)(base[subIdx].val), baseClass, a4);
+                hkDataWorldDict_ObjectTracker_getTrackedStructArrays(object, (Opaque_140c60fb0_a2*)(base[subIdx].val), baseClass, outArrays);
                 base = (Node*)object->subclasses;
                 subIdx = base[subIdx].next;
             } while (subIdx != -1);
@@ -182,29 +183,30 @@ void hkDataWorldDict__ObjectTracker::getTrackedStructArrays(void* a2__p, unsigne
 }
 
 // sub_140c61d60  name: hkDataWorldDict::ObjectTracker::removeClassContent  // src: FO4_PDB (hkDataWorldDict::ObjectTracker::removeClassContent, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.841), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140c61d60: hkDataObjectDict recursive object removal
-void hkDataWorldDict__ObjectTracker::removeClassContent(char* a2) {
+void hkDataWorldDict__ObjectTracker::removeClassContent(char* classRef /* src: GUESS (low) */) {
     SKD_FN(140c61d60);
-    hkDataWorldDict__ObjectTracker* a1 = this;
-    Opaque_140c61d60_v4* classObj = (Opaque_140c61d60_v4*)(*(void*(__fastcall**)(char*))(*(void***)a2 + 2))(a2);  // src: GUESS (confidence: low)
+    hkDataWorldDict__ObjectTracker* trackerObj = this;
+    Opaque_140c61d60_v4* classObj = (Opaque_140c61d60_v4*)(*(void*(__fastcall**)(char*))(*(void***)classRef + 2))(classRef);  // src: GUESS (confidence: low)
     Opaque_140c61d60_key* key;
     if (classObj)
-        key = (Opaque_140c61d60_key*)hkCachedHashMap_getWithDefault(&a1->classes, classObj, 0);
+        key = (Opaque_140c61d60_key*)hkCachedHashMap_getWithDefault(&trackerObj->classes, classObj, 0);
     else
         key = 0;
 
-    int idx = ((int (*)(char* a, char* b))hkSerializeMultiMap_getFirstIndex_60ad0)((char*)&a1->subclasses, a2);
+    int idx = ((int (*)(char* a, char* b))hkSerializeMultiMap_getFirstIndex_60ad0)((char*)&trackerObj->subclasses, classRef);
     if (idx != -1) {
         do {
-            char* table = (char*)a1->subclasses;
+            char* table = (char*)trackerObj->subclasses;
             intptr_t slot = (intptr_t)idx * 2;
-            hkDataWorldDict_ObjectTracker_removeClassContent(a1, *(char**)(table + slot * 8));
-            table = (char*)a1->subclasses;
+            hkDataWorldDict_ObjectTracker_removeClassContent(trackerObj, *(char**)(table + slot * 8));
+            table = (char*)trackerObj->subclasses;
             idx = *(int*)(table + slot * 8 + 8);
         } while (idx != -1);
     }
 
-    long long* mapPtr = &a1->objectsFromClass;
+    long long* mapPtr = &trackerObj->objectsFromClass;
     int cur = sub_140c60af0((char*)mapPtr, (char*)key);
     if (cur != -1) {
         ArrData_140c61d60 arr;
@@ -248,8 +250,8 @@ void hkDataWorldDict__ObjectTracker::removeClassContent(char* a2) {
             do {
                 Opaque_140c61d60_data* data = (Opaque_140c61d60_data*)arr.data;
                 Struct_140c61d60_obj* obj = (Struct_140c61d60_obj*)*(char**)((char*)data + off);
-                if ((char*)a1->topLevelObject == (char*)obj)
-                    a1->topLevelObject = 0;
+                if ((char*)trackerObj->topLevelObject == (char*)obj)
+                    trackerObj->topLevelObject = 0;
                 obj = (Struct_140c61d60_obj*)*(char**)((char*)data + off);
                 if (obj->unk0A > 0) {
                     void* stream[4];
@@ -260,11 +262,11 @@ void hkDataWorldDict__ObjectTracker::removeClassContent(char* a2) {
                     Struct_140c61d60_item2* item2 = (Struct_140c61d60_item2*)*(char**)((char*)arr.data + off);
                     unsigned int refCnt = (unsigned int)(int)(int16_t)item2->unk0A;
                     const char* clsName = (*(const char*(__fastcall**)(void*))(*(void***)cls + 2))(cls);
-                    Opaque_140c61d60_s1* s1 = (Opaque_140c61d60_s1*)hkOstream_write_char_const((char*)stream, "The object of class ");
-                    Opaque_140c61d60_s2* s2 = (Opaque_140c61d60_s2*)hkOstream_write_char_const((char*)s1, clsName);
-                    Opaque_140c61d60_s3* s3 = (Opaque_140c61d60_s3*)hkOstream_write_char_const((char*)s2, " is about to be removed and all references to it will be invalid.\nHowever, the object is referenced (");
-                    Opaque_140c61d60_s4* s4 = (Opaque_140c61d60_s4*)hkOstream_write_int((char*)s3, refCnt);
-                    hkOstream_write_char_const((char*)s4, ") from outside the world and it will lead to unexpected behavior or crash.");
+                    Opaque_140c61d60_s1* messageStart = (Opaque_140c61d60_s1*)hkOstream_write_char_const((char*)stream, "The object of class ");
+                    Opaque_140c61d60_s2* messageClass = (Opaque_140c61d60_s2*)hkOstream_write_char_const((char*)messageStart, clsName);
+                    Opaque_140c61d60_s3* messageTail = (Opaque_140c61d60_s3*)hkOstream_write_char_const((char*)messageClass, " is about to be removed and all references to it will be invalid.\nHowever, the object is referenced (");
+                    Opaque_140c61d60_s4* messageCount = (Opaque_140c61d60_s4*)hkOstream_write_int((char*)messageTail, refCnt);
+                    hkOstream_write_char_const((char*)messageCount, ") from outside the world and it will lead to unexpected behavior or crash.");
                     (*(void(__fastcall**)(void*, int, unsigned int, char*, const char*, int))(*(void***)hkSingleton_hkError_s_instance + 3))(
                         hkSingleton_hkError_s_instance,
                         1,
@@ -360,7 +362,7 @@ LABEL_8:
 __int64 hkDataWorldDict__ObjectTracker::retrackRenamedClass(__int64 oldName /* name src: FO4_PDB */, __int64 newName /* name src: FO4_PDB */) {
     SKD_FN(140c627c0);
     hkDataWorldDict__ObjectTracker* object /* src: GUESS (low) */ = this;
-    __int64 v3 = 0;
+    __int64 internedName = 0;
     __int64 trackedClass;
     Struct_140c627c0_v8* typeNode;
     if (oldName)
@@ -368,20 +370,20 @@ __int64 hkDataWorldDict__ObjectTracker::retrackRenamedClass(__int64 oldName /* n
     else
         trackedClass = 0;
     if (newName) {
-        v3 = (__int64)hkCachedHashMap_getWithDefault(&object->interns, (void*)newName, 0);
-        if (!v3) {
-            v3 = (__int64)hkString_strDup_a5e80((void*)newName);
-            hkCachedHashMap_insert_b5b10(&object->interns, (const char*)v3, (void*)v3);
+        internedName = (__int64)hkCachedHashMap_getWithDefault(&object->interns, (void*)newName, 0);
+        if (!internedName) {
+            internedName = (__int64)hkString_strDup_a5e80((void*)newName);
+            hkCachedHashMap_insert_b5b10(&object->interns, (const char*)internedName, (void*)internedName);
         }
     }
-    if (oldName != v3) {
+    if (oldName != internedName) {
         typeNode = (Struct_140c627c0_v8*)hkCachedHashMap_getWithDefault(&object->classWrappers, (void*)oldName, 0);
         hkCachedHashMap_remove_b5d60(&object->classWrappers, (const char*)oldName);
-        typeNode->unk10 = v3;
-        hkCachedHashMap_insert_b5b10(&object->classWrappers, (const char*)v3, typeNode);
+        typeNode->unk10 = internedName;
+        hkCachedHashMap_insert_b5b10(&object->classWrappers, (const char*)internedName, typeNode);
     }
     hkCachedHashMap_remove_b5d60(&object->classes, (const char*)oldName);
-    return ((__int64 (*)(void*, void*, void*))hkCachedHashMap_insert_b5b10)(&object->classes, (void*)v3, (void*)trackedClass);
+    return ((__int64 (*)(void*, void*, void*))hkCachedHashMap_insert_b5b10)(&object->classes, (void*)internedName, (void*)trackedClass);
 }
 
 // sub_140c628b0  name: hkDataWorldDict::ObjectTracker::retractCastedObject  // src: FO4_PDB (hkDataWorldDict::ObjectTracker::retractCastedObject, loose hash (mnemonics + operand kinds), unique on both sides)
@@ -389,20 +391,20 @@ __int64 hkDataWorldDict__ObjectTracker::retrackRenamedClass(__int64 oldName /* n
 // sub_140c628b0: keyed lookup in the table at this+0x50 (16-byte entries); on a match, erase via sub_140c61c00 and call sub_140c61700.
 int hkDataWorldDict__ObjectTracker::retractCastedObject(char* obj /* name src: FO4_PDB */, unsigned long long newClass /* name src: FO4_PDB */) {
     SKD_FN(140c628b0);
-    hkDataWorldDict__ObjectTracker* a1 = this;
+    hkDataWorldDict__ObjectTracker* trackerObj = this;
     Opaque_140c628b0_v9* object;
-    char* unk50 = (char*)&a1->objectsFromClass;
-    unsigned long long v6 = (unsigned long long)((hkDataObjectDict*)obj)->getClass();
-    int result = ((int (*)(char*, unsigned long long))sub_140c60af0)(unk50, v6);
+    char* unk50 = (char*)&trackerObj->objectsFromClass;
+    unsigned long long classKey = (unsigned long long)((hkDataObjectDict*)obj)->getClass();
+    int result = ((int (*)(char*, unsigned long long))sub_140c60af0)(unk50, classKey);
     long long entryOffset = 0;
-    for (; v6; result = *(int*)(*(char**)unk50 + 8 * entryOffset + 8)) {
+    for (; classKey; result = *(int*)(*(char**)unk50 + 8 * entryOffset + 8)) {
         if (result == -1)
             break;
         entryOffset = 2LL * result;
         if (obj == *(void**)(*(char**)unk50 + 0x10LL * result)) {
-            hkSerializeMultiMap_removeByIndex_61c00(unk50, v6, result);
+            hkSerializeMultiMap_removeByIndex_61c00(unk50, classKey, result);
             hkSerializeMultiMap_insert_61700(unk50, newClass, &object);
-            v6 = 0;
+            classKey = 0;
         }
     }
     return result;

@@ -53,7 +53,7 @@ struct NiStandardAllocator : public NiAllocator {
     SKD_METHOD void* ReallocateExternal(void* memory /* src: GUESS (medium) */, unsigned long long* size /* src: GUESS (high) */, unsigned char* align /* src: GUESS (high) */, int kind /* src: GUESS (low) */); // sub_140eafb80
     SKD_METHOD void* InitStaticBlockPool();             // sub_140eafc50
     SKD_METHOD void FreeStaticPoolBlock();              // sub_140eafcd0
-    SKD_METHOD void Deallocate_140eaf820(unsigned char* a2, unsigned int allocType /* src: GUESS (medium) */, unsigned long long a4); // sub_140eaf820
+    SKD_METHOD void Deallocate_140eaf820(unsigned char* block /* src: GUESS (high) */, unsigned int allocType /* src: GUESS (medium) */, unsigned long long blockSize /* src: GUESS (high) */); // sub_140eaf820
 };
 
 static_assert(sizeof(NiStandardAllocator) == 0x8, "NiStandardAllocator layout");

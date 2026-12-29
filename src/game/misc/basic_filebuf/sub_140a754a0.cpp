@@ -92,6 +92,7 @@ struct LocalString {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140a754a0(std::basic_streambuf<char, std::char_traits<char>>* self) {
     if (self->gptr()) {
         char* end = self->egptr();
@@ -106,9 +107,9 @@ extern "C" int sub_140a754a0(std::basic_streambuf<char, std::char_traits<char>>*
     }
 
     if (self->eback() == (char*)&base->unk70) {
-        Opaque_140a754a0_p1* p1 = (Opaque_140a754a0_p1*)base->unk88;
-        Opaque_140a754a0_p2* p2 = (Opaque_140a754a0_p2*)base->unk90;
-        self->setg((char*)p1, (char*)p1, (char*)p2);
+        Opaque_140a754a0_p1* bufferBegin = (Opaque_140a754a0_p1*)base->unk88;
+        Opaque_140a754a0_p2* bufferEnd = (Opaque_140a754a0_p2*)base->unk90;
+        self->setg((char*)bufferBegin, (char*)bufferBegin, (char*)bufferEnd);
     }
 
     if (!base->unk68) {

@@ -262,78 +262,79 @@ void AIProcess::UpdateMiddleHighTargetLocation() {
 }
 
 // sub_1406f1bf0  name: AIProcess::ProcessSandman  // src: FO4_PDB (?ProcessSandman@AIProcess@@QEAAXPEAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406f1bf0: AI/package target handle resolution and movement dispatch
-void AIProcess::ProcessSandman(Actor* a2 /* src: GUESS (medium) */) {
+void AIProcess::ProcessSandman(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(1406f1bf0);
     AIProcess* const self_ = this;
     if (!self_->high)
         return;
 
-    if ((*(unsigned char*)&a2->actorState2.weaponState & 0xE0) != 0) {
-        a2->DrawWeaponMagicHands(0);
+    if ((*(unsigned char*)&actor->actorState2.weaponState & 0xE0) != 0) {
+        actor->DrawWeaponMagicHands(0);
         return;
     }
 
     TESPackage* runningPackage = self_->GetPackageThatIsRunning();  // src: GUESS (low)
     TESObjectREFR* slot;  // src: GUESS (medium) (target handle lookup result)
     RefGuard_1406f1bf0 g((unsigned*)&this->target, (char**)&slot);
-    TESObjectREFR* v5 = (TESObjectREFR*)g.held;  // src: GUESS (medium)
-    if (!v5) {
+    TESObjectREFR* pickedRef = (TESObjectREFR*)g.held;  // src: GUESS (medium)
+    if (!pickedRef) {
         // Handle was empty; re-resolve it once before giving up
-        self_->SetTargetForPackage(a2);
+        self_->SetTargetForPackage(actor);
         BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (char**)&slot);
-        v5 = slot;
-        g.held = (char*)v5;
+        pickedRef = slot;
+        g.held = (char*)pickedRef;
     }
 
-    if (v5 && (v5->formFlags & 0x820) == 0 &&
-        !v5->IsDead(0)) {
-        Actor* v6 = nullptr;  // src: GUESS (low)
-        if (v5->formType == 0x3E)
-            v6 = (Actor*)v5;
+    if (pickedRef && (pickedRef->formFlags & 0x820) == 0 &&
+        !pickedRef->IsDead(0)) {
+        Actor* targetActor = nullptr;  // src: GUESS (low)
+        if (pickedRef->formType == 0x3E)
+            targetActor = (Actor*)pickedRef;
 
-        float v7 = 0.0f;  // src: GUESS (low)
+        float furnitureDistSq = 0.0f;  // src: GUESS (low)
         unsigned tmp1;  // src: GUESS (low)
         if (*AIProcess_GetOccupiedFurniture(self_, &tmp1) != BSUntypedPointerHandle_16_10_hNull) {
-            v7 = TESObjectREFR_GetDistanceSqFromPoint((char*)a2, (char*)&self_->middleHigh->furniturePathPoint);
+            furnitureDistSq = TESObjectREFR_GetDistanceSqFromPoint((char*)actor, (char*)&self_->middleHigh->furniturePathPoint);
         }
 
-        if (!(v7 > kFloat_1600) && AIProcess_GetCurrentActionComplete((char*)this)) {
-            HighProcessData* v8 = self_->high;
-            if (v8 && v8->pickNewIdle != 0) {
-                self_->AddToProcedureIndexRunning(a2, 1);
+        if (!(furnitureDistSq > kFloat_1600) && AIProcess_GetCurrentActionComplete((char*)this)) {
+            HighProcessData* highPtr = self_->high;
+            if (highPtr && highPtr->pickNewIdle != 0) {
+                self_->AddToProcedureIndexRunning(actor, 1);
                 AIProcess_SetTargetActivated((char*)this, true);
-                if ((void*)a2 == TESObjectREFR_pPlayerRefr) {
+                if ((void*)actor == TESObjectREFR_pPlayerRefr) {
                     g_pPlayer->SetAIDriven(0);
                 }
-                sub_1406f1f50(this, v6);
-                AIProcess_ClearFurniture((long long)a2->currentProcess, (long long)g_pPlayer);
-                v6->EndInterruptPackage(0);
+                sub_1406f1f50(this, targetActor);
+                AIProcess_ClearFurniture((long long)actor->currentProcess, (long long)g_pPlayer);
+                targetActor->EndInterruptPackage(0);
             }
         } else {
             unsigned tmp2;  // src: GUESS (low)
             if (*AIProcess_GetOccupiedFurniture(self_, &tmp2) == BSUntypedPointerHandle_16_10_hNull) {
-                self_->SetupSpecialIdle(a2, 0x40, 0, 1, 0, 0);
+                self_->SetupSpecialIdle(actor, 0x40, 0, 1, 0, 0);
             } else {
                 float* middlePos = (float*)&self_->middleHigh->furniturePathPoint;  // src: GUESS (medium)
                 if (NiPoint3_ZERO == middlePos[0] && g_HighProcessData_ctor_float == middlePos[1] && g_HighProcessData_ctor_float_2 == middlePos[2]) {
-                    AIProcess_CalculateFurnitureEntryPointandAnimation((AIProcess*)(*(long long*)&a2->currentProcess), (long long*)a2);
-                } else if ((void*)a2 != g_pPlayer) {
-                    TESWorldSpace* v12 = runningPackage->GetLocationWorld(a2, 0, 0);  // src: GUESS (low)
-                    TESObjectCELL* v13 = runningPackage->GetLocationCell(a2, 0, 0);  // src: GUESS (low)
-                    Actor_SetPathfindingGoal_a57e0(a2, &self_->middleHigh->furniturePathPoint, v13, v12, kFloat_40, nullptr);
+                    AIProcess_CalculateFurnitureEntryPointandAnimation((AIProcess*)(*(long long*)&actor->currentProcess), (long long*)actor);
+                } else if ((void*)actor != g_pPlayer) {
+                    TESWorldSpace* walkWorld = runningPackage->GetLocationWorld(actor, 0, 0);  // src: GUESS (low)
+                    TESObjectCELL* walkCell = runningPackage->GetLocationCell(actor, 0, 0);  // src: GUESS (low)
+                    Actor_SetPathfindingGoal_a57e0(actor, &self_->middleHigh->furniturePathPoint, walkCell, walkWorld, kFloat_40, nullptr);
                 } else {
-                    (*(const Actor_vtbl**)(a2))->SetPosition(a2, middlePos, true);
-                    a2->SetHeading((*(float*)&self_->middleHigh->currentFurnitureSubgraphID));
-                    self_->SetupSpecialIdle(a2, 0x40, 0, 1, 0, 0);
+                    (*(const Actor_vtbl**)(actor))->SetPosition(actor, middlePos, true);
+                    actor->SetHeading((*(float*)&self_->middleHigh->currentFurnitureSubgraphID));
+                    self_->SetupSpecialIdle(actor, 0x40, 0, 1, 0, 0);
                     AIProcess_SetCurrentActionComplete((char*)this, true);
                 }
             }
         }
     } else {
         g_pPlayer->StopInteractingQuick(1);
-        self_->AddToProcedureIndexRunning(a2, 1);
-        AIProcess_SetRunOncePackage((char*)a2->currentProcess, nullptr, g_pPlayer);
+        self_->AddToProcedureIndexRunning(actor, 1);
+        AIProcess_SetRunOncePackage((char*)actor->currentProcess, nullptr, g_pPlayer);
         g_pPlayer->SetAIDriven(0);
     }
 }

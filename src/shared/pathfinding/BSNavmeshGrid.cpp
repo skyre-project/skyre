@@ -363,28 +363,29 @@ void* BSNavmeshGrid::Construct_1411dd1c0() {
 }
 
 // sub_1411de020  name: BSNavmeshGrid::BSGrid_QueryRectUniqueIds  // src: GUESS (confidence: low) (gathers u16 ids from grid cells overlapped by a rectangle, sorts, then dedupes the scrap array)
-// Grid query: collects the u16 ids stored in every grid cell overlapped by the rectangle p1..p2 into the
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Grid query: collects the u16 ids stored in every grid cell overlapped by the rectangle rectMin..p2 into the
 // scrap array `out` (u16 elements), sorts it, then removes duplicates (swap-remove from the back).
 // grid = {u32 stride, f32 cellW, f32 cellH, f32 minX, f32 minY, ..., +0x28 cells (0x18 each: u16* ids, ..., u32 count at +0x10)}.
-void BSNavmeshGrid::BSGrid_QueryRectUniqueIds(float* p1 /* src: GUESS (medium) */, float* p2 /* src: GUESS (medium) */, BSGridIdArray* out /* src: GUESS (medium) */) {
+void BSNavmeshGrid::BSGrid_QueryRectUniqueIds(float* rectMin /* src: GUESS (medium) */, float* rectMax /* src: GUESS (medium) */, BSGridIdArray* out /* src: GUESS (medium) */) {
     SKD_FN(1411de020);
     float minX = ((clib::BSNavmeshGrid*)this)->gridBoundsMin.x;  // src: GUESS (medium)
     float invW = *(float*)kFloat_1_copy10 / ((clib::BSNavmeshGrid*)this)->columnSectionLen;  // src: GUESS (medium)
-    float fx1 = floorLike_1411de020((p1[0] - minX) * invW);  // src: GUESS (medium)
-    int col1 = fx1;  // src: GUESS (medium)
+    float minColFloat = floorLike_1411de020((rectMin[0] - minX) * invW);  // src: GUESS (medium)
+    int col1 = minColFloat;  // src: GUESS (medium)
     float minY = ((clib::BSNavmeshGrid*)this)->gridBoundsMin.y;  // src: GUESS (medium)
     float invH = *(float*)kFloat_1_copy10 / ((clib::BSNavmeshGrid*)this)->rowSectionLen;  // src: GUESS (medium)
-    float fy1 = floorLike_1411de020((p1[1] - minY) * invH);  // src: GUESS (medium)
-    int row1 = fy1;  // src: GUESS (medium)
+    float minRowFloat = floorLike_1411de020((rectMin[1] - minY) * invH);  // src: GUESS (medium)
+    int row1 = minRowFloat;  // src: GUESS (medium)
     int maxIdx = (int)(((clib::BSNavmeshGrid*)this)->gridSize) - 1;  // src: GUESS (medium)
     row1 = clampIdx(row1, maxIdx);
     col1 = clampIdx(col1, maxIdx);
-    float dx2 = p2[0] - minX;  // src: GUESS (medium)
-    float dy2 = p2[1] - minY;  // src: GUESS (medium)
-    float fx2 = floorLike_1411de020(invW * dx2);  // src: GUESS (medium)
-    float fy2 = floorLike_1411de020(invH * dy2);  // src: GUESS (medium)
-    int col2 = fx2;  // src: GUESS (medium)
-    int row2 = fy2;  // src: GUESS (medium)
+    float relMaxX = rectMax[0] - minX;  // src: GUESS (medium)
+    float relMaxY = rectMax[1] - minY;  // src: GUESS (medium)
+    float maxColFloat = floorLike_1411de020(invW * relMaxX);  // src: GUESS (medium)
+    float maxRowFloat = floorLike_1411de020(invH * relMaxY);  // src: GUESS (medium)
+    int col2 = maxColFloat;  // src: GUESS (medium)
+    int row2 = maxRowFloat;  // src: GUESS (medium)
     row2 = clampIdx(row2, maxIdx);
     col2 = clampIdx(col2, maxIdx);
 

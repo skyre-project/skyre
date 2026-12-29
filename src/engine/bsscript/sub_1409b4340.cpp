@@ -67,8 +67,8 @@ extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void ReleaseRefCountedObject_b90e0(void* p);  // 1409b90e0
 
-extern "C" __int64 sub_1409b4340(Struct_1409b4340_a1* a1, unsigned int key /* src: GUESS (medium) */, int a3, __int64 outFirst /* src: GUESS (low) */, __int64 outSecond /* src: GUESS (low) */) {
-    int keyCopy = a3;  // src: GUESS (low)
+extern "C" __int64 sub_1409b4340(Struct_1409b4340_a1* table /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */, int subKey /* src: GUESS (medium) */, __int64 outFirst /* src: GUESS (low) */, __int64 outSecond /* src: GUESS (low) */) {
+    int keyCopy = subKey;  // src: GUESS (low)
     // splitlocal_fix: retail stack record rsp+0x20..0x38 {foundRecord +0x0, lockSlot +0x8, entryRef +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v22[0x0 + 0x20];
     using slf_v22_t0 = __int64;
@@ -80,19 +80,19 @@ extern "C" __int64 sub_1409b4340(Struct_1409b4340_a1* a1, unsigned int key /* sr
     using slf_v22_t2 = volatile signed __int32*;
     slf_v22_t2& entryRef = *reinterpret_cast<slf_v22_t2*>(slf_v22 + 0x0 + 0x10);  // src: GUESS (medium)
     static_assert(sizeof(slf_v22_t2) <= 0x8, "splitlocal_fix: entryRef overruns its retail slot");
-    lockSlot = (char*)&a1->unkA0;
+    lockSlot = (char*)&table->unkA0;
     Struct_1409b4340_lockPtr* lockPtr = (Struct_1409b4340_lockPtr*)lockSlot;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)lockSlot, 0);
     volatile Struct_1409b4340_entry* entry = nullptr;  // src: GUESS (medium)
     entryRef = nullptr;
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
-    char* buckets = (char*)a1->unk98;  // src: GUESS (medium)
+    char* buckets = (char*)table->unk98;  // src: GUESS (medium)
     bool hit = false;  // src: GUESS (medium)
     if (buckets) {
-        Struct_1409b4340_node* node = &((Struct_1409b4340_node*)buckets)[(unsigned long long)(hash & (a1->unk7C - 1))];  // src: GUESS (medium)
+        Struct_1409b4340_node* node = &((Struct_1409b4340_node*)buckets)[(unsigned long long)(hash & (table->unk7C - 1))];  // src: GUESS (medium)
         bool i = (node->unk10 == nullptr);
-        for (; !i; i = ((char*)node == (char*)a1->unk88)) {
+        for (; !i; i = ((char*)node == (char*)table->unk88)) {
             if (node->unk00 == key) {
                 volatile signed __int32* refCount = (volatile int*)node->unk08;  // src: GUESS (medium)
                 if (!refCount)

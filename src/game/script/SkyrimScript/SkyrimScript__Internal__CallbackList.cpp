@@ -488,6 +488,7 @@ bool SkyrimScript__Internal__CallbackList::Load(char* predicate /* src: GUESS (l
 }
 
 // sub_1409ae1c0  name: BSScript::Internal::LoadStreamedEntryTables  // src: GUESS (confidence: low) (reads a name string, then two refcounted entry lists from a stream into target arrays and a map)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409ae1c0: deserializes two lists of refcounted entries from a stream into an array and a map
 unsigned char SkyrimScript__Internal__CallbackList::LoadStreamedEntryTables(void* reader /* src: GUESS (medium) */, char* stream /* src: GUESS (medium) */) {
     SKD_FN(1409ae1c0);
@@ -501,25 +502,25 @@ unsigned char SkyrimScript__Internal__CallbackList::LoadStreamedEntryTables(void
         ok = true;
     }
 
-    Ptr1 sp1;
+    Ptr1 listEntry;
     unsigned int listIdx = 0;  // src: GUESS (medium)
     if (entryCount > 0) {
         while (ok) {
-            Item1* n1 = new Item1();
-            sp1.reset(n1);
+            Item1* newItem = new Item1();
+            listEntry.reset(newItem);
 
-            if (!read_u32(stream, &sp1.p->f4) || !read_u32(stream, &sp1.p->f8)) {
+            if (!read_u32(stream, &listEntry.p->f4) || !read_u32(stream, &listEntry.p->f8)) {
                 ok = false;
             } else {
                 ok = true;
             }
 
             RefObj* newObj = (RefObj*)((SkyrimVM*)GameVM_pInstance)->impl;
-            RefObj* oldObj = sp1.p->obj;
+            RefObj* oldObj = listEntry.p->obj;
             if (newObj != oldObj) {
                 if (newObj)
                     _InterlockedIncrement(&newObj->rc);
-                sp1.p->obj = newObj;
+                listEntry.p->obj = newObj;
                 if (oldObj && _InterlockedExchangeAdd(&oldObj->rc, -1) == 1) {
                     ((PolymorphicObject*)oldObj)->DeletingDtor(1);
                 }
@@ -530,7 +531,7 @@ unsigned char SkyrimScript__Internal__CallbackList::LoadStreamedEntryTables(void
                 unsigned int slot = BSTArrayBase_AddUninitialized(&this->pendingLatentReturns.size, &allocFunc, this->pendingLatentReturns.capacity, 8);  // src: GUESS (medium)
                 if (slot != 0xFFFFFFFF) {
                     Item1** items = (Item1**)this->pendingLatentReturns.data;  // src: GUESS (medium)
-                    Item1* item = sp1.p;  // src: GUESS (medium)
+                    Item1* item = listEntry.p;  // src: GUESS (medium)
                     items[slot] = item;
                     if (item)
                         _InterlockedIncrement(&item->rc);
@@ -552,40 +553,40 @@ after_loop1:
     }
 
 start_loop2:
-    Ptr2 sp2;
+    Ptr2 mapEntry;
     Item2* cur2 = nullptr;
     if (entryCount > 0) {
         do {
             if (!ok)
                 break;
 
-            Item2* n2 = new Item2(this->formID, (void* const*)&this->eventName);
-            if (n2 != cur2) {
+            Item2* newMapItem = new Item2(this->formID, (void* const*)&this->eventName);
+            if (newMapItem != cur2) {
                 Item2* old2 = cur2;
-                if (n2)
-                    _InterlockedIncrement(&n2->rc);
-                cur2 = n2;
-                sp2.p = n2;
+                if (newMapItem)
+                    _InterlockedIncrement(&newMapItem->rc);
+                cur2 = newMapItem;
+                mapEntry.p = newMapItem;
                 if (old2) {
                     if (_InterlockedExchangeAdd(&old2->rc, -1) == 1) {
                         BSFixedString_Release((clib::BSFixedString*)(&old2->f18));
                         operator_delete_sized(old2, 0x20);
                     }
-                    cur2 = sp2.p;
+                    cur2 = mapEntry.p;
                 }
             }
 
             typedef bool(__fastcall * VFn18)(void*, char*, uint64_t*);
-            VFn18 fn18 = *(VFn18*)(*(char**)reader + 0x18);
-            ok = fn18(reader, stream, &cur2->f8);
+            VFn18 readEntry = *(VFn18*)(*(char**)reader + 0x18);
+            ok = readEntry(reader, stream, &cur2->f8);
             if (ok) {
                 unsigned long long key = cur2->f8;  // src: GUESS (medium)
                 char discard;  // src: GUESS (low)
-                BSTScrapHashMap_Insert_b0ae0((Map*)((char*)SCATTER_BODY(&this->registeredHandles)), &key, (volatile long**)&sp2.p, &discard);
+                BSTScrapHashMap_Insert_b0ae0((Map*)((char*)SCATTER_BODY(&this->registeredHandles)), &key, (volatile long**)&mapEntry.p, &discard);
                 SkyrimScript__HandlePolicy* notifier = this->handlePolicy;  // src: GUESS (low)
                 typedef void(__fastcall * VFn48)(void*, uint64_t);
-                VFn48 fn48 = *(VFn48*)(*(char**)notifier + 0x48);
-                fn48(notifier, cur2->f8);
+                VFn48 onInserted = *(VFn48*)(*(char**)notifier + 0x48);
+                onInserted(notifier, cur2->f8);
             }
             ++mapIdx;
         } while (mapIdx < entryCount);

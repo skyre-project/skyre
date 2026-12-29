@@ -307,6 +307,7 @@ float BGSStoryManagerQuestNode::GetPerQuestHoursUntilReset(TESQuest* key /* src:
 }
 
 // sub_1405383b0  name: BGSStoryManagerQuestNode::ClearData  // src: COMMONLIB (vtable slot 0x5: void ClearData() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405383b0: clear active array and reset entry pools on object
 void BGSStoryManagerQuestNode::ClearData() {
     SKD_FN(1405383b0);
@@ -317,18 +318,18 @@ void BGSStoryManagerQuestNode::ClearData() {
         this->quests.size = 0;
     }
 
-    PoolEntry* p1 = (PoolEntry*)this->perQuestHoursUntilReset.entries;  // src: GUESS (medium)
+    PoolEntry* perQuestHoursPool = (PoolEntry*)this->perQuestHoursUntilReset.entries;  // src: GUESS (medium)
     uint32_t count1;  // src: GUESS (medium)
-    if (p1) {
+    if (perQuestHoursPool) {
         count1 = this->perQuestHoursUntilReset.capacity;
         if (count1) {
             do {
                 --count1;
-                if (p1->f10) {
-                    ((void (*)(PoolEntry*, uint64_t*))EmptyFunction_39a00)(p1, &p1->f8);
-                    p1->f10 = 0;
+                if (perQuestHoursPool->f10) {
+                    ((void (*)(PoolEntry*, uint64_t*))EmptyFunction_39a00)(perQuestHoursPool, &perQuestHoursPool->f8);
+                    perQuestHoursPool->f10 = 0;
                 }
-                ++p1;
+                ++perQuestHoursPool;
             } while (count1);
             count1 = this->perQuestHoursUntilReset.capacity;
         }
@@ -339,17 +340,17 @@ void BGSStoryManagerQuestNode::ClearData() {
     this->perQuestHoursUntilReset.free = count1;
     this->perQuestHoursUntilReset.good = count1;
 
-    PoolEntry* p2 = (PoolEntry*)this->perQuestFlags.entries;  // src: GUESS (medium)
-    if (p2) {
+    PoolEntry* perQuestFlagPool = (PoolEntry*)this->perQuestFlags.entries;  // src: GUESS (medium)
+    if (perQuestFlagPool) {
         uint32_t count2 = this->perQuestFlags.capacity;  // src: GUESS (medium)
         if (count2) {
             do {
                 --count2;
-                if (p2->f10) {
-                    ((void (*)(PoolEntry*, uint64_t*))EmptyFunction_399f0)(p2, &p2->f8);
-                    p2->f10 = 0;
+                if (perQuestFlagPool->f10) {
+                    ((void (*)(PoolEntry*, uint64_t*))EmptyFunction_399f0)(perQuestFlagPool, &perQuestFlagPool->f8);
+                    perQuestFlagPool->f10 = 0;
                 }
-                ++p2;
+                ++perQuestFlagPool;
             } while (count2);
             count2 = this->perQuestFlags.capacity;
         }
@@ -474,10 +475,10 @@ unsigned BGSStoryManagerQuestNode::InitItemImpl_140538710() {
 }
 
 // sub_140538c20  name: BGSStoryManagerQuestNode::AcceptVisitor  // src: COMMONLIB (vtable slot 0x3e: BGSStoryManagerTreeVisitor::VisitControl AcceptVisitor(BGSStoryManagerTreeVisitor& a_visitor) override)
-// sub_140538c20: tail-calls a2->vfunc[2](a2, a1, 1) (arguments swapped, third = true).
-long long BGSStoryManagerQuestNode::AcceptVisitor(BGSStoryManagerQuestFinder* a2) {
+// sub_140538c20: tail-calls visitor->vfunc[2](visitor, a1, 1) (arguments swapped, third = true).
+long long BGSStoryManagerQuestNode::AcceptVisitor(BGSStoryManagerQuestFinder* visitor /* src: GUESS (high) */) {
     SKD_FN(140538c20);
-    return ((long long (*)(void*, void*, bool))(*(const BGSStoryManagerTreeVisitor_vtbl**)a2)->VisitQuestNode)(a2, this, true);  // class: GUESS (confidence: medium) (read, not recorded)
+    return ((long long (*)(void*, void*, bool))(*(const BGSStoryManagerTreeVisitor_vtbl**)visitor)->VisitQuestNode)(visitor, this, true);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // sub_140539050  name: BGSStoryManagerQuestNode::SaveGame  // src: COMMONLIB (vtable slot 0xe: void SaveGame(BGSSaveFormBuffer* a_buf) override)

@@ -5,6 +5,7 @@
 
 extern "C" char hkString_toLower(unsigned int c);  // 140aa5790
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140aa59b0(char* str1 /* src: GUESS (medium) */, char* str2 /* src: GUESS (medium) */, int maxLen /* src: GUESS (high) */) {
     s64 limit = maxLen;  // src: GUESS (medium)
     // Offset from str2 to str1, so one index walks both strings.
@@ -12,16 +13,16 @@ extern "C" int sub_140aa59b0(char* str1 /* src: GUESS (medium) */, char* str2 /*
     char* cur = str2;  // src: GUESS (medium)
     unsigned long long negBase = 0ULL - (unsigned long long)(uintptr_t)str2;  // src: GUESS (low)
     for (;;) {
-        unsigned int c1 = (unsigned char)cur[delta];  // src: GUESS (medium)
-        if (!(unsigned char)c1 && !*cur)
+        unsigned int leftChar = (unsigned char)cur[delta];  // src: GUESS (medium)
+        if (!(unsigned char)leftChar && !*cur)
             break;
         if ((long long)((uintptr_t)cur + negBase) >= limit)
             break;
-        char t1 = hkString_toLower(c1);  // src: GUESS (medium)
-        char t2 = hkString_toLower((unsigned char)*cur);  // src: GUESS (medium)
-        if (t1 < t2)
+        char leftLower = hkString_toLower(leftChar);  // src: GUESS (medium)
+        char rightLower = hkString_toLower((unsigned char)*cur);  // src: GUESS (medium)
+        if (leftLower < rightLower)
             return -1;
-        if (t1 > t2)
+        if (leftLower > rightLower)
             return 1;
         ++cur;
     }

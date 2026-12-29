@@ -632,9 +632,9 @@ void BGSPackageDataList::SaveGameAllData(BGSSaveGameBuffer* buf /* src: GUESS (m
 
 // sub_14044c6e0  name: BGSPackageDataList::LoadGame  // src: LE_MAP (?LoadGame@BGSPackageDataList@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14044c6e0: loads factory-created entries from a BGSLoadGameBuffer into a keyed array
-void BGSPackageDataList::LoadGame(BGSLoadGameBuffer* a2) {
+void BGSPackageDataList::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (high) */) {
     SKD_FN(14044c6e0);
-    unsigned int total = a2->ReadVarCount();
+    unsigned int total = loadBuffer->ReadVarCount();
     if (!total)
         return;
 
@@ -644,8 +644,8 @@ void BGSPackageDataList::LoadGame(BGSLoadGameBuffer* a2) {
     for (u64 rem = total; rem; --rem) {
         FixedStr name;
         unsigned char keyByte;
-        a2->LoadDataEndian(&keyByte, 1);
-        a2->LoadStringA_140637c30(&name.data);
+        loadBuffer->LoadDataEndian(&keyByte, 1);
+        loadBuffer->LoadStringA_140637c30(&name.data);
 
         IPackageData* obj = nullptr;
 
@@ -685,7 +685,7 @@ void BGSPackageDataList::LoadGame(BGSLoadGameBuffer* a2) {
             }
         }
     not_found:
-        obj->LoadBuffer(a2);
+        obj->LoadBuffer(loadBuffer);
 
         unsigned char k = keyByte;
         bool replaced = false;

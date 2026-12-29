@@ -227,20 +227,21 @@ struct ListHead {
 }
 
 // sub_14023d080  name: InventoryChanges::CreateCopyofList  // src: LE_MAP (?CreateCopyofList@InventoryChanges@@QAEXPAV1@PAVTESObjectREFR@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 16.4, gap 11.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14023d080: merges/transfers inventory entry changes into a target InventoryChanges object
 // Draft fk06 (2026-11-26) read against the retail asm section by section (allocation sizes 0x10 / 0x18 / 0x20, the found-entry
 // paths incl. the reference the original never releases at +0x51e, the extra-list prepend, the merchant-list loop); semdiff clean. It was a trap stub: the
 // barter menu showed the vendor with no items and 0 gold (bart1).
-void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* a3, char a4) {
+void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /* src: GUESS (medium) */, char skipQuestItems /* src: GUESS (medium) */) {
     SKD_FN(14023d080);
-    Struct_14023d080* a1 = (Struct_14023d080*)this;
-    Changes* a2 = (Changes*)a2__p;
+    Struct_14023d080* srcChanges = (Struct_14023d080*)this;
+    Changes* destChanges = (Changes*)a2__p;
     TagScope tagGuard(0x62);
 
     unsigned int ownerHandle = 0;
-    a3->GetHandle(&ownerHandle);
+    targetRef->GetHandle(&ownerHandle);
 
-    TESObjectREFR* ref = (TESObjectREFR*)a1->unk08;
+    TESObjectREFR* ref = (TESObjectREFR*)srcChanges->unk08;
     TESContainer* cont = ref ? ref->GetCalcLevel() : nullptr;
 
     unsigned int count = cont->numContainerObjects;
@@ -253,7 +254,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* a3, char a4)
 
         InvEntry* newEntry = new InvEntry();
 
-        TESObjectREFR* ref2 = (TESObjectREFR*)a1->unk08;
+        TESObjectREFR* ref2 = (TESObjectREFR*)srcChanges->unk08;
         char* cont2 = ref2 ? (char*)ref2->GetCalcLevel() : nullptr;
         int baseCount = TESContainer_GetObjectCount((const Container*)cont2, cEntry->unk08);
 
@@ -267,7 +268,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* a3, char a4)
         }
 
         Opaque_14023d080_boundObj* targetForm = (Opaque_14023d080_boundObj*)cEntry->unk08;
-        Struct_14023d080_curNode* node = (Struct_14023d080_curNode*)a1->unk00;
+        Struct_14023d080_curNode* node = (Struct_14023d080_curNode*)srcChanges->unk00;
         bool searching = true;
         InvEntry* foundEntry = nullptr;
 
@@ -327,7 +328,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* a3, char a4)
                             cur = cur->next;
                     } while (cur);
 
-                    if (hasSpecial && a4) {
+                    if (hasSpecial && skipQuestItems) {
                         destroy_entry(newEntry);
                         continue;
                     }
@@ -397,7 +398,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* a3, char a4)
                     ExtraDataList_SetOriginalReferenceExtra(extra, &tmpHandle);
                     ExtraDataList_SetCount(extra, newEntry->countDelta);
                     prepend_item(newEntry->list, extra);
-                    InventoryChanges_AddChangeItem(a2, (Entry*)newEntry, true);
+                    InventoryChanges_AddChangeItem(destChanges, (Entry*)newEntry, true);
                 }
                 continue;
             }
@@ -425,7 +426,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* a3, char a4)
                 ExtraDataList_SetOriginalReferenceExtra(kk->item, &tmpHandle);
                 sub_140240a90((long long*)newEntry->list, (long long*)kk, nullptr, nullptr);
             }
-            InventoryChanges_AddChangeItem(a2, (Entry*)newEntry, true);
+            InventoryChanges_AddChangeItem(destChanges, (Entry*)newEntry, true);
         } else {
             bool skip3 = false;
             for (ListNode* jj = newEntry->list; jj && jj->item; jj = jj->next) {
@@ -444,11 +445,11 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* a3, char a4)
             ExtraDataList_SetOriginalReferenceExtra(extra, &tmpHandle);
             ExtraDataList_SetCount(extra, newEntry->countDelta);
             prepend_item(newEntry->list, extra);
-            InventoryChanges_AddChangeItem(a2, (Entry*)newEntry, true);
+            InventoryChanges_AddChangeItem(destChanges, (Entry*)newEntry, true);
         }
     }
 
-    for (Struct_14023d080_curNode* curNode = (Struct_14023d080_curNode*)a1->unk00; curNode; curNode = (Struct_14023d080_curNode*)curNode->unk08) {
+    for (Struct_14023d080_curNode* curNode = (Struct_14023d080_curNode*)srcChanges->unk00; curNode; curNode = (Struct_14023d080_curNode*)curNode->unk08) {
         if (!curNode->unk00)
             break;
 
@@ -475,9 +476,9 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* a3, char a4)
             continue;
         }
 
-        TESObjectREFR* refA = (TESObjectREFR*)a1->unk08;
+        TESObjectREFR* refA = (TESObjectREFR*)srcChanges->unk08;
         if (refA && refA->GetCalcLevel()) {
-            TESObjectREFR* refB = (TESObjectREFR*)a1->unk08;
+            TESObjectREFR* refB = (TESObjectREFR*)srcChanges->unk08;
             char* contB = refB ? (char*)refB->GetCalcLevel() : nullptr;
             if (sub_1401e0a10(contB, (long long)srcEntry->obj)) {
                 destroy_entry(newEntry);
@@ -486,7 +487,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* a3, char a4)
         }
 
         unsigned int ownerHandle2 = 0;
-        a3->GetHandle(&ownerHandle2);
+        targetRef->GetHandle(&ownerHandle2);
 
         int unwornSum = 0;
         for (ListNode* i = srcEntry->list; i && i->item; i = i->next) {
@@ -573,7 +574,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* a3, char a4)
             prepend_item(newEntry->list, extra);
         }
 
-        InventoryChanges_AddChangeItem(a2, (Entry*)newEntry, true);
+        InventoryChanges_AddChangeItem(destChanges, (Entry*)newEntry, true);
     }
 }
 

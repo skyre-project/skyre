@@ -22,19 +22,20 @@ struct Opaque_140a818e0_rhs;
 extern "C" unsigned char Json_Value_less(void* a, void* b);
 
 // sub_140a877b0  name: Json::Value::isUInt  // src: FO4_PDB (Json::Value::isUInt, Diaphora partial match (Local affinity, ratio 0.726), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool Json__Value::isUInt() {
     SKD_FN(140a877b0);
-    const TaggedVal* a1 = (const TaggedVal*)this;
+    const TaggedVal* node = (const TaggedVal*)this;
     double intpart;
-    switch (a1->type) {
+    switch (node->type) {
     case 1:
-        if (a1->i >= 0 && (uint64_t)a1->i <= 0xFFFFFFFFULL)
+        if (node->i >= 0 && (uint64_t)node->i <= 0xFFFFFFFFULL)
             return true;
         break;
     case 2:
-        return a1->u <= 0xFFFFFFFFULL;
+        return node->u <= 0xFFFFFFFFULL;
     case 3:
-        if (a1->d >= 0.0 && a1->d <= 4294967295.0 && modf(a1->d, &intpart) == 0.0)
+        if (node->d >= 0.0 && node->d <= 4294967295.0 && modf(node->d, &intpart) == 0.0)
             return true;
         return false;
     }

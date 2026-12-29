@@ -572,6 +572,7 @@ BSFaceGenAnimationData* Character::GetFaceGenAnimationData() {
 }
 
 // sub_14073a320  name: Character::InitiateVampireFeedPackage  // src: COMMONLIB (vtable slot 0xc0: void InitiateVampireFeedPackage(Actor* a_arg1, TESObjectREFR* a_arg2) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14073a320: virtual-dispatch setup of a 0x25 object with handle/list configuration and a 0x6f8 vcall.
 void* Character::InitiateVampireFeedPackage_14073a320(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */) {
     SKD_FN(14073a320);
@@ -585,8 +586,8 @@ void* Character::InitiateVampireFeedPackage_14073a320(Actor* actor /* src: GUESS
     unsigned int handle; // src: GUESS (medium)
     TESPackage* list; // src: GUESS (low)
 
-    Guard16 g16; g16.p = packInit;
-    Guard88 g88; g88.p = eventBlock;
+    Guard16 packGuard; packGuard.p = packInit;
+    Guard88 eventGuard; eventGuard.p = eventBlock;
 
     self->currentProcess->SetRunOncePackage(0, self);
     ((void (*)(char* a, char* b))AIProcess_ClearActionHeadtrackTarget)((char*)self->currentProcess, 0);

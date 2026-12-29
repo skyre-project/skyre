@@ -17,6 +17,7 @@ struct Entry {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1406c1f70(Struct_1406b8770* self /* src: GUESS (high) */) {
     unsigned oldCap = self->unk04;  // src: GUESS (high)
     Entry* oldEntries = (Entry*)self->unk198;  // src: GUESS (medium)
@@ -67,9 +68,9 @@ extern "C" unsigned long long sub_1406c1f70(Struct_1406b8770* self /* src: GUESS
                             } while (!spare);
                             self->unk08 = freeCount - 1;
                         }
-                        unsigned h2;  // src: GUESS (medium)
-                        BSCRC32_CRC_4Bytes(&h2, *(unsigned*)slot);
-                        Entry* home = tbl + (h2 & (self->unk04 - 1));  // src: GUESS (medium)
+                        unsigned slotHash;  // src: GUESS (medium)
+                        BSCRC32_CRC_4Bytes(&slotHash, *(unsigned*)slot);
+                        Entry* home = tbl + (slotHash & (self->unk04 - 1));  // src: GUESS (medium)
                         if (slot == home) {
                             if (spare) {
                                 spare->key = it->key;

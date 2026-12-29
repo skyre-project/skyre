@@ -244,6 +244,7 @@ void BSResource::LoadDistantObjectBlock(void* unusedArg /* src: GUESS (high) */,
 }
 
 // sub_140ece070  name: BSResource::Initialize  // src: GUESS (confidence: high) (builds all BSResource globals lazily, then calls the game-root and read-ahead init helpers and sets )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ece070 -- BSResource::Initialize(u8). Under alloc-tag 8 it builds, only when not already present, every
 // BSResource global in place (storage lives in .data, as the engine's inlined lazy-singleton constructors do):
 //   DAT_14331b558  location-tree node object @14331c330 (vtbl 141a44c08; flag +8 = 1, lock +0x14, list +0x20/+0x28, free +0x30)
@@ -299,10 +300,10 @@ char BSResource::Initialize(unsigned char rootFlag /* src: GUESS (low) */) {
         dn->unk00 = vtbl_141a44da8;
         dn->unk18 = 0;
         dn->unk20 = 0;
-        NullStream* s0 = new NullStream(0);  // src: GUESS (medium) -- kind 0 stream
-        BSTSmartPointer_BSResource_Stream_assign_ca460(&dn->unk18, s0);
-        NullStream* s1 = new NullStream(1);  // src: GUESS (medium) -- kind 1 stream
-        BSTSmartPointer_BSResource_Stream_assign_ca460(&dn->unk20, s1);
+        NullStream* firstNullStream = new NullStream(0);  // src: GUESS (medium) -- kind 0 stream
+        BSTSmartPointer_BSResource_Stream_assign_ca460(&dn->unk18, firstNullStream);
+        NullStream* secondNullStream = new NullStream(1);  // src: GUESS (medium) -- kind 1 stream
+        BSTSmartPointer_BSResource_Stream_assign_ca460(&dn->unk20, secondNullStream);
         g_pBSResource_Location_5 = dn;
     }
     if (!g_BSResource_pPolymorphicObject) g_BSResource_pPolymorphicObject = BSResource_ArchiveRegistry_ctor((BSResource___A0xac99f91c__EventSources*)g_BSResource_ArchiveRegistry);

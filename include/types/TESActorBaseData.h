@@ -70,7 +70,7 @@ struct TESActorBaseData : public BaseFormComponent {
     SKD_METHOD void** Destruct();                       // sub_1401dc550
     SKD_METHOD void InitComponent(TESNPC* ctx);         // sub_1401dc840
     SKD_METHOD void CalcTemplateForRef(void** ref, bool keepState); // sub_1401dcba0
-    static SKD_METHOD TESForm* CreateTemplateActorBase(TESNPC* self, TESNPC* a2); // sub_1401dcf40
+    static SKD_METHOD TESForm* CreateTemplateActorBase(TESNPC* self, TESNPC* baseTemplate /* src: GUESS (medium) */); // sub_1401dcf40
     static SKD_METHOD char HasCircularTemplateHierarchy(void* form__p); // sub_1401dd010
     SKD_METHOD int GetFactionReaction(void* listOwnerB__p, int* outSlot /* src: GUESS (low) */); // sub_1401dd510
     SKD_METHOD void SetFactionRank(TESFaction* key /* src: GUESS (medium) */, unsigned char val /* src: GUESS (medium) */); // sub_1401dd700

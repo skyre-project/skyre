@@ -54,7 +54,7 @@ struct AnimationSystemUtils__TESModelAndAnimationHandles : public TESModelDB__TE
     SKD_METHOD AnimationSystemUtils__TESModelAndAnimationHandles* TESModelAndAnimationHandles(unsigned long long baseArg /* src: GUESS (low) */, QueuedFile* baseParam /* src: GUESS (low) */); // sub_140151f40
     SKD_METHOD AnimationSystemUtils__TESModelAndAnimationHandles* Destruct_140152890(unsigned int freeFlags /* src: GUESS (medium) */); // sub_140152890
     SKD_METHOD long long ProcessQueuedHandles();        // sub_140546b00
-    SKD_METHOD AnimationSystemUtils__TESModelAndAnimationHandles* Destruct_140152454(char a2); // sub_140152454
+    SKD_METHOD AnimationSystemUtils__TESModelAndAnimationHandles* Destruct_140152454(char freeFlag /* src: GUESS (medium) */); // sub_140152454
 };
 
 static_assert(sizeof(AnimationSystemUtils__TESModelAndAnimationHandles) == 0x98, "AnimationSystemUtils__TESModelAndAnimationHandles layout");

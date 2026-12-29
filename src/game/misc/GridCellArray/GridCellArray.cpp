@@ -116,22 +116,22 @@ __int64 GridCellArray::SwapItem_140227440(unsigned fromX, unsigned fromY, unsign
 
 // sub_1402273e0  name: GridCellArray::MoveItem  // src: COMMONLIB (vtable slot 0x7: void MoveItem(std::uint32_t a_fromX, std::uint32_t a_fromY, std::uint32_t a_toX, std::uint32_t a_toY) override)
 // sub_1402273e0: grid cell copy or fallback virtual clear/reset at +0x30
-void GridCellArray::MoveItem(uint32_t r1, uint32_t c1, uint32_t r2, uint32_t c2) {
+void GridCellArray::MoveItem(uint32_t fromRow /* src: GUESS (high) */, uint32_t fromCol /* src: GUESS (high) */, uint32_t toRow /* src: GUESS (high) */, uint32_t toCol /* src: GUESS (high) */) {
     SKD_FN(1402273e0);
     GridObj* self = (GridObj*)this;
     uint32_t dim = self->dim;
     u64* src;
-    if (r1 < dim && c1 < dim) {
-        src = &self->data[r1 * dim + c1];
+    if (fromRow < dim && fromCol < dim) {
+        src = &self->data[fromRow * dim + fromCol];
     } else {
         src = nullptr;
     }
 
-    if (r2 < dim && c2 < dim) {
+    if (toRow < dim && toCol < dim) {
         if (src) {
-            self->data[r2 * dim + c2] = *src;
+            self->data[toRow * dim + toCol] = *src;
         } else {
-            ((void (*)(void*, unsigned int, unsigned int))(*(const GridCellArray_vtbl**)self)->ClearItem)(self, r2, c2);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, unsigned int, unsigned int))(*(const GridCellArray_vtbl**)self)->ClearItem)(self, toRow, toCol);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
 }

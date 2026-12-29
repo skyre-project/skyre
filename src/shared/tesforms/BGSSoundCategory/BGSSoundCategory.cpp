@@ -465,12 +465,13 @@ int BGSSoundCategory::GetCategoryAttenuation_140329980() {
 }
 
 // sub_1403299f0  name: BGSSoundCategory::CategoryPaused  // src: LE_MAP (?CategoryPaused@BGSSoundCategory@@MBE_NXZ, matched by vtable slot 0x8 of BGSSoundCategory (+0x30))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403299f0: returns true if flag bit 1 at +0x18 is set, else queries the object at [+0x10]+0x30 via vfunc +0x40.
 bool BGSSoundCategory::CategoryPaused_1403299f0() {
     SKD_FN(1403299f0);
-    BGSSoundCategory* a1 = (BGSSoundCategory*)((char*)this - 0x30);  // `this` is the BSISoundCategory part
-    if (!((*(unsigned char*)&a1->unk48 >> 1) & 1)) {
-        Opaque_1403299f0_p* p = (Opaque_1403299f0_p*)(*(void**)(uint32_t*)&a1->parentCategory);
+    BGSSoundCategory* categoryData = (BGSSoundCategory*)((char*)this - 0x30);  // `this` is the BSISoundCategory part
+    if (!((*(unsigned char*)&categoryData->unk48 >> 1) & 1)) {
+        Opaque_1403299f0_p* p = (Opaque_1403299f0_p*)(*(void**)(uint32_t*)&categoryData->parentCategory);
         if (!p)
             return false;
         BSISoundCategory* obj = (BSISoundCategory*)((Struct_1403299f0_p*)p)->unk30;  // src: GUESS (confidence: medium) (read off the code: obj -> BSISoundCategory)

@@ -3,6 +3,6 @@
 #include "types/hkpMoppModifier.h"
 extern "C" void* hkpRemoveTerminalsMoppModifier2_dtor(void* a1, char a2);  // 140b410b0
 
-extern "C" void* sub_140b41098(hkpMoppModifier* a1, char a2) {
-    return hkpRemoveTerminalsMoppModifier2_dtor((char*)a1 - 0x10, a2);
+extern "C" void* sub_140b41098(hkpMoppModifier* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkpRemoveTerminalsMoppModifier2_dtor((char*)subobject - 0x10, deleteFlags);
 }

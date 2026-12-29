@@ -587,6 +587,7 @@ __forceinline void FreeArr(char* obj /* src: GUESS (medium) */, int dataOff /* s
 }
 
 // sub_1410a6150  name: bhkCompressedMeshShapeData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410a6150: bhkCompressedMeshShapeData::Load -- deserialise the shape data a1 from the stream a2. The stream
 // carries a reader object at a2+0x298 whose function pointer at +0x10 is called as
 // n = fn(reader, dst, size, &size, 1) and whose byte counter at +8 advances by n; a2+8 is the file version.
@@ -680,42 +681,42 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     this->transforms.size = transformCount;
     if (stream->header.version >= 0x4a) {
         for (int i = 0; i < this->transforms.size; ++i) {
-            __declspec(align(16)) char v152[16];
-            __declspec(align(16)) char v156[16];
+            __declspec(align(16)) char rawVecA[16];
+            __declspec(align(16)) char rawVecB[16];
             long long off = (long long)i * 0x30;
-            rd((char*)stream, v152, 0x10);
-            *(__m128*)((char*)this->transforms.data + off) = *(__m128*)v152;
-            rd((char*)stream, v156, 0x10);
-            *(__m128*)&((Struct_1410a6150_data_b*)((char*)this->transforms.data + off))->unk10[0] = *(__m128*)v156;
+            rd((char*)stream, rawVecA, 0x10);
+            *(__m128*)((char*)this->transforms.data + off) = *(__m128*)rawVecA;
+            rd((char*)stream, rawVecB, 0x10);
+            *(__m128*)&((Struct_1410a6150_data_b*)((char*)this->transforms.data + off))->unk10[0] = *(__m128*)rawVecB;
             *(__m128*)&((Struct_1410a6150_data_b*)((char*)this->transforms.data + off))->unk20[0] = *(const __m128*)kVec4_1_1_1_0;
         }
     } else {
         // pre-0x4a: 3x3 matrix rows are gathered and converted to a quaternion
         for (int i = 0; i < this->transforms.size; ++i) {
-            __declspec(align(16)) char v152[16];
-            __declspec(align(16)) char v153[16];
-            __declspec(align(16)) char v156[16];
+            __declspec(align(16)) char rawVecA[16];
+            __declspec(align(16)) char rawVecC[16];
+            __declspec(align(16)) char rawVecB[16];
             __declspec(align(16)) float rows[12];
             long long off = (long long)i * 0x30;
-            rd((char*)stream, v152, 0x10);
-            *(__m128*)((char*)this->transforms.data + off) = *(__m128*)v152;
-            rd((char*)stream, v152, 0x10);
-            rd((char*)stream, v153, 0x10);
-            rd((char*)stream, v156, 0x10);
-            const float* f152 = (const float*)v152;
-            const float* f153 = (const float*)v153;
-            const float* f156 = (const float*)v156;
-            rows[0] = f152[0];
-            rows[1] = f153[0];
-            rows[2] = f156[0];
+            rd((char*)stream, rawVecA, 0x10);
+            *(__m128*)((char*)this->transforms.data + off) = *(__m128*)rawVecA;
+            rd((char*)stream, rawVecA, 0x10);
+            rd((char*)stream, rawVecC, 0x10);
+            rd((char*)stream, rawVecB, 0x10);
+            const float* floatsA = (const float*)rawVecA;
+            const float* floatsB = (const float*)rawVecC;
+            const float* floatsC = (const float*)rawVecB;
+            rows[0] = floatsA[0];
+            rows[1] = floatsB[0];
+            rows[2] = floatsC[0];
             rows[3] = 0.0f;
-            rows[4] = f152[1];
-            rows[5] = f153[1];
-            rows[6] = f156[1];
+            rows[4] = floatsA[1];
+            rows[5] = floatsB[1];
+            rows[6] = floatsC[1];
             rows[7] = 0.0f;
-            rows[8] = f152[2];
-            rows[9] = f153[2];
-            rows[10] = f156[2];
+            rows[8] = floatsA[2];
+            rows[9] = floatsB[2];
+            rows[10] = floatsC[2];
             rows[11] = 0.0f;
             hkQuaternion_set((unsigned*)((char*)this->transforms.data + off + 0x10), rows);
         }

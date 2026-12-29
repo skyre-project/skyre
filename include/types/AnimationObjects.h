@@ -13,7 +13,7 @@ struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct AnimationObjects {
     SKD_METHOD unsigned QueueAnimationObject(unsigned* handle /* src: GUESS (high) */, TESObjectANIO* target /* src: GUESS (medium) */); // sub_1407d7dc0
-    SKD_METHOD void DrawAnimationObject(unsigned int* a2, TESObjectANIO* a3); // sub_1407d8080
+    SKD_METHOD void DrawAnimationObject(unsigned int* handleKey /* src: GUESS (low) */, TESObjectANIO* animObject /* src: GUESS (low) */); // sub_1407d8080
     SKD_METHOD void CheckEvent(unsigned int* wantId /* src: GUESS (medium) */, BSAnimationGraphEvent* wantTag /* src: GUESS (low) */); // sub_1407d88f0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* sink /* src: GUESS (medium) */); // sub_1407d8c40
     SKD_METHOD void ReleaseAnimationObjectForRef(unsigned* key /* src: GUESS (high) */); // sub_1407d82b0

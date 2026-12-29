@@ -175,6 +175,7 @@ __forceinline void pushFront(void** head, void* item) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TESObjectREFR* ref /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, Opaque_14022b990_a4* a4, char keepFlag /* src: GUESS (low) */) {
     TagScope tag(0x62);
     Struct_14022b990_actor* actor = 0;  // src: GUESS (medium) -- owner when it is an actor (0x3e)
@@ -216,13 +217,13 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
         extraList = m ? (void**)ExtraDataList_ctor(m) : 0;
     }
     if (ref->extraList._extraData.data) {
-        TESBoundObject* v18 = ref->data.objectReference;
-        if ((char)v18->formType != 0x29) v18 = 0;
+        TESBoundObject* boundForm = ref->data.objectReference;
+        if ((char)boundForm->formType != 0x29) boundForm = 0;
         ExtraDataList_CopyListForContainer(extraList, &ref->extraList, 1);
         if (((char*)*(void**)&ref->data.objectReference)[0x1a] != 0x2a) {
             bool doCall = true;
-            if (v18) {
-                unsigned char d = ((TESObjectWEAP*)v18)->weaponData.animationType - 7;
+            if (boundForm) {
+                unsigned char d = ((TESObjectWEAP*)boundForm)->weaponData.animationType - 7;
                 if (d <= 2 && (d & 0xfd) != 0) doCall = false;
             }
             if (doCall)
@@ -290,38 +291,38 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
 
     // ---- entry exists ----
     {
-        int v21 = entry->unk10;
-        oldCount = v21;
-        entry->unk10 = v21 + count;
+        int prevCount = entry->unk10;
+        oldCount = prevCount;
+        entry->unk10 = prevCount + count;
         if (!TESObjectREFR_GetRefPersists(ref)) {
-            Struct_14022b990_tail* v27 = (Struct_14022b990_tail*)entry->unk08;
-            char v28 = 1;
+            Struct_14022b990_tail* dupScan = (Struct_14022b990_tail*)entry->unk08;
+            char canMerge = 1;
             bool dropNew = false;
-            if (v27) {
+            if (dupScan) {
                 for (;;) {
-                    Struct_14022b990_v29* v29 = (Struct_14022b990_v29*)v27->unk00;
-                    if (!v29) break;
-                    if (!v28) {
+                    Struct_14022b990_v29* candidateList = (Struct_14022b990_v29*)dupScan->unk00;
+                    if (!candidateList) break;
+                    if (!canMerge) {
                         dropNew = true;
                         break;
                     }
-                    if (!extraList || ExtraDataList_CompareListForContainer(extraList, v29, 0) || ExtraDataList_CompareListForContainer(v29, extraList, 0)) {
-                        v27 = (Struct_14022b990_tail*)v27->unk08;
-                        if (!v27) break;
+                    if (!extraList || ExtraDataList_CompareListForContainer(extraList, candidateList, 0) || ExtraDataList_CompareListForContainer(candidateList, extraList, 0)) {
+                        dupScan = (Struct_14022b990_tail*)dupScan->unk08;
+                        if (!dupScan) break;
                         continue;
                     }
                     {
-                        unsigned short w = ExtraDataList_GetCount_648f0(v29) + (short)count;
-                        ExtraDataList_SetCount(v29, w);
+                        unsigned short w = ExtraDataList_GetCount_648f0(candidateList) + (short)count;
+                        ExtraDataList_SetCount(candidateList, w);
                     }
-                    if (!v29->unk08) {
+                    if (!candidateList->unk08) {
                         void** head = (void**)entry->unk08;
                         void** second = (void**)*(void**)&((InventoryEntryData*)head)->extraLists;
                         if (second || head[0]) {
                             void** cur = head;
                             void** prev = head;
                             bool found = true;
-                            while (cur[0] != v29) {
+                            while (cur[0] != candidateList) {
                                 prev = cur;
                                 cur = (void**)*(void**)&((InventoryEntryData*)cur)->extraLists;
                                 if (!cur) {
@@ -344,16 +345,16 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                                 }
                             }
                         }
-                        ExtraDataList_dtor_57470(v29);
-                        operator_delete_sized(v29, 0x20);
+                        ExtraDataList_dtor_57470(candidateList);
+                        operator_delete_sized(candidateList, 0x20);
                     }
                     // merged into an existing list: retail re-enters the loop on the same
                     // node with the flag cleared, which discards the new list
-                    v28 = 0;
+                    canMerge = 0;
                     dropNew = true;
                     break;
                 }
-                if (dropNew || !v28) {
+                if (dropNew || !canMerge) {
                     // discard the new extra list
                     if (extraList) {
                         ExtraDataList_dtor_57470(extraList);

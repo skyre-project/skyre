@@ -47,7 +47,7 @@ struct InstalledContent : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD unsigned char HasEntry(char* rec /* src: GUESS (low) */); // sub_1406081b0
     SKD_METHOD void* BSPlatform_AddNameValueEntry(const char* name /* src: GUESS (low) */, const char* value /* src: GUESS (low) */); // sub_140608580
     SKD_METHOD unsigned int AddEntry(void* inputs__p, void* srcRec__p, char* extra /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140608d30
-    SKD_METHOD unsigned int ProcessModChange(void* a2 /* src: GUESS (medium) */, bool a3 /* src: GUESS (medium) */); // sub_1406092d0
+    SKD_METHOD unsigned int ProcessModChange(void* changeRecord /* src: GUESS (medium) */, bool releaseRecord /* src: GUESS (medium) */); // sub_1406092d0
     SKD_METHOD __int64 FindEntry(char* key /* src: GUESS (medium) */); // sub_140609e40
     SKD_METHOD long long Init();                        // sub_140607ee0
     SKD_METHOD void Reset();                            // sub_140609580

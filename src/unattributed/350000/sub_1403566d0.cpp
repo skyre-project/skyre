@@ -49,14 +49,14 @@ struct MoveData {
 };
 }
 
-extern "C" bool sub_1403566d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* outFlags /* src: GUESS (medium) */, unsigned* parseOffset /* src: GUESS (medium) */) {
+extern "C" bool sub_1403566d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* outFlags /* src: GUESS (medium) */, unsigned* parseOffset /* src: GUESS (medium) */) {
     Actor* ptarget /* name src: FO4_PDB */ = nullptr;  // name was: target (GUESS medium)
     TESTopic* loc = nullptr;  // src: GUESS (medium)
     int count = 0;  // src: GUESS (medium)
     *outFlags = 0;
     int flag = 0;  // src: GUESS (medium)
 
-    if (!Script_ParseParameters((char*)self, (char*)scriptData, parseOffset, refr, (long long)arg4, script, (long long)ctx, (char**)&ptarget, &loc, &count, &flag)) {
+    if (!Script_ParseParameters((char*)self, (char*)scriptData, parseOffset, refr, (long long)secondRef, script, (long long)ctx, (char**)&ptarget, &loc, &count, &flag)) {
         return false;
     }
 

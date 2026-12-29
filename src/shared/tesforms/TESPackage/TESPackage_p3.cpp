@@ -599,7 +599,7 @@ TESObjectREFR* TESPackage::ComputeInitialTarget(TESObjectREFR* resultRef /* src:
 // (sibling of sub_140499f50). Dispatches on selector kind sub_1404a3480 and
 // returns sub_1402f3e00 of the resolved reference, with handle resolution for
 // kinds 4/5 and a scoped addref/release around kind 8/9.
-TESWorldSpace* TESPackage::GetLocationWorld(Actor* target /* src: GUESS (medium) */, long long param_3, long long param_4) {
+TESWorldSpace* TESPackage::GetLocationWorld(Actor* target /* src: GUESS (medium) */, long long extraFirst /* src: GUESS (medium) */, long long extraSecond /* src: GUESS (medium) */) {
     SKD_FN(140499cf0);
     Struct_140499cf0_locRef* locRef = (Struct_140499cf0_locRef*)*(long long*)&this->packLoc;  // src: GUESS (medium) package location handle
     if (locRef == 0 || PackageLocation_GetLocType((long long)locRef) == 2) {
@@ -651,7 +651,7 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* target /* src: GUESS (medium)
         return ((TESObjectREFR*)TESObjectREFR_GetLinkedRef((long long)target, 0))->GetWorldSpace();
     case 8:
     case 9: {
-        locRef = (Struct_140499cf0_locRef*)TESPackage_GetLocationReference(this, target, param_3, param_4);
+        locRef = (Struct_140499cf0_locRef*)TESPackage_GetLocationReference(this, target, extraFirst, extraSecond);
         TESObjectREFR* tgt = target;  // src: GUESS (confidence: low) (read off the code: tgt -> TESObjectREFR)
         Ref scopedRef;  // src: GUESS (medium) RAII addref holder
         scopedRef.p = (long long)locRef;
@@ -739,6 +739,7 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* target /* src: GUESS (medium) 
 }
 
 // sub_14049a190  name: TESPackage::GetLocationCoord  // src: FO4_PDB (order: between 140499cf0 and 14049a450; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 748, here 684)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14049a190 -- resolve a package/target location into a Vec3 (outPos[0..2]).
 //   Defaults to the global sentinel (DAT_14331c458/45c/460). Reads the location
 //   descriptor (self+0x38); type 2 (or none) uses the direct ref target (sub_140303b60).
@@ -795,17 +796,17 @@ unsigned* TESPackage::GetLocationCoord(unsigned* outPos /* src: GUESS (high) */,
     case 3: {
         if (target == 0)
             return outPos;  // src: GUESS (low)
-        char local_30[24];
-        unsigned* p = (unsigned*)(long long)((TESObjectREFR*)target)->GetStartingLocation((void*)local_30);  // class: GUESS (confidence: medium) (read, not recorded)
+        char sceneBuffer[24];
+        unsigned* p = (unsigned*)(long long)((TESObjectREFR*)target)->GetStartingLocation((void*)sceneBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
         goto L_3ed;
     }
     case 4:
     case 5:
         if (target != 0 && ((Struct_14049a190_target_v*)target)->unkF8 != 0 && (long long)((AIProcess*)((Struct_VATS_target*)target)->unkF8)->GetPackageThatIsRunning() == (long long)this) {  // retail: rcx = actor+0xf8
             char local_res8[8];
-            long long uVar8 = AIProcess_GetGenericLocation(((Struct_14049a190_target_v*)target)->unkF8, local_res8);
+            long long handleRaw = AIProcess_GetGenericLocation(((Struct_14049a190_target_v*)target)->unkF8, local_res8);
             Struct_14049a190_local_res10* local_res10 = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)uVar8, (long long*)&local_res10);
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)handleRaw, (long long*)&local_res10);
             if (local_res10 == 0) {
                 outPos[0] = ((Struct_14049a190_target*)target)->unk54;
                 outPos[1] = (unsigned)(int)((Struct_VATS_target*)target)->unk58;
@@ -1101,6 +1102,7 @@ bool TESPackage::IsTargetAtSecondLocation(Actor* targetHandle /* src: GUESS (low
 }
 
 // sub_14049cc70  name: TESPackage::GetEscortTargetForPackage  // src: FO4_PDB (TESPackage::GetEscortTargetForPackage, grow rv6 G1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14049cc70 -- resolve a ref-counted object for a (owner, target, flag) request: depending on the owner's mode
 // (sub_1404a5b10 -> 0..3) either look the target up directly, ask a registry (sub_1401ba6c0) with a callback, or go through a
 // handle table (sub_1404a6610 / sub_14017ed00). The resolved type-0x3E object is then, unless the owner is flagged 0x800,
@@ -1119,11 +1121,11 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* actor /* src: GUESS 
     if (!targetPtr) return nullptr;
     int kind = PackageTarget_GetTargType(targetPtr);
     if (kind) {
-        int k1 = kind - 1;
-        if (k1) {
-            int k2 = k1 - 1;
-            if (k2) {
-                if (k2 == 1) {
+        int stepOne = kind - 1;
+        if (stepOne) {
+            int stepTwo = stepOne - 1;
+            if (stepTwo) {
+                if (stepTwo == 1) {
                     TESForm* formFromTarget = (TESForm*)TESObjectREFR_GetLinkedRef((long long)actor, 0);  // src: GUESS (medium)
                     if (formFromTarget) {
                         _InterlockedIncrement((volatile long*)((long long)formFromTarget + 0x28));

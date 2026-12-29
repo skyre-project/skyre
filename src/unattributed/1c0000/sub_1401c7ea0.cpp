@@ -85,6 +85,7 @@ __forceinline AutoScrapBuffer::~AutoScrapBuffer() {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1401c7ea0(TESFile* plugin /* src: GUESS (medium) (ref whose +0x58 holds the plugin file name) */, long long, long long, long long) {  // extra params: audit false positive (r9 written by lea)
     char nameBuf[260];  // src: GUESS (medium) (plugin name, extension stripped)
     char pathBuf[260];  // src: GUESS (medium) (SEQ\<name>.SEQ path)
@@ -104,9 +105,9 @@ extern "C" void sub_1401c7ea0(TESFile* plugin /* src: GUESS (medium) (ref whose 
         for (;;) {
             int matched = 0;  // src: GUESS (low) (count of matching delimiter chars)
             for (intptr_t i = 0; i < 1; ++i) {  // src: GUESS (low) (inner loop index)
-                int c1 = tolower((signed char)nameBuf[negDelim + (intptr_t)(str_Dot + i)]);  // src: GUESS (low) (lowered name char)
-                int c2 = tolower((signed char)str_Dot[i]);  // src: GUESS (low) (lowered delimiter char)
-                if (c1 != c2)
+                int leftChar = tolower((signed char)nameBuf[negDelim + (intptr_t)(str_Dot + i)]);  // src: GUESS (low) (lowered name char)
+                int dotChar = tolower((signed char)str_Dot[i]);  // src: GUESS (low) (lowered delimiter char)
+                if (leftChar != dotChar)
                     break;
                 ++matched;
             }
@@ -137,8 +138,8 @@ extern "C" void sub_1401c7ea0(TESFile* plugin /* src: GUESS (medium) (ref whose 
 
         int err = ((int (*)(RCObj*))(*(const BSResource__StreamBase_vtbl**)s)->DoOpen)(s);  // src: GUESS (medium) (vtbl slot 1: open/status)
         if (err == 0) {
-            RCObj* s2 = stream.p;  // src: GUESS (low) (stream reloaded for size)
-            uint32_t byteCount = s2->size;  // src: GUESS (medium) (total SEQ byte size)
+            RCObj* reopenedStream = stream.p;  // src: GUESS (low) (stream reloaded for size)
+            uint32_t byteCount = reopenedStream->size;  // src: GUESS (medium) (total SEQ byte size)
             if (byteCount != 0) {
                 AutoScrapBuffer buf(byteCount, 8);
                 unsigned* data = (unsigned*)buf.p;  // src: GUESS (medium) (form id buffer)
@@ -160,13 +161,13 @@ extern "C" void sub_1401c7ea0(TESFile* plugin /* src: GUESS (medium) (ref whose 
                     }
                 }
             }
-            RCObj* s3 = stream.p;  // src: GUESS (low) (stream for close)
-            _m_prefetchw(&s3->flags);
+            RCObj* closingStream = stream.p;  // src: GUESS (low) (stream for close)
+            _m_prefetchw(&closingStream->flags);
             long prevFlags;  // src: GUESS (low) (flags snapshot before unlock)
             do {
-                prevFlags = s3->flags;
-            } while (prevFlags != _InterlockedCompareExchange(&s3->flags, prevFlags & ~0xE, prevFlags));
-            ((BSResource__StreamBase*)s3)->DoClose();
+                prevFlags = closingStream->flags;
+            } while (prevFlags != _InterlockedCompareExchange(&closingStream->flags, prevFlags & ~0xE, prevFlags));
+            ((BSResource__StreamBase*)closingStream)->DoClose();
         }
     }
 }

@@ -14,5 +14,5 @@ struct NiLinPosKey {
     static SKD_METHOD void* CreateArray(unsigned int count /* src: GUESS (medium) */); // sub_140f90fd0
     static SKD_METHOD bool Insert(float time /* src: GUESS (medium) */, void* keysPtr__p, unsigned int* keyCount /* src: GUESS (medium) */); // sub_140f910e0
     static SKD_METHOD void Interpolate(float t /* src: GUESS (high) */, const float* recA /* src: GUESS (medium) */, const float* recB /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */); // sub_140f912d0
-    static SKD_METHOD void InterpolateD1(float /*t*/, const float* k0, const float* k1, float* out); // sub_140f91330
+    static SKD_METHOD void InterpolateD1(float /*t*/, const float* startKey /* src: GUESS (medium) */, const float* endKey /* src: GUESS (medium) */, float* out); // sub_140f91330
 };

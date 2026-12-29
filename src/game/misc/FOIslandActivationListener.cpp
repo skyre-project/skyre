@@ -409,16 +409,16 @@ void FOIslandActivationListener::entityAddedCallback(hkpWorldObject* self /* src
 }
 
 // sub_1403fd370  name: FOIslandActivationListener::entitySetMotionTypeCallback  // src: LE_MAP (?entitySetMotionTypeCallback@FOIslandActivationListener@@UAEXPAVhkpEntity@@@Z, matched by vtable slot 0x4 of FOIslandActivationListener (+0x8))
-void FOIslandActivationListener::entitySetMotionTypeCallback(void* a2) {
+void FOIslandActivationListener::entitySetMotionTypeCallback(void* entity /* src: GUESS (high) */) {
     SKD_FN(1403fd370);
     (void)((void*)this);
-    if (a2) {
+    if (entity) {
         char lookupFlag;  // src: GUESS (low) out-param filled by sub_140b4b240
-        if (*hkpEntity_isActive((hkpEntity*)a2, (uint8_t*)&lookupFlag)) {
-            unsigned char state = ((hkpEntity*)a2)->motion.type;  // src: GUESS (medium) state byte at +0x160
+        if (*hkpEntity_isActive((hkpEntity*)entity, (uint8_t*)&lookupFlag)) {
+            unsigned char state = ((hkpEntity*)entity)->motion.type;  // src: GUESS (medium) state byte at +0x160
             // Values 4..7 are skipped, except 6 which still dispatches.
             if (((unsigned)(state - 4) & 0xFC) != 0 || state == 6) {
-                ((void (*)(void* a1, bool a2))HandleActiveDynamicEntity)(a2, true);
+                ((void (*)(void* a1, bool entity))HandleActiveDynamicEntity)(entity, true);
             }
         }
     }

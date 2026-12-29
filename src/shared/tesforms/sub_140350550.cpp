@@ -22,10 +22,10 @@ extern "C" char* DAT_14219ded8;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_14183dfe0[];
 
-extern "C" char sub_140350550(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (high) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* arg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_140350550(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (high) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* arg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     char parsedValue[4];  // src: GUESS (low) parsed byte from sub_140344ca0 out-arg
     float parsedFloat = 0.0f;  // src: GUESS (medium) parsed float out-arg
-    char parseOk = Script_ParseParameters((char*)self, (char*)data, off, (long long)form, (long long)arg4, script, (long long)ctx, parsedValue, &parsedFloat);  // src: GUESS (low)
+    char parseOk = Script_ParseParameters((char*)self, (char*)data, off, (long long)form, (long long)secondRef, script, (long long)ctx, parsedValue, &parsedFloat);  // src: GUESS (low)
     if (!parseOk)
         return parseOk;  // src: GUESS (low)
     if (!form || form->CanBeMoved()) {

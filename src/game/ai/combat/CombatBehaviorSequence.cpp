@@ -94,10 +94,11 @@ long long CombatBehaviorSequence::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
 }
 
 // sub_14086f890  name: CombatBehaviorSequence::Push  // src: GUESS (confidence: low) (passes the current thread's behavior stack and a size to sub_140872ff0; CombatBehaviorSequence::Enter calls it)
-// sub_14086f890: forwards TLS +0x6a0 pointer and *a1 to sub_140872ff0
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14086f890: forwards TLS +0x6a0 pointer and *pushedId to sub_140872ff0
 void CombatBehaviorSequence::Push() {
     SKD_FN(14086f890);
-    unsigned int* a1 = (unsigned int*)this;
-    unsigned int val = *a1;
+    unsigned int* pushedId = (unsigned int*)this;
+    unsigned int val = *pushedId;
     CombatBehaviorThread_Descend(ptr_tls6a0, (char*)(uintptr_t)val);
 }

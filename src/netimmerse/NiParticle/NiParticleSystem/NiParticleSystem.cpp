@@ -953,11 +953,11 @@ void NiParticleSystem::UpdateSystemTransform(NiUpdateData* data /* src: GUESS (l
 
 // sub_140f9a140  name: NiParticleSystem::~NiParticleSystem  // src: COMMONLIB (vtable slot 0x0: ~NiParticleSystem() override)
 // sub_140f9a140: teardown of object at this (+0x168 subobject cleanup, optional sized free when flag bit0 set); returns this
-NiParticleSystem* NiParticleSystem::Destruct_140f9a140(char a2) {
+NiParticleSystem* NiParticleSystem::Destruct_140f9a140(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f9a140);
     NiParticleSystem_ClearNodeList(&this->modifierList);
     NiParticles_dtor_05520(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x198);
     return this;
 }

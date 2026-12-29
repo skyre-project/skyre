@@ -49,10 +49,10 @@ struct Guard {
 };
 }
 
-extern "C" bool sub_14056c970(float* a1 /* src: GUESS (low) */, float* a2 /* src: GUESS (low) */) {
+extern "C" bool sub_14056c970(float* shapeA /* src: GUESS (low) */, float* shapeB /* src: GUESS (low) */) {
     Guard g;  // src: GUESS (medium)
     float hitPoint[3];  // src: GUESS (low)
-    float* hit = sub_14056a860(hitPoint, a1, a2, g_BSCubeMapCamera_SetFace_float);  // ComputeParticleEmitterOffset; src: GUESS (low)
+    float* hit = sub_14056a860(hitPoint, shapeA, shapeB, g_BSCubeMapCamera_SetFace_float);  // ComputeParticleEmitterOffset; src: GUESS (low)
     AllocF f;  // src: GUESS (medium)
     f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     f.s = &g.s;
@@ -72,7 +72,7 @@ extern "C" bool sub_14056c970(float* a1 /* src: GUESS (low) */, float* a2 /* src
     unsigned char state = 0xFF;  // src: GUESS (low)
     unsigned iter = 0;  // src: GUESS (medium)
     while (iter < 0x14) {
-        sub_14056a860(hitPoint, a1, a2, dir);  // ComputeParticleEmitterOffset; src: GUESS (low)
+        sub_14056a860(hitPoint, shapeA, shapeB, dir);  // ComputeParticleEmitterOffset; src: GUESS (low)
         float hitX = hitPoint[0];  // src: GUESS (low)
         float tmpX = hitPoint[0] * negX;  // src: GUESS (low)
         float hitY = hitPoint[1];  // src: GUESS (low)

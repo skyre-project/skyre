@@ -36,7 +36,7 @@ struct ScrapHdr {
 };
 }
 
-extern "C" void* sub_1407da170(long long owner /* src: GUESS (low) */, Actor* src /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, int extra /* src: GUESS (low) */, IAnimationSetCallbackFunctor* arg5 /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */, char arg7 /* src: GUESS (low) */) {
+extern "C" void* sub_1407da170(long long owner /* src: GUESS (low) */, Actor* src /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, int extra /* src: GUESS (low) */, IAnimationSetCallbackFunctor* callback /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */, char arg7 /* src: GUESS (low) */) {
     Opaque_140795350_res78* ret = 0;  // result returned to caller (src: GUESS (low))
     BSAnimationGraphManager* handle = 0;  // filled by the vtbl slot 2 call on src+0x38 (src: GUESS (low))
     if (((IAnimationGraphManagerHolder*)&((Struct_VATS_target*)src)->unk38[0])->GetAnimationGraphManagerImpl(&handle)) {  // src: GUESS (confidence: medium) (read off the code: vcall IAnimationGraphManagerHolder)
@@ -52,7 +52,7 @@ extern "C" void* sub_1407da170(long long owner /* src: GUESS (low) */, Actor* sr
             scrapArr.size = 0;
             ScrapHdr scrapHdr;  // src: GUESS (medium)
             sub_140543cd0((void*)g_AnimationSetDataSingleton_ctor_ptr, handle, (void*)owner, &scrapArr);  // src: GUESS (low)
-            factoryOut = (Opaque_140795350_res78*)AnimationFileManagerSingleton_RequestAnimationSet_e7410(g_pAnimationFileManagerSingleton, flags, &scrapArr, extra, (long long)arg5, arg6, arg7);
+            factoryOut = (Opaque_140795350_res78*)AnimationFileManagerSingleton_RequestAnimationSet_e7410(g_pAnimationFileManagerSingleton, flags, &scrapArr, extra, (long long)callback, arg6, arg7);
             if (scrapArr.data) {
                 BSScrapArrayAllocator_Deallocate(&scrapArr);
                 scrapHdr.cnt[0] = 0;

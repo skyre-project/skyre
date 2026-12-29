@@ -49,12 +49,13 @@ struct TagScope {
 };
 }
 
-extern "C" bool sub_140369370(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* targetRef /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_140369370(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* targetRef /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     void* effectSet = nullptr;  // src: GUESS (medium) (out param of script parse)
     Opaque_140369370_outRef* outRef = nullptr;  // src: GUESS (medium) (out param of script parse)
     float duration = kFloat_Neg1;  // src: GUESS (medium) (default duration global)
 
-    if (!Script_ParseParameters((char*)self, (char*)data, offset, targetRef, (long long)a4, script, (long long)ctx, &effectSet, &duration, &outRef)) {
+    if (!Script_ParseParameters((char*)self, (char*)data, offset, targetRef, (long long)secondRef, script, (long long)ctx, &effectSet, &duration, &outRef)) {
         return false;
     }
 
@@ -79,9 +80,9 @@ extern "C" bool sub_140369370(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                 TESEffectShader* imod = (TESEffectShader*)obj->unk28;  // src: GUESS (medium) (image space modifier / shader)
                 if (eff) {
                     unsigned int flags = *(unsigned int*)&obj->unk30;  // src: GUESS (low) (flag word)
-                    bool b2 = (flags >> 2) & 1;
-                    bool b1 = (flags >> 1) & 1;
-                    target->ApplyArtObject(eff, duration, (TESObjectREFR*)ref, b1, b2, nullptr, false);
+                    bool isFlagTwo = (flags >> 2) & 1;
+                    bool isFlagOne = (flags >> 1) & 1;
+                    target->ApplyArtObject(eff, duration, (TESObjectREFR*)ref, isFlagOne, isFlagTwo, nullptr, false);
                     ref = outRef;
                 }
                 if (imod) {

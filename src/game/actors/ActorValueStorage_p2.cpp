@@ -383,12 +383,12 @@ char* ActorValueStorage::FindOrInsertValueRecord(char byteArg /* src: GUESS (med
 }
 
 // sub_1406e3860  name: ActorValueStorage::RemoveSortedByteKeyEntry  // src: GUESS (confidence: medium) (erases byte key from string at +0x10 and 12-byte record array at +0x18, under lock; counterpart of s)
-// sub_1406e3860: sorted-byte-key erase (counterpart of sub_1406e3590). Removes byte (a2+1) from the NUL-terminated key
+// sub_1406e3860: sorted-byte-key erase (counterpart of sub_1406e3590). Removes byte (keyByte+1) from the NUL-terminated key
 // string at +0x10 and its 12-byte record from the array at +0x18. When len is odd the record array is reallocated
 // (len-1 records); otherwise records are shifted down in place. Guarded by lock DAT_143243f88.
-void ActorValueStorage::RemoveSortedByteKeyEntry(char a2 /* src: GUESS (medium) */) {
+void ActorValueStorage::RemoveSortedByteKeyEntry(char keyByte /* src: GUESS (medium) */) {
     SKD_FN(1406e3860);
-  unsigned char key = a2 + 1;  // src: GUESS (medium) (a2 + 1 is the byte being erased)
+  unsigned char key = keyByte + 1;  // src: GUESS (medium) (keyByte + 1 is the byte being erased)
   BSReadWriteLock_LockForWrite(AVLock);
   void** keyField = (void**)&((Struct_1406e3860_self*)this)->unk10;  // src: GUESS (medium) (key string slot at +0x10)
   Rec_1406e3860** recField = (Rec_1406e3860**)&((Struct_1406e3860_self*)this)->unk18;  // src: GUESS (medium) (record array slot at +0x18)

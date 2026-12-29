@@ -420,6 +420,7 @@ BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection_14
 }
 
 // sub_14125e550  name: BSPlatform::BSUserContent::Reset  // src: GUESS (confidence: medium) (Zeroes all strings, arrays, and refcounted pointers; its only named caller is the BSUserContent dest)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14125e550: resets/clears fields, strings, refcounted pointers, and arrays of the target object
 void BSPlatform__BSUserContent::Reset() {
     SKD_FN(14125e550);
@@ -448,15 +449,15 @@ void BSPlatform__BSUserContent::Reset() {
     this->unk168 = 0;
     this->unk190 = 0;
 
-    RefObj* p1 = (RefObj*)this->unk198;
+    RefObj* firstRef = (RefObj*)this->unk198;
     this->unk198 = nullptr;
-    ReleaseRef(p1);
+    ReleaseRef(firstRef);
 
     this->unk1A0 = 0;
 
-    RefObj* p2 = (RefObj*)this->unk1A8;
+    RefObj* secondRef = (RefObj*)this->unk1A8;
     this->unk1A8 = nullptr;
-    ReleaseRef(p2);
+    ReleaseRef(secondRef);
 
     BSTArray_ReleaseRefEntries(&this->unk1B0, true);
 

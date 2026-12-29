@@ -62,6 +62,7 @@ extern "C" void RefineEndpoints(
     void* out1,
     void* out2);
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141040f90(
     Opaque_141040450_ctx* ctx /* src: GUESS (low) */,
     const Struct_141040f90_record* record /* src: GUESS (medium) */,
@@ -74,60 +75,60 @@ extern "C" void sub_141040f90(
     uint64_t maxSubset = g_BC7_data[(uint64_t)(*(const uint8_t*)record) * 0xF];  // src: GUESS (high)
     u64 tableRow = ((maxSubset << 6) + groupIndex) * 16;  // src: GUESS (medium)
 
-    u64 p0 = str_Empty_18[tableRow];
-    u64 p1 = ByteTable_00000000_7[tableRow];
-    u64 p2 = ByteTable_00000000_8[tableRow];
-    u64 p3 = ByteTable_00000000_9[tableRow];
-    u64 p4 = ByteTable_00000000_10[tableRow];
-    u64 p5 = ByteTable_00000000_11[tableRow];
-    u64 p6 = ByteTable_00000000_12[tableRow];
-    u64 p7 = ByteTable_00000000_13[tableRow];
-    u64 p8 = ByteTable_00000000_14[tableRow];
-    u64 p9 = ByteTable_00000000_15[tableRow];
-    u64 p10 = ByteTable_00000000_16[tableRow];
-    u64 p11 = ByteTable_00000000_17[tableRow];
-    u64 p12 = ByteTable_00000000_18[tableRow];
-    u64 p13 = ByteTable_00000000_19[tableRow];
-    u64 p14 = ByteTable_00000000_20[tableRow];
-    u64 p15 = ByteTable_00000000_21[tableRow];
+    u64 subsetFirst = str_Empty_18[tableRow];
+    u64 subsetSecond = ByteTable_00000000_7[tableRow];
+    u64 subsetThird = ByteTable_00000000_8[tableRow];
+    u64 subsetFourth = ByteTable_00000000_9[tableRow];
+    u64 subsetFifth = ByteTable_00000000_10[tableRow];
+    u64 subsetSixth = ByteTable_00000000_11[tableRow];
+    u64 subsetSeventh = ByteTable_00000000_12[tableRow];
+    u64 subsetEighth = ByteTable_00000000_13[tableRow];
+    u64 subsetNinth = ByteTable_00000000_14[tableRow];
+    u64 subsetTenth = ByteTable_00000000_15[tableRow];
+    u64 subsetEleventh = ByteTable_00000000_16[tableRow];
+    u64 subsetTwelfth = ByteTable_00000000_17[tableRow];
+    u64 subsetThirteenth = ByteTable_00000000_18[tableRow];
+    u64 subsetFourteenth = ByteTable_00000000_19[tableRow];
+    u64 subsetFifteenth = ByteTable_00000000_20[tableRow];
+    u64 subsetSixteenth = ByteTable_00000000_21[tableRow];
 
     uint32_t buf[16];  // src: GUESS (medium) subset member values
     u64 subset = 0;  // src: GUESS (medium)
     do {
         size_t count = 0;  // src: GUESS (medium) members in this subset
-        if (p0 == subset) {
+        if (subsetFirst == subset) {
             count = 1;
             buf[0] = *(const uint32_t*)record->unk601;
         }
-        if (p1 == subset)
+        if (subsetSecond == subset)
             buf[count++] = *(const uint32_t*)record->unk605;
-        if (p2 == subset)
+        if (subsetThird == subset)
             buf[count++] = *(const uint32_t*)record->unk609;
-        if (p3 == subset)
+        if (subsetFourth == subset)
             buf[count++] = *(const uint32_t*)record->unk60D;
-        if (p4 == subset)
+        if (subsetFifth == subset)
             buf[count++] = *(const uint32_t*)record->unk611;
-        if (p5 == subset)
+        if (subsetSixth == subset)
             buf[count++] = *(const uint32_t*)record->unk615;
-        if (p6 == subset)
+        if (subsetSeventh == subset)
             buf[count++] = *(const uint32_t*)record->unk619;
-        if (p7 == subset)
+        if (subsetEighth == subset)
             buf[count++] = *(const uint32_t*)record->unk61D;
-        if (p8 == subset)
+        if (subsetNinth == subset)
             buf[count++] = *(const uint32_t*)record->unk621;
-        if (p9 == subset)
+        if (subsetTenth == subset)
             buf[count++] = *(const uint32_t*)record->unk625;
-        if (p10 == subset)
+        if (subsetEleventh == subset)
             buf[count++] = *(const uint32_t*)record->unk629;
-        if (p11 == subset)
+        if (subsetTwelfth == subset)
             buf[count++] = *(const uint32_t*)record->unk62D;
-        if (p12 == subset)
+        if (subsetThirteenth == subset)
             buf[count++] = *(const uint32_t*)record->unk631;
-        if (p13 == subset)
+        if (subsetFourteenth == subset)
             buf[count++] = *(const uint32_t*)record->unk635;
-        if (p14 == subset)
+        if (subsetFifteenth == subset)
             buf[count++] = *(const uint32_t*)record->unk639;
-        if (p15 == subset)
+        if (subsetSixteenth == subset)
             buf[count++] = *(const uint32_t*)record->unk63D;
 
         RefineEndpoints(ctx, (const uint8_t*)record, buf, count, extra, weights[subset], &outA[subset], &outB[subset]);

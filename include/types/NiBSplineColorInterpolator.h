@@ -148,11 +148,11 @@ struct NiBSplineColorInterpolator : public NiBSplineInterpolator {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool RegisterStreamables_140f77fd0(NiStream* context /* src: GUESS (low) */); // sub_140f77fd0
     SKD_METHOD int LoadBinary_140f77ff0(NiStream* stream /* src: GUESS (medium) */); // sub_140f77ff0
-    SKD_METHOD NiBSplineColorInterpolator* Construct_140f781a0(NiObject* arg2 /* src: GUESS (low) */, int value /* src: GUESS (low) */, NiObject* arg4 /* src: GUESS (low) */); // sub_140f781a0
+    SKD_METHOD NiBSplineColorInterpolator* Construct_140f781a0(NiObject* baseObject /* src: GUESS (low) */, int value /* src: GUESS (low) */, NiObject* dataSource /* src: GUESS (low) */); // sub_140f781a0
     SKD_METHOD NiBSplineColorInterpolator* Construct_140f781f0(const void* src /* src: GUESS (medium) (16-byte copy source) */); // sub_140f781f0
     SKD_METHOD char Update(float x /* src: GUESS (medium) */, void* reserved /* src: GUESS (low) */, void* outValue /* src: GUESS (medium) */);           // sub_140f78240
-    SKD_METHOD bool GetChannelPosed(short a2);           // sub_140f78390
-    SKD_METHOD NiBSplineColorInterpolator* DeletingDtor(unsigned int a2);       // sub_140f784b0
+    SKD_METHOD bool GetChannelPosed(short channelIndex /* src: GUESS (medium) */);           // sub_140f78390
+    SKD_METHOD NiBSplineColorInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f784b0
     SKD_METHOD unsigned int CopyMembers(NiBSplineColorInterpolator* dst /* src: GUESS (medium) */, void* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f77f10
     static SKD_METHOD NiBSplineColorInterpolator* CreateObject(); // sub_140f780d0
     SKD_METHOD unsigned int GetDimension_140f78350(unsigned short channel); // sub_140f78350

@@ -57,6 +57,7 @@ struct Inv {
 inline float Abs(float x) { return fabsf(x); }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define VCALL(obj, off, T) ((T)(*(void***)(obj))[(off) / 8])
 
 extern "C" char sub_1412365f0(float** shape /* src: GUESS (high) */, int* rec /* src: GUESS (high) */) {
@@ -103,12 +104,12 @@ extern "C" char sub_1412365f0(float** shape /* src: GUESS (high) */, int* rec /*
     iv.r[7] = x.m[5];
     iv.r[8] = x.m[8];
     iv.s = inv;
-    float n0 = -x.t[0];  // src: GUESS (low) negated translation
-    float n1 = -x.t[1];  // src: GUESS (low) negated translation
-    float n2 = -x.t[2];  // src: GUESS (low) negated translation
-    iv.t[0] = ((n0 * x.m[0] + n1 * x.m[3]) + n2 * x.m[6]) * inv;
-    iv.t[1] = ((n0 * x.m[1] + n1 * x.m[4]) + n2 * x.m[7]) * inv;
-    iv.t[2] = ((n0 * x.m[2] + n1 * x.m[5]) + n2 * x.m[8]) * inv;
+    float negTranslationX = -x.t[0];  // src: GUESS (low) negated translation
+    float negTranslationY = -x.t[1];  // src: GUESS (low) negated translation
+    float negTranslationZ = -x.t[2];  // src: GUESS (low) negated translation
+    iv.t[0] = ((negTranslationX * x.m[0] + negTranslationY * x.m[3]) + negTranslationZ * x.m[6]) * inv;
+    iv.t[1] = ((negTranslationX * x.m[1] + negTranslationY * x.m[4]) + negTranslationZ * x.m[7]) * inv;
+    iv.t[2] = ((negTranslationX * x.m[2] + negTranslationY * x.m[5]) + negTranslationZ * x.m[8]) * inv;
 
     float pivot[3];  // src: GUESS (medium) vec3 from shape vtable +0x38
     pivot[0] = 0;

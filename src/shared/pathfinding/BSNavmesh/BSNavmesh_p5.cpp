@@ -1240,6 +1240,7 @@ void BSNavmesh::GetExtraEdgeInfoForTriangles(void* flaggedTris__p, void* outEdge
 }
 
 // sub_1411e1040  name: BSNavmesh::CreateGrid  // src: LE_MAP (?CreateGrid@BSNavmesh@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Written from the retail asm (gaps6, 2026-11-22). Alloc tag 0x4c around the build. Grid = mesh +0xa0 (+0 cells per
 // side, +4/+8 cell size, +0x28 cells of BSTArray<u16> (0x18)). For every triangle: cell of each vertex = floor((v -
 // min) / size), clamped to cells-1 (negative -> cells-1, retail's unsigned compare); a triangle covering one cell is
@@ -1259,69 +1260,69 @@ void BSNavmesh::CreateGrid() {
         BSNavmesh_GetTriangleBounds(this, mn, mx);
         BSNavmeshGrid_SetBoundingExtents(grid, mn, mx, n);
         const unsigned cells = *(unsigned*)grid;  // src: GUESS (high) cells per side
-        float c0[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) cell corner 0 (low-low)
-        float c1[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) cell corner 1 (high-low)
-        float c2[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) cell corner 2 (low-high)
-        float c3[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) cell corner 3 (high-high)
+        float cornerA[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) cell corner 0 (low-low)
+        float cornerB[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) cell corner 1 (high-low)
+        float cornerC[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) cell corner 2 (low-high)
+        float cornerD[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) cell corner 3 (high-high)
         const float invX = kFloat_1_copy10 / this->meshGrid.columnSectionLen;  // src: GUESS (medium) inverse cell size X
         const float invY = kFloat_1_copy10 / this->meshGrid.rowSectionLen;  // src: GUESS (medium) inverse cell size Y
         for (unsigned t = 0; t < n; ++t) {  // src: GUESS (high) triangle index
             unsigned short tu = t;  // src: GUESS (medium) triangle index as u16
             const unsigned short* tri = (const unsigned short*)((char*)this->triangles.data + 0x10 * (unsigned long long)tu);  // src: GUESS (medium) triangle indices
             const float* V = (const float*)this->vertices.data;  // src: GUESS (medium) vertex positions
-            const float x0 = V[3 * tri[0]];  // src: GUESS (medium) vertex 0 x
-            const float y0 = V[3 * tri[0] + 1];  // src: GUESS (medium) vertex 0 y
-            unsigned ix0 = cellOf((x0 - mn[0]) * invX);  // src: GUESS (medium) vertex 0 cell x
-            unsigned iy0 = cellOf((y0 - mn[1]) * invY);  // src: GUESS (medium) vertex 0 cell y
-            if (ix0 >= cells)
-                ix0 = cells - 1;
-            if (iy0 >= cells)
-                iy0 = cells - 1;
-            const float x1 = V[3 * tri[1]];  // src: GUESS (medium) vertex 1 x
-            const float y1 = V[3 * tri[1] + 1];  // src: GUESS (medium) vertex 1 y
-            unsigned ix1 = cellOf((x1 - mn[0]) * invX);  // src: GUESS (medium) vertex 1 cell x
-            unsigned iy1 = cellOf((y1 - mn[1]) * invY);  // src: GUESS (medium) vertex 1 cell y
-            if (ix1 >= cells)
-                ix1 = cells - 1;
-            if (iy1 >= cells)
-                iy1 = cells - 1;
-            const float x2 = V[3 * tri[2]];  // src: GUESS (medium) vertex 2 x
-            const float y2 = V[3 * tri[2] + 1];  // src: GUESS (medium) vertex 2 y
-            unsigned ix2 = cellOf((x2 - mn[0]) * invX);  // src: GUESS (medium) vertex 2 cell x
-            unsigned iy2 = cellOf((y2 - mn[1]) * invY);  // src: GUESS (medium) vertex 2 cell y
-            if (ix2 >= cells)
-                ix2 = cells - 1;
-            if (iy2 >= cells)
-                iy2 = cells - 1;
-            unsigned a = ix1 >= ix0 ? ix0 : ix1;  // src: GUESS (low) min x of vertices 0/1
-            unsigned b = ix1 <= ix0 ? ix0 : ix1;  // src: GUESS (low) max x of vertices 0/1
-            unsigned c = iy1 >= iy0 ? iy0 : iy1;  // src: GUESS (low) min y of vertices 0/1
-            unsigned d = iy1 <= iy0 ? iy0 : iy1;  // src: GUESS (low) max y of vertices 0/1
-            unsigned loX = ix2 >= a ? a : ix2;  // src: GUESS (medium) cell box min x
-            unsigned hiX = ix2 <= b ? b : ix2;  // src: GUESS (medium) cell box max x
-            unsigned loY = iy2 >= c ? c : iy2;  // src: GUESS (medium) cell box min y
-            unsigned hiY = iy2 <= d ? d : iy2;  // src: GUESS (medium) cell box max y
+            const float firstX = V[3 * tri[0]];  // src: GUESS (medium) vertex 0 x
+            const float firstY = V[3 * tri[0] + 1];  // src: GUESS (medium) vertex 0 y
+            unsigned firstCellX = cellOf((firstX - mn[0]) * invX);  // src: GUESS (medium) vertex 0 cell x
+            unsigned firstCellY = cellOf((firstY - mn[1]) * invY);  // src: GUESS (medium) vertex 0 cell y
+            if (firstCellX >= cells)
+                firstCellX = cells - 1;
+            if (firstCellY >= cells)
+                firstCellY = cells - 1;
+            const float secondX = V[3 * tri[1]];  // src: GUESS (medium) vertex 1 x
+            const float secondY = V[3 * tri[1] + 1];  // src: GUESS (medium) vertex 1 y
+            unsigned secondCellX = cellOf((secondX - mn[0]) * invX);  // src: GUESS (medium) vertex 1 cell x
+            unsigned secondCellY = cellOf((secondY - mn[1]) * invY);  // src: GUESS (medium) vertex 1 cell y
+            if (secondCellX >= cells)
+                secondCellX = cells - 1;
+            if (secondCellY >= cells)
+                secondCellY = cells - 1;
+            const float thirdX = V[3 * tri[2]];  // src: GUESS (medium) vertex 2 x
+            const float thirdY = V[3 * tri[2] + 1];  // src: GUESS (medium) vertex 2 y
+            unsigned thirdCellX = cellOf((thirdX - mn[0]) * invX);  // src: GUESS (medium) vertex 2 cell x
+            unsigned thirdCellY = cellOf((thirdY - mn[1]) * invY);  // src: GUESS (medium) vertex 2 cell y
+            if (thirdCellX >= cells)
+                thirdCellX = cells - 1;
+            if (thirdCellY >= cells)
+                thirdCellY = cells - 1;
+            unsigned a = secondCellX >= firstCellX ? firstCellX : secondCellX;  // src: GUESS (low) min x of vertices 0/1
+            unsigned b = secondCellX <= firstCellX ? firstCellX : secondCellX;  // src: GUESS (low) max x of vertices 0/1
+            unsigned c = secondCellY >= firstCellY ? firstCellY : secondCellY;  // src: GUESS (low) min y of vertices 0/1
+            unsigned d = secondCellY <= firstCellY ? firstCellY : secondCellY;  // src: GUESS (low) max y of vertices 0/1
+            unsigned loX = thirdCellX >= a ? a : thirdCellX;  // src: GUESS (medium) cell box min x
+            unsigned hiX = thirdCellX <= b ? b : thirdCellX;  // src: GUESS (medium) cell box max x
+            unsigned loY = thirdCellY >= c ? c : thirdCellY;  // src: GUESS (medium) cell box min y
+            unsigned hiY = thirdCellY <= d ? d : thirdCellY;  // src: GUESS (medium) cell box max y
             if (loX == hiX && loY == hiY) {
                 addTri(grid, loX, loY, tu);
                 continue;
             }
             for (unsigned x = loX; x <= hiX; ++x) {  // src: GUESS (medium) cell x
                 for (unsigned y = loY; y <= hiY; ++y) {  // src: GUESS (medium) cell y
-                    if ((ix0 == x && iy0 == y) || (ix1 == x && iy1 == y) || (ix2 == x && iy2 == y)) {
+                    if ((firstCellX == x && firstCellY == y) || (secondCellX == x && secondCellY == y) || (thirdCellX == x && thirdCellY == y)) {
                         addTri(grid, x, y, tu);
                         continue;
                     }
-                    corner(grid, c0, x, y);
-                    corner(grid, c1, x + 1, y);
-                    corner(grid, c2, x, y + 1);
-                    corner(grid, c3, x + 1, y + 1);
-                    const float lx = c0[0];  // src: GUESS (medium) cell low x
-                    const float ly = c0[1];  // src: GUESS (medium) cell low y
-                    const float hx = c3[0];  // src: GUESS (medium) cell high x
-                    const float hy = c3[1];  // src: GUESS (medium) cell high y
-                    bool in = (!(x0 > hx) && !(y0 > hy) && x0 >= lx && y0 >= ly) ||  // src: GUESS (medium) a vertex lies in the cell
-                              (!(x1 > hx) && !(y1 > hy) && x1 >= lx && y2 >= ly) ||
-                              (!(x2 > hx) && !(y2 > hy) && x2 >= lx && y2 >= ly);
+                    corner(grid, cornerA, x, y);
+                    corner(grid, cornerB, x + 1, y);
+                    corner(grid, cornerC, x, y + 1);
+                    corner(grid, cornerD, x + 1, y + 1);
+                    const float lx = cornerA[0];  // src: GUESS (medium) cell low x
+                    const float ly = cornerA[1];  // src: GUESS (medium) cell low y
+                    const float hx = cornerD[0];  // src: GUESS (medium) cell high x
+                    const float hy = cornerD[1];  // src: GUESS (medium) cell high y
+                    bool in = (!(firstX > hx) && !(firstY > hy) && firstX >= lx && firstY >= ly) ||  // src: GUESS (medium) a vertex lies in the cell
+                              (!(secondX > hx) && !(secondY > hy) && secondX >= lx && thirdY >= ly) ||
+                              (!(thirdX > hx) && !(thirdY > hy) && thirdX >= lx && thirdY >= ly);
                     if (in) {
                         addTri(grid, x, y, tu);
                         continue;
@@ -1330,37 +1331,37 @@ void BSNavmesh::CreateGrid() {
                     flt.vtbl = vtbl_141868420;
                     flt.maxDist = 0x7f7fffff;
                     flt.deltaZ = 180.0f;
-                    if (this->IsPointInsideTriangle(tu, (unsigned int*)c0, (long long*)&flt, (float*)&((char*)this)) || this->IsPointInsideTriangle(tu, (unsigned int*)c1, (long long*)&flt, (float*)&((char*)this)) ||
-                        this->IsPointInsideTriangle(tu, (unsigned int*)c2, (long long*)&flt, (float*)&((char*)this)) || this->IsPointInsideTriangle(tu, (unsigned int*)c3, (long long*)&flt, (float*)&((char*)this))) {
+                    if (this->IsPointInsideTriangle(tu, (unsigned int*)cornerA, (long long*)&flt, (float*)&((char*)this)) || this->IsPointInsideTriangle(tu, (unsigned int*)cornerB, (long long*)&flt, (float*)&((char*)this)) ||
+                        this->IsPointInsideTriangle(tu, (unsigned int*)cornerC, (long long*)&flt, (float*)&((char*)this)) || this->IsPointInsideTriangle(tu, (unsigned int*)cornerD, (long long*)&flt, (float*)&((char*)this))) {
                         addTri(grid, x, y, tu);
                     } else {
                         // seg = {tri edge end, tri edge start, cell edge end, cell edge start} (retail rbp-0x18 .. rbp)
                         float seg[8];  // src: GUESS (medium) segment pair scratch
                         bool found = false;  // src: GUESS (medium) a triangle edge crosses a cell edge
                         for (int i = 0; i < 4 && !found; ++i) {  // src: GUESS (medium) cell edge index
-                            const float* ea = i == 0 ? c0 : i == 1 ? c1
-                                                        : i == 2   ? c3
-                                                                   : c2;  // src: GUESS (medium) cell edge start
-                            const float* eb = i == 0 ? c1 : i == 1 ? c3
-                                                        : i == 2   ? c2
-                                                                   : c0;  // src: GUESS (medium) cell edge end
+                            const float* ea = i == 0 ? cornerA : i == 1 ? cornerB
+                                                        : i == 2   ? cornerD
+                                                                   : cornerC;  // src: GUESS (medium) cell edge start
+                            const float* eb = i == 0 ? cornerB : i == 1 ? cornerD
+                                                        : i == 2   ? cornerC
+                                                                   : cornerA;  // src: GUESS (medium) cell edge end
                             for (int j = 0; j < 3; ++j) {  // src: GUESS (medium) triangle edge index
                                 float sx, sy, ex, ey;  // src: GUESS (medium) triangle edge start/end
                                 if (j == 0) {
-                                    sx = x0;
-                                    sy = y0;
-                                    ex = x1;
-                                    ey = y1;
+                                    sx = firstX;
+                                    sy = firstY;
+                                    ex = secondX;
+                                    ey = secondY;
                                 } else if (j == 1) {
-                                    sx = x1;
-                                    sy = y1;
-                                    ex = x2;
-                                    ey = y2;
+                                    sx = secondX;
+                                    sy = secondY;
+                                    ex = thirdX;
+                                    ey = thirdY;
                                 } else {
-                                    sx = x2;
-                                    sy = y2;
-                                    ex = x0;
-                                    ey = y0;
+                                    sx = thirdX;
+                                    sy = thirdY;
+                                    ex = firstX;
+                                    ey = firstY;
                                 }
                                 seg[0] = ex;
                                 seg[1] = ey;
@@ -1533,6 +1534,7 @@ float* BSNavmesh::MoveAwayFromEdge(float* out /* src: GUESS (medium) */, float* 
 }
 
 // sub_1411e5e30  name: BSNavmesh::DoesSegmentCrossEdge  // src: FO4_PDB (order: between 1411e38a0 and 1411e70b0; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 183, here 172)
+// locals: src: GUESS (confidence: high) (named from their use)
 bool BSNavmesh::DoesSegmentCrossEdge(unsigned short group /* src: GUESS (low) */, unsigned int edgeIndex /* src: GUESS (low) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */) {
     SKD_FN(1411e5e30);
     Struct_1411e5e30_self* self /* src: GUESS (medium) */ = (Struct_1411e5e30_self*)this;
@@ -1542,16 +1544,16 @@ bool BSNavmesh::DoesSegmentCrossEdge(unsigned short group /* src: GUESS (low) */
     float edgeEnd[2];  // src: GUESS (medium) (x,y) pair for the first vertex
     float edgeNext[2];  // src: GUESS (medium) (x,y) pair for the second vertex
     unsigned int nextIndex = (int)(edgeIndex + 1) % 3;  // src: GUESS (high) triangle wrap
-    unsigned short i0 = indices[groupOffset + edgeIndex];  // src: GUESS (medium) vertex index
-    float y0 = vertices[3LL * i0 + 1];  // src: GUESS (medium) y component
-    float x0 = vertices[3LL * i0];  // src: GUESS (medium) x component
-    edgeEnd[0] = x0;
-    edgeEnd[1] = y0;
-    unsigned short i1 = indices[groupOffset + nextIndex];  // src: GUESS (medium) vertex index
-    float y1 = vertices[3LL * i1 + 1];  // src: GUESS (medium) y component
-    float x1 = vertices[3LL * i1];  // src: GUESS (medium) x component
-    edgeNext[0] = x1;
-    edgeNext[1] = y1;
+    unsigned short startIndex = indices[groupOffset + edgeIndex];  // src: GUESS (medium) vertex index
+    float startY = vertices[3LL * startIndex + 1];  // src: GUESS (medium) y component
+    float startX = vertices[3LL * startIndex];  // src: GUESS (medium) x component
+    edgeEnd[0] = startX;
+    edgeEnd[1] = startY;
+    unsigned short endIndex = indices[groupOffset + nextIndex];  // src: GUESS (medium) vertex index
+    float endY = vertices[3LL * endIndex + 1];  // src: GUESS (medium) y component
+    float endX = vertices[3LL * endIndex];  // src: GUESS (medium) x component
+    edgeNext[0] = endX;
+    edgeNext[1] = endY;
     return ((bool (*)(const NiPoint3* a, const NiPoint3* b, void* c, void* d))BSNavmeshMath_Find2DIntersection_facd0)((const NiPoint3*)edgeEnd, (const NiPoint3*)edgeNext, outA, outB);
 }
 
@@ -1618,6 +1620,7 @@ Struct_1412014f0* BSNavmesh::GetTrianglesForGridCell(unsigned int index) {
 }
 
 // sub_1411e71f0  name: BSNavmesh::GetGridIndicesForTriangle  // src: FO4_PDB (order: between 1411e70c0 and 1411e78b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 563, here 869)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411e71f0: collects grid cell indices overlapping a triangle's 2D bounding box into a scrap array
 unsigned BSNavmesh::GetGridIndicesForTriangle(uint16_t triIdx /* src: GUESS (medium) */, clib::BSScrapArray<void>* scrap /* src: GUESS (medium) */) {
     SKD_FN(1411e71f0);
@@ -1635,33 +1638,33 @@ unsigned BSNavmesh::GetGridIndicesForTriangle(uint16_t triIdx /* src: GUESS (med
     float invCellY = 1.0f / gridData->unk08;  // src: GUESS (medium)
     int maxCell = gridData->unk00 - 1;  // src: GUESS (medium)
 
-    size_t i0 = triIndices[0];  // src: GUESS (medium)
-    float y0 = (vertices[i0 * 3 + 1] - gridData->unk10) * invCellY;  // src: GUESS (low)
-    float x0 = (vertices[i0 * 3 + 0] - gridMinX) * invCellX;  // src: GUESS (low)
-    unsigned cx0 = clamp_cell(x0, maxCell);  // src: GUESS (low)
-    unsigned cy0 = clamp_cell(y0, maxCell);  // src: GUESS (low)
+    size_t firstIndex = triIndices[0];  // src: GUESS (medium)
+    float firstY = (vertices[firstIndex * 3 + 1] - gridData->unk10) * invCellY;  // src: GUESS (low)
+    float firstX = (vertices[firstIndex * 3 + 0] - gridMinX) * invCellX;  // src: GUESS (low)
+    unsigned firstCellX = clamp_cell(firstX, maxCell);  // src: GUESS (low)
+    unsigned firstCellY = clamp_cell(firstY, maxCell);  // src: GUESS (low)
 
-    size_t i1 = triIndices[1];  // src: GUESS (medium)
-    float y1 = (vertices[i1 * 3 + 1] - gridData->unk10) * invCellY;  // src: GUESS (low)
-    float x1 = (vertices[i1 * 3 + 0] - gridMinX) * invCellX;  // src: GUESS (low)
-    unsigned cx1 = clamp_cell(x1, maxCell);  // src: GUESS (low)
-    unsigned cy1 = clamp_cell(y1, maxCell);  // src: GUESS (low)
+    size_t secondIndex = triIndices[1];  // src: GUESS (medium)
+    float secondY = (vertices[secondIndex * 3 + 1] - gridData->unk10) * invCellY;  // src: GUESS (low)
+    float secondX = (vertices[secondIndex * 3 + 0] - gridMinX) * invCellX;  // src: GUESS (low)
+    unsigned secondCellX = clamp_cell(secondX, maxCell);  // src: GUESS (low)
+    unsigned secondCellY = clamp_cell(secondY, maxCell);  // src: GUESS (low)
 
-    unsigned maxY01 = (cy0 > cy1) ? cy0 : cy1;  // src: GUESS (low)
-    unsigned minY01 = (cy0 < cy1) ? cy0 : cy1;  // src: GUESS (low)
-    unsigned maxX01 = (cx0 > cx1) ? cx0 : cx1;  // src: GUESS (low)
-    unsigned minX01 = (cx0 < cx1) ? cx0 : cx1;  // src: GUESS (low)
+    unsigned maxY01 = (firstCellY > secondCellY) ? firstCellY : secondCellY;  // src: GUESS (low)
+    unsigned minY01 = (firstCellY < secondCellY) ? firstCellY : secondCellY;  // src: GUESS (low)
+    unsigned maxX01 = (firstCellX > secondCellX) ? firstCellX : secondCellX;  // src: GUESS (low)
+    unsigned minX01 = (firstCellX < secondCellX) ? firstCellX : secondCellX;  // src: GUESS (low)
 
-    size_t i2 = triIndices[2];  // src: GUESS (medium)
-    float x2 = (vertices[i2 * 3 + 0] - gridMinX) * invCellX;  // src: GUESS (low)
-    float y2 = (vertices[i2 * 3 + 1] - gridData->unk10) * invCellY;  // src: GUESS (low)
-    unsigned cx2 = clamp_cell(x2, maxCell);  // src: GUESS (low)
-    unsigned cy2 = clamp_cell(y2, maxCell);  // src: GUESS (low)
+    size_t thirdIndex = triIndices[2];  // src: GUESS (medium)
+    float thirdX = (vertices[thirdIndex * 3 + 0] - gridMinX) * invCellX;  // src: GUESS (low)
+    float thirdY = (vertices[thirdIndex * 3 + 1] - gridData->unk10) * invCellY;  // src: GUESS (low)
+    unsigned thirdCellX = clamp_cell(thirdX, maxCell);  // src: GUESS (low)
+    unsigned thirdCellY = clamp_cell(thirdY, maxCell);  // src: GUESS (low)
 
-    unsigned maxY = (maxY01 > cy2) ? maxY01 : cy2;  // src: GUESS (low)
-    unsigned minY = (minY01 < cy2) ? minY01 : cy2;  // src: GUESS (low)
-    unsigned maxX = (maxX01 > cx2) ? maxX01 : cx2;  // src: GUESS (low)
-    unsigned minXCell = (minX01 < cx2) ? minX01 : cx2;  // src: GUESS (low)
+    unsigned maxY = (maxY01 > thirdCellY) ? maxY01 : thirdCellY;  // src: GUESS (low)
+    unsigned minY = (minY01 < thirdCellY) ? minY01 : thirdCellY;  // src: GUESS (low)
+    unsigned maxX = (maxX01 > thirdCellX) ? maxX01 : thirdCellX;  // src: GUESS (low)
+    unsigned minXCell = (minX01 < thirdCellX) ? minX01 : thirdCellX;  // src: GUESS (low)
 
     unsigned endY = maxY + 1;  // src: GUESS (medium)
     if (minY < endY) {
@@ -1837,7 +1840,7 @@ int BSNavmesh::FindDoorPortalIndex(unsigned short id) {
 }
 
 // sub_1411e0870  name: BSNavmesh::Reset  // src: GUESS (confidence: low) (calls a subobject vfunc, then iterates two member arrays 0xC and 0x10 strides clearing entries; retu)
-long long BSNavmesh::Reset(char* arg2 /* src: GUESS (low) */) {
+long long BSNavmesh::Reset(char* context /* src: GUESS (low) */) {
     SKD_FN(1411e0870);
     Struct_1411e0870_self* self /* src: GUESS (high) */ = (Struct_1411e0870_self*)this;
     // Subobject at +0x108 gets its vfunc at +0x20 called first.
@@ -1850,7 +1853,7 @@ long long BSNavmesh::Reset(char* arg2 /* src: GUESS (low) */) {
         long long byteOffset12 = 0;  // src: GUESS (medium)
         s64 remaining12 = entryCount;  // src: GUESS (medium)
         do {
-            sub_14124b070((char*)self->unk40 + byteOffset12, arg2);
+            sub_14124b070((char*)self->unk40 + byteOffset12, context);
             byteOffset12 += 0xC;
             --remaining12;
         } while (remaining12);

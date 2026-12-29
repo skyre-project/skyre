@@ -132,7 +132,7 @@ struct bhkRigidBodyT : public bhkRigidBody {
     SKD_METHOD bhkRigidBodyT* Construct(bhkRefObject* src /* src: GUESS (medium) */);           // sub_141080e60
     __declspec(noinline) void* Destruct();                        // sub_141080f40
     SKD_METHOD bhkRigidBodyT* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141081960
-    SKD_METHOD void SetRotation_141081520(const float* a2); // sub_141081520
+    SKD_METHOD void SetRotation_141081520(const float* newRotPtr /* src: GUESS (medium) */); // sub_141081520
     static SKD_METHOD bhkRigidBodyT* Create_141080f80(); // sub_141080f80
     static SKD_METHOD bhkRigidBodyT* Create_1410818a0(); // sub_1410818a0
 };

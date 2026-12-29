@@ -52,7 +52,7 @@ struct ImageSpaceEffectGetHit : public ImageSpaceEffect {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ImageSpaceEffectGetHit* Construct();           // sub_141582a10
     SKD_METHOD void ReleaseMembers();                         // sub_141582a80
-    SKD_METHOD ImageSpaceEffectGetHit* DeletingDtor(unsigned int a2);       // sub_1415832a0
+    SKD_METHOD ImageSpaceEffectGetHit* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1415832a0
     SKD_METHOD unsigned int IsActive_1415831a0();       // sub_1415831a0
 };
 

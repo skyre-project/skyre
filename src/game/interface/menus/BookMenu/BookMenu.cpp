@@ -380,6 +380,7 @@ long long BookMenu::PreDisplay_140907130() {
 }
 
 // sub_140907d90  name: BookMenu::InitBook  // src: LE_MAP (?InitBook@BookMenu@@IAEXXZ, matched by unique string "ShowTakeButton")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140907d90: initializes book menu render target, UV bounds, and invokes ShowTakeButton
 void* BookMenu::InitBook() {
     SKD_FN(140907d90);
@@ -401,15 +402,15 @@ void* BookMenu::InitBook() {
         __m128 boundsVecCopy = boundsVec;  // src: GUESS (low)
         BSGeometry* geo = this->pageTextGeo;  // src: GUESS (medium)
         float one = kFloat_1_copy10;
-        float v9 = one;
-        float v10 = one;
+        float maxV = one;
+        float maxU = one;
         float zero = 0.0f;
-        float v11 = 0.0f;
-        float v12 = 0.0f;
+        float minU = 0.0f;
+        float minV = 0.0f;
 
         if (geo && geo->type == 3) {
-            uint16_t v13 = ((Struct_140907d90_geo*)geo)->unk15A;
-            if (v13 >= 4 && (geo->vertexDesc.desc & 0x80200000000000ULL) != 0) {
+            uint16_t vertexCount = ((Struct_140907d90_geo*)geo)->unk15A;
+            if (vertexCount >= 4 && (geo->vertexDesc.desc & 0x80200000000000ULL) != 0) {
                 BSGeometryRendererData* triBuf = geo->rendererData;  // src: GUESS (medium)
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -421,16 +422,16 @@ void* BookMenu::InitBook() {
 
                 uint64_t vertDesc = this->pageTextGeo->vertexDesc.desc;  // src: GUESS (low)
                 uint16_t* uvPtr = (uint16_t*)(vbBase + ((vertDesc >> 6) & 0x3c));  // src: GUESS (low)
-                uint32_t v20 = vertDesc * 4;
+                uint32_t vertexStride = vertDesc * 4;
 
-                v12 = *(float*)&kFloat_Max;
-                __m128 v19 = _mm_set_ss(v12);
-                v9 = *(float*)&kFloat_NegMax;
-                v10 = v9;
+                minV = *(float*)&kFloat_Max;
+                __m128 minUVec = _mm_set_ss(minV);
+                maxV = *(float*)&kFloat_NegMax;
+                maxU = maxV;
 
-                if (v13 > 0) {
-                    v20 &= 0x3c;
-                    size_t count = v13;
+                if (vertexCount > 0) {
+                    vertexStride &= 0x3c;
+                    size_t count = vertexCount;
                     do {
                         float u = HalfToFloat(uvPtr[0]);
                         float v = HalfToFloat(uvPtr[1]);
@@ -440,27 +441,27 @@ void* BookMenu::InitBook() {
                         __m128 zero_ss = _mm_set_ss(zero);
                         __m128 one_ss = _mm_set_ss(one);
 
-                        v19 = _mm_max_ss(_mm_min_ss(v19, u_ss), zero_ss);
-                        v10 = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(v10), u_ss), one_ss));
-                        v12 = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss(v12), v_ss), zero_ss));
-                        v9 = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(v9), v_ss), one_ss));
+                        minUVec = _mm_max_ss(_mm_min_ss(minUVec, u_ss), zero_ss);
+                        maxU = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(maxU), u_ss), one_ss));
+                        minV = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss(minV), v_ss), zero_ss));
+                        maxV = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(maxV), v_ss), one_ss));
 
-                        uvPtr = (uint16_t*)((char*)uvPtr + v20);
+                        uvPtr = (uint16_t*)((char*)uvPtr + vertexStride);
                         --count;
                     } while (count != 0);
 
-                    float min_u = _mm_cvtss_f32(v19);
-                    if (min_u < zero || min_u > one || v10 < zero || v10 > one || v12 < zero || v12 > one || v9 < zero || v9 > one) {
+                    float min_u = _mm_cvtss_f32(minUVec);
+                    if (min_u < zero || min_u > one || maxU < zero || maxU > one || minV < zero || minV > one || maxV < zero || maxV > one) {
                         goto reset_bounds;
                     }
 
-                    v11 = min_u;
-                    __m128 v24 = _mm_shuffle_ps(v19, v19, 0xE1);
-                    v24 = _mm_move_ss(v24, _mm_set_ss(v10));
+                    minU = min_u;
+                    __m128 v24 = _mm_shuffle_ps(minUVec, minUVec, 0xE1);
+                    v24 = _mm_move_ss(v24, _mm_set_ss(maxU));
                     __m128 v25 = _mm_shuffle_ps(v24, v24, 0xC6);
-                    v25 = _mm_move_ss(v25, _mm_set_ss(v12));
+                    v25 = _mm_move_ss(v25, _mm_set_ss(minV));
                     __m128 v26 = _mm_shuffle_ps(v25, v25, 0x27);
-                    v26 = _mm_move_ss(v26, _mm_set_ss(v9));
+                    v26 = _mm_move_ss(v26, _mm_set_ss(maxV));
                     boundsVec = _mm_shuffle_ps(v26, v26, 0x39);
                     boundsVecCopy = boundsVec;
                     goto free_buf;
@@ -468,10 +469,10 @@ void* BookMenu::InitBook() {
 
             reset_bounds:
                 boundsVec = kVec4_0_1_0_1;
-                v9 = one;
-                v10 = one;
-                v11 = zero;
-                v12 = zero;
+                maxV = one;
+                maxU = one;
+                minU = zero;
+                minV = zero;
 
             free_buf:
                 operator_delete_sized(vertBuf, 0x10);
@@ -484,12 +485,12 @@ void* BookMenu::InitBook() {
             int h = g_BookMenu_int_4;
             float fw = w;
             float fh = h;
-            int arg7 = (v9 - v12) * fh;
-            int arg6 = (v10 - v11) * fw;
-            int arg5 = v12 * fh;
-            int arg4 = v11 * fw;
+            int pixelHeight = (maxV - minV) * fh;
+            int pixelWidth = (maxU - minU) * fw;
+            int pixelTop = minV * fh;
+            int pixelLeft = minU * fw;
 
-            sub_140909090((long long*)this->book, w, h, arg4, arg5, arg6, arg7, 0);
+            sub_140909090((long long*)this->book, w, h, pixelLeft, pixelTop, pixelWidth, pixelHeight, 0);
 
             unsigned int pageIdx = 0;  // src: GUESS (medium)
             const char** namePtr = BookBaseTriStrips;  // src: GUESS (medium)
@@ -497,8 +498,8 @@ void* BookMenu::InitBook() {
                 NiAVObject* modelNode = this->bookModel;  // src: GUESS (low)
                 Struct_140907d90_targetNode* targetNode;  // src: GUESS (low)
                 {
-                    FixedStr fs2(*namePtr);
-                    targetNode = (Struct_140907d90_targetNode*)modelNode->GetObjectByName(&fs2);
+                    FixedStr triStripName(*namePtr);
+                    targetNode = (Struct_140907d90_targetNode*)modelNode->GetObjectByName(&triStripName);
                 }
                 if (!targetNode) {
                     *(uint8_t*)&this->isNote = 1;
@@ -523,23 +524,23 @@ void* BookMenu::InitBook() {
 
     this->SetBookText();
 
-    Struct_140907d90_v35* v35 = (Struct_140907d90_v35*)BookMenu_spBookREFR;
-    if (v35) {
-        _InterlockedIncrement((volatile long*)&v35->unk28);
+    Struct_140907d90_v35* bookReference = (Struct_140907d90_v35*)BookMenu_spBookREFR;
+    if (bookReference) {
+        _InterlockedIncrement((volatile long*)&bookReference->unk28);
     }
-    char* v67 = (char*)v35;
-    unsigned int v65 = 0;
-    unsigned short v64 = 0;
+    char* resolvedRef = (char*)bookReference;
+    unsigned int uniqueId = 0;
+    unsigned short shortId = 0;
 
-    if (!v35) {
+    if (!bookReference) {
         if (BookMenu_pBookExtraDataList) {
-            ExtraDataList_GetUniqueID(BookMenu_pBookExtraDataList, &v64, &v65);
-            unsigned int v66;
-            unsigned int* v36 = ExtraDataList_GetContainerReferenceHandle(BookMenu_pBookExtraDataList, &v66);
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(v36, &v67);
-            v35 = (Struct_140907d90_v35*)v67;
+            ExtraDataList_GetUniqueID(BookMenu_pBookExtraDataList, &shortId, &uniqueId);
+            unsigned int refHandle;
+            unsigned int* containerHandle = ExtraDataList_GetContainerReferenceHandle(BookMenu_pBookExtraDataList, &refHandle);
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(containerHandle, &resolvedRef);
+            bookReference = (Struct_140907d90_v35*)resolvedRef;
         }
-        if (!v35 && !v64) {
+        if (!bookReference && !shortId) {
             goto skip_init;
         }
     }
@@ -554,24 +555,24 @@ void* BookMenu::InitBook() {
     }
 
     {
-        unsigned int v37 = v65;
-        unsigned short v38 = v64;
+        unsigned int savedUniqueId = uniqueId;
+        unsigned short savedShortId = shortId;
         HandleData hd;
-        hd.ptr = (char*)v35;
-        if (v35) {
-            _InterlockedIncrement((volatile long*)&v35->unk28);
-            v35 = (Struct_140907d90_v35*)v67;
+        hd.ptr = (char*)bookReference;
+        if (bookReference) {
+            _InterlockedIncrement((volatile long*)&bookReference->unk28);
+            bookReference = (Struct_140907d90_v35*)resolvedRef;
         }
-        hd.ptr = (char*)v35;
-        hd.v65 = v37;
-        hd.v64 = v38;
+        hd.ptr = (char*)bookReference;
+        hd.v65 = savedUniqueId;
+        hd.v64 = savedShortId;
         BSTEventSource_Event_SendEvent_08df0(g_BookMenu_InitBook_data, &hd);
         if (hd.ptr) {
             NiRefObject* hdRefBase = (NiRefObject*)(hd.ptr + 0x20);  // src: GUESS (medium)
             if (((_InterlockedExchangeAdd((volatile long*)&hdRefBase->_refCount, -1) - 1) & 0x3FF) == 0) {
                 hdRefBase->DeleteThis();
             }
-            v35 = (Struct_140907d90_v35*)v67;
+            bookReference = (Struct_140907d90_v35*)resolvedRef;
         }
     }
 
@@ -636,8 +637,8 @@ skip_init:
     Opaque_140907d90_result* result = (Opaque_140907d90_result*)vtbl_14196f398;
     resp.vftable = vtbl_14196f398;
 
-    if (v35) {
-        NiRefObject* rcx = (NiRefObject*)&v35->unk20;
+    if (bookReference) {
+        NiRefObject* rcx = (NiRefObject*)&bookReference->unk20;
         if (((_InterlockedExchangeAdd((volatile long*)&rcx->_refCount, -1) - 1) & 0x3FF) == 0) {
             rcx->DeleteThis();
         }

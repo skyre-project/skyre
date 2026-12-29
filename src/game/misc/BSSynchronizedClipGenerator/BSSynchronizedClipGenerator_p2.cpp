@@ -165,7 +165,7 @@ unsigned char BSSynchronizedClipGenerator::computeStartMarkMS(BSSynchronizedClip
     char* reloadedAnimation;
     char* releasedBinding;
     int unk30;
-    short v27;
+    short matchIndex;
     int index;
     Str text;
 
@@ -252,22 +252,22 @@ unsigned char BSSynchronizedClipGenerator::computeStartMarkMS(BSSynchronizedClip
     {
         void* nm = this->syncAnimPrefix;
         unk30 = syncClip->unk30;
-        v27 = 0xFFFF;
+        matchIndex = 0xFFFF;
         if (!nm)
             nm = g_pszNPC;
         hkStringBuf_ctor_ad370(&text, nm);
         index = 0;
         if (unk30 > 0) {
-            while (v27 == (short)0xFFFF) {
+            while (matchIndex == (short)0xFFFF) {
                 if (!hkString_strCmp((const char*)(*(unsigned long long*)(syncClip->unk28 + 0x18LL * index) & 0xFFFFFFFFFFFFFFFEull), (const char*)text.p))
-                    v27 = index;
+                    matchIndex = index;
                 if (++index >= unk30) {
-                    if (v27 == (short)0xFFFF)
+                    if (matchIndex == (short)0xFFFF)
                         goto LABEL_48;
                     break;
                 }
             }
-            copy = (short)v27;
+            copy = (short)matchIndex;
             ((Fn30)((void**)syncClip->unk00)[6])(syncClip, 0.0f, &copy, 1, userParam);
             r = 1;
         }
@@ -351,6 +351,7 @@ int BSSynchronizedClipGenerator::generateEventMap(hkbBehaviorGraphStringData* li
 }
 
 // sub_140bb1750  name: BSSynchronizedClipGenerator::remapEvents  // src: LE_MAP (?remapEvents@BSSynchronizedClipGenerator@@AAEXHAAVhkbEventQueue@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.9, gap 11.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140bb1750: remaps queued event IDs in a ring buffer through an ID mapper.
 void BSSynchronizedClipGenerator::remapEvents(int keep_count /* src: GUESS (medium) */, Opaque_140bb1750_ring__p* ring__p) {
     SKD_FN(140bb1750);
@@ -374,18 +375,18 @@ void BSSynchronizedClipGenerator::remapEvents(int keep_count /* src: GUESS (medi
         ring->count--;
         ring->head = next_head;
 
-        Mapper* in_mapper = ring->mapper;  // src: GUESS (medium)
+        Mapper* inputMapper = ring->mapper;  // src: GUESS (medium)
         int event_id;  // src: GUESS (low)
-        if (in_mapper != nullptr) {
+        if (inputMapper != nullptr) {
             if (ring->flag != 0) {
                 event_id = popped.id;
                 if (event_id >= 0) {
-                    event_id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&in_mapper->map_data, event_id + 1, 0xFFFFFFFFFFFFFFFFULL);
+                    event_id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&inputMapper->map_data, event_id + 1, 0xFFFFFFFFFFFFFFFFULL);
                 }
             } else {
                 event_id = popped.id;
                 if (event_id >= 0) {
-                    event_id = in_mapper->arr[event_id];
+                    event_id = inputMapper->arr[event_id];
                 }
             }
         } else {

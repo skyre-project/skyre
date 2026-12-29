@@ -23,6 +23,7 @@ static __forceinline bool RowDiffers(const float (&a)[3], const float (&b)[3]) {
 }
 
 // sub_1406bdfd0  name: NiTransform::Invert  // src: GUESS (confidence: medium) (3x3 cofactor/determinant inverse, then negated translation row multiplied by inverse; affine 4x3 tra)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406bdfd0 - 3x3 matrix inverse (adjugate/det) + inverse scale + translation
 void NiTransform::Invert(float* inverse /* src: GUESS (medium) */) {
     SKD_FN(1406bdfd0);
@@ -45,11 +46,11 @@ void NiTransform::Invert(float* inverse /* src: GUESS (medium) */) {
         s64 i = 3;  // src: GUESS (medium) loop counter over 3 rows
         do {
             p += 3;
-            float t0 = inv_det * p[-4];
+            float scaledFirst = inv_det * p[-4];
             p[-5] = inv_det * p[-5];
-            float t1 = inv_det * p[-3];
-            p[-4] = t0;
-            p[-3] = t1;
+            float scaledSecond = inv_det * p[-3];
+            p[-4] = scaledFirst;
+            p[-3] = scaledSecond;
             --i;
         } while (i);
     }

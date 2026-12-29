@@ -177,14 +177,15 @@ void BGSFootstepSet::InitializeData() {
 }
 
 // sub_14031ce20  name: BGSFootstepSet::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14031ce20: loads form record chunks (XCNT, OBND, EDID, VMAD, DATA) into 5 BSTArray<u64> tables
 bool BGSFootstepSet::Load(TESFile* mod /* src: COMMONLIB (Load a_mod) */) {
     SKD_FN(14031ce20);
     BGSFootstepSet* self /* src: GUESS (medium) */ = this;
     TESFile* file = mod;  // src: GUESS (high) (mod is the TESFile being read)
-    Struct_14031ce20_v3* v3 = (Struct_14031ce20_v3*)self;
+    Struct_14031ce20_v3* setRecord = (Struct_14031ce20_v3*)self;
     if (mod && mod->GetTESForm() == 0x6F) {
-        TESForm_LoadForm((char*)v3, (char*)file);
+        TESForm_LoadForm((char*)setRecord, (char*)file);
         unsigned chunkType = file->GetCurrentSubRecordType();  // src: GUESS (high) (4-char record/subrecord tag)
         if (chunkType) {
             unsigned int counts[5];
@@ -201,7 +202,7 @@ bool BGSFootstepSet::Load(TESFile* mod /* src: COMMONLIB (Load a_mod) */) {
                         file->ReadUInt32Array_1401d8e30(buf, dwordCount);
 
                         unsigned int* pCount = counts;
-                        unsigned int* pSize = &v3->unk30;
+                        unsigned int* pSize = &setRecord->unk30;
                         u64 nArr = 5;
                         do {
                             void** pData = (void**)((char*)pSize - 0x10);
@@ -234,23 +235,23 @@ bool BGSFootstepSet::Load(TESFile* mod /* src: COMMONLIB (Load a_mod) */) {
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
                         heap2->Deallocate((u64)buf);
-                        v3 = (Struct_14031ce20_v3*)self;
+                        setRecord = (Struct_14031ce20_v3*)self;
                     }
                     break;
                 }
                 case 0x44414D56:
-                    TESForm_LoadVMData((char*)v3, file);
+                    TESForm_LoadVMData((char*)setRecord, file);
                     break;
                 case 0x44494445: {
                     TagScope tag(0x65);
                     ScrapBuf scrap(file->actualChunkSize);
                     Opaque_14031ce20_p* p = (Opaque_14031ce20_p*)scrap.ptr;  // src: GUESS (medium) (scratch buffer for the EDID string)
                     file->ReadData(p, 0x200u);
-                    ((TESForm*)v3)->SetFormEditorID((const char*)p);
+                    ((TESForm*)setRecord)->SetFormEditorID((const char*)p);
                     break;
                 }
                 case 0x444E424F:
-                    ((TESForm*)v3)->LoadObjectBound(file);  // class: GUESS (confidence: medium) (read, not recorded)
+                    ((TESForm*)setRecord)->LoadObjectBound(file);  // class: GUESS (confidence: medium) (read, not recorded)
                     break;
                 case 0x544E4358:
                     if (file->actualChunkSize == 0x14) {

@@ -292,6 +292,7 @@ void TESWaterSystem::UpdateActorInWater(unsigned* handle, bool track) {
 }
 
 // sub_1405297d0  name: TESWaterSystem::Reset  // src: GUESS (confidence: low) (full teardown of multiple sub-members, releases refcounts and list, re-inits vtables; BSTArrayRefs::)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Teardown/reset of an object at +0x0..+0x130: releases refcounted members, frees a list, re-inits vtables.
 __int64 TESWaterSystem::Reset(__int64 a2 /* src: GUESS (low) */) {
     SKD_FN(1405297d0);
@@ -320,9 +321,9 @@ __int64 TESWaterSystem::Reset(__int64 a2 /* src: GUESS (low) */) {
         BSAudioManager_ShutdownGlobalEntries(BGSWaterAudio_pInstance);
         BGSWaterAudio_pInstance = 0;
     }
-    volatile Struct_1405297d0_rc2* rc2 = (Struct_1405297d0_rc2*)*(volatile long**)&this->defaultDisplacementWaterObject;  // src: GUESS (medium) refcounted member
-    if (rc2 && _InterlockedExchangeAdd((volatile long*)&rc2->unk08, -1) == 1)
-        ((NiRefObject*)rc2)->DeleteThis();
+    volatile Struct_1405297d0_rc2* displaceHold = (Struct_1405297d0_rc2*)*(volatile long**)&this->defaultDisplacementWaterObject;  // src: GUESS (medium) refcounted member
+    if (displaceHold && _InterlockedExchangeAdd((volatile long*)&displaceHold->unk08, -1) == 1)
+        ((NiRefObject*)displaceHold)->DeleteThis();
     Struct_1405297d0_cur* node = (Struct_1405297d0_cur*)*(char**)&this->actorsInWater.head;  // src: GUESS (low) head of singly linked list
     while (node) {
         Struct_1405297d0_cur* cur = node;  // src: GUESS (low) list node being freed
@@ -338,9 +339,9 @@ __int64 TESWaterSystem::Reset(__int64 a2 /* src: GUESS (low) */) {
     this->wadingWaterData.unk00 = NiTMapBase_6_WadingWaterData_Ptr_vftable;
     NiTPointerMap_RemoveAll_2f8d0(&this->wadingWaterData);
     crt_NiFree((char*)this->wadingWaterData.unk10);
-    volatile Struct_1405297d0_rc3* rc3 = (Struct_1405297d0_rc3*)*(volatile long**)&this->waterRoot;  // src: GUESS (medium) refcounted member
-    if (rc3 && _InterlockedExchangeAdd((volatile long*)&rc3->unk08, -1) == 1)
-        ((NiRefObject*)rc3)->DeleteThis();
+    volatile Struct_1405297d0_rc3* rootHold = (Struct_1405297d0_rc3*)*(volatile long**)&this->waterRoot;  // src: GUESS (medium) refcounted member
+    if (rootHold && _InterlockedExchangeAdd((volatile long*)&rootHold->unk08, -1) == 1)
+        ((NiRefObject*)rootHold)->DeleteThis();
     BSTSmartPointerArray_dtor_2ea10(&this->waterNormals);
     sub_14052e970(&this->waterDisplacement);
     sub_14052eb50(&this->waterReflections);

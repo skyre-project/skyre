@@ -13,7 +13,7 @@ struct QueuedFile;  // classhdr: method type
 struct BGSBodyPart {
     SKD_METHOD bool Load(TESFile* file /* src: GUESS (high) */); // sub_140389ed0
     SKD_METHOD void InitItem(BGSBodyPartData* form /* src: GUESS (medium) */); // sub_14038a300
-    SKD_METHOD long long QueueModels(BSAutoQueuedResourceCollection* request /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, QueuedFile* arg4 /* src: GUESS (low) */); // sub_14038aca0
+    SKD_METHOD long long QueueModels(BSAutoQueuedResourceCollection* request /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, QueuedFile* queueFileRef /* src: GUESS (low) */); // sub_14038aca0
     SKD_METHOD void TestHavokLayer();                   // sub_14038aeb0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

@@ -71,7 +71,7 @@ struct BSGamerProfile : public BSTEventSinkT<BSSaveDataEvent> {
     SKD_METHOD BSGamerProfile* Construct();             // sub_140d02dc0
     SKD_METHOD BSGamerProfile* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_140d03090
     SKD_METHOD void** Destruct();                       // sub_140d028f0
-    SKD_METHOD BSEventNotifyControl ProcessEvent_140d02b90(char* a2); // sub_140d02b90
+    SKD_METHOD BSEventNotifyControl ProcessEvent_140d02b90(char* event /* src: GUESS (medium) */); // sub_140d02b90
 };
 
 static_assert(sizeof(BSGamerProfile) == 0xC0, "BSGamerProfile layout");

@@ -55,7 +55,7 @@ struct BSParticleShaderCubeEmitter {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSParticleShaderCubeEmitter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402a0b60
-    SKD_METHOD Struct_1402a0830* Construct_1402a0830(uint16_t a2); // sub_1402a0830
+    SKD_METHOD Struct_1402a0830* Construct_1402a0830(uint16_t typeId /* src: GUESS (high) */); // sub_1402a0830
 };
 
 static_assert(sizeof(BSParticleShaderCubeEmitter) == 0xFE0, "BSParticleShaderCubeEmitter layout");

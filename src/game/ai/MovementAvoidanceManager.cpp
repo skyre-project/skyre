@@ -205,6 +205,7 @@ extern "C" int DAT_143350b50;
 extern "C" int DAT_143350b54;
 
 // sub_140793730  name: MovementAvoidanceManager::GetNClosestActorsWithinRangeOfPoint  // src: LE_MAP (?GetNClosestActorsWithinRangeOfPoint@MovementAvoidanceManager@@UBEIABVNiPoint3@@MPAUAvoidanceData@IMovementAvoidanceManager@@I@Z, matched by vtable slot 0x1 of MovementAvoidanceManager)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140793730 -- collect the 0x2c-byte records of the list at a1 (array pointer +0x18, count +0x28, spin lock
 //   +0xc) whose sphere {x,y,z at +0..+8, radius at +0x24} lies within `radius` of the point a2: the squared
 //   distance to the record centre must not exceed (record radius + radius)^2. Matches are appended, with that
@@ -223,10 +224,10 @@ unsigned int MovementAvoidanceManager::GetNClosestActorsWithinRangeOfPoint(float
     {
         LockHold hold((char*)&this->trackedActorsLock);
         unsigned count = this->trackedActorCount;
-        Functor f0;
-        f0.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        f0.arr = &arr;
-        BSTArrayBase_SetAllocSize(&arr.size, &f0, arr.cap, count, 0x30);
+        Functor allocator;
+        allocator.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        allocator.arr = &arr;
+        BSTArrayBase_SetAllocSize(&arr.size, &allocator, arr.cap, count, 0x30);
         Struct_140793730_rec* rec = (Struct_140793730_rec*)(*(void**)&this->trackedActors);
         for (unsigned i = 0; i < count; ++i, ++rec) {
             float x = rec->unk00;
@@ -235,25 +236,25 @@ unsigned int MovementAvoidanceManager::GetNClosestActorsWithinRangeOfPoint(float
             float dx = point[0] - x;
             float dy = point[1] - y;
             float dz = point[2] - z;
-            float d2 = dx * dx + dy * dy;
-            d2 = d2 + dz * dz;
+            float distanceSquared = dx * dx + dy * dy;
+            distanceSquared = distanceSquared + dz * dz;
             float rr = rec->unk24;
             float lim = (rr + radius) * (rr + radius);
-            if (d2 > lim)
+            if (distanceSquared > lim)
                 continue;
             unsigned w[11];
             for (int k = 0; k < 11; ++k)
                 w[k] = ((unsigned*)rec)[k];
-            Functor f1;
-            f1.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            f1.arr = &arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&arr.size, &f1, arr.cap, 0x30);
-            f1.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+            Functor appendAllocator;
+            appendAllocator.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            appendAllocator.arr = &arr;
+            unsigned idx = BSTArrayBase_AddUninitialized(&arr.size, &appendAllocator, arr.cap, 0x30);
+            appendAllocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
             if (idx != 0xFFFFFFFFu) {
                 Struct_140793730_dst* dst = (Struct_140793730_dst*)(arr.data)[idx].unk00;
                 for (int k = 0; k < 11; ++k)
                     ((unsigned*)dst)[k] = w[k];
-                dst->unk2C = d2;
+                dst->unk2C = distanceSquared;
             }
         }
     }
@@ -363,19 +364,20 @@ MovementAvoidanceManager* MovementAvoidanceManager::DeletingDtor(unsigned int fl
 }
 
 // sub_1407934c0  name: MovementAvoidanceManager::MovementAvoidanceManager  // src: EXE (stores the vtables IMovementAvoidanceManager -> MovementAvoidanceManager into its object in this order (RTTI))
+// locals: src: GUESS (confidence: medium) (named from their use)
 IMovementAvoidanceManager* MovementAvoidanceManager::Construct() {
     SKD_FN(1407934c0);
     IMovementAvoidanceManager* self_1407934c0 = (IMovementAvoidanceManager*)this;
     Struct_1407934c0_self* self /* src: GUESS (high) */ = (Struct_1407934c0_self*)self_1407934c0;
-  char* b1 = (char*)&self->unk08;  // src: GUESS (low)
-  if (b1)
-    (*(void**)&IMovementAvoidanceManager_pInstance) = b1 - 8;
+  char* subobject = (char*)&self->unk08;  // src: GUESS (low)
+  if (subobject)
+    (*(void**)&IMovementAvoidanceManager_pInstance) = subobject - 8;
   else
     (*(void**)&IMovementAvoidanceManager_pInstance) = 0;
   *(void*volatile*)&self->unk00 = IMovementAvoidanceManager_vftable;
-  char* b2 = (char*)&self->unk09;  // src: GUESS (low)
-  if (b2)
-    (*(void**)&g_pMovementAvoidanceManager) = b2 - 9;
+  char* otherSubobject = (char*)&self->unk09;  // src: GUESS (low)
+  if (otherSubobject)
+    (*(void**)&g_pMovementAvoidanceManager) = otherSubobject - 9;
   else
     (*(void**)&g_pMovementAvoidanceManager) = 0;
   self->unk00 = MovementAvoidanceManager_vftable;

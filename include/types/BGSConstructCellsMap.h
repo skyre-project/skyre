@@ -10,6 +10,6 @@ struct TESForm;  // classhdr: method type
 struct Actor;  // classhdr: method type
 struct TESWorldSpace;  // classhdr: method type
 struct BGSConstructCellsMap {
-    SKD_METHOD unsigned AddCellForm(TESForm* form /* src: GUESS (medium) */, Actor* otherForm /* src: GUESS (low) */, unsigned arg4 /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_1401f9210
-    SKD_METHOD long long AddCellForm_1401f9440(TESWorldSpace* unused2 /* src: GUESS (low) */, unsigned keyA /* src: GUESS (medium) */, unsigned keyB /* src: GUESS (medium) */, TESForm* arg5 /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int arg7 /* src: GUESS (low) */); // sub_1401f9440
+    SKD_METHOD unsigned AddCellForm(TESForm* form /* src: GUESS (medium) */, Actor* otherForm /* src: GUESS (low) */, unsigned variantIndex /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_1401f9210
+    SKD_METHOD long long AddCellForm_1401f9440(TESWorldSpace* unused2 /* src: GUESS (low) */, unsigned keyA /* src: GUESS (medium) */, unsigned keyB /* src: GUESS (medium) */, TESForm* cellForm /* src: GUESS (low) */, int cellFlags /* src: GUESS (low) */, int cellExtraFlags /* src: GUESS (low) */); // sub_1401f9440
 };

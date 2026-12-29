@@ -80,9 +80,10 @@ extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 140
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 
-extern "C" bool sub_14034cbb0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* targetRef /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* fallbackRef /* src: GUESS (medium) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* extra /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_14034cbb0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* targetRef /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* fallbackRef /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (low) */, double* extra /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     char* msgForm = nullptr;
-    if (!Script_ParseParameters(self, (char*)data, offset, targetRef, arg4, fallbackRef, arg6, &msgForm) || !msgForm)
+    if (!Script_ParseParameters(self, (char*)data, offset, targetRef, secondRef, fallbackRef, locals, &msgForm) || !msgForm)
         return false;
 
     BSStr desc;
@@ -90,7 +91,7 @@ extern "C" bool sub_14034cbb0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     BGSMessage_IsValidMessageText(desc.c_str());
 
     BSStr formatted;
-    bool ok = Script_BuildMessageBoxStringFromParameters(self, data, targetRef, arg4, fallbackRef, arg6, extra, offset, desc.c_str(), &formatted);
+    bool ok = Script_BuildMessageBoxStringFromParameters(self, data, targetRef, secondRef, fallbackRef, locals, extra, offset, desc.c_str(), &formatted);
     bool res = false;
     if (ok) {
         g_ShowMessage_Execute_byte = 0xFF;
@@ -129,9 +130,9 @@ extern "C" bool sub_14034cbb0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                 node = node->next;
             } while (node);
         }
-        const char* b0 = buttons[0];
+        const char* firstButton = buttons[0];
         if (allEmpty)
-            b0 = str_OK;
+            firstButton = str_OK;
 
         if (msgForm[0x60] & 1) {
             MessageBoxMenu_Create_625f0(
@@ -140,7 +141,7 @@ extern "C" bool sub_14034cbb0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                 0,
                 0x19,
                 4,
-                (long long)b0,
+                (long long)firstButton,
                 (long long)buttons[1],
                 (long long)buttons[2],
                 0LL);

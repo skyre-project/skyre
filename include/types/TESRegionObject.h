@@ -56,7 +56,7 @@ struct TESRegionObject : public TESRegionObjectBase {
     SKD_METHOD char SetMinimumZ(float afMinimumZ /* name src: FO4_PDB */); // sub_140257e60
     SKD_METHOD long long ConstrainData();               // sub_140258070
     SKD_METHOD void* Copy(bool copyChildren /* src: GUESS (medium) */, void* dst__p); // sub_140258110
-    static SKD_METHOD float ConvertNormalToAngle(const float* a1); // sub_140258540
+    static SKD_METHOD float ConvertNormalToAngle(const float* normalVec /* src: GUESS (medium) */); // sub_140258540
     SKD_METHOD TESForm* GetObjectA_140258700();         // sub_140258700
     static SKD_METHOD long long ValidObject(TESForm* form /* src: GUESS (high) */); // sub_140258470
 };

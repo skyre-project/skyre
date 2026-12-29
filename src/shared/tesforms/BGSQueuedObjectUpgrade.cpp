@@ -328,27 +328,28 @@ BGSQueuedObjectUpgrade* BGSQueuedObjectUpgrade::DeletingDtor(unsigned int flags 
 }
 
 // sub_14051afa0  name: BGSQueuedObjectUpgrade::QReady  // src: LE_MAP (?QReady@BGSQueuedObjectUpgrade@@UAE_NXZ, matched by vtable slot 0x1 of BGSQueuedObjectUpgrade)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14051afa0: checks whether all four enabled slots (+0x38..+0x3b) have non-null pointers (+0x18..+0x30) in state 3 or 4
 bool BGSQueuedObjectUpgrade::QReady_14051afa0() {
     SKD_FN(14051afa0);
-    Struct_14051afa0_a1* a1 = (Struct_14051afa0_a1*)this;
-    if (a1->unk38) {
-        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)a1->unk18;
+    Struct_14051afa0_a1* upgrade = (Struct_14051afa0_a1*)this;
+    if (upgrade->unk38) {
+        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)upgrade->unk18;
         if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
             return false;
     }
-    if (a1->unk39) {
-        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)a1->unk20;
+    if (upgrade->unk39) {
+        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)upgrade->unk20;
         if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
             return false;
     }
-    if (a1->unk3A) {
-        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)a1->unk28;
+    if (upgrade->unk3A) {
+        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)upgrade->unk28;
         if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
             return false;
     }
-    if (a1->unk3B) {
-        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)a1->unk30;
+    if (upgrade->unk3B) {
+        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)upgrade->unk30;
         if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
             return false;
     }

@@ -625,13 +625,14 @@ void* CombatTargetReservation::ReserveTarget(int* targetIdPtr /* src: GUESS (med
 }
 
 // sub_14085b510  name: CombatTargetReservation::ReserveTarget  // src: LE_MAP (?ReserveTarget@CombatTargetReservation@@QAE_NPAVCombatTargetLocation@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Scan a 24-byte angle-record array at a1+8 for a window hit; seed the first record when empty, then dispatch to sub_14085b980.
 char CombatTargetReservation::ReserveTarget_14085b510(void* a2__p) {
     SKD_FN(14085b510);
     Struct_14085b510* owner /* src: GUESS (medium) */ = (Struct_14085b510*)this;
-    Struct_14085b510_req* a2 = (Struct_14085b510_req*)a2__p;
+    Struct_14085b510_req* request = (Struct_14085b510_req*)a2__p;
     Struct_14085b510* self = owner;  // src: GUESS (medium) record-array owner
-    Struct_14085b510_req* req = a2;  // src: GUESS (medium) query record
+    Struct_14085b510_req* req = request;  // src: GUESS (medium) query record
     unsigned count = self->unk18;  // src: GUESS (high) loop bound
     unsigned idx = 0;  // src: GUESS (high) loop index
     if (!count) {
@@ -679,7 +680,7 @@ char CombatTargetReservation::ReserveTarget_14085b510(void* a2__p) {
             }
             float absDelta = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(delta), _mm_load_ss((float*)kMask_AllA)));  // src: GUESS (medium) |delta|
             if ((rec->unk04 - (absDelta + absDelta)) > req->unk1C) {
-                ((void (*)(void* a1, CombatTargetLocation* a2, unsigned int idx))CombatTargetReservation_ReserveArc)(owner, (CombatTargetLocation*)a2, idx);
+                ((void (*)(void* a1, CombatTargetLocation* request, unsigned int idx))CombatTargetReservation_ReserveArc)(owner, (CombatTargetLocation*)request, idx);
                 return 1;
             }
         }

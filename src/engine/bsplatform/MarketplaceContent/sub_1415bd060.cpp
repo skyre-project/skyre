@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_1415bd060_a1) == 0x88, "Struct_1415bd060_a1 layout")
 extern "C" unsigned long long sub_1415e2970(const void* name);
 extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContentEntry* a, void* b);  // 1415bd0a0
 
-extern "C" bool sub_1415bd060(Struct_1415bd060_a1* a1) {
-    unsigned long long v = sub_1415e2970(&a1->unk80);
+extern "C" bool sub_1415bd060(Struct_1415bd060_a1* target /* src: GUESS (low) */) {
+    unsigned long long v = sub_1415e2970(&target->unk80);
     if (v)
-        MarketplaceContent_assign((MarketplaceContentEntry*)a1, (void*)v);
+        MarketplaceContent_assign((MarketplaceContentEntry*)target, (void*)v);
     return v != 0;
 }

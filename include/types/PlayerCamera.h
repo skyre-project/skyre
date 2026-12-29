@@ -76,9 +76,9 @@ struct PlayerCamera : public TESCamera {
     SKD_METHOD void ProcessStateTransition();           // sub_1408f9bb0
     SKD_METHOD void StartBleedoutMode();                // sub_1408f9e40
     SKD_METHOD char TryQueueFeedTarget(char* unusedArg /* src: GUESS (low) */, bool unusedFlag /* src: GUESS (low) */); // sub_1408fa1e0
-    SKD_METHOD bool ApplyCameraCaster(float* a2, bool a3); // sub_1408fa5d0
+    SKD_METHOD bool ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bool allowFade /* src: GUESS (low) */); // sub_1408fa5d0
     SKD_METHOD __int64 UpdateThirdPerson(unsigned char arg /* src: GUESS (low) */); // sub_1408fb5a0
-    SKD_METHOD PlayerCamera* DeletingDtor(unsigned int a2);       // sub_1408fc670
+    SKD_METHOD PlayerCamera* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1408fc670
     SKD_METHOD long long PushState(unsigned stateIndex /* src: GUESS (medium) */);       // sub_1408fc920
     SKD_METHOD bool QFreeRotationMode();                // sub_1408f8ff0
     SKD_METHOD long long ModFreeRotation(float* delta /* src: GUESS (medium) */); // sub_1408f9070
@@ -89,7 +89,7 @@ struct PlayerCamera : public TESCamera {
     SKD_METHOD void GetCameraPosition(unsigned* out /* src: GUESS (high) */); // sub_1408f8c10
     SKD_METHOD void UpdateCameraHeading();              // sub_1408f8ca0
     SKD_METHOD void ResetToFirstPersonState();          // sub_1408f8d80
-    SKD_METHOD NiAVObject* InitFirstPersonState(BSFadeNode* arg2 /* src: GUESS (low) */); // sub_1408f8e30
+    SKD_METHOD NiAVObject* InitFirstPersonState(BSFadeNode* node /* src: GUESS (low) */); // sub_1408f8e30
     SKD_METHOD char TryEnterGatedState();               // sub_1408f8ed0
     SKD_METHOD NiAVObject* Init3rdPersonCamera3D(BSFadeNode* arg /* src: GUESS (low) */); // sub_1408f8fa0
     SKD_METHOD void StartVATSMode();                    // sub_1408f9190
@@ -119,7 +119,7 @@ struct PlayerCamera : public TESCamera {
     SKD_METHOD void StopBleedoutMode(unsigned char flag /* src: GUESS (medium) */);    // sub_1408f9eb0
     SKD_METHOD void Clear1stPersonCamera3D();           // sub_1408f8e70
     SKD_METHOD void StartIronSightsMode();              // sub_1408f9450
-    SKD_METHOD void StartAnimatedMode(void* const* a2, bool a3); // sub_1408f9fd0
+    SKD_METHOD void StartAnimatedMode(void* const* boneName /* src: GUESS (low) */, bool instantMode /* src: GUESS (low) */); // sub_1408f9fd0
     SKD_METHOD float GetAdjusted1stPersonFOV();         // sub_1408fb1e0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf);   // sub_1408fb7d0
     SKD_METHOD void* GetTargetPosition(void* out__p);   // sub_1408fc120

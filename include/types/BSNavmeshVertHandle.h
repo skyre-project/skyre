@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct BSNavmeshVertHandle {
-    SKD_METHOD char* Construct_141237c20(void* in__p);  // sub_141237c20
+    SKD_METHOD char* Construct_141237c20(void* source /* src: GUESS (low) */);  // sub_141237c20
     SKD_METHOD int Print(char* apBuffer /* name src: FO4_PDB */, unsigned int aiSize /* name src: FO4_PDB */); // sub_141237c60
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

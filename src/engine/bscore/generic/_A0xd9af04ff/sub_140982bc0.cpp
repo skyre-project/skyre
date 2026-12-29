@@ -58,6 +58,7 @@ struct SmartPtrArg {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* src: GUESS (medium) */, long long* candidate /* src: GUESS (medium) */) {
     SmartPtrArg guard{candidate};
     Struct_140982bc0_node* node = (Struct_140982bc0_node*)*candidate;  // src: GUESS (medium)
@@ -112,7 +113,7 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
 
     bool connected = false;  // src: GUESS (medium)
     if (self->currentNode) {
-        unsigned int i1 = 0;  // src: GUESS (low)
+        unsigned int otherIndex = 0;  // src: GUESS (low)
         Struct_140982bc0_linkA* linkA = 0;  // src: GUESS (low)
         Struct_140982bc0_linkA* linkB = 0;  // src: GUESS (low)
         s64 linkTmp;
@@ -120,23 +121,23 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
         StatsMenu_GetNodeInfo((StatsMenu*)self->statsMenu, &linkTmp, &linkB, candidate);
         connected = false;
         if (linkA && linkB) {
-            unsigned int i2 = 0;  // src: GUESS (low)
+            unsigned int childIndex = 0;  // src: GUESS (low)
             unsigned int countA = linkA->unk20;  // src: GUESS (low)
             if (countA) {
                 do {
-                    if ((long long)linkB == ((long long*)linkA->unk10)[i2])
+                    if ((long long)linkB == ((long long*)linkA->unk10)[childIndex])
                         connected = true;
-                    ++i2;
-                } while (!connected && i2 < countA);
+                    ++childIndex;
+                } while (!connected && childIndex < countA);
             }
             if (!connected) {
                 unsigned int countB = linkB->unk20;  // src: GUESS (low)
                 if (countB) {
                     do {
-                        if ((long long)linkA == ((long long*)linkB->unk10)[i1])
+                        if ((long long)linkA == ((long long*)linkB->unk10)[otherIndex])
                             connected = true;
-                        ++i1;
-                    } while (!connected && i1 < countB);
+                        ++otherIndex;
+                    } while (!connected && otherIndex < countB);
                 }
             }
         }

@@ -465,6 +465,7 @@ void SideBar::UpdateFocus(Struct_1415fad30* focusEntry /* src: GUESS (medium) */
 }
 
 // sub_1415fae50  name: SideBar::HitTest  // src: GUESS (confidence: medium) (point-in-bounds check on fields, sub-object hit queries, child scan, fills out-record with hit index)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415fae50: point-in-bounds test with sub-object queries and child-list scan; fills out-record.
 char SideBar::HitTest(float* pt /* src: GUESS (medium) */, Struct_1415fae50* out /* src: GUESS (low) */) {
     SKD_FN(1415fae50);
@@ -475,10 +476,10 @@ char SideBar::HitTest(float* pt /* src: GUESS (medium) */, Struct_1415fae50* out
     if (pt[0] <= this->right && pt[0] >= this->left) {
         float y = pt[1];  // src: GUESS (high) y coordinate
         if (y <= this->bottom && y >= this->top) {
-            ArrowScroller* q1 = (ArrowScroller*)this->unkE8;  // src: GUESS (medium) first sub-object query
-            if (!q1->vf4(pt, out)) {
-                UI_element* q2 = this->unkF0;  // src: GUESS (medium) second sub-object query
-                if (!q2->vf4(pt, out)) {
+            ArrowScroller* upArrow = (ArrowScroller*)this->unkE8;  // src: GUESS (medium) first sub-object query
+            if (!upArrow->vf4(pt, out)) {
+                UI_element* downArrow = this->unkF0;  // src: GUESS (medium) second sub-object query
+                if (!downArrow->vf4(pt, out)) {
                     char* begin = (char*)this->unk68;  // src: GUESS (medium) child list start
                     long long cnt = ((long long)this->unk70 - (long long)begin) >> 3;  // src: GUESS (medium) child count
                     long long i = 0;  // src: GUESS (high) loop index
@@ -645,6 +646,7 @@ void SideBar::Render() {
 }
 
 // sub_1415fb5a0  name: SideBar::Update  // src: GUESS (confidence: medium) (per-frame deltaTime fan-out to children, list entry layout, selected-index font and color highlight)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415fb5a0: updates UI list elements, selection highlight rect, item font sizes/colors, and child controls
 void SideBar::Update(float deltaTime /* src: GUESS (low) */) {
     SKD_FN(1415fb5a0);
@@ -661,14 +663,14 @@ void SideBar::Update(float deltaTime /* src: GUESS (low) */) {
     rect.x2 = 990.0f;
     float y = selectedIndexF * (this->unkA0) + base_y;  // src: GUESS (low)
     rect.x1 = 30.0f;
-    float y1 = y - 10.0f;  // src: GUESS (low)
-    rect.y1 = y1;
-    float y2 = y1 + 5.0f;  // src: GUESS (low)
-    rect.y2 = y2;
+    float rectTop = y - 10.0f;  // src: GUESS (low)
+    rect.y1 = rectTop;
+    float rectBottom = rectTop + 5.0f;  // src: GUESS (low)
+    rect.y2 = rectBottom;
 
     if ((char*)(*(void**)bar) == vtbl_141b59880) {
-        bar->top = y1;
-        bar->bottom = y2;
+        bar->top = rectTop;
+        bar->bottom = rectBottom;
         bar->left = 30.0f;
         bar->right = 990.0f;
     } else {
@@ -903,6 +905,7 @@ void SideBar::Destruct_1415fc340() {
 }
 
 // sub_1415fc930  name: SideBar::FindOrCreateNodeByName  // src: GUESS (confidence: medium) (find-or-create by name over holder vector)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415fc930 -- find-or-create by name: scan the vector of {node*, flag} holders at +0x68 for a
 // node whose name (std::string at node+0x58) equals the C string; if found mark it used (and bump a
 // counter for the first 9 slots). Otherwise allocate a node, look up its two float parameters in the
@@ -945,18 +948,18 @@ create:
         std_string_assign_0d1b0(&tmp, name, len);
         n = new Node((char*)this, &tmp);
     }
-    Vec2 o1, o2;  // src: GUESS (medium) (outputs for the two lookups)
+    Vec2 textSize, o2;  // src: GUESS (medium) (outputs for the two lookups)
     float x, y;  // src: GUESS (medium) (resolved float parameters)
     if (n->useSecond) {
-        MeasureTextExtent(g_pGFxDrawTextManager, &o1, cstr(n->name2), ((Struct_1415fc930_n*)n)->unk14 - ((Struct_1415fc930_n*)n)->unk0C, ((Struct_1415fc930_n*)n)->unk98);
-        x = o1.x;
+        MeasureTextExtent(g_pGFxDrawTextManager, &textSize, cstr(n->name2), ((Struct_1415fc930_n*)n)->unk14 - ((Struct_1415fc930_n*)n)->unk0C, ((Struct_1415fc930_n*)n)->unk98);
+        x = textSize.x;
     } else {
         MeasureTextExtent(g_pGFxDrawTextManager, &o2, cstr(n->name), ((Struct_1415fc930_n*)n)->unk14 - ((Struct_1415fc930_n*)n)->unk0C, ((Struct_1415fc930_n*)n)->unk98);
         x = o2.x;
     }
     if (n->useSecond) {
-        MeasureTextExtent(g_pGFxDrawTextManager, &o1, cstr(n->name2), ((Struct_1415fc930_n*)n)->unk14 - ((Struct_1415fc930_n*)n)->unk0C, ((Struct_1415fc930_n*)n)->unk98);
-        y = o1.y;
+        MeasureTextExtent(g_pGFxDrawTextManager, &textSize, cstr(n->name2), ((Struct_1415fc930_n*)n)->unk14 - ((Struct_1415fc930_n*)n)->unk0C, ((Struct_1415fc930_n*)n)->unk98);
+        y = textSize.y;
     } else {
         MeasureTextExtent(g_pGFxDrawTextManager, &o2, cstr(n->name), ((Struct_1415fc930_n*)n)->unk14 - ((Struct_1415fc930_n*)n)->unk0C, ((Struct_1415fc930_n*)n)->unk98);
         y = o2.y;

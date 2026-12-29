@@ -34,6 +34,7 @@ struct Table {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140294f30(Table* self) {
     unsigned int oldCap = self->capacity;  // src: GUESS (high) (read from capacity field)
     Entry* oldEntries = self->entries;  // src: GUESS (high) (read from entries field)
@@ -65,12 +66,12 @@ extern "C" void sub_140294f30(Table* self) {
         for (Entry* i = oldEntries; oldCap; ++i) {  // src: GUESS (medium) (old entry cursor)
             --oldCap;
             if (i->next) {
-                unsigned int h1;  // src: GUESS (medium) (hash of old key)
-                BSCRC32_CRC_4Bytes(&h1, i->key);
+                unsigned int hash;  // src: GUESS (medium) (hash of old key)
+                BSCRC32_CRC_4Bytes(&hash, i->key);
                 Entry* table = self->entries;  // src: GUESS (medium) (current table)
                 if (table) {
                     unsigned int mask = self->capacity - 1;  // src: GUESS (high) (capacity minus one)
-                    Entry* bucket = &table[h1 & mask];  // src: GUESS (medium) (home bucket)
+                    Entry* bucket = &table[hash & mask];  // src: GUESS (medium) (home bucket)
                     if (bucket->next) {
                         unsigned int freeCnt = self->freeCount;  // src: GUESS (high) (free slot count)
                         Entry* freeEntry = nullptr;  // src: GUESS (medium) (free slot found)
@@ -85,9 +86,9 @@ extern "C" void sub_140294f30(Table* self) {
                             } while (!freeEntry);
                             self->freeCount = freeCnt - 1;
                         }
-                        unsigned int h2;  // src: GUESS (medium) (hash of colliding key)
-                        BSCRC32_CRC_4Bytes(&h2, bucket->key);
-                        Entry* natural = &table[h2 & (self->capacity - 1)];  // src: GUESS (medium) (natural bucket of occupant)
+                        unsigned int homeHash;  // src: GUESS (medium) (hash of colliding key)
+                        BSCRC32_CRC_4Bytes(&homeHash, bucket->key);
+                        Entry* natural = &table[homeHash & (self->capacity - 1)];  // src: GUESS (medium) (natural bucket of occupant)
                         if (bucket == natural) {
                             if (freeEntry) {
                                 *freeEntry = *i;

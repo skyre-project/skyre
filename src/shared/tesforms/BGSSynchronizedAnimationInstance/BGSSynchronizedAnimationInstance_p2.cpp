@@ -618,52 +618,53 @@ void** BGSSynchronizedAnimationInstance::Destruct() {
 }
 
 // sub_14054d0f0  name: BGSSynchronizedAnimationInstance::AddCharacter  // src: LE_MAP (?AddCharacter@BGSSynchronizedAnimationInstance@@QAE_NV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@ABVBSFixedStringCI@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14054d0f0 -- record a resolved lookup result for form id *a2: resolves the form handle (sub_14017ebe0) to its type-0x3E
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14054d0f0 -- record a resolved lookup result for form id *handle: resolves the form handle (sub_14017ebe0) to its type-0x3E
 // object; objects flagged by sub_140687c20 / sub_140687a20 (or the special global object while a global float is non-zero) are
 // rejected. Otherwise asks the object's sub-interface (vtable +0x10 on +0x38) to fill a scrap array of (key, value) pairs via
 // sub_1405510d0. Under the lock at a1+0x10 the first pair is registered (sub_140550d40 at a1+0x20), the id is appended to the
 // small id array at a1+0x78 if not yet present, and the remaining pairs are registered too (a1+0x1c counts them). Returns 1 if
 // the object produced any pairs.
-char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* a2, long long a3) {
+char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* handle /* src: GUESS (medium) */, long long animEvent /* src: GUESS (medium) */) {
     SKD_FN(14054d0f0);
-    Ref h(a2);
-    char v9 = 0;
-    long long v7 = h.p;
+    Ref h(handle);
+    char hasPairs = 0;
+    long long reference = h.p;
     bool rejected = false;
-    if (v7) {
-        long long v8 = 0;
-        if (((Struct_14054d0f0_v7*)v7)->unk1A == 0x3E) v8 = v7;
-        if (v8 && (Actor_ShouldBeRagdolled(v8) || Actor_IsKnockedDown(v8) ||
-                   (v8 == TESObjectREFR_pPlayerRefr && ((Struct_14054d0f0_DAT_1431a5720*)VATS_pInstance)->unk80 != 0.0f)))
+    if (reference) {
+        long long actor = 0;
+        if (((Struct_14054d0f0_v7*)reference)->unk1A == 0x3E) actor = reference;
+        if (actor && (Actor_ShouldBeRagdolled(actor) || Actor_IsKnockedDown(actor) ||
+                   (actor == TESObjectREFR_pPlayerRefr && ((Struct_14054d0f0_DAT_1431a5720*)VATS_pInstance)->unk80 != 0.0f)))
             rejected = true;
     }
     if (!rejected) {
         ScrapArr sa;
-        long long v29 = 0;
-        if (v7 && ((IAnimationGraphManagerHolder*)(v7 + 0x38))->GetAnimationGraphManagerImpl(&v29)) {
+        long long graphManager = 0;
+        if (reference && ((IAnimationGraphManagerHolder*)(reference + 0x38))->GetAnimationGraphManagerImpl(&graphManager)) {
             Ctx c;
-            c.a3 = a3;
+            c.a3 = animEvent;
             c.out = &sa;
             c.z = 0;
             Ctx* pc = &c;
-            sub_1405510d0(v29, &pc);
+            sub_1405510d0(graphManager, &pc);
         }
-        if (v29) {
-            long long o = v29;
+        if (graphManager) {
+            long long o = graphManager;
             if (_InterlockedExchangeAdd((volatile long*)(o + 8), -1) == 1) ((PolymorphicObject*)o)->DeletingDtor(1);
-            v7 = h.p;
+            reference = h.p;
         }
-        if (v7 && sa.size && *(long long*)sa.data) {
-            v9 = 1;
+        if (reference && sa.size && *(long long*)sa.data) {
+            hasPairs = 1;
             LockGuard lg((char*)&this->characterALock);
-            unsigned id = *a2;
+            unsigned id = *handle;
             sub_140550d40(&this->charactersCapacity, &id, *(long long*)sa.data, ((Struct_14054d0f0_data*)sa.data)->unk08);
             Struct_14054d0f0_sm* sm = (Struct_14054d0f0_sm*)&this->characterHandlesCapacity;
             unsigned n = ((unsigned*)sm)[4];
             unsigned found = 0xFFFFFFFFu;
             for (unsigned i = 0; i < n && found == 0xFFFFFFFFu; ++i) {
                 unsigned* base = (((unsigned*)sm)[0] & 0x80000000) == 0 ? (unsigned int*)sm->unk08 : (unsigned int*)&sm->unk08;
-                found = (base[i] == *a2) ? i : 0xFFFFFFFFu;
+                found = (base[i] == *handle) ? i : 0xFFFFFFFFu;
             }
             if (found == 0xFFFFFFFFu) {
                 SmallFunctor f;
@@ -672,7 +673,7 @@ char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* a2, long long a3) 
                 unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)sm + 4, &f, (int)(((unsigned*)sm)[0] & 0x7FFFFFFF), 4);
                 if (idx != 0xFFFFFFFFu) {
                     unsigned* dst = (((unsigned*)sm)[0] & 0x80000000) == 0 ? (unsigned int*)sm->unk08 : (unsigned int*)&sm->unk08;
-                    dst[idx] = *a2;
+                    dst[idx] = *handle;
                 }
             }
             unsigned cnt = sa.size;
@@ -682,7 +683,7 @@ char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* a2, long long a3) 
                 do {
                     long long key = *(long long*)(sa.data + 0x10ull * k);
                     if (key) {
-                        id = *a2;
+                        id = *handle;
                         sub_140550d40(&this->charactersCapacity, &id, key, *(long long*)(sa.data + 0x10ull * k + 8));
                         ++this->numCharactersInScene;
                         any = 1;
@@ -690,8 +691,8 @@ char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* a2, long long a3) 
                     }
                     ++k;
                 } while (k < cnt);
-                v7 = h.p;
-                if (!any && v7 == TESObjectREFR_pPlayerRefr) PlayerCamera_ForceThirdPerson(PlayerCamera_pInstance);
+                reference = h.p;
+                if (!any && reference == TESObjectREFR_pPlayerRefr) PlayerCamera_ForceThirdPerson(PlayerCamera_pInstance);
             }
         }
         if (sa.data) {
@@ -699,7 +700,7 @@ char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* a2, long long a3) 
             sa.size = 0;
         }
     }
-    return v9;
+    return hasPairs;
 }
 
 // sub_14054d400  name: BGSSynchronizedAnimationInstance::SetSceneGeneratorManager  // src: LE_MAP (?SetSceneGeneratorManager@BGSSynchronizedAnimationInstance@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 5.9)
@@ -950,7 +951,7 @@ void BGSSynchronizedAnimationInstance::addCharacterToSceneImpl() {
 
 // sub_14054d7a0  name: BGSSynchronizedAnimationInstance::PrintDebugText  // src: FO4_PDB (?PrintDebugText@BGSSynchronizedAnimationInstance@@QEBAXAEAVIDebugText@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 11.8)
 // sub_14054d7a0: dumps sync clip / actor mark info to a log output sink
-void BGSSynchronizedAnimationInstance::PrintDebugText(void* a2) {
+void BGSSynchronizedAnimationInstance::PrintDebugText(void* output /* src: GUESS (medium) */) {
     SKD_FN(14054d7a0);
     if (!this->unk60.size)
         return;
@@ -983,7 +984,7 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(void* a2) {
 
 print_header:
     typedef void (*LogFn)(void*, unsigned, unsigned, const char*, ...);
-    (*(LogFn*)(*(uintptr_t*)a2 + 0x30))(a2, 0, 1, buffer);
+    (*(LogFn*)(*(uintptr_t*)output + 0x30))(output, 0, 1, buffer);
 
     crt_sprintf_s_18990(
         buffer,
@@ -991,9 +992,9 @@ print_header:
         "Current Number of Actors %i ( %i Needed to Update )",
         this->currentNumCharactersInScene,
         this->numCharactersInScene);
-    (*(LogFn*)(*(uintptr_t*)a2 + 0x30))(a2, 0, 1, buffer);
-    (*(LogFn*)(*(uintptr_t*)a2 + 0x30))(a2, 0, 1, "Sync Actor Info:");
-    (*(LogFn*)(*(uintptr_t*)a2 + 0x30))(a2, 0, 1, "---------------------------------------");
+    (*(LogFn*)(*(uintptr_t*)output + 0x30))(output, 0, 1, buffer);
+    (*(LogFn*)(*(uintptr_t*)output + 0x30))(output, 0, 1, "Sync Actor Info:");
+    (*(LogFn*)(*(uintptr_t*)output + 0x30))(output, 0, 1, "---------------------------------------");
 
     for (SyncEntry* it = GetBegin((char*)this); it != GetEnd((char*)this); ++it) {
         RefGuard_14054d7a0 ref;
@@ -1031,12 +1032,12 @@ print_header:
             GetNameFn getName = (GetNameFn)&TESObjectREFR_GetBaseFullName;
             const char* refName = getName((char*)actor) ? getName((char*)actor) : "No Reference Name";
             crt_sprintf_s_18990(buffer, 0x104, "%s %s", refName, markBuf);
-            (*(LogFn*)(*(uintptr_t*)a2 + 0x30))(a2, 0, 1, buffer);
+            (*(LogFn*)(*(uintptr_t*)output + 0x30))(output, 0, 1, buffer);
         } else {
             const char* genErr = it->clipGen ? "" : "nullptr Sync Clip Generator";
             const char* refErr = ref.p ? "" : "nullptr Reference";
-            (*(LogFn*)(*(uintptr_t*)a2 + 0x30))(
-                a2,
+            (*(LogFn*)(*(uintptr_t*)output + 0x30))(
+                output,
                 0,
                 1,
                 "There were issues accessing this actor's sync info: %s %s",

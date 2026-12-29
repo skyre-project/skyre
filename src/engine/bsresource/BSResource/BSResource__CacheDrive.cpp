@@ -182,9 +182,9 @@ void BSResource__CacheDrive::Destruct_140ed7f20() {
 
 // sub_140ed9be0  name: BSResource::CacheDrive::DoCreateStream  // src: FO4_PDB (BSResource::CacheDrive::DoCreateStream, vtable sim 0.93)
 // sub_140ed9be0 -- fan-out over the 0x20-byte entries ([self+0x20] array, [self+0x28] count): while the running result is
-// non-zero, calls each entry's vslot 0x18 with (entry, ctx, arg3, arg4, flag). A null ctx yields result 2 instead of a call.
+// non-zero, calls each entry's vslot 0x18 with (entry, ctx, firstExtra, secondExtra, flag). A null ctx yields result 2 instead of a call.
 // Starts at 1 (an empty array returns 1); stops at the first entry returning 0.
-int BSResource__CacheDrive::ProcessEntries(void* ctx /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
+int BSResource__CacheDrive::ProcessEntries(void* ctx /* src: GUESS (low) */, void* firstExtra /* src: GUESS (low) */, void* secondExtra /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(140ed9be0);
     unsigned remaining = this->numPartitions;  // src: GUESS (medium) entry count
     char* entry = (char*)this->partitions;  // src: GUESS (high) entry array base
@@ -194,7 +194,7 @@ int BSResource__CacheDrive::ProcessEntries(void* ctx /* src: GUESS (low) */, voi
         if (!result) break;
         // vslot 0x18 is index 3 of the entry's vtable
         if (ctx)
-            result = (*(int (**)(char*, void*, void*, void*, char))(*(char**)entry + 0x18))(entry, ctx, arg3, arg4, flag);
+            result = (*(int (**)(char*, void*, void*, void*, char))(*(char**)entry + 0x18))(entry, ctx, firstExtra, secondExtra, flag);
         else
             result = 2;
     }
@@ -205,7 +205,7 @@ int BSResource__CacheDrive::ProcessEntries(void* ctx /* src: GUESS (low) */, voi
 // sub_140ed9c70 -- fan-out over the 0x20-byte entries ([self+0x20] array, [self+0x28] count): while the running result is
 // non-zero, calls each entry's vslot 0x20 with (entry, a2, a3, a4, flag). A null a2 yields result 2 instead of a call.
 // Starts at 1 (an empty array returns 1); stops at the first entry returning 0.
-int BSResource__CacheDrive::VisitEntries(void* ctx /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
+int BSResource__CacheDrive::VisitEntries(void* ctx /* src: GUESS (low) */, void* firstExtra /* src: GUESS (low) */, void* secondExtra /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(140ed9c70);
     unsigned remaining = this->numPartitions;  // src: GUESS (medium) entries left to visit
     char* entry = (char*)this->partitions;  // src: GUESS (medium) current entry, 0x20 bytes each
@@ -214,7 +214,7 @@ int BSResource__CacheDrive::VisitEntries(void* ctx /* src: GUESS (low) */, void*
         --remaining;
         if (!result) break;
         if (ctx)
-            result = (*(int (**)(char*, void*, void*, void*, char))(*(char**)entry + 0x20))(entry, ctx, arg3, arg4, flag);
+            result = (*(int (**)(char*, void*, void*, void*, char))(*(char**)entry + 0x20))(entry, ctx, firstExtra, secondExtra, flag);
         else
             result = 2;
     }

@@ -42,42 +42,43 @@ static_assert(sizeof(Struct_1415c3f10_other) == 0x20, "Struct_1415c3f10_other la
 }
 extern "C" char DAT_141b59880[];
 extern "C" void** sub_1415c3f10(Struct_1415c3f10_self* self /* src: GUESS (medium) */);
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1415c3f10(Struct_1415c3f10_self* self /* src: GUESS (medium) */) {
     float* rec = (float*)self->unk58;  // src: GUESS (medium) first record (UI_image3 quad)
     float scale = self->unk68;  // src: GUESS (medium) scale factor
-    float q0 = rec[3] - (scale * 88.900002f);  // src: GUESS (low) quad component 0
-    float q2 = (scale * 88.900002f) + rec[5];  // src: GUESS (low) quad component 2
-    float q1 = rec[4] - (scale * 50.0f);  // src: GUESS (low) quad component 1
-    float q3 = (scale * 50.0f) + rec[6];  // src: GUESS (low) quad component 3
-    if (q0 < 400.0f) {
-        q2 = (scale * 40.0f) + q2;
-        q0 = (scale * 40.0f) + q0;
+    float rectLeft = rec[3] - (scale * 88.900002f);  // src: GUESS (low) quad component 0
+    float rectRight = (scale * 88.900002f) + rec[5];  // src: GUESS (low) quad component 2
+    float rectTop = rec[4] - (scale * 50.0f);  // src: GUESS (low) quad component 1
+    float rectBottom = (scale * 50.0f) + rec[6];  // src: GUESS (low) quad component 3
+    if (rectLeft < 400.0f) {
+        rectRight = (scale * 40.0f) + rectRight;
+        rectLeft = (scale * 40.0f) + rectLeft;
     }
     float quad[4];  // src: GUESS (medium) staging buffer for vcall
-    quad[0] = q0;
-    quad[1] = q1;
-    quad[2] = q2;
-    quad[3] = q3;
+    quad[0] = rectLeft;
+    quad[1] = rectTop;
+    quad[2] = rectRight;
+    quad[3] = rectBottom;
     if (*(char**)rec == UI_image3_vftable) {
-        rec[3] = q0;
-        rec[4] = q1;
-        rec[5] = q2;
-        rec[6] = q3;
+        rec[3] = rectLeft;
+        rec[4] = rectTop;
+        rec[5] = rectRight;
+        rec[6] = rectBottom;
     } else {
         (*(void (**)(void*, float*))(*(char**)rec + 0x40))(rec, quad);
     }
     Struct_1415c3f10_other* other = self->unk60;  // src: GUESS (medium) second record
-    quad[0] = q0;
-    quad[1] = q1;
-    quad[2] = q2;
-    quad[3] = q3;
+    quad[0] = rectLeft;
+    quad[1] = rectTop;
+    quad[2] = rectRight;
+    quad[3] = rectBottom;
     void** ret = (void**)other->unk00;  // src: GUESS (low) vtable of second record
     if ((void**)other->unk00 != (void**)UI_image3_vftable) {
         return (*(void** (**)(void*, float*))(other->unk00)->unk40)(other, quad);
     }
-    other->unk0C = q0;
-    other->unk10 = q1;
-    other->unk14 = q2;
-    other->unk18 = q3;
+    other->unk0C = rectLeft;
+    other->unk10 = rectTop;
+    other->unk14 = rectRight;
+    other->unk18 = rectBottom;
     return ret;  // src: GUESS (low)
 }

@@ -82,6 +82,7 @@ __forceinline void NormalizeVec3(Vec3& v, float eps, float one) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409739b0(float* out /* src: GUESS (high) */,
                               float screenX /* src: GUESS (medium) */,
                               float screenY /* src: GUESS (medium) */,
@@ -146,31 +147,31 @@ extern "C" void sub_1409739b0(float* out /* src: GUESS (high) */,
     NormalizeVec3(rayDir, eps, one);
 
     float* camMat = *(float**)(PTR(&Main_spWorldRoot) + 0x128);
-    float m00 = camMat[0x1F];
-    float m01 = camMat[0x20];
-    float m02 = camMat[0x21];
-    float m10 = camMat[0x22];
-    float m11 = camMat[0x23];
-    float m12 = camMat[0x24];
-    float m20 = camMat[0x25];
-    float m21 = camMat[0x26];
-    float m22 = camMat[0x27];
+    float camXx = camMat[0x1F];
+    float camXy = camMat[0x20];
+    float camXz = camMat[0x21];
+    float camYx = camMat[0x22];
+    float camYy = camMat[0x23];
+    float camYz = camMat[0x24];
+    float camZx = camMat[0x25];
+    float camZy = camMat[0x26];
+    float camZz = camMat[0x27];
 
     Mat3 invMat;  // src: GUESS (medium) // adjugate of camera 3x3, then scaled by 1/det
-    invMat.m[0] = m11 * m22 - m12 * m21;
-    invMat.m[1] = m02 * m21 - m01 * m22;
-    invMat.m[2] = m01 * m12 - m02 * m11;
-    invMat.m[3] = m20 * m12 - m10 * m22;
-    invMat.m[4] = m00 * m22 - m20 * m02;
-    invMat.m[5] = m10 * m02 - m00 * m12;
-    invMat.m[6] = m10 * m21 - m20 * m11;
-    invMat.m[7] = m20 * m01 - m00 * m21;
-    invMat.m[8] = m00 * m11 - m10 * m01;
+    invMat.m[0] = camYy * camZz - camYz * camZy;
+    invMat.m[1] = camXz * camZy - camXy * camZz;
+    invMat.m[2] = camXy * camYz - camXz * camYy;
+    invMat.m[3] = camZx * camYz - camYx * camZz;
+    invMat.m[4] = camXx * camZz - camZx * camXz;
+    invMat.m[5] = camYx * camXz - camXx * camYz;
+    invMat.m[6] = camYx * camZy - camZx * camYy;
+    invMat.m[7] = camZx * camXy - camXx * camZy;
+    invMat.m[8] = camXx * camYy - camYx * camXy;
 
-    float det = (m01 * invMat.m[3] + m00 * invMat.m[0]) + m02 * invMat.m[6];
+    float det = (camXy * invMat.m[3] + camXx * invMat.m[0]) + camXz * invMat.m[6];
     float absDet = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(det), _mm_load_ss((const float*)kMask_AllA)));
 
-    float c00, c01, c02, c10, c11, c12, c20, c21, c22;
+    float invertedXx, c01, c02, c10, c11, c12, c20, c21, c22;
     if (absDet > F32(kFloat_1em6_copy2)) {
         float invDet = one / det;
         float* p = &invMat.m[1];
@@ -190,9 +191,9 @@ extern "C" void sub_1409739b0(float* out /* src: GUESS (high) */,
         c10 = invMat.m[3];
         c02 = invMat.m[2];
         c01 = invMat.m[1];
-        c00 = invMat.m[0];
+        invertedXx = invMat.m[0];
     } else {
-        c00 = 0.0f;
+        invertedXx = 0.0f;
         c10 = 0.0f;
         c20 = 0.0f;
         c01 = 0.0f;
@@ -204,7 +205,7 @@ extern "C" void sub_1409739b0(float* out /* src: GUESS (high) */,
     }
 
     float scale = (h * fovScale) / w;
-    float vx = ((c01 * rayDir.y + c00 * rayDir.x) + c02 * rayDir.z) * scale;
+    float vx = ((c01 * rayDir.y + invertedXx * rayDir.x) + c02 * rayDir.z) * scale;
     float vy = ((c11 * rayDir.y + c10 * rayDir.x) + c12 * rayDir.z) * scale;
     float vz = ((c21 * rayDir.y + c20 * rayDir.x) + c22 * rayDir.z) * scale;
 

@@ -126,17 +126,18 @@ unsigned long BGSImpactManager__ImpactDebugDataManager::TrackImpact(char* objA /
 }
 
 // sub_1406437f0  name: BGSImpactManager::ImpactDebugDataManager::Disable  // src: FO4_PDB (order: between 140643490 and 1406440e0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 171, here 175)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Frees the array buffer under lock and TLS tag 7 if initialized.
 void BGSImpactManager__ImpactDebugDataManager::Disable() {
     SKD_FN(1406437f0);
-    BGSImpactManager__ImpactDebugDataManager* a1 = (BGSImpactManager__ImpactDebugDataManager*)this;
-    LockGuard lockGuard((unsigned*)&a1->debugDataLock);
-    if ((*(unsigned char*)&a1->debugEnabled) != 0) {
+    BGSImpactManager__ImpactDebugDataManager* debugManager = (BGSImpactManager__ImpactDebugDataManager*)this;
+    LockGuard lockGuard((unsigned*)&debugManager->debugDataLock);
+    if ((*(unsigned char*)&debugManager->debugEnabled) != 0) {
         TagScope tagScope(7);
-        (*(unsigned char*)&a1->debugEnabled) = 0;
-        if (a1->debugData.data != nullptr) {
-            BSTArrayHeapAllocator_Deallocate(a1);
-            a1->debugData.size = 0;
+        (*(unsigned char*)&debugManager->debugEnabled) = 0;
+        if (debugManager->debugData.data != nullptr) {
+            BSTArrayHeapAllocator_Deallocate(debugManager);
+            debugManager->debugData.size = 0;
         }
     }
 }

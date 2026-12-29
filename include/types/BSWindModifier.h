@@ -108,7 +108,7 @@ struct BSWindModifier : public NiPSysModifier {
     SKD_METHOD unsigned int CopyMembers_140fd8ba0(void* apDest__p, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_140fd8ba0
     static SKD_METHOD BSWindModifier* CreateObject();   // sub_140fd8d00
     static SKD_METHOD void SetWind(float scale /* src: GUESS (medium) */, float angle /* src: GUESS (medium) */, float unused /* src: GUESS (low) */); // sub_140fd8dd0
-    SKD_METHOD bool Update_140fd8e40(float a2, NiPSysData* particleData); // sub_140fd8e40
+    SKD_METHOD bool Update_140fd8e40(float currentTime /* src: GUESS (medium) */, NiPSysData* particleData); // sub_140fd8e40
     static SKD_METHOD BSWindModifier* Create();         // sub_140fd8ed0
 };
 

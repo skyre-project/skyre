@@ -241,55 +241,56 @@ struct PathElem {
 
 }  // namespace
 
-extern "C" unsigned char sub_140503230(void** a1, Struct_140503230_a2* a2) {
-    if (!BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)*a1 + 0x10)) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned char sub_140503230(void** pathRequestRef /* src: GUESS (low) */, Struct_140503230_a2* outSolution /* src: GUESS (low) */) {
+    if (!BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)*pathRequestRef + 0x10)) {
         return 0;
     }
 
     unsigned char res = 0;
-    SmartPtr v55;
-    unsigned short v78 = 0xFFFF;
+    SmartPtr startRef;
+    unsigned short startTriangle = 0xFFFF;
 
-    if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)*a1 + 0x10, &v55.p, &v78)) {
+    if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)*pathRequestRef + 0x10, &startRef.p, &startTriangle)) {
         Guard76 v76;
         QueryInput qin;
         qin.zero1 = 0;
         qin.zero2 = 0;
-        qin.navmesh = v55.p;
-        qin.tri = v78;
+        qin.navmesh = startRef.p;
+        qin.tri = startTriangle;
 
-        float* posPtr = (float*)((char*)*a1 + 0x10);
+        float* posPtr = (float*)((char*)*pathRequestRef + 0x10);
         float px = posPtr[0];
         float py = posPtr[1];
         float pz = posPtr[2];
 
-        bool v9 = false;
-        bool v10 = false;
+        bool usedFirstFallback = false;
+        bool usedSecondFallback = false;
 
-        Obj71 v71;
+        Obj71 losSearch;
         BSTArray arr1;
         {
-            HeapAllocFunctor f1(&arr1.alloc);
-            BSTArrayBase_InitialReserve(&arr1.base, (void***)&f1, 0x20, 0x20);
+            HeapAllocFunctor allocatorA(&arr1.alloc);
+            BSTArrayBase_InitialReserve(&arr1.base, (void***)&allocatorA, 0x20, 0x20);
         }
         BSTArray arr2;
         {
-            HeapAllocFunctor f2(&arr2.alloc);
-            BSTArrayBase_InitialReserve(&arr2.base, (void***)&f2, 0x20, 0x18);
+            HeapAllocFunctor allocatorB(&arr2.alloc);
+            BSTArrayBase_InitialReserve(&arr2.base, (void***)&allocatorB, 0x20, 0x18);
         }
 
-        bool ok = NavMeshSearchLOS_BuildNodePath(&v71, a1, &qin, &arr1.alloc, &arr2.alloc);
+        bool ok = NavMeshSearchLOS_BuildNodePath(&losSearch, pathRequestRef, &qin, &arr1.alloc, &arr2.alloc);
         float oneThird = kFloat_0p333333;
 
         if (!ok) {
-            if (v71.v73) {
-                AStarSearch_GetPathToNode(&v71, v71.v73, (char*)&arr1.alloc, (char*)&arr2.alloc);
-                v9 = true;
-            } else if (v71.v74) {
-                AStarSearch_GetPathToNode(&v71, v71.v74, (char*)&arr1.alloc, (char*)&arr2.alloc);
-                v10 = true;
-            } else if (v71.v75) {
-                AStarSearch_GetPathToNode(&v71, v71.v75, (char*)&arr1.alloc, (char*)&arr2.alloc);
+            if (losSearch.v73) {
+                AStarSearch_GetPathToNode(&losSearch, losSearch.v73, (char*)&arr1.alloc, (char*)&arr2.alloc);
+                usedFirstFallback = true;
+            } else if (losSearch.v74) {
+                AStarSearch_GetPathToNode(&losSearch, losSearch.v74, (char*)&arr1.alloc, (char*)&arr2.alloc);
+                usedSecondFallback = true;
+            } else if (losSearch.v75) {
+                AStarSearch_GetPathToNode(&losSearch, losSearch.v75, (char*)&arr1.alloc, (char*)&arr2.alloc);
             } else {
                 res = 0;
                 goto do_fallback;
@@ -303,26 +304,26 @@ extern "C" unsigned char sub_140503230(void** a1, Struct_140503230_a2* a2) {
             unsigned short* tri = (unsigned short*)((char*)mesh->triangles + (triIdx << 4));
             float* verts = mesh->vertices;
 
-            size_t i0 = tri[0] * 3ULL;
-            float y0 = verts[i0 + 1];
-            float z0 = verts[i0 + 2];
+            size_t offsetA = tri[0] * 3ULL;
+            float yCoordA = verts[offsetA + 1];
+            float zCoordA = verts[offsetA + 2];
 
-            size_t i1 = tri[1] * 3ULL;
-            float y1 = verts[i1 + 1];
-            float z1 = verts[i1 + 2];
+            size_t offsetB = tri[1] * 3ULL;
+            float yCoordB = verts[offsetB + 1];
+            float zCoordB = verts[offsetB + 2];
 
-            size_t i2 = tri[2] * 3ULL;
-            float y2 = verts[i2 + 1];
-            float z2 = verts[i2 + 2];
+            size_t offsetC = tri[2] * 3ULL;
+            float yCoordC = verts[offsetC + 1];
+            float zCoordC = verts[offsetC + 2];
 
             float centroid[4];
-            centroid[0] = (verts[i0] + verts[i1] + verts[i2]) * oneThird;
-            centroid[1] = (y1 + y0 + y2) * oneThird;
-            centroid[2] = (z1 + z0 + z2) * oneThird;
+            centroid[0] = (verts[offsetA] + verts[offsetB] + verts[offsetC]) * oneThird;
+            centroid[1] = (yCoordB + yCoordA + yCoordC) * oneThird;
+            centroid[2] = (zCoordB + zCoordA + zCoordC) * oneThird;
 
-            BSPathingSolution_Clear(a2->unk00);
+            BSPathingSolution_Clear(outSolution->unk00);
 
-            AllocObj* obj = new AllocObj(((char*)*a1));
+            AllocObj* obj = new AllocObj(((char*)*pathRequestRef));
             SmartPtr objGuard;
             objGuard.p = (RefObj*)obj;
             if (obj) {
@@ -339,70 +340,70 @@ extern "C" unsigned char sub_140503230(void** a1, Struct_140503230_a2* a2) {
                 SmartPtr argPtr;
                 argPtr.p = (RefObj*)obj;
                 _InterlockedIncrement(&obj->refCount);
-                res = BSPathing_BuildPath(BSPathing_pInstance, (char**)&argPtr.p, (long**)a2);
+                res = BSPathing_BuildPath(BSPathing_pInstance, (char**)&argPtr.p, (long**)outSolution);
             }
         }
 
-        if (res || (!v9 && !v10)) {
+        if (res || (!usedFirstFallback && !usedSecondFallback)) {
             goto cleanup;
         }
 
     do_fallback: {
-        SmartPtr v54;
+        SmartPtr unseenRef;
         unsigned short triOut = 0;
-        if (v71.v72 && BSPathingLOSMap_GetUnseenNavMeshAndTriangle(v71.v72, (void**)&v54.p, &triOut)) {
-            Struct_140503230_v27* v27 = a2->unk00;
-            uint32_t v28 = v27->unk8C;
-            if (v28 == 0xFFFFFFFF || v27->unk80 == 0) {
-                unsigned long long v29 = BSNavmesh_QNavmeshInfo((char*)qin.navmesh);
-                Struct_140503230_v30* v30 = (Struct_140503230_v30*)&v27->unk08;
+        if (losSearch.v72 && BSPathingLOSMap_GetUnseenNavMeshAndTriangle(losSearch.v72, (void**)&unseenRef.p, &triOut)) {
+            Struct_140503230_v27* solutionState = outSolution->unk00;
+            uint32_t nodeIndex = solutionState->unk8C;
+            if (nodeIndex == 0xFFFFFFFF || solutionState->unk80 == 0) {
+                unsigned long long navHandle = BSNavmesh_QNavmeshInfo((char*)qin.navmesh);
+                Struct_140503230_v30* virtualNodeList = (Struct_140503230_v30*)&solutionState->unk08;
                 unsigned int idx;
                 {
-                    SmallAllocFunctor sf((&v30->unk00));
-                    unsigned int cap = v30->unk00 & 0x7FFFFFFF;
-                    idx = BSTArrayBase_AddUninitialized((uint32_t*)v30 + 0x1E, (IAllocatorFunctor*)&sf, cap, 0x38);
+                    SmallAllocFunctor sf((&virtualNodeList->unk00));
+                    unsigned int cap = virtualNodeList->unk00 & 0x7FFFFFFF;
+                    idx = BSTArrayBase_AddUninitialized((uint32_t*)virtualNodeList + 0x1E, (IAllocatorFunctor*)&sf, cap, 0x38);
                 }
                 if (idx != 0xFFFFFFFF) {
                     float posCopy[4];
                     posCopy[0] = px;
                     posCopy[1] = py;
                     posCopy[2] = pz;
-                    char* base = ((int32_t)v30->unk00 < 0) ? (char*)&v30->unk08 : v30->unk08;
-                    BSVirtualPathingNode_ctor_03960(base + (uint64_t)idx * 0x38, (unsigned int*)posCopy, (void*)v29);
+                    char* base = ((int32_t)virtualNodeList->unk00 < 0) ? (char*)&virtualNodeList->unk08 : virtualNodeList->unk08;
+                    BSVirtualPathingNode_ctor_03960(base + (uint64_t)idx * 0x38, (unsigned int*)posCopy, (void*)navHandle);
                 }
-                BSPathingSolution_SetLoadedVirtualNodeIndices((char*)a2->unk00, nullptr, nullptr);
-                v28 = 0;
-                v27 = a2->unk00;
+                BSPathingSolution_SetLoadedVirtualNodeIndices((char*)outSolution->unk00, nullptr, nullptr);
+                nodeIndex = 0;
+                solutionState = outSolution->unk00;
             }
-            char* arrBase = (v27->unk08 < 0) ? (char*)&v27->unk10 : (char*)v27->unk10;
-            Rec* target = (Rec*)(arrBase + (uint64_t)v28 * 0x38);
+            char* arrBase = (solutionState->unk08 < 0) ? (char*)&solutionState->unk10 : (char*)solutionState->unk10;
+            Rec* target = (Rec*)(arrBase + (uint64_t)nodeIndex * 0x38);
             if (target) {
-                NavMesh* m2 = (NavMesh*)v54.p;
-                unsigned short* t2 = (unsigned short*)((char*)m2->triangles + ((uint64_t)triOut << 4));
-                float* v2 = m2->vertices;
-                size_t j0 = t2[0] * 3ULL;
-                float c2[4];
-                c2[0] = v2[j0];
-                c2[1] = v2[j0 + 1];
-                c2[2] = v2[j0 + 2];
+                NavMesh* unseenMesh = (NavMesh*)unseenRef.p;
+                unsigned short* unseenTriangles = (unsigned short*)((char*)unseenMesh->triangles + ((uint64_t)triOut << 4));
+                float* unseenVerts = unseenMesh->vertices;
+                size_t unseenOffsetA = unseenTriangles[0] * 3ULL;
+                float unseenCentroid[4];
+                unseenCentroid[0] = unseenVerts[unseenOffsetA];
+                unseenCentroid[1] = unseenVerts[unseenOffsetA + 1];
+                unseenCentroid[2] = unseenVerts[unseenOffsetA + 2];
 
-                v2 = m2->vertices;
-                size_t j1 = t2[1] * 3ULL;
-                c2[0] += v2[j1];
-                c2[1] += v2[j1 + 1];
-                c2[2] += v2[j1 + 2];
+                unseenVerts = unseenMesh->vertices;
+                size_t unseenOffsetB = unseenTriangles[1] * 3ULL;
+                unseenCentroid[0] += unseenVerts[unseenOffsetB];
+                unseenCentroid[1] += unseenVerts[unseenOffsetB + 1];
+                unseenCentroid[2] += unseenVerts[unseenOffsetB + 2];
 
-                v2 = m2->vertices;
-                size_t j2 = t2[2] * 3ULL;
-                c2[0] += v2[j2];
-                c2[1] += v2[j2 + 1];
-                float z2_val = v2[j2 + 2];
-                c2[0] *= oneThird;
-                c2[1] *= oneThird;
-                c2[2] = (c2[2] + z2_val) * oneThird;
+                unseenVerts = unseenMesh->vertices;
+                size_t unseenOffsetC = unseenTriangles[2] * 3ULL;
+                unseenCentroid[0] += unseenVerts[unseenOffsetC];
+                unseenCentroid[1] += unseenVerts[unseenOffsetC + 1];
+                float z2_val = unseenVerts[unseenOffsetC + 2];
+                unseenCentroid[0] *= oneThird;
+                unseenCentroid[1] *= oneThird;
+                unseenCentroid[2] = (unseenCentroid[2] + z2_val) * oneThird;
 
-                unsigned long long unk2 = BSNavmesh_QNavmeshInfo((char*)m2);
-                TempRec tmp2(c2, unk2, triOut);
+                unsigned long long unk2 = BSNavmesh_QNavmeshInfo((char*)unseenMesh);
+                TempRec tmp2(unseenCentroid, unk2, triOut);
                 BSVirtualPathingNode_SetLocation(target, &tmp2.r);
             }
         }

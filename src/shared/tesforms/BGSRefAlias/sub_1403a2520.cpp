@@ -27,6 +27,7 @@ struct Map {
 };
 }
 extern "C" void BSScatterTable_Resize_a3cb0(void*);  // 1403a3cb0
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1403a2520(Map* m /* src: GUESS (medium) */, const u64* key /* src: GUESS (medium) */, const Val* val /* src: GUESS (medium) */) {
     unsigned h;  // src: GUESS (low)
     BSCRC32_CRC_8Bytes(&h, *key);  // CRC32Calculator::SizeOf64: hashes the key
@@ -59,9 +60,9 @@ extern "C" bool sub_1403a2520(Map* m /* src: GUESS (medium) */, const u64* key /
                 --m->free;
             }
             if (f) {
-                unsigned h2[4];  // src: GUESS (low)
-                BSCRC32_CRC_8Bytes(h2, e->key);  // rehash the occupant's key to find its home bucket
-                Entry* home = &tbl[(m->cap - 1) & h2[0]];  // src: GUESS (medium)
+                unsigned homeHash[4];  // src: GUESS (low)
+                BSCRC32_CRC_8Bytes(homeHash, e->key);  // rehash the occupant's key to find its home bucket
+                Entry* home = &tbl[(m->cap - 1) & homeHash[0]];  // src: GUESS (medium)
                 if (e == home) {
                     new (f) Entry(*key, *val, e->next);
                     e->next = f;

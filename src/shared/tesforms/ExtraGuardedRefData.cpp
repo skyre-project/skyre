@@ -138,38 +138,39 @@ ExtraGuardedRefData* ExtraGuardedRefData::Destruct_14017cbc0(char freeFlags /* s
 }
 
 // sub_140186aa0  name: ExtraGuardedRefData::IsNotEqual  // src: COMMONLIB (vtable slot 0x2: virtual bool IsNotEqual(const BSExtraData* a_rhs) const override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool ExtraGuardedRefData::IsNotEqual(BSExtraData* a2__p) {
     SKD_FN(140186aa0);
-    const ExtraGuardedRefData* a1 = this;
-    const Obj* a2 = (const Obj*)a2__p;
-    uint32_t n1 = a1->guards.size;
-    if (a2->size != n1)
+    const ExtraGuardedRefData* lhs = this;
+    const Obj* rhs = (const Obj*)a2__p;
+    uint32_t lhsCount = lhs->guards.size;
+    if (rhs->size != lhsCount)
         return true;
     uint32_t i = 0;
-    if (!n1)
+    if (!lhsCount)
         return false;
-    const Elem12* d1 = (Elem12* const)a1->guards.data;
-    uint32_t n2 = a2->size;
+    const Elem12* lhsItems = (Elem12* const)lhs->guards.data;
+    uint32_t rhsCount = rhs->size;
     while (true) {
         uint32_t j = 0;
-        const Elem12* e1 = &d1[i];
+        const Elem12* lhsElem = &lhsItems[i];
         uint32_t idx = 0xFFFFFFFFu;
-        if (!n2)
+        if (!rhsCount)
             return true;
         do {
             uint32_t cur = j;
             if (idx != 0xFFFFFFFFu)
                 break;
-            const Elem12* e2 = &a2->data[j];
-            bool eq = (e2->a == e1->a && e2->b == e1->b && e2->c == e1->c);
+            const Elem12* rhsElem = &rhs->data[j];
+            bool eq = (rhsElem->a == lhsElem->a && rhsElem->b == lhsElem->b && rhsElem->c == lhsElem->c);
             ++j;
             idx = cur;
             if (!eq)
                 idx = 0xFFFFFFFFu;
-        } while (j < n2);
+        } while (j < rhsCount);
         if (idx == 0xFFFFFFFFu)
             return true;
-        if (++i >= n1)
+        if (++i >= lhsCount)
             return false;
     }
 }

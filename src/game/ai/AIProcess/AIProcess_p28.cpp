@@ -127,6 +127,7 @@ struct VisitorGuard {
 }
 
 // sub_1406e75c0  name: AIProcess::UpdateMissedPackages  // src: FO4_PDB (order: between 1406e7560 and 1406e81d0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2116, here 2048)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406e75c0: evaluates actor packages, initializes package location/state, and updates AI process
 void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium) */, char forceUpdate /* src: GUESS (low) */) {
     SKD_FN(1406e75c0);
@@ -138,9 +139,9 @@ void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium)
         ScrapArrGuard arr;
         Actor_GetMissedPacks((char*)actor, &arr);
 
-        long long* v6 = nullptr;
-        long long* v21 = nullptr;
-        bool v7 = false;
+        long long* locCell = nullptr;
+        long long* locWorld = nullptr;
+        bool needsMove = false;
 
         unsigned int count = arr.size;
         if (count > 1) {
@@ -152,19 +153,19 @@ void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium)
             float fltConst = kFloat_5000;
             for (unsigned int idx = 0; idx < count; ++idx) {
                 TESPackage* pkg /* src: GUESS (medium) */ = (TESPackage*)(arr.data[idx]);
-                RefGuard g46;
-                long long h40 = (long long)pkg->packTarg;
-                if (h40) {
+                RefGuard targetGuard;
+                long long targetCriteria = (long long)pkg->packTarg;
+                if (targetCriteria) {
                     unsigned int tmp59;
-                    unsigned int* h = PackageTarget_GetTargReference(h40, &tmp59);
-                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &g46.p);
+                    unsigned int* h = PackageTarget_GetTargReference(targetCriteria, &tmp59);
+                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &targetGuard.p);
                 }
 
                 this->lowProcessFlags &= 0x7f;
-                char v68[0x50];
-                ConditionCheckParams_ctor_a6660(v68, actor, g46.p, pkg);
+                char condParams[0x50];
+                ConditionCheckParams_ctor_a6660(condParams, actor, targetGuard.p, pkg);
 
-                if (TESCondition_IsTrue_a6e70((char*)&pkg->packConditions, v68)) {
+                if (TESCondition_IsTrue_a6e70((char*)&pkg->packConditions, condParams)) {
                     if (forceUpdate) {
                         this->PackageDone((Actor*)actor, this->currentPackage.package);
                     }
@@ -174,104 +175,104 @@ void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium)
                     AIProcess_SetSandboxLocation((char*)this, nullptr);
                     Actor_UnlockLockDoorsProcedure((long long*)actor);
 
-                    TESPackage* v14 = this->currentPackage.package;
-                    if (v14) {
-                        TESObjectREFR* v15 = this->GetLocationForPackage(actor, v14, 0);
-                        unsigned int v69;
-                        if (!v15 || (v15->_refCount & 0x3ff) != 0) {
-                            CreateRefHandle(&v69, v15);
+                    TESPackage* activePkg = this->currentPackage.package;
+                    if (activePkg) {
+                        TESObjectREFR* leaderLoc = this->GetLocationForPackage(actor, activePkg, 0);
+                        unsigned int newHandle;
+                        if (!leaderLoc || (leaderLoc->_refCount & 0x3ff) != 0) {
+                            CreateRefHandle(&newHandle, leaderLoc);
                         } else {
-                            v69 = BSUntypedPointerHandle_16_10_hNull;
+                            newHandle = BSUntypedPointerHandle_16_10_hNull;
                         }
-                        this->arrestTarget = v69;
+                        this->arrestTarget = newHandle;
                     }
 
                     switch (*(signed char*)&pkg->packData.packType) {
                     case 0: {
-                        long long v19 = (long long)pkg->packTarg;
-                        if (!v19) {
-                            unsigned int v65[3];
-                            float* pos = (float*)pkg->GetLocationCoord(v65, (long long*)actor, nullptr);
+                        long long initialTarget = (long long)pkg->packTarg;
+                        if (!initialTarget) {
+                            unsigned int posBufOne[3];
+                            float* pos = (float*)pkg->GetLocationCoord(posBufOne, (long long*)actor, nullptr);
                             TESObjectREFR_SetLocationOnReference(actor, pos);
-                            v6 = (long long*)pkg->GetLocationCell((Actor*)actor, 0, 0);
-                            v21 = (long long*)pkg->GetLocationWorld((Actor*)actor, 0, 0);
-                            v7 = false;
+                            locCell = (long long*)pkg->GetLocationCell((Actor*)actor, 0, 0);
+                            locWorld = (long long*)pkg->GetLocationWorld((Actor*)actor, 0, 0);
+                            needsMove = false;
                         } else {
                             unsigned int tmp60;
-                            unsigned int* h = PackageTarget_GetTargReference(v19, &tmp60);
-                            RefGuard g47;
-                            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &g47.p);
-                            TESObjectREFR* v23 = (TESObjectREFR*)(g47.p);
-                            if (v23 && (v23->formFlags & 0x20) == 0) {
-                                TESObjectREFR_SetLocationOnReference(actor, (const float*)&v23->data.location);
-                                v7 = true;
-                                TESObjectREFR* v24 = (TESObjectREFR*)((v23->formType == FormType::kActorCharacter) ? ((char*)v23) : nullptr);
-                                if (!v24) {
-                                    unsigned int fl = v23->formFlags;
+                            unsigned int* h = PackageTarget_GetTargReference(initialTarget, &tmp60);
+                            RefGuard heldGuard;
+                            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &heldGuard.p);
+                            TESObjectREFR* targetObj = (TESObjectREFR*)(heldGuard.p);
+                            if (targetObj && (targetObj->formFlags & 0x20) == 0) {
+                                TESObjectREFR_SetLocationOnReference(actor, (const float*)&targetObj->data.location);
+                                needsMove = true;
+                                TESObjectREFR* targetCharacter = (TESObjectREFR*)((targetObj->formType == FormType::kActorCharacter) ? ((char*)targetObj) : nullptr);
+                                if (!targetCharacter) {
+                                    unsigned int fl = targetObj->formFlags;
                                     if (((fl >> 11) & 1) == 0 && ((fl >> 5) & 1) == 0) {
-                                        v23->ActivateRef((char*)actor, 0, 0, 1, 0);
+                                        targetObj->ActivateRef((char*)actor, 0, 0, 1, 0);
                                     }
                                 }
-                                v6 = (long long*)v23->parentCell;
-                                v21 = (long long*)v23->GetWorldSpace();
+                                locCell = (long long*)targetObj->parentCell;
+                                locWorld = (long long*)targetObj->GetWorldSpace();
                             } else {
-                                unsigned int v66[3];
-                                float* pos = (float*)pkg->GetLocationCoord(v66, (long long*)actor, nullptr);
+                                unsigned int posBufTwo[3];
+                                float* pos = (float*)pkg->GetLocationCoord(posBufTwo, (long long*)actor, nullptr);
                                 TESObjectREFR_SetLocationOnReference(actor, pos);
-                                v6 = (long long*)pkg->GetLocationCell((Actor*)actor, 0, 0);
-                                v21 = (long long*)pkg->GetLocationWorld((Actor*)actor, 0, 0);
-                                v7 = false;
+                                locCell = (long long*)pkg->GetLocationCell((Actor*)actor, 0, 0);
+                                locWorld = (long long*)pkg->GetLocationWorld((Actor*)actor, 0, 0);
+                                needsMove = false;
                             }
                         }
                         break;
                     }
                     case 1: {
-                        long long v31 = (long long)pkg->packTarg;
+                        long long typeOneCriteria = (long long)pkg->packTarg;
                         unsigned int tmp61;
-                        if (v31 && (*PackageTarget_GetTargReference(v31, &tmp61) != 0 ||
+                        if (typeOneCriteria && (*PackageTarget_GetTargReference(typeOneCriteria, &tmp61) != 0 ||
                                     PackageTarget_GetTargObject((long long)pkg->packTarg) != 0 ||
                                     PackageTarget_GetTargObjectType((long long)pkg->packTarg) != 0)) {
                             unsigned int tmp62;
                             unsigned int* h = PackageTarget_GetTargReference((long long)pkg->packTarg, &tmp62);
-                            RefGuard g48;
-                            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &g48.p);
-                            TESObjectREFR* v33 = (TESObjectREFR*)(g48.p);
-                            if (v33 && (v33->formFlags & 0x20) == 0 && ((char*)v33) != g_pPlayer) {
-                                TESObjectREFR_SetLocationOnReference(actor, (const float*)&v33->data.location);
-                                v6 = (long long*)v33->parentCell;
-                                v21 = (long long*)v33->GetWorldSpace();
-                                v7 = false;
+                            RefGuard typeOneGuard;
+                            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &typeOneGuard.p);
+                            TESObjectREFR* typeOneRef = (TESObjectREFR*)(typeOneGuard.p);
+                            if (typeOneRef && (typeOneRef->formFlags & 0x20) == 0 && ((char*)typeOneRef) != g_pPlayer) {
+                                TESObjectREFR_SetLocationOnReference(actor, (const float*)&typeOneRef->data.location);
+                                locCell = (long long*)typeOneRef->parentCell;
+                                locWorld = (long long*)typeOneRef->GetWorldSpace();
+                                needsMove = false;
                             }
                         }
                         break;
                     }
                     case 3:
                     case 4: {
-                        unsigned int v67[3];
-                        float* pos = (float*)pkg->GetLocationCoord(v67, (long long*)actor, nullptr);
+                        unsigned int posBufThree[3];
+                        float* pos = (float*)pkg->GetLocationCoord(posBufThree, (long long*)actor, nullptr);
                         TESObjectREFR_SetLocationOnReference(actor, pos);
-                        v6 = (long long*)pkg->GetLocationCell((Actor*)actor, 0, 0);
-                        v21 = (long long*)pkg->GetLocationWorld((Actor*)actor, 0, 0);
-                        PackageLocation* v29 = (PackageLocation*)(*(char**)&pkg->packLoc);
-                        if (v29 && v29->GetLocReference()) {
-                            v7 = true;
+                        locCell = (long long*)pkg->GetLocationCell((Actor*)actor, 0, 0);
+                        locWorld = (long long*)pkg->GetLocationWorld((Actor*)actor, 0, 0);
+                        PackageLocation* pkgLocation = (PackageLocation*)(*(char**)&pkg->packLoc);
+                        if (pkgLocation && pkgLocation->GetLocReference()) {
+                            needsMove = true;
                         } else {
-                            v7 = false;
+                            needsMove = false;
                         }
                         break;
                     }
                     case 5:
                     case 6: {
-                        unsigned int v64[3];
-                        float* pos = (float*)pkg->GetLocationCoord(v64, (long long*)actor, nullptr);
+                        unsigned int posBufFour[3];
+                        float* pos = (float*)pkg->GetLocationCoord(posBufFour, (long long*)actor, nullptr);
                         TESObjectREFR_SetLocationOnReference(actor, pos);
-                        v6 = (long long*)pkg->GetLocationCell((Actor*)actor, 0, 0);
-                        v21 = (long long*)pkg->GetLocationWorld((Actor*)actor, 0, 0);
-                        PackageLocation* v18 = pkg->packLoc;
-                        if (v18 && PackageLocation_GetLocType((char*)v18) == 1) {
-                            v7 = true;
+                        locCell = (long long*)pkg->GetLocationCell((Actor*)actor, 0, 0);
+                        locWorld = (long long*)pkg->GetLocationWorld((Actor*)actor, 0, 0);
+                        PackageLocation* gatherLocation = pkg->packLoc;
+                        if (gatherLocation && PackageLocation_GetLocType((char*)gatherLocation) == 1) {
+                            needsMove = true;
                         } else {
-                            v7 = false;
+                            needsMove = false;
                         }
                         break;
                     }
@@ -280,32 +281,32 @@ void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium)
                         break;
                     }
                     case 18: {
-                        PackageProcedureNodeState* v34 = (PackageProcedureNodeState*)AIProcess_GetActorPackage(this);
+                        PackageProcedureNodeState* procState = (PackageProcedureNodeState*)AIProcess_GetActorPackage(this);
                         VisitorGuard vis;
-                        AIProcess_VisitProcedureTree(this, actor, (char*)v34, &vis, appTimer_2, true, false);
-                        char* p1 = vis.ptr1;
-                        char* p2 = vis.ptr2;
-                        if (p1) {
-                            float* pos = (float*)((IAIWorldLocation*)p1)->GetLocationCoord();
+                        AIProcess_VisitProcedureTree(this, actor, (char*)procState, &vis, appTimer_2, true, false);
+                        char* primaryLoc = vis.ptr1;
+                        char* secondaryLoc = vis.ptr2;
+                        if (primaryLoc) {
+                            float* pos = (float*)((IAIWorldLocation*)primaryLoc)->GetLocationCoord();
                             TESObjectREFR_SetLocationOnReference(actor, pos);
-                            v6 = (long long*)((IAIWorldLocation*)p1)->GetParentCell();
-                            v21 = ((long long* (*)(char*))(*(const IAIWorldLocation_vtbl**)p1)->GetWorldSpace)(p1);
-                            v7 = false;
-                        } else if (p2) {
+                            locCell = (long long*)((IAIWorldLocation*)primaryLoc)->GetParentCell();
+                            locWorld = ((long long* (*)(char*))(*(const IAIWorldLocation_vtbl**)primaryLoc)->GetWorldSpace)(primaryLoc);
+                            needsMove = false;
+                        } else if (secondaryLoc) {
                             PackageProcedureNodeState* st = (PackageProcedureNodeState*)AIProcess_GetActorPackage(this);
-                            long long v37 = (long long)st->ownerNode;
-                            long long v38 = (long long)pkg->ownerQuest;
-                            long long v63[3];
-                            v63[0] = (long long)actor;
-                            v63[1] = v37 + 8;
-                            v63[2] = v38;
-                            char* v39 = ((char* (*)(char*, long long*))(*(const BGSProcedureBase_vtbl**)p2)->GetProcedureLocation)(p2, v63);  // class: GUESS (confidence: medium) (read, not recorded)
-                            float* pos = (float*)((IAIWorldLocation*)v39)->GetLocationCoord();
+                            long long stateNode = (long long)st->ownerNode;
+                            long long questOwner = (long long)pkg->ownerQuest;
+                            long long procArgs[3];
+                            procArgs[0] = (long long)actor;
+                            procArgs[1] = stateNode + 8;
+                            procArgs[2] = questOwner;
+                            char* procLocation = ((char* (*)(char*, long long*))(*(const BGSProcedureBase_vtbl**)secondaryLoc)->GetProcedureLocation)(secondaryLoc, procArgs);  // class: GUESS (confidence: medium) (read, not recorded)
+                            float* pos = (float*)((IAIWorldLocation*)procLocation)->GetLocationCoord();
                             TESObjectREFR_SetLocationOnReference(actor, pos);
-                            v6 = (long long*)((IAIWorldLocation*)v39)->GetParentCell();
-                            v21 = ((long long* (*)(char*))(*(const IAIWorldLocation_vtbl**)v39)->GetWorldSpace)(v39);
-                            v7 = false;
-                            ((PolymorphicObject*)v39)->DeletingDtor(1);
+                            locCell = (long long*)((IAIWorldLocation*)procLocation)->GetParentCell();
+                            locWorld = ((long long* (*)(char*))(*(const IAIWorldLocation_vtbl**)procLocation)->GetWorldSpace)(procLocation);
+                            needsMove = false;
+                            ((PolymorphicObject*)procLocation)->DeletingDtor(1);
                         }
                         break;
                     }
@@ -334,13 +335,13 @@ void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium)
                 }
             }
 
-            if (v6 || v21) {
-                if (v7) {
+            if (locCell || locWorld) {
+                if (needsMove) {
                     ExtraDataList_AddBadPositionExtra((char*)&actor->extraList);
                 }
                 ActorPackage_Clear((Struct_1406e01d0*)&this->currentPackage, (Actor*)actor);
                 AIProcess_ClearCurrentDataforProcess((long long)this, (long long)actor, 0, 0);
-                actor->MoveRefToNewSpace(v6, v21);
+                actor->MoveRefToNewSpace(locCell, locWorld);
             }
         }
     }

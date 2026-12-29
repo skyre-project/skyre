@@ -133,6 +133,7 @@ bool NiOBBLeaf::TestCollision(NiOBBLeaf* other /* src: GUESS (medium) */, char* 
 }
 
 // sub_140f41600  name: NiOBBLeaf::FindIntersections  // src: FO4_PDB (?FindIntersections@NiOBBLeaf@@UEAAHAEBVNiPoint3@@0AEAVNiPick@@AEA_NPEAVNiAVObject@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 9.0 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f41600: tests triangle intersection and records hit point, distance, and normal
 long long NiOBBLeaf::FindIntersections(float* rayOrigin /* src: GUESS (low) */, float* rayDir /* src: GUESS (low) */, char* query /* src: GUESS (medium) */, bool* outHit /* src: GUESS (high) */, char* ref /* src: GUESS (medium) */, int stamp /* src: GUESS (low) */) {
     SKD_FN(140f41600);
@@ -205,19 +206,19 @@ long long NiOBBLeaf::FindIntersections(float* rayOrigin /* src: GUESS (low) */, 
         entry->dist = *(float*)&stamp;
 
         if (((Struct_140f41600_query*)query)->unk49 != 0) {
-            float* v1 = (float*)this->vertex1;
-            float* v0 = (float*)this->vertex0;
-            float v0x = v0[0];
-            float e1x = v1[0] - v0x;
-            float v0y = v0[1];
-            float e1y = v1[1] - v0y;
-            float v0z = v0[2];
-            float e1z = v1[2] - v0z;
+            float* edgeEndPtr = (float*)this->vertex1;
+            float* edgeStartPtr = (float*)this->vertex0;
+            float v0x = edgeStartPtr[0];
+            float e1x = edgeEndPtr[0] - v0x;
+            float v0y = edgeStartPtr[1];
+            float e1y = edgeEndPtr[1] - v0y;
+            float v0z = edgeStartPtr[2];
+            float e1z = edgeEndPtr[2] - v0z;
 
-            float* v2 = (float*)this->vertex2;
-            float e2x = v2[0] - v0x;
-            float e2y = v2[1] - v0y;
-            float e2z = v2[2] - v0z;
+            float* thirdVertexPtr = (float*)this->vertex2;
+            float e2x = thirdVertexPtr[0] - v0x;
+            float e2y = thirdVertexPtr[1] - v0y;
+            float e2z = thirdVertexPtr[2] - v0z;
 
             float nx = (e2z * e1y) - (e2y * e1z);
             float ny = (e2x * e1z) - (e2z * e1x);
@@ -257,6 +258,7 @@ NiOBBLeaf* NiOBBLeaf::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 }
 
 // sub_140f41930  name: NiOBBLeaf::ComputeBarycenter  // src: FO4_PDB (order: between 140f41360 and 140f42c60; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 504, here 492)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Barycentric coordinates of point a4 on triangle (a1, a2, a3) into a5
 // static
 float* NiOBBLeaf::ComputeBarycenter(float* triA /* src: GUESS (high) */, float* triB /* src: GUESS (high) */, float* triC /* src: GUESS (high) */, float* point /* src: GUESS (high) */, float* bary /* src: GUESS (high) */) {
@@ -273,15 +275,15 @@ float* NiOBBLeaf::ComputeBarycenter(float* triA /* src: GUESS (high) */, float* 
     float v2y = point[1] - triC[1];  // src: GUESS (high)
     float v2z = point[2] - triC[2];  // src: GUESS (high)
 
-    float d00 = v0y * v0y + v0x * v0x + v0z * v0z;  // src: GUESS (medium)
-    float d01 = v1y * v0y + v1x * v0x + v1z * v0z;  // src: GUESS (medium)
-    float d11 = v1y * v1y + v1x * v1x + v1z * v1z;  // src: GUESS (medium)
-    float d20 = v2y * v0y + v2x * v0x + v2z * v0z;  // src: GUESS (medium)
-    float d21 = v2y * v1y + v2x * v1x + v2z * v1z;  // src: GUESS (medium)
+    float dotAA = v0y * v0y + v0x * v0x + v0z * v0z;  // src: GUESS (medium)
+    float dotBA = v1y * v0y + v1x * v0x + v1z * v0z;  // src: GUESS (medium)
+    float dotBB = v1y * v1y + v1x * v1x + v1z * v1z;  // src: GUESS (medium)
+    float dotCA = v2y * v0y + v2x * v0x + v2z * v0z;  // src: GUESS (medium)
+    float dotCB = v2y * v1y + v2x * v1x + v2z * v1z;  // src: GUESS (medium)
 
-    float invDenom = 1.0f / (d11 * d00 - d01 * d01);  // src: GUESS (medium)
-    float u = (d20 * d11 - d21 * d01) * invDenom;  // src: GUESS (medium)
-    float v = (d21 * d00 - d20 * d01) * invDenom;  // src: GUESS (medium)
+    float invDenom = 1.0f / (dotBB * dotAA - dotBA * dotBA);  // src: GUESS (medium)
+    float u = (dotCA * dotBB - dotCB * dotBA) * invDenom;  // src: GUESS (medium)
+    float v = (dotCB * dotAA - dotCA * dotBA) * invDenom;  // src: GUESS (medium)
     float w = 1.0f - u - v;  // src: GUESS (medium)
 
     bary[0] = u;

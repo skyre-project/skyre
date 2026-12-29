@@ -44,13 +44,13 @@ int BSResource___A0xac99f91c__LocationTree::FindLocation(void* ctx /* src: GUESS
 // sub_140ed1f20 -- LocationTree vtable slot: run the first child location's vtable slot 0x28 (child at +0x10);
 // if there is no first child, or it returned non-zero, run the same slot on the second child (+0x18)
 // and return its result. Otherwise the first child's result (0) is returned.
-int BSResource___A0xac99f91c__LocationTree::TryChildLocations(void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */) {
+int BSResource___A0xac99f91c__LocationTree::TryChildLocations(void* query /* src: GUESS (low) */, void* context /* src: GUESS (low) */) {
     SKD_FN(140ed1f20);
     int slotResult = 0;  // src: GUESS (medium)
     BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->lhs;  // src: GUESS (medium)
-    if (!firstChild || (slotResult = ((Fn)(*(const BSResource__Location_vtbl**)firstChild)->DoTraversePrefix)(firstChild, arg2, arg3), slotResult)) {
+    if (!firstChild || (slotResult = ((Fn)(*(const BSResource__Location_vtbl**)firstChild)->DoTraversePrefix)(firstChild, query, context), slotResult)) {
         LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->rhs;  // src: GUESS (medium)
-        if (secondChild) return ((Fn)(*(const BSResource__Location_vtbl**)secondChild)->DoTraversePrefix)(secondChild, arg2, arg3);
+        if (secondChild) return ((Fn)(*(const BSResource__Location_vtbl**)secondChild)->DoTraversePrefix)(secondChild, query, context);
     }
     return slotResult;  // src: GUESS (low)
 }

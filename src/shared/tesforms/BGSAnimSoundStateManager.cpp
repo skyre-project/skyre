@@ -280,38 +280,39 @@ BGSAnimSoundStateManager* BGSAnimSoundStateManager::DeletingDtor(unsigned int fl
 }
 
 // sub_1401f4700  name: BGSAnimSoundStateManager::ProcessEvent  // src: COMMONLIB (BSTEventSink<BGSAnimSoundEvent>::ProcessEvent, slot 1 of vtable 1417fc308 by the exe's RTTI)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401f4700: processes audio/effect command messages on an object's per-form scatter table
 BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__p) {
     SKD_FN(1401f4700);
-    Struct_1401f4700_a2* a2 = (Struct_1401f4700_a2*)a2__p;
-    BGSSoundDescriptorForm* v4 = nullptr;
+    Struct_1401f4700_a2* event = (Struct_1401f4700_a2*)a2__p;
+    BGSSoundDescriptorForm* descriptor = nullptr;
     RefGuard ref;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)((unsigned long long*)a2 + 4), &ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)((unsigned long long*)event + 4), &ref.p);
     TESObjectREFR* obj = (TESObjectREFR*)ref.p;
     if (!obj)
         return BSEventNotifyControl::kContinue;
 
-    unsigned long long v63 = 0;
-    unsigned long long v62 = 0;
+    unsigned long long formSoundMap = 0;
+    unsigned long long handle = 0;
     unsigned int formId = obj->formID;
     unsigned int formIdKey = formId;
 
-    void* v7 = obj->Get3D2();
-    void* v84 = v7;
-    if (v7) {
-        unsigned long long cmd = a2->unk00;
+    void* followObject = obj->Get3D2();
+    void* sceneRoot = followObject;
+    if (followObject) {
+        unsigned long long cmd = event->unk00;
         if (cmd == g_strSoundPlay || cmd == g_strSoundPlayAt) {
             unsigned long long* keyPtr;
             if (cmd == g_strSoundPlay) {
-                keyPtr = &a2->unk18;
-                v4 = BGSAudio_GetSoundDescriptor_59a70((void*)*keyPtr);
+                keyPtr = &event->unk18;
+                descriptor = BGSAudio_GetSoundDescriptor_59a70((void*)*keyPtr);
             } else {
                 ArrayStorage arr;
                 {
                     FunctorGuard fg(&arr.data);
                     BSTArrayBase_InitialReserve(&arr.size, (void***)&fg, 2, 8);
                 }
-                keyPtr = &a2->unk18;
+                keyPtr = &event->unk18;
                 const char* srcStr = (const char*)*keyPtr;
                 u64 len = 0xFFFFFFFFFFFFFFFFULL;
                 do {
@@ -335,14 +336,14 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                     }
                 }
                 if (arr.size >= 2) {
-                    v4 = BGSAudio_GetSoundDescriptor_59a70(arr.data[0]);
-                    v7 = ((NiAVObject*)v84)->GetObjectByName(arr.data + 1);
+                    descriptor = BGSAudio_GetSoundDescriptor_59a70(arr.data[0]);
+                    followObject = ((NiAVObject*)sceneRoot)->GetObjectByName(arr.data + 1);
                 } else {
-                    v7 = v84;
+                    followObject = sceneRoot;
                 }
             }
 
-            if (v4 && BGSAudio_SoundDistanceTest(v4, (float*)(ref.p + 0x54))) {
+            if (descriptor && BGSAudio_SoundDistanceTest(descriptor, (float*)(ref.p + 0x54))) {
                 LockGuard lg((volatile unsigned long*)((Struct_1401f4700_a1*)this)->unk40);
                 unsigned int hash;
                 BSCRC32_CRC_4Bytes(&hash, formId);
@@ -354,7 +355,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                         for (;;) {
                             if (*(unsigned int*)e == formId) {
                                 subMap = e->unk08;
-                                v63 = (unsigned long long)subMap;
+                                formSoundMap = (unsigned long long)subMap;
                                 goto found_or_created;
                             }
                             e = (Struct_1401f4700_e*)*(char**)&e->unk10;
@@ -366,7 +367,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                 {
                     Struct_1401f4700_m* m = (Struct_1401f4700_m*)MemoryManager_Allocate_0b9f0(0x30);
                     subMap = (char*)m;
-                    v84 = m;
+                    sceneRoot = m;
                     if (m) {
                         (*(unsigned long long*)&m->unk0C) = 0;
                         m->unk14 = 0;
@@ -375,19 +376,19 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                     } else {
                         subMap = nullptr;
                     }
-                    v63 = (unsigned long long)subMap;
-                    ((void(__fastcall*)(char*, unsigned*, unsigned long long*, void**))ScatterTable_Insert_f5080)((char*)SCATTER_BODY(&this->soundMapsByFormID), &formIdKey, &v63, &v84);
+                    formSoundMap = (unsigned long long)subMap;
+                    ((void(__fastcall*)(char*, unsigned*, unsigned long long*, void**))ScatterTable_Insert_f5080)((char*)SCATTER_BODY(&this->soundMapsByFormID), &formIdKey, &formSoundMap, &sceneRoot);
                 }
             found_or_created:
                 int* item;
-                if (HashMap_Find(subMap, keyPtr, &v62)) {
-                    item = (int*)v62;
+                if (HashMap_Find(subMap, keyPtr, &handle)) {
+                    item = (int*)handle;
                     BSSoundHandle_Stop(item);
                     BSSoundHandle_NonForwardingRelease(item);
                 } else {
                     Struct_1401f4700_nw* nw = (Struct_1401f4700_nw*)MemoryManager_Allocate_0b9f0(0xC);
                     item = (int*)nw;
-                    v84 = nw;
+                    sceneRoot = nw;
                     if (nw) {
                         ((int*)nw)[0] = -1;
                         *((char*)nw->unk04) = 0;
@@ -395,20 +396,20 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                     } else {
                         item = nullptr;
                     }
-                    v62 = (unsigned long long)item;
+                    handle = (unsigned long long)item;
                     char dummy;
-                    BSTScatterTable_BSFixedString_u64_InsertOrAssign_f5210(subMap + 8, keyPtr, &v62, &dummy);
+                    BSTScatterTable_BSFixedString_u64_InsertOrAssign_f5210(subMap + 8, keyPtr, &handle, &dummy);
                 }
                 BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
-                mgr->GetSoundHandle(item, &static_cast<BSISoundDescriptor&>(*v4), 0x10);
-                BSSoundHandle_SetObjectToFollow(item, v7);
+                mgr->GetSoundHandle(item, &static_cast<BSISoundDescriptor&>(*descriptor), 0x10);
+                BSSoundHandle_SetObjectToFollow(item, followObject);
                 BSSoundHandle_Play(item);
             }
             return BSEventNotifyControl::kContinue;
         }
     }
 
-    unsigned long long cmd = a2->unk00;
+    unsigned long long cmd = event->unk00;
     if (cmd == g_strSoundStop) {
         bool found = false;
         {
@@ -422,8 +423,8 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                     do {
                         if (*(unsigned int*)e == formId) {
                             char* subMap = e->unk08;
-                            v63 = (unsigned long long)subMap;
-                            if (HashMap_Find(subMap, &a2->unk18, &v62)) {
+                            formSoundMap = (unsigned long long)subMap;
+                            if (HashMap_Find(subMap, &event->unk18, &handle)) {
                                 found = true;
                             }
                             break;
@@ -434,7 +435,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
             }
         }
         if (found) {
-            BSSoundHandle_Stop((int*)v62);
+            BSSoundHandle_Stop((int*)handle);
         }
     } else if (cmd == g_strSoundRelease) {
         bool found = false;
@@ -450,8 +451,8 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                     do {
                         if (*(unsigned int*)e == formId) {
                             subMap = (Struct_1401f4700_subMap*)e->unk08;
-                            v63 = (unsigned long long)subMap;
-                            if (HashMap_Find((char*)subMap, &a2->unk18, &v62)) {
+                            formSoundMap = (unsigned long long)subMap;
+                            if (HashMap_Find((char*)subMap, &event->unk18, &handle)) {
                                 found = true;
                             }
                             break;
@@ -462,15 +463,15 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
             }
         }
         if (found) {
-            BSSoundHandle_NonForwardingRelease((int*)v62);
+            BSSoundHandle_NonForwardingRelease((int*)handle);
             unsigned int hash;
-            BSCRC32_CRC_8Bytes(&hash, a2->unk18);
+            BSCRC32_CRC_8Bytes(&hash, event->unk18);
             char* entries = subMap->unk28;
             if (entries) {
                 Struct_1401f4700_e* e = &((Struct_1401f4700_e*)entries)[(hash & (subMap->unk0C - 1))];
                 if (e->unk10 != 0) {
                     unsigned long long* prev = nullptr;
-                    while (((unsigned long long*)e)[0] != a2->unk18) {
+                    while (((unsigned long long*)e)[0] != event->unk18) {
                         prev = (unsigned long long*)e;
                         e = (Struct_1401f4700_e*)e->unk10;
                         if ((unsigned long long*)e == (unsigned long long*)subMap->unk18)
@@ -502,8 +503,8 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                 }
             }
         done_remove_single:
-            if (v62) {
-                ((void (*)(void* block, unsigned int size))operator_delete_sized)((void*)v62, 0xC);
+            if (handle) {
+                ((void (*)(void* block, unsigned int size))operator_delete_sized)((void*)handle, 0xC);
             }
         }
     } else if (cmd == g_strSoundAnimationEnd) {
@@ -517,7 +518,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                 do {
                     if (*(unsigned int*)e == formId) {
                         char* subMap = e->unk08;
-                        v63 = (unsigned long long)subMap;
+                        formSoundMap = (unsigned long long)subMap;
                         Struct_1401f4700_table* table = (Struct_1401f4700_table*)(subMap + 8);
                         Struct_1401f4700_subEntries* subEntries = (Struct_1401f4700_subEntries*)table->unk20;
                         unsigned int cap;

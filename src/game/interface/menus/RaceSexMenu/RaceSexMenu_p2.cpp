@@ -150,6 +150,7 @@ extern "C" float DAT_14191c7b8;
 extern "C" float DAT_141b5beb4;
 
 // sub_140967d40  name: RaceSexMenu::PostCreate  // src: COMMONLIB (vtable slot 0x2: void PostCreate() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void RaceSexMenu::PostCreate() {
     SKD_FN(140967d40);
     TagScope tag(0x46);
@@ -161,18 +162,18 @@ void RaceSexMenu::PostCreate() {
             this->pad19F = *(unsigned char*)&res->flags & 1;
         }
 
-        SceneGraph* g40 = Main_spWorldRoot;  // src: GUESS (medium)
-        NiNode* arg = (NiNode*)((g40->children.freeIdx > 0) ? *(void**)g40->children.data : nullptr);  // src: GUESS (low)
+        SceneGraph* sceneRoot = Main_spWorldRoot;  // src: GUESS (medium)
+        NiNode* arg = (NiNode*)((sceneRoot->children.freeIdx > 0) ? *(void**)sceneRoot->children.data : nullptr);  // src: GUESS (low)
         TESCamera* subObj = (TESCamera*)&this->camera;  // src: GUESS (medium)
         subObj->SetCameraRoot(arg);
 
-        g40 = Main_spWorldRoot;
-        float* fptr = (g40->children.freeIdx > 0) ? *(float**)g40->children.data : nullptr;  // src: GUESS (low)
+        sceneRoot = Main_spWorldRoot;
+        float* fptr = (sceneRoot->children.freeIdx > 0) ? *(float**)sceneRoot->children.data : nullptr;  // src: GUESS (low)
         g_RaceSexMenu_float_15 = fptr[0x28];
         g_RaceSexMenu_PostCreate_float = fptr[0x29];
         g_RaceSexMenu_PostCreate_float_2 = fptr[0x2a];
 
-        NiNode* mptr = (NiNode*)((g40->children.freeIdx > 0) ? *(char**)g40->children.data : nullptr);  // src: GUESS (low)
+        NiNode* mptr = (NiNode*)((sceneRoot->children.freeIdx > 0) ? *(char**)sceneRoot->children.data : nullptr);  // src: GUESS (low)
         NiQuaternion_FromRotation(g_RaceSexMenu_float_16, (const float*)&mptr->local);
 
         sub_140971640();
@@ -203,6 +204,7 @@ void RaceSexMenu::PostCreate() {
 }
 
 // sub_14096b4e0  name: RaceSexMenu::ProcessMouseMove  // src: GUESS (confidence: high) (slot 0x6 of the MenuEventHandler vtable vtbl_14197ee00; reads the MouseMoveEvent deltas at +0x28 / +0x2c and orbits the head-tracking target around the player)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // While the rotate mode byte (+0x175) is set: marks +0x172, subtracts the mouse deltas (scaled 1/600 and 1/300)
 // from the two orbit angles at 0x143258580 / 0x143258584 (clamped to [-1, 1]), builds the pitch (x pi/6) and yaw
 // (x 2pi/3) rotations, and places the look-at target 50 units from the player's look position along the first
@@ -258,27 +260,27 @@ bool RaceSexMenu::ProcessMouseMove_14096b4e0(Struct_14096b4e0* mouseEvent /* src
 
         __m128 sincosPitch = sincosf_a8050(pitch * kFloat_0p5235988);  // src: GUESS (medium)
         yaw = yaw * kFloat_2p094395;
-        float s1 = _mm_cvtss_f32(sincosPitch);  // src: GUESS (medium)
-        float c1 = _mm_cvtss_f32(_mm_shuffle_ps(sincosPitch, sincosPitch, 1));  // src: GUESS (medium)
+        float sinPitch = _mm_cvtss_f32(sincosPitch);  // src: GUESS (medium)
+        float cosPitch = _mm_cvtss_f32(_mm_shuffle_ps(sincosPitch, sincosPitch, 1));  // src: GUESS (medium)
         pitchRot[1] = 0.0f;
-        pitchRot[6] = s1;
-        pitchRot[0] = c1;
-        pitchRot[2] = -s1;
-        pitchRot[8] = c1;
+        pitchRot[6] = sinPitch;
+        pitchRot[0] = cosPitch;
+        pitchRot[2] = -sinPitch;
+        pitchRot[8] = cosPitch;
         pitchRot[3] = 0.0f;
         pitchRot[4] = 1.0f;
         pitchRot[5] = 0.0f;
         pitchRot[7] = 0.0f;
 
         __m128 sincosYaw = sincosf_a8050(yaw);  // src: GUESS (medium)
-        float s2 = _mm_cvtss_f32(sincosYaw);  // src: GUESS (medium)
-        float c2 = _mm_cvtss_f32(_mm_shuffle_ps(sincosYaw, sincosYaw, 1));  // src: GUESS (medium)
-        yawRot[1] = s2;
-        yawRot[3] = -s2;
+        float sinYaw = _mm_cvtss_f32(sincosYaw);  // src: GUESS (medium)
+        float cosYaw = _mm_cvtss_f32(_mm_shuffle_ps(sincosYaw, sincosYaw, 1));  // src: GUESS (medium)
+        yawRot[1] = sinYaw;
+        yawRot[3] = -sinYaw;
         memcpy(yawRot + 5, kVec4_0_0_0_1, 0x10);
         yawRot[2] = 0.0f;
-        yawRot[0] = c2;
-        yawRot[4] = c2;
+        yawRot[0] = cosYaw;
+        yawRot[4] = cosYaw;
 
         float* pitchYaw = NiMatrix3_times(pitchRot, prodBuf, yawRot);  // src: GUESS (medium)
         float col0x = pitchYaw[0];  // src: GUESS (medium)

@@ -11,7 +11,7 @@ struct Struct_140eb3600;  // classhdr: method type
 struct FileFinder {
     SKD_METHOD void Destruct_140eb2f00();               // sub_140eb2f00
     static SKD_METHOD bool AccessFile(const char* path /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */); // sub_140eb3010
-    static SKD_METHOD long long GetFile(const char* path /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */, unsigned a3 /* src: GUESS (low) */, unsigned depth /* src: GUESS (low) */); // sub_140eb31f0
+    static SKD_METHOD long long GetFile(const char* path /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */, unsigned requestSize /* src: GUESS (low) */, unsigned depth /* src: GUESS (low) */); // sub_140eb31f0
     static SKD_METHOD void* BuildFileList(char* Str, char* pattern /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, Struct_140eb3600* result /* src: GUESS (medium) */); // sub_140eb3600
     static SKD_METHOD unsigned long long* BuildSingleFileList(char* path /* src: GUESS (medium) */, char* dirPath /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, Struct_140eb3600* listHead /* src: GUESS (medium) */); // sub_140eb3730
     SKD_METHOD unsigned Exist(const char* path /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */, int depth /* src: GUESS (medium) */); // sub_140eb3a20

@@ -65,6 +65,7 @@ extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);  // 14017e640
 extern "C" void ExtraDataList_AddRoomLinkedRoomRef(void*, int*);  // 14016b520
 
 // sub_1402ef9e0  name: TESObjectREFR::AttachTorch  // src: LE_MAP (?AttachTorch@TESObjectREFR@@QAEXPAVTESObjectLIGH@@_N@Z, grow rv6 G1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402ef9e0 -- (actor, arg, flag): apply sub_14021b110 to the actor's current 3D/animation
 // holder under the 0x1405e9770 scope.  The root comes from the thread-local override
 // (TLS +0x5f8 ref -> +0x5f0 root) or the ref's loaded data (+0x68 -> +0x68).  Skips actors
@@ -108,14 +109,14 @@ void TESObjectREFR::AttachTorch(TESObjectLIGH* arg /* src: GUESS (low) */, unsig
         if (h.p) BipedAnim_AttachBipedTorch((void*)h.p, arg, flag);
         if (actorLink) {
             AIProcess_StartTorchSound(actorLink->unkF8, actorLink);
-            BSFadeNode* r2 = 0;  // src: GUESS (medium)
+            BSFadeNode* refRoot = 0;  // src: GUESS (medium)
             if (((char*)this) == bsa44_tls5f8) {
-                r2 = (BSFadeNode*)bsa44_tls5f0;
+                refRoot = (BSFadeNode*)bsa44_tls5f0;
             } else {
                 char* t = ((char*)this->loadedData);
-                if (t) r2 = (BSFadeNode*)(*(char**)((char*)t + 0x68));
+                if (t) refRoot = (BSFadeNode*)(*(char**)((char*)t + 0x68));
             }
-            Actor_InitLightingPropertyPtr(actorLink, r2);
+            Actor_InitLightingPropertyPtr(actorLink, refRoot);
             ((void (*)(void*))(((void**)actorLink->unk00))[0x700 / 8])(actorLink);
         }
     }

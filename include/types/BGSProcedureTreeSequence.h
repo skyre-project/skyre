@@ -59,7 +59,7 @@ struct BGSProcedureTreeSequence : public BGSTypedItem {
     unsigned char _pad_29[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureTreeSequence* DeletingDtor(unsigned int a2);       // sub_140459080
+    SKD_METHOD BGSProcedureTreeSequence* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140459080
     SKD_METHOD void Process(uint64_t** arContext /* name src: FO4_PDB */); // sub_14048b360
 };
 

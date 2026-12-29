@@ -44,13 +44,14 @@ bool ReadyWeaponHandler::CanProcess(InputEvent* a_event /* src: GUESS (high) */)
 }
 
 // sub_1407b38d0  name: ReadyWeaponHandler::ProcessButton  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of PlayerInputHandler; CommonLib's name; its number is 0x4: this build has two more slots here, the order follows from the event types the functions read)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407b38d0: input button edge handler dispatching UI or player action
 void ReadyWeaponHandler::ProcessButton_1407b38d0(void* a2__p) {
     SKD_FN(1407b38d0);
     void* unusedArg /* src: GUESS (low) */ = (void*)this;
-    const Struct_1407b38d0_a2* a2 = (const Struct_1407b38d0_a2*)a2__p;
+    const Struct_1407b38d0_a2* buttonEvent = (const Struct_1407b38d0_a2*)a2__p;
     (void)unusedArg;
-    if (a2->unk28 != 0.0f && a2->unk2C == 0.0f) {
+    if (buttonEvent->unk28 != 0.0f && buttonEvent->unk2C == 0.0f) {
         PlayerCharacter* p = g_pPlayer;
         if ((((const unsigned int)p->actorState1.lifeState >> 28) - 8u) <= 2u) {
             PlayerControls_pInstance->DoAction(0x34, 2u);

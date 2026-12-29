@@ -7,10 +7,10 @@
 
 extern "C" void sub_1414e80d0(NiObject* p);
 
-extern "C" char sub_14034e370(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* a2 /* src: GUESS (low) */, TESObjectREFR* a3 /* src: GUESS (low) */) {
-    if (a3) {
+extern "C" char sub_14034e370(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* a2 /* src: GUESS (low) */, TESObjectREFR* targetRef /* src: GUESS (low) */) {
+    if (targetRef) {
         // Fetch the subobject through the object's vtable slot 0x380, then release it.
-        NiObject* subobject = (NiObject*)a3->Get3D2();  // src: GUESS (low) virtual slot 0x380 result
+        NiObject* subobject = (NiObject*)targetRef->Get3D2();  // src: GUESS (low) virtual slot 0x380 result
         if (subobject)
             sub_1414e80d0(subobject);
     }

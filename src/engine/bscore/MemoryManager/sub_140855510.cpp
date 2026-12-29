@@ -43,6 +43,7 @@ static __forceinline void copy_entry(Entry* dst, const Entry* src) {  // memcpy_
     }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140855510(Map* m) {
     unsigned oldCap = m->cap;  // src: GUESS (medium)
     Entry* old = m->entries;  // src: GUESS (medium)
@@ -84,9 +85,9 @@ extern "C" void* sub_140855510(Map* m) {
             } while (!fe);
             m->free = nfree - 1;
         }
-        unsigned h2;  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(&h2, slot->key);
-        Entry* home = &t[h2 & (m->cap - 1)];  // src: GUESS (medium)
+        unsigned homeHash;  // src: GUESS (low)
+        BSCRC32_CRC_4Bytes(&homeHash, slot->key);
+        Entry* home = &t[homeHash & (m->cap - 1)];  // src: GUESS (medium)
         if (slot == home) {
             copy_entry(fe, e);
             fe->next = slot->next;

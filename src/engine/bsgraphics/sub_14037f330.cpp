@@ -25,13 +25,13 @@ extern "C" void* DAT_1431dfb70;
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_14037f330(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7, unsigned* off /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_14037f330(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* container /* src: GUESS (medium) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7, unsigned* off /* src: GUESS (medium) */) {
     char valBuf[512];  // src: GUESS (high) (value string parsed after the command name)
     char cmdBuf[512];  // src: GUESS (high) (command name compared against sharp/lf/hf/ps/po)
 
     // Clear the value buffer so an absent value compares as empty.
     memset(valBuf, 0, sizeof(valBuf));
-    if (!self || !Script_ParseParameters((char*)self, (char*)data, off, a3, (long long)a4, script, (long long)ctx, cmdBuf, valBuf))
+    if (!self || !Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)container, script, (long long)ctx, cmdBuf, valBuf))
         return (unsigned int)(bool)(false);
 
     if (strcmp(cmdBuf, "sharp") == 0) {

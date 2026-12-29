@@ -304,7 +304,7 @@ struct RefRel {
 }
 
 // sub_140790830  name: ActorMover::SetLookAtTarget  // src: FO4_PDB (ActorMover::SetLookAtTarget, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 2.27; callees same 0, other 1)
-__int64 ActorMover::SendPositionRequest(float* pos /* src: GUESS (medium) */, float angleDeg /* src: GUESS (medium) */, float arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */) {
+__int64 ActorMover::SendPositionRequest(float* pos /* src: GUESS (medium) */, float angleDeg /* src: GUESS (medium) */, float turnSpeedIn /* src: GUESS (low) */, float turnSpeedOut /* src: GUESS (low) */) {
     SKD_FN(140790830);
     float heading = angleDeg;  // src: GUESS (medium)
     if (angleDeg == -1.0f)
@@ -332,7 +332,7 @@ __int64 ActorMover::SendPositionRequest(float* pos /* src: GUESS (medium) */, fl
             *(float*)&record[3] = pos[2];
             record[4] = 0;
             *(float*)&record[5] = heading;
-            result = (IMovementSetState*)((long long (*)(void*, void*, float, float))(*(const IMovementSetState_vtbl**)result)->SetFaceTarget)(result, record, arg4, arg5);
+            result = (IMovementSetState*)((long long (*)(void*, void*, float, float))(*(const IMovementSetState_vtbl**)result)->SetFaceTarget)(result, record, turnSpeedIn, turnSpeedOut);
         }
     }
     if (holder) {
@@ -576,7 +576,7 @@ bool ActorMover::GetCurrentRequest(void** outHandle /* src: GUESS (medium) */) {
 }
 
 // sub_140790020  name: ActorMover::SetGoalAndAngle  // src: LE_MAP (?SetGoalAndAngle@ActorMover@@QAE_NABVNiPoint3@@PAVTESObjectCELL@@PAVTESWorldSpace@@MMMPAVBSPathingAvoidNodeArray@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 6.4)
-unsigned long long ActorMover::SetGoalAndAngle(void* a2 /* src: GUESS (low) */, int a3 /* src: GUESS (low) */, TESWorldSpace* a4 /* src: GUESS (low) */, float a5 /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) passed as tolerance to sub_140792650 */, float a7 /* src: GUESS (low) */, void* trav__p) {
+unsigned long long ActorMover::SetGoalAndAngle(void* goalPos /* src: GUESS (low) */, int goalCellId /* src: GUESS (low) */, TESWorldSpace* goalWorld /* src: GUESS (low) */, float goalRange /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) passed as tolerance to sub_140792650 */, float goalSlack /* src: GUESS (low) */, void* trav__p) {
     SKD_FN(140790020);
     Traversal* trav /* src: GUESS (medium) passed through to sub_140792650 */ = (Traversal*)trav__p;
     char buf[0x30];  // src: GUESS (medium) scratch buffer filled by sub_1404d75a0
@@ -595,13 +595,13 @@ unsigned long long ActorMover::SetGoalAndAngle(void* a2 /* src: GUESS (low) */, 
     if (req)
         _InterlockedIncrement((volatile long*)&req->_refCount);
     actor = (Character*)this->actor;
-    (*(Pathing**)&Pathing_pInstance)->MakePathingLocation(buf, a2, (TESObjectCELL*)(long long)a3, a4);
+    (*(Pathing**)&Pathing_pInstance)->MakePathingLocation(buf, goalPos, (TESObjectCELL*)(long long)goalCellId, goalWorld);
     ActorMover::BuildRequest(actor, (char**)&req, (Struct_1411b6f20*)buf, tolerance, (Opaque_140792650_trav__p*)trav);
     BSPathingLocation_dtor_b6ab0(buf);
     obj = (Struct_140790020_obj*)req;
     obj->unk83 = ((unsigned char)obj->unk83 & 0xF7) | 4;
-    obj->unk48 = a5;
-    obj->unk54 = a7;
+    obj->unk48 = goalRange;
+    obj->unk54 = goalSlack;
     ret = ActorMover_SetGoal_8fca0(this, &req);  // src: GUESS (low)
     if (req && _InterlockedExchangeAdd((volatile long*)&req->_refCount, -1) == 1) {
         void** vt = *(void***)req;
@@ -653,10 +653,11 @@ unsigned char ActorMover::SetGoalAndAngle_140790180(TESObjectREFR* request /* sr
 }
 
 // sub_140792160  name: ActorMover::ComputeDistanceFromPathAndGoal  // src: LE_MAP (?ComputeDistanceFromPathAndGoal@ActorMover@@QBE_NABVBSPathingLocation@@AAUDistanceFromPointToPathInfo@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-__int64 ActorMover::ComputeDistanceFromPathAndGoal(Struct_1411b6f20* arg2 /* src: GUESS (low) */, void* arg3__p) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+__int64 ActorMover::ComputeDistanceFromPathAndGoal(Struct_1411b6f20* targetLocation /* src: GUESS (low) */, void* arg3__p) {
     SKD_FN(140792160);
     ActorMover* self /* src: GUESS (medium) */ = this;
-    Opaque_1406a6ea0_context* arg3 /* src: GUESS (low) */ = (Opaque_1406a6ea0_context*)arg3__p;
+    Opaque_1406a6ea0_context* distanceInfo /* src: GUESS (low) */ = (Opaque_1406a6ea0_context*)arg3__p;
     unsigned char result = 0;  // src: GUESS (medium) (returned flag)
     volatile long* outer = *(volatile long**)((char* (*)(Actor* a))Actor_QMovementControllerNPC)((Actor*)self->actor);  // retail +0x25: mov rcx,[rcx+8]  // src: GUESS (medium)
     RefRel guard = {outer};  // src: GUESS (medium) (releases outer ref on exit)
@@ -666,7 +667,7 @@ __int64 ActorMover::ComputeDistanceFromPathAndGoal(Struct_1411b6f20* arg2 /* src
         if (iface) {
             volatile long* inner = nullptr;  // src: GUESS (medium) (out-param of query)
             if (((unsigned char (*)(long long, volatile long**))(*(const IMovementQueryPathingState_vtbl**)iface)->GetCurrentPath)(iface, &inner))  // class: GUESS (confidence: medium) (read, not recorded)
-                result = BSPathingSolution_ComputeDistanceFromPathAndGoal((MovementAgentPathFollowerStandard*)inner, arg2, arg3);
+                result = BSPathingSolution_ComputeDistanceFromPathAndGoal((MovementAgentPathFollowerStandard*)inner, targetLocation, distanceInfo);
             volatile long* innerRef = inner;  // src: GUESS (medium) (inner ref to release)
             if (innerRef && _InterlockedExchangeAdd(innerRef, -1) == 1) {
                 BSPathingSolution_dtor((MovementControllerAI*)innerRef);

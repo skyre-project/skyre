@@ -64,7 +64,7 @@ struct CombatCoverLocation : public CombatObject {
     SKD_METHOD CombatCoverLocation* DeletingDtor(unsigned int flags);       // sub_140816230
     SKD_METHOD unsigned int LoadGame_140814d90(BGSLoadGameBuffer* buf); // sub_140814d90
     SKD_METHOD unsigned GetObjectType_140816c80();      // sub_140816c80
-    SKD_METHOD CombatCoverLocation* Construct_140814900(void* a2__p, const Struct_140814900* a3, float a4); // sub_140814900
+    SKD_METHOD CombatCoverLocation* Construct_140814900(void* a2__p, const Struct_140814900* segment /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */); // sub_140814900
 };
 
 static_assert(sizeof(CombatCoverLocation) == 0xA0, "CombatCoverLocation layout");

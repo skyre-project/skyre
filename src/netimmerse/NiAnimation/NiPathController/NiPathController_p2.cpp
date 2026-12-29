@@ -185,7 +185,7 @@ unsigned int NiPathController::CopyMembers(NiPathController* pkDest /* name src:
 
 // sub_140f82da0  name: NiPathController::ReplacePathData  // src: FO4_PDB (NiPathController::ReplacePathData, obj order: same position between paired neighbours, sim 0.81)
 // NiPosData lazy-init + flag update + table-dispatched float result at +0x80
-void NiPathController::ReplacePathData(void* arg2 /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */) {
+void NiPathController::ReplacePathData(void* replaceKeys /* src: GUESS (low) */, int replaceCount /* src: GUESS (low) */, int replaceType /* src: GUESS (low) */) {
     SKD_FN(140f82da0);
     unsigned int keyCount = 0;  // src: GUESS (medium) key count, index used as keyCount - 1
     NiPosData* posData;  // src: GUESS (medium) NiPosData object held at unk58
@@ -220,7 +220,7 @@ void NiPathController::ReplacePathData(void* arg2 /* src: GUESS (low) */, int ar
                 oldData->DeleteThis();
         }
     }
-    NiPosData_ReplaceAnim(this->pathData, arg2, arg3, arg4);
+    NiPosData_ReplaceAnim(this->pathData, replaceKeys, replaceCount, replaceType);
     this->lastPathIdx = 0;
     data = (NiPosData*)this->pathData;
     if (data) {

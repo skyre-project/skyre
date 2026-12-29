@@ -25,32 +25,32 @@ static_assert(sizeof(Struct_140ef5350_p2) == 0x18, "Struct_140ef5350_p2 layout")
 extern "C" char DAT_14331d718[];
 extern "C" unsigned long long sub_140ef5350(NiNode* p1, Struct_140ef5350_p2* p2);
 
-extern "C" unsigned long long sub_140ef5350(NiNode* p1 /* src: GUESS (low) */, Struct_140ef5350_p2* p2 /* src: GUESS (medium) */) {
-    BSFlattenedBoneTree* const self = (BSFlattenedBoneTree*)p1;  // src: GUESS (medium) -- p1 viewed as the tree
+extern "C" unsigned long long sub_140ef5350(NiNode* rootNode /* src: GUESS (low) */, Struct_140ef5350_p2* searchRecord /* src: GUESS (medium) */) {
+    BSFlattenedBoneTree* const self = (BSFlattenedBoneTree*)rootNode;  // src: GUESS (medium) -- rootNode viewed as the tree
     u64 found = 0;  // src: GUESS (medium) -- 1 when this node matched or resolved
-    if (p1 == 0) return 0;
-    NiNode* nodeBase = p1;  // src: GUESS (medium) -- same object as p1, viewed as bytes
-    if ((void*)self->name.data == *(void**)p2->unk00) {
-        p2->unk08 = p1;
-        p2->unk10 = -1;
+    if (rootNode == 0) return 0;
+    NiNode* nodeBase = rootNode;  // src: GUESS (medium) -- same object as rootNode, viewed as bytes
+    if ((void*)self->name.data == *(void**)searchRecord->unk00) {
+        searchRecord->unk08 = rootNode;
+        searchRecord->unk10 = -1;
         found = 1;
     } else {
         Opaque_140ef5350_head* head = (Opaque_140ef5350_head*)self->GetRTTI();  // src: GUESS (medium) -- list head from vtable slot 2
         found = 0;
         int index = 0;  // src: GUESS (medium) -- table index from sub_140ef4a40
         if (head == (void*)BSFlattenedBoneTree_ms_RTTI) {
-            index = self->GetBoneIndex((Struct_14069e080*)p2->unk00);
+            index = self->GetBoneIndex((Struct_14069e080*)searchRecord->unk00);
             found = 0;
             if (index >= 0) {
                 char* table = (char*)self->boneEntries;  // src: GUESS (medium) -- 0x80-stride entry table
                 NiNode* resolved = (NiNode*)((Struct_BSFlattenedBoneTree_boneEntries_el*)table)[(long long)index].unk70;  // src: GUESS (medium) -- resolved node
-                NiNode* target = p1;  // src: GUESS (medium) -- node stored into the key record
+                NiNode* target = rootNode;  // src: GUESS (medium) -- node stored into the key record
                 if (resolved != 0) {
                     index = -1;
                     target = resolved;
                 }
-                p2->unk08 = target;
-                p2->unk10 = index;
+                searchRecord->unk08 = target;
+                searchRecord->unk10 = index;
                 found = 1;
             }
         }
@@ -65,7 +65,7 @@ extern "C" unsigned long long sub_140ef5350(NiNode* p1 /* src: GUESS (low) */, S
             do {
                 if ((unsigned int)ret == 1) return ret;
                 NiNode* child = (NiNode*)*(void**)((char*)node->children.data + off);  // src: GUESS (medium) -- current child node
-                ret = sub_140ef5350(child, p2);
+                ret = sub_140ef5350(child, searchRecord);
                 off += 8;
                 ++i;
             } while (i < n);

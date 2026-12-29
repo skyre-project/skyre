@@ -265,14 +265,15 @@ struct RefRelease {
 }
 
 // sub_140911ac0  name: ContainerMenu::ZoomItemModel  // src: EXE (FxDelegate callback "ZoomItemModel" registered by sub_140910e90, vtable slot of that class)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Fires ToggleMenuFade when the incoming value is -1 or 1 and the menu state matches.
 // sub_140911ac0: Scaleform callback handler for ToggleMenuFade
 void ContainerMenu::ZoomItemModel() {
     SKD_FN(140911ac0);
     Struct_140911ac0_args* args /* src: GUESS (low) */ = (Struct_140911ac0_args*)this;
     Struct_140911ac0_argList* argList = (Struct_140911ac0_argList*)args->unk18;  // src: GUESS (low)
-    double arg0 = *reinterpret_cast<double*>((uintptr_t)args->unk28 + 0x10);  // src: GUESS (medium)
-    GFxValue val(arg0);  // src: GUESS (medium)
+    double direction = *reinterpret_cast<double*>((uintptr_t)args->unk28 + 0x10);  // src: GUESS (medium)
+    GFxValue val(direction);  // src: GUESS (medium)
 
     if ((val == GFxValue(-1.0) &&
          g_pInventory3DManager->f150 == 0.0f &&
@@ -292,11 +293,12 @@ void ContainerMenu::ZoomItemModel() {
 }
 
 // sub_140911cb0  name: ContainerMenu::CheckForMouseEquip  // src: EXE (FxDelegate callback "CheckForMouseEquip" registered by sub_140910e90, vtable slot of that class)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140911cb0: checks if a keycode maps to Jump or Sprint and responds via FxResponseArgs<2>
 void ContainerMenu::CheckForMouseEquip() {
     SKD_FN(140911cb0);
-    Struct_140911cb0_a1* a1 = (Struct_140911cb0_a1*)this;
-    int keyMask = a1->unk28->unk10;
+    Struct_140911cb0_a1* delegateArgs = (Struct_140911cb0_a1*)this;
+    int keyMask = delegateArgs->unk28->unk10;
     ButtonEvent ev(keyMask);
     ControlMap_MapEvents(ControlMap_pInstance, (InputEvent*)&ev);
 
@@ -336,7 +338,7 @@ void ContainerMenu::CheckForMouseEquip() {
             }
         }
         resp.Add(GFxValue_140911cb0(false));
-        FxDelegateArgs_Respond((FxDelegateArgs*)a1, &resp);
+        FxDelegateArgs_Respond((FxDelegateArgs*)delegateArgs, &resp);
     }
 }
 

@@ -46,6 +46,7 @@ struct Pair {
     BSStr s;
 };
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140597c20(Struct_140597c20_args* args /* src: GUESS (low) */) {
     const char* def = str_Empty_19;
     Struct_140597c20_obj* obj = (Struct_140597c20_obj*)args->unk00;
@@ -72,8 +73,8 @@ extern "C" void sub_140597c20(Struct_140597c20_args* args /* src: GUESS (low) */
     const char* s1Text = tmp.s1 ? tmp.s1 : def;  // src: GUESS (medium)
     BSString_Set_0d710(&pair.s, s1Text, 0);
 
-    auto& s18 = rec7.s18;  // src: GUESS (medium)
-    BSStr& s18Str = s18.a;  // src: GUESS (medium)
+    auto& secondString = rec7.s18;  // src: GUESS (medium)
+    BSStr& s18Str = secondString.a;  // src: GUESS (medium)
     s18Str.data = 0;
     s18Str.len = 0;
     const char* s2Text = tmp.s2 ? tmp.s2 : def;  // src: GUESS (medium)
@@ -88,8 +89,8 @@ extern "C" void sub_140597c20(Struct_140597c20_args* args /* src: GUESS (low) */
             void** vt = *(void***)refcnt;  // src: GUESS (low)
             ((void (*)(volatile long*))vt[0])(refcnt);
             if (_InterlockedExchangeAdd(refcnt + 3, -1) == 1) {
-                void** vt2 = *(void***)refcnt;  // src: GUESS (low)
-                ((void (*)(volatile long*))vt2[1])(refcnt);
+                void** releaseVtable = *(void***)refcnt;  // src: GUESS (low)
+                ((void (*)(volatile long*))releaseVtable[1])(refcnt);
             }
         }
     }

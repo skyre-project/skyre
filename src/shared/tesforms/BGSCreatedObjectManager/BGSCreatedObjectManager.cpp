@@ -503,6 +503,7 @@ void BGSCreatedObjectManager::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (med
 }
 
 // sub_14063ec10  name: BGSCreatedObjectManager::LoadGame  // src: LE_MAP (?LoadGame@BGSCreatedObjectManager@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14063ec10: clears/migrates arrays and scatter tables into +0xA0 and deserializes four entry lists from a2
 uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14063ec10);
@@ -670,27 +671,27 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
     *(uint64_t*)&self->unk74 = 0;
     self->unk7C = 0;
 
-    uint32_t n1 = stream->ReadVarCount();  // src: GUESS (medium) entry count of first list
-    if (n1) {
-        uint64_t rem = n1;  // src: GUESS (high) loop countdown
+    uint32_t firstListCount = stream->ReadVarCount();  // src: GUESS (medium) entry count of first list
+    if (firstListCount) {
+        uint64_t rem = firstListCount;  // src: GUESS (high) loop countdown
         do {
             BGSCreatedObjectManager_LoadCreatedObject(self, stream, true);
             --rem;
         } while (rem);
     }
 
-    uint32_t n2 = stream->ReadVarCount();  // src: GUESS (medium) entry count of second list
-    if (n2) {
-        uint64_t rem = n2;  // src: GUESS (high) loop countdown
+    uint32_t secondListCount = stream->ReadVarCount();  // src: GUESS (medium) entry count of second list
+    if (secondListCount) {
+        uint64_t rem = secondListCount;  // src: GUESS (high) loop countdown
         do {
             BGSCreatedObjectManager_LoadCreatedObject(self, stream, false);
             --rem;
         } while (rem);
     }
 
-    uint32_t n3 = stream->ReadVarCount();  // src: GUESS (medium) entry count of third list
-    if (n3) {
-        uint64_t rem = n3;  // src: GUESS (high) loop countdown
+    uint32_t thirdListCount = stream->ReadVarCount();  // src: GUESS (medium) entry count of third list
+    if (thirdListCount) {
+        uint64_t rem = thirdListCount;  // src: GUESS (high) loop countdown
         do {
             BGSCreatedObjectManager_LoadPotion(self, stream, false);
             --rem;
@@ -1051,15 +1052,15 @@ void BGSCreatedObjectManager::InitEnchantment(TESForm* self /* src: GUESS (high)
 
 // sub_14063fcd0  name: BGSCreatedObjectManager::LoadPotion  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BGSCreatedObjectManager::LoadPotion: reads the form ID, the use count and the effects of a created potion or poison and makes it again; BGSCreatedObjectManager::LoadGame loops on it)
 // sub_14063fcd0: loads a BGSListForm / levelled form entry list from a BGSLoadGameBuffer and registers it.
-void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* a2, unsigned char a3) {
-    SKD_FN(14063fcd0);  // src: GUESS (confidence: low) (read off the code: a2 -> BGSLoadGameBuffer)
+void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */, unsigned char useSecondMap /* src: GUESS (medium) */) {
+    SKD_FN(14063fcd0);  // src: GUESS (confidence: low) (read off the code: loadBuffer -> BGSLoadGameBuffer)
     int formId = 0;
     int unkVal = 0;
     TempArray arr;
 
-    a2->ReadTag3(&formId);
-    a2->LoadDataEndian(&unkVal, 4u);
-    unsigned count = a2->ReadVarCount();
+    loadBuffer->ReadTag3(&formId);
+    loadBuffer->LoadDataEndian(&unkVal, 4u);
+    unsigned count = loadBuffer->ReadVarCount();
     BSTArray_EffectItem_BSTArrayHeapAllocator_SetSize(&arr, count);
 
     unsigned idx = 0;
@@ -1067,7 +1068,7 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* a2, unsigned char a3
         char* base = arr.data;
         do {
             size_t off = 0x28ULL * idx;
-            ((void (*)(char* a1, char* a2))EffectItem_LoadGame)(base + off, (char*)a2);
+            ((void (*)(char* a1, char* loadBuffer))EffectItem_LoadGame)(base + off, (char*)loadBuffer);
             base = arr.data;
             if (*(uint64_t*)(base + off + 0x10) == 0) {
                 if (arr.sz.size == 1) {
@@ -1115,11 +1116,11 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* a2, unsigned char a3
             }
 
             formHolder = (unsigned long long)form;
-            ((unsigned char (*)(char* self, unsigned long long* a2))BSTHashMap_Erase_41700)((char*)&((BGSCreatedObjectManager*)this)->unk98, &formHolder);
+            ((unsigned char (*)(char* self, unsigned long long* loadBuffer))BSTHashMap_Erase_41700)((char*)&((BGSCreatedObjectManager*)this)->unk98, &formHolder);
             key = form->formID;
             val.ptr = form;
             val.val = unkVal;
-            Map* targetMap = (Map*)(a3 ? (char*)&((BGSCreatedObjectManager*)this)->unk70 : (char*)&((BGSCreatedObjectManager*)this)->unk40);
+            Map* targetMap = (Map*)(useSecondMap ? (char*)&((BGSCreatedObjectManager*)this)->unk70 : (char*)&((BGSCreatedObjectManager*)this)->unk40);
             BSTHashMap_Insert_40b30(targetMap, &key, &val);
             return;
         }
@@ -1128,10 +1129,10 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* a2, unsigned char a3
     }
 
     BGSSaveLoadGame_ClearChanges(pSaveLoadGame, formId);
-    TESNPC* created = ((TESNPC * (*)(char* a1, unsigned char a2)) MagicItemCreationHelpers_CreateNewPotion)((char*)&arr, a3);
+    TESNPC* created = ((TESNPC * (*)(char* a1, unsigned char loadBuffer)) MagicItemCreationHelpers_CreateNewPotion)((char*)&arr, useSecondMap);
     ((TESForm*)created)->SetFormID((unsigned)formId, 1);
     val.ptr = created;
-    if (a3) {
+    if (useSecondMap) {
         key = created->formID;
         val.val = unkVal;
         BSTHashMap_Insert_40b30((Map*)&((BGSCreatedObjectManager*)this)->unk70, &key, &val);

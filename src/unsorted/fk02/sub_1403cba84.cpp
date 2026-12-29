@@ -5,6 +5,6 @@
 
 struct TESNPC;
 
-extern "C" TESNPC* sub_1403cba84(BGSPerkRankArray* self, char a2) {
-    return ((TESNPC*)((char*)self - 0x138))->DeletingDtor(a2);
+extern "C" TESNPC* sub_1403cba84(BGSPerkRankArray* self, char deleteFlags /* src: GUESS (medium) */) {
+    return ((TESNPC*)((char*)self - 0x138))->DeletingDtor(deleteFlags);
 }

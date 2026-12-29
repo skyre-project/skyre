@@ -72,7 +72,7 @@ struct LockGuard {
 };
 }
 
-extern "C" unsigned int sub_1411f36e0(Struct_1411f2e50* ownerHandle /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, Struct_141207fd0* arg4 /* src: GUESS (low) */, Struct_1411f6c20* arg5 /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: arg4 -> Struct_141207fd0)
+extern "C" unsigned int sub_1411f36e0(Struct_1411f2e50* ownerHandle /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */, long long rayOrigin /* src: GUESS (low) */, Struct_141207fd0* rayDirection /* src: GUESS (low) */, Struct_1411f6c20* rayResult /* src: GUESS (low) */, char rayFlag /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: rayDirection -> Struct_141207fd0)
     TagScope tag(0x4E);  // src: GUESS (medium) scopes the TLS alloc tag for this call
     Struct_140ec3aa0* self = (Struct_140ec3aa0*)ownerHandle->impl;
     PathingTaskData* entry = 0;  // src: GUESS (medium) hash-table entry object, refcounted
@@ -95,7 +95,7 @@ extern "C" unsigned int sub_1411f36e0(Struct_1411f2e50* ownerHandle /* src: GUES
                     _InterlockedIncrement((volatile long*)&found->unk28);  // take a reference, released by ref
                     ref.p = (char*)found;
                 }
-                result = PathingTaskData_GetRayCastPathToNavmesh(entry, (void*)arg3, arg4, arg5, arg6);
+                result = PathingTaskData_GetRayCastPathToNavmesh(entry, (void*)rayOrigin, rayDirection, rayResult, rayFlag);
                 break;
             }
             node = (Struct_1411f36e0_node*)node->unk10;

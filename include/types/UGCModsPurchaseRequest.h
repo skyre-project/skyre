@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct UGCModsPurchaseRequest {
-    SKD_METHOD uint64_t* Construct_141372c80(void* a2__p, uint64_t* a3, uint64_t* a4); // sub_141372c80
+    SKD_METHOD uint64_t* Construct_141372c80(void* a2__p, uint64_t* entry /* src: GUESS (medium) */, uint64_t* handler /* src: GUESS (medium) */); // sub_141372c80
 };

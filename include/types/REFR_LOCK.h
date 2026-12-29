@@ -35,7 +35,7 @@ struct REFR_LOCK {
     SKD_METHOD unsigned int GetLevel(TESObjectREFR* apOwner /* name src: FO4_PDB */); // sub_140180cd0
     SKD_METHOD bool IsBroken();                         // sub_140180d60
     SKD_METHOD unsigned char SetLocked(char on /* src: GUESS (medium) (nonzero means set the lock bit) */); // sub_140180d30
-    static SKD_METHOD unsigned int NumericValueToEnum(int a1); // sub_140180dc0
+    static SKD_METHOD unsigned int NumericValueToEnum(int lockLevel /* src: GUESS (medium) */); // sub_140180dc0
 };
 
 static_assert(sizeof(REFR_LOCK) == 0x20, "REFR_LOCK layout");

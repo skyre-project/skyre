@@ -5,6 +5,6 @@
 struct BGSApparatus;
 extern "C" BGSApparatus* BGSApparatus_dtor_5caa0(BGSApparatus* self, char a2);  // 14025caa0
 
-extern "C" BGSApparatus* sub_14025ca2c(TESFullName* self, char a2) {
-    return BGSApparatus_dtor_5caa0((BGSApparatus*)((char*)self - 0x30), a2);
+extern "C" BGSApparatus* sub_14025ca2c(TESFullName* self, char deleteFlags /* src: GUESS (medium) */) {
+    return BGSApparatus_dtor_5caa0((BGSApparatus*)((char*)self - 0x30), deleteFlags);
 }

@@ -109,11 +109,11 @@ struct NiPSysTurbulenceFieldModifier : public NiPSysFieldModifier {
     SKD_METHOD NiPSysTurbulenceFieldModifier* Construct_140fbb330(const char* name /* src: GUESS (low) */, void* param3 /* src: GUESS (low) */, float param4 /* src: GUESS (low) */, float param5 /* src: GUESS (low) */, char param6 /* src: GUESS (low) */, float param7 /* src: GUESS (low) */, float frequency /* src: GUESS (high) */); // sub_140fbb330
     SKD_METHOD unsigned long long ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */);           // sub_140fbb920
     SKD_METHOD NiPSysTurbulenceFieldModifier* Construct_140fbba00(); // sub_140fbba00
-    SKD_METHOD NiPSysTurbulenceFieldModifier* DeletingDtor(unsigned int a2);       // sub_140fbbeb0
+    SKD_METHOD NiPSysTurbulenceFieldModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fbbeb0
     SKD_METHOD long long CopyMembers(NiPSysTurbulenceFieldModifier* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140fbb0a0
     SKD_METHOD void UpateNoAttenuationNoDistance(void* unusedArg /* src: GUESS (high) */, void* particleData__p); // sub_140fbba40
     static SKD_METHOD NiPSysTurbulenceFieldModifier* CreateObject(); // sub_140fbb270
-    SKD_METHOD bool Update_140fbb3c0(float a2, void* a3__p, const float* a4); // sub_140fbb3c0
+    SKD_METHOD bool Update_140fbb3c0(float currentTime /* src: GUESS (medium) */, void* a3__p, const float* positions /* src: GUESS (medium) */); // sub_140fbb3c0
     static SKD_METHOD NiPSysTurbulenceFieldModifier* Create(); // sub_140fbbdf0
 };
 

@@ -158,11 +158,11 @@ struct TagScope_1410defd0 {
 }
 
 // sub_14109c320  name: bhkCharacterRigidBody::~bhkCharacterRigidBody  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterRigidBody() override)
-// sub_14109c320: calls sub_1410df090(this); if (a2 & 1) sub_1415a743c(this, 0x20); returns this.
-bhkCharacterRigidBody* bhkCharacterRigidBody::DeletingDtor(unsigned int a2) {
+// sub_14109c320: calls sub_1410df090(this); if (deleteFlags & 1) sub_1415a743c(this, 0x20); returns this.
+bhkCharacterRigidBody* bhkCharacterRigidBody::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14109c320);
     this->Destruct();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x20);
     return this;
 }

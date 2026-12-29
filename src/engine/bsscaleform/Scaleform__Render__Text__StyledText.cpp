@@ -321,18 +321,19 @@ long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text
 }
 
 // sub_140e3dc20  name: Scaleform::Render::Text::StyledText::CopyStyledText  // src: FO4_PDB (?CopyStyledText@StyledText@Text@Render@Scaleform@@QEBAXPEAV1234@_K1@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 3.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e3dc20: extracts a character range [startPos, endPos) from a source styled text object into a destination styled text object.
-u64* Scaleform__Render__Text__StyledText::CopyStyledText(BSTask* a2, uint64_t a3, uint64_t a4) {
+u64* Scaleform__Render__Text__StyledText::CopyStyledText(BSTask* dest /* src: GUESS (medium) */, uint64_t startPos /* src: GUESS (medium) */, uint64_t endPos /* src: GUESS (medium) */) {
     SKD_FN(140e3dc20);
-    char* a1 = (char*)this;
-    if (a4 == (uint64_t)-1) {
-        a4 = StyledText_GetTextLength(a1);
+    char* sourceText = (char*)this;
+    if (endPos == (uint64_t)-1) {
+        endPos = StyledText_GetTextLength(sourceText);
     }
-    uint64_t remLen = a4 - a3;
-    Reset_3ccc0(a2);
-    ((void (*)(char*, uint64_t, uint64_t, char*))(*(BSTask_vtbl**)(a2))->Run)((char*)a2, a3, remLen, &str_Empty_19);
+    uint64_t remLen = endPos - startPos;
+    Reset_3ccc0(dest);
+    ((void (*)(char*, uint64_t, uint64_t, char*))(*(BSTask_vtbl**)(dest))->Run)((char*)dest, startPos, remLen, &str_Empty_19);
 
-    ParaArray* srcArr = (ParaArray*)(a1 + 0x18);
+    ParaArray* srcArr = (ParaArray*)(sourceText + 0x18);
     int64_t count = srcArr->size;
     u64 low = 0;
     while (count > 0) {
@@ -340,7 +341,7 @@ u64* Scaleform__Render__Text__StyledText::CopyStyledText(BSTask* a2, uint64_t a3
         u64 mid = (uint64_t)half + low;
         Paragraph* p = srcArr->data[mid];
         uint64_t start = p->startIndex;
-        if ((a3 >= start && a3 < start + p->length) || (int32_t)start - (int32_t)a3 >= 0) {
+        if ((startPos >= start && startPos < start + p->length) || (int32_t)start - (int32_t)startPos >= 0) {
             count = half;
         } else {
             low = mid + 1;
@@ -349,20 +350,20 @@ u64* Scaleform__Render__Text__StyledText::CopyStyledText(BSTask* a2, uint64_t a3
     }
 
     if (low < srcArr->size) {
-        Paragraph* p0 = srcArr->data[low];
-        uint64_t start0 = p0->startIndex;
-        if ((a3 >= start0 && a3 < start0 + p0->length) || (int32_t)start0 - (int32_t)a3 == 0) {
+        Paragraph* startPara = srcArr->data[low];
+        uint64_t start0 = startPara->startIndex;
+        if ((startPos >= start0 && startPos < start0 + startPara->length) || (int32_t)start0 - (int32_t)startPos == 0) {
             ptrdiff_t idx = (int32_t)low;
             Paragraph* p = srcArr->data[idx];
-            uint64_t offsetInPara = a3 - p->startIndex;
+            uint64_t offsetInPara = startPos - p->startIndex;
             if (IsValidIndex(srcArr, idx)) {
                 if (offsetInPara != 0) {
-                    char* newPara = (char*)Scaleform_Render_Text_StyledText_AppendNewParagraph(a2, p->style);
+                    char* newPara = (char*)Scaleform_Render_Text_StyledText_AppendNewParagraph(dest, p->style);
                     uint64_t len = p->GetContentLength();
                     uint64_t copyLen = len - offsetInPara;
                     if (copyLen >= remLen)
                         copyLen = remLen;
-                    BSScaleformResourceTable* alloc = (BSScaleformResourceTable*)GFxStyledText_GetAllocator(a2);
+                    BSScaleformResourceTable* alloc = (BSScaleformResourceTable*)GFxStyledText_GetAllocator(dest);
                     StyledText_InsertStyledRange(newPara, alloc, p, offsetInPara, 0, copyLen);
                     remLen -= copyLen;
                     if (idx < (int64_t)srcArr->size)
@@ -372,12 +373,12 @@ u64* Scaleform__Render__Text__StyledText::CopyStyledText(BSTask* a2, uint64_t a3
                     Paragraph* cur = srcArr->data[idx];
                     uint64_t len = cur->GetContentLength();
                     if (len > remLen) {
-                        char* newPara = (char*)Scaleform_Render_Text_StyledText_AppendNewParagraph(a2, cur->style);
-                        BSScaleformResourceTable* alloc = (BSScaleformResourceTable*)GFxStyledText_GetAllocator(a2);
+                        char* newPara = (char*)Scaleform_Render_Text_StyledText_AppendNewParagraph(dest, cur->style);
+                        BSScaleformResourceTable* alloc = (BSScaleformResourceTable*)GFxStyledText_GetAllocator(dest);
                         StyledText_InsertStyledRange(newPara, alloc, cur, 0, 0, remLen);
                         break;
                     }
-                    AppendNode_3c060(a2, cur);
+                    AppendNode_3c060(dest, cur);
                     remLen -= len;
                     if (idx < (int64_t)srcArr->size)
                         ++idx;
@@ -386,7 +387,7 @@ u64* Scaleform__Render__Text__StyledText::CopyStyledText(BSTask* a2, uint64_t a3
         }
     }
 
-    ParaArray* dstArr = (ParaArray*)((Struct_140e3dc20_a2*)a2)->unk18;
+    ParaArray* dstArr = (ParaArray*)((Struct_140e3dc20_a2*)dest)->unk18;
     int64_t dstSize = dstArr->size;
     s64 lastIdx = dstSize - 1;
     if (lastIdx >= 0 && lastIdx < (int32_t)dstSize) {
@@ -397,15 +398,15 @@ u64* Scaleform__Render__Text__StyledText::CopyStyledText(BSTask* a2, uint64_t a3
                 uint16_t* chPtr = lastPara->GetCharPtr(len - 1);
                 uint16_t ch = *chPtr;
                 if (ch == 0x0D || ch == 0x0A) {
-                    Scaleform_Render_Text_StyledText_AppendNewParagraph(a2, lastPara->style);
+                    Scaleform_Render_Text_StyledText_AppendNewParagraph(dest, lastPara->style);
                 }
             }
         }
     }
 
-    u64* res = GFxStyledText_EnsureTermNull(a2);
-    if (a1[0x40] & 1) {
-        ((char*)a2)[0x40] |= 1;
+    u64* res = GFxStyledText_EnsureTermNull(dest);
+    if (sourceText[0x40] & 1) {
+        ((char*)dest)[0x40] |= 1;
     }
     return res;
 }

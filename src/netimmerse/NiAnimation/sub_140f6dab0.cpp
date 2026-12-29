@@ -38,6 +38,7 @@ struct Opaque_140f6dab0_self;
 extern "C" unsigned char DAT_14331eb80[];
 extern "C" void* DAT_14331de00[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140f6dab0(Struct_140f6dab0_self* self /* src: GUESS (medium) object receiving the slot data */, Struct_140f6dab0_ctx* ctxPtr /* src: GUESS (medium) stream context */) {
     Struct_140f6dab0_ctx* ctx = ctxPtr;
     long long result;
@@ -52,10 +53,10 @@ extern "C" long long sub_140f6dab0(Struct_140f6dab0_self* self /* src: GUESS (me
         result = (((long long (*)(char*, char*, unsigned int, int*, int))stream->unk10))((char*)stream, slotPtr, 4, &readSize, 1);
         stream->unk08 += (int)result;
         if (*slotField) {
-            Struct_140f6dab0_s2* s2 = (Struct_140f6dab0_s2*)ctx->unk298;
+            Struct_140f6dab0_s2* slotStream = (Struct_140f6dab0_s2*)ctx->unk298;
             int slotValue;  // src: GUESS (medium) value read from stream
             readSize = 4;
-            s2->unk08 += (int)(((long long (*)(char*, int*, unsigned int, int*, int))s2->unk10))((char*)s2, &slotValue, 4, &readSize, 1);
+            slotStream->unk08 += (int)(((long long (*)(char*, int*, unsigned int, int*, int))slotStream->unk10))((char*)slotStream, &slotValue, 4, &readSize, 1);
             long long slotIndex = slotValue;  // src: GUESS (medium) index into the two tables below
             slotField[3] = slotValue;
             ((char*)self)[idx + 0x2c] = NiAnimationKey_ms_keysizes[slotIndex];

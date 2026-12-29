@@ -31,13 +31,13 @@ extern "C" IPackageData* BGSPackageDataList_GetByUID(void* p, char a2);  // 1404
 extern "C" char* sub_14044d790(void* a, void* b, void* c);
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
-extern "C" char sub_14033cd10(TESObjectREFR* self /* src: GUESS (low) */, Opaque_14033cd10_arg2* arg2 /* src: GUESS (low) */, Opaque_14033cd10_unused3* unused3 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) (written 0 or 1.0 double) */) {
+extern "C" char sub_14033cd10(TESObjectREFR* self /* src: GUESS (low) */, Opaque_14033cd10_arg2* packageUid /* src: GUESS (low) */, Opaque_14033cd10_unused3* unused3 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) (written 0 or 1.0 double) */) {
     Struct_14033cd10_tlsContext* tlsContext = (Struct_14033cd10_tlsContext*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS slot block)
     char tempBuffer[24];  // src: GUESS (low) (scratch passed to sub_14044d790)
     *((unsigned long long*)outValue) = 0;
     if (tlsContext->unk648) {
         if (tlsContext->unk640) {
-            char* packageData = (char*)BGSPackageDataList_GetByUID(tlsContext->unk640, (char)arg2);  // src: GUESS (medium) (retail passes it (Hex-Rays dropped the argument, 2026-11-11))
+            char* packageData = (char*)BGSPackageDataList_GetByUID(tlsContext->unk640, (char)packageUid);  // src: GUESS (medium) (retail passes it (Hex-Rays dropped the argument, 2026-11-11))
             if (packageData) {
                 sub_14044d790(tempBuffer, tlsContext->unk648, tlsContext->unk620);
                 // a zero result from the vtable check means the package is null, so outValue becomes 1.0

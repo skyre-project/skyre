@@ -436,6 +436,7 @@ void TESActorBaseData::ClearFactions() {
 }
 
 // sub_1401dc660  name: TESActorBaseData::CopyComponent  // src: LE_MAP (?CopyComponent@TESActorBaseData@@UAEXPAVBaseFormComponent@@@Z, matched by vtable slot 0x3 of TESActorBaseData +2 more)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Copies fields from a BaseFormComponent-derived source into this (TESActorBaseData cast), with a TLS tag scope around sub_1401de0b0.
 __int64 TESActorBaseData::CopyComponent(TESNPC* apCopyFC /* name src: FO4_PDB */) {
     SKD_FN(1401dc660);
@@ -474,14 +475,14 @@ __int64 TESActorBaseData::CopyComponent(TESNPC* apCopyFC /* name src: FO4_PDB */
             npc->AddChange(2);
         {
             // Factions are copied under a TLS tag scope so the restore runs on exit.
-            unsigned* r14 = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8) + 0x768);
+            unsigned* tagSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8) + 0x768);
             TagRestore g;
-            g.p = r14;
-            g.old = *r14;
-            *r14 = 0x65;
+            g.p = tagSlot;
+            g.old = *tagSlot;
+            *tagSlot = 0x65;
             if (this->factions.data)
                 this->factions.size = 0;
-            *r14 = 0x65;
+            *tagSlot = 0x65;
             BSTArray_CopyTo(&src->factions, &this->factions);
         }
         this->deathItem = src->deathItem;
@@ -772,7 +773,7 @@ TESActorBaseData* TESActorBaseData::DeletingDtor(unsigned int flags /* src: GUES
 // sub_1401dcf40  name: TESActorBaseData::CreateTemplateActorBase  // src: LE_MAP (?CreateTemplateActorBase@TESActorBaseData@@SAPAVTESActorBase@@PAV2@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1401dcf40: create form clone via factory and copy fields + ExtraDataList
 // static
-TESForm* TESActorBaseData::CreateTemplateActorBase(TESNPC* self, TESNPC* a2) {
+TESForm* TESActorBaseData::CreateTemplateActorBase(TESNPC* self, TESNPC* baseTemplate /* src: GUESS (medium) */) {
     SKD_FN(1401dcf40);
     TagScope_1401dcf40 tagScope(0x67);
 
@@ -783,7 +784,7 @@ TESForm* TESActorBaseData::CreateTemplateActorBase(TESNPC* self, TESNPC* a2) {
     TESForm* obj = TESDataHandler_CreateFormOfType(self->formType);
     obj->Copy(self);
     TESActorBaseData* subObj = (TESActorBaseData*)((char*)obj + 0x30);
-    subObj->CopyFromTemplateForms(a2);
+    subObj->CopyFromTemplateForms(baseTemplate);
 
     if (oldInv & 1) {
         *flagPtr &= ~1u;

@@ -85,6 +85,7 @@ extern "C" char DAT_141b58020[];
 extern "C" unsigned short DAT_141a41960[];
 extern "C" void AtExitDestroy_BSFixedStringCS_Static();  // 14173dc40
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430_p* str /* src: GUESS (medium) */) {
     long long oldValue[3];  // src: GUESS (medium)
     Struct_140eb1430_entry* entry;  // src: GUESS (medium)
@@ -143,16 +144,16 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
     crcCS = h;
 
     // case-folded hash
-    unsigned h2 = 0;
-    const unsigned char* p2 = (const unsigned char*)str;
-    unsigned u = *p2;
+    unsigned foldedHash = 0;
+    const unsigned char* foldedCursor = (const unsigned char*)str;
+    unsigned u = *foldedCursor;
     while (u != 0) {
         unsigned cu = ((unsigned)((int)u - 0x61) <= 0x19) ? (u - 0x20) : u;
-        u = p2[1];
-        h2 = (h2 >> 8) ^ Table_TokenizeAndHash[(cu ^ h2) & 0xff];
-        p2++;
+        u = foldedCursor[1];
+        foldedHash = (foldedHash >> 8) ^ Table_TokenizeAndHash[(cu ^ foldedHash) & 0xff];
+        foldedCursor++;
     }
-    crcCI = h2;
+    crcCI = foldedHash;
 
     long long tbl = (long long)BucketTable::GetSingleton();
     long long lockaddr = tbl + ((unsigned long long)(crcCI & 0x1f) + 0x10000) * 8;
@@ -268,11 +269,11 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
         goto LAB_18b8;
     }
     {
-        long long t2 = (long long)BucketTable::GetSingleton();
-        BSAutoLock_BSSpinLock_ctor(&lockC, t2 + ((unsigned long long)(crcCS & 0x1f) + 0x10000) * 8);
-        long long t3 = (long long)BucketTable::GetSingleton();
+        long long lockedTable = (long long)BucketTable::GetSingleton();
+        BSAutoLock_BSSpinLock_ctor(&lockC, lockedTable + ((unsigned long long)(crcCS & 0x1f) + 0x10000) * 8);
+        long long scanTable = (long long)BucketTable::GetSingleton();
         bool matched = false;
-        for (entry = (Struct_140eb1430_entry*)((long long**)t3)[(unsigned long long)crcCS];
+        for (entry = (Struct_140eb1430_entry*)((long long**)scanTable)[(unsigned long long)crcCS];
              entry != 0; entry = (Struct_140eb1430_entry*)*(long long*)entry) {
             if ((entry->unk08 >> 0xf & 1) == 0) {
                 long long* q = (long long*)entry + 3;

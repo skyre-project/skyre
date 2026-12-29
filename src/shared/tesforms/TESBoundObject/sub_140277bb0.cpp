@@ -94,6 +94,7 @@ struct TagScope {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" BSFadeNode* sub_140277bb0(TESForm* form /* src: GUESS (high) */, Opaque_140277bb0_unusedArg* unusedArg /* src: GUESS (low) */, Struct_140277bb0_extraData* extraData /* src: GUESS (low) */, const char* modelName /* src: GUESS (high) */, float scale /* src: GUESS (medium) */) {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     TagScope tag((char*)tls, 0x67);
@@ -130,7 +131,7 @@ extern "C" BSFadeNode* sub_140277bb0(TESForm* form /* src: GUESS (high) */, Opaq
         ((Struct_140277bb0_cloningProcess*)cloningProcess)->unk6C = scale;
         ((Struct_140277bb0_cloningProcess*)cloningProcess)->unk68 = scale;
         NiAVObject* clonedObj = NiObject_Clone_dc920(spmodel, cloningProcess);  // src: GUESS (medium)
-        NiAVObject* v12 = clonedObj;
+        NiAVObject* clonedNode = clonedObj;
         if (extraData->unk00)
             NiObjectNET_SetName((char*)clonedObj, extraData);
         result = clonedObj->AsFadeNode();
@@ -143,7 +144,7 @@ extern "C" BSFadeNode* sub_140277bb0(TESForm* form /* src: GUESS (high) */, Opaq
                 result = t->Construct_1414e5a20();
             else
                 result = nullptr;
-            ((NiNode*)result)->AttachChild(v12, true);
+            ((NiNode*)result)->AttachChild(clonedNode, true);
         }
         char* editorId = (char*)form->GetFormEditorID();  // src: GUESS (high)
         char** editorIdStr = BSFixedString_ctor_b0f90((char**)&editorIdBuf, editorId);  // src: GUESS (medium)

@@ -50,6 +50,7 @@ extern "C" float DAT_1420a38c8;
 extern "C" float DAT_1420a38e0;
 extern "C" float DAT_1420a38f8;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140821ec0(Struct_140821ec0_self* self /* src: GUESS (medium) */) {
     float now = AITimer_fTimer;  // src: GUESS (medium) current time
     float dt = now - self->unkC0;  // src: GUESS (medium) time since last update
@@ -80,9 +81,9 @@ extern "C" void sub_140821ec0(Struct_140821ec0_self* self /* src: GUESS (medium)
                 if ((entry->unkA6 >> 1) & 1) {
                     float cur = entry->unk08;  // src: GUESS (medium) current weight
                     if (cur < fCombatStealthPointMax) {
-                        float d1 = now - entry->unk94;  // src: GUESS (low) time delta
-                        float d0 = now - entry->unk90;  // src: GUESS (low) time delta
-                        float minD = (d1 < d0) ? d1 : d0;  // src: GUESS (low) smaller delta
+                        float sinceLatest = now - entry->unk94;  // src: GUESS (low) time delta
+                        float sinceEarliest = now - entry->unk90;  // src: GUESS (low) time delta
+                        float minD = (sinceLatest < sinceEarliest) ? sinceLatest : sinceEarliest;  // src: GUESS (low) smaller delta
                         float thresh = (sentinel == entry->unk8C) ? fCombatStealthPointRegenAlertWaitTime : fCombatStealthPointRegenLostWaitTime;  // src: GUESS (low) threshold
                         if (minD > thresh &&
                             (now - entry->unk98) > fCombatStealthPointRegenAttackedWaitTime &&

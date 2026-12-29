@@ -508,46 +508,47 @@ BSXAudio2GameSound* BSXAudio2GameSound::Construct_140cd8e00(unsigned* ctorParam 
 }
 
 // sub_140cd90c0  name: BSXAudio2GameSound::~BSXAudio2GameSound  // src: FO4_PDB (BSXAudio2GameSound::~BSXAudio2GameSound, grow rv6 G3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // BSXAudio2GameSound destructor body: vtable reset, TLS-tag scope, member releases, tail-call base dtor.
 void BSXAudio2GameSound::Destruct() {
     SKD_FN(140cd90c0);
-    BSXAudio2GameSound* a1 = this;
+    BSXAudio2GameSound* voice = this;
     Frame f;
-    ((QW*)a1)[0] = (QW)BSXAudio2GameSound_vftable;
-    ((QW*)a1)[0x19] = (QW)BSXAudio2GameSound_vftable_IXAudio2VoiceCallback;
+    ((QW*)voice)[0] = (QW)BSXAudio2GameSound_vftable;
+    ((QW*)voice)[0x19] = (QW)BSXAudio2GameSound_vftable_IXAudio2VoiceCallback;
     ModuleTlsBlock** tlsarr = (ModuleTlsBlock**)__readgsqword(0x58);
     int* tag = (int*)&tlsarr[g_tls_index]->allocTag;
     int saved = *tag;
     *tag = 0x2c;
     --g_BSXAudio2GameSound_count;
-    BSXAudio2GameSound* p = a1->sourceVoice;
+    BSXAudio2GameSound* p = voice->sourceVoice;
     if (p) {
         BSXAudio2Audio_ReleaseSourceVoice((BSXAudio2Audio*)BSXAudio2GameSound_pAudioImplementation, p);
-        a1->sourceVoice = 0;
+        voice->sourceVoice = 0;
     }
-    Struct_140cd90c0_o* o = (Struct_140cd90c0_o*)a1->src;
+    Struct_140cd90c0_o* o = (Struct_140cd90c0_o*)voice->src;
     if (o) {
-        a1->src = 0;
+        voice->src = 0;
         if (_InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1)
             ((PolymorphicObject*)o)->DeletingDtor(1);
     }
-    Opaque_140cd90c0_q* q = (Opaque_140cd90c0_q*)a1->dspSettings.pMatrixCoefficients;
+    Opaque_140cd90c0_q* q = (Opaque_140cd90c0_q*)voice->dspSettings.pMatrixCoefficients;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(q, false);
-    QW* v7 = (QW*)&a1->streamPackets[0];
+    QW* packetSlot = (QW*)&voice->streamPackets[0];
     int n = 2;
     do {
-        if (*v7)
-            BSXAudio2_FreeBlock((char*)*v7);
-        ++v7;
+        if (*packetSlot)
+            BSXAudio2_FreeBlock((char*)*packetSlot);
+        ++packetSlot;
         --n;
     } while (n);
     *tag = saved;
-    Struct_140cd90c0_o2* o2 = (Struct_140cd90c0_o2*)a1->src;
-    if (o2 && _InterlockedExchangeAdd((volatile long*)&o2->unk08, -1) == 1)
-        ((PolymorphicObject*)o2)->DeletingDtor(1);
-    a1->BSGameSound::Destruct();
+    Struct_140cd90c0_o2* srcRef = (Struct_140cd90c0_o2*)voice->src;
+    if (srcRef && _InterlockedExchangeAdd((volatile long*)&srcRef->unk08, -1) == 1)
+        ((PolymorphicObject*)srcRef)->DeletingDtor(1);
+    voice->BSGameSound::Destruct();
 }
 
 // sub_140cd9220  name: BSXAudio2GameSound::SyncOpen  // src: COMMONLIB (vtable slot 0x6: bool SyncOpen() override)

@@ -10,9 +10,9 @@ struct TESObjectREFR;
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
-extern "C" char sub_140364d80(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_140364d80(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
     char* outForm = 0;  // src: GUESS (medium)
-    char parsed = Script_ParseParameters(self, (char*)data, offset, form, a4, a5, ctx, &outForm);  // src: GUESS (low)
+    char parsed = Script_ParseParameters(self, (char*)data, offset, form, secondRef, scriptObj, ctx, &outForm);  // src: GUESS (low)
     if (parsed) {
         if (form) {
             TESObjectREFR* formA = 0;  // src: GUESS (medium)

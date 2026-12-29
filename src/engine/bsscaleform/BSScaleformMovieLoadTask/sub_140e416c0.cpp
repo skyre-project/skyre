@@ -184,8 +184,9 @@ inline void destroyTFRefs(TF& T) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (medium) */, Struct_140e416c0_outChar* outChar /* src: GUESS (medium) */, Struct_140dfd750* outPara /* src: GUESS (medium) */, unsigned long long rangeBegin /* src: GUESS (medium) */, unsigned long long rangeEnd /* src: GUESS (medium) */) {
-    u64 v71;  // retail reads this stack slot uninitialised when rangeBegin is outside every paragraph
+    u64 rangeOffset;  // retail reads this stack slot uninitialised when rangeBegin is outside every paragraph
     unsigned long long lo = 0;  // src: GUESS (medium) (binary search lower index)
     Struct_140e416c0_paraList* paraList = (Struct_140e416c0_paraList*)&text->unk18;  // src: GUESS (medium) (paragraph array at text+0x18)
     unsigned long long remaining = rangeEnd - rangeBegin;  // src: GUESS (medium) (chars left in range)
@@ -219,9 +220,9 @@ extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (me
     if (found) {
         paraIdx = (int)lo;
         offset = rangeBegin - ((Struct_140e416c0_a0*)(((char**)(*(char**)paraList))[(int)lo]))->unk38;
-        v71 = offset;
+        rangeOffset = offset;
     } else {
-        offset = v71;
+        offset = rangeOffset;
         paraList = 0;
         paraIdx = -1;
     }
@@ -290,8 +291,8 @@ extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (me
                 destroyTFRefs(T1);
                 dropXadd(T1.o1a);
             }
-            offset = v71;
-            if (!v71) {
+            offset = rangeOffset;
+            if (!rangeOffset) {
                 Struct_140dfd750* paraFmtSrc = (Struct_140dfd750*)run->unk18;  // src: GUESS (low) (paragraph format source)
                 if (paraFmtSrc) {
                     if (paraFormatCount++) {

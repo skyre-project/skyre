@@ -20,6 +20,7 @@ static_assert(sizeof(Struct_1415e4730_owner) == 0x40, "Struct_1415e4730_owner la
 }
 extern "C" void sub_1415e4910(unsigned a, long long* obj, unsigned b, long long c);
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int* sub_1415e4730(Struct_1415e4730_record* record /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */, Struct_1415e4730_owner* owner /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
     try {
         *(unsigned int*)record = key;
@@ -30,20 +31,20 @@ extern "C" unsigned int* sub_1415e4730(Struct_1415e4730_record* record /* src: G
             *(long long*)&self->unk38 =
                 (*(long long (**)(void*, void*))(*(char**)chain))(chain, self);
         }
-        struct alignas(8) v13_frame {  // frame_fix: retail frame object v13 (v13,v14), class 25
+        struct alignas(8) v13_frame {  // frame_fix: retail frame object frameState (frameState,nextResult), class 25
             long long v13[7];           // 00
             long long v14;              // 38
         } v13_ff;
         typedef long long v13_ff_t[7];
-        v13_ff_t& v13 = v13_ff.v13;
+        v13_ff_t& frameState = v13_ff.v13;
         typedef long long v14_ff_t;
-        v14_ff_t& v14 = v13_ff.v14;
-        v14 = 0;
+        v14_ff_t& nextResult = v13_ff.v14;
+        nextResult = 0;
         void* next = self->unk38;  // src: GUESS (low)
         if (next) {
-            v14 = (*(long long (**)(void*, long long*))(*(char**)next))(next, v13);
+            nextResult = (*(long long (**)(void*, long long*))(*(char**)next))(next, frameState);
         }
-        sub_1415e4910(*(unsigned int*)record, v13, flags, (long long)record);  // src: GUESS (low)
+        sub_1415e4910(*(unsigned int*)record, frameState, flags, (long long)record);  // src: GUESS (low)
         void* ownerSub = owner->unk38;  // src: GUESS (medium)
         if (ownerSub) {
             // Release the owner's sub-object; skip the self-release case when it is the owner itself.

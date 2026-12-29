@@ -120,11 +120,11 @@ struct Obj18 {
 }
 
 // sub_140458d30  name: BGSProcedureEatExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureEatExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureEatExecState)
-// sub_140458d30: calls sub_1404649b0(a1); if (a2 & 1) calls sub_1415a743c(a1, 0x18); returns a1.
-BGSProcedureEatExecState* BGSProcedureEatExecState::DeletingDtor(unsigned int a2) {
+// sub_140458d30: calls sub_1404649b0(a1); if (deleteFlags & 1) calls sub_1415a743c(a1, 0x18); returns a1.
+BGSProcedureEatExecState* BGSProcedureEatExecState::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140458d30);
     IProcedureTreeExecState_dtor_649b0((char*)this);
-    if (a2 & 1)
+    if (deleteFlags & 1)
         reinterpret_cast<void (*)(char*, int)>(operator_delete_sized)((char*)this, 0x18);
     return this;
 }
@@ -167,6 +167,7 @@ void BGSProcedureEatExecState::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS
 }
 
 // sub_140464cf0  name: BGSProcedureEatExecState::ProcessHigh  // src: FO4_PDB (order: between 140464c30 and 140465150; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 837, here 912)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140464cf0: AI process / alchemy package item selection and action execution
 // Known callees: sub_1406a6980 = Actor::IsPathing, sub_1406f0e30 = AIProcess::StopCurrentIdle
 void BGSProcedureEatExecState::ProcessHigh(char** ctxPtr /* src: GUESS (low) */) {
@@ -202,15 +203,15 @@ void BGSProcedureEatExecState::ProcessHigh(char** ctxPtr /* src: GUESS (low) */)
     bool acquired = false;  // src: GUESS (medium)
     if (!this->createFakeFood && !this->ateRealFood) {
         {
-            OwnerGuard v23;
+            OwnerGuard ownerGuard;
             Opaque_140464cf0_container* container = (Opaque_140464cf0_container*)ExtraDataList_GetSeedIndex(&actor->extraList);  // src: GUESS (low)
             if (container) {
                 SearchCtx ctx;  // src: GUESS (medium)
                 ctx.a1 = (char*)this;
-                ctx.out = &v23.p;
+                ctx.out = &ownerGuard.p;
                 InventoryChanges_VisitItems(container, (void*)&BGSProcedureEatExecState_FindValidItem, &ctx, 0);
             }
-            Owner* found = v23.p;  // src: GUESS (medium)
+            Owner* found = ownerGuard.p;  // src: GUESS (medium)
             void* item = found ? found->item : nullptr;  // src: GUESS (medium)
             self_->targetFoodObject = item;
             if (item) {

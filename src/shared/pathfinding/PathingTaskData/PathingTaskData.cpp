@@ -748,11 +748,12 @@ void* PathingTaskData::Construct_1411f4070(Struct_1408dc9d0* ref30Arg /* src: GU
 }
 
 // sub_1411f41b0  name: PathingTaskData::~PathingTaskData  // src: EXE (RTTI PathingTaskData; destructor stores vtbl_141ac1108)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // PathingTaskData::~PathingTaskData
 void PathingTaskData::Destruct() {
     SKD_FN(1411f41b0);
-    PathingTaskData_1411f41b0* a1 = (PathingTaskData_1411f41b0*)this;
-    a1->PathingTaskData_1411f41b0::~PathingTaskData_1411f41b0();
+    PathingTaskData_1411f41b0* object = (PathingTaskData_1411f41b0*)this;
+    object->PathingTaskData_1411f41b0::~PathingTaskData_1411f41b0();
 }
 
 // sub_1411f44d0  name: PathingTaskData::Process  // src: FNV_XBOX_PDB (vtable slot 0x2 of PathingTaskData, by order between named slots)
@@ -810,11 +811,11 @@ unsigned PathingTaskData::Process_1411f44d0() {
 }
 
 // sub_1411f7950  name: PathingTaskData::~PathingTaskData  // src: FNV_XBOX_PDB (vtable slot 0x0 of PathingTaskData, by order between named slots)
-// sub_1411f7950: call sub_1411f41b0(a1); if (a2 & 1) sub_1415a743c(a1); return a1.
-PathingTaskData* PathingTaskData::DeletingDtor(unsigned int a2) {
+// sub_1411f7950: call sub_1411f41b0(a1); if (deleteFlags & 1) sub_1415a743c(a1); return a1.
+PathingTaskData* PathingTaskData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1411f7950);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x90);
     return this;
 }

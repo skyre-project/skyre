@@ -143,12 +143,12 @@ extern "C" long long CombatBehaviorThread_Save(BGSSaveGameBuffer* stream, void* 
 
 // sub_140870bf0  name: CombatBehaviorDynamicConditionalNode::CombatBehaviorDynamicConditionalNode  // src: FO4_PDB (order: between 140870170 and 140870c20; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 29, here 29)
 // sub_140870bf0: initializes a 16-byte struct with zero pointer, global float DAT_14324430c, and float parameter.
-void* CombatBehaviorDynamicConditionalNode::Construct_140870bf0(float a2) {
+void* CombatBehaviorDynamicConditionalNode::Construct_140870bf0(float delay /* src: GUESS (medium) */) {
     SKD_FN(140870bf0);
     Obj* self = (Obj*)this;
     self->ptr = nullptr;
     self->f0 = AITimer_fTimer;
-    self->f1 = a2;
+    self->f1 = delay;
     return self;
 }
 
@@ -222,11 +222,12 @@ void CombatBehaviorDynamicConditionalNode::Update() {
 }
 
 // sub_140870dd0  name: CombatBehaviorDynamicConditionalNode::Abort  // src: LE_MAP (matched by hand, confidence: high: object order, vtable slot of the function that jumps to it; CombatBehaviorDynamicConditionalNode::Abort: the slot Abort of CombatBehaviorTreeNodeObjectBase<CombatBehaviorDynamicConditionalNode> jumps to it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140870dd0: updates or resets TLS-cached state at +0x6a0 depending on object field +0x138
 void CombatBehaviorDynamicConditionalNode::Abort() {
     SKD_FN(140870dd0);
-    Struct_140870dd0_a1* a1 = (Struct_140870dd0_a1*)this;
-    Struct_140870dd0_v1* unk00 = a1->unk00;
+    Struct_140870dd0_a1* node = (Struct_140870dd0_a1*)this;
+    Struct_140870dd0_v1* unk00 = node->unk00;
     if (unk00->unk138 == nullptr) {
         CombatBehaviorThread_Ascend(tls6a0);
     } else {

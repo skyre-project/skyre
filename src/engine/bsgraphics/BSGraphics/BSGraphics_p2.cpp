@@ -1085,14 +1085,15 @@ long BSGraphics::Create3DTexture(char* table /* src: GUESS (medium) */, unsigned
 }
 
 // sub_14100ae80  name: BSGraphics::UpdatePerFrameConstants  // src: GUESS (confidence: medium) (fills a 0x2d0-byte constant block of transposed matrices and scalars, then uploads via Map/Unmap)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14100ae80: fills the per-frame shader constant buffer (0x2d0 bytes) and uploads it through
 // the D3D11 device context (Map(res, 0, WRITE_NO_OVERWRITE) / copy / Unmap). Contents: transposed
 // view/projection style matrices (5 straight, then T(inverse) / T(matrix) pairs), two float4 of
-// scalars and a block of mode-dependent scalars (a2 bits select flags, DAT_1433364c8 forces 1.0).
+// scalars and a block of mode-dependent scalars (flags bits select flags, DAT_1433364c8 forces 1.0).
 //
 // The inverse is sub_1404ae130 (__vectorcall: detOut = 0 in rcx, the rows as one HVA in xmm0..xmm3).
 // static
-void BSGraphics::UpdatePerFrameConstants(s64 a1, char a2) {
+void BSGraphics::UpdatePerFrameConstants(s64 a1, char flags /* src: GUESS (medium) */) {
     SKD_FN(14100ae80);
     if (!g_BSGraphics_Renderer_Begin_flag)
         return;
@@ -1112,36 +1113,36 @@ void BSGraphics::UpdatePerFrameConstants(s64 a1, char a2) {
     transposeInv(c + 36, g_BSGraphics_UpdatePerFrameConstants_float);
 
     const float* s5c = (const float*)g_BSGraphics_UpdateCameraState_float;  // 1420cff5c .. 1420cff64
-    const float* s68 = (const float*)g_BSGraphics_State_UpdateCameraState_float;  // 1420cff68 .. 1420cff70
+    const float* cameraExtra = (const float*)g_BSGraphics_State_UpdateCameraState_float;  // 1420cff68 .. 1420cff70
     c[40] = _mm_set_ps(0.0f, s5c[2], s5c[1], s5c[0]);
-    c[41] = _mm_set_ps(0.0f, s68[2], s68[1], s68[0]);
+    c[41] = _mm_set_ps(0.0f, cameraExtra[2], cameraExtra[1], cameraExtra[0]);
 
-    float b4 = g_DynamicResolution_Execute_float;
-    float b8 = g_DynamicResolution_Execute_float_2;
+    float dynamicScaleX = g_DynamicResolution_Execute_float;
+    float dynamicScaleY = g_DynamicResolution_Execute_float_2;
     float one = 1.0f;
     int flag = g_DynamicResolution_Execute_int;
-    float clampFactor;  // src: GUESS (low) (0 when flag set or both b4/b8 >= 1, else DAT_1420d04f8)
-    if (flag || (b4 >= 1.0f && b8 >= 1.0f))
+    float clampFactor;  // src: GUESS (low) (0 when flag set or both dynamicScaleX/dynamicScaleY >= 1, else DAT_1420d04f8)
+    if (flag || (dynamicScaleX >= 1.0f && dynamicScaleY >= 1.0f))
         clampFactor = 0.0f;
     else
         clampFactor = fDRClampOffset_Display;
     cf[41 * 4 + 3] = clampFactor;
     cf[42 * 4 + 0] = 1.0f / fGamma_Display;
-    cf[42 * 4 + 1] = (a2 & 2) ? 0.0f : one;
-    cf[42 * 4 + 2] = (a2 & 4) ? one : 0.0f;
-    cf[42 * 4 + 3] = (a2 < 0) ? one : 0.0f;
-    cf[43 * 4 + 0] = flag ? one : b4;
-    cf[43 * 4 + 1] = flag ? one : b8;
+    cf[42 * 4 + 1] = (flags & 2) ? 0.0f : one;
+    cf[42 * 4 + 2] = (flags & 4) ? one : 0.0f;
+    cf[42 * 4 + 3] = (flags < 0) ? one : 0.0f;
+    cf[43 * 4 + 0] = flag ? one : dynamicScaleX;
+    cf[43 * 4 + 1] = flag ? one : dynamicScaleY;
     cf[43 * 4 + 2] = flag ? one : g_DynamicResolution_Execute_float_3;
     cf[43 * 4 + 3] = flag ? one : g_DynamicResolution_Execute_float_4;
-    float invB4;  // src: GUESS (low) (reciprocal of the b4 selection)
-    invB4 = flag ? one : b4;
+    float invB4;  // src: GUESS (low) (reciprocal of the dynamicScaleX selection)
+    invB4 = flag ? one : dynamicScaleX;
     cf[44 * 4 + 0] = one / invB4;
-    float invB8;  // src: GUESS (low) (reciprocal of the b8 selection)
-    invB8 = flag ? one : b8;
+    float invB8;  // src: GUESS (low) (reciprocal of the dynamicScaleY selection)
+    invB8 = flag ? one : dynamicScaleY;
     cf[44 * 4 + 1] = one / invB8;
-    float b4Minus;  // src: GUESS (low) (b4 selection minus clampFactor)
-    b4Minus = flag ? one : b4;
+    float b4Minus;  // src: GUESS (low) (dynamicScaleX selection minus clampFactor)
+    b4Minus = flag ? one : dynamicScaleX;
     cf[44 * 4 + 2] = b4Minus - clampFactor;
     float bcMinus;  // src: GUESS (low) (bc selection minus clampFactor)
     bcMinus = flag ? one : g_DynamicResolution_Execute_float_3;
@@ -1763,6 +1764,7 @@ void BSGraphics::DispatchVolumetricLightingCompute(void* ppTarget__p, Struct_141
 }
 
 // sub_1415455c0  name: BSGraphics::ComputeJitterConstants  // src: GUESS (confidence: medium) (fills six float4 jitter and screen-size constants, writes 1/W, 1/H and snapped scales into self, ret)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415455c0: fills six float4 of screen/jitter constants for render-target mode a3 (table of
 // 7-dword rows at 0x143335600, width/height first) and the sub-pixel offsets (a4, a5): inverse
 // size, snapped scale, half offsets, bilinear weights of the four neighbouring texels (normalised
@@ -1793,22 +1795,22 @@ RenderViewState* BSGraphics::ComputeJitterConstants(Struct_14101e4e0* self /* sr
     float texX1 = (((width * (jitterX * 0.5f)) + signX) * k) * 0.5f;  // src: GUESS (low)
 
     // bilinear weights of the four neighbouring texels
-    float w0 = tri(texY0) * tri(texX0);  // src: GUESS (medium)
-    float w1 = tri(texY1) * tri(texX0);  // src: GUESS (medium)
-    float w2 = tri(texY0) * tri(texX1);  // src: GUESS (medium)
-    float w3 = tri(texY1) * tri(texX1);  // src: GUESS (medium)
-    float sum = ((w0 + w1) + w2) + w3;  // src: GUESS (medium)
+    float weightNearNear = tri(texY0) * tri(texX0);  // src: GUESS (medium)
+    float weightFarNear = tri(texY1) * tri(texX0);  // src: GUESS (medium)
+    float weightNearFar = tri(texY0) * tri(texX1);  // src: GUESS (medium)
+    float weightFarFar = tri(texY1) * tri(texX1);  // src: GUESS (medium)
+    float sum = ((weightNearNear + weightFarNear) + weightNearFar) + weightFarFar;  // src: GUESS (medium)
 
     // normalise with a Newton-refined reciprocal of the weight sum
     __m128 vsum = _mm_set1_ps(sum);  // src: GUESS (medium)
     __m128 r = _mm_rcp_ps(vsum);  // src: GUESS (medium)
-    __m128 r2 = _mm_mul_ps(_mm_mul_ps(r, r), vsum);  // src: GUESS (medium)
-    __m128 weights = _mm_mul_ps(_mm_set_ps(w3, w2, w1, w0), _mm_sub_ps(_mm_add_ps(r, r), r2));  // src: GUESS (medium)
+    __m128 rcpCorrection = _mm_mul_ps(_mm_mul_ps(r, r), vsum);  // src: GUESS (medium)
+    __m128 weights = _mm_mul_ps(_mm_set_ps(weightFarFar, weightNearFar, weightFarNear, weightNearNear), _mm_sub_ps(_mm_add_ps(r, r), rcpCorrection));  // src: GUESS (medium)
 
-    float s0 = g_DynamicResolution_Execute_int ? one : g_DynamicResolution_Execute_float;  // src: GUESS (low)
-    float snapW = (float)(int)(width * s0) * invW;  // src: GUESS (medium)
-    float s1 = g_DynamicResolution_Execute_int ? one : g_DynamicResolution_Execute_float_2;  // src: GUESS (low)
-    float scaledHeight = height * s1;  // src: GUESS (low)
+    float scaleX = g_DynamicResolution_Execute_int ? one : g_DynamicResolution_Execute_float;  // src: GUESS (low)
+    float snapW = (float)(int)(width * scaleX) * invW;  // src: GUESS (medium)
+    float scaleY = g_DynamicResolution_Execute_int ? one : g_DynamicResolution_Execute_float_2;  // src: GUESS (low)
+    float scaledHeight = height * scaleY;  // src: GUESS (low)
     float snapH = (float)(int)scaledHeight * invH;  // src: GUESS (medium)
 
     out[0] = _mm_set_ps(snapH, snapW, invH, invW);

@@ -62,6 +62,7 @@ struct Functor {
 }
 
 // sub_1405e3c70  name: SummonCreatureEffect::GetBestSummonLocation  // src: FO4_PDB (order: between 1405e3740 and 1405e41d0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 815, here 750)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405e3c70 -- find a navmesh spot in front of the caster for the summoned creature (SummonCreatureEffect).
 // The summoned base (sub_1405bb090(effect)->+0x70) must accept placement (vfunc +0x138). From the caster's pathing
 // location (sub_1404d71a0) step out along the caster's heading (vfunc +0x520 -> sincos sub_1415a8050) by
@@ -84,13 +85,13 @@ unsigned char SummonCreatureEffect::GetBestSummonLocation(Actor* caster, float* 
     float creatureR = sub_140277ad0(base);
     float heading = caster->GetHeading(0);
     __m128 sc = sincosf_a8050(heading);
-    float s0 = _mm_cvtss_f32(sc);
-    float s1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+    float headingSin = _mm_cvtss_f32(sc);
+    float headingCos = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
     float sum = creatureR + casterR;  // xmm9
     float step = fSummonedCreatureSearchRadius * 0.5f + sum;  // xmm2
     float to[4];
-    to[0] = s0 * step + ((BSPathingLocation*)loc1)->location.x;
-    to[1] = ((BSPathingLocation*)loc1)->location.y + step * s1;
+    to[0] = headingSin * step + ((BSPathingLocation*)loc1)->location.x;
+    to[1] = ((BSPathingLocation*)loc1)->location.y + step * headingCos;
     to[2] = ((BSPathingLocation*)loc1)->location.z;
     BSPathingLocation_ctor_b65c0(loc2);
     Filter filter;

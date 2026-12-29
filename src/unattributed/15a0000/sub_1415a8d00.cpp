@@ -195,6 +195,7 @@ inline float sinScalar(uint32_t bits) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __m128 __vectorcall sub_1415a8d00(__m128 x) {
     __m128i absx = _mm_and_si128(_mm_castps_si128(x), CPI(kSin4_AbsMask));
     __m128 xs = _mm_mul_ps(x, CPS(kSin4_InvPi));
@@ -207,18 +208,18 @@ extern "C" __m128 __vectorcall sub_1415a8d00(__m128 x) {
         __m128i sgn = _mm_slli_epi32(n, 0x1f);
         __m128 r = _mm_sub_ps(_mm_sub_ps(_mm_sub_ps(x, _mm_mul_ps(CPS(kSin4_Pi_1), nf)), _mm_mul_ps(CPS(kSin4_Pi_2), nf)),
                               _mm_mul_ps(CPS(kSin4_Pi_3), nf));
-        __m128 r2 = _mm_sub_ps(r, _mm_mul_ps(CPS(kSin4_Pi_4), nf));
+        __m128 hiReduced = _mm_sub_ps(r, _mm_mul_ps(CPS(kSin4_Pi_4), nf));
         __m128 s = _mm_mul_ps(r, r);
-        __m128 p = sinPoly(s, r2);
+        __m128 p = sinPoly(s, hiReduced);
         return _mm_castsi128_ps(_mm_xor_si128(_mm_castps_si128(p), sgn));
     }
 
     __m128i n = _mm_cvtps_epi32(xs);
     __m128i absx2 = _mm_and_si128(_mm_castps_si128(x), CPI(kSin4_AbsMask));
     __m128i signx = _mm_and_si128(CPI(kSin4_SignMask), _mm_castps_si128(x));
-    int m2 = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(absx2, CPI(kSin4_TableLimit))));
+    int tableMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(absx2, CPI(kSin4_TableLimit))));
 
-    if (m2 != 0) {
+    if (tableMask != 0) {
         alignas(16) uint32_t lanes[4];
         alignas(16) float res[4];
         _mm_store_si128((__m128i*)lanes, _mm_castps_si128(x));
@@ -228,9 +229,9 @@ extern "C" __m128 __vectorcall sub_1415a8d00(__m128 x) {
             __m128i sgn = _mm_slli_epi32(n, 0x1f);
             __m128 r = _mm_sub_ps(_mm_sub_ps(_mm_sub_ps(x, _mm_mul_ps(CPS(kSin4_Pi_1), nf)), _mm_mul_ps(CPS(kSin4_Pi_2), nf)),
                                   _mm_mul_ps(CPS(kSin4_Pi_3), nf));
-            __m128 r2 = _mm_sub_ps(r, _mm_mul_ps(CPS(kSin4_Pi_4), nf));
+            __m128 hiReduced = _mm_sub_ps(r, _mm_mul_ps(CPS(kSin4_Pi_4), nf));
             __m128 s = _mm_mul_ps(r, r);
-            __m128 pp = sinPoly(s, r2);
+            __m128 pp = sinPoly(s, hiReduced);
             _mm_store_si128((__m128i*)res, _mm_xor_si128(_mm_castps_si128(pp), sgn));
         }
         int mm = m;
@@ -246,12 +247,12 @@ extern "C" __m128 __vectorcall sub_1415a8d00(__m128 x) {
     __m128d hi = _mm_cvtps_pd(_mm_castsi128_ps(_mm_shuffle_epi32(absx2, 0xee)));
 
     if (m == 0xF) {
-        Red r1 = redPd(lo, quadInts(lo));
-        Red r2 = redPd(hi, quadInts(hi));
-        __m128 R = _mm_castpd_ps(_mm_unpacklo_pd(_mm_castps_pd(_mm_cvtpd_ps(r1.r)), _mm_castps_pd(_mm_cvtpd_ps(r2.r))));
+        Red loReduced = redPd(lo, quadInts(lo));
+        Red hiReduced = redPd(hi, quadInts(hi));
+        __m128 R = _mm_castpd_ps(_mm_unpacklo_pd(_mm_castps_pd(_mm_cvtpd_ps(loReduced.r)), _mm_castps_pd(_mm_cvtpd_ps(hiReduced.r))));
         __m128 s = _mm_mul_ps(R, R);
-        __m128i Q = _mm_unpacklo_epi64(_mm_shuffle_epi32(_mm_castpd_si128(r1.q), 0xdd),
-                                       _mm_shuffle_epi32(_mm_castpd_si128(r2.q), 0xdd));
+        __m128i Q = _mm_unpacklo_epi64(_mm_shuffle_epi32(_mm_castpd_si128(loReduced.q), 0xdd),
+                                       _mm_shuffle_epi32(_mm_castpd_si128(hiReduced.q), 0xdd));
         Q = _mm_xor_si128(Q, signx);
         __m128 p = sinPoly(s, R);
         return _mm_castsi128_ps(_mm_xor_si128(_mm_castps_si128(p), Q));
@@ -268,12 +269,12 @@ extern "C" __m128 __vectorcall sub_1415a8d00(__m128 x) {
     __m128i r2Masked = _mm_and_si128(_mm_castps_si128(r2f), notM);
     __m128i sMasked = _mm_and_si128(_mm_castps_si128(_mm_mul_ps(rr, rr)), notM);
 
-    Red d1 = redPd(lo, quadInts(lo));
-    Red d2 = redPd(hi, quadInts(hi));
-    __m128 R = _mm_castpd_ps(_mm_unpacklo_pd(_mm_castps_pd(_mm_cvtpd_ps(d1.r)), _mm_castps_pd(_mm_cvtpd_ps(d2.r))));
+    Red loReducedMixed = redPd(lo, quadInts(lo));
+    Red hiReducedMixed = redPd(hi, quadInts(hi));
+    __m128 R = _mm_castpd_ps(_mm_unpacklo_pd(_mm_castps_pd(_mm_cvtpd_ps(loReducedMixed.r)), _mm_castps_pd(_mm_cvtpd_ps(hiReducedMixed.r))));
     __m128i sc = _mm_or_si128(_mm_and_si128(_mm_castps_si128(_mm_mul_ps(R, R)), M), sMasked);
-    __m128i Q = _mm_unpacklo_epi64(_mm_shuffle_epi32(_mm_castpd_si128(d1.q), 0xdd),
-                                   _mm_shuffle_epi32(_mm_castpd_si128(d2.q), 0xdd));
+    __m128i Q = _mm_unpacklo_epi64(_mm_shuffle_epi32(_mm_castpd_si128(loReducedMixed.q), 0xdd),
+                                   _mm_shuffle_epi32(_mm_castpd_si128(hiReducedMixed.q), 0xdd));
     Q = _mm_xor_si128(Q, signx);
     __m128i rc = _mm_or_si128(_mm_and_si128(_mm_castps_si128(R), M), r2Masked);
     Q = _mm_or_si128(_mm_and_si128(Q, M), sgnMasked);

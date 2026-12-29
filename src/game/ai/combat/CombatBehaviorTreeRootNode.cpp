@@ -94,14 +94,14 @@ void* CombatBehaviorTreeRootNode::GetSingleton() {
 }
 
 // sub_140875700  name: CombatBehaviorTreeRootNode::Update  // src: LE_MAP (?Update@CombatBehaviorTreeRootNode@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x4 of CombatBehaviorTreeRootNode)
-// sub_140875700: pop last pointer from buffer in a2 and forward to sub_140872fd0
-void CombatBehaviorTreeRootNode::Update_140875700(CombatBehaviorThread* a2) {
+// sub_140875700: pop last pointer from buffer in thread and forward to sub_140872fd0
+void CombatBehaviorTreeRootNode::Update_140875700(CombatBehaviorThread* thread /* src: GUESS (medium) */) {
     SKD_FN(140875700);
     (void)((void*)this);
-    uint32_t off = a2->stack.size - 8;
-    Opaque_140875700_val* val = (Opaque_140875700_val*)*(char**)(a2->stack.buffer + off);
-    a2->stack.size = off;
-    sub_140872fd0(a2, val);
+    uint32_t off = thread->stack.size - 8;
+    Opaque_140875700_val* val = (Opaque_140875700_val*)*(char**)(thread->stack.buffer + off);
+    thread->stack.size = off;
+    sub_140872fd0(thread, val);
 }
 
 // sub_140875730  name: CombatBehaviorTreeRootNode::Abort  // src: FO4_PDB (order: between 140875700 and 140875770; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 7, here 7)

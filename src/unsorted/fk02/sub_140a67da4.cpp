@@ -6,6 +6,6 @@ struct Opaque_140a67da4_a1;
 
 extern "C" SkyrimSpeechRecognition* SkyrimSpeechRecognition_dtor(void* a1, char a2);  // 140a67e80
 
-extern "C" SkyrimSpeechRecognition* sub_140a67da4(Opaque_140a67da4_a1* a1, char a2) {
-    return SkyrimSpeechRecognition_dtor((char*)a1 - 0x18, a2);
+extern "C" SkyrimSpeechRecognition* sub_140a67da4(Opaque_140a67da4_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return SkyrimSpeechRecognition_dtor((char*)subobject - 0x18, deleteFlags);
 }

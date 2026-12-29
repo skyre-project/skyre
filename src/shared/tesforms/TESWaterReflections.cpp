@@ -291,6 +291,7 @@ void** TESWaterReflections::Destruct() {
 }
 
 // sub_1405282a0  name: TESWaterReflections::Update  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1405282a0: updates and renders water/reflection cubemap passes, profiling and sorting 6 faces
 char TESWaterReflections::Update() {
     SKD_FN(1405282a0);
@@ -323,8 +324,8 @@ char TESWaterReflections::Update() {
     node->worldBound.radius = oldF0;
 
     if (hasBit2) {
-        PlayerCharacter* g778 = g_pPlayer;
-        if (g778->Get3D2()) {
+        PlayerCharacter* playerChar = g_pPlayer;
+        if (playerChar->Get3D2()) {
             PlayerCharacter* g778_2 = g_pPlayer;
             Struct_1405282a0_r* r = (Struct_1405282a0_r*)g778_2->Get3D2();
             r->unkF4 |= 1u;
@@ -355,9 +356,9 @@ char TESWaterReflections::Update() {
         float* posPtr;
         unsigned tempPos[4];
         if ((self_->flags & 0x1000) != 0) {
-            SceneGraph* g740 = Main_spWorldRoot;
-            if (g740->children.freeIdx > 0) {
-                posPtr = (float*)&((NiAVObject*)(*(char**)g740->children.data))->local.translate.x;
+            SceneGraph* sceneRoot = Main_spWorldRoot;
+            if (sceneRoot->children.freeIdx > 0) {
+                posPtr = (float*)&((NiAVObject*)(*(char**)sceneRoot->children.data))->local.translate.x;
             } else {
                 posPtr = (float*)0x6C;
             }
@@ -368,7 +369,7 @@ char TESWaterReflections::Update() {
         float pz = posPtr[2];
         float py = posPtr[1];
         float px = posPtr[0];
-        float v164 = *(float*)&((NiCamera*)(Main_WorldRootCamera()))->viewFrustum.fFar;
+        float farPlane = *(float*)&((NiCamera*)(Main_WorldRootCamera()))->viewFrustum.fFar;
         BSCubeMapCamera* obj = self_->cubeMapCamera;
         obj->local.translate.x = px;
         obj->local.translate.y = py;
@@ -379,19 +380,19 @@ char TESWaterReflections::Update() {
         blk.v0 = _mm_loadu_ps((const float*)&obj2->viewFrustum);
         blk.v1 = *(uint64_t*)&obj2->viewFrustum.fNear;
         blk.v2 = *(uint32_t*)&obj2->viewFrustum.bOrtho;
-        *((float*)&blk.v1 + 1) = v164;
+        *((float*)&blk.v1 + 1) = farPlane;
         NiCamera_SetViewFrustum(obj2, &blk);
 
-        TESWorldSpace* v22 = TESWaterSystem_pInstance->worldSpace;
-        if (!v22) {
-            v22 = (TESWorldSpace*)TES_GetWorldSpace((char*)g_tes);
+        TESWorldSpace* spaceOwner = TESWaterSystem_pInstance->worldSpace;
+        if (!spaceOwner) {
+            spaceOwner = (TESWorldSpace*)TES_GetWorldSpace((char*)g_tes);
         }
 
         if ((self_->flags & 0x1000) != 0) {
-            NiNode* arg2 = (NiNode*)(__int64)((Sky*)g_tes->sky)->root;
-            BSCubeMapCamera_AddScene(self_->cubeMapCamera, arg2);
-        } else if (v22) {
-            if (TESWorldSpace_GetTerrainManager((char*)v22)) {
+            NiNode* sceneNode = (NiNode*)(__int64)((Sky*)g_tes->sky)->root;
+            BSCubeMapCamera_AddScene(self_->cubeMapCamera, sceneNode);
+        } else if (spaceOwner) {
+            if (TESWorldSpace_GetTerrainManager((char*)spaceOwner)) {
                 if (bReflectLODLand_Water) {
                     BSCubeMapCamera_AddScene(self_->cubeMapCamera, g_pNiNode_2);
                 }
@@ -407,26 +408,26 @@ char TESWaterReflections::Update() {
             }
         }
 
-        Sky* p100 = g_tes->sky;
+        Sky* atmosphere = g_tes->sky;
         float scale = g_SetFramebufferRange_Execute_float;
         BSGraphics_Renderer_SetClearColor(
             BSGraphics_gRenderer,
-            scale * p100->skyColor[7].red,
-            scale * p100->skyColor[7].green,
-            scale * p100->skyColor[7].blue,
+            scale * atmosphere->skyColor[7].red,
+            scale * atmosphere->skyColor[7].green,
+            scale * atmosphere->skyColor[7].blue,
             0.0f);
 
         if ((*(uint8_t*)&this->flags & 0x10) != 0) {
-            float* v24 = (float*)g_tes->sky;
-            Struct_1405282a0_v25* v25 = (Struct_1405282a0_v25*)*(char**)&g_pMainShadowSceneNode->fogProperty;
-            __m128 v26 = _mm_set_ss(v25->unk44 * ((Sky*)v24)->skyColor[3].red);
-            __m128 v27 = _mm_shuffle_ps(v26, v26, 0xE1);
-            v27 = _mm_move_ss(v27, _mm_set_ss(v25->unk48 * ((Sky*)v24)->skyColor[3].green));
-            __m128 v28 = _mm_shuffle_ps(v27, v27, 0xC6);
-            v28 = _mm_move_ss(v28, _mm_set_ss(v25->unk4C * ((Sky*)v24)->skyColor[3].blue));
-            __m128 v29 = _mm_shuffle_ps(v28, v28, 0x27);
-            v29 = _mm_move_ss(v29, _mm_set_ss(kFloat_1_copy10));
-            _mm_storeu_ps((float*)&self_->cubeMapCamera->silhouetteColor, _mm_shuffle_ps(v29, v29, 0x39));
+            float* rawFloats = (float*)g_tes->sky;
+            Struct_1405282a0_v25* fogStruct = (Struct_1405282a0_v25*)*(char**)&g_pMainShadowSceneNode->fogProperty;
+            __m128 warmVec = _mm_set_ss(fogStruct->unk44 * ((Sky*)rawFloats)->skyColor[3].red);
+            __m128 shiftVecA = _mm_shuffle_ps(warmVec, warmVec, 0xE1);
+            shiftVecA = _mm_move_ss(shiftVecA, _mm_set_ss(fogStruct->unk48 * ((Sky*)rawFloats)->skyColor[3].green));
+            __m128 shiftVecB = _mm_shuffle_ps(shiftVecA, shiftVecA, 0xC6);
+            shiftVecB = _mm_move_ss(shiftVecB, _mm_set_ss(fogStruct->unk4C * ((Sky*)rawFloats)->skyColor[3].blue));
+            __m128 clearVec = _mm_shuffle_ps(shiftVecB, shiftVecB, 0x27);
+            clearVec = _mm_move_ss(clearVec, _mm_set_ss(kFloat_1_copy10));
+            _mm_storeu_ps((float*)&self_->cubeMapCamera->silhouetteColor, _mm_shuffle_ps(clearVec, clearVec, 0x39));
         }
 
         bool isFull = UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->mapMenu);
@@ -446,16 +447,16 @@ char TESWaterReflections::Update() {
 
             uint32_t shift = *(uint32_t*)&ARRAY_ELEMENT(Struct_1405282a0_this_el, this->cubeMapSides, idx)->unk00;
             uint32_t mask = 1u << (shift & 0x1F);
-            long long t0 = BSPrecisionTimer_GetTimer();
+            long long startTick = BSPrecisionTimer_GetTimer();
 
             uint16_t curFlags = self_->flags;
-            bool arg5 = ((curFlags & 0x1000) == 0 && !bReflectSky_Water);
-            bool arg3 = ((curFlags >> 4) & 1) != 0;
+            bool skipSky = ((curFlags & 0x1000) == 0 && !bReflectSky_Water);
+            bool withDepth = ((curFlags >> 4) & 1) != 0;
             BSCubeMapCamera* objPtr = self_->cubeMapCamera;
-            objPtr->RenderCubemap(mask, arg3, flag33, arg5);
+            objPtr->RenderCubemap(mask, withDepth, flag33, skipSky);
 
-            long long t1 = BSPrecisionTimer_GetTimer();
-            ARRAY_ELEMENT(Struct_1405282a0_this_el, this->cubeMapSides, idx)->unk04 = (float)(t1 - t0) * BSPrecisionTimer_fFrequencyMSRecip;
+            long long endTick = BSPrecisionTimer_GetTimer();
+            ARRAY_ELEMENT(Struct_1405282a0_this_el, this->cubeMapSides, idx)->unk04 = (float)(endTick - startTick) * BSPrecisionTimer_fFrequencyMSRecip;
         }
 
         ++self_->currentCubeMapFace;

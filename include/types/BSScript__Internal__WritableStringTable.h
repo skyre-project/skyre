@@ -15,7 +15,7 @@ struct BSScript__Internal__WritableStringTable {
     SKD_METHOD unsigned long long* GetReferenceMap();                  // sub_1414ab7b0
     SKD_METHOD void* WritableStringTable(int value /* src: GUESS (medium) */); // sub_1414aafc0
     SKD_METHOD void AddToStringTable(void* const* name /* src: GUESS (low) */); // sub_1414ab270
-    SKD_METHOD unsigned char WriteString_1414ab620(SaveStorageWrapper* arg1 /* src: GUESS (low) */, void* const* src /* src: GUESS (medium) */); // sub_1414ab620
+    SKD_METHOD unsigned char WriteString_1414ab620(SaveStorageWrapper* storage /* src: GUESS (low) */, void* const* src /* src: GUESS (medium) */); // sub_1414ab620
     SKD_METHOD void** GetStringTable();                 // sub_1414ab6e0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

@@ -1303,6 +1303,7 @@ char Actor::RecalcLeveledActor(unsigned int stateFlags /* src: GUESS (low) */) {
 }
 
 // sub_1406790a0  name: Actor::InitializeChairBedQuickPosition  // src: LE_MAP (?InitializeChairBedQuickPosition@Actor@@QAE?AW4QUICK_FURN_INIT@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int Actor::InitializeChairBedQuickPosition() {
     SKD_FN(1406790a0);
     u32 res = 0;
@@ -1335,23 +1336,23 @@ unsigned int Actor::InitializeChairBedQuickPosition() {
                             ((int*)rot)[10] = *(int*)&markerData[1];
                             ((int*)rot)[11] = 0;
                             __m128 r = sincosf_a8050(markerData[3]);
-                            float s1 = _mm_cvtss_f32(_mm_shuffle_ps(r, r, 1));
-                            rot[0] = s1;
+                            float sinAngle = _mm_cvtss_f32(_mm_shuffle_ps(r, r, 1));
+                            rot[0] = sinAngle;
                             rot[1] = _mm_cvtss_f32(r);
                             rot[2] = 0;
                             rot[3] = -_mm_cvtss_f32(r);
-                            rot[4] = s1;
+                            rot[4] = sinAngle;
                             memcpy(&rot[5], kVec4_0_0_0_1, 16);
                             rot[12] = 1.0f;
-                            char m2[0x34];  // out NiTransform (rot + trans + scale): sub_1403059a0 writes to +0x34
-                            NiTransform_times(&xf, m2, rot);
+                            char markerTransform[0x34];  // out NiTransform (rot + trans + scale): sub_1403059a0 writes to +0x34
+                            NiTransform_times(&xf, markerTransform, rot);
                             float ox, oy, oz;
-                            NiMatrix3_ToEulerAnglesZXY(m2, &ox, &oy, &oz);
+                            NiMatrix3_ToEulerAnglesZXY(markerTransform, &ox, &oy, &oz);
                             this->SetHeading(ox);
                             // Actor::SetPosition(pos, updateCharController): retail 0x1406791ce passes rbp+0xb =
-                            // m2 + 0x24, the TRANSLATION of the transform just built. A separate uninitialised buffer
+                            // markerTransform + 0x24, the TRANSLATION of the transform just built. A separate uninitialised buffer
                             // here moved NPCs to stack garbage (~(0,0,0)): Alvor and others vanished (play-test 11-07)
-                            (*(const Actor_vtbl**)(this))->SetPosition(this, m2 + 0x24, true);
+                            (*(const Actor_vtbl**)(this))->SetPosition(this, markerTransform + 0x24, true);
                             res = 1;
                         }
                     }

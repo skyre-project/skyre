@@ -18,12 +18,13 @@ bool TESGrass::SetDensity(uint8_t val) {
 }
 
 // sub_140270490  name: TESGrass::SetColorRange  // src: COMMONLIB (vtable slot 0x64: virtual bool SetColorRange(float a_colorRange))
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140270490: sets float field at +0x6C if value is in [0.0f, 1.0f]
-bool TESGrass::SetColorRange(float a2) {
+bool TESGrass::SetColorRange(float range /* src: GUESS (medium) */) {
     SKD_FN(140270490);
-    if (a2 < 0.0f || a2 > 1.0f)
+    if (range < 0.0f || range > 1.0f)
         return false;
-    this->data.colorRange = a2;
+    this->data.colorRange = range;
     return true;
 }
 

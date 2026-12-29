@@ -44,10 +44,10 @@ struct RefGuard {
 };
 }
 
-extern "C" bool sub_140356aa0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" bool sub_140356aa0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* activeScript /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     Actor* parsedRef = 0;  // src: GUESS (medium)
     TESFaction* parsedHandle = 0;  // src: GUESS (medium)
-    Script_ParseParameters((char*)self, (char*)data, off, refr, (long long)a4, a5, (char*)a6, &parsedRef, &parsedHandle);
+    Script_ParseParameters((char*)self, (char*)data, off, refr, (long long)sourceRef, activeScript, (char*)locals, &parsedRef, &parsedHandle);
     if (!refr)
         return true;
     Actor* actor = 0;  // src: GUESS (medium)

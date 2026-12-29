@@ -25,6 +25,7 @@ int BSProceduralGeometry__Lightning__GenerationParams::SaveBinary(NiStream* niSt
 }
 
 // sub_141005820  name: BSProceduralGeometry::Lightning::GenerationParams::LoadBinary  // src: LE_MAP (?LoadBinary@GenerationParams@Lightning@BSProceduralGeometry@@QAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141005820: three 2-byte virtual sub-calls on a2->obj, accumulating results into obj+8
 int BSProceduralGeometry__Lightning__GenerationParams::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
     SKD_FN(141005820);
@@ -32,13 +33,13 @@ int BSProceduralGeometry__Lightning__GenerationParams::LoadBinary(NiStream* niSt
     NiBinaryStream* stream = niStream->iStr;  // src: GUESS (medium)
     int size = 2;  // src: GUESS (low)
     // stream vtable slot at +0x10 is a read call; NiBinaryStream layout is not shown
-    int n0 = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, buffer, 2, &size, 1);  // src: GUESS (low)
+    int firstReadBytes = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, buffer, 2, &size, 1);  // src: GUESS (low)
     size = 2;
-    *(int*)&stream->_absoluteCurrentPos += n0;
+    *(int*)&stream->_absoluteCurrentPos += firstReadBytes;
     stream = niStream->iStr;
-    int n1 = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, buffer + 2, 2, &size, 1);  // src: GUESS (low)
+    int secondReadBytes = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, buffer + 2, 2, &size, 1);  // src: GUESS (low)
     size = 2;
-    *(int*)&stream->_absoluteCurrentPos += n1;
+    *(int*)&stream->_absoluteCurrentPos += secondReadBytes;
     stream = niStream->iStr;
     int r = (((int (*)(void*, void*, int, int*, int))stream->_readFn))(stream, buffer + 4, 2, &size, 1);  // src: GUESS (low)
     *(int*)&stream->_absoluteCurrentPos += r;

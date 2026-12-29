@@ -50,15 +50,16 @@ ExtraPackageStartLocation* ExtraPackageStartLocation::Construct_1401818e0(TESWor
 }
 
 // sub_140181930  name: ExtraPackageStartLocation::IsNotEqual  // src: COMMONLIB (vtable slot 0x2: virtual bool IsNotEqual(const BSExtraData* a_rhs) const override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Compares three 64-bit fields at +0x10..+0x20 for inequality.
 unsigned int ExtraPackageStartLocation::IsNotEqual_140181930(BSExtraData* rhs) {
     SKD_FN(140181930);
-    const Struct_140181930_a1* a1 = (const Struct_140181930_a1*)this;
-    size_t diff = (const uint64_t)a1->unk10 - ((const uint64_t*)rhs)[2];
+    const Struct_140181930_a1* lhs = (const Struct_140181930_a1*)this;
+    size_t diff = (const uint64_t)lhs->unk10 - ((const uint64_t*)rhs)[2];
     if (!diff) {
-        diff = (const uint64_t)a1->unk18 - ((const uint64_t*)rhs)[3];
+        diff = (const uint64_t)lhs->unk18 - ((const uint64_t*)rhs)[3];
         if (!diff) {
-            diff = (const uint64_t)a1->unk20 - ((const uint64_t*)rhs)[4];
+            diff = (const uint64_t)lhs->unk20 - ((const uint64_t*)rhs)[4];
         }
     }
     return (unsigned int)(bool)(diff != 0);

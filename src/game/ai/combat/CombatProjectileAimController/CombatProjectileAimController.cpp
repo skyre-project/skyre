@@ -414,6 +414,7 @@ extern "C" int DAT_1432542c8;
 extern "C" unsigned int DAT_1432542c4;
 
 // sub_14080b650  name: CombatProjectileAimController::CombatProjectileAimController  // src: FO4_PDB (order: between 14080b5d0 and 14080b950; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 909, here 752)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14080b650: CombatProjectileAimController constructor
 CombatProjectileAimController* CombatProjectileAimController::Construct(void* ctxArg /* src: GUESS (low) */, BGSProjectile* target /* src: GUESS (medium) */, SpellItem* scaleSource /* src: GUESS (low) */, void* sharedRef__p, float maxRange /* src: GUESS (low) */, int ctorFlag /* src: GUESS (low) */) {
     SKD_FN(14080b650);
@@ -466,8 +467,8 @@ CombatProjectileAimController* CombatProjectileAimController::Construct(void* ct
         ActorRefGuard guard{outActor};
         this->projectileSpeed = CombatUtilities_CalculateProjectileSpeed(actor, target);
 
-        BGSExplosion* b0 = target->data_80.explosionType;  // src: GUESS (low)
-        float bound = b0 ? sub_140261290(b0) : 0.0f;  // src: GUESS (low)
+        BGSExplosion* explosion = target->data_80.explosionType;  // src: GUESS (low)
+        float bound = explosion ? sub_140261290(explosion) : 0.0f;  // src: GUESS (low)
         this->projectileRadius = bound;
 
         if (scaleSource) {
@@ -547,6 +548,7 @@ int CombatProjectileAimController::UpdateAimTarget() {
 }
 
 // sub_14080bad0  name: CombatProjectileAimController::CheckAim  // src: LE_MAP (?CheckAim@CombatProjectileAimController@@UAE_NM@Z, matched by vtable slot 0x7 of CombatProjectileAimController)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14080bad0: updates target tracking / line-of-sight state using handle-resolved actor references
 unsigned int CombatProjectileAimController::CheckAim(float deltaTime /* src: GUESS (low) */) {
     SKD_FN(14080bad0);
@@ -569,17 +571,17 @@ unsigned int CombatProjectileAimController::CheckAim(float deltaTime /* src: GUE
     targetRef = nullptr;
 
 resolve_first:
-    HandleEntry e1;
-    e1.handle = targetHandle;
-    e1.ptr = targetRef;
+    HandleEntry targetEntry;
+    targetEntry.handle = targetHandle;
+    targetEntry.ptr = targetRef;
 
-    ResolvedRef r1;
+    ResolvedRef targetResolved;
     if (targetHandle) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&e1.handle, &r1.ref);
-        targetRef = r1.ref;
-        r1.ptr = r1.ref;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetEntry.handle, &targetResolved.ref);
+        targetRef = targetResolved.ref;
+        targetResolved.ptr = targetResolved.ref;
     } else {
-        r1.ptr = targetRef;
+        targetResolved.ptr = targetRef;
     }
 
     if (targetRef && ((unsigned)this->ownerID & 0x200) == 0) {
@@ -592,29 +594,29 @@ resolve_first:
             inSight = false;
         } else {
             CombatController* sub2 = this->combatController;
-            unsigned h2;
-            char* p2;
+            unsigned shooterHandle;
+            char* shooterPtr;
             if (!sub2) {
-                p2 = nullptr;
-                h2 = 0;
+                shooterPtr = nullptr;
+                shooterHandle = 0;
             } else if (sub2->cacheCount != 0) {
-                p2 = (char*)sub2->cachedAttacker;
-                h2 = 0;
+                shooterPtr = (char*)sub2->cachedAttacker;
+                shooterHandle = 0;
             } else {
-                h2 = sub2->attackerHandle;
-                p2 = nullptr;
+                shooterHandle = sub2->attackerHandle;
+                shooterPtr = nullptr;
             }
 
-            HandleEntry e2;
-            e2.handle = h2;
-            e2.ptr = p2;
+            HandleEntry shooterEntry;
+            shooterEntry.handle = shooterHandle;
+            shooterEntry.ptr = shooterPtr;
 
-            ResolvedRef r2;
-            if (h2) {
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&e2.handle, &r2.ref);
-                p2 = r2.ref;
+            ResolvedRef shooterResolved;
+            if (shooterHandle) {
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&shooterEntry.handle, &shooterResolved.ref);
+                shooterPtr = shooterResolved.ref;
             }
-            r2.ptr = p2;
+            shooterResolved.ptr = shooterPtr;
 
             float point[3];  // src: GUESS (medium) -- aim point offset from origin
             float z = origin[2] + this->targetLocationOffset.z;
@@ -623,7 +625,7 @@ resolve_first:
             point[1] = y;
             point[2] = z;
 
-            inSight = this->CheckProjectileAim((Actor*)p2, (Actor*)targetRef, &this->anticipatedFireLocationX, (Opaque_14080c040_collisionFilter*)point, &this->anticipatedTargetLocation.x);
+            inSight = this->CheckProjectileAim((Actor*)shooterPtr, (Actor*)targetRef, &this->anticipatedFireLocationX, (Opaque_14080c040_collisionFilter*)point, &this->anticipatedTargetLocation.x);
             if (inSight) {
                 *(unsigned*)&this->ownerID &= ~0x20u;
                 this->blockedTimeStamp = kFloat_NegMax;
@@ -1071,98 +1073,99 @@ bool CombatProjectileAimController::CalculateReleaseOffset(float* outVec /* src:
 }
 
 // sub_14080bdc0  name: CombatProjectileAimController::CheckAim  // src: LE_MAP (?CheckAim@CombatProjectileAimController@@UAE_NABVNiPoint3@@0@Z, matched by vtable slot 0x5 of CombatProjectileAimController)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14080bdc0: resolves two handle-or-direct form pointers, computes distance/offset vectors, and delegates to sub_14080c040.
-unsigned int CombatProjectileAimController::CheckAim_14080bdc0(float* a2, float* a3) {
+unsigned int CombatProjectileAimController::CheckAim_14080bdc0(float* fromPos /* src: GUESS (medium) */, float* toPos /* src: GUESS (medium) */) {
     SKD_FN(14080bdc0);
     bool result = true;
 
     CombatController* sub = this->combatController;
-    Actor* p1;  // src: GUESS (confidence: low) (read off the code: p1 -> Actor)
-    unsigned h1;
+    Actor* shooterActor;  // src: GUESS (confidence: low) (read off the code: shooterActor -> Actor)
+    unsigned shooterHandleId;
     if (sub) {
         if (sub->cacheCount != 0) {
-            p1 = sub->cachedAttacker;
-            h1 = 0;
+            shooterActor = sub->cachedAttacker;
+            shooterHandleId = 0;
         } else {
-            h1 = sub->attackerHandle;
-            p1 = nullptr;
+            shooterHandleId = sub->attackerHandle;
+            shooterActor = nullptr;
         }
     } else {
-        p1 = nullptr;
-        h1 = 0;
+        shooterActor = nullptr;
+        shooterHandleId = 0;
     }
 
-    HandlePair_14080bdc0 hp1;
-    hp1.handle = h1;
-    hp1.ptr = (char*)p1;
+    HandlePair_14080bdc0 shooterPair;
+    shooterPair.handle = shooterHandleId;
+    shooterPair.ptr = (char*)shooterActor;
 
-    RefGuard g1;
-    g1.ref = nullptr;
-    if (h1) {
-        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&hp1.handle, &g1.ref);
-        p1 = (Actor*)g1.ref;
-        g1.ptr = g1.ref;
+    RefGuard shooterGuard;
+    shooterGuard.ref = nullptr;
+    if (shooterHandleId) {
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&shooterPair.handle, &shooterGuard.ref);
+        shooterActor = (Actor*)shooterGuard.ref;
+        shooterGuard.ptr = shooterGuard.ref;
     } else {
-        g1.ptr = (char*)p1;
+        shooterGuard.ptr = (char*)shooterActor;
     }
 
-    unsigned h2 = this->targetHandle;
-    Actor* p2;  // src: GUESS (confidence: low) (read off the code: p2 -> Actor)
-    if (!h2) {
+    unsigned targetHandleId = this->targetHandle;
+    Actor* targetActor;  // src: GUESS (confidence: low) (read off the code: targetActor -> Actor)
+    if (!targetHandleId) {
         CombatController* sub2 = this->combatController;
         if (sub2) {
             if (sub2->cacheCount != 0) {
-                p2 = sub2->cachedTarget;
-                h2 = 0;
+                targetActor = sub2->cachedTarget;
+                targetHandleId = 0;
                 goto have_p2;
             }
-            h2 = sub2->targetHandle;
+            targetHandleId = sub2->targetHandle;
         } else {
-            h2 = 0;
+            targetHandleId = 0;
         }
     }
-    p2 = nullptr;
+    targetActor = nullptr;
 
 have_p2:
-    HandlePair_14080bdc0 hp2;
-    hp2.handle = h2;
-    hp2.ptr = (char*)p2;
+    HandlePair_14080bdc0 targetPair;
+    targetPair.handle = targetHandleId;
+    targetPair.ptr = (char*)targetActor;
 
-    RefGuard g2;
-    g2.ref = nullptr;
-    if (h2) {
-        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&hp2.handle, &g2.ref);
-        p2 = (Actor*)g2.ref;
-        g2.ptr = g2.ref;
+    RefGuard targetGuard;
+    targetGuard.ref = nullptr;
+    if (targetHandleId) {
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&targetPair.handle, &targetGuard.ref);
+        targetActor = (Actor*)targetGuard.ref;
+        targetGuard.ptr = targetGuard.ref;
     } else {
-        g2.ptr = (char*)p2;
+        targetGuard.ptr = (char*)targetActor;
     }
 
-    if (p1 && p2) {
+    if (shooterActor && targetActor) {
         if (this->updateTimer.startTime < AITimer_fTimer) {
             this->Update();
         }
 
         Vec3 delta;
-        float dz = a3[2] - a2[2];
-        float dy = a3[1] - a2[1];
-        delta.x = a3[0] - a2[0];
+        float dz = toPos[2] - fromPos[2];
+        float dy = toPos[1] - fromPos[1];
+        delta.x = toPos[0] - fromPos[0];
         delta.y = dy;
         delta.z = dz;
 
         float dist = NiPoint3_GetUnclampedZAngleFromVector(&delta.x);
 
         Vec3 pos = {0.0f, 0.0f, 0.0f};
-        ((void (*)(CombatAimController* a1, const void* a2, float dist, void* out))CombatProjectileAimController_CalculateReleaseLocation)(this, a2, dist, &pos.x);
+        ((void (*)(CombatAimController* a1, const void* fromPos, float dist, void* out))CombatProjectileAimController_CalculateReleaseLocation)(this, fromPos, dist, &pos.x);
 
         Vec3 adj;
-        float az = (this->targetLocation.z - this->anticipatedTargetLocation.z) + a3[2] + this->targetPartOffset.z;
-        float ay = (this->targetLocation.y - this->anticipatedTargetLocation.y) + a3[1] + this->targetPartOffset.y;
-        adj.x = (this->targetLocation.x - this->anticipatedTargetLocation.x) + a3[0] + this->targetPartOffset.x;
+        float az = (this->targetLocation.z - this->anticipatedTargetLocation.z) + toPos[2] + this->targetPartOffset.z;
+        float ay = (this->targetLocation.y - this->anticipatedTargetLocation.y) + toPos[1] + this->targetPartOffset.y;
+        adj.x = (this->targetLocation.x - this->anticipatedTargetLocation.x) + toPos[0] + this->targetPartOffset.x;
         adj.y = ay;
         adj.z = az;
 
-        result = this->CheckProjectileAim(p1, p2, &pos.x, (Opaque_14080c040_collisionFilter*)&adj.x, a3);
+        result = this->CheckProjectileAim(shooterActor, targetActor, &pos.x, (Opaque_14080c040_collisionFilter*)&adj.x, toPos);
     }
 
     return (unsigned int)(bool)(result);

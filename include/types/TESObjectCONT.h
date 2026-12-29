@@ -154,8 +154,8 @@ struct TESObjectCONT : public TESBoundAnimObject, public TESContainer, public TE
     SKD_METHOD TESObjectCONT* DeletingDtor_140282370(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140282370
     SKD_METHOD TESObjectCONT* Destruct();               // sub_140281450
     SKD_METHOD bool CanActivate(TESObjectREFR* refr /* src: GUESS (high) */, Actor* actor /* src: GUESS (high) */, char testKey /* src: GUESS (medium) */); // sub_140281b00
-    SKD_METHOD TESObjectCONT* DeletingDtor_140282354(char a2); // sub_140282354
-    SKD_METHOD TESObjectCONT* DeletingDtor_140282360(char a2); // sub_140282360
+    SKD_METHOD TESObjectCONT* DeletingDtor_140282354(char deleteFlags /* src: GUESS (high) */); // sub_140282354
+    SKD_METHOD TESObjectCONT* DeletingDtor_140282360(char deleteFlags /* src: GUESS (high) */); // sub_140282360
 };
 
 static_assert(sizeof(TESObjectCONT) == 0xD0, "TESObjectCONT layout");

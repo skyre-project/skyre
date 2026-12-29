@@ -600,7 +600,7 @@ fallback: {
 // sub_140ecefb0  name: BSResource::Exists  // src: FO4_PDB (?Exists@BSResource@@YA_NPEBDPEAVLocation@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.1, gap 3.6)
 // sub_140ecefb0 -- check whether path `a1` resolves: first via cached lookup object, else by traversing the location tree (vtbl slot 7 of LocationTree); true if found/handled.
 // static
-bool BSResource::Exists(void* path /* src: GUESS (medium) */, void* a2) {
+bool BSResource::Exists(void* path /* src: GUESS (medium) */, void* treeRoot /* src: GUESS (low) */) {
     SKD_FN(140ecefb0);
     Cache cache;  // src: GUESS (medium) cached lookup object
     bool r;
@@ -614,7 +614,7 @@ bool BSResource::Exists(void* path /* src: GUESS (medium) */, void* a2) {
         key.c = 0;
         int rc;  // src: GUESS (medium) traversal result, 0 = found
         {
-            Loc loc(a2);
+            Loc loc(treeRoot);
             rc = ((int (*)(void*, void*, void*))((const BSResource__Location_vtbl*)vtbl_141a44c70)->DoGetInfo2)(&loc, path, &key);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         r = rc == 0;
@@ -658,12 +658,12 @@ bool BSResource::RegisterStream(long long formRef /* src: GUESS (low) */, void**
 // then sub_140ec6360(arc) finishes the load and {path, arc} is registered in the global archive registry
 // (DAT_14331b538 + 0x68) via sub_140ed2640.
 // static
-void BSResource::RegisterArchive(const char* path /* src: GUESS (high) */, void* p2 /* src: GUESS (low) */, void* cb__p) {
+void BSResource::RegisterArchive(const char* path /* src: GUESS (high) */, void* pathTree /* src: GUESS (low) */, void* cb__p) {
     SKD_FN(140ecf2e0);
     Listener* cb /* src: GUESS (medium) */ = (Listener*)cb__p;
     if (path && *path) {
         TagScope_140ecf2e0 tag(8);  // src: GUESS (medium) allocation-tag scope 8 for the whole archive load
-        Tree tree(p2);  // src: GUESS (medium) temporary LocationTree guarding the open
+        Tree tree(pathTree);  // src: GUESS (medium) temporary LocationTree guarding the open
         char tmp[16];  // src: GUESS (medium) scratch buffer passed to sub_140ed3eb0
         void* arc = new Archive(path, &tree);  // src: GUESS (high)
         ArcRef ref(arc);  // src: GUESS (medium) intrusive ref-count holder for the archive

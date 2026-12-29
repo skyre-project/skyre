@@ -52,6 +52,7 @@ __forceinline bool test_bit(unsigned val, int shift) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */, int eventCase /* src: GUESS (medium) */, BGSListForm* argValue /* src: GUESS (low) */, double* result /* src: GUESS (medium) */) {
     (void)((void*)self);
     int actorMask = 0;  // src: GUESS (low) -- 0x7F0000 bits of a race/school field
@@ -277,8 +278,8 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
                 if (magicCasterAt) {
                     MagicItem* currentSpell = magicCasterAt->currentSpell;
                     if (currentSpell) {
-                        int v33 = currentSpell->GetDelivery();
-                        if ((int)(long long)((char*)argValue) == v33) {
+                        int castKind = currentSpell->GetDelivery();
+                        if ((int)(long long)((char*)argValue) == castKind) {
                             *result = 1.0;
                         }
                     }
@@ -305,8 +306,8 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
                 if (magicCasterAt) {
                     MagicItem* currentSpell = magicCasterAt->currentSpell;
                     if (currentSpell) {
-                        int v33 = currentSpell->GetCastingType();
-                        if ((int)(long long)((char*)argValue) == v33) {
+                        int castKind = currentSpell->GetCastingType();
+                        if ((int)(long long)((char*)argValue) == castKind) {
                             *result = 1.0;
                         }
                     }

@@ -110,21 +110,22 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) */, TriData* edgeA /* src: GUESS (medium) */, TriData* edgeB /* src: GUESS (medium) */) {
-    V3_1411df7f0 pt1;  // src: GUESS (medium)
-    V3_1411df7f0 pt2;  // src: GUESS (medium)
-    V3_1411df7f0 pt3;  // src: GUESS (medium)
+    V3_1411df7f0 edgeStart;  // src: GUESS (medium)
+    V3_1411df7f0 edgeEnd;  // src: GUESS (medium)
+    V3_1411df7f0 crossPoint;  // src: GUESS (medium)
     TriData localTri;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
 
-    *(uint64_t*)&pt1.x = 0;
-    *(uint32_t*)&pt1.z = 0;
-    *(uint64_t*)&pt2.x = 0;
-    *(uint32_t*)&pt2.z = 0;
+    *(uint64_t*)&edgeStart.x = 0;
+    *(uint32_t*)&edgeStart.z = 0;
+    *(uint64_t*)&edgeEnd.x = 0;
+    *(uint32_t*)&edgeEnd.z = 0;
 
     // edgeA / edgeB are edge handles {mesh +0, triangle +8, edge index +0x10}: retail +0x36 `mov r8d,[rdx+0x10]` (2026-11-17:
     // +0xC was read here and at the end -> a garbage edge index -> sub_1411df7f0 read vertices out of bounds)
-    BSNavmesh_GetEdgeVertices_df7f0((char*)edgeA->mesh, edgeA->tri, (*(uint32_t*)&edgeA->x), &pt1, &pt2);
+    BSNavmesh_GetEdgeVertices_df7f0((char*)edgeA->mesh, edgeA->tri, (*(uint32_t*)&edgeA->x), &edgeStart, &edgeEnd);
 
     float defX = NiPoint3_ZERO;  // src: GUESS (low)
     TriData* startTri = (TriData*)ctx->unk18;  // src: GUESS (medium)
@@ -132,47 +133,47 @@ extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) *
     Struct_1408e3530_edgeBMesh* edgeBMesh = edgeB->mesh;  // src: GUESS (medium)
     uint16_t edgeBTri = edgeB->tri;  // src: GUESS (medium)
 
-    pt3.x = defX;
-    pt3.z = g_HighProcessData_ctor_float_2;
-    pt3.y = defY;
+    crossPoint.x = defX;
+    crossPoint.z = g_HighProcessData_ctor_float_2;
+    crossPoint.y = defY;
 
     float x, y, z;
     if ((void*)edgeBMesh == startTri->mesh && edgeBTri == startTri->tri) {
         x = startTri->x;
-        pt3.x = x;
+        crossPoint.x = x;
         y = startTri->y;
-        pt3.y = y;
+        crossPoint.y = y;
         z = startTri->z;
     } else {
         float oneThird = kFloat_0p333333;  // src: GUESS (medium)
         uint16_t* triPtr = (uint16_t*)&((Struct_1408e3530_unk28_el*)edgeBMesh->unk28)[(size_t)edgeBTri];  // src: GUESS (medium)
         float* verts = (float*)edgeBMesh->unk10;  // src: GUESS (medium)
-        size_t i0 = 3 * (size_t)triPtr[0];  // src: GUESS (medium)
-        size_t i1 = 3 * (size_t)triPtr[1];  // src: GUESS (medium)
-        size_t i2 = 3 * (size_t)triPtr[2];  // src: GUESS (medium)
+        size_t firstVertex = 3 * (size_t)triPtr[0];  // src: GUESS (medium)
+        size_t secondVertex = 3 * (size_t)triPtr[1];  // src: GUESS (medium)
+        size_t thirdVertex = 3 * (size_t)triPtr[2];  // src: GUESS (medium)
 
-        x = (verts[i1] + verts[i0] + verts[i2]) * oneThird;
-        y = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * oneThird;
-        z = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * oneThird;
+        x = (verts[secondVertex] + verts[firstVertex] + verts[thirdVertex]) * oneThird;
+        y = (verts[secondVertex + 1] + verts[firstVertex + 1] + verts[thirdVertex + 1]) * oneThird;
+        z = (verts[secondVertex + 2] + verts[firstVertex + 2] + verts[thirdVertex + 2]) * oneThird;
 
-        if (BSNavmeshMath_Find2DIntersection_fb320(&pt1.x, &pt2.x, (float*)&ctx->unk10->unk10, &startTri->x, &pt3.x)) {
+        if (BSNavmeshMath_Find2DIntersection_fb320(&edgeStart.x, &edgeEnd.x, (float*)&ctx->unk10->unk10, &startTri->x, &crossPoint.x)) {
             float factor = fCombatPathingLocationCenterOffsetMult;  // src: GUESS (medium)
-            float ix = pt3.x;  // src: GUESS (medium)
-            float iy = pt3.y;  // src: GUESS (medium)
+            float ix = crossPoint.x;  // src: GUESS (medium)
+            float iy = crossPoint.y;  // src: GUESS (medium)
             x = ix + (x - ix) * factor;
             y = iy + (y - iy) * factor;
-            float iz = pt3.z;  // src: GUESS (medium)
+            float iz = crossPoint.z;  // src: GUESS (medium)
             z = iz + (z - iz) * factor;
         }
-        pt3.y = y;
-        pt3.x = x;
+        crossPoint.y = y;
+        crossPoint.x = x;
     }
 
     Struct_1408e3530_ctxObj* ctxObj = ctx->unk00;  // src: GUESS (medium)
     Opaque_1408e3530_userData* userData = (Opaque_1408e3530_userData*)ctx->unk08;  // src: GUESS (medium)
     localTri.mesh = edgeB->mesh;
     localTri.tri = edgeB->tri;
-    pt3.z = z;
+    crossPoint.z = z;
     localTri.x = x;
     localTri.y = y;
     localTri.z = z;

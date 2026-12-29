@@ -27,7 +27,7 @@ struct NiQuaternion {
     SKD_METHOD void FromAngleAxis(float baseAngle /* src: GUESS (medium) */, float* dir /* src: GUESS (medium) */); // sub_140ef8cc0
     static SKD_METHOD void* UnitInverse(NiQuaternion* out, const NiQuaternion* in); // sub_140ef8d30
     static SKD_METHOD void* Log(void* out__p, float* quat /* src: GUESS (medium) */); // sub_140ef8d70
-    SKD_METHOD void Squad(float t /* src: GUESS (medium) */, float* p0 /* src: GUESS (low) */, float* p1 /* src: GUESS (low) */, float* q1 /* src: GUESS (low) */, float* q0 /* src: GUESS (low) */); // sub_140ef8f90
+    SKD_METHOD void Squad(float t /* src: GUESS (medium) */, float* startTangent /* src: GUESS (low) */, float* endTangent /* src: GUESS (low) */, float* endQuat /* src: GUESS (low) */, float* startQuat /* src: GUESS (low) */); // sub_140ef8f90
     SKD_METHOD void ToAngleAxis(float* angle /* name src: FO4_PDB */, float* axis /* name src: FO4_PDB */); // sub_140ef9020
     SKD_METHOD void FromEulerAnglesXYZ(float a /* src: GUESS (low) first Euler angle */, float b /* src: GUESS (low) second Euler angle */, float c /* src: GUESS (low) third Euler angle */); // sub_140ef9110
     SKD_METHOD int LoadBinary(NiStream* stream /* src: GUESS (medium) */); // sub_140ef9490

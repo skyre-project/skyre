@@ -73,6 +73,7 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1405aab80(Struct_1405aab80_query* query /* src: GUESS (low) */) {
     Rec info;  // src: GUESS (medium) lookup record filled by sub_1405889a0
     struct {
@@ -82,10 +83,10 @@ extern "C" void sub_1405aab80(Struct_1405aab80_query* query /* src: GUESS (low) 
     BSStr& key = key_s.a;  // src: GUESS (medium) key string being built
     key.p = 0;
     key.len = 0;
-    char* v3 = str_Empty_19;
+    char* keyText = str_Empty_19;
     if (query->unk80)
-        v3 = (char*)query->unk80;
-    BSString_Set_0d710(&key, v3, 0);
+        keyText = (char*)query->unk80;
+    BSString_Set_0d710(&key, keyText, 0);
     sub_1405889a0(&key, &info);
     // ONE 0x28 record (retail rbp-0x29): Tmp t {ids; BSString s @+0x8} + BSString v15_s (+0x18); sub_14125b1d0 and
     // sub_1406092d0 read all of it (they were separate locals)
@@ -97,66 +98,66 @@ extern "C" void sub_1405aab80(Struct_1405aab80_query* query /* src: GUESS (low) 
     } rec = {};  // src: GUESS (medium) 0x28-byte lookup record
     static_assert(sizeof(rec) == 0x28, "retail size");
     Tmp& t = rec.t;  // src: GUESS (medium) record's Tmp view
-    void* v25 = &t;  // src: GUESS (low) pointer reused for the query argument below
+    void* recordPtr = &t;  // src: GUESS (low) pointer reused for the query argument below
     t.a = info.a;
     t.b = info.b;
     t.s.p = 0;
     t.s.len = 0;
-    char* v4 = str_Empty_19;  // src: GUESS (low) key text for t.s
+    char* recordName = str_Empty_19;  // src: GUESS (low) key text for t.s
     if (info.p)
-        v4 = info.p;
-    BSString_Set_0d710(&t.s, v4, 0);
+        recordName = info.p;
+    BSString_Set_0d710(&t.s, recordName, 0);
     auto& v15_s = rec.s18;  // src: GUESS (medium) trailing BSString slot of the record
-    BSStr& v15 = v15_s.a;  // src: GUESS (medium) second key string
-    v15.p = 0;
-    v15.len = 0;
-    char* v5 = str_Empty_19;  // src: GUESS (low) text for v15
+    BSStr& recordAlt = v15_s.a;  // src: GUESS (medium) second key string
+    recordAlt.p = 0;
+    recordAlt.len = 0;
+    char* altName = str_Empty_19;  // src: GUESS (low) text for recordAlt
     if (info.q)
-        v5 = info.q;
-    BSString_Set_0d710(&v15, v5, 0);
-    int v7;  // src: GUESS (medium) lookup result (nonzero means found)
+        altName = info.q;
+    BSString_Set_0d710(&recordAlt, altName, 0);
+    int changeResult;  // src: GUESS (medium) lookup result (nonzero means found)
     if (BSPlatform_ContentId_IsSet_AndRelease(&t)) {
-        v25 = &t;
+        recordPtr = &t;
         t.a = info.a;
         t.b = info.b;
         t.s.p = 0;
         t.s.len = 0;
-        char* v6 = str_Empty_19;  // src: GUESS (low) text for t.s
+        char* nameCopy = str_Empty_19;  // src: GUESS (low) text for t.s
         if (info.p)
-            v6 = info.p;
-        BSString_Set_0d710(&t.s, v6, 0);
-        v15.p = 0;
-        v15.len = 0;
-        char* v2 = str_Empty_19;  // src: GUESS (low) text for v15
+            nameCopy = info.p;
+        BSString_Set_0d710(&t.s, nameCopy, 0);
+        recordAlt.p = 0;
+        recordAlt.len = 0;
+        char* altNameCopy = str_Empty_19;  // src: GUESS (low) text for recordAlt
         if (info.q)
-            v2 = info.q;
-        BSString_Set_0d710(&v15, v2, 0);
-        v7 = InstalledContent_ProcessModChange(g_pInstalledContent, &t, 0);
+            altNameCopy = info.q;
+        BSString_Set_0d710(&recordAlt, altNameCopy, 0);
+        changeResult = InstalledContent_ProcessModChange(g_pInstalledContent, &t, 0);
     } else {
-        void* v8 = query;  // src: GUESS (low) key pointer, inline or heap buffer
+        void* queryKey = query;  // src: GUESS (low) key pointer, inline or heap buffer
         if (query->unk18 >= 0x10u)
-            v8 = (void*)query->unk00;
-        v7 = InstalledContent_ActivateNamedEntry(g_pInstalledContent, v8);
+            queryKey = (void*)query->unk00;
+        changeResult = InstalledContent_ActivateNamedEntry(g_pInstalledContent, queryKey);
     }
     unsigned flags = 0xfffffff8u;  // src: GUESS (low) result flags from lookup status
-    if (!v7) {
+    if (!changeResult) {
         flags = 0;
         if (g_SetGlobal_a7770_ptr)
             SetFlag_At49(g_SetGlobal_a7770_ptr);
     }
-    v25 = query;
+    recordPtr = query;
     char buf[24];  // src: GUESS (medium) 24-byte PtrVec-like buffer
     memset(buf, 0, sizeof(buf));
-    vector_void_ptr_Emplace_reallocate(buf, nullptr, &v25);
+    vector_void_ptr_Emplace_reallocate(buf, nullptr, &recordPtr);
     sub_1415bb460(7, buf, flags);
-    Opaque_1405aab80_v9* v9 = (Opaque_1405aab80_v9*)*(void**)buf;  // src: GUESS (low) buffer begin pointer
-    if (v9) {
-        if ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - (long long)v9) >> 3)) >= 0x1000) {
-            v9 = (Opaque_1405aab80_v9*)((void**)v9)[-1];
-            if ((unsigned long long)(*(unsigned long long*)buf - (unsigned long long)v9 - 8) > 0x1f)
+    Opaque_1405aab80_v9* bufBase = (Opaque_1405aab80_v9*)*(void**)buf;  // src: GUESS (low) buffer begin pointer
+    if (bufBase) {
+        if ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - (long long)bufBase) >> 3)) >= 0x1000) {
+            bufBase = (Opaque_1405aab80_v9*)((void**)bufBase)[-1];
+            if ((unsigned long long)(*(unsigned long long*)buf - (unsigned long long)bufBase - 8) > 0x1f)
                 import_invalid_parameter_noinfo_noreturn();
         }
-        operator_delete_sized(v9, ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - *(long long*)buf) >> 3))) >= 0x1000 ? ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - *(long long*)buf) >> 3))) + 0x27 : ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - *(long long*)buf) >> 3))));  // retail frees (p, size); this was sub_1415a743c() with no arguments
+        operator_delete_sized(bufBase, ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - *(long long*)buf) >> 3))) >= 0x1000 ? ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - *(long long*)buf) >> 3))) + 0x27 : ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - *(long long*)buf) >> 3))));  // retail frees (p, size); this was sub_1415a743c() with no arguments
         memset(buf, 0, sizeof(buf));
     }
 }

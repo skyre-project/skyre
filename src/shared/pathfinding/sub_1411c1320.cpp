@@ -16,25 +16,26 @@ static_assert(sizeof(Struct_1411c1320_rec1) == 0x30, "Struct_1411c1320_rec1 layo
 extern "C" char DAT_14193fa40[];
 extern "C" char DAT_141b5bf44[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1411c1320(Struct_1411c1320_rec1* rec1 /* src: GUESS (medium) */, Struct_1411c1320_rec1* rec2 /* src: GUESS (medium) */) {
     float lo = *(float*)kFloat_Neg64;  // src: GUESS (medium) range lower bound
     float hi = *(float*)kFloat_180;  // src: GUESS (medium) range upper bound
     float key1 = rec1->unk2C;  // src: GUESS (medium) primary sort key
-    char in1 = (key1 > lo) && (key1 < hi);  // src: GUESS (medium) key inside range
+    char inRangeA = (key1 > lo) && (key1 < hi);  // src: GUESS (medium) key inside range
     float key2 = rec2->unk2C;  // src: GUESS (medium) primary sort key
-    char in2 = (key2 > lo) && (key2 < hi);  // src: GUESS (medium) key inside range
-    if (in1) {
-        if (!in2)
+    char inRangeB = (key2 > lo) && (key2 < hi);  // src: GUESS (medium) key inside range
+    if (inRangeA) {
+        if (!inRangeB)
             return -1;
     } else {
-        if (in2)
+        if (inRangeB)
             return 1;
     }
-    float t1 = rec1->unk28;  // src: GUESS (medium) tie-break key
-    float t2 = rec2->unk28;  // src: GUESS (medium) tie-break key
-    if (!(t1 >= t2))
+    float sortKeyA = rec1->unk28;  // src: GUESS (medium) tie-break key
+    float sortKeyB = rec2->unk28;  // src: GUESS (medium) tie-break key
+    if (!(sortKeyA >= sortKeyB))
         return -1;
-    if (t1 > t2)
+    if (sortKeyA > sortKeyB)
         return 1;
     return 0;
 }

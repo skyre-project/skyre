@@ -564,6 +564,7 @@ void TESWaterSystem::SetUnderwaterVariables(unsigned char abUnderwater /* name s
 }
 
 // sub_1405293a0  name: TESWaterSystem::TESWaterSystem  // src: LE_MAP (??0TESWaterSystem@@QAE@XZ, matched by unique string "%s?Water?Water2048.NIF")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405293a0: TESWaterSystem constructor
 void* TESWaterSystem::Construct_1405293a0() {
     SKD_FN(1405293a0);
@@ -639,12 +640,12 @@ void* TESWaterSystem::Construct_1405293a0() {
 
     if (!self->f128) {
         float val = fWadingWaterQuadSize_Water;
-        Node* n2 = (Node*)CreateQuadTriShape(val, val, 1, true, false);
+        Node* quadPart = (Node*)CreateQuadTriShape(val, val, 1, true, false);
         Node* old2 = self->f128;
-        if (old2 != n2) {
-            if (n2)
-                _InterlockedIncrement(&n2->rc);
-            self->f128 = n2;
+        if (old2 != quadPart) {
+            if (quadPart)
+                _InterlockedIncrement(&quadPart->rc);
+            self->f128 = quadPart;
             if (old2 && _InterlockedExchangeAdd(&old2->rc, -1) == 1)
                 ((NiRefObject*)old2)->DeleteThis();
         }
@@ -658,6 +659,7 @@ void* TESWaterSystem::Construct_1405293a0() {
 }
 
 // sub_14052a890  name: TESWaterSystem::UpdateWaterDisplacementGeometry  // src: LE_MAP (?UpdateWaterDisplacementGeometry@TESWaterSystem@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 17.0, gap 5.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14052a890: updates snapped position globals and per-entry bounds/shader constants
 void TESWaterSystem::UpdateWaterDisplacementGeometry() {
     SKD_FN(14052a890);
@@ -683,14 +685,14 @@ void TESWaterSystem::UpdateWaterDisplacementGeometry() {
         IntRect rect;  // src: GUESS (medium) (grid rect filled by sub_1401a22f0)
         g_tes->GetLoadedAreaRect((int*)&rect, 0.0f);
 
-        float fx0 = rect.x0;  // src: GUESS (low) (rect min x as float)
-        float fx1 = rect.x1;  // src: GUESS (low) (rect max x as float)
-        g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6 = (x - fx0) / (fx1 - fx0);
+        float loX = rect.x0;  // src: GUESS (low) (rect min x as float)
+        float hiX = rect.x1;  // src: GUESS (low) (rect max x as float)
+        g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6 = (x - loX) / (hiX - loX);
 
-        float fy0 = rect.y0;  // src: GUESS (low) (rect min y as float)
-        float fy1 = rect.y1;  // src: GUESS (low) (rect max y as float)
+        float loY = rect.y0;  // src: GUESS (low) (rect min y as float)
+        float hiY = rect.y1;  // src: GUESS (low) (rect max y as float)
         float inv4096 = 1.0f / 4096.0f;  // src: GUESS (medium) (1/4096 scale constant)
-        g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_7 = (y - fy0) / (fy1 - fy0);
+        g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_7 = (y - loY) / (hiY - loY);
         g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_8 = *(int*)&this->flowMapOffsetX;
         g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_9 = *(int*)&this->flowMapOffsetY;
         g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_4 = x * inv4096;

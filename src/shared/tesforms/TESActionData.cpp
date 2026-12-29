@@ -315,6 +315,7 @@ void* TESActionData::Ctor2(void* arg2 /* src: GUESS (low) */, Opaque_14080e0f0_a
 }
 
 // sub_14078da40  name: TESActionData::Clone  // src: COMMONLIB (vtable slot 0x4: BGSActionData* Clone() const override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Clones a TESActionData instance onto the MemoryManager heap.
 BGSActionData* TESActionData::Clone_14078da40() {
     SKD_FN(14078da40);
@@ -326,9 +327,9 @@ BGSActionData* TESActionData::Clone_14078da40() {
     clone->priority = src->priority;
     BSFixedString_assign_b11e0((char**)&clone->animEvent, (char**)&src->animEvent);  // src: GUESS (low)
     clone->result = (uint32_t)src->result;
-    uint32_t field50 = src->sequenceIndex;  // src: GUESS (low)
+    uint32_t savedSequenceIndex = src->sequenceIndex;  // src: GUESS (low)
     clone->sequence = src->sequence;
-    clone->sequenceIndex = field50;
+    clone->sequenceIndex = savedSequenceIndex;
     return clone;  // src: GUESS (low)
 }
 

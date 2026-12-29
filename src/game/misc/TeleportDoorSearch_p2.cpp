@@ -49,6 +49,7 @@ struct RetailHeapFn {
 extern "C" void BSTArray_PushBack_e5d10(void* arr, void* rec);
 
 // sub_1404e5300  name: TeleportDoorSearch::FlattenResultList  // src: GUESS (confidence: medium) (called from StartSearch; walks a +0x40-linked list and fills two BSTArrays of 0x18-byte entries, the)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404e5300 -- flatten a linked list of 0x40-chained records into two BSTArrays of 0x18-byte elements.
 // Resets both output arrays (a3, a4: {+0 data, +8 capacity, +0x10 size}), reserves 0x20 more slots in each,
 // then walks the chain starting at `node` (next link at +0x40): each record contributes a 24-byte block at
@@ -59,7 +60,7 @@ void TeleportDoorSearch::FlattenResultList(void* head__p, clib::BSTArray<void>* 
     AStarSearch* unused /* src: GUESS (low) */ = (AStarSearch*)this;
     Struct_1404e5300_head* head /* src: GUESS (medium) */ = (Struct_1404e5300_head*)head__p;
     if (!head) return;
-    u64 i0 = 0;  // second-array write index (only set when the walk ran)  // src: GUESS (medium)
+    u64 writeIndexB = 0;  // second-array write index (only set when the walk ran)  // src: GUESS (medium)
     if (outA->data) outA->size = 0;
     if (outB->data) outB->size = 0;
     unsigned want = outA->size + 0x20;  // src: GUESS (medium)
@@ -99,7 +100,7 @@ void TeleportDoorSearch::FlattenResultList(void* head__p, clib::BSTArray<void>* 
             head = (Struct_1404e5300_head*)*link;
             link = (void**)&head->unk40;
         } while ((char*)*link);
-        i0 = 0;
+        writeIndexB = 0;
     }
     BSTArray_PushBack_e5d10(outA, &head->unk08);
     char scratch[16];  // swap temp for sub_140ce0f40  // src: GUESS (medium)
@@ -120,10 +121,10 @@ void TeleportDoorSearch::FlattenResultList(void* head__p, clib::BSTArray<void>* 
         unsigned j = n - 1;  // src: GUESS (medium)
         if (j) {
             do {
-                MemSwapViaTemp(*(char**)outB + 0x18ull * (unsigned)i0, *(char**)outB + 0x18ull * j, scratch, 0x18);
-                i0 = (unsigned)(i0 + 1);
+                MemSwapViaTemp(*(char**)outB + 0x18ull * (unsigned)writeIndexB, *(char**)outB + 0x18ull * j, scratch, 0x18);
+                writeIndexB = (unsigned)(writeIndexB + 1);
                 --j;
-            } while ((unsigned)i0 < j);
+            } while ((unsigned)writeIndexB < j);
         }
     }
 }

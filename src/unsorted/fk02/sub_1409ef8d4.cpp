@@ -5,6 +5,6 @@
 struct SkyrimVM;
 extern "C" SkyrimVM* SkyrimVM_dtor_f0d90(void* a1, char a2);  // 1409f0d90
 
-extern "C" SkyrimVM* sub_1409ef8d4(BSTEventSink* a1, char a2) {
-    return SkyrimVM_dtor_f0d90((char*)a1 - 0xB0, a2);
+extern "C" SkyrimVM* sub_1409ef8d4(BSTEventSink* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return SkyrimVM_dtor_f0d90((char*)subobject - 0xB0, deleteFlags);
 }

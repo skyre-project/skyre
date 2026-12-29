@@ -47,8 +47,8 @@ struct TriangleSearch : PatchSearch<NiSqrDistance_Compute_4a0d0> {
 }
 
 extern "C" float sub_140f47490(const Segment* segment /* src: GUESS (high) */, const Trigon* triangle /* src: GUESS (high) */,
-                               float* t /* src: GUESS (high) */, float* u0 /* src: GUESS (high) */, float* u1 /* src: GUESS (high) */) {
-    TriangleSearch search(segment, triangle, t, u0, u1);
+                               float* t /* src: GUESS (high) */, float* coordU /* src: GUESS (high) */, float* coordV /* src: GUESS (high) */) {
+    TriangleSearch search(segment, triangle, t, coordU, coordV);
     if (RunsAlongPatch(*segment, *triangle)) {
         search.StartAlongU0(search.Edge0(), 0.0f);
         search.TryAlongU1(search.Edge1(), 0.0f);
@@ -58,9 +58,9 @@ extern "C" float sub_140f47490(const Segment* segment /* src: GUESS (high) */, c
         return search.sqrDistance;
     }
 
-    LineAndPlane(*segment, *triangle).Solve(t, u0, u1);
+    LineAndPlane(*segment, *triangle).Solve(t, coordU, coordV);
     const float lineT = *t;  // src: GUESS (high)
-    const bool isOutside = search.SearchEdges(*u0, *u1);
+    const bool isOutside = search.SearchEdges(*coordU, *coordV);
     if (lineT < 0.0f) {
         if (!isOutside)
             return search.FromStartOfSegment();

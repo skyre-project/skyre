@@ -95,6 +95,7 @@ struct QuadData {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14160a0f0(Struct_14160a0f0_self* self /* src: GUESS (high) */, Opaque_14160a0f0_ctx* ctx /* src: GUESS (medium) */) {
     if (self->unkB0 && self->unk08) {
         sub_1415d3280(ctx);
@@ -129,27 +130,27 @@ extern "C" void sub_14160a0f0(Struct_14160a0f0_self* self /* src: GUESS (high) *
 
         float* verts = (float*)self->unkB0;  // src: GUESS (low)
         if (self->unk59) {
-            float f78 = self->unk78;  // src: GUESS (low)
+            float scaleRight = self->unk78;  // src: GUESS (low)
             float f6c = self->unk6C;  // src: GUESS (low)
-            float f70 = self->unk70;  // src: GUESS (low)
+            float scaleLeft = self->unk70;  // src: GUESS (low)
             if (self->unk58) {
-                float f74 = self->unk74;  // src: GUESS (low)
+                float scaleTop = self->unk74;  // src: GUESS (low)
                 verts[4] = left;
                 verts[5] = top;
                 verts[6] = right;
                 verts[7] = bottom;
-                DrawFrameImage(verts, f70, f6c, f78, f74);
+                DrawFrameImage(verts, scaleLeft, f6c, scaleRight, scaleTop);
             } else {
-                float f84 = self->unk84;  // src: GUESS (low)
-                float f88 = self->unk88;  // src: GUESS (low)
+                float cornerLeft = self->unk84;  // src: GUESS (low)
+                float cornerRight = self->unk88;  // src: GUESS (low)
                 float f7c = self->unk7C;  // src: GUESS (low)
-                float f80 = self->unk80;  // src: GUESS (low)
-                float f74 = self->unk74;  // src: GUESS (low)
+                float cornerTop = self->unk80;  // src: GUESS (low)
+                float scaleTop = self->unk74;  // src: GUESS (low)
                 verts[4] = left;
                 verts[5] = top;
                 verts[6] = right;
                 verts[7] = bottom;
-                DrawFrameImage_four_borders(verts, f70, f6c, f78, f74, f80, f7c, f88, f84);
+                DrawFrameImage_four_borders(verts, scaleLeft, f6c, scaleRight, scaleTop, cornerTop, f7c, cornerRight, cornerLeft);
             }
         } else {
             QuadData q;  // src: GUESS (medium)

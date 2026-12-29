@@ -505,15 +505,16 @@ unsigned int NiQuaternionInterpolator::GetKeyStride_140f85a30() {
 }
 
 // sub_140f85a50  name: NiQuaternionInterpolator::GetChannelPosed  // src: LE_MAP (?GetChannelPosed@NiQuaternionInterpolator@@UBE_NG@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f85a50: checks null at +0x28 and 4-float inequality at +0x18 against DAT_14331ec90..9c
 bool NiQuaternionInterpolator::GetChannelPosed_140f85a50() {
     SKD_FN(140f85a50);
-    const Obj* a1 = (const Obj*)this;
-    if (a1->ptr28 == nullptr) {
-        if ((*(float*)&g_NiQuaternion_2) != a1->x ||
-            g_NiQuaternionInterpolator_float != a1->y ||
-            g_NiQuaternionInterpolator_float_2 != a1->z ||
-            g_NiQuaternionInterpolator_float_3 != a1->w) {
+    const Obj* selfObj = (const Obj*)this;
+    if (selfObj->ptr28 == nullptr) {
+        if ((*(float*)&g_NiQuaternion_2) != selfObj->x ||
+            g_NiQuaternionInterpolator_float != selfObj->y ||
+            g_NiQuaternionInterpolator_float_2 != selfObj->z ||
+            g_NiQuaternionInterpolator_float_3 != selfObj->w) {
             return true;
         }
     }

@@ -84,12 +84,12 @@ struct FunctorScope2 {
 };
 }  // namespace
 
-extern "C" bool sub_14056cf20(float* a1, float* a2) {
+extern "C" bool sub_14056cf20(float* shapeA /* src: GUESS (medium) */, float* shapeB /* src: GUESS (medium) */) {
     BSScrapArrayScope scrap;
     float tmpPt[4];  // src: GUESS (medium) scratch point written by support helpers
     float dir[3];  // src: GUESS (medium) current search direction
 
-    float* support = GetMinkowskiSupportDifference(tmpPt, a1, a2, g_BSCubeMapCamera_SetFace_float);  // src: GUESS (medium) support point
+    float* support = GetMinkowskiSupportDifference(tmpPt, shapeA, shapeB, g_BSCubeMapCamera_SetFace_float);  // src: GUESS (medium) support point
     {
         FunctorScope1 func(&scrap.arr);
         unsigned int newIdx = BSTArrayBase_AddUninitialized(&scrap.arr.size, &func.f, scrap.arr.cap, 0xC);  // src: GUESS (medium) slot index
@@ -113,7 +113,7 @@ extern "C" bool sub_14056cf20(float* a1, float* a2) {
     unsigned int iter = 0;  // src: GUESS (high) loop counter, capped at 20
 
     while (iter < 0x14) {
-        CombatUtilities_CalculateMovementAngle(tmpPt, a1, dir);
+        CombatUtilities_CalculateMovementAngle(tmpPt, shapeA, dir);
         float ptZ = -dirZ;  // src: GUESS (low) negated direction
         float ptY = -dirY;  // src: GUESS (low) negated direction
         float ptX = -dirX;  // src: GUESS (low) negated direction
@@ -132,10 +132,10 @@ extern "C" bool sub_14056cf20(float* a1, float* a2) {
             nz = inv * ptZ;
         }
 
-        float scale = a2[4];  // src: GUESS (low) scale term
-        float offZ = tmpPt[2] - (nz * scale + a2[3]);  // src: GUESS (low) offset point component
-        float offY = tmpPt[1] - (ny * scale + a2[2]);  // src: GUESS (low) offset point component
-        float offX = tmpPt[0] - (nx * scale + a2[1]);  // src: GUESS (low) offset point component
+        float scale = shapeB[4];  // src: GUESS (low) scale term
+        float offZ = tmpPt[2] - (nz * scale + shapeB[3]);  // src: GUESS (low) offset point component
+        float offY = tmpPt[1] - (ny * scale + shapeB[2]);  // src: GUESS (low) offset point component
+        float offX = tmpPt[0] - (nx * scale + shapeB[1]);  // src: GUESS (low) offset point component
 
         if (((dirY * offY + offX * dirX) + offZ * dirZ) < 0.0f) {
             status = 0;

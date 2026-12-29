@@ -86,6 +86,7 @@ struct RecGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_1409d2430(unsigned long long* out /* src: GUESS (medium) */,
                                              Opaque_1409d2430_ref* ref /* src: GUESS (medium) */,
                                              void** ctx /* src: GUESS (low) */) {
@@ -125,13 +126,13 @@ extern "C" unsigned long long* sub_1409d2430(unsigned long long* out /* src: GUE
         void** lookup2 = (void**)(*(void* (**)(void*))((char*)*ctx + 0x168))(ctx);  // src: GUESS (low)
         unsigned int flags = 0;  // src: GUESS (low) (out-param of a lookup)
         {
-            RefPtr sp2;  // src: GUESS (medium) (owning ref to record's object)
+            RefPtr holder;  // src: GUESS (medium) (owning ref to record's object)
             RefObj* obj = (RefObj*)((Struct_1409d2430_p*)rec.p)->unk08;  // src: GUESS (medium)
             RefObj* held = nullptr;  // src: GUESS (medium)
             if (obj) {
                 held = obj;
                 _InterlockedIncrement(&obj->rc);
-                sp2.p = obj;
+                holder.p = obj;
             }
             if ((*(bool (**)(void*, char*, unsigned int*))((char*)*ctx + 0x68))(
                     ctx, (char*)&held->unk08, &flags)) {

@@ -177,26 +177,27 @@ void CombatPathT_Generic_Search_Standard_None::UpdateDestination_1408ccf40(BGSLo
     }
 }
 // sub_1408cd090  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408cd090: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_Search_Standard_None::IsDestinationValid_1408cd090() {
     SKD_FN(1408cd090);
     ObjRel g;
     g.p = 0;
     char lookup_ok = 0;  // src: GUESS (medium)
-    // splitlocal_fix: retail stack record rsp+0x60..0x6c {v8 +0x0, v9 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x60..0x6c {targetHandle +0x0, lookupFlag +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v8[0x0 + 0x10];
     using slf_v8_t0 = unsigned;
-    slf_v8_t0& v8 = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+    slf_v8_t0& targetHandle = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: targetHandle overruns its retail slot");
     using slf_v8_t1 = volatile int;
-    slf_v8_t1& v9 = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
-    v9 = 0;
-    v8 = this->actor;
+    slf_v8_t1& lookupFlag = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: lookupFlag overruns its retail slot");
+    lookupFlag = 0;
+    targetHandle = this->actor;
     char* found = 0;  // src: GUESS (medium)
     char* held = 0;  // src: GUESS (medium)
     bool result = false;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&v8, &found);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetHandle, &found);
     char* obj = found;  // src: GUESS (medium)
     if (found) {
         held = (char*)this->request;
@@ -204,7 +205,7 @@ unsigned int CombatPathT_Generic_Search_Standard_None::IsDestinationValid_1408cd
             _InterlockedIncrement((volatile long*)&((CombatPathingRequest*)held)->_refCount);
         obj = found;
         lookup_ok = 1;
-        v9 = 1;
+        lookupFlag = 1;
         if (Actor_SetPathfindingGoal_a56b0(obj, &held))
             result = true;
     }

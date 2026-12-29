@@ -146,8 +146,9 @@ struct TempEntry {
 };
 }  // namespace
 
-extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medium) */, int a2, unsigned int outValue /* src: GUESS (low) */) {
-    ptrdiff_t passIdx = a2;  // src: GUESS (low)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medium) */, int startIdx /* src: GUESS (low) */, unsigned int outValue /* src: GUESS (low) */) {
+    ptrdiff_t passIdx = startIdx;  // src: GUESS (low)
     if (!self->unk10)
         return passIdx;
 
@@ -157,18 +158,18 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
     self->unk14 = frameSlot;
 
     NiCamera* cam = g_pNiCamera;
-    float x0 = cam->viewFrustum.fRight;
-    float x1 = cam->viewFrustum.fTop;
+    float frustumWidth = cam->viewFrustum.fRight;
+    float frustumHeight = cam->viewFrustum.fTop;
     unsigned int w = g_BSGraphics_ApplyImageSpacePostPass_int;
     unsigned int h = g_BSGraphics_ApplyImageSpacePostPass_int_2;
 
-    x0 -= cam->viewFrustum.fLeft;
+    frustumWidth -= cam->viewFrustum.fLeft;
     float one = kFloat_1_copy10;
-    float scaleX = one / x0;  // src: GUESS (low)
+    float scaleX = one / frustumWidth;  // src: GUESS (low)
     scaleX += scaleX;
 
-    x1 -= cam->viewFrustum.fBottom;
-    float scaleY = one / x1;  // src: GUESS (low)
+    frustumHeight -= cam->viewFrustum.fBottom;
+    float scaleY = one / frustumHeight;  // src: GUESS (low)
     scaleY += scaleY;
 
     if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
@@ -190,111 +191,111 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
         h >>= 1;
     }
 
-    float f4 = one / scaleY;
-    float f3 = one / scaleX;
+    float invScaleY = one / scaleY;
+    float invScaleX = one / scaleX;
     float fh = (float)(int64_t)h;
     float neg2 = kFloat_Neg2;
-    float f2 = neg2 / (fh * scaleY);
+    float clipScaleY = neg2 / (fh * scaleY);
     float fw = (float)(int64_t)w;
-    float f1 = neg2 / (fw * scaleX);
+    float clipScaleX = neg2 / (fw * scaleX);
 
     ConstBuf cb;
-    cb.v47[0] = f1;
-    cb.v47[1] = f2;
-    cb.v47[2] = f3;
-    cb.v47[3] = f4;
+    cb.v47[0] = clipScaleX;
+    cb.v47[1] = clipScaleY;
+    cb.v47[2] = invScaleX;
+    cb.v47[3] = invScaleY;
 
     float inv_h = one / fh;
     float inv_w = one / fw;
 
-    __m128 x6 = _mm_set_ss(fw);
-    x6 = _mm_shuffle_ps(x6, x6, 0xE1);
-    x6 = _mm_move_ss(x6, _mm_set_ss(fh));
-    x6 = _mm_shuffle_ps(x6, x6, 0xC6);
-    x6 = _mm_move_ss(x6, _mm_set_ss(inv_w));
-    x6 = _mm_shuffle_ps(x6, x6, 0x27);
-    x6 = _mm_move_ss(x6, _mm_set_ss(inv_h));
-    x6 = _mm_shuffle_ps(x6, x6, 0x39);
-    cb.v49 = x6;
+    __m128 sizeRow = _mm_set_ss(fw);
+    sizeRow = _mm_shuffle_ps(sizeRow, sizeRow, 0xE1);
+    sizeRow = _mm_move_ss(sizeRow, _mm_set_ss(fh));
+    sizeRow = _mm_shuffle_ps(sizeRow, sizeRow, 0xC6);
+    sizeRow = _mm_move_ss(sizeRow, _mm_set_ss(inv_w));
+    sizeRow = _mm_shuffle_ps(sizeRow, sizeRow, 0x27);
+    sizeRow = _mm_move_ss(sizeRow, _mm_set_ss(inv_h));
+    sizeRow = _mm_shuffle_ps(sizeRow, sizeRow, 0x39);
+    cb.v49 = sizeRow;
 
-    __m128 x7 = _mm_shuffle_ps(jitter, jitter, 0xE1);
-    x7 = _mm_move_ss(x7, _mm_set_ss(g_ConfigureIL_Execute_float));
-    x7 = _mm_shuffle_ps(x7, x7, 0xC6);
-    x7 = _mm_move_ss(x7, _mm_set_ss(g_ConfigureIL_Execute_float_2));
-    x7 = _mm_shuffle_ps(x7, x7, 0x27);
-    x7 = _mm_move_ss(x7, _mm_set_ss(g_ConfigureIL_Execute_float_3));
-    x7 = _mm_shuffle_ps(x7, x7, 0x39);
-    cb.v48 = x7;
+    __m128 jitterVec = _mm_shuffle_ps(jitter, jitter, 0xE1);
+    jitterVec = _mm_move_ss(jitterVec, _mm_set_ss(g_ConfigureIL_Execute_float));
+    jitterVec = _mm_shuffle_ps(jitterVec, jitterVec, 0xC6);
+    jitterVec = _mm_move_ss(jitterVec, _mm_set_ss(g_ConfigureIL_Execute_float_2));
+    jitterVec = _mm_shuffle_ps(jitterVec, jitterVec, 0x27);
+    jitterVec = _mm_move_ss(jitterVec, _mm_set_ss(g_ConfigureIL_Execute_float_3));
+    jitterVec = _mm_shuffle_ps(jitterVec, jitterVec, 0x39);
+    cb.v48 = jitterVec;
 
     if (!g_ConfigureIL_Execute_flag_2)
         one = 0.0f;
 
     cb.v50 = _mm_set_ss(one);
 
-    uint64_t p0 = g_BSImagespaceShader_RenderSSAO_qword;
-    unsigned int c04 = g_BSGraphics_Renderer_Init_07b70_index;
-    if (g_BSGraphics_Renderer_Init_07b70_ptr != p0) {
-        g_BSGraphics_Renderer_Init_07b70_ptr = p0;
-        c04 |= 1;
-        g_BSGraphics_Renderer_Init_07b70_index = c04;
+    uint64_t ssaoState = g_BSImagespaceShader_RenderSSAO_qword;
+    unsigned int dirtyMask = g_BSGraphics_Renderer_Init_07b70_index;
+    if (g_BSGraphics_Renderer_Init_07b70_ptr != ssaoState) {
+        g_BSGraphics_Renderer_Init_07b70_ptr = ssaoState;
+        dirtyMask |= 1;
+        g_BSGraphics_Renderer_Init_07b70_index = dirtyMask;
     }
 
-    unsigned int c08 = g_BSGraphics_Renderer_Init_07b70_int;
+    unsigned int dirtyFlags = g_BSGraphics_Renderer_Init_07b70_int;
     if (g_BSGraphics_Renderer_Init_07b70_int_5 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_5 = 0;
-        c08 |= 1;
-        g_BSGraphics_Renderer_Init_07b70_int = c08;
+        dirtyFlags |= 1;
+        g_BSGraphics_Renderer_Init_07b70_int = dirtyFlags;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_20 != 2) {
         g_BSGraphics_Renderer_Init_07b70_int_20 = 2;
-        c08 |= 1;
-        g_BSGraphics_Renderer_Init_07b70_int = c08;
+        dirtyFlags |= 1;
+        g_BSGraphics_Renderer_Init_07b70_int = dirtyFlags;
     }
 
-    uint64_t p1 = g_ImageSpaceEffectDepthOfField_Render_3e620_qword;
-    if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != p1) {
-        g_BSGraphics_Renderer_Init_07b70_ptr_3 = p1;
-        c04 |= 4;
-        g_BSGraphics_Renderer_Init_07b70_index = c04;
+    uint64_t dofState = g_ImageSpaceEffectDepthOfField_Render_3e620_qword;
+    if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != dofState) {
+        g_BSGraphics_Renderer_Init_07b70_ptr_3 = dofState;
+        dirtyMask |= 4;
+        g_BSGraphics_Renderer_Init_07b70_index = dirtyMask;
     }
 
     int idx0 = ImageSpaceEffectTemporalAA_GetHistoryTarget();
-    uint64_t p2 = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unkA70)[(int64_t)idx0].unk00;
-    unsigned int d04 = g_BSGraphics_Renderer_Init_07b70_index;
-    if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != p2) {
-        g_BSGraphics_Renderer_Init_07b70_ptr_2 = p2;
-        d04 |= 2;
-        g_BSGraphics_Renderer_Init_07b70_index = d04;
+    uint64_t historyState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unkA70)[(int64_t)idx0].unk00;
+    unsigned int pendingMask = g_BSGraphics_Renderer_Init_07b70_index;
+    if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != historyState) {
+        g_BSGraphics_Renderer_Init_07b70_ptr_2 = historyState;
+        pendingMask |= 2;
+        g_BSGraphics_Renderer_Init_07b70_index = pendingMask;
     }
 
-    int v30 = self->unk14;
+    int slotParity = self->unk14;
     int b_bc = g_ConfigureIL_Execute_flag;
-    int slotBase = b_bc + v30 * 2;  // src: GUESS (low)
-    int64_t idx1 = b_bc - v30 * 2 + 2;
-    uint64_t p3 = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_b*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1790)[idx1].unk00;
-    if (g_BSGraphics_Renderer_Init_07b70_ptr_5 != p3) {
-        g_BSGraphics_Renderer_Init_07b70_ptr_5 = p3;
-        d04 |= 0x10;
-        g_BSGraphics_Renderer_Init_07b70_index = d04;
+    int slotBase = b_bc + slotParity * 2;  // src: GUESS (low)
+    int64_t idx1 = b_bc - slotParity * 2 + 2;
+    uint64_t parityState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_b*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1790)[idx1].unk00;
+    if (g_BSGraphics_Renderer_Init_07b70_ptr_5 != parityState) {
+        g_BSGraphics_Renderer_Init_07b70_ptr_5 = parityState;
+        pendingMask |= 0x10;
+        g_BSGraphics_Renderer_Init_07b70_index = pendingMask;
     }
 
-    unsigned int d08 = g_BSGraphics_Renderer_Init_07b70_int;
+    unsigned int pendingFlags = g_BSGraphics_Renderer_Init_07b70_int;
     if (g_BSGraphics_Renderer_Init_07b70_int_9 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_9 = 0;
-        d08 |= 0x10;
-        g_BSGraphics_Renderer_Init_07b70_int = d08;
+        pendingFlags |= 0x10;
+        g_BSGraphics_Renderer_Init_07b70_int = pendingFlags;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_24 != 1) {
         g_BSGraphics_Renderer_Init_07b70_int_24 = 1;
-        d08 |= 0x10;
-        g_BSGraphics_Renderer_Init_07b70_int = d08;
+        pendingFlags |= 0x10;
+        g_BSGraphics_Renderer_Init_07b70_int = pendingFlags;
     }
 
-    uint64_t p4 = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unkA70)[passIdx].unk00;
-    if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != p4) {
-        g_BSGraphics_Renderer_Init_07b70_ptr_4 = p4;
-        d04 |= 8;
-        g_BSGraphics_Renderer_Init_07b70_index = d04;
+    uint64_t passState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unkA70)[passIdx].unk00;
+    if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != passState) {
+        g_BSGraphics_Renderer_Init_07b70_ptr_4 = passState;
+        pendingMask |= 8;
+        g_BSGraphics_Renderer_Init_07b70_index = pendingMask;
     }
 
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, slotBase + 0x46, 3, 1);
@@ -320,41 +321,41 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
         g_BSGraphics_RenderLocalMap_pStateCache |= 0x80;
     }
 
-    unsigned int e08 = g_BSGraphics_Renderer_Init_07b70_int;
+    unsigned int lateFlags = g_BSGraphics_Renderer_Init_07b70_int;
     if (g_BSGraphics_Renderer_Init_07b70_int_5 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_5 = 0;
-        e08 |= 1;
-        g_BSGraphics_Renderer_Init_07b70_int = e08;
+        lateFlags |= 1;
+        g_BSGraphics_Renderer_Init_07b70_int = lateFlags;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_20 != 3) {
         g_BSGraphics_Renderer_Init_07b70_int_20 = 3;
-        e08 |= 1;
-        g_BSGraphics_Renderer_Init_07b70_int = e08;
+        lateFlags |= 1;
+        g_BSGraphics_Renderer_Init_07b70_int = lateFlags;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_9 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_9 = 0;
-        e08 |= 0x10;
-        g_BSGraphics_Renderer_Init_07b70_int = e08;
+        lateFlags |= 0x10;
+        g_BSGraphics_Renderer_Init_07b70_int = lateFlags;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_24 != 3) {
         g_BSGraphics_Renderer_Init_07b70_int_24 = 3;
-        e08 |= 0x10;
-        g_BSGraphics_Renderer_Init_07b70_int = e08;
+        lateFlags |= 0x10;
+        g_BSGraphics_Renderer_Init_07b70_int = lateFlags;
     }
 
     ImageSpaceEffect* renderer = (ImageSpaceEffect*)((Struct_ImageSpaceManager_effects_data*)ImageSpaceManager_pInstance->effects.data)->unkB0;  // src: GUESS (low)
 
-    TempEntry t1;
-    TempEntry t2;
-    TempEntry t3;
+    TempEntry primaryTexture;
+    TempEntry secondaryTexture;
+    TempEntry tertiaryTexture;
 
-    ImageSpaceTexture_SetTextureRenderTarget(&t1, slotBase + 0x46);
-    ImageSpaceTexture_SetTextureRenderTarget(&t2, (int)g_ConfigureIL_Execute_flag + 0x44);
-    ImageSpaceTexture_SetTextureRenderTarget(&t3, 0x4A);
+    ImageSpaceTexture_SetTextureRenderTarget(&primaryTexture, slotBase + 0x46);
+    ImageSpaceTexture_SetTextureRenderTarget(&secondaryTexture, (int)g_ConfigureIL_Execute_flag + 0x44);
+    ImageSpaceTexture_SetTextureRenderTarget(&tertiaryTexture, 0x4A);
 
-    renderer->SetEffectTexture(0, (char*)&t2, 0);
-    renderer->SetEffectTexture(1, (char*)&t1, 0);
-    renderer->SetEffectTexture(2, (char*)&t3, 0);
+    renderer->SetEffectTexture(0, (char*)&secondaryTexture, 0);
+    renderer->SetEffectTexture(1, (char*)&primaryTexture, 0);
+    renderer->SetEffectTexture(2, (char*)&tertiaryTexture, 0);
 
     ImageSpaceEffectBlur_fBlurRadius = kFloat_7;
 
@@ -362,31 +363,31 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
 
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, outValue, 3, 1);  // src: GUESS (low)
 
-    uint64_t p5 = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unkA70)[passIdx].unk00;
-    unsigned int f04 = g_BSGraphics_Renderer_Init_07b70_index;
-    if (g_BSGraphics_Renderer_Init_07b70_ptr != p5) {
-        g_BSGraphics_Renderer_Init_07b70_ptr = p5;
-        f04 |= 1;
-        g_BSGraphics_Renderer_Init_07b70_index = f04;
+    uint64_t outputState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unkA70)[passIdx].unk00;
+    unsigned int finalMask = g_BSGraphics_Renderer_Init_07b70_index;
+    if (g_BSGraphics_Renderer_Init_07b70_ptr != outputState) {
+        g_BSGraphics_Renderer_Init_07b70_ptr = outputState;
+        finalMask |= 1;
+        g_BSGraphics_Renderer_Init_07b70_index = finalMask;
     }
 
-    uint64_t p6 = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_c*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1730)[(int64_t)g_ConfigureIL_Execute_flag].unk00;
-    if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != p6) {
-        g_BSGraphics_Renderer_Init_07b70_ptr_2 = p6;
-        f04 |= 2;
-        g_BSGraphics_Renderer_Init_07b70_index = f04;
+    uint64_t flagState = *(uint64_t*)&((Struct_141543e90_RaceSexMenu_spFaceTintTexture_el_c*)((Struct_141543e90_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1730)[(int64_t)g_ConfigureIL_Execute_flag].unk00;
+    if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != flagState) {
+        g_BSGraphics_Renderer_Init_07b70_ptr_2 = flagState;
+        finalMask |= 2;
+        g_BSGraphics_Renderer_Init_07b70_index = finalMask;
     }
 
-    unsigned int f08 = g_BSGraphics_Renderer_Init_07b70_int;
+    unsigned int finalFlags = g_BSGraphics_Renderer_Init_07b70_int;
     if (g_BSGraphics_Renderer_Init_07b70_int_6 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_6 = 0;
-        f08 |= 2;
-        g_BSGraphics_Renderer_Init_07b70_int = f08;
+        finalFlags |= 2;
+        g_BSGraphics_Renderer_Init_07b70_int = finalFlags;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_21 != 1) {
         g_BSGraphics_Renderer_Init_07b70_int_21 = 1;
-        f08 |= 2;
-        g_BSGraphics_Renderer_Init_07b70_int = f08;
+        finalFlags |= 2;
+        g_BSGraphics_Renderer_Init_07b70_int = finalFlags;
     }
 
     BSImagespaceShader_Render_65090(self->unk00, 0);

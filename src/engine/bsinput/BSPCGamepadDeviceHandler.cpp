@@ -188,15 +188,16 @@ bool BSPCGamepadDeviceHandler::GetButtonNameFromID(int id, void* buttonName) {
 }
 
 // sub_140e11fb0  name: BSPCGamepadDeviceHandler::ClearInputState  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x8 of BSIInputDevice; the name our header has for it from CommonLib)
+// locals: src: GUESS (confidence: low) (named from their use)
 void BSPCGamepadDeviceHandler::ClearInputState() {
     SKD_FN(140e11fb0);
     BSPCGamepadDeviceHandler* a = (BSPCGamepadDeviceHandler*)this;
-    char* t1 = (char*)a->currentPCGamePadDelegate;
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
+    char* padTarget = (char*)a->currentPCGamePadDelegate;
+    if ((unsigned long long)(unsigned long long)(padTarget) == 0) {
         return;
     }
-    char* t2 = *(char**)(t1);
-    ((void (*)(char*))((const BSPCGamepadDeviceDelegate_vtbl*)t2)->ClearInputState)(t1);  // class: GUESS (confidence: medium) (read, not recorded)
+    char* table = *(char**)(padTarget);
+    ((void (*)(char*))((const BSPCGamepadDeviceDelegate_vtbl*)table)->ClearInputState)(padTarget);  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 

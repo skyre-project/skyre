@@ -66,6 +66,7 @@ struct ScrapBuf {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_141027690(const ImageDesc* img, unsigned int flags, IUnknownLike* frame, void* props) {
     if (!frame)
         return 0x80070057;
@@ -202,8 +203,8 @@ extern "C" int sub_141027690(const ImageDesc* img, unsigned int flags, IUnknownL
         converter.Reset();
     }
 
-    int hr2 = (*(int(__fastcall**)(void*))(frame->vtbl + 12))(frame);
-    if (hr2 < 0)
-        zero = hr2;
+    int commitResult = (*(int(__fastcall**)(void*))(frame->vtbl + 12))(frame);
+    if (commitResult < 0)
+        zero = commitResult;
     return zero;
 }

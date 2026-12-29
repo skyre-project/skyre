@@ -647,12 +647,13 @@ void TESObjectCELL::UpdatePhysicsTransforms(TESObjectCELL* visitRoot /* src: GUE
 }
 
 // sub_1402b79e0  name: TESObjectCELL::UpdateReferences  // src: GUESS (confidence: medium) (iterates child handle array at +0x40, prunes dead handles, calls per-ref update, called per cell fro)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void TESObjectCELL::UpdateReferences() {
     SKD_FN(1402b79e0);
     if (this) {
-        float f6 = fCellAppTime;
-        this->UpdateLightingAndProximity(f6);
-        f6 = fCellAppTime;
+        float appTime = fCellAppTime;
+        this->UpdateLightingAndProximity(appTime);
+        appTime = fCellAppTime;
         if (this->loadedData) {
             TagScope_1402b79e0 ts(((char**)__readgsqword(0x58))[g_tls_index]);
             unsigned count = this->loadedData->animatedRefs.size;  // src: GUESS (medium)
@@ -668,7 +669,7 @@ void TESObjectCELL::UpdateReferences() {
                         _InterlockedIncrement((volatile long*)&ref->unk28);
                         heldRef = (Struct_1402b79e0_heldRef*)ref;
                         refArg = (Struct_1402b79e0_heldRef*)ref;
-                        this->UpdateHandleListRef(f6, (void**)&refArg);
+                        this->UpdateHandleListRef(appTime, (void**)&refArg);
                         ++index;
                     } else {
                         LOADED_CELL_DATA* tmpTemplate = this->loadedData;  // src: GUESS (medium)
@@ -934,6 +935,7 @@ TESObjectLAND* TESObjectCELL::GetLand() {
 }
 
 // sub_1402da3d0  name: TESObjectCELL::AddMultiBoundRef  // src: LE_MAP (?AddMultiBoundRef@TESObjectCELL@@QAEPAVBSMultiBoundNode@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402da3d0: resolves or creates a portal/room node for a reference handle and registers it in the manager tables
 void* TESObjectCELL::GetOrCreateRoomForRef(unsigned* handlePtr, bool flag) {
     SKD_FN(1402da3d0);
@@ -1006,8 +1008,8 @@ void* TESObjectCELL::GetOrCreateRoomForRef(unsigned* handlePtr, bool flag) {
                         long long ex = ExtraDataList_GetRoomLightingTemplate(extraList);
                         TESObjectREFR* lref = (TESObjectREFR*)linkedRef.p;
                         if (ex && !ExtraDataList_GetRoomLightingTemplate((BaseExtraList*)&lref->extraList)) {
-                            BGSLightingTemplate* ex2 = (BGSLightingTemplate*)ExtraDataList_GetRoomLightingTemplate(extraList);
-                            ExtraDataList_SetRoomLightingTemplate((char*)&lref->extraList, ex2);
+                            BGSLightingTemplate* lightingTemplate = (BGSLightingTemplate*)ExtraDataList_GetRoomLightingTemplate(extraList);
+                            ExtraDataList_SetRoomLightingTemplate((char*)&lref->extraList, lightingTemplate);
                         }
                     }
                 }

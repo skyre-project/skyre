@@ -154,7 +154,7 @@ struct NiControllerSequence : public NiObject {
     SKD_METHOD float FindTextKeyTime(char* predicate /* src: GUESS (medium) */); // sub_140f56d70
     SKD_METHOD void GetObjectNameAt(unsigned int index /* src: GUESS (medium) */, char* outBuf /* src: GUESS (medium) */); // sub_140f56e50
     SKD_METHOD unsigned int AddInterpolator(char* refObj /* src: GUESS (medium) */, long long* src /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */); // sub_140f572c0
-    SKD_METHOD bool StoreTargets(NiNode* a2 /* src: GUESS (low) */); // sub_140f577c0
+    SKD_METHOD bool StoreTargets(NiNode* rootNode /* src: GUESS (low) */); // sub_140f577c0
     SKD_METHOD void ClearTargets(void* unusedArg /* src: GUESS (low) */);     // sub_140f57cb0
     SKD_METHOD bool StartBlend(NiControllerSequence* target /* src: GUESS (low) */, float duration /* src: GUESS (low) */, const char* name /* src: GUESS (medium) */, unsigned char defaultIdx /* src: GUESS (low) */, float initialOffset /* src: GUESS (low) */, float easeIn /* src: GUESS (low) */, NiControllerSequence* extra /* src: GUESS (low) */);            // sub_140f57fc0
     SKD_METHOD void PopulatePoseSequence(NiControllerSequence* dst /* src: GUESS (medium) */, void* unkArg3 /* src: GUESS (low) */, void* unkArg4 /* src: GUESS (low) */, char clearFirst /* src: GUESS (medium) */); // sub_140f58510
@@ -171,7 +171,7 @@ struct NiControllerSequence : public NiObject {
     static SKD_METHOD __int64 CreateSequenceFromFile_140f55750(NiStream* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (high) */, volatile long** smartPtr /* src: GUESS (medium) */); // sub_140f55750
     static SKD_METHOD unsigned char CreateAllSequencesFromFile(const char* path /* src: GUESS (high) */, long long extra /* src: GUESS (low) */); // sub_140f55880
     static SKD_METHOD void ConvertOldSequence(void* src__p, void* outRef__p); // sub_140f55b20
-    SKD_METHOD void SetPhase(float value /* src: GUESS (low) */, bool a3); // sub_140f55d90
+    SKD_METHOD void SetPhase(float value /* src: GUESS (low) */, bool updateEntries /* src: GUESS (medium) */); // sub_140f55d90
     SKD_METHOD unsigned int AddInterpolator_140f55e10(void* extra__p, void* slotSrc0__p, void* slotSrc1__p, void* slotSrc2__p, void* slotSrc3__p, void* slotSrc4__p); // sub_140f55e10
     SKD_METHOD void CompactArray();                     // sub_140f56160
     SKD_METHOD float GetKeyTimeAtDivFreq(char* kTextKey /* name src: FO4_PDB */); // sub_140f56e10
@@ -181,7 +181,7 @@ struct NiControllerSequence : public NiObject {
     SKD_METHOD long long ChangeBlendInterpolator(NiObjectNET* root /* src: GUESS (low) */); // sub_140f59050
     SKD_METHOD void DetachInterpolators();              // sub_140f59be0
     SKD_METHOD bool ConvertOldNameControllerPair(const char* text /* src: GUESS (medium) */, void* source__p); // sub_140f59c40
-    SKD_METHOD bool VerifyDependencies(NiControllerSequence* a2); // sub_140f5a030
+    SKD_METHOD bool VerifyDependencies(NiControllerSequence* otherSequence /* src: GUESS (high) */); // sub_140f5a030
     SKD_METHOD void SetArraySize(unsigned int newCount /* src: GUESS (high) */); // sub_140f56640
     SKD_METHOD void SortByBlendInterpolator();          // sub_140f594b0
     SKD_METHOD char ReallocateArrays();                 // sub_140f5a200

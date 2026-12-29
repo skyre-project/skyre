@@ -44,7 +44,7 @@ struct BSSystemFileStorage : public BSStorage {
     uint32_t pad34;                           // 34  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Construct(void* a2 /* src: GUESS (low) */, unsigned mode /* src: GUESS (medium) */, unsigned a4 /* src: GUESS (low) */);           // sub_140ec3260
+    SKD_METHOD void* Construct(void* path /* src: GUESS (low) */, unsigned mode /* src: GUESS (medium) */, unsigned openMode /* src: GUESS (low) */);           // sub_140ec3260
     SKD_METHOD void Destruct();                         // sub_140ec32f0
     SKD_METHOD BSSystemFileStorage* DeletingDtor(unsigned flags);       // sub_140ec3820
     SKD_METHOD int RefreshFileAttributes(long long* out /* src: GUESS (medium) */); // sub_140ec33a0

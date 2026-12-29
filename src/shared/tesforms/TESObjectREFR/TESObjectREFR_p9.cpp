@@ -1294,26 +1294,28 @@ void TESObjectREFR::ClearElementArray() {
 }
 
 // sub_1402df5d0  name: TESObjectREFR::SortsBeforeRef  // src: FO4_PDB (?SortsBeforeRef@TESObjectREFR@@QEAA_NPEAV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 9.9)
-// sub_1402df5d0 -- if (p2) { f1 = p1->+0x40 ? sub_140277a80(p1->+0x40) : 1.0f; _finite/_isnan probe;
-// f2 = p2->+0x40 ? sub_140277a80(p2->+0x40) : 1.0f; same probe } ; return true. (Result is always true.)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1402df5d0 -- if (p2) { firstExtent = p1->+0x40 ? sub_140277a80(p1->+0x40) : 1.0f; _finite/_isnan probe;
+// secondExtent = p2->+0x40 ? sub_140277a80(p2->+0x40) : 1.0f; same probe } ; return true. (Result is always true.)
 bool TESObjectREFR::SortsBeforeRef(TESObjectREFR* ref2 /* src: GUESS (high) */) {
     SKD_FN(1402df5d0);
     if (!ref2)
         return true;
-    float f1 = 1.0f;
+    float firstExtent = 1.0f;
     if (this->data.objectReference)
-        f1 = this->data.objectReference->GetBoundRadius();
-    if (_finite(f1))
-        _isnan(f1);
-    float f2 = 1.0f;
+        firstExtent = this->data.objectReference->GetBoundRadius();
+    if (_finite(firstExtent))
+        _isnan(firstExtent);
+    float secondExtent = 1.0f;
     if (ref2->data.objectReference)
-        f2 = ref2->data.objectReference->GetBoundRadius();
-    if (_finite(f2))
-        _isnan(f2);
+        secondExtent = ref2->data.objectReference->GetBoundRadius();
+    if (_finite(secondExtent))
+        _isnan(secondExtent);
     return true;
 }
 
 // sub_1402e0660  name: TESObjectREFR::SayForceGoodbyeGreetingToPlayer  // src: FO4_PDB (order: between 1402e02d0 and 1402e0870; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 567, here 516)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402e0660: refresh object state on a1/a2 (conditional subcalls), then tail-calls sub_1401e5f10.
 char TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* ctx /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(1402e0660);
@@ -1351,25 +1353,26 @@ char TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* ctx /* src: GUESS 
             DialogueItem* newDialogueItem = ctx->CreateDialogueItem((Actor*)this, 0, 0, 0, 0);  // src: GUESS (medium) (TESTopic::CreateDialogueItem result)
             if (newDialogueItem)
                 this->SetSayToTopicInfo(newDialogueItem);
-            // splitlocal_fix: retail stack record rsp+0x40..0x45 {v17 +0x0, v18 +0x4} as ONE object (were separate locals)
+            // splitlocal_fix: retail stack record rsp+0x40..0x45 {speakerSlot +0x0, speakerTalking +0x4} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v17[0x0 + 0x10];
             using slf_v17_t0 = int;
-            slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
-            static_assert(sizeof(slf_v17_t0) <= 0x4, "splitlocal_fix: v17 overruns its retail slot");
+            slf_v17_t0& speakerSlot = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
+            static_assert(sizeof(slf_v17_t0) <= 0x4, "splitlocal_fix: speakerSlot overruns its retail slot");
             using slf_v17_t1 = char;
-            slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x4);
-            static_assert(sizeof(slf_v17_t1) <= 0x1, "splitlocal_fix: v18 overruns its retail slot");
-            v17 = -1;
-            v18 = 0;
-            int& v19 = *reinterpret_cast<int*>(slf_v17 + 0x8);  // recneighbour: retail BSSoundHandle state field (+0x8) of the record, was a separate local
-            v19 = 0;
-            TESObjectREFR_VoiceSoundFunction(this, &v17, ctx, g_pPlayer, 0);
+            slf_v17_t1& speakerTalking = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x4);
+            static_assert(sizeof(slf_v17_t1) <= 0x1, "splitlocal_fix: speakerTalking overruns its retail slot");
+            speakerSlot = -1;
+            speakerTalking = 0;
+            int& queueIndex = *reinterpret_cast<int*>(slf_v17 + 0x8);  // recneighbour: retail BSSoundHandle state field (+0x8) of the record, was a separate local
+            queueIndex = 0;
+            TESObjectREFR_VoiceSoundFunction(this, &speakerSlot, ctx, g_pPlayer, 0);
         }
     }
     return TESForm_SetHasSpokenFlag(this, true);
 }
 
 // sub_1402e1810  name: TESObjectREFR::SaveHavokData  // src: LE_MAP (?SaveHavokData@TESObjectREFR@@QAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402e1810 -- serialise per-reference flag record (and two floats when flag 0x10) to a stream
 void TESObjectREFR::SaveHavokData(BGSSaveGameBuffer* stream) {
     SKD_FN(1402e1810);
@@ -1397,10 +1400,10 @@ void TESObjectREFR::SaveHavokData(BGSSaveGameBuffer* stream) {
         TESObjectREFR* actorRef = 0;  // src: GUESS (low)
         if (this->formType == 0x3e) actorRef = this;
         if (r->flags & 0x10) {
-            float f1 = ((Struct_1402e1810_actorRef*)(Actor_GetCharController(actorRef)))->unk24C;  // src: GUESS (low)
-            float f2 = ((Struct_1402e1810_actorRef*)(Actor_GetCharController(actorRef)))->unk250;  // src: GUESS (low)
-            BGSSaveGameBuffer_SaveDataEndian(stream, &f1, 4, 4, 0);
-            BGSSaveGameBuffer_SaveDataEndian(stream, &f2, 4, 4, 0);
+            float offsetX = ((Struct_1402e1810_actorRef*)(Actor_GetCharController(actorRef)))->unk24C;  // src: GUESS (low)
+            float offsetY = ((Struct_1402e1810_actorRef*)(Actor_GetCharController(actorRef)))->unk250;  // src: GUESS (low)
+            BGSSaveGameBuffer_SaveDataEndian(stream, &offsetX, 4, 4, 0);
+            BGSSaveGameBuffer_SaveDataEndian(stream, &offsetY, 4, 4, 0);
         }
         Ctx c;  // src: GUESS (medium)
         c.k = 0x13;
@@ -1658,11 +1661,11 @@ void* TESObjectREFR::SetSpellEffectLight(NiPointLight* refHandle /* src: GUESS (
 
 // sub_1402f59b0  name: TESObjectREFR::FindOverlappedCells  // src: FO4_PDB (order: between 1402f58a0 and 1402f60c0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 691, here 781)
 // sub_1402f59b0: collects loaded cells from a worldspace cell map within an object's bounding radius
-void TESObjectREFR::FindOverlappedCells(clib::BSScrapArray<void>* a2) {
+void TESObjectREFR::FindOverlappedCells(clib::BSScrapArray<void>* outList /* src: GUESS (medium) */) {
     SKD_FN(1402f59b0);
     TESObjectREFR* const self_ = this;
-    if (a2->data != nullptr) {
-        a2->size = 0;
+    if (outList->data != nullptr) {
+        outList->size = 0;
     }
 
     Struct_1402f59b0_ws* ws = (Struct_1402f59b0_ws*)*(char**)&self_->parentCell;
@@ -1699,11 +1702,11 @@ void TESObjectREFR::FindOverlappedCells(clib::BSScrapArray<void>* a2) {
     int maxY = (int)FloorToFloat(posY + radius) >> 12;
 
     {
-        ScrapAllocFunctor fn(((char*)a2));
+        ScrapAllocFunctor fn(((char*)outList));
         BSTArrayBase_SetAllocSize(
-            &a2->size,
+            &outList->size,
             &fn.base.vftable,
-            a2->capacity,
+            outList->capacity,
             (maxX - minX) * (maxY - minY),
             8);
     }
@@ -1738,14 +1741,14 @@ void TESObjectREFR::FindOverlappedCells(clib::BSScrapArray<void>* a2) {
                     }
 
                     if (foundCell && (((foundCell->unk10 >> 3) & 1) != 0 || tls_5d8 != 0)) {
-                        ScrapAllocFunctor fn(((char*)a2));
+                        ScrapAllocFunctor fn(((char*)outList));
                         unsigned idx = BSTArrayBase_AddUninitialized(
-                            &a2->size,
+                            &outList->size,
                             &fn.base,
-                            a2->capacity,
+                            outList->capacity,
                             8);
                         if (idx != 0xFFFFFFFFu) {
-                            ((char**)a2->data)[idx] = (char*)foundCell;
+                            ((char**)outList->data)[idx] = (char*)foundCell;
                         }
                     }
                     ++curY;
@@ -1769,16 +1772,17 @@ bool TESObjectREFR::GetEditorDead() {
 }
 
 // sub_1402e3dc0  name: TESObjectREFR::GetObstacle  // src: COMMONLIB (vtable slot 0x1d: bool GetObstacle() const override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402e3dc0 -- TESObjectREFR: tail-forward to the base form's virtual slot 0x1d (+0xe8) with the remaining arguments
 // (rdx/r8/r9) passed through untouched; 0 without a base.
 char TESObjectREFR::GetObstacle(void* arg2__p, void* arg3__p, void* arg4__p) {
     SKD_FN(1402e3dc0);
-    Opaque_1402e3dc0_arg2* arg2 /* src: GUESS (low) */ = (Opaque_1402e3dc0_arg2*)arg2__p;
-    Opaque_1402e3dc0_arg3* arg3 /* src: GUESS (low) */ = (Opaque_1402e3dc0_arg3*)arg3__p;
-    Opaque_1402e3dc0_arg4* arg4 /* src: GUESS (low) */ = (Opaque_1402e3dc0_arg4*)arg4__p;
+    Opaque_1402e3dc0_arg2* queryFirst /* src: GUESS (low) */ = (Opaque_1402e3dc0_arg2*)arg2__p;
+    Opaque_1402e3dc0_arg3* querySecond /* src: GUESS (low) */ = (Opaque_1402e3dc0_arg3*)arg3__p;
+    Opaque_1402e3dc0_arg4* queryThird /* src: GUESS (low) */ = (Opaque_1402e3dc0_arg4*)arg4__p;
     TESBoundObject* baseForm = this->data.objectReference;  // src: GUESS (high) base form pointer at +0x40 (header types this as OBJ_REFR data)
     if (!baseForm) return 0;
-    return ((char (*)(char*, void*, void*, void*))(*(const TESForm_vtbl**)((char*)baseForm))->GetObstacle)((char*)baseForm, arg2, arg3, arg4);  // class: RECORDED (receiver seen in the original game)
+    return ((char (*)(char*, void*, void*, void*))(*(const TESForm_vtbl**)((char*)baseForm))->GetObstacle)((char*)baseForm, queryFirst, querySecond, queryThird);  // class: RECORDED (receiver seen in the original game)
 }
 
 // sub_1402e4f00  name: TESObjectREFR::IsPromoted  // src: FO4_PDB (order: between 1402e48c0 and 1402e5060; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 93, here 109)
@@ -1949,10 +1953,10 @@ finish:
 
 // sub_1401e64c0  name: TESObjectREFR::SetLoadStateFlag  // src: GUESS (confidence: low) (sets or clears bit 0x2000 at +0x10; only callers are LoadGame and Revert)
 // Sets or clears bit 13 of the flags field at +0x10.
-void TESObjectREFR::SetLoadStateFlag(bool a2) {
+void TESObjectREFR::SetLoadStateFlag(bool isActive /* src: GUESS (high) */) {
     SKD_FN(1401e64c0);
     unsigned int* flags = &this->formFlags;
-    if (a2)
+    if (isActive)
         *flags |= 0x2000u;
     else
         *flags &= ~0x2000u;
@@ -2111,13 +2115,14 @@ void TESObjectREFR::SetPositionY(float y /* src: GUESS (medium) */) {
 }
 
 // sub_1402f40a0  name: TESObjectREFR::GetDistanceFromPoint  // src: FO4_PDB (order: between 1402f4060 and 1402f41e0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 62, here 57)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1402f40a0: Euclidean distance between point at (rcx + 0x54) and point at rdx
-float TESObjectREFR::GetDistanceFromPoint(const float* a2) {
+float TESObjectREFR::GetDistanceFromPoint(const float* targetVector /* src: GUESS (high) */) {
     SKD_FN(1402f40a0);
-    const float* a1 = (const float*)this;
-    float dx = a2[0] - a1[0x15];
-    float dy = a2[1] - a1[0x16];
-    float dz = a2[2] - a1[0x17];
+    const float* ownVector = (const float*)this;
+    float dx = targetVector[0] - ownVector[0x15];
+    float dy = targetVector[1] - ownVector[0x16];
+    float dz = targetVector[2] - ownVector[0x17];
     return sqrtf((dy * dy + dx * dx) + dz * dz);
 }
 

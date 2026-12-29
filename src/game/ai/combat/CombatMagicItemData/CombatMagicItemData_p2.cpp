@@ -43,23 +43,24 @@ struct RefGuard {
 }
 
 // sub_140832b20  name: CombatMagicItemData::GatherData  // src: FO4_PDB (CombatMagicItemData::GatherData, tufill sim 0.79)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool CombatMagicItemData::GatherData() {
     SKD_FN(140832b20);
     Struct_140832b20* s = this->combatController;  // src: GUESS (low) (sub-object at unk18)
-    Handle h1;  // src: GUESS (low) (handle pair for first slot)
+    Handle attackerHandle;  // src: GUESS (low) (handle pair for first slot)
     if (s->unkC8) {
-        h1.p = (char*)s->unkD0;
-        h1.id = 0;
+        attackerHandle.p = (char*)s->unkD0;
+        attackerHandle.id = 0;
     } else {
-        h1.id = s->unk28;
-        h1.p = 0;
+        attackerHandle.id = s->unk28;
+        attackerHandle.p = 0;
     }
-    char* res1 = 0;  // src: GUESS (low) (object resolved from handle h1)
-    if (h1.id)
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1.id, &res1);
+    char* res1 = 0;  // src: GUESS (low) (object resolved from handle attackerHandle)
+    if (attackerHandle.id)
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&attackerHandle.id, &res1);
     {
         RefGuard g1(res1);  // src: GUESS (medium) (scope guard releasing the old res1 reference)
-        char* now = h1.id ? res1 : h1.p;
+        char* now = attackerHandle.id ? res1 : attackerHandle.p;
         char* cur = (char*)this->attacker;  // src: GUESS (medium) (previous value of slot unk20)
         if (cur != now) {
             if (now)
@@ -71,21 +72,21 @@ bool CombatMagicItemData::GatherData() {
     }
 
     s = this->combatController;
-    Handle h2;  // src: GUESS (low) (handle pair for second slot)
+    Handle targetHandle;  // src: GUESS (low) (handle pair for second slot)
     if (s->unkC8) {
-        h2.p = (char*)s->unkD8;
-        h2.id = 0;
+        targetHandle.p = (char*)s->unkD8;
+        targetHandle.id = 0;
     } else {
-        h2.id = s->unk2C;
-        h2.p = 0;
+        targetHandle.id = s->unk2C;
+        targetHandle.p = 0;
     }
-    char* res2 = 0;  // src: GUESS (low) (object resolved from handle h2)
-    if (h2.id)
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2.id, &res2);
+    char* res2 = 0;  // src: GUESS (low) (object resolved from handle targetHandle)
+    if (targetHandle.id)
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetHandle.id, &res2);
     {
         RefGuard g2(res2);  // src: GUESS (medium) (scope guard releasing the old res2 reference)
         char* cur = (char*)this->target;  // src: GUESS (medium) (previous value of slot unk28)
-        char* now = h2.id ? res2 : h2.p;
+        char* now = targetHandle.id ? res2 : targetHandle.p;
         if (cur != now) {
             if (now)
                 add_ref(now);

@@ -506,8 +506,9 @@ void BGSProcedureDialogueActivateExecState::SaveGame(BGSSaveGameBuffer* buf /* s
 }
 
 // sub_1404634d0  name: BGSProcedureDialogueActivateExecState::LoadGame  // src: LE_MAP (?LoadGame@BGSProcedureDialogueActivateExecState@@UAEXPAVBGSLoadFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x7 of BGSProcedureDialogueActivateExecState)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404634d0: deserializes package/procedure data, actor handle, conditions, and target ref
-void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, CustomActorPackageData* arg3 /* src: GUESS (low) */) {
+void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, CustomActorPackageData* packageData /* src: GUESS (low) */) {
     SKD_FN(1404634d0);
     char hasFirst = 0;  // src: GUESS (medium)
     char hasSecond = 0;  // src: GUESS (medium)
@@ -515,17 +516,17 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
 
     stream->LoadDataEndian(&hasFirst, 1);
     if (hasFirst) {
-        FixedStr s1;  // src: GUESS (medium)
-        stream->LoadStringA_140637c30(&s1.data);
+        FixedStr waitKey;  // src: GUESS (medium)
+        stream->LoadStringA_140637c30(&waitKey.data);
         IAIWorldLocation* obj1 = 0;  // src: GUESS (medium)
         Struct_1404634d0_mgr* mgr = (Struct_1404634d0_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
         unsigned int hash1;  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(&hash1, s1.data);
+        BSCRC32_CRC_8Bytes(&hash1, waitKey.data);
         char* table = mgr->unk1A0;  // src: GUESS (medium)
         if (table) {
             u64* entry = (u64*)(table + 0x18ULL * (hash1 & (mgr->unk0C - 1)));  // src: GUESS (medium)
             if (entry[2]) {
-                while (entry[0] != s1.data) {
+                while (entry[0] != waitKey.data) {
                     entry = (u64*)entry[2];
                     if (entry == (u64*)mgr->unk18)
                         goto done1;
@@ -542,17 +543,17 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
 
     stream->LoadDataEndian(&hasSecond, 1);
     if (hasSecond) {
-        FixedStr s2;  // src: GUESS (medium)
-        stream->LoadStringA_140637c30(&s2.data);
+        FixedStr targetKey;  // src: GUESS (medium)
+        stream->LoadStringA_140637c30(&targetKey.data);
         void* obj2 = 0;  // src: GUESS (medium)
         Struct_1404634d0_mgr* mgr = (Struct_1404634d0_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
         unsigned int hash2;  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(&hash2, s2.data);
+        BSCRC32_CRC_8Bytes(&hash2, targetKey.data);
         char* table = mgr->unk1A0;  // src: GUESS (medium)
         if (table) {
             u64* entry = (u64*)(table + 0x18ULL * (hash2 & (mgr->unk0C - 1)));  // src: GUESS (medium)
             if (entry[2]) {
-                while (entry[0] != s2.data) {
+                while (entry[0] != targetKey.data) {
                     entry = (u64*)entry[2];
                     if (entry == (u64*)mgr->unk18)
                         goto done2;
@@ -591,7 +592,7 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
         if (fac3)
             obj3 = (*(void* (**)(u64))(*(u64*)fac3 + 8))(fac3);
         this->dialogueExecState = obj3;
-        (*(void (**)(void*, char*, void*))(*(u64*)obj3 + 0x38))(obj3, (char*)stream, arg3);
+        (*(void (**)(void*, char*, void*))(*(u64*)obj3 + 0x38))(obj3, (char*)stream, packageData);
     }
 
     stream->LoadDataEndian(&this->headTrackTarget, 1);
@@ -629,6 +630,7 @@ BGSProcedureDialogueActivateExecState* BGSProcedureDialogueActivateExecState::De
 }
 
 // sub_140463800  name: BGSProcedureDialogueActivateExecState::ProcessHigh  // src: FO4_PDB (order: between 1404634d0 and 1404642d0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2401, here 2192)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140463800: package procedure update for "talk to / force-greet a target" (called by sub_140463150 while the
 // actor's sub_1406af250 state is 0 or 1): a1 = procedure state {+8 location getter, +0x10 target filter, +0x18 path
 // request, +0x20 target handle, +0x24 timer, +0x28 16 bytes copied to the dialogue item, +0x38 running item,
@@ -650,19 +652,19 @@ BGSProcedureDialogueActivateExecState* BGSProcedureDialogueActivateExecState::De
 // Promoted from draft fk06 (which already followed the asm at these points).
 void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS (high) */) {
     SKD_FN(140463800);
-    Struct_140463800* v4 = (Struct_140463800*)*ctx;  // src: GUESS (low) holder read from procedure context
-    Actor* actor = (Actor*)(v4->unk00);  // src: GUESS (medium) actor object
+    Struct_140463800* procContext = (Struct_140463800*)*ctx;  // src: GUESS (low) holder read from procedure context
+    Actor* actor = (Actor*)(procContext->unk00);  // src: GUESS (medium) actor object
     if (!actor->currentProcess)
         return;
 
-    Struct_140461e60* v6 = (Struct_140461e60*)this->dialogueExecState;
-    if (v6) {
+    Struct_140461e60* execState = (Struct_140461e60*)this->dialogueExecState;
+    if (execState) {
         SubArg arg;
-        arg.p0 = v4;
-        arg.p1 = v6;
+        arg.p0 = procContext;
+        arg.p1 = execState;
         arg.w = 0;
         arg.b = 0;
-        sub_140461e60((char*)v6, (void**)&arg);
+        sub_140461e60((char*)execState, (void**)&arg);
         if ((uint8_t)arg.w) {
             ((void (*)(char* a1))BGSProcessContext_SetNodeSucceeded)((char*)ctx);
         }
@@ -685,23 +687,23 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
     }
 
     if (((char*)target) == TESObjectREFR_pPlayerRefr) {
-        ReqRef r49;
-        Actor_GetCurrentPathingRequest(actor, &r49.p);
+        ReqRef currentRequest;
+        Actor_GetCurrentPathingRequest(actor, &currentRequest.p);
         char* curReq = (char*)this->pathRequest;
-        bool v9;
+        bool isPathDone;
         bool needMove = false;
-        if (!curReq || (curReq == r49.p && Actor_IsPathingComplete(actor))) {
-            v9 = true;
+        if (!curReq || (curReq == currentRequest.p && Actor_IsPathingComplete(actor))) {
+            isPathDone = true;
         } else {
-            v9 = false;
+            isPathDone = false;
             if (!Actor_DidPathingFail(actor)) {
                 Vec3 pos;
                 pos.x = NiPoint3_INFINITY_POINT3;
                 pos.y = g_ConstructElem34Range_float;
                 pos.z = g_ConstructElem34Range_float_2;
                 Actor_GetCurrentPathfindingGoal_a6ff0(actor, &pos);
-                char* c8 = (char*)this->waitLocation;
-                float* targetPos = (float*)((IAIWorldLocation*)c8)->GetLocationCoord();
+                char* waitSpot = (char*)this->waitLocation;
+                float* targetPos = (float*)((IAIWorldLocation*)waitSpot)->GetLocationCoord();
                 pos.x -= targetPos[0];
                 pos.y -= targetPos[1];
                 float dz = pos.z - targetPos[2];
@@ -714,20 +716,20 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
         }
 
         if (!needMove) {
-            char* c8 = (char*)this->waitLocation;
-            if (!c8 || ((IAIWorldLocation*)c8)->IsRefAt(actor)) {
-                if (v9) {
-                    char* c10 = (char*)this->targetTriggerLocation;
-                    if (!c10 || ((IAIWorldLocation*)c10)->IsRefAt(target)) {
+            char* waitSpot = (char*)this->waitLocation;
+            if (!waitSpot || ((IAIWorldLocation*)waitSpot)->IsRefAt(actor)) {
+                if (isPathDone) {
+                    char* targetSpot = (char*)this->targetTriggerLocation;
+                    if (!targetSpot || ((IAIWorldLocation*)targetSpot)->IsRefAt(target)) {
                         if (this->headTrackTarget) {
                             float t = kFloat_Neg1;
                             if ((target->actorState1.lifeState & 0x3C000) == 0) {
-                                Vec3 p1 = {actor->data.location.x, actor->data.location.y, actor->data.location.z};
-                                Actor_RequestRotate_a5bf0(target, &p1.x, t);
+                                Vec3 actorPos = {actor->data.location.x, actor->data.location.y, actor->data.location.z};
+                                Actor_RequestRotate_a5bf0(target, &actorPos.x, t);
                             }
                             if ((actor->actorState1.lifeState & 0x3C000) == 0) {
-                                Vec3 p2 = {target->data.location.x, target->data.location.y, target->data.location.z};
-                                Actor_RequestRotate_a5bf0(actor, &p2.x, t);
+                                Vec3 targetLoc = {target->data.location.x, target->data.location.y, target->data.location.z};
+                                Actor_RequestRotate_a5bf0(actor, &targetLoc.x, t);
                             }
                         }
                         Opaque_140463800_mgr* mgr = (Opaque_140463800_mgr*)sub_14045adc0();
@@ -742,8 +744,8 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                             unsigned* hRes = ((Actor*)actor)->GetActorHandle(&tmpHandle);
                             ((Struct_140463800_dialogueExecState*)this->dialogueExecState)->initiatingActorHandle = *hRes;
                             ((Struct_140463800_dialogueExecState*)this->dialogueExecState)->unk10 = *targetHandle;
-                            Struct_140463800_c38* c38 = (Struct_140463800_c38*)this->dialogueExecState;
-                            _mm_storeu_ps(&c38->unk18, _mm_loadu_ps((const float*)&this->topicSelection[0]));
+                            Struct_140463800_c38* dialogueView = (Struct_140463800_c38*)this->dialogueExecState;
+                            _mm_storeu_ps(&dialogueView->unk18, _mm_loadu_ps((const float*)&this->topicSelection[0]));
                         }
                     }
                 }
@@ -760,25 +762,25 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
             void* mem = MemoryManager_Allocate_0b9f0(0x100);
             Request* req = mem ? BSPathingRequest_ctor((Request*)mem) : nullptr;
             {
-                ReqRef r42;
-                r42.p = (char*)req;
+                ReqRef newRequest;
+                newRequest.p = (char*)req;
                 if (req) {
                     _InterlockedIncrement((volatile long*)((Struct_140463800_req*)req)->unk08);
                 }
-                Pathing* g208 = Pathing_pInstance;
-                char* c8 = (char*)this->waitLocation;
-                u64 vtbl = *(u64*)c8;
-                TESWorldSpace* argE = (TESWorldSpace*)((void* (*)(char*))(*(const IAIWorldLocation_vtbl**)c8)->GetWorldSpace)(c8);  // class: GUESS (confidence: medium) (read, not recorded)
-                TESObjectCELL* argD = (TESObjectCELL*)(((void* (*)(char*))((const IAIWorldLocation_vtbl*)vtbl)->GetParentCell)(c8));  // class: GUESS (confidence: medium) (read, not recorded)
-                Opaque_140463800_argC* argC = (Opaque_140463800_argC*)((IAIWorldLocation*)c8)->GetLocationCoord();
-                TempPathObj v61;
-                g208->MakePathingLocation(v61.buf, argC, argD, argE);
+                Pathing* pathing = Pathing_pInstance;
+                char* waitSpot = (char*)this->waitLocation;
+                u64 vtbl = *(u64*)waitSpot;
+                TESWorldSpace* argE = (TESWorldSpace*)((void* (*)(char*))(*(const IAIWorldLocation_vtbl**)waitSpot)->GetWorldSpace)(waitSpot);  // class: GUESS (confidence: medium) (read, not recorded)
+                TESObjectCELL* argD = (TESObjectCELL*)(((void* (*)(char*))((const IAIWorldLocation_vtbl*)vtbl)->GetParentCell)(waitSpot));  // class: GUESS (confidence: medium) (read, not recorded)
+                Opaque_140463800_argC* argC = (Opaque_140463800_argC*)((IAIWorldLocation*)waitSpot)->GetLocationCoord();
+                TempPathObj pathLocation;
+                pathing->MakePathingLocation(pathLocation.buf, argC, argD, argE);
                 IAIWorldLocation* c8_2 = this->waitLocation;
-                float f50 = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)c8_2)->GetRadius)((char*)c8_2);  // class: GUESS (confidence: medium) (read, not recorded)
-                actor->BuildRequest(&r42.p, (Struct_1411b6f20*)v61.buf, f50, nullptr);
-                r42.p[0x83] = (r42.p[0x83] & 0xFE) | 2;
-                BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(r42.p, target->formID);
-                Actor_SetPathfindingGoal_a56b0(actor, &r42.p);
+                float waitRadius = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)c8_2)->GetRadius)((char*)c8_2);  // class: GUESS (confidence: medium) (read, not recorded)
+                actor->BuildRequest(&newRequest.p, (Struct_1411b6f20*)pathLocation.buf, waitRadius, nullptr);
+                newRequest.p[0x83] = (newRequest.p[0x83] & 0xFE) | 2;
+                BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(newRequest.p, target->formID);
+                Actor_SetPathfindingGoal_a56b0(actor, &newRequest.p);
             }
             *tlsSlot = oldTag;
         }
@@ -795,11 +797,11 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
         }
         this->sceneRequested = 1;
         pkg->unkB2 = 1;
-        float v25 = fAIDialogueDistance;
+        float dialogueDistance = fAIDialogueDistance;
         bool tooFar;
         if (Actor_IsPathingComplete(actor) || Actor_DidPathingFail(actor)) {
             float d = actor->GetDistanceSqFromReference(target, false, false);
-            tooFar = d > (v25 * v25);
+            tooFar = d > (dialogueDistance * dialogueDistance);
         } else {
             Vec3 pos;
             pos.x = NiPoint3_INFINITY_POINT3;
@@ -824,11 +826,11 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                 PathingRequest* req = (PathingRequest*)(mem ? PathingRequest_ctor_e3260((void**)mem) : nullptr);
                 BSTSmartPointer_assign_sub(&this->pathRequest, req);
                 {
-                    TempPathObj v62;
-                    Pathing_MakePathingLocation_d71a0((Self*)Pathing_pInstance, (T*)v62.buf, target);
-                    actor->BuildRequest(&this->pathRequest, (Struct_1411b6f20*)v62.buf, v25, nullptr);
-                    BSPathingRequest* r18 = (BSPathingRequest*)this->pathRequest;
-                    r18->goal.location.clientData = ((char)r18->goal.location.clientData & 0xFE) | 2;
+                    TempPathObj targetPathLocation;
+                    Pathing_MakePathingLocation_d71a0((Self*)Pathing_pInstance, (T*)targetPathLocation.buf, target);
+                    actor->BuildRequest(&this->pathRequest, (Struct_1411b6f20*)targetPathLocation.buf, dialogueDistance, nullptr);
+                    BSPathingRequest* activeRequest = (BSPathingRequest*)this->pathRequest;
+                    activeRequest->goal.location.clientData = ((char)activeRequest->goal.location.clientData & 0xFE) | 2;
                     BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor((char*)this->pathRequest, target->formID);
                     Actor_SetPathfindingGoal_a56b0(actor, (char**)&this->pathRequest);
                 }
@@ -841,49 +843,49 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
             return;
 
         if (((char*)target) != (char*)actor) {
-            Vec3 p1 = {actor->data.location.x, actor->data.location.y, actor->data.location.z};
+            Vec3 actorPos = {actor->data.location.x, actor->data.location.y, actor->data.location.z};
             float t = kFloat_Neg1;
-            Actor_RequestRotate_a5bf0(target, &p1.x, t);
-            Vec3 p2 = {target->data.location.x, target->data.location.y, target->data.location.z};
-            Actor_RequestRotate_a5bf0(actor, &p2.x, t);
+            Actor_RequestRotate_a5bf0(target, &actorPos.x, t);
+            Vec3 targetLoc = {target->data.location.x, target->data.location.y, target->data.location.z};
+            Actor_RequestRotate_a5bf0(actor, &targetLoc.x, t);
         }
         pkg->unkB2 = 0;
         this->scenePlaying = 1;
     } else {
         if (this->sceneRequested) {
-            HandleRef h50;
-            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(targetHandle, &h50.p);
-            Actor* v34 = (Actor*)(h50.p);
-            if (v34) {
-                TESPackage* v35 = (TESPackage*)Actor_GetCurrentPackage_a15c0((char*)v34);
-                if (v35 && ((v35->packData.packFlags >> 5) & 1)) {
-                    v34->EndInterruptPackage(0);
+            HandleRef targetRef;
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(targetHandle, &targetRef.p);
+            Actor* talkPartner = (Actor*)(targetRef.p);
+            if (talkPartner) {
+                TESPackage* partnerPackage = (TESPackage*)Actor_GetCurrentPackage_a15c0((char*)talkPartner);
+                if (partnerPackage && ((partnerPackage->packData.packFlags >> 5) & 1)) {
+                    talkPartner->EndInterruptPackage(0);
                 }
             }
             ((void (*)(char* a1))BGSProcessContext_SetNodeSucceeded)((char*)ctx);
             return;
         }
 
-        float v36 = this->aiSocialTimerToWaitForEvent;
-        if (v36 >= 0.0f) {
-            float v39 = v36 - appTimer_2;
-            this->aiSocialTimerToWaitForEvent = v39;
-            if (v39 <= 0.0f) {
+        float socialTimer = this->aiSocialTimerToWaitForEvent;
+        if (socialTimer >= 0.0f) {
+            float remainingTime = socialTimer - appTimer_2;
+            this->aiSocialTimerToWaitForEvent = remainingTime;
+            if (remainingTime <= 0.0f) {
                 BGSProcessContext_SetNodeFailed((char*)ctx);
             }
             return;
         }
 
-        BGSLocation* v37 = actor->GetCurrentLocation();
-        long long v60[2];
-        ((long long* (*)(long long* s, BGSLocation* a, TESObjectREFR* o1, TESObjectREFR* o2))BGSDialogueEvent_ctor)(v60, v37, actor, target);
-        BGSStoryEventManager* v38 = (BGSStoryEventManager*)BGSStoryEventManager_func();
-        v38->AddEvent_Impl(BGSDialogueEvent_uiIndex, v60);
+        BGSLocation* currentLocation = actor->GetCurrentLocation();
+        long long eventData[2];
+        ((long long* (*)(long long* s, BGSLocation* a, TESObjectREFR* o1, TESObjectREFR* o2))BGSDialogueEvent_ctor)(eventData, currentLocation, actor, target);
+        BGSStoryEventManager* storyManager = (BGSStoryEventManager*)BGSStoryEventManager_func();
+        storyManager->AddEvent_Impl(BGSDialogueEvent_uiIndex, eventData);
         this->aiSocialTimerToWaitForEvent = fAISocialTimerToWaitForEvent;
     }
 
-    AIProcess* f8 = target->currentProcess;
-    if (f8 && f8->processLevel <= 1) {
+    AIProcess* targetProcess = target->currentProcess;
+    if (targetProcess && targetProcess->processLevel <= 1) {
         Actor_InitiateWaitForDialoguePackage(target);
     }
 }

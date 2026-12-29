@@ -92,14 +92,15 @@ struct TagScope_140fb9670 {
 }
 
 // sub_140fb90d0  name: NiPSysSpawnModifier::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a66c20 (RTTI NiPSysSpawnModifier) = NiObject::CreateClone in include/RE/N/NiObject.h)
+// locals: src: GUESS (confidence: high) (named from their use)
 // NiPSysSpawnModifier::CreateClone
 NiObject* NiPSysSpawnModifier::CreateClone(void* aw3__p /* src: GUESS (low) */) {
     SKD_FN(140fb90d0);
-    NiCloningProcess* aw3 = (NiCloningProcess*)aw3__p;
+    NiCloningProcess* cloneContext = (NiCloningProcess*)aw3__p;
     NiPSysSpawnModifier* self = this;
     TagScope scope(0x42);  // src: GUESS (medium)
     SpawnModifier* clone = new SpawnModifier();  // src: GUESS (medium)
-    self->CopyMembers((NiPSysModifier*)clone, aw3);  // src: GUESS (low)
+    self->CopyMembers((NiPSysModifier*)clone, cloneContext);  // src: GUESS (low)
     clone->f30 = self->numSpawnGenerations;
     clone->f34 = *(uint32_t*)&self->percentageSpawned;
     clone->f38 = self->minNumToSpawn;

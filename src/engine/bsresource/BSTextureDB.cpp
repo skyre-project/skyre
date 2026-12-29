@@ -400,7 +400,7 @@ struct Forwarder {
 // (sub_140fd6620 unless supplied), look the path up in the texture cache (manager DAT_1431a4fb0 + 0xd0: sub_140fd4b60) and create/fetch it
 // (sub_140fd53b0 with an options block {p5, fmt, p7, 0}); on a failure code other than 0/6 release *out. Returns the status (1 when no name).
 // static
-int BSTextureDB::Request(const char* name /* src: GUESS (high) */, int64_t* out /* src: GUESS (high) */, bool reuseCache /* src: GUESS (low) */, char fmt /* src: GUESS (medium) */, unsigned optA /* src: GUESS (medium) */, unsigned p6 /* src: GUESS (low) */, unsigned char optC /* src: GUESS (medium) */) {
+int BSTextureDB::Request(const char* name /* src: GUESS (high) */, int64_t* out /* src: GUESS (high) */, bool reuseCache /* src: GUESS (low) */, char fmt /* src: GUESS (medium) */, unsigned optA /* src: GUESS (medium) */, unsigned loadFlags /* src: GUESS (low) */, unsigned char optC /* src: GUESS (medium) */) {
     SKD_FN(140fd3840);
     int status = 1;  // src: GUESS (medium)
     if (name && *name) {
@@ -422,7 +422,7 @@ int BSTextureDB::Request(const char* name /* src: GUESS (high) */, int64_t* out 
         Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, path);  // src: GUESS (low)
         long long cacheEntry = 0;  // src: GUESS (low)
         if (BSResource_ConcurrentCache_FindOrCreateEntry(&manager->unkD0, key, &cacheEntry, reuseCache)) {
-            status = sub_140fd53b0((BSResourceLoaderContext*)&manager->unkD0, path, (void*)cacheEntry, out, p6, &options);  // src: GUESS (low)
+            status = sub_140fd53b0((BSResourceLoaderContext*)&manager->unkD0, path, (void*)cacheEntry, out, loadFlags, &options);  // src: GUESS (low)
             if (status == 6) BSResource_IEntryDB_QRequestQueuedCB_instance();
         }
         if (status != 0 && status != 6 && (*out)) {
@@ -883,6 +883,7 @@ __int64 BSTextureDB::GetTextureFromHandle(volatile signed __int32** arspTexture 
 }
 
 // sub_140fd5e10  name: BSTextureDB::Initialize  // src: GUESS (confidence: medium) (lazily constructs the texture DB singleton, opens NullStream, registers it under the three texture e)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fd5e10: BSTextureDB setup (allocation tag 0xe). Lazily placement-constructs the texture
 // entry database into its static storage (IEntryDB base, name/stream block, 0x200-byte zeroed
 // buffer, 8- and 32-bucket arrays, 0x400-slot pool, final vftable) and publishes it; stores the
@@ -911,11 +912,11 @@ void BSTextureDB::Initialize() {
         unsigned long long info = 0;
         if (!created->DoCreateStream("NullStream", &stream, &info, false)) {
             void* db = (*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS);
-            char id0[0xc];
-            BSResource_RegisterLocation_cd6d0(db, BSResource_ID_ctor(id0, str_Empty_19), &stream);
+            char emptyId[0xc];
+            BSResource_RegisterLocation_cd6d0(db, BSResource_ID_ctor(emptyId, str_Empty_19), &stream);
             db = (*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS);
-            char id1[0xc];
-            BSResource_RegisterLocation_cd6d0(db, BSResource_ID_ctor(id1, "textures\\sky"), &stream);
+            char skyId[0xc];
+            BSResource_RegisterLocation_cd6d0(db, BSResource_ID_ctor(skyId, "textures\\sky"), &stream);
         }
     }
     void* db = (*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS);

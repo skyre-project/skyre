@@ -429,7 +429,7 @@ static_assert(sizeof(Struct_140fa3700_a1) == 0xD0, "Struct_140fa3700_a1 layout")
 
 // sub_140fa2b70  name: NiMeshPSysData::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_140fa2b70: TLS-tagged allocate+construct of a 0xD0 object, copy shared ptr slot (+0xA8) and flag byte (+0xB0) from a1.
-void* NiMeshPSysData::CreateClone(char* a2 /* src: GUESS (low) (second arg passed through to init and vcall) */) {
+void* NiMeshPSysData::CreateClone(char* cloneContext /* src: GUESS (low) (second arg passed through to init and vcall) */) {
     SKD_FN(140fa2b70);
     TagScope tag;  // src: GUESS (medium) (RAII guard that sets the allocation tag for this scope)
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -440,9 +440,9 @@ void* NiMeshPSysData::CreateClone(char* a2 /* src: GUESS (low) (second arg passe
         newObj = mem->Construct();  // src: GUESS (low)
     else
         newObj = 0;
-    this->NiPSysData::CopyMembers(newObj, (NiCloningProcess*)a2);  // src: GUESS (low)
+    this->NiPSysData::CopyMembers(newObj, (NiCloningProcess*)cloneContext);  // src: GUESS (low)
     NiNode* obj = this->particleMeshes;
-    NiNode* shared = (NiNode*)obj->CreateClone(a2);  // src: GUESS (medium) (ref-counted slot value)
+    NiNode* shared = (NiNode*)obj->CreateClone(cloneContext);  // src: GUESS (medium) (ref-counted slot value)
     NiRefObject* oldShared = (NiRefObject*)*(char**)&newObj->particleMeshes;  // src: GUESS (medium) (previous slot value)
     if ((char*)oldShared != (char*)shared) {
         // Swap the shared slot with refcount handling: addref new, release old.
@@ -457,6 +457,7 @@ void* NiMeshPSysData::CreateClone(char* a2 /* src: GUESS (low) (second arg passe
 }
 
 // sub_140fa2d10  name: NiMeshPSysData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fa2d10: NiSwitchNode::LoadBinary
 void NiMeshPSysData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa2d10);
@@ -465,23 +466,23 @@ void NiMeshPSysData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
         this->defaultPoolSize = this->maxNumVertices;
         NiMeshPSysData_SetNumGenerations(this, 1);
     } else {
-        int c1;
-        ReadStream((char*)stream, &this->defaultPoolSize, 4, &c1);
+        int readSize;
+        ReadStream((char*)stream, &this->defaultPoolSize, 4, &readSize);
 
         char flagByte;  // src: GUESS (medium)
-        int c2;
-        ReadStream((char*)stream, &flagByte, 1, &c2);
+        int flagSize;
+        ReadStream((char*)stream, &flagByte, 1, &flagSize);
         this->fillPoolsOnLoad = (flagByte != 0);
 
         unsigned int poolCount;  // src: GUESS (medium)
-        int c3;
-        ReadStream((char*)stream, &poolCount, 4, &c3);
+        int poolCountSize;
+        ReadStream((char*)stream, &poolCount, 4, &poolCountSize);
         sub_140fa4080((char*)&this->pools, poolCount);
 
         for (unsigned int i = 0; i < poolCount; ++i) {
             unsigned int subCount;  // src: GUESS (medium)
-            int c4;
-            ReadStream((char*)stream, &subCount, 4, &c4);
+            int subCountSize;
+            ReadStream((char*)stream, &subCount, 4, &subCountSize);
             if (subCount != 0) {
                 NiObjArray* arr = new NiObjArray();  // src: GUESS (low)
                 arr->SetSize(subCount);
@@ -830,11 +831,12 @@ long long NiMeshPSysData::FillPool(unsigned int slot /* src: GUESS (medium) */, 
 }
 
 // sub_140fa3690  name: NiMeshPSysData::ResolveAddedParticles  // src: FO4_PDB (order: between 140fa34f0 and 140fa3700; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 114, here 104)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140fa3690: clear bit 0 on object slice [first..first+count) and tail-call sub_140fab490
 int NiMeshPSysData::ResolveAddedParticles() {
     SKD_FN(140fa3690);
-    void* a1 = (void*)this;
-    NiMeshPSysData* p = (NiMeshPSysData*)a1;
+    void* particleData = (void*)this;
+    NiMeshPSysData* p = (NiMeshPSysData*)particleData;
     uint16_t i = p->addedParticlesBase;
     if (static_cast<uint32_t>(i) < static_cast<uint32_t>(i) + p->addedParticleCount) {
         do {
@@ -849,7 +851,7 @@ int NiMeshPSysData::ResolveAddedParticles() {
                  static_cast<uint32_t>(p->addedParticlesBase) +
                      static_cast<uint32_t>(p->addedParticleCount));
     }
-    return NiPSysData_ResolveAddedParticles(a1);
+    return NiPSysData_ResolveAddedParticles(particleData);
 }
 
 // sub_140fa3800  name: NiMeshPSysData::SetNumGenerations  // src: LE_MAP (?SetNumGenerations@NiMeshPSysData@@QAEXI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -935,11 +937,12 @@ NiMeshPSysData* NiMeshPSysData::Create() {
 }
 
 // sub_140fa3700  name: NiMeshPSysData::GetPool  // src: FO4_PDB (order: between 140fa3310 and 140fa3730; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 28, here 28)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Bounds-checked element lookup in the pointer array at +0xC0 (count at +0xCA).
-void* NiMeshPSysData::GetPool(uint32_t a2) {
+void* NiMeshPSysData::GetPool(uint32_t index /* src: GUESS (medium) */) {
     SKD_FN(140fa3700);
-    Struct_140fa3700_a1* a1 = (Struct_140fa3700_a1*)this;
-    if (a2 < a1->unkCA)
-        return ((void**)a1->unkC0)[a2];
+    Struct_140fa3700_a1* meshData = (Struct_140fa3700_a1*)this;
+    if (index < meshData->unkCA)
+        return ((void**)meshData->unkC0)[index];
     return nullptr;
 }

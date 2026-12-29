@@ -99,7 +99,7 @@ struct BGSFootstep : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* Construct();                  // sub_14031c730
     SKD_METHOD long long InitItemImpl_14031ca20();      // sub_14031ca20
-    SKD_METHOD BGSFootstep* DeletingDtor(unsigned int a2);       // sub_14031cac0
+    SKD_METHOD BGSFootstep* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14031cac0
 };
 
 static_assert(sizeof(BGSFootstep) == 0x30, "BGSFootstep layout");

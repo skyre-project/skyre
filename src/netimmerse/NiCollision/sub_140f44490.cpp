@@ -37,7 +37,7 @@ __forceinline int LastFace(const float* pointMinusExtent, const float* direction
 }
 
 extern "C" float sub_140f44490(const Segment* segment /* src: GUESS (high) */, const Box* box /* src: GUESS (high) */, float* t /* src: GUESS (high) */,
-                               float* b0 /* src: GUESS (high) */, float* b1 /* src: GUESS (high) */, float* b2 /* src: GUESS (high) */) {
+                               float* baryA /* src: GUESS (high) */, float* baryB /* src: GUESS (high) */, float* baryC /* src: GUESS (high) */) {
     // the line in the box's frame, mirrored so that it never runs towards minus
     const Point3 offset = segment->origin - box->center;
     float point[3];
@@ -78,16 +78,16 @@ extern "C" float sub_140f44490(const Segment* segment /* src: GUESS (high) */, c
 
     if (*t < 0.0f) {
         *t = 0.0f;
-        return NiSqrDistance_Compute_44340(&segment->origin, box, b0, b1, b2);
+        return NiSqrDistance_Compute_44340(&segment->origin, box, baryA, baryB, baryC);
     }
     if (*t > 1.0f) {
         *t = 1.0f;
         const Point3 end = segment->origin + segment->direction;
-        return NiSqrDistance_Compute_44340(&end, box, b0, b1, b2);
+        return NiSqrDistance_Compute_44340(&end, box, baryA, baryB, baryC);
     }
 
-    *b0 = mirrored[0] ? -point[0] : point[0];
-    *b1 = mirrored[1] ? -point[1] : point[1];
-    *b2 = mirrored[2] ? -point[2] : point[2];
+    *baryA = mirrored[0] ? -point[0] : point[0];
+    *baryB = mirrored[1] ? -point[1] : point[1];
+    *baryC = mirrored[2] ? -point[2] : point[2];
     return sqrDistance;
 }

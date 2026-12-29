@@ -269,6 +269,7 @@ __forceinline void InvokeArgs1(void* movie, const char* name, uint64_t v) {
 }
 
 // sub_140942b80  name: InventoryMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140942b80: InventoryMenu::ProcessMessage
 unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
     SKD_FN(140942b80);
@@ -296,9 +297,9 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                 m = (char*)this->uiMovie;
             }
             listData->unk00 = m;
-            GFxVal* v7 = (GFxVal*)&listData->unk08;
-            v7->obj = nullptr;
-            v7->type = 0;
+            GFxVal* rootSlot = (GFxVal*)&listData->unk08;
+            rootSlot->obj = nullptr;
+            rootSlot->type = 0;
             listData->unk20 = nullptr;
             listData->unk28 = 0;
             BSTArrayHeapAllocator_ctor((char*)&listData->unk38);
@@ -306,7 +307,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             listData->unk50 = 0;
             {
                 GFxVal v65;
-                v7->Assign(itemListVal);
+                rootSlot->Assign(itemListVal);
                 bool flag = (itemListVal.type & 0x8F) == 8;
                 GFxValue_ObjectInterface_GetMember((void**)itemListVal.obj, (VObj*)itemListVal.val, "entryList", (char*)&listData->unk20, flag);
             }
@@ -315,13 +316,13 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         }
         *(char**)&this->itemList = (char*)listData;
 
-        Opaque_140942b80_v9* v9 = (Opaque_140942b80_v9*)MemoryManager_Allocate_0b9f0(0x40);
-        void* v10 = v9 ? sub_140947110((char*)v9, &this->uiMovie) : nullptr;
-        *(void**)&this->itemCard = v10;
+        Opaque_140942b80_v9* cardStorage = (Opaque_140942b80_v9*)MemoryManager_Allocate_0b9f0(0x40);
+        void* newCard = cardStorage ? sub_140947110((char*)cardStorage, &this->uiMovie) : nullptr;
+        *(void**)&this->itemCard = newCard;
 
-        MenuItemEntry* v11 = (MenuItemEntry*)MemoryManager_Allocate_0b9f0(0x18);
-        MenuItemEntry* v12 = (MenuItemEntry*)(v11 ? PlayerInfoUpdater_ctor(v11, &this->uiMovie) : nullptr);
-        *(void**)&this->bottomBar = v12;
+        MenuItemEntry* barStorage = (MenuItemEntry*)MemoryManager_Allocate_0b9f0(0x18);
+        MenuItemEntry* newBottomBar = (MenuItemEntry*)(barStorage ? PlayerInfoUpdater_ctor(barStorage, &this->uiMovie) : nullptr);
+        *(void**)&this->bottomBar = newBottomBar;
 
         InventoryMenu_SetCategoriesList((char*)this);
         this->RefreshItemList();
@@ -331,93 +332,93 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
     }
     case 3: {
         g_pInventory3DManager->End3D();
-        ItemList* v13 = this->itemList;
-        if (v13) {
-            ItemList_ClearItems((char*)v13);
-            GFxMovieView* m0 = (GFxMovieView*)v13->view;
-            if (m0) {
-                m0->vtbl->Release(m0);
+        ItemList* oldList = this->itemList;
+        if (oldList) {
+            ItemList_ClearItems((char*)oldList);
+            GFxMovieView* listView = (GFxMovieView*)oldList->view;
+            if (listView) {
+                listView->vtbl->Release(listView);
             }
-            v13->view = nullptr;
-            if (v13->items.data) {
-                BSTArrayHeapAllocator_Deallocate((void**)&v13->items);
-                v13->items.size = 0;
+            oldList->view = nullptr;
+            if (oldList->items.data) {
+                BSTArrayHeapAllocator_Deallocate((void**)&oldList->items);
+                oldList->items.size = 0;
             }
-            BSTArrayBase_dtor_e0ca0(&v13->items.size);
-            BSTArrayHeapAllocator_dtor(&v13->items);
-            ((GFxVal*)&v13->entryList)->Clean();
-            ((GFxVal*)&v13->root)->Clean();
-            GFxMovieView* m1 = (GFxMovieView*)v13->view;
-            if (m1) {
-                m1->vtbl->Release(m1);
+            BSTArrayBase_dtor_e0ca0(&oldList->items.size);
+            BSTArrayHeapAllocator_dtor(&oldList->items);
+            ((GFxVal*)&oldList->entryList)->Clean();
+            ((GFxVal*)&oldList->root)->Clean();
+            GFxMovieView* listViewAgain = (GFxMovieView*)oldList->view;
+            if (listViewAgain) {
+                listViewAgain->vtbl->Release(listViewAgain);
             }
-            operator_delete_sized((__int64)v13, 0x58);
+            operator_delete_sized((__int64)oldList, 0x58);
         }
-        ItemCard* v15 = this->itemCard;
-        if (v15) {
-            GFxMovieView* m2 = (GFxMovieView*)v15->view;
-            if (m2) {
-                m2->vtbl->Release(m2);
+        ItemCard* oldCard = this->itemCard;
+        if (oldCard) {
+            GFxMovieView* cardView = (GFxMovieView*)oldCard->view;
+            if (cardView) {
+                cardView->vtbl->Release(cardView);
             }
-            FreeBlockAndNull((void**)&v15->shoutRecoveryText);
-            FreeBlockAndNull((void**)&v15->infoText);
-            ((GFxVal*)v15)->Clean();
-            operator_delete_sized((__int64)v15, 0x40);
+            FreeBlockAndNull((void**)&oldCard->shoutRecoveryText);
+            FreeBlockAndNull((void**)&oldCard->infoText);
+            ((GFxVal*)oldCard)->Clean();
+            operator_delete_sized((__int64)oldCard, 0x40);
         }
-        MenuItemEntry* v17 = (MenuItemEntry*)this->bottomBar;
-        if (v17) {
-            ((GFxVal*)v17)->Clean();
-            operator_delete_sized((__int64)v17, 0x18);
+        MenuItemEntry* oldBar = (MenuItemEntry*)this->bottomBar;
+        if (oldBar) {
+            ((GFxVal*)oldBar)->Clean();
+            operator_delete_sized((__int64)oldBar, 0x18);
         }
         break;
     }
     case 7: {  // retail jump table 0x1409437d0: entry 7 -> +0x3a3 (6 = Scaleform event -> default)
         if (this->isClosing)
             break;
-        Struct_140942b80_v18* v18 = (Struct_140942b80_v18*)*(char**)&msg->data;
-        if (!v18)
+        Struct_140942b80_v18* eventInfo = (Struct_140942b80_v18*)*(char**)&msg->data;
+        if (!eventInfo)
             break;
-        Opaque_140942b80_v19* v19 = (Opaque_140942b80_v19*)v18->unk18;
+        Opaque_140942b80_v19* eventId = (Opaque_140942b80_v19*)eventInfo->unk18;
         UserEvents* uis = g_pUserEvents;
         Inventory3DManager* cam = g_pInventory3DManager;
-        if (v19 == (void*)uis->itemZoom.data ||
-            (v19 == (void*)uis->cancel.data && cam->zoomDistance == 0.0f && cam->zoomProgress == kFloat_1_copy10)) {
+        if (eventId == (void*)uis->itemZoom.data ||
+            (eventId == (void*)uis->cancel.data && cam->zoomDistance == 0.0f && cam->zoomProgress == kFloat_1_copy10)) {
             if (Inventory3DManager_ToggleItemZoom((char*)cam)) {
                 InvokeArgs0(this->uiMovie, "ToggleMenuFade");
                 break;
             }
             uis = g_pUserEvents;
         }
-        Opaque_140942b80_v19* v22 = (Opaque_140942b80_v19*)v18->unk18;
-        if (v22 == (void*)uis->leftEquip.data) {
+        Opaque_140942b80_v19* eventKey = (Opaque_140942b80_v19*)eventInfo->unk18;
+        if (eventKey == (void*)uis->leftEquip.data) {
             uint64_t bits;
             double d = kDouble_1;
             bits = *(uint64_t*)&d;
             InvokeArgs1(this->uiMovie, "AttemptEquip", bits);
             break;
         }
-        if (v22 == (void*)uis->rightEquip.data) {
+        if (eventKey == (void*)uis->rightEquip.data) {
             InvokeArgs1(this->uiMovie, "AttemptEquip", 0);
             break;
         }
-        if (v22 == (void*)uis->xButton.data) {
+        if (eventKey == (void*)uis->xButton.data) {
             InvokeArgs0(this->uiMovie, "DropItem");
             break;
         }
-        if (v22 == (void*)uis->yButton.data) {
-            InventoryEntryData* v28 = (InventoryEntryData*)ItemList_GetSelectedEntry(this->itemList);
-            if (v28) {
-                if (sub_140940f50(v28->object)) {
-                    InventoryChanges* v30 = (InventoryChanges*)TESObjectREFR_GetInventoryChanges(g_pPlayer);
-                    Opaque_140228c60_found* v31 = (Opaque_140228c60_found*)v28->GetFavoriteExtraList();
-                    if (v28->GetFavoriteExtraList()) {
-                        v30->RemoveFavorite((void**)v28, (char*)v31);
+        if (eventKey == (void*)uis->yButton.data) {
+            InventoryEntryData* selectedEntry = (InventoryEntryData*)ItemList_GetSelectedEntry(this->itemList);
+            if (selectedEntry) {
+                if (sub_140940f50(selectedEntry->object)) {
+                    InventoryChanges* playerChanges = (InventoryChanges*)TESObjectREFR_GetInventoryChanges(g_pPlayer);
+                    Opaque_140228c60_found* favoriteExtra = (Opaque_140228c60_found*)selectedEntry->GetFavoriteExtraList();
+                    if (selectedEntry->GetFavoriteExtraList()) {
+                        playerChanges->RemoveFavorite((void**)selectedEntry, (char*)favoriteExtra);
                     } else {
-                        Struct_140228200* v32 = (Struct_140228200*)v28->extraLists;
-                        Struct_14022af40* v33 = (Struct_14022af40*)(v32 ? v32->unk00 : nullptr);
-                        InventoryChanges_SetFavorite((Owner*)v30, (SrcRecord*)v28, v33);
+                        Struct_140228200* extraListHolder = (Struct_140228200*)selectedEntry->extraLists;
+                        Struct_14022af40* baseExtraList = (Struct_14022af40*)(extraListHolder ? extraListHolder->unk00 : nullptr);
+                        InventoryChanges_SetFavorite((Owner*)playerChanges, (SrcRecord*)selectedEntry, baseExtraList);
                     }
-                    if (v28->object->formType == 0x29) {
+                    if (selectedEntry->object->formType == 0x29) {
                         AIProcess_Set3DUpdateFlag(((Struct_140942b80_DAT_143230778*)g_pPlayer)->unkF8, (char*)1);
                     }
                     UIUtils_PlayMenuSound_920a0("UIFavorite");
@@ -430,11 +431,11 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             }
             break;
         }
-        if (v22 == (void*)uis->chargeItem.data) {
+        if (eventKey == (void*)uis->chargeItem.data) {
             InvokeArgs0(this->uiMovie, "AttemptChargeItem");
             break;
         }
-        if (v22 == (void*)uis->quickInventory.data) {
+        if (eventKey == (void*)uis->quickInventory.data) {
             KeyEventStruct kev;
             kev.a = 5;
             kev.b = 9;
@@ -447,11 +448,11 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         break;
     }
     case 8: {
-        Struct_140942b80_v40* v40 = (Struct_140942b80_v40*)*(char**)&msg->data;
-        if (!v40 || v40->unk10 != hPlayer)
+        Struct_140942b80_v40* updateInfo = (Struct_140942b80_v40*)*(char**)&msg->data;
+        if (!updateInfo || updateInfo->unk10 != hPlayer)
             break;
-        uint64_t v41 = (uint64_t)v40->unk18;
-        if (v41) {
+        uint64_t updatedForm = (uint64_t)updateInfo->unk18;
+        if (updatedForm) {
             clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->pendingUpdateObjects;
             bool found = false;
             unsigned int idx = 0xFFFFFFFF;
@@ -463,9 +464,9 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                     while (idx == 0xFFFFFFFF) {
                         int mid = lo + ((hi - lo) >> 1);
                         uint64_t elem = ((uint64_t*)arr->data)[mid];
-                        if (v41 > elem) {
+                        if (updatedForm > elem) {
                             lo = mid + 1;
-                        } else if (v41 >= elem) {
+                        } else if (updatedForm >= elem) {
                             idx = mid;
                             found = true;
                         } else {
@@ -493,9 +494,9 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                         while (insIdx == 0xFFFFFFFF) {
                             int mid = lo + ((hi - lo) >> 1);
                             uint64_t elem = ((uint64_t*)arr->data)[mid];
-                            if (v41 > elem) {
+                            if (updatedForm > elem) {
                                 lo = mid + 1;
-                            } else if (v41 >= elem) {
+                            } else if (updatedForm >= elem) {
                                 insIdx = mid;
                             } else {
                                 hi = mid - 1;
@@ -517,14 +518,14 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                     functor[0] = vtbl_1417e16e8;
                     functor[1] = arr;
                     if (BSTArrayBase_InsertUninitialized((unsigned*)&(*(int*)&arr->size), functor, (char*)arr->data, arr->capacity, insIdx, 8)) {
-                        ((uint64_t*)arr->data)[insIdx] = v41;
+                        ((uint64_t*)arr->data)[insIdx] = updatedForm;
                     }
                 }
-                TESForm* item = (TESForm*)v40->unk18;
+                TESForm* item = (TESForm*)updateInfo->unk18;
                 if (item->formType == 0x1a) {
-                    int v55 = TESObjectREFR_GetRaceShieldBipedObject(g_pPlayer);
-                    BGSBipedObjectForm* v56 = item->GetBipedModel();
-                    if (v56->FillsBipedSlot(v55)) {
+                    int shieldSlot = TESObjectREFR_GetRaceShieldBipedObject(g_pPlayer);
+                    BGSBipedObjectForm* bipedModel = item->GetBipedModel();
+                    if (bipedModel->FillsBipedSlot(shieldSlot)) {
                         if ((((Struct_140942b80_DAT_143230778*)g_pPlayer)->unkCC & 0xe0) >= 0x60) {
                             g_InventoryMenu_ProcessMessage_flag = 1;
                         }
@@ -545,18 +546,18 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         break;
     }
     case 12: {
-        Struct_140942b80_v35* v35 = (Struct_140942b80_v35*)*(char**)&msg->data;
-        if (!v35)
+        Struct_140942b80_v35* uiMessageInfo = (Struct_140942b80_v35*)*(char**)&msg->data;
+        if (!uiMessageInfo)
             break;
-        double v36 = sub_140942450(&v35->unk10);
-        unsigned char r12 = 1;
-        if (v36 != kDouble_Neg1) {
-            r12 = ItemMenu_InvokeSelectCategory(&this->root, v36 - kDouble_10);
-            Menu_SendUserEvent(((Struct_140942b80_v35_2*)v35)->unk18, r12);
+        double userEventIndex = sub_140942450(&uiMessageInfo->unk10);
+        unsigned char isHandled = 1;
+        if (userEventIndex != kDouble_Neg1) {
+            isHandled = ItemMenu_InvokeSelectCategory(&this->root, userEventIndex - kDouble_10);
+            Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->unk18, isHandled);
             break;
         }
-        Opaque_140942b80_v38* v38 = (Opaque_140942b80_v38*)v35->unk10;
-        if (v38 == ((void*)g_pInterfaceStrings->closeMenu.data)) {
+        Opaque_140942b80_v38* eventName = (Opaque_140942b80_v38*)uiMessageInfo->unk10;
+        if (eventName == ((void*)g_pInterfaceStrings->closeMenu.data)) {
             KeyEventStruct kev;
             kev.a = 5;
             kev.b = 9;
@@ -565,20 +566,20 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             kev.e = 0;
             void* m = this->uiMovie;
             ((void (*)(void*, KeyEventStruct*))(*(const GFxMovieView_vtbl**)m)->HandleEvent)(m, &kev);
-            Menu_SendUserEvent(((Struct_140942b80_v35_2*)v35)->unk18, r12);
+            Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->unk18, isHandled);
             break;
         }
-        if (v38 == g_strSortABC_4) {
+        if (eventName == g_strSortABC_4) {
             this->sortMode = ((int)this->sortMode == 1) + 1;
             this->RefreshItemList();
-        } else if (v38 == g_strSortWeight_4) {
+        } else if (eventName == g_strSortWeight_4) {
             this->sortMode = ((int)this->sortMode != 4) + 3;
             this->RefreshItemList();
-        } else if (v38 == g_strSortValue_4) {
+        } else if (eventName == g_strSortValue_4) {
             this->sortMode = ((int)this->sortMode != 6) + 5;
             this->RefreshItemList();
         }
-        Menu_SendUserEvent(((Struct_140942b80_v35_2*)v35)->unk18, r12);
+        Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->unk18, isHandled);
         break;
     }
     default: {

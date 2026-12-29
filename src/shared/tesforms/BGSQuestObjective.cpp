@@ -542,15 +542,16 @@ long long BGSQuestObjective::ProcessFormWithTempContext(void* target__p, char fl
 }
 
 // sub_14039ba30  name: BGSQuestObjective::UpdateTargetList  // src: GUESS (confidence: low) (iterates a target array, adds or removes entries from a scrap list by condition, then fires a per-ta)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14039ba30: synchronize scrap array and trigger callback on elements matching condition
 void BGSQuestObjective::UpdateTargetList(void* a2__p) {
     SKD_FN(14039ba30);
-    Struct_14039ba30_a2* a2 = (Struct_14039ba30_a2*)a2__p;
+    Struct_14039ba30_a2* syncContext = (Struct_14039ba30_a2*)a2__p;
     unsigned i = 0;
     if (this->numTargets > 0) {
         do {
             TESQuestTarget* elem = (TESQuestTarget*)(((char**)this->targets)[i]);
-            ScrapArray* arr = (ScrapArray*)a2->unk00;
+            ScrapArray* arr = (ScrapArray*)syncContext->unk00;
             unsigned idx = 0xFFFFFFFF;
             unsigned n = arr->size;
             unsigned j = 0;
@@ -564,9 +565,9 @@ void BGSQuestObjective::UpdateTargetList(void* a2__p) {
                     ++j;
                 } while (j < n);
             }
-            if (elem && (!elem->conditions.head || TESCondition_IsTrue_a6e70((TESCondition*)&elem->conditions.head, (ConditionEvalContext*)a2->unk10))) {  // src: GUESS (confidence: low) (read off the code: member none)
+            if (elem && (!elem->conditions.head || TESCondition_IsTrue_a6e70((TESCondition*)&elem->conditions.head, (ConditionEvalContext*)syncContext->unk10))) {  // src: GUESS (confidence: low) (read off the code: member none)
                 if (idx == 0xFFFFFFFF) {
-                    ScrapArray* dst = (ScrapArray*)a2->unk00;
+                    ScrapArray* dst = (ScrapArray*)syncContext->unk00;
                     unsigned newIdx;
                     {
                         IAllocatorFunctor func;
@@ -577,15 +578,15 @@ void BGSQuestObjective::UpdateTargetList(void* a2__p) {
                     if (newIdx != 0xFFFFFFFF)
                         dst->data[newIdx] = (char*)elem;
                 }
-                if (a2->unk18) {
-                    ConditionEvalContext* pTarget = (ConditionEvalContext*)a2->unk10;
+                if (syncContext->unk18) {
+                    ConditionEvalContext* pTarget = (ConditionEvalContext*)syncContext->unk10;
                     if (pTarget->subject) {
                         TESObjectREFR* g = (TESObjectREFR*)g_pPlayer;
                         bool f = TestBit0(elem);
                         PlayerCharacter_BuildPathToTarget(g, (Actor*)pTarget->subject, &elem->teleportPath, f);
                     } else {
                         unsigned handleTmp = 0;
-                        unsigned* h = elem->GetTargetRef(&handleTmp, 1, (TESQuest*)a2->unk08);
+                        unsigned* h = elem->GetTargetRef(&handleTmp, 1, (TESQuest*)syncContext->unk08);
                         char* outObj = 0;
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &outObj);
                         RefGuard guard;
@@ -596,7 +597,7 @@ void BGSQuestObjective::UpdateTargetList(void* a2__p) {
                     }
                 }
             } else if (idx != 0xFFFFFFFF) {
-                ScrapArray* dst = (ScrapArray*)a2->unk00;
+                ScrapArray* dst = (ScrapArray*)syncContext->unk00;
                 unsigned* pSize = &dst->size;
                 unsigned curSize = *pSize;
                 unsigned rem = curSize - idx - 1;

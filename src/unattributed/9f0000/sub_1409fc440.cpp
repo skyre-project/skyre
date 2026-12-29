@@ -13,11 +13,11 @@ struct Opaque_1409fc440_unusedArg2;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void* sub_1409da4d0(SkyrimVM* a, void* b);
 
-extern "C" void* sub_1409fc440(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_1409fc440_unusedArg2* unusedArg2 /* src: GUESS (low) */, ActiveEffect* arg3 /* src: GUESS (low) */) {
+extern "C" void* sub_1409fc440(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_1409fc440_unusedArg2* unusedArg2 /* src: GUESS (low) */, ActiveEffect* source /* src: GUESS (low) */) {
     // First virtual slot (0x168) on self yields an intermediate object.
     void* subObject = self->GetObjectHandlePolicy1();  // src: GUESS (medium)
     SkyrimVM* globalObj = GameVM_pInstance;  // src: GUESS (medium)
-    // Slot 0x20 on subObject, called with id 0x8e and arg3.
-    void* result = (*(void* (**)(void*, unsigned int, void*))(*(char**)subObject + 0x20))(subObject, 0x8e, arg3);  // src: GUESS (low)
+    // Slot 0x20 on subObject, called with id 0x8e and source.
+    void* result = (*(void* (**)(void*, unsigned int, void*))(*(char**)subObject + 0x20))(subObject, 0x8e, source);  // src: GUESS (low)
     return sub_1409da4d0(globalObj, result);
 }

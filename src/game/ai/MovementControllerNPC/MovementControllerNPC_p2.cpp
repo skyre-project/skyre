@@ -444,9 +444,9 @@ long long MovementControllerNPC::DoSetStaticPathing() {
 // sub_140798980  name: MovementControllerNPC::ForceCurrentMovementType  // src: LE_MAP (?ForceCurrentMovementType@MovementControllerNPC@@AAEXW4MOVEMENT_TYPE@1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Enters one of the 15 movement states: tells the motion-driven control which kind of state follows, then runs the state's
 // own function. The states 7 to 9 have none.
-long long MovementControllerNPC::ForceCurrentMovementType(int a2) {
+long long MovementControllerNPC::ForceCurrentMovementType(int movementType /* src: GUESS (high) */) {
     SKD_FN(140798980);
-    const int state = a2;
+    const int state = movementType;
     *(unsigned short*)&setLoaded = 0;  // both flags
     if (state < 0 || state > 0xE)
         return 0;
@@ -511,12 +511,12 @@ unsigned int MovementControllerNPC::HandleMovementTypeChange(MovementMessageMove
 }
 
 // sub_140799090  name: MovementControllerNPC::ProcessMessageAndCheckProcessLevel  // src: LE_MAP (?ProcessMessageAndCheckProcessLevel@MovementControllerNPC@@AAE?AW4ForEachResult@BSContainer@@ABVMovementMessage@@W4PROCESS_TYPE@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140799090 -- call vfn 0xa0 on this with p2; return the value read from this->+0x1b8 (sub_1406a98a0)
+// sub_140799090 -- call vfn 0xa0 on this with message; return the value read from this->+0x1b8 (sub_1406a98a0)
 // unless the id (sub_140688e40) differs from `id` or the +0x10 flags carry 0x820.
-unsigned MovementControllerNPC::ProcessMessageAndCheckProcessLevel(MovementMessageWarpToLocation* p2, int id) {
+unsigned MovementControllerNPC::ProcessMessageAndCheckProcessLevel(MovementMessageWarpToLocation* message /* src: GUESS (medium) */, int id) {
     SKD_FN(140799090);
-    unsigned r = ((unsigned (*)(void*, void*))sub_1406a98a0)((void*)(long long)this->actorPtr, p2);
-    this->MessageDelivered((MovementMessageMovementTypeChange*)p2);
+    unsigned r = ((unsigned (*)(void*, void*))sub_1406a98a0)((void*)(long long)this->actorPtr, message);
+    this->MessageDelivered((MovementMessageMovementTypeChange*)message);
     int v = Actor_GetDesiredProcessLevel((void*)(long long)this->actorPtr);
     if (v != id || (this->actorPtr->formFlags & 0x820) != 0) r = 0;
     return r;
@@ -583,11 +583,12 @@ unsigned int MovementControllerNPC::GetMotionDriven() {
 }
 
 // sub_1407968e0  name: MovementControllerNPC::GetAnimationDriven  // src: LE_MAP (?GetAnimationDriven@MovementControllerNPC@@UBE_NXZ, matched by vtable slot 0x7 of MovementControllerNPC (+0x128))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407968e0: returns true if dword at [rcx+0x98] is 0, 4, 5, or 9
 unsigned int MovementControllerNPC::GetAnimationDriven() {
     SKD_FN(1407968e0);
-    Struct_1407968e0_a1* a1 = (Struct_1407968e0_a1*)this;
-    switch (a1->unk98) {
+    Struct_1407968e0_a1* controller = (Struct_1407968e0_a1*)this;
+    switch (controller->unk98) {
     case 0:
     case 4:
     case 5:

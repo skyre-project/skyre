@@ -105,10 +105,10 @@ unsigned int QueuedPlayer::UpdateQueuedRef() {
 
 // sub_14019c270  name: QueuedPlayer::~QueuedPlayer  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedPlayer, by order between named slots)
 // sub_14019c270: calls sub_14019b5e0(self); if (flag & 1) sub_1415a743c(self, 0x2f0); returns self.
-QueuedPlayer* QueuedPlayer::DeletingDtor(unsigned int a2) {
+QueuedPlayer* QueuedPlayer::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14019c270);
     sub_14019b5e0(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x2f0);
     return this;
 }

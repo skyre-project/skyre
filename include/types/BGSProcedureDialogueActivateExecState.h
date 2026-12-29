@@ -62,7 +62,7 @@ struct BGSProcedureDialogueActivateExecState : public BGSTypedItem {
     SKD_METHOD int RecycleChildren();                   // sub_140462fe0
     SKD_METHOD int ExecuteState(char*** handleSlot /* src: GUESS (medium) */); // sub_140463150
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, CustomActorPackageData* extra /* src: GUESS (low) */); // sub_1404632c0
-    SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, CustomActorPackageData* arg3 /* src: GUESS (low) */); // sub_1404634d0
+    SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, CustomActorPackageData* packageData /* src: GUESS (low) */); // sub_1404634d0
     SKD_METHOD BGSProcedureDialogueActivateExecState* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_140464410
     SKD_METHOD void Init(unsigned* handle /* src: GUESS (high) */, bool flag /* src: GUESS (low) */); // sub_140462e70
     SKD_METHOD void** Destruct();                       // sub_140462f70

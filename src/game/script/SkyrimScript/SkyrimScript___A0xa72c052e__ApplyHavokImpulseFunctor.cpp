@@ -184,7 +184,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 // sub_140a43ca0  name: SkyrimScript::`anonymous namespace'::ApplyHavokImpulseFunctor::operator()  // src: LE_MAP (??RApplyHavokImpulseFunctor@?A0xfa5e5c7d@SkyrimScript@@UAE?AVVariable@BSScript@@XZ, matched by unique string "Object Reference cannot be found, cannot apply a...")
 // sub_140a43ca0: applies a scaled Havok impulse to all rigid bodies on a resolved object reference's 3D
-unsigned long long* SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::sub_140a43ca0(unsigned long long* a2) {
+unsigned long long* SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::sub_140a43ca0(unsigned long long* result /* src: GUESS (medium) */) {
     SKD_FN(140a43ca0);
     RefGuard ref((unsigned*)&this->refHandle[0]);
     BGSScene* obj = (BGSScene*)(ref.p);
@@ -236,8 +236,8 @@ unsigned long long* SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::sub_14
     }
 
     Opaque_140a43ca0_src* src = (Opaque_140a43ca0_src*)BSScript_GetNoneVariable();
-    RetGuard ret(a2, (unsigned long long*)src);
-    return a2;
+    RetGuard ret(result, (unsigned long long*)src);
+    return result;
 }
 
 // sub_140a43f50  name: SkyrimScript::`anonymous namespace'::ApplyHavokImpulseFunctor::Save  // src: LE_MAP (?Save@ApplyHavokImpulseFunctor@?A0xfa5e5c7d@SkyrimScript@@UBE_NAAVBSStorage@@@Z, grow rv6 G3 (name deferred to rv8: file was claimed by another lane))
@@ -260,27 +260,28 @@ bool SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::Save(void* target /* 
 }
 
 // sub_140a43fe0  name: SkyrimScript::`anonymous namespace'::ApplyHavokImpulseFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Deserializes 5 big/little-endian floats into record at a1 (+0x10..+0x20) via stream a2, then refreshes refcounted ptr at +0x28.
 unsigned int SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::Load(char* stream /* src: GUESS (medium) */) {
     SKD_FN(140a43fe0);
     float f1C;  // src: GUESS (low)
-    float f20;  // src: GUESS (low)
-    float f14;  // src: GUESS (low)
-    float f18;  // src: GUESS (low)
+    float impulseStrength;  // src: GUESS (low)
+    float axisX;  // src: GUESS (low)
+    float axisY;  // src: GUESS (low)
     unsigned char ok = 0;  // src: GUESS (high)
     Struct_140a43fe0_oldPtr* oldPtr;  // src: GUESS (medium)
     BSScript__IVirtualMachine* newPtr;  // src: GUESS (medium)
 
     if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->refHandle[0]))
         goto L16;
-    if (((BSStorage*)stream)->Read(4, (void*)&f14))
+    if (((BSStorage*)stream)->Read(4, (void*)&axisX))
         goto L16;
-    this->impulseAxis.x = f14;
+    this->impulseAxis.x = axisX;
     if (((Struct_140a43fe0_stream*)stream)->unk0C)
         *(unsigned int*)&this->impulseAxis.x = _byteswap_ulong((*(unsigned*)&this->impulseAxis.x));
-    if (((BSStorage*)stream)->Read(4, (void*)&f18))
+    if (((BSStorage*)stream)->Read(4, (void*)&axisY))
         goto L16;
-    this->impulseAxis.y = f18;
+    this->impulseAxis.y = axisY;
     if (((Struct_140a43fe0_stream*)stream)->unk0C)
         *(unsigned int*)&this->impulseAxis.y = _byteswap_ulong((*(unsigned*)&this->impulseAxis.y));
     if (((BSStorage*)stream)->Read(4, (void*)&f1C))
@@ -288,9 +289,9 @@ unsigned int SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::Load(char* st
     this->impulseAxis.z = f1C;
     if (((Struct_140a43fe0_stream*)stream)->unk0C)
         *(unsigned int*)&this->impulseAxis.z = _byteswap_ulong((*(unsigned*)&this->impulseAxis.z));
-    if (((BSStorage*)stream)->Read(4, (void*)&f20))
+    if (((BSStorage*)stream)->Read(4, (void*)&impulseStrength))
         goto L16;
-    this->magnitude = f20;
+    this->magnitude = impulseStrength;
     if (((Struct_140a43fe0_stream*)stream)->unk0C)
         *(unsigned int*)&this->magnitude = _byteswap_ulong((*(unsigned*)&this->magnitude));
     ok = 1;

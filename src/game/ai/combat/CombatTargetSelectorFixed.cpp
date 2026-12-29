@@ -137,11 +137,11 @@ CombatTargetSelectorFixed* CombatTargetSelectorFixed::DeletingDtor(unsigned int 
 
 // sub_140862a40  name: CombatTargetSelectorFixed::CombatTargetSelectorFixed  // src: FO4_PDB (CombatTargetSelectorFixed::CombatTargetSelectorFixed, vtref sim 0.77)
 // sub_140862a40 — CombatTargetSelectorFixed constructor
-void* CombatTargetSelectorFixed::Construct_140862a40(char* a2, TESObjectREFR* reference, unsigned flags /* src: GUESS (low) */) {
+void* CombatTargetSelectorFixed::Construct_140862a40(char* selectorBuf /* src: GUESS (medium) */, TESObjectREFR* reference, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(140862a40);
     void* self = (void*)this;
     __assume(self != nullptr);
-    return new (self) CombatTargetSelectorFixed_140862a40(a2, reference, flags);
+    return new (self) CombatTargetSelectorFixed_140862a40(selectorBuf, reference, flags);
 }
 
 // sub_1408632b0  name: CombatTargetSelectorFixed::GetObjectType  // src: LE_MAP (?GetObjectType@CombatTargetSelectorFixed@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)

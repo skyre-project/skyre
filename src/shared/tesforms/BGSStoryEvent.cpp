@@ -243,44 +243,45 @@ QuestAliasLoadContext* BGSStoryEvent::Construct_140532790(int* src /* src: GUESS
 }
 
 // sub_140532a80  name: BGSStoryEvent::SaveGame  // src: FO4_PDB (order: between 140532760 and 140532c50; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 459, here 454)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140532a80: serializes a condition/event parameter block and its typed argument array into BGSSaveGameBuffer
-void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* a2) {
+void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium) */) {
     SKD_FN(140532a80);
-    Struct_140532a80_a1* a1 = (Struct_140532a80_a1*)this;
+    Struct_140532a80_a1* eventRecord = (Struct_140532a80_a1*)this;
     Opaque_140532a80_mgr* mgr = (Opaque_140532a80_mgr*)BGSStoryEventManager_func();
-    Struct_140532a80_def* def = (Struct_140532a80_def*)BGSStoryEventManager_GetEventData((BGSStoryEventManager*)mgr, (char*)(uintptr_t)a1->index);
+    Struct_140532a80_def* def = (Struct_140532a80_def*)BGSStoryEventManager_GetEventData((BGSStoryEventManager*)mgr, (char*)(uintptr_t)eventRecord->index);
 
-    SaveBytes(a2, a1, 4, 4, 0);
+    SaveBytes(saveBuffer, eventRecord, 4, 4, 0);
 
     unsigned defId = def->unk00;
-    SaveBytes(a2, &defId, 4, 4, 0);
+    SaveBytes(saveBuffer, &defId, 4, 4, 0);
 
     Struct_140532a80_arr* arr = (Struct_140532a80_arr*)def->unk08;
     unsigned count = arr->unk10;
-    SaveBytes(a2, &count, 4, 4, 0);
+    SaveBytes(saveBuffer, &count, 4, 4, 0);
 
     for (unsigned i = 0; i < count; ++i) {
         Struct_140532a80_arr* curArr = (Struct_140532a80_arr*)def->unk08;
         unsigned* entries = (unsigned int*)curArr->unk00;
         unsigned kind = entries[i * 6];
-        SaveBytes(a2, &kind, 4, 4, 0);
+        SaveBytes(saveBuffer, &kind, 4, 4, 0);
 
         switch (kind) {
         case 0: {
-            unsigned handle = *(unsigned*)((char*)((Struct_140532a80_a1_2*)a1)->unk08 + (size_t)i * 8);
+            unsigned handle = *(unsigned*)((char*)((Struct_140532a80_a1_2*)eventRecord)->unk08 + (size_t)i * 8);
             RefGuard ref;
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref.p);
-            SaveFormID(a2, (unsigned long long)ref.p, 0);
+            SaveFormID(saveBuffer, (unsigned long long)ref.p, 0);
             break;
         }
         case 1:
         case 2:
         case 4:
-            SaveFormID(a2, *(unsigned long long*)((char*)((Struct_140532a80_a1_2*)a1)->unk08 + (size_t)i * 8), 0);
+            SaveFormID(saveBuffer, *(unsigned long long*)((char*)((Struct_140532a80_a1_2*)eventRecord)->unk08 + (size_t)i * 8), 0);
             break;
         case 3: {
-            unsigned val = *(unsigned*)((char*)((Struct_140532a80_a1_2*)a1)->unk08 + (size_t)i * 8);
-            SaveBytes(a2, &val, 4, 4, 0);
+            unsigned val = *(unsigned*)((char*)((Struct_140532a80_a1_2*)eventRecord)->unk08 + (size_t)i * 8);
+            SaveBytes(saveBuffer, &val, 4, 4, 0);
             break;
         }
         default:

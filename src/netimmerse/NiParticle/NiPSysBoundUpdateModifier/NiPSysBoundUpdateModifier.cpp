@@ -219,6 +219,7 @@ void NiPSysBoundUpdateModifier::Destruct_140fa8060() {
 }
 
 // sub_140fa80d0  name: NiPSysBoundUpdateModifier::Update  // src: FO4_PDB (NiPSysBoundUpdateModifier::Update, Diaphora partial match (Same constants, ratio 0.534) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140fa80d0 -- NiPSysBoundUpdateModifier::Update for one particle block: a1 = modifier (slice count @+0x30,
 // next slice @+0x32, slice spheres @+0x38 as {x,y,z,r}, owner system @+0x20), a2 = time (xmm1, handed on),
 // a3 = particle data (count u16 @+0x7c, radius arrays @+0x40/+0x48, bound sphere out @+0x14..0x20),
@@ -285,8 +286,8 @@ unsigned int NiPSysBoundUpdateModifier::Update(float time /* src: GUESS (medium)
             {
                 float dy = maxy - miny, dx = maxx - minx, dz = maxz - minz;  // src: GUESS (medium)
                 float s = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((dy * dy) + (dx * dx)) + (dz * dz))));  // src: GUESS (medium)
-                float* e2 = (float*)&((Struct_NiPSysBoundUpdateModifier_skipBounds_el*)this->skipBounds)[(unsigned long long)this->updateCount];  // src: GUESS (medium)
-                e2[3] = s * 0.5f;
+                float* sliceSphere = (float*)&((Struct_NiPSysBoundUpdateModifier_skipBounds_el*)this->skipBounds)[(unsigned long long)this->updateCount];  // src: GUESS (medium)
+                sliceSphere[3] = s * 0.5f;
             }
             if (stride < (int)(short)this->updateSkip) {
                 int k = stride;  // src: GUESS (medium)

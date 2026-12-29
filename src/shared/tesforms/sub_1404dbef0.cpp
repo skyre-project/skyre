@@ -205,6 +205,7 @@ __forceinline void relRef8(char* p) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfExtent /* src: GUESS (medium) */,
                               Struct_1404dbef0_scrap* scrap /* src: GUESS (medium) */, char findOne /* src: GUESS (medium) */) {
     TESObjectCELL* world = PathingCell_GetCell(*(char**)BSPathingLocation_GetCell((char*)pos));
@@ -224,11 +225,11 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
 
     bool found;
     if (findOne) {
-        Struct_1404dbef0_v72* v72 = 0;
-        found = BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)pos) && BSPathingLocation_GetNavMesh((char*)pos, (void**)&v72) && BSNavmesh_QNavmeshInfo((char*)v72) &&
-                BSScrapArray_Insert_df180((char*)scrap, (void**)&v72) != 0xFFFFFFFFu;
-        if (v72 && _InterlockedDecrement((volatile long*)&v72->unk08) == 0)
-            ((PolymorphicObject*)((char*)v72))->DeletingDtor(1);
+        Struct_1404dbef0_v72* navMesh = 0;
+        found = BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)pos) && BSPathingLocation_GetNavMesh((char*)pos, (void**)&navMesh) && BSNavmesh_QNavmeshInfo((char*)navMesh) &&
+                BSScrapArray_Insert_df180((char*)scrap, (void**)&navMesh) != 0xFFFFFFFFu;
+        if (navMesh && _InterlockedDecrement((volatile long*)&navMesh->unk08) == 0)
+            ((PolymorphicObject*)((char*)navMesh))->DeletingDtor(1);
     } else {
         ScrapArr arr;
         arr.heap = 0;
@@ -316,9 +317,9 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                     if (keep) {
                         Opaque_1404dbef0_tmp2* tmp2;
                         Struct_1404dbef0_slot* slot = (Struct_1404dbef0_slot*)NavMeshArray_GetNavMeshByIndex((char*)TESObjectCELL_GetNavMeshArray(ent), (void**)&tmp2, j);
-                        Struct_1404dbef0_v71* v71 = (Struct_1404dbef0_v71*)slot->unk00;
-                        if (v71)
-                            _InterlockedIncrement((volatile long*)&v71->unk30);
+                        Struct_1404dbef0_v71* slotObject = (Struct_1404dbef0_v71*)slot->unk00;
+                        if (slotObject)
+                            _InterlockedIncrement((volatile long*)&slotObject->unk30);
                         AllocFunctor f;
                         f.vtbl = vtbl_1417efb40;
                         f.arr = scrap;
@@ -326,7 +327,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                                                                     scrap->unk10, 8);
                         f.vtbl = vtbl_1417e1408;
                         if (at != 0xFFFFFFFFu) {
-                            Struct_1404dbef0_cp* cp = (Struct_1404dbef0_cp*)v71;
+                            Struct_1404dbef0_cp* cp = (Struct_1404dbef0_cp*)slotObject;
                             if (cp)
                                 _InterlockedIncrement((volatile long*)&cp->unk30);
                             char* stored = cp ? (char*)&cp->unk28 : 0;
@@ -337,7 +338,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                                     ((PolymorphicObject*)((char*)cp))->DeletingDtor(1);
                             }
                         }
-                        relRef30((char*)v71);
+                        relRef30((char*)slotObject);
                         relRef30((char*)tmp2);
                     }
                     ++j;
@@ -369,8 +370,8 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
             Opaque_1404dbef0_r* r = (Opaque_1404dbef0_r*)((char*(__fastcall*)(char*, unsigned))(*(const NavMeshFinder_vtbl**)mgr)->FindById)(mgr, id);  // class: GUESS (confidence: low) (placeholder: class not known)
             if (!r)
                 continue;
-            char* v64 = 0;
-            if (BSNavmeshInfo_GetNavMesh((char*)r, &v64)) {
+            char* navMeshObject = 0;
+            if (BSNavmeshInfo_GetNavMesh((char*)r, &navMeshObject)) {
                 unsigned cnt = scrap->unk18;
                 bool already = false;
                 if (cnt) {
@@ -378,7 +379,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                     unsigned m = 0;
                     unsigned long long off = 0;
                     while (at == 0xFFFFFFFFu) {
-                        if (*(char**)((char*)scrap->unk08 + off) == v64)
+                        if (*(char**)((char*)scrap->unk08 + off) == navMeshObject)
                             at = m;
                         ++m;
                         off += 8;
@@ -388,7 +389,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                     already = at != 0xFFFFFFFFu;
                 }
                 if (!already) {
-                    TESObjectCELL* p = PathingCell_GetCell(*(char**)BSNavmesh_QParentCell(v64));
+                    TESObjectCELL* p = PathingCell_GetCell(*(char**)BSNavmesh_QParentCell(navMeshObject));
                     if (p) {
                         bool ok;
                         if (*(char*)&world->cellFlags & 1) {
@@ -402,7 +403,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                         if (ok) {
                             float emin[4] = {0, 0, 0, 0};
                             float emax[4] = {0, 0, 0, 0};
-                            if (BSNavmesh_GetBounds(v64, emin, emax)) {
+                            if (BSNavmesh_GetBounds(navMeshObject, emin, emax)) {
                                 if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, emin, emax, qmin, qmax)) {
                                     AllocFunctor f;
                                     f.vtbl = vtbl_1417efb40;
@@ -411,9 +412,9 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                                                                                 scrap->unk10, 8);
                                     f.vtbl = vtbl_1417e1408;
                                     if (at != 0xFFFFFFFFu) {
-                                        ((char**)scrap->unk08)[at] = v64;
-                                        if (v64)
-                                            _InterlockedIncrement((volatile long*)&((BSNavmesh*)v64)->_refCount);
+                                        ((char**)scrap->unk08)[at] = navMeshObject;
+                                        if (navMeshObject)
+                                            _InterlockedIncrement((volatile long*)&((BSNavmesh*)navMeshObject)->_refCount);
                                     }
                                 }
                             }
@@ -421,7 +422,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                     }
                 }
             }
-            relRef8(v64);
+            relRef8(navMeshObject);
         }
         relRef8(ent);
         ++idx;

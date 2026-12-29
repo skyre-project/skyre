@@ -6,11 +6,11 @@
 
 extern "C" __int64 sub_141517630(__int64, void*);
 
-extern "C" __int64 sub_1415148a0(__int64 ctx /* src: GUESS (low) */, s64 arg0 /* src: GUESS (low) */, s64 arg1 /* src: GUESS (low) */, s64 arg2 /* src: GUESS (low) */, s64 arg3 /* src: GUESS (low) */) {
+extern "C" __int64 sub_1415148a0(__int64 ctx /* src: GUESS (low) */, s64 firstSlot /* src: GUESS (low) */, s64 secondSlot /* src: GUESS (low) */, s64 thirdSlot /* src: GUESS (low) */, s64 fourthSlot /* src: GUESS (low) */) {
     __int64 packedArgs[4];  // src: GUESS (medium) packed argument block passed by address
-    packedArgs[0] = arg0;
-    packedArgs[3] = arg3;
-    packedArgs[1] = arg1;
-    packedArgs[2] = arg2;
+    packedArgs[0] = firstSlot;
+    packedArgs[3] = fourthSlot;
+    packedArgs[1] = secondSlot;
+    packedArgs[2] = thirdSlot;
     return sub_141517630(ctx, packedArgs);
 }

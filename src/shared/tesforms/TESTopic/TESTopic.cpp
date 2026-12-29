@@ -496,6 +496,7 @@ unsigned int TESTopic::SetFormEditorID_1403efd20(const char* str) {
 }
 
 // sub_1403f0100  name: TESTopic::Compact  // src: FO4_PDB (?Compact@TESTopic@@AEAAX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.4, gap 7.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403f0100: copy non-null entries of a1's pointer array into a scrap-array temp, then compact back into a fresh heap array.
 void TESTopic::Compact() {
     SKD_FN(1403f0100);
@@ -506,22 +507,22 @@ void TESTopic::Compact() {
     L.size = 0;
     unsigned infoCount = this->numTopicInfos;  // src: GUESS (medium)
     ScrapGuard g((char*)&L.size);  // src: GUESS (medium) (RAII guard over scrap array)
-    Fn f1;  // src: GUESS (medium) (functor for first pass)
-    f1.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    f1.ctx = &L;
-    BSTArrayBase_InitialReserve(&L.size, (void***)&f1, infoCount, 8);
-    f1.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+    Fn firstFunctor;  // src: GUESS (medium) (functor for first pass)
+    firstFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    firstFunctor.ctx = &L;
+    BSTArrayBase_InitialReserve(&L.size, (void***)&firstFunctor, infoCount, 8);
+    firstFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     unsigned i = 0;  // src: GUESS (high) (loop index)
     unsigned curCount = this->numTopicInfos;  // src: GUESS (low)
     if (curCount) {
         do {
             Struct_1403f0100_slot* slot = &((Struct_1403f0100_slot*)this->topicInfos)[(unsigned long long)i];  // src: GUESS (medium)
             if (slot->unk00) {
-                Fn f2;  // src: GUESS (medium) (functor for append)
-                f2.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-                f2.ctx = &L;
-                unsigned idx = BSTArrayBase_AddUninitialized(&L.size, (IAllocatorFunctor*)&f2, L.cap, 8);  // src: GUESS (medium)
-                f2.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+                Fn secondFunctor;  // src: GUESS (medium) (functor for append)
+                secondFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+                secondFunctor.ctx = &L;
+                unsigned idx = BSTArrayBase_AddUninitialized(&L.size, (IAllocatorFunctor*)&secondFunctor, L.cap, 8);  // src: GUESS (medium)
+                secondFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (idx != 0xFFFFFFFFu)
                     ((void**)L.data)[idx] = slot->unk00;
             }

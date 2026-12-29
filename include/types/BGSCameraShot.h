@@ -123,8 +123,8 @@ struct BGSCameraShot : public TESForm, public TESModel, public TESImageSpaceModi
     SKD_METHOD unsigned int InitItemImpl_140318c50();   // sub_140318c50
     __declspec(noinline) bool IsInitialized();                    // sub_140319330
     SKD_METHOD void SetCameraLocation(NiNode* apLocation /* name src: FO4_PDB */); // sub_1403194c0
-    SKD_METHOD char* GetTargetPos(char* a2);            // sub_140319f60
-    SKD_METHOD BGSCameraShot* DeletingDtor(unsigned int a2);       // sub_14031a0c0
+    SKD_METHOD char* GetTargetPos(char* outPosition /* src: GUESS (low) */);            // sub_140319f60
+    SKD_METHOD BGSCameraShot* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14031a0c0
     SKD_METHOD void Destruct();                         // sub_1403189e0
     SKD_METHOD long long InitCamera(TESObjectREFR* targetRef /* src: GUESS (medium) */, int mode /* src: GUESS (low) */);         // sub_140318f20
     SKD_METHOD void SetCameraTarget(NiNode* target__p); // sub_1403196e0

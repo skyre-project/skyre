@@ -473,6 +473,7 @@ void* NiSkinInstance::Destruct() {
 }
 
 // sub_141015800  name: BSSkin::Instance::UpdateBoneMatrices  // src: GUESS (confidence: medium) (per-frame guard on a global counter, rebuilds the bone matrix palette from skinData and per-bone nod)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141015800: updates skin instance bone matrix palette for the current frame
 void NiSkinInstance::UpdateBoneMatrices(float* outTransform /* src: GUESS (low) */) {
     SKD_FN(141015800);
@@ -507,28 +508,28 @@ void NiSkinInstance::UpdateBoneMatrices(float* outTransform /* src: GUESS (low) 
         this->numRegisters = 3;
 
         NiAVObject* root = this->rootParent;  // src: GUESS (medium) root parent transform
-        float r00 = root->world.rotate.entry[0][0];
-        float r01 = root->world.rotate.entry[0][1];
-        float r02 = root->world.rotate.entry[0][2];
-        float r10 = root->world.rotate.entry[1][0];
-        float r11 = root->world.rotate.entry[1][1];
-        float r12 = root->world.rotate.entry[1][2];
-        float r20 = root->world.rotate.entry[2][0];
-        float r21 = root->world.rotate.entry[2][1];
-        float r22 = root->world.rotate.entry[2][2];
+        float rootXx = root->world.rotate.entry[0][0];
+        float rootXy = root->world.rotate.entry[0][1];
+        float rootXz = root->world.rotate.entry[0][2];
+        float rootYx = root->world.rotate.entry[1][0];
+        float rootYy = root->world.rotate.entry[1][1];
+        float rootYz = root->world.rotate.entry[1][2];
+        float rootZx = root->world.rotate.entry[2][0];
+        float rootZy = root->world.rotate.entry[2][1];
+        float rootZz = root->world.rotate.entry[2][2];
 
         Transform tmp;  // src: GUESS (medium) transposed root rotation scratch
         Transform invRoot;  // src: GUESS (medium) inverse of root transform
 
-        tmp.m[0] = r00;
-        tmp.m[1] = r10;
-        tmp.m[2] = r20;
-        tmp.m[3] = r01;
-        tmp.m[4] = r11;
-        tmp.m[5] = r21;
-        tmp.m[6] = r02;
-        tmp.m[7] = r12;
-        tmp.m[8] = r22;
+        tmp.m[0] = rootXx;
+        tmp.m[1] = rootYx;
+        tmp.m[2] = rootZx;
+        tmp.m[3] = rootXy;
+        tmp.m[4] = rootYy;
+        tmp.m[5] = rootZy;
+        tmp.m[6] = rootXz;
+        tmp.m[7] = rootYz;
+        tmp.m[8] = rootZz;
 
         *(__m128*)&invRoot.m[0] = *(__m128*)&tmp.m[0];
         *(__m128*)&invRoot.m[4] = *(__m128*)&tmp.m[4];
@@ -541,9 +542,9 @@ void NiSkinInstance::UpdateBoneMatrices(float* outTransform /* src: GUESS (low) 
         float ty = root->world.translate.y;
         float tz = root->world.translate.z;
 
-        float itz = -(((ty * r12) + (tx * r02) + (tz * r22)) * invScale);
-        float ity = -(((ty * r11) + (tx * r01) + (tz * r21)) * invScale);
-        float itx = -(((ty * r10) + (tx * r00) + (tz * r20)) * invScale);
+        float itz = -(((ty * rootYz) + (tx * rootXz) + (tz * rootZz)) * invScale);
+        float ity = -(((ty * rootYy) + (tx * rootXy) + (tz * rootZy)) * invScale);
+        float itx = -(((ty * rootYx) + (tx * rootXx) + (tz * rootZx)) * invScale);
 
         invRoot.t[0] = itx;
         invRoot.t[1] = ity;
@@ -683,16 +684,17 @@ NiSkinInstance* NiSkinInstance::CreateAllocated() {
 }
 
 // sub_140f0a150  name: NiSkinInstance::GetLowestCommonAncestor  // src: FO4_PDB (order: between 140f09990 and 140f0a770; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 40, here 39)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Finds the lowest common ancestor of two scene-graph nodes via their +0x30 parent pointers.
 void* NiSkinInstance::GetLowestCommonAncestor(void* a2__p, void* a3__p) {
     SKD_FN(140f0a150);
     Opaque_140f0a150_a1* unusedArg /* src: GUESS (low) */ = (Opaque_140f0a150_a1*)this;
-    Node_140f0a150* a2 = (Node_140f0a150*)a2__p;
-    Node_140f0a150* a3 = (Node_140f0a150*)a3__p;
+    Node_140f0a150* startNode = (Node_140f0a150*)a2__p;
+    Node_140f0a150* ancestorNode = (Node_140f0a150*)a3__p;
     (void)unusedArg;
-    for (; a3; a3 = a3->parent) {
-        for (Node_140f0a150* p = a2; p; p = p->parent) {
-            if (p == a3)
+    for (; ancestorNode; ancestorNode = ancestorNode->parent) {
+        for (Node_140f0a150* p = startNode; p; p = p->parent) {
+            if (p == ancestorNode)
                 return p;
         }
     }

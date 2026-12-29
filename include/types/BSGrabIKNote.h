@@ -107,7 +107,7 @@ struct BSGrabIKNote : public BSAnimNote {
     SKD_METHOD BSGrabIKNote* Construct_140f8b380(float time /* src: GUESS (high) */); // sub_140f8b380
     SKD_METHOD BSGrabIKNote* Construct_140f8b3d0();     // sub_140f8b3d0
     SKD_METHOD char ParseTextKey(Struct_140f8b410* tag /* src: GUESS (high) */);   // sub_140f8b410
-    SKD_METHOD BSGrabIKNote* DeletingDtor(unsigned int a2);       // sub_140f8b820
+    SKD_METHOD BSGrabIKNote* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f8b820
     SKD_METHOD unsigned int CopyMembers(BSGrabIKNote* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_140f8b2d0
     static SKD_METHOD BSGrabIKNote* CreateObject();     // sub_140f8b150
     static SKD_METHOD BSGrabIKNote* Create();           // sub_140f8b560

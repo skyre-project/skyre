@@ -18,11 +18,12 @@ static_assert(sizeof(Struct_140e1afe0_self) == 0x88, "Struct_140e1afe0_self layo
 }
 
 // sub_140e1afe0  name: GFxFontDataCompactedGfx::GetKerningAdjustment  // src: SCALEFORM_SDK (slot 9 of GFxFontDataCompactedGfx's vtable 141a3e080 in the GFx 3.3.94 library)
-// sub_140e1afe0: binary search 6-byte kerning table for pair (a2, a3) and scale by 1024.0f / *(uint32_t*)(this + 0x84)
-float GFxFontDataCompactedGfx::GetKerningAdjustment(unsigned int a2, unsigned int a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e1afe0: binary search 6-byte kerning table for pair (leftChar, rightChar) and scale by 1024.0f / *(uint32_t*)(this + 0x84)
+float GFxFontDataCompactedGfx::GetKerningAdjustment(unsigned int leftChar /* src: GUESS (medium) */, unsigned int rightChar /* src: GUESS (medium) */) {
     SKD_FN(140e1afe0);
-    Struct_140e1afe0_self* a1 = (Struct_140e1afe0_self*)this;
-    Struct_140e1afe0_self* self = a1;
+    Struct_140e1afe0_self* font = (Struct_140e1afe0_self*)this;
+    Struct_140e1afe0_self* self = font;
     int hi = self->unk60 - 1;
     int lo = 0;
     float val;
@@ -33,16 +34,16 @@ float GFxFontDataCompactedGfx::GetKerningAdjustment(unsigned int a2, unsigned in
         for (;;) {
             int mid = (lo + hi) / 2;
             unsigned int off = tableOff + 6 * mid;
-            unsigned int k1 = base[off] | ((unsigned int)base[off + 1] << 8);
+            unsigned int pairLeft = base[off] | ((unsigned int)base[off + 1] << 8);
             unsigned int off2 = off + 2;
-            unsigned int k2 = base[off2] | ((unsigned int)base[off2 + 1] << 8);
-            if (k1 == a2 && k2 == a3) {
+            unsigned int pairRight = base[off2] | ((unsigned int)base[off2 + 1] << 8);
+            if (pairLeft == leftChar && pairRight == rightChar) {
                 unsigned int off4 = off + 4;
                 int16_t raw = base[off4] | ((uint16_t)base[off4 + 1] << 8);
                 val = (float)(int)raw;
                 return (val * 1024.0f) / (float)self->unk84;
             }
-            bool greater = (k1 == a2) ? (k2 > a3) : (k1 > a2);
+            bool greater = (pairLeft == leftChar) ? (pairRight > rightChar) : (pairLeft > leftChar);
             if (greater)
                 hi = mid - 1;
             else

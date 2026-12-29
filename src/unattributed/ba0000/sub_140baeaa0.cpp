@@ -65,6 +65,7 @@ extern "C" unsigned __int64 sub_140baef80(void* a1);
 extern "C" unsigned __int64 sub_140baf000(void* a1);
 extern "C" unsigned __int64 SwapEndian16x4(void* a1);  // 140baf090
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140baeaa0(void** ctx /* src: GUESS (medium) */, Struct_140baeaa0_record* record /* src: GUESS (medium) */, Struct_140baeaa0_tagData* tagData /* src: GUESS (low) */, bool useAlt /* src: GUESS (medium) */, uint32_t* outSize /* src: GUESS (medium) */, Struct_140baeaa0_outFlag* outFlag /* src: GUESS (medium) */) {
     outFlag->unk00 = 0;
     Struct_140baeaa0_payload* payload;  // src: GUESS (medium)
@@ -80,24 +81,24 @@ extern "C" void sub_140baeaa0(void** ctx /* src: GUESS (medium) */, Struct_140ba
         if (useAlt) {
             payload = (Struct_140baeaa0_payload*)((uint8_t*)record + 0x30);
         } else {
-            uint8_t b7 = record->unk07;  // src: GUESS (low)
+            uint8_t fourthByte = record->unk07;  // src: GUESS (low)
             payload = (Struct_140baeaa0_payload*)((uint8_t*)record + 0x10);
-            uint8_t b4 = record->unk04;  // src: GUESS (low)
-            record->unk04 = b7;
-            uint8_t b6 = record->unk06;  // src: GUESS (low)
-            record->unk07 = b4;
-            uint8_t b5 = record->unk05;  // src: GUESS (low)
-            record->unk05 = b6;
-            record->unk06 = b5;
+            uint8_t firstByte = record->unk04;  // src: GUESS (low)
+            record->unk04 = fourthByte;
+            uint8_t thirdByte = record->unk06;  // src: GUESS (low)
+            record->unk07 = firstByte;
+            uint8_t secondByte = record->unk05;  // src: GUESS (low)
+            record->unk05 = thirdByte;
+            record->unk06 = secondByte;
 
-            uint8_t b11 = record->unk0B;  // src: GUESS (low)
-            uint8_t b8 = record->unk08;  // src: GUESS (low)
-            record->unk08 = b11;
-            uint8_t b10 = record->unk0A;  // src: GUESS (low)
-            record->unk0B = b8;
-            uint8_t b9 = record->unk09;  // src: GUESS (low)
-            record->unk09 = b10;
-            record->unk0A = b9;
+            uint8_t eighthByte = record->unk0B;  // src: GUESS (low)
+            uint8_t fifthByte = record->unk08;  // src: GUESS (low)
+            record->unk08 = eighthByte;
+            uint8_t seventhByte = record->unk0A;  // src: GUESS (low)
+            record->unk0B = fifthByte;
+            uint8_t sixthByte = record->unk09;  // src: GUESS (low)
+            record->unk09 = seventhByte;
+            record->unk0A = sixthByte;
         }
         break;
     case 4:

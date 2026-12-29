@@ -61,7 +61,7 @@ struct UI_bannerEntry : public UI_listEntry {
     SKD_METHOD void Render();                           // sub_1416264e0
     SKD_METHOD void Destruct_141627790();               // sub_141627790
     SKD_METHOD void SetSelected_141627670(bool selected /* src: GUESS (high) */); // sub_141627670
-    SKD_METHOD void* Construct_141627820(UI_ScrollingList* arg2 /* src: GUESS (low) */, void* arg3__p); // sub_141627820
+    SKD_METHOD void* Construct_141627820(UI_ScrollingList* parentList /* src: GUESS (low) */, void* arg3__p); // sub_141627820
     SKD_METHOD void Update_141626790(float seconds /* src: GUESS (high) */); // sub_141626790
     SKD_METHOD void PopulateItemDetails();              // sub_141627120
 };

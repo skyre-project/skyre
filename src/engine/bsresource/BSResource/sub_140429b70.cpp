@@ -24,9 +24,9 @@ __forceinline unsigned long long keyOf(void** n) {
 }
 }
 
-extern "C" void** sub_140429b70(void* a1, void*** a2) {
+extern "C" void** sub_140429b70(void* a1, void*** listHead /* src: GUESS (low) */) {
     (void)a1;
-    void** left = *a2;  // src: GUESS (high) head of the unsorted list
+    void** left = *listHead;  // src: GUESS (high) head of the unsorted list
     if (!left) return nullptr;
     int width = 1;  // src: GUESS (high) run length, doubles each pass
     int merges;  // src: GUESS (medium) number of merges in this pass
@@ -87,6 +87,6 @@ extern "C" void** sub_140429b70(void* a1, void*** a2) {
         }
         break;
     }
-    *a2 = result;
+    *listHead = result;
     return result;
 }

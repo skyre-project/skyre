@@ -308,6 +308,7 @@ void* UI_DialogDownloadCC::Construct() {
 }
 
 // sub_14160fea0  name: UI_DialogDownloadCC::CreateChildWidgets  // src: GUESS (confidence: medium) (builds text and image child widgets, adds a "Cancel" button, and registers three event listeners on )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14160fea0: UI_DialogDownloadCC dialog layout, child widget creation, and marketplace event listener registration
 void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium) */, const char* label /* src: GUESS (medium) */) {
     SKD_FN(14160fea0);
@@ -316,18 +317,18 @@ void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium
     UI_DialogDownloadCC* dialog = (UI_DialogDownloadCC*)(*(char**)&g_UI_DialogDownloadCC_pUI_DialogDownloadCC);  // src: GUESS (medium) global dialog instance
     UI_panel_Init((char*)dialog, bounds);
 
-    float y0 = dialog->top;
-    float x0 = dialog->left;
-    float negY0 = -y0;
-    float negX0 = -x0;
+    float topEdge = dialog->top;
+    float leftEdge = dialog->left;
+    float negY0 = -topEdge;
+    float negX0 = -leftEdge;
 
-    float baseL = x0 + negX0;
+    float baseL = leftEdge + negX0;
     float baseR = negX0 + dialog->right;
     float baseB = negY0 + dialog->bottom;
 
     float rectL = baseL + 100.0f;
     float rectR = baseR - 100.0f;
-    float rectT = (y0 + negY0) + 50.0f;
+    float rectT = (topEdge + negY0) + 50.0f;
     float rectB = baseB - 300.0f;
 
     UI_Text2* rawText = (UI_Text2*)MMAlloc(0xe8);

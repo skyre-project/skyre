@@ -338,27 +338,28 @@ void BGSSynchronizedAnimationManager::InspectAction(TESActionData* rec /* src: G
 }
 
 // sub_14054fac0  name: BGSSynchronizedAnimationManager::EvaluateAction  // src: LE_MAP (?EvaluateAction@BGSSynchronizedAnimationManager@@QAE_NAAVBGSActionData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14054fac0: BGSSynchronizedAnimationInstance-style check. a1 = object with a ref-vector (+8 data, +0x18 count) probed via
 // sub_1405503f0; a2 = request {+8 ref, +0x10 ref, +0x18, +0x20 int, +0x28 / +0x30 BSFixedString}. Resolves the two handles; if
 // neither is in a1 builds a TESActionData ({+0x28/+0x30 strings, +0x58 int}), runs it through sub_14078db80 and gates the result
 // on both sub-checks sub_14054d0f0; otherwise scans a1's vector for an entry that holds both handles (sub_14054d4c0).
 unsigned char BGSSynchronizedAnimationManager::EvaluateAction(TESActionData* request /* src: GUESS (medium) */) {
     SKD_FN(14054fac0);
-    unsigned v36 = 0, v37, v38, v24, v25, v26, v27, v28;
+    unsigned sourceHandle = 0, v37, v38, v24, v25, v26, v27, v28;
     unsigned esi, edi;
-    TESObjectREFR* r5 = (TESObjectREFR*)(*(char**)&request->source);
-    if (!r5 || (r5->_refCount & 0x3ff) != 0) {
-        CreateRefHandle(&v36, r5);
-        esi = v36;
+    TESObjectREFR* sourceRef = (TESObjectREFR*)(*(char**)&request->source);
+    if (!sourceRef || (sourceRef->_refCount & 0x3ff) != 0) {
+        CreateRefHandle(&sourceHandle, sourceRef);
+        esi = sourceHandle;
         edi = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
     } else {
         edi = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
         esi = edi;
-        v36 = edi;
+        sourceHandle = edi;
     }
-    TESObjectREFR* r8 = (TESObjectREFR*)(*(char**)&request->target);
-    if (!r8 || (r8->_refCount & 0x3ff) != 0) {
-        CreateRefHandle(&v37, r8);
+    TESObjectREFR* targetRef = (TESObjectREFR*)(*(char**)&request->target);
+    if (!targetRef || (targetRef->_refCount & 0x3ff) != 0) {
+        CreateRefHandle(&v37, targetRef);
         edi = v37;
     } else {
         v37 = edi;
@@ -368,30 +369,30 @@ unsigned char BGSSynchronizedAnimationManager::EvaluateAction(TESActionData* req
         if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene((char*)this, (int*)&v38)) {
             v24 = edi;
             if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene((char*)this, (int*)&v24)) {
-                long long v30 = 0;
-                BGSSynchronizedAnimationManager_CreateInstance(*(char**)BGSSynchronizedAnimationManager_pInstance, &v30, 2);
+                long long sceneInstance = 0;
+                BGSSynchronizedAnimationManager_CreateInstance(*(char**)BGSSynchronizedAnimationManager_pInstance, &sceneInstance, 2);
                 v25 = esi;
-                char* v9 = (char*)v30;
-                unsigned char v10 = BGSSynchronizedAnimationInstance_AddCharacter(v9, &v25, (long long)(&request->animEvent));
+                char* instance = (char*)sceneInstance;
+                unsigned char hasSourceCharacter = BGSSynchronizedAnimationInstance_AddCharacter(instance, &v25, (long long)(&request->animEvent));
                 v26 = edi;
-                unsigned char v11 = BGSSynchronizedAnimationInstance_AddCharacter(v9, &v26, (long long)(&request->targetAnimEvent));
-                unsigned char v12 = BGSSynchronizedAnimationInstance_AreCharacterMarksValid(v9);
-                if (v12) {
-                    if (v10 && v11) {
-                        Actor* h1 = 0;
-                        BSPointerHandleManagerInterface_GetSmartPointer(&v36, (char**)&h1);
+                unsigned char hasTargetCharacter = BGSSynchronizedAnimationInstance_AddCharacter(instance, &v26, (long long)(&request->targetAnimEvent));
+                unsigned char areMarksValid = BGSSynchronizedAnimationInstance_AreCharacterMarksValid(instance);
+                if (areMarksValid) {
+                    if (hasSourceCharacter && hasTargetCharacter) {
+                        Actor* sourceActor = 0;
+                        BSPointerHandleManagerInterface_GetSmartPointer(&sourceHandle, (char**)&sourceActor);
                         Actor* c = 0;
-                        if ((char)h1->formType == 0x3e) c = h1;
+                        if ((char)sourceActor->formType == 0x3e) c = sourceActor;
                         if (c) PrepareActorForSyncAnim((char*)c);
-                        Actor* h2 = 0;
-                        BSPointerHandleManagerInterface_GetSmartPointer(&v37, (char**)&h2);
+                        Actor* targetActor = 0;
+                        BSPointerHandleManagerInterface_GetSmartPointer(&v37, (char**)&targetActor);
                         c = 0;
-                        if ((char)h2->formType == 0x3e) c = h2;
+                        if ((char)targetActor->formType == 0x3e) c = targetActor;
                         if (c) PrepareActorForSyncAnim((char*)c);
-                        releaseRef((char*)h2);
-                        releaseRef((char*)h1);
-                        v9 = (char*)v30;
-                        BGSSynchronizedAnimationInstance_SetSceneGeneratorManager(v9);
+                        releaseRef((char*)targetActor);
+                        releaseRef((char*)sourceActor);
+                        instance = (char*)sceneInstance;
+                        BGSSynchronizedAnimationInstance_SetSceneGeneratorManager(instance);
                         // ONE 0x60 TESActionData: base ActionInput (0x28), Obj (+0x28: two FixedStr, fields to +0x58), int at +0x58
                         struct {
                             void* base[5];
@@ -407,49 +408,49 @@ unsigned char BGSSynchronizedAnimationManager::EvaluateAction(TESActionData* req
                         req.base[0] = vtbl_1418058f8;
                         ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)(&req.s28, (char**)&request->targetAnimEvent);
                         ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)(&req.s30, (char**)&request->animEvent);
-                        v12 = TESActionData_Process((char*)&req);
+                        areMarksValid = TESActionData_Process((char*)&req);
                         req.base[0] = vtbl_1418058c0;
                         ((void (*)(char** str))BSFixedString_Release)(&req.s30);
                         ((void (*)(char** str))BSFixedString_Release)(&req.s28);
                         ActionInput_dtor_f3900(&req);
                     }
-                    if (v12) {
-                        if (!v10) goto L33;
-                        if (v11) goto L36;
+                    if (areMarksValid) {
+                        if (!hasSourceCharacter) goto L33;
+                        if (hasTargetCharacter) goto L36;
                     }
                 }
-                if (v10) ((BGSSynchronizedAnimationInstance*)v9)->vf7();  // class: RECORDED (receiver seen in the original game)
+                if (hasSourceCharacter) ((BGSSynchronizedAnimationInstance*)instance)->vf7();  // class: RECORDED (receiver seen in the original game)
             L33:
-                if (v11) ((BGSSynchronizedAnimationInstance*)v9)->vf7();  // class: RECORDED (receiver seen in the original game)
-                v12 = 0;
+                if (hasTargetCharacter) ((BGSSynchronizedAnimationInstance*)instance)->vf7();  // class: RECORDED (receiver seen in the original game)
+                areMarksValid = 0;
             L36:
-                if (v9) hkReferencedObject_RemoveReference(v9);
-                return v12;
+                if (instance) hkReferencedObject_RemoveReference(instance);
+                return areMarksValid;
             }
         }
     }
     if (!((int (*)(char* self))BSFixedString_length)((char*)&request->targetAnimEvent)) return 1;
-    bool v18 = false;
-    char** v19 = this->currentSynchAnimA.size ? (char**)this->currentSynchAnimA.data : 0;
+    bool hasPair = false;
+    char** entry = this->currentSynchAnimA.size ? (char**)this->currentSynchAnimA.data : 0;
     for (;;) {
         unsigned n = this->currentSynchAnimA.size;
         char** end = n ? (char**)(&((unsigned long long*)this->currentSynchAnimA.data)[n]) : 0;
-        if (v19 == end || v18) break;
-        Opaque_14054fac0_v23* v23 = (Opaque_14054fac0_v23*)*v19;
-        if (v23) {
-            hkReferencedObject_AddReference((char*)v23);
-            v23 = (Opaque_14054fac0_v23*)*v19;
+        if (entry == end || hasPair) break;
+        Opaque_14054fac0_v23* activeInstance = (Opaque_14054fac0_v23*)*entry;
+        if (activeInstance) {
+            hkReferencedObject_AddReference((char*)activeInstance);
+            activeInstance = (Opaque_14054fac0_v23*)*entry;
         }
         v27 = esi;
-        v18 = false;
-        if (BGSSynchronizedAnimationInstance_ContainsCharacterRefr((char*)v23, (int*)&v27)) {
+        hasPair = false;
+        if (BGSSynchronizedAnimationInstance_ContainsCharacterRefr((char*)activeInstance, (int*)&v27)) {
             v28 = edi;
-            if (BGSSynchronizedAnimationInstance_ContainsCharacterRefr((char*)v23, (int*)&v28)) v18 = true;
+            if (BGSSynchronizedAnimationInstance_ContainsCharacterRefr((char*)activeInstance, (int*)&v28)) hasPair = true;
         }
-        if (v23) hkReferencedObject_RemoveReference((char*)v23);
-        ++v19;
+        if (activeInstance) hkReferencedObject_RemoveReference((char*)activeInstance);
+        ++entry;
     }
-    return v18;
+    return hasPair;
 }
 
 // sub_1405502e0  name: BGSSynchronizedAnimationManager::PrintDebugText  // src: FO4_PDB (order: between 14054f580 and 1405503f0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 278, here 264)

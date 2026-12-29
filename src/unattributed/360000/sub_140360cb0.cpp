@@ -11,10 +11,10 @@ extern "C" void ImageSpaceModifierInstanceForm_Stop(void*);  // 1402a3dd0
 extern "C" float DAT_141b5be28;
 
 // sub_1402a3dd0 is ImageSpaceModifierInstanceForm::Stop; it releases the out-slot on success.
-extern "C" char sub_140360cb0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, TESObjectREFR* arg5 /* src: GUESS (low) */, Script* arg6 /* src: GUESS (low) */, ScriptLocals* arg7 /* src: GUESS (low) */, double* extraArg /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
+extern "C" char sub_140360cb0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* extraArg /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
     float defaultFloat = kFloat_1_copy10;  // src: GUESS (low)
     long long outSlot = 0;  // src: GUESS (medium)
-    char parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)off, arg4, (long long)arg5, arg6, (long long)arg7, &outSlot, &defaultFloat);  // src: GUESS (medium)
+    char parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)off, reference, (long long)secondRef, scriptObj, (long long)locals, &outSlot, &defaultFloat);  // src: GUESS (medium)
     if (parsed) {
         ImageSpaceModifierInstanceForm_Stop((void*)outSlot);
         return 1;

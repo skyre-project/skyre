@@ -50,7 +50,7 @@ extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 
-extern "C" GVClass_141a3f438* sub_140e50b50(GVClass_141a3f438* self /* src: GUESS (high) */, int a2 /* src: GUESS (medium) */) {
+extern "C" GVClass_141a3f438* sub_140e50b50(GVClass_141a3f438* self /* src: GUESS (high) */, int deleteFlags /* src: GUESS (medium) */) {
     (((Struct_140e50b50_self_2*)self)->unk00) = GFxTextEditorKit_vftable;
     BSScaleformLoadedMovieRecord* loadedObj = (BSScaleformLoadedMovieRecord*)Scaleform_Render_Text_DocView_CreateHighlighterManager(*(void**)((char*)(self->unk18) + 0x10));  // src: GUESS (medium)
     unsigned int* cursor = &((Struct_140e50b50_self_2*)self)->unkD0;  // src: GUESS (medium)
@@ -83,8 +83,8 @@ extern "C" GVClass_141a3f438* sub_140e50b50(GVClass_141a3f438* self /* src: GUES
         }
     }
     GRefCountImplCore_dtor_f3100(self);
-    if (a2 & 1) {  // bit 0: free self after destruction
-        if (a2 & 4)
+    if (deleteFlags & 1) {  // bit 0: free self after destruction
+        if (deleteFlags & 4)
             crt_global_delete(self, 0x100);
         else {
             void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)

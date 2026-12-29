@@ -213,25 +213,25 @@ char NiObjectNET::GrowExtraDataArray(unsigned short newCap /* src: GUESS (high) 
 }
 
 // sub_140eeb2d0  name: NiObjectNET::PrependController  // src: LE_MAP (?PrependController@NiObjectNET@@QAEXPAVNiTimeController@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140eeb2d0 -- rebind two intrusive refcounted slots: p2's slot at +0x40 and self's slot at +0x18
+// sub_140eeb2d0 -- rebind two intrusive refcounted slots: newController's slot at +0x40 and self's slot at +0x18
 // take the new referent (interlocked increment) and drop the old one (interlocked decrement; vt[1] on zero).
-void NiObjectNET::PrependController(NiTimeController* p2) {
+void NiObjectNET::PrependController(NiTimeController* newController /* src: GUESS (high) */) {
     SKD_FN(140eeb2d0);
-    if (p2 == 0) return;
+    if (newController == 0) return;
     NiTimeController* cur = this->controllers;  // src: GUESS (medium)
-    NiTimeController* oldNext = p2->next;  // src: GUESS (medium)
+    NiTimeController* oldNext = newController->next;  // src: GUESS (medium)
     if (oldNext != cur) {
         if (cur != 0) _InterlockedIncrement((volatile long*)&cur->_refCount);
-        p2->next = cur;
+        newController->next = cur;
         if (oldNext != 0) {
             if (_InterlockedExchangeAdd((volatile long*)&oldNext->_refCount, -1) == 1)
                 oldNext->DeleteThis();
         }
     }
     NiTimeController* ctrl = this->controllers;  // src: GUESS (low)
-    if (ctrl != p2) {
-        _InterlockedIncrement((volatile long*)&p2->_refCount);
-        this->controllers = p2;
+    if (ctrl != newController) {
+        _InterlockedIncrement((volatile long*)&newController->_refCount);
+        this->controllers = newController;
         if (ctrl != 0) {
             if (_InterlockedExchangeAdd((volatile long*)&ctrl->_refCount, -1) == 1)
                 ctrl->DeleteThis();

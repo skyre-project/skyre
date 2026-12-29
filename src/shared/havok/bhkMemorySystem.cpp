@@ -160,15 +160,16 @@ bhkMemorySystem* bhkMemorySystem::DeletingDtor(char flags /* src: GUESS (low) */
 }
 
 // sub_1410a18d0  name: bhkMemorySystem::garbageCollectThread  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0xd of hkMemorySystem; Havok's name for it; CommonLib: GarbageCollectThread)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void bhkMemorySystem::garbageCollectThread_1410a18d0(char* b) {
     SKD_FN(1410a18d0);
     char* a = (char*)this;
-    char* t1 = *(char**)&((Struct_1410a18d0_b*)b)->unk70;
-    if ((unsigned long long)(unsigned long long)(t1) == 0) {
+    char* heapPtr = *(char**)&((Struct_1410a18d0_b*)b)->unk70;
+    if ((unsigned long long)(unsigned long long)(heapPtr) == 0) {
         return;
     }
-    char* t2 = *(char**)(t1);
-    ((void (*)(char*))((const hkMemorySystem_vtbl*)t2)->getHeapStatistics)(t1);  // class: GUESS (confidence: medium) (read, not recorded)
+    char* vtblPtr = *(char**)(heapPtr);
+    ((void (*)(char*))((const hkMemorySystem_vtbl*)vtblPtr)->getHeapStatistics)(heapPtr);  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 

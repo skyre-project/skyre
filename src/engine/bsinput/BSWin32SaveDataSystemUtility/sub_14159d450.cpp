@@ -82,13 +82,13 @@ __forceinline int findIdx(Arr* a, void* v) {
 }
 }
 
-extern "C" void sub_14159d450(BSWin32SaveDataSystemUtility* a1, Opaque_14159d450_a2* a2) {
-    SpinGuard g((volatile long*)&a1->pendingUnregisters.size);
-    BSWin32SaveDataSystemUtility* sinks = a1;
-    Arr* adds = (Arr*)&a1->sinks.size;
-    Arr* rems = (Arr*)&a1->pendingRegisters.size;
-    unsigned char wasBusy = *(unsigned char*)&a1->lock.owningThread;
-    *(unsigned char*)&a1->lock.owningThread = 1;
+extern "C" void sub_14159d450(BSWin32SaveDataSystemUtility* owner /* src: GUESS (low) */, Opaque_14159d450_a2* eventArg /* src: GUESS (low) */) {
+    SpinGuard g((volatile long*)&owner->pendingUnregisters.size);
+    BSWin32SaveDataSystemUtility* sinks = owner;
+    Arr* adds = (Arr*)&owner->sinks.size;
+    Arr* rems = (Arr*)&owner->pendingRegisters.size;
+    unsigned char wasBusy = *(unsigned char*)&owner->lock.owningThread;
+    *(unsigned char*)&owner->lock.owningThread = 1;
     if (!wasBusy && adds->size) {
         unsigned n = adds->size;
         if (n) {
@@ -99,8 +99,8 @@ extern "C" void sub_14159d450(BSWin32SaveDataSystemUtility* a1, Opaque_14159d450
                     if (findIdx((Arr*)sinks, *it) == -1) {
                         void* volatile f[2];
                         f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                        f[1] = a1;
-                        unsigned r = BSTArrayBase_AddUninitialized(&a1->sinks.capacity, (void*)f, *(unsigned int*)&static_cast<BSTEventSource&>(*a1), 8);
+                        f[1] = owner;
+                        unsigned r = BSTArrayBase_AddUninitialized(&owner->sinks.capacity, (void*)f, *(unsigned int*)&static_cast<BSTEventSource&>(*owner), 8);
                         f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (r != 0xffffffffu)
                             (*(void***)sinks)[r] = *it;
@@ -120,12 +120,12 @@ extern "C" void sub_14159d450(BSWin32SaveDataSystemUtility* a1, Opaque_14159d450
             do {
                 if (r) break;
                 if (!(rems->size && findIdx(rems, *it) != -1))
-                    r = ((BSTEventSink*)(*it))->ProcessEvent((const void*)a2, (void*)a1);
+                    r = ((BSTEventSink*)(*it))->ProcessEvent((const void*)eventArg, (void*)owner);
                 ++it;
             } while (end != it);
         }
     }
-    *(unsigned char*)&a1->lock.owningThread = wasBusy;
+    *(unsigned char*)&owner->lock.owningThread = wasBusy;
     if (!wasBusy && rems->size) {
         unsigned n = rems->size;
         if (n) {
@@ -138,7 +138,7 @@ extern "C" void sub_14159d450(BSWin32SaveDataSystemUtility* a1, Opaque_14159d450
                     if (idx != -1) {
                         unsigned m = 1;
                         if (sz - idx - 1 < m) m = sz - idx - 1;
-                        BSTArrayBase_MoveItems(&a1->sinks.capacity, (*(void***)sinks), idx, sz - m, m, 8);
+                        BSTArrayBase_MoveItems(&owner->sinks.capacity, (*(void***)sinks), idx, sz - m, m, 8);
                         sinks->sinks.capacity += 0xffffffffu;
                     }
                 }

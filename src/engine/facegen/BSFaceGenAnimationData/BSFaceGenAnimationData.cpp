@@ -261,6 +261,7 @@ char BSFaceGenAnimationData::Update_1404230e0(float t /* src: GUESS (medium) */,
 }
 
 // sub_140423250  name: BSFaceGenAnimationData::UpdateBlinking  // src: FO4_PDB (?UpdateBlinking@BSFaceGenAnimationData@@IEAAXM@Z, matched within its source file (tools: small pool), confidence: medium: score 14.0, gap 10.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140423250: state-machine timer and blend parameter update
 void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(140423250);
@@ -269,11 +270,11 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
     if (!((Struct_140423250_DAT_14219e5e0*)BSFaceGenManager_pInstance)->unk58)
         return;
 
-    float t1 = fBlinkDownTime;  // src: GUESS (medium)
-    if (t1 <= 0.0f)
+    float blinkDownTime = fBlinkDownTime;  // src: GUESS (medium)
+    if (blinkDownTime <= 0.0f)
         return;
-    float t2 = fBlinkUpTime;  // src: GUESS (medium)
-    if (t2 <= 0.0f)
+    float blinkUpTime = fBlinkUpTime;  // src: GUESS (medium)
+    if (blinkUpTime <= 0.0f)
         return;
     float min_t = fBlinkDelayMin;  // src: GUESS (low)
     if (min_t <= 0.0f)
@@ -300,9 +301,9 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
         float val = 0.0f;  // src: GUESS (medium)
         if (timer > deltaTime) {
             timer -= deltaTime;
-            val = 1.0f - (timer / t1);
+            val = 1.0f - (timer / blinkDownTime);
         } else {
-            timer = t2;
+            timer = blinkUpTime;
             this->eyesBlinkingStage = 2;
         }
         *(float*)this->modifier3.values = val;
@@ -316,7 +317,7 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
         float val = 0.0f;  // src: GUESS (medium)
         if (timer > deltaTime) {
             timer -= deltaTime;
-            val = timer / t2;
+            val = timer / blinkUpTime;
         } else {
             float check = (this->modifier3.count > 8u) ? ((Struct_140423250_values*)this->modifier3.values)->unk20 : 0.0f;  // src: GUESS (low)
             if (check < fLookDownDisableBlinkingAmt) {
@@ -348,7 +349,7 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
             float val = 1.0f;  // src: GUESS (medium)
             if (timer > deltaTime) {
                 timer -= deltaTime;
-                val = 1.0f - (timer / t1);
+                val = 1.0f - (timer / blinkDownTime);
             }
             *(float*)this->modifier3.values = val;
             ((Struct_140423250_values*)this->modifier3.values)->unk04 = val;
@@ -359,7 +360,7 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
             float check = (this->modifier3.count > 8u) ? ((Struct_140423250_values*)this->modifier3.values)->unk20 : 0.0f;  // src: GUESS (low)
             if (check >= fLookDownDisableBlinkingAmt) {
                 this->eyesBlinkingStage = 2;
-                this->eyesBlinkingTimer = t2;
+                this->eyesBlinkingTimer = blinkUpTime;
                 return;
             }
             this->eyesBlinkingTimer = timer;

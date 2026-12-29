@@ -136,16 +136,17 @@ __forceinline void StoreRef(Q* out, Q* newv) {
 }
 }  // namespace
 
-extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s64* a3, void** a4, s64* a5,
-                                       long long a6, BSScript__UnlinkedTypes__Function__ConvertTypeFunctor* resolver /* src: GUESS (medium) type resolver from a7 [retyped vcall BSScript__UnlinkedTypes__Function__ConvertTypeFunctor: GUESS (confidence: medium), read off the code] */, Struct_1414d9830_v30* a8, BSScript__ErrorLogger* scriptErrorLogger, Q* a10) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s64* scriptName /* src: GUESS (medium) */, void** stateName /* src: GUESS (medium) */, s64* functionName /* src: GUESS (medium) */,
+                                       long long a6, BSScript__UnlinkedTypes__Function__ConvertTypeFunctor* resolver /* src: GUESS (medium) type resolver from a7 [retyped vcall BSScript__UnlinkedTypes__Function__ConvertTypeFunctor: GUESS (confidence: medium), read off the code] */, Struct_1414d9830_v30* previousRecord /* src: GUESS (medium) */, BSScript__ErrorLogger* scriptErrorLogger, Q* outFunction /* src: GUESS (medium) */) {
     char Buffer[0x400];
     char Msg[0x400];
     Q outVal[2];  // src: GUESS (low) out-param of the resolver call
     outVal[0] = 0;
     unsigned char ok = resolver->ConvertVariableType(self, outVal);  // src: GUESS (low) result of type lookup
-    Q oldFunction = *a10;
+    Q oldFunction = *outFunction;
     if (oldFunction) {
-        *a10 = 0;
+        *outFunction = 0;
         if (_InterlockedExchangeAdd((volatile long*)&((Struct_1414d9830_a10*)oldFunction)->unk08[0], -1) == 1) ((PolymorphicObject*)oldFunction)->DeletingDtor(1);
     }
     if (ok) {
@@ -154,30 +155,30 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s6
         if (self->unk10) {
             TA params;  // src: GUESS (medium) parameter table for native stub
             BSScript_Internal_VDescTable_ctor(&params, unk38, 0);
-            Q v70;
-            BSFixedString_ctor_b1040(&v70, InputEvent_QUserEvent_7eed0());
+            Q typeName;
+            BSFixedString_ctor_b1040(&typeName, InputEvent_QUserEvent_7eed0());
             unsigned index = 0;
             while (index < params.n) {
                 Q* parameterEntry = (Q*)&((Struct_1414d9830_data_el*)params.data)[index];
                 BSFixedString_assign_b11e0(parameterEntry, (void*)(*(Q*)&self->unk28 + 8ull * index));
-                BSFixedString_assign_b11e0(&v70, (void*)(*(Q*)&self->unk48 + 8ull * index));
-                ok = resolver->ConvertVariableType(&v70, parameterEntry + 1);
+                BSFixedString_assign_b11e0(&typeName, (void*)(*(Q*)&self->unk48 + 8ull * index));
+                ok = resolver->ConvertVariableType(&typeName, parameterEntry + 1);
                 ++index;
                 if (!ok) goto LABEL_24;
             }
             if (self->unk14) {
                 crt_sprintf_s_18990(Buffer, 0x400, "%s.%s() is flagged as a non-normal function. Native functions must be normal.",
-                                    (const char*)(*a3), (const char*)(*a5));
+                                    (const char*)(*scriptName), (const char*)(*functionName));
                 BSScript_FormatError_9b120(Buffer, 2, Msg, 0x400);
                 scriptErrorLogger->RecordError(Msg, 2);
                 ok = 0;
             } else {
-                Q v41, v42, stateCopy, returnType;
+                Q functionNameCopy, v42, stateCopy, returnType;
                 unsigned char buffer[16];
                 unsigned char unk11;
                 int functionFlags;
                 Q docString;
-                BSFixedString_ctor_b1040(&v41, InputEvent_QUserEvent_7eed0());
+                BSFixedString_ctor_b1040(&functionNameCopy, InputEvent_QUserEvent_7eed0());
                 BSFixedString_ctor_b1040(&v42, InputEvent_QUserEvent_7eed0());
                 BSFixedString_ctor_b1040(&stateCopy, InputEvent_QUserEvent_7eed0());
                 returnType = 0;
@@ -185,22 +186,22 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s6
                 unk11 = 0;
                 functionFlags = 0;
                 BSFixedString_ctor_b1040(&docString, InputEvent_QUserEvent_7eed0());
-                BSFixedString_assign_b11e0(&v41, a5);
-                BSFixedString_assign_b11e0(&v42, a3);
-                BSFixedString_assign_b11e0(&stateCopy, a4);
+                BSFixedString_assign_b11e0(&functionNameCopy, functionName);
+                BSFixedString_assign_b11e0(&v42, scriptName);
+                BSFixedString_assign_b11e0(&stateCopy, stateName);
                 returnType = outVal[0];
                 sub_1414dd140(buffer, &params);
                 unk11 = self->unk11;
                 functionFlags = self->unk18;
                 BSFixedString_assign_b11e0(&docString, (void*)&self->docString[0]);
                 if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                int* v18 = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
-                Struct_1414d9830_v19* object = (Struct_1414d9830_v19*)v18;
-                outVal[1] = (Q)v18;
-                if (v18) {
-                    v18[2] = 0;
-                    *(void**)v18 = vtbl_141b2d150;
-                    BSFixedString_ctor_b1040(v18 + 4, &v41);
+                int* allocatedRecord = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+                Struct_1414d9830_v19* object = (Struct_1414d9830_v19*)allocatedRecord;
+                outVal[1] = (Q)allocatedRecord;
+                if (allocatedRecord) {
+                    allocatedRecord[2] = 0;
+                    *(void**)allocatedRecord = vtbl_141b2d150;
+                    BSFixedString_ctor_b1040(allocatedRecord + 4, &functionNameCopy);
                     BSFixedString_ctor_b1040((int*)object + 6, &v42);
                     BSFixedString_ctor_b1040((int*)object + 8, &stateCopy);
                     *((Q*)object + 5) = returnType;
@@ -213,15 +214,15 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s6
                 } else {
                     object = 0;
                 }
-                StoreRef(a10, (Q*)object);
+                StoreRef(outFunction, (Q*)object);
                 BSFixedString_Release(&docString);
                 BSScript_Internal_VDescTable_RemoveTable(buffer);
                 BSFixedString_Release(&stateCopy);
                 BSFixedString_Release(&v42);
-                BSFixedString_Release(&v41);
+                BSFixedString_Release(&functionNameCopy);
             }
         LABEL_24:
-            BSFixedString_Release(&v70);
+            BSFixedString_Release(&typeName);
             arr = &params;
             BSScript_Internal_VDescTable_RemoveTable(arr);
         } else {
@@ -232,34 +233,34 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s6
             unsigned index = 0;
             do {
                 if (index >= params.n) break;
-                Q* v25 = (Q*)&((Struct_1414d9830_data_el*)params.data)[index];
-                BSFixedString_assign_b11e0(v25, (void*)(*(Q*)&self->unk28 + 8ull * index));
+                Q* parameterSlot = (Q*)&((Struct_1414d9830_data_el*)params.data)[index];
+                BSFixedString_assign_b11e0(parameterSlot, (void*)(*(Q*)&self->unk28 + 8ull * index));
                 BSFixedString_assign_b11e0(&va, (void*)(*(Q*)&self->unk48 + 8ull * index));
-                ok = resolver->ConvertVariableType(&va, v25 + 1);
+                ok = resolver->ConvertVariableType(&va, parameterSlot + 1);
                 ++index;
             } while (ok);
-            Q v26 = 0;
+            Q extraIndex = 0;
             if (ok) {
-                while ((unsigned)v26 < (unsigned)params.total - (unsigned)params.n) {
-                    Q* v27 = (Q*)&((Struct_1414d9830_data_el*)params.data)[(params.n + (unsigned)v26)];
-                    BSFixedString_assign_b11e0(v27, (void*)(8 * v26 + *(Q*)&self->unk68));
-                    BSFixedString_assign_b11e0(&va, (void*)(8 * v26 + *(Q*)&self->unk88));
-                    ok = resolver->ConvertVariableType(&va, v27 + 1);
-                    v26 = (unsigned)(v26 + 1);
+                while ((unsigned)extraIndex < (unsigned)params.total - (unsigned)params.n) {
+                    Q* extraSlot = (Q*)&((Struct_1414d9830_data_el*)params.data)[(params.n + (unsigned)extraIndex)];
+                    BSFixedString_assign_b11e0(extraSlot, (void*)(8 * extraIndex + *(Q*)&self->unk68));
+                    BSFixedString_assign_b11e0(&va, (void*)(8 * extraIndex + *(Q*)&self->unk88));
+                    ok = resolver->ConvertVariableType(&va, extraSlot + 1);
+                    extraIndex = (unsigned)(extraIndex + 1);
                     if (!ok) goto LABEL_47;
                 }
                 unsigned char buffer[0x18];
                 BSScript_Internal_StackIndexMap_ctor(buffer, &params);
-                s64* v28 = a5;
-                s64* v29 = a3;
-                BSScript_UnlinkedTypes_InstructionStream_LookupVariables((unsigned long long)&self->scrapHeap, &params, buffer, a6, (long long)scriptErrorLogger, (const char**)a3, (const char**)a5);
+                s64* functionNameRef = functionName;
+                s64* scriptNameRef = scriptName;
+                BSScript_UnlinkedTypes_InstructionStream_LookupVariables((unsigned long long)&self->scrapHeap, &params, buffer, a6, (long long)scriptErrorLogger, (const char**)scriptName, (const char**)functionName);
                 BSScript_Internal_StackIndexMap_dtor(buffer);
                 // function record (0x80 bytes)
                 unsigned char rec[0x80];  // src: GUESS (medium) function record being built
                 BSScript_Internal_ScriptFunction_CreationParameters_ctor(rec);
-                BSFixedString_assign_b11e0(rec + 0x00, v28);
-                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk08[0], v29);
-                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk10[0], a4);
+                BSFixedString_assign_b11e0(rec + 0x00, functionNameRef);
+                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk08[0], scriptNameRef);
+                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk10[0], stateName);
                 *(Q*)((Struct_1414d9830_rec*)rec)->unk18 = outVal[0];
                 sub_1414dd140((char*)&((Struct_1414d9830_rec*)rec)->unk18[8], &params);
                 BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk58[0], a2);
@@ -268,7 +269,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s6
                 ((Struct_1414d9830_rec*)rec)->unk38 = self->unk18;
                 BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk40[0], (void*)&self->docString[0]);
                 BSScript_UnlinkedTypes_InstructionStream_BuildLinkedStreamAndClearSelf((unsigned long long)&self->scrapHeap, (char*)&((Struct_1414d9830_rec*)rec)->unk48[0]);
-                Struct_1414d9830_v30* copy = a8;
+                Struct_1414d9830_v30* copy = previousRecord;
                 if (copy) {
                     int unk18 = copy->unk18;
                     copy->unk18 = ((Struct_1414d9830_rec*)rec)->unk74;
@@ -287,7 +288,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s6
                 BSScript__Internal__ScriptFunction* scriptFunction = (BSScript__Internal__ScriptFunction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
                 outVal[1] = (Q)scriptFunction;
                 if (scriptFunction) scriptFunction = scriptFunction->BSScript_Internal_ScriptFunction((char*)rec);
-                StoreRef(a10, (Q*)scriptFunction);
+                StoreRef(outFunction, (Q*)scriptFunction);
                 if (*(Q*)((Struct_1414d9830_rec*)rec)->unk68) {
                     BSScrapArrayAllocator_Deallocate((char*)&((Struct_1414d9830_rec*)rec)->unk60[0]);
                     ((Struct_1414d9830_rec*)rec)->unk74 = 0;

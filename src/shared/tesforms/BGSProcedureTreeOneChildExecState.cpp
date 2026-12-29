@@ -209,11 +209,12 @@ void BGSProcedureTreeOneChildExecState::LoadGame(BGSLoadGameBuffer* buf /* src: 
 }
 
 // sub_14045ac20  name: BGSProcedureTreeOneChildExecState::GetDialogueTopicSelection  // src: LE_MAP (?GetDialogueTopicSelection@BGSProcedureTreeOneChildExecState@@UBEPBVBGSTopicSubtypeUnion@@XZ, matched by vtable slot 0x3 of BGSProcedureTreeOneChildExecState +6 more)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14045ac20: forwards virtual call +0x18 to member at +0x8 if non-null
 void* BGSProcedureTreeOneChildExecState::GetDialogueTopicSelection_14045ac20() {
     SKD_FN(14045ac20);
-    BGSProcedureTreeOneChildExecState* a1 = this;
-    void* p = a1->childState;
+    BGSProcedureTreeOneChildExecState* procedureState = this;
+    void* p = procedureState->childState;
     if (p)
         return (*(void* (**)(void*))(*(char**)p + 0x18))(p);
     return 0;

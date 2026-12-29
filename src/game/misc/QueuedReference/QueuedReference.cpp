@@ -451,6 +451,7 @@ char QueuedReference::Load3D() {
 }
 
 // sub_140193380  name: QueuedReference::AttachDistant3D  // src: LE_MAP (?AttachDistant3D@QueuedReference@@UAEXPAVNiNode@@@Z, matched by vtable slot 0x16 of QueuedReference +4 more)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140193380 -- apply a queued reference's transform to a target (param_2): copy position,
 // the 3x3 orientation (sub_1402eedd0) and a scale flag; then either attach distant 3D inline
 // (on the main thread) or, off-thread, allocate an AttachDistant3DTask (TLS alloc-tag 0x59),
@@ -472,18 +473,18 @@ void QueuedReference::AttachDistant3D(BSFadeNode* target /* src: GUESS (high) */
         *(unsigned*)((long long)target + 0x74) = resolvedRef->unk5C;
 
         // copy 3x3 orientation
-        char local_68[0x30];
-        unsigned* orient = TESObjectREFR_GetOrientation((long long)resolvedRef, local_68);  // src: GUESS (medium)
-        unsigned u3 = orient[1], u6 = orient[2], u7 = orient[3];
+        char orientBuffer[0x30];
+        unsigned* orient = TESObjectREFR_GetOrientation((long long)resolvedRef, orientBuffer);  // src: GUESS (medium)
+        unsigned orientCopy = orient[1], u6 = orient[2], u7 = orient[3];
         *(unsigned*)((long long)target + 0x48) = orient[0];
-        *(unsigned*)((long long)target + 0x4c) = u3;
+        *(unsigned*)((long long)target + 0x4c) = orientCopy;
         *(unsigned*)((long long)target + 0x50) = u6;
         *(unsigned*)((long long)target + 0x54) = u7;
-        u3 = orient[5];
+        orientCopy = orient[5];
         u6 = orient[6];
         u7 = orient[7];
         *(unsigned*)((long long)target + 0x58) = orient[4];
-        *(unsigned*)((long long)target + 0x5c) = u3;
+        *(unsigned*)((long long)target + 0x5c) = orientCopy;
         *(unsigned*)((long long)target + 0x60) = u6;
         *(unsigned*)((long long)target + 0x64) = u7;
         *(unsigned*)((long long)target + 0x68) = orient[8];
@@ -1019,15 +1020,16 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
 }
 
 // sub_140194880  name: QueuedReference::CreateAnimationGraph  // src: FO4_PDB (order: between 1401944d0 and 140194a20; position, no other candidate close, 1 direct neighbour paired; FO4 size 448, here 381)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140194880 -- attach a ref's behaviour-graph resources when its name slot is empty but the
 // process has a base name (TLS alloc-tag 0x3a): run the gather/finalise pass (sub_140546620 +
 // sub_140554990), take and immediately drop the DB handle (vfunc[0x3f8]), release the temp
 // handle inside the pass output, and tear the pass down.
-void QueuedReference::CreateAnimationGraph(long long* param_2 /* src: GUESS (low) */) {
+void QueuedReference::CreateAnimationGraph(long long* refHolder /* src: GUESS (low) */) {
     SKD_FN(140194880);
     TagScope ts(0x3a);  // src: GUESS (low) RAII alloc-tag scope
 
-    if (*param_2 != 0 && IAnimationGraphManagerHolder_HasAnimationGraphManager(*param_2 + 0x38) == 0) {
+    if (*refHolder != 0 && IAnimationGraphManagerHolder_HasAnimationGraphManager(*refHolder + 0x38) == 0) {
         unsigned long long len;  // src: GUESS (medium) length of the base name string
         if (this->animationProjectPathLength == 0xffff) {
             // length not cached: scan for the NUL terminator
@@ -1038,11 +1040,11 @@ void QueuedReference::CreateAnimationGraph(long long* param_2 /* src: GUESS (low
         }
         if ((int)len != 0) {
             char buf[0x2d8];  // src: GUESS (medium) gather/finalise pass state
-            AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_46620(buf, param_2, (unsigned long long)&this->projectToLoadA, 2, 3);
+            AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_46620(buf, refHolder, (unsigned long long)&this->projectToLoadA, 2, 3);
             IAnimationGraphManagerLoadingTask_AttemptForceProcess(buf);
 
             int* keep = 0;  // src: GUESS (medium) DB handle held for the scope
-            Struct_1401944d0* qh = (Struct_1401944d0*)((TESObjectREFR*)(*param_2))->GetBiped2();  // src: GUESS (low) DB handle wrapper
+            Struct_1401944d0* qh = (Struct_1401944d0*)((TESObjectREFR*)(*refHolder))->GetBiped2();  // src: GUESS (low) DB handle wrapper
             int* db = (int*)qh->unk00;  // src: GUESS (low) refcounted DB object
             if (db != 0) {
                 _InterlockedExchangeAdd((long*)db, 1);
@@ -1057,11 +1059,11 @@ void QueuedReference::CreateAnimationGraph(long long* param_2 /* src: GUESS (low
                 }
             }
 
-            long long c28 = ((Struct_140194880_buf*)buf)->unk2D0;  // src: GUESS (low) refcounted temp handle
-            if (c28 != 0) {
-                long prev = _InterlockedExchangeAdd((long*)&((Struct_140194880_unk2D0*)c28)->unk28[0], -1);  // src: GUESS (medium) old refcount
+            long long pendingTask = ((Struct_140194880_buf*)buf)->unk2D0;  // src: GUESS (low) refcounted temp handle
+            if (pendingTask != 0) {
+                long prev = _InterlockedExchangeAdd((long*)&((Struct_140194880_unk2D0*)pendingTask)->unk28[0], -1);  // src: GUESS (medium) old refcount
                 if (((prev - 1) & 0x3ff) == 0) {
-                    long long base = c28 + 0x20;  // src: GUESS (low) embedded object to release
+                    long long base = pendingTask + 0x20;  // src: GUESS (low) embedded object to release
                     ((NiRefObject*)base)->DeleteThis();
                 }
             }

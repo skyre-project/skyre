@@ -128,11 +128,11 @@ bool CombatUtilities::IsTargetWithinFiringArc(TESObjectREFR* self /* src: GUESS 
 // sub_140868130 -- Havok ray/closest-point cast helper: builds a ray collector + closest-point collector on the
 // stack, casts through the world of a1+0x60, and returns the hit's object (sub_141051de0) when something was hit.
 // static
-NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjectile* a2, PickRayRequest* a3) {
+NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjectile* projectile /* src: GUESS (medium) */, PickRayRequest* pickRay /* src: GUESS (medium) */) {
     SKD_FN(140868130);
     NiNode* hitObject = 0;  // src: GUESS (high)
     if (self->parentCell) {
-        float castDist = a2 ? a2->data_80.collisionRadius : 0.0f;  // src: GUESS (low)
+        float castDist = projectile ? projectile->data_80.collisionRadius : 0.0f;  // src: GUESS (low)
         char rayCast[0x70];  // src: GUESS (medium)
         HkGuard hkGuard;  // src: GUESS (medium)
         if (castDist < fLargeProjectileSize) {
@@ -143,15 +143,15 @@ NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjecti
             *(unsigned*)&((hkpClosestRayHitCollector*)rayCast)->rayHit.shapeKeyIndex = 0;
             *(unsigned*)&((hkpClosestRayHitCollector*)rayCast)->rayHit.shapeKeys[0] = 0xffffffff;
             *(unsigned*)&((hkpClosestRayHitCollector*)rayCast)->earlyOutHitFraction = 0x3f800000;
-            a3->closestHitCollector = rayCast;
-            a3->unkB0 = 0;
-            a3->allHitsCollector = 0;
-            return (NiNode*)TESObjectCELL_Pick(self->parentCell, a3);
+            pickRay->closestHitCollector = rayCast;
+            pickRay->unkB0 = 0;
+            pickRay->allHitsCollector = 0;
+            return (NiNode*)TESObjectCELL_Pick(self->parentCell, pickRay);
         }
         char shape[0x40];  // src: GUESS (low)
         hkpSphereShape_ctor(shape, castDist * kFloat_0p0142875);
         __m128 transform[4];  // src: GUESS (low)
-        transform[3] = _mm_loadu_ps((float*)a3);
+        transform[3] = _mm_loadu_ps((float*)pickRay);
         hkRotation_set(transform, &kVec4_0_0_0_1_copy3);
         hkpCollidable* const collidable = (hkpCollidable*)rayCast;  // src: GUESS (confidence: high) (the block of the ray collector used again: shape, transform, filter info)
         *(void**)collidable = shape;
@@ -168,7 +168,7 @@ NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjecti
         collidable->broadPhaseHandle.ownerOffset = 0xdc;
         collidable->forceCollideOntoPpu = 8;
         collidable->shapeSizeOnSpu = 0;
-        collidable->broadPhaseHandle.collisionFilterInfo = a3->collisionFilterInfo;
+        collidable->broadPhaseHandle.collisionFilterInfo = pickRay->collisionFilterInfo;
         struct {
             __m128 pos;
             float t0, t1;
@@ -180,13 +180,13 @@ NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjecti
         *(unsigned*)&((hkpClosestCdPointCollector*)closestCollector)->earlyOutDistance = 0x7f7fffee;
         *(unsigned*)&castInput.t0 = 0x34000000;
         *(unsigned*)&castInput.t1 = 0x34000000;
-        __m128 endPos = _mm_loadu_ps((float*)&a3->rayVector);  // src: GUESS (low)
+        __m128 endPos = _mm_loadu_ps((float*)&pickRay->rayVector);  // src: GUESS (low)
         __m128 inRangeMask = _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(endPos, kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_0p001);  // src: GUESS (low)
         if ((_mm_movemask_ps(inRangeMask) & 7) == 7) {
-            endPos = _mm_loadu_ps((float*)&a3->rayEnd);
+            endPos = _mm_loadu_ps((float*)&pickRay->rayEnd);
         } else {
-            endPos = _mm_add_ps(endPos, _mm_loadu_ps((float*)a3));
-            _mm_storeu_ps((float*)&a3->rayEnd, endPos);
+            endPos = _mm_add_ps(endPos, _mm_loadu_ps((float*)pickRay));
+            _mm_storeu_ps((float*)&pickRay->rayEnd, endPos);
         }
         castInput.pos = endPos;
         bhkSerializable* bhkObj = (bhkSerializable*)self->parentCell->GetbhkWorld();  // src: GUESS (medium)
@@ -197,7 +197,7 @@ NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjecti
         hkpWorld_LinearCast(hkWorld, rayCast, &castInput, closestCollector, closestCollector);
         if (*(void**)&((hkpClosestCdPointCollector*)closestCollector)->hitPoint.rootCollidableA) {
             hitObject = (NiNode*)(bhkUtilFunctions_GetNiAVObject(*(void**)&((hkpClosestCdPointCollector*)closestCollector)->hitPoint.rootCollidableB));  // src: GUESS (low)
-            a3->hitDistance = *(unsigned*)&((hkpClosestCdPointCollector*)closestCollector)->hitPoint.contact.separatingNormal.w;
+            pickRay->hitDistance = *(unsigned*)&((hkpClosestCdPointCollector*)closestCollector)->hitPoint.contact.separatingNormal.w;
         }
     } else {
         self->GetDisplayFullName();

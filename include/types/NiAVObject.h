@@ -176,7 +176,7 @@ struct NiAVObject : public NiObjectNET {
     SKD_METHOD void PushStateRecord(unsigned int id /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */); // sub_1410532d0
     SKD_METHOD void UpdateRigidConstraints(char flag /* src: GUESS (medium) */, unsigned char valueIfFalse /* src: GUESS (medium) */, unsigned char valueIfTrue /* src: GUESS (medium) */); // sub_14105a360
     SKD_METHOD unsigned long long SetRigidBodyFlagRecursive(unsigned char* value /* src: GUESS (medium) */); // sub_14105c1b0
-    SKD_METHOD unsigned int SetCollisionFlagRecursive(unsigned int* p2); // sub_14106b870
+    SKD_METHOD unsigned int SetCollisionFlagRecursive(unsigned int* flagPtr /* src: GUESS (medium) */); // sub_14106b870
     SKD_METHOD void SelectActiveLights();               // sub_14152eeb0
     SKD_METHOD unsigned long long Clone3DWithInverseOffset(const float* v /* src: GUESS (high) */, void* m__p); // sub_141533ef0
     SKD_METHOD void AccumulateOffsetScale(float* offset /* src: GUESS (medium) */, float* scale /* src: GUESS (medium) */); // sub_14153ae40

@@ -5,6 +5,6 @@ struct ModManagerMenu;
 
 extern "C" ModManagerMenu* ModManagerMenu_dtor_b7c80(ModManagerMenu* a1, char a2);  // 1405b7c80
 
-extern "C" ModManagerMenu* sub_1405b7b0c(char* a1, char a2) {
-    return ModManagerMenu_dtor_b7c80((ModManagerMenu*)(a1 - 0x40), a2);
+extern "C" ModManagerMenu* sub_1405b7b0c(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return ModManagerMenu_dtor_b7c80((ModManagerMenu*)(subobject - 0x40), deleteFlags);
 }

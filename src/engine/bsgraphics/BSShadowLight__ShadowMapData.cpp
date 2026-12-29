@@ -27,29 +27,30 @@ static_assert(sizeof(Struct_14155c6a0_a1) == 0xF0, "Struct_14155c6a0_a1 layout")
 extern "C" void* NiPlane_ctor_f7430(void* p);
 
 // sub_14155c6a0  name: BSShadowLight::ShadowMapData::ShadowMapData  // src: FO4_PDB (??0ShadowMapData@BSShadowLight@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.5, 9.5 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void* BSShadowLight__ShadowMapData::ShadowMapData() {
     SKD_FN(14155c6a0);
-    Struct_14155c6a0_a1* a1 = (Struct_14155c6a0_a1*)this;
+    Struct_14155c6a0_a1* mapData = (Struct_14155c6a0_a1*)this;
     try {
-        a1->unk40 = 0;
-        a1->unk48 = 0;
-        a1->unk50 = 0xFFFFFFFFFFFFFFFFull;
-        a1->unk58 = 0;
-        char* p = (char*)&a1->unk5C;
+        mapData->unk40 = 0;
+        mapData->unk48 = 0;
+        mapData->unk50 = 0xFFFFFFFFFFFFFFFFull;
+        mapData->unk58 = 0;
+        char* p = (char*)&mapData->unk5C;
         u64 n = 6;
         do {
             NiPlane_ctor_f7430(p);
             p += 0x10;
             --n;
         } while (n);
-        a1->unkBC = 0x3F;
-        a1->unkC0 = 0x3F;
-        (*(unsigned long long*)&a1->unkCC) = 0;
-        (*(unsigned long long*)&a1->unkD4) = 0;
-        a1->unkDC = 0;
-        a1->unkE0 = 0;
-        a1->unkE8 = 0x100;
-        return a1;
+        mapData->unkBC = 0x3F;
+        mapData->unkC0 = 0x3F;
+        (*(unsigned long long*)&mapData->unkCC) = 0;
+        (*(unsigned long long*)&mapData->unkD4) = 0;
+        mapData->unkDC = 0;
+        mapData->unkE0 = 0;
+        mapData->unkE8 = 0x100;
+        return mapData;
     } catch (...) {
         throw;
     }

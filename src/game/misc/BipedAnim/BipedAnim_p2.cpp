@@ -1990,6 +1990,7 @@ void BipedAnim::SetBipedTorch(TESObjectARMO* item /* src: GUESS (medium) */, cha
 }
 
 // sub_14021b110  name: BipedAnim::AttachBipedTorch  // src: LE_MAP (?AttachBipedTorch@BipedAnim@@QAEXPAVTESObjectLIGH@@_N@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14021b110: equips a light/torch (form type 0x1F) into a biped anim slot and attaches its 3D node
 void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */, bool aEquipIndex /* name src: FO4_PDB */) {
     SKD_FN(14021b110);
@@ -2002,13 +2003,13 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */,
         return;
     }
 
-    RefGuard_14021b110 g1;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&g1.p);
+    RefGuard_14021b110 actorHolder;
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&actorHolder.p);
     BipedPtr biped((char*)this);
 
-    TESForm* refForm = (TESForm*)(g1.p);  // src: GUESS (medium)
+    TESForm* refForm = (TESForm*)(actorHolder.p);  // src: GUESS (medium)
     if (refForm) {
-        unsigned int v7 = 0x20;
+        unsigned int bipedSlot = 0x20;
         unsigned int slot;  // src: GUESS (medium)
         if (aEquipIndex) {
             slot = ((unsigned int (*)(char* a))TESObjectREFR_GetRaceShieldBipedObject)((char*)refForm);
@@ -2023,12 +2024,12 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */,
         if (!equippedNode || !*(void**)(((char*)this) + slotOff + 0x13E0) || equippedNode != *(void**)(((char*)this) + slotOff + 0x13D0) ||
             *(void**)(((char*)this) + slotOff + 0x10) != *(void**)(((char*)this) + slotOff + 0x13C0)) {
             if (apTorch->formType == FormType::kLight) {
-                RefGuard_14021b110 g2;
-                BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&g2.p);
-                Opaque_14021b110_v11* v11 = (Opaque_14021b110_v11*)g2.p;
-                if (v11) {
-                    if (!aEquipIndex || (v7 = ((unsigned int (*)(char* a))TESObjectREFR_GetRaceShieldBipedObject)((char*)v11), v7 != 0xFFFFFFFF)) {
-                        intptr_t idx = (intptr_t)(int)v7;
+                RefGuard_14021b110 refHolder;
+                BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, (Struct_14017be10*)&refHolder.p);
+                Opaque_14021b110_v11* actorObject = (Opaque_14021b110_v11*)refHolder.p;
+                if (actorObject) {
+                    if (!aEquipIndex || (bipedSlot = ((unsigned int (*)(char* a))TESObjectREFR_GetRaceShieldBipedObject)((char*)actorObject), bipedSlot != 0xFFFFFFFF)) {
+                        intptr_t idx = (intptr_t)(int)bipedSlot;
                         if (!(bSkipRemovePart)) {
                             this->RemovePart((long long*)((char*)&this->objects[0] + idx * 0x78), 1, 0);
                         }
@@ -2044,55 +2045,55 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */,
                 ProcessLists_SuspendReferenceTempEffects(ProcessLists_pInstance, &key);
                 Struct_14021a4b0_p1* slotNodeRef = (Struct_14021a4b0_p1*)(((char*)this) + slotOff + 0x30);  // src: GUESS (medium)
                 if (((char*)refForm) == TESObjectREFR_pPlayerRefr) {
-                    PlayerCharacter* v14 = (PlayerCharacter*)g_pPlayer;
-                    uintptr_t v15 = *(uintptr_t*)v14;
-                    unsigned char v16 = PlayerCharacter_Is1stPersonBiped((char*)v14, (char*)&biped.p);
-                    Opaque_14021b110_v17* v17 = (Opaque_14021b110_v17*)(((void*** (*)(char*, unsigned int))((const PlayerCharacter_vtbl*)v15)->Get3D1)((char*)v14, v16));
-                    NiAVObject* v18 = (NiAVObject*)BipedAnim_LoadAndAttachAddOn((TESModel*)*(void**)(((char*)this) + slotOff + 0x20), slot, (TESObjectREFR*)refForm, (void**)&biped.p, (void**)v17);
-                    NiPointer_NiAVObject_assign((void**)slotNodeRef, v18);
+                    PlayerCharacter* playerObject = (PlayerCharacter*)g_pPlayer;
+                    uintptr_t vtablePtr = *(uintptr_t*)playerObject;
+                    unsigned char isFirstPerson = PlayerCharacter_Is1stPersonBiped((char*)playerObject, (char*)&biped.p);
+                    Opaque_14021b110_v17* rootNode = (Opaque_14021b110_v17*)(((void*** (*)(char*, unsigned int))((const PlayerCharacter_vtbl*)vtablePtr)->Get3D1)((char*)playerObject, isFirstPerson));
+                    NiAVObject* attachedNode = (NiAVObject*)BipedAnim_LoadAndAttachAddOn((TESModel*)*(void**)(((char*)this) + slotOff + 0x20), slot, (TESObjectREFR*)refForm, (void**)&biped.p, (void**)rootNode);
+                    NiPointer_NiAVObject_assign((void**)slotNodeRef, attachedNode);
                     ShadowSceneNode_ProcessQueuedLights(g_pMainShadowSceneNode, 0);
-                    BSLight* v19 = nullptr;
+                    BSLight* torchLight = nullptr;
                     if (ExtraDataList_GetLight((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x70)) {
-                        Struct_1402ddd00* v20 = ExtraDataList_GetLight((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x70);
-                        v19 = ShadowSceneNode_FindLightRecord(g_pMainShadowSceneNode, v20->unk00);
+                        Struct_1402ddd00* lightData = ExtraDataList_GetLight((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x70);
+                        torchLight = ShadowSceneNode_FindLightRecord(g_pMainShadowSceneNode, lightData->unk00);
                     }
-                    PlayerCharacter* v21 = (PlayerCharacter*)g_pPlayer;
-                    unsigned char v22 = PlayerCharacter_Is1stPersonBiped((char*)v21, (char*)&biped.p);
-                    PlayerCharacter_SetLightPointer(v21, v19, v22);
+                    PlayerCharacter* playerRef = (PlayerCharacter*)g_pPlayer;
+                    unsigned char firstPersonFlag = PlayerCharacter_Is1stPersonBiped((char*)playerRef, (char*)&biped.p);
+                    PlayerCharacter_SetLightPointer(playerRef, torchLight, firstPersonFlag);
                     PlayerCharacter_EnableTorchLight(((PlayerCharacter*)g_pPlayer));
-                    InventoryEntryData* v24 = AIProcess_GetEquippedSlotIfType0x1f(((PlayerCharacter*)g_pPlayer)->currentProcess, true);
-                    if (!v24) {
-                        v24 = AIProcess_GetEquippedSlotIfType0x1f(((PlayerCharacter*)g_pPlayer)->currentProcess, false);
+                    InventoryEntryData* equippedEntry = AIProcess_GetEquippedSlotIfType0x1f(((PlayerCharacter*)g_pPlayer)->currentProcess, true);
+                    if (!equippedEntry) {
+                        equippedEntry = AIProcess_GetEquippedSlotIfType0x1f(((PlayerCharacter*)g_pPlayer)->currentProcess, false);
                     }
-                    if (v24) {
-                        Struct_140228200* v24_1 = (Struct_140228200*)v24->extraLists;
+                    if (equippedEntry) {
+                        Struct_140228200* v24_1 = (Struct_140228200*)equippedEntry->extraLists;
                         if (v24_1 && v24_1->unk00) {
                             ExtraDataList_SetTimeLeft((char*)v24_1->unk00, apTorch->data_E0.time);
                         }
                     }
                 } else {
-                    NiAVObject* v25 = (NiAVObject*)BipedAnim_LoadAndAttachAddOn((TESModel*)*(void**)(((char*)this) + slotOff + 0x20), slot, (TESObjectREFR*)refForm, (void**)&biped.p, nullptr);
-                    NiPointer_NiAVObject_assign((void**)slotNodeRef, v25);
+                    NiAVObject* nonPlayerNode = (NiAVObject*)BipedAnim_LoadAndAttachAddOn((TESModel*)*(void**)(((char*)this) + slotOff + 0x20), slot, (TESObjectREFR*)refForm, (void**)&biped.p, nullptr);
+                    NiPointer_NiAVObject_assign((void**)slotNodeRef, nonPlayerNode);
                 }
 
-                Actor* v26 = (Actor*)((refForm->formType == FormType::kActorCharacter) ? ((char*)refForm) : nullptr);
-                if (v26 && (v26->actorState2.weaponState & 0xE0u) < 0x60) {
-                    AIProcess* v27 = (AIProcess*)(*(char**)&v26->currentProcess);
-                    if (v27 && !(unsigned int)v26->Actor::GetProcessLevel()) {
-                        Struct_1401944d0* bp = (Struct_1401944d0*)v26->GetBiped2();
+                Actor* character = (Actor*)((refForm->formType == FormType::kActorCharacter) ? ((char*)refForm) : nullptr);
+                if (character && (character->actorState2.weaponState & 0xE0u) < 0x60) {
+                    AIProcess* aiProcess = (AIProcess*)(*(char**)&character->currentProcess);
+                    if (aiProcess && !(unsigned int)character->Actor::GetProcessLevel()) {
+                        Struct_1401944d0* bp = (Struct_1401944d0*)character->GetBiped2();
                         if ((char*)bp->unk00 == (char*)this) {
                             BGSSaveLoadGame* g = pSaveLoadGame;
                             if (!g || (((g->globalFlags) >> 1) & 1) == 0) {
-                                AIProcess_FindSpecialIdletoPlay(v27, v26, 0x37, apTorch, nullptr);
+                                AIProcess_FindSpecialIdletoPlay(aiProcess, character, 0x37, apTorch, nullptr);
                             }
                         }
                     }
                 }
 
-                TESForm* v28 = (TESForm*)*(char**)(((char*)this) + slotOff + 0x10);
-                if (v28 && slotNodeRef->unk00) {
-                    unsigned int formId = v28->formID;
-                    const char* name = v28->GetFormEditorID();
+                TESForm* itemForm = (TESForm*)*(char**)(((char*)this) + slotOff + 0x10);
+                if (itemForm && slotNodeRef->unk00) {
+                    unsigned int formId = itemForm->formID;
+                    const char* name = itemForm->GetFormEditorID();
                     char buf[0x400];
                     crt_sprintf_s_18990(buf, 0x400, "%s %s (%08X)", "Torch", name, formId);
                     FixedStr fs(buf);
@@ -2545,6 +2546,7 @@ void BipedAnim::HideShowBufferedSkin(long long* nodeArg /* src: GUESS (medium) *
 }
 
 // sub_14021dae0  name: BipedAnim::HideShowSkinParts  // src: LE_MAP (?HideShowSkinParts@BipedAnim@@IAEXPAVNiTriBasedGeom@@PAVBSDismemberSkinInstance@@W4BIPED_OBJECT@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 11.8)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14021dae0: refresh the enable flags of the slot list a3 (count u32 +0x88, 4-byte entries at +0x90 {flag byte,
 // pad, code u16}, OR of all flags kept at +0x98). For each entry the code is rebased out of the 0x82.. / 0xe6.. ranges;
 // codes in [0x1e,0x3d] enable when they equal a4 + 0x1e, or when the slot's object name (vcall +0x20 of the objects in
@@ -2586,12 +2588,12 @@ void BipedAnim::HideShowSkinParts(BSTriShape* ctx /* src: GUESS (low) unused */,
                     on = true;
                 } else {
                     long long off = (unsigned long long)slotCode * 0x78;
-                    Struct_14021dae0_node* o1 = (Struct_14021dae0_node*)((Struct_14021dae0_this*)((char*)((Struct_14021dae0_slots*)this) + off))[-1].unk00;
-                    Struct_14021dae0_node* o2 = (Struct_14021dae0_node*)(o1 ? ((Struct_14021dae0_slots_el*)((Struct_14021dae0_slots*)this))[slotIndex].unk20 : 0);
-                    if (o1 && o2) {
-                        const char* s2 = ((TESModel*)o2)->GetModel();
-                        const char* s1 = ((TESModel*)o1)->GetModel();
-                        on = _stricmp(s1, s2) == 0;
+                    Struct_14021dae0_node* codeNode = (Struct_14021dae0_node*)((Struct_14021dae0_this*)((char*)((Struct_14021dae0_slots*)this) + off))[-1].unk00;
+                    Struct_14021dae0_node* slotNode = (Struct_14021dae0_node*)(codeNode ? ((Struct_14021dae0_slots_el*)((Struct_14021dae0_slots*)this))[slotIndex].unk20 : 0);
+                    if (codeNode && slotNode) {
+                        const char* slotModelName = ((TESModel*)slotNode)->GetModel();
+                        const char* codeModelName = ((TESModel*)codeNode)->GetModel();
+                        on = _stricmp(codeModelName, slotModelName) == 0;
                     }
                 }
             }

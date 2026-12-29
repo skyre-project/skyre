@@ -1469,43 +1469,44 @@ bool Actor::ShouldEscortPlayerToRef(TESObjectREFR* refKey /* src: GUESS (low) */
 }
 
 // sub_1406ae230  name: Actor::ForceUpdateCachedMovementType  // src: FO4_PDB (?ForceUpdateCachedMovementType@Actor@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 3.6)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406ae230: per-object update sequence over a1+0xf8 / a1+0x150 (EH-guarded cleanup)
 void Actor::ForceUpdateCachedMovementType() {
     SKD_FN(1406ae230);
     if (!this->currentProcess) return;
-    Dt18 g18;
-    Dt15 g15;
-    Dt21 g21;
-    g18.q[0] = 0;
+    Dt18 oldTypeState;
+    Dt15 newTypeState;
+    Dt21 messageBuffer;
+    oldTypeState.q[0] = 0;
     {
-        u64* p = &g18.q[1];
+        u64* p = &oldTypeState.q[1];
         int n = 5;
         do {
             *p = 0;
             ++p;
         } while (--n);
     }
-    *(__m128i*)&g18.q[6] = *(const __m128i*)kVec4_0_Max_Max_Max;
-    sub_140701250(this->currentProcess, g18.q);
-    g15.q[0] = 0;
+    *(__m128i*)&oldTypeState.q[6] = *(const __m128i*)kVec4_0_Max_Max_Max;
+    sub_140701250(this->currentProcess, oldTypeState.q);
+    newTypeState.q[0] = 0;
     {
-        u64* p = &g15.q[1];
+        u64* p = &newTypeState.q[1];
         int n = 5;
         do {
             *p = 0;
             ++p;
         } while (--n);
     }
-    *(__m128i*)&g15.q[6] = *(const __m128i*)kVec4_0_Max_Max_Max;
-    sub_1406ae5c0((char*)this, (unsigned*)g15.q);
-    sub_140702560((char*)this->currentProcess, g15.q);
+    *(__m128i*)&newTypeState.q[6] = *(const __m128i*)kVec4_0_Max_Max_Max;
+    sub_1406ae5c0((char*)this, (unsigned*)newTypeState.q);
+    sub_140702560((char*)this->currentProcess, newTypeState.q);
     // package slot at +0x150; cleared/updated only when present
     TESPackage* pkg = (TESPackage*)this->movementController;  // src: GUESS (medium)
     if (pkg) {
         unsigned int settingValue = MovementMessageMovementTypeChange_GetType_a73f0();  // src: GUESS (medium)
         sub_140797c60((char*)pkg, settingValue);
     }
-    MovementMessageMovementTypeChange* movementMsg = (MovementMessageMovementTypeChange*)MovementMessageMovementTypeChange_ctor(g21.b, g18.q, g15.q);  // src: GUESS (medium)
+    MovementMessageMovementTypeChange* movementMsg = (MovementMessageMovementTypeChange*)MovementMessageMovementTypeChange_ctor(messageBuffer.b, oldTypeState.q, newTypeState.q);  // src: GUESS (medium)
     unsigned char oldFlag = sub_14120eb60((char*)&movementMsg->oldTypeData[0]);  // src: GUESS (low)
     unsigned char newFlag = sub_14120eb60((char*)&movementMsg->oldTypeData[64]);  // src: GUESS (low)
     MovementControllerNPC* currentPkg = (MovementControllerNPC*)((*(TESPackage**)&this->movementController));  // src: GUESS (medium)
@@ -1528,6 +1529,7 @@ bool Actor::ComputeMovementType(char* lookupKey /* src: GUESS (low) */, char* ex
 }
 
 // sub_1406ae3e0  name: Actor::ComputeMovementSpeeds  // src: GUESS (confidence: low) (scales a 4x2 speed matrix by GetScale and a vfunc factor, then clamps or copies it into the out-stru)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406ae3e0 (verified against retail asm): validates a sub-object, scales a 4x2 float matrix by a vfunc scalar, then clamps or copies the result into the out-struct.
 bool Actor::ComputeMovementSpeeds(BGSMovementType* src /* src: GUESS (low) */, unsigned int* outStruct /* src: GUESS (medium) */) {
     SKD_FN(1406ae3e0);
@@ -1569,24 +1571,24 @@ bool Actor::ComputeMovementSpeeds(BGSMovementType* src /* src: GUESS (low) */, u
     }
     if ((unsigned char)this->CanRun()) {
         bool b = (this->actorState2.weaponState & 0xE0u) >= 0x60;  // src: GUESS (low)
-        float v19 = Actor_GetEquippedWeight(this);
-        float clampScale = sub_1404208a0(v19, b);  // src: GUESS (low)
+        float equippedWeight = Actor_GetEquippedWeight(this);
+        float clampScale = sub_1404208a0(equippedWeight, b);  // src: GUESS (low)
         if (!(clampScale < 0.0f)) {
-            float x1 = clampScale * matrix[1];
-            float y1 = matrix[0];
-            matrix[1] = x1 > y1 ? x1 : y1;
-            float t1 = clampScale * matrix[3];
-            float u1 = matrix[2];
-            float r1 = t1 > u1 ? t1 : u1;
-            float t2 = clampScale * matrix[5];
-            float u2 = matrix[4];
-            float r2 = t2 > u2 ? t2 : u2;
-            float t3 = clampScale * matrix[7];
-            float u3 = matrix[6];
-            float r3 = t3 > u3 ? t3 : u3;
-            matrix[3] = r1;
-            matrix[5] = r2;
-            matrix[7] = r3;
+            float scaledA = clampScale * matrix[1];
+            float baseA = matrix[0];
+            matrix[1] = scaledA > baseA ? scaledA : baseA;
+            float scaledB = clampScale * matrix[3];
+            float baseB = matrix[2];
+            float clampedB = scaledB > baseB ? scaledB : baseB;
+            float scaledC = clampScale * matrix[5];
+            float baseC = matrix[4];
+            float clampedC = scaledC > baseC ? scaledC : baseC;
+            float scaledD = clampScale * matrix[7];
+            float baseD = matrix[6];
+            float clampedD = scaledD > baseD ? scaledD : baseD;
+            matrix[3] = clampedB;
+            matrix[5] = clampedC;
+            matrix[7] = clampedD;
         }
         return valid;  // src: GUESS (low)
     } else {
@@ -1773,6 +1775,7 @@ __m128i_hack:;
 }
 
 // sub_1406af9d0  name: Actor::FindMissedPackages  // src: FO4_PDB (order: between 1406aeff0 and 1406b00b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 629, here 700)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406af9d0 -- walk a refs array (a2: data +8, count +0x18) and append to the scrap array `out` (a3) the entries
 // with flag bit 2 whose record (+0x50: signed bytes +0/+1/+2, +3/+4 fraction) passes the limits derived from the
 // iterator state a4[0..3] (radius/step, a4[1] / a4[2] / a4[3] cursor) and the bounds a5[0..3]; then advance the cursor
@@ -1800,10 +1803,10 @@ unsigned Actor::FindMissedPackages(void* refs__p, void* scrap__p, int* cursor /*
                 if (!notFirstPass) ++flaggedCount;
                 Struct_1406af9d0_record* record = (Struct_1406af9d0_record*)&entry->unk50;  // src: GUESS (medium) limits block at +0x50
                 if (record->unk00 != 0xff && (signed char)record->unk00 > cursor[2]) continue;
-                unsigned char b2 = record->unk02;
-                if (b2 != 0 && (signed char)b2 > cursor[1]) continue;
-                unsigned char b1 = record->unk01;
-                if (b1 != 0xff && (signed char)b1 > maxByte) continue;
+                unsigned char dayLimit = record->unk02;
+                if (dayLimit != 0 && (signed char)dayLimit > cursor[1]) continue;
+                unsigned char scheduleLimit = record->unk01;
+                if (scheduleLimit != 0xff && (signed char)scheduleLimit > maxByte) continue;
                 if (record->unk03 != 0xff) {
                     if (PackageSchedule_GetPackageStartTime((char*)record) > (float)cursor[0]) continue;
                 }

@@ -111,6 +111,7 @@ void* TESWaterNormals::Destruct() {
 }
 
 // sub_140528cd0  name: TESWaterNormals::Update  // src: LE_MAP (?Update@TESWaterNormals@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 6.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // TESWater per-frame refresh of the water shader parameters (a1 = water render object; a1[3] = the TESWaterForm).
 // When the form's "dirty" byte (+0x23C) is set: load the form's texture names (slots 0..3) into a1[6..9], copy each
 // loaded texture's data pointer (+0x28) into the shader property's slots at +0x40/+0x48/+0x50/+0x58 (falling back to
@@ -191,25 +192,25 @@ void TESWaterNormals::Update() {
     float speedV = (form->data).noiseWindSpeedA[1];  // src: GUESS (medium)
     {
         __m128 rot = sincosf_a8050((form->data).noiseWindDirectionA[0] * kFloat_0p01745329);  // src: GUESS (medium)
-        float r0 = _mm_cvtss_f32(rot);
-        float r1 = _mm_cvtss_f32(_mm_shuffle_ps(rot, rot, 1));
-        form->texScroll[0].red = (double)(r0 * speedU) * g_TESWaterSystem_UpdateWaterSystem_double;
-        form->texScroll[0].green = (double)(r1 * speedU) * g_TESWaterSystem_UpdateWaterSystem_double;
+        float cosPart = _mm_cvtss_f32(rot);
+        float sinPart = _mm_cvtss_f32(_mm_shuffle_ps(rot, rot, 1));
+        form->texScroll[0].red = (double)(cosPart * speedU) * g_TESWaterSystem_UpdateWaterSystem_double;
+        form->texScroll[0].green = (double)(sinPart * speedU) * g_TESWaterSystem_UpdateWaterSystem_double;
     }
     {
         __m128 rot = sincosf_a8050((form->data).noiseWindDirectionA[1] * kFloat_0p01745329);  // src: GUESS (medium)
-        float r0 = _mm_cvtss_f32(rot);
-        float r1 = _mm_cvtss_f32(_mm_shuffle_ps(rot, rot, 1));
-        form->texScroll[1].red = (double)(r0 * speedV) * g_TESWaterSystem_UpdateWaterSystem_double;
-        form->texScroll[1].green = (double)(r1 * speedV) * g_TESWaterSystem_UpdateWaterSystem_double;
+        float cosPart = _mm_cvtss_f32(rot);
+        float sinPart = _mm_cvtss_f32(_mm_shuffle_ps(rot, rot, 1));
+        form->texScroll[1].red = (double)(cosPart * speedV) * g_TESWaterSystem_UpdateWaterSystem_double;
+        form->texScroll[1].green = (double)(sinPart * speedV) * g_TESWaterSystem_UpdateWaterSystem_double;
     }
     {
         __m128 rot = sincosf_a8050((form->data).noiseWindDirectionA[2] * kFloat_0p01745329);  // src: GUESS (medium)
-        float r0 = _mm_cvtss_f32(rot);
-        float r1 = _mm_cvtss_f32(_mm_shuffle_ps(rot, rot, 1));
+        float cosPart = _mm_cvtss_f32(rot);
+        float sinPart = _mm_cvtss_f32(_mm_shuffle_ps(rot, rot, 1));
         float speedW = (form->data).noiseWindSpeedA[2];  // src: GUESS (low)
-        form->texScroll[2].red = (double)(r0 * speedW) * g_TESWaterSystem_UpdateWaterSystem_double;
-        form->texScroll[2].green = (double)(r1 * speedW) * g_TESWaterSystem_UpdateWaterSystem_double;
+        form->texScroll[2].red = (double)(cosPart * speedW) * g_TESWaterSystem_UpdateWaterSystem_double;
+        form->texScroll[2].green = (double)(sinPart * speedW) * g_TESWaterSystem_UpdateWaterSystem_double;
     }
 
     form->texScroll[0].red = Wrap01(form->texScroll[0].red);
@@ -226,9 +227,9 @@ void TESWaterNormals::Update() {
     prop = (Struct_140528cd0_prop*)(long long)this->waterMaterial;
     float uvC = form->texScroll[2].red;  // src: GUESS (low)
     float uvD = form->texScroll[2].green;  // src: GUESS (low)
-    float p118 = prop->unk118;
+    float uvLast = prop->unk118;
     float p11c = prop->unk11C;
-    _mm_storeu_ps(&prop->unk110, _mm_set_ps(p11c, p118, uvD, uvC));
+    _mm_storeu_ps(&prop->unk110, _mm_set_ps(p11c, uvLast, uvD, uvC));
 }
 
 // sub_14052eff0  name: TESWaterNormals::~TESWaterNormals  // src: COMMONLIB (vtable slot 0x0: virtual ~TESWaterNormals())

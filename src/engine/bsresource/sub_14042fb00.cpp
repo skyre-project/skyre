@@ -96,6 +96,7 @@ __forceinline bool PopAll(Bucket* b, void*& out_head, void**& out_tail) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14042fb00(
     Struct_14042fb00_queue* queue /* src: GUESS (medium) */,
     const char* name /* src: GUESS (medium) */,
@@ -179,11 +180,11 @@ extern "C" unsigned int sub_14042fb00(
             void** list_tail = nullptr;
 
             if (PopAll(b, list_head, list_tail)) {
-                void* h2 = nullptr;
-                void** t2 = nullptr;
-                while (PopAll(b, h2, t2)) {
-                    *list_tail = h2;
-                    list_tail = t2;
+                void* batchHead = nullptr;
+                void** batchTail = nullptr;
+                while (PopAll(b, batchHead, batchTail)) {
+                    *list_tail = batchHead;
+                    list_tail = batchTail;
                 }
                 SortLinkedListByKey_29b70(b, &list_head, &headSlot);
                 void* curr = list_head;

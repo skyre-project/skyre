@@ -234,6 +234,7 @@ void CombatBehaviorFindCover::Enter() {
 }
 
 // sub_1408d3930  name: CombatBehaviorFindCover::Update  // src: LE_MAP (matched by hand, confidence: high: object order, vtable slot of the function that jumps to it; CombatBehaviorFindCover::Update: slot 4, Update, of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover> jumps to it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1408d3930
 void CombatBehaviorFindCover::Update() {
     SKD_FN(1408d3930);
@@ -275,9 +276,9 @@ void CombatBehaviorFindCover::Update() {
 
                     if (state->unk00->unk14 == 5) {  // src: GUESS (confidence: low) (read off the code: member Struct_1408d3930_rec*)
                         Struct_140882010* tls = (Struct_140882010*)tls_6a0;  // src: GUESS (medium)
-                        Struct_1408d3930_p1* p1 = (Struct_1408d3930_p1*)tls->unk158;  // src: GUESS (low)
-                        Struct_1408d3930_p2* p2 = p1->unk20;  // src: GUESS (low)
-                        Struct_1408d3930* owner = (Struct_1408d3930*)p2->unk18;  // src: GUESS (medium)
+                        Struct_1408d3930_p1* tlsRoot = (Struct_1408d3930_p1*)tls->unk158;  // src: GUESS (low)
+                        Struct_1408d3930_p2* procRoot = tlsRoot->unk20;  // src: GUESS (low)
+                        Struct_1408d3930* owner = (Struct_1408d3930*)procRoot->unk18;  // src: GUESS (medium)
                         float threshold = AITimer_fTimer;  // src: GUESS (low)
                         unsigned long long key = (unsigned long long)g_CombatBlackboardKey_AITimeStamp_3;  // src: GUESS (medium)
 

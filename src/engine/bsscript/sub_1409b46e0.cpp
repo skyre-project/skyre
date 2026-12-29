@@ -99,13 +99,14 @@ struct Ptr2 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1409b46e0(Struct_1409b4500* self /* src: GUESS (medium) */,
                               unsigned int key1 /* src: GUESS (medium) */,
                               unsigned int key2 /* src: GUESS (medium) */,
                               Opaque_1409b46e0_out1* out1 /* src: GUESS (medium) */,
                               Opaque_1409b46e0_out2* out2 /* src: GUESS (medium) */) {
     SpinLockGuard lock((unsigned*)&self->unkA0);
-    Ptr1 p1;
+    Ptr1 primaryRef;
 
     unsigned int hash1;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash1, key1);
@@ -120,8 +121,8 @@ extern "C" bool sub_1409b46e0(Struct_1409b4500* self /* src: GUESS (medium) */,
                     char* val = entry->unk08;
                     if (val) {
                         _InterlockedIncrement((volatile long*)val);
-                        char* old = p1.p;
-                        p1.p = val;
+                        char* old = primaryRef.p;
+                        primaryRef.p = val;
                         ReleaseRefCountedObject_b90e0(old);
                         found1 = true;
                     }
@@ -132,26 +133,26 @@ extern "C" bool sub_1409b46e0(Struct_1409b4500* self /* src: GUESS (medium) */,
         }
     }
 
-    Ptr2 p2;
+    Ptr2 secondaryRef;
     bool res = false;
     char** src1;
     if (found1) {
         unsigned int hash2;  // src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&hash2, key2);
-        char* table2 = ((Struct_1409b46e0_p*)p1.p)->unk70;
+        char* table2 = ((Struct_1409b46e0_p*)primaryRef.p)->unk70;
         if (table2) {
-            Struct_1409b46e0_entry* entry = &((Struct_1409b46e0_entry*)table2)[(hash2 & (((Struct_1409b46e0_p*)p1.p)->unk54 - 1))];
+            Struct_1409b46e0_entry* entry = &((Struct_1409b46e0_entry*)table2)[(hash2 & (((Struct_1409b46e0_p*)primaryRef.p)->unk54 - 1))];
             if (entry->unk10 != nullptr) {
-                char* sentinel = ((Struct_1409b46e0_p*)p1.p)->unk60;
+                char* sentinel = ((Struct_1409b46e0_p*)primaryRef.p)->unk60;
                 do {
                     if (*(unsigned int*)entry == key2) {
                         char* val = entry->unk08;
                         if (val) {
                             _InterlockedIncrement((volatile long*)val);
-                            char* old = p2.p;
-                            p2.p = val;
+                            char* old = secondaryRef.p;
+                            secondaryRef.p = val;
                             sub_1409b8f50(old);
-                            Struct_1409b46e0_inner* inner = (Struct_1409b46e0_inner*)((Struct_1409b46e0_p_2*)p2.p)->unk10;
+                            Struct_1409b46e0_inner* inner = (Struct_1409b46e0_inner*)((Struct_1409b46e0_p_2*)secondaryRef.p)->unk10;
                             if (inner) {
                                 res = true;
                                 src1 = (char**)&inner->unk08;
@@ -172,7 +173,7 @@ copy_first:
 
     char** src2;
     if (res) {
-        src2 = (char**)(((Struct_1409b46e0_p_2*)p2.p)->unk10 + 0x10);
+        src2 = (char**)(((Struct_1409b46e0_p_2*)secondaryRef.p)->unk10 + 0x10);
     } else {
         src2 = (char**)GetEmptyUserEvent();
     }

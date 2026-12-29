@@ -77,55 +77,56 @@ BSFlatQuadConstructor* BSFlatQuadConstructor::DeletingDtor(unsigned int flags /*
 }
 
 // sub_1415934b0  name: BSFlatQuadConstructor::CreateTriangleData  // src: LE_MAP (?CreateTriangleData@BSFlatQuadConstructor@@UAE_NAAV?$BSScrapArray@VNiPoint3@@@@AAV?$BSScrapArray@VNiColorA@@@@AAV?$BSScrapArray@G@@@Z, matched by vtable slot 0x1 of BSFlatQuadConstructor)
-// sub_1415934b0: populates quad vertex and index scrap arrays from half-extents at a1+8 / a1+0xC
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1415934b0: populates quad vertex and index scrap arrays from half-extents at halfExtents+8 / halfExtents+0xC
 unsigned int BSFlatQuadConstructor::CreateTriangleData_1415934b0(void* object__p, void* normals /* src: GUESS (medium) */, void* a4__p) {
     SKD_FN(1415934b0);
-    const float* a1 = (const float*)this;
+    const float* halfExtents = (const float*)this;
     ScrapArrayVec3* object /* src: GUESS (low) */ = (ScrapArrayVec3*)object__p;
-    ScrapArrayU16* a4 = (ScrapArrayU16*)a4__p;
+    ScrapArrayU16* indices = (ScrapArrayU16*)a4__p;
     (void)normals;
     object->reserve(4);
-    a4->reserve(6);
+    indices->reserve(6);
 
     {
-        float y = a1[2] * 0.5f;
-        float x = a1[3] * 0.5f;
+        float y = halfExtents[2] * 0.5f;
+        float x = halfExtents[3] * 0.5f;
         Vec3& v = object->push();
         v.x = x;
         v.y = y;
         v.z = 0.0f;
     }
     {
-        float y = a1[2] * -0.5f;
-        float x = a1[3] * 0.5f;
+        float y = halfExtents[2] * -0.5f;
+        float x = halfExtents[3] * 0.5f;
         Vec3& v = object->push();
         v.x = x;
         v.y = y;
         v.z = 0.0f;
     }
     {
-        float y = a1[2] * -0.5f;
-        float x = a1[3] * -0.5f;
+        float y = halfExtents[2] * -0.5f;
+        float x = halfExtents[3] * -0.5f;
         Vec3& v = object->push();
         v.x = x;
         v.y = y;
         v.z = 0.0f;
     }
     {
-        float y = a1[2] * 0.5f;
-        float x = a1[3] * -0.5f;
+        float y = halfExtents[2] * 0.5f;
+        float x = halfExtents[3] * -0.5f;
         Vec3& v = object->push();
         v.x = x;
         v.y = y;
         v.z = 0.0f;
     }
 
-    a4->push() = 0;
-    a4->push() = 2;
-    a4->push() = 1;
-    a4->push() = 0;
-    a4->push() = 3;
-    a4->push() = 2;
+    indices->push() = 0;
+    indices->push() = 2;
+    indices->push() = 1;
+    indices->push() = 0;
+    indices->push() = 3;
+    indices->push() = 2;
 
     return (unsigned int)(bool)(true);
 }

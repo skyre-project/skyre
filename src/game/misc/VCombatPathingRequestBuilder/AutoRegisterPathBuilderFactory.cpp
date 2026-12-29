@@ -492,6 +492,7 @@ AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_Com
 }
 
 // sub_1408cbc20  name: AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::BuildPath  // src: LE_MAP (?BuildPath@?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@UBE_NABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIn..., matched by vtable slot 0x1 of ?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@ +1 more)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1408cbc20: guarded refcounted dispatch into sub_1408e5cd0 with release of the out-handle.
 unsigned int AutoRegisterPathBuilderFactory::BuildPathRequestForReference(__int64* aspRequest /* name src: FO4_PDB */, volatile int** aspRetSolution /* name src: FO4_PDB */) {
     SKD_FN(1408cbc20);
@@ -502,23 +503,23 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPathRequestForReference(__int6
         // compared against CombatPathingRequestGeneric::GetTypeHash (sub_1408cf910)
         if (kind == (int)CombatPathingRequestGeneric_GetType_cf910()) {
             CombatPathingRequestGeneric* refr = (CombatPathingRequestGeneric*)*aspRequest;  // src: GUESS (medium) [retyped refr -> CombatPathingRequestGeneric: GUESS (confidence: medium), read off the code]
-            // splitlocal_fix: retail stack record rsp+0x68..0x80 {v13 +0x0, v15 +0x10} as ONE object (were separate locals)
+            // splitlocal_fix: retail stack record rsp+0x68..0x80 {requestRef +0x0, requestRefAlias +0x10} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v13[0x8 + 0x20];
             using slf_v13_t0 = __int64;
-            slf_v13_t0& v13 = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
-            static_assert(sizeof(slf_v13_t0) <= 0x10, "splitlocal_fix: v13 overruns its retail slot");
+            slf_v13_t0& requestRef = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
+            static_assert(sizeof(slf_v13_t0) <= 0x10, "splitlocal_fix: requestRef overruns its retail slot");
             using slf_v13_t1 = volatile char*;
-            slf_v13_t1& v15 = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x10);
-            static_assert(sizeof(slf_v13_t1) <= 0x8, "splitlocal_fix: v15 overruns its retail slot");
-            v15 = (volatile char*)refr;
+            slf_v13_t1& requestRefAlias = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x10);
+            static_assert(sizeof(slf_v13_t1) <= 0x8, "splitlocal_fix: requestRefAlias overruns its retail slot");
+            requestRefAlias = (volatile char*)refr;
             if (refr)
                 _InterlockedIncrement((volatile long*)&refr->_refCount);
-            v13 = (__int64)refr;
+            requestRef = (__int64)refr;
             if (refr)
                 _InterlockedIncrement((volatile long*)&refr->_refCount);
-            dispatched = CombatPathingRequestBuilder_BuildPath(((Struct_14085e2d0_this*)this)->unk08, (void**)&v13, (void**)aspRetSolution);
-            void (***v13Obj)(void*) = (void (***)(void*))v13;  // src: GUESS (low)
-            if (v13 && _InterlockedExchangeAdd((volatile long*)&((BSPathingRequest*)v13)->_refCount, -1) == 1)
+            dispatched = CombatPathingRequestBuilder_BuildPath(((Struct_14085e2d0_this*)this)->unk08, (void**)&requestRef, (void**)aspRetSolution);
+            void (***v13Obj)(void*) = (void (***)(void*))requestRef;  // src: GUESS (low)
+            if (requestRef && _InterlockedExchangeAdd((volatile long*)&((BSPathingRequest*)requestRef)->_refCount, -1) == 1)
                 ((PolymorphicObject*)v13Obj)->DeletingDtor(1);
             if (refr && _InterlockedDecrement((volatile long*)&refr->_refCount) == 0)
                 ((PolymorphicObject*)refr)->DeletingDtor(1);
@@ -587,39 +588,40 @@ AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_Com
 }
 
 // sub_1408d50f0  name: AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::BuildPath  // src: LE_MAP (?BuildPath@?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@UBE_NABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointe..., matched by vtable slot 0x1 of ?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@ +1 more)
+// locals: src: GUESS (confidence: low) (named from their use)
 unsigned int AutoRegisterPathBuilderFactory::BuildRequest(long long* aspRequest /* name src: FO4_PDB */, volatile long** aspRetSolution /* name src: FO4_PDB */) {
     SKD_FN(1408d50f0);
     unsigned char ok;  // src: GUESS (medium) result of the dispatch, returned as al
     BSPathingRequest* p = (BSPathingRequest*)*aspRequest;  // src: GUESS (medium) object loaded from the ref slot
     if (p && (int)p->GetType() == CombatPathingRequestGeneric_GetType_d7130()) {
-        BSPathingRequest* v8 = (BSPathingRequest*)*aspRequest;  // src: GUESS (medium) same object, held across the call
-        // splitlocal_fix: retail stack record rsp+0x68..0x80 {v13 +0x0, v15 +0x10} as ONE object (were separate locals)
+        BSPathingRequest* requestObj = (BSPathingRequest*)*aspRequest;  // src: GUESS (medium) same object, held across the call
+        // splitlocal_fix: retail stack record rsp+0x68..0x80 {requestRef +0x0, requestRefAlias +0x10} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v13[0x8 + 0x20];
         using slf_v13_t0 = long long;
-        slf_v13_t0& v13 = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
-        static_assert(sizeof(slf_v13_t0) <= 0x10, "splitlocal_fix: v13 overruns its retail slot");
+        slf_v13_t0& requestRef = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
+        static_assert(sizeof(slf_v13_t0) <= 0x10, "splitlocal_fix: requestRef overruns its retail slot");
         using slf_v13_t1 = volatile long long;
-        slf_v13_t1& v15 = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x10);
-        static_assert(sizeof(slf_v13_t1) <= 0x8, "splitlocal_fix: v15 overruns its retail slot");
-        v15 = (long long)v8;
-        if (v8)
-            _InterlockedIncrement((volatile long*)&v8->_refCount);
-        v13 = (long long)v8;
-        if (v8)
-            _InterlockedIncrement((volatile long*)&v8->_refCount);
+        slf_v13_t1& requestRefAlias = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x10);
+        static_assert(sizeof(slf_v13_t1) <= 0x8, "splitlocal_fix: requestRefAlias overruns its retail slot");
+        requestRefAlias = (long long)requestObj;
+        if (requestObj)
+            _InterlockedIncrement((volatile long*)&requestObj->_refCount);
+        requestRef = (long long)requestObj;
+        if (requestObj)
+            _InterlockedIncrement((volatile long*)&requestObj->_refCount);
         {
-            RefHold_1408d50f0 g = {v13};
-            ok = CombatPathingRequestBuilder_BuildPath(((Struct_14085e2d0_this*)this)->unk08, (void**)&v13, (void**)aspRetSolution);
+            RefHold_1408d50f0 g = {requestRef};
+            ok = CombatPathingRequestBuilder_BuildPath(((Struct_14085e2d0_this*)this)->unk08, (void**)&requestRef, (void**)aspRetSolution);
         }
-        if (v8 && _InterlockedExchangeAdd((volatile long*)&v8->_refCount, -1) == 1)
-            ((PolymorphicObject*)v8)->DeletingDtor(1);
+        if (requestObj && _InterlockedExchangeAdd((volatile long*)&requestObj->_refCount, -1) == 1)
+            ((PolymorphicObject*)requestObj)->DeletingDtor(1);
     } else {
         ok = 0;
     }
-    volatile long* v11 = *(volatile long**)aspRetSolution;  // src: GUESS (medium) object released below
-    if (v11 && _InterlockedExchangeAdd(v11, -1) == 1) {
-        BSPathingSolution_dtor((char*)v11);
-        operator_delete_sized((void*)v11, 0xb0);
+    volatile long* solutionObj = *(volatile long**)aspRetSolution;  // src: GUESS (medium) object released below
+    if (solutionObj && _InterlockedExchangeAdd(solutionObj, -1) == 1) {
+        BSPathingSolution_dtor((char*)solutionObj);
+        operator_delete_sized((void*)solutionObj, 0xb0);
     }
     return (unsigned int)(unsigned char)(ok);
 }

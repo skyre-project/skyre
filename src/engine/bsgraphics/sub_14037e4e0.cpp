@@ -33,14 +33,14 @@ extern "C" bool DAT_1420d8740;
 extern "C" float DAT_1420d8758;
 extern "C" bool DAT_1420d8788;
 
-extern "C" bool sub_14037e4e0(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* data, TESObjectREFR* a3, TESObjectREFR* a4, Script* script, ScriptLocals* ctx, double* a7, unsigned* off) {
+extern "C" bool sub_14037e4e0(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* data, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* container /* src: GUESS (medium) */, Script* script, ScriptLocals* ctx, double* a7, unsigned* off) {
     char cmd[512];  // src: GUESS (high) subcommand name parsed into first output
     char cmdArg[512];  // src: GUESS (high) subcommand argument text
 
     memset(cmd, 0, sizeof(cmd));
     memset(cmdArg, 0, sizeof(cmdArg));
 
-    if (self && Script_ParseParameters((char*)self, (char*)data, off, a3, (long long)a4, script, (long long)ctx, cmd, cmdArg)) {
+    if (self && Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)container, script, (long long)ctx, cmd, cmdArg)) {
         if (!_stricmp(cmd, str_Empty_19)) {
             ConsoleLog_PrintLine(g_pConsoleLog, "R intensity | spstart | spspan | mvscale ");
         } else {

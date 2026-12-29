@@ -124,6 +124,7 @@ static_assert(offsetof(Entry, pad20) == 0x20, "Entry layout");
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" ResultArray* sub_14081b060(Struct_14081b060_searchList* searchList /* src: GUESS (low) */, float* refPos /* src: GUESS (medium) */, float* otherPos /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, ResultArray* outArray /* src: GUESS (high) */, char* excludeRef /* src: GUESS (medium) */) {
     ResultArray* result = outArray;
     float half = kFloat_0p5_copy3;
@@ -131,11 +132,11 @@ extern "C" ResultArray* sub_14081b060(Struct_14081b060_searchList* searchList /*
     float cy = (otherPos[1] + refPos[0x16]) * half;
     float cx = (otherPos[0] + refPos[0x15]) * half;
 
-    float dx0 = otherPos[0] - cx;
-    float dy0 = otherPos[1] - cy;
-    float dz0 = otherPos[2] - cz;
+    float offsetX = otherPos[0] - cx;
+    float offsetY = otherPos[1] - cy;
+    float offsetZ = otherPos[2] - cz;
     float scale = fMovementTargetAvoidRadiusMult;
-    float maxDistSq = (dx0 * dx0 + dy0 * dy0 + dz0 * dz0 + radius * radius) * (scale * scale);
+    float maxDistSq = (offsetX * offsetX + offsetY * offsetY + offsetZ * offsetZ + radius * radius) * (scale * scale);
 
     unsigned count = searchList->unk18;
     if (count) {
@@ -165,8 +166,8 @@ extern "C" ResultArray* sub_14081b060(Struct_14081b060_searchList* searchList /*
                     temp.y = py;
                     float pz = fp[0x17];
                     temp.z = pz;
-                    float v18 = fMovementTargetAvoidRadius;
-                    temp.f18 = v18;
+                    float extraRadius = fMovementTargetAvoidRadius;
+                    temp.f18 = extraRadius;
                     float v1c = fMovementTargetAvoidCost;
                     temp.f1c = v1c;
 
@@ -181,7 +182,7 @@ extern "C" ResultArray* sub_14081b060(Struct_14081b060_searchList* searchList /*
                     dst->z = pz;
                     dst->pad0c = 0;
                     dst->pad14 = 0;
-                    dst->f18 = v18;
+                    dst->f18 = extraRadius;
                     dst->f1c = v1c;
                     dst->pad20 = 0;
                 }

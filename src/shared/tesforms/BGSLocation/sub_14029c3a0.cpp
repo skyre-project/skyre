@@ -29,6 +29,7 @@ struct Table {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14029c3a0(Table* t /* src: GUESS (medium) */, const int* key /* src: GUESS (medium) */, const Value* val /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, *key);
@@ -59,9 +60,9 @@ extern "C" bool sub_14029c3a0(Table* t /* src: GUESS (medium) */, const int* key
                     } while (!f);
                     t->free = fr - 1;
                     if (f) {
-                        unsigned h2;  // src: GUESS (medium)
-                        BSCRC32_CRC_4Bytes(&h2, home->key);
-                        Entry* owner = &entries[(t->capacity - 1) & h2];  // src: GUESS (medium)
+                        unsigned homeHash;  // src: GUESS (medium)
+                        BSCRC32_CRC_4Bytes(&homeHash, home->key);
+                        Entry* owner = &entries[(t->capacity - 1) & homeHash];  // src: GUESS (medium)
                         if (home == owner) {
                             f->key = *key;
                             *(unsigned long long*)&f->value = *(const unsigned long long*)val;

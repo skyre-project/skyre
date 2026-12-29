@@ -22,14 +22,14 @@ static_assert(sizeof(Struct_1406adc80_self) == 0x40, "Struct_1406adc80_self layo
 }
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 
-extern "C" bool sub_1406adc80(Struct_1406adc80_self* self /* src: GUESS (low) */, __int64 arg2 /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */) {
+extern "C" bool sub_1406adc80(Struct_1406adc80_self* self /* src: GUESS (low) */, __int64 headingContext /* src: GUESS (low) */, __int64 pitchContext /* src: GUESS (low) */) {
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (high) (callee is FixedStrings::GetSingleton)
     bool result = false;
     if ((*(unsigned char (**)(void*, void*, __int64))(self->unk38)->unk80)(
-            &self->unk38, &fixedStrings->aimHeadingCurrent, arg2)) {
+            &self->unk38, &fixedStrings->aimHeadingCurrent, headingContext)) {
         FixedStrings* fixedStrings2 = FixedStrings_GetSingleton();  // src: GUESS (medium) (second singleton fetch, same callee)
         if ((*(unsigned char (**)(void*, void*, __int64))(self->unk38)->unk80)(
-                &self->unk38, &fixedStrings2->aimPitchCurrent, arg3)) {
+                &self->unk38, &fixedStrings2->aimPitchCurrent, pitchContext)) {
             return true;
         }
     }

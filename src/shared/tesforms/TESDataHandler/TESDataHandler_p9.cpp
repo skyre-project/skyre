@@ -1341,14 +1341,16 @@ void TESDataHandler::RemoveItemBarterContainer(const InventoryEntryData* bought 
 }
 
 // sub_1401ba9a0  name: TESDataHandler::GetSizeOfFormList  // src: FO4_PDB (TESDataHandler::GetSizeOfFormList; confidence: medium; stands at the same place in 1 paired function; size 0.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int TESDataHandler::GetSizeOfFormList(char* b) {
     SKD_FN(1401ba9a0);
     char* a = (char*)this;
-    unsigned int t1 = *(unsigned int*)(a + ((long long)(unsigned long long)(((char*)((unsigned long long)((unsigned int)((unsigned char)(unsigned long long)(b)))) + ((long long)((unsigned long long)((unsigned int)((unsigned char)(unsigned long long)(b))))) * 2))) * 8 + 0x20);
-    return t1;
+    unsigned int listSize = *(unsigned int*)(a + ((long long)(unsigned long long)(((char*)((unsigned long long)((unsigned int)((unsigned char)(unsigned long long)(b)))) + ((long long)((unsigned long long)((unsigned int)((unsigned char)(unsigned long long)(b))))) * 2))) * 8 + 0x20);
+    return listSize;
 }
 
 // sub_1401bd9f0  name: TESDataHandler::RemoveIDFromDataHandler  // src: FO4_PDB (TESDataHandler::RemoveIDFromDataHandler; confidence: high; stands at the same place in 1 paired function; size 0.43)
+// locals: src: GUESS (confidence: low) (named from their use)
 void TESDataHandler::RemoveIDFromDataHandler(char* b) {
     SKD_FN(1401bd9f0);
     char* a = (char*)this;
@@ -1358,12 +1360,12 @@ void TESDataHandler::RemoveIDFromDataHandler(char* b) {
     if ((unsigned int)((unsigned int)(unsigned long long)(b) & 0xff000000u) != 0xff000000u) {
         return;
     }
-    unsigned char t1 = *(unsigned char*)(a + 0xda9);
-    if (t1 != 0) {
+    unsigned char isClearing = *(unsigned char*)(a + 0xda9);
+    if (isClearing != 0) {
         return;
     }
-    unsigned int t2 = *(unsigned int*)(a + 0xd50);
-    if ((unsigned int)((unsigned int)(unsigned long long)(b)) >= (unsigned int)(t2)) {
+    unsigned int idLimit = *(unsigned int*)(a + 0xd50);
+    if ((unsigned int)((unsigned int)(unsigned long long)(b)) >= (unsigned int)(idLimit)) {
         return;
     }
     if ((unsigned int)((unsigned int)((unsigned int)(unsigned long long)(b) & 0xffffffu)) <= (unsigned int)(0x7ffu)) {

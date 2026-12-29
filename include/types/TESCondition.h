@@ -31,7 +31,7 @@ struct TESCondition {
     SKD_METHOD unsigned int IsTrue(TESObjectREFR* ref /* src: GUESS (low) */, TESObjectREFR* target /* src: GUESS (low) */); // sub_1404a6e20
     SKD_METHOD bool EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */); // sub_1404a6fa0
     SKD_METHOD char Compare(void* apCompare__p);        // sub_1404a6ba0
-    SKD_METHOD bool IsTrue(ConditionEvalContext* p2 /* src: GUESS (medium) */);             // sub_1404a6e70
+    SKD_METHOD bool IsTrue(ConditionEvalContext* context /* src: GUESS (medium) */);             // sub_1404a6e70
     SKD_METHOD char LoadCompact(TESFile* file /* src: GUESS (high) */); // sub_1404a6980
     SKD_METHOD void ClearAllConditionItems();           // sub_1404a6d90
     SKD_METHOD void* ForceTrailingAnd();                // sub_1404a6df0

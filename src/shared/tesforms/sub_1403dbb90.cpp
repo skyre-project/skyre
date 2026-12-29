@@ -46,6 +46,7 @@ struct Ref {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1403dbb90(Struct_1403dbb90_self* self, Struct_1403d90a0* query /* src: GUESS (medium) */) {
     bool matched = true;  // stays true unless the matcher reports a failure (src: GUESS (low))
     unsigned count = self->unk10;  // src: GUESS (medium)
@@ -56,13 +57,13 @@ extern "C" bool sub_1403dbb90(Struct_1403dbb90_self* self, Struct_1403d90a0* que
             do {
                 TESTopic* entry = (TESTopic*)(*cursor);  // src: GUESS (medium)
                 if (entry && entry->data.subtype == query->unk2C) {
-                    Ref g1;
-                    g1.p = 0;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&query->unk0C[0], &g1.p);
-                    Ref g2;
-                    g2.p = 0;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&query->unk08[0], &g2.p);
-                    query->unk32 = TESTopic_GetValidTopicInfos(entry, query->unk00, &query->unk31[0], g2.p, g1.p, query->unk30, query->unk18, 0);
+                    Ref firstRef;
+                    firstRef.p = 0;
+                    BSPointerHandleManagerInterface_GetSmartPointer(&query->unk0C[0], &firstRef.p);
+                    Ref secondRef;
+                    secondRef.p = 0;
+                    BSPointerHandleManagerInterface_GetSmartPointer(&query->unk08[0], &secondRef.p);
+                    query->unk32 = TESTopic_GetValidTopicInfos(entry, query->unk00, &query->unk31[0], secondRef.p, firstRef.p, query->unk30, query->unk18, 0);
                 }
                 unsigned char flag = query->unk32;  // src: GUESS (medium)
                 matched = (flag == 0);

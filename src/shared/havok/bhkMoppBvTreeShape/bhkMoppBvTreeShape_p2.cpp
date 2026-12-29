@@ -66,8 +66,9 @@ struct CreateData {
 }
 
 // sub_1410b2870  name: bhkMoppBvTreeShape::bhkMoppBvTreeShape  // src: GUESS (confidence: high) (calls bhkRefObject base ctor, sets vtables in sequence, builds MOPP data from shape arg)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410b2870: bhkMoppBvTreeShape constructor with MOPP build
-bhkMoppBvTreeShape* bhkMoppBvTreeShape::Construct(void* a2, char a3) {
+bhkMoppBvTreeShape* bhkMoppBvTreeShape::Construct(void* sourceData /* src: GUESS (medium) */, char buildFlag /* src: GUESS (medium) */) {
     SKD_FN(1410b2870);
     bhkShape* const self_ = this;
     BaseGuard base((void**)this);
@@ -86,15 +87,15 @@ bhkMoppBvTreeShape* bhkMoppBvTreeShape::Construct(void* a2, char a3) {
         cd.f0 = 0;
         cd.f10 = nullptr;
         cd.f18 = kFloat_1_copy10;
-        cd.f8 = ((Struct_1410b2870_a2*)a2)->unk10;
+        cd.f8 = ((Struct_1410b2870_a2*)sourceData)->unk10;
 
         char buf[0x30];
         sub_1410ec5f0(buf);
-        buf[0x1e] = a3;
+        buf[0x1e] = buildFlag;
 
-        Struct_1410b2870_inner* inner = (Struct_1410b2870_inner*)*(char**)&((Struct_1410b2870_a2*)a2)->unk10;
-        void* arg1 = inner ? (char*)&inner->unk20 : nullptr;
-        cd.f10 = hkpMoppUtility_buildCode(arg1, buf, nullptr);
+        Struct_1410b2870_inner* inner = (Struct_1410b2870_inner*)*(char**)&((Struct_1410b2870_a2*)sourceData)->unk10;
+        void* moppInput = inner ? (char*)&inner->unk20 : nullptr;
+        cd.f10 = hkpMoppUtility_buildCode(moppInput, buf, nullptr);
 
         ((void (*)(void*, CreateData*))(*(bhkShape_vtbl**)(self_))->Init)(this, &cd);
     }

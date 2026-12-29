@@ -183,9 +183,9 @@ char NiBSplineCompTransformInterpolator::IsEqual(NiBSplineCompTransformInterpola
 
 // sub_140f79cc0  name: NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator  // src: FO4_PDB (order: between 140f79b70 and 140f7a290; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 73, here 93)
 // sub_140f79cc0: NiBSplineCompTransformInterpolator ctor; base init, vtable store, six FLT_MAX fields at +0x60..+0x74
-NiBSplineCompTransformInterpolator* NiBSplineCompTransformInterpolator::Construct_140f79cc0(NiObject* arg2 /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */, int arg5 /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */) {
+NiBSplineCompTransformInterpolator* NiBSplineCompTransformInterpolator::Construct_140f79cc0(NiObject* splineData /* src: GUESS (low) */, int channelHandle /* src: GUESS (low) */, int scalarHandle /* src: GUESS (low) */, int basisHandle /* src: GUESS (low) */, long long basisObject /* src: GUESS (low) */) {
     SKD_FN(140f79cc0);
-    NiBSplineTransformInterpolator_ctor_7b710((NiBSplineTransformInterpolator*)this, arg2, arg3, arg4, arg5, (NiObject*)arg6);  // src: GUESS (low)
+    NiBSplineTransformInterpolator_ctor_7b710((NiBSplineTransformInterpolator*)this, splineData, channelHandle, scalarHandle, basisHandle, (NiObject*)basisObject);  // src: GUESS (low)
     (*(void**)this) = NiBSplineCompTransformInterpolator_vftable;
     // FLT_MAX bit pattern: "no active time yet" sentinels
     *(uint32_t*)&this->compScalarPositionOffset = 0x7F7FFFFF;
@@ -334,11 +334,11 @@ unsigned int NiBSplineCompTransformInterpolator::Update(float keyTime /* src: GU
 }
 
 // sub_140f7a290  name: NiBSplineCompTransformInterpolator::~NiBSplineCompTransformInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineCompTransformInterpolator, by order between named slots)
-// sub_140f7a290: calls sub_140f977d0; if (a2 & 1) calls sub_1415a743c(a1, 0x78); returns a1.
-long long NiBSplineCompTransformInterpolator::DeletingDtor(unsigned int a2) {
+// sub_140f7a290: calls sub_140f977d0; if (deleteFlags & 1) calls sub_1415a743c(a1, 0x78); returns a1.
+long long NiBSplineCompTransformInterpolator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f7a290);
     ((NiBSplineInterpolator*)this)->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x78);
     return ((long long)this);
 }

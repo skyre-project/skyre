@@ -50,6 +50,7 @@ static_assert(sizeof(Struct_141613100_self) == 0x90, "Struct_141613100_self layo
 extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
 extern "C" char DAT_141b58fa0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_141613100(Struct_141613100_self* self /* src: GUESS (medium) */, Struct_141613100_range* range /* src: GUESS (medium) */, int focusIndex /* src: GUESS (medium) */) {
     unsigned long long retval = *(long long*)&self->unk70;  // src: GUESS (medium)
     if (focusIndex != self->unk70) {
@@ -94,21 +95,21 @@ extern "C" unsigned long long sub_141613100(Struct_141613100_self* self /* src: 
             *(long long*)((Struct_141613100_range_2*)range)->unk14 = 0;
         }
         if (pos <= self->unk84) {
-            float lo2 = range->unk00;  // src: GUESS (low)
+            float lowerBound = range->unk00;  // src: GUESS (low)
             int diff2 = self->unk78 - self->unk8C + 2;  // src: GUESS (low)
             retval = (unsigned long long)(unsigned int)diff2;
-            float hi2 = -((float)diff2 * self->unk7C) - 50.0f;  // src: GUESS (low)
+            float upperBound = -((float)diff2 * self->unk7C) - 50.0f;  // src: GUESS (low)
             float tail2 = 0.25f;  // src: GUESS (low)
             float newLo2;  // src: GUESS (low)
-            if (lo2 == hi2) {
+            if (lowerBound == upperBound) {
                 tail2 = 0.0f;
-                newLo2 = hi2;
+                newLo2 = upperBound;
             } else {
-                newLo2 = lo2;
+                newLo2 = lowerBound;
             }
             range->unk00 = newLo2;
-            range->unk04 = lo2;
-            range->unk08 = hi2;
+            range->unk04 = lowerBound;
+            range->unk08 = upperBound;
             range->unk10 = tail2;
             range->unk0C = 1;
             *(long long*)((Struct_141613100_range_2*)range)->unk14 = 0;

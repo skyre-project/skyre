@@ -2356,6 +2356,7 @@ extern "C" char vtbl_14192d890[];
 extern "C" uint32_t DAT_14219e55c;
 
 // sub_14078ca60  name: RefrInteraction::BeginInteraction  // src: FO4_PDB (order: between 14078c980 and 14078d190; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 746, here 623)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 bool RefrInteraction::BeginInteraction(Actor* self, char** formRef /* src: GUESS (medium) */, bool forceFlag /* src: GUESS (low) */) {
     SKD_FN(14078ca60);
@@ -2367,12 +2368,12 @@ bool RefrInteraction::BeginInteraction(Actor* self, char** formRef /* src: GUESS
 
     bool matched = false;  // src: GUESS (medium)
     {
-        RefGuard_14078ca60 g20;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&actorForm->unk10, &g20.p);
-        RefGuard_14078ca60 g21;
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorForm->unk14, &g21.p);
-        Opaque_14078ca60_refFromFlags* refFromFlags = (Opaque_14078ca60_refFromFlags*)g20.p;  // src: GUESS (low)
-        char* refFromId = g21.p;  // src: GUESS (low)
+        RefGuard_14078ca60 flagsRef;
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&actorForm->unk10, &flagsRef.p);
+        RefGuard_14078ca60 idRef;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorForm->unk14, &idRef.p);
+        Opaque_14078ca60_refFromFlags* refFromFlags = (Opaque_14078ca60_refFromFlags*)flagsRef.p;  // src: GUESS (low)
+        char* refFromId = idRef.p;  // src: GUESS (low)
         if (refFromId && refFromFlags && refFromId == (char*)self) {
             matched = (*(bool (**)(char*, char*))(*(char**)actorForm + 0x38))((char*)actorForm, (char*)self);
         }
@@ -2392,10 +2393,10 @@ bool RefrInteraction::BeginInteraction(Actor* self, char** formRef /* src: GUESS
     SitSleepIdleHandlerHelper_SetActorSitSleepState(actionCtx, self, dataB, &flags32, dataA);
 
     unsigned int handleId = *(unsigned int*)(*formRef + 0x10);  // src: GUESS (low)
-    RefGuard_14078ca60 g22;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleId, &g22.p);
+    RefGuard_14078ca60 targetHolder;
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleId, &targetHolder.p);
     TESForm* marker = BGSDefaultObjectManager_GetDefaultObject(0x37);  // src: GUESS (low)
-    char* targetRef = g22.p;  // src: GUESS (medium)
+    char* targetRef = targetHolder.p;  // src: GUESS (medium)
 
     int result;  // src: GUESS (medium)
     {

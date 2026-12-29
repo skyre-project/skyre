@@ -56,8 +56,8 @@ struct Dtor15 {
 };
 }
 
-extern "C" void sub_140513320(Struct_1405137e0* a1 /* src: GUESS (low) */, Struct_1404271e0* streamSrc /* src: GUESS (low) */, void* a3 /* src: GUESS (low) */, BSResourceCacheSlot* a4 /* src: GUESS (low) */, BGSTerrainChunk* a5 /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: streamSrc -> Struct_1404271e0)
-    Struct_140513320_outRef* outRef = (Struct_140513320_outRef*)a5;  // src: GUESS (medium) output slot, stored at +0x28
+extern "C" void sub_140513320(Struct_1405137e0* a1 /* src: GUESS (low) */, Struct_1404271e0* streamSrc /* src: GUESS (low) */, void* resourceName /* src: GUESS (low) */, BSResourceCacheSlot* slotEntry /* src: GUESS (low) */, BGSTerrainChunk* terrainPiece /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: streamSrc -> Struct_1404271e0)
+    Struct_140513320_outRef* outRef = (Struct_140513320_outRef*)terrainPiece;  // src: GUESS (medium) output slot, stored at +0x28
     int* tlsSlot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TlsTag tlsGuard = {tlsSlot, *tlsSlot};  // src: GUESS (low)
     *tlsSlot = 0x56;
@@ -71,15 +71,15 @@ extern "C" void sub_140513320(Struct_1405137e0* a1 /* src: GUESS (low) */, Struc
     BGSTerrainChunk* loadRequest = nullptr;  // src: GUESS (medium)
     request[196] = 0;
     request[197] = 0;
-    BSResource_WaitForStreamReady(&a4->payload, true);
-    BSResource_WaitForStreamReady(&a4->node, true);
+    BSResource_WaitForStreamReady(&slotEntry->payload, true);
+    BSResource_WaitForStreamReady(&slotEntry->node, true);
     BSResource_WaitForStreamReady(BGSTerrainChunk_NoiseTextureHandle, true);
-    if (BSStream_Load((char*)request, (const char*)a3, (void**)stream, a4)) {
+    if (BSStream_Load((char*)request, (const char*)resourceName, (void**)stream, slotEntry)) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        a5 = (BGSTerrainChunk*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
-        if (a5)
-            loadRequest = a5->Construct((Opaque_140510d90_ownerPtr*)a4->unk00, (NiStream*)request, a4->refCount, a4->unk0C);
+        terrainPiece = (BGSTerrainChunk*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+        if (terrainPiece)
+            loadRequest = terrainPiece->Construct((Opaque_140510d90_ownerPtr*)slotEntry->unk00, (NiStream*)request, slotEntry->refCount, slotEntry->unk0C);
         outRef->unk28 = (char*)loadRequest;
         loadRequest->doneLoading = 1;
         BGSTerrainNode* inner = loadRequest->terrainNode;  // src: GUESS (low)

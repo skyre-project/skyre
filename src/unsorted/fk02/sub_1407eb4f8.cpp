@@ -6,6 +6,6 @@ struct FlameProjectile;
 
 extern "C" void* FlameProjectile_dtor(FlameProjectile* a1, char a2);  // 1407eb510
 
-extern "C" Projectile* sub_1407eb4f8(BSTEventSink* a1, char a2) {
-    return (Projectile*)FlameProjectile_dtor((FlameProjectile*)((char*)a1 - 0x30), a2);
+extern "C" Projectile* sub_1407eb4f8(BSTEventSink* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return (Projectile*)FlameProjectile_dtor((FlameProjectile*)((char*)subobject - 0x30), deleteFlags);
 }

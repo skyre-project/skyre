@@ -28,18 +28,19 @@ namespace {
 __forceinline float& FL(char* p, int off) { return *(float*)(p + off); }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_1415707f0(NiAVObject* self) {
     unsigned s = self->flags >> 13;
     if ((unsigned char)s & 1) {
         if (((Struct_1415707f0_self*)self)->unk138) {
             float scale = *(float*)&self->world.scale;
-            float v6 = *(float*)&((Struct_1415707f0_a0*)self)->unk12C;
-            float v3 = *(float*)&((Struct_1415707f0_a0*)self)->unk130;
-            float v4 = *(float*)&((Struct_1415707f0_a0*)self)->unk128;
-            float v5 = v4 * *(float*)&self->world.rotate.entry[2][0];
-            float y = ((v4 * *(float*)&self->world.rotate.entry[1][0] + v6 * *(float*)&self->world.rotate.entry[1][1]) + v3 * *(float*)&self->world.rotate.entry[1][2]) * scale + *(float*)&self->world.translate.y;
-            float z = ((v5 + v6 * *(float*)&self->world.rotate.entry[2][1]) + v3 * *(float*)&self->world.rotate.entry[2][2]) * scale + *(float*)&self->world.translate.z;
-            *(float*)&self->worldBound.center.x = ((v6 * *(float*)&self->world.rotate.entry[0][1] + *(float*)&((Struct_1415707f0_a0*)self)->unk128 * *(float*)&self->world.rotate.entry[0][0]) + v3 * *(float*)&self->world.rotate.entry[0][2]) * scale + *(float*)&self->world.translate.x;
+            float localY = *(float*)&((Struct_1415707f0_a0*)self)->unk12C;
+            float localZ = *(float*)&((Struct_1415707f0_a0*)self)->unk130;
+            float localX = *(float*)&((Struct_1415707f0_a0*)self)->unk128;
+            float zPartX = localX * *(float*)&self->world.rotate.entry[2][0];
+            float y = ((localX * *(float*)&self->world.rotate.entry[1][0] + localY * *(float*)&self->world.rotate.entry[1][1]) + localZ * *(float*)&self->world.rotate.entry[1][2]) * scale + *(float*)&self->world.translate.y;
+            float z = ((zPartX + localY * *(float*)&self->world.rotate.entry[2][1]) + localZ * *(float*)&self->world.rotate.entry[2][2]) * scale + *(float*)&self->world.translate.z;
+            *(float*)&self->worldBound.center.x = ((localY * *(float*)&self->world.rotate.entry[0][1] + *(float*)&((Struct_1415707f0_a0*)self)->unk128 * *(float*)&self->world.rotate.entry[0][0]) + localZ * *(float*)&self->world.rotate.entry[0][2]) * scale + *(float*)&self->world.translate.x;
             *(float*)&self->worldBound.center.y = y;
             *(float*)&self->worldBound.center.z = z;
             *(float*)&self->worldBound.radius = scale * *(float*)&((Struct_1415707f0_a0*)self)->unk134;

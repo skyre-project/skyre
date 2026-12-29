@@ -495,7 +495,7 @@ unsigned* ExtraDataList::GetForcedLandingMarker(unsigned* outValue /* src: GUESS
 }
 
 // sub_1401728e0  name: ExtraDataList::AddAliasToExtraInstanceArray  // src: FO4_PDB (order: between 140172810 and 140172b40; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 227, here 280)
-void ExtraDataList::AddAliasToExtraInstanceArray(TESQuest* arg2 /* src: GUESS (low) */, BGSRefAlias* arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
+void ExtraDataList::AddAliasToExtraInstanceArray(TESQuest* quest /* src: GUESS (low) */, BGSRefAlias* refAlias /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
     SKD_FN(1401728e0);
     TagScope_1401728e0 tag;
     // +0x18 is ExtraDataList::_lock; the raw address is kept so the null check below is unchanged.
@@ -512,7 +512,7 @@ void ExtraDataList::AddAliasToExtraInstanceArray(TESQuest* arg2 /* src: GUESS (l
             cached = 0;
         this->Add((BSExtraData*)cached);
     }
-    ExtraAliasInstanceArray_AddAlias((long long)cached, arg2, arg3, arg4);
+    ExtraAliasInstanceArray_AddAlias((long long)cached, quest, refAlias, arg4);
     if (lock)
         BSReadWriteLock_UnlockForWrite(lock);
 }

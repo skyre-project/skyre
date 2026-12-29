@@ -279,6 +279,7 @@ unsigned long long NiAVObject::FindCollisionObjectRecursive(void** outNode /* sr
 }
 
 // sub_1410547e0  name: NiAVObject::SetCollisionFilterInfoRecursive  // src: GUESS (confidence: medium) (recursive over children; writes layer/group bits into collision object tag at +0x2c; called from Set)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410547e0: recursive tagger. For the node, finds the sentinel
 // DAT_143337690 in the list at node->+0x40 (via vtbl[2]); when found, looks up the
 // associated record (sub_1402fa190), derives a 32-bit tag from its +0x10 block
@@ -286,7 +287,7 @@ unsigned long long NiAVObject::FindCollisionObjectRecursive(void** outNode /* sr
 // sub_141047b20, and releases via sub_141047ba0. Then recurses over children.
 unsigned long long NiAVObject::SetCollisionFilterInfoRecursive(unsigned int* tagBits /* src: GUESS (medium) */) {
     SKD_FN(1410547e0);
-    long long* plVar6 = 0;
+    long long* unusedRecord = 0;
     unsigned int tag = 0;  // src: GUESS (medium)
     if (this == nullptr)
         return 0;
@@ -339,7 +340,7 @@ unsigned long long NiAVObject::SetCollisionFilterInfoRecursive(unsigned int* tag
             } while (childIdx < childCount);
         }
     }
-    (void)plVar6;
+    (void)unusedRecord;
     return result;
 }
 
@@ -442,16 +443,17 @@ unsigned char NiAVObject::DispatchHandlersToChildren(void* data /* src: GUESS (l
 }
 
 // sub_1407e08a0  name: NiAVObject::VisitGeometry  // src: GUESS (confidence: medium) (recurses NiNode children at +0x118/+0x122 and applies sub_1407e0c90 to each geometry leaf)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407e08a0: recursive NiAVObject traversal calling sub_1407e0c90 on geometry or recursing over NiNode children
 int NiAVObject::VisitGeometry(void* arg2__p) {
     SKD_FN(1407e08a0);
     NiObject* self = (NiObject*)this;
-    Opaque_1407e08a0_arg2* arg2 = (Opaque_1407e08a0_arg2*)arg2__p;
+    Opaque_1407e08a0_arg2* visitContext = (Opaque_1407e08a0_arg2*)arg2__p;
     int res = 0;
     if (self) {
         BSGeometry* geom = self->AsGeometry();
         if (geom) {
-            return sub_1407e0c90(arg2, geom);
+            return sub_1407e0c90(visitContext, geom);
         }
         NiNode* node = self->AsNode();
         if (node) {
@@ -461,7 +463,7 @@ int NiAVObject::VisitGeometry(void* arg2__p) {
                     break;
                 }
                 void** children = (void**)node->children.data;
-                res = NiAVObject_VisitGeometry((NiObject*)(children[i]), arg2);
+                res = NiAVObject_VisitGeometry((NiObject*)(children[i]), visitContext);
             }
         }
     }
@@ -520,18 +522,19 @@ uint32_t NiAVObject::UpdateGeometryCulling(void* params__p) {
 }
 
 // sub_141534830  name: NiAVObject::TraverseGeometry  // src: GUESS (confidence: medium) (recurses over node children via virtual slot 0x18, dispatches geometry from slot 0x38 to a visitor)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Recursive NiAVObject tree traversal dispatching BSGeometry nodes to sub_141534b80.
 int NiAVObject::TraverseGeometry(void* a2__p) {
     SKD_FN(141534830);
     BSFadeNode* self = (BSFadeNode*)this;
-    Opaque_141534830_a2* a2 = (Opaque_141534830_a2*)a2__p;
+    Opaque_141534830_a2* traverseContext = (Opaque_141534830_a2*)a2__p;
     int res = 0;
     if (!self)
         return 0;
 
     BSGeometry* geom = self->AsGeometry();
     if (geom)
-        return BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_call(a2, (BSMultiIndexTriShape*)geom);
+        return BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_call(traverseContext, (BSMultiIndexTriShape*)geom);
 
     NiNode* node = self->AsNode();
     if (node) {
@@ -541,7 +544,7 @@ int NiAVObject::TraverseGeometry(void* a2__p) {
             do {
                 if (res == 1)
                     break;
-                res = NiAVObject_TraverseGeometry((BSFadeNode*)(((void**)node->children.data)[i]), a2);
+                res = NiAVObject_TraverseGeometry((BSFadeNode*)(((void**)node->children.data)[i]), traverseContext);
                 ++i;
             } while (i < count);
         }

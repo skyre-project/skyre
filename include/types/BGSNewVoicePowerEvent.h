@@ -9,7 +9,7 @@
 struct TESObjectREFR;  // classhdr: method type
 struct TESShout;  // classhdr: method type
 struct BGSNewVoicePowerEvent {
-    SKD_METHOD void* Construct_140530880(TESObjectREFR* a2, TESShout* payload /* src: GUESS (low) */); // sub_140530880
+    SKD_METHOD void* Construct_140530880(TESObjectREFR* voiceSource /* src: GUESS (medium) */, TESShout* payload /* src: GUESS (low) */); // sub_140530880
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int32_t actorHandle;                     // 00  // src: FO4_PDB (confidence: medium) (BGSNewVoicePowerEvent::hActor)

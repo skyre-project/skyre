@@ -28,12 +28,13 @@ SprintHandler* SprintHandler::DeletingDtor(unsigned int deleteFlags /* src: GUES
 }
 
 // sub_1407b3b40  name: SprintHandler::ProcessButton  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of PlayerInputHandler; CommonLib's name; its number is 0x4: this build has two more slots here, the order follows from the event types the functions read)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407b3b40: float-gated toggle of bit0 at g+0xBED, else tail-call sub_14098dbe0(0x1a)
 void SprintHandler::ProcessButton(ButtonEvent* a2__p /* src: GUESS (low) sprint handler state */) {
-    ButtonEvent* a2 = a2__p;
+    ButtonEvent* buttonEvent = a2__p;
     SKD_FN(1407b3b40);
     (void)((long long)this);  // unused
-    if (a2->value != 0.0f && a2->heldDownSecs == 0.0f) {
+    if (buttonEvent->value != 0.0f && buttonEvent->heldDownSecs == 0.0f) {
         PlayerCharacter* gameState = g_pPlayer;  // src: GUESS (medium) global game state block
         float heldValue = (&static_cast<ActorValueOwner&>(*gameState))->GetActorValue(0x1a);  // src: GUESS (low) value read via vtable slot 1
         PlayerCharacter* g = g_pPlayer;  // src: GUESS (medium) reloaded after the call

@@ -141,25 +141,25 @@ NiRotData* NiRotData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 }
 
 // sub_140f865c0  name: NiRotData::LoadBinary  // src: FO4_PDB (NiRotData::LoadBinary, vttail_end sim 0.83)
-// sub_140f865c0: deserializes a typed array/block from stream at a2+0x298 and attaches it via sub_140f869a0
-void NiRotData::LoadBinary(NiStream* a2) {
+// sub_140f865c0: deserializes a typed array/block from stream at loadStream+0x298 and attaches it via sub_140f869a0
+void NiRotData::LoadBinary(NiStream* loadStream /* src: GUESS (medium) */) {
     SKD_FN(140f865c0);
     unsigned int count;
     int type_id;
     int elem_size;
 
     NiObject_LoadBinary();
-    NiBinaryStream* stream = a2->iStr;
+    NiBinaryStream* stream = loadStream->iStr;
     type_id = 4;
     stream->_absoluteCurrentPos += ((unsigned int (*)(StreamReader*, void*, unsigned int, int*, unsigned int))stream->_readFn)((StreamReader*)stream, &count, 4, &type_id, 1);
     if (count > 0) {
-        NiBinaryStream* stream2 = a2->iStr;
+        NiBinaryStream* stream2 = loadStream->iStr;
         elem_size = 4;
         stream2->_absoluteCurrentPos += ((unsigned int (*)(StreamReader*, void*, unsigned int, int*, unsigned int))stream2->_readFn)((StreamReader*)stream2, &type_id, 4, &elem_size, 1);
         ptrdiff_t idx = type_id;
         this->keySize = g_NiRotData_LoadBinary_data[idx];
         void* (*create_fn)(char*, unsigned int) = *(void* (**)(char*, unsigned int))(g_NiUVData_LoadBinary_data + idx * 8 + 0x60);
-        Opaque_140f865c0_obj* obj = (Opaque_140f865c0_obj*)(create_fn((char*)a2, count));
+        Opaque_140f865c0_obj* obj = (Opaque_140f865c0_obj*)(create_fn((char*)loadStream, count));
         void (*init_fn)(void*, unsigned int, unsigned int) = *(void (**)(void*, unsigned int, unsigned int))(NiAnimationKey_ms_fillderived + idx * 8 + 0x60);
         init_fn(obj, count, this->keySize);
         this->ReplaceAnim(obj, count, type_id);

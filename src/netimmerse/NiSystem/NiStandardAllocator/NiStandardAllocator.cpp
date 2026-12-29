@@ -277,24 +277,25 @@ void NiStandardAllocator::FreeStaticPoolBlock() {
 }
 
 // sub_140eaf820  name: NiStandardAllocator::Deallocate  // src: LE_MAP (?Deallocate@NiStandardAllocator@@UAEXPAXW4NiMemEventType@@I@Z, matched by vtable slot 0x2 of NiStandardAllocator)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140eaf820: sized/aligned pool deallocate with optional 4-byte header read
-void NiStandardAllocator::Deallocate_140eaf820(unsigned char* a2, unsigned int allocType /* src: GUESS (medium) */, unsigned long long a4) {
+void NiStandardAllocator::Deallocate_140eaf820(unsigned char* block /* src: GUESS (high) */, unsigned int allocType /* src: GUESS (medium) */, unsigned long long blockSize /* src: GUESS (high) */) {
     SKD_FN(140eaf820);
-    if (!a2)
+    if (!block)
         return;
 
-    if (allocType != 8 && allocType != 10 && a4 == ~0ULL) {
-        unsigned char b0 = *(a2 - 4);
-        a2 -= 4;
-        ((volatile unsigned char*)&a2)[0] = b0;
-        ((volatile unsigned char*)&a2)[1] = a2[1];
-        ((volatile unsigned char*)&a2)[2] = a2[2];
-        ((volatile unsigned char*)&a2)[3] = a2[3];
-        a4 = *(volatile unsigned long long*)&a2;
+    if (allocType != 8 && allocType != 10 && blockSize == ~0ULL) {
+        unsigned char headerByte = *(block - 4);
+        block -= 4;
+        ((volatile unsigned char*)&block)[0] = headerByte;
+        ((volatile unsigned char*)&block)[1] = block[1];
+        ((volatile unsigned char*)&block)[2] = block[2];
+        ((volatile unsigned char*)&block)[3] = block[3];
+        blockSize = *(volatile unsigned long long*)&block;
     }
 
-    if (a4 <= 0x100)
-        FreeSmallBlock_b0b90((*(char**)&NiStandardAllocator_ms_pkSmallAlloc), a2, a4);
+    if (blockSize <= 0x100)
+        FreeSmallBlock_b0b90((*(char**)&NiStandardAllocator_ms_pkSmallAlloc), block, blockSize);
     else
-        sub_140eacd60(a2);
+        sub_140eacd60(block);
 }

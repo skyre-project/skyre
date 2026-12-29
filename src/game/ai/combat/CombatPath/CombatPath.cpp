@@ -864,11 +864,11 @@ struct Struct_1408d95e0_a2 {
 extern "C" void CombatPath_SetNormalizedSpeed(void* a1, float a2);  // 1408d96b0
 
 // sub_14085e100  name: CombatPath::~CombatPath  // src: COMMONLIB (vtable slot 0x0: ~CombatPath() override)
-// sub_14085e100: calls sub_1408d8c20(a1); if (a2 & 1) sub_1415a743c(a1, 0x38); returns a1.
-CombatPath* CombatPath::DeletingDtor(unsigned int a2) {
+// sub_14085e100: calls sub_1408d8c20(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x38); returns a1.
+CombatPath* CombatPath::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14085e100);
     ((void (*)(void*))CombatPath_dtor_d8c20)(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         ((void (*)(void*, int))operator_delete_sized)(this, 0x38);
     return this;
 }
@@ -1672,12 +1672,13 @@ void CombatPath::GetSpeedName(char* outBuf /* src: GUESS (medium) */, unsigned i
 }
 
 // sub_1408d95e0  name: CombatPath::SetSpeed  // src: FO4_PDB (order: between 1408d8da0 and 1408d9950; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 34, here 33)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408d95e0: sets state index at +0x1C and updates float value from table DAT_1420b9f58
-void CombatPath::SetSpeed_1408d95e0(int a2) {
+void CombatPath::SetSpeed_1408d95e0(int speedIndex /* src: GUESS (medium) */) {
     SKD_FN(1408d95e0);
-    Struct_1408ae960* a1 = (Struct_1408ae960*)this;
-    if (a1->unk1C != a2) {
-        a1->unk1C = a2;
-        CombatPath_SetNormalizedSpeed(a1, ((Struct_1408d95e0_a2*)g_pSettingT_8[a2])->unk08);
+    Struct_1408ae960* pathState = (Struct_1408ae960*)this;
+    if (pathState->unk1C != speedIndex) {
+        pathState->unk1C = speedIndex;
+        CombatPath_SetNormalizedSpeed(pathState, ((Struct_1408d95e0_a2*)g_pSettingT_8[speedIndex])->unk08);
     }
 }

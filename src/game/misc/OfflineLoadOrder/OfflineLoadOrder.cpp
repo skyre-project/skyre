@@ -339,6 +339,7 @@ char OfflineLoadOrder::FindContainingNode(float* point /* src: GUESS (medium) */
 }
 
 // sub_1415df0c0  name: OfflineLoadOrder::ProcessInput  // src: GUESS (confidence: medium) (takes self plus input state, consumes flag bytes per tick, dispatches UIMenuOK/UIMenuCancel and list)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415df0c0: UI menu input state handler
 void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (medium) */) {
     SKD_FN(1415df0c0);
@@ -366,8 +367,8 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
         inputState->unk4C = 0;
         if (flag4C && this->unk70 == 0) {
             LoadOrderBox* listData = this->loadOrderBox;  // src: GUESS (low)
-            float f1 = 1.0f;
-            float f2 = 0.15f;
+            float targetLevel = 1.0f;
+            float fadeAmount = 0.15f;
             unsigned int idx = listData->selectedIndex;
             char** arr = ((char**)listData->entries.data);
             *(unsigned char*)(arr[idx] + 0x98) = 0;
@@ -375,14 +376,14 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
             Struct_1415df0c0_hudState* hudState = (Struct_1415df0c0_hudState*)this->unk80;  // src: GUESS (low)
             this->unk70 = 1;
             float curValue = hudState->unkD0;  // src: GUESS (low)
-            if (curValue == f1)
-                f2 = 0.0f;
+            if (curValue == targetLevel)
+                fadeAmount = 0.0f;
             else
-                f1 = curValue;
+                targetLevel = curValue;
 
-            hudState->unkD0 = f1;
+            hudState->unkD0 = targetLevel;
             hudState->unkD4 = curValue;
-            hudState->unkE0 = f2;
+            hudState->unkE0 = fadeAmount;
             hudState->unkD8 = 0x3F800000;
             hudState->unkDC = 5;
             *(unsigned long long*)((Struct_1415df0c0_hudState_2*)hudState)->unkE4 = 0;
@@ -576,6 +577,7 @@ void OfflineLoadOrder::Destruct() {
 }
 
 // sub_1415e0610  name: OfflineLoadOrder::OfflineLoadOrder  // src: GUESS (confidence: high) (writes vtable into self, builds child widgets, registers event handlers; folder class constructor)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415e0610: OfflineLoadOrder constructor
 OfflineLoadOrder* OfflineLoadOrder::Construct() {
     SKD_FN(1415e0610);
@@ -590,14 +592,14 @@ OfflineLoadOrder* OfflineLoadOrder::Construct() {
     SubArr sa(arr);
     *(void**)&this->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
 
-    UI_bottomBar* m1 = (UI_bottomBar*)(Widget90::operator new(sizeof(Widget90)));
-    this->unk58 = m1 ? m1->Construct(this) : nullptr;
+    UI_bottomBar* bottomBarFirst = (UI_bottomBar*)(Widget90::operator new(sizeof(Widget90)));
+    this->unk58 = bottomBarFirst ? bottomBarFirst->Construct(this) : nullptr;
 
-    UI_bottomBar* m2 = (UI_bottomBar*)(Widget90::operator new(sizeof(Widget90)));
-    this->unk90 = m2 ? m2->Construct(this) : nullptr;
+    UI_bottomBar* bottomBarSecond = (UI_bottomBar*)(Widget90::operator new(sizeof(Widget90)));
+    this->unk90 = bottomBarSecond ? bottomBarSecond->Construct(this) : nullptr;
 
-    WidgetD8* m3 = new WidgetD8(this);
-    *(void**)&this->unk88 = m3;
+    WidgetD8* scrollBar = new WidgetD8(this);
+    *(void**)&this->unk88 = scrollBar;
     this->unk78 = 0;
 
     register_event(arr, this, (void*)&OfflineLoadOrder_HandleMessage, 0x13, uninit_byte);
@@ -626,20 +628,21 @@ void OfflineLoadOrder::SaveIfChanged() {
 }
 
 // sub_1415df9a0  name: OfflineLoadOrder::ResetBlendState  // src: GUESS (confidence: low) (clears flag at +0x70, sets entry flag at +0x98, resets blend floats at +0xD0-0xE4; class is unclear)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1415df9a0: resets state flag at +0x70, marks current entry at (+0x68) active, and reinitializes blend parameters at (+0x80).
 void OfflineLoadOrder::ResetBlendState() {
     SKD_FN(1415df9a0);
     if (this->unk70 == 1) {
-        LoadOrderBox* p68 = this->loadOrderBox;
+        LoadOrderBox* listBox = this->loadOrderBox;
         this->unk70 = 0;
-        uint32_t idx = p68->selectedIndex;
-        char** arr = (char**)p68->entries.data;
+        uint32_t idx = listBox->selectedIndex;
+        char** arr = (char**)listBox->entries.data;
         arr[idx][0x98] = 1;
-        DescriptionBox* p80 = this->unk80;
-        p80->unkD4 = p80->unkD0;
-        p80->unkD0 = 0.6f;
-        *(float*)&p80->unkD8 = 0.6f;  // src: GUESS (confidence: low) (read off the code: member DescriptionBox)
-        *(uint64_t*)&p80->unkDC = 3;
-        *(uint64_t*)&p80->unkE4 = 0;
+        DescriptionBox* descriptionBox = this->unk80;
+        descriptionBox->unkD4 = descriptionBox->unkD0;
+        descriptionBox->unkD0 = 0.6f;
+        *(float*)&descriptionBox->unkD8 = 0.6f;  // src: GUESS (confidence: low) (read off the code: member DescriptionBox)
+        *(uint64_t*)&descriptionBox->unkDC = 3;
+        *(uint64_t*)&descriptionBox->unkE4 = 0;
     }
 }

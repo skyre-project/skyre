@@ -73,38 +73,39 @@ void ImageSpaceData::NormalizeColors() {
 }
 
 // sub_1415370b0  name: ImageSpaceData::ApplyBaseModifier  // src: FO4_PDB (?ApplyBaseModifier@ImageSpaceData@@QEAAXAEBUImageSpaceBaseData@@0M@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 6.5 above the next one)
-// sub_1415370b0: blends 9-float and 3-float blocks of a1 with (a1 * a2 + a3) by factor a4, and accumulates weighted vec3 at +0x30.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1415370b0: blends 9-float and 3-float blocks of floatBlock with (floatBlock * a2 + a3) by factor a4, and accumulates weighted vec3 at +0x30.
 void ImageSpaceData::ApplyBaseModifier(const float* multiplier /* src: GUESS (medium) */, const float* offset /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */) {
     SKD_FN(1415370b0);
-    float* a1 = (float*)this;
+    float* floatBlock = (float*)this;
     unsigned oldTag = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x21;
 
-    a1[0] = a1[0] - (a1[0] - (a1[0] * multiplier[0] + offset[0])) * weight;
-    a1[1] = a1[1] - (a1[1] - (a1[1] * multiplier[1] + offset[1])) * weight;
-    a1[2] = a1[2] - (a1[2] - (a1[2] * multiplier[2] + offset[2])) * weight;
-    a1[3] = a1[3] - (a1[3] - (a1[3] * multiplier[3] + offset[3])) * weight;
-    a1[4] = a1[4] - (a1[4] - (a1[4] * multiplier[4] + offset[4])) * weight;
-    a1[5] = a1[5] - (a1[5] - (a1[5] * multiplier[5] + offset[5])) * weight;
-    a1[6] = a1[6] - (a1[6] - (a1[6] * multiplier[6] + offset[6])) * weight;
-    a1[7] = a1[7] - (a1[7] - (a1[7] * multiplier[7] + offset[7])) * weight;
-    a1[8] = a1[8] - (a1[8] - (a1[8] * multiplier[8] + offset[8])) * weight;
+    floatBlock[0] = floatBlock[0] - (floatBlock[0] - (floatBlock[0] * multiplier[0] + offset[0])) * weight;
+    floatBlock[1] = floatBlock[1] - (floatBlock[1] - (floatBlock[1] * multiplier[1] + offset[1])) * weight;
+    floatBlock[2] = floatBlock[2] - (floatBlock[2] - (floatBlock[2] * multiplier[2] + offset[2])) * weight;
+    floatBlock[3] = floatBlock[3] - (floatBlock[3] - (floatBlock[3] * multiplier[3] + offset[3])) * weight;
+    floatBlock[4] = floatBlock[4] - (floatBlock[4] - (floatBlock[4] * multiplier[4] + offset[4])) * weight;
+    floatBlock[5] = floatBlock[5] - (floatBlock[5] - (floatBlock[5] * multiplier[5] + offset[5])) * weight;
+    floatBlock[6] = floatBlock[6] - (floatBlock[6] - (floatBlock[6] * multiplier[6] + offset[6])) * weight;
+    floatBlock[7] = floatBlock[7] - (floatBlock[7] - (floatBlock[7] * multiplier[7] + offset[7])) * weight;
+    floatBlock[8] = floatBlock[8] - (floatBlock[8] - (floatBlock[8] * multiplier[8] + offset[8])) * weight;
 
     _ReadWriteBarrier();
 
-    a1[9] = a1[9] - (a1[9] - (a1[9] * multiplier[9] + offset[9])) * weight;
-    a1[10] = a1[10] - (a1[10] - (a1[10] * multiplier[10] + offset[10])) * weight;
-    a1[11] = a1[11] - (a1[11] - (a1[11] * multiplier[11] + offset[11])) * weight;
+    floatBlock[9] = floatBlock[9] - (floatBlock[9] - (floatBlock[9] * multiplier[9] + offset[9])) * weight;
+    floatBlock[10] = floatBlock[10] - (floatBlock[10] - (floatBlock[10] * multiplier[10] + offset[10])) * weight;
+    floatBlock[11] = floatBlock[11] - (floatBlock[11] - (floatBlock[11] * multiplier[11] + offset[11])) * weight;
 
-    if (multiplier[12] > a1[38]) {
-        a1[38] = multiplier[12];
+    if (multiplier[12] > floatBlock[38]) {
+        floatBlock[38] = multiplier[12];
     }
 
     float w = multiplier[12];
-    a1[12] = w + a1[12];
-    a1[13] = w * multiplier[13] + a1[13];
-    a1[14] = w * multiplier[14] + a1[14];
-    a1[15] = w * multiplier[15] + a1[15];
+    floatBlock[12] = w + floatBlock[12];
+    floatBlock[13] = w * multiplier[13] + floatBlock[13];
+    floatBlock[14] = w * multiplier[14] + floatBlock[14];
+    floatBlock[15] = w * multiplier[15] + floatBlock[15];
 
     core1_tlsAllocTag = oldTag;
 }

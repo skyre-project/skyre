@@ -30,6 +30,7 @@ struct Table {
 
 extern "C" void BSTScatterTable_Grow_fe650(Table* self);  // 1401fe650
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1401fd110(Table* self /* src: GUESS (high) */, const unsigned* key /* src: GUESS (high) */, const unsigned char* value /* src: GUESS (medium) */) {
     unsigned h;  // src: GUESS (medium) (hash of key from CRC32Calculator::Hash32)
     BSCRC32_CRC_4Bytes(&h, *key);
@@ -67,9 +68,9 @@ extern "C" bool sub_1401fd110(Table* self /* src: GUESS (high) */, const unsigne
                 } while (!f);
                 self->freeCount = freeCount - 1;
 
-                unsigned h2;  // src: GUESS (medium) (hash of occupant's key)
-                BSCRC32_CRC_4Bytes(&h2, e->key);
-                Entry* home = &entries[(self->size - 1) & (uint64_t)h2];  // src: GUESS (medium) (occupant's home bucket)
+                unsigned altHash;  // src: GUESS (medium) (hash of occupant's key)
+                BSCRC32_CRC_4Bytes(&altHash, e->key);
+                Entry* home = &entries[(self->size - 1) & (uint64_t)altHash];  // src: GUESS (medium) (occupant's home bucket)
                 if (e == home) {
                     // occupant belongs here: chain the new entry after it
                     Entry* n = e->next;  // src: GUESS (low)

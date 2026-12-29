@@ -34,7 +34,7 @@ struct ModManager__DeleteMod_ConfirmCallback : public IMessageBoxCallback {
     void* unk20;                              // 20
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ModManager__DeleteMod_ConfirmCallback* Destruct_1405b7c00(char a2 /* src: GUESS (medium) */); // sub_1405b7c00
+    SKD_METHOD ModManager__DeleteMod_ConfirmCallback* Destruct_1405b7c00(char deleteFlags /* src: GUESS (medium) */); // sub_1405b7c00
 };
 
 static_assert(sizeof(ModManager__DeleteMod_ConfirmCallback) == 0x28, "ModManager__DeleteMod_ConfirmCallback layout");

@@ -119,6 +119,7 @@ __forceinline unsigned FindPtr(char* const* dataSlot /* src: GUESS (medium) */,
 }
 
 // sub_140931500  name: HelpMessageManager::UpdateTimedEntries  // src: GUESS (confidence: medium) (per-frame timer advance over 0x20-byte entries, timed retire/promote, removal by key, registry clean)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140931500: per-frame update of a timed-entry list (entries of 0x20 bytes at this+0x10, count at this+0x20;
 // +0x1c = elapsed timer advanced by the global frame delta). Entries whose key is in the removal array (this+0x28) are
 // erased (and, when the list becomes empty, this object is dropped from the global registry's arrays under its lock);
@@ -182,18 +183,18 @@ void HelpMessageManager::UpdateTimedEntries() {
                 } else {
                     unsigned sz = g->sinks.size;  // src: GUESS (medium)
                     if (sz) {
-                        unsigned f1 = FindPtr((char* const*)g, sz, (uint64_t)this);  // src: GUESS (medium)
-                        if (f1 != 0xFFFFFFFFu)
-                            BSTArray_RemoveRange_450c0((char*)g, f1, 1);
+                        unsigned registryIndex = FindPtr((char* const*)g, sz, (uint64_t)this);  // src: GUESS (medium)
+                        if (registryIndex != 0xFFFFFFFFu)
+                            BSTArray_RemoveRange_450c0((char*)g, registryIndex, 1);
                     }
                 }
-                unsigned sz4 = g->pendingRegisters.size;  // src: GUESS (medium)
-                if (sz4) {
-                    unsigned f4 = FindPtr((char* const*)&g->pendingRegisters, sz4, (uint64_t)this);  // src: GUESS (medium)
-                    if (f4 != 0xFFFFFFFFu) {
-                        unsigned rest = sz4 - f4 - 1;  // src: GUESS (medium)
+                unsigned pendingCount = g->pendingRegisters.size;  // src: GUESS (medium)
+                if (pendingCount) {
+                    unsigned pendingIndex = FindPtr((char* const*)&g->pendingRegisters, pendingCount, (uint64_t)this);  // src: GUESS (medium)
+                    if (pendingIndex != 0xFFFFFFFFu) {
+                        unsigned rest = pendingCount - pendingIndex - 1;  // src: GUESS (medium)
                         unsigned cnt = rest < 1u ? rest : 1u;  // src: GUESS (medium)
-                        BSTArrayBase_MoveItems(&g->pendingRegisters.size, (char*)g->pendingRegisters.data, f4, sz4 - cnt, cnt, 8);
+                        BSTArrayBase_MoveItems(&g->pendingRegisters.size, (char*)g->pendingRegisters.data, pendingIndex, pendingCount - cnt, cnt, 8);
                         *(int*)&g->pendingRegisters.size -= 1;
                     }
                 }
@@ -214,9 +215,9 @@ void HelpMessageManager::UpdateTimedEntries() {
                 UIMessageQueue_CreateAndAddHUDMessage((const char**)(base + off + 8));
                 ((Struct_140931500_base*)((char*)base + off))->unk18 -= 1;
                 ((Struct_140931500_base*)((char*)base + off))->unk1C = 0;
-                unsigned c2 = this->currentMessageIndex;  // src: GUESS (medium)
-                if (c2 < this->activeArray.size) {
-                    Struct_140931500_rec* rec = (Struct_140931500_rec*)&((Struct_HelpMessageManager_unk10_data_el*)this->activeArray.data)[(uint64_t)c2];  // src: GUESS (medium)
+                unsigned currentSlot = this->currentMessageIndex;  // src: GUESS (medium)
+                if (currentSlot < this->activeArray.size) {
+                    Struct_140931500_rec* rec = (Struct_140931500_rec*)&((Struct_HelpMessageManager_unk10_data_el*)this->activeArray.data)[(uint64_t)currentSlot];  // src: GUESS (medium)
                     if (rec->unk18 == 0)
                         BSTArray_AppendPointer_2e490((char*)&this->completedEvents, rec);
                 }

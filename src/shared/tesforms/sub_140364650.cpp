@@ -18,11 +18,11 @@ extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueWeaponFire(void*, TESObjectWEAP*, TESObjectREFR*, TESAmmo*);  // 1406676b0
 extern "C" void* DAT_143242650;
 
-extern "C" char sub_140364650(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_140364650(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
     TESObjectWEAP* resolved = 0;  // out param of sub_140344ca0 (src: GUESS (low))
     TESAmmo* ammo = 0;  // out param of sub_140344ca0 (src: GUESS (low))
     // Script::ParseParameters; its out params carry the resolved record and ammo
-    char parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)offset, ref, (long long)arg4, script, (long long)ctx, &resolved, &ammo);  // src: GUESS (low)
+    char parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)offset, ref, (long long)secondRef, script, (long long)ctx, &resolved, &ammo);  // src: GUESS (low)
     if (parsed) {
         if (ref) {
             TESObjectWEAP* record = resolved;  // src: GUESS (medium)

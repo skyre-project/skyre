@@ -143,16 +143,17 @@ BSImagespaceShaderISLightingCompositeMenu* BSImagespaceShaderISLightingComposite
 }
 
 // sub_14150a7e0  name: BSImagespaceShaderISLightingCompositeMenu::GetShaderMacros  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xd of BSImagespaceShader; the name our header has for it from CommonLib)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_14150a7e0: initializes a 6-qword descriptor record ("MENU", "", "DIRECTIONALLIGHT", "", 0, 0)
-void** BSImagespaceShaderISLightingCompositeMenu::GetShaderMacros_14150a7e0(void** a2) {
+void** BSImagespaceShaderISLightingCompositeMenu::GetShaderMacros_14150a7e0(void** macroTable /* src: GUESS (high) */) {
     SKD_FN(14150a7e0);
-    void* a1 = (void*)this;
-    (void)a1;
-    a2[0] = str_MENU;
-    a2[1] = str_141b58020;
-    a2[2] = str_DIRECTIONALLIGHT;
-    a2[3] = str_141b58020;
-    a2[4] = 0;
-    a2[5] = 0;
-    return a2;
+    void* owner = (void*)this;
+    (void)owner;
+    macroTable[0] = str_MENU;
+    macroTable[1] = str_141b58020;
+    macroTable[2] = str_DIRECTIONALLIGHT;
+    macroTable[3] = str_141b58020;
+    macroTable[4] = 0;
+    macroTable[5] = 0;
+    return macroTable;
 }

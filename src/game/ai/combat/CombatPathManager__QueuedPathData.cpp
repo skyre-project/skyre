@@ -65,9 +65,10 @@ struct Table {
 }
 
 // sub_1408dd5f0  name: CombatPathManager::QueuedPathData::~QueuedPathData  // src: FO4_PDB (??1QueuedPathData@CombatPathManager@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 3.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408dd5f0: scatter table clear + entry buffer deallocate
 void CombatPathManager__QueuedPathData::Destruct_1408dd5f0() {
     SKD_FN(1408dd5f0);
-    Opaque_1408dd5f0_a1* a1 = (Opaque_1408dd5f0_a1*)this;
-    reinterpret_cast<Table*>(a1)->Clear();
+    Opaque_1408dd5f0_a1* queuedData = (Opaque_1408dd5f0_a1*)this;
+    reinterpret_cast<Table*>(queuedData)->Clear();
 }

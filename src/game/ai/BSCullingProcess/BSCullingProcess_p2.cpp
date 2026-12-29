@@ -291,7 +291,7 @@ unsigned long BSCullingProcess::ProcessNonRecurse(NiBackToFrontAccumulator* accu
 // sub_140fee650: BSCullingProcess-style dispatch over the array in a2 ({data, ?, ?, ?, size@+0x10}):
 // element 0 goes through vfunc +0xb8(a1, a3, elem0, 0), the rest through vfunc +0xb0(a1, elem, -1)
 // or, when a5 is set, are queued into the global list DAT_14332e2e8 with callback sub_140feeb10.
-void BSCullingProcess::ProcessObjectArray(Struct_140fee650* objectArray__p, NiCamera* arg3 /* src: GUESS (low) */, unsigned char skipHidden /* src: GUESS (low) */, char queueMode /* src: GUESS (medium) */) {
+void BSCullingProcess::ProcessObjectArray(Struct_140fee650* objectArray__p, NiCamera* camera /* src: GUESS (low) */, unsigned char skipHidden /* src: GUESS (low) */, char queueMode /* src: GUESS (medium) */) {
     SKD_FN(140fee650);
     Struct_140fee650* objectArray /* src: GUESS (medium) */ = objectArray__p;
     // enablePlaneOptimization @ 0x120, written as a raw byte from the setting
@@ -304,7 +304,7 @@ void BSCullingProcess::ProcessObjectArray(Struct_140fee650* objectArray__p, NiCa
     Struct_140fee650_elements* elements = (Struct_140fee650_elements*)objectArray->unk00;  // src: GUESS (low)
     if (!skipHidden || (elements->unk00->unkF4 & 1) == 0) {
         // vtbl slot 0x17 = Process2(this, camera, scene, visibleSet)
-        this->Process2(arg3, (NiAVObject*)elements->unk00, 0);
+        this->Process2(camera, (NiAVObject*)elements->unk00, 0);
     }
     if (queueMode) {
         sub_140ebb430(&queueMode, g_BSCullingProcess_data);

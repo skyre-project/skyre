@@ -34,6 +34,7 @@ struct Rec {
 typedef char (*Cb)(Rec* from, float* to, Rec* out, unsigned long long ctx);
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* startLoc /* src: GUESS (medium) */, float* startPos /* src: GUESS (medium) */, Struct_14120d180_dirVec* dirVec /* src: GUESS (medium) */, Rec* outLoc /* src: GUESS (medium) */) {
     unsigned char res = 0;
     float turnAngle = (dirVec->unk10 != 0) ? -0.2617993950843811f : 0.2617993950843811f;  // +-15 degrees (src: GUESS (low))
@@ -42,15 +43,15 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
     float cosA = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));  // src: GUESS (medium)
     float dirX = ((float*)dirVec)[0];  // src: GUESS (medium)
     float dirY = ((float*)dirVec)[1];  // src: GUESS (medium)
-    float x13 = startPos[0];
-    float x14 = startPos[1];
-    float x15 = startPos[2];
+    float curX = startPos[0];
+    float curY = startPos[1];
+    float curZ = startPos[2];
     Rec R;
     Rec L;
     R.q = 0;
     R.w = 0;
     R.d = 0;
-    float v14 = 0.0f, v16 = 0.0f, v18 = 0.0f;
+    float hitX = 0.0f, v16 = 0.0f, v18 = 0.0f;
     R.x = 0.0f;
     R.y = 0.0f;
     R.z = 0.0f;
@@ -63,15 +64,15 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
     dirY = ndy;
     float t = startPos[3];
     float to[3];
-    to[0] = dirX * t + x13;
-    to[1] = dirY * t + x14;
+    to[0] = dirX * t + curX;
+    to[1] = dirY * t + curY;
     L.x = startLoc->x;
     L.y = startLoc->y;
     L.z = startLoc->z;
     float thr2 = 0.009999999776482582f * 0.009999999776482582f;
     unsigned n = 0;
     for (;;) {
-        to[2] = x15;
+        to[2] = curZ;
         for (;;) {
             float* P = (float*)dirVec;
             float* Qv = (float*)dirVec + 2;
@@ -79,35 +80,35 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
                 P = (float*)dirVec + 2;
                 Qv = (float*)dirVec;
             }
-            float p1 = P[1], p0 = P[0];
-            float q1 = Qv[1], q0 = Qv[0];
-            float v31 = p0 * q1 - p1 * q0;
-            float v32 = p0 * dirY - p1 * dirX;
-            int v29 = 3;
-            if (v32 >= 0.0f)
-                v29 = 0;
-            float v35 = p0 * q0 + p1 * q1;
-            float dot = p0 * dirX + p1 * dirY;
-            int v34 = v29 ^ 1;
+            float pointY = P[1], p0 = P[0];
+            float otherY = Qv[1], otherX = Qv[0];
+            float crossPQ = p0 * otherY - pointY * otherX;
+            float crossPDir = p0 * dirY - pointY * dirX;
+            int quadrantP = 3;
+            if (crossPDir >= 0.0f)
+                quadrantP = 0;
+            float dotPQ = p0 * otherX + pointY * otherY;
+            float dot = p0 * dirX + pointY * dirY;
+            int sideP = quadrantP ^ 1;
             if (dot >= 0.0f)
-                v34 = v29;
-            int v36 = 3;
-            if (v31 >= 0.0f)
-                v36 = 0;
-            int v37 = v36 ^ 1;
-            if (v35 >= 0.0f)
-                v37 = v36;
+                sideP = quadrantP;
+            int quadrantQ = 3;
+            if (crossPQ >= 0.0f)
+                quadrantQ = 0;
+            int sideQ = quadrantQ ^ 1;
+            if (dotPQ >= 0.0f)
+                sideQ = quadrantQ;
             bool body;
-            if (v34 < v37) {
+            if (sideP < sideQ) {
                 body = true;
-            } else if (v34 != v37) {
+            } else if (sideP != sideQ) {
                 body = false;
-            } else if (v34 == 0 || v34 == 3) {
-                body = !(v32 > v31);
-            } else if ((unsigned)(v34 - 1) > 1) {
+            } else if (sideP == 0 || sideP == 3) {
+                body = !(crossPDir > crossPQ);
+            } else if ((unsigned)(sideP - 1) > 1) {
                 body = false;
             } else {
-                body = !(v32 < v31 || v32 != v32 || v31 != v31);
+                body = !(crossPDir < crossPQ || crossPDir != crossPDir || crossPQ != crossPQ);
             }
             if (!body) {
                 goto exitLoop;
@@ -116,7 +117,7 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
                 goto limit;
             L.d = 0xFFFFFFFFu;
             char ok = cb(&L, to, &R, ctx);
-            v14 = R.x;
+            hitX = R.x;
             v16 = R.y;
             v18 = R.z;
             if (!ok) {
@@ -125,25 +126,25 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
                 outLoc->q = R.q;
                 outLoc->w = R.w;
                 outLoc->d = R.d;
-                outLoc->x = v14;
+                outLoc->x = hitX;
                 outLoc->y = v16;
                 outLoc->z = v18;
                 continue;
             }
-            float ex = to[0] - v14;
+            float ex = to[0] - hitX;
             float ey = to[1] - v16;
             float ez = to[2] - v18;
             if ((ey * ey + ex * ex) > thr2) {
-                x13 += ex;
-                x14 += ey;
-                x15 += ez;
+                curX += ex;
+                curY += ey;
+                curZ += ez;
             }
             ++n;
             ctx = R.w;
             L.q = R.q;
             L.w = R.w;
             L.d = R.d;
-            L.x = v14;
+            L.x = hitX;
             L.y = v16;
             L.z = v18;
             {
@@ -151,21 +152,21 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
                 float ny = dirX * sinA + dirY * cosA;
                 dirX = nx;
                 dirY = ny;
-                to[0] = nx * t + x13;
-                to[1] = ny * t + x14;
+                to[0] = nx * t + curX;
+                to[1] = ny * t + curY;
             }
             break;
         }
     }
 exitLoop:
     if (n != 0x18) {
-        float to2[3];
-        to2[2] = x15;
-        to2[0] = t * ((float*)dirVec)[2] + x13;
-        to2[1] = t * ((float*)dirVec)[3] + x14;
+        float finalTarget[3];
+        finalTarget[2] = curZ;
+        finalTarget[0] = t * ((float*)dirVec)[2] + curX;
+        finalTarget[1] = t * ((float*)dirVec)[3] + curY;
         L.d = 0xFFFFFFFFu;
-        res = cb(&L, to2, &R, ctx);
-        v14 = R.x;
+        res = cb(&L, finalTarget, &R, ctx);
+        hitX = R.x;
         v16 = R.y;
         v18 = R.z;
         outLoc->q = R.q;
@@ -180,7 +181,7 @@ limit:
     outLoc->w = R.w;
     outLoc->d = R.d;
 finish:
-    outLoc->x = v14;
+    outLoc->x = hitX;
     outLoc->y = v16;
     outLoc->z = v18;
     return res;

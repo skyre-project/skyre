@@ -47,7 +47,7 @@ struct TagScope {
 };
 }
 
-extern "C" DualValueModifierEffect* sub_1405c69e0(Actor* self /* src: GUESS (low) */, SpellItem* spell /* src: GUESS (medium) */, Struct_1405baa30* arg3 /* src: GUESS (low) */) {
+extern "C" DualValueModifierEffect* sub_1405c69e0(Actor* self /* src: GUESS (low) */, SpellItem* spell /* src: GUESS (medium) */, Struct_1405baa30* effectItem /* src: GUESS (low) */) {
     unsigned idx = g_tls_index;  // src: GUESS (medium) TLS slot index
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium) per-thread block
     TagScope guard((char*)tls, 0x5F);  // src: GUESS (medium) scoped tag for the allocation
@@ -55,7 +55,7 @@ extern "C" DualValueModifierEffect* sub_1405c69e0(Actor* self /* src: GUESS (low
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     DualValueModifierEffect* effect = (DualValueModifierEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (medium) 0xA0 == sizeof(DualValueModifierEffect)
     if (effect) {
-        effect->ValueModifierEffect::Construct(self, spell, (long long)arg3);  // src: GUESS (low)
+        effect->ValueModifierEffect::Construct(self, spell, (long long)effectItem);  // src: GUESS (low)
         (*(void**)effect) = DualValueModifierEffect_vftable;
         EffectSetting* src = ActiveEffect_QEffectSetting(effect);  // src: GUESS (low) lookup of the associated actor value owner
         float v;  // src: GUESS (medium) secondary AV weight

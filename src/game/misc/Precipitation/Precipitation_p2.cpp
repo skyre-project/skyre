@@ -322,8 +322,9 @@ struct LockGuard {
 }
 
 // sub_14040eed0  name: Precipitation::Update  // src: LE_MAP (?Update@Precipitation@@AAEXM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14040eed0: updates weather/sky sound and image space transition state
-void Precipitation::Update(float a2 /* src: GUESS (low) */) {
+void Precipitation::Update(float deltaTime /* src: GUESS (low) */) {
     SKD_FN(14040eed0);
     Sky* sky = Sky::GetInstance();  // src: GUESS (medium) (Sky::GetInstance)
     bool isMode3Flag4 = (sky->mode == 3) && ((*(uint8_t*)&sky->flags & 4) != 0);  // src: GUESS (medium)
@@ -350,15 +351,15 @@ void Precipitation::Update(float a2 /* src: GUESS (low) */) {
     float one = kFloat_1_copy10;  // src: GUESS (low)
 
     if (currType0 != prevType0 && (pct < one || !mgr->showProcedualWater)) {
-        float f1, f2;  // src: GUESS (low)
+        float fadeStart, f2;  // src: GUESS (low)
         if (currType0) {
-            f1 = currFade;
+            fadeStart = currFade;
             f2 = pct;
         } else {
-            f1 = one - prevFade;
+            fadeStart = one - prevFade;
             f2 = one - pct;
         }
-        float adj = f1 + kFloat_0p2_copy3;  // src: GUESS (low)
+        float adj = fadeStart + kFloat_0p2_copy3;  // src: GUESS (low)
         float val = (f2 - adj) / (one - adj);  // src: GUESS (low)
         val = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(val), _mm_setzero_ps()));
         val = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(val), _mm_set_ss(one)));
@@ -372,10 +373,10 @@ void Precipitation::Update(float a2 /* src: GUESS (low) */) {
     }
 
     if (pct >= one) {
-        RefObj* p78 = (RefObj*)this->lastPrecip;  // src: GUESS (medium)
-        if (p78) {
+        RefObj* lastPrecipRef = (RefObj*)this->lastPrecip;  // src: GUESS (medium)
+        if (lastPrecipRef) {
             if (Main_spWeatherRoot) {
-                Main_spWeatherRoot->DetachChild2((NiAVObject*)p78);
+                Main_spWeatherRoot->DetachChild2((NiAVObject*)lastPrecipRef);
             }
             RefObj* old78 = (RefObj*)this->lastPrecip;  // src: GUESS (medium)
             if (old78) {
@@ -389,15 +390,15 @@ void Precipitation::Update(float a2 /* src: GUESS (low) */) {
 
     if (((*(uint8_t*)&sky->flags & 3) != 0 || flag340) && wCurr) {
         RefObj** slot70 = (RefObj**)&this->currentPrecip;  // src: GUESS (medium)
-        RefObj* p70 = *slot70;  // src: GUESS (medium)
-        RefObj* p78 = (RefObj*)this->lastPrecip;  // src: GUESS (medium)
-        if (p78 != p70) {
-            if (p70) {
-                _InterlockedIncrement(&p70->refCount);
+        RefObj* currentPrecipRef = *slot70;  // src: GUESS (medium)
+        RefObj* lastPrecipRef = (RefObj*)this->lastPrecip;  // src: GUESS (medium)
+        if (lastPrecipRef != currentPrecipRef) {
+            if (currentPrecipRef) {
+                _InterlockedIncrement(&currentPrecipRef->refCount);
             }
-            *(RefObj**)&this->lastPrecip = p70;
-            if (p78 && _InterlockedExchangeAdd(&p78->refCount, -1) == 1) {
-                ((NiRefObject*)p78)->DeleteThis();
+            *(RefObj**)&this->lastPrecip = currentPrecipRef;
+            if (lastPrecipRef && _InterlockedExchangeAdd(&lastPrecipRef->refCount, -1) == 1) {
+                ((NiRefObject*)lastPrecipRef)->DeleteThis();
             }
         }
         if (currSub) {
@@ -412,9 +413,9 @@ void Precipitation::Update(float a2 /* src: GUESS (low) */) {
             if (absV2c <= kFloat_0p0001) {
                 this->currentParticleDensity = 1.0f;
             }
-            float f190 = Sky::GetInstance()->windAngle;  // src: GUESS (medium)
+            float windHeading = Sky::GetInstance()->windAngle;  // src: GUESS (medium)
             Sky* sky2 = Sky::GetInstance();  // src: GUESS (medium)
-            currSub->CreateShaderGeometry(fPrecipWindMult * sky2->windSpeed, f190, (void**)slot70);
+            currSub->CreateShaderGeometry(fPrecipWindMult * sky2->windSpeed, windHeading, (void**)slot70);
             if (Main_spWeatherRoot) {
                 Main_spWeatherRoot->AttachChild((NiAVObject*)(*slot70), true);
             }
@@ -443,17 +444,17 @@ void Precipitation::Update(float a2 /* src: GUESS (low) */) {
         }
     }
 
-    float arg70 = 0.0f;  // src: GUESS (low)
+    float currentIntensity = 0.0f;  // src: GUESS (low)
     if (!isMode3Flag4 && pct > currFade) {
-        arg70 = ((pct - currFade) * this->currentParticleDensity) / (one - currFade);
+        currentIntensity = ((pct - currFade) * this->currentParticleDensity) / (one - currFade);
     }
-    UpdateParticles_10500(this->currentPrecip, arg70, a2, Precipitation_fCurrentCubeSize);
+    UpdateParticles_10500(this->currentPrecip, currentIntensity, deltaTime, Precipitation_fCurrentCubeSize);
 
-    float arg78 = 0.0f;  // src: GUESS (low)
+    float lastIntensity = 0.0f;  // src: GUESS (low)
     if (!isMode3Flag4 && pct < prevFade) {
-        arg78 = (one - (pct / prevFade)) * this->lastParticleDensity;
+        lastIntensity = (one - (pct / prevFade)) * this->lastParticleDensity;
     }
-    UpdateParticles_10500(this->lastPrecip, arg78, a2, this->lastCubeSize);
+    UpdateParticles_10500(this->lastPrecip, lastIntensity, deltaTime, this->lastCubeSize);
 }
 
 // sub_14040f3c0  name: Precipitation::FlushAll  // src: FO4_PDB (Precipitation::FlushAll, Diaphora partial match (Same rare MD Index, ratio 0.844), agrees with candidate rank 1)
@@ -481,6 +482,7 @@ void Precipitation::FlushAll() {
 }
 
 // sub_14040f890  name: Precipitation::UpdateProjection  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Updates directional shadow/orthographic camera transform and frustum planes
 void Precipitation::UpdateProjection(Opaque_14040f890_camHolder__p* camHolder__p) {
     SKD_FN(14040f890);
@@ -554,25 +556,25 @@ void Precipitation::UpdateProjection(Opaque_14040f890_camHolder__p* camHolder__p
     upVec.z = nuz;
 
     float* cam = (float*)*camHolder;
-    __m128 m0 = _mm_set_ss(dx);
-    m0 = _mm_shuffle_ps(m0, m0, 0x93);
-    m0 = _mm_move_ss(m0, _mm_set_ss(dy));
-    m0 = _mm_shuffle_ps(m0, m0, 0x36);
-    m0 = _mm_move_ss(m0, _mm_set_ss(nux));
-    m0 = _mm_shuffle_ps(m0, m0, 0xC6);
-    m0 = _mm_move_ss(m0, _mm_set_ss(nrx));
-    m0 = _mm_shuffle_ps(m0, m0, 0xC9);
-    _mm_storeu_ps(&((Struct_14040f890_cam*)cam)->unk48, m0);
+    __m128 matrixPartA = _mm_set_ss(dx);
+    matrixPartA = _mm_shuffle_ps(matrixPartA, matrixPartA, 0x93);
+    matrixPartA = _mm_move_ss(matrixPartA, _mm_set_ss(dy));
+    matrixPartA = _mm_shuffle_ps(matrixPartA, matrixPartA, 0x36);
+    matrixPartA = _mm_move_ss(matrixPartA, _mm_set_ss(nux));
+    matrixPartA = _mm_shuffle_ps(matrixPartA, matrixPartA, 0xC6);
+    matrixPartA = _mm_move_ss(matrixPartA, _mm_set_ss(nrx));
+    matrixPartA = _mm_shuffle_ps(matrixPartA, matrixPartA, 0xC9);
+    _mm_storeu_ps(&((Struct_14040f890_cam*)cam)->unk48, matrixPartA);
 
-    __m128 m1 = _mm_set_ss(dz);
-    m1 = _mm_shuffle_ps(m1, m1, 0x00);
-    m1 = _mm_move_ss(m1, _mm_set_ss(nuy));
-    m1 = _mm_shuffle_ps(m1, m1, 0x93);
-    m1 = _mm_move_ss(m1, _mm_set_ss(nuz));
-    m1 = _mm_shuffle_ps(m1, m1, 0x36);
-    m1 = _mm_move_ss(m1, _mm_set_ss(nry));
-    m1 = _mm_shuffle_ps(m1, m1, 0xE1);
-    _mm_storeu_ps(&((Struct_14040f890_cam*)cam)->unk58, m1);
+    __m128 matrixPartB = _mm_set_ss(dz);
+    matrixPartB = _mm_shuffle_ps(matrixPartB, matrixPartB, 0x00);
+    matrixPartB = _mm_move_ss(matrixPartB, _mm_set_ss(nuy));
+    matrixPartB = _mm_shuffle_ps(matrixPartB, matrixPartB, 0x93);
+    matrixPartB = _mm_move_ss(matrixPartB, _mm_set_ss(nuz));
+    matrixPartB = _mm_shuffle_ps(matrixPartB, matrixPartB, 0x36);
+    matrixPartB = _mm_move_ss(matrixPartB, _mm_set_ss(nry));
+    matrixPartB = _mm_shuffle_ps(matrixPartB, matrixPartB, 0xE1);
+    _mm_storeu_ps(&((Struct_14040f890_cam*)cam)->unk58, matrixPartB);
     ((Struct_14040f890_cam*)cam)->unk68 = nrz;
 
     float step = Precipitation_fCurrentCubeSize * 0.0078125f;
@@ -712,18 +714,19 @@ long long Precipitation::CreatePrecip(void* outRef__p, BGSShaderParticleGeometry
 }
 
 // sub_14040fed0  name: Precipitation::UpdateRainOcclusionData  // src: FO4_PDB (?UpdateRainOcclusionData@Precipitation@@AEAAXPEBVBGSShaderParticleGeometryData@@@Z, matched within its source file (tools: small pool), confidence: medium: score 20.0, gap 19.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14040fed0: computes and normalizes a 3D direction vector into DAT_1431e0d68
-void Precipitation::UpdateRainOcclusionData(BGSShaderParticleGeometryData* a2) {
+void Precipitation::UpdateRainOcclusionData(BGSShaderParticleGeometryData* geometryData /* src: GUESS (medium) */) {
     SKD_FN(14040fed0);
     (void)((void*)this);
     Vec3 v = {0.0f, 0.0f, 0.0f};
 
-    Sky* p1 = Sky::GetInstance();
-    float s = fPrecipWindMult * p1->windSpeed;
+    Sky* skyForSpeed = Sky::GetInstance();
+    float s = fPrecipWindMult * skyForSpeed->windSpeed;
 
-    Sky* p2 = Sky::GetInstance();
-    float* ptr = (float*)a2->data.data;
-    float x = p2->windAngle;
+    Sky* skyForAngle = Sky::GetInstance();
+    float* ptr = (float*)geometryData->data.data;
+    float x = skyForAngle->windAngle;
     float zOff = *ptr;
     BGSShaderParticleGeometryData_GetWindVector(s, x, &v);
 

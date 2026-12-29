@@ -286,10 +286,10 @@ BSEventNotifyControl MenuControls::ProcessEvent(InputEvent* const* events, BSTEv
 
 // sub_140960be0  name: MenuControls::~MenuControls  // src: COMMONLIB (vtable slot 0x0: ~MenuControls() override)
 // sub_140960be0: calls sub_14095ee10(this); if (flags & 1) thunk(this, 0x88); returns this.
-MenuControls* MenuControls::DeletingDtor(unsigned int a2) {
+MenuControls* MenuControls::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140960be0);
     reinterpret_cast<BSTEventSink*>(this)->Destruct_14095ee10();  // the family header's class method on the sink base at 00
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x88u);
     return this;
 }

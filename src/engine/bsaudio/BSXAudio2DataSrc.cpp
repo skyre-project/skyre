@@ -463,10 +463,10 @@ LABEL_9: {
 
 // sub_140cdc8e0  name: BSXAudio2DataSrc::~BSXAudio2DataSrc  // src: COMMONLIB (vtable slot 0x0: ~BSXAudio2DataSrc() override)
 // sub_140cdc8e0: deleting-dtor style - base cleanup, optional sized free (size 0xC0) when flag bit0 set; returns this
-BSXAudio2DataSrc* BSXAudio2DataSrc::DeletingDtor(unsigned int a2) {
+BSXAudio2DataSrc* BSXAudio2DataSrc::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140cdc8e0);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         ((void (*)(void*, unsigned))&operator_delete_sized)(this, 0xc0u);
     return this;
 }
@@ -514,6 +514,7 @@ bool BSXAudio2DataSrc::StartReadFromStream(uint32_t* outInfo /* src: GUESS (low)
 }
 
 // sub_140cdbd80  name: BSXAudio2DataSrc::DoFinishAsyncOpen  // src: FO4_PDB (order: between 140cdbb60 and 140cdc280; position, no other candidate close, 1 direct neighbour paired; FO4 size 452, here 614)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cdbd80: parses audio stream header (FUZE/EZUF), copies seek table and audio buffer, and releases stream
 bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
     SKD_FN(140cdbd80);
@@ -586,19 +587,19 @@ done:
 
         ((BSResource__StreamBase*)s)->DoClose();
 
-        BSResource__AsyncStream* s2 = (BSResource__AsyncStream*)self->requests.unk08;  // src: GUESS (medium) [retyped s2 -> BSResource__AsyncStream: GUESS (confidence: medium), read off the code]
-        if (s2) {
+        BSResource__AsyncStream* asyncStream = (BSResource__AsyncStream*)self->requests.unk08;  // src: GUESS (medium) [retyped asyncStream -> BSResource__AsyncStream: GUESS (confidence: medium), read off the code]
+        if (asyncStream) {
             self->requests.unk08 = nullptr;
-            long cur = *(volatile long*)&s2->flags;  // src: GUESS (medium)
+            long cur = *(volatile long*)&asyncStream->flags;  // src: GUESS (medium)
             long prev;  // src: GUESS (low)
             long next;  // src: GUESS (low)
             do {
                 prev = cur;
                 next = cur - 0x1000;
-                cur = _InterlockedCompareExchange((volatile long*)&s2->flags, next, cur);
+                cur = _InterlockedCompareExchange((volatile long*)&asyncStream->flags, next, cur);
             } while (cur != prev);
             if ((next & 0xFFFFF000u) == 0) {
-                ((void (*)(void*, unsigned int))(*(BSResource__AsyncStream_vtbl**)s2)->__vecDelDtor)(s2, 1);
+                ((void (*)(void*, unsigned int))(*(BSResource__AsyncStream_vtbl**)asyncStream)->__vecDelDtor)(asyncStream, 1);
             }
         }
     }
@@ -616,12 +617,13 @@ uint32_t BSXAudio2DataSrc::SamplesToMilliseconds(uint32_t value /* src: GUESS (l
 }
 
 // sub_140cdc280  name: BSXAudio2DataSrc::MillisecondsToSamples  // src: FO4_PDB (BSXAudio2DataSrc::MillisecondsToSamples, exact hash of the masked bytes, unique on both sides)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Scales a millisecond duration at +0x24 by a count and converts to seconds (uint32).
-uint32_t BSXAudio2DataSrc::MillisecondsToSamples(uint32_t a2) {
+uint32_t BSXAudio2DataSrc::MillisecondsToSamples(uint32_t sampleRate /* src: GUESS (medium) */) {
     SKD_FN(140cdc280);
-    const Struct_140cdc280_a1* a1 = (const Struct_140cdc280_a1*)this;
-    uint32_t v = (const uint32_t)a1->unk24;
-    return (uint32_t)(uint64_t)((float)(uint64_t)v * 0.001f * (float)(uint64_t)a2);
+    const Struct_140cdc280_a1* source = (const Struct_140cdc280_a1*)this;
+    uint32_t v = (const uint32_t)source->unk24;
+    return (uint32_t)(uint64_t)((float)(uint64_t)v * 0.001f * (float)(uint64_t)sampleRate);
 }
 
 // sub_140cdc3d0  name: BSXAudio2DataSrc::TestReadFromStream  // src: LE_MAP (?TestReadFromStream@BSXAudio2DataSrc@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

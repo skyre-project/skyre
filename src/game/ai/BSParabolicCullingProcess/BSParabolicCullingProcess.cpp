@@ -86,7 +86,7 @@ void BSParabolicCullingProcess::Destruct() {
 
 // sub_141586a00  name: BSParabolicCullingProcess::Process  // src: FO4_PDB (?Process@BSParabolicCullingProcess@@UEAAXPEAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSParabolicCullingProcess::Process1)
 // sub_141586a00: flag-driven dispatch on a2 (object) with a1 (context), via vtable slot 0x1a0 or helper calls.
-long long BSParabolicCullingProcess::Process_141586a00(NiAVObject* object /* src: GUESS (high) */, unsigned arg2 /* src: GUESS (medium) */) {
+long long BSParabolicCullingProcess::Process_141586a00(NiAVObject* object /* src: GUESS (high) */, unsigned alphaGroupIndex /* src: GUESS (medium) */) {
     SKD_FN(141586a00);
     // cull mode enum at 0x30198 (REX::TEnum<BSCPCullingType>), read as int here
     int cullingType = ((Struct_141586a00_this*)this)->unk30198;  // src: GUESS (low)
@@ -112,12 +112,12 @@ long long BSParabolicCullingProcess::Process_141586a00(NiAVObject* object /* src
                 // reloaded: the plane-state call may change the pointer
                 compound2 = this->compoundFrustum;
                 if (compound2->skipViewFrustum) {
-                    if (compound2->Process((NiNode*)object)) BSParabolicCullingProcess_ProcessObject(this, object, arg2);
+                    if (compound2->Process((NiNode*)object)) BSParabolicCullingProcess_ProcessObject(this, object, alphaGroupIndex);
                 } else {
                     stopIndex = this->ClassifySphere((const float*)&object->worldBound);
                     if (stopIndex && compound2->Process((NiNode*)object)) {
                         this->alphaGroupStopIndex = stopIndex;
-                        ((long long (*)(void*, void*, unsigned))(*(const NiAVObject_vtbl**)(object))->OnVisible)(object, this, arg2);
+                        ((long long (*)(void*, void*, unsigned))(*(const NiAVObject_vtbl**)(object))->OnVisible)(object, this, alphaGroupIndex);
                         if (this->updateAccumulateFlag) object->flags |= 0x4000000u;
                     } else if (this->updateAccumulateFlag) {
                         object->flags &= ~0x4000000u;
@@ -126,15 +126,15 @@ long long BSParabolicCullingProcess::Process_141586a00(NiAVObject* object /* src
                 return BSCompoundFrustum_SetActivePlaneState(this->compoundFrustum, savedPlaneState, 0x100);
             }
         } else if ((flags & 0x800) == 0) {
-            return BSParabolicCullingProcess_ProcessObject(this, object, arg2);
+            return BSParabolicCullingProcess_ProcessObject(this, object, alphaGroupIndex);
         }
     LABEL_24:
-        retval = ((long long (*)(void*, void*, unsigned))(*(const NiAVObject_vtbl**)(object))->OnVisible)(object, this, arg2);
+        retval = ((long long (*)(void*, void*, unsigned))(*(const NiAVObject_vtbl**)(object))->OnVisible)(object, this, alphaGroupIndex);
         if (this->updateAccumulateFlag) object->flags |= 0x4000000u;
         return retval;  // src: GUESS (low)
     }
     if (cullingType == 1) {
-        retval = ((long long (*)(void*, void*, unsigned))(*(const NiAVObject_vtbl**)(object))->OnVisible)(object, this, arg2);
+        retval = ((long long (*)(void*, void*, unsigned))(*(const NiAVObject_vtbl**)(object))->OnVisible)(object, this, alphaGroupIndex);
         if (this->updateAccumulateFlag) object->flags |= 0x4000000u;
         return retval;  // src: GUESS (low)
     }
@@ -297,20 +297,20 @@ BSParabolicCullingProcess* BSParabolicCullingProcess::DeletingDtor(unsigned int 
 
 // sub_141586fc0  name: BSParabolicCullingProcess::TestBaseVisibility3  // src: COMMONLIB (vtable slot 0x1c: [[nodiscard]] virtual bool TestBaseVisibility3(const NiBound& a_bound) override)
 // sub_141586fc0: bounding sphere intersection test against sphere + plane at +0x30200
-bool BSParabolicCullingProcess::TestBaseVisibility3_141586fc0(const float* a2) {
+bool BSParabolicCullingProcess::TestBaseVisibility3_141586fc0(const float* bound /* src: GUESS (high) */) {
     SKD_FN(141586fc0);
-    float x = a2[0];
-    float y = a2[1];
-    float z = a2[2];
+    float x = bound[0];
+    float y = bound[1];
+    float z = bound[2];
 
     float dx = x - this->lightPosition.x;
     float dy = y - this->lightPosition.y;
     float dz = z - this->lightPosition.z;
 
-    float dist = sqrtf(dy * dy + dx * dx + dz * dz) - a2[3] - this->lightRadius;
+    float dist = sqrtf(dy * dy + dx * dx + dz * dz) - bound[3] - this->lightRadius;
     if (dist < 0.0f) {
         float planeDist = (y * this->equatorialPlane.normal.y + x * this->equatorialPlane.normal.x + z * this->equatorialPlane.normal.z) - this->equatorialPlane.constant;
-        if (planeDist - a2[3] < 0.0f)
+        if (planeDist - bound[3] < 0.0f)
             return true;
 
         int side = (planeDist < 0.0f) ? 2 : (planeDist > 0.0f);

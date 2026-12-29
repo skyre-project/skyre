@@ -35,7 +35,7 @@ struct ScreenSplatter {
     SKD_METHOD void Clear();                            // sub_14024cda0
     static SKD_METHOD void* Init(void* self__p);        // sub_14024c550
     static SKD_METHOD void Update(ScreenSplatter* self); // sub_14024c9e0
-    static SKD_METHOD NiObjectNET* CreateGeometry(ScreenSplatter* a1, unsigned short a2); // sub_14024cdd0
+    static SKD_METHOD NiObjectNET* CreateGeometry(ScreenSplatter* source /* src: GUESS (medium) */, unsigned short count /* src: GUESS (medium) */); // sub_14024cdd0
     static SKD_METHOD void Activate(ScreenSplatter* self, unsigned requested /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */); // sub_14024cc20
 };
 

@@ -4,6 +4,6 @@
 struct MovementAgentPathFollowerFlight;
 extern "C" void* MovementAgentPathFollowerFlight_dtor_296e0(MovementAgentPathFollowerFlight* a1, char a2);  // 1412296e0
 
-extern "C" MovementAgentPathFollowerFlight* sub_141229694(void** a1, char a2) {
-    return (MovementAgentPathFollowerFlight*)(MovementAgentPathFollowerFlight_dtor_296e0((MovementAgentPathFollowerFlight*)((char*)a1 - 0x30), a2));
+extern "C" MovementAgentPathFollowerFlight* sub_141229694(void** subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return (MovementAgentPathFollowerFlight*)(MovementAgentPathFollowerFlight_dtor_296e0((MovementAgentPathFollowerFlight*)((char*)subobject - 0x30), deleteFlags));
 }

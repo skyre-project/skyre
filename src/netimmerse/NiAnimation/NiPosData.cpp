@@ -70,10 +70,10 @@ struct TagScope_140f71af0 {
 }
 
 // sub_140f67140  name: NiPosData::`scalar deleting destructor'  // src: LE_MAP (??_GNiPosData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPosData; was: NiPosData::~NiPosData (src: FNV_XBOX_PDB))
-NiPosData* NiPosData::DeletingDtor(unsigned int a2) {
+NiPosData* NiPosData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f67140);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
     return this;
 }
@@ -235,13 +235,13 @@ void NiPosData::SetAnim(void* buf__p, unsigned int count, int type) {
 }
 
 // sub_140f71940  name: NiPosData::GuaranteeKeysAtStartAndEnd  // src: FO4_PDB (NiPosData::GuaranteeKeysAtStartAndEnd, grow rv6 G3)
-// sub_140f71940: copy this+0x18 into a local, call sub_140f606c0(1, this->+0x20, &local, this+0x10, a2, a3), store local back to this+0x18.
-long long NiPosData::GuaranteeKeysAtStartAndEnd(float a2 /* src: GUESS (low) */, float a3 /* src: GUESS (low) */) {
+// sub_140f71940: copy this+0x18 into a local, call sub_140f606c0(1, this->+0x20, &local, this+0x10, startTime, endTime), store local back to this+0x18.
+long long NiPosData::GuaranteeKeysAtStartAndEnd(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */) {
     SKD_FN(140f71940);
     Struct_140f71940_self* self /* src: GUESS (medium) */ = (Struct_140f71940_self*)this;
     int key = self->unk20;  // src: GUESS (low)
     long long value = self->unk18;  // src: GUESS (medium) value is round-tripped through the callee
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, key, &value, &self->unk10, a2, a3);  // src: GUESS (low)
+    NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, key, &value, &self->unk10, startTime, endTime);  // src: GUESS (low)
     self->unk18 = value;
     return value;  // src: GUESS (low)
 }

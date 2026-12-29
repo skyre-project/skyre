@@ -139,14 +139,14 @@ struct MovementAgentPathFollowerStandard {
     SKD_METHOD unsigned int GetCurrentGoalAndRadius(unsigned int* outPos /* src: GUESS (medium) */, unsigned int* outValue /* src: GUESS (medium) */); // sub_1411ce5b0
     SKD_METHOD unsigned int HasCurrentGoalAngle();      // sub_1411ce770
     SKD_METHOD unsigned int CalculateAnticipatedLocation(float scale /* src: GUESS (medium) */, Opaque_1411ce850_out* out /* src: GUESS (low) */); // sub_1411ce850
-    SKD_METHOD unsigned int CalculateAnticipatedLocationAndDirection(float scale, Opaque_1411ce920_a3* a3, Struct_1411d8d80* a4); // sub_1411ce920
+    SKD_METHOD unsigned int CalculateAnticipatedLocationAndDirection(float scale, Opaque_1411ce920_a3* location /* src: GUESS (medium) */, Struct_1411d8d80* outTriple /* src: GUESS (medium) */); // sub_1411ce920
     SKD_METHOD char CalculateMaximumSpeedToFollowPath(float offsetX /* src: GUESS (low) */, float offsetY /* src: GUESS (low) */, float speed /* src: GUESS (low) */, float maxTime /* src: GUESS (low) */, int* out /* src: GUESS (medium) */); // sub_1411cea10
     SKD_METHOD unsigned int FindPointOnPath(float dt /* src: GUESS (low) */, Opaque_1411ceb40_extra* extra /* src: GUESS (low) */); // sub_1411ceb40
     SKD_METHOD unsigned int FindPointOnPath(float dt /* src: GUESS (low) */, char* target /* src: GUESS (low) */, Struct_1411d8d80* outArg /* src: GUESS (low) */);     // sub_1411cec20
     SKD_METHOD unsigned int GetDistanceToCurrentGoal(float* outDistance /* src: GUESS (medium) */); // sub_1411cee90
-    SKD_METHOD unsigned int GetDistanceToStoppingPoint(Opaque_1411cf000_a2* a2); // sub_1411cf000
-    SKD_METHOD unsigned int GetStoppingPoint(Opaque_1411cf0b0_a2* a2, Opaque_1411cf0b0_a3* a3); // sub_1411cf0b0
-    SKD_METHOD unsigned int GetDistanceToParameter(float f /* src: GUESS (low) */, Opaque_1411cf1a0_p3* p3 /* src: GUESS (low) */); // sub_1411cf1a0
+    SKD_METHOD unsigned int GetDistanceToStoppingPoint(Opaque_1411cf000_a2* distance /* src: GUESS (medium) */); // sub_1411cf000
+    SKD_METHOD unsigned int GetStoppingPoint(Opaque_1411cf0b0_a2* outPosition /* src: GUESS (medium) */, Opaque_1411cf0b0_a3* distance /* src: GUESS (medium) */); // sub_1411cf0b0
+    SKD_METHOD unsigned int GetDistanceToParameter(float f /* src: GUESS (low) */, Opaque_1411cf1a0_p3* distance /* src: GUESS (low) */); // sub_1411cf1a0
     SKD_METHOD char IterateOverNextNodes(char* callback /* src: GUESS (low) */); // sub_1411cf2f0
     SKD_METHOD unsigned int GetCurrentPathDirection(Opaque_1411cf430_extra* extra /* src: GUESS (low) */);      // sub_1411cf430
     SKD_METHOD unsigned int StopMoving(int checkOnly /* src: GUESS (medium) */);   // sub_1411cf510
@@ -166,9 +166,9 @@ struct MovementAgentPathFollowerStandard {
     SKD_METHOD unsigned char CanReachGoalAtRequestedSpeed(char* other /* src: GUESS (medium) */); // sub_1411d1740
     SKD_METHOD void Reset();                            // sub_1411d26f0
     SKD_METHOD void Reset_1411d2870();                  // sub_1411d2870
-    SKD_METHOD float FindClosestPathPointDistance(float arg2 /* src: GUESS (low) */, float arg3 /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */, float arg6 /* src: GUESS (low) */, float arg7 /* src: GUESS (low) */); // sub_1411da150
+    SKD_METHOD float FindClosestPathPointDistance(float parameter /* src: GUESS (low) */, float maxLen /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */, float arg6 /* src: GUESS (low) */, float arg7 /* src: GUESS (low) */); // sub_1411da150
     SKD_METHOD float ComputeFloatWithDefault(float lo /* src: GUESS (low) */, float hi /* src: GUESS (low) */); // sub_1411da1b0
-    SKD_METHOD void UpdateSmallDelta(float* a2, float* a3);  // sub_1411cd150
+    SKD_METHOD void UpdateSmallDelta(float* deltaTime /* src: GUESS (medium) */, float* turnRecord /* src: GUESS (medium) */);  // sub_1411cd150
     SKD_METHOD void ClearPath();                        // sub_1411ce290
     SKD_METHOD unsigned int GetCurrentGoalAngle(NiPoint3* point); // sub_1411ce6f0
     SKD_METHOD unsigned int GetNextAction(void** ctx /* src: GUESS (low) */, float* outIndex /* src: GUESS (medium) */, Opaque_1411cf220_outRec__p* outRec__p);        // sub_1411cf220
@@ -176,7 +176,7 @@ struct MovementAgentPathFollowerStandard {
     SKD_METHOD long long StartFollowingPath(Opaque_1411cfef0_input* input /* src: GUESS (low) */); // sub_1411cfef0
     SKD_METHOD unsigned long long StartMovingTowardsHalfwayPoint(char* target /* src: GUESS (low) */); // sub_1411d0080
     SKD_METHOD long long StartPlayStartIdleState(long long stateArg /* src: GUESS (low) */); // sub_1411d0380
-    SKD_METHOD unsigned long long StartPath(Opaque_1411d0530_a2* a2 /* src: GUESS (low) */); // sub_1411d0530
+    SKD_METHOD unsigned long long StartPath(Opaque_1411d0530_a2* request /* src: GUESS (low) */); // sub_1411d0530
     SKD_METHOD bool PickPathStartIdle();                // sub_1411d0ee0
     SKD_METHOD bool IsReadyToPlayEndIdle();             // sub_1411d11e0
     SKD_METHOD bool ShouldRotateAtGoal();               // sub_1411d16a0

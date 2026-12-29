@@ -157,7 +157,7 @@ __forceinline char* GroupData(Struct_140545f80_GroupData_a1* a1) {
 }
 }  // namespace
 
-extern "C" void sub_140545f80(Struct_140545f80_a1* a1, clib::BSScrapArray<void>* a2) {
+extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) */, clib::BSScrapArray<void>* scrapArray /* src: GUESS (medium) */) {
     Scrap s = {nullptr, nullptr, 0, 0, 0};  // src: GUESS (medium)
     BSTArrayBase_ctor((char*)&s.size);
     {
@@ -166,9 +166,9 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* a1, clib::BSScrapArray<void>*
         f.vt = vtbl_1417e1408;
     }
     unsigned rec = 0;  // src: GUESS (medium)
-    if (a2->size) {
+    if (scrapArray->size) {
         do {
-            unsigned recId = ((Struct_140545f80_data_el*)a2->data)[rec].unk08;  // src: GUESS (medium)
+            unsigned recId = ((Struct_140545f80_data_el*)scrapArray->data)[rec].unk08;  // src: GUESS (medium)
             unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium)
             bool found = false;  // src: GUESS (medium)
             if (s.size) {
@@ -202,35 +202,35 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* a1, clib::BSScrapArray<void>*
                 }
             }
             ++rec;
-        } while (rec < a2->size);
+        } while (rec < scrapArray->size);
     }
 
     // resize the id array to the number of distinct ids
     unsigned idCount = s.size;  // src: GUESS (medium)
     unsigned newIdCount = s.size;  // src: GUESS (medium)
-    unsigned oldIdCount = a1->unk10;  // src: GUESS (medium)
-    unsigned idCap = a1->unk00 & 0x7FFFFFFFu;  // src: GUESS (medium)
+    unsigned oldIdCount = table->unk10;  // src: GUESS (medium)
+    unsigned idCap = table->unk00 & 0x7FFFFFFFu;  // src: GUESS (medium)
     bool setCount;
     if (!newIdCount || newIdCount == oldIdCount || newIdCount <= idCap) {
         setCount = true;
     } else {
-        bool ok = idCap ? BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)a1, newIdCount, oldIdCount, 0, 0, 4, 4) : BSTSmallArrayHeapAllocatorCore_Allocate((unsigned*)a1, newIdCount, 4, 4);  // src: GUESS (medium)
+        bool ok = idCap ? BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)table, newIdCount, oldIdCount, 0, 0, 4, 4) : BSTSmallArrayHeapAllocatorCore_Allocate((unsigned*)table, newIdCount, 4, 4);  // src: GUESS (medium)
         idCount = s.size;
         setCount = ok;
     }
     if (setCount)
-        a1->unk10 = newIdCount;
+        table->unk10 = newIdCount;
 
     unsigned groupCount = idCount;  // src: GUESS (medium)
     // resize the group array
     bool skipToFill = false;  // src: GUESS (low)
     if (!idCount) {
-        int grpFlag = a1->unk18;  // src: GUESS (medium)
-        char* base = (char*)&a1->unk20;  // src: GUESS (medium)
+        int grpFlag = table->unk18;  // src: GUESS (medium)
+        char* base = (char*)&table->unk20;  // src: GUESS (medium)
         Struct_140545f80_grpCur* grpData = (Struct_140545f80_grpCur*)(grpFlag >= 0 ? *(char**)base : base);  // src: GUESS (medium)
-        if (grpData && a1->unk38) {
+        if (grpData && table->unk38) {
             Struct_140545f80_grpCur_2* grpCur = (Struct_140545f80_grpCur_2*)(grpFlag >= 0 ? *(char**)base : base);  // src: GUESS (medium)
-            unsigned long long remaining = a1->unk38;  // src: GUESS (medium)
+            unsigned long long remaining = table->unk38;  // src: GUESS (medium)
             do {
                 if (*(void**)grpCur) {
                     BSTArrayHeapAllocator_Deallocate((void**)grpCur);
@@ -243,27 +243,27 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* a1, clib::BSScrapArray<void>*
             } while (remaining);
             idCount = s.size;
         }
-        a1->unk38 = groupCount;
+        table->unk38 = groupCount;
     } else {
-        unsigned oldGroupCount = a1->unk38;  // src: GUESS (medium)
+        unsigned oldGroupCount = table->unk38;  // src: GUESS (medium)
         if (idCount == oldGroupCount) {
-            a1->unk38 = groupCount;
+            table->unk38 = groupCount;
         } else {
-            unsigned groupCap = (unsigned int)a1->unk18 & 0x7FFFFFFFu;  // src: GUESS (medium)
+            unsigned groupCap = (unsigned int)table->unk18 & 0x7FFFFFFFu;  // src: GUESS (medium)
             bool store = true;  // src: GUESS (medium)
             if (idCount <= groupCap) {
                 if (idCount < oldGroupCount) {
-                    sub_140545180((char*)&a1->unk18, idCount, oldGroupCount - idCount);
+                    sub_140545180((char*)&table->unk18, idCount, oldGroupCount - idCount);
                 } else {
-                    sub_140545120((char*)&a1->unk18, oldGroupCount, groupCount - oldGroupCount);
+                    sub_140545120((char*)&table->unk18, oldGroupCount, groupCount - oldGroupCount);
                 }
                 idCount = s.size;
             } else {
-                bool ok = groupCap == 0 ? BSTSmallArrayHeapAllocatorCore_Allocate((unsigned*)&a1->unk18, idCount, 0x18, 0x18)
-                                        : BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)&a1->unk18, idCount, oldGroupCount, 0, 0, 0x18, 0x18);
+                bool ok = groupCap == 0 ? BSTSmallArrayHeapAllocatorCore_Allocate((unsigned*)&table->unk18, idCount, 0x18, 0x18)
+                                        : BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)&table->unk18, idCount, oldGroupCount, 0, 0, 0x18, 0x18);
                 if (ok) {
-                    oldGroupCount = a1->unk38;
-                    sub_140545120((char*)&a1->unk18, oldGroupCount, groupCount - oldGroupCount);
+                    oldGroupCount = table->unk38;
+                    sub_140545120((char*)&table->unk18, oldGroupCount, groupCount - oldGroupCount);
                     idCount = s.size;
                 } else {
                     idCount = s.size;
@@ -271,7 +271,7 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* a1, clib::BSScrapArray<void>*
                 }
             }
             if (store)
-                a1->unk38 = groupCount;
+                table->unk38 = groupCount;
         }
     }
 
@@ -279,8 +279,8 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* a1, clib::BSScrapArray<void>*
     unsigned long long k = 0;  // src: GUESS (medium)
     if (idCount) {
         do {
-            IdData((Struct_140545f80_IdData_a1*)a1)[k] = *(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[k].unk00;
-            char* g = GroupData((Struct_140545f80_GroupData_a1*)a1);  // src: GUESS (medium)
+            IdData((Struct_140545f80_IdData_a1*)table)[k] = *(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[k].unk00;
+            char* g = GroupData((Struct_140545f80_GroupData_a1*)table);  // src: GUESS (medium)
             unsigned cnt = *(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[k].unk04;  // src: GUESS (medium)
             Struct_140545f80_elem* elem = (Struct_140545f80_elem*)&((Struct_140545f80_140545f80_el*)g)[k];  // src: GUESS (medium)
             Functor f = {vtbl_1417e16e8, (char*)elem};  // src: GUESS (medium)
@@ -291,20 +291,20 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* a1, clib::BSScrapArray<void>*
     }
 
     // append each record's id (+0) to the slot list of its group
-    for (unsigned long long i = 0; (unsigned)i < a2->size; i = (unsigned)(i + 1)) {
-        unsigned* recPtr = (unsigned*)((Struct_140545f80_data_el*)a2->data)[i].unk00;  // src: GUESS (medium)
+    for (unsigned long long i = 0; (unsigned)i < scrapArray->size; i = (unsigned)(i + 1)) {
+        unsigned* recPtr = (unsigned*)((Struct_140545f80_data_el*)scrapArray->data)[i].unk00;  // src: GUESS (medium)
         unsigned slot = 0xFFFFFFFFu;  // src: GUESS (medium)
-        unsigned idTotal = a1->unk10;  // src: GUESS (medium)
+        unsigned idTotal = table->unk10;  // src: GUESS (medium)
         for (unsigned long long j = 0; (unsigned)j < idTotal; j = (unsigned)(j + 1)) {
             if (slot != 0xFFFFFFFFu)
                 break;
-            unsigned* ids = IdData((Struct_140545f80_IdData_a1*)a1);  // src: GUESS (medium)
+            unsigned* ids = IdData((Struct_140545f80_IdData_a1*)table);  // src: GUESS (medium)
             slot = j;
             if (ids[j] != recPtr[2])
                 slot = 0xFFFFFFFFu;
         }
         unsigned recValue = *recPtr;  // src: GUESS (medium)
-        char* g = GroupData((Struct_140545f80_GroupData_a1*)a1);  // src: GUESS (medium)
+        char* g = GroupData((Struct_140545f80_GroupData_a1*)table);  // src: GUESS (medium)
         Struct_140545f80_grp* grp = (Struct_140545f80_grp*)&((Struct_140545f80_140545f80_el*)g)[slot];  // src: GUESS (medium)
         Functor f = {vtbl_1417e16e8, (char*)grp};  // src: GUESS (medium)
         unsigned pos = BSTArrayBase_AddUninitialized((unsigned*)&grp->unk10, &f, grp->unk08, 4);  // src: GUESS (medium)

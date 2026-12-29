@@ -36,6 +36,7 @@ inline void put(float* dst /* src: GUESS (high) */, const float* r /* src: GUESS
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" float* sub_140ef7710(float* out /* src: GUESS (high) */,
                                 const float* ext /* src: GUESS (high) */,
                                 const float* basis /* src: GUESS (high) */) {
@@ -78,51 +79,51 @@ extern "C" float* sub_140ef7710(float* out /* src: GUESS (high) */,
     r = (float*)NiPlane_ctor_f74a0(tmp, (const NiPoint3*)&N.x, (const NiPoint3*)&pt.x);
     put(out + 4, r);
 
-    float s0 = ext[0];  // src: GUESS (medium) side ratio 0
+    float extentA = ext[0];  // src: GUESS (medium) side ratio 0
     if (((Struct_140ef7710_ext*)ext)->unk18) {
-        pt.x = (R.x * s0) + O.x;
-        pt.y = (R.y * s0) + O.y;
-        pt.z = (R.z * s0) + O.z;
+        pt.x = (R.x * extentA) + O.x;
+        pt.y = (R.y * extentA) + O.y;
+        pt.z = (R.z * extentA) + O.z;
         r = (float*)NiPlane_ctor_f74a0(tmp, (const NiPoint3*)&R.x, (const NiPoint3*)&pt.x);
         put(out + 8, r);
 
-        float s1 = ext[1];  // src: GUESS (medium) side ratio 1
+        float extentB = ext[1];  // src: GUESS (medium) side ratio 1
         N.x = -R.x;
         N.y = -R.y;
-        pt.x = (R.x * s1) + O.x;
-        pt.y = (R.y * s1) + O.y;
+        pt.x = (R.x * extentB) + O.x;
+        pt.y = (R.y * extentB) + O.y;
         N.z = -R.z;
-        pt.z = (R.z * s1) + O.z;
+        pt.z = (R.z * extentB) + O.z;
         r = (float*)NiPlane_ctor_f74a0(tmp, (const NiPoint3*)&N.x, (const NiPoint3*)&pt.x);
         put(out + 12, r);
 
-        float s2 = ext[2];  // src: GUESS (medium) top ratio 0
+        float extentC = ext[2];  // src: GUESS (medium) top ratio 0
         N.x = -Q.x;
-        pt.x = (Q.x * s2) + O.x;
+        pt.x = (Q.x * extentC) + O.x;
         N.y = -Q.y;
-        pt.y = (Q.y * s2) + O.y;
+        pt.y = (Q.y * extentC) + O.y;
         N.z = -Q.z;
-        pt.z = (Q.z * s2) + O.z;
+        pt.z = (Q.z * extentC) + O.z;
         r = (float*)NiPlane_ctor_f74a0(tmp, (const NiPoint3*)&N.x, (const NiPoint3*)&pt.x);
         put(out + 16, r);
 
-        float s3 = ext[3];  // src: GUESS (medium) top ratio 1
-        pt.x = (Q.x * s3) + O.x;
-        pt.y = (Q.y * s3) + O.y;
-        pt.z = (Q.z * s3) + O.z;
+        float extentD = ext[3];  // src: GUESS (medium) top ratio 1
+        pt.x = (Q.x * extentD) + O.x;
+        pt.y = (Q.y * extentD) + O.y;
+        pt.z = (Q.z * extentD) + O.z;
         r = (float*)NiPlane_ctor_f74a0(tmp, (const NiPoint3*)&Q.x, (const NiPoint3*)&pt.x);
     } else {
-        float k = rsqrt1(s0);  // src: GUESS (medium) normalisation factor
-        float m = -(s0 * k);  // src: GUESS (medium) blend weight for P
+        float k = rsqrt1(extentA);  // src: GUESS (medium) normalisation factor
+        float m = -(extentA * k);  // src: GUESS (medium) blend weight for P
         N.x = (R.x * k) + (P.x * m);
         N.y = (R.y * k) + (P.y * m);
         N.z = (R.z * k) + (P.z * m);
         r = (float*)NiPlane_ctor_f74a0(tmp, (const NiPoint3*)&N.x, (const NiPoint3*)&O.x);
         put(out + 8, r);
 
-        float s1 = ext[1];  // src: GUESS (medium) side ratio 1
-        k = rsqrt1(s1);
-        float sk = s1 * k;  // src: GUESS (medium) scaled ratio
+        float extentB = ext[1];  // src: GUESS (medium) side ratio 1
+        k = rsqrt1(extentB);
+        float sk = extentB * k;  // src: GUESS (medium) scaled ratio
         float nk = -k;  // src: GUESS (medium) negated factor
         N.x = (R.x * nk) + (P.x * sk);
         N.y = (R.y * nk) + (P.y * sk);
@@ -130,9 +131,9 @@ extern "C" float* sub_140ef7710(float* out /* src: GUESS (high) */,
         r = (float*)NiPlane_ctor_f74a0(tmp, (const NiPoint3*)&N.x, (const NiPoint3*)&O.x);
         put(out + 12, r);
 
-        float s2 = ext[2];  // src: GUESS (medium) top ratio 0
-        k = rsqrt1(s2);
-        sk = s2 * k;
+        float extentC = ext[2];  // src: GUESS (medium) top ratio 0
+        k = rsqrt1(extentC);
+        sk = extentC * k;
         nk = -k;
         N.x = (Q.x * nk) + (P.x * sk);
         N.y = (Q.y * nk) + (P.y * sk);
@@ -140,9 +141,9 @@ extern "C" float* sub_140ef7710(float* out /* src: GUESS (high) */,
         r = (float*)NiPlane_ctor_f74a0(tmp, (const NiPoint3*)&N.x, (const NiPoint3*)&O.x);
         put(out + 16, r);
 
-        float s3 = ext[3];  // src: GUESS (medium) top ratio 1
-        k = rsqrt1(s3);
-        m = -(s3 * k);
+        float extentD = ext[3];  // src: GUESS (medium) top ratio 1
+        k = rsqrt1(extentD);
+        m = -(extentD * k);
         N.x = (Q.x * k) + (P.x * m);
         N.y = (Q.y * k) + (P.y * m);
         N.z = (Q.z * k) + (P.z * m);

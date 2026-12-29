@@ -35,16 +35,16 @@ struct Struct_14051f2b0_slot {
 static_assert(sizeof(Struct_14051f2b0_slot) == 0x18, "Struct_14051f2b0_slot layout");
 }
 
-// Spin-locked slot handoff loop over a 3-qword-stride table at a1+0x130 (a2 > a3 path).
+// Spin-locked slot handoff loop over a 3-qword-stride table at a1+0x130 (endIndex > startIndex path).
 extern "C" void sub_14051f2b0(Struct_14051f2b0_self* self /* src: GUESS (medium) */,
-                              unsigned int a2 /* src: GUESS (medium) */,
-                              unsigned int a3 /* src: GUESS (medium) */) {
-    if (a2 > a3) {
+                              unsigned int endIndex /* src: GUESS (medium) */,
+                              unsigned int startIndex /* src: GUESS (medium) */) {
+    if (endIndex > startIndex) {
         char* slotTable = (char*)&self->unk130;  // src: GUESS (medium)
         unsigned int slotIndex = self->unk1F0;  // src: GUESS (medium)
         u64 initialOffset = 3ULL * slotIndex;  // src: GUESS (low)
-        unsigned int remaining = a2 - a3;  // src: GUESS (medium)
-        if (a2 != a3) {
+        unsigned int remaining = endIndex - startIndex;  // src: GUESS (medium)
+        if (endIndex != startIndex) {
             do {
                 --remaining;
                 unsigned char haveNode = 0;  // src: GUESS (medium)

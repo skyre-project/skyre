@@ -181,12 +181,12 @@ unsigned BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32(int seed /* sr
 }
 
 // sub_1415285a0  name: BSLightingShaderMaterialMultiLayerParallax::OnLoadTextureSet  // src: COMMONLIB (vtable slot 0x8: void OnLoadTextureSet(std::uint64_t a_arg1, BSTextureSet* a_textureSet) override)
-long long BSLightingShaderMaterialMultiLayerParallax::OnLoadTextureSet(void* arg1 /* src: GUESS (low) */, volatile long* newTextureSet /* src: GUESS (medium) */) {
+long long BSLightingShaderMaterialMultiLayerParallax::OnLoadTextureSet(void* loadContext /* src: GUESS (low) */, volatile long* newTextureSet /* src: GUESS (medium) */) {
     SKD_FN(1415285a0);
     long long ret = (long long)this->diffuseTexture;  // src: GUESS (high) return value
     if (!ret || ret == g_pNiSourceTexture_12) {
         Opaque_1415285a0_unusedArg* unusedArg;  // src: GUESS (low) passed through uninitialised
-        this->BSLightingShaderMaterialBase::OnLoadTextureSet(arg1, (long long*)newTextureSet, unusedArg);
+        this->BSLightingShaderMaterialBase::OnLoadTextureSet(loadContext, (long long*)newTextureSet, unusedArg);
         volatile long* lock = (volatile long*)&this->textureSetLock;  // src: GUESS (high) spin-lock at 0x98
         while (_InterlockedCompareExchange(lock, 1, 0))
             Sleep(0);
@@ -248,10 +248,10 @@ long long BSLightingShaderMaterialMultiLayerParallax::ClearTextures_1415286c0() 
 // sub_141528770: material ctor tail (8 args forwarded to the base ctor sub_141523f00); afterwards any of the three default
 // refcounted texture slots a1[0x14..0x16] (+0xA0/+0xA8/+0xB0) that are still empty are filled with the shared defaults
 // DAT_143336448 / DAT_143336430 / DAT_143336448 (add-ref).  Returns the last loaded default (rax residue).
-__int64 BSLightingShaderMaterialMultiLayerParallax::ReceiveValuesFromRootMaterial(char skinned /* src: GUESS (low) */, char rimLighting /* src: GUESS (low) */, char softLighting /* src: GUESS (low) */, unsigned char backLighting /* src: GUESS (low) */, char msn /* src: GUESS (low) */, void* arg7 /* src: GUESS (low) */, void* arg8 /* src: GUESS (low) */) {
+__int64 BSLightingShaderMaterialMultiLayerParallax::ReceiveValuesFromRootMaterial(char skinned /* src: GUESS (low) */, char rimLighting /* src: GUESS (low) */, char softLighting /* src: GUESS (low) */, unsigned char backLighting /* src: GUESS (low) */, char msn /* src: GUESS (low) */, void* extraFlags /* src: GUESS (low) */, void* extraState /* src: GUESS (low) */) {
     SKD_FN(141528770);
     __int64 result = backLighting;  // src: GUESS (low)
-    BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(this, skinned, rimLighting, softLighting, backLighting, msn, arg7, arg8);
+    BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(this, skinned, rimLighting, softLighting, backLighting, msn, extraFlags, extraState);
     // Fill empty default texture slots with the shared defaults (add-ref each).
     if (!this->layerTexture) {
         result = (g_pNiSourceTexture_12);

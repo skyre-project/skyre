@@ -14,7 +14,7 @@ extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_1418383f0[];
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" char sub_140339d90(TESObjectREFR* self /* src: GUESS (low) */, TESObjectREFR* arg2 /* src: GUESS (low) */, Opaque_140339d90_unused* unused /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) {
+extern "C" char sub_140339d90(TESObjectREFR* self /* src: GUESS (low) */, TESObjectREFR* rightTarget /* src: GUESS (low) */, Opaque_140339d90_unused* unused /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) {
     __int64 target /* src: GUESS (low) */ = 0;
     *(__int64*)outValue = target;
     double distance /* src: GUESS (low) */ = 0.0;
@@ -23,7 +23,7 @@ extern "C" char sub_140339d90(TESObjectREFR* self /* src: GUESS (low) */, TESObj
         if (self->formType == 0x3e)
             target = (__int64)self;
         if (target) {
-            distance = Actor_GetVATSTargetVisible(self, arg2, 4.71238899f);
+            distance = Actor_GetVATSTargetVisible(self, rightTarget, 4.71238899f);
             *outValue = distance;
         }
     }

@@ -40,7 +40,7 @@ struct CellMopp : public NiRefObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct();                       // sub_1403fa430
     SKD_METHOD void** Destruct();                       // sub_1403fa4e0
-    SKD_METHOD CellMopp* DeletingDtor(unsigned int a2);         // sub_1403fb6f0
+    SKD_METHOD CellMopp* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);         // sub_1403fb6f0
     SKD_METHOD void Remove();                           // sub_1403faed0
     SKD_METHOD char Create(void* heightFields__p);      // sub_1403fa6a0
     SKD_METHOD unsigned char Make(bhkWorld* callbackArg /* src: GUESS (low) */, float* center /* src: GUESS (medium) */, void* unusedA4__p, float* step /* src: GUESS (medium) */); // sub_1403faf70

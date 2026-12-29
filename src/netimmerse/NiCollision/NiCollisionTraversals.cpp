@@ -672,20 +672,21 @@ int NiCollisionTraversals::PropagateCollisions(float time, void* first__p, void*
 }
 
 // sub_140f21690  name: NiCollisionTraversals::FindCollisions  // src: FO4_PDB (order: between 140f206b0 and 140f22f30; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 332, here 323)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f21690: check two child type codes; build a 0x58-byte scratch block and dispatch to sub_140f22a20 / sub_140f213a0 / sub_140f21980.
 // static
 __int64 NiCollisionTraversals::FindCollisions(float f, Struct_140f213a0* lhs /* src: GUESS (low) */, Struct_140f213a0* rhs /* src: GUESS (low) */) {
     SKD_FN(140f21690);
     unsigned char flag;  // src: GUESS (medium) out-flag passed to sub_140f22a20 / sub_140f213a0
     Blk scratch;  // src: GUESS (medium) 0x58-byte block filled from DAT_ constants
-    CollisionPairContext* c2 = (CollisionPairContext*)*(char**)((char*)lhs->unk10 + 0x40);
-    if (!c2)
+    CollisionPairContext* lhsContext = (CollisionPairContext*)*(char**)((char*)lhs->unk10 + 0x40);
+    if (!lhsContext)
         return NiCollisionTraversals_FindCollisionDataAndCollisions(f, lhs, rhs);
-    CollisionPairContext* c3 = (CollisionPairContext*)*(char**)((char*)rhs->unk10 + 0x40);
-    if (!c3)
+    CollisionPairContext* rhsContext = (CollisionPairContext*)*(char**)((char*)rhs->unk10 + 0x40);
+    if (!rhsContext)
         return NiCollisionTraversals_FindCollisionDataAndCollisions(f, lhs, rhs);
-    int type2 = c2->collisionMode;  // src: GUESS (medium) child type code
-    int type3 = c3->collisionMode;  // src: GUESS (medium) child type code
+    int type2 = lhsContext->collisionMode;  // src: GUESS (medium) child type code
+    int type3 = rhsContext->collisionMode;  // src: GUESS (medium) child type code
     flag = 0;
     if (type2 == 3 || type3 == 3) {
         flag = 1;
@@ -1057,9 +1058,9 @@ __int64 NiCollisionTraversals::Test_TRIvsTRI(float scale /* src: GUESS (low) */,
 // sub_140f22980  name: NiCollisionTraversals::Test_TRIvsABV  // src: FO4_PDB (order: between 140f206b0 and 140f22f30; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 17, here 17)
 // sub_140f22980: thunk forwarding 4 args to sub_140f24da0 and zero-extending its byte result.
 // static
-long long NiCollisionTraversals::Test_TRIvsABV(float fTime /* src: GUESS (medium) */, NiCollisionRecord* arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, Struct_140f20b20* arg4 /* src: GUESS (low) */) {
+long long NiCollisionTraversals::Test_TRIvsABV(float fTime /* src: GUESS (medium) */, NiCollisionRecord* collisionRecord /* src: GUESS (low) */, long long queryHandle /* src: GUESS (low) */, Struct_140f20b20* volumeRecord /* src: GUESS (low) */) {
     SKD_FN(140f22980);
-    return (unsigned char)((unsigned char (*)(float, long long, long long, long long))sub_140f24da0)(fTime, (long long)arg2, arg3, (long long)arg4);
+    return (unsigned char)((unsigned char (*)(float, long long, long long, long long))sub_140f24da0)(fTime, (long long)collisionRecord, queryHandle, (long long)volumeRecord);
 }
 
 // sub_140f229a0  name: NiCollisionTraversals::Test_ABVvsABV  // src: FO4_PDB (order: between 140f22980 and 140f22f30; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 101, here 95)

@@ -71,7 +71,7 @@ struct TaggedVal {
 
 // sub_1403ae570  name: BGSTopicSubtypeUnion::GetTopicInfo  // src: LE_MAP (?GetTopicInfo@BGSTopicSubtypeUnion@@QBEPAVTESTopicInfo@@PAVTESObjectREFR@@0AA_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1403ae570: zero *a4; if *a1 != 0 dispatch via global table/sub_14053bdd0, else forward to sub_1403ef3c0 on a1->ptr.
-TESTopicInfo* BGSTopicSubtypeUnion::GetTopicInfo(Actor* arg2 /* src: GUESS (low) */, Actor* arg3 /* src: GUESS (low) */, unsigned char* outFlag /* src: GUESS (medium) */) {
+TESTopicInfo* BGSTopicSubtypeUnion::GetTopicInfo(Actor* firstKey /* src: GUESS (low) */, Actor* secondKey /* src: GUESS (low) */, unsigned char* outFlag /* src: GUESS (medium) */) {
     SKD_FN(1403ae570);
     Struct_1403ae570_request* request /* src: GUESS (low) */ = (Struct_1403ae570_request*)this;
     *outFlag = 0;
@@ -80,7 +80,7 @@ TESTopicInfo* BGSTopicSubtypeUnion::GetTopicInfo(Actor* arg2 /* src: GUESS (low)
         TESTopic* target = (TESTopic*)request->unk08;  // src: GUESS (low)
         // sub_1403ef3c0 = TESTopic::GetBestTopicInfo
         if (target)
-            return target->GetBestTopicInfo(outFlag, arg2, arg3, 0, 0, 0);
+            return target->GetBestTopicInfo(outFlag, firstKey, secondKey, 0, 0, 0);
         return nullptr;
     }
     long long kind = *(int*)&request->unk08;  // src: GUESS (low)
@@ -91,7 +91,7 @@ TESTopicInfo* BGSTopicSubtypeUnion::GetTopicInfo(Actor* arg2 /* src: GUESS (low)
     else
         tableIndex = *((unsigned int*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype + 0xA * kind);
     // sub_14053bdd0 = BGSStoryTeller::GetRunningQuestTopicInfo
-    return BGSStoryTeller_pInstance->GetRunningQuestTopicInfo(tableIndex, kind, arg2, arg3, 0, 0);
+    return BGSStoryTeller_pInstance->GetRunningQuestTopicInfo(tableIndex, kind, firstKey, secondKey, 0, 0);
 }
 
 // sub_1403ae6c0  name: BGSTopicSubtypeUnion::InitItem  // src: LE_MAP (?InitItem@BGSTopicSubtypeUnion@@QAEXPAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 8.6)
@@ -193,16 +193,17 @@ void BGSTopicSubtypeUnion::SetTopic(char* b) {
 }
 
 // sub_1403ae800  name: BGSTopicOrSubtype::operator!=  // src: GUESS (confidence: medium) (compares kind, then the 64-bit pointer or the 32-bit number; BGSPackageDataTopic::Compare uses it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403ae800: inequality comparison for a tagged value (tag at +0, 64-bit or 32-bit payload at +8)
 bool BGSTopicSubtypeUnion::sub_1403ae800(void* a2__p) {
     SKD_FN(1403ae800);
     const TaggedVal* object /* src: GUESS (low) */ = (const TaggedVal*)this;
-    const TaggedVal* a2 = (const TaggedVal*)a2__p;
-    bool diff = (object->type != a2->type);
+    const TaggedVal* other = (const TaggedVal*)a2__p;
+    bool diff = (object->type != other->type);
     if (!diff) {
         if (object->type == 0)
-            return object->q != a2->q;
-        return object->d != a2->d;
+            return object->q != other->q;
+        return object->d != other->d;
     }
     return diff;
 }

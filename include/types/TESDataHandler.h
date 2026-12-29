@@ -78,7 +78,7 @@ struct TESDataHandler {
     SKD_METHOD void GetFormName(unsigned char b /* src: GUESS (low) (key passed to lookup) */); // sub_1401b6820
     SKD_METHOD __int64 GetObjectCounts();               // sub_1401b7200
     SKD_METHOD long long UpdateAutoCalcNPCs();          // sub_1401b7260
-    SKD_METHOD void EnumReferencesCloseToRef(TESObjectREFR* self /* src: GUESS (low) */, float arg3 /* src: GUESS (low) */, void* arg4__p, float arg5 /* src: GUESS (low) */, void* arg6__p, TESObjectREFR* arg7 /* src: GUESS (low) */); // sub_1401ba750
+    SKD_METHOD void EnumReferencesCloseToRef(TESObjectREFR* self /* src: GUESS (low) */, float radius /* src: GUESS (low) */, void* arg4__p, float heightLimit /* src: GUESS (low) */, void* arg6__p, TESObjectREFR* excludeRef /* src: GUESS (low) */); // sub_1401ba750
     SKD_METHOD void RemoveAddonNode(BGSAddonNode* node); // sub_1401baad0
     SKD_METHOD unsigned int GetTotalFormCount();        // sub_1401bb040
     SKD_METHOD char UpdateReferenceTile(TESObjectCELL* form /* src: GUESS (medium) (vtbl object, flags at 0x40/0x10) */, TESObjectREFR* ref /* src: GUESS (medium) (position at 0x54/0x58, form at 0x40) */); // sub_1401bcdd0

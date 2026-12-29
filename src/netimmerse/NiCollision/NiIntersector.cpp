@@ -107,11 +107,11 @@ __forceinline void ResetBounds_140f43660(uint32_t* words) {
 // sub_140f43660  name: NiIntersector::NiIntersector  // src: FO4_PDB (NiIntersector::NiIntersector, Diaphora partial match (Local affinity, ratio 0.908), agrees with candidate rank 1)
 // sub_140f43660: NiIntersector constructor
 // body: MUDCRAB (unmapped/support/Objectf43660.cpp)
-NiIntersector* NiIntersector::Construct_140f43660(float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float value2 /* src: GUESS (low) */, int a5) {
+NiIntersector* NiIntersector::Construct_140f43660(float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float value2 /* src: GUESS (low) */, int iterationLimit /* src: GUESS (medium) */) {
     SKD_FN(140f43660);
     *(void**)this = vtbl_141a51490;
     ResetBounds_140f43660((uint32_t*)&this->contactPointX);
-    this->maxIterations = a5;
+    this->maxIterations = iterationLimit;
     this->intersectionType = 0;
     *(uint32_t*)&this->contactTime = 0x7F7FFFFFu;
     this->maxTime = value0;

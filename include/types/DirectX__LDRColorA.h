@@ -8,5 +8,5 @@
 #include "skd_ints.h"
 
 struct DirectX__LDRColorA {
-    SKD_METHOD char* sub_141044130(unsigned long long a2);             // sub_141044130
+    SKD_METHOD char* sub_141044130(unsigned long long channel /* src: GUESS (medium) */);             // sub_141044130
 };

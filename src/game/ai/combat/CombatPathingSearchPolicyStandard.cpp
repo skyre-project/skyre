@@ -225,9 +225,10 @@ char CombatPathingSearchPolicyStandard::CanCrossEdge(void* nodeRef__p, void* sea
 }
 
 // sub_1408e3fc0  name: CombatPathingSearchPolicyStandard::CalculateCost  // src: LE_MAP (?CalculateCost@CombatPathingSearchPolicyStandard@@QAEMABUBSFastNavmeshTriLocation@@0@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408e3fc0 -- steering/avoidance weight along the segment from `a` to `b` (positions @+0x10):
 // the base is the segment length; for each obstacle sphere (stride 0x24: centre, radius, strength) of
-// the owner's list that the segment crosses (sub_1405666c0 gives the entry/exit params t0,t1), scale
+// the owner's list that the segment crosses (sub_1405666c0 gives the entry/exit params entryT,t1), scale
 // the accumulated value by a factor combining the chord length, the sphere circumference and the
 // strength. A strength of FLT_MAX means "blocking": return FLT_MAX unless the segment merely touches
 // the sphere facing the right way. Returns the accumulated float.
@@ -236,14 +237,14 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
     CombatNavmeshSearchParams* self /* src: GUESS (medium) */ = (CombatNavmeshSearchParams*)this;
     Struct_1408e3fc0_segStart* segStart /* src: GUESS (medium) */ = (Struct_1408e3fc0_segStart*)segStart__p;
     float* pa = &segStart->unk10;  // src: GUESS (medium)
-    float d0 = segEnd->unk10 - pa[0];  // src: GUESS (medium)
-    float d1 = segEnd->unk14 - pa[1];  // src: GUESS (medium)
-    float d2 = segEnd->unk18 - pa[2];  // src: GUESS (medium)
+    float segDx = segEnd->unk10 - pa[0];  // src: GUESS (medium)
+    float segDy = segEnd->unk14 - pa[1];  // src: GUESS (medium)
+    float segDz = segEnd->unk18 - pa[2];  // src: GUESS (medium)
     Struct_1408e3fc0_owner* owner = (Struct_1408e3fc0_owner*)self->request;  // src: GUESS (medium)
     Struct_1408e3fc0_list* list = owner->unk98;  // src: GUESS (medium)
-    float acc = sqrt_ss(d1 * d1 + d0 * d0 + d2 * d2);  // src: GUESS (medium)
+    float acc = sqrt_ss(segDy * segDy + segDx * segDx + segDz * segDz);  // src: GUESS (medium)
     if (!list) return acc;
-    float dv[3] = {d0, d1, d2};  // src: GUESS (medium)
+    float dv[3] = {segDx, segDy, segDz};  // src: GUESS (medium)
     Seg seg;  // src: GUESS (medium)
     memset(&seg, 0, sizeof(seg));
     MakeSegment_PointAndDelta(&seg, pa, dv);
@@ -256,32 +257,32 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
         s.c[1] = e->unk04;
         s.c[2] = e->unk08;
         s.r = e->unk18;
-        float t0, t1;  // src: GUESS (medium)
-        if (0.0f < e->unk18 && CombatMathUtilities_CalculateIntersection(&seg, &s, &t0, &t1)) {
+        float entryT, t1;  // src: GUESS (medium)
+        if (0.0f < e->unk18 && CombatMathUtilities_CalculateIntersection(&seg, &s, &entryT, &t1)) {
             float strength = e->unk1C;  // src: GUESS (medium)
             if (strength == flt_max()) {
                 float x = segEnd->unk10 - s.c[0];  // src: GUESS (low)
                 float y = segEnd->unk14 - s.c[1];  // src: GUESS (low)
                 float z = segEnd->unk18 - s.c[2];  // src: GUESS (low)
-                float dot = y * d1 + x * d0 + z * d2;  // src: GUESS (medium)
+                float dot = y * segDy + x * segDx + z * segDz;  // src: GUESS (medium)
                 if (self->isReverseSearch == 0) {
-                    if (t0 != 0.0f) return flt_max();
+                    if (entryT != 0.0f) return flt_max();
                     if (dot <= 0.0f) return flt_max();
                 } else {
                     if (t1 != 1.0f || 0.0f <= dot) return flt_max();
                 }
                 strength = 1.0f;
             }
-            float dt = t1 - t0;  // src: GUESS (medium)
-            float p0[3], p1[3];  // src: GUESS (medium)
-            if (t0 == 0.0f) {
-                p0[0] = pa[0];
-                p0[1] = pa[1];
-                p0[2] = pa[2];
+            float dt = t1 - entryT;  // src: GUESS (medium)
+            float startPt[3], p1[3];  // src: GUESS (medium)
+            if (entryT == 0.0f) {
+                startPt[0] = pa[0];
+                startPt[1] = pa[1];
+                startPt[2] = pa[2];
             } else {
-                p0[0] = seg.d[0] * t0 + seg.o[0];
-                p0[1] = seg.d[1] * t0 + seg.o[1];
-                p0[2] = seg.d[2] * t0 + seg.o[2];
+                startPt[0] = seg.d[0] * entryT + seg.o[0];
+                startPt[1] = seg.d[1] * entryT + seg.o[1];
+                startPt[2] = seg.d[2] * entryT + seg.o[2];
             }
             if (t1 == 1.0f) {
                 p1[0] = segEnd->unk10;
@@ -292,10 +293,10 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
                 p1[1] = seg.d[1] * t1 + seg.o[1];
                 p1[2] = seg.d[2] * t1 + seg.o[2];
             }
-            float dd[3] = {p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]};  // src: GUESS (medium)
+            float dd[3] = {p1[0] - startPt[0], p1[1] - startPt[1], p1[2] - startPt[2]};  // src: GUESS (medium)
             Seg seg2;  // src: GUESS (medium)
             memset(&seg2, 0, sizeof(seg2));
-            MakeSegment_PointAndDelta(&seg2, p0, dd);
+            MakeSegment_PointAndDelta(&seg2, startPt, dd);
             float f = CombatMathUtilities_CalculateAverageDistance(&seg2, s.c);  // src: GUESS (medium)
             acc = acc * ((6.2831855f / s.r) * (f * dt) * strength + (1.0f - dt));
         }

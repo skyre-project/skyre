@@ -49,6 +49,7 @@ __forceinline void ReleaseNode(unsigned long long tagged /* src: GUESS (medium) 
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e74a50(Struct_140e743f0* tablePtr /* src: GUESS (medium) */,
                                Struct_140e743f0* heap /* src: GUESS (medium) */,
                                unsigned long long newCount /* src: GUESS (medium) */) {
@@ -101,10 +102,10 @@ extern "C" void* sub_140e74a50(Struct_140e743f0* tablePtr /* src: GUESS (medium)
         tablePtr->unk00 = tab;
         return tab;
     }
-    Struct_140e73fa0* t0 = tablePtr->unk00;  // src: GUESS (medium)
-    if (t0) {
+    Struct_140e73fa0* currentTable = tablePtr->unk00;  // src: GUESS (medium)
+    if (currentTable) {
         unsigned long long off = 0;  // src: GUESS (medium)
-        unsigned long long cnt = t0->unk08 + 1;  // src: GUESS (medium)
+        unsigned long long cnt = currentTable->unk08 + 1;  // src: GUESS (medium)
         do {
             char* t = (char*)tablePtr->unk00;  // src: GUESS (medium)
             if (((Struct_140e74a50_t*)((char*)t + off))->unk10 != -2) {
@@ -119,5 +120,5 @@ extern "C" void* sub_140e74a50(Struct_140e743f0* tablePtr /* src: GUESS (medium)
         tablePtr->unk00 = 0;
         return r;
     }
-    return t0;
+    return currentTable;
 }

@@ -540,13 +540,14 @@ long long MovementAgentPathFollowerFlight::ClearPath() {
 }
 
 // sub_1412284c0  name: MovementAgentPathFollowerFlight::QLastGoalReached  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of IMovementQueryPathFollowing; the LE vtable of the same class and base has the same number of slots (21) and this function there)
-// sub_1412284c0: acquire lock at a1+0x78, return ((*(a1+0x10)) & ~2)==0, release lock on exit.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1412284c0: acquire lock at follower+0x78, return ((*(follower+0x10)) & ~2)==0, release lock on exit.
 unsigned int MovementAgentPathFollowerFlight::QLastGoalReached() {
     SKD_FN(1412284c0);
-    MovementAgentPathFollowerFlight* a1 = this;
-    LockGuard_1412284c0 g{(char*)&((MovementAgentPathFollowerFlight*)&((Struct_1412284c0_a1_b*)a1)[-1].unk00[0])->lock[0]};
+    MovementAgentPathFollowerFlight* follower = this;
+    LockGuard_1412284c0 g{(char*)&((MovementAgentPathFollowerFlight*)&((Struct_1412284c0_a1_b*)follower)[-1].unk00[0])->lock[0]};
     BSReadWriteLock_LockForRead((unsigned*)g.p);
-    return (unsigned int)(bool)(((*(unsigned int*)(uint64_t*)&((MovementAgentPathFollowerFlight*)&((Struct_1412284c0_a1_b*)a1)[-1].unk00[0])->unk38) & 0xFFFFFFFDu) == 0);
+    return (unsigned int)(bool)(((*(unsigned int*)(uint64_t*)&((MovementAgentPathFollowerFlight*)&((Struct_1412284c0_a1_b*)follower)[-1].unk00[0])->unk38) & 0xFFFFFFFDu) == 0);
 }
 
 // sub_141228530  name: MovementAgentPathFollowerFlight::IsPathing  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IMovementQueryPathFollowing; the LE vtable of the same class and base has the same number of slots (21) and this function there)
@@ -569,14 +570,15 @@ unsigned int MovementAgentPathFollowerFlight::IsPathing() {
 }
 
 // sub_141228580  name: MovementAgentPathFollowerFlight::IsMoving  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of IMovementQueryPathFollowing; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// Acquire lock at a1+0x78, return ((((Struct_141228580_a1*)a1)->unk10 - 1) unsigned <= 1), release lock on exit.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Acquire lock at follower+0x78, return ((((Struct_141228580_a1*)follower)->unk10 - 1) unsigned <= 1), release lock on exit.
 unsigned int MovementAgentPathFollowerFlight::IsMoving() {
     SKD_FN(141228580);
-    MovementAgentPathFollowerFlight* a1 = this;
-    unsigned* lock = (unsigned*)&((MovementAgentPathFollowerFlight*)((char*)a1 - 0x28))->lock[0];
+    MovementAgentPathFollowerFlight* follower = this;
+    unsigned* lock = (unsigned*)&((MovementAgentPathFollowerFlight*)((char*)follower - 0x28))->lock[0];
     BSReadWriteLock_LockForRead(lock);
     LockGuard_141228580 g{ lock };
-    bool r = (unsigned)(*(int*)(uint64_t*)&((MovementAgentPathFollowerFlight*)((char*)a1 - 0x28))->unk38 - 1) <= 1;
+    bool r = (unsigned)(*(int*)(uint64_t*)&((MovementAgentPathFollowerFlight*)((char*)follower - 0x28))->unk38 - 1) <= 1;
     return (unsigned int)(bool)(r);
 }
 
@@ -776,19 +778,20 @@ void* MovementAgentPathFollowerFlight::GetPipelineStageInterface_141227ed0(const
 }
 
 // sub_141228840  name: MovementAgentPathFollowerFlight::GetDistanceToCurrentGoal  // src: FO4_PDB (MovementAgentPathFollowerFlight::GetDistanceToCurrentGoal, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.726), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141228840: computes clamped remaining time when state (+0x10) == 1
-bool MovementAgentPathFollowerFlight::GetDistanceToCurrentGoal(float* a2) {
+bool MovementAgentPathFollowerFlight::GetDistanceToCurrentGoal(float* remaining /* src: GUESS (medium) */) {
     SKD_FN(141228840);
-    const Struct_141228840_a1* a1 = (const Struct_141228840_a1*)this;
-    int state = a1->unk10;
+    const Struct_141228840_a1* follower = (const Struct_141228840_a1*)this;
+    int state = follower->unk10;
     bool result = (state == 1);
-    *a2 = 0.0f;
+    *remaining = 0.0f;
     if (state == 1)
     {
-        float val = a1->unk28 - (a1->unk2C + a1->unk14);
-        *a2 = val;
+        float val = follower->unk28 - (follower->unk2C + follower->unk14);
+        *remaining = val;
         if (val < 0.0f)
-            *a2 = 0.0f;
+            *remaining = 0.0f;
     }
     return result;
 }
@@ -855,16 +858,17 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(float* scale /* src: GUESS (
 }
 
 // sub_141229100  name: MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath  // src: LE_MAP (?ProcessFollowingVirtualPath@MovementAgentPathFollowerFlight@@AAEXABUMovementPlannerUpdateDataLargeDelta@@AAVMovementPlannerAgentReturnDataLargeDelta@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_141229100: advances path follower along 0x38-byte waypoints and dispatches a movement event.
-void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* a2) {
+void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTime /* src: GUESS (medium) */) {
     SKD_FN(141229100);
-    Struct_141229100_a1* a1 = (Struct_141229100_a1*)this;
-    Struct_141229100_st* state = a1->unk40;
+    Struct_141229100_a1* follower = (Struct_141229100_a1*)this;
+    Struct_141229100_st* state = follower->unk40;
     if (state->unkF8 == nullptr) {
         RefPtr tmp;
-        void* ctrl = a1->movementState;
+        void* ctrl = follower->movementState;
         (*(void (__fastcall**)(void*, RefObj**))(*(char**)ctrl + 0x70))(ctrl, &tmp.p);
-        Struct_141229100_st* st = a1->unk40;
+        Struct_141229100_st* st = follower->unk40;
         RefObj* old = (RefObj*)st->unkF8;
         RefObj* cur = tmp.p;
         if (cur != old) {
@@ -874,26 +878,26 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* a2) {
         }
     }
 
-    RefObj* speedObj = (RefObj*)(a1->unk40)->unkF8;  // src: GUESS (confidence: low) (read off the code: member Struct_141229100_st)
-    void** ctrl = (void**)a1->movementState;
+    RefObj* speedObj = (RefObj*)(follower->unk40)->unkF8;  // src: GUESS (confidence: low) (read off the code: member Struct_141229100_st)
+    void** ctrl = (void**)follower->movementState;
     float baseSpeed = (*(float (__fastcall**)(RefObj*))(speedObj->vtbl)->unk08)(speedObj);
-    float dist = IMovementState_DenormalizeSpeed(ctrl, baseSpeed) * (*a2);
+    float dist = IMovementState_DenormalizeSpeed(ctrl, baseSpeed) * (*deltaTime);
 
     if (dist <= 0.0f) return;
 
-    Struct_141229100_pathData* path = a1->unk48;
-    if (a1->unk58 >= (unsigned int)(path->unk80 - 1)) return;
+    Struct_141229100_pathData* path = follower->unk48;
+    if (follower->unk58 >= (unsigned int)(path->unk80 - 1)) return;
 
     Vec3_141229100 pos;
     *(uint64_t*)&pos.x = 0;
     pos.z = 0.0f;
-    void* ctrl1 = a1->movementState;
+    void* ctrl1 = follower->movementState;
     (*(void (__fastcall**)(void*, Vec3_141229100*))(*(char**)ctrl1 + 0x18))(ctrl1, &pos);
 
     Vec3_141229100 rot;
     *(uint64_t*)&rot.x = 0;
     rot.z = 0.0f;
-    void* ctrl2 = a1->movementState;
+    void* ctrl2 = follower->movementState;
     (*(void (__fastcall**)(void*, Vec3_141229100*))(*(char**)ctrl2 + 0x20))(ctrl2, &rot);
 
     Vec3_141229100 dir;
@@ -901,8 +905,8 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* a2) {
     dir.y = g_HighProcessData_ctor_float;
     dir.z = g_HighProcessData_ctor_float_2;
 
-    Struct_141229100_pathData* pathData = a1->unk48;
-    unsigned int idx = a1->unk58;
+    Struct_141229100_pathData* pathData = follower->unk48;
+    unsigned int idx = follower->unk58;
     float eps = kFloat_1em6_copy2;
     float one = kFloat_1_copy10;
     float curZ = pos.z;
@@ -962,10 +966,10 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* a2) {
         curZ = wpZ;
         pos.z = wpZ;
         dist -= segLen;
-        a1->unk58 = idx;
+        follower->unk58 = idx;
 
         if (idx == (unsigned int)(pathData->unk80 - 1)) {
-            a1->unk38 = 2;
+            follower->unk38 = 2;
             break;
         }
         if (dist <= 0.0f) {
@@ -979,7 +983,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* a2) {
         rot.x = MovementUtils_ComputePitchFromVector((char*)&dir);
     }
 
-    void* sinkSrc = a1->unk98;
+    void* sinkSrc = follower->unk98;
     if (!sinkSrc) return;
 
     void* sink = (*(void* (__fastcall**)(void*, char*))(*(char**)sinkSrc + 0x18))(sinkSrc, IMovementMessageInterface_TypeString);
@@ -988,12 +992,12 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* a2) {
     RefPtr evPtr;
     MovementMessageWarpToLocation* mem = (MovementMessageWarpToLocation*)(EventObj::operator new(0x50));
     if (mem) {
-        Struct_141229100_pathData* pData = a1->unk48;
+        Struct_141229100_pathData* pData = follower->unk48;
         char* elems = (char*)&pData->unk10;
         if (pData->unk08 >= 0) {
             elems = (char*)pData->unk10;
         }
-        Opaque_141229100_ref* ref = (Opaque_141229100_ref*)BSPathingLocation_GetCell(elems + (size_t)(a1->unk58) * 0x38);
+        Opaque_141229100_ref* ref = (Opaque_141229100_ref*)BSPathingLocation_GetCell(elems + (size_t)(follower->unk58) * 0x38);
         TempArg temp(&pos, (char*)ref);
         RefObj* created = (RefObj*)mem->Construct_141217c00(temp.buf, (int*)&rot);
         evPtr.p = created;

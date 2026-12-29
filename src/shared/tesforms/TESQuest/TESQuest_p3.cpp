@@ -1487,7 +1487,7 @@ char* TESQuest::BuildConditionCopy(Struct_1403d0970* srcList /* src: GUESS (low)
 }
 
 // sub_1403d0aa0  name: TESQuest::GetStageIndexForStageItem  // src: LE_MAP (?GetStageIndexForStageItem@TESQuest@@QAEGPAVTESQuestStageItem@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-__int64 TESQuest::GetStageIndexForStageItem(__int64 a2 /* src: GUESS (low) */) {
+__int64 TESQuest::GetStageIndexForStageItem(__int64 wantedItem /* src: GUESS (low) */) {
     SKD_FN(1403d0aa0);
     // Walks the link pairs starting at executedStages (E8) and waitingStages (F0)
     Struct_1403cfa80_cur* link = (Struct_1403cfa80_cur*)&this->executedStages;  // src: GUESS (low)
@@ -1498,7 +1498,7 @@ __int64 TESQuest::GetStageIndexForStageItem(__int64 a2 /* src: GUESS (low) */) {
             if (!link->unk08 && !link->unk00)
                 break;
             unsigned short* stageIdPtr = (unsigned short*)link->unk00;  // src: GUESS (medium)
-            if (a2 == (__int64)sub_1403e1610((void*)link->unk00, ((Struct_1403d0aa0_a2*)a2)->unk15))  // src: GUESS (low)
+            if (wantedItem == (__int64)sub_1403e1610((void*)link->unk00, ((Struct_1403d0aa0_a2*)wantedItem)->unk15))  // src: GUESS (low)
                 return *stageIdPtr;  // src: GUESS (low)
             link = (Struct_1403cfa80_cur*)*nextLink;
         } while (*nextLink);
@@ -1628,6 +1628,7 @@ long long TESQuest::StopAllScenes() {
 }
 
 // sub_1403d1540  name: TESQuest::ProcessScenes  // src: GUESS (confidence: low) (loops over self->scenes twice, calling per-scene helpers gated on a global flag at +0x160)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void TESQuest::ProcessScenes() {
     SKD_FN(1403d1540);
     unsigned sceneCount = this->scenes.size;  // src: GUESS (medium)
@@ -1646,12 +1647,12 @@ void TESQuest::ProcessScenes() {
     if (((Struct_1403d1540_DAT_14219e5c0*)UI_pInstance)->unk160 == 0) {
         unsigned sceneCount2 = this->scenes.size;  // src: GUESS (low)
         if (sceneCount2) {
-            char** it2 = (char**)this->scenes.data;  // src: GUESS (low)
-            char** sceneEnd2 = it2 + sceneCount2;  // src: GUESS (low)
-            for (; it2 != sceneEnd2; ++it2) {
-                if (*it2) {
-                    if ((*it2)[0xb0])
-                        BGSScene_RunScene(*it2);  // src: GUESS (low)
+            char** activeCursor = (char**)this->scenes.data;  // src: GUESS (low)
+            char** sceneEnd2 = activeCursor + sceneCount2;  // src: GUESS (low)
+            for (; activeCursor != sceneEnd2; ++activeCursor) {
+                if (*activeCursor) {
+                    if ((*activeCursor)[0xb0])
+                        BGSScene_RunScene(*activeCursor);  // src: GUESS (low)
                 }
             }
         }
@@ -2277,39 +2278,40 @@ short TESQuest::Disable() {
 }
 
 // sub_1403d3d10  name: TESQuest::FillAliases  // src: LE_MAP (?FillAliases@TESQuest@@QAE_NPBVBGSStoryEvent@@PAVPeriodicUpdateTimer@@PA_N@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1403d3d10 -- TESQuest: time-sliced load pass over the form table at this+0x58 (count at +0x68).
 //   Phase 1 (from the saved resume index DAT_1431e05b0 when this == DAT_1431e05a8): for each entry of the two
 //   recognised kinds (type tags DAT_1431e0290 / DAT_1431e0190, vfunc 3) that is not yet registered in the
 //   handle map (+0x98, 16-byte slots) / second map (+0xc8, 24-byte slots) and not flagged 0x800, create it
 //   (sub_1403d5ef0 / sub_1403d7b90) and register its id (and sub_1403dffb0 alias) in the tables at +0x78 / +0xa8.
-//   The pass yields (saves its position in DAT_1431e05a8/05b0, sets *a4) when sub_140ce43d0() - a3[0] > a3[1]
+//   The pass yields (saves its position in DAT_1431e05a8/05b0, sets *yieldFlag) when sub_140ce43d0() - budgetClock[0] > budgetClock[1]
 //   or the callee reports it.
 //   Phase 2 (when finished): builds a local set of ids resolved through the global map DAT_14209a3a0, then
 //   checks that every 0x800-flagged entry is present; on success runs sub_1403d5960, reallocates the 0x38-byte
 //   record at +0x240 under TLS alloc tag 0x5a and calls vfunc 0x50(0x10000000); on failure sub_1403d4830.
 //   Held under the write lock at +0xd0. Returns the overall success flag.
-unsigned char TESQuest::FillAliases(unsigned long long a2, Struct_1403d3d10* a3, unsigned char* a4) {
+unsigned char TESQuest::FillAliases(unsigned long long eventRec /* src: GUESS (low) */, Struct_1403d3d10* budgetClock /* src: GUESS (low) */, unsigned char* yieldFlag /* src: GUESS (low) */) {
     SKD_FN(1403d3d10);
     unsigned char r = 1;  // r12b
-    unsigned v57 = 1;  // [rsp+0x30]
-    unsigned char v87 = 0;  // [rbp+0x67]
-    if (a4) *a4 = 0;
-    v87 = 0;
-    bool v58 = (((char*)this) == TESQuest_pCurrPartialQuest);
+    unsigned successFlag = 1;  // [rsp+0x30]
+    unsigned char abortFlag = 0;  // [rbp+0x67]
+    if (yieldFlag) *yieldFlag = 0;
+    abortFlag = 0;
+    bool isCurrent = (((char*)this) == TESQuest_pCurrPartialQuest);
     unsigned idx = 0;  // r13d
     unsigned resume = TESQuest_uiCurrPartialAliasIdx;
-    if (v58) idx = resume;
+    if (isCurrent) idx = resume;
 
     char* lock = (char*)&this->aliasAccessLock;
     BSReadWriteLock_LockForRead((unsigned*)lock);
     unsigned pending = this->refAliasMap.capacity - this->aliasedLocMap.free - this->refAliasMap.free + this->aliasedLocMap.capacity;
     if (lock) BSReadWriteLock_UnlockForRead(lock);
-    if (!v58) {
+    if (!isCurrent) {
         if (pending) return r;
         if (this->startEventData) return r;
     }
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
-    *(unsigned long long*)&this->startEventData = a2;
+    *(unsigned long long*)&this->startEventData = eventRec;
     unsigned count = this->aliases.size;
 
     // ---- phase 1 ----
@@ -2326,67 +2328,67 @@ unsigned char TESQuest::FillAliases(unsigned long long a2, Struct_1403d3d10* a3,
             bool skip = find16((char*)this->refAliasMap.entries, this->refAliasMap.capacity, (char*)this->refAliasMap.sentinel, h, id) != 0;
             if (!skip && !((obj->flags >> 11) & 1)) {
                 u64 buf;
-                int* ret = (int*)this->FillRefAlias((unsigned*)&buf, (BGSRefAlias*)obj, (Struct_1403d7b90*)a2, (long long*)a3, &v87);
+                int* ret = (int*)this->FillRefAlias((unsigned*)&buf, (BGSRefAlias*)obj, (Struct_1403d7b90*)eventRec, (long long*)budgetClock, &abortFlag);
                 unsigned handle = *ret;
-                if (v87) {
+                if (abortFlag) {
                     abort_ = true;
                 } else {
                     Opaque_1403d3d10_ref* ref = 0;
                     BSPointerHandleManagerInterface_GetSmartPointer(&handle, (Struct_14017be10*)&ref);
                     if (ref) {
                         unsigned k = obj->aliasID;
-                        unsigned char s1, s2;
-                        ((bool (*)(char* t, unsigned* key, unsigned* value, void* scratch))BSTScatterTable_u32_u32_insert_or_assign)((char*)((Struct_1403d1f50_this*)this)->unk78, &k, &handle, &s1);
+                        unsigned char insertFlag, s2;
+                        ((bool (*)(char* t, unsigned* key, unsigned* value, void* scratch))BSTScatterTable_u32_u32_insert_or_assign)((char*)((Struct_1403d1f50_this*)this)->unk78, &k, &handle, &insertFlag);
                         unsigned alias = BGSBaseAlias_QForceToAlias(obj);
                         if (alias != 0xffffffffu)
                             ((bool (*)(char* t, unsigned* key, unsigned* value, void* scratch))BSTScatterTable_u32_u32_insert_or_assign)((char*)((Struct_1403d1f50_this*)this)->unk78, &alias, &handle, &s2);
                     } else {
-                        if (!r) v57 = 0;
+                        if (!r) successFlag = 0;
                     }
                     if (ref) release((char*)ref);
                 }
             }
         } else {
-            BGSBaseAlias* o2 = (BGSBaseAlias*)((char**)this->aliases.data)[idx];
-            if (o2 && *(void**)vcall18((char*)o2) == ((void*)BGSLocAlias_Type)) {
-                unsigned id = o2->aliasID;
+            BGSBaseAlias* otherSlot = (BGSBaseAlias*)((char**)this->aliases.data)[idx];
+            if (otherSlot && *(void**)vcall18((char*)otherSlot) == ((void*)BGSLocAlias_Type)) {
+                unsigned id = otherSlot->aliasID;
                 unsigned h;
                 BSCRC32_CRC_4Bytes(&h, id);
                 bool skip = find24((char*)this->aliasedLocMap.entries, this->aliasedLocMap.capacity, (char*)this->aliasedLocMap.sentinel, h, id, false) != 0;
-                if (!skip && !((o2->flags >> 11) & 1)) {
-                    BGSLocation* created = this->FindLocForAlias((BGSLocAlias*)o2, (Struct_1403d7b90*)a2);
+                if (!skip && !((otherSlot->flags >> 11) & 1)) {
+                    BGSLocation* created = this->FindLocForAlias((BGSLocAlias*)otherSlot, (Struct_1403d7b90*)eventRec);
                     if (created) {
-                        unsigned k = o2->aliasID;
-                        unsigned char s1, s2;
-                        ((char (*)(char* t, unsigned* key, unsigned long long* value, void* scratch))BSTHashMap_Insert_13ed0)((char*)((Struct_1403d1f50_this*)this)->unkA8, &k, (unsigned long long*)&created, &s1);
-                        unsigned alias = BGSBaseAlias_QForceToAlias(o2);
+                        unsigned k = otherSlot->aliasID;
+                        unsigned char insertFlag, s2;
+                        ((char (*)(char* t, unsigned* key, unsigned long long* value, void* scratch))BSTHashMap_Insert_13ed0)((char*)((Struct_1403d1f50_this*)this)->unkA8, &k, (unsigned long long*)&created, &insertFlag);
+                        unsigned alias = BGSBaseAlias_QForceToAlias(otherSlot);
                         if (alias != 0xffffffffu)
                             ((char (*)(char* t, unsigned* key, unsigned long long* value, void* scratch))BSTHashMap_Insert_13ed0)((char*)((Struct_1403d1f50_this*)this)->unkA8, &alias, (unsigned long long*)&created, &s2);
                     } else {
-                        if (!r) v57 = 0;
+                        if (!r) successFlag = 0;
                     }
                 }
             }
         }
 
         if (!abort_) {
-            r = v57;
+            r = successFlag;
             if (!r || idx + 1 >= count) {
-                if (v58) {
+                if (isCurrent) {
                     TESQuest_pCurrPartialQuest = 0;
                     TESQuest_uiCurrPartialAliasIdx = 0;
                 }
-            } else if (a3) {
-                if (BSPrecisionTimer_GetTimer() - (long long)a3->unk00 > (long long)a3->unk08)
+            } else if (budgetClock) {
+                if (BSPrecisionTimer_GetTimer() - (long long)budgetClock->unk00 > (long long)budgetClock->unk08)
                     abort_ = true;
             }
         }
         if (abort_) {
             TESQuest_pCurrPartialQuest = (char*)this;
-            TESQuest_uiCurrPartialAliasIdx = v87 ? idx : idx + 1;
+            TESQuest_uiCurrPartialAliasIdx = abortFlag ? idx : idx + 1;
             r = 0;
-            v57 = 0;
-            if (a4) *a4 = 1;
+            successFlag = 0;
+            if (yieldFlag) *yieldFlag = 1;
             this->startEventData = nullptr;
         }
         idx++;
@@ -2395,7 +2397,7 @@ unsigned char TESQuest::FillAliases(unsigned long long a2, Struct_1403d3d10* a3,
     // ---- phase 2 ----
     if (((char*)this) != TESQuest_pCurrPartialQuest) {
         if (r) {
-            unsigned char f90 = 0;
+            unsigned char anyMissing = 0;
             unsigned cnt2 = this->aliases.size;
             {
                 LocalSet set(cnt2);
@@ -2405,16 +2407,16 @@ unsigned char TESQuest::FillAliases(unsigned long long a2, Struct_1403d3d10* a3,
                     do {
                         Struct_1403d3d10_o* o = (Struct_1403d3d10_o*)*(char**)((char*)this->aliases.data + off);
                         unsigned alias = 0xffffffffu;
-                        unsigned h64;
-                        BSCRC32_CRC_8Bytes(&h64, (unsigned long long)o);
-                        Struct_1403d3d10_e* e = (Struct_1403d3d10_e*)find24(g_BGSRefAlias_KillSDM_ptr, g_BGSRefAlias_KillSDM_qword, g_BGSLocAlias_dtor_92450_pScatterEntry, h64, (unsigned long long)o, true);
+                        unsigned hashWide;
+                        BSCRC32_CRC_8Bytes(&hashWide, (unsigned long long)o);
+                        Struct_1403d3d10_e* e = (Struct_1403d3d10_e*)find24(g_BGSRefAlias_KillSDM_ptr, g_BGSRefAlias_KillSDM_qword, g_BGSLocAlias_dtor_92450_pScatterEntry, hashWide, (unsigned long long)o, true);
                         if (e) alias = e->unk08;
                         unsigned key = alias;
                         if (alias != 0xffffffffu) {
                             unsigned h;
                             BSCRC32_CRC_4Bytes(&h, alias);
                             if (!set.has(alias, h)) {
-                                f90 = 1;
+                                anyMissing = 1;
                                 bool doInsert = true;
                                 if (!((o->unk1C >> 11) & 1)) {
                                     unsigned id = o->unk18;
@@ -2422,10 +2424,10 @@ unsigned char TESQuest::FillAliases(unsigned long long a2, Struct_1403d3d10* a3,
                                     {
                                         BSReadWriteLock_LockForRead((unsigned*)lock);
                                         cur = (BSUntypedPointerHandle_16_10_hNull);
-                                        unsigned h2;
-                                        BSCRC32_CRC_4Bytes(&h2, id);
-                                        Struct_1403d3d10_e2* e2 = (Struct_1403d3d10_e2*)find16((char*)this->refAliasMap.entries, this->refAliasMap.capacity, (char*)this->refAliasMap.sentinel, h2, id);
-                                        if (e2) cur = e2->unk04;
+                                        unsigned hashNarrow;
+                                        BSCRC32_CRC_4Bytes(&hashNarrow, id);
+                                        Struct_1403d3d10_e2* entryHit = (Struct_1403d3d10_e2*)find16((char*)this->refAliasMap.entries, this->refAliasMap.capacity, (char*)this->refAliasMap.sentinel, hashNarrow, id);
+                                        if (entryHit) cur = entryHit->unk04;
                                         if (lock) BSReadWriteLock_UnlockForRead(lock);
                                     }
                                     if (cur == (BSUntypedPointerHandle_16_10_hNull)) {
@@ -2442,10 +2444,10 @@ unsigned char TESQuest::FillAliases(unsigned long long a2, Struct_1403d3d10* a3,
                         }
                         off += 8;
                     } while (--left);
-                    if (f90) {
+                    if (anyMissing) {
                         unsigned i = 0;
                         unsigned long long off2 = 0;
-                        unsigned char ok = v57;
+                        unsigned char ok = successFlag;
                         for (;;) {
                             if (!ok) break;
                             Struct_1403d3d10_o* o = (Struct_1403d3d10_o*)*(char**)((char*)this->aliases.data + off2);
@@ -2456,7 +2458,7 @@ unsigned char TESQuest::FillAliases(unsigned long long a2, Struct_1403d3d10* a3,
                                 BSCRC32_CRC_4Bytes(&h, id);
                                 if (!set.has(id, h)) {
                                     ok = 0;
-                                    v57 = 0;
+                                    successFlag = 0;
                                 }
                             }
                             i++;
@@ -2465,7 +2467,7 @@ unsigned char TESQuest::FillAliases(unsigned long long a2, Struct_1403d3d10* a3,
                         }
                     }
                 }
-                r = v57;
+                r = successFlag;
             }
             if (r) {
                 this->ReserveAliasedForms(true);
@@ -2496,6 +2498,7 @@ unsigned char TESQuest::FillAliases(unsigned long long a2, Struct_1403d3d10* a3,
 }
 
 // sub_1403d4830  name: TESQuest::ClearPartialAliasFill  // src: LE_MAP (?ClearPartialAliasFill@TESQuest@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403d4830: clears handle maps and releases associated handle table entries under spinlocks
 void TESQuest::ClearPartialAliasFill() {
     SKD_FN(1403d4830);
@@ -2535,11 +2538,11 @@ void TESQuest::ClearPartialAliasFill() {
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, (Struct_14017be10*)&ref.ptr);
         TESObjectREFR* obj = (TESObjectREFR*)ref.ptr;
         if (obj && ((obj->formFlags >> 14) & 1) != 0) {
-            TESObjectCELL* f60 = obj->parentCell;
+            TESObjectCELL* ownerCell = obj->parentCell;
             unsigned int h = handle;
-            if (f60) {
+            if (ownerCell) {
                 int hCopy = h;
-                TESObjectCELL_RemoveReference(f60, &hCopy);
+                TESObjectCELL_RemoveReference(ownerCell, &hCopy);
             }
             ExtraDataList_SetLinkedRef(&obj->extraList, 0, 0);
             if (h) {
@@ -2621,32 +2624,33 @@ void TESQuest::ClearPartialAliasFill() {
 }
 
 // sub_1403d4bc0  name: TESQuest::ClearRefAlias  // src: LE_MAP (?ClearRefAlias@TESQuest@@QAEXPAVBGSRefAlias@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403d4bc0: unlinks a scene/actor entry from a container's scatter map and handle array
 void TESQuest::ClearRefAlias(BGSBaseAlias* alias /* src: GUESS (high) */) {
     SKD_FN(1403d4bc0);
     if (!alias)
         return;
 
-    char v43;
-    Guard0 g0(&v43);
+    char guardSlot;
+    Guard0 g0(&guardSlot);
 
     char* lock = (char*)&this->aliasAccessLock;
     WriteLock wl(lock);
 
     unsigned int handle = 0;
     {
-        unsigned int k1 = alias->aliasID;
+        unsigned int firstKey = alias->aliasID;
         ReadLock rl(lock);
         handle = BSUntypedPointerHandle_16_10_hNull;
-        unsigned int h1;
-        BSCRC32_CRC_4Bytes(&h1, k1);
+        unsigned int firstHash;
+        BSCRC32_CRC_4Bytes(&firstHash, firstKey);
         Node16* table1 = (Node16*)this->refAliasMap.entries;
         if (table1) {
-            Node16* slot = table1 + (h1 & (this->refAliasMap.capacity - 1));
+            Node16* slot = table1 + (firstHash & (this->refAliasMap.capacity - 1));
             if (slot->next != nullptr) {
                 Node16* sent = (Node16*)this->refAliasMap.sentinel;
                 do {
-                    if (slot->key == k1) {
+                    if (slot->key == firstKey) {
                         handle = slot->val;
                         break;
                     }
@@ -2656,16 +2660,16 @@ void TESQuest::ClearRefAlias(BGSBaseAlias* alias /* src: GUESS (high) */) {
         }
     }
 
-    unsigned int k2 = alias->aliasID;
-    unsigned int h2;
-    BSCRC32_CRC_4Bytes(&h2, k2);
+    unsigned int secondKey = alias->aliasID;
+    unsigned int secondHash;
+    BSCRC32_CRC_4Bytes(&secondHash, secondKey);
     Node16* table2 = (Node16*)this->refAliasMap.entries;
     if (table2) {
-        Node16* cur = table2 + (h2 & (this->refAliasMap.capacity - 1));
+        Node16* cur = table2 + (secondHash & (this->refAliasMap.capacity - 1));
         if (cur->next != nullptr) {
             Node16* prev = nullptr;
             Node16* sent = (Node16*)this->refAliasMap.sentinel;
-            while (cur->key != k2) {
+            while (cur->key != secondKey) {
                 prev = cur;
                 cur = cur->next;
                 if (cur == sent)
@@ -2707,11 +2711,11 @@ after_remove:
         ((BGSRefAlias*)alias)->RemoveFromRef(&hCopy);
         if ((*(unsigned char*)&alias->flags & 1) != 0) {
             unsigned int id = targetRef->unk14;
-            unsigned int h3;
-            BSCRC32_CRC_4Bytes(&h3, id);
+            unsigned int globalHash;
+            BSCRC32_CRC_4Bytes(&globalHash, id);
             Node16* gTable = (Node16*)g_TESQuest_pNode16_2;
             if (gTable) {
-                Node16* gCur = gTable + (h3 & (g_TESQuest_int - 1));
+                Node16* gCur = gTable + (globalHash & (g_TESQuest_int - 1));
                 if (gCur->next != nullptr) {
                     Node16* gSent = (Node16*)g_TESQuest_pNode16;
                     while (gCur->key != id) {
@@ -3000,6 +3004,7 @@ bool TESQuest::HasAliasWithFormID(int formID /* src: GUESS (medium) */) {
 }
 
 // sub_1403d7b90  name: TESQuest::FindLocForAlias  // src: FO4_PDB (order: between 1403d4fa0 and 1403d82d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2143, here 1847)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403d7b90 -- TESQuest: resolve the target form of an alias entry (a2) for the quest a1; returns the form (or 0).
 //   Switch on the word at a2+0x20:
 //    0: pick a random candidate from the list built by sub_1403dde90 / sub_1403dc4e0 (two BSScrapArray<void*>:
@@ -3064,13 +3069,13 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
                     char* lock = (char*)&this->aliasAccessLock;
                     BSReadWriteLock_LockForRead((unsigned*)lock);
                     bool found = false;
-                    char* b24 = (char*)this->aliasedLocMap.entries;
+                    char* bucketBase = (char*)this->aliasedLocMap.entries;
                     Struct_1403d7b90_cur* cur = 0;
                     char* end = 0;
-                    if (b24) {
-                        end = (char*)&((Struct_Holder_cap_el*)b24)[this->aliasedLocMap.capacity];
+                    if (bucketBase) {
+                        end = (char*)&((Struct_Holder_cap_el*)bucketBase)[this->aliasedLocMap.capacity];
                         bool got = false;
-                        cur = (Struct_1403d7b90_cur*)b24;
+                        cur = (Struct_1403d7b90_cur*)bucketBase;
                         do {
                             if ((char*)cur >= end) break;
                             if (cur->unk10)
@@ -3080,8 +3085,8 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
                         } while (!got);
                     }
                     for (;;) {
-                        char* e2 = b24 ? (char*)&((Struct_Holder_cap_el*)b24)[this->aliasedLocMap.capacity] : 0;
-                        if ((char*)cur == e2 || found) break;
+                        char* matchEntry = bucketBase ? (char*)&((Struct_Holder_cap_el*)bucketBase)[this->aliasedLocMap.capacity] : 0;
+                        if ((char*)cur == matchEntry || found) break;
                         char* val = 0;
                         if (cur) val = cur->unk08;
                         do { ++cur; } while ((char*)cur < end && !cur->unk10);
@@ -3185,9 +3190,9 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
             TESForm_SetTemporary((char*)tmp);
             ((TESObjectREFR*)tmp)->SetObjectReference((TESBoundObject*)pXMarker);
             ExtraDataList_SetLocation((BaseExtraList*)&tmp->unk70, result);
-            unsigned h51 = result->worldLocMarker;
+            unsigned markerTok = result->worldLocMarker;
             TESObjectREFR* ref = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h51, (char**)&ref);
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&markerTok, (char**)&ref);
             if (ref) {
                 tmp->unk54 = (*(unsigned int*)&ref->data.location.x);
                 tmp->unk58 = (*(unsigned int*)&ref->data.location.y);
@@ -3197,8 +3202,8 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
             ConditionCheckParams_ctor_a6660(buf68, tmp, 0, (char*)this);
             if (!TESCondition_IsTrue_a6e70(alias->conditions, buf68))
                 result = 0;
-            unsigned v62;
-            HandleTable_ReleaseHandle(((TESObjectREFR*)tmp)->GetHandle(&v62));
+            unsigned releaseTok;
+            HandleTable_ReleaseHandle(((TESObjectREFR*)tmp)->GetHandle(&releaseTok));
             if (ref) release_1403d7b90((char*)ref);
             release_1403d7b90((char*)tmp);
         }

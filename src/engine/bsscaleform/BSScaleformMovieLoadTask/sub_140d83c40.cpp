@@ -48,6 +48,7 @@ __forceinline void FreeKeyIfLastRef(unsigned long long keyVal) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d83c40(HashTable** self, long long ctx /* src: GUESS (low) */, unsigned long long newSize) {
     // nextInChain == -2 marks an empty slot throughout
     if (newSize == 0) {
@@ -164,8 +165,8 @@ extern "C" void sub_140d83c40(HashTable** self, long long ctx /* src: GUESS (low
             --n;
         } while (n);
 
-        void* h2 = GMemory_pGlobalHeap;
-        (*(void(__fastcall**)(void*, void*))(*(char**)h2 + 0x60))(h2, *self);
+        void* allocator = GMemory_pGlobalHeap;
+        (*(void(__fastcall**)(void*, void*))(*(char**)allocator + 0x60))(allocator, *self);
     }
 
     *self = tmpTab;

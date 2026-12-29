@@ -157,6 +157,7 @@ struct HitEntry {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned char sub_140504230(float** query /* src: GUESS (medium) */, Struct_140504230_outPath* outPath /* src: GUESS (medium) */) {
     unsigned char pathFound = 0;  // src: GUESS (medium)
     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)(*query + 4))) {
@@ -170,10 +171,10 @@ extern "C" unsigned char sub_140504230(float** query /* src: GUESS (medium) */, 
             loc1.tri = tri1;
 
             float* startPt = *query;  // src: GUESS (medium)
-            float pt1[4];
-            pt1[0] = startPt[4];
-            pt1[1] = startPt[5];
-            pt1[2] = startPt[6];
+            float startPoint[4];
+            startPoint[0] = startPt[4];
+            startPoint[1] = startPt[5];
+            startPoint[2] = startPt[6];
 
             if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)(startPt + 22))) {
                 RefObj* ref2 = nullptr;
@@ -204,48 +205,48 @@ extern "C" unsigned char sub_140504230(float** query /* src: GUESS (medium) */, 
                         unsigned short* triPtr = (unsigned short*)(mesh->unk28)[hit->idx].unk00;
 
                         float* verts0 = (float*)mesh->unk10;
-                        size_t v0 = 3ULL * triPtr[0];
+                        size_t offsetA = 3ULL * triPtr[0];
                         float center[3];
-                        float x = verts0[v0];
+                        float x = verts0[offsetA];
                         center[0] = x;
-                        float y = verts0[v0 + 1];
+                        float y = verts0[offsetA + 1];
                         center[1] = y;
-                        float z = verts0[v0 + 2];
+                        float z = verts0[offsetA + 2];
                         center[2] = z;
 
                         float* verts1 = (float*)mesh->unk10;
-                        size_t v1 = 3ULL * triPtr[1];
-                        x += verts1[v1];
+                        size_t offsetB = 3ULL * triPtr[1];
+                        x += verts1[offsetB];
                         center[0] = x;
-                        y += verts1[v1 + 1];
+                        y += verts1[offsetB + 1];
                         center[1] = y;
-                        z += verts1[v1 + 2];
+                        z += verts1[offsetB + 2];
                         center[2] = z;
 
                         float* verts2 = (float*)mesh->unk10;
-                        size_t v2 = 3ULL * triPtr[2];
-                        x += verts2[v2];
+                        size_t offsetC = 3ULL * triPtr[2];
+                        x += verts2[offsetC];
                         center[0] = x;
-                        y += verts2[v2 + 1];
+                        y += verts2[offsetC + 1];
                         center[1] = y;
-                        float z2 = verts2[v2 + 2];
+                        float zCoordC = verts2[offsetC + 2];
 
                         float scale = kFloat_0p333333;
                         center[0] = x * scale;
                         center[1] = y * scale;
-                        center[2] = (z2 + z) * scale;
+                        center[2] = (zCoordC + z) * scale;
 
                         Struct_141204a20* out1 = (Struct_141204a20*)outPath->unk00;
-                        unsigned long long h1 = BSNavmesh_QNavmeshInfo(loc1.mesh);
-                        sub_1404fae40((char*)out1, pt1, (void*)h1);
+                        unsigned long long navHandleA = BSNavmesh_QNavmeshInfo(loc1.mesh);
+                        sub_1404fae40((char*)out1, startPoint, (void*)navHandleA);
 
                         Struct_141204a20* out2 = (Struct_141204a20*)outPath->unk00;
-                        unsigned long long h2 = BSNavmesh_QNavmeshInfo((char*)mesh);
-                        sub_1404fae40((char*)out2, center, (void*)h2);
+                        unsigned long long navHandleB = BSNavmesh_QNavmeshInfo((char*)mesh);
+                        sub_1404fae40((char*)out2, center, (void*)navHandleB);
 
                         BSPathingSolution_SetLoadedVirtualNodeIndices((char*)outPath->unk00, nullptr, (char*)1);
 
-                        pathFound = BSPathing_PathSmoother_SplitWaterAndLedges(BSPathing_pInstance, *query, outPath->unk00, pt1, center, &arr3.arr, &arr4.arr);  // src: GUESS (low)
+                        pathFound = BSPathing_PathSmoother_SplitWaterAndLedges(BSPathing_pInstance, *query, outPath->unk00, startPoint, center, &arr3.arr, &arr4.arr);  // src: GUESS (low)
                     }
                 }
                 if (ref2 && _InterlockedExchangeAdd(&ref2->refCount, -1) == 1) {

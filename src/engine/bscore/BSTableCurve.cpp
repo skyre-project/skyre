@@ -218,10 +218,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_141007150  name: BSTableCurve::BSTableCurve  // src: FO4_PDB (??0BSTableCurve@@QEAA@AEBV?$BSTArray@VNiPoint2@@VBSTArrayHeapAllocator@@@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_141007150: BSTableCurve constructor (Catmull-Rom spline sampling into uniform table)
-void* BSTableCurve::Construct(const void* a2, int numKeys /* src: GUESS (medium) */) {
+void* BSTableCurve::Construct(const void* keyArray /* src: GUESS (medium) */, int numKeys /* src: GUESS (medium) */) {
     SKD_FN(141007150);
     __assume(this != nullptr);
-    return new ((void*)this) BSTableCurveObj((const InputArray*)a2, (uint32_t)numKeys);
+    return new ((void*)this) BSTableCurveObj((const InputArray*)keyArray, (uint32_t)numKeys);
 }
 
 // sub_141007670  name: BSTableCurve::~BSTableCurve  // src: EXE (RTTI BSTableCurve; destructor stores vtbl_141a73d08)

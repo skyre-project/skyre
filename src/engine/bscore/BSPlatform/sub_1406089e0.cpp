@@ -87,6 +87,7 @@ __forceinline void ScrapArray::destroy() {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_1406089e0(InstalledContent* owner /* src: GUESS (low) */,
                                   const char* path /* src: GUESS (medium) */,
                                   const Rec* srcRec /* src: GUESS (medium) */,
@@ -101,25 +102,25 @@ extern "C" unsigned sub_1406089e0(InstalledContent* owner /* src: GUESS (low) */
     Rec tmp20;
     TempBuf88 tmp08;
 
-    Rec* r1 = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp58, srcRec);
-    Rec* r2 = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp70, r1);
-    bool hasExisting = owner->FindEntry(reinterpret_cast<char*>(r2)) != 0;
-    BSPlatform_ContentId_dtor(r1);
+    Rec* srcCopy = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp58, srcRec);
+    Rec* lookupRec = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp70, srcCopy);
+    bool hasExisting = owner->FindEntry(reinterpret_cast<char*>(lookupRec)) != 0;
+    BSPlatform_ContentId_dtor(srcCopy);
 
-    Rec* r3 = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp70, srcRec);
+    Rec* rowRec = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp70, srcRec);
     int state = 7;
-    Rec* r4 = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp20, r3);
-    Struct_14060a410* obj = (Struct_14060a410*)owner->FindEntry(reinterpret_cast<char*>(r4));
+    Rec* keyRec = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp20, rowRec);
+    Struct_14060a410* obj = (Struct_14060a410*)owner->FindEntry(reinterpret_cast<char*>(keyRec));
 
     {
         ScrapArray arr1;
         unsigned checkRes;
-        if (sub_140a6a800(g_Main_Init_ptr, r3, &arr1)) {
+        if (sub_140a6a800(g_Main_Init_ptr, rowRec, &arr1)) {
             checkRes = InstalledContent_ProcessDataFileNames(owner, &arr1);
         } else {
             if (!obj) {
-                Rec* r5 = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp08, r3);
-                if (BSPlatform_ContentId_IsSet_AndRelease(r5)) {
+                Rec* checkRec = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp08, rowRec);
+                if (BSPlatform_ContentId_IsSet_AndRelease(checkRec)) {
                     goto skip_clear;
                 }
             }
@@ -133,12 +134,12 @@ extern "C" unsigned sub_1406089e0(InstalledContent* owner /* src: GUESS (low) */
         }
     skip_clear:
         if (!hasExisting) {
-            Rec* r6 = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp48, r3);
-            sub_140a682f0(g_Main_Init_ptr, r6);
+            Rec* cleanupRec = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp48, rowRec);
+            sub_140a682f0(g_Main_Init_ptr, cleanupRec);
         }
     }
 
-    BSPlatform_ContentId_dtor(r3);
+    BSPlatform_ContentId_dtor(rowRec);
 
     unsigned result = 0;
     {
@@ -171,8 +172,8 @@ extern "C" unsigned sub_1406089e0(InstalledContent* owner /* src: GUESS (low) */
 
         if (result) {
             if (hasExisting && !state) {
-                Rec* r7 = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp48, srcRec);
-                sub_140a682f0(g_Main_Init_ptr, r7);
+                Rec* reseatRec = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp48, srcRec);
+                sub_140a682f0(g_Main_Init_ptr, reseatRec);
             }
         } else {
             Rec* copiedA4 = (Rec*)Rec_ctor_e7ac0(&tmp58, outRec);

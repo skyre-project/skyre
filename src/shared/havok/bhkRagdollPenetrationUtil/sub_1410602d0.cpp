@@ -38,15 +38,16 @@ struct TagScope {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410602d0(Struct_1410602d0_slots* slots /* src: GUESS (medium) */) {
     {
         TagScope g(0x36);  // src: GUESS (medium)
-        Opaque_1410602d0_c1* c1 = (Opaque_1410602d0_c1*)slots->unk08;  // src: GUESS (medium)
-        if (c1)
-            hkReferencedObject_RemoveReference((RefObj*)c1);
-        Opaque_1410602d0_c3* c3 = (Opaque_1410602d0_c3*)slots->unk18;  // src: GUESS (medium)
-        if (c3)
-            hkReferencedObject_RemoveReference((RefObj*)c3);
+        Opaque_1410602d0_c1* firstRef = (Opaque_1410602d0_c1*)slots->unk08;  // src: GUESS (medium)
+        if (firstRef)
+            hkReferencedObject_RemoveReference((RefObj*)firstRef);
+        Opaque_1410602d0_c3* thirdRef = (Opaque_1410602d0_c3*)slots->unk18;  // src: GUESS (medium)
+        if (thirdRef)
+            hkReferencedObject_RemoveReference((RefObj*)thirdRef);
         void** v = (void**)slots->unk10;  // src: GUESS (medium)
         if (v)
             ((PolymorphicObject*)v)->DeletingDtor(1);

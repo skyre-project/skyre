@@ -463,6 +463,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::Construct_140f9aa50(const char* str /* src
 }
 
 // sub_140f9aaf0  name: NiPSysEmitterCtlr::Update  // src: FNV_XBOX_PDB (vtable slot 0x27 of NiPSysEmitterCtlr, by order between named slots)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140f9aaf0 -- NiPSysEmitterCtlr::Update(this, float* time). Gates on the controller flags (+0x10:
 // 0x08 active, 0x20 reset, 0x40 manager-controlled time via vfunc +0x158, 0x80 force), resolves the
 // birth-rate interpolator `a` (vfunc +0x1c0 of the +0x60 interpolator or the blend interpolator's
@@ -474,18 +475,18 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::Construct_140f9aa50(const char* str /* src
 // last active state, +0x68 the last `b`.
 void NiPSysEmitterCtlr::Update(float* time) {
     SKD_FN(140f9aaf0);
-    float t0 = this->lastTime;  // src: GUESS (medium)
-    if (t0 > *time) (*(uint32_t*)&this->lastScaledTime) = 0xff7fffffu;
+    float prevTime = this->lastTime;  // src: GUESS (medium)
+    if (prevTime > *time) (*(uint32_t*)&this->lastScaledTime) = 0xff7fffffu;
     if (!this->target) return;
     NiPSysMeshEmitter* mgr = this->modifier;  // src: GUESS (medium)
     if (!mgr) return;
     unsigned short fl = this->flags;  // src: GUESS (medium)
     if (fl & 0x20) this->scaledTime = *(float*)kFloat_NegMax_copy3;
     float NEG = *(float*)kFloat_NegMax;  // src: GUESS (low)
-    float last = t0;  // src: GUESS (low)
-    if (t0 != NEG && !(fl & 6)) {
+    float last = prevTime;  // src: GUESS (low)
+    if (prevTime != NEG && !(fl & 6)) {
         float now = *time;  // src: GUESS (medium)
-        if (now - t0 > mgr->lifeSpan) {
+        if (now - prevTime > mgr->lifeSpan) {
             this->lastTime = now;
             last = now;
         }
@@ -609,7 +610,7 @@ haveKeys:
     if (((Bool1f8)(*(const NiKeyBasedInterpolator_vtbl**)a)->GetChannelPosed)(a, 0)) {
         // continuous birth rate: spawn over [prev, tgt]
         char active;  // src: GUESS (medium)
-        float k9 = 0.0f;  // src: GUESS (low)
+        float carryOver = 0.0f;  // src: GUESS (low)
         ((NiInterpolator*)a)->Update6(0.0f, this->target, (void*)&active);
         if (!active) return;
         float prev = this->lastScaledTime;  // src: GUESS (medium)
@@ -623,7 +624,7 @@ haveKeys:
                 dt = tgt;
             }
             if (!((NiInterpolator*)b)->Update5(0.0f, this->target, (void*)&rate)) return;
-            this->EmitParticles(dt + life, tgt, prev, k9, tgt, rate);
+            this->EmitParticles(dt + life, tgt, prev, carryOver, tgt, rate);
         } else {
             NiFloatData* bd = (NiFloatData*)((Struct_140f9aaf0_a*)b)->unk20;  // src: GUESS (medium)
             unsigned bn = 0;  // src: GUESS (medium)
@@ -641,14 +642,14 @@ haveKeys:
             float half = *(float*)kFloat_0p5_copy3;  // src: GUESS (medium)
             float lastK = *(float*)((char*)bk + (bn - 1) * (unsigned)bs);  // src: GUESS (medium)
             if (prev > tgt) {
-                k9 = lastK - prev;
-                ((NiInterpolator*)b)->Update5(k9 * half + prev, this->target, (void*)&rate);
-                this->EmitParticles(k9 + life, lastK, prev, first, lastK, rate);
+                carryOver = lastK - prev;
+                ((NiInterpolator*)b)->Update5(carryOver * half + prev, this->target, (void*)&rate);
+                this->EmitParticles(carryOver + life, lastK, prev, first, lastK, rate);
             }
-            float s0 = bk->unk00;  // src: GUESS (medium)
-            float d = tgt - s0;  // src: GUESS (medium)
-            ((NiInterpolator*)b)->Update5(d * half + s0, this->target, (void*)&rate);
-            this->EmitParticles(d + life + k9, tgt, s0, first, tgt, rate);
+            float firstKeyTime = bk->unk00;  // src: GUESS (medium)
+            float d = tgt - firstKeyTime;  // src: GUESS (medium)
+            ((NiInterpolator*)b)->Update5(d * half + firstKeyTime, this->target, (void*)&rate);
+            this->EmitParticles(d + life + carryOver, tgt, firstKeyTime, first, tgt, rate);
         }
         return;
     }
@@ -694,27 +695,27 @@ haveKeys:
         unsigned j = (e != count) ? e : e - 1;  // src: GUESS (medium)
         float ts = keyT((char*)keys, i, stride);  // src: GUESS (medium)
         float te = keyT((char*)keys, j, stride);  // src: GUESS (medium)
-        float t1;  // src: GUESS (medium)
+        float spanEnd;  // src: GUESS (medium)
         float t0k;  // src: GUESS (medium)
         float rate;  // src: GUESS (medium)
         float x;  // src: GUESS (medium)
         if (wrapped) {
             if (te > prev) {
                 t0k = prev;
-                t1 = keyT((char*)keys, count - 1, stride);
+                spanEnd = keyT((char*)keys, count - 1, stride);
             } else {
                 t0k = keys->unk00;
                 if (!(te < tgt)) te = tgt;
-                t1 = tgt;
+                spanEnd = tgt;
             }
             x = (te - ts) * half + ts;
         } else {
             t0k = prev;
             if (te < tgt) {
                 x = (te - ts) * half + ts;
-                t1 = te;
+                spanEnd = te;
             } else {
-                t1 = tgt;
+                spanEnd = tgt;
                 x = tgt;
             }
         }
@@ -722,10 +723,10 @@ haveKeys:
         float dt = ((Struct_140f9aaf0_target*)this->target)->unk18C;  // src: GUESS (medium)
         if (wrapped) dt = dt + (this->hiKeyTime - this->loKeyTime);
         dt = dt + tgt;
-        this->EmitParticles(dt - prev, t1, t0k, ts, te, rate);
+        this->EmitParticles(dt - prev, spanEnd, t0k, ts, te, rate);
         if (tgt > keyT((char*)keys, j, stride)) {
-            prev = t1;
-            cur = NiBoolKey_GenInterp(t1, (char*)keys, type, count, &lastIdx, stride);
+            prev = spanEnd;
+            cur = NiBoolKey_GenInterp(spanEnd, (char*)keys, type, count, &lastIdx, stride);
         } else {
             done = 1;
         }
@@ -1015,14 +1016,15 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateObject() {
 }
 
 // sub_140f9b770  name: NiPSysEmitterCtlr::GetInterpolatorID  // src: FO4_PDB (NiPSysEmitterCtlr::GetInterpolatorID, Diaphora partial match (Local affinity, ratio 0.803), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140f9b770: returns DAT_1420cf3f8 for index 0, DAT_1420cf400 for index 1, or nullptr.
-void* NiPSysEmitterCtlr::GetInterpolatorID_140f9b770(short a2) {
+void* NiPSysEmitterCtlr::GetInterpolatorID_140f9b770(short index /* src: GUESS (high) */) {
     SKD_FN(140f9b770);
-    Opaque_140f9b770_a1* a1 = (Opaque_140f9b770_a1*)this;
-    (void)a1;
-    if (!a2)
+    Opaque_140f9b770_a1* controller = (Opaque_140f9b770_a1*)this;
+    (void)controller;
+    if (!index)
         return (*(void**)&NiPSysEmitterCtlr_ms_pcBirthRate);
-    if (a2 == 1)
+    if (index == 1)
         return (*(void**)&NiPSysEmitterCtlr_ms_pcEmitterActive);
     return nullptr;
 }

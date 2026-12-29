@@ -50,7 +50,7 @@ struct BGSProcedureWanderExecState : public BGSTypedItem {
     PathingRequest* pathRequest;              // 18  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) BGSProcedureWanderExecState::spPathRequest (released in RecycleChildren and saved and loaded as the path request)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long Process(char*** recPtr /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */);      // sub_140494ec0
+    SKD_METHOD long long Process(char*** recPtr /* src: GUESS (medium) */, long long passThrough /* src: GUESS (low) */);      // sub_140494ec0
     SKD_METHOD void** Destruct();                       // sub_140494ef0
     SKD_METHOD unsigned long long RecycleChildren();    // sub_140494fc0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_140495060

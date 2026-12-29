@@ -464,6 +464,7 @@ void DialogueMenu::ShowDialogueText(const char** textArg /* src: GUESS (low) */)
 }
 
 // sub_14092b0d0  name: DialogueMenu::ShowTopicList  // src: LE_MAP (?ShowTopicList@DialogueMenu@@IAEX_N@Z, matched by unique string "PopulateDialogueList")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14092b0d0: populates and displays the dialogue topic list on DialogueMenu
 void DialogueMenu::ShowTopicList(bool resetSelection /* src: GUESS (low) */) {
     SKD_FN(14092b0d0);
@@ -505,8 +506,8 @@ void DialogueMenu::ShowTopicList(bool resetSelection /* src: GUESS (low) */) {
                         GFxValueArray_PushBack((char*)&argsList.arr, (char*)&v);
                         v.ReleaseLeave();
                     }
-                    const char* s2 = (const char*)entry->parent;  // src: GUESS (medium)
-                    const char* str2 = s2 ? s2 : str_Empty_19;  // src: GUESS (medium)
+                    const char* currentText = (const char*)entry->parent;  // src: GUESS (medium)
+                    const char* str2 = currentText ? currentText : str_Empty_19;  // src: GUESS (medium)
                     unsigned newIdx;  // src: GUESS (medium)
                     {
                         AllocFunc af(&strArr.data);
@@ -570,12 +571,12 @@ void DialogueMenu::ShowTopicList(bool resetSelection /* src: GUESS (low) */) {
                         if (foundIdx != 0xFFFFFFFF) {
                             break;
                         }
-                        const char* s1 = cur->data ? cur->data : str_Empty_19;  // src: GUESS (medium)
+                        const char* previousText = cur->data ? cur->data : str_Empty_19;  // src: GUESS (medium)
                         const char* raw2 = *(const char**)((char*)strArr.data + off);  // src: GUESS (medium)
-                        const char* s2 = raw2 ? raw2 : str_Empty_19;  // src: GUESS (medium)
+                        const char* currentText = raw2 ? raw2 : str_Empty_19;  // src: GUESS (medium)
                         int cmp;  // src: GUESS (medium)
-                        if (s1) {
-                            cmp = _stricmp(s2, s1);
+                        if (previousText) {
+                            cmp = _stricmp(currentText, previousText);
                         } else {
                             cmp = (raw2 != nullptr);
                         }

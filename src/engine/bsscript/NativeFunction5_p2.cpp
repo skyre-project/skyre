@@ -62,58 +62,59 @@ __forceinline bool UnpackBool(Variant* var /* src: GUESS (medium) */) {
 }
 
 // sub_140a2e1f0  name: BSScript::NativeFunction5<BSScript::StaticFunctionTag,void,BSFixedString const &,bool,bool,bool,bool>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140a2e1f0: BSScript native function wrapper (1 string + 4 bools, void return)
-bool NativeFunction5::InvokeStringBool4(void* target /* src: GUESS (low) */, void* a3, unsigned int flags /* src: GUESS (low) */, unsigned long long* outVar /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
+bool NativeFunction5::InvokeStringBool4(void* target /* src: GUESS (low) */, void* vm /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* outVar /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a2e1f0);
     (void)target;
     unsigned int base = BSScript_Stack_GetPageForFrame(*frame, frame);  // src: GUESS (medium)
-    void* arg0;  // src: GUESS (medium)
+    void* text;  // src: GUESS (medium)
     if (((Struct_140a2e1f0_frame*)frame)->unk38 > 0) {
         Variant* argVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, nullptr, base);  // src: GUESS (medium)
-        arg0 = BSScript_Variable_AsStringReference(argVal);
+        text = BSScript_Variable_AsStringReference(argVal);
     } else {
-        arg0 = InputEvent_QUserEvent_7eed0();
+        text = InputEvent_QUserEvent_7eed0();
     }
 
     unsigned int count = ((Struct_140a2e1f0_frame*)frame)->unk38;  // src: GUESS (medium)
-    bool b1;  // src: GUESS (low)
+    bool isFirst;  // src: GUESS (low)
     if (count > 1) {
         Variant* argVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)1, base);  // src: GUESS (medium)
-        b1 = UnpackBool(argVal);
+        isFirst = UnpackBool(argVal);
         count = ((Struct_140a2e1f0_frame*)frame)->unk38;
     } else {
-        b1 = false;
+        isFirst = false;
     }
 
-    bool b2;  // src: GUESS (low)
+    bool isSecond;  // src: GUESS (low)
     if (count > 2) {
         Variant* argVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)2, base);  // src: GUESS (medium)
-        b2 = UnpackBool(argVal);
+        isSecond = UnpackBool(argVal);
         count = ((Struct_140a2e1f0_frame*)frame)->unk38;
     } else {
-        b2 = false;
+        isSecond = false;
     }
 
-    bool b3;  // src: GUESS (low)
+    bool isThird;  // src: GUESS (low)
     if (count > 3) {
         Variant* argVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)3, base);  // src: GUESS (medium)
-        b3 = UnpackBool(argVal);
+        isThird = UnpackBool(argVal);
         count = ((Struct_140a2e1f0_frame*)frame)->unk38;
     } else {
-        b3 = false;
+        isThird = false;
     }
 
-    bool b4;  // src: GUESS (low)
+    bool isFourth;  // src: GUESS (low)
     if (count > 4) {
         Variant* argVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)4, base);  // src: GUESS (medium)
-        b4 = UnpackBool(argVal);
+        isFourth = UnpackBool(argVal);
     } else {
-        b4 = false;
+        isFourth = false;
     }
 
     typedef void (*Callback)(void*, unsigned int, void*, void*, bool, bool, bool, bool);
     Callback cb = (Callback)this->stub;  // src: GUESS (medium)
-    cb(a3, flags, 0, arg0, b1, b2, b3, b4);
+    cb(vm, flags, 0, text, isFirst, isSecond, isThird, isFourth);
 
     if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);

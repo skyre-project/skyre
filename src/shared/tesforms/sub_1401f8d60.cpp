@@ -15,16 +15,16 @@ struct Pair {
 extern "C" long long BSScatterTable_Insert_fd110(char* a, int* b, Pair* c, char* d);  // 1401fd110
 extern "C" bool TESObjectREFR_GetPermanentlyPersistent(TESObjectREFR* a);  // 1402e4b10
 
-extern "C" long long sub_1401f8d60(Struct_1401f8d60* self, TESForm* form /* src: GUESS (medium) */, int a3 /* src: GUESS (low) */, int a4 /* src: GUESS (low) */) {
+extern "C" long long sub_1401f8d60(Struct_1401f8d60* self, TESForm* form /* src: GUESS (medium) */, int keyIn /* src: GUESS (low) */, int flagIn /* src: GUESS (low) */) {
     long long status;  // src: GUESS (low) lookup return, then reused as the reference status bits
     char* refPtr;  // src: GUESS (low) object reference cast to a byte pointer
     int lookupKey;  // src: GUESS (low) form ID used as lookup key
     char lookupOut;  // src: GUESS (low) output slot for the lookup
     Pair lookup;  // src: GUESS (low) key/value pair passed to the lookup
     if (form)
-        a3 = form->formID;
-    lookupKey = a3;
-    lookup.v = a4;
+        keyIn = form->formID;
+    lookupKey = keyIn;
+    lookup.v = flagIn;
     lookup.p = (char*)form;
     status = BSScatterTable_Insert_fd110((char*)&self->unk08[0], &lookupKey, &lookup, &lookupOut);  // src: GUESS (low)
     if (form) {

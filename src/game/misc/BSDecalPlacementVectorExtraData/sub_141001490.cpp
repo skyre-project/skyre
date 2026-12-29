@@ -57,6 +57,7 @@ extern "C" const char* DAT_1420cfbd0;
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_141b5be28;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_141001490(BSDecalPlacementVectorExtraData* self /* src: GUESS (high) */, Struct_141001490_record* src /* src: GUESS (low) */) {
     Struct_141001490_record* record = src;  // input record; +0x10 holds the name string (src: GUESS (low))
     if (!record)
@@ -90,28 +91,28 @@ extern "C" int sub_141001490(BSDecalPlacementVectorExtraData* self /* src: GUESS
                     break;
                 Struct_141001490_ent* ent = (Struct_141001490_ent*)((char**)record->unk118)[i];  // src: GUESS (medium)
                 if (ent) {
-                    unsigned long long n3 = 3ULL * (*vecTable);  // src: GUESS (low) entry slot index
-                    *(unsigned int*)((char*)vecTable + 4 * n3 + 0x64) = ent->unk50;
-                    *(unsigned int*)((char*)vecTable + 4 * n3 + 0x68) = ent->unk5C;
-                    *(unsigned int*)((char*)vecTable + 4 * n3 + 0x6c) = ent->unk68;
-                    n3 = 3ULL * (*vecTable);
-                    float x = *(float*)((char*)vecTable + 4 * n3 + 0x64);  // src: GUESS (medium)
-                    float y = *(float*)((char*)vecTable + 4 * n3 + 0x68);  // src: GUESS (medium)
-                    float z = *(float*)((char*)vecTable + 4 * n3 + 0x6c);  // src: GUESS (medium)
+                    unsigned long long vectorOffset = 3ULL * (*vecTable);  // src: GUESS (low) entry slot index
+                    *(unsigned int*)((char*)vecTable + 4 * vectorOffset + 0x64) = ent->unk50;
+                    *(unsigned int*)((char*)vecTable + 4 * vectorOffset + 0x68) = ent->unk5C;
+                    *(unsigned int*)((char*)vecTable + 4 * vectorOffset + 0x6c) = ent->unk68;
+                    vectorOffset = 3ULL * (*vecTable);
+                    float x = *(float*)((char*)vecTable + 4 * vectorOffset + 0x64);  // src: GUESS (medium)
+                    float y = *(float*)((char*)vecTable + 4 * vectorOffset + 0x68);  // src: GUESS (medium)
+                    float z = *(float*)((char*)vecTable + 4 * vectorOffset + 0x6c);  // src: GUESS (medium)
                     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));  // src: GUESS (medium) vector length
                     if (len <= kFloat_1em6_copy2) {
-                        *(unsigned long long*)((char*)vecTable + 4 * n3 + 0x64) = 0;
-                        *(unsigned int*)((char*)vecTable + 4 * n3 + 0x6c) = 0;
+                        *(unsigned long long*)((char*)vecTable + 4 * vectorOffset + 0x64) = 0;
+                        *(unsigned int*)((char*)vecTable + 4 * vectorOffset + 0x6c) = 0;
                     } else {
                         float inv = kFloat_1_copy10 / len;  // src: GUESS (medium) 1 / length
-                        *(float*)((char*)vecTable + 4 * n3 + 0x64) = x * inv;
-                        *(float*)((char*)vecTable + 4 * n3 + 0x68) = y * inv;
-                        *(float*)((char*)vecTable + 4 * n3 + 0x6c) = z * inv;
+                        *(float*)((char*)vecTable + 4 * vectorOffset + 0x64) = x * inv;
+                        *(float*)((char*)vecTable + 4 * vectorOffset + 0x68) = y * inv;
+                        *(float*)((char*)vecTable + 4 * vectorOffset + 0x6c) = z * inv;
                     }
-                    n3 = 3ULL * (*vecTable);
-                    *(unsigned int*)((char*)vecTable + 4 * n3 + 4) = ent->unk6C;
-                    *(unsigned int*)((char*)vecTable + 4 * n3 + 8) = ent->unk70;
-                    *(unsigned int*)((char*)vecTable + 4 * n3 + 0xc) = ent->unk74;
+                    vectorOffset = 3ULL * (*vecTable);
+                    *(unsigned int*)((char*)vecTable + 4 * vectorOffset + 4) = ent->unk6C;
+                    *(unsigned int*)((char*)vecTable + 4 * vectorOffset + 8) = ent->unk70;
+                    *(unsigned int*)((char*)vecTable + 4 * vectorOffset + 0xc) = ent->unk74;
                     ++*vecTable;
                 }
             }

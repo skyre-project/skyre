@@ -135,6 +135,7 @@ extern "C" IconNode* DAT_14369aea8;
 extern "C" __m128 DAT_141b5c340;
 extern "C" __m128 DAT_141b5c350;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141622a50(UI_listEntry__OnSale* self /* src: GUESS (medium) */) {
     IconNode* node = g_pListNode_2;
     float* icon20 = nullptr;
@@ -151,17 +152,17 @@ after_lookup_20:
     UI_image* elem58 = self->unk58;
     *(float**)&elem58->unkB0 = icon20;
     float defSize = 50.0f;
-    float w1 = defSize;
-    float h1 = defSize;
+    float iconWidth = defSize;
+    float iconHeight = defSize;
     if (icon20) {
-        h1 = icon20[3];
-        w1 = icon20[2];
+        iconHeight = icon20[3];
+        iconWidth = icon20[2];
     }
 
     Rect rect;
     rect.xy = 0;
-    rect.w = w1;
-    rect.h = h1;
+    rect.w = iconWidth;
+    rect.h = iconHeight;
     elem58->vf8(&rect);
 
     char buffer[128];
@@ -214,16 +215,16 @@ after_lookup_20:
 after_lookup_23:
     UI_image* elem68 = self->unk68;
     *(float**)&elem68->unkB0 = icon23;
-    float h2 = defSize;
-    float w2 = defSize;
+    float badgeHeight = defSize;
+    float badgeWidth = defSize;
     if (icon23) {
-        h2 = icon23[3];
-        w2 = icon23[2];
+        badgeHeight = icon23[3];
+        badgeWidth = icon23[2];
     }
 
     rect.xy = 0;
-    rect.w = w2;
-    rect.h = h2;
+    rect.w = badgeWidth;
+    rect.h = badgeHeight;
     elem68->vf8(&rect);
 
     UI_image* bg = self->unk68;

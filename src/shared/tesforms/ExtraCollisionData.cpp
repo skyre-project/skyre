@@ -28,15 +28,16 @@ void** ExtraCollisionData::Destruct() {
 }
 
 // sub_140186670  name: ExtraCollisionData::IsNotEqual  // src: COMMONLIB (vtable slot 0x2: bool IsNotEqual(const BSExtraData* a_rhs) const override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Compares pointed-to 32-bit fields at +0x10 of two objects for inequality.
 unsigned int ExtraCollisionData::IsNotEqual_140186670(BSExtraData* rhs) {
     SKD_FN(140186670);
-    const int* p1 = (const int* const)this->collisionData;
-    const int* p2 = *(const int* const*)((const char*)rhs + 0x10);
-    if (!p1) {
-        if (!p2)
+    const int* lhsId = (const int* const)this->collisionData;
+    const int* rhsId = *(const int* const*)((const char*)rhs + 0x10);
+    if (!lhsId) {
+        if (!rhsId)
             return (unsigned int)(bool)(false);
-    } else if (p2 && *p1 == *p2) {
+    } else if (rhsId && *lhsId == *rhsId) {
         return (unsigned int)(bool)(false);
     }
     return (unsigned int)(bool)(true);

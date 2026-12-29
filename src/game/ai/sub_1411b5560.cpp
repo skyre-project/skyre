@@ -32,12 +32,12 @@ inline void point(const float* c /* src: GUESS (medium) */, float s /* src: GUES
 }
 }
 
-extern "C" float sub_1411b5560(Opaque_1411b5560_self* self, float t0, float t1, int n) {
+extern "C" float sub_1411b5560(Opaque_1411b5560_self* self, float startParam /* src: GUESS (medium) */, float endParam /* src: GUESS (medium) */, int n) {
     float prev[3];  // src: GUESS (high) previous point, seeded by sub_1411b6510
     prev[0] = 0.0f;
     prev[1] = 0.0f;
     prev[2] = 0.0f;
-    PathCurve_EvaluateSegmentPoint(self, t0, prev);
+    PathCurve_EvaluateSegmentPoint(self, startParam, prev);
 
     unsigned cnt = n;  // src: GUESS (high) segment count
     float len = 0.0f;  // src: GUESS (high) accumulated length
@@ -45,11 +45,11 @@ extern "C" float sub_1411b5560(Opaque_1411b5560_self* self, float t0, float t1, 
         return len;
 
     const float* c = (const float*)self;  // src: GUESS (medium) curve coefficients
-    float span = t1 - t0;  // src: GUESS (high) parameter range
+    float span = endParam - startParam;  // src: GUESS (high) parameter range
     float inv = kOne / (float)(long long)(unsigned long long)cnt;  // src: GUESS (medium) 1/n
     for (unsigned i = 1; i <= cnt; ++i) {  // src: GUESS (high) step index
         float s = (float)(long long)(unsigned long long)i * span;  // src: GUESS (medium) scaled step
-        s = s * inv + t0;
+        s = s * inv + startParam;
         s = fmin_(fmax_(s, 0.0f), kOne);
         float p[3];  // src: GUESS (medium) current point
         point(c, s, p);

@@ -704,7 +704,7 @@ void TESTopicInfo::SetFlag0x2000Bit(BGSSoundOutput* set /* src: GUESS (medium) *
 
 // sub_1403f2a70  name: TESTopicInfo::CheckConditions  // src: GUESS (confidence: medium) (builds ConditionCheckParams from parentTopic, evaluates condition list at +0x30 after deleted/flag g)
 // sub_1403f2a70: gated visitor; fills a local record via sub_1404a6660 and dispatches through sub_1404a6e70.
-char TESTopicInfo::CheckConditions(Actor* arg2 /* src: GUESS (low) */, Actor* arg3 /* src: GUESS (low) */) {
+char TESTopicInfo::CheckConditions(Actor* subjectActor /* src: GUESS (low) */, Actor* objectActor /* src: GUESS (low) */) {
     SKD_FN(1403f2a70);
     if (((unsigned char)(this->formFlags >> 5)) & 1)
         return 0;
@@ -712,7 +712,7 @@ char TESTopicInfo::CheckConditions(Actor* arg2 /* src: GUESS (low) */, Actor* ar
         return 0;
     alignas(8) char condParams[0x40];  // ConditionCheckParams: ctor sub_1404a6660 writes to +0x38 (retail room 0x40)
     char result = 0;  // src: GUESS (medium) (default result when no condition path passes)
-    ConditionCheckParams_ctor_a6660((Struct_1403ba390*)condParams, arg2, arg3, (TESPackage*)this->parentTopic->ownerQuest);
+    ConditionCheckParams_ctor_a6660((Struct_1403ba390*)condParams, subjectActor, objectActor, (TESPackage*)this->parentTopic->ownerQuest);
     Struct_1403f2a70_target* target = (Struct_1403f2a70_target*)((Struct_1403f2a70_condParams*)condParams)->unk10;  // src: GUESS (low) (owner pointer stored in params at +0x10)
     if (!target || ((TESCondition*)&target->unk108)->IsTrue((ConditionEvalContext*)condParams))
         return ((TESCondition*)&this->objConditions)->IsTrue((ConditionEvalContext*)condParams);

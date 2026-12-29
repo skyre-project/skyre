@@ -356,13 +356,13 @@ void GiftMenu::Destruct() {
 
 // sub_14092ed20  name: GiftMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
 // sub_14092ed20: BarterMenu::ProcessMessage
-__int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message payload */) {
+__int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) message payload */) {
     SKD_FN(14092ed20);
     GiftMenu* const self_ = this;
     TagScope tag(&core1_tlsAllocTag, 0x46);
     unsigned int res = 0;
 
-    switch (a2->type) {
+    switch (message->type) {
     case 1: {
         g_pInventory3DManager->Begin3D(1);
         GFxVal invResult;  // src: GUESS (medium) GetMember output
@@ -542,7 +542,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message pa
         break;
     }
     case 7: {
-        Struct_14092ed20_eventTarget* eventTarget = (Struct_14092ed20_eventTarget*)*(char**)&a2->data;  // src: GUESS (medium) event target
+        Struct_14092ed20_eventTarget* eventTarget = (Struct_14092ed20_eventTarget*)*(char**)&message->data;  // src: GUESS (medium) event target
         if (eventTarget) {
             uint64_t targetTag = eventTarget->unk18;  // src: GUESS (medium) target identifier
             if (targetTag == ((uint64_t)g_pUserEvents->itemZoom.data) ||
@@ -562,7 +562,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message pa
         break;
     }
     case 8: {
-        Struct_14092ed20_evt* evt = (Struct_14092ed20_evt*)*(char**)&a2->data;  // src: GUESS (medium) event payload
+        Struct_14092ed20_evt* evt = (Struct_14092ed20_evt*)*(char**)&message->data;  // src: GUESS (medium) event payload
         if (evt && evt->unk10 == GiftMenu_hSourceRef) {
             uint64_t key = evt->unk18;  // src: GUESS (medium) sort key
             if (!key) {
@@ -646,7 +646,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message pa
         break;
     }
     case 12: {
-        Struct_14092ed20_evtData* evtData = (Struct_14092ed20_evtData*)*(char**)&a2->data;  // src: GUESS (medium) event payload
+        Struct_14092ed20_evtData* evtData = (Struct_14092ed20_evtData*)*(char**)&message->data;  // src: GUESS (medium) event payload
         if (!evtData)
             break;
         double value = sub_140942450(&evtData->unk10);  // src: GUESS (medium) numeric value
@@ -680,7 +680,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message pa
     }
     default:
         if (g_pInventory3DManager->zoomDistance == 0.0f)
-            res = this->IMenu::ProcessMessage(a2);
+            res = this->IMenu::ProcessMessage(message);
         break;
     }
 

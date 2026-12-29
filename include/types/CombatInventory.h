@@ -51,7 +51,7 @@ struct CombatInventory {
     SKD_METHOD void Destruct_140823cf0();               // sub_140823cf0
     SKD_METHOD void Clear();                            // sub_140823df0
     SKD_METHOD void Init();                             // sub_140823ef0
-    SKD_METHOD void Equip(int a2, CombatInventoryItem* a3); // sub_140824610
+    SKD_METHOD void Equip(int slotIndex /* src: GUESS (medium) */, CombatInventoryItem* newItem /* src: GUESS (medium) */); // sub_140824610
     SKD_METHOD bool IsItemEquipped(CombatInventoryItem* key_arg /* src: GUESS (medium) */); // sub_140824770
     SKD_METHOD float CalculateDesiredEquipmentScore(CombatInventoryItem* combatItem /* src: GUESS (medium) */); // sub_140824850
     SKD_METHOD float CalculateMaximumDPS();             // sub_140824a00
@@ -61,7 +61,7 @@ struct CombatInventory {
     SKD_METHOD void ForceEquipmentUpdate();             // sub_140825180
     SKD_METHOD bool CreateSlot(BGSEquipSlot* value /* src: GUESS (medium) */, void* out__p); // sub_140825300
     SKD_METHOD bool CanChangeEquipment();               // sub_140825400
-    SKD_METHOD void SaveGame(BGSSaveGameBuffer* a2);    // sub_140825510
+    SKD_METHOD void SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium) */);    // sub_140825510
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_140825900
     SKD_METHOD void UpdateInventory();                  // sub_140825f10
     SKD_METHOD bool AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEquipSlot* node /* src: GUESS (medium) */); // sub_1408269a0
@@ -82,7 +82,7 @@ struct CombatInventory {
     SKD_METHOD bool CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInventoryItem* filter /* src: GUESS (medium) */); // sub_140824480
     SKD_METHOD float CalculateCurrentEquipmentScore(CombatInventoryItem* target /* src: GUESS (medium) */); // sub_1408248d0
     SKD_METHOD CombatInventoryItem* FindCurrentMaximumRangeItem(int listKind /* src: GUESS (medium) */); // sub_140824bb0
-    SKD_METHOD float GetMaximumScore(int a2);           // sub_140824f60
+    SKD_METHOD float GetMaximumScore(int index /* src: GUESS (high) */);           // sub_140824f60
     SKD_METHOD bool CheckSlot(BGSEquipSlot* group /* src: GUESS (medium) */); // sub_140825220
     SKD_METHOD unsigned GetNodeBitMask(BGSEquipSlot* node /* src: GUESS (high) */); // sub_140825340
     SKD_METHOD bool AddItem_140826ba0(char* form /* src: GUESS (high) */); // sub_140826ba0

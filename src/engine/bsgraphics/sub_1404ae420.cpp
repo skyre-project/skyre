@@ -26,16 +26,17 @@ static __forceinline __m128 Row(__m128 v, __m128 b0, __m128 b1, __m128 b2, __m12
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Mat __vectorcall sub_1404ae420(Mat a, const float* b) {
-    __m128 b2 = _mm_loadu_ps(b + 8);
-    __m128 b0 = _mm_loadu_ps(b);
-    __m128 b3 = _mm_loadu_ps(b + 12);
-    __m128 b1 = _mm_loadu_ps(b + 4);
+    __m128 thirdRow = _mm_loadu_ps(b + 8);
+    __m128 firstRow = _mm_loadu_ps(b);
+    __m128 fourthRow = _mm_loadu_ps(b + 12);
+    __m128 secondRow = _mm_loadu_ps(b + 4);
     Mat r;
-    r.r[0] = Row(a.r[0], b0, b1, b2, b3);
-    r.r[1] = Row(a.r[1], b0, b1, b2, b3);
-    r.r[2] = Row(a.r[2], b0, b1, b2, b3);
-    r.r[3] = Row(a.r[3], b0, b1, b2, b3);
+    r.r[0] = Row(a.r[0], firstRow, secondRow, thirdRow, fourthRow);
+    r.r[1] = Row(a.r[1], firstRow, secondRow, thirdRow, fourthRow);
+    r.r[2] = Row(a.r[2], firstRow, secondRow, thirdRow, fourthRow);
+    r.r[3] = Row(a.r[3], firstRow, secondRow, thirdRow, fourthRow);
     return r;
 }
 #define AN_STR_(x) #x

@@ -377,81 +377,82 @@ ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(int* priority /* src: GUESS (m
 }
 
 // sub_1403f7290  name: BGSZoneTargetListener::AddZoneTargetPair  // src: LE_MAP (?AddZoneTargetPair@BGSZoneTargetListener@@QAEPAVZoneEntry@@ABUhkpRootCdPoint@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@1I_N@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403f7290: registers or updates a TrapTargetEntry on a target/attacker pair
-void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* a2, unsigned int* a3, unsigned int* a4, unsigned int a5, bool a6) {
+void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint /* src: GUESS (medium) */, unsigned int* attackerHandle /* src: GUESS (medium) */, unsigned int* targetHandle /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */, bool a6) {
     SKD_FN(1403f7290);
-    TESTrapListener* a1 = (TESTrapListener*)this;
-    NiAVObject* n1 = TESHavokUtilities_FindCollidableObject((char*)a2->unk20);
-    NiAVObject* n2 = TESHavokUtilities_FindCollidableObject((char*)a2->unk30);
+    TESTrapListener* listener = (TESTrapListener*)this;
+    NiAVObject* firstObject = TESHavokUtilities_FindCollidableObject((char*)collisionPoint->unk20);
+    NiAVObject* secondObject = TESHavokUtilities_FindCollidableObject((char*)collisionPoint->unk30);
 
-    RefGuard g1((void*)n1);
-    RefGuard g2((void*)n2);
+    RefGuard firstGuard((void*)firstObject);
+    RefGuard secondGuard((void*)secondObject);
 
     unsigned int h1_out;
     unsigned int h2_out;
-    unsigned int h1;
-    unsigned int h2;
+    unsigned int firstHandle;
+    unsigned int secondHandle;
 
-    if (g1.p) {
-        h1 = *TESObjectREFR_GetHandle_f60c0(g1.p, &h1_out);
-        h2 = BSUntypedPointerHandle_16_10_hNull;
+    if (firstGuard.p) {
+        firstHandle = *TESObjectREFR_GetHandle_f60c0(firstGuard.p, &h1_out);
+        secondHandle = BSUntypedPointerHandle_16_10_hNull;
     } else {
-        h2 = BSUntypedPointerHandle_16_10_hNull;
-        h1 = h2;
+        secondHandle = BSUntypedPointerHandle_16_10_hNull;
+        firstHandle = secondHandle;
     }
 
-    if (g2.p) {
-        h2 = *TESObjectREFR_GetHandle_f60c0(g2.p, &h2_out);
+    if (secondGuard.p) {
+        secondHandle = *TESObjectREFR_GetHandle_f60c0(secondGuard.p, &h2_out);
     }
 
-    unsigned int v19 = *a3;
+    unsigned int attackerKey = *attackerHandle;
     char* col1;
-    if (h1 == v19) {
-        col1 = (char*)a2->unk20;
-    } else if (h2 == v19) {
-        col1 = (char*)a2->unk30;
+    if (firstHandle == attackerKey) {
+        col1 = (char*)collisionPoint->unk20;
+    } else if (secondHandle == attackerKey) {
+        col1 = (char*)collisionPoint->unk30;
     } else {
         col1 = nullptr;
     }
 
-    unsigned int v_a4 = *a4;
+    unsigned int v_a4 = *targetHandle;
     char* col2;
-    if (h1 == v_a4) {
-        col2 = (char*)a2->unk20;
-    } else if (h2 == v_a4) {
-        col2 = (char*)a2->unk30;
+    if (firstHandle == v_a4) {
+        col2 = (char*)collisionPoint->unk20;
+    } else if (secondHandle == v_a4) {
+        col2 = (char*)collisionPoint->unk30;
     } else {
         col2 = nullptr;
     }
 
-    volatile unsigned int copy_a3 = v19;
+    volatile unsigned int copy_a3 = attackerKey;
     (void)copy_a3;
 
-    Struct_1403f7290_v23* v23 = (Struct_1403f7290_v23*)a1->zones;
-    if (v23) {
+    Struct_1403f7290_v23* zoneEntry = (Struct_1403f7290_v23*)listener->zones;
+    if (zoneEntry) {
         do {
-            if ((char*)v23->unk18 == col1)
+            if ((char*)zoneEntry->unk18 == col1)
                 break;
-            v23 = (Struct_1403f7290_v23*)v23->unk10;
-        } while (v23);
+            zoneEntry = (Struct_1403f7290_v23*)zoneEntry->unk10;
+        } while (zoneEntry);
     }
 
-    if (!v23) {
-        unsigned int tmp_a3 = v19;
-        v23 = (Struct_1403f7290_v23*)(char*)a1->CreateZoneEntry((int*)&tmp_a3, (Struct_14068a450*)col1);
-        v23->unk10 = a1->zones;
-        *(void**)&a1->zones = v23;
+    if (!zoneEntry) {
+        unsigned int tmp_a3 = attackerKey;
+        zoneEntry = (Struct_1403f7290_v23*)(char*)listener->CreateZoneEntry((int*)&tmp_a3, (Struct_14068a450*)col1);
+        zoneEntry->unk10 = listener->zones;
+        *(void**)&listener->zones = zoneEntry;
     }
 
     bool is_new = false;
     Struct_1403f7290_entry* entry = nullptr;
 
     if (a6) {
-        unsigned int target_h = *a4;
+        unsigned int target_h = *targetHandle;
         volatile unsigned int copy_a4 = target_h;
         (void)copy_a4;
 
-        entry = v23->unk28;
+        entry = zoneEntry->unk28;
         if (entry) {
             do {
                 if (entry->unk20 == target_h)
@@ -465,26 +466,26 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* a2, unsigned in
         is_new = (entry == nullptr);
         if (!entry) {
             entry = (Struct_1403f7290_entry*)new TrapTargetEntry(target_h, col2);
-            entry->unk08 |= a5;
-            entry->unk10 = v23->unk28;
-            v23->unk28 = entry;
+            entry->unk08 |= flags;
+            entry->unk10 = zoneEntry->unk28;
+            zoneEntry->unk28 = entry;
         }
     } else {
-        unsigned int tmp_a4 = *a4;
-        entry = (Struct_1403f7290_entry*)(*(char* (**)(char*, unsigned int*, char*, unsigned int, bool*))((void**)v23->unk00 + 1))(
-            (char*)v23, &tmp_a4, col2, a5, &is_new);
+        unsigned int tmp_a4 = *targetHandle;
+        entry = (Struct_1403f7290_entry*)(*(char* (**)(char*, unsigned int*, char*, unsigned int, bool*))((void**)zoneEntry->unk00 + 1))(
+            (char*)zoneEntry, &tmp_a4, col2, flags, &is_new);
         if (!entry)
-            return v23;
+            return zoneEntry;
     }
 
-    _mm_storeu_ps(&entry->unk30, _mm_loadu_ps((const float*)a2));
+    _mm_storeu_ps(&entry->unk30, _mm_loadu_ps((const float*)collisionPoint));
 
-    Struct_1403f7290_obj* obj = v23->unk18;
-    __m128 v31;
-    Struct_1403f7290_v30* v30;
-    if (obj->unk28 == 1 && (v30 = (Struct_1403f7290_v30*)((char*)obj + obj->unk20)) != nullptr) {
-        v31 = _mm_loadu_ps((const float*)&v30->unk230);
-        Struct_1403f7290_v32* v32 = v30->unk18;
+    Struct_1403f7290_obj* obj = zoneEntry->unk18;
+    __m128 offset;
+    Struct_1403f7290_v30* objectData;
+    if (obj->unk28 == 1 && (objectData = (Struct_1403f7290_v30*)((char*)obj + obj->unk20)) != nullptr) {
+        offset = _mm_loadu_ps((const float*)&objectData->unk230);
+        Struct_1403f7290_v32* v32 = objectData->unk18;
         if (v32) {
             Struct_1403f7290_v33* v33 = (Struct_1403f7290_v33*)v32->unk10;
             char* v34 = v33 ? (char*)&v33->unk20 : nullptr;
@@ -495,7 +496,7 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* a2, unsigned in
                     if (v35) {
                         char* v36 = (*(char* (**)(char*))(*(char**)v35 + 0x1A0))((char*)v35);
                         unsigned int idx;
-                        if (v36 && (idx = a2->unk38) != 0xFFFFFFFF) {
+                        if (v36 && (idx = collisionPoint->unk38) != 0xFFFFFFFF) {
                             entry->unk50 =
                                 (*(unsigned int (**)(char*, unsigned int))(*(char**)v36 + 0x1B0))(v36, idx);
                         } else {
@@ -506,13 +507,13 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* a2, unsigned in
             }
         }
     } else {
-        v31 = _mm_setzero_ps();
+        offset = _mm_setzero_ps();
     }
 
-    _mm_storeu_ps(&entry->unk40, v31);
-    (*(void (**)(char*, char*, unsigned int))(entry->unk00)->unk10)((char*)entry, (char*)v23, is_new);
+    _mm_storeu_ps(&entry->unk40, offset);
+    (*(void (**)(char*, char*, unsigned int))(entry->unk00)->unk10)((char*)entry, (char*)zoneEntry, is_new);
 
-    return v23;
+    return zoneEntry;
 }
 
 // sub_1403f71f0  name: BGSZoneTargetListener::EmptyList  // src: FO4_PDB (?EmptyList@BGSZoneTargetListener@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 6.2 above the next one)

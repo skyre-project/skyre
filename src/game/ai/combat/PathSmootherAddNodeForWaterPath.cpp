@@ -30,14 +30,14 @@ extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* p1, unsign
 extern "C" unsigned int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(void* p1, void* p2);  // 141243c90
 
 // sub_1412416e0  name: PathSmootherAddNodeForWaterPath::PathSmootherAddNodeForWaterPath  // src: FO4_PDB (order: between 141241670 and 141241770; position, no other candidate close, 2 direct neighbours paired; FO4 size 205, here 135)
-void* PathSmootherAddNodeForWaterPath::Construct_1412416e0(s64 ptr40 /* src: GUESS (low) */, s64 ptr48 /* src: GUESS (low) */, s64 ptr50 /* src: GUESS (low) */, s64 ptr20 /* src: GUESS (low) */, s64 ptr28 /* src: GUESS (low) */, s64 ptr30 /* src: GUESS (low) */, float f38 /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
+void* PathSmootherAddNodeForWaterPath::Construct_1412416e0(s64 ptr40 /* src: GUESS (low) */, s64 ptr48 /* src: GUESS (low) */, s64 ptr50 /* src: GUESS (low) */, s64 ptr20 /* src: GUESS (low) */, s64 ptr28 /* src: GUESS (low) */, s64 ptr30 /* src: GUESS (low) */, float planeDist /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     SKD_FN(1412416e0);
     Struct_1412416e0_self* self /* src: GUESS (high) */ = (Struct_1412416e0_self*)this;
     BSScrapArray_ctor_436f0(self, 0x20);
     self->unk20 = ptr20;
     self->unk28 = ptr28;
     self->unk30 = ptr30;
-    self->unk38 = f38;
+    self->unk38 = planeDist;
     float scaled = fMaxDistanceFromNavmeshMult_Pathfinding * scale;  // src: GUESS (low)
     self->pointOnPlane = ptr40;
     self->outNodes = ptr50;

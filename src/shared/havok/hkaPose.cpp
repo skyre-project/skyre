@@ -491,6 +491,7 @@ void hkaPose::enforceSkeletonConstraintsLocalSpace() {
 }
 
 // sub_140aa0650  name: hkaPose::calculateBoneModelSpace  // src: LE_MAP (?calculateBoneModelSpace@hkaPose@@ABEABVhkQsTransform@@H@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140aa0650 -- lazily resolve the world-space transform of bone `idx` in a pose: walk up the
 // parent chain (int16 parent indices) while bones are dirty (flag bit1), mark them pending (bit3),
 // then compose each pending bone's local transform with its parent's world transform
@@ -530,40 +531,40 @@ void* hkaPose::calculateBoneModelSpace(int idx /* src: GUESS (high) */) {
         __m128 a_yzx = _mm_shuffle_ps(a, a, 0xc9);  // src: GUESS (low)
         __m128 aq = _mm_mul_ps(a, q);  // src: GUESS (low)
         __m128 qw = _mm_shuffle_ps(q, q, 0xff);  // src: GUESS (low)
-        __m128 s1 = _mm_shuffle_ps(aq, aq, 0x55);  // src: GUESS (low)
-        s1 = _mm_add_ss(s1, aq);
-        __m128 s2 = _mm_shuffle_ps(aq, aq, 0xaa);  // src: GUESS (low)
-        s2 = _mm_add_ss(s2, s1);
-        __m128 c1 = _mm_mul_ps(a_yzx, _mm_shuffle_ps(q, q, 0xd2));  // src: GUESS (low)
-        __m128 c2 = _mm_mul_ps(a_zxy, _mm_shuffle_ps(q, q, 0xc9));  // src: GUESS (low)
-        __m128 dq = _mm_mul_ps(_mm_shuffle_ps(s2, s2, 0x00), q);  // src: GUESS (low)
-        __m128 cr = _mm_mul_ps(_mm_sub_ps(c2, c1), qw);  // src: GUESS (low)
+        __m128 partialSum = _mm_shuffle_ps(aq, aq, 0x55);  // src: GUESS (low)
+        partialSum = _mm_add_ss(partialSum, aq);
+        __m128 dotProduct = _mm_shuffle_ps(aq, aq, 0xaa);  // src: GUESS (low)
+        dotProduct = _mm_add_ss(dotProduct, partialSum);
+        __m128 crossLeft = _mm_mul_ps(a_yzx, _mm_shuffle_ps(q, q, 0xd2));  // src: GUESS (low)
+        __m128 crossRight = _mm_mul_ps(a_zxy, _mm_shuffle_ps(q, q, 0xc9));  // src: GUESS (low)
+        __m128 dq = _mm_mul_ps(_mm_shuffle_ps(dotProduct, dotProduct, 0x00), q);  // src: GUESS (low)
+        __m128 cr = _mm_mul_ps(_mm_sub_ps(crossRight, crossLeft), qw);  // src: GUESS (low)
         __m128 k = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(qw, qw), _mm_set1_ps(-0.5f)), a);  // src: GUESS (low)
         __m128 r = _mm_add_ps(cr, _mm_add_ps(k, dq));  // src: GUESS (low)
         worldPose[i].pos = _mm_add_ps(_mm_add_ps(r, r), pw->pos);
 
-        __m128 q2 = pw->rot;  // src: GUESS (low)
+        __m128 parentRotation = pw->rot;  // src: GUESS (low)
         __m128 b = localPose[i].rot;  // src: GUESS (low)
-        __m128 qw2 = _mm_shuffle_ps(q2, q2, 0xff);  // src: GUESS (low)
+        __m128 parentW = _mm_shuffle_ps(parentRotation, parentRotation, 0xff);  // src: GUESS (low)
         __m128 b_yzx = _mm_shuffle_ps(b, b, 0xc9);  // src: GUESS (low)
         __m128 bw = _mm_shuffle_ps(b, b, 0xff);  // src: GUESS (low)
         __m128 b_zxy = _mm_shuffle_ps(b, b, 0xd2);  // src: GUESS (low)
-        __m128 m1 = _mm_mul_ps(b_yzx, _mm_shuffle_ps(q2, q2, 0xd2));  // src: GUESS (low)
-        __m128 m2 = _mm_mul_ps(b_zxy, _mm_shuffle_ps(q2, q2, 0xc9));  // src: GUESS (low)
-        __m128 t3 = _mm_mul_ps(qw2, b);  // src: GUESS (low)
-        __m128 x5 = _mm_sub_ps(m2, m1);  // src: GUESS (low)
-        __m128 bq = _mm_mul_ps(b, q2);  // src: GUESS (low)
-        __m128 t2 = _mm_mul_ps(bw, q2);  // src: GUESS (low)
-        x5 = _mm_add_ps(x5, t3);
-        __m128 y0 = _mm_shuffle_ps(bq, bq, 0x55);  // src: GUESS (low)
-        y0 = _mm_add_ss(y0, bq);
-        __m128 z1 = _mm_shuffle_ps(bq, bq, 0xaa);  // src: GUESS (low)
-        x5 = _mm_add_ps(x5, t2);
-        z1 = _mm_add_ss(z1, y0);
-        __m128 d = _mm_shuffle_ps(z1, z1, 0x00);  // src: GUESS (low)
+        __m128 mixFirst = _mm_mul_ps(b_yzx, _mm_shuffle_ps(parentRotation, parentRotation, 0xd2));  // src: GUESS (low)
+        __m128 mixSecond = _mm_mul_ps(b_zxy, _mm_shuffle_ps(parentRotation, parentRotation, 0xc9));  // src: GUESS (low)
+        __m128 wScaled = _mm_mul_ps(parentW, b);  // src: GUESS (low)
+        __m128 vecPart = _mm_sub_ps(mixSecond, mixFirst);  // src: GUESS (low)
+        __m128 bq = _mm_mul_ps(b, parentRotation);  // src: GUESS (low)
+        __m128 scaledRot = _mm_mul_ps(bw, parentRotation);  // src: GUESS (low)
+        vecPart = _mm_add_ps(vecPart, wScaled);
+        __m128 quatPartial = _mm_shuffle_ps(bq, bq, 0x55);  // src: GUESS (low)
+        quatPartial = _mm_add_ss(quatPartial, bq);
+        __m128 quatDot = _mm_shuffle_ps(bq, bq, 0xaa);  // src: GUESS (low)
+        vecPart = _mm_add_ps(vecPart, scaledRot);
+        quatDot = _mm_add_ss(quatDot, quatPartial);
+        __m128 d = _mm_shuffle_ps(quatDot, quatDot, 0x00);  // src: GUESS (low)
         bq = _mm_sub_ps(bq, d);
-        __m128 hi = _mm_unpackhi_ps(x5, bq);  // src: GUESS (low)
-        worldPose[i].rot = _mm_shuffle_ps(x5, hi, 0xc4);
+        __m128 hi = _mm_unpackhi_ps(vecPart, bq);  // src: GUESS (low)
+        worldPose[i].rot = _mm_shuffle_ps(vecPart, hi, 0xc4);
 
         worldPose[i].scl = _mm_mul_ps(pw->scl, localPose[i].scl);
         boneFlags[i] &= 0xfffffff5;

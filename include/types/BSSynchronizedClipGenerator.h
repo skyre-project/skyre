@@ -110,7 +110,7 @@ struct BSSynchronizedClipGenerator : public hkbGenerator {
     SKD_METHOD bool isValid(void* errorString /* src: GUESS (medium) */);           // sub_140bb0e80
     SKD_METHOD long long cloneNode(long long extra /* src: GUESS (low) */); // sub_140bb10d0
     SKD_METHOD __int64 getChildren(char flags /* src: GUESS (low) */, __int64* slotHolder /* src: GUESS (low) */);      // sub_140bb1150
-    SKD_METHOD long long Generate(BSSynchronizedClipGenerator** ownerPtr /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */);             // sub_140bb11f0
+    SKD_METHOD long long Generate(BSSynchronizedClipGenerator** ownerPtr /* src: GUESS (low) */, long long generateContext /* src: GUESS (low) */, long long generateState /* src: GUESS (low) */, float timeStep /* src: GUESS (low) */);             // sub_140bb11f0
     SKD_METHOD BSSynchronizedClipGenerator* DeletingDtor(unsigned int flags /* src: GUESS (high) */, Opaque_140bb1a00_ctx* ctx /* src: GUESS (low) */, Opaque_140bb1a00_extra* extra /* src: GUESS (low) */);       // sub_140bb1a00
     SKD_METHOD unsigned char computeStartMarkMS(BSSynchronizedClipGeneratorContext* context /* src: GUESS (medium) */, long long userParam /* src: GUESS (low) */); // sub_140bb1300
     SKD_METHOD int generateEventMap(hkbBehaviorGraphStringData* list /* src: GUESS (low) (array of name entries at +0x10, count at +0x18) */); // sub_140bb15e0

@@ -510,13 +510,13 @@ IMenu* TweenMenu::Construct_140987ac0() {
 
 // sub_140987c00  name: TweenMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
 // sub_140987c00: TweenMenu::ProcessMessage (IMenu vfunc)
-__int64 TweenMenu::ProcessMessage(UIMessage* a2) {
+__int64 TweenMenu::ProcessMessage(UIMessage* uiMessage /* src: GUESS (medium) */) {
     SKD_FN(140987c00);
     TweenMenu* const self_ = this;
     unsigned int res = 0;
-    int msgType = a2->type;
+    int msgType = uiMessage->type;
     if (msgType == 0) {
-        if (*(void**)a2 == ((void*)g_pInterfaceStrings->tweenMenu.data)) {
+        if (*(void**)uiMessage == ((void*)g_pInterfaceStrings->tweenMenu.data)) {
             TweenMenu_StartMenuOpenAnim(this);
             if (g_pUIBlurManager->blurCount <= 0) {
                 g_pUIBlurManager->IncrementBlurCount();
@@ -558,7 +558,7 @@ __int64 TweenMenu::ProcessMessage(UIMessage* a2) {
         PlayerCamera_StopTweenMenuMode((*(char**)&PlayerCamera_pInstance));
         sub_14095f710(g_pMenuControls, self_->storedKeyRepeatShort, self_->storedKeyRepeatLong);
     } else if (msgType == 7) {
-        Struct_140987c00_data* data = (Struct_140987c00_data*)*(char**)&a2->data;
+        Struct_140987c00_data* data = (Struct_140987c00_data*)*(char**)&uiMessage->data;
         if (data) {
             Opaque_140987c00_id* id = (Opaque_140987c00_id*)data->unk18;
             if (id == ((void*)g_pInterfaceStrings->menuTextureDegradeEvent.data)) {
@@ -586,7 +586,7 @@ __int64 TweenMenu::ProcessMessage(UIMessage* a2) {
             }
         }
     } else if (msgType == 12) {
-        char* ev = (char*)a2->data;
+        char* ev = (char*)uiMessage->data;
         if (ev) {
             void* evtName = ((Struct_140987c00_ev*)ev)->unk10;
             UserEvents* strHolder = g_pUserEvents;
@@ -649,7 +649,7 @@ __int64 TweenMenu::ProcessMessage(UIMessage* a2) {
             }
         }
     } else {
-        return (unsigned int)IMenu_ProcessMessage(this, a2);
+        return (unsigned int)IMenu_ProcessMessage(this, uiMessage);
     }
     return res;
 }

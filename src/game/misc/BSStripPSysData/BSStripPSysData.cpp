@@ -410,13 +410,13 @@ BSStripPSysData* BSStripPSysData::DeletingDtor(unsigned int flags /* src: GUESS 
 
 // sub_140fbd180  name: BSStripPSysData::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140fbd180: BSStripPSysData::CreateClone
-void* BSStripPSysData::CreateClone_140fbd180(NiCloningProcess* a2) {
+void* BSStripPSysData::CreateClone_140fbd180(NiCloningProcess* cloningProcess /* src: GUESS (high) */) {
     SKD_FN(140fbd180);
     BSStripPSysData_140fbd180* self = (BSStripPSysData_140fbd180*)this;
     TagScope tag(0x42);
 
     BSStripPSysData_140fbd180* clone = new BSStripPSysData_140fbd180();
-    ((NiPSysData*)self)->CopyMembers((NiPSysData*)clone, a2);
+    ((NiPSysData*)self)->CopyMembers((NiPSysData*)clone, cloningProcess);
 
     clone->unkBC = self->unkBC;
     clone->unkB0 = self->unkB0;
@@ -491,46 +491,46 @@ void BSStripPSysData::InitializePoint(unsigned short strip /* src: GUESS (medium
 }
 
 // sub_140fbe0f0  name: BSStripPSysData::GetTexCoordDelta  // src: FO4_PDB (order: between 140fbd9e0 and 140fbe2b0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 40, here 40)
-// Computes 1.0f / (float(entry.count) - 1.0f) for the 0x28-byte entry at index a2 in *(a1 + 0xA8).
-float BSStripPSysData::GetTexCoordDelta(uint16_t a2) {
+// Computes 1.0f / (float(entry.count) - 1.0f) for the 0x28-byte entry at index entryIndex in *(a1 + 0xA8).
+float BSStripPSysData::GetTexCoordDelta(uint16_t entryIndex /* src: GUESS (high) */) {
     SKD_FN(140fbe0f0);
     uintptr_t table = (uintptr_t)this->stripData;
-    int val = ((Struct_BSStripPSysData_stripData_el*)table)[(uintptr_t)a2].unk0C;
+    int val = ((Struct_BSStripPSysData_stripData_el*)table)[(uintptr_t)entryIndex].unk0C;
     return 1.0f / ((float)val - 1.0f);
 }
 
 // sub_140fbe1b0  name: BSStripPSysData::GetPointColor  // src: FO4_PDB (?GetPointColor@BSStripPSysData@@QEBAPEBVNiColorA@@GG@Z, matched within its source file (tools: small pool), confidence: medium: score 12.6, gap 7.2)
-// sub_140fbe1b0: returns element transform/vector at [a1+0xA8][a2][a3]+0x9C, or default DAT_1420ceed0
-void* BSStripPSysData::GetPointColor(uint16_t a2, uint16_t a3) {
+// sub_140fbe1b0: returns element transform/vector at [a1+0xA8][outerIndex][innerIndex]+0x9C, or default DAT_1420ceed0
+void* BSStripPSysData::GetPointColor(uint16_t outerIndex /* src: GUESS (medium) */, uint16_t innerIndex /* src: GUESS (medium) */) {
     SKD_FN(140fbe1b0);
     Obj* emitterData /* src: GUESS (medium) */ = (Obj*)this;
     if (emitterData->check)
-        return &emitterData->outer[a2].inner[a3].val;
+        return &emitterData->outer[outerIndex].inner[innerIndex].val;
     return NiColorA_WHITE;
 }
 
 // sub_140fbe1f0  name: BSStripPSysData::LookupIndexed2DFloat  // src: GUESS (confidence: low) (double-indexed table read via pointer at +0xA8, row stride 0x28, element stride 0xB8; no class ident)
 // Indexed 2D table float lookup at offset +0xA8 (stride 0x28 -> stride 0xB8 + 0xAC).
-float BSStripPSysData::LookupIndexed2DFloat(uint16_t a2, uint16_t a3) {
+float BSStripPSysData::LookupIndexed2DFloat(uint16_t rowIndex /* src: GUESS (medium) */, uint16_t columnIndex /* src: GUESS (medium) */) {
     SKD_FN(140fbe1f0);
     char* base = (char*)(this->stripData);
-    char* row = ((Struct_BSStripPSysData_stripData_el*)base)[a2].unk00;
-    return ((Struct_140fbe1f0_row_el*)row)[a3].unkAC;
+    char* row = ((Struct_BSStripPSysData_stripData_el*)base)[rowIndex].unk00;
+    return ((Struct_140fbe1f0_row_el*)row)[columnIndex].unkAC;
 }
 
-// sub_140fbe250  name: BSStripPSysData::GetSubItemPtr  // src: GUESS (confidence: low) (indexes a1+0xA8 array by a2, then offsets items by a3*0xB8+0xC; a pure accessor)
+// sub_140fbe250  name: BSStripPSysData::GetSubItemPtr  // src: GUESS (confidence: low) (indexes a1+0xA8 array by rowIndex, then offsets items by columnIndex*0xB8+0xC; a pure accessor)
 // Computes the address of a sub-element (+0xC) within a 2D array structure at a1 + 0xA8.
-void* BSStripPSysData::GetSubItemPtr(uint16_t a2, uint16_t a3) {
+void* BSStripPSysData::GetSubItemPtr(uint16_t rowIndex /* src: GUESS (medium) */, uint16_t columnIndex /* src: GUESS (medium) */) {
     SKD_FN(140fbe250);
     OuterEntry* entries = (OuterEntry*)(this->stripData);
-    return entries[a2].items + (size_t)a3 * sizeof(SubItem) + 0xC;
+    return entries[rowIndex].items + (size_t)columnIndex * sizeof(SubItem) + 0xC;
 }
 
 // sub_140fbe280  name: BSStripPSysData::GetRibbonStripSegment  // src: GUESS (confidence: low) (two-level table lookup by two indices, returns sub-element; sole caller is BuildRibbonStripGeometry)
 // sub_140fbe280: returns pointer to sub-element at (index2 * 0xB8 + 0x78) within array entry at (index1 * 0x28).
-void* BSStripPSysData::GetRibbonStripSegment(uint16_t a2, uint16_t a3) {
+void* BSStripPSysData::GetRibbonStripSegment(uint16_t rowIndex /* src: GUESS (medium) */, uint16_t columnIndex /* src: GUESS (medium) */) {
     SKD_FN(140fbe280);
     char* table = (char*)(this->stripData);
-    char* row = ((Struct_BSStripPSysData_stripData_el*)table)[(uint64_t)a2].unk00;
-    return (char*)&((Struct_140fbe280_row_el*)row)[(uint64_t)a3].unk78[0];
+    char* row = ((Struct_BSStripPSysData_stripData_el*)table)[(uint64_t)rowIndex].unk00;
+    return (char*)&((Struct_140fbe280_row_el*)row)[(uint64_t)columnIndex].unk78[0];
 }

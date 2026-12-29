@@ -85,17 +85,17 @@ long long* BGSFootstep::Construct() {
 void BGSFootstep::InitializeData() {
     SKD_FN(14031c770);
     // ONE retail object [rsp+0x20..0x50): a temporary BGSFootstep {TESForm base, formType at +0x1a (retail
-    // 0x14031c77e: mov byte [rsp+0x3a],0x6e), member at +0x20}; v2 / v3 were stand-alone locals, so the form type
+    // 0x14031c77e: mov byte [rsp+0x3a],0x6e), member at +0x20}; v2 / tagBlock were stand-alone locals, so the form type
     // store was dead and sub_1401e3350 saw the base constructor's type
     alignas(16) unsigned char rec1[0x30];
     long long(&footstep)[4] = *reinterpret_cast<long long(*)[4]>(rec1);
     char& formType = *(char*)&((Struct_14031c770_rec1*)rec1)->unk1A;
-    __m128i& v3 = *(__m128i*)&((Struct_14031c770_rec1*)rec1)->unk20[0];
+    __m128i& tagBlock = *(__m128i*)&((Struct_14031c770_rec1*)rec1)->unk20[0];
     ((TESForm*)footstep)->Construct();
     formType = 0x6e;
     footstep[0] = (long long)BGSFootstep_vftable;
-    v3 = _mm_setzero_si128();
-    BSFixedString_Release((clib::BSFixedString*)&v3);
+    tagBlock = _mm_setzero_si128();
+    BSFixedString_Release((clib::BSFixedString*)&tagBlock);
     ((TESForm*)footstep)->Destruct();
 }
 
@@ -191,11 +191,11 @@ long long BGSFootstep::InitItemImpl_14031ca20() {
 
 // sub_14031cac0  name: BGSFootstep::~BGSFootstep  // src: COMMONLIB (vtable slot 0x0: ~BGSFootstep() override)
 // sub_14031cac0: calls sub_140eb1100(self+0x20), sub_1401e3350(self), and optionally sub_1415a743c(self, 0x30) when flag bit 0 is set; returns self.
-BGSFootstep* BGSFootstep::DeletingDtor(unsigned int a2) {
+BGSFootstep* BGSFootstep::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14031cac0);
     BSFixedString_Release(&this->tag);
     this->Destruct();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x30u);
     return this;
 }

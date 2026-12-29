@@ -391,7 +391,7 @@ bool BGSPerk::Load(TESFile* mod) {
 // sub_140397640 -- dispatch over the child list at self+0x60 (count self+0x70): children whose
 // (kind+1) equals param3 get vtbl[0x58/8](child, arg); those equal to param4 get vtbl[0x50/8].
 // Then build a 0x18-byte record {arg, self, param4} and forward it to sub_140398820/sub_1403985e0.
-void BGSPerk::ApplyPerk(Actor* arg /* src: GUESS (medium) */, unsigned char p3 /* src: GUESS (low) */, unsigned char p4 /* src: GUESS (low) */) {
+void BGSPerk::ApplyPerk(Actor* arg /* src: GUESS (medium) */, unsigned char removeKind /* src: GUESS (low) */, unsigned char applyKind /* src: GUESS (low) */) {
     SKD_FN(140397640);
     unsigned int n = this->perkEntries.size;  // src: GUESS (medium)
     if (n != 0) {
@@ -401,9 +401,9 @@ void BGSPerk::ApplyPerk(Actor* arg /* src: GUESS (medium) */, unsigned char p3 /
             Struct_140397640_entry* entry = (Struct_140397640_entry*)*it;  // src: GUESS (medium)
             if (entry != nullptr) {
                 unsigned int kind = (unsigned int)(entry->unk08) + 1u;  // BGSPerkEntry rank (+8); retail +0x48 movzx edx, byte ptr [rcx+8]
-                if (kind == (unsigned int)p3) {
+                if (kind == (unsigned int)removeKind) {
                     ((void (*)(void*, void*))(*(const BGSPerkEntry_vtbl**)entry)->RemovePerkEntry)(entry, arg);  // class: RECORDED (memory, call not seen)
-                } else if (kind == (unsigned int)p4) {
+                } else if (kind == (unsigned int)applyKind) {
                     ((BGSPerkEntry*)entry)->ApplyPerkEntry(arg);
                 }
             }
@@ -413,10 +413,10 @@ void BGSPerk::ApplyPerk(Actor* arg /* src: GUESS (medium) */, unsigned char p3 /
         void* a;
         char* b;
         unsigned char c;
-    } rec;  // src: GUESS (medium) deferred-update record {arg, this, p4}
+    } rec;  // src: GUESS (medium) deferred-update record {arg, this, applyKind}
     rec.a = arg;
     rec.b = (char*)this;
-    rec.c = p4;
+    rec.c = applyKind;
     BSTEventSource* owner = (BSTEventSource*)GetSingleton_98820();  // src: GUESS (medium) singleton owner for deferred queue
     owner->Notify(&rec);
 }

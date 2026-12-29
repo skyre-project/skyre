@@ -116,6 +116,7 @@ struct SectionRecord {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint64_t** sub_140eb5ec0(
     Archive* self /* src: GUESS (high) */,
     unsigned int numHashes /* src: GUESS (medium) */,
@@ -153,16 +154,16 @@ extern "C" uint64_t** sub_140eb5ec0(
                 int32_t flags = entry->dc;  // src: GUESS (medium)
                 uint8_t archBit = (self->archiveFlags >> 3) & 1;  // src: GUESS (low)
                 if (((uint32_t)flags >> 31) == archBit && (flags & 0x7FFFFFFF) != 0) {
-                    uint8_t b3 = hashPrefix->unk03;  // src: GUESS (medium)
-                    if ((b3 & 0x7F) != 0x2A) {
-                        uint32_t v22 = hashPrefix->unk04;  // src: GUESS (low)
-                        if (v22 < entry->d4)
+                    uint8_t prefixClass = hashPrefix->unk03;  // src: GUESS (medium)
+                    if ((prefixClass & 0x7F) != 0x2A) {
+                        uint32_t prefixWord = hashPrefix->unk04;  // src: GUESS (low)
+                        if (prefixWord < entry->d4)
                             break;
-                        if (v22 > entry->d4 || (const uint8_t)hashPrefix->unk02 != entry->b2)
+                        if (prefixWord > entry->d4 || (const uint8_t)hashPrefix->unk02 != entry->b2)
                             goto next_iter;
                     }
                     uint8_t entryMask = ((entry->b0 >> 6) & 2) + ((entry->b3 >> 5) & 4) + (entry->b1 >> 7);  // src: GUESS (low)
-                    uint8_t queryMask = (((const uint8_t)hashPrefix->unk00 >> 6) & 2) + ((b3 >> 5) & 4) + ((const uint8_t)hashPrefix->unk01 >> 7);  // src: GUESS (low)
+                    uint8_t queryMask = (((const uint8_t)hashPrefix->unk00 >> 6) & 2) + ((prefixClass >> 5) & 4) + ((const uint8_t)hashPrefix->unk01 >> 7);  // src: GUESS (low)
                     if (queryMask == entryMask) {
                         if (numHashes) {
                             unsigned int lo = 0;  // src: GUESS (low)

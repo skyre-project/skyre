@@ -55,6 +55,7 @@ __forceinline void relRef(NiRefObject* obj /* src: GUESS (high) */) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_14120a2a0(Struct_141204a20* self /* src: GUESS (medium) */, Struct_1411b6b80* ctorArg /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, Struct_14120a2a0_objPtr* objPtr /* src: GUESS (medium) */) {
     Opaque_14120a2a0_h2* hold = (Opaque_14120a2a0_h2*)objPtr->unk00;  // src: GUESS (medium)
     if (hold) _InterlockedIncrement((volatile long*)&((BSPathingDoor*)hold)->_refCount);
@@ -64,12 +65,12 @@ extern "C" unsigned sub_14120a2a0(Struct_141204a20* self /* src: GUESS (medium) 
     unsigned idx = BSTArrayBase_AddUninitialized(&self->unk80, &f, arr->unk00 & 0x7fffffffu, 0x38);  // src: GUESS (medium)
     f.vt = vtbl_1417e1408;
     if (idx != 0xffffffffu) {
-        Opaque_14120a2a0_h2* h2 = hold;  // src: GUESS (medium)
-        if (h2) _InterlockedIncrement((volatile long*)&((BSPathingDoor*)h2)->_refCount);
+        Opaque_14120a2a0_h2* holdCopy = hold;  // src: GUESS (medium)
+        if (holdCopy) _InterlockedIncrement((volatile long*)&((BSPathingDoor*)holdCopy)->_refCount);
         float v[3] = {x, y, z};  // src: GUESS (medium)
         char* base = ((int)arr->unk00 >= 0) ? (char*)arr->unk08 : (char*)&arr->unk08;  // src: GUESS (medium)
-        BSVirtualPathingNode_ctor_03890((char*)&((Struct_1404fae40_a0_el*)base)[idx], ctorArg, (const NiPoint3*)v, &h2);
-        relRef((NiRefObject*)h2);
+        BSVirtualPathingNode_ctor_03890((char*)&((Struct_1404fae40_a0_el*)base)[idx], ctorArg, (const NiPoint3*)v, &holdCopy);
+        relRef((NiRefObject*)holdCopy);
     }
     relRef((NiRefObject*)hold);
     return idx;

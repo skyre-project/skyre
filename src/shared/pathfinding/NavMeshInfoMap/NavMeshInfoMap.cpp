@@ -797,13 +797,13 @@ void NavMeshInfoMap::InitItemImpl() {
 // sub_1404c4e10  name: NavMeshInfoMap::GetNavMeshInfoFixID  // src: COMMONLIB (vtable slot 0x1: BSNavmeshInfo* GetNavMeshInfoFixID(std::uint32_t a_id) override)
 // sub_1404c4e10: lock a1+0xC0, look up key in hash table at a1+0x88, return mapped value or 0, unlock on exit.
 // locals: src: GUESS (confidence: medium) (named from their use)
-long long NavMeshInfoMap::GetNavMeshInfoFixID_1404c4e10(unsigned a2) {
+long long NavMeshInfoMap::GetNavMeshInfoFixID_1404c4e10(unsigned formId /* src: GUESS (medium) */) {
     SKD_FN(1404c4e10);
     Struct_1404c4e10_a1* infoMap = (Struct_1404c4e10_a1*)this;
     char* unkC0 = (char*)&infoMap->unkC0;
     LockRelease g(unkC0);
     BSReadWriteLock_LockForRead((unsigned*)unkC0);
-    unsigned compiledId = a2;  // src: GUESS (confidence: medium)
+    unsigned compiledId = formId;  // src: GUESS (confidence: medium)
     TESFile* file = TESForm_GetFile((char*)infoMap - 0x20, -1);
     TESForm_AddCompileIndex(&compiledId, file);
     unsigned long long unk08 = 0;
@@ -852,19 +852,20 @@ long long NavMeshInfoMap::GetNavmeshInfo_1404c4ed0(unsigned int key /* src: GUES
 }
 
 // sub_1404c5190  name: NavMeshInfoMap::BuildListOfConnectedInfos  // src: COMMONLIB (vtable slot 0x4: void BuildListOfConnectedInfos(const BSNavmeshInfo* a_info, BSTArray<BSNavmeshInfo*>& a_results) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404c5190: collects matching entries from a scatter table into an output BSTArray under lock
 void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* name src: FO4_PDB */, void* a3__p) {
     SKD_FN(1404c5190);
-    NavMeshInfoMap* a1 = this;
-    ArrayObj* a3 = (ArrayObj*)a3__p;
-    LockGuard_1404c5190 lock((unsigned*)&a1->ckNavMeshInfoMap.free);
+    NavMeshInfoMap* mapOwner = this;
+    ArrayObj* results = (ArrayObj*)a3__p;
+    LockGuard_1404c5190 lock((unsigned*)&mapOwner->ckNavMeshInfoMap.free);
 
     PathingCell* s = (PathingCell*)((Struct_1404c5190_apNavMeshInfo*)apNavMeshInfo)->unk38;
     TESForm* sub = (TESForm*)PathingCell_GetWorldSpace((char*)s);
     s = (PathingCell*)((Struct_1404c5190_apNavMeshInfo*)apNavMeshInfo)->unk38;
     if (!sub) {
         TESObjectCELL* rec = (TESObjectCELL*)PathingCell_GetCell((char*)s);
-        ArrayObj* list = (ArrayObj*)NavMeshInfoMap_FindNavMeshInfoForInteriorCell((char*)a1 - 0x20, rec);
+        ArrayObj* list = (ArrayObj*)NavMeshInfoMap_FindNavMeshInfoForInteriorCell((char*)mapOwner - 0x20, rec);
         if (list && list->size) {
             size_t off = 0;
             size_t rem = list->size;
@@ -885,10 +886,10 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
                     }
                     {
                         IAllocatorFunctor_1404c5190 func;
-                        FunctorGuard fg(&func, a3);
-                        unsigned pos = BSTArrayBase_AddUninitialized(&a3->size, &func, a3->cap, 8);
+                        FunctorGuard fg(&func, results);
+                        unsigned pos = BSTArrayBase_AddUninitialized(&results->size, &func, results->cap, 8);
                         if (pos != 0xFFFFFFFFu) {
-                            a3->data[pos] = *(void**)((char*)base + off);
+                            results->data[pos] = *(void**)((char*)base + off);
                         }
                     }
                 }
@@ -903,9 +904,9 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
 
         Struct_1404c5190_cur* cur = nullptr;
         char* end = nullptr;
-        char* table = (char*)(((Struct_1404c5190_a1_2*)a1)->unkB8);
+        char* table = (char*)(((Struct_1404c5190_a1_2*)mapOwner)->unkB8);
         if (table) {
-            end = table + 0x18ULL * (((Struct_1404c5190_a1_2*)a1)->unk9C);
+            end = table + 0x18ULL * (((Struct_1404c5190_a1_2*)mapOwner)->unk9C);
             bool found = false;
             cur = (Struct_1404c5190_cur*)table;
             do {
@@ -919,17 +920,17 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
         }
 
         while (1) {
-            char* tbl = (char*)(((Struct_1404c5190_a1_2*)a1)->unkB8);
-            char* tblEnd = tbl ? (tbl + 0x18ULL * (((Struct_1404c5190_a1_2*)a1)->unk9C)) : nullptr;
+            char* tbl = (char*)(((Struct_1404c5190_a1_2*)mapOwner)->unkB8);
+            char* tblEnd = tbl ? (tbl + 0x18ULL * (((Struct_1404c5190_a1_2*)mapOwner)->unk9C)) : nullptr;
             if ((char*)cur == tblEnd)
                 break;
 
             ArrayObj* list = nullptr;
             unsigned hash = 0;
             BSCRC32_CRC_8Bytes(&hash, 0);
-            char* tbl2 = (char*)(((Struct_1404c5190_a1_2*)a1)->unkB8);
+            char* tbl2 = (char*)(((Struct_1404c5190_a1_2*)mapOwner)->unkB8);
             if (tbl2) {
-                unsigned mask = (((Struct_1404c5190_a1_2*)a1)->unk9C) - 1;
+                unsigned mask = (((Struct_1404c5190_a1_2*)mapOwner)->unk9C) - 1;
                 Struct_1404c5190_slot* slot = (Struct_1404c5190_slot*)(tbl2 + 0x18ULL * (hash & mask));
                 if (slot->unk10 != 0) {
                     while (1) {
@@ -938,7 +939,7 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
                             break;
                         }
                         slot = (Struct_1404c5190_slot*)slot->unk10;
-                        if ((uint64_t*)slot == (uint64_t*)a1->infoMap.entries)
+                        if ((uint64_t*)slot == (uint64_t*)mapOwner->infoMap.entries)
                             break;
                     }
                 }
@@ -964,10 +965,10 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
                         }
                         {
                             IAllocatorFunctor_1404c5190 func2;
-                            FunctorGuard fg2(&func2, a3);
-                            unsigned pos = BSTArrayBase_AddUninitialized(&a3->size, &func2, a3->cap, 8);
+                            FunctorGuard fg2(&func2, results);
+                            unsigned pos = BSTArrayBase_AddUninitialized(&results->size, &func2, results->cap, 8);
                             if (pos != 0xFFFFFFFFu) {
-                                a3->data[pos] = *(void**)((char*)base + off);
+                                results->data[pos] = *(void**)((char*)base + off);
                             }
                         }
                     }
@@ -1066,7 +1067,7 @@ __int64 NavMeshInfoMap::GetAllNavMeshInfo_1404c4ff0(clib::BSTArray<void>* result
 
 // sub_1404c5510  name: NavMeshInfoMap::ForEach  // src: COMMONLIB (vtable slot 0x5: void ForEach(IVisitor* a_visitor) override)
 // sub_1404c5510: iterate scatter table at +0x68 under read lock at +0xC0, invoking visitor vfunc +0x8 on each value
-void NavMeshInfoMap::ForEach_1404c5510(void* a2) {
+void NavMeshInfoMap::ForEach_1404c5510(void* visitor /* src: GUESS (high) */) {
     SKD_FN(1404c5510);
     ReadLockGuard guard((unsigned*)&this->ckNavMeshInfoMap.free);
 
@@ -1091,7 +1092,7 @@ void NavMeshInfoMap::ForEach_1404c5510(void* a2) {
 
     while (cur != MakeEnd(this).cur && status == 1) {
         Opaque_1404c5510_val* val = (Opaque_1404c5510_val*)(cur ? cur->val : 0);
-        status = (*(int (**)(void*, void*))(*(char**)a2 + 8))(a2, val);
+        status = (*(int (**)(void*, void*))(*(char**)visitor + 8))(visitor, val);
         do {
             ++cur;
         } while (cur < end && !cur->next);

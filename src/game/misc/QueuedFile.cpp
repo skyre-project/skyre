@@ -229,10 +229,10 @@ long long QueuedFile::Cancel(int previousState /* src: GUESS (medium) */, Opaque
 
 // sub_140fc80c0  name: QueuedFile::~QueuedFile  // src: COMMONLIB (vtable slot 0x0: ~QueuedFile() override)
 // sub_140fc80c0: scalar deleting destructor (base dtor, then sized free if flags&1), returns this
-QueuedFile* QueuedFile::DeletingDtor(unsigned int a2) {
+QueuedFile* QueuedFile::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fc80c0);
     QueuedFile_dtor_c79a0(this);
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x38);
     return this;
 }

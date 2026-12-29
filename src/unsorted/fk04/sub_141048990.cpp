@@ -41,6 +41,7 @@ struct Holder {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141048990(Struct_141048990_self* self, int index, Entry60* out) {
     Holder* h = (Holder*)self->unkB8;
     ptrdiff_t idx = index;
@@ -48,11 +49,11 @@ extern "C" bool sub_141048990(Struct_141048990_self* self, int index, Entry60* o
     if (h) {
         src = &h->entries[idx];
     } else {
-        Holder* h2 = (Holder*)self->unkB0;
-        if (!h2) {
+        Holder* fallback = (Holder*)self->unkB0;
+        if (!fallback) {
             return false;
         }
-        src = &h2->entries[idx];
+        src = &fallback->entries[idx];
     }
     out->v0 = src->v0;
     out->d10 = src->d10;

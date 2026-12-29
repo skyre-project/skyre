@@ -134,11 +134,11 @@ struct TagScope_14109f1a0 {
 }
 
 // sub_1407695f0  name: bhkMouseSpringAction::~bhkMouseSpringAction  // src: COMMONLIB (vtable slot 0x0: ~bhkMouseSpringAction() override)
-// sub_1407695f0: calls sub_14109f160, conditionally sub_1415a743c(a1, 0x20) when bit0 of a2 is set; returns a1.
-bhkMouseSpringAction* bhkMouseSpringAction::DeletingDtor_1407695f0(unsigned int a2) {
+// sub_1407695f0: calls sub_14109f160, conditionally sub_1415a743c(a1, 0x20) when bit0 of deleteFlags is set; returns a1.
+bhkMouseSpringAction* bhkMouseSpringAction::DeletingDtor_1407695f0(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407695f0);
     bhkMouseSpringAction_dtor_9f160(this);
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x20);
     return this;
 }

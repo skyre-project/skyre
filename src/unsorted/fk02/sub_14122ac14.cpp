@@ -4,6 +4,6 @@
 struct Opaque_14122ac14_a1;
 extern "C" void* MovementAgentPathFollowerVirtual_dtor_2ac30(void* a1, char a2);  // 14122ac30
 
-extern "C" MovementAgentPathFollowerVirtual* sub_14122ac14(Opaque_14122ac14_a1* a1, char a2) {
-    return (MovementAgentPathFollowerVirtual*)MovementAgentPathFollowerVirtual_dtor_2ac30((char*)a1 - 0x28, a2);
+extern "C" MovementAgentPathFollowerVirtual* sub_14122ac14(Opaque_14122ac14_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return (MovementAgentPathFollowerVirtual*)MovementAgentPathFollowerVirtual_dtor_2ac30((char*)subobject - 0x28, deleteFlags);
 }

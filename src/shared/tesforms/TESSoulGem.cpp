@@ -249,9 +249,9 @@ void* TESSoulGem::GetSoulLevelName(int index) {
 // sub_14028ef80  name: TESSoulGem::GetSoulLevelValue  // src: FO4_PDB (TESSoulGem::GetSoulLevelValue, Diaphora partial match (Same rare KOKA hash, ratio 0.740), agrees with candidate rank 1)
 // sub_14028ef80: switch on 1..5 returning one of five 32-bit globals (or 0).
 // static
-uint32_t TESSoulGem::GetSoulLevelValue(int a1) {
+uint32_t TESSoulGem::GetSoulLevelValue(int soulRank /* src: GUESS (high) */) {
     SKD_FN(14028ef80);
-    switch (a1) {
+    switch (soulRank) {
     case 1:
         return iSoulLevelValuePetty;
     case 2:

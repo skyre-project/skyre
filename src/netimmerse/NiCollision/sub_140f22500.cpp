@@ -12,7 +12,7 @@ extern "C" void sub_140f24be0(float f, NiCollisionTarget* a2, NiCollisionTarget*
 extern "C" void NiCollisionData_CreateWorldVertices(void* self);  // 140f23900
 extern "C" void NiCollisionData_UpdateWorldVertices(void* self);  // 140f23910
 
-extern "C" void sub_140f22500(float f, NiCollisionTarget* collA /* src: GUESS (low) */, NiCollisionTarget* collB /* src: GUESS (low) */, Opaque_140f22500_a4* a4 /* src: GUESS (low) unused */, NiCollisionContactRecord* a5 /* src: GUESS (low) */, Opaque_140f22500_a6* a6 /* src: GUESS (low) */) {
+extern "C" void sub_140f22500(float f, NiCollisionTarget* collA /* src: GUESS (low) */, NiCollisionTarget* collB /* src: GUESS (low) */, Opaque_140f22500_a4* a4 /* src: GUESS (low) unused */, NiCollisionContactRecord* contactRecord /* src: GUESS (low) */, Opaque_140f22500_a6* extraState /* src: GUESS (low) */) {
     CollisionPairContext* shapeA = collA->listNode;  // src: GUESS (medium) sub-object at +0x40
     CollisionPairContext* shapeB = collB->listNode;  // src: GUESS (medium) sub-object at +0x40
     // Lazily initialise each shape if its +0x60 slot is still empty.
@@ -20,5 +20,5 @@ extern "C" void sub_140f22500(float f, NiCollisionTarget* collA /* src: GUESS (l
     if (!shapeB->worldVertices) NiCollisionData_CreateWorldVertices(shapeB);
     NiCollisionData_UpdateWorldVertices(shapeA);
     NiCollisionData_UpdateWorldVertices(shapeB);
-    sub_140f24be0(f, collA, collB, true, a5, a6);
+    sub_140f24be0(f, collA, collB, true, contactRecord, extraState);
 }

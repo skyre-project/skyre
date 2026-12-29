@@ -195,7 +195,7 @@ struct ShadowSceneNode : public NiNode {
     SKD_METHOD unsigned* UpdateRoomAndPortalVisibility(BSMultiBoundRoom* start, BSCullingProcess* process, Struct_140fe6d90* viewPlanes, char forgetsOutside, char takesAll); // sub_1415100b0
     SKD_METHOD char* BuildSharedCompoundFrustum(BSCullingProcess* scene, BSPortal* cell); // sub_141510940
     SKD_METHOD void SetPortalGraph(BSPortalGraph* ctx); // sub_141511980
-    SKD_METHOD ShadowSceneNode* DeletingDtor(unsigned int a2);       // sub_141514280
+    SKD_METHOD ShadowSceneNode* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141514280
     SKD_METHOD ShadowSceneNode* Construct(unsigned a2, unsigned a3, unsigned a4, unsigned a5, unsigned a6, unsigned a7);           // sub_14150ba50
     SKD_METHOD void RemoveLight(unsigned long long* ref /* src: GUESS (medium) */);           // sub_14150d120
     SKD_METHOD void ProcessQueuedRemovals(void* light__p); // sub_14150dbf0

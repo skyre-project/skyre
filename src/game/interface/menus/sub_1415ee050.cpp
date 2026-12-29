@@ -102,6 +102,7 @@ extern "C" char vtbl_141b58240[];
 extern "C" char DAT_1420db8b0[];
 
 // Page-slot list is a vector<int> (see sub_14012fcf0 = vector<int>::insert).
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415ee050(char** mgr /* src: GUESS (low) */, int pageId /* src: GUESS (medium) */, Struct_1415ee050_args* args /* src: GUESS (low) */, bool forceReset /* src: GUESS (low) */) {
     int prevPage = 11;  // src: GUESS (medium)
     ptrdiff_t entryCount = (mgr[1] - mgr[0]) >> 2;  // src: GUESS (medium)
@@ -166,15 +167,15 @@ extern "C" void sub_1415ee050(char** mgr /* src: GUESS (low) */, int pageId /* s
         }
         case 0:
             if (prevPage == 1) {
-                Struct_1415ee050_p5* p6 = (Struct_1415ee050_p5*)mgr[6];  // src: GUESS (low)
-                void (*vfn)(char*) = (*(void (**)(char*))((void**)p6->unk00 + 1));
-                if ((char*)p6->unk00 == vtbl_141b58240) {
+                Struct_1415ee050_p5* detailPage = (Struct_1415ee050_p5*)mgr[6];  // src: GUESS (low)
+                void (*vfn)(char*) = (*(void (**)(char*))((void**)detailPage->unk00 + 1));
+                if ((char*)detailPage->unk00 == vtbl_141b58240) {
                     size_t off = 0;  // src: GUESS (low)
                     size_t cnt = 4;  // src: GUESS (low)
                     do {
-                        Struct_1415ee050_elem* elem = (Struct_1415ee050_elem*)*(char**)((char*)p6->unk70 + off);  // src: GUESS (low)
+                        Struct_1415ee050_elem* elem = (Struct_1415ee050_elem*)*(char**)((char*)detailPage->unk70 + off);  // src: GUESS (low)
                         ClearOwnedElementVector((char**)&elem->unk78);
-                        elem = (Struct_1415ee050_elem*)*(char**)((char*)p6->unk70 + off);
+                        elem = (Struct_1415ee050_elem*)*(char**)((char*)detailPage->unk70 + off);
                         (*(void (**)(char*, unsigned int))(*(void***)elem + 6))((char*)elem, 0);
                         off += 8;
                         --cnt;
@@ -183,7 +184,7 @@ extern "C" void sub_1415ee050(char** mgr /* src: GUESS (low) */, int pageId /* s
                     mgr[14] = mgr[3];
                     break;
                 }
-                vfn((char*)p6);
+                vfn((char*)detailPage);
             }
             mgr[1] = mgr[0];
             mgr[14] = mgr[3];
@@ -194,15 +195,15 @@ extern "C" void sub_1415ee050(char** mgr /* src: GUESS (low) */, int pageId /* s
             mgr[14] = mgr[8];
             break;
         case 5: {
-            Struct_1415ee050_p5* p5 = (Struct_1415ee050_p5*)mgr[5];  // src: GUESS (low)
-            p5->unkA0 = 1;
+            Struct_1415ee050_p5* loadingPage = (Struct_1415ee050_p5*)mgr[5];  // src: GUESS (low)
+            loadingPage->unkA0 = 1;
             float f = ((Struct_1415ee050_DAT_1420db8b0*)g_MenuManager_UpdateViewportLayout_vector_6)->unk08 + 1.0f;  // src: GUESS (low)
-            (*(uint64_t*)&p5->unk0C) = 0;
-            p5->unk14 = 0x45700000;
-            p5->unk18 = f * 2160.0f;
+            (*(uint64_t*)&loadingPage->unk0C) = 0;
+            loadingPage->unk14 = 0x45700000;
+            loadingPage->unk18 = f * 2160.0f;
             sub_1415c1c10(22);
-            p5->unkA1 = 0;
-            Struct_1415ee050_str* str = (Struct_1415ee050_str*)&p5->unk68;  // src: GUESS (low)
+            loadingPage->unkA1 = 0;
+            Struct_1415ee050_str* str = (Struct_1415ee050_str*)&loadingPage->unk68;  // src: GUESS (low)
             str->unk30 = 0;
             uint64_t cap = str->unk18;  // src: GUESS (low)
             str->unk10 = 0;

@@ -874,10 +874,10 @@ extern "C" char bhkRigidBody_SetMotionType(bhkRefObject* self, int v);  // 14105
 // sub_141048b60  name: bhkWorld::bhkWorld  // src: LE_MAP (??0bhkWorld@@QAE@ABUbhkWorldCinfo@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_141048b60 -- bhkWorld-style constructor (large object, member containers, alloc-tag 0x30 scope).
 // Members are modelled as in-place sub-objects so the EH unwind chain / per-call nops match.
-bhkWorld* bhkWorld::Construct(char* a2) {
+bhkWorld* bhkWorld::Construct(char* worldCinfo /* src: GUESS (medium) */) {
     SKD_FN(141048b60);
     __assume((char*)this);
-    new ((char*)this) World(a2);
+    new ((char*)this) World(worldCinfo);
     return this;
 }
 
@@ -1018,6 +1018,7 @@ char bhkWorld::HasActiveItems() {
 }
 
 // sub_14104c2f0  name: bhkWorld::AddObjects  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x35 of bhkWorld; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a 0x30-byte visit-context on the stack and dispatches it to up to two visitor callbacks; returns 1 on success, 0 on early reject.
 char bhkWorld::AddObjects(NiAVObject* object /* src: GUESS (medium) */, char visitFlag /* src: GUESS (low) */, unsigned char value /* src: GUESS (low) */, int extra /* src: GUESS (low) */, char skipCheck /* src: GUESS (medium) */) {
     SKD_FN(14104c2f0);
@@ -1047,9 +1048,9 @@ char bhkWorld::AddObjects(NiAVObject* object /* src: GUESS (medium) */, char vis
     ctx.d = collisionValue;
     ctx.e = extra;
     ctx.g = 1;
-    VisitFn cb2 = g_bhkWorld_ptr;  // src: GUESS (medium)
-    if (cb2)
-        bhkWorld_DoObjectRec((long long*)object, (long long)&ctx, cb2);
+    VisitFn finalVisitor = g_bhkWorld_ptr;  // src: GUESS (medium)
+    if (finalVisitor)
+        bhkWorld_DoObjectRec((long long*)object, (long long)&ctx, finalVisitor);
     return 1;
 }
 
@@ -1387,14 +1388,14 @@ void bhkWorld::AdjustRefCount(char increment /* src: GUESS (high) */) {
 }
 
 // sub_141051590  name: bhkWorld::~bhkWorld  // src: COMMONLIB (vtable slot 0x0: ~bhkWorld() override)
-// sub_141051590: calls sub_141048e80((bhkWorld*)a1), then dispatches on a2 bits (0x1 / 0x4) to a1-based helpers; returns a1.
-bhkWorld* bhkWorld::DeletingDtor(unsigned int a2) {
+// sub_141051590: calls sub_141048e80((bhkWorld*)a1), then dispatches on deleteFlags bits (0x1 / 0x4) to a1-based helpers; returns a1.
+bhkWorld* bhkWorld::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141051590);
     try {
         this->Destruct();
-        if ((a2 & 1) == 0)
+        if ((deleteFlags & 1) == 0)
             return this;
-        if ((a2 & 4) != 0) {
+        if ((deleteFlags & 4) != 0) {
             crt_global_delete(this, 0xC710);
             return this;
         }
@@ -1574,39 +1575,40 @@ bool bhkWorld::EnableCollision(BSFadeNode* self, unsigned char value /* src: GUE
 }
 
 // sub_14104a040  name: bhkWorld::AddAction  // src: GUESS (confidence: medium) (called by both MoveToWorld variants; queues action when world is not stepping, else adds to hkpWorld)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14104a040: bhkWorld::AddAction (or deferred action queue + array push with world lock and TLS alloc tag 0x31)
 void bhkWorld::AddAction(void* a2__p) {
     SKD_FN(14104a040);
-    bhkSerializable* a1 = (bhkSerializable*)this;
-    Struct_14104a040_a2* a2 = (Struct_14104a040_a2*)a2__p;
-    bhkWorld* const self_ = (bhkWorld*)a1;
+    bhkSerializable* selfSerial = (bhkSerializable*)this;
+    Struct_14104a040_a2* actionObj = (Struct_14104a040_a2*)a2__p;
+    bhkWorld* const self_ = (bhkWorld*)selfSerial;
     TagScope_14104a040 tag(0x31);
-    hkpWorld* hkWorld = a1->GetWorld1();  // src: GUESS (confidence: medium)
+    hkpWorld* hkWorld = selfSerial->GetWorld1();  // src: GUESS (confidence: medium)
     if (hkWorld) {
-        WorldLockGuard lock((char*)a1);
+        WorldLockGuard lock((char*)selfSerial);
         if (self_->addBatchDepth > 0) {
             if (self_->pendingActionCount >= 0x64u) {
-                bhkWorld_AddBatchedEntitiesPartial((bhkWorld*)a1, 0, 0);
-                ((bhkWorld*)a1)->FlushPendingRemovals();
-                bhkWorld_AddBatchedActions((bhkWorld*)a1);
-                ((void (*)(void* self))bhkWorld_AddBatchedConstraints)(a1);
+                bhkWorld_AddBatchedEntitiesPartial((bhkWorld*)selfSerial, 0, 0);
+                ((bhkWorld*)selfSerial)->FlushPendingRemovals();
+                bhkWorld_AddBatchedActions((bhkWorld*)selfSerial);
+                ((void (*)(void* self))bhkWorld_AddBatchedConstraints)(selfSerial);
             }
-            ((hkReferencedObject*)a2)->AddReference();
+            ((hkReferencedObject*)actionObj)->AddReference();
             unsigned idx = self_->pendingActionCount;
-            *(char**)(((char*)a1) + idx * 8 + 0x20) = (char*)a2;
+            *(char**)(((char*)selfSerial) + idx * 8 + 0x20) = (char*)actionObj;
             ++self_->pendingActionCount;
         } else {
-            hkpWorld_addAction(hkWorld, (long long*)a2);
+            hkpWorld_addAction(hkWorld, (long long*)actionObj);
         }
-        if (a2) {
-            Struct_14104a040_v11* v11 = (Struct_14104a040_v11*)a2->unk20;
-            if (v11) {
+        if (actionObj) {
+            Struct_14104a040_v11* actionUpdater = (Struct_14104a040_v11*)actionObj->unk20;
+            if (actionUpdater) {
                 Struct_14104a040_arr* arr = (Struct_14104a040_arr*)&self_->updatingActions;  // src: GUESS (confidence: low) (read off the code: member bhkWorld)
                 AllocFunctor fn(((char*)arr));
                 unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_14104a040_arr_2*)arr)->unk10, &fn, arr->unk08, 8);
                 if (idx != 0xFFFFFFFFu) {
-                    *(char**)(*(char**)arr + (uintptr_t)idx * 8) = (char*)v11;
-                    _InterlockedIncrement((volatile long*)&v11->unk08);
+                    *(char**)(*(char**)arr + (uintptr_t)idx * 8) = (char*)actionUpdater;
+                    _InterlockedIncrement((volatile long*)&actionUpdater->unk08);
                 }
             }
         }
@@ -1614,6 +1616,7 @@ void bhkWorld::AddAction(void* a2__p) {
 }
 
 // sub_14104a6e0  name: bhkWorld::RemovePhantom  // src: GUESS (confidence: medium) (caller is bhkPhantom::RemoveFromCurrentWorld; sets flag 0x20 then appends the phantom to a deferred )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14104a6e0: virtual-gated lock + BSTArray append of a2 (or sub_140b56640 fallback); returns success flag.
 char bhkWorld::RemovePhantom(hkpWorldObject* entity /* src: GUESS (medium) */) {
     SKD_FN(14104a6e0);
@@ -1623,18 +1626,18 @@ char bhkWorld::RemovePhantom(hkpWorldObject* entity /* src: GUESS (medium) */) {
     hkpWorld* world = serializable->GetWorld1();  // src: GUESS (medium)
     if (!world || !entity)
         return result;
-    // splitlocal_fix: retail stack record rsp+0x38..0x44 {v15 +0x0, v16 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x38..0x44 {lockWorldRef +0x0, lockFlag +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v15[0x8 + 0x10];
     using slf_v15_t0 = char*;
-    slf_v15_t0& v15 = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v15_t0) <= 0x8, "splitlocal_fix: v15 overruns its retail slot");
+    slf_v15_t0& lockWorldRef = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v15_t0) <= 0x8, "splitlocal_fix: lockWorldRef overruns its retail slot");
     using slf_v15_t1 = unsigned;
-    slf_v15_t1& v16 = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v15_t1) <= 0x4, "splitlocal_fix: v16 overruns its retail slot");
-    v16 = 1;
+    slf_v15_t1& lockFlag = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v15_t1) <= 0x4, "splitlocal_fix: lockFlag overruns its retail slot");
+    lockFlag = 1;
     ahkpWorld* world2 = serializable->GetWorld2();  // src: GUESS (medium)
     ahkpWorld* world2Raw = world2;  // src: GUESS (medium)
-    v15 = (char*)world2;
+    lockWorldRef = (char*)world2;
     if (world2) {
         bhkWorld* worldLock = world2->userData;  // src: GUESS (medium)
         if (worldLock) {
@@ -1661,7 +1664,7 @@ char bhkWorld::RemovePhantom(hkpWorldObject* entity /* src: GUESS (medium) */) {
             world->RemovePhantom(entity);
         }
         result = 1;
-        sub_1401b3060(&v15);
+        sub_1401b3060(&lockWorldRef);
         return result;
     }
     if (world2Raw) {

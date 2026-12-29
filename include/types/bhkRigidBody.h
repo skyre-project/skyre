@@ -143,7 +143,7 @@ struct bhkRigidBody : public bhkEntity {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkRigidBody* Construct_1402f7c40(void* info /* src: GUESS (low) */); // sub_1402f7c40
-    SKD_METHOD bhkRigidBody* DeletingDtor(unsigned int a2);       // sub_1402f94e0
+    SKD_METHOD bhkRigidBody* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1402f94e0
     SKD_METHOD void* LoadBinary_1410568d0(NiStream* stream); // sub_1410568d0
     SKD_METHOD long long LinkObject_141056a60(NiStream* stream); // sub_141056a60
     SKD_METHOD unsigned int RegisterStreamables_141056b40(NiStream* stream /* src: GUESS (high) (RegisterStreamables argument) */); // sub_141056b40
@@ -159,7 +159,7 @@ struct bhkRigidBody : public bhkEntity {
     SKD_METHOD bhkRigidBody* Construct_14105c530();     // sub_14105c530
     SKD_METHOD void SetLinearVelocity(void* arg /* src: GUESS (low) */); // sub_141058d70
     __declspec(noinline) void SetAngularVelocity(void* arg /* src: GUESS (low) */); // sub_141058e40
-    SKD_METHOD void Activate(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */); // sub_141059050
+    SKD_METHOD void Activate(long long callArgFirst /* src: GUESS (low) */, long long callArgSecond /* src: GUESS (low) */); // sub_141059050
     SKD_METHOD void AddLinkedObject(bhkConstraint* obj); // sub_141059220
     SKD_METHOD void ForEachChildEntity(bhkWorld* world /* src: GUESS (low) */); // sub_141059330
     SKD_METHOD void ApplyKeyframe(void* targetPos /* src: GUESS (medium) */, void* targetRot /* src: GUESS (medium) */, float invDt /* src: GUESS (medium) */, float blend /* src: GUESS (medium) */); // sub_141059430

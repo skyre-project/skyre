@@ -414,6 +414,7 @@ void NiSkinPartition::SaveBinary(NiStream* stream /* src: COMMONLIB (param a_str
 }
 
 // sub_140f07200  name: NiSkinPartition::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f07200: compares two 0x50-stride record tables (count at +0x10, data at +0x18) field by field with memcmp.
 bool NiSkinPartition::IsEqual(NiObject* object) {
     SKD_FN(140f07200);
@@ -442,14 +443,14 @@ bool NiSkinPartition::IsEqual(NiObject* object) {
                 uint16_t field3E = rec->unk3E;  // src: GUESS (low) u16 field, nonzero selects +0x30 path
                 if (field3E != otherRec->unk3E)
                     break;
-                uint16_t field40 = rec->unk40;  // src: GUESS (low) u16 field, stride for +0x10
-                if (field40 != otherRec->unk40)
+                uint16_t bonesPerVertex = rec->unk40;  // src: GUESS (low) u16 field, stride for +0x10
+                if (bonesPerVertex != otherRec->unk40)
                     break;
                 if (memcmp((const void*)rec->unk08, otherRec->unk08, 2 * (size_t)field3C))
                     break;
                 if (memcmp((const void*)rec->unk18, otherRec->unk18, 2 * (size_t)vertCount))
                     break;
-                size_t bytes4 = (size_t)vertCount * (size_t)field40;  // src: GUESS (medium) byte count of +0x10 block
+                size_t bytes4 = (size_t)vertCount * (size_t)bonesPerVertex;  // src: GUESS (medium) byte count of +0x10 block
                 if (memcmp((const void*)rec->unk10, otherRec->unk10, 4 * bytes4))
                     break;
                 size_t len28;  // src: GUESS (low) element count for +0x28 block

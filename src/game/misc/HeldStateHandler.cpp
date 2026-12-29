@@ -20,9 +20,9 @@ HeldStateHandler* HeldStateHandler::DeletingDtor(unsigned int flags /* src: GUES
 
 // sub_1407ad430  name: HeldStateHandler::UpdateHeldStateActive  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x7 of HeldStateHandler; CommonLib's name; its number is 0x5: this build has two more slots here, the order follows from the event types the functions read)
 // Sets flag at +0x10 based on whether float fields at +0x28 and +0x2C are non-zero or negative.
-void HeldStateHandler::UpdateHeldStateActive(const ButtonEvent* a2) {
-    SKD_FN(1407ad430);  // src: GUESS (confidence: low) (read off the code: a2 -> ButtonEvent)
-    if (a2->value != 0.0f || a2->heldDownSecs < 0.0f)
+void HeldStateHandler::UpdateHeldStateActive(const ButtonEvent* buttonEvent /* src: GUESS (high) */) {
+    SKD_FN(1407ad430);  // src: GUESS (confidence: low) (read off the code: buttonEvent -> ButtonEvent)
+    if (buttonEvent->value != 0.0f || buttonEvent->heldDownSecs < 0.0f)
         this->heldStateActive = true;
     else
         this->heldStateActive = false;

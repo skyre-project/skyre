@@ -20,12 +20,12 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_140935b70(char a1) {
+extern "C" void sub_140935b70(char isVisible /* src: GUESS (medium) */) {
     TagScope scope(0x46);
     HUDData* msg = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));
     if (msg) {
         msg->type = 0x1C;
-        *(char*)&msg->show = a1;
+        *(char*)&msg->show = isVisible;
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 0, msg);
     }
 }

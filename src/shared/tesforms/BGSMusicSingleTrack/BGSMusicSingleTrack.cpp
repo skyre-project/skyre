@@ -213,6 +213,7 @@ long long BGSMusicSingleTrack::Destruct_140326010() {
 }
 
 // sub_140326090  name: BGSMusicSingleTrack::Load  // src: COMMONLIB (vtable slot 0xc: void Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140326090: loads ANAM/BNAM/FNAM/LNAM subrecords into music track form
 bool BGSMusicSingleTrack::Load_140326090(TESFile* mod) {
     SKD_FN(140326090);
@@ -221,8 +222,8 @@ bool BGSMusicSingleTrack::Load_140326090(TESFile* mod) {
     if (!tag)
         return false;
 
-    ResourceID id1;
-    ResourceID id2;
+    ResourceID finaleResource;
+    ResourceID trackResource;
     char source[0x104];
     PathBuf path1;
     PathBuf path2;
@@ -236,7 +237,7 @@ bool BGSMusicSingleTrack::Load_140326090(TESFile* mod) {
             case 0x4D414E41:  // 'ANAM'
                 if (mod->ReadData(source, 0x104u)) {
                     path2.ptr = BSResource_PrepareName(path2.buf, 0x104u, source, "music\\");
-                    ResourceID* res = (ResourceID*)BSResource_ID_ctor((long long*)&id2, path2.ptr);
+                    ResourceID* res = (ResourceID*)BSResource_ID_ctor((long long*)&trackResource, path2.ptr);
                     *(ResourceID*)&this->trackID.fileCRC = *res;
                 }
                 break;
@@ -244,7 +245,7 @@ bool BGSMusicSingleTrack::Load_140326090(TESFile* mod) {
             case 0x4D414E42:  // 'BNAM'
                 if (mod->ReadData(source, 0x104u)) {
                     path1.ptr = BSResource_PrepareName(path1.buf, 0x104u, source, "music\\");
-                    ResourceID* res = (ResourceID*)BSResource_ID_ctor((long long*)&id1, path1.ptr);
+                    ResourceID* res = (ResourceID*)BSResource_ID_ctor((long long*)&finaleResource, path1.ptr);
                     *(ResourceID*)&this->finaleID.fileCRC = *res;
                 }
                 break;

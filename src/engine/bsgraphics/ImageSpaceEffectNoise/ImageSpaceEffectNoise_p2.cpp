@@ -47,6 +47,7 @@ long long ImageSpaceEffectNoise::InitializeUtilityBuffers() {
 }
 
 // sub_141585b80  name: ImageSpaceEffectNoise::ImprovedNoise2  // src: FO4_PDB (order: between 141585b60 and 141586480; position, no other candidate close, 2 direct neighbours paired; FO4 size 852, here 904)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // 2D Perlin noise evaluation with optional wrapping
 float ImageSpaceEffectNoise::ImprovedNoise2(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, uint32_t wrapX /* src: GUESS (medium) */, uint32_t wrapY /* src: GUESS (medium) */, bool doWrapX /* src: GUESS (medium) */, bool doWrapY /* src: GUESS (medium) */) {
     SKD_FN(141585b80);
@@ -55,80 +56,80 @@ float ImageSpaceEffectNoise::ImprovedNoise2(float x /* src: GUESS (medium) */, f
     int ix = x - 0.5f;  // src: GUESS (medium)
     int iy = y - 0.5f;  // src: GUESS (medium)
 
-    float fx0 = ix;  // src: GUESS (medium)
-    float fy0 = iy;  // src: GUESS (medium)
+    float floorX = ix;  // src: GUESS (medium)
+    float floorY = iy;  // src: GUESS (medium)
 
-    float dx0 = x - fx0;  // src: GUESS (medium)
-    float dy0 = y - fy0;  // src: GUESS (medium)
+    float fractionX = x - floorX;  // src: GUESS (medium)
+    float fractionY = y - floorY;  // src: GUESS (medium)
 
-    uint32_t x0 = (uint8_t)ix;  // src: GUESS (medium)
-    uint32_t x1 = x0 + 1;  // src: GUESS (medium)
-    uint32_t y0 = (uint8_t)iy;  // src: GUESS (medium)
-    uint32_t y1 = y0 + 1;  // src: GUESS (medium)
+    uint32_t cellX = (uint8_t)ix;  // src: GUESS (medium)
+    uint32_t nextCellX = cellX + 1;  // src: GUESS (medium)
+    uint32_t cellY = (uint8_t)iy;  // src: GUESS (medium)
+    uint32_t nextCellY = cellY + 1;  // src: GUESS (medium)
 
-    float u = ((dx0 * 6.0f - 15.0f) * dx0 + 10.0f) * (dx0 * dx0 * dx0);  // src: GUESS (medium) fade curve
-    float v = ((dy0 * 6.0f - 15.0f) * dy0 + 10.0f) * (dy0 * dy0 * dy0);  // src: GUESS (medium) fade curve
+    float u = ((fractionX * 6.0f - 15.0f) * fractionX + 10.0f) * (fractionX * fractionX * fractionX);  // src: GUESS (medium) fade curve
+    float v = ((fractionY * 6.0f - 15.0f) * fractionY + 10.0f) * (fractionY * fractionY * fractionY);  // src: GUESS (medium) fade curve
 
     if (doWrapX)
-        x1 %= wrapX;
+        nextCellX %= wrapX;
     if (doWrapY)
-        y1 %= wrapY;
+        nextCellY %= wrapY;
 
-    int px0 = p[x0];  // src: GUESS (medium)
-    int px1 = p[x1];  // src: GUESS (medium)
+    int permutedX = p[cellX];  // src: GUESS (medium)
+    int permutedNextX = p[nextCellX];  // src: GUESS (medium)
 
-    float dx1 = dx0 - 1.0f;  // src: GUESS (medium)
-    float dy1 = dy0 - 1.0f;  // src: GUESS (medium)
+    float cornerDeltaX = fractionX - 1.0f;  // src: GUESS (medium)
+    float cornerDeltaY = fractionY - 1.0f;  // src: GUESS (medium)
 
-    float g11;  // src: GUESS (medium) gradient at corner (x1, y1)
-    switch (p[px1 + y1] & 7) {
-    case 0: g11 = dy1 + dx1; break;
-    case 1: g11 = dx1 - dy1; break;
-    case 2: g11 = dy1 - dx1; break;
-    case 3: g11 = -dx1 - dy1; break;
-    case 4: g11 = dx1; break;
-    case 5: g11 = -dx1; break;
-    case 6: g11 = dy1; break;
-    default: g11 = -dy1; break;
+    float gradientBothCorner;  // src: GUESS (medium) gradient at corner (nextCellX, nextCellY)
+    switch (p[permutedNextX + nextCellY] & 7) {
+    case 0: gradientBothCorner = cornerDeltaY + cornerDeltaX; break;
+    case 1: gradientBothCorner = cornerDeltaX - cornerDeltaY; break;
+    case 2: gradientBothCorner = cornerDeltaY - cornerDeltaX; break;
+    case 3: gradientBothCorner = -cornerDeltaX - cornerDeltaY; break;
+    case 4: gradientBothCorner = cornerDeltaX; break;
+    case 5: gradientBothCorner = -cornerDeltaX; break;
+    case 6: gradientBothCorner = cornerDeltaY; break;
+    default: gradientBothCorner = -cornerDeltaY; break;
     }
 
-    float g01;  // src: GUESS (medium) gradient at corner (x0, y1)
-    switch (p[px0 + y1] & 7) {
-    case 0: g01 = dy1 + dx0; break;
-    case 1: g01 = dx0 - dy1; break;
-    case 2: g01 = dy1 - dx0; break;
-    case 3: g01 = (fx0 - x) - dy1; break;
-    case 4: g01 = dx0; break;
-    case 5: g01 = fx0 - x; break;
-    case 6: g01 = dy1; break;
-    default: g01 = -dy1; break;
+    float gradientNextYCorner;  // src: GUESS (medium) gradient at corner (cellX, nextCellY)
+    switch (p[permutedX + nextCellY] & 7) {
+    case 0: gradientNextYCorner = cornerDeltaY + fractionX; break;
+    case 1: gradientNextYCorner = fractionX - cornerDeltaY; break;
+    case 2: gradientNextYCorner = cornerDeltaY - fractionX; break;
+    case 3: gradientNextYCorner = (floorX - x) - cornerDeltaY; break;
+    case 4: gradientNextYCorner = fractionX; break;
+    case 5: gradientNextYCorner = floorX - x; break;
+    case 6: gradientNextYCorner = cornerDeltaY; break;
+    default: gradientNextYCorner = -cornerDeltaY; break;
     }
 
-    float g10;  // src: GUESS (medium) gradient at corner (x1, y0)
-    switch (p[px1 + y0] & 7) {
-    case 0: g10 = dx1 + dy0; break;
-    case 1: g10 = dx1 - dy0; break;
-    case 2: g10 = dy0 - dx1; break;
-    case 3: g10 = -dx1 - dy0; break;
-    case 4: g10 = dx1; break;
-    case 5: g10 = -dx1; break;
-    case 6: g10 = dy0; break;
-    default: g10 = fy0 - y; break;
+    float gradientNextXCorner;  // src: GUESS (medium) gradient at corner (nextCellX, cellY)
+    switch (p[permutedNextX + cellY] & 7) {
+    case 0: gradientNextXCorner = cornerDeltaX + fractionY; break;
+    case 1: gradientNextXCorner = cornerDeltaX - fractionY; break;
+    case 2: gradientNextXCorner = fractionY - cornerDeltaX; break;
+    case 3: gradientNextXCorner = -cornerDeltaX - fractionY; break;
+    case 4: gradientNextXCorner = cornerDeltaX; break;
+    case 5: gradientNextXCorner = -cornerDeltaX; break;
+    case 6: gradientNextXCorner = fractionY; break;
+    default: gradientNextXCorner = floorY - y; break;
     }
 
-    float g00;  // src: GUESS (medium) gradient at corner (x0, y0)
-    switch (p[px0 + y0] & 7) {
-    case 0: g00 = dx0 + dy0; break;
-    case 1: g00 = dx0 - dy0; break;
-    case 2: g00 = dy0 - dx0; break;
-    case 3: g00 = (fx0 - x) - dy0; break;
-    case 4: g00 = dx0; break;
-    case 5: g00 = fx0 - x; break;
-    case 6: g00 = dy0; break;
-    default: g00 = fy0 - y; break;
+    float gradientBaseCorner;  // src: GUESS (medium) gradient at corner (cellX, cellY)
+    switch (p[permutedX + cellY] & 7) {
+    case 0: gradientBaseCorner = fractionX + fractionY; break;
+    case 1: gradientBaseCorner = fractionX - fractionY; break;
+    case 2: gradientBaseCorner = fractionY - fractionX; break;
+    case 3: gradientBaseCorner = (floorX - x) - fractionY; break;
+    case 4: gradientBaseCorner = fractionX; break;
+    case 5: gradientBaseCorner = floorX - x; break;
+    case 6: gradientBaseCorner = fractionY; break;
+    default: gradientBaseCorner = floorY - y; break;
     }
 
-    float nx0 = (g10 - g00) * u + g00;  // src: GUESS (medium) lerp along x at y0
-    float nx1 = (g11 - g01) * u + g01;  // src: GUESS (medium) lerp along x at y1
-    return (nx1 - nx0) * v + nx0;
+    float lowerRow = (gradientNextXCorner - gradientBaseCorner) * u + gradientBaseCorner;  // src: GUESS (medium) lerp along x at cellY
+    float upperRow = (gradientBothCorner - gradientNextYCorner) * u + gradientNextYCorner;  // src: GUESS (medium) lerp along x at nextCellY
+    return (upperRow - lowerRow) * v + lowerRow;
 }

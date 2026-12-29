@@ -167,6 +167,7 @@ void ArchiveManager::SetInvalidation(char flag /* src: GUESS (medium) */, const 
 }
 
 // sub_140eb4740  name: ArchiveManager::OpenMasterArchives  // src: FO4_PDB (ArchiveManager::OpenMasterArchives, Diaphora partial match (Same constants related matches, ratio 0.703), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140eb4740 -- load the BSA archives listed in the active plugin list (Plugins.txt) into the
 // global archive slots. If the feature flag (1420ce981) is set: prime with sub_140eb6d10, selection-
 // sort the 29 8-byte name slots at 1420ce990 by case-insensitive compare, then read <dir>Plugins.txt
@@ -237,10 +238,10 @@ bool ArchiveManager::OpenMasterArchives() {
                             do ++n;
                             while (pstring[n]);
                             if (pstring[n - 2] == 0xA) {
-                                u64 n2 = -1;
-                                do ++n2;
-                                while (pstring[n2]);
-                                pstring[n2 - 2] = 0;
+                                u64 length = -1;
+                                do ++length;
+                                while (pstring[length]);
+                                pstring[length - 2] = 0;
                                 s = pstring;
                             }
                             strcat_s(s, 0x104, str_Char2C);

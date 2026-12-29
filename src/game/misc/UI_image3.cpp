@@ -54,6 +54,7 @@ struct QuadDesc {
 }
 
 // sub_1415e7b80  name: UIElement::Draw  // src: GUESS (confidence: low) (builds 2D transform, walks child list at +0x30 accumulating bounds, dispatches quad or nine-slice dr)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415e7b80: UI element render/draw routine with 2D transform and quad/nine-slice dispatch
 void UI_image3::Draw() {
     SKD_FN(1415e7b80);
@@ -90,27 +91,27 @@ void UI_image3::Draw() {
 
         UIImageTextureSlot* subObj = this->unkB0;  // src: GUESS (medium)
         if (this->unk59) {
-            float f78 = this->unk78;  // src: GUESS (low)
+            float sliceRight = this->unk78;  // src: GUESS (low)
             float f6c = this->unk6C;  // src: GUESS (low)
-            float f70 = this->unk70;  // src: GUESS (low)
+            float sliceLeft = this->unk70;  // src: GUESS (low)
             if (this->unk58) {
-                float f74 = this->unk74;  // src: GUESS (low)
+                float sliceBottom = this->unk74;  // src: GUESS (low)
                 ((float*)subObj)[4] = left;
                 ((float*)subObj)[5] = top;
                 ((float*)subObj)[6] = right;
                 ((float*)subObj)[7] = bottom;
-                DrawFrameImage(subObj, f70, f6c, f78, f74);
+                DrawFrameImage(subObj, sliceLeft, f6c, sliceRight, sliceBottom);
             } else {
                 float f84 = this->unk84;  // src: GUESS (low)
                 float f88 = this->unk88;  // src: GUESS (low)
                 float f7c = this->unk7C;  // src: GUESS (low)
                 float f80 = this->unk80;  // src: GUESS (low)
-                float f74 = this->unk74;  // src: GUESS (low)
+                float sliceBottom = this->unk74;  // src: GUESS (low)
                 ((float*)subObj)[4] = left;
                 ((float*)subObj)[5] = top;
                 ((float*)subObj)[6] = right;
                 ((float*)subObj)[7] = bottom;
-                DrawFrameImage_four_borders(subObj, f70, f6c, f78, f74, f80, f7c, f88, f84);
+                DrawFrameImage_four_borders(subObj, sliceLeft, f6c, sliceRight, sliceBottom, f80, f7c, f88, f84);
             }
         } else {
             QuadDesc q;  // src: GUESS (medium)

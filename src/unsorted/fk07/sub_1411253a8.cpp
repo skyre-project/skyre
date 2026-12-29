@@ -3,6 +3,6 @@
 #include "types/hkKdTreeCastCollector.h"
 extern "C" void* hkCpuWorldGetClosestPointsCollector_dtor(void* a1, char a2);  // 1411253f0
 
-extern "C" void* sub_1411253a8(hkKdTreeCastCollector* a1, char a2) {
-    return hkCpuWorldGetClosestPointsCollector_dtor((char*)a1 - 0x10, a2);
+extern "C" void* sub_1411253a8(hkKdTreeCastCollector* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkCpuWorldGetClosestPointsCollector_dtor((char*)subobject - 0x10, deleteFlags);
 }

@@ -193,17 +193,18 @@ extern "C" char DAT_14195c8d8[];
 extern "C" void sub_14089c800(void* p) throw(...);
 
 // sub_140894ac0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>::SaveGame  // src: LE_MAP (?SaveGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x3 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void CombatPathT_Generic_Flank_Flank_Ref::SaveGame_140894ac0(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140894ac0);
     ((CombatPath*)this)->CombatPath::SaveGame(stream);
     {
         Holder h((char*)stream);  // src: GUESS (medium)
         char* refCounted = (char*)this->request;  // src: GUESS (medium)
-        long long v8 = (long long)refCounted;  // src: GUESS (low)
+        long long reqRef = (long long)refCounted;  // src: GUESS (low)
         if (refCounted)
             _InterlockedIncrement((volatile long*)(refCounted + 8));
-        (*(void (**)(void*, long long*))(*(char**)h.buf + 0x60))(h.buf, &v8);
-        char* p = (char*)v8;  // src: GUESS (medium)
+        (*(void (**)(void*, long long*))(*(char**)h.buf + 0x60))(h.buf, &reqRef);
+        char* p = (char*)reqRef;  // src: GUESS (medium)
         if (p && _InterlockedExchangeAdd((volatile long*)(p + 8), -1) == 1) {
             void** vt = *(void***)p;  // src: GUESS (medium)
             ((PolymorphicObject*)p)->DeletingDtor(1);

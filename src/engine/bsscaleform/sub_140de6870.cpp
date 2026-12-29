@@ -28,7 +28,7 @@ extern "C" void* CopyRefcountedRecord(void* dst, void* src);  // 140de6fe0
 extern "C" long RefCountImpl_AddRef(void* obj);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* obj);  // 140cf3250
 
-extern "C" long long sub_140de6870(long long* map /* src: GUESS (medium) */, long long a2, Struct_140de6870_valueRef* valueRef /* src: GUESS (medium) */, s64 hashMask /* src: GUESS (medium) */) {
+extern "C" long long sub_140de6870(long long* map /* src: GUESS (medium) */, long long heap /* src: GUESS (medium) */, Struct_140de6870_valueRef* valueRef /* src: GUESS (medium) */, s64 hashMask /* src: GUESS (medium) */) {
     s64 outValue;  // src: GUESS (low)
     char* table = (char*)map[0];  // src: GUESS (medium)
     if (table) {
@@ -36,9 +36,9 @@ extern "C" long long sub_140de6870(long long* map /* src: GUESS (medium) */, lon
         // Grow when the load factor passes 4/5 of the bucket count.
         if ((unsigned long long)(5 * QW(table, 0)) <= (unsigned long long)(4 * bucketMask + 4))
             goto L6;
-        Hash_SetRawCapacity(map, a2, 2 * bucketMask + 2);
+        Hash_SetRawCapacity(map, heap, 2 * bucketMask + 2);
     } else {
-        Hash_SetRawCapacity(map, a2, 8);
+        Hash_SetRawCapacity(map, heap, 8);
     }
 L6:
     table = (char*)map[0];

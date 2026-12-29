@@ -42,7 +42,7 @@ extern "C" char DAT_1420b3360[];
 
 extern "C" void BSResource_EntryQueue_Push_14ca0(void* base, void* val, unsigned int param3);  // 140514ca0
 
-extern "C" unsigned int sub_140511680(Opaque_140511680_a1* a1 /* src: GUESS (low) (compared against each entry's owner) */) {
+extern "C" unsigned int sub_140511680(Opaque_140511680_a1* owner /* src: GUESS (low) (compared against each entry's owner) */) {
     BGSTerrainQueueManager* mgr = (BGSTerrainQueueManager*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium) (manager singleton global)
     long lockWord = mgr->resourceEntriesLock;  // src: GUESS (medium) (refcount word, lock held via CAS below)
     long curCount;  // src: GUESS (medium) (refcount with lock bit masked off)
@@ -51,7 +51,7 @@ extern "C" unsigned int sub_140511680(Opaque_140511680_a1* a1 /* src: GUESS (low
         lockWord = _InterlockedCompareExchange((volatile long*)&mgr->resourceEntriesLock, curCount + 1, curCount);
     } while (curCount != lockWord);
 
-    unsigned int matchCount = 0;  // src: GUESS (medium) (entries whose owner equals a1)
+    unsigned int matchCount = 0;  // src: GUESS (medium) (entries whose owner equals owner)
     for (unsigned int idx = 0; idx < mgr->resourceEntryCount; ++idx) {  // src: GUESS (medium) (entry index)
         Struct_140511680_claimed* entry = ((Struct_140511680_claimed**)mgr->resourceEntries)[idx];  // src: GUESS (medium) (entry array element)
         if (entry && entry != (Struct_140511680_claimed*)g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry &&
@@ -62,7 +62,7 @@ extern "C" unsigned int sub_140511680(Opaque_140511680_a1* a1 /* src: GUESS (low
             if (ownerRef) {
                 Struct_140511680_firstOwner* firstOwner = ownerRef->unk00;  // src: GUESS (low)
                 if (firstOwner) {
-                    if ((Opaque_140511680_a1*)firstOwner->unk00 == a1)
+                    if ((Opaque_140511680_a1*)firstOwner->unk00 == owner)
                         ++matchCount;
                 }
             }

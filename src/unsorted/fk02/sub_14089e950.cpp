@@ -5,6 +5,6 @@ struct AutoRegisterCombatPathingRequestGeneric;
 struct Opaque_14089e950_a1;
 extern "C" AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric_delete_a4250(AutoRegisterCombatPathingRequestGeneric* a1, char a2);  // 1408a4250
 
-extern "C" AutoRegisterCombatPathingRequestGeneric* sub_14089e950(Opaque_14089e950_a1* a1, char a2) {
-    return AutoRegisterCombatPathingRequestGeneric_delete_a4250((AutoRegisterCombatPathingRequestGeneric*)((char*)a1 - 8), a2);
+extern "C" AutoRegisterCombatPathingRequestGeneric* sub_14089e950(Opaque_14089e950_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return AutoRegisterCombatPathingRequestGeneric_delete_a4250((AutoRegisterCombatPathingRequestGeneric*)((char*)subobject - 8), deleteFlags);
 }

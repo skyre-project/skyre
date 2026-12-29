@@ -1683,6 +1683,7 @@ void* BSLightingShaderProperty::DeletingDtor(unsigned int freeFlag /* src: GUESS
 }
 
 // sub_1415199b0  name: BSLightingShaderProperty::FindPerPixelLighting  // src: FO4_PDB (BSLightingShaderProperty::FindPerPixelLighting, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.890), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 void* BSLightingShaderProperty::FindPerPixelLighting(NiNode* self) {
     SKD_FN(1415199b0);
@@ -1701,11 +1702,11 @@ void* BSLightingShaderProperty::FindPerPixelLighting(NiNode* self) {
             if (node1 == nullptr) {
                 if (node2 == nullptr) go = false;
             } else if (node2 == nullptr) {
-                NiNode* l1 = (NiNode*)node1;  // src: GUESS (low) node1 viewed as bytes
-                if (l1->children.freeIdx == 0) {
+                NiNode* childNode = (NiNode*)node1;  // src: GUESS (low) node1 viewed as bytes
+                if (childNode->children.freeIdx == 0) {
                     go = false;
                 } else {
-                    Opaque_1415199b0_first* first = (Opaque_1415199b0_first*)(*(void**)l1->children.data ? *(void**)l1->children.data : nullptr);  // src: GUESS (low) first child of +0x118 array
+                    Opaque_1415199b0_first* first = (Opaque_1415199b0_first*)(*(void**)childNode->children.data ? *(void**)childNode->children.data : nullptr);  // src: GUESS (low) first child of +0x118 array
                     if (first == nullptr) {
                         go = false;
                     } else {
@@ -1765,10 +1766,10 @@ long long* BSLightingShaderProperty::FindPerPixelLighting_Recurse(NiNode* self_1
 
 // sub_141518700  name: BSLightingShaderProperty::CopyMembers  // src: FO4_PDB (order: between 1415185b0 and 141518860; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 180, here 175)
 // sub_141518700: copy a 0x10C..0x12B block and dword +0xF8 from src to dst, with ptr/state handling at +0xF0.
-unsigned int BSLightingShaderProperty::CopyMembers_141518700(BSLightingShaderProperty* dst /* src: GUESS (medium) */, NiCloningProcess* a3) {
+unsigned int BSLightingShaderProperty::CopyMembers_141518700(BSLightingShaderProperty* dst /* src: GUESS (medium) */, NiCloningProcess* cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(141518700);
     BSLightingShaderProperty* dstBytes = dst;  // this: GUESS (low)
-    this->CopyMembers((char*)dst, a3);
+    this->CopyMembers((char*)dst, cloningProcess);
     NiColor* emissiveData = this->emissiveColor;  // this: GUESS (medium) pointer at +0xF0
     if (*(unsigned int*)&this->flags & 0x400000) {
         // flag set on this: copy payload into dst's existing buffer

@@ -113,12 +113,12 @@ BSSubIndexLandTriShape* BSSubIndexLandTriShape::DeletingDtor(unsigned int freeFl
 
 // sub_14158dd30  name: BSSubIndexLandTriShape::CreateClone  // src: GUESS (confidence: high) (allocates BSSubIndexLandTriShape, copies base members, deep-copies index array at +0x178)
 // sub_14158dd30: BSSubIndexLandTriShape::CreateClone (alloc 0x180, CopyMembers, clone +0x178 index array)
-void* BSSubIndexLandTriShape::CreateClone_14158dd30(NiCloningProcess* a2) {
+void* BSSubIndexLandTriShape::CreateClone_14158dd30(NiCloningProcess* cloningProcess /* src: GUESS (high) */) {
     SKD_FN(14158dd30);
     BSSubIndexLandTriShape_14158dd30* self = (BSSubIndexLandTriShape_14158dd30*)this;
     TagScope tag(0x3D);
     BSSubIndexLandTriShape_14158dd30* clone = new BSSubIndexLandTriShape_14158dd30();
-    BSSubIndexLandTriShape_CopyTo((char*)self, (char*)clone, a2);
+    BSSubIndexLandTriShape_CopyTo((char*)self, (char*)clone, cloningProcess);
     if (self->data_178) {
         clone->data_178 = (unsigned int*)new MMInt[self->count_168];
         for (unsigned int i = 0; i < self->count_168; ++i) {

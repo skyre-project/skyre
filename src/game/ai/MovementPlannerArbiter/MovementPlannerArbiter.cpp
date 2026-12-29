@@ -437,27 +437,28 @@ long long MovementPlannerArbiter::LoadGame(PathingStreamLoadGame* arStream /* na
 }
 
 // sub_141225d60  name: MovementPlannerArbiter::ModifyTranslationForObstacles  // src: FO4_PDB (order: between 141225080 and 141226620; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2335, here 2219)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_141225d60: path-follower avoidance steering step (a1 = follower/agent with context at +0x10 and probe provider at +0x60,
-// a2 = avoid state: obstacle arrays at +8 (0x1c-byte spheres, count +0x18) and +0x28 (0xa8-byte boxes, count +0x38),
-// heading/speed at +0x40..+0x4c; a3 = request, heading at +8). Tests whether the straight path is clear; otherwise builds a
+// avoidState = avoid state: obstacle arrays at +8 (0x1c-byte spheres, count +0x18) and +0x28 (0xa8-byte boxes, count +0x38),
+// heading/speed at +0x40..+0x4c; request = request, heading at +8). Tests whether the straight path is clear; otherwise builds a
 // BSTSmallArray<12-byte, 10> of candidate headings (request heading and +-pi/4, +-pi/2) and picks the first that is clear.
 // On a blocked result a1+0x20 (timer) is reset to 0, else the previous heading is restored and the timer advanced.
-void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) {
+void MovementPlannerArbiter::ModifyTranslationForObstacles(char* avoidState /* src: GUESS (low) */, float* request /* src: GUESS (low) */) {
     SKD_FN(141225d60);
     float P[4];
     ((long long*)P)[0] = 0;
     P[2] = 0.0f;
     IMovementState* ctx = this->movementState;
     ((void (*)(void*, float*))(*(IMovementState_vtbl**)ctx)->DoGetLocation)(ctx, P);
-    float x13 = ((Struct_141225d60_a2*)a2)->unk40;
-    float x14 = ((Struct_141225d60_a2*)a2)->unk44;
-    float x12 = ((Struct_141225d60_a2*)a2)->unk48;
-    float v10 = ((Struct_141225d60_a2*)a2)->unk4C;
+    float savedDirX = ((Struct_141225d60_a2*)avoidState)->unk40;
+    float savedDirY = ((Struct_141225d60_a2*)avoidState)->unk44;
+    float savedHeading = ((Struct_141225d60_a2*)avoidState)->unk48;
+    float savedSpeed = ((Struct_141225d60_a2*)avoidState)->unk4C;
     float Q = 0.0f;
-    float v83 = 0.0f;
-    float f74 = ((Struct_141225d60_a2*)a2)->unk74;
-    if (f74 > 0.0f)
-        MovementUtils_ComputeTimeAndDistanceToStop(v10, f74, &Q, &v83);
+    float stopDist = 0.0f;
+    float stopSpeed = ((Struct_141225d60_a2*)avoidState)->unk74;
+    if (stopSpeed > 0.0f)
+        MovementUtils_ComputeTimeAndDistanceToStop(savedSpeed, stopSpeed, &Q, &stopDist);
     {
         float q = Q;
         float mx = *(float*)fMaxCollisionTime_Pathfinding;
@@ -467,10 +468,10 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
         else if (!(q >= mn))
             Q = mn;
     }
-    __m128 sc = sincosf_a8050(x12);
+    __m128 sc = sincosf_a8050(savedHeading);
     float D[4];
-    D[0] = _mm_cvtss_f32(sc) * v10;
-    D[1] = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1)) * v10;
+    D[0] = _mm_cvtss_f32(sc) * savedSpeed;
+    D[1] = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1)) * savedSpeed;
     D[2] = 0.0f;
     float Pt[4];
     Pt[0] = *(float*)NiPoint3_ZERO;
@@ -485,36 +486,36 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
             found = ((char (*)(void*, float*, float*))(*(IMovementState_vtbl**)obj)->DoGetMovementSpeed)(obj, Pt, &R);
     }
     bool dil = false;
-    if (found && v10 > 0.0f) {
+    if (found && savedSpeed > 0.0f) {
         float dx = P[0] - Pt[0];
         float dy = P[1] - Pt[1];
         float dz = P[2] - Pt[2];
-        float v18 = sqrtf((float)((float)(dx * dx) + (float)(dy * dy)) + (float)(dz * dz));
-        float v19 = v18 / v10;
-        if (!(v19 >= *(float*)fMaxCollisionTime_Pathfinding)) {
-            float t3[4];
-            ((long long*)t3)[0] = 0;
-            t3[2] = 0.0f;
-            ((IMovementState*)this->movementState)->GetDirectionVector((long long)t3, 0);
-            for (unsigned i = 0; i < ((Struct_141225d60_a2*)a2)->unk18; ++i) {
+        float gapDistance = sqrtf((float)((float)(dx * dx) + (float)(dy * dy)) + (float)(dz * dz));
+        float gapTime = gapDistance / savedSpeed;
+        if (!(gapTime >= *(float*)fMaxCollisionTime_Pathfinding)) {
+            float forward[4];
+            ((long long*)forward)[0] = 0;
+            forward[2] = 0.0f;
+            ((IMovementState*)this->movementState)->GetDirectionVector((long long)forward, 0);
+            for (unsigned i = 0; i < ((Struct_141225d60_a2*)avoidState)->unk18; ++i) {
                 if (dil)
                     break;
-                float* e = (float*)&((Struct_141225d60_a0_el*)(((Struct_141225d60_a2*)a2)->unk08))[i];
+                float* e = (float*)&((Struct_141225d60_a0_el*)(((Struct_141225d60_a2*)avoidState)->unk08))[i];
                 if (!(R >= e[3])) {
-                    float v91 = kFltMax;
+                    float hitTime = kFltMax;
                     float lim = kFltMax;
-                    if (!VelocityObstacle_ObstacleMovingSphere_CheckVelocity(e, Pt, (float*)NiPoint3_ZERO, &v91, &lim)) {
-                        if (v91 < 0.0f || v91 > 0.0f) {
-                            dil = v19 > v91;
+                    if (!VelocityObstacle_ObstacleMovingSphere_CheckVelocity(e, Pt, (float*)NiPoint3_ZERO, &hitTime, &lim)) {
+                        if (hitTime < 0.0f || hitTime > 0.0f) {
+                            dil = gapTime > hitTime;
                         } else {
                             float ex = e[0] - Pt[0];
                             float ey = e[1] - Pt[1];
                             float ez = e[2] - Pt[2];
-                            float d3 = sqrtf((float)((float)(ex * ex) + (float)(ey * ey)) + (float)(ez * ez));
-                            float t = (float)(d3 + R) - e[3];
+                            float centerDistance = sqrtf((float)((float)(ex * ex) + (float)(ey * ey)) + (float)(ez * ez));
+                            float t = (float)(centerDistance + R) - e[3];
                             dil = !(t > 0.0f);
                             if (dil)
-                                dil = v18 > d3;
+                                dil = gapDistance > centerDistance;
                         }
                     }
                 }
@@ -523,24 +524,24 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
     }
     bool bl = !dil;
     if (!dil) {
-        char v28 = 1;
-        float v29 = kFltMax;
-        unsigned cnt = ((Struct_141225d60_a2*)a2)->unk18;
+        char clear = 1;
+        float bestTime = kFltMax;
+        unsigned cnt = ((Struct_141225d60_a2*)avoidState)->unk18;
         if (cnt == 0) {
             this->stateTimeSinceLastUnblockedTranslation = 0;
             return;
         }
-        for (unsigned k = 0; k < ((Struct_141225d60_a2*)a2)->unk18; ++k) {
-            if (!(v29 > 0.0f))
+        for (unsigned k = 0; k < ((Struct_141225d60_a2*)avoidState)->unk18; ++k) {
+            if (!(bestTime > 0.0f))
                 break;
-            float v91 = kFltMax;
+            float hitTime = kFltMax;
             float lim = kFltMax;
-            float* e = (float*)&((Struct_141225d60_a0_el*)(((Struct_141225d60_a2*)a2)->unk08))[k];
-            if (!VelocityObstacle_ObstacleMovingSphere_CheckVelocity(e, P, D, &v91, &lim)) {
-                if (v91 > 0.0f) {
-                    if (v91 < v29) {
-                        v28 = 0;
-                        v29 = v91;
+            float* e = (float*)&((Struct_141225d60_a0_el*)(((Struct_141225d60_a2*)avoidState)->unk08))[k];
+            if (!VelocityObstacle_ObstacleMovingSphere_CheckVelocity(e, P, D, &hitTime, &lim)) {
+                if (hitTime > 0.0f) {
+                    if (hitTime < bestTime) {
+                        clear = 0;
+                        bestTime = hitTime;
                     }
                 } else {
                     float dz = e[2] - P[2];
@@ -549,14 +550,14 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
                     float by = D[1] + e[5];
                     float bx = D[0] + e[4];
                     float dx = e[0] - P[0];
-                    float v32 = (float)((float)(bx * dx) + (float)(by * dy)) + (float)(bz * dz);
-                    if (v32 > 0.0f)
-                        v29 = 0.0f;
-                    v28 = !(v32 > 0.0f) ? v28 : 0;
+                    float dotProduct = (float)((float)(bx * dx) + (float)(by * dy)) + (float)(bz * dz);
+                    if (dotProduct > 0.0f)
+                        bestTime = 0.0f;
+                    clear = !(dotProduct > 0.0f) ? clear : 0;
                 }
             }
         }
-        if (v28 || v29 >= *(float*)fMaxCollisionTime_Pathfinding) {
+        if (clear || bestTime >= *(float*)fMaxCollisionTime_Pathfinding) {
             this->stateTimeSinceLastUnblockedTranslation = 0;
             return;
         }
@@ -568,14 +569,14 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
         f[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
         f[1] = &arr;
         BSTArrayBase_InitialReserve(&arr.size, (void***)f, 10, 12);
-        float v34 = *(float*)fSlowDownMultiplier_Pathfinding * v10;
-        float heading = a3[2];
+        float slowSpeed = *(float*)fSlowDownMultiplier_Pathfinding * savedSpeed;
+        float heading = request[2];
         float angles[5];
         angles[0] = heading;
-        angles[1] = a3[2] + 0.78539819f;
-        angles[2] = a3[2] + 1.5707964f;
-        angles[3] = a3[2] - 0.78539819f;
-        angles[4] = a3[2] - 1.5707964f;
+        angles[1] = request[2] + 0.78539819f;
+        angles[2] = request[2] + 1.5707964f;
+        angles[3] = request[2] - 0.78539819f;
+        angles[4] = request[2] - 1.5707964f;
         for (int n = 0; n < 5; ++n) {
             f[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
             f[1] = &arr;
@@ -584,20 +585,20 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
                 char* d = ((int)arr.cap >= 0) ? arr.heap : arr.inl;
                 Struct_141225d60_el* el = (Struct_141225d60_el*)&((Struct_141225d60_d_el*)d)[idx];
                 ((float*)el)[0] = angles[n];
-                ((float*)el)[1] = v10;
+                ((float*)el)[1] = savedSpeed;
                 el->unk08 = 1;
             }
         }
-        if (v34 > IMovementState_GetMinSpeed(this->movementState))
-            sub_141226780((char*)&arr, x12, v34, 0);
+        if (slowSpeed > IMovementState_GetMinSpeed(this->movementState))
+            sub_141226780((char*)&arr, savedHeading, slowSpeed, 0);
         for (unsigned j = 0; j < arr.size; ++j) {
             if (bl)
                 break;
             char* d = ((int)arr.cap >= 0) ? arr.heap : arr.inl;
             float* e = (float*)&((Struct_141225d60_d_el*)d)[j];
-            *(long long*)&((Struct_141225d60_a2*)a2)->unk40 = 0;
-            ((Struct_141225d60_a2*)a2)->unk48 = e[0];
-            ((Struct_141225d60_a2*)a2)->unk4C = e[1];
+            *(long long*)&((Struct_141225d60_a2*)avoidState)->unk40 = 0;
+            ((Struct_141225d60_a2*)avoidState)->unk48 = e[0];
+            ((Struct_141225d60_a2*)avoidState)->unk4C = e[1];
             float Qv = Q;
             __m128 r = sincosf_a8050(e[0]);
             float T[4];
@@ -605,42 +606,42 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
             T[1] = e[1] * _mm_cvtss_f32(_mm_shuffle_ps(r, r, 1));
             T[2] = 0.0f;
             float lim2 = kFltMax;
-            unsigned char r15 = MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(a2, P, T, 1, &lim2);
+            unsigned char sphereClear = MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(avoidState, P, T, 1, &lim2);
             bool goto77 = false;
-            float v71 = 0.0f;
+            float polyTime = 0.0f;
             if (((Struct_141225d60_el*)e)->unk08 == 0) {
                 goto77 = true;
             } else {
                 bool dil2 = true;
-                v71 = kFltMax;
-                if (((Struct_141225d60_a2*)a2)->unk38 == 0) {
+                polyTime = kFltMax;
+                if (((Struct_141225d60_a2*)avoidState)->unk38 == 0) {
                     goto77 = true;
                 } else {
-                    unsigned k2 = 0;
+                    unsigned polyIndex = 0;
                     do {
-                        float v91 = kFltMax;
-                        float v84 = kFltMax;
-                        if (!VelocityObstacle_ObstaclePolygon_CheckVelocity((char*)&((Struct_141225d60_a0_el_2*)(((Struct_141225d60_a2*)a2)->unk28))[k2], P, T, &v91, &v84)) {
-                            float mn = (v71 < Qv) ? v71 : Qv;
-                            if (!(v91 >= mn)) {
+                        float hitTime = kFltMax;
+                        float polyLimit = kFltMax;
+                        if (!VelocityObstacle_ObstaclePolygon_CheckVelocity((char*)&((Struct_141225d60_a0_el_2*)(((Struct_141225d60_a2*)avoidState)->unk28))[polyIndex], P, T, &hitTime, &polyLimit)) {
+                            float mn = (polyTime < Qv) ? polyTime : Qv;
+                            if (!(hitTime >= mn)) {
                                 dil2 = false;
-                                v71 = v91;
+                                polyTime = hitTime;
                             }
                         }
-                        ++k2;
-                    } while (k2 < ((Struct_141225d60_a2*)a2)->unk38);
+                        ++polyIndex;
+                    } while (polyIndex < ((Struct_141225d60_a2*)avoidState)->unk38);
                     if (dil2)
                         goto77 = true;
                 }
             }
             if (goto77) {
-                if (r15) {
+                if (sphereClear) {
                     bl = true;
                     continue;
                 }
-                v71 = lim2;
+                polyTime = lim2;
             }
-            bl = (v71 >= *(float*)fMaxCollisionTime_Pathfinding);
+            bl = (polyTime >= *(float*)fMaxCollisionTime_Pathfinding);
         }
         if ((int)arr.cap < 0 || arr.heap) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&arr);
@@ -652,10 +653,10 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
         this->stateTimeSinceLastUnblockedTranslation = 0;
         return;
     }
-    ((Struct_141225d60_a2*)a2)->unk40 = x13;
-    ((Struct_141225d60_a2*)a2)->unk44 = x14;
-    ((Struct_141225d60_a2*)a2)->unk48 = x12;
-    *(unsigned*)&((Struct_141225d60_a2*)a2)->unk4C = 0;
+    ((Struct_141225d60_a2*)avoidState)->unk40 = savedDirX;
+    ((Struct_141225d60_a2*)avoidState)->unk44 = savedDirY;
+    ((Struct_141225d60_a2*)avoidState)->unk48 = savedHeading;
+    *(unsigned*)&((Struct_141225d60_a2*)avoidState)->unk4C = 0;
     this->stateTimeSinceLastUnblockedTranslation = *(float*)appTimer_2 + this->stateTimeSinceLastUnblockedTranslation;
 }
 

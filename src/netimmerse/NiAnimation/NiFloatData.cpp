@@ -99,11 +99,11 @@ NiFloatData* NiFloatData::Construct() {
 }
 
 // sub_1402a8db0  name: NiFloatData::`scalar deleting destructor'  // src: FO4_PDB (order: between 1402a8ab0 and 1402a8e70; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
-// sub_1402a8db0: calls sub_140f60ca0((NiFloatData*)this); if (a2 & 1) sub_1415a743c(this, 0x28); returns this.
-NiFloatData* NiFloatData::DeletingDtor(unsigned int a2) {
+// sub_1402a8db0: calls sub_140f60ca0((NiFloatData*)this); if (deleteFlags & 1) sub_1415a743c(this, 0x28); returns this.
+NiFloatData* NiFloatData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402a8db0);
     this->Destruct();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x28);
     return this;
 }
@@ -230,17 +230,18 @@ NiFloatData* NiFloatData::CreateObject() {
 }
 
 // sub_140f60d90  name: NiFloatData::SetAnim  // src: FO4_PDB (NiFloatData::SetAnim, Diaphora partial match (Local affinity, ratio 0.712), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f60d90: sets buffer pointer, counts, and element size on an object, or clears them if any argument is zero.
-void NiFloatData::SetAnim(void* a2__p, unsigned int a3, int a4) {
+void NiFloatData::SetAnim(void* a2__p, unsigned int elementCount /* src: GUESS (medium) */, int keySizeIndex /* src: GUESS (medium) */) {
     SKD_FN(140f60d90);
     Struct_140f60d90_self* floatData /* src: GUESS (medium) */ = (Struct_140f60d90_self*)this;
-    Opaque_140f60d90_a2* a2 = (Opaque_140f60d90_a2*)a2__p;
+    Opaque_140f60d90_a2* dataBuffer = (Opaque_140f60d90_a2*)a2__p;
     Struct_140f60d90_self* self = floatData;
-    if (a2 && a3 && a4) {
-        self->unk24 = NiAnimationKey_ms_keysizes[a4];
-        self->unk10 = a3;
-        self->unk18 = a2;
-        self->unk20 = a4;
+    if (dataBuffer && elementCount && keySizeIndex) {
+        self->unk24 = NiAnimationKey_ms_keysizes[keySizeIndex];
+        self->unk10 = elementCount;
+        self->unk18 = dataBuffer;
+        self->unk20 = keySizeIndex;
     } else {
         self->unk24 = 0;
         self->unk10 = 0;
@@ -262,7 +263,7 @@ long long NiFloatData::GuaranteeKeysAtStartAndEnd(float x /* src: GUESS (low) */
 }
 
 // sub_140f60e40  name: NiFloatData::GetSequenceData  // src: FO4_PDB (NiFloatData::GetSequenceData, grow rv6 G1)
-__int64 NiFloatData::GetSequenceData(float a2 /* src: GUESS (low) */, float a3 /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */) {
+__int64 NiFloatData::GetSequenceData(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */) {
     SKD_FN(140f60e40);
     s64 result = 0;
     NiObject* copyBlock = 0;  // src: GUESS (medium) deep-copy result from sub_140edca40
@@ -283,7 +284,7 @@ __int64 NiFloatData::GetSequenceData(float a2 /* src: GUESS (low) */, float a3 /
     if (count) {
         buf[0] = 0;
         bufSize = 0;
-        NiAnimationKey_CopySequence(0, this->type, this->keys, count, a2, a3, &buf[0], &bufSize);
+        NiAnimationKey_CopySequence(0, this->type, this->keys, count, startTime, endTime, &buf[0], &bufSize);
         NiFloatData_ReplaceAnim((NiFloatData*)copyObj, buf[0], bufSize, this->type);
     }
     oldBlock = (NiRefObject*)*outRef;

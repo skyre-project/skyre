@@ -1425,6 +1425,7 @@ void* ImageSpaceManager::Construct_1414ed370() {
 }
 
 // sub_1414ed620  name: ImageSpaceManager::Initialize  // src: LE_MAP (?Initialize@ImageSpaceManager@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414ed620: one-time initialiser of a renderer/image-space owner object: builds a resource via sub_141017bb0 (refcounted
 // store at +0x48), calls vtable slot 2 on the 0x22 children at +0x28, registers two globals with a manager, resets state.
 unsigned ImageSpaceManager::Initialize() {
@@ -1434,23 +1435,23 @@ unsigned ImageSpaceManager::Initialize() {
         this->InitEffects();
         {
             TagScope_1414ed620 t1;
-            __m128 c0 = _mm_load_ps((const float*)kVec4_Neg1_1_0_Neg1);
-            __m128 c1 = _mm_load_ps((const float*)kVec4_Neg1_0_1_Neg1);
-            __m128 c2 = _mm_load_ps((const float*)kVec4_0_1_1_0);
-            __m128 d0 = _mm_load_ps((const float*)kVec4_0_0_0_1);
-            __m128 d1 = _mm_load_ps((const float*)kVec4_1_1_1_0);
-            __m128 v14[3];
-            __m128 v13[2];
-            _mm_storeu_ps((float*)&v14[0], c0);
-            _mm_storeu_ps((float*)&v14[1], c1);
-            _mm_storeu_ps((float*)&v14[2], c2);
-            _mm_storeu_ps((float*)&v13[0], d0);
-            _mm_storeu_ps((float*)&v13[1], d1);
-            unsigned v12[3];
-            v12[0] = 0x10000;
-            v12[1] = 2;
-            v12[2] = 0x30002;
-            BSTriShape* resource = BSTriShape_Create(2, v12, 4, (const NiPoint3*)v14, v13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // src: GUESS (medium) (built resource)
+            __m128 firstPosition = _mm_load_ps((const float*)kVec4_Neg1_1_0_Neg1);
+            __m128 secondPosition = _mm_load_ps((const float*)kVec4_Neg1_0_1_Neg1);
+            __m128 thirdPosition = _mm_load_ps((const float*)kVec4_0_1_1_0);
+            __m128 firstVector = _mm_load_ps((const float*)kVec4_0_0_0_1);
+            __m128 secondVector = _mm_load_ps((const float*)kVec4_1_1_1_0);
+            __m128 positions[3];
+            __m128 vectors[2];
+            _mm_storeu_ps((float*)&positions[0], firstPosition);
+            _mm_storeu_ps((float*)&positions[1], secondPosition);
+            _mm_storeu_ps((float*)&positions[2], thirdPosition);
+            _mm_storeu_ps((float*)&vectors[0], firstVector);
+            _mm_storeu_ps((float*)&vectors[1], secondVector);
+            unsigned layout[3];
+            layout[0] = 0x10000;
+            layout[1] = 2;
+            layout[2] = 0x30002;
+            BSTriShape* resource = BSTriShape_Create(2, layout, 4, (const NiPoint3*)positions, vectors, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // src: GUESS (medium) (built resource)
             volatile int* oldResource = (volatile int*)*(void**)&this->screenTriShape;  // src: GUESS (medium) (previous refcounted value)
             if (oldResource != (volatile int*)resource) {
                 if (resource)
@@ -1558,7 +1559,7 @@ long long ImageSpaceManager::ReloadShaders() {
 
 // sub_1414ee1c0  name: ImageSpaceManager::RenderEffect  // src: FO4_PDB (order: between 1414ed370 and 1414eeb20; position, no other candidate close, 1 direct neighbour paired; FO4 size 258, here 230)
 // Binds a single resource entry at slot 0 and invokes the shader stage virtual call.
-void ImageSpaceManager::RenderEffect(unsigned int index /* src: GUESS (medium) */, unsigned int arg /* src: GUESS (low) */, ImageSpaceShaderParam* arg2 /* src: GUESS (low) */) {
+void ImageSpaceManager::RenderEffect(unsigned int index /* src: GUESS (medium) */, unsigned int arg /* src: GUESS (low) */, ImageSpaceShaderParam* renderParam /* src: GUESS (low) */) {
     SKD_FN(1414ee1c0);
     TagScope_1414ee1c0 tag(0x21);  // src: GUESS (low) scoped TLS tag for this call
     ImageSpaceEffect* resource = (ImageSpaceEffect*)((char**)this->effects.data)[index];  // src: GUESS (medium) slot table entry
@@ -1567,7 +1568,7 @@ void ImageSpaceManager::RenderEffect(unsigned int index /* src: GUESS (medium) *
         resource->SetEffectTexture(0, (char*)&entry, 0);
         u64 off = this->useAlternateShape ? 0x50 : 0x48;  // src: GUESS (low) selects one of two this-relative slots
         BSTriShape* rdx_val = (BSTriShape*)*(void**)((char*)this + off);  // src: GUESS (low) value fetched from the selected slot
-        resource->Render(rdx_val, arg2);
+        resource->Render(rdx_val, renderParam);
         resource->SetEffectTexture(0, nullptr, 0);
     }
 }
@@ -1793,29 +1794,30 @@ void ImageSpaceManager::ValidateResourceId(s64 key /* src: GUESS (low) */, int e
 }
 
 // sub_1414ee2b0  name: ImageSpaceManager::RenderShapeWithBoundResources  // src: GUESS (confidence: low) (binds two entries to slots 0/1, calls vtable Render on a shape, then unbinds)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Binds two resource entries at slots 0 and 1 and invokes the shader stage virtual call.
 void ImageSpaceManager::RenderShapeWithBoundResources(ImageSpaceEffect* imageSpaceEffect /* src: GUESS (high) */, unsigned int argA /* src: GUESS (low) */, unsigned int argB /* src: GUESS (low) */, void* paramBlock__p) {
     SKD_FN(1414ee2b0);
     Struct_1414ee2b0_ctx* ctx /* src: GUESS (low) */ = (Struct_1414ee2b0_ctx*)this;
     Struct_1414ee2b0_paramBlock* paramBlock /* src: GUESS (medium) */ = (Struct_1414ee2b0_paramBlock*)paramBlock__p;
     TagScope_1414ee2b0 tag(0x21);  // src: GUESS (low) (allocation tag scoped to this call)
-    EntryRaw e1;  // src: GUESS (low)
-    EntryRaw e2;  // src: GUESS (low)
-    e1.ptr = nullptr;
+    EntryRaw firstEntry;  // src: GUESS (low)
+    EntryRaw secondEntry;  // src: GUESS (low)
+    firstEntry.ptr = nullptr;
     __m128i initBlock = _mm_load_si128(&kMask_F000);  // src: GUESS (low)
-    e1.data = initBlock;
-    e1.flag = 0;
-    e2.ptr = nullptr;
-    e2.data = initBlock;
-    e2.flag = 0;
+    firstEntry.data = initBlock;
+    firstEntry.flag = 0;
+    secondEntry.ptr = nullptr;
+    secondEntry.data = initBlock;
+    secondEntry.flag = 0;
 
-    Guard1 g1(&e1, argA);  // src: GUESS (low)
-    Guard1 g2(&e2, argB);  // src: GUESS (low)
+    Guard1 g1(&firstEntry, argA);  // src: GUESS (low)
+    Guard1 g2(&secondEntry, argB);  // src: GUESS (low)
 
     if (imageSpaceEffect) {
-        imageSpaceEffect->SetEffectTexture(0, (char*)&e2, 0);
+        imageSpaceEffect->SetEffectTexture(0, (char*)&secondEntry, 0);
         unsigned int extra = paramBlock ? paramBlock->unk08 : 0;  // src: GUESS (low)
-        imageSpaceEffect->SetEffectTexture(1, (char*)&e1, extra);
+        imageSpaceEffect->SetEffectTexture(1, (char*)&firstEntry, extra);
         uint64_t offset = ctx->unk58 ? 0x50 : 0x48;  // src: GUESS (medium)
         BSTriShape* shape = (BSTriShape*)*(void**)((char*)ctx + offset);  // src: GUESS (medium)
         imageSpaceEffect->Render(shape, (ImageSpaceEffectParam*)paramBlock);
@@ -1850,6 +1852,7 @@ void ImageSpaceManager::BindSlotsAndInvokeTarget(ImageSpaceEffect* target /* src
 }
 
 // sub_1414ee590  name: ImageSpaceManager::BSGraphics_BindTargetAndRender  // src: GUESS (confidence: low) (indexes self+0x28 table for a target, binds two slots, calls vtable+8, unbinds; caller is UI code)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Looks up a target object by index, binds two temporary entries (pointer and int), and invokes virtual method +0x8.
 // body: MUDCRAB (unmapped/support/FreeFunction_14ee870.cpp)
 void ImageSpaceManager::BSGraphics_BindTargetAndRender(unsigned int index /* src: GUESS (medium) */, NiSourceTexture* value /* src: GUESS (low) */, int flag /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
@@ -1858,13 +1861,13 @@ void ImageSpaceManager::BSGraphics_BindTargetAndRender(unsigned int index /* src
     TagScope_1414ee590 tag(0x21);
     ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>((char*)&((unsigned long long*)self->unk28)[index]);  // src: GUESS (medium)
     TagScope_1414ee590 tag2(0x21);
-    Entry_1414ee590 e1;
-    Entry_1414ee590 e0;
-    BSTSmartPointer_Assign_54fe0(&e1, value);
-    ((void (*)(void* self, int flag /* src: GUESS (low) */))ImageSpaceTexture_SetTextureRenderTarget)(&e0, flag);
+    Entry_1414ee590 textureEntry;
+    Entry_1414ee590 targetEntry;
+    BSTSmartPointer_Assign_54fe0(&textureEntry, value);
+    ((void (*)(void* self, int flag /* src: GUESS (low) */))ImageSpaceTexture_SetTextureRenderTarget)(&targetEntry, flag);
     if (target) {
-        target->SetEffectTexture(0, reinterpret_cast<char*>(&e0), 0);
-        target->SetEffectTexture(1, reinterpret_cast<char*>(&e1), 0);
+        target->SetEffectTexture(0, reinterpret_cast<char*>(&targetEntry), 0);
+        target->SetEffectTexture(1, reinterpret_cast<char*>(&textureEntry), 0);
         __int64 ctx = *reinterpret_cast<__int64*>((char*)self + (self->unk58 == 0 ? 0x48 : 0x50));  // src: GUESS (low)
         target->Render((BSTriShape*)ctx, (ImageSpaceEffectParam*)extra);
         target->SetEffectTexture(0, nullptr, 0);
@@ -1873,6 +1876,7 @@ void ImageSpaceManager::BSGraphics_BindTargetAndRender(unsigned int index /* src
 }
 
 // sub_1414ee6d0  name: ImageSpaceManager::BindAndDispatchTarget  // src: GUESS (confidence: low) (binds three entries to a looked-up target, calls its vtable+8 with context, then clears the bindings)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Looks up a target object by index, binds three temporary entries (two pointers and one int), and invokes virtual method +0x8.
 void ImageSpaceManager::BindAndDispatchTarget(unsigned int index /* src: GUESS (medium) */, void* src1__p, void* src2__p, int value /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
     SKD_FN(1414ee6d0);
@@ -1881,17 +1885,17 @@ void ImageSpaceManager::BindAndDispatchTarget(unsigned int index /* src: GUESS (
     Opaque_1414ee6d0_src2* src2 /* src: GUESS (low) */ = (Opaque_1414ee6d0_src2*)src2__p;
     TagScope_1414ee6d0 tag(0x21);  // src: GUESS (low)
     ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>((char*)&((unsigned long long*)self->unk28)[index]);  // src: GUESS (medium)
-    Entry_1414ee6d0 e1;  // src: GUESS (low)
-    Entry_1414ee6d0 e2;  // src: GUESS (low)
-    Entry_1414ee6d0 e0;  // src: GUESS (low)
-    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&e1, (NiSourceTexture*)src1);
-    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&e2, (NiSourceTexture*)src2);
-    ImageSpaceTexture_SetTextureRenderTarget(&e0, value);
+    Entry_1414ee6d0 firstEntry;  // src: GUESS (low)
+    Entry_1414ee6d0 secondEntry;  // src: GUESS (low)
+    Entry_1414ee6d0 targetEntry;  // src: GUESS (low)
+    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&firstEntry, (NiSourceTexture*)src1);
+    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&secondEntry, (NiSourceTexture*)src2);
+    ImageSpaceTexture_SetTextureRenderTarget(&targetEntry, value);
     if (target) {
         // Bind the three entries to the target's slots 0..2 before dispatch.
-        target->SetEffectTexture(0, reinterpret_cast<char*>(&e0), 0);
-        target->SetEffectTexture(1, reinterpret_cast<char*>(&e1), 0);
-        target->SetEffectTexture(2, reinterpret_cast<char*>(&e2), 0);
+        target->SetEffectTexture(0, reinterpret_cast<char*>(&targetEntry), 0);
+        target->SetEffectTexture(1, reinterpret_cast<char*>(&firstEntry), 0);
+        target->SetEffectTexture(2, reinterpret_cast<char*>(&secondEntry), 0);
         __int64 ctx = *reinterpret_cast<__int64*>((char*)self + (self->unk58 ? 0x50 : 0x48));  // src: GUESS (low)
         ((void (*)(char*, long long, long long))(*(const ImageSpaceEffect_vtbl**)((char*)target))->Render)((char*)target, ctx, extra);  // class: GUESS (confidence: medium) (read, not recorded)
         // Clear the bindings again once dispatch returns.

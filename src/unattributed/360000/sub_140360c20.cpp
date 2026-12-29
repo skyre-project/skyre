@@ -12,10 +12,10 @@ extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigge
 extern "C" bool Script_ParseParameters(char* params /* src: GUESS (medium) */, char* data /* src: GUESS (medium) */, unsigned* off /* src: GUESS (medium) */, long long a4 /* src: GUESS (low) */, long long a5 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */, ...);  // 140344ca0
 extern "C" char DAT_141b5be28[];
 
-extern "C" char sub_140360c20(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* flags /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_140360c20(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* flags /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
     long long outForm = 0;  // src: GUESS (low)
     float strength = *(float*)kFloat_1_copy10;  // src: GUESS (low)
-    char parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)offset, (long long)flags, (long long)a4, script, (long long)ctx, &outForm, &strength);  // src: GUESS (medium)
+    char parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)offset, (long long)flags, (long long)secondRef, script, (long long)ctx, &outForm, &strength);  // src: GUESS (medium)
     if (parsed) {
         // Trigger the modifier only when parsing succeeded.
         ImageSpaceModifierInstanceForm_Trigger_a3940((void*)outForm, strength, 0);

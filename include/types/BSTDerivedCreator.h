@@ -686,7 +686,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD unsigned short* CreateImpl_BSUIMessageData(); // sub_141168f20
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BSUIMessageData(unsigned int flags /* src: GUESS (medium) */); // sub_141168fb0
     SKD_METHOD MovementAgent* CreateImpl_MovementAgentActorState(); // sub_1411ca2b0
-    SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementAgentActorState(unsigned int a2 /* src: GUESS (medium) */); // sub_1411ca440
+    SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementAgentActorState(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1411ca440
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BSPathingRequest(unsigned int flags /* src: GUESS (medium) */); // sub_1411cb770
     SKD_METHOD MovementAgent* CreateImpl_MovementAgentPathFollowerStandard(); // sub_1411cc460
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementAgentPathFollowerStandard(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1411cc4e0

@@ -414,6 +414,7 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
 }
 
 // sub_14095b130  name: MainMenu::Call  // src: COMMONLIB (vtable slot 0x1: void Call(Params& a_params) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14095b130: message dispatch on a2+0x30 (type) for a menu object a1 (this-adjusted, field at a1-0x30):
 //  0 : store args[0]/args[1] (a2+0x20 -> 0x18-byte GFx values) into two global values (DAT_143258258/270,
 //      ref-counted assign), set "UseSkipInsteadOfCancel" on the second via sub_140cf8350, then forward the
@@ -456,18 +457,18 @@ long long MainMenu::Call(Struct_14095b130* params /* src: GUESS (medium) */) {
             *(unsigned short*)&m.b0 = 0;
             unsigned argCount = params->unk28;  // src: GUESS (medium)
             if (argCount) {
-                GFxCallArgList* arg0 = (GFxCallArgList*)params->unk20;  // src: GUESS (medium)
-                unsigned arg0Flags = arg0->count;  // src: GUESS (medium)
+                GFxCallArgList* firstEntry = (GFxCallArgList*)params->unk20;  // src: GUESS (medium)
+                unsigned arg0Flags = firstEntry->count;  // src: GUESS (medium)
                 if ((arg0Flags & 0x8F) == 4) {
                     if ((arg0Flags & 0x40) != 0)
-                        m.a = *(void**)arg0->data;
+                        m.a = *(void**)firstEntry->data;
                     else
-                        m.a = arg0->data;
+                        m.a = firstEntry->data;
                 }
             }
             if (argCount >= 2) {
-                GFxCallArgList* arg1 = (GFxCallArgList*)params->unk20;  // src: GUESS (medium)
-                if ((arg1->unk20 & 0x8F) == 2) m.b1 = arg1->flags;
+                GFxCallArgList* secondEntry = (GFxCallArgList*)params->unk20;  // src: GUESS (medium)
+                if ((secondEntry->unk20 & 0x8F) == 2) m.b1 = secondEntry->flags;
             }
             m.flags = 0x40;
             m.fn = (void*)MainMenu_SetKeyboardText;

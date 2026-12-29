@@ -395,30 +395,30 @@ inline void setRef(char** field, char* nw, bool nullCheckNew) {
 
 // sub_140f0aa30  name: NiGeometry::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // sub_140f0aa30: stream loader reading string-value pairs and trailing fields
-void NiGeometry::LoadBinary(NiStream* a2) {
+void NiGeometry::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f0aa30);
-    this->NiAVObject::LoadBinary(a2);
-    NiStream_ReadLinkID((char*)a2);
-    NiStream_ReadLinkID((char*)a2);
+    this->NiAVObject::LoadBinary(stream);
+    NiStream_ReadLinkID((char*)stream);
+    NiStream_ReadLinkID((char*)stream);
 
     unsigned int count = 0;
-    StreamRead((char*)a2, &count, 4, 4);
+    StreamRead((char*)stream, &count, 4, 4);
 
     for (unsigned int i = 0; i < count; ++i) {
         StrGuard str;
-        a2->LoadFixedString((long long*)&str.p);
+        stream->LoadFixedString((long long*)&str.p);
         int tmp1;
-        StreamRead((char*)a2, &tmp1, 4, 4);
+        StreamRead((char*)stream, &tmp1, 4, 4);
     }
 
     int tmp2;
-    StreamRead((char*)a2, &tmp2, 4, 4);
+    StreamRead((char*)stream, &tmp2, 4, 4);
 
     char tmp3 = 0;
-    StreamRead((char*)a2, &tmp3, 1, 1);
+    StreamRead((char*)stream, &tmp3, 1, 1);
 
-    NiStream_ReadLinkID((char*)a2);
-    NiStream_ReadLinkID((char*)a2);
+    NiStream_ReadLinkID((char*)stream);
+    NiStream_ReadLinkID((char*)stream);
 }
 
 // sub_140f0abb0  name: NiGeometry::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
@@ -616,6 +616,7 @@ __int64 NiGeometry::SetModelData(volatile signed __int32* newModelData /* src: G
 }
 
 // sub_140f0b1e0  name: NiGeometry::ApplyTransform  // src: FO4_PDB (NiGeometry::ApplyTransform, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.737), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // (mat, trn, onLeft). Vertex count = model data (+0x120) vfunc +0x130; vertices at data+0x28, normals at
 // data+0x30. onLeft: the transform is applied in front of the local transform (+0x48 rotate, +0x6c translate,
 // +0x78 scale): M = sub_140edebf0(localRot, sub_1401d6580(mat, localRot)), offset = localRot^T *
@@ -649,10 +650,10 @@ void NiGeometry::ApplyTransform(float* mat /* src: GUESS (medium) */, float* trn
         if (verts && n != 0) {
             float* v = verts;  // src: GUESS (low) vertex cursor
             for (unsigned long long left = n; left; --left, v += 3) {  // src: GUESS (low) loop counter
-                float v0 = v[0], v1 = v[1], v2 = v[2];  // src: GUESS (low) vertex components
-                float x = (v0 * M[0] + v1 * M[1]) + v2 * M[2];  // src: GUESS (low)
-                float y = (v0 * M[3] + v1 * M[4]) + v2 * M[5];  // src: GUESS (low)
-                float z = (v0 * M[6] + v1 * M[7]) + v2 * M[8];  // src: GUESS (low)
+                float vertexX = v[0], v1 = v[1], v2 = v[2];  // src: GUESS (low) vertex components
+                float x = (vertexX * M[0] + v1 * M[1]) + v2 * M[2];  // src: GUESS (low)
+                float y = (vertexX * M[3] + v1 * M[4]) + v2 * M[5];  // src: GUESS (low)
+                float z = (vertexX * M[6] + v1 * M[7]) + v2 * M[8];  // src: GUESS (low)
                 v[0] = x + ex;
                 v[1] = ey + y;
                 v[2] = ez + z;
@@ -663,10 +664,10 @@ void NiGeometry::ApplyTransform(float* mat /* src: GUESS (medium) */, float* trn
             if (n != 0) {
                 float* a = normals;  // src: GUESS (low) normal cursor
                 for (unsigned long long left = n; left; --left, a += 3) {  // src: GUESS (low) loop counter
-                    float a0 = a[0], a1 = a[1], a2 = a[2];  // src: GUESS (low) normal components
-                    float x = (N[0] * a0 + N[3] * a1) + a2 * N[6];  // src: GUESS (low)
-                    float y = (N[1] * a0 + N[4] * a1) + a2 * N[7];  // src: GUESS (low)
-                    float z = (N[2] * a0 + N[5] * a1) + a2 * N[8];  // src: GUESS (low)
+                    float normalX = a[0], a1 = a[1], a2 = a[2];  // src: GUESS (low) normal components
+                    float x = (N[0] * normalX + N[3] * a1) + a2 * N[6];  // src: GUESS (low)
+                    float y = (N[1] * normalX + N[4] * a1) + a2 * N[7];  // src: GUESS (low)
+                    float z = (N[2] * normalX + N[5] * a1) + a2 * N[8];  // src: GUESS (low)
                     a[0] = x;
                     a[1] = y;
                     a[2] = z;
@@ -677,10 +678,10 @@ void NiGeometry::ApplyTransform(float* mat /* src: GUESS (medium) */, float* trn
         if (verts && n != 0) {
             float* v = verts;  // src: GUESS (low) vertex cursor
             for (unsigned long long left = n; left; --left, v += 3) {  // src: GUESS (low) loop counter
-                float v0 = v[0], v1 = v[1], v2 = v[2];  // src: GUESS (low) vertex components
-                float x = (v0 * mat[0] + v1 * mat[1]) + v2 * mat[2];  // src: GUESS (low)
-                float y = (v0 * mat[3] + v1 * mat[4]) + v2 * mat[5];  // src: GUESS (low)
-                float z = (v0 * mat[6] + v1 * mat[7]) + v2 * mat[8];  // src: GUESS (low)
+                float vertexX = v[0], v1 = v[1], v2 = v[2];  // src: GUESS (low) vertex components
+                float x = (vertexX * mat[0] + v1 * mat[1]) + v2 * mat[2];  // src: GUESS (low)
+                float y = (vertexX * mat[3] + v1 * mat[4]) + v2 * mat[5];  // src: GUESS (low)
+                float z = (vertexX * mat[6] + v1 * mat[7]) + v2 * mat[8];  // src: GUESS (low)
                 v[0] = x + trn[0];
                 v[1] = trn[1] + y;
                 v[2] = z + trn[2];
@@ -691,10 +692,10 @@ void NiGeometry::ApplyTransform(float* mat /* src: GUESS (medium) */, float* trn
             if (n != 0) {
                 float* a = normals;  // src: GUESS (low) normal cursor
                 for (unsigned long long left = n; left; --left, a += 3) {  // src: GUESS (low) loop counter
-                    float a0 = a[0], a1 = a[1], a2 = a[2];  // src: GUESS (low) normal components
-                    float x = (N[0] * a0 + N[3] * a1) + N[6] * a2;  // src: GUESS (low)
-                    float y = (N[1] * a0 + N[4] * a1) + N[7] * a2;  // src: GUESS (low)
-                    float z = (N[2] * a0 + N[5] * a1) + N[8] * a2;  // src: GUESS (low)
+                    float normalX = a[0], a1 = a[1], a2 = a[2];  // src: GUESS (low) normal components
+                    float x = (N[0] * normalX + N[3] * a1) + N[6] * a2;  // src: GUESS (low)
+                    float y = (N[1] * normalX + N[4] * a1) + N[7] * a2;  // src: GUESS (low)
+                    float z = (N[2] * normalX + N[5] * a1) + N[8] * a2;  // src: GUESS (low)
                     a[0] = x;
                     a[1] = y;
                     a[2] = z;
@@ -984,6 +985,7 @@ long long NiGeometry::AttachProperty_140f0cb90(NiAlphaProperty* property) {
 }
 
 // sub_14101b640  name: CopySkinnedGeometryToTriShape  // src: GUESS (confidence: low) (copies skin vertex/normal/index buffers into a new TriShape data block and attaches it to pair targe)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14101b640: clones geometry skin/morph data buffer and attaches it to target entries
 BSGeometry* NiGeometry::sub_14101b640(char* triData /* src: GUESS (low) (output object created when null) */, void* pairs__p, unsigned int pairCount /* src: GUESS (medium) */) {
     SKD_FN(14101b640);
@@ -1001,21 +1003,21 @@ BSGeometry* NiGeometry::sub_14101b640(char* triData /* src: GUESS (low) (output 
                 uint16_t* buf = (uint16_t*)new ShortBufElem[numIndices + 2 + vert6];  // src: GUESS (medium)
                 *(uint32_t*)buf = 1;
 
-                uint16_t* p1 = buf + 2;  // src: GUESS (medium) (vertex section)
+                uint16_t* vertexHalves = buf + 2;  // src: GUESS (medium) (vertex section)
                 unsigned int vert3 = numVerts * 3;  // src: GUESS (low) (stride-3 section size)
-                uint16_t* p2 = p1 + vert3;  // src: GUESS (medium) (normal section)
-                uint16_t* p3 = p1 + vert6;  // src: GUESS (medium) (triangle section)
+                uint16_t* normalHalves = vertexHalves + vert3;  // src: GUESS (medium) (normal section)
+                uint16_t* triangleHalves = vertexHalves + vert6;  // src: GUESS (medium) (triangle section)
 
-                NiGeometryData* gd2 = this->spModelData;  // src: GUESS (medium)
-                float* verts = (float*)gd2->vertex;  // src: GUESS (medium)
-                void* norms = gd2->normal;  // src: GUESS (medium)
+                NiGeometryData* sourceData = this->spModelData;  // src: GUESS (medium)
+                float* verts = (float*)sourceData->vertex;  // src: GUESS (medium)
+                void* norms = sourceData->normal;  // src: GUESS (medium)
 
-                ConvertFloatToHalfStream(p1, 2, verts, 4, vert3);
-                ConvertFloatToHalfStream(p2, 2, norms, 4, vert3);
+                ConvertFloatToHalfStream(vertexHalves, 2, verts, 4, vert3);
+                ConvertFloatToHalfStream(normalHalves, 2, norms, 4, vert3);
 
                 const Opaque_14101b640_tris* tris = (Opaque_14101b640_tris*)NiTriShapeData_GetTriList((char*)this->spModelData);  // src: GUESS (medium)
                 size_t triBytes = (size_t)numIndices * 2;  // src: GUESS (medium) (16-bit indices)
-                inline_memcpy_s(p3, triBytes, tris, triBytes);
+                inline_memcpy_s(triangleHalves, triBytes, tris, triBytes);
 
                 if (!triData) {
                     triData = (char*)new TriDataObj((uint16_t)numVerts, (uint16_t)(numIndices / 3));

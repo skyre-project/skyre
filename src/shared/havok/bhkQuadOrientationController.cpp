@@ -393,6 +393,7 @@ unsigned long long bhkQuadOrientationController::AddToClosestSupportImpl(void* q
 }
 
 // sub_1410c9fb0  name: bhkQuadOrientationController::AdjustCastBasedOnSupportImpl  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of bhkICharOrientationController; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Builds two basis vectors via sub_140aa71c0, normalises their squared-length comparison, and copies out the selected vector.
 // Retail frame: [rsp+0x20] point (16 B), [rsp+0x30] diff[2] (one 0x20-byte array, written through r15 = &diff - a1),
 // [rsp+0x50] the 0x40-byte transform the a2 vfunc +0x20 fills (sub_140aa71c0 reads [rdx..rdx+0x30]).
@@ -422,9 +423,9 @@ __int64 bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterC
         diff[idx - 1] = _mm_sub_ps(_mm_loadu_ps((float*)point), _mm_loadu_ps(rowPtr - 2));
         rowPtr += 4;
     } while (idx < 2);
-    __m128 sq0 /* src: GUESS (medium) */ = _mm_mul_ps(diff[0], diff[0]);
-    __m128 sq1 /* src: GUESS (medium) */ = _mm_mul_ps(diff[1], diff[1]);
-    selected = !((float)(_mm_shuffle_ps(sq1, sq1, 0xAA).m128_f32[0] + (float)(_mm_shuffle_ps(sq1, sq1, 0x55).m128_f32[0] + sq1.m128_f32[0])) > (float)(_mm_shuffle_ps(sq0, sq0, 0xAA).m128_f32[0] + (float)(_mm_shuffle_ps(sq0, sq0, 0x55).m128_f32[0] + sq0.m128_f32[0])));  // setbe: NaN -> 1
+    __m128 diffSqA /* src: GUESS (medium) */ = _mm_mul_ps(diff[0], diff[0]);
+    __m128 diffSqB /* src: GUESS (medium) */ = _mm_mul_ps(diff[1], diff[1]);
+    selected = !((float)(_mm_shuffle_ps(diffSqB, diffSqB, 0xAA).m128_f32[0] + (float)(_mm_shuffle_ps(diffSqB, diffSqB, 0x55).m128_f32[0] + diffSqB.m128_f32[0])) > (float)(_mm_shuffle_ps(diffSqA, diffSqA, 0xAA).m128_f32[0] + (float)(_mm_shuffle_ps(diffSqA, diffSqA, 0x55).m128_f32[0] + diffSqA.m128_f32[0])));  // setbe: NaN -> 1
     _mm_storeu_ps((float*)outVec, _mm_loadu_ps((float*)((Struct_1410c9fb0_this_el*)this)[((unsigned __int64)selected + 1)].unk00));
     return selected;  // src: GUESS (low)
 }

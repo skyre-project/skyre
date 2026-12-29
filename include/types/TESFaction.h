@@ -130,7 +130,7 @@ struct TESFaction : public TESForm, public TESFullName, public TESReactionForm {
     SKD_METHOD long long SetFactionFightReaction(TESFaction* reactionForm /* src: GUESS (low) */, int reactionValue /* src: GUESS (low) */); // sub_1403b4f90
     SKD_METHOD void SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int insertMode /* src: GUESS (medium) */);  // sub_1403b51a0
     SKD_METHOD void ModCrimeGoldValue(TESBoundObject* key, int delta); // sub_1403b5360
-    SKD_METHOD unsigned GetCrimeGoldValue(unsigned long long a2); // sub_1403b5480
+    SKD_METHOD unsigned GetCrimeGoldValue(unsigned long long hashKey /* src: GUESS (medium) */); // sub_1403b5480
     SKD_METHOD void ResetResistArrestTimeStamp();       // sub_1403b5520
     SKD_METHOD void ClearRankDataList();                // sub_1403b5750
     SKD_METHOD void AddRankDataAtIndex(int index /* src: GUESS (medium) */, void** rank /* src: GUESS (medium) */); // sub_1403b59d0

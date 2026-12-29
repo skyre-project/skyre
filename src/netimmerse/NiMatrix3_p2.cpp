@@ -72,21 +72,22 @@ void NiMatrix3::FromEulerAnglesZXY(float angleZ /* src: GUESS (medium) */, float
 }
 
 // sub_140edebf0  name: NiMatrix3::TransposeTimes  // src: FO4_PDB (NiMatrix3::TransposeTimes, grow rv6 G1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140edebf0 -- NiMatrix3 transpose-multiply: out = Transpose(a) * b (row-major 3x3 floats);
 // returns out.  out may alias the inputs, so `a` is re-read through memory after each store.
 float* NiMatrix3::TransposeTimes(float* out, const float* b) {
     SKD_FN(140edebf0);
-    float b0 = b[0], b3 = b[3], b6 = b[6];  // src: GUESS (medium) (first column of b, read before any store to out)
-    out[0] = ((const float*)this)[0] * b0 + ((const float*)this)[3] * b3 + ((const float*)this)[6] * b6;
-    out[3] = ((const float*)this)[1] * b0 + ((const float*)this)[4] * b3 + ((const float*)this)[7] * b6;
-    out[6] = ((const float*)this)[2] * b0 + ((const float*)this)[5] * b3 + ((const float*)this)[8] * b6;
-    float b1 = b[1], b4 = b[4], b7 = b[7];  // src: GUESS (medium) (second column of b)
-    out[1] = b1 * ((const float*)this)[0] + b4 * ((const float*)this)[3] + b7 * ((const float*)this)[6];
-    out[4] = b1 * ((const float*)this)[1] + b4 * ((const float*)this)[4] + b7 * ((const float*)this)[7];
-    out[7] = b1 * ((const float*)this)[2] + b4 * ((const float*)this)[5] + b7 * ((const float*)this)[8];
-    float b2 = b[2], b5 = b[5], b8 = b[8];  // src: GUESS (medium) (third column of b)
-    out[2] = b2 * ((const float*)this)[0] + b5 * ((const float*)this)[3] + b8 * ((const float*)this)[6];
-    out[5] = b2 * ((const float*)this)[1] + b5 * ((const float*)this)[4] + b8 * ((const float*)this)[7];
-    out[8] = b2 * ((const float*)this)[2] + b5 * ((const float*)this)[5] + b8 * ((const float*)this)[8];
+    float rhsFirst = b[0], b3 = b[3], b6 = b[6];  // src: GUESS (medium) (first column of b, read before any store to out)
+    out[0] = ((const float*)this)[0] * rhsFirst + ((const float*)this)[3] * b3 + ((const float*)this)[6] * b6;
+    out[3] = ((const float*)this)[1] * rhsFirst + ((const float*)this)[4] * b3 + ((const float*)this)[7] * b6;
+    out[6] = ((const float*)this)[2] * rhsFirst + ((const float*)this)[5] * b3 + ((const float*)this)[8] * b6;
+    float rhsSecond = b[1], b4 = b[4], b7 = b[7];  // src: GUESS (medium) (second column of b)
+    out[1] = rhsSecond * ((const float*)this)[0] + b4 * ((const float*)this)[3] + b7 * ((const float*)this)[6];
+    out[4] = rhsSecond * ((const float*)this)[1] + b4 * ((const float*)this)[4] + b7 * ((const float*)this)[7];
+    out[7] = rhsSecond * ((const float*)this)[2] + b4 * ((const float*)this)[5] + b7 * ((const float*)this)[8];
+    float rhsThird = b[2], b5 = b[5], b8 = b[8];  // src: GUESS (medium) (third column of b)
+    out[2] = rhsThird * ((const float*)this)[0] + b5 * ((const float*)this)[3] + b8 * ((const float*)this)[6];
+    out[5] = rhsThird * ((const float*)this)[1] + b5 * ((const float*)this)[4] + b8 * ((const float*)this)[7];
+    out[8] = rhsThird * ((const float*)this)[2] + b5 * ((const float*)this)[5] + b8 * ((const float*)this)[8];
     return out;
 }

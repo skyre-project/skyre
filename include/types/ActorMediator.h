@@ -39,7 +39,7 @@ struct ActorMediator : public BSTSingletonSDM, public BSTEventSink {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSEventNotifyControl ProcessEvent(BSAnimationGraphEvent* key /* src: GUESS (low) */, BSTEventSource* extra /* src: GUESS (low) */);  // sub_1406dfe80
     SKD_METHOD ActorMediator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406e0160
-    SKD_METHOD unsigned long long DoAction(TESActionData* ref /* src: GUESS (medium) */, unsigned long long unused3 /* src: GUESS (low) */, BGSActionData* arg4 /* src: GUESS (low) */); // sub_1406dfbc0
+    SKD_METHOD unsigned long long DoAction(TESActionData* ref /* src: GUESS (medium) */, unsigned long long unused3 /* src: GUESS (low) */, BGSActionData* actionData /* src: GUESS (low) */); // sub_1406dfbc0
     SKD_METHOD bool DoActionGetEvent(BGSActionData* actionData /* src: GUESS (medium) */); // sub_1406dff00
     SKD_METHOD long long DoActionRunEvent(BGSActionData* self /* src: GUESS (high) */); // sub_1406dff90
     SKD_METHOD void* Construct_1406dfb70();             // sub_1406dfb70

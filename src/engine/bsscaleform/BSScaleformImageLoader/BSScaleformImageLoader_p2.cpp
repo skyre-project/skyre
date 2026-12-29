@@ -57,6 +57,7 @@ struct Entry {
 }
 
 // sub_141172d90  name: BSScaleformImageLoader::LoadImageA  // src: SCALEFORM_SDK (by vtable slot, confidence: high: slot 0x1 of GFxImageLoader; Scaleform's name for it; CommonLib: LoadImage)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141172d90: lookup image by path ("img://" prefix stripped) and allocate 0x40 wrapper
 void* BSScaleformImageLoader::LoadImageA(const char* url /* src: GUESS (high) */) {
     SKD_FN(141172d90);
@@ -80,9 +81,9 @@ void* BSScaleformImageLoader::LoadImageA(const char* url /* src: GUESS (high) */
             int matchCount = 0;  // src: GUESS (high)
             s64 pos = 0;  // src: GUESS (low)
             do {
-                int ch1 = tolower((signed char)imgPrefix[offset + start + pos]);  // src: GUESS (medium)
-                int ch2 = tolower((signed char)imgPrefix[pos]);  // src: GUESS (medium)
-                if (ch1 != ch2)
+                int urlChar = tolower((signed char)imgPrefix[offset + start + pos]);  // src: GUESS (medium)
+                int prefixChar = tolower((signed char)imgPrefix[pos]);  // src: GUESS (medium)
+                if (urlChar != prefixChar)
                     break;
                 ++matchCount;
                 ++pos;

@@ -78,21 +78,21 @@ ByteArrayImplementation* ByteArrayImplementation::DeletingDtor(unsigned int flag
 }
 
 // sub_140c62d40  name: ByteArrayImplementation::setAll  // src: LE_MAP (?setAll@ByteArrayImplementation@@UAEXPBEH@Z, matched by vtable slot 0x21 of ByteArrayImplementation)
-// sub_140c62d40: grow array at a1+0x10 if count (a3) exceeds capacity, store count, tail-call copy into element buffer.
+// sub_140c62d40: grow array at a1+0x10 if count (itemCount) exceeds capacity, store count, tail-call copy into element buffer.
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* ByteArrayImplementation::setAll(const Opaque_140c62d40_a2* a2, int a3) {
+void* ByteArrayImplementation::setAll(const Opaque_140c62d40_a2* source /* src: GUESS (medium) */, int itemCount /* src: GUESS (medium) */) {
     SKD_FN(140c62d40);
     Struct_140c62d40_arr* unk10 = (Struct_140c62d40_arr*)&this->elements;  // src: GUESS (medium)
     int capacity = this->capacityAndFlags & 0x3FFFFFFF;
-    int elementCount = a3;  // src: GUESS (confidence: high)
-    if (capacity < a3) {
+    int elementCount = itemCount;  // src: GUESS (confidence: high)
+    if (capacity < itemCount) {
         Opaque_140c62d40_alloc* unk20 = (Opaque_140c62d40_alloc*)this->allocator;  // src: GUESS (low)
         int doubledCapacity = 2 * capacity;
-        if (a3 < doubledCapacity)
-            a3 = doubledCapacity;
-        hkArrayUtil_reserve(unk20, unk10, a3, 1);
+        if (itemCount < doubledCapacity)
+            itemCount = doubledCapacity;
+        hkArrayUtil_reserve(unk20, unk10, itemCount, 1);
     }
     unk10->unk08 = elementCount;
     return ((void* (*)(char*, char*, char*))hkString_memCpy)(
-        unk10->unk00, (char*)a2, (char*)(uintptr_t)(unsigned)elementCount);
+        unk10->unk00, (char*)source, (char*)(uintptr_t)(unsigned)elementCount);
 }

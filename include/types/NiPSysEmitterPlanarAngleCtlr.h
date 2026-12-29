@@ -130,7 +130,7 @@ struct NiPSysEmitterPlanarAngleCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysEmitterPlanarAngleCtlr* Construct_140faedc0(const char* name /* src: GUESS (low) */); // sub_140faedc0
     SKD_METHOD NiPSysEmitterPlanarAngleCtlr* Construct_140faedf0(); // sub_140faedf0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140faee20
-    SKD_METHOD NiPSysEmitterPlanarAngleCtlr* DeletingDtor(unsigned int a2);       // sub_140faef90
+    SKD_METHOD NiPSysEmitterPlanarAngleCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140faef90
     static SKD_METHOD NiPSysEmitterPlanarAngleCtlr* CreateObject(); // sub_140faed10
 };
 

@@ -35,8 +35,8 @@ extern "C" void* DAT_143330190;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 
 extern "C" void* sub_14100ff30(Opaque_14100ff30_unusedArg* unusedArg /* src: GUESS (low) */,
-                               Opaque_14100ff30_arg2* arg2 /* src: GUESS (low) */,
-                               Opaque_14100ff30_arg3* arg3 /* src: GUESS (low) */) {
+                               Opaque_14100ff30_arg2* shaderBytecode /* src: GUESS (low) */,
+                               Opaque_14100ff30_arg3* bytecodeLength /* src: GUESS (low) */) {
     (void)unusedArg;
     // one-time init guard (state 2 = ready)
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -55,6 +55,6 @@ extern "C" void* sub_14100ff30(Opaque_14100ff30_unusedArg* unusedArg /* src: GUE
     }
     // vfunc +0x78 on the global object; receives the block's inner pointer (block + 8)
     ((void (*)(void*, void*, void*, unsigned long long, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreatePixelShader)(
-        BSGraphics_pDevice, arg2, arg3, 0, &block->unk08);
+        BSGraphics_pDevice, shaderBytecode, bytecodeLength, 0, &block->unk08);
     return block;  // src: GUESS (low)
 }

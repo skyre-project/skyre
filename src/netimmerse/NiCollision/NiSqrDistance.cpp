@@ -215,7 +215,7 @@ float NiSqrDistance::Compute_140f46b40(float* point /* src: GUESS (medium) */, f
 // sub_140f46c30  name: NiSqrDistance::Compute  // src: FO4_PDB (?Compute@NiSqrDistance@@SAMAEBVNiSegment@@0AEAM1@Z)
 // sub_140f46c30: squared distance between two segments. Also writes how far along each segment (0 to 1) its closest point lies.
 // static
-float NiSqrDistance::Compute_140f46c30(void* segment0__p, void* segment1__p, float* t0 /* src: GUESS (high) */, float* t1 /* src: GUESS (high) */) {
+float NiSqrDistance::Compute_140f46c30(void* segment0__p, void* segment1__p, float* closestParamA /* src: GUESS (high) */, float* closestParamB /* src: GUESS (high) */) {
     SKD_FN(140f46c30);
     const Segment* segment0 /* src: GUESS (high) */ = (const Segment*)segment0__p;
     const Segment* segment1 /* src: GUESS (high) */ = (const Segment*)segment1__p;
@@ -223,7 +223,7 @@ float NiSqrDistance::Compute_140f46c30(void* segment0__p, void* segment1__p, flo
     const Point3& direction0 = segment0->direction;
     const Point3& direction1 = segment1->direction;
     PairDistance pair = {Dot(direction0, direction0), Dot(direction1, direction1), -Dot(direction1, direction0),
-                         Dot(offset, direction0), -Dot(offset, direction1), Dot(offset, offset), *t0, *t1};
+                         Dot(offset, direction0), -Dot(offset, direction1), Dot(offset, offset), *closestParamA, *closestParamB};
 
     const Point3 normal = Cross(direction0, direction1);
     if (Dot(normal, normal) <= 1e-6f)

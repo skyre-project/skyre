@@ -42,13 +42,13 @@ struct Rect {
 
 extern "C" void UI_Text_ctor_f4e80(void* self, UI_element* arg2, void* strCopyPtr, const Rect* rect, const Rect* copy);  // 1415f4e80
 
-extern "C" UI_Text3* sub_1415e8bd0(UI_Text3* self, UI_element* arg2 /* src: GUESS (low) */, Str text /* src: GUESS (medium) */, void* /*a4*/, const Rect* rect /* src: GUESS (medium) */) {
+extern "C" UI_Text3* sub_1415e8bd0(UI_Text3* self, UI_element* parentElement /* src: GUESS (low) */, Str text /* src: GUESS (medium) */, void* /*a4*/, const Rect* rect /* src: GUESS (medium) */) {
     // The base ctor consumes (destroys) the temporary string copy, so it is only cleaned up here on unwind.
     alignas(8) char strCopy[sizeof(Str)];  // src: GUESS (medium)
     try {
         void* strCopyPtr = std_string_ctor_0cbc0(strCopy, &text);  // src: GUESS (medium)
         Rect rectCopy = *rect;  // src: GUESS (medium)
-        UI_Text_ctor_f4e80(self, arg2, strCopyPtr, rect, &rectCopy);
+        UI_Text_ctor_f4e80(self, parentElement, strCopyPtr, rect, &rectCopy);
     } catch (...) {
         ((Str*)strCopy)->~Str();
         throw;

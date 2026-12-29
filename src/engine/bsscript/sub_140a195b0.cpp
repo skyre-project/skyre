@@ -62,6 +62,7 @@ __forceinline Entry* GetNewEntry_140a195b0(Table* self, Entry* table) {
 }  // namespace
 
 // body: MUDCRAB (unmapped/support/FreeFunction_a195b0.cpp)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a195b0(Table* self) {
     uint32_t oldCap = self->capacity;  // src: GUESS (medium) old bucket count
     Entry* oldEntries = self->entries;  // src: GUESS (medium) old bucket array
@@ -86,20 +87,20 @@ extern "C" void sub_140a195b0(Table* self) {
         Entry* cur = oldEntries;  // src: GUESS (medium) current old entry
         while (oldCap--) {
             if (cur->next) {
-                uint32_t h1;  // src: GUESS (low) hash of cur->key
-                BSCRC32_CRC_8Bytes(&h1, cur->key);
+                uint32_t keyHash;  // src: GUESS (low) hash of cur->key
+                BSCRC32_CRC_8Bytes(&keyHash, cur->key);
                 Entry* table = self->entries;  // src: GUESS (medium) new bucket array
                 if (table) {
-                    Entry* target = &table[h1 & (self->capacity - 1)];  // src: GUESS (medium) home bucket
+                    Entry* target = &table[keyHash & (self->capacity - 1)];  // src: GUESS (medium) home bucket
                     if (!target->next) {
                         memcpy_s(target, sizeof(Entry), cur, sizeof(Entry));
                         target->next = self->sentinel;
                         --self->freeCount;
                     } else {
                         Entry* freeSlot = GetNewEntry_140a195b0(self, table);  // src: GUESS (medium) free slot found by scan
-                        uint32_t h2;  // src: GUESS (low) hash of target->key
-                        BSCRC32_CRC_8Bytes(&h2, target->key);
-                        Entry* natural = &table[h2 & (self->capacity - 1)];  // src: GUESS (medium) natural bucket of occupant
+                        uint32_t occupantHash;  // src: GUESS (low) hash of target->key
+                        BSCRC32_CRC_8Bytes(&occupantHash, target->key);
+                        Entry* natural = &table[occupantHash & (self->capacity - 1)];  // src: GUESS (medium) natural bucket of occupant
                         if (target == natural) {
                             memcpy_s(freeSlot, sizeof(Entry), cur, sizeof(Entry));
                             freeSlot->next = target->next;

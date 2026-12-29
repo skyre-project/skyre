@@ -473,40 +473,41 @@ void CraftingSubMenus__CraftingSubMenu::SetMenuDescription(void* arg__p) {
 }
 
 // sub_1409283d0  name: CraftingSubMenus::CraftingSubMenu::UpdateItemInfo  // src: GUESS (confidence: medium) (sets the "itemInfo" Scaleform member, builds the required-ingredient array, updates player info, and)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1409283d0: populates itemInfo, required-ingredient list, and player info in crafting menu
 void CraftingSubMenus__CraftingSubMenu::UpdateItemInfo() {
     SKD_FN(1409283d0);
-    CraftingSubMenus__ConstructibleObjectMenu* a1 = (CraftingSubMenus__ConstructibleObjectMenu*)this;
+    CraftingSubMenus__ConstructibleObjectMenu* menu = (CraftingSubMenus__ConstructibleObjectMenu*)this;
     GFxVal arrVal;
 
-    unsigned int idx = a1->currentIndex;
-    if (idx < a1->recipes.size) {
-        Struct_1409283d0_entryPtr* entryPtr = (Struct_1409283d0_entryPtr*)*(char**)((char*)a1->recipes.data + ((uintptr_t)idx << 4));
+    unsigned int idx = menu->currentIndex;
+    if (idx < menu->recipes.size) {
+        Struct_1409283d0_entryPtr* entryPtr = (Struct_1409283d0_entryPtr*)*(char**)((char*)menu->recipes.data + ((uintptr_t)idx << 4));
         InvEntry tempEntry(entryPtr->unk40);
 
-        if (((a1->itemInfo.type & 0x8Fu) - 6u) <= 2u) {
-            ((ItemCard*)((ItemCardUpdater*)a1->itemCard))->SetItem((void**)tempEntry.buf, false);
-            if (!a1->showsItemCardName) {
-                GFxVal* pItem = (GFxVal*)a1->itemCard;
+        if (((menu->itemInfo.type & 0x8Fu) - 6u) <= 2u) {
+            ((ItemCard*)((ItemCardUpdater*)menu->itemCard))->SetItem((void**)tempEntry.buf, false);
+            if (!menu->showsItemCardName) {
+                GFxVal* pItem = (GFxVal*)menu->itemCard;
                 if (GFxValue_ObjectInterface_HasMember((char**)pItem->p0, (char*)pItem->ptr, "name", pItem->isDisplayObj())) {
-                    GFxVal* pItem2 = (GFxVal*)a1->itemCard;
+                    GFxVal* pItem2 = (GFxVal*)menu->itemCard;
                     GFxValue_ObjectInterface_DeleteMember((char**)pItem2->p0, (char*)pItem2->ptr, "name", pItem2->isDisplayObj());
                 }
             }
-            a1->SetItemCardInfo(a1->itemCard);  // src: GUESS (confidence: low) (read off the code: vcall CraftingSubMenus__ConstructibleObjectMenu)
+            menu->SetItemCardInfo(menu->itemCard);  // src: GUESS (confidence: low) (read off the code: vcall CraftingSubMenus__ConstructibleObjectMenu)
             ((bool (*)(void** self, char* slot2, void* key, void* arg, char resolve))GFxValue_ObjectInterface_SetMember)(
-                (void**)a1->itemInfo.objectInterface,
-                (char*)a1->itemInfo.value,
+                (void**)menu->itemInfo.objectInterface,
+                (char*)menu->itemInfo.value,
                 "itemInfo",
-                a1->itemCard,
-                (unsigned char)(a1->itemInfo.type & 0x8F) == 8);
+                menu->itemCard,
+                (unsigned char)(menu->itemInfo.type & 0x8F) == 8);
         }
 
         ReqArray reqs;
-        BGSConstructibleObject* curEntry = (BGSConstructibleObject*)*(char**)((char*)a1->recipes.data + ((uintptr_t)a1->currentIndex << 4));  // src: GUESS (confidence: low) (read off the code: curEntry -> BGSConstructibleObject)
+        BGSConstructibleObject* curEntry = (BGSConstructibleObject*)*(char**)((char*)menu->recipes.data + ((uintptr_t)menu->currentIndex << 4));  // src: GUESS (confidence: low) (read off the code: curEntry -> BGSConstructibleObject)
         BGSConstructibleObject_GetRequiredItems(curEntry, (char*)&reqs);
 
-        void* movieView = a1->view;
+        void* movieView = menu->view;
         ((GFxMovieView*)movieView)->vtbl->CreateArray((GFxMovieView*)movieView, &arrVal);
 
         ReqElem* p = reqs.data;
@@ -524,7 +525,7 @@ void CraftingSubMenus__CraftingSubMenu::UpdateItemInfo() {
             int reqCount = it->reqCount;
             void* nameStr = it->name;
 
-            void* mv = a1->view;
+            void* mv = menu->view;
             if (mv && (arrVal.type & 0x8F) == 7) {
                 GFxVal elemObj;
                 ((GFxMovieView*)mv)->vtbl->CreateObject((GFxMovieView*)mv, &elemObj, nullptr, nullptr, 0);
@@ -541,26 +542,26 @@ void CraftingSubMenus__CraftingSubMenu::UpdateItemInfo() {
         }
     }
 
-    CraftingSubMenus_CraftingSubMenu_UpdateIngredients(a1, sRequirementsText, (long long*)&arrVal, 1);
+    CraftingSubMenus_CraftingSubMenu_UpdateIngredients(menu, sRequirementsText, (long long*)&arrVal, 1);
 
-    TESFurniture* subObj = a1->furniture;
+    TESFurniture* subObj = menu->furniture;
     int bVal = (signed char)subObj->workBenchData.usesSkill;
     if ((unsigned char)(bVal - 6) <= 0x11u) {
-        a1->UpdateCraftingInfo(bVal);
+        menu->UpdateCraftingInfo(bVal);
     } else {
-        if (((a1->bottomBarInfo.type & 0x8Fu) - 6u) <= 2u) {
-            InventoryMenu_PopulatePlayerStats((GFxObj*)a1->bottomBar);
+        if (((menu->bottomBarInfo.type & 0x8Fu) - 6u) <= 2u) {
+            InventoryMenu_PopulatePlayerStats((GFxObj*)menu->bottomBar);
             ((unsigned char (*)(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve))GFxValue_ObjectInterface_Invoke)(
-                (void**)a1->bottomBarInfo.objectInterface,
-                (char*)a1->bottomBarInfo.value,
+                (void**)menu->bottomBarInfo.objectInterface,
+                (char*)menu->bottomBarInfo.value,
                 0,
                 "UpdatePlayerInfo",
-                (char*)a1->bottomBar,
+                (char*)menu->bottomBar,
                 1,
-                (unsigned char)(a1->bottomBarInfo.type & 0x8F) == 8);
+                (unsigned char)(menu->bottomBarInfo.type & 0x8F) == 8);
 
             GFxVal typeVal(0.0);
-            GFxVal* pItem = (GFxVal*)a1->itemCard;
+            GFxVal* pItem = (GFxVal*)menu->itemCard;
             ((bool (*)(void** ctx, VObj* obj, void* x, char* var, bool flag))GFxValue_ObjectInterface_GetMember)(
                 (void**)pItem->p0,
                 (VObj*)pItem->ptr,
@@ -569,13 +570,13 @@ void CraftingSubMenus__CraftingSubMenu::UpdateItemInfo() {
                 pItem->isDisplayObj());
 
             ((unsigned char (*)(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve))GFxValue_ObjectInterface_Invoke)(
-                (void**)a1->bottomBarInfo.objectInterface,
-                (char*)a1->bottomBarInfo.value,
+                (void**)menu->bottomBarInfo.objectInterface,
+                (char*)menu->bottomBarInfo.value,
                 0,
                 "SetPlayerInfoType",
                 (char*)&typeVal,
                 1,
-                (unsigned char)(a1->bottomBarInfo.type & 0x8F) == 8);
+                (unsigned char)(menu->bottomBarInfo.type & 0x8F) == 8);
         }
     }
 }

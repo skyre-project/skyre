@@ -53,6 +53,7 @@ __forceinline void relref(char* o) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_14078af90(Struct_14078af90_self* self, float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, Struct_14078af90_out* out /* src: GUESS (low) */, char excl /* src: GUESS (medium) */) {
     Struct_14078af90_candidate* candidate;  // src: GUESS (medium)
     char ret = 0;
@@ -64,17 +65,17 @@ extern "C" char sub_14078af90(Struct_14078af90_self* self, float* pos /* src: GU
         if (ref) {
             float dx = ref->unk54 - pos[0];
             float dy = ref->unk58 - pos[1];
-            float d2 = dx * dx + dy * dy;
+            float distSq = dx * dx + dy * dy;
             if (!excl) {
                 float dz = ref->unk5C - pos[2];
-                d2 = d2 + dz * dz;
+                distSq = distSq + dz * dz;
             }
-            if (d2 < radius * radius) {
+            if (distSq < radius * radius) {
                 char* handler = (char*)out->unk10;  // src: GUESS (low)
                 char accepted = (*(char (**)(void*, void*))(*(char**)handler + 8))(handler, ref);  // src: GUESS (low)
                 ret = accepted;
-                if (accepted && d2 < out->unk00) {
-                    out->unk00 = d2;
+                if (accepted && distSq < out->unk00) {
+                    out->unk00 = distSq;
                     char** slot = (char**)out->unk08;
                     char* prevRef = *slot;  // src: GUESS (low)
                     if (prevRef != (char*)ref) {
@@ -90,19 +91,19 @@ extern "C" char sub_14078af90(Struct_14078af90_self* self, float* pos /* src: GU
     PlayerCharacter* globalRef = g_pPlayer;  // src: GUESS (medium)
     float gx = globalRef->data.location.x - pos[0];
     float gy = globalRef->data.location.y - pos[1];
-    float gd2 = gx * gx + gy * gy;
+    float playerDistSq = gx * gx + gy * gy;
     if (!excl) {
         float gz = globalRef->data.location.z - pos[2];
-        gd2 = gd2 + gz * gz;
+        playerDistSq = playerDistSq + gz * gz;
     }
-    if (gd2 < radius * radius) {
+    if (playerDistSq < radius * radius) {
         TESObjectREFR* globalHeld = globalRef;  // src: GUESS (low)
         if (globalRef) addref((char*)globalRef);
         char* handler = (char*)out->unk10;  // src: GUESS (low)
         char accepted = (*(char (**)(void*, void*))(*(char**)handler + 8))(handler, globalRef);  // src: GUESS (low)
         ret = accepted;
-        if (accepted && gd2 < out->unk00) {
-            out->unk00 = gd2;
+        if (accepted && playerDistSq < out->unk00) {
+            out->unk00 = playerDistSq;
             char** slot = (char**)out->unk08;
             char* prevGlobal = *slot;  // src: GUESS (low)
             if (prevGlobal != (char*)globalRef) {

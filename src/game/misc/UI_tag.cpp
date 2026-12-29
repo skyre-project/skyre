@@ -206,9 +206,9 @@ void* UI_tag::Construct_141621210(UI_element* parent /* src: GUESS (medium) */) 
 // forward a copy to the child at +0x58 (vfunc[8] = +0x40) and to the child at +0x60: when that child is a
 // UI_image3 (vtable 141b59880; speculative-devirtualised by the retail PGO build) the same four floats are
 // written straight into its +0xc..0x18, otherwise its vfunc[8] is called with the copy.
-void UI_tag::SetRect(void* in__p) {
+void UI_tag::SetRect(void* rectInput /* src: GUESS (medium) */) {
     SKD_FN(141621100);
-    const Vec4* in /* src: GUESS (high) */ = (const Vec4*)in__p;
+    const Vec4* in /* src: GUESS (high) */ = (const Vec4*)rectInput;
     float yVal = in->y;  // src: GUESS (medium)
     float wVal = in->w;  // src: GUESS (medium)
     float zVal = in->z;  // src: GUESS (medium)

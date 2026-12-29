@@ -5,6 +5,6 @@
 
 extern "C" MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor_dtor_27a70(void* a1, char a2);  // 141227a70
 
-extern "C" MovementPathManagerAgentLoadedAreaMonitor* sub_141227a5c(IMovementPathManagerAgent* a1, char a2) {
-    return MovementPathManagerAgentLoadedAreaMonitor_dtor_27a70((char*)a1 - 0x18, a2);
+extern "C" MovementPathManagerAgentLoadedAreaMonitor* sub_141227a5c(IMovementPathManagerAgent* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementPathManagerAgentLoadedAreaMonitor_dtor_27a70((char*)subobject - 0x18, deleteFlags);
 }

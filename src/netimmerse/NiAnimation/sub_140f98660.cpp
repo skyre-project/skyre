@@ -21,8 +21,8 @@ static __forceinline void ReadValue_140f98660(NiBinaryStream* stream, void* valu
 }
 
 // body: MUDCRAB (unmapped/support/FreeFunction_f98660.cpp)
-extern "C" long long* sub_140f98660(Opaque_140f98660_owner* owner /* src: GUESS (low) */, NiStream* a2) {
-    NiBinaryStream* stream = a2->iStr;  // src: GUESS (medium) -- input stream taken from NiStream::iStr
+extern "C" long long* sub_140f98660(Opaque_140f98660_owner* owner /* src: GUESS (low) */, NiStream* ioStream /* src: GUESS (medium) */) {
+    NiBinaryStream* stream = ioStream->iStr;  // src: GUESS (medium) -- input stream taken from NiStream::iStr
     ReadValue_140f98660(stream, owner);
-    return a2->LoadFixedString((long long*)((Struct_140f98660_owner*)owner)->unk08);
+    return ioStream->LoadFixedString((long long*)((Struct_140f98660_owner*)owner)->unk08);
 }

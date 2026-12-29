@@ -5,6 +5,6 @@
 struct MovementPlannerAgentHorseControls;
 extern "C" MovementPlannerAgentHorseControls* MovementPlannerAgentHorseControls_delete_a8220(MovementPlannerAgentHorseControls* a1, unsigned char a2);  // 1407a8220
 
-extern "C" MovementPlannerAgentHorseControls* sub_1407a820c(IMovementPlannerAgent* a1, unsigned char a2) {
-    return MovementPlannerAgentHorseControls_delete_a8220((MovementPlannerAgentHorseControls*)((char*)a1 - 0x18), a2);
+extern "C" MovementPlannerAgentHorseControls* sub_1407a820c(IMovementPlannerAgent* subobject /* src: GUESS (medium) */, unsigned char deleteFlags /* src: GUESS (medium) */) {
+    return MovementPlannerAgentHorseControls_delete_a8220((MovementPlannerAgentHorseControls*)((char*)subobject - 0x18), deleteFlags);
 }

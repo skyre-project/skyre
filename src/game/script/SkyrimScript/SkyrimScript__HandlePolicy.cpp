@@ -738,6 +738,7 @@ void SkyrimScript__HandlePolicy::ReleaseHandle(unsigned long long handle /* src:
 }
 
 // sub_1409b9ff0  name: SkyrimScript::HandlePolicy::ConvertHandleToString  // src: LE_MAP (?ConvertHandleToString@HandlePolicy@SkyrimScript@@UBEX_KAAVBSFixedString@@@Z, matched by vtable slot 0xb of SkyrimScript::HandlePolicy)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409b9ff0: formats a 64-bit Papyrus object handle into a human-readable BSFixedString
 void SkyrimScript__HandlePolicy::HandleToDebugString(unsigned long long handle /* src: GUESS (medium) */, char* outStr /* src: GUESS (low) */) {
     SKD_FN(1409b9ff0);
@@ -781,8 +782,8 @@ void SkyrimScript__HandlePolicy::HandleToDebugString(unsigned long long handle /
                 TESForm* form = (TESForm*)this->GetObjectForHandle(0, handle);
                 if (form) {
                     if (form->formType == 0x4C) {
-                        Struct_1409b9ff0_v11* v11 = (Struct_1409b9ff0_v11*)(*(void**)&static_cast<TESTopicInfo*>(form)->parentTopic);
-                        Struct_1409b9ff0_quest* quest = (Struct_1409b9ff0_quest*)((v11 && ((v11->unk10 >> 3) & 1)) ? v11->unk40 : nullptr);
+                        Struct_1409b9ff0_v11* topicRecord = (Struct_1409b9ff0_v11*)(*(void**)&static_cast<TESTopicInfo*>(form)->parentTopic);
+                        Struct_1409b9ff0_quest* quest = (Struct_1409b9ff0_quest*)((topicRecord && ((topicRecord->unk10 >> 3) & 1)) ? topicRecord->unk40 : nullptr);
                         if (quest) {
                             const char* name = ((TESForm*)quest)->GetFormEditorID();
                             strncpy_s(nameBuf, 0x50u, name, 0x4Fu);
@@ -858,11 +859,12 @@ SkyrimScript__HandlePolicy* SkyrimScript__HandlePolicy::Destruct_1409f0760(unsig
 }
 
 // sub_1409b9740  name: SkyrimScript::HandlePolicy::HasParent  // src: FO4_PDB (order: GameScript::HandlePolicy::HasParent; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 15, here 15)
+// locals: src: GUESS (confidence: low) (named from their use)
 void SkyrimScript__HandlePolicy::HasParent_1409b9740(char* b) {
     SKD_FN(1409b9740);
     char* a = (char*)this;
-    char* t1 = *(char**)(a);
-    ((void (*)(char*, unsigned long long, char*))((const BSScript__IObjectHandlePolicy_vtbl*)t1)->HandleIsType)(a, (unsigned long long)(0x3du), b);  // class: GUESS (confidence: medium) (read, not recorded)
+    char* policy = *(char**)(a);
+    ((void (*)(char*, unsigned long long, char*))((const BSScript__IObjectHandlePolicy_vtbl*)policy)->HandleIsType)(a, (unsigned long long)(0x3du), b);  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 

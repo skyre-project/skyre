@@ -48,7 +48,7 @@ struct ExtraFactionChanges : public BSExtraData {
     SKD_METHOD void sub_1401857d0(long long entryPtr /* src: GUESS (medium) */); // sub_1401857d0
     SKD_METHOD void ExpelFromAllFactions(TESNPC* src /* src: GUESS (medium) */); // sub_140185ce0
     SKD_METHOD void AddFactionChanges(void* src__p);    // sub_140185eb0
-    SKD_METHOD bool SetEntryFlagByKey(TESFaction* faction, bool a3); // sub_140185a00
+    SKD_METHOD bool SetEntryFlagByKey(TESFaction* faction, bool isFlagged /* src: GUESS (low) */); // sub_140185a00
     SKD_METHOD bool FindRank(TESFaction* key, int32_t* out); // sub_140185c50
 };
 

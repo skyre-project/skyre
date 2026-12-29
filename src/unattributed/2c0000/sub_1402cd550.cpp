@@ -26,6 +26,7 @@ extern "C" void sub_1402cd350(unsigned char flag, char* p1, float v);
 extern "C" char* GridCellArray_Get(char* list, unsigned int a, unsigned int b);  // 140227120
 extern "C" TESObjectCELL* TESWorldSpace_GetSkyCell(TESWorldSpace* o);  // 140311640
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1402cd550(Struct_1402cd350* player /* src: GUESS (medium) */, Struct_1402cd550_form* form /* src: GUESS (medium) */) {
     if (!player || !form)
         return;
@@ -49,41 +50,41 @@ extern "C" void sub_1402cd550(Struct_1402cd350* player /* src: GUESS (medium) */
         bool allClear = true;  // src: GUESS (low)
         unsigned int cnt = gridList->length;
         if (cnt != 0) {
-            unsigned int u4 = 0;
+            unsigned int gridRow = 0;
             do {
-                unsigned int u11 = 0;
+                unsigned int gridCol = 0;
                 do {
                     if (!allClear)
                         break;
-                    TESObjectCELL* entry = (TESObjectCELL*)*(char**)GridCellArray_Get((char*)gridList, u4, u11);  // src: GUESS (low)
+                    TESObjectCELL* entry = (TESObjectCELL*)*(char**)GridCellArray_Get((char*)gridList, gridRow, gridCol);  // src: GUESS (low)
                     if (entry && entry->cellState == 7) {
                         bool matched = false;
-                        for (unsigned long long u6 = 0; u6 < 0x20; u6 += 8) {
-                            if (entry->formID == *(unsigned int*)(Table_PlayerCharacter_UpdateFormFilterState + u6)) {
+                        for (unsigned long long formSlot = 0; formSlot < 0x20; formSlot += 8) {
+                            if (entry->formID == *(unsigned int*)(Table_PlayerCharacter_UpdateFormFilterState + formSlot)) {
                                 matched = true;
                                 break;
                             }
                         }
                         allClear = !matched;
                     }
-                    u11++;
+                    gridCol++;
                     cnt = gridList->length;
-                } while (u11 < cnt);
-                u4++;
-            } while (u4 < cnt);
+                } while (gridCol < cnt);
+                gridRow++;
+            } while (gridRow < cnt);
             if (!allClear)
                 return;
         }
         TESObjectCELL* cell = TESWorldSpace_GetSkyCell(tes->worldSpace);  // src: GUESS (low)
         if (cell && cell->cellState == 7) {
-            for (unsigned long long u9 = 0; u9 < 0x20; u9 += 8) {
-                if (cell->formID == *(unsigned int*)(Table_PlayerCharacter_UpdateFormFilterState + u9))
+            for (unsigned long long skyFormSlot = 0; skyFormSlot < 0x20; skyFormSlot += 8) {
+                if (cell->formID == *(unsigned int*)(Table_PlayerCharacter_UpdateFormFilterState + skyFormSlot))
                     return;
             }
         }
     } else {
-        for (unsigned long long u9 = 0; u9 < 0x20; u9 += 8) {
-            if (*(unsigned int*)((char*)tes->interiorCell + 0x14) == *(unsigned int*)(Table_PlayerCharacter_UpdateFormFilterState + u9))
+        for (unsigned long long skyFormSlot = 0; skyFormSlot < 0x20; skyFormSlot += 8) {
+            if (*(unsigned int*)((char*)tes->interiorCell + 0x14) == *(unsigned int*)(Table_PlayerCharacter_UpdateFormFilterState + skyFormSlot))
                 return;
         }
     }

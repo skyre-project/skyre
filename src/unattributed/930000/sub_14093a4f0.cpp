@@ -19,6 +19,7 @@ struct Struct_14093a4f0_self {
 };
 static_assert(sizeof(Struct_14093a4f0_self) == 0x70, "Struct_14093a4f0_self layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14093a4f0(Struct_14093a4f0_self* self /* src: GUESS (low) */, float* origin /* src: GUESS (low) */, int segCount /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */) {
     long long idx = segCount;  // src: GUESS (medium)
     float dy = origin[1] - self->unk6C;  // src: GUESS (low)
@@ -32,25 +33,25 @@ extern "C" bool sub_14093a4f0(Struct_14093a4f0_self* self /* src: GUESS (low) */
     float denom = dx * (by - ay) - (ax - bx) * dy;  // src: GUESS (medium)
     bool hit = false;  // src: GUESS (medium)
     if (denom != 0.0f) {
-        float v13 = num * (ax - bx);  // src: GUESS (low)
+        float xTerm = num * (ax - bx);  // src: GUESS (low)
         float tY = ((num * (by - ay)) - (cross0 * dy)) * (1.0f / denom);  // src: GUESS (low)
-        float tX = ((cross0 * dx) - v13) * (1.0f / denom);  // src: GUESS (low)
+        float tX = ((cross0 * dx) - xTerm) * (1.0f / denom);  // src: GUESS (low)
         out[1] = tY;
         out[0] = tX;
-        bool c1 = (unsigned int)segCount > 1;  // src: GUESS (low)
-        if (!c1) {
+        bool isXInRange = (unsigned int)segCount > 1;  // src: GUESS (low)
+        if (!isXInRange) {
             float mn = bx < ax ? bx : ax;  // src: GUESS (low)
             float mx = bx > ax ? bx : ax;  // src: GUESS (low)
-            c1 = tX >= mn && tX <= mx;
+            isXInRange = tX >= mn && tX <= mx;
         }
-        if (c1) {
-            bool c2 = (unsigned int)(segCount - 2) > 1;  // src: GUESS (low)
-            if (!c2) {
+        if (isXInRange) {
+            bool isYInRange = (unsigned int)(segCount - 2) > 1;  // src: GUESS (low)
+            if (!isYInRange) {
                 float mn = by < ay ? by : ay;  // src: GUESS (low)
                 float mx = by > ay ? by : ay;  // src: GUESS (low)
-                c2 = tY >= mn && tY <= mx;
+                isYInRange = tY >= mn && tY <= mx;
             }
-            hit = c2;
+            hit = isYInRange;
         }
     }
     return hit;  // src: GUESS (low)

@@ -111,6 +111,7 @@ struct WriteLockGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14108ec00(Struct_14108ec00_self* self, const __m128* pos /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */) {
     // Global gate: bail out while the flag at DAT_143337a08 is set.
     if (g_SetNoAvoidance_Execute_flag != 0) {
@@ -204,11 +205,11 @@ extern "C" void sub_14108ec00(Struct_14108ec00_self* self, const __m128* pos /* 
         }
         if (thresh > 0.0f) {
             __m128 d = _mm_sub_ps(*pos, (*(__m128*)&self->unk60));  // src: GUESS (medium)
-            __m128 d2 = _mm_mul_ps(d, d);  // src: GUESS (medium)
-            __m128 s1 = _mm_add_ss(_mm_shuffle_ps(d2, d2, 0x55), d2);  // src: GUESS (medium)
-            __m128 s2 = _mm_add_ss(_mm_shuffle_ps(d2, d2, 0xAA), s1);  // src: GUESS (medium)
-            __m128 s3 = _mm_shuffle_ps(s2, s2, 0x00);  // src: GUESS (medium)
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(s3));  // src: GUESS (medium)
+            __m128 squaredDelta = _mm_mul_ps(d, d);  // src: GUESS (medium)
+            __m128 partialSum = _mm_add_ss(_mm_shuffle_ps(squaredDelta, squaredDelta, 0x55), squaredDelta);  // src: GUESS (medium)
+            __m128 distSq = _mm_add_ss(_mm_shuffle_ps(squaredDelta, squaredDelta, 0xAA), partialSum);  // src: GUESS (medium)
+            __m128 distSqRow = _mm_shuffle_ps(distSq, distSq, 0x00);  // src: GUESS (medium)
+            float dist = _mm_cvtss_f32(_mm_sqrt_ss(distSqRow));  // src: GUESS (medium)
             if (dist <= thresh) {
                 return;
             }

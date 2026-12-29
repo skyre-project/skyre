@@ -15,8 +15,8 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" long long sub_140874420(Struct_140874420_self* a1) {
-    Struct_140874420_self* self = a1;
+extern "C" long long sub_140874420(Struct_140874420_self* cleanupTarget /* src: GUESS (medium) */) {
+    Struct_140874420_self* self = cleanupTarget;
     try {
         // Release the holder if one is set, clearing its slot; the +0x10 member is torn down on both paths.
         if (self->unk00) {

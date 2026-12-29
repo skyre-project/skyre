@@ -559,9 +559,9 @@ NavMeshSearchLOS* NavMeshSearchLOS::DeletingDtor(unsigned int freeFlags /* src: 
 char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */, void* a3__p, void* a4__p, void* a5__p) {
     SKD_FN(1404eebc0);
     Struct_1404eebc0_a1* object /* src: GUESS (low) */ = (Struct_1404eebc0_a1*)this;
-    Struct_1404eebc0_a3* a3 = (Struct_1404eebc0_a3*)a3__p;
-    Opaque_1404eebc0_a4* a4 = (Opaque_1404eebc0_a4*)a4__p;
-    Opaque_1404eebc0_a5* a5 = (Opaque_1404eebc0_a5*)a5__p;
+    Struct_1404eebc0_a3* startPoint = (Struct_1404eebc0_a3*)a3__p;
+    Opaque_1404eebc0_a4* pathNodeList = (Opaque_1404eebc0_a4*)a4__p;
+    Opaque_1404eebc0_a5* pathSegmentList = (Opaque_1404eebc0_a5*)a5__p;
     RefObj* refObj = (RefObj*)*requestPtr;
     RefObj* unk160 = (RefObj*)object->unk160;
     if (refObj != unk160) {
@@ -572,86 +572,86 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
             ((PolymorphicObject*)unk160)->DeletingDtor(1);
     }
 
-    object->unk168 = a3->unk00;
-    object->unk170 = a3->unk08;
-    *(uint32_t*)&object->unk178 = a3->unk10;
-    *(uint32_t*)&object->unk17C = a3->unk14;
-    *(uint32_t*)&object->unk180 = a3->unk18;
+    object->unk168 = startPoint->unk00;
+    object->unk170 = startPoint->unk08;
+    *(uint32_t*)&object->unk178 = startPoint->unk10;
+    *(uint32_t*)&object->unk17C = startPoint->unk14;
+    *(uint32_t*)&object->unk180 = startPoint->unk18;
 
     if (!*(void**)((char*)*requestPtr + 0x100))
         return 0;
 
-    unsigned int v57[4];
+    unsigned int losOrigin[4];
     Struct_1404eebc0_v11* unk188;
     {
         float* losGridMap = *(float**)((char*)*requestPtr + 0x100);
-        float f70 = losGridMap[0x1c];
-        *(float*)&v57[0] = losGridMap[0x10];
-        *(float*)&v57[1] = losGridMap[0x11];
-        *(float*)&v57[2] = losGridMap[0x12];
-        unk188 = (Struct_1404eebc0_v11*)(new Obj78(v57, f70));
+        float losRadius = losGridMap[0x1c];
+        *(float*)&losOrigin[0] = losGridMap[0x10];
+        *(float*)&losOrigin[1] = losGridMap[0x11];
+        *(float*)&losOrigin[2] = losGridMap[0x12];
+        unk188 = (Struct_1404eebc0_v11*)(new Obj78(losOrigin, losRadius));
     }
 
-    Struct_1404eebc0_v13* v13 = (Struct_1404eebc0_v13*)object->LOSMap;
-    if ((char*)unk188 != (char*)v13) {
+    Struct_1404eebc0_v13* losMapPrev = (Struct_1404eebc0_v13*)object->LOSMap;
+    if ((char*)unk188 != (char*)losMapPrev) {
         if (unk188)
             _InterlockedIncrement((volatile long*)&unk188->unk70);
         object->LOSMap = unk188;
-        if (v13 && _InterlockedExchangeAdd((volatile long*)&v13->unk70, -1) == 1) {
-            ((long long (*)(char* a1))BSPathingLOSMap_dtor)((char*)v13);
-            operator_delete_sized(v13, 0x78);
+        if (losMapPrev && _InterlockedExchangeAdd((volatile long*)&losMapPrev->unk70, -1) == 1) {
+            ((long long (*)(char* a1))BSPathingLOSMap_dtor)((char*)losMapPrev);
+            operator_delete_sized(losMapPrev, 0x78);
         }
     }
 
     BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(*(char**)((char*)*requestPtr + 0x100), &object->LOSMap);
     object->unk1C0 = 0;
 
-    Struct_1404eebc0_v14* unk00 = a3->unk00;
+    Struct_1404eebc0_v14* unk00 = startPoint->unk00;
     object->unk168 = unk00;
-    uint16_t unk08 = a3->unk08;
+    uint16_t unk08 = startPoint->unk08;
     object->unk170 = unk08;
 
     uint16_t* triangle = (uint16_t*)(unk00->unk28)[unk08].unk00;
     char* unk10 = (char*)unk00->unk10;
-    size_t i0 = triangle[0] * 3ULL;
-    size_t i1 = triangle[1] * 3ULL;
-    size_t i2 = triangle[2] * 3ULL;
+    size_t cornerA = triangle[0] * 3ULL;
+    size_t cornerB = triangle[1] * 3ULL;
+    size_t cornerC = triangle[2] * 3ULL;
 
     float third = kFloat_0p333333;
-    float v19 = (*(float*)(unk10 + i1 * 4) + *(float*)(unk10 + i0 * 4) + *(float*)(unk10 + i2 * 4)) * third;
-    float v20 = (*(float*)(unk10 + i1 * 4 + 4) + *(float*)(unk10 + i0 * 4 + 4) + *(float*)(unk10 + i2 * 4 + 4)) * third;
-    float v21 = (*(float*)(unk10 + i1 * 4 + 8) + *(float*)(unk10 + i0 * 4 + 8) + *(float*)(unk10 + i2 * 4 + 8)) * third;
+    float centreX = (*(float*)(unk10 + cornerB * 4) + *(float*)(unk10 + cornerA * 4) + *(float*)(unk10 + cornerC * 4)) * third;
+    float centreY = (*(float*)(unk10 + cornerB * 4 + 4) + *(float*)(unk10 + cornerA * 4 + 4) + *(float*)(unk10 + cornerC * 4 + 4)) * third;
+    float centreZ = (*(float*)(unk10 + cornerB * 4 + 8) + *(float*)(unk10 + cornerA * 4 + 8) + *(float*)(unk10 + cornerC * 4 + 8)) * third;
 
-    object->unk178 = v19;
-    object->unk17C = v20;
-    object->unk180 = v21;
+    object->unk178 = centreX;
+    object->unk17C = centreY;
+    object->unk180 = centreZ;
 
     float unk04 = 0.0f;
     if (object->hasGoalNode) {
-        float dy = v20 - object->unk1AC;
-        float dx = v19 - object->unk1A8;
+        float dy = centreY - object->unk1AC;
+        float dx = centreX - object->unk1A8;
         unk04 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
     }
 
     void* obj168 = object->unk168;
     unsigned int high = (*(unsigned int(__fastcall**)(void*))(*(uint64_t*)obj168 + 8))(obj168);
-    unsigned long long v23 = ((unsigned long long)(high << 16)) | object->unk170;
-    long long v58_key = v23;
+    unsigned long long nodeKey = ((unsigned long long)(high << 16)) | object->unk170;
+    long long v58_key = nodeKey;
 
-    unsigned int v62;
-    BSCRC32_CRC_8Bytes(&v62, v23);
+    unsigned int bucketHash;
+    BSCRC32_CRC_8Bytes(&bucketHash, nodeKey);
 
     NavSearchNodePage* navSearchNodePage;
     Struct_1404eebc0_v27* memory;
-    int v28;
+    int insertResult;
 
     uint64_t* unk68 = (uint64_t*)object->unk68;
     if (unk68) {
-        Struct_1404eebc0_v25* v25 = (Struct_1404eebc0_v25*)(unk68 + 3ULL * (v62 & (object->unk4C - 1)));
-        if (v25->unk10 != 0) {
+        Struct_1404eebc0_v25* bucketEntry = (Struct_1404eebc0_v25*)(unk68 + 3ULL * (bucketHash & (object->unk4C - 1)));
+        if (bucketEntry->unk10 != 0) {
             do {
-                if (v25->unk00 == v23) {
-                    memory = v25->unk08;
+                if (bucketEntry->unk00 == nodeKey) {
+                    memory = bucketEntry->unk08;
                     navSearchNodePage = (NavSearchNodePage*)memory;
                     if (*(float*)memory > 0.0f) {
                         uint64_t* unk50 = (uint64_t*)memory->unk50;
@@ -663,14 +663,14 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
                         memory->unk50 = 0;
                         memory->unk58 = 0;
                         *(uint32_t*)memory = 0;
-                        v28 = 1;
+                        insertResult = 1;
                     } else {
-                        v28 = 2;
+                        insertResult = 2;
                     }
                     goto LABEL_34;
                 }
-                v25 = v25->unk10;
-            } while ((uint64_t*)v25 != (uint64_t*)object->unk58);
+                bucketEntry = bucketEntry->unk10;
+            } while ((uint64_t*)bucketEntry != (uint64_t*)object->unk58);
         }
     }
 
@@ -691,17 +691,17 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
         memory->unk50 = 0;
         memory->unk58 = 0;
         navSearchNodePage = (NavSearchNodePage*)memory;
-        memory->unk40 = v23;
-        char v60;
-        ((bool(__fastcall*)(void*, long long*, long long*, char*))BSTScatterTable_InsertOrAssign_e8cf0)(&object->unk48, &v58_key, (long long*)&navSearchNodePage, &v60);
-        v28 = 0;
+        memory->unk40 = nodeKey;
+        char insertFlag;
+        ((bool(__fastcall*)(void*, long long*, long long*, char*))BSTScatterTable_InsertOrAssign_e8cf0)(&object->unk48, &v58_key, (long long*)&navSearchNodePage, &insertFlag);
+        insertResult = 0;
     }
 
 LABEL_34:
-    if (v28 == 0) {
+    if (insertResult == 0) {
         ((Struct_1404eebc0_v27_2*)memory)->unk04 = unk04;
         CombatNavmeshSearchT_InsertNodeIntoBucket(&object->unk70, memory);
-    } else if (v28 != 1) {
+    } else if (insertResult != 1) {
         memory = nullptr;
         navSearchNodePage = 0;
     }
@@ -713,28 +713,28 @@ LABEL_34:
     object->hasGoalNode = 0;
     Helper59 helper((char*)((Struct_1404eebc0_unk160*)object->unk160)->unk58);
 
-    unsigned short v61;
-    if (((uint8_t(__fastcall*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(helper.buf) && BSPathingLocation_GetNavMeshAndTriangle_b6f20(helper.buf, &refPtr.p, &v61)) {
+    unsigned short resolvedTriangle;
+    if (((uint8_t(__fastcall*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(helper.buf) && BSPathingLocation_GetNavMeshAndTriangle_b6f20(helper.buf, &refPtr.p, &resolvedTriangle)) {
         object->hasGoalNode = 1;
         Struct_1404eebc0_v36* unk198 = (Struct_1404eebc0_v36*)refPtr.p;
         object->unk198 = unk198;
-        uint16_t unk1A0 = v61;
+        uint16_t unk1A0 = resolvedTriangle;
         object->unk1A0 = unk1A0;
-        uint16_t* v38 = (uint16_t*)(unk198->unk28)[unk1A0].unk00;
-        char* v39 = (char*)unk198->unk10;
-        size_t j0 = v38[0] * 3ULL;
-        size_t j1 = v38[1] * 3ULL;
-        size_t j2 = v38[2] * 3ULL;
-        float x = (*(float*)(v39 + j1 * 4) + *(float*)(v39 + j0 * 4) + *(float*)(v39 + j2 * 4)) * third;
-        float y = (*(float*)(v39 + j1 * 4 + 4) + *(float*)(v39 + j0 * 4 + 4) + *(float*)(v39 + j2 * 4 + 4)) * third;
-        float z = (*(float*)(v39 + j1 * 4 + 8) + *(float*)(v39 + j0 * 4 + 8) + *(float*)(v39 + j2 * 4 + 8)) * third;
+        uint16_t* goalTriIndices = (uint16_t*)(unk198->unk28)[unk1A0].unk00;
+        char* goalVertexData = (char*)unk198->unk10;
+        size_t vertexOffsetA = goalTriIndices[0] * 3ULL;
+        size_t vertexOffsetB = goalTriIndices[1] * 3ULL;
+        size_t vertexOffsetC = goalTriIndices[2] * 3ULL;
+        float x = (*(float*)(goalVertexData + vertexOffsetB * 4) + *(float*)(goalVertexData + vertexOffsetA * 4) + *(float*)(goalVertexData + vertexOffsetC * 4)) * third;
+        float y = (*(float*)(goalVertexData + vertexOffsetB * 4 + 4) + *(float*)(goalVertexData + vertexOffsetA * 4 + 4) + *(float*)(goalVertexData + vertexOffsetC * 4 + 4)) * third;
+        float z = (*(float*)(goalVertexData + vertexOffsetB * 4 + 8) + *(float*)(goalVertexData + vertexOffsetA * 4 + 8) + *(float*)(goalVertexData + vertexOffsetC * 4 + 8)) * third;
         object->unk1A8 = x;
         object->unk1AC = y;
         object->unk1B0 = z;
     }
 
-    Struct_1404eebc0_p188* p188 = (Struct_1404eebc0_p188*)object->LOSMap;
-    int v43_val = (int)(p188->unk5D) + 1;
+    Struct_1404eebc0_p188* losMapState = (Struct_1404eebc0_p188*)object->LOSMap;
+    int v43_val = (int)(losMapState->unk5D) + 1;
     uint8_t unk1B8 = (v43_val < -1) ? (uint8_t)v43_val : 0xFF;
     object->unk1B8 = unk1B8;
 
@@ -768,31 +768,32 @@ LABEL_53:
     object->unk120 = unk120;
     object->unk118 = unk120;
 
-    int v50 = 0;
-    bool v51;
+    int spinCount = 0;
+    bool searchDone;
     do {
-        v51 = CombatNavmeshSearchT_AdvanceSearch((long long*)object);
+        searchDone = CombatNavmeshSearchT_AdvanceSearch((long long*)object);
         if (object->unk158) {
-            if (++v50 == 0x32) {
-                v50 = 0;
+            if (++spinCount == 0x32) {
+                spinCount = 0;
                 Sleep(1);
             }
         }
-    } while (!v51);
+    } while (!searchDone);
 
     NavMeshSearchNode* navMeshSearchNode = (NavMeshSearchNode*)object->unk120;
-    char v53;
+    char pathFound;
     if (navMeshSearchNode) {
-        v53 = 1;
-        AStarSearch_GetPathToNode(object, (char*)navMeshSearchNode, (char*)a4, (char*)a5);
+        pathFound = 1;
+        AStarSearch_GetPathToNode(object, (char*)navMeshSearchNode, (char*)pathNodeList, (char*)pathSegmentList);
     } else {
-        v53 = 0;
+        pathFound = 0;
     }
 
-    return v53;
+    return pathFound;
 }
 
 // sub_1404efcf0  name: AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::GetPathToNode<BSTArrayHeapAllocator>  // src: FO4_PDB (AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::GetPathToNode<BSTArrayHeapAllocator>, confidence: high; stands at the same place in 1 paired function; 4 neighbours of the same source file paired; size 1.32; callees same 2, other 0)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1404efcf0: walk a chain of nodes (next @+0x48), appending a 0x20-byte record (from node+8) to one
 // BSTArray and a 0x18-byte record (from node+0x28) to another, then reverse both arrays in place.
 void NavMeshSearchLOS::GetPathToNode(NavMeshSearchNode* node /* src: GUESS (medium) first node of the chain */, clib::BSTArray<void>* out20 /* src: GUESS (medium) 0x20-byte records */, clib::BSTArray<void>* out18 /* src: GUESS (medium) 0x18-byte records */) {
@@ -866,14 +867,14 @@ void NavMeshSearchLOS::GetPathToNode(NavMeshSearchNode* node /* src: GUESS (medi
         }
         unsigned count18 = out18->size;  // src: GUESS (medium) element count of out18
         if (count18 > 1) {
-            unsigned hi18 = count18 - 1;  // src: GUESS (medium) reversal high index
-            if (hi18) {
-                unsigned lo18 = lo18Wide;  // src: GUESS (medium) reversal low index
+            unsigned reverseHigh = count18 - 1;  // src: GUESS (medium) reversal high index
+            if (reverseHigh) {
+                unsigned reverseLow = lo18Wide;  // src: GUESS (medium) reversal low index
                 do {
-                    MemSwapViaTemp(*(char**)out18 + 0x18ULL * lo18, *(char**)out18 + 0x18ULL * hi18, Src, 0x18);
-                    lo18++;
-                    hi18--;
-                } while (lo18 < hi18);
+                    MemSwapViaTemp(*(char**)out18 + 0x18ULL * reverseLow, *(char**)out18 + 0x18ULL * reverseHigh, Src, 0x18);
+                    reverseLow++;
+                    reverseHigh--;
+                } while (reverseLow < reverseHigh);
             }
         }
     }

@@ -142,7 +142,7 @@ struct NiStream {
     SKD_METHOD unsigned GetNumberOfLinkIDs();           // sub_140ee53f0
     SKD_METHOD __int64 SetNumberOfLinkIDs(unsigned value /* src: GUESS (medium) */); // sub_140ee5430
     SKD_METHOD void* GetGroupFromID(unsigned int index /* src: GUESS (medium) */); // sub_140ee54b0
-    static SKD_METHOD long long RegisterPostProcessFunction(long long arg1 /* src: GUESS (low) */); // sub_140ee5770
+    static SKD_METHOD long long RegisterPostProcessFunction(long long callback /* src: GUESS (low) */); // sub_140ee5770
     static SKD_METHOD void* _SDMInit();                 // sub_140ee5810
     static SKD_METHOD long long _SDMShutdown();         // sub_140ee5930
     SKD_METHOD char GetNextSearchPath(char* dst /* src: GUESS (high) */); // sub_140ee5a60
@@ -153,7 +153,7 @@ struct NiStream {
     SKD_METHOD void LoadTopLevelObjects_140ee6a20();    // sub_140ee6a20
     SKD_METHOD void SaveTopLevelObjects_140ee6bc0();    // sub_140ee6bc0
     SKD_METHOD unsigned PreSaveObjectSizeTable_140ee6e40(); // sub_140ee6e40
-    SKD_METHOD bool SaveObjectSizeTable_140ee6ec0(int a2); // sub_140ee6ec0
+    SKD_METHOD bool SaveObjectSizeTable_140ee6ec0(int targetPosition /* src: GUESS (medium) */); // sub_140ee6ec0
     SKD_METHOD bool LoadObjectSizeTable_140ee6f60();    // sub_140ee6f60
     SKD_METHOD long long SetSelectiveUpdateFlagsTTTFRecursive(void* node /* src: GUESS (medium) */); // sub_140ee70c0
     SKD_METHOD unsigned long long LoadRTTIString(char* buffer /* src: GUESS (medium) */); // sub_140ee7140

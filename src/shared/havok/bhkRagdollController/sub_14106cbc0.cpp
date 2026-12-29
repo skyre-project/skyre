@@ -94,6 +94,7 @@ struct LocalMat {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14106cbc0(Struct_141075be0* self /* src: GUESS (high) */, float dt /* src: GUESS (low) */) {
     if (self->unk372 && !self->unk391 && !self->unk383 && !self->unk388 && !self->unk378) {
         self->unk372 = 0;
@@ -126,17 +127,17 @@ extern "C" void sub_14106cbc0(Struct_141075be0* self /* src: GUESS (high) */, fl
         unsigned char hasResult = 0;  // src: GUESS (medium)
         int count = *(int*)(((Struct_14106cbc0_unk50*)self->unk50)->unk40 + 0x30);  // src: GUESS (low)
         LifoBuf buf(count);  // src: GUESS (medium)
-        Opaque_14106cbc0_arg2* arg2 = nullptr;  // src: GUESS (medium)
+        Opaque_14106cbc0_arg2* trackedPose = nullptr;  // src: GUESS (medium)
         if (bPoseMatching_RagdollAnim && self->unk37B) {
             // bhkRagdollController::UpdateTargetTracking
             bhkRagdollController_UpdateTargetTracking(self, &self->unk20[0], buf.ptr, &hasResult);
             if (hasResult) {
-                arg2 = (Opaque_14106cbc0_arg2*)buf.ptr;
+                trackedPose = (Opaque_14106cbc0_arg2*)buf.ptr;
             }
         }
         float f = g_UpdateSimulationTimeStep_float_2;  // src: GUESS (low)
         if (!bRagdollFeedback_RagdollAnim || !self->unk378 || f <= 0.0f) {
-            bhkRagdollController_Update(self, (const char*)arg2, f);
+            bhkRagdollController_Update(self, (const char*)trackedPose, f);
             if (!self->unk394) {
                 bhkRagdollController_WritePoseToNodes(self);
             }

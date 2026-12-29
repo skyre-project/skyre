@@ -200,7 +200,7 @@ __int64 BSLightingShaderProperty::RegisterFlagVariants(unsigned int flags /* src
 
 // sub_141519b70  name: BSLightingShaderProperty::SetRefractionRecurse  // src: LE_MAP (?SetRefractionRecurse@BSLightingShaderProperty@@SAXPAVNiAVObject@@_NM1@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: NiAVObject::SetRefraction)
 // static
-void BSLightingShaderProperty::SetRefractionRecurse(NiAVObject* self, unsigned char a2, float power /* src: GUESS (medium) */, unsigned char setAlpha /* src: GUESS (medium) */) {
+void BSLightingShaderProperty::SetRefractionRecurse(NiAVObject* self, unsigned char flagBits /* src: GUESS (medium) */, float power /* src: GUESS (medium) */, unsigned char setAlpha /* src: GUESS (medium) */) {
     SKD_FN(141519b70);
     NiObject* enable = self;
     if (enable) {
@@ -210,12 +210,12 @@ void BSLightingShaderProperty::SetRefractionRecurse(NiAVObject* self, unsigned c
             BSTriShape* shaderShape = enable->AsTriShape();
             BSShaderProperty* shaderProperty = shaderShape->shaderProperty;
             if (shaderProperty) {
-                BSShaderProperty_SetFlags(shaderProperty, 2, a2);
+                BSShaderProperty_SetFlags(shaderProperty, 2, flagBits);
                 if ((char*)shaderProperty->GetRTTI() == BSLightingShaderProperty_ms_RTTI && (*(unsigned int*)&shaderProperty->flags & 0x8000) == 0) {
                     BSShaderMaterial* shaderMaterial = (BSShaderMaterial*)(*(char**)&shaderProperty->material);
                     if (shaderMaterial->uniqueCode == 0)
                         shaderProperty->SetMaterial(shaderMaterial, true);
-                    BSShaderProperty_SetFlags(shaderProperty, 0xD, a2);
+                    BSShaderProperty_SetFlags(shaderProperty, 0xD, flagBits);
                     __m128 x = _mm_set_ss(power);
                     x = _mm_max_ss(x, _mm_setzero_ps());
                     x = _mm_min_ss(x, _mm_set_ss(1.0f));
@@ -231,7 +231,7 @@ void BSLightingShaderProperty::SetRefractionRecurse(NiAVObject* self, unsigned c
                     do {
                         NiAVObject* avObject = (NiAVObject*)*(char**)(off + (char*)node->children.data);
                         if (avObject)
-                            BSLightingShaderProperty_SetRefractionRecurse(avObject, a2, power, setAlpha);
+                            BSLightingShaderProperty_SetRefractionRecurse(avObject, flagBits, power, setAlpha);
                         off += 8;
                         --n;
                     } while (n);
@@ -301,13 +301,13 @@ void BSLightingShaderProperty::MakeValidForRendering(BSGeometry* geom /* src: GU
 
 // sub_141519980  name: BSLightingShaderProperty::LoadTextureSet  // src: FO4_PDB (?LoadTextureSet@BSLightingShaderProperty@@QEAAXPEBD@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.1, 9.1 above the next one)
 // sub_141519980 -- tail-call vslot 8 of the object at +0x78: (obj, a2, 0, (flags & 0x1000) == 0).
-long long BSLightingShaderProperty::LoadTextureSet(long long arg2 /* src: GUESS (low) */) {
+long long BSLightingShaderProperty::LoadTextureSet(long long textureSetHandle /* src: GUESS (low) */) {
     SKD_FN(141519980);
     BSShaderProperty* self = (BSShaderProperty*)this;
     BSLightingShaderMaterialBase* material = (BSLightingShaderMaterialBase*)self->material;
     // flags is read as 32 bits at +0x38 here; keep the 32-bit load
     bool flag1000Clear = ((unsigned long long)*(unsigned int*)&self->flags & 0x1000LL) == 0;  // src: GUESS (medium)
-    return ((long long (*)(BSShaderMaterial*, long long, long long, bool))(*(const BSLightingShaderMaterialBase_vtbl**)material)->OnLoadTextureSet)(material, arg2, 0, flag1000Clear);
+    return ((long long (*)(BSShaderMaterial*, long long, long long, bool))(*(const BSLightingShaderMaterialBase_vtbl**)material)->OnLoadTextureSet)(material, textureSetHandle, 0, flag1000Clear);
 }
 
 // sub_14151bf00  name: BSLightingShaderProperty::GetRenderPasses_Occlusion  // src: COMMONLIB (vtable slot 0x2d: RenderPassArray* GetRenderPasses_Occlusion(BSGeometry* a_geometry, std::uint32_t a_renderMode, BSShaderAccumulator* a_accumulator) override)

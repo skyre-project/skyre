@@ -22,6 +22,7 @@ struct Map {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14080dd40(Map* m /* src: GUESS (medium) */) {
     unsigned oldCap = m->capacity;  // src: GUESS (medium)
     Entry* old = m->entries;  // src: GUESS (medium)
@@ -67,9 +68,9 @@ extern "C" void sub_14080dd40(Map* m /* src: GUESS (medium) */) {
                             } while (!f);
                             m->freeCount = fc - 1;
                         }
-                        unsigned h2;  // src: GUESS (medium)
-                        BSCRC32_CRC_4Bytes(&h2, b->key);
-                        Entry* home = &e[h2 & (m->capacity - 1)];  // src: GUESS (medium)
+                        unsigned occupantHash;  // src: GUESS (medium)
+                        BSCRC32_CRC_4Bytes(&occupantHash, b->key);
+                        Entry* home = &e[occupantHash & (m->capacity - 1)];  // src: GUESS (medium)
                         if (b == home) {
                             if (!f) {
                                 *_errno() = 0x16;

@@ -114,12 +114,12 @@ struct NiTriShapeData : public NiTriBasedGeomData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void LoadBinary_140f17050(NiStream* stream /* src: GUESS (high) */); // sub_140f17050
     SKD_METHOD NiTriShapeData* Construct_140f17410(int unk2 /* src: GUESS (low) */, NiPoint3* unk3 /* src: GUESS (low) */, NiPoint3* unk4 /* src: GUESS (low) */, void* extraA /* src: GUESS (low) */, void* geoData /* src: GUESS (medium) */, int unk7 /* src: GUESS (low) */, int vertexCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f17410
-    SKD_METHOD NiTriShapeData* Construct_140f174a0(int flags /* src: GUESS (low) */, NiPoint3* a3 /* src: GUESS (low) */, void* a4 /* src: GUESS (low) */, void* a5 /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f174a0
-    SKD_METHOD NiTriShapeData* Construct_140f17520(int arg2 /* src: GUESS (low) */, NiPoint3* arg3 /* src: GUESS (low) */, NiPoint3* arg4 /* src: GUESS (low) */, void* arg5 /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int triCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f17520
-    SKD_METHOD NiTriShapeData* Construct_140f175b0(int arg2 /* src: GUESS (low) */, NiPoint3* arg3 /* src: GUESS (low) */, void* geomData /* src: GUESS (low) */, int count /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f175b0
+    SKD_METHOD NiTriShapeData* Construct_140f174a0(int flags /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, void* colors /* src: GUESS (low) */, void* texcoords /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f174a0
+    SKD_METHOD NiTriShapeData* Construct_140f17520(int flags /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, NiPoint3* normals /* src: GUESS (low) */, void* texcoords /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int triCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f17520
+    SKD_METHOD NiTriShapeData* Construct_140f175b0(int flags /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, void* geomData /* src: GUESS (low) */, int count /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f175b0
     SKD_METHOD NiTriShapeData* Construct_140f17630(int vertexCount /* src: GUESS (low) */, NiPoint3* vertexData /* src: GUESS (low) */, NiPoint3* normalData /* src: GUESS (low) */, __int64 boundData /* src: GUESS (low) */, int flags /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, __int64 triList /* src: GUESS (medium) */); // sub_140f17630
     SKD_METHOD NiTriShapeData* Construct_140f176a0(int flags /* src: GUESS (low) */, NiPoint3* data /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, int count /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f176a0
-    SKD_METHOD NiTriShapeData* Construct_140f17710(int flags /* src: GUESS (low) */, NiPoint3* a3 /* src: GUESS (low) */, NiPoint3* a4 /* src: GUESS (low) */, int a5 /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, long long triList /* src: GUESS (medium) */); // sub_140f17710
+    SKD_METHOD NiTriShapeData* Construct_140f17710(int flags /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, NiPoint3* normals /* src: GUESS (low) */, int a5 /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, long long triList /* src: GUESS (medium) */); // sub_140f17710
     SKD_METHOD NiTriShapeData* Construct_140f17780(int vertexCount /* src: GUESS (low) */, NiPoint3* vertexData /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f17780
     SKD_METHOD NiTriShapeData* Construct_140f177f0();   // sub_140f177f0
     SKD_METHOD void Destruct();                         // sub_140f17820
@@ -127,7 +127,7 @@ struct NiTriShapeData : public NiTriBasedGeomData {
     SKD_METHOD unsigned long long CalculateNormals_140f1f0a0(); // sub_140f1f0a0
     SKD_METHOD unsigned int Replace(int auiTriangles /* name src: FO4_PDB */, void* newTriList /* src: GUESS (medium) */);    // sub_140f178c0
     static SKD_METHOD NiTriShapeData* CreateObject();   // sub_140f17350
-    SKD_METHOD void GetTriangleIndices_140f17880(unsigned short triangle, unsigned short* i0, unsigned short* i1, unsigned short* i2); // sub_140f17880
+    SKD_METHOD void GetTriangleIndices_140f17880(unsigned short triangle, unsigned short* vertexA /* src: GUESS (high) */, unsigned short* vertexB /* src: GUESS (high) */, unsigned short* vertexC /* src: GUESS (high) */); // sub_140f17880
     SKD_METHOD void* GetTriList();                      // sub_140f17860
     static SKD_METHOD NiTriShapeData* Create();         // sub_140f17950
 };

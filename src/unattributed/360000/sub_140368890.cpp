@@ -11,6 +11,7 @@ extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, 
 extern "C" unsigned long long ShakeCamera(float, void*, float);  // 1405584a0
 extern "C" PlayerCharacter* DAT_143230778;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140368890(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */ /* src: GUESS (low) */, unsigned* auiOffset /* name src: FO4_PDB */) {
     float queryOut[2];  // src: GUESS (medium) out-params of the query, [0] clamped below
     float blockVals[3];  // src: GUESS (medium) 3-float block passed to ShakeCamera
@@ -29,11 +30,11 @@ extern "C" char sub_140368890(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         queryOut[0] = s;
     }
     if (apRefObject) {
-        float t0 = ((float*)apRefObject)[0x15];
-        float t1 = ((float*)apRefObject)[0x16];
-        blockVals[0] = t0;
+        float shakeX = ((float*)apRefObject)[0x15];
+        float shakeY = ((float*)apRefObject)[0x16];
+        blockVals[0] = shakeX;
         blockVals[2] = ((float*)apRefObject)[0x17];
-        blockVals[1] = t1;
+        blockVals[1] = shakeY;
     } else {
         // fall back to the global block when no per-call block was given
         float* g = (float*)g_pPlayer;

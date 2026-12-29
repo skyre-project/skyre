@@ -33,6 +33,7 @@ struct Functor {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14056c160(void* shapeA /* src: GUESS (medium) */, void* shapeB /* src: GUESS (medium) */) {
     // one BSScrapArray (retail rsp+0x80): {a, data, cap} with the size at +0x18
     struct ArrObj {
@@ -44,24 +45,24 @@ extern "C" bool sub_14056c160(void* shapeA /* src: GUESS (medium) */, void* shap
     arr.a = 0;
     arr.data = 0;
     arr.cap = 0;
-    float p1[3];  // src: GUESS (medium) support point of shapeA
-    float p2[3];  // src: GUESS (medium) support point of shapeB
+    float supportA[3];  // src: GUESS (medium) support point of shapeA
+    float supportB[3];  // src: GUESS (medium) support point of shapeB
     float nd[3];  // src: GUESS (medium) negated direction
     float dir[3];  // src: GUESS (medium) current search direction
     Functor fn;  // src: GUESS (medium) allocator functor for the scrap array
 
-    CombatUtilities_CalculateMovementAngle(p1, shapeA, g_BSCubeMapCamera_SetFace_float);
+    CombatUtilities_CalculateMovementAngle(supportA, shapeA, g_BSCubeMapCamera_SetFace_float);
     nd[0] = -g_BSCubeMapCamera_SetFace_float[0];
     nd[1] = -g_BSCubeMapCamera_SetFace_float[1];
     nd[2] = -g_BSCubeMapCamera_SetFace_float[2];
-    CombatUtilities_CalculateMovementAngle(p2, shapeB, nd);
-    float diffZ = p1[2] - p2[2];  // src: GUESS (medium)
-    float diffY = p1[1] - p2[1];  // src: GUESS (medium)
+    CombatUtilities_CalculateMovementAngle(supportB, shapeB, nd);
+    float diffZ = supportA[2] - supportB[2];  // src: GUESS (medium)
+    float diffY = supportA[1] - supportB[1];  // src: GUESS (medium)
     fn.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     fn.arr = &arr;
     unsigned long long k = 3ull * BSTArrayBase_AddUninitialized(&cnt, &fn, arr.cap, 0xC);  // src: GUESS (medium) index of new point
     float* d = arr.data;  // src: GUESS (medium)
-    d[k] = p1[0] - p2[0];
+    d[k] = supportA[0] - supportB[0];
     d[k + 1] = diffY;
     d[k + 2] = diffZ;
     unsigned last = (unsigned)(cnt.n - 1);  // src: GUESS (medium) index of last simplex point
@@ -74,16 +75,16 @@ extern "C" bool sub_14056c160(void* shapeA /* src: GUESS (medium) */, void* shap
     char status = (char)0xFF;  // src: GUESS (medium) 0xFF = still searching, 0 = no overlap, 1 = contains origin
     unsigned iter = 0;  // src: GUESS (high) loop counter, capped at 20
     while (iter < 0x14) {
-        float q1[3];  // src: GUESS (medium) support point of shapeA
-        float q2[3];  // src: GUESS (medium) support point of shapeB
-        CombatUtilities_CalculateMovementAngle(q1, shapeA, dir);
+        float newSupportA[3];  // src: GUESS (medium) support point of shapeA
+        float newSupportB[3];  // src: GUESS (medium) support point of shapeB
+        CombatUtilities_CalculateMovementAngle(newSupportA, shapeA, dir);
         nd[0] = -dirX;
         nd[1] = -dirY;
         nd[2] = -dirZ;
-        CombatUtilities_CalculateMovementAngle(q2, shapeB, nd);
-        float ptZ = q1[2] - q2[2];  // src: GUESS (medium) new Minkowski point
-        float ptY = q1[1] - q2[1];  // src: GUESS (medium)
-        float ptX = q1[0] - q2[0];  // src: GUESS (medium)
+        CombatUtilities_CalculateMovementAngle(newSupportB, shapeB, nd);
+        float ptZ = newSupportA[2] - newSupportB[2];  // src: GUESS (medium) new Minkowski point
+        float ptY = newSupportA[1] - newSupportB[1];  // src: GUESS (medium)
+        float ptX = newSupportA[0] - newSupportB[0];  // src: GUESS (medium)
         if ((dirY * ptY + ptX * dirX) + dirZ * ptZ < 0.0f) {
             status = 0;  // new point does not pass the origin along dir: no overlap
             break;

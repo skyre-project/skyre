@@ -4,6 +4,6 @@
 
 extern "C" PlayerSleepWaitMovementControllerAdapter* PlayerSleepWaitMovementControllerAdapter_delete_50fe0(void* a1, char a2);  // 140650fe0
 
-extern "C" PlayerSleepWaitMovementControllerAdapter* sub_1406512b0(char* a1, char a2) {
-    return PlayerSleepWaitMovementControllerAdapter_delete_50fe0(a1 - 0x20, a2);
+extern "C" PlayerSleepWaitMovementControllerAdapter* sub_1406512b0(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return PlayerSleepWaitMovementControllerAdapter_delete_50fe0(subobject - 0x20, deleteFlags);
 }

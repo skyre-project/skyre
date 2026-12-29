@@ -2020,19 +2020,20 @@ bool Actor::GetEssential(bool alt /* src: GUESS (medium) */) {
 }
 
 // sub_140675040  name: Actor::GetBribedbyPlayer  // src: FO4_PDB (?GetBribedbyPlayer@Actor@@QEAA_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 5.0 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Checks and updates expiration timestamp and bit 10 flag on object (+0x184, +0x204).
 bool Actor::GetBribedbyPlayer() {
     SKD_FN(140675040);
-    Character* a1 = (Character*)this;
-    uint32_t bribeDayStamp = a1->intimidateBribeDayStamp;  // src: GUESS (confidence: high)
+    Character* actor = (Character*)this;
+    uint32_t bribeDayStamp = actor->intimidateBribeDayStamp;  // src: GUESS (confidence: high)
     if (bribeDayStamp != 0x7FFFFFFFu) {
-        uint32_t actorFlags = a1->boolFlags;  // src: GUESS (confidence: high)
+        uint32_t actorFlags = actor->boolFlags;  // src: GUESS (confidence: high)
         if ((uint8_t)(actorFlags >> 10) & 1) {
             uint32_t cur = (((g_ProcessLists_UpdateProcessLists_int_2 << 4) | g_ProcessLists_UpdateProcessLists_int) << 9) | (int32_t)g_ProcessLists_UpdateProcessLists_flag;
             if (cur <= bribeDayStamp)
                 return true;
-            a1->intimidateBribeDayStamp = 0x7FFFFFFFu;
-            a1->boolFlags = actorFlags & ~(1u << 10);
+            actor->intimidateBribeDayStamp = 0x7FFFFFFFu;
+            actor->boolFlags = actorFlags & ~(1u << 10);
         }
     }
     return false;
@@ -2118,11 +2119,11 @@ LABEL_19:
 
 // sub_140675930  name: Actor::DrawWeaponMagicHands  // src: COMMONLIB (vtable slot 0xa6: virtual void DrawWeaponMagicHands(bool a_draw))
 // sub_140675930: updates actor state bits (+0xCC) and dispatches TESActionData for equip/draw state transitions.
-void Actor::DrawWeaponMagicHands(bool a2) {
+void Actor::DrawWeaponMagicHands(bool isDrawing /* src: GUESS (high) */) {
     SKD_FN(140675930);
     unsigned int flags = this->actorState2.weaponState;  // src: GUESS (medium) (actor state bits at +0xCC)
     unsigned char state = flags & 0xE0;  // src: GUESS (medium) (masked state field, bits 5-7)
-    if (a2) {
+    if (isDrawing) {
         if (state == 0x80) {
             this->actorState2.weaponState = (flags & ~0x80u) | 0x60u;
         } else if ((flags & 0xE0) != 0x40 && (flags & 0xE0) != 0x60) {
@@ -2194,6 +2195,7 @@ bool Actor::HasEditorLocation() {
 }
 
 // sub_140678560  name: Actor::Resurrect  // src: COMMONLIB (vtable slot 0xab: virtual void Resurrect(bool a_resetInventory, bool a_attach3D))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140678560: actor resurrection / reset state routine
 void Actor::Resurrect_140678560(bool resetInventory /* src: GUESS (high) */) {
     SKD_FN(140678560);
@@ -2277,8 +2279,8 @@ void Actor::Resurrect_140678560(bool resetInventory /* src: GUESS (high) */) {
         BGSLocation_SetRefMetaDataFlag(this->formID, 0, false);
         BGSLocation* mover = this->editorLocation;  // src: GUESS (medium) ActorMover at +0x140
         if (mover && (char)mover->cleared != 0) {
-            Struct_140678560_g2* g2 = (Struct_140678560_g2*)BGSDefaultObjectManager_func();  // src: GUESS (low) game-state block
-            Opaque_140678560_playerRef* playerRef = (Opaque_140678560_playerRef*)(g2->unkBE2 ? g2->unk130 : nullptr);  // src: GUESS (low) player reference
+            Struct_140678560_g2* defaults = (Struct_140678560_g2*)BGSDefaultObjectManager_func();  // src: GUESS (low) game-state block
+            Opaque_140678560_playerRef* playerRef = (Opaque_140678560_playerRef*)(defaults->unkBE2 ? defaults->unk130 : nullptr);  // src: GUESS (low) player reference
             if (TESObjectREFR_GetLocationRefType((char*)this) == playerRef) {
                 BGSLocation_CheckLocationCleared((char*)this->editorLocation, 0, true);
             }
@@ -2721,8 +2723,9 @@ Lef8:
 }
 
 // sub_14067d590  name: Actor::UpdateAnimation  // src: COMMONLIB (vtable slot 0x7d: void UpdateAnimation(float a_delta) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Actor::sub_14067d590 - updates actor 3D, animations, and distance-based outfit equipping
-void Actor::UpdateAnimation_14067d590(float a2) {
+void Actor::UpdateAnimation_14067d590(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(14067d590);
     Actor_UpdateHavokTransforms(this);
 
@@ -2730,26 +2733,26 @@ void Actor::UpdateAnimation_14067d590(float a2) {
     if (!((char* (*)(void*))(*(const Actor_vtbl**)this)->Get3D2)(this))  // class: GUESS (confidence: medium) (read, not recorded)
         return;
 
-    NiAVObject* p380 = this->Get3D2();
-    if (!p380->parent)
+    NiAVObject* rootNode = this->Get3D2();
+    if (!rootNode->parent)
         return;
 
     if (!this->currentProcess)
         return;
 
-    this->TESObjectREFR::UpdateAnimation(a2);
+    this->TESObjectREFR::UpdateAnimation(deltaTime);
     AIProcess_UpdateKnockState(this->currentProcess, this);
 
-    bool v6;
+    bool isAnimating;
     uint32_t flags = this->actorState1.lifeState;
     if ((flags & 0x1E00000) == 0x600000 ||
         this->IsDead(true) ||
         (flags = this->actorState1.lifeState, (flags & 0x1E00000) == 0x200000) ||
         (flags & 0xE000000) != 0 ||
         (flags & 0x3C000) == 0x1C000) {
-        v6 = false;
+        isAnimating = false;
     } else {
-        v6 = true;
+        isAnimating = true;
     }
 
     VATS* vats = (VATS*)VATS_pInstance;
@@ -2758,7 +2761,7 @@ void Actor::UpdateAnimation_14067d590(float a2) {
         dt *= vats->GetTargetUpdateMult();
     }
 
-    if (v6) {
+    if (isAnimating) {
         AIProcess* proc = this->currentProcess;
         if (proc && !proc->processLevel) {
             bhkCharacterController* high = AIProcess_GetCharController(proc);
@@ -2809,8 +2812,8 @@ void Actor::UpdateAnimation_14067d590(float a2) {
                     Biped** biped = (Biped**)this->GetBiped2();
                     npcPtr->InitParts(this, (Opaque_1403c2ae0_biped__p*)biped, true);
                     Struct_140195980* mgr = (Struct_140195980*)(*(long long*)&ModelLoader_pInstance);
-                    unsigned int arg3 = (*(TES**)&g_tes)->GetCellPriority(this->parentCell, nullptr);
-                    ((void (*)(void* param_1, TESObjectREFR* param_2, unsigned int param_3, char param_4))ModelLoader_QueueReference)(mgr, this, arg3, 1);
+                    unsigned int cellPriority = (*(TES**)&g_tes)->GetCellPriority(this->parentCell, nullptr);
+                    ((void (*)(void* param_1, TESObjectREFR* param_2, unsigned int param_3, char param_4))ModelLoader_QueueReference)(mgr, this, cellPriority, 1);
                     AIProcess_Set3DUpdateFlag(this->currentProcess, (char*)0x81);
                 }
             }
@@ -3047,12 +3050,12 @@ void Actor::InitiateMovementBlockedPackage() {
 
 // sub_140681560  name: Actor::InitiateKeepAnEyeOnPackage  // src: FO4_PDB (order: between 1406812a0 and 1406816a0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 313, here 302)
 // sub_140681560: allocate/init type-0x12 object under TLS tag 0x70 and dispatch vfunc +0x6F8
-void Actor::InitiateKeepAnEyeOnPackage(Actor* arg2 /* src: GUESS (low) */, BGSPackageDataLocation* arg3 /* src: GUESS (low) */, BGSPackageDataLocation* arg4 /* src: GUESS (low) */) {
+void Actor::InitiateKeepAnEyeOnPackage(Actor* target /* src: GUESS (low) */, BGSPackageDataLocation* firstLocation /* src: GUESS (low) */, BGSPackageDataLocation* secondLocation /* src: GUESS (low) */) {
     SKD_FN(140681560);
     TagScope_140681560 tag(0x70);
     AIProcess* parentObj = this->currentProcess;  // src: GUESS (medium)
     TESPackage* parentData = (TESPackage*)(parentObj ? (char*)parentObj->currentPackage.package : nullptr);  // src: GUESS (medium)
-    TESPackage* pkg = (TESPackage*)TESPackage::CreatePackage(0x12, arg2, arg3, arg4);  // src: GUESS (medium)
+    TESPackage* pkg = (TESPackage*)TESPackage::CreatePackage(0x12, target, firstLocation, secondLocation);  // src: GUESS (medium)
     pkg->SetPackType(0x12);
     uint32_t flags = pkg->packData.packFlags | 6u;  // src: GUESS (medium)
     pkg->packData.packFlags = flags;
@@ -3070,9 +3073,9 @@ void Actor::InitiateKeepAnEyeOnPackage(Actor* arg2 /* src: GUESS (low) */, BGSPa
     TESCustomPackageData* loc = pkg->GetCustomPackageData();  // src: GUESS (low)
     TESCustomPackageData_BuildKeepAnEyeOnProcedureTree(loc);
     TESCustomPackageData* targ = pkg->GetCustomPackageData();  // src: GUESS (low)
-    TESCustomPackageData_InitKeepAnEyeOnPackageData(targ, arg2, arg3, arg4);
+    TESCustomPackageData_InitKeepAnEyeOnPackageData(targ, target, firstLocation, secondLocation);
     this->PutCreatedPackage(pkg, true, true);
-    AIProcess_SetActionHeadtrackTarget(parentObj, arg2);
+    AIProcess_SetActionHeadtrackTarget(parentObj, target);
 }
 
 // sub_1406816a0  name: Actor::InitiateEscortFollowerPackage  // src: FO4_PDB (order: between 14067fc60 and 140681de0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 514, here 501)
@@ -3133,35 +3136,37 @@ bool Actor::IsinSpectator() {
 }
 
 // sub_140687450  name: Actor::GetEyeLevel  // src: FO4_PDB (order: between 140687400 and 1406874c0; position, no other candidate close, 1 direct neighbour paired; FO4 size 71, here 65)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140687450: returns float value from actor/process sub-struct (+0xF8 -> +0x50 -> +0x14) or falls back to getter
 float Actor::GetEyeLevel() {
     SKD_FN(140687450);
     if (((void*)this) == TESObjectREFR_pPlayerRefr)
         return sub_1408f8c70((PlayerCamera*)(*(char**)&PlayerCamera_pInstance));
 
-    AIProcess* p1 = this->currentProcess;
-    if (p1) {
-        Struct_140687450_p2* p2 = (Struct_140687450_p2*)*(char**)&p1->cachedValues;
-        if (p2 && !HasDisabledBit9((Struct_140687450_HasDisabledBit9_p*)p2))
-            return p2->unk14;
+    AIProcess* process = this->currentProcess;
+    if (process) {
+        Struct_140687450_p2* cacheRecord = (Struct_140687450_p2*)*(char**)&process->cachedValues;
+        if (cacheRecord && !HasDisabledBit9((Struct_140687450_HasDisabledBit9_p*)cacheRecord))
+            return cacheRecord->unk14;
     }
     return this->CalculateCachedEyeLevel();
 }
 
 // sub_14068b750  name: Actor::Disarm  // src: FO4_PDB (order: between 14068b6b0 and 14068ba50; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 743, here 755)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14068b750: spawns/attaches 3D and updates actor/object state
-bool Actor::Disarm(TESObjectCELL* a2) {
+bool Actor::Disarm(TESObjectCELL* cell /* src: GUESS (medium) */) {
     SKD_FN(14068b750);
-    char* a1 = (char*)this;
-    Actor* const self_ = (Actor*)a1;
+    char* actor = (char*)this;
+    Actor* const self_ = (Actor*)actor;
     bool result = false;
-    if (!((bool (*)(char*, void*))(*(const Actor_vtbl**)(self_))->IsDead)(a1, nullptr)) {
+    if (!((bool (*)(char*, void*))(*(const Actor_vtbl**)(self_))->IsDead)(actor, nullptr)) {
         InventoryEntryData* disarmableWeapon = self_->GetDisarmableWeapon();  // src: GUESS (confidence: high)
         if (disarmableWeapon) {
-            Struct_140228200* v7 = (Struct_140228200*)disarmableWeapon->extraLists;
-            Opaque_14068b750_v8* v8 = (Opaque_14068b750_v8*)((long long* (*)(char*, void*))(*(const Actor_vtbl**)(self_))->GetBiped1)(a1, nullptr);
-            NiNode* v10 = AIProcess_GetWeaponBone_21400(self_->currentProcess, (long long*)v8);
-            float* srcPos = v10 ? (float*)&v10->world.translate : (float*)(a1 + 0x54);
+            Struct_140228200* extraRecord = (Struct_140228200*)disarmableWeapon->extraLists;
+            Opaque_14068b750_v8* bipedSlots = (Opaque_14068b750_v8*)((long long* (*)(char*, void*))(*(const Actor_vtbl**)(self_))->GetBiped1)(actor, nullptr);
+            NiNode* weaponBone = AIProcess_GetWeaponBone_21400(self_->currentProcess, (long long*)bipedSlots);
+            float* srcPos = weaponBone ? (float*)&weaponBone->world.translate : (float*)(actor + 0x54);
 
             Vec3 pos;
             pos.x = srcPos[0];
@@ -3175,10 +3180,10 @@ bool Actor::Disarm(TESObjectCELL* a2) {
             NiRefObj* rawObj = nullptr;
             NiPtr objGuard;
 
-            if (v10) {
-                NiMatrix3_ToEulerAnglesXYZ((float*)&v10->world, &rot.x, &rot.y, &rot.z);
-                if (v10->children.freeIdx > 0) {
-                    NiRefObj* elem = *(NiRefObj**)v10->children.data;
+            if (weaponBone) {
+                NiMatrix3_ToEulerAnglesXYZ((float*)&weaponBone->world, &rot.x, &rot.y, &rot.z);
+                if (weaponBone->children.freeIdx > 0) {
+                    NiRefObj* elem = *(NiRefObj**)weaponBone->children.data;
                     if (elem) {
                         _InterlockedIncrement(&elem->refCount);
                         rawObj = elem;
@@ -3191,13 +3196,13 @@ bool Actor::Disarm(TESObjectCELL* a2) {
                 rot.z = g_HighProcessData_ctor_float_2;
             }
 
-            Struct_14022af40* v14 = (Struct_14022af40*)(v7 ? v7->unk00 : nullptr);
+            Struct_14022af40* entryExtra = (Struct_14022af40*)(extraRecord ? extraRecord->unk00 : nullptr);
             char handleBuf[8];
             unsigned* handle = ((unsigned* (*)(char*, char*, void*, void*, int, Vec3*, Vec3*))(*(const Actor_vtbl**)(self_))->DropObject)(
-                a1,
+                actor,
                 handleBuf,
                 disarmableWeapon->object,
-                v14,
+                entryExtra,
                 1,
                 &pos,
                 &rot);
@@ -3218,31 +3223,31 @@ bool Actor::Disarm(TESObjectCELL* a2) {
                 }
                 bhkUtilFunctions_SetLayerAndGroup(rawObj, 5, nextId);
 
-                CombatController* v19 = self_->combatController;
-                if (v19) {
-                    v19->CallState();
+                CombatController* combat = self_->combatController;
+                if (combat) {
+                    combat->CallState();
                 }
 
-                TESForm* v20 = (TESForm*)AIProcess_GetEquippedLeftHand((char*)self_->currentProcess);
-                if (v20) {
-                    uint8_t formType = v20->formType;
+                TESForm* leftHandForm = (TESForm*)AIProcess_GetEquippedLeftHand((char*)self_->currentProcess);
+                if (leftHandForm) {
+                    uint8_t formType = leftHandForm->formType;
                     if (formType <= 0x29u) {
                         s64 mask = 0x20084000000LL;
                         if (_bittest64(&mask, formType)) {
-                            ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, self_, (long long)v20, 0, 1, 0, 0, 0, 1, 0, 0);
+                            ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, self_, (long long)leftHandForm, 0, 1, 0, 0, 0, 1, 0, 0);
                         }
                     }
                 }
 
                 result = true;
-                if (a1 == (char*)TESObjectREFR_pPlayerRefr) {
+                if (actor == (char*)TESObjectREFR_pPlayerRefr) {
                     SendHUDMessage_ShowHUDMessage(sPlayerDisarmedMessage, nullptr, true);
                 }
 
-                if (a2) {
+                if (cell) {
                     EventPair_14068b750 ev;
-                    ev.a2 = a2;
-                    ev.a1 = a1;
+                    ev.a2 = cell;
+                    ev.a1 = actor;
                     BSTEventSource* src = DisarmedEvent_GetEventSource();
                     sub_1406bf4b0(src, &ev);
                 }
@@ -3309,6 +3314,7 @@ void* Actor::GetStartingAngle_140692da0(void* out__p) {
 }
 
 // sub_14069c330  name: Actor::GetFactionReaction  // src: FO4_PDB (order: between 14069c190 and 14069d0d0; position, no other candidate close, 1 direct neighbour paired; FO4 size 801, here 689)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14069c330: compares faction/group entries between two actors using scrap arrays
 unsigned int Actor::GetFactionReaction(void* actor2__p, int* outFlag /* src: GUESS (low) */, void* outBest1__p, void* outBest2__p) {
     SKD_FN(14069c330);
@@ -3338,22 +3344,22 @@ unsigned int Actor::GetFactionReaction(void* actor2__p, int* outFlag /* src: GUE
     else
         FactionUtil_CopyFactionArray((unsigned*)&list2.cap, entries2);  // src: GUESS (low)
 
-    for (char** it1 = list1.begin(); it1 != list1.end(); ++it1) {  // src: GUESS (low)
-        if (!*it1)
+    for (char** firstEntry = list1.begin(); firstEntry != list1.end(); ++firstEntry) {  // src: GUESS (low)
+        if (!*firstEntry)
             continue;
-        for (char** it2 = list2.begin(); it2 != list2.end(); ++it2) {  // src: GUESS (low)
-            char* elem2 = *it2;  // src: GUESS (low)
+        for (char** secondEntry = list2.begin(); secondEntry != list2.end(); ++secondEntry) {  // src: GUESS (low)
+            char* elem2 = *secondEntry;  // src: GUESS (low)
             if (!elem2)
                 continue;
-            Struct_14069c330_elem1* elem1 = (Struct_14069c330_elem1*)*it1;  // src: GUESS (low)
+            Struct_14069c330_elem1* elem1 = (Struct_14069c330_elem1*)*firstEntry;  // src: GUESS (low)
             if ((char*)elem1 == elem2) {
                 int val = TESReactionForm_GetReaction((char*)&elem1->unk30, (char*)elem1);  // src: GUESS (low)
                 if (val > bestSameScore) {
                     bestSameScore = val;
                     *outFlag = 1;
-                    outBest1->unk00 = *it1;
+                    outBest1->unk00 = *firstEntry;
                     bestScore = val;
-                    outBest2->unk00 = *it1;
+                    outBest2->unk00 = *firstEntry;
                 }
             } else if (bestSameScore == (int)0xFFFE7960) {
                 // no same-entry match found yet, so track the closest differing pair
@@ -3361,9 +3367,9 @@ unsigned int Actor::GetFactionReaction(void* actor2__p, int* outFlag /* src: GUE
                 if (val < bestDiffScore) {
                     bestDiffScore = val;
                     *outFlag = 1;
-                    outBest1->unk00 = *it1;
+                    outBest1->unk00 = *firstEntry;
                     bestScore = val;
-                    outBest2->unk00 = *it2;
+                    outBest2->unk00 = *secondEntry;
                 }
             }
         }
@@ -3812,22 +3818,22 @@ void Actor::CombatHit(Actor* target /* src: GUESS (high) */, Projectile* project
 
 // sub_1406d3f70  name: Actor::RemoveSpell  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1406d3f70: remove an entry from the owner's map, list, slots, and small array
-bool Actor::RemoveSpell(MagicItem* a2) {
+bool Actor::RemoveSpell(MagicItem* spell /* src: GUESS (medium) */) {
     SKD_FN(1406d3f70);
     Actor* const self_ = this;
     bool res = false;
-    if (!a2)
+    if (!spell)
         return false;
 
-    if (a2->IsPermanent()) {
+    if (spell->IsPermanent()) {
         int id = (*(int*)&BSUntypedPointerHandle_16_10_hNull);
-        res = MagicTarget_Dispel_d0ed0(&static_cast<MagicTarget&>(*this), (SpellItem*)a2, &id, nullptr);
-        if (((unsigned int (*)(char*))(*(const MagicItem_vtbl**)(a2))->GetSpellType)((char*)a2) == 1) {
+        res = MagicTarget_Dispel_d0ed0(&static_cast<MagicTarget&>(*this), (SpellItem*)spell, &id, nullptr);
+        if (((unsigned int (*)(char*))(*(const MagicItem_vtbl**)(spell))->GetSpellType)((char*)spell) == 1) {
             union {
                 int tmp;
                 char tmp_room[0x10];
             };  // stackobj: retail rsp0+0x10 next 0x18 room 0x18; sub_140530870 touches 0x8 through it
-            BGSCureEvent_ctor(&tmp, a2);
+            BGSCureEvent_ctor(&tmp, spell);
             BGSStoryEventManager* mgr = (BGSStoryEventManager*)BGSStoryEventManager_func();
             mgr->AddEvent_Impl(BGSCureEvent_uiIndex, &tmp);
         }
@@ -3844,7 +3850,7 @@ bool Actor::RemoveSpell(MagicItem* a2) {
             if ((*(int*)&this->addedSpells.capacity) >= 0)
                 data = *(char***)((char*)this + offsetof(Actor, addedSpells.data));
             foundIdx = i;
-            if (data[i] != (char*)a2)
+            if (data[i] != (char*)spell)
                 foundIdx = 0xFFFFFFFF;
             ++i;
         } while (i < count);
@@ -3857,7 +3863,7 @@ bool Actor::RemoveSpell(MagicItem* a2) {
     if (subObj)
         CombatController_SetInventoryDirty(subObj, (char*)1);
 
-    if (((unsigned int (*)(char*))(*(const MagicItem_vtbl**)(a2))->GetSpellType)((char*)a2) == 2) {
+    if (((unsigned int (*)(char*))(*(const MagicItem_vtbl**)(spell))->GetSpellType)((char*)spell) == 2) {
         unsigned* tlsSlot = &core1_tlsAllocTag;
         ListNode* prev = nullptr;
         unsigned oldTag = *tlsSlot;
@@ -3866,7 +3872,7 @@ bool Actor::RemoveSpell(MagicItem* a2) {
         if (curr) {
             while (true) {
                 ListNode* next = curr->next;
-                if ((char*)curr->item == (char*)a2)
+                if ((char*)curr->item == (char*)spell)
                     break;
                 prev = curr;
                 curr = next;
@@ -3886,10 +3892,10 @@ bool Actor::RemoveSpell(MagicItem* a2) {
     bool clearedSlot = false;
     char** slot = (char**)(&this->selectedSpells[0]);
     for (unsigned int idx = 0; idx < 4; ++idx, ++slot) {
-        if (*slot == (char*)a2) {
+        if (*slot == (char*)spell) {
             *slot = nullptr;
             clearedSlot = true;
-            sub_14067e340(this, a2);
+            sub_14067e340(this, spell);
             Opaque_1406d3f70_v22* magicCaster = (Opaque_1406d3f70_v22*)((long long* (*)(char*, unsigned int))(*(const Actor_vtbl**)(self_))->GetMagicCaster)((char*)this, idx);  // src: GUESS (confidence: medium)
             if (magicCaster)
                 MagicCaster_DeselectSpell((MagicCaster*)magicCaster);
@@ -3900,11 +3906,11 @@ bool Actor::RemoveSpell(MagicItem* a2) {
     if (!powerForm || powerForm->formType != 0x16)
         powerForm = nullptr;
 
-    if ((char*)powerForm == (char*)a2) {
+    if ((char*)powerForm == (char*)spell) {
         self_->selectedPower = nullptr;
-        MagicItem_Unload(a2);
+        MagicItem_Unload(spell);
     } else if (clearedSlot) {
-        MagicItem_Unload(a2);
+        MagicItem_Unload(spell);
     }
 
     unsigned int curSize = this->addedSpells.size;
@@ -3921,8 +3927,9 @@ bool Actor::RemoveSpell(MagicItem* a2) {
 }
 
 // sub_1406d4650  name: Actor::FindASpellToUse  // src: LE_MAP (?FindASpellToUse@Actor@@QAEXW4PACKAGE_OBJECT_TYPE@@_NPAW4CannotCastReason@MagicSystem@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406d4650: collects matching items from actor inventory/containers into a scrap array and equips a random candidate
-void Actor::FindASpellToUse(int a2, bool a3, unsigned* a4) {
+void Actor::FindASpellToUse(int spellKind /* src: GUESS (low) */, bool a3, unsigned* minCost /* src: GUESS (low) */) {
     SKD_FN(1406d4650);
     TagScope_1406d4650 tag(0x5F);
     unsigned saved_tag = tag.old;
@@ -3932,8 +3939,8 @@ void Actor::FindASpellToUse(int a2, bool a3, unsigned* a4) {
     unsigned cur_val = 0;
     unsigned min_val = 5;
 
-    Struct_1406d4650_p40* p40 = (Struct_1406d4650_p40*)this->data.objectReference;
-    Struct_1406d4650_arr1* arr1 = (Struct_1406d4650_arr1*)p40->unkA8;
+    Struct_1406d4650_p40* baseRecord = (Struct_1406d4650_p40*)this->data.objectReference;
+    Struct_1406d4650_arr1* arr1 = (Struct_1406d4650_arr1*)baseRecord->unkA8;
     unsigned count1 = arr1 ? arr1->unk18 : 0;
     for (unsigned i = 0; i < count1; ++i) {
         Struct_1406d4650_p* p = (Struct_1406d4650_p*)((Struct_1406d4650_p40*)this->data.objectReference)->unkA8;
@@ -3946,15 +3953,15 @@ void Actor::FindASpellToUse(int a2, bool a3, unsigned* a4) {
                 if ((*(VFunc298*)(*(char**)item + 0x298))(item) != 4 &&
                     (*(VFunc298*)(*(char**)item + 0x298))(item) != 1) {
                     bool match = false;
-                    if (a2 == 0x15) {
+                    if (spellKind == 0x15) {
                         match = true;
-                    } else if (a2 == 0x16) {
+                    } else if (spellKind == 0x16) {
                         if ((*(VFunc2B8*)(*(char**)item + 0x2B8))(item) == 2)
                             match = true;
-                    } else if (a2 == 0x18) {
+                    } else if (spellKind == 0x18) {
                         if ((*(VFunc2B8*)(*(char**)item + 0x2B8))(item) == 0)
                             match = true;
-                    } else if (a2 == 0x17) {
+                    } else if (spellKind == 0x17) {
                         if ((*(VFunc2B8*)(*(char**)item + 0x2B8))(item) == 1)
                             match = true;
                     }
@@ -3985,15 +3992,15 @@ void Actor::FindASpellToUse(int a2, bool a3, unsigned* a4) {
                     if ((*(VFunc298*)(*(char**)item + 0x298))(item) != 4 &&
                         (*(VFunc298*)(*(char**)item + 0x298))(item) != 1) {
                         bool match = false;
-                        if (a2 == 0x15) {
+                        if (spellKind == 0x15) {
                             match = true;
-                        } else if (a2 == 0x16) {
+                        } else if (spellKind == 0x16) {
                             if ((*(VFunc2B8*)(*(char**)item + 0x2B8))(item) == 2)
                                 match = true;
-                        } else if (a2 == 0x18) {
+                        } else if (spellKind == 0x18) {
                             if ((*(VFunc2B8*)(*(char**)item + 0x2B8))(item) == 0)
                                 match = true;
-                        } else if (a2 == 0x17) {
+                        } else if (spellKind == 0x17) {
                             if ((*(VFunc2B8*)(*(char**)item + 0x2B8))(item) == 1)
                                 match = true;
                         }
@@ -4019,15 +4026,15 @@ void Actor::FindASpellToUse(int a2, bool a3, unsigned* a4) {
                 typedef unsigned (*VFunc2B8)(void*);
                 typedef bool (*VFunc880)(void*, void*, bool, unsigned*);
                 bool match = false;
-                if (a2 == 0x15) {
+                if (spellKind == 0x15) {
                     match = true;
-                } else if (a2 == 0x16) {
+                } else if (spellKind == 0x16) {
                     if ((*(VFunc2B8*)(*(char**)item + 0x2B8))(item) == 2)
                         match = true;
-                } else if (a2 == 0x18) {
+                } else if (spellKind == 0x18) {
                     if ((*(VFunc2B8*)(*(char**)item + 0x2B8))(item) == 0)
                         match = true;
-                } else if (a2 == 0x17) {
+                } else if (spellKind == 0x17) {
                     if ((*(VFunc2B8*)(*(char**)item + 0x2B8))(item) == 1)
                         match = true;
                 }
@@ -4045,8 +4052,8 @@ void Actor::FindASpellToUse(int a2, bool a3, unsigned* a4) {
         }
     }
 
-    if (a4)
-        *a4 = min_val;
+    if (minCost)
+        *minCost = min_val;
 
     unsigned n = vec.base.size;
     if (n) {
@@ -4068,14 +4075,14 @@ MagicCaster* Actor::GetMagicCasterAt(int idx) {
 
 // sub_1406d5350  name: Actor::IsInCastPowerList  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1406d5350: search intrusive list at +0x188 for key
-bool Actor::IsInCastPowerList(uint64_t a2) {
+bool Actor::IsInCastPowerList(uint64_t key /* src: GUESS (high) */) {
     SKD_FN(1406d5350);
     Node* cur = (Node*)this->castPowerItems;
     bool found = false;
     for (; cur; cur = cur->next) {
         if (found)
             break;
-        found = (cur->val == a2);
+        found = (cur->val == key);
     }
     return found;
 }
@@ -4118,6 +4125,7 @@ bool Actor::GetIsDualCasting() {
 }
 
 // sub_1406d7f70  name: Actor::CheckWardPower  // src: LE_MAP (?CheckWardPower@Actor@@QAE_NPAV1@PAVMagicItem@@AAMPAVEffectItem@@@Z, matched within its source file (tools: small pool), confidence: medium: score 18.7, gap 18.5)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406d7f70: processes hostile effect / ward damage on an actor and sends ward hit/break events
 bool Actor::CheckWardPower(char* source /* src: GUESS (low) */, MagicItem* magicItem /* src: GUESS (high) */, float* outResidual /* src: GUESS (medium) */, char* effectArg /* src: GUESS (medium) */) {
     SKD_FN(1406d7f70);
@@ -4218,19 +4226,19 @@ bool Actor::CheckWardPower(char* source /* src: GUESS (low) */, MagicItem* magic
 
         if (!eff || curWard > 0.0f) {
             int formId = magicItem->formID;
-            unsigned int h1;
-            unsigned int* ph1 = ((unsigned* (*)(char* src, unsigned* out))TESObjectREFR_GetHandle_f60c0)(source, &h1);
-            NiPointer p34;
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ph1, &p34.p);
+            unsigned int sourceHandle;
+            unsigned int* sourceHandleRef = ((unsigned* (*)(char* src, unsigned* out))TESObjectREFR_GetHandle_f60c0)(source, &sourceHandle);
+            NiPointer sourceGuard;
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(sourceHandleRef, &sourceGuard.p);
 
-            unsigned int h2;
-            unsigned int* ph2 = ((unsigned* (*)(char* src, unsigned* out))TESObjectREFR_GetHandle_f60c0)((char*)this, &h2);
-            NiPointer p33;
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ph2, &p33.p);
+            unsigned int ownHandle;
+            unsigned int* ownHandleRef = ((unsigned* (*)(char* src, unsigned* out))TESObjectREFR_GetHandle_f60c0)((char*)this, &ownHandle);
+            NiPointer ownGuard;
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ownHandleRef, &ownGuard.p);
 
             char* evtSrc = static_cast<char*>(ScriptEventSourceHolder::GetSingleton());
             {
-                EventData ev(p33.p, p34.p, formId, status);
+                EventData ev(ownGuard.p, sourceGuard.p, formId, status);
                 BSTEventSource_Event_SendEvent_db320(evtSrc + 0x790, &ev);
             }
         }

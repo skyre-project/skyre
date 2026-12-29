@@ -532,10 +532,11 @@ void BGSProcedureUseIdleMarkerExecState::ProcessHigh(char*** ctx /* src: GUESS (
 }
 
 // sub_14048dfa0  name: BGSProcedureUseIdleMarkerExecState::ProcessLow  // src: FO4_PDB (?ProcessLow@BGSProcedureUseIdleMarkerExecState@@IEAAXAEAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14048dfa0: initializes and attaches a 0x100-byte refcounted object on a1+0x20 from a handle lookup at a1+0xC
-void BGSProcedureUseIdleMarkerExecState::ProcessLow(char*** a2) {
+void BGSProcedureUseIdleMarkerExecState::ProcessLow(char*** actionContext /* src: GUESS (medium) */) {
     SKD_FN(14048dfa0);
-    Actor* actor = (Actor*)(**a2);  // src: GUESS (high)
+    Actor* actor = (Actor*)(**actionContext);  // src: GUESS (high)
     AIProcess* process = actor->currentProcess;  // src: GUESS (medium)
 
     HandleGuard hg;
@@ -559,26 +560,26 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(char*** a2) {
             BSTSmartPointer_PathingRequest_assign((char**)&this->pathRequest, (char*)obj);
 
             {
-                PtrGuard_14048dfa0 g1((char*)this->pathRequest);
+                PtrGuard_14048dfa0 pathGuard((char*)this->pathRequest);
                 TESObjectREFR* rbx = (TESObjectREFR*)(hg.p);
                 TESObjectCELL* rdi = (TESObjectCELL*)(*(uintptr_t*)&rbx->parentCell);
                 TESWorldSpace* rax = rbx->GetWorldSpace();
-                actor->BuildRequest(&g1.p, &rbx->data.location, rdi, rax, kFloat_25, nullptr);
+                actor->BuildRequest(&pathGuard.p, &rbx->data.location, rdi, rax, kFloat_25, nullptr);
             }
 
-            PathingRequest* p1 = this->pathRequest;
-            p1->goal.location.clientData = (p1->goal.location.clientData & 0xFD) | 1;
+            PathingRequest* goalRequest = this->pathRequest;
+            goalRequest->goal.location.clientData = (goalRequest->goal.location.clientData & 0xFD) | 1;
 
             float targetX = ((Struct_14048dfa0_p*)hg.p)->unk50;  // src: GUESS (medium)
-            PathingRequest* p2 = this->pathRequest;
+            PathingRequest* angleRequest = this->pathRequest;
             float angleTolerance = fIdleMarkerAngleTolerance * kFloat_0p01745329;  // src: GUESS (medium)
-            p2->goal.location.clientData = (p2->goal.location.clientData & 0xF7) | 4;
-            p2->goal.targetPoint.x = targetX;
-            p2->goal.targetAngleTolerance = angleTolerance;
+            angleRequest->goal.location.clientData = (angleRequest->goal.location.clientData & 0xF7) | 4;
+            angleRequest->goal.targetPoint.x = targetX;
+            angleRequest->goal.targetAngleTolerance = angleTolerance;
 
             {
-                PtrGuard_14048dfa0 g2((char*)this->pathRequest);
-                Actor_SetPathfindingGoal_a56b0(actor, &g2.p);
+                PtrGuard_14048dfa0 goalGuard((char*)this->pathRequest);
+                Actor_SetPathfindingGoal_a56b0(actor, &goalGuard.p);
             }
         }
     }

@@ -575,6 +575,7 @@ TESProduceForm* TESProduceForm::DeletingDtor(unsigned int deleteFlags /* src: GU
 }
 
 // sub_1401eeb10  name: TESProduceForm::UpdateProduce3D  // src: LE_MAP (?UpdateProduce3D@TESProduceForm@@SAXAAVTESObjectREFR@@PAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 void TESProduceForm::UpdateProduce3D(TESObjectREFR* self, NiObject* target /* src: GUESS (medium) */) {
     SKD_FN(1401eeb10);
@@ -592,18 +593,18 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR* self, NiObject* target /* sr
                 unsigned visibleBit = (self->formFlags >> 0xd) & 1;  // src: GUESS (medium)
                 if (visibleBit < firstChild->unk122)
                     firstChild->unk12C = visibleBit;
-                // splitlocal_fix: retail stack record rsp+0x38..0x40 {v10 +0x0, v11 +0x4} as ONE object (were separate locals)
+                // splitlocal_fix: retail stack record rsp+0x38..0x40 {elapsedTime +0x0, extraCount +0x4} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_v10[0x8 + 0x10];  // src: GUESS (low)
                 using slf_v10_t0 = float;
-                slf_v10_t0& v10 = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x8 + 0x0);  // src: GUESS (low)
-                static_assert(sizeof(slf_v10_t0) <= 0x4, "splitlocal_fix: v10 overruns its retail slot");
+                slf_v10_t0& elapsedTime = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x8 + 0x0);  // src: GUESS (low)
+                static_assert(sizeof(slf_v10_t0) <= 0x4, "splitlocal_fix: elapsedTime overruns its retail slot");
                 using slf_v10_t1 = int;
-                slf_v10_t1& v11 = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x8 + 0x4);  // src: GUESS (low)
-                static_assert(sizeof(slf_v10_t1) <= 0x4, "splitlocal_fix: v11 overruns its retail slot");
-                v10 = 0.0f;
-                v11 = 0;
-                ((NiAVObject*)firstChild)->UpdateDownwardPass((NiUpdateData*)&v10, 0);
-                (void)v11;
+                slf_v10_t1& extraCount = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x8 + 0x4);  // src: GUESS (low)
+                static_assert(sizeof(slf_v10_t1) <= 0x4, "splitlocal_fix: extraCount overruns its retail slot");
+                elapsedTime = 0.0f;
+                extraCount = 0;
+                ((NiAVObject*)firstChild)->UpdateDownwardPass((NiUpdateData*)&elapsedTime, 0);
+                (void)extraCount;
             }
             g_pMainShadowSceneNode->UpdateObjectLighting((NiAVObject*)target, 0);  // ShadowSceneNode::AddObject
         } else {

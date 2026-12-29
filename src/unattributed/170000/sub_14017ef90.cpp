@@ -53,6 +53,7 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
 struct E16 {
     unsigned a, b, c, d;
 };
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
     int oldCount = self->unk04;  // src: GUESS (high) (old bucket count)
     Struct_14017ef90_oldEntries* oldEntries = (Struct_14017ef90_oldEntries*)self->unk1018;  // src: GUESS (medium) (old bucket array)
@@ -81,9 +82,9 @@ extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
                     unsigned mask = self->unk04 - 1;  // src: GUESS (high) (bucket index mask)
                     Struct_14017ef90_bucket* bucket = (Struct_14017ef90_bucket*)((unsigned long long)(mask & hash) * 0x10 + table);  // src: GUESS (medium) (home bucket)
                     if (((unsigned long long*)bucket)[1] == 0) {
-                        unsigned w1 = ((unsigned*)oldEntries)[1], w2 = *(unsigned int*)&oldEntries->unk08, w3 = ((unsigned*)oldEntries)[3];  // src: GUESS (low) (entry payload words 1-3)
+                        unsigned pairWord = ((unsigned*)oldEntries)[1], w2 = *(unsigned int*)&oldEntries->unk08, w3 = ((unsigned*)oldEntries)[3];  // src: GUESS (low) (entry payload words 1-3)
                         bucket->unk00 = *(unsigned*)oldEntries;
-                        bucket->unk04 = w1;
+                        bucket->unk04 = pairWord;
                         bucket->unk08 = w2;
                         bucket->unk0C = w3;
                         ((unsigned long long*)bucket)[1] = self->unk10;
@@ -112,9 +113,9 @@ extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
                                 *(unsigned long long*)8 = ((unsigned long long*)bucket)[1];
                                 ((unsigned long long*)bucket)[1] = 0;
                             } else {
-                                unsigned w1 = ((unsigned*)oldEntries)[1], w2 = *(unsigned int*)&oldEntries->unk08, w3 = ((unsigned*)oldEntries)[3];  // src: GUESS (low) (entry payload words 1-3)
+                                unsigned pairWord = ((unsigned*)oldEntries)[1], w2 = *(unsigned int*)&oldEntries->unk08, w3 = ((unsigned*)oldEntries)[3];  // src: GUESS (low) (entry payload words 1-3)
                                 freeSlot->unk00 = *(unsigned*)oldEntries;
-                                freeSlot->unk04 = w1;
+                                freeSlot->unk04 = pairWord;
                                 freeSlot->unk08 = w2;
                                 freeSlot->unk0C = w3;
                                 ((unsigned long long*)freeSlot)[1] = ((unsigned long long*)bucket)[1];
@@ -131,9 +132,9 @@ extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
                                 ((unsigned long long*)freeSlot)[1] = tmp;
                             }
                             home[1] = (unsigned long long)freeSlot;
-                            unsigned w1 = ((unsigned*)oldEntries)[1], w2 = *(unsigned int*)&oldEntries->unk08, w3 = ((unsigned*)oldEntries)[3];  // src: GUESS (low) (entry payload words 1-3)
+                            unsigned pairWord = ((unsigned*)oldEntries)[1], w2 = *(unsigned int*)&oldEntries->unk08, w3 = ((unsigned*)oldEntries)[3];  // src: GUESS (low) (entry payload words 1-3)
                             bucket->unk00 = *(unsigned*)oldEntries;
-                            bucket->unk04 = w1;
+                            bucket->unk04 = pairWord;
                             bucket->unk08 = w2;
                             bucket->unk0C = w3;
                             ((unsigned long long*)bucket)[1] = self->unk10;

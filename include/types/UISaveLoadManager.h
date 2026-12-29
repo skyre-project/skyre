@@ -56,7 +56,7 @@ struct UISaveLoadManager : public BSTSingletonSDM, public BSTEventSinkT<BSSaveDa
     SKD_METHOD BSEventNotifyControl ProcessEvent(Struct_14098f110* event /* src: GUESS (high) */);           // sub_14098f110
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;  // sub_1409915a0
     SKD_METHOD void ResetSaveList();                    // sub_14098f410
-    SKD_METHOD char PrepSaveGameScreenshot(FxDelegateArgs* a2); // sub_140990340
+    SKD_METHOD char PrepSaveGameScreenshot(FxDelegateArgs* delegateArgs /* src: GUESS (medium) */); // sub_140990340
     SKD_METHOD char UISaveLoadManager_Menu_HandleUIResponse(BSUIMessageData* msg /* src: GUESS (medium) */, Struct_14098f170* target /* src: GUESS (low) */); // sub_14098f170
     SKD_METHOD long long Reset();                       // sub_14098f390
 };

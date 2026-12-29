@@ -177,16 +177,16 @@ NiObject* BSSegmentedTriShape::CreateClone(void* cloningProcess__p) {
 }
 
 // sub_140f1da70  name: BSSegmentedTriShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-// sub_140f1da70: rebuild 20-byte record table at a1+0x138 (count a1+0x140), stream via a2+0x298 vtbl
-char* BSSegmentedTriShape::LoadBinary_140f1da70(NiStream* a2) {
+// sub_140f1da70: rebuild 20-byte record table at a1+0x138 (count a1+0x140), stream via loadStream+0x298 vtbl
+char* BSSegmentedTriShape::LoadBinary_140f1da70(NiStream* loadStream /* src: GUESS (high) */) {
     SKD_FN(140f1da70);
-    NiTriShape_LoadBinary((char*)this, (char*)a2);
+    NiTriShape_LoadBinary((char*)this, (char*)loadStream);
     Opaque_140f1da70_oldTable* oldTable = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (medium) previous record table, freed below
     if (oldTable) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
     }
-    NiBinaryStream* stream = a2->iStr;  // src: GUESS (medium) stream vtbl object
+    NiBinaryStream* stream = loadStream->iStr;  // src: GUESS (medium) stream vtbl object
     int bytesRead = 4;  // src: GUESS (low) in/out byte count for stream read
     *(int*)&stream->_absoluteCurrentPos += (((FnStream)stream->_readFn))(stream, &this->segmentDataNumSegments, 4, &bytesRead, 1);
     u64 tableBytes = (unsigned long long)this->segmentDataNumSegments * 0x14ull;  // src: GUESS (high) 20 bytes per record
@@ -194,16 +194,16 @@ char* BSSegmentedTriShape::LoadBinary_140f1da70(NiStream* a2) {
     char* ret = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, tableBytes, 0, false);  // src: GUESS (medium) new table
     this->segmentDataSegments = ret;
     for (unsigned recordIndex = 0; recordIndex < this->segmentDataNumSegments; ++recordIndex) {
-        NiBinaryStream* recStream = a2->iStr;  // src: GUESS (low)
+        NiBinaryStream* recStream = loadStream->iStr;  // src: GUESS (low)
         int readSize = 1;  // src: GUESS (low) in/out byte count for stream read
         *(int*)&recStream->_absoluteCurrentPos += (((FnStream)recStream->_readFn))(recStream, &bytesRead, 1, &readSize, 1);
         size_t recordOffset = (size_t)recordIndex * 20;  // src: GUESS (high) 20-byte records
         Opaque_140f1da70_rec* rec = (Opaque_140f1da70_rec*)((char*)this->segmentDataSegments + recordOffset);  // src: GUESS (medium) current record base
-        NiBinaryStream* recStream2 = a2->iStr;  // src: GUESS (low)
+        NiBinaryStream* recStream2 = loadStream->iStr;  // src: GUESS (low)
         readSize = 4;
         *(int*)&recStream2->_absoluteCurrentPos += (((FnStream)recStream2->_readFn))(recStream2, rec, 4, &readSize, 1);
         Opaque_140f1da70_rec4* rec4 = (Opaque_140f1da70_rec4*)((char*)this->segmentDataSegments + recordOffset + 4);  // src: GUESS (medium) record field at +4
-        NiBinaryStream* recStream3 = a2->iStr;  // src: GUESS (low)
+        NiBinaryStream* recStream3 = loadStream->iStr;  // src: GUESS (low)
         readSize = 4;
         *(int*)&recStream3->_absoluteCurrentPos += (((FnStream)recStream3->_readFn))(recStream3, rec4, 4, &readSize, 1);
         *(char*)((char*)this->segmentDataSegments + recordOffset + 8) = 0;

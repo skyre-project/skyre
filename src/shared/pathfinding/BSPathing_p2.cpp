@@ -682,6 +682,7 @@ unsigned int BSPathing::UpdateSolution(void* aspRequest /* name src: FO4_PDB */,
 }
 
 // sub_1411ba150  name: BSPathing::ComputeApproximatePathingDistance  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2755, here 3204)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411ba150: Navmesh pathfinding, funnel string-pulling, and path distance calculation
 bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS (high) */, float* endPos /* src: GUESS (high) */, clib::BSTArray<void>* navCache /* src: GUESS (low) */, float* outDist /* src: GUESS (high) */, void* outPath__p) {
     SKD_FN(1411ba150);
@@ -747,19 +748,19 @@ bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS 
 
     ScrapArray* pathOut = outPath ? outPath : &scratchPath;  // src: GUESS (medium)
     uint32_t* pathCount = &pathOut->size;  // src: GUESS (medium)
-    uint32_t v18;
+    uint32_t startCount;
     if (pathOut->data) {
-        v18 = 0;
+        startCount = 0;
         *pathCount = 0;
     } else {
-        v18 = *pathCount;
+        startCount = *pathCount;
     }
-    uint32_t v19 = pathOut->capacity;
-    if (v18 + 0x20 > v19) {
+    uint32_t allocCap = pathOut->capacity;
+    if (startCount + 0x20 > allocCap) {
         void* functor[2];
         functor[0] = vtbl_1417efb40;
         functor[1] = pathOut;
-        BSTArrayBase_SetAllocSize(pathCount, (void***)functor, v19, v18 + 0x20, 0x20);
+        BSTArrayBase_SetAllocSize(pathCount, (void***)functor, allocCap, startCount + 0x20, 0x20);
     }
 
     ScrapArray edgeScratch;  // src: GUESS (medium)
@@ -838,135 +839,135 @@ bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS 
             count = pathOut->size;
         }
         if (count > 2 && (outDist || outPath)) {
-            uint32_t v30 = 0;
+            uint32_t nodeIndex = 0;
             if (count - 2 != 0) {
-                uint32_t v36;
-                uint32_t v33;
+                uint32_t pathSize;
+                uint32_t nextNode;
                 do {
-                    PathNode* curNode = (PathNode*)pathOut->data + v30;
-                    V3_1411df7f0 v93;
-                    v93.x = curNode->x;
-                    v93.y = curNode->y;
-                    v93.z = curNode->z;
+                    PathNode* curNode = (PathNode*)pathOut->data + nodeIndex;
+                    V3_1411df7f0 nodeVec;
+                    nodeVec.x = curNode->x;
+                    nodeVec.y = curNode->y;
+                    nodeVec.z = curNode->z;
 
-                    V3_1411df7f0 v75 = {0.0f, 0.0f, 0.0f};
-                    V3_1411df7f0 v79 = {0.0f, 0.0f, 0.0f};
+                    V3_1411df7f0 edgeLeft = {0.0f, 0.0f, 0.0f};
+                    V3_1411df7f0 edgeRight = {0.0f, 0.0f, 0.0f};
                     EdgeNode* edges = (EdgeNode*)edgeScratch.data;
-                    BSNavmesh_GetEdgeVertices_df7f0(edges[v30].mesh, edges[v30].tri, edges[v30].edge, &v75, &v79);
+                    BSNavmesh_GetEdgeVertices_df7f0(edges[nodeIndex].mesh, edges[nodeIndex].tri, edges[nodeIndex].edge, &edgeLeft, &edgeRight);
 
-                    bool v32 = true;
-                    v33 = v30 + 1;
-                    uint32_t v34 = v30 + 2;
-                    uint32_t v35 = v34;
-                    v36 = *pathCount;
-                    uint32_t v37 = v36;
+                    bool isClear = true;
+                    nextNode = nodeIndex + 1;
+                    uint32_t probeIndex = nodeIndex + 2;
+                    uint32_t probeCursor = probeIndex;
+                    pathSize = *pathCount;
+                    uint32_t probeEnd = pathSize;
 
-                    if (v34 < v36) {
-                        uint32_t v38 = v36;
+                    if (probeIndex < pathSize) {
+                        uint32_t limitCount = pathSize;
                         do {
-                            v37 = v38;
-                            if (!v32)
+                            probeEnd = limitCount;
+                            if (!isClear)
                                 break;
-                            PathNode* stepNode = (PathNode*)pathOut->data + v35;
-                            float v40 = stepNode->x;
-                            float v41 = stepNode->y;
+                            PathNode* stepNode = (PathNode*)pathOut->data + probeCursor;
+                            float stepX = stepNode->x;
+                            float stepY = stepNode->y;
 
-                            V3_1411df7f0 v81 = {0.0f, 0.0f, 0.0f};
-                            V3_1411df7f0 v83 = {0.0f, 0.0f, 0.0f};
+                            V3_1411df7f0 prevEdgeA = {0.0f, 0.0f, 0.0f};
+                            V3_1411df7f0 prevEdgeB = {0.0f, 0.0f, 0.0f};
                             EdgeNode* stepEdges = (EdgeNode*)edgeScratch.data;
-                            BSNavmesh_GetEdgeVertices_df7f0(stepEdges[v35 - 1].mesh, stepEdges[v35 - 1].tri, stepEdges[v35 - 1].edge, &v81, &v83);
+                            BSNavmesh_GetEdgeVertices_df7f0(stepEdges[probeCursor - 1].mesh, stepEdges[probeCursor - 1].tri, stepEdges[probeCursor - 1].edge, &prevEdgeA, &prevEdgeB);
 
-                            V3_1411df7f0 v77 = {0.0f, 0.0f, 0.0f};
-                            if (BSNavmeshMath_LineSegmentToLine2DIntersection_fb1a0(&v81, &v83, &v93, &v75, &v77)) {
-                                v75 = v77;
+                            V3_1411df7f0 crossPoint = {0.0f, 0.0f, 0.0f};
+                            if (BSNavmeshMath_LineSegmentToLine2DIntersection_fb1a0(&prevEdgeA, &prevEdgeB, &nodeVec, &edgeLeft, &crossPoint)) {
+                                edgeLeft = crossPoint;
                             } else {
-                                v75 = v81;
+                                edgeLeft = prevEdgeA;
                             }
 
-                            if (BSNavmeshMath_LineSegmentToLine2DIntersection_fb1a0(&v81, &v83, &v93, &v79, &v77)) {
-                                v79 = v77;
+                            if (BSNavmeshMath_LineSegmentToLine2DIntersection_fb1a0(&prevEdgeA, &prevEdgeB, &nodeVec, &edgeRight, &crossPoint)) {
+                                edgeRight = crossPoint;
                             } else {
-                                v79 = v83;
+                                edgeRight = prevEdgeB;
                             }
 
-                            float p99[2] = {v79.x, v79.y};
-                            float p100[2] = {v75.x, v75.y};
-                            float p101[2] = {v40, v41};
-                            float p98[2] = {v93.x, v93.y};
-                            if (!BSNavmeshMath_Find2DIntersection_facd0(p98, p101, p100, p99)) {
-                                v32 = false;
+                            float rightXY[2] = {edgeRight.x, edgeRight.y};
+                            float leftXY[2] = {edgeLeft.x, edgeLeft.y};
+                            float stepXY[2] = {stepX, stepY};
+                            float nodeXY[2] = {nodeVec.x, nodeVec.y};
+                            if (!BSNavmeshMath_Find2DIntersection_facd0(nodeXY, stepXY, leftXY, rightXY)) {
+                                isClear = false;
                             }
-                            ++v35;
-                            v36 = *pathCount;
-                            v38 = v36;
-                            v37 = v36;
-                        } while (v35 < v36);
-                        v34 = v30 + 2;
+                            ++probeCursor;
+                            pathSize = *pathCount;
+                            limitCount = pathSize;
+                            probeEnd = pathSize;
+                        } while (probeCursor < pathSize);
+                        probeIndex = nodeIndex + 2;
                     }
 
-                    if (v35 > v34) {
-                        uint32_t v47 = v35 - v30 - 2;
-                        if (v47 == v37) {
+                    if (probeCursor > probeIndex) {
+                        uint32_t removeCount = probeCursor - nodeIndex - 2;
+                        if (removeCount == probeEnd) {
                             if (pathOut->data) {
                                 *pathCount = 0;
-                                v36 = 0;
+                                pathSize = 0;
                             }
                         } else {
-                            if (!v47)
-                                v36 = v37;
-                            BSTArrayBase_MoveItems(pathCount, (char*)pathOut->data, v33, v33 + v47, v36 - v33 - v47, 0x20);
-                            *pathCount -= v47;
-                            v36 = *pathCount;
+                            if (!removeCount)
+                                pathSize = probeEnd;
+                            BSTArrayBase_MoveItems(pathCount, (char*)pathOut->data, nextNode, nextNode + removeCount, pathSize - nextNode - removeCount, 0x20);
+                            *pathCount -= removeCount;
+                            pathSize = *pathCount;
                         }
-                        if (v47 == edgeScratch.size) {
+                        if (removeCount == edgeScratch.size) {
                             if (edgeScratch.data) {
                                 edgeScratch.size = 0;
                             }
                         } else {
-                            BSTArrayBase_MoveItems(&edgeScratch.size, (char*)edgeScratch.data, v30, v30 + v47, edgeScratch.size - v47 - v30, 0x18);
-                            edgeScratch.size -= v47;
-                            v36 = *pathCount;
+                            BSTArrayBase_MoveItems(&edgeScratch.size, (char*)edgeScratch.data, nodeIndex, nodeIndex + removeCount, edgeScratch.size - removeCount - nodeIndex, 0x18);
+                            edgeScratch.size -= removeCount;
+                            pathSize = *pathCount;
                         }
                     }
-                    v30 = v33;
-                } while (v33 < v36 - 2);
+                    nodeIndex = nextNode;
+                } while (nextNode < pathSize - 2);
             }
 
-            uint32_t v48 = 1;
+            uint32_t segIndex = 1;
             if (*pathCount - 1 > 1) {
                 do {
                     PathNode* baseNodes = (PathNode*)pathOut->data;
-                    PathNode* targetNode = &baseNodes[v48];
-                    PathNode* prevNode = &baseNodes[v48 - 1];
-                    float v52 = prevNode->x;
-                    float v53 = prevNode->y;
-                    float v54 = prevNode->z;
+                    PathNode* targetNode = &baseNodes[segIndex];
+                    PathNode* prevNode = &baseNodes[segIndex - 1];
+                    float prevX = prevNode->x;
+                    float prevY = prevNode->y;
+                    float prevZ = prevNode->z;
 
-                    V3_1411df7f0 v85 = {0.0f, 0.0f, 0.0f};
-                    V3_1411df7f0 v87 = {0.0f, 0.0f, 0.0f};
+                    V3_1411df7f0 gateA = {0.0f, 0.0f, 0.0f};
+                    V3_1411df7f0 gateB = {0.0f, 0.0f, 0.0f};
                     EdgeNode* edgeList = (EdgeNode*)edgeScratch.data;
-                    BSNavmesh_GetEdgeVertices_df7f0(edgeList[v48 - 1].mesh, edgeList[v48 - 1].tri, edgeList[v48 - 1].edge, &v85, &v87);
+                    BSNavmesh_GetEdgeVertices_df7f0(edgeList[segIndex - 1].mesh, edgeList[segIndex - 1].tri, edgeList[segIndex - 1].edge, &gateA, &gateB);
 
-                    float d1z = v54 - v85.z;
-                    float d1y = v53 - v85.y;
-                    float d1x = v52 - v85.x;
-                    float d2z = v54 - v87.z;
-                    float d2y = v53 - v87.y;
-                    float d2x = v52 - v87.x;
+                    float d1z = prevZ - gateA.z;
+                    float d1y = prevY - gateA.y;
+                    float d1x = prevX - gateA.x;
+                    float d2z = prevZ - gateB.z;
+                    float d2y = prevY - gateB.y;
+                    float d2x = prevX - gateB.x;
 
                     float dist1 = (d1x * d1x + d1y * d1y) + d1z * d1z;
                     float dist2 = (d2x * d2x + d2y * d2y) + d2z * d2z;
                     if (dist1 < dist2) {
-                        targetNode->x = v85.x;
-                        targetNode->y = v85.y;
-                        targetNode->z = v85.z;
+                        targetNode->x = gateA.x;
+                        targetNode->y = gateA.y;
+                        targetNode->z = gateA.z;
                     } else {
-                        targetNode->x = v87.x;
-                        targetNode->y = v87.y;
-                        targetNode->z = v87.z;
+                        targetNode->x = gateB.x;
+                        targetNode->y = gateB.y;
+                        targetNode->z = gateB.z;
                     }
-                    ++v48;
-                } while (v48 < *pathCount - 1);
+                    ++segIndex;
+                } while (segIndex < *pathCount - 1);
             }
         }
 
@@ -974,25 +975,25 @@ bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS 
             *outDist = 0.0f;
             if (*pathCount > 1) {
                 PathNode* baseNodes = (PathNode*)pathOut->data;
-                float v57 = baseNodes[0].x;
-                float v58 = baseNodes[0].y;
-                float v59 = baseNodes[0].z;
-                uint32_t v60 = 1;
+                float runX = baseNodes[0].x;
+                float runY = baseNodes[0].y;
+                float runZ = baseNodes[0].z;
+                uint32_t distIndex = 1;
                 do {
-                    PathNode* cur = &((PathNode*)pathOut->data)[v60];
-                    float v63 = cur->x;
-                    float v64 = cur->y;
-                    float v65 = cur->z;
-                    float dz = v65 - v59;
-                    float dy = v64 - v58;
-                    float dx = v63 - v57;
+                    PathNode* cur = &((PathNode*)pathOut->data)[distIndex];
+                    float curX = cur->x;
+                    float curY = cur->y;
+                    float curZ = cur->z;
+                    float dz = curZ - runZ;
+                    float dy = curY - runY;
+                    float dx = curX - runX;
                     float seg = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dx * dx + dy * dy) + dz * dz)));
                     *outDist = seg + *outDist;
-                    ++v60;
-                    v57 = v63;
-                    v58 = v64;
-                    v59 = v65;
-                } while (v60 < *pathCount);
+                    ++distIndex;
+                    runX = curX;
+                    runY = curY;
+                    runZ = curZ;
+                } while (distIndex < *pathCount);
             }
         }
         result = true;
@@ -1007,13 +1008,13 @@ bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS 
     ((void (*)(void* p))BSTArrayBase_dtor_e0ca0)(&ctx.v134);
     ReleaseRef(ctx.v131);
 
-    RefObj** v67;
+    RefObj** refCursor;
     bool hasArr = true;
     if (ctx.v128 < 0) {
-        v67 = (RefObj**)&ctx.v129;
+        refCursor = (RefObj**)&ctx.v129;
     } else {
-        v67 = ctx.v129;
-        if (!v67) {
+        refCursor = ctx.v129;
+        if (!refCursor) {
             hasArr = false;
         }
     }
@@ -1021,8 +1022,8 @@ bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS 
         if (ctx.v130) {
             u64 rem = ctx.v130;
             do {
-                ReleaseRef(*v67);
-                ++v67;
+                ReleaseRef(*refCursor);
+                ++refCursor;
                 --rem;
             } while (rem);
         }
@@ -1047,7 +1048,7 @@ bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS 
 
 // sub_1411becf0  name: BSPathing::PathSmoother_SplitWaterAndLedges  // src: GUESS (confidence: medium) (runs the path pass sub_1411bf0c0 with a stack TrianglePathWaterAndLedgeSplitter (vtbl_141abc9f0, the actor radius from +0xc0) and a scratch array, then tears both down; returns the pass result)
 // Retail 0x1411becf0 (345 B). The splitter: {vtbl, owner, radius, sub-object (sub_141241940), two BSTArrays}.
-unsigned char BSPathing::BSPathing_PathSmoother_SplitWaterAndLedges(BSPathingRequest* owner /* src: GUESS (medium) */, Struct_1411c7090* arg3 /* src: GUESS (low) */, void* arg4__p, void* arg5__p, void* arg6__p, void* arg7__p) {
+unsigned char BSPathing::BSPathing_PathSmoother_SplitWaterAndLedges(BSPathingRequest* owner /* src: GUESS (medium) */, Struct_1411c7090* solution /* src: GUESS (low) */, void* arg4__p, void* arg5__p, void* arg6__p, void* arg7__p) {
     SKD_FN(1411becf0);
     Pathing* pathCtx /* src: GUESS (low) */ = (Pathing*)this;
     Opaque_1411becf0_arg4* arg4 /* src: GUESS (low) */ = (Opaque_1411becf0_arg4*)arg4__p;
@@ -1076,7 +1077,7 @@ unsigned char BSPathing::BSPathing_PathSmoother_SplitWaterAndLedges(BSPathingReq
     sp.b50 = 0;
     sp.b58 = 0;
     ((char* (*)(void* a))BSTArrayBase_ctor)(&sp.b60);
-    unsigned char result = BSPathing_PiecewiseSmoothPath_bf0c0(pathCtx, owner, arg3, (IPathSmootherRayCast*)tri, &sp, arg4, arg5, &arr, arg6, arg7);  // src: GUESS (high)
+    unsigned char result = BSPathing_PiecewiseSmoothPath_bf0c0(pathCtx, owner, solution, (IPathSmootherRayCast*)tri, &sp, arg4, arg5, &arr, arg6, arg7);  // src: GUESS (high)
     TrianglePathWaterAndLedgeSplitter_dtor((TrianglePathWaterAndLedgeSplitter*)&sp);
     if (arr.data) {
         BSScrapArrayAllocator_Deallocate(&arr);

@@ -200,6 +200,7 @@ struct ObjF8 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141618b60(LoadOrderArchive* menu /* src: GUESS (medium) */) {
     UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;
     UIImageTextureSlot* texA = nullptr;  // src: GUESS (medium)
@@ -215,11 +216,11 @@ label_4:
     Struct_141618b60_imageA* imageA = (Struct_141618b60_imageA*)menu->unk98;  // src: GUESS (medium)
     imageA->unkB0 = texA;
     float defSz = 50.0f;
-    float w1 = defSz;
-    float h1 = defSz;
+    float imageAWidth = defSz;
+    float imageAHeight = defSz;
     if (texA) {
-        h1 = texA->height;
-        w1 = texA->width;
+        imageAHeight = texA->height;
+        imageAWidth = texA->width;
     }
     union {
         Rect16 r16;
@@ -231,8 +232,8 @@ label_4:
         } parts;
     } tmp;
     tmp.parts.lo = 0;
-    tmp.parts.f2 = w1;
-    tmp.parts.f3 = h1;
+    tmp.parts.f2 = imageAWidth;
+    tmp.parts.f3 = imageAHeight;
     (*(void (**)(char*, void*))((uint64_t)imageA->unk00 + 0x40))((char*)imageA, &tmp);
 
     tmp.r16.v = kVec4_720_830_3120_1330;
@@ -259,14 +260,14 @@ label_4:
 label_12:
     Struct_141618b60_imageB* imageB = (Struct_141618b60_imageB*)menu->unkA0;  // src: GUESS (medium)
     imageB->unkB0 = (char*)texB;
-    float h2 = defSz;
+    float imageBHeight = defSz;
     if (texB) {
-        h2 = texB->height;
+        imageBHeight = texB->height;
         defSz = texB->width;
     }
     tmp.parts.lo = 0;
     tmp.parts.f2 = defSz;
-    tmp.parts.f3 = h2;
+    tmp.parts.f3 = imageBHeight;
     (*(void (**)(char*, void*))(*(uint64_t*)imageB + 0x40))((char*)imageB, &tmp);
 
     ((Struct_141618b60_unkA0*)menu->unkA0)->unk59 = 1;
@@ -280,8 +281,8 @@ label_12:
     img2_p->unk7C = 0x41200000;
     img2_p->unk84 = 0x41200000;
 
-    u64* s1 = StringInternMap_GetOrInsert("CreationsLoadOrderArchive");
-    UIComponent_SetLabelText((UI_Text*)(menu->unkA8), (const char*)s1);
+    u64* archiveLabel = StringInternMap_GetOrInsert("CreationsLoadOrderArchive");
+    UIComponent_SetLabelText((UI_Text*)(menu->unkA8), (const char*)archiveLabel);
 
     Struct_141618b60_textA* textA = (Struct_141618b60_textA*)menu->unkA8;  // src: GUESS (medium)
     if (textA->unkA8 != 85.0f) {
@@ -317,8 +318,8 @@ label_12:
     tmp.r.v = kVec4_0_0_1_1;
     UI_Text* labelA = (UI_Text*)((new ObjF8(&tmp.r)));  // src: GUESS (medium)
 
-    u64* s2 = StringInternMap_GetOrInsert("CreationsLoadOrderSave");
-    UIComponent_SetLabelText(labelA, (const char*)s2);
+    u64* saveLabel = StringInternMap_GetOrInsert("CreationsLoadOrderSave");
+    UIComponent_SetLabelText(labelA, (const char*)saveLabel);
     if (labelA->fontSize != 75.0f) {
         DebugText* p = labelA->debugText;
         if (p)
@@ -339,21 +340,21 @@ label_12:
         (*(void (**)(char*, bool))(*(uint64_t*)labelA + 0x28))((char*)labelA, true);
     }
 
-    UI_Button3* b1 = (UI_Button3*)*btnSlot1;
-    UI_Text3* old1 = b1->unk68;
+    UI_Button3* saveButton = (UI_Button3*)*btnSlot1;
+    UI_Text3* old1 = saveButton->unk68;
     if ((char*)old1 != (char*)labelA) {
         if (old1) {
-            (*(void (**)(char*, char*))((*(unsigned long long*)b1) + 0x68))((char*)b1, (char*)old1);  // retail: rdx = old child [obj+0x68] (cmp/test before the call)
-            char* cur = (char*)b1->unk68;
+            (*(void (**)(char*, char*))((*(unsigned long long*)saveButton) + 0x68))((char*)saveButton, (char*)old1);  // retail: rdx = old child [obj+0x68] (cmp/test before the call)
+            char* cur = (char*)saveButton->unk68;
             if (cur)
                 ((PolymorphicObject*)cur)->DeletingDtor(1);
         }
-        b1->unk68 = (UI_Text3*)labelA;
-        labelA->vf9(b1);
-        b1->SetState(b1->unk64);
-        b1 = (UI_Button3*)*btnSlot1;
+        saveButton->unk68 = (UI_Text3*)labelA;
+        labelA->vf9(saveButton);
+        saveButton->SetState(saveButton->unk64);
+        saveButton = (UI_Button3*)*btnSlot1;
     }
-    (((Struct_141618b60_b1_2*)b1)->unk5C) = 0x41A00000;
+    (((Struct_141618b60_b1_2*)saveButton)->unk5C) = 0x41A00000;
     *(uint32_t*)((char*)*btnSlot1 + 0x58) = 0x41200000;
     tmp.r16.v = kVec4_740_1020_3090_1130;
     (*(void (**)(char*, void*))(*(uint64_t*)*btnSlot1 + 0x40))((char*)*btnSlot1, &tmp);
@@ -382,8 +383,8 @@ label_12:
     tmp.r.v = kVec4_0_0_1_1;
     UI_Text* labelB = (UI_Text*)((new ObjF8(&tmp.r)));  // src: GUESS (medium)
 
-    u64* s3 = StringInternMap_GetOrInsert("CreationsLoadOrderRestore");
-    UIComponent_SetLabelText(labelB, (const char*)s3);
+    u64* restoreLabel = StringInternMap_GetOrInsert("CreationsLoadOrderRestore");
+    UIComponent_SetLabelText(labelB, (const char*)restoreLabel);
     if (labelB->fontSize != 75.0f) {
         DebugText* p = labelB->debugText;
         if (p)
@@ -404,21 +405,21 @@ label_12:
         (*(void (**)(char*, bool))(*(uint64_t*)labelB + 0x28))((char*)labelB, true);
     }
 
-    UI_Button3* b2 = (UI_Button3*)*btnSlot2;
-    UI_Text3* old2 = b2->unk68;
+    UI_Button3* restoreButton = (UI_Button3*)*btnSlot2;
+    UI_Text3* old2 = restoreButton->unk68;
     if ((char*)old2 != (char*)labelB) {
         if (old2) {
-            (*(void (**)(char*, char*))((*(unsigned long long*)b2) + 0x68))((char*)b2, (char*)old2);  // retail: rdx = old child [obj+0x68] (cmp/test before the call)
-            char* cur = (char*)b2->unk68;
+            (*(void (**)(char*, char*))((*(unsigned long long*)restoreButton) + 0x68))((char*)restoreButton, (char*)old2);  // retail: rdx = old child [obj+0x68] (cmp/test before the call)
+            char* cur = (char*)restoreButton->unk68;
             if (cur)
                 ((PolymorphicObject*)cur)->DeletingDtor(1);
         }
-        b2->unk68 = (UI_Text3*)labelB;
-        labelB->vf9(b2);
-        b2->SetState(b2->unk64);
-        b2 = (UI_Button3*)*btnSlot2;
+        restoreButton->unk68 = (UI_Text3*)labelB;
+        labelB->vf9(restoreButton);
+        restoreButton->SetState(restoreButton->unk64);
+        restoreButton = (UI_Button3*)*btnSlot2;
     }
-    (((Struct_141618b60_b1_2*)b2)->unk5C) = 0x41A00000;
+    (((Struct_141618b60_b1_2*)restoreButton)->unk5C) = 0x41A00000;
     *(uint32_t*)((char*)*btnSlot2 + 0x58) = 0x41200000;
     tmp.r16.v = kVec4_730_1180_3080_1290;
     (*(void (**)(char*, void*))(*(uint64_t*)*btnSlot2 + 0x40))((char*)*btnSlot2, &tmp);

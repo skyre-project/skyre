@@ -272,6 +272,7 @@ void bhkCharacterController::SetHavokPosition(float* v) {
 }
 
 // sub_141063e80  name: bhkCharacterController::CheckGoodPos  // src: LE_MAP (?CheckGoodPos@bhkCharacterController@@QAE_NABVNiPoint3@@ABUCheckGoodType@1@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141063e80 -- Havok sweep test for a character/controller: move the controller (vfn 0x10 / sub_1406c2c50 /
 // vfn 0x18) under the world's write lock and linear-cast its collidable from the saved transform to the new
 // position, flagging a blocking hit closer than the scaled step limit; optionally (doSecond) re-cast from every
@@ -290,10 +291,10 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
         if (b && b->unk18 == 5) s = b ? b->unk20 : g_bhkConvexVerticesShape_Create_af070_float;
     }
     s *= kFloat_Neg0p9;
-    float l1 = -fGoodPosCheckDepth_HAVOK;
-    l1 = l1 > s ? l1 : s;
-    float l2 = -fGoodPosCastCheckDepth_HAVOK;
-    l2 = l2 > s ? l2 : s;
+    float depthLimit = -fGoodPosCheckDepth_HAVOK;
+    depthLimit = depthLimit > s ? depthLimit : s;
+    float castDepthLimit = -fGoodPosCastCheckDepth_HAVOK;
+    castDepthLimit = castDepthLimit > s ? castDepthLimit : s;
     Struct_141063e80_obj* obj = (Struct_141063e80_obj*)CallSlot<void*>(&bhkCharacterController_vtbl::GetBodyImpl, ((Actor*)this));  // class: GUESS (confidence: medium) (read, not recorded)
     char* world = obj ? obj->unk10 : 0;
     if (!world || !obj) return !blocked;
@@ -318,7 +319,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
             RootCdPoint* p = all.data;
             for (int i = 0; i < all.size; ++i, ++p) {
                 if (blocked) break;
-                if (!bhkCharacterController_CheckLayerForGoodPos(p->collB->unk2C & 0x7f, (Struct_141063e80*)flags) || p->dist >= l1)
+                if (!bhkCharacterController_CheckLayerForGoodPos(p->collB->unk2C & 0x7f, (Struct_141063e80*)flags) || p->dist >= depthLimit)
                     blocked = false;
                 else
                     blocked = true;
@@ -390,11 +391,11 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
                     in.to[1] = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55));
                     in.to[2] = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xaa));
                     in.to[3] = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xff));
-                    if (flags->unk04) in.startTol = -l2;
+                    if (flags->unk04) in.startTol = -castDepthLimit;
                     hkpWorld_LinearCast(world, &body, &in, &closest, &cast);
                     for (int j = 0; j < cast.size; ++j) {
                         if (blocked) break;
-                        if (flags->unk04 || !(cast.data[j].dist >= l2)) blocked = true;
+                        if (flags->unk04 || !(cast.data[j].dist >= castDepthLimit)) blocked = true;
                     }
                 }
             }
@@ -404,11 +405,11 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
 }
 
 // sub_1410645e0  name: bhkCharacterController::Jump  // src: FO4_PDB (order: between 141063de0 and 141064610; position, no other candidate close, 1 direct neighbour paired; FO4 size 31, here 27)
-// sub_1410645e0: sets state flag at +0x21C to 1 and stores a2 * 0.0142875f at +0x23C.
-void bhkCharacterController::Jump(float a2) {
+// sub_1410645e0: sets state flag at +0x21C to 1 and stores jumpHeightRaw * 0.0142875f at +0x23C.
+void bhkCharacterController::Jump(float jumpHeightRaw /* src: GUESS (medium) */) {
     SKD_FN(1410645e0);
     this->wantState = 1;
-    this->jumpHeight = a2 * 0.0142875f;
+    this->jumpHeight = jumpHeightRaw * 0.0142875f;
 }
 
 // sub_1410646d0  name: bhkCharacterController::AdjustLinkedBlockZOffset  // src: GUESS (confidence: low) (reads self+0x280 linked record, type-5 block, shifts z lanes by base-delta, stores delta at +0x20)

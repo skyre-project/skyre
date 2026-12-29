@@ -48,6 +48,7 @@ struct Guard {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_14056e620(float* start /* src: GUESS (low) */, float* end /* src: GUESS (low) */) {
     Guard guard;  // src: GUESS (medium) scrap-array RAII holder
     float sweepPt[3];  // src: GUESS (medium) scratch output point from the ray helper
@@ -73,11 +74,11 @@ extern "C" bool sub_14056e620(float* start /* src: GUESS (low) */, float* end /*
     while (iter < 0x14) {
         sub_14056b450(sweepPt, start, end, dir);
         float sampleX = sweepPt[0];  // src: GUESS (medium)
-        float v13 = sweepPt[0] * dirX;
+        float dotPartial = sweepPt[0] * dirX;
         float sampleY = sweepPt[1];  // src: GUESS (medium)
-        float v15 = v13 + (sweepPt[1] * dirY);
+        float dotSum = dotPartial + (sweepPt[1] * dirY);
         float sampleZ = sweepPt[2];  // src: GUESS (medium)
-        if ((v15 + (sweepPt[2] * dirZ)) < 0.0f) {
+        if ((dotSum + (sweepPt[2] * dirZ)) < 0.0f) {
             state = 0;
             break;
         }

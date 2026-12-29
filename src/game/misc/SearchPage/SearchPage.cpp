@@ -166,6 +166,7 @@ struct StdString {
 }
 
 // sub_141611640  name: SearchPage::Update  // src: GUESS (confidence: medium) (per-frame deltaTime method handling text-buffer edits, scroll clamping, then child vcall dispatch)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141611640: per-frame UI menu cursor update (string erase via memmove, clamp scroll to [1325,2515], vcall dispatch)
 long long SearchPage::Update(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(141611640);
@@ -216,8 +217,8 @@ long long SearchPage::Update(float deltaTime /* src: GUESS (medium) */) {
         this->unk88 = undershoot + this->unk88;
         this->unk90 = newOffset;
     }
-    void* o58 = this->unk58;
-    (*(void (**)(void*, float))(*(char**)o58 + 0x18))(o58, deltaTime);
+    void* scrollView = this->unk58;
+    (*(void (**)(void*, float))(*(char**)scrollView + 0x18))(scrollView, deltaTime);
     void* dispatchObj = this->unkA8;  // src: GUESS (low)
     __m128i constVec = *(const __m128i*)kVec4_1300_870_2540_1030;  // src: GUESS (low)
     return (*(long long (**)(void*, void*))(*(char**)dispatchObj + 0x40))(dispatchObj, &constVec);
@@ -461,6 +462,7 @@ SearchPage* SearchPage::Construct() {
 }
 
 // sub_141611410  name: SearchPage::Render  // src: GUESS (confidence: medium) (draws "Search:", "No results found" and "Searching..." text via sub_1415d2c20/sub_1415d2de0 on a Sea)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_141611410: UI search panel render routine
 void SearchPage::Render() {
     SKD_FN(141611410);
@@ -471,56 +473,56 @@ void SearchPage::Render() {
     ColorBytes dummy_color = 0;
     sub_141610900((char*)&this->unk68, dummy_color);
 
-    float v17[4];
-    float v18[4];
-    float v19[4];
-    float v22[4];
+    float baseRect[4];
+    float noResultsRect[4];
+    float labelRect[4];
+    float labelBounds[4];
 
-    *(__m128*)v17 = kVec4_1320_880_2520_1280;
-    *(__m128*)v19 = kVec4_1320_785_2520_950;
+    *(__m128*)baseRect = kVec4_1320_880_2520_1280;
+    *(__m128*)labelRect = kVec4_1320_785_2520_950;
 
     const char* s_search = (const char*)StringInternMap_GetOrInsert("Search");
     StdString str(s_search);
     str.append(":", 1);
 
     float dummy_f = 0.0f;
-    sub_1415d2c20(v22, v19, (void*)str.c_str(), dummy_f);
+    sub_1415d2c20(labelBounds, labelRect, (void*)str.c_str(), dummy_f);
 
     float offset = kFloat_200;
     if (self_->unkA1 != 0) {
-        v18[0] = v17[0];
-        v18[2] = v17[2];
-        v18[1] = v17[1] - offset;
-        v18[3] = v17[3] - offset;
+        noResultsRect[0] = baseRect[0];
+        noResultsRect[2] = baseRect[2];
+        noResultsRect[1] = baseRect[1] - offset;
+        noResultsRect[3] = baseRect[3] - offset;
         u64* s_nores = StringInternMap_GetOrInsert("No results found");
-        sub_1415d2de0(v22, v18, s_nores, 0, 0x46, 2);
+        sub_1415d2de0(labelBounds, noResultsRect, s_nores, 0, 0x46, 2);
     }
 
     if (self_->unkB0 == 1) {
-        v17[1] = v17[1] + offset;
-        v17[3] = v17[3] + offset;
+        baseRect[1] = baseRect[1] + offset;
+        baseRect[3] = baseRect[3] + offset;
         u64* s_searching = StringInternMap_GetOrInsert("Searching...");
-        sub_1415d2de0(v22, v17, s_searching, 0, 0x46, 2);
+        sub_1415d2de0(labelBounds, baseRect, s_searching, 0, 0x46, 2);
     }
 
-    void* p58 = self_->unk58;
-    (*(void (**)(void*))(*(u64*)p58 + 0x10))(p58);
+    void* resultsPanel = self_->unk58;
+    (*(void (**)(void*))(*(u64*)resultsPanel + 0x10))(resultsPanel);
 
     if (self_->unkE0 != 0) {
-        Struct_141611410_v14* v14 = (Struct_141611410_v14*)self_->unkD8;
-        u64 vtbl = *(u64*)v14;
+        Struct_141611410_v14* detailPanel = (Struct_141611410_v14*)self_->unkD8;
+        u64 vtbl = *(u64*)detailPanel;
         void (*fn)(void*) = *(void (**)(void*))(vtbl + 0x10);
         if ((char*)vtbl == vtbl_141b5ba50) {
-            if (v14->unk08 != 0) {
-                void* p68 = v14->unk68;
-                (*(void (**)(void*))(*(u64*)p68 + 0x10))(p68);
-                void* p70 = v14->unk70;
-                (*(void (**)(void*))(*(u64*)p70 + 0x10))(p70);
-                void* p78 = v14->unk78;
-                (*(void (**)(void*))(*(u64*)p78 + 0x10))(p78);
+            if (detailPanel->unk08 != 0) {
+                void* detailTitle = detailPanel->unk68;
+                (*(void (**)(void*))(*(u64*)detailTitle + 0x10))(detailTitle);
+                void* detailBody = detailPanel->unk70;
+                (*(void (**)(void*))(*(u64*)detailBody + 0x10))(detailBody);
+                void* detailFooter = detailPanel->unk78;
+                (*(void (**)(void*))(*(u64*)detailFooter + 0x10))(detailFooter);
             }
         } else {
-            fn(v14);
+            fn(detailPanel);
         }
     }
 }

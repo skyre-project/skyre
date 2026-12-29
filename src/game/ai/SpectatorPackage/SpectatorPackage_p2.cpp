@@ -549,6 +549,7 @@ void SpectatorPackage::LookAtCombatants(Actor* other /* src: GUESS (medium) */, 
 }
 
 // sub_1407c1530  name: SpectatorPackage::AddThreatFromActorToCombatTarget  // src: LE_MAP (?AddThreatFromActorToCombatTarget@SpectatorPackage@@QAEXAAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407c1530 -- find-or-append: look through the 0x40-byte records at +0x100 (count at +0x110) for one whose two resolved
 // handles equal (actor, actor's +0x104 handle target); otherwise grow the array by one. Then (re)fill that record from actor and run the
 // record/array refresh helpers.
@@ -564,10 +565,10 @@ void SpectatorPackage::AddThreatFromActorToCombatTarget(Actor* actor /* src: GUE
         for (;;) {
             rec = (Struct_1407c0320*)(recOff + ((char*)(*(void**)&this->threatInfoList)));
             {
-                unsigned h0 = rec->unk00;  // src: GUESS (low)
-                Ref A(&h0, 0);  // src: GUESS (low)
-                unsigned h1 = rec->targetHandle;  // src: GUESS (low)
-                Ref B(&h1, 0);  // src: GUESS (low)
+                unsigned recordActorId = rec->unk00;  // src: GUESS (low)
+                Ref A(&recordActorId, 0);  // src: GUESS (low)
+                unsigned recordTargetId = rec->targetHandle;  // src: GUESS (low)
+                Ref B(&recordTargetId, 0);  // src: GUESS (low)
                 if (A.p == ((char*)actor) && B.p == sel.p) goto have;
             }
             ++idx;
@@ -602,6 +603,7 @@ have: {
 }
 
 // sub_1407c1aa0  name: SpectatorPackage::CreateAvoidNodeArray  // src: LE_MAP (?CreateAvoidNodeArray@SpectatorPackage@@QBEPAVBSPathingAvoidNodeArray@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407c1aa0: allocates a 0x20-byte BSTArray<0x24-byte elem> (tag 0x73) and populates it from 0x40-byte entries at [rcx+0x100].
 void* SpectatorPackage::CreateAvoidNodeArray() {
     SKD_FN(1407c1aa0);
@@ -659,39 +661,39 @@ void* SpectatorPackage::CreateAvoidNodeArray() {
             Struct_1407c1aa0_src* src = (Struct_1407c1aa0_src*)(base + offset);
             Struct_1407c1aa0_dst* dst = (Struct_1407c1aa0_dst*)(data + idx9 * 4);
             if (src->unk34 != 0) {
-                float v21 = src->unk18;
-                uint32_t v22 = src->unk1C;
+                float bound = src->unk18;
+                uint32_t handleBits = src->unk1C;
                 if (src->unk35 != 0) {
-                    __m128 v23 = _mm_loadu_ps(&src->unk20);
-                    float v24 = src->unk30;
-                    dst->unk00 = v22;
-                    _mm_storeu_ps(&dst->unk04, v23);
-                    dst->unk14 = v24;
+                    __m128 positionPacked = _mm_loadu_ps(&src->unk20);
+                    float heightOffset = src->unk30;
+                    dst->unk00 = handleBits;
+                    _mm_storeu_ps(&dst->unk04, positionPacked);
+                    dst->unk14 = heightOffset;
                     dst->unk1C = 0x42C80000;
                     dst->unk20 = 1;
                 } else {
-                    float v25 = src->unk20;
-                    float v26 = src->unk24;
-                    dst->unk00 = v22;
-                    dst->unk04 = v25;
-                    dst->unk08 = v26;
+                    float posX = src->unk20;
+                    float posY = src->unk24;
+                    dst->unk00 = handleBits;
+                    dst->unk04 = posX;
+                    dst->unk08 = posY;
                     (*(uint64_t*)&dst->unk0C) = 0;
                     *(uint32_t*)&dst->unk14 = 0;
                     *(uint64_t*)&dst->unk1C = 0x42C80000ULL;  // src: GUESS (confidence: low) (read off the code: member Struct_1407c1aa0_dst)
                 }
-                dst->unk18 = v21;
+                dst->unk18 = bound;
             } else if (src->unk35 != 0) {
-                float v25 = src->unk2C;
-                float v26 = src->unk30;
-                float v21 = src->unk18;
-                uint32_t v22 = src->unk28;
-                dst->unk00 = v22;
-                dst->unk04 = v25;
-                dst->unk08 = v26;
+                float posX = src->unk2C;
+                float posY = src->unk30;
+                float bound = src->unk18;
+                uint32_t handleBits = src->unk28;
+                dst->unk00 = handleBits;
+                dst->unk04 = posX;
+                dst->unk08 = posY;
                 (*(uint64_t*)&dst->unk0C) = 0;
                 *(uint32_t*)&dst->unk14 = 0;
                 *(uint64_t*)&dst->unk1C = 0x42C80000ULL;
-                dst->unk18 = v21;
+                dst->unk18 = bound;
             }
             offset += 0x40;
         } while (--rem);
@@ -701,6 +703,7 @@ void* SpectatorPackage::CreateAvoidNodeArray() {
 }
 
 // sub_1407c23f0  name: SpectatorPackage::ComputeCenterPoint  // src: LE_MAP (?ComputeCenterPoint@SpectatorPackage@@AAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407c23f0 -- bounding-sphere refresh over the 0x40-stride record array at self+0x100 (count dword at +0x110):
 // the first record with its flag at +0x34 (and +0x35) seeds a min/max box, the remaining records extend it (the
 // 4-way unrolled retail loops are transcribed as the equivalent per-record steps), the box centre is stored at
@@ -806,18 +809,18 @@ phase1_done:
         float* comp = &rec->unk1C;  // src: GUESS (medium)
         if (rec->unk34 != 0) {
             float dx = boxMin1 - comp[1], dy = boxMin0 - comp[0], dz = boxMin2 - comp[2];
-            float d2 = dx * dx + dy * dy + dz * dz;
-            if (bestDist2 <= d2) {
+            float centerDistSq = dx * dx + dy * dy + dz * dz;
+            if (bestDist2 <= centerDistSq) {
                 bestOffset = comp[-1];
-                bestDist2 = d2;
+                bestDist2 = centerDistSq;
             }
         }
         if (rec->unk35 != 0) {
             float dx = boxMin1 - comp[4], dy = boxMin0 - comp[3], dz = boxMin2 - comp[5];
-            float d2 = dx * dx + dy * dy + dz * dz;
-            if (bestDist2 <= d2) {
+            float centerDistSq = dx * dx + dy * dy + dz * dz;
+            if (bestDist2 <= centerDistSq) {
                 bestOffset = comp[-1];
-                bestDist2 = d2;
+                bestDist2 = centerDistSq;
             }
         }
     }

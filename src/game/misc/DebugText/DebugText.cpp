@@ -210,14 +210,14 @@ __int64 DebugText::PrintX(__int64 key /* src: GUESS (low) */, __int64 value /* s
 
 // sub_141178cc0  name: DebugText::PrintX  // src: LE_MAP (?PrintX@DebugText@@UAAHHW4DEBUGTEXT_LOCATION@@W4DEBUGTEXT_JUSTIFY@@PBDZZ, matched by vtable slot 0x3 of DebugText)
 // Thunk: forwards to vtable slot +0x28 of arg0, passing a5 by value, &a6 (stack home), and 0 as 7th arg.
-long long DebugText::PrintX(Opaque_141178cc0_arg2* arg2 /* src: GUESS (low) */, Opaque_141178cc0_arg3* arg3 /* src: GUESS (low) */, Opaque_141178cc0_arg4* arg4 /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */) {
+long long DebugText::PrintX(Opaque_141178cc0_arg2* xPosition /* src: GUESS (low) */, Opaque_141178cc0_arg3* location /* src: GUESS (low) */, Opaque_141178cc0_arg4* justify /* src: GUESS (low) */, long long format /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */) {
     SKD_FN(141178cc0);
-    return ((long long (*)(void*, void*, void*, void*, long long, long long*, void*))(*(const DebugText_vtbl**)this)->VAPrintX)(this, arg2, arg3, arg4, arg5, &arg6, nullptr);
+    return ((long long (*)(void*, void*, void*, void*, long long, long long*, void*))(*(const DebugText_vtbl**)this)->VAPrintX)(this, xPosition, location, justify, format, &arg6, nullptr);
 }
 
 // sub_141178d00  name: DebugText::VAPrintX  // src: LE_MAP (?VAPrintX@DebugText@@UAEHHW4DEBUGTEXT_LOCATION@@W4DEBUGTEXT_JUSTIFY@@PBDPADPBVNiColorA@@@Z, matched by vtable slot 0x5 of DebugText)
 // sub_141178d00: format via __stdio_common_vsprintf into a 256-byte buffer and forward to sub_1411791a0.
-__int64 DebugText::VAPrintX(int firstVal /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, int a4 /* src: GUESS (low) */, const char* fmt /* src: GUESS (high) */, char* args /* src: GUESS (high) */, __int64 extra7 /* src: GUESS (low) */) {
+__int64 DebugText::VAPrintX(int firstVal /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, int justify /* src: GUESS (low) */, const char* fmt /* src: GUESS (high) */, char* args /* src: GUESS (high) */, __int64 extra7 /* src: GUESS (low) */) {
     SKD_FN(141178d00);
     char string[256] /* name src: FO4_PDB */;  // name was: msgBuf (GUESS medium) (256-byte formatted text buffer)
     s64* threadCtx = (s64*)crt_local_stdio_printf_options();  // src: GUESS (low)
@@ -227,14 +227,14 @@ __int64 DebugText::VAPrintX(int firstVal /* src: GUESS (medium) */, int index /*
     unsigned bits = 0xBF800000u;  // src: GUESS (medium) (bit pattern of -1.0f)
     float negOne = *(float*)&bits;  // src: GUESS (medium)
     // forwards the formatted text to DebugText::Print (sub_1411791a0)
-    return this->Print(string, _mm_cvtss_f32(xf), _mm_cvtss_f32(yf), a4, -1, negOne, 0, extra7);
+    return this->Print(string, _mm_cvtss_f32(xf), _mm_cvtss_f32(yf), justify, -1, negOne, 0, extra7);
 }
 
 // sub_141178dd0  name: DebugText::PrintLine  // src: LE_MAP (?PrintLine@DebugText@@UAAHW4DEBUGTEXT_LOCATION@@W4DEBUGTEXT_JUSTIFY@@PBDZZ, matched by vtable slot 0x6 of DebugText)
-__int64 DebugText::PrintLine(void* text /* src: GUESS (low) */, Opaque_141178dd0_arg3* arg3 /* src: GUESS (low) */, Opaque_141178dd0_arg4* arg4 /* src: GUESS (low) */, Opaque_141178dd0_arg5* arg5 /* src: GUESS (low) */) {
+__int64 DebugText::PrintLine(void* text /* src: GUESS (low) */, Opaque_141178dd0_arg3* location /* src: GUESS (low) */, Opaque_141178dd0_arg4* justify /* src: GUESS (low) */, Opaque_141178dd0_arg5* arg5 /* src: GUESS (low) */) {
     SKD_FN(141178dd0);
     return ((__int64 (*)(void*, void*, void*, void*, void*, void*))(*(const DebugText_vtbl**)this)->VAPrintLine)(
-        this, text, arg3, arg4, &arg5, nullptr);
+        this, text, location, justify, &arg5, nullptr);
 }
 
 // sub_141178e00  name: DebugText::VAPrintLine  // src: LE_MAP (?VAPrintLine@DebugText@@UAEHW4DEBUGTEXT_LOCATION@@W4DEBUGTEXT_JUSTIFY@@PBDPADPBVNiColorA@@@Z, matched by vtable slot 0x7 of DebugText)
@@ -254,33 +254,33 @@ __int64 DebugText::VAPrintLine(int slotIndex /* src: GUESS (medium) */, int delt
 
 // sub_141178ed0  name: DebugText::PrintXC  // src: LE_MAP (?PrintXC@DebugText@@UAAHHABVNiColorA@@PBDZZ, matched by vtable slot 0x9 of DebugText)
 // sub_141178ed0: variadic vtable-slot-0x28 forwarder (this, a2, 0, 1, a4, va, a3)
-__int64 DebugText::PrintXC(__int64 arg2 /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */, __int64 arg4 /* src: GUESS (low) */, ...) {
+__int64 DebugText::PrintXC(__int64 xPosition /* src: GUESS (low) */, __int64 color /* src: GUESS (low) */, __int64 format /* src: GUESS (low) */, ...) {
     SKD_FN(141178ed0);
-    char* varArgs = (char*)&arg4 + sizeof(__int64);  // src: GUESS (medium) first vararg slot past arg4
+    char* varArgs = (char*)&format + sizeof(__int64);  // src: GUESS (medium) first vararg slot past format
     return ((__int64 (*)(void*, __int64, long long, long long, __int64, char*, __int64))(*(const DebugText_vtbl**)this)->VAPrintX)(
-        this, arg2, 0LL, 1LL, arg4, varArgs, arg3);
+        this, xPosition, 0LL, 1LL, format, varArgs, color);
 }
 
 // sub_141178f10  name: DebugText::PrintXC  // src: LE_MAP (?PrintXC@DebugText@@UAAHHABVNiColorA@@W4DEBUGTEXT_LOCATION@@W4DEBUGTEXT_JUSTIFY@@PBDZZ, matched by vtable slot 0x8 of DebugText)
-long long DebugText::PrintXC(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, unsigned arg4 /* src: GUESS (low) */, unsigned arg5 /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */, ...) {
+long long DebugText::PrintXC(long long xPosition /* src: GUESS (low) */, long long color /* src: GUESS (low) */, unsigned location /* src: GUESS (low) */, unsigned justify /* src: GUESS (low) */, long long format /* src: GUESS (low) */, ...) {
     SKD_FN(141178f10);
-    char* varargs_ptr = (char*)&arg6 + sizeof(arg6);  // start of the variadic area, past arg6 // src: GUESS (high)
+    char* varargs_ptr = (char*)&format + sizeof(format);  // start of the variadic area, past format // src: GUESS (high)
     // forward to the formatter in vtable slot 5, passing the va_list pointer in place of the ellipsis
-    return ((long long (*)(char*, long long, unsigned, unsigned, long long, char*, long long))(*(const DebugText_vtbl**)this)->VAPrintX)((char*)this, arg2, arg4, arg5, arg6, varargs_ptr, arg3);
+    return ((long long (*)(char*, long long, unsigned, unsigned, long long, char*, long long))(*(const DebugText_vtbl**)this)->VAPrintX)((char*)this, xPosition, location, justify, format, varargs_ptr, color);
 }
 
 // sub_141178f50  name: DebugText::PrintLineC  // src: LE_MAP (?PrintLineC@DebugText@@UAAHABVNiColorA@@W4DEBUGTEXT_LOCATION@@W4DEBUGTEXT_JUSTIFY@@PBDZZ, matched by vtable slot 0xa of DebugText)
 // Prints a formatted line in a color: hands the arguments to the version that takes a va_list, with the color last.
-long long DebugText::PrintLineC(long long a2, unsigned a3, unsigned a4, long long a5, ...) {
+long long DebugText::PrintLineC(long long tint /* src: GUESS (medium) */, unsigned anchor /* src: GUESS (medium) */, unsigned alignment /* src: GUESS (medium) */, long long message /* src: GUESS (medium) */, ...) {
     SKD_FN(141178f50);
     typedef long long (*PrintLineV)(DebugText* self, unsigned location, unsigned justify, long long format, va_list arguments, long long color);
-    const long long color = a2;
-    const unsigned location = a3;
-    const unsigned justify = a4;
+    const long long color = tint;
+    const unsigned location = anchor;
+    const unsigned justify = alignment;
 
     va_list arguments;
-    va_start(arguments, a5);
-    return ((PrintLineV)(*(const DebugText_vtbl**)this)->VAPrintLine)(this, location, justify, a5, arguments, color);
+    va_start(arguments, message);
+    return ((PrintLineV)(*(const DebugText_vtbl**)this)->VAPrintLine)(this, location, justify, message, arguments, color);
 }
 
 // sub_14117a060  name: DebugText::`scalar deleting destructor'  // src: LE_MAP (??_GDebugText@@UAEPAXI@Z, matched by vtable slot 0x0 of DebugText)

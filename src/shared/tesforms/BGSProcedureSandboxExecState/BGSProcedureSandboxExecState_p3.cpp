@@ -333,7 +333,7 @@ bool BGSProcedureSandboxExecState::IsActivityActive() {
 }
 
 // sub_14047ff10  name: BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure  // src: FO4_PDB (order: between 14047e1a0 and 14047fff0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 208, here 204)
-long long BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure(Struct_14047d950* arg2 /* src: GUESS (low) */, Actor* arg3 /* src: GUESS (low) */) {
+long long BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure(Struct_14047d950* procedureContext /* src: GUESS (low) */, Actor* targetActor /* src: GUESS (low) */) {
     SKD_FN(14047ff10);
     Struct_14047ff10_held* held = 0;  // src: GUESS (medium) refcounted object filled by sub_14017ebe0
     BSPointerHandleManagerInterface_GetSmartPointer(&this->currentTargetObjectHandle, (char**)&held);
@@ -353,7 +353,7 @@ long long BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure(Struct_1404
             } while (remaining);
         }
     }
-    result = BGSProcedureSandboxExecState_PickProcedure(this, arg2, arg3, 0);
+    result = BGSProcedureSandboxExecState_PickProcedure(this, procedureContext, targetActor, 0);
     if (refObj) {
         // Drop the reference; when the count's low bits hit zero, call the object's release slot.
         result = (unsigned)_InterlockedDecrement((volatile long*)&refObj->unk28);
@@ -479,13 +479,14 @@ unsigned int BGSProcedureSandboxExecState::ReleaseReservations() {
 }
 
 // sub_140481120  name: BGSProcedureSandboxExecState::EvaluateReferenceforUse  // src: LE_MAP (?EvaluateReferenceforUse@BGSProcedureSandboxExecState@@KA_NPAVTESObjectREFR@@J@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // static
-char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, char** a2) {
+char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, char** searchPair /* src: GUESS (high) */) {
     SKD_FN(140481120);
-    TESObjectREFR* a1 = self;
-    TESObjectREFR* const self_ = a1;
-    Struct_140481120_execState* execState = (Struct_140481120_execState*)a2[1];  // src: GUESS (medium) (a2[1] read at +0x28/+0x38/+0x6c)
-    TESObjectREFR* candidate = (TESObjectREFR*)(a2[0]);  // src: GUESS (medium) (candidate ref under test)
+    TESObjectREFR* evalRef = self;
+    TESObjectREFR* const self_ = evalRef;
+    Struct_140481120_execState* execState = (Struct_140481120_execState*)searchPair[1];  // src: GUESS (medium) (searchPair[1] read at +0x28/+0x38/+0x6c)
+    TESObjectREFR* candidate = (TESObjectREFR*)(searchPair[0]);  // src: GUESS (medium) (candidate ref under test)
     unsigned char baseFormType = self_->data.objectReference->formType;  // src: GUESS (medium) (base form type, compared to 0x28/0x2f)
 
     if (!execState || !candidate->data.objectReference)

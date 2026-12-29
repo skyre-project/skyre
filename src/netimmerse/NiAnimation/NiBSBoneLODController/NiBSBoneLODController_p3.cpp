@@ -181,19 +181,19 @@ unsigned int NiBSBoneLODController::CopyMembers(NiBSBoneLODController* dst /* sr
 }
 
 // sub_140febae0  name: NiBSBoneLODController::SetBoneLOD  // src: LE_MAP (?SetBoneLOD@NiBSBoneLODController@@QAE_NH@Z, matched within its source file (tools: small pool), confidence: medium: score 14.0, gap 10.7)
-// Iterates entry table at +0x58, sets/clears flag bit 0x2 on child records at +0xF4 relative to index a2, stores a2 at +0x48.
-char NiBSBoneLODController::SetBoneLOD(int a2 /* src: GUESS (medium) */) {
+// Iterates entry table at +0x58, sets/clears flag bit 0x2 on child records at +0xF4 relative to index lodIndex, stores lodIndex at +0x48.
+char NiBSBoneLODController::SetBoneLOD(int lodIndex /* src: GUESS (medium) */) {
     SKD_FN(140febae0);
     unsigned numLODs = this->numLODs;
-    if (!numLODs || this->LOD == a2 ||
-        (a2 != -1 && (a2 <= -1 || (unsigned)a2 >= numLODs)))
+    if (!numLODs || this->LOD == lodIndex ||
+        (lodIndex != -1 && (lodIndex <= -1 || (unsigned)lodIndex >= numLODs)))
         return 0;
     bool reachedTarget = false;  // set once the loop hits the requested index (src: GUESS (low))
     for (unsigned i = 0; i < this->lodBoneArrays.freeIdx; ++i) {  // src: GUESS (high)
         Struct_140febae0_entry* entry = (Struct_140febae0_entry*)*(char**)(((char*)this->lodBoneArrays.data) + 8 * i);  // src: GUESS (low)
         if (entry) {
             unsigned childIdx = 0;  // src: GUESS (low)
-            if ((int)i == a2)
+            if ((int)i == lodIndex)
                 reachedTarget = true;
             if (entry->unk0C) {
                 do {
@@ -212,7 +212,7 @@ char NiBSBoneLODController::SetBoneLOD(int a2 /* src: GUESS (medium) */) {
             }
         }
     }
-    this->LOD = a2;
+    this->LOD = lodIndex;
     return 1;
 }
 
@@ -267,14 +267,14 @@ unsigned char NiBSBoneLODController::ProcessScene() {
 
 // sub_140febd80  name: NiBSBoneLODController::InitializeData  // src: LE_MAP (?InitializeData@NiBSBoneLODController@@QAE_NPAVNiNode@@@Z, matched by call graph: the one unmatched caller of a matched callee)
 // sub_140febd80: populates bone/node partition arrays from NiTPointerMap tables
-char NiBSBoneLODController::InitializeData(Struct_140fec380* a2) {
+char NiBSBoneLODController::InitializeData(Struct_140fec380* rootNode /* src: GUESS (low) */) {
     SKD_FN(140febd80);
     this->ClearBoneLODEntries();
 
     Map1 map1;
     Map2 map2;
 
-    NiBSBoneLODController_CollectMarkedBones((char*)this, a2, (char*)&map1, (char*)&map2);
+    NiBSBoneLODController_CollectMarkedBones((char*)this, rootNode, (char*)&map1, (char*)&map2);
 
     unsigned int maxVal = 0;
     unsigned int idx2 = 0;
@@ -419,7 +419,7 @@ loop1_start:
     }
 
     unsigned int outIdx = 0;
-    ::NiBSBoneLODController_BuildBoneMap(this, a2, (void**)&map1, &outIdx);
+    ::NiBSBoneLODController_BuildBoneMap(this, rootNode, (void**)&map1, &outIdx);
     this->SetBoneLOD(-1);
 
     return 1;

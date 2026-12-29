@@ -239,6 +239,7 @@ void TESObjectCELL::RemoveEmittanceRef(int* key /* src: GUESS (medium) (key sear
 }
 
 // sub_1402d94b0  name: TESObjectCELL::AddEmittanceRef  // src: FO4_PDB (?AddEmittanceRef@TESObjectCELL@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
     SKD_FN(1402d94b0);
     TagScope_1402d94b0 tag(0x6a);
@@ -251,22 +252,22 @@ void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
             Opaque_1402d94b0_v7* object3D = (Opaque_1402d94b0_v7*)((TESObjectREFR*)ref)->Get3D2();  // class: RECORDED (receiver seen in the original game)  // src: GUESS (confidence: medium)
             LOADED_CELL_DATA* owner = (LOADED_CELL_DATA*)(*(BGSLightingTemplate**)&this->loadedData);
             char* map = (char*)((Struct_1402d94b0_owner_2*)owner)->unk90;
-            unsigned k0 = key;
-            unsigned idx = ((HashFn)((const NiTMapBase_vtbl*)(vt(map)))->KeyToHashIndex)(map, &k0);  // class: GUESS (confidence: medium) (read, not recorded)
+            unsigned lookupKey = key;
+            unsigned idx = ((HashFn)((const NiTMapBase_vtbl*)(vt(map)))->KeyToHashIndex)(map, &lookupKey);  // class: GUESS (confidence: medium) (read, not recorded)
             char* bucket = (char*)&((Struct_1402d94b0_unk80_el*)owner->unkA0)[(unsigned long long)idx];
             Struct_1402d94b0_node* node = (Struct_1402d94b0_node*)*(char***)bucket;
             for (; node; node = (Struct_1402d94b0_node*)*(char**)node) {
                 unsigned nk = node->unk08;
-                unsigned k1 = key;
-                if (((EqFn)((const NiTMapBase_vtbl*)(vt(map)))->IsKeysEqual)(map, &k1, &nk)) {  // class: GUESS (confidence: medium) (read, not recorded)
+                unsigned compareKey = key;
+                if (((EqFn)((const NiTMapBase_vtbl*)(vt(map)))->IsKeysEqual)(map, &compareKey, &nk)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     ((Struct_1402d94b0_node_v*)node)->unk10 = (char*)object3D;
                     goto done;
                 }
             }
             {
                 char** n = (char**)((AllocFn)((const NiTMapBase_vtbl*)(vt(map)))->NewItem)(map);  // class: GUESS (confidence: medium) (read, not recorded)
-                unsigned k2 = key;
-                ((CtorFn)((const NiTMapBase_vtbl*)(vt(map)))->SetValue)(map, n, &k2, object3D);  // class: GUESS (confidence: medium) (read, not recorded)
+                unsigned insertKey = key;
+                ((CtorFn)((const NiTMapBase_vtbl*)(vt(map)))->SetValue)(map, n, &insertKey, object3D);  // class: GUESS (confidence: medium) (read, not recorded)
                 *n = ((Struct_1402d94b0_unk80_el*)owner->unkA0)[(unsigned long long)idx].unk00;
                 *(char***)&((Struct_1402d94b0_unk80_el*)owner->unkA0)[(unsigned long long)idx].unk00 = n;
                 ++owner->unkA8;
@@ -309,8 +310,8 @@ void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
                     }
                     {
                         char** n = (char**)((AllocFn)((const NiTMapBase_vtbl*)(vt(map)))->NewItem)(map);  // class: GUESS (confidence: medium) (read, not recorded)
-                        unsigned k2 = key;
-                        ((CtorPFn)((const NiTMapBase_vtbl*)(vt(map)))->SetValue)(map, n, (char*)parent, &k2);  // class: GUESS (confidence: medium) (read, not recorded)
+                        unsigned insertKey = key;
+                        ((CtorPFn)((const NiTMapBase_vtbl*)(vt(map)))->SetValue)(map, n, (char*)parent, &insertKey);  // class: GUESS (confidence: medium) (read, not recorded)
                         *n = ((Struct_1402d94b0_unk80_el*)(*(char**)&(*(char**)&owner->unk80)))[(unsigned long long)idx].unk00;
                         *(char***)&((Struct_1402d94b0_unk80_el*)(*(char**)&(*(char**)&owner->unk80)))[(unsigned long long)idx].unk00 = n;
                         ++owner->unk88;
@@ -323,6 +324,7 @@ done:;
 }
 
 // sub_1402d97c0  name: TESObjectCELL::RemoveReferenceFromMaps  // src: GUESS (confidence: medium) (looks up a ref by handle, erases its node from one of two hash maps on lightingTemplate, releases th)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402d97c0 - under alloc-tag scope 0x6a, look up an object by id and erase its entry from one of two
 // hash maps on the owner (+0x130), chosen by the object kind; releases the looked-up object at the end.
 void TESObjectCELL::RemoveReferenceFromMaps(int* refKey /* src: GUESS (medium) */) {
@@ -356,9 +358,9 @@ void TESObjectCELL::RemoveReferenceFromMaps(int* refKey /* src: GUESS (medium) *
                     Node_1402d97c0* prev = head;  // src: GUESS (medium) predecessor during bucket walk
                     Node_1402d97c0* cur = head->next;  // src: GUESS (medium) current node during bucket walk
                     while (cur) {
-                        int nk2 = cur->key;  // src: GUESS (low) node key
-                        int q2 = key;  // src: GUESS (low) comparison key copy
-                        if (m->Eq(&q2, &nk2)) {
+                        int currentKey = cur->key;  // src: GUESS (low) node key
+                        int searchKey = key;  // src: GUESS (low) comparison key copy
+                        if (m->Eq(&searchKey, &currentKey)) {
                             prev->next = cur->next;
                             m->FreeA(cur);
                             m->FreeB(cur);

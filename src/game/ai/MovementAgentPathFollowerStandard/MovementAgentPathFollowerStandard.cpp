@@ -1483,6 +1483,7 @@ void MovementAgentPathFollowerStandard::PathManagerUpdate(void* unusedArg /* src
 }
 
 // sub_1411ce120  name: MovementAgentPathFollowerStandard::AddRestrictionsForRepath  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of IMovementPathManagerAgent; the LE vtable of the class has the same number of slots and this function there; 5 of 5 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Validates and updates target state via virtual interface and helper object
 void MovementAgentPathFollowerStandard::AddRestrictionsForRepath(void** ctx /* src: GUESS (low) */) {
     SKD_FN(1411ce120);
@@ -1510,8 +1511,8 @@ void MovementAgentPathFollowerStandard::AddRestrictionsForRepath(void** ctx /* s
                 } else {
                     u64* holder /* src: GUESS (low) */ = (u64*)*(void**)BSPathingLocation_GetCell(tmpObj.data);
                     Struct_1411ce120_vt* vt /* src: GUESS (low) */ = (Struct_1411ce120_vt*)(*holder);
-                    Opaque_1411ce120_p2* p2 /* src: GUESS (low) */ = (Opaque_1411ce120_p2*)BSPathingLocation_GetCell((char*)target);
-                    if (((bool (*)(void*, char*))((const BSPathingCell_vtbl*)vt)->IsInSameSpace)(holder, (char*)p2)) {
+                    Opaque_1411ce120_p2* targetCell /* src: GUESS (low) */ = (Opaque_1411ce120_p2*)BSPathingLocation_GetCell((char*)target);
+                    if (((bool (*)(void*, char*))((const BSPathingCell_vtbl*)vt)->IsInSameSpace)(holder, (char*)targetCell)) {
                         proceed = true;
                     }
                 }
@@ -1677,7 +1678,7 @@ unsigned int MovementAgentPathFollowerStandard::CalculateAnticipatedLocation(flo
 
 // sub_1411ce920  name: MovementAgentPathFollowerStandard::CalculateAnticipatedLocationAndDirection  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of IMovementQueryPathFollowing; the LE vtable of the same class and base has the same number of slots (21) and this function there)
 // Lock-guarded dispatch: scales a float via vcall, forwards to two helpers under this+0xe8 lock; returns bool.
-unsigned int MovementAgentPathFollowerStandard::CalculateAnticipatedLocationAndDirection(float scale, Opaque_1411ce920_a3* a3, Struct_1411d8d80* a4) {
+unsigned int MovementAgentPathFollowerStandard::CalculateAnticipatedLocationAndDirection(float scale, Opaque_1411ce920_a3* location /* src: GUESS (medium) */, Struct_1411d8d80* outTriple /* src: GUESS (medium) */) {
     SKD_FN(1411ce920);
     MovementAgentPathFollowerStandard* self = this;
     unsigned char r = 0;
@@ -1690,8 +1691,8 @@ unsigned int MovementAgentPathFollowerStandard::CalculateAnticipatedLocationAndD
                 void* c = ((Struct_1411ce920_self_b*)self)[-1].unk10;
                 float v = ((IMovementState*)c)->DoGetMovementSpeed() * scale;  // class: GUESS (confidence: medium) (read, not recorded)
                 float lf = *(float*)(uint32_t*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce920_self_b*)self)[-1].unk00[0])->lastParameter;
-                BSPathingSolution_ComputeApproxLocationForDistance((*(void**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce920_self_b*)self)[-1].unk00[0])->path), lf, v, &lf, a3);  // xmm1 = [self+0xd8] (also spilled to lf)
-                r = BSPathingSolution_FindTangentOnPath((MovementAgentPathFollowerStandard*)(*(void**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce920_self_b*)self)[-1].unk00[0])->path), lf, a4);
+                BSPathingSolution_ComputeApproxLocationForDistance((*(void**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce920_self_b*)self)[-1].unk00[0])->path), lf, v, &lf, location);  // xmm1 = [self+0xd8] (also spilled to lf)
+                r = BSPathingSolution_FindTangentOnPath((MovementAgentPathFollowerStandard*)(*(void**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce920_self_b*)self)[-1].unk00[0])->path), lf, outTriple);
             }
         }
     }
@@ -1725,11 +1726,12 @@ char MovementAgentPathFollowerStandard::CalculateMaximumSpeedToFollowPath(float 
 }
 
 // sub_1411ceb40  name: MovementAgentPathFollowerStandard::FindPointOnPath  // src: LE_MAP (by vtable slot, confidence: high: slot 0xd of IMovementQueryPathFollowing; the LE vtable of the same class and base has the same number of slots (21) and this function there)
-// sub_1411ceb40: lock a1+0xe8, conditionally call sub_1411d8c20 on a1+0x100 (state check), release lock.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1411ceb40: lock follower+0xe8, conditionally call sub_1411d8c20 on follower+0x100 (state check), release lock.
 unsigned int MovementAgentPathFollowerStandard::FindPointOnPath(float dt /* src: GUESS (low) */, Opaque_1411ceb40_extra* extra /* src: GUESS (low) */) {
     SKD_FN(1411ceb40);
-    Struct_1411ceb40_self* a1 /* src: GUESS (medium) */ = (Struct_1411ceb40_self*)this;
-    Struct_1411ceb40_self* self = a1;
+    Struct_1411ceb40_self* follower /* src: GUESS (medium) */ = (Struct_1411ceb40_self*)this;
+    Struct_1411ceb40_self* self = follower;
     void* lock = &self->unkE8;  // BSReadWriteLock guarding the state below
     BSReadWriteLock_LockForRead((unsigned*)lock);
     LockGuard_1411ceb40 g(lock);
@@ -1808,30 +1810,32 @@ unsigned int MovementAgentPathFollowerStandard::GetDistanceToCurrentGoal(float* 
 }
 
 // sub_1411cf000  name: MovementAgentPathFollowerStandard::GetDistanceToStoppingPoint  // src: LE_MAP (by vtable slot, confidence: high: slot 0x10 of IMovementQueryPathFollowing; the LE vtable of the same class and base has the same number of slots (21) and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411cf000: lock this+0xE8, compute float (from +0x128 or derived count), call sub_1411d23e0, unlock.
-unsigned int MovementAgentPathFollowerStandard::GetDistanceToStoppingPoint(Opaque_1411cf000_a2* a2) {
+unsigned int MovementAgentPathFollowerStandard::GetDistanceToStoppingPoint(Opaque_1411cf000_a2* distance /* src: GUESS (medium) */) {
     SKD_FN(1411cf000);
-    Struct_1411cf000_a1* a1 = (Struct_1411cf000_a1*)this;
-    void* lockObj = &a1->unkE8;  // src: GUESS (confidence: medium)
+    Struct_1411cf000_a1* follower = (Struct_1411cf000_a1*)this;
+    void* lockObj = &follower->unkE8;  // src: GUESS (confidence: medium)
     BSReadWriteLock_LockForRead((unsigned*)lockObj);
     LockGuard_1411cf000 g;
     g.p = lockObj;
-    float f = a1->unk128;
-    Struct_1411cf000_p* p = (Struct_1411cf000_p*)a1->unkF8;
+    float f = follower->unk128;
+    Struct_1411cf000_p* p = (Struct_1411cf000_p*)follower->unkF8;
     if (p && (p->unk83 & 3) == 1) {
-        unsigned v = (unsigned)(a1->unk100->unkA0) - 1;
+        unsigned v = (unsigned)(follower->unk100->unkA0) - 1;
         f = (float)(long long)v;
     }
-    unsigned char r = MovementAgentPathFollowerStandard_GetDistanceToParameterImpl((MovementAgentPathFollowerStandard*)((char*)a1 - 0x28), f, (float*)a2);
+    unsigned char r = MovementAgentPathFollowerStandard_GetDistanceToParameterImpl((MovementAgentPathFollowerStandard*)((char*)follower - 0x28), f, (float*)distance);
     return (unsigned int)(unsigned char)(r);
 }
 
 // sub_1411cf0b0  name: MovementAgentPathFollowerStandard::GetStoppingPoint  // src: LE_MAP (by vtable slot, confidence: high: slot 0x11 of IMovementQueryPathFollowing; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411cf0b0: lock this+0xE8, run two guarded predicates on +0x100 with a float, unlock; returns bool.
-unsigned int MovementAgentPathFollowerStandard::GetStoppingPoint(Opaque_1411cf0b0_a2* a2, Opaque_1411cf0b0_a3* a3) {
+unsigned int MovementAgentPathFollowerStandard::GetStoppingPoint(Opaque_1411cf0b0_a2* outPosition /* src: GUESS (medium) */, Opaque_1411cf0b0_a3* distance /* src: GUESS (medium) */) {
     SKD_FN(1411cf0b0);
-    MovementAgentPathFollowerStandard* a1 = (MovementAgentPathFollowerStandard*)((char*)this - 0x28);  // `this` is the IMovementQueryPathFollowing part
-    unsigned* lock = (unsigned*)(float*)&a1->lock;
+    MovementAgentPathFollowerStandard* follower = (MovementAgentPathFollowerStandard*)((char*)this - 0x28);  // `this` is the IMovementQueryPathFollowing part
+    unsigned* lock = (unsigned*)(float*)&follower->lock;
     BSReadWriteLock_LockForRead(lock);
     LockGuard_1411cf0b0 g{lock};
     bool r = false;
@@ -1840,21 +1844,21 @@ unsigned int MovementAgentPathFollowerStandard::GetStoppingPoint(Opaque_1411cf0b
         unsigned n = ((MovementAgentPathFollowerStandard*)(((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->unk100))->unkA0 - 1;
         f = (float)(long long)n;
     }
-    if (((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->unk100 && MovementAgentPathFollowerStandard_GetDistanceToParameterImpl((MovementAgentPathFollowerStandard*)((char*)((MovementAgentPathFollowerStandard*)this) - 0x28), f, (float*)a3)) {
-        if (BSPathingSolution_ComputeLocationFromParameter((MovementAgentPathFollowerStandard*)((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->unk100, f, (float*)a2))
+    if (((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->unk100 && MovementAgentPathFollowerStandard_GetDistanceToParameterImpl((MovementAgentPathFollowerStandard*)((char*)((MovementAgentPathFollowerStandard*)this) - 0x28), f, (float*)distance)) {
+        if (BSPathingSolution_ComputeLocationFromParameter((MovementAgentPathFollowerStandard*)((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->unk100, f, (float*)outPosition))
             r = true;
     }
     return (unsigned int)(bool)(r);
 }
 
 // sub_1411cf1a0  name: MovementAgentPathFollowerStandard::GetDistanceToParameter  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of IMovementQueryPathFollowing; the LE vtable of the same class and base has the same number of slots (21) and this function there)
-unsigned int MovementAgentPathFollowerStandard::GetDistanceToParameter(float f /* src: GUESS (low) */, Opaque_1411cf1a0_p3* p3 /* src: GUESS (low) */) {
+unsigned int MovementAgentPathFollowerStandard::GetDistanceToParameter(float f /* src: GUESS (low) */, Opaque_1411cf1a0_p3* distance /* src: GUESS (low) */) {
     SKD_FN(1411cf1a0);
     IMovementQueryPathFollowing* self = (IMovementQueryPathFollowing*)this;
     void* lock = ((Struct_1411cf1a0_self*)self)->unkE8;  // src: GUESS (high)
     BSReadWriteLock_LockForRead((unsigned*)lock);
     LockGuard_1411cf1a0 guard(lock);  // src: GUESS (high)
-    unsigned char result = MovementAgentPathFollowerStandard_GetDistanceToParameterImpl((MovementAgentPathFollowerStandard*)((char*)self - 0x28), f, (float*)p3);  // src: GUESS (medium)
+    unsigned char result = MovementAgentPathFollowerStandard_GetDistanceToParameterImpl((MovementAgentPathFollowerStandard*)((char*)self - 0x28), f, (float*)distance);  // src: GUESS (medium)
     return (unsigned int)(unsigned char)(result);
 }
 
@@ -2099,6 +2103,7 @@ MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard::DeletingDt
 }
 
 // sub_1411db230  name: BSPathingSolution::FindPointOnPathImpl<SqrLengthFromVerticalSegmentFunctor>  // src: LE_MAP (??$FindPointOnPathImpl@VSqrLengthFromVerticalSegmentFunctor@@@BSPathingSolution@@ABE_NAAVSqrLengthFromVerticalSegmentFunctor@@MM_NAAMAAVNiPoint3@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411db230 -- MovementAgentPathFollowerStandard: search the path (0x48-byte control points at +0x90, count
 //   at +0xa0) for the first hit of the capsule a2 (inflated by a4/a8, see sub_1411db660), starting at path
 //   parameter a3 (integer part = segment, fraction = position inside it). a5 != 0 walks forward to the end, a5 == 0
@@ -2110,19 +2115,19 @@ bool MovementAgentPathFollowerStandard::FindCapsuleHitOnPath(float* capsule /* s
     SKD_FN(1411db230);
     float seg[24];
     int count = this->unkA0;  // src: GUESS (high) point count at +0xa0
-    bool in_range = (count != 0);  // src: GUESS (medium) starting parameter inside path
+    bool inRange = (count != 0);  // src: GUESS (medium) starting parameter inside path
     if (!count)
-        return in_range;
+        return inRange;
 
     if (forward) {
         int last_index = count - 1;  // src: GUESS (high) last control point index
         float last = last_index;  // src: GUESS (high) last parameter value
-        in_range = last > path_param;
-        if (!in_range) {
+        inRange = last > path_param;
+        if (!inRange) {
             *out_param = last;
             const int* p = count ? (const int*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->unk90))[(unsigned)(this->unkA0 - 1)] : 0;
             copy3(out_point, p);
-            return in_range;
+            return inRange;
         }
         int seg_index = path_param;  // src: GUESS (high) segment index from integer part
         BSPathingSpline_ctor(seg);
@@ -2131,11 +2136,11 @@ bool MovementAgentPathFollowerStandard::FindCapsuleHitOnPath(float* capsule /* s
         float local_t = path_param - (float)seg_index;  // src: GUESS (high) segment-local parameter
         unsigned char found = BSPathingSpline_FindPointOnSpline(seg, capsule, local_t, radius_a, forward, out_param, out_point, radius_b);
         while (!found) {
-            if (!in_range)
+            if (!inRange)
                 break;
             ++seg_index;
-            in_range = seg_index < last_index;
-            if (in_range) {
+            inRange = seg_index < last_index;
+            if (inRange) {
                 build_seg(seg, (char*)(*(void**)&this->unk90), seg_index);
                 found = BSPathingSpline_FindPointOnSpline(seg, capsule, 0.0f, radius_a, forward, out_param, out_point, radius_b);
             } else {
@@ -2143,17 +2148,17 @@ bool MovementAgentPathFollowerStandard::FindCapsuleHitOnPath(float* capsule /* s
                 copy3(out_point, BSPathingSolution_GetLastNode((char*)this));
             }
         }
-        if (found && in_range)
+        if (found && inRange)
             *out_param = (float)seg_index + *out_param;
-        return in_range;
+        return inRange;
     }
 
-    in_range = path_param > 0.0f;
-    if (!in_range) {
+    inRange = path_param > 0.0f;
+    if (!inRange) {
         *out_param = 0.0f;
         const int* p = (const int*)(*(void**)&this->unk90);
         copy3(out_point, p);
-        return in_range;
+        return inRange;
     }
     int int_part = path_param;  // src: GUESS (medium) integer part of path parameter
     int start_idx = int_part >= 0 ? int_part : 0;  // src: GUESS (medium) clamped start segment
@@ -2163,28 +2168,29 @@ bool MovementAgentPathFollowerStandard::FindCapsuleHitOnPath(float* capsule /* s
     float local_t = path_param - (float)idx;  // src: GUESS (medium) segment-local parameter
     unsigned char found = BSPathingSpline_FindPointOnSpline(seg, capsule, local_t, radius_a, 0, out_param, out_point, radius_b);
     while (!found) {
-        if (!in_range)
+        if (!inRange)
             break;
         unsigned prev = idx;  // src: GUESS (high) segment just tested
         idx = idx - 1;
-        in_range = idx >= 0;
-        if (in_range) {
+        inRange = idx >= 0;
+        if (inRange) {
             char* pts = (char*)(*(void**)&this->unk90);
-            Struct_1411db230_p0* p0 = (Struct_1411db230_p0*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)pts)[(unsigned)idx];
-            Struct_1411db230_p1* p1 = (Struct_1411db230_p1*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)pts)[prev];
-            BSPathingSpline_SetKeys(seg, (float*)p0, &p0->unk38, (float*)p1, &p1->unk38);
+            Struct_1411db230_p0* previousNode = (Struct_1411db230_p0*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)pts)[(unsigned)idx];
+            Struct_1411db230_p1* currentNode = (Struct_1411db230_p1*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)pts)[prev];
+            BSPathingSpline_SetKeys(seg, (float*)previousNode, &previousNode->unk38, (float*)currentNode, &currentNode->unk38);
             found = BSPathingSpline_FindPointOnSpline(seg, capsule, 1.0f, radius_a, 0, out_param, out_point, radius_b);
         } else {
             *out_param = 0.0f;
             copy3(out_point, (const int*)(*(void**)&this->unk90));
         }
     }
-    if (found && in_range)
+    if (found && inRange)
         *out_param = (float)idx + *out_param;
-    return in_range;
+    return inRange;
 }
 
 // sub_1411dbca0  name: MovementAgentPathFollowerStandard::AdvanceAlongPathByDistance  // src: GUESS (confidence: medium) (steps path parameter by dt, accumulates segment length against maxLen, samples via SampleAtParam)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411dbca0 -- MovementAgentPathFollowerStandard: advance along the path from parameter t until the
 //   accumulated distance exceeds maxLen (a4) or the end is reached, sampling the path in steps of dt.
 //   dt = 1 / DAT_1420d3fc0, tuned by the first sub_1411dae00 probe and clamped to [DAT_1420d3fd8 * dt, dt]. Each
@@ -2195,27 +2201,27 @@ char MovementAgentPathFollowerStandard::AdvanceAlongPathByDistance(float* state 
     SKD_FN(1411dbca0);
     MovementAgentPathFollowerStandard* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> MovementAgentPathFollowerStandard)
     float len = 0.0f;  // src: GUESS (medium) accumulated path length
-    float v43[3];
-    v43[0] = 0.0f;
-    v43[1] = 0.0f;
-    v43[2] = 0.0f;
+    float tangent[3];
+    tangent[0] = 0.0f;
+    tangent[1] = 0.0f;
+    tangent[2] = 0.0f;
     int count = this->unkA0;
     bool probe = (count != 0);
     float dt = 1.0f / (float)(unsigned long long)iFindMaxSpeedMinIterationCount_Pathfinding;  // src: GUESS (medium) sample step
-    float v48 = dt;
+    float probeStep = dt;
     float step = dt;
     float minStep = fFindMaxSpeedMinParamIncrementPercent_Pathfinding * dt;
 
     if (count) {
-        float v45[3];
-        v45[0] = 0.0f;
-        v45[1] = 0.0f;
-        v45[2] = 0.0f;
-        BSPathingSolution_ComputeLocationFromParameter(self, t, v45);
+        float samplePosition[3];
+        samplePosition[0] = 0.0f;
+        samplePosition[1] = 0.0f;
+        samplePosition[2] = 0.0f;
+        BSPathingSolution_ComputeLocationFromParameter(self, t, samplePosition);
         float* ptrs[1];
-        ptrs[0] = v45;
-        probe = (unsigned char)BSPathingSolution_FindPointOnPathImpl_dae00(self, ptrs, t, maxLen, true, &v48, (uint32_t*)v43, 1.0f) != 0;
-        step = v48;
+        ptrs[0] = samplePosition;
+        probe = (unsigned char)BSPathingSolution_FindPointOnPathImpl_dae00(self, ptrs, t, maxLen, true, &probeStep, (uint32_t*)tangent, 1.0f) != 0;
+        step = probeStep;
     }
     if (probe) {
         step = (step - t) * dt;
@@ -2229,25 +2235,25 @@ char MovementAgentPathFollowerStandard::AdvanceAlongPathByDistance(float* state 
         step = minStep;
     }
 
-    float v41[3];
-    v41[0] = 0.0f;
-    v41[1] = 0.0f;
-    v41[2] = 0.0f;
-    unsigned char ret = BSPathingSolution_ComputeLocationFromParameter(self, t, v41);
+    float position[3];
+    position[0] = 0.0f;
+    position[1] = 0.0f;
+    position[2] = 0.0f;
+    unsigned char ret = BSPathingSolution_ComputeLocationFromParameter(self, t, position);
     bool done = false;
     if (!(maxLen < 0.0f)) {
-        float px = v41[0], py = v41[1], pz = v41[2];  // src: GUESS (medium) previous path point
+        float px = position[0], py = position[1], pz = position[2];  // src: GUESS (medium) previous path point
         for (;;) {
             if (done)
                 break;
-            v43[0] = 0.0f;
-            v43[1] = 0.0f;
-            v43[2] = 0.0f;
-            v41[0] = 0.0f;
-            v41[1] = 0.0f;
-            v41[2] = 0.0f;
-            ((BSPathingSolution*)self)->FindTangentAndAccelerationOnPath(t, v43, v41);
-            state[0] = MovementUtils_ComputeSpeedToReachMaxSpeedOnCurveAtDistance(state[0], state[2], state[3], state[1], state[4], len, v43, v41);
+            tangent[0] = 0.0f;
+            tangent[1] = 0.0f;
+            tangent[2] = 0.0f;
+            position[0] = 0.0f;
+            position[1] = 0.0f;
+            position[2] = 0.0f;
+            ((BSPathingSolution*)self)->FindTangentAndAccelerationOnPath(t, tangent, position);
+            state[0] = MovementUtils_ComputeSpeedToReachMaxSpeedOnCurveAtDistance(state[0], state[2], state[3], state[1], state[4], len, tangent, position);
 
             float tn = t + step;  // src: GUESS (medium) next sample parameter
             if ((int)(long long)t + 1 == (int)(long long)tn) {
@@ -2267,25 +2273,25 @@ char MovementAgentPathFollowerStandard::AdvanceAlongPathByDistance(float* state 
                 py = ny;
                 pz = nz;
                 len += fsqrt_(sum);
-                ((BSPathingSolution*)self)->FindTangentAndAccelerationOnPath(t, v43, v41);
-                state[0] = MovementUtils_ComputeSpeedToReachMaxSpeedOnCurveAtDistance(state[0], state[2], state[3], state[1], state[4], len, v43, v41);
+                ((BSPathingSolution*)self)->FindTangentAndAccelerationOnPath(t, tangent, position);
+                state[0] = MovementUtils_ComputeSpeedToReachMaxSpeedOnCurveAtDistance(state[0], state[2], state[3], state[1], state[4], len, tangent, position);
             }
 
-            unsigned cm1 = this->unkA0 - 1;  // src: GUESS (medium) last segment index
-            ret = cm1;
-            done = tn > (float)(unsigned long long)cm1;
+            unsigned lastIndex = this->unkA0 - 1;  // src: GUESS (medium) last segment index
+            ret = lastIndex;
+            done = tn > (float)(unsigned long long)lastIndex;
             if (!done) {
-                float v45[3];
-                v45[0] = 0.0f;
-                v45[1] = 0.0f;
-                v45[2] = 0.0f;
-                ret = BSPathingSolution_ComputeLocationFromParameter(self, tn, v45);
-                float dx = px - v45[0];
-                float dy = py - v45[1];
-                float dz = pz - v45[2];
-                px = v45[0];
-                py = v45[1];
-                pz = v45[2];
+                float samplePosition[3];
+                samplePosition[0] = 0.0f;
+                samplePosition[1] = 0.0f;
+                samplePosition[2] = 0.0f;
+                ret = BSPathingSolution_ComputeLocationFromParameter(self, tn, samplePosition);
+                float dx = px - samplePosition[0];
+                float dy = py - samplePosition[1];
+                float dz = pz - samplePosition[2];
+                px = samplePosition[0];
+                py = samplePosition[1];
+                pz = samplePosition[2];
                 t = tn;
                 len += fsqrt_((dy * dy + dx * dx) + dz * dz);
             }
@@ -2297,6 +2303,7 @@ char MovementAgentPathFollowerStandard::AdvanceAlongPathByDistance(float* state 
 }
 
 // sub_1411dc040  name: MovementAgentPathFollowerStandard::GetMinTurningRadius  // src: GUESS (confidence: medium) (walks path like sibling length walker; computes curvature radius per sample; keeps minimum into *min)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411dc040 -- MovementAgentPathFollowerStandard: smallest turning radius along the path. Walks the path
 //   from parameter t exactly like sub_1411dbca0 (step dt = 1 / DAT_1420d3fc0, tuned by sub_1411dae00 and clamped
 //   to [DAT_1420d3fd8 * dt, dt], an extra sample on every control point crossed, until the walked length exceeds
@@ -2306,10 +2313,10 @@ char MovementAgentPathFollowerStandard::GetMinTurningRadius(float* minRadius /* 
     SKD_FN(1411dc040);
     char* self /* src: GUESS (high) */ = (char*)this;
     float len = 0.0f;
-    float v38[3];
-    v38[0] = 0.0f;
-    v38[1] = 0.0f;
-    v38[2] = 0.0f;
+    float position[3];
+    position[0] = 0.0f;
+    position[1] = 0.0f;
+    position[2] = 0.0f;
     int count = this->unkA0;
     bool probe = (count != 0);
     float dt = 1.0f / (float)(unsigned long long)iFindMaxSpeedMinIterationCount_Pathfinding;
@@ -2318,14 +2325,14 @@ char MovementAgentPathFollowerStandard::GetMinTurningRadius(float* minRadius /* 
     float minStep = fFindMaxSpeedMinParamIncrementPercent_Pathfinding * dt;
 
     if (count) {
-        float v40[3];
-        v40[0] = 0.0f;
-        v40[1] = 0.0f;
-        v40[2] = 0.0f;
-        BSPathingSolution_ComputeLocationFromParameter((MovementAgentPathFollowerStandard*)self, pathT, v40);
+        float samplePosition[3];
+        samplePosition[0] = 0.0f;
+        samplePosition[1] = 0.0f;
+        samplePosition[2] = 0.0f;
+        BSPathingSolution_ComputeLocationFromParameter((MovementAgentPathFollowerStandard*)self, pathT, samplePosition);
         float* ptrs[1];
-        ptrs[0] = v40;
-        probe = (unsigned char)BSPathingSolution_FindPointOnPathImpl_dae00(self, ptrs, pathT, maxLen, true, &v40c, (uint32_t*)v38, 1.0f) != 0;
+        ptrs[0] = samplePosition;
+        probe = (unsigned char)BSPathingSolution_FindPointOnPathImpl_dae00(self, ptrs, pathT, maxLen, true, &v40c, (uint32_t*)position, 1.0f) != 0;
         step = v40c;
     }
     if (probe) {
@@ -2340,25 +2347,25 @@ char MovementAgentPathFollowerStandard::GetMinTurningRadius(float* minRadius /* 
         step = minStep;
     }
 
-    v38[0] = 0.0f;
-    v38[1] = 0.0f;
-    v38[2] = 0.0f;
-    unsigned char ret = BSPathingSolution_ComputeLocationFromParameter((MovementAgentPathFollowerStandard*)self, pathT, v38);
+    position[0] = 0.0f;
+    position[1] = 0.0f;
+    position[2] = 0.0f;
+    unsigned char ret = BSPathingSolution_ComputeLocationFromParameter((MovementAgentPathFollowerStandard*)self, pathT, position);
     bool done = false;
     if (!(maxLen < 0.0f)) {
-        float px = v38[0], py = v38[1], pz = v38[2];
-        float v36[3];
+        float px = position[0], py = position[1], pz = position[2];
+        float tangent[3];
         for (;;) {
             if (done)
                 break;
-            v36[0] = 0.0f;
-            v36[1] = 0.0f;
-            v36[2] = 0.0f;
-            v38[0] = 0.0f;
-            v38[1] = 0.0f;
-            v38[2] = 0.0f;
-            BSPathingSolution_FindTangentAndAccelerationOnPath(self, pathT, v36, v38);
-            radius_sample(minRadius, v36, v38);
+            tangent[0] = 0.0f;
+            tangent[1] = 0.0f;
+            tangent[2] = 0.0f;
+            position[0] = 0.0f;
+            position[1] = 0.0f;
+            position[2] = 0.0f;
+            BSPathingSolution_FindTangentAndAccelerationOnPath(self, pathT, tangent, position);
+            radius_sample(minRadius, tangent, position);
 
             float tn = pathT + step;
             if ((int)(long long)pathT + 1 == (int)(long long)tn) {
@@ -2377,25 +2384,25 @@ char MovementAgentPathFollowerStandard::GetMinTurningRadius(float* minRadius /* 
                 py = ny;
                 pz = nz;
                 len += fsqrt__1411dc040(sum);
-                BSPathingSolution_FindTangentAndAccelerationOnPath(self, pathT, v36, v38);
-                radius_sample(minRadius, v36, v38);
+                BSPathingSolution_FindTangentAndAccelerationOnPath(self, pathT, tangent, position);
+                radius_sample(minRadius, tangent, position);
             }
 
-            unsigned cm1 = this->unkA0 - 1;
-            ret = cm1;
-            done = tn > (float)(unsigned long long)cm1;
+            unsigned lastIndex = this->unkA0 - 1;
+            ret = lastIndex;
+            done = tn > (float)(unsigned long long)lastIndex;
             if (!done) {
-                float v40[3];
-                v40[0] = 0.0f;
-                v40[1] = 0.0f;
-                v40[2] = 0.0f;
-                ret = BSPathingSolution_ComputeLocationFromParameter((MovementAgentPathFollowerStandard*)self, tn, v40);
-                float dx = px - v40[0];
-                float dy = py - v40[1];
-                float dz = pz - v40[2];
-                px = v40[0];
-                py = v40[1];
-                pz = v40[2];
+                float samplePosition[3];
+                samplePosition[0] = 0.0f;
+                samplePosition[1] = 0.0f;
+                samplePosition[2] = 0.0f;
+                ret = BSPathingSolution_ComputeLocationFromParameter((MovementAgentPathFollowerStandard*)self, tn, samplePosition);
+                float dx = px - samplePosition[0];
+                float dy = py - samplePosition[1];
+                float dz = pz - samplePosition[2];
+                px = samplePosition[0];
+                py = samplePosition[1];
+                pz = samplePosition[2];
                 pathT = tn;
                 len += fsqrt__1411dc040((dy * dy + dx * dx) + dz * dz);
             }
@@ -2518,6 +2525,7 @@ unsigned long long MovementAgentPathFollowerStandard::StartWaitForPathUpdateStat
 }
 
 // sub_1411d0d60  name: MovementAgentPathFollowerStandard::PickShortPathIdle  // src: LE_MAP (?PickShortPathIdle@MovementAgentPathFollowerStandard@@AAE_NXZ, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 3.2)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1411d0d60: checks a1->+0x108 vtable lookups, runs the build/register pass, returns success flag.
 bool MovementAgentPathFollowerStandard::PickShortPathIdle() {
     SKD_FN(1411d0d60);
@@ -2530,18 +2538,18 @@ bool MovementAgentPathFollowerStandard::PickShortPathIdle() {
     Opaque_1411d0d60_iface6* iface6 = (Opaque_1411d0d60_iface6*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(obj))->GetInterface_3)(obj, MovementManager_CurrentMovementStateInterfaceName);  // src: GUESS (low)
     if (!iface4 || !iface6)
         return false;
-    // ONE 0x70 object (retail rsp0-0x108): v9 (0x58) + v10 (+0x58): ctor sub_1411d25d0 initialises the
-    // BSFixedString at +0x58, which is v10 (released below)
+    // ONE 0x70 object (retail rsp0-0x108): idleState (0x58) + idleName (+0x58): ctor sub_1411d25d0 initialises the
+    // BSFixedString at +0x58, which is idleName (released below)
     struct {
         char v9[88];
         char v10[24];
     } o9;
-    char(&v9)[88] = o9.v9;
-    char(&v10)[24] = o9.v10;
-    char v11[144];
+    char(&idleState)[88] = o9.v9;
+    char(&idleName)[24] = o9.v10;
+    char idleRecord[144];
     MovementAgentPathFollowerStandard_ctor_d25d0(&o9);
-    ZeroInit_0x78(v11);
-    bool ok = sub_141234bd0(iface6, iface4, ((Struct_1411d0d60_self*)this)->unk28, &o9, v11) != 0;
+    ZeroInit_0x78(idleRecord);
+    bool ok = sub_141234bd0(iface6, iface4, ((Struct_1411d0d60_self*)this)->unk28, &o9, idleRecord) != 0;
     if (ok) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -2549,11 +2557,11 @@ bool MovementAgentPathFollowerStandard::PickShortPathIdle() {
         if (follower)
             follower = PathIdleData_ctor(follower);
         sub_1411d28e0((char*)&this->storedIdle, follower);  // RefCountedPtr::Assign into this+0x130
-        sub_1411d2950((char*)this->storedIdle + 0x90, v9);
-        sub_141218990((char*)this->storedIdle + 4, v11);
+        sub_1411d2950((char*)this->storedIdle + 0x90, idleState);
+        sub_141218990((char*)this->storedIdle + 4, idleRecord);
     }
-    EmptyDtor(v11);
-    BSFixedString_Release((clib::BSFixedString*)v10);
+    EmptyDtor(idleRecord);
+    BSFixedString_Release((clib::BSFixedString*)idleName);
     return ok;
 }
 
@@ -2643,7 +2651,7 @@ void MovementAgentPathFollowerStandard::Reset_1411d2870() {
 
 // sub_1411da150  name: MovementAgentPathFollowerStandard::FindClosestPathPointDistance  // src: GUESS (confidence: low) (FLT_MAX-seeded out-record filled by callee, record[0] returned as float; looks like a nearest-match )
 // sub_1411da150: builds a 5-dword out-record (FLT_MAX sentinel, a7, a4, a5, a6), calls sub_1411dbca0, returns record[0] as float.
-float MovementAgentPathFollowerStandard::FindClosestPathPointDistance(float arg2 /* src: GUESS (low) */, float arg3 /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */, float arg6 /* src: GUESS (low) */, float arg7 /* src: GUESS (low) */) {
+float MovementAgentPathFollowerStandard::FindClosestPathPointDistance(float parameter /* src: GUESS (low) */, float maxLen /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */, float arg6 /* src: GUESS (low) */, float arg7 /* src: GUESS (low) */) {
     SKD_FN(1411da150);
     unsigned int record[5];  // src: GUESS (medium) out-record passed to sub_1411dbca0
     *(float*)&record[0] = kFloat_Max;
@@ -2651,7 +2659,7 @@ float MovementAgentPathFollowerStandard::FindClosestPathPointDistance(float arg2
     *(float*)&record[2] = arg4;
     *(float*)&record[4] = arg6;
     *(float*)&record[3] = arg5;
-    this->AdvanceAlongPathByDistance((float*)record, arg2, arg3);
+    this->AdvanceAlongPathByDistance((float*)record, parameter, maxLen);
     return *(float*)&record[0];
 }
 

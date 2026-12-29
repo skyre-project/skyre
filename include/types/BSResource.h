@@ -42,9 +42,9 @@ struct BSResource {
     static SKD_METHOD __int64 RegisterDBForExtension(int key /* src: GUESS (low) */, Struct_140546d20* payload /* src: GUESS (low) */); // sub_140ece7f0
     static SKD_METHOD unsigned int GetStream(Struct_140ec9c20* key /* src: GUESS (low) */, volatile long** owner /* src: GUESS (low) */); // sub_140ece9b0
     static SKD_METHOD unsigned GetOrCreateBaseStream(const char* path /* src: GUESS (high) */, void** out /* src: GUESS (medium) */, unsigned char noArchive /* src: GUESS (medium) */, void* ctx__p); // sub_140ecec80
-    static SKD_METHOD bool Exists(void* path /* src: GUESS (medium) */, void* a2); // sub_140ecefb0
+    static SKD_METHOD bool Exists(void* path /* src: GUESS (medium) */, void* treeRoot /* src: GUESS (low) */); // sub_140ecefb0
     static SKD_METHOD bool RegisterStream(long long formRef /* src: GUESS (low) */, void** scratchArg /* src: GUESS (low) */); // sub_140ecf090
-    static SKD_METHOD void RegisterArchive(const char* path /* src: GUESS (high) */, void* p2 /* src: GUESS (low) */, void* cb__p); // sub_140ecf2e0
+    static SKD_METHOD void RegisterArchive(const char* path /* src: GUESS (high) */, void* pathTree /* src: GUESS (low) */, void* cb__p); // sub_140ecf2e0
     static SKD_METHOD const unsigned char* SkipPrefix_140ecf9f0(const unsigned char* hay, const unsigned char* needle, const unsigned char* tbl); // sub_140ecf9f0
     static SKD_METHOD int GetInfo(void* key__p, void* arg__p, void* ctx__p); // sub_140ecfa70
     static SKD_METHOD errno_t GetModulePath(char* dst /* src: GUESS (high) */, unsigned int dstSize /* src: GUESS (high) */); // sub_140ed78c0
@@ -69,7 +69,7 @@ struct BSResource {
     static SKD_METHOD unsigned int GetOrLoadEntry(void* unusedCtx /* src: GUESS (low) */, void* owner__p, void* resourceId /* src: GUESS (low) */, void* loader__p, void* outRef__p); // sub_14050e830
     static SKD_METHOD void PushDeferredRelease(char* buckets /* src: GUESS (medium) */, void* node__p, unsigned int idx /* src: GUESS (medium) */); // sub_14050f110
     static SKD_METHOD void ReleaseEntryRef(void* handle__p); // sub_140512840
-    static SKD_METHOD void ProcessPendingRequest(Struct_1405137e0* a1, Struct_140514060* a2); // sub_140514060
+    static SKD_METHOD void ProcessPendingRequest(Struct_1405137e0* owner /* src: GUESS (low) */, Struct_140514060* request /* src: GUESS (low) */); // sub_140514060
     static SKD_METHOD unsigned int AcquireAndProcessHeldObject(Struct_1405137e0* ctx /* src: GUESS (low) */, Struct_140514060* holder /* src: GUESS (low) */, long long extra /* src: GUESS (low) */, BSResourceCacheSlot* param4 /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_1405148a0
     static SKD_METHOD void ReleaseEntryRef_140514e00(QueuedTerrainDowngradeLink* entry /* src: GUESS (high) */); // sub_140514e00
     static SKD_METHOD long long LoadVisData(char* Source /* src: GUESS (high) */, long long outList /* src: GUESS (low) */, long long extra /* src: GUESS (low) */); // sub_14051d820

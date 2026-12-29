@@ -50,7 +50,7 @@ struct CraftingSubMenus__ConstructibleObjectMenu : public CraftingSubMenus__Craf
     uint64_t unk158;                          // 158  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* ConstructibleObjectMenu(long long* a2, TESForm* a3); // sub_1409194a0
+    SKD_METHOD char* ConstructibleObjectMenu(long long* initArgs /* src: GUESS (medium) */, TESForm* furniture /* src: GUESS (medium) */); // sub_1409194a0
     SKD_METHOD long long Destruct_14091d220(char flags /* src: GUESS (medium) */); // sub_14091d220
     SKD_METHOD __int64 RegisterCallbacks(void* registry /* src: GUESS (medium) */); // sub_14091de10
     SKD_METHOD __int64 SetItemTypeProperty(Struct_140923fa0* query /* src: GUESS (low) */); // sub_140923fa0

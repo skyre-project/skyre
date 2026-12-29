@@ -73,7 +73,7 @@ unsigned BSFaceGenDB__TRI::Request(char* apNameText /* name src: FO4_PDB */, Str
 // sub_140427dc0  name: BSFaceGenDB::TRI::Demand  // src: FO4_PDB (order: between 140427d10 and 140428a20; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 329, here 300)
 // sub_140427dc0 -- load a mesh by path: build "meshes\<path>", then go through the file-manager sync or async load path
 // static
-unsigned long long BSFaceGenDB__TRI::Demand(const char* path /* src: GUESS (high) */, Struct_140427d10* pout /* src: GUESS (medium) */, Struct_140428120* p3 /* src: GUESS (low) */) {
+unsigned long long BSFaceGenDB__TRI::Demand(const char* path /* src: GUESS (high) */, Struct_140427d10* pout /* src: GUESS (medium) */, Struct_140428120* request /* src: GUESS (low) */) {
     SKD_FN(140427dc0);
     unsigned long long result = 1;  // src: GUESS (medium)
     if (pout->unk00 != nullptr) {
@@ -85,14 +85,14 @@ unsigned long long BSFaceGenDB__TRI::Demand(const char* path /* src: GUESS (high
         char pathBuf[0x104];  // src: GUESS (medium)
         long long resolved = ((long long (*)(char*, unsigned long long, const char*, const char*))BSResource_PrepareName)(pathBuf, 0x104, path, str_Meshes);  // src: GUESS (medium)
         if (ReturnFalse_cdbb0()) {
-            result = ((unsigned long long (*)(void*, long long, void*, unsigned char, unsigned int, void*))BSResource_ResolveAndLoad)((*(char**)&g_BSResource_EntryDB_BSFaceGenDB_pInstance), resolved, pout, 1, 1, p3);
+            result = ((unsigned long long (*)(void*, long long, void*, unsigned char, unsigned int, void*))BSResource_ResolveAndLoad)((*(char**)&g_BSResource_EntryDB_BSFaceGenDB_pInstance), resolved, pout, 1, 1, request);
             if ((int)result == 6) result = BSResource_WaitForEntryState((*(char**)&g_BSResource_EntryDB_BSFaceGenDB_pInstance), pout, 0);
         } else {
             Struct_140427dc0_fileMgr* fileMgr = (Struct_140427dc0_fileMgr*)(*(char**)&g_BSResource_EntryDB_BSFaceGenDB_pInstance);  // src: GUESS (medium)
             char tmpBuf[24];  // src: GUESS (low)
             long long key = ((long long (*)(void*, long long))BSResource_ID_ctor)(tmpBuf, resolved);  // src: GUESS (low)
             Struct_14042d8f0* found = (Struct_14042d8f0*)BSResource_EntryDB_GetOrCreateEntry_2bbb0(&fileMgr->unk110, (const void*)key);  // src: GUESS (low)
-            if (found != 0) result = BSResourceManager_AcquireResourceSlot(&fileMgr->unkD0, (void*)resolved, found, pout, p3);
+            if (found != 0) result = BSResourceManager_AcquireResourceSlot(&fileMgr->unkD0, (void*)resolved, found, pout, request);
         }
     }
     return result;

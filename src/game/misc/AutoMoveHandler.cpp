@@ -52,14 +52,15 @@ bool AutoMoveHandler::CanProcess(InputEvent* event /* src: GUESS (high) */) {
 }
 
 // sub_1407b3130  name: AutoMoveHandler::ProcessButton  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of PlayerInputHandler; CommonLib's name; its number is 0x4: this build has two more slots here, the order follows from the event types the functions read)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Toggles a boolean flag at +0x24 when the event value rises from 0.0f to non-zero.
 void AutoMoveHandler::ProcessButton_1407b3130(void* buttonEvent__p, void* a3__p) {
     SKD_FN(1407b3130);
     void* unusedArg /* src: GUESS (low) */ = (void*)this;
     const Struct_1407b3130_a2* buttonEvent /* src: GUESS (medium) */ = (const Struct_1407b3130_a2*)buttonEvent__p;
-    Struct_1407b3130_a3* a3 = (Struct_1407b3130_a3*)a3__p;
+    Struct_1407b3130_a3* moveState = (Struct_1407b3130_a3*)a3__p;
     (void)unusedArg;
     if (buttonEvent->unk28 != 0.0f && buttonEvent->unk2C == 0.0f) {
-        a3->unk24 = (a3->unk24 == false);
+        moveState->unk24 = (moveState->unk24 == false);
     }
 }

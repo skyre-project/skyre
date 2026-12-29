@@ -43,6 +43,7 @@ struct BoundObj {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140fd0740(BoundObj* self, const NiTransform* xform /* src: GUESS (medium) */) {
     float scale = xform->scale;
     float cx = self->center.x;  // src: GUESS (medium)
@@ -64,32 +65,32 @@ extern "C" bool sub_140fd0740(BoundObj* self, const NiTransform* xform /* src: G
     self->extents.z *= scale2;
 
     // Rotate the axes matrix by the transform's rotation.
-    float a00 = self->axes.m[0][0];  // src: GUESS (medium)
-    float a10 = self->axes.m[1][0];  // src: GUESS (medium)
-    float a20 = self->axes.m[2][0];  // src: GUESS (medium)
-    float r00 = xform->rot.m[0][0];  // src: GUESS (medium)
-    float r20 = xform->rot.m[2][0];  // src: GUESS (medium)
+    float axisXx = self->axes.m[0][0];  // src: GUESS (medium)
+    float axisYx = self->axes.m[1][0];  // src: GUESS (medium)
+    float axisZx = self->axes.m[2][0];  // src: GUESS (medium)
+    float rotXx = xform->rot.m[0][0];  // src: GUESS (medium)
+    float rotZx = xform->rot.m[2][0];  // src: GUESS (medium)
 
     NiMatrix3 newAxes;  // src: GUESS (high)
-    newAxes.m[0][0] = a00 * r00 + a10 * xform->rot.m[0][1] + a20 * xform->rot.m[0][2];
-    newAxes.m[1][0] = a00 * xform->rot.m[1][0] + a10 * xform->rot.m[1][1] + a20 * xform->rot.m[1][2];
-    newAxes.m[2][0] = a00 * r20 + a10 * xform->rot.m[2][1] + a20 * xform->rot.m[2][2];
+    newAxes.m[0][0] = axisXx * rotXx + axisYx * xform->rot.m[0][1] + axisZx * xform->rot.m[0][2];
+    newAxes.m[1][0] = axisXx * xform->rot.m[1][0] + axisYx * xform->rot.m[1][1] + axisZx * xform->rot.m[1][2];
+    newAxes.m[2][0] = axisXx * rotZx + axisYx * xform->rot.m[2][1] + axisZx * xform->rot.m[2][2];
 
-    float a01 = self->axes.m[0][1];  // src: GUESS (medium)
-    float a11 = self->axes.m[1][1];  // src: GUESS (medium)
-    float a21 = self->axes.m[2][1];  // src: GUESS (medium)
-    float a02 = self->axes.m[0][2];  // src: GUESS (medium)
+    float axisXy = self->axes.m[0][1];  // src: GUESS (medium)
+    float axisYy = self->axes.m[1][1];  // src: GUESS (medium)
+    float axisZy = self->axes.m[2][1];  // src: GUESS (medium)
+    float axisXz = self->axes.m[0][2];  // src: GUESS (medium)
 
-    newAxes.m[0][1] = a01 * r00 + a11 * xform->rot.m[0][1] + a21 * xform->rot.m[0][2];
-    newAxes.m[1][1] = a01 * xform->rot.m[1][0] + a11 * xform->rot.m[1][1] + a21 * xform->rot.m[1][2];
-    newAxes.m[2][1] = a01 * r20 + a11 * xform->rot.m[2][1] + a21 * xform->rot.m[2][2];
+    newAxes.m[0][1] = axisXy * rotXx + axisYy * xform->rot.m[0][1] + axisZy * xform->rot.m[0][2];
+    newAxes.m[1][1] = axisXy * xform->rot.m[1][0] + axisYy * xform->rot.m[1][1] + axisZy * xform->rot.m[1][2];
+    newAxes.m[2][1] = axisXy * rotZx + axisYy * xform->rot.m[2][1] + axisZy * xform->rot.m[2][2];
 
-    float a12 = self->axes.m[1][2];  // src: GUESS (medium)
-    float a22 = self->axes.m[2][2];  // src: GUESS (medium)
+    float axisYz = self->axes.m[1][2];  // src: GUESS (medium)
+    float axisZz = self->axes.m[2][2];  // src: GUESS (medium)
 
-    newAxes.m[0][2] = a02 * r00 + a12 * xform->rot.m[0][1] + a22 * xform->rot.m[0][2];
-    newAxes.m[1][2] = a02 * xform->rot.m[1][0] + a12 * xform->rot.m[1][1] + a22 * xform->rot.m[1][2];
-    newAxes.m[2][2] = a02 * r20 + a12 * xform->rot.m[2][1] + a22 * xform->rot.m[2][2];
+    newAxes.m[0][2] = axisXz * rotXx + axisYz * xform->rot.m[0][1] + axisZz * xform->rot.m[0][2];
+    newAxes.m[1][2] = axisXz * xform->rot.m[1][0] + axisYz * xform->rot.m[1][1] + axisZz * xform->rot.m[1][2];
+    newAxes.m[2][2] = axisXz * rotZx + axisYz * xform->rot.m[2][1] + axisZz * xform->rot.m[2][2];
 
     self->axes = newAxes;
 

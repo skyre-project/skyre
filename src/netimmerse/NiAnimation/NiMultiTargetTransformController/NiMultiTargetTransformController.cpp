@@ -238,14 +238,15 @@ void NiMultiTargetTransformController::LoadBinary(NiStream* stream) {
 }
 
 // sub_140f5d860  name: NiMultiTargetTransformController::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f5d860: init call, indirect dispatch on a2[0x54] with adjust of its +8 counter, then loop calling a2 vslot 0x60 per entry of a1[0x50].
 void NiMultiTargetTransformController::SaveBinary_140f5d860(NiStream* stream) {
     SKD_FN(140f5d860);
-    int v7 = 2;  // src: GUESS (low) passed by pointer as a count/flags argument
+    int elemBytes = 2;  // src: GUESS (low) passed by pointer as a count/flags argument
     NiInterpController_SaveBinary((char*)this, (void**)stream);
     // stream->oStr (0x2A0) is the output stream object used for the dispatch below
     NiBinaryStream* outStream = stream->oStr;  // src: GUESS (medium) oStr at 0x2A0
-    long long result = ((long long (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, &this->numInterps, 2, &v7, 1);
+    long long result = ((long long (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, &this->numInterps, 2, &elemBytes, 1);
     // bump the stream's +8 counter by the value returned above
     *(int*)&outStream->_absoluteCurrentPos += (int)result;
     for (unsigned short i = 0; i < this->numInterps; ++i) {
@@ -305,6 +306,7 @@ void NiMultiTargetTransformController::DestructImpl() {
 }
 
 // sub_140f5db00  name: NiMultiTargetTransformController::Update  // src: COMMONLIB (vtable slot 0x27: void Update(NiUpdateData& a_data) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f5db00 -- NiMultiTargetTransformController: evaluates each interpolator (a1+0x48, stride 0x48, vfunc +0x128
 // = Update(this, time, target, NiQuatTransform*)) for every target (a1+0x50, count u16 @+0x58) whose flag bit 1
 // (+0xF4) is set, and writes the valid parts of the resulting NiQuatTransform {trans[3], rot[4] (w,x,y,z), scale}
@@ -332,23 +334,23 @@ int NiMultiTargetTransformController::Update(float* time /* src: GUESS (medium) 
                     if (valid) {
                         // -FLT_MAX marks a component the interpolator did not produce
                         if (loc.t[0] != -3.4028234663852886e+38f) {
-                            NiAVObject* t2 /* src: GUESS (medium) */ = ((NiAVObject**)this->targets)[idx];
-                            t2->local.translate.x = loc.t[0];
-                            t2->local.translate.y = loc.t[1];
-                            t2->local.translate.z = loc.t[2];
+                            NiAVObject* targetNode /* src: GUESS (medium) */ = ((NiAVObject**)this->targets)[idx];
+                            targetNode->local.translate.x = loc.t[0];
+                            targetNode->local.translate.y = loc.t[1];
+                            targetNode->local.translate.z = loc.t[2];
                         }
                         if (loc.q[1] != -3.4028234663852886e+38f) {
-                            float q0 = loc.q[0], q1 = loc.q[1], q2 = loc.q[2], q3 = loc.q[3];
+                            float quatW = loc.q[0], q1 = loc.q[1], q2 = loc.q[2], q3 = loc.q[3];
                             float* rot /* src: GUESS (medium) */ = (float*)(((char**)this->targets)[idx] + 0x48);
                             float A1 = q1 * 2.0f, A2 = q2 * 2.0f, A3 = q3 * 2.0f;
                             float a = q1 * A1;
-                            float b = q0 * A1;
-                            float c = q0 * A2;
+                            float b = quatW * A1;
+                            float c = quatW * A2;
                             float d = q2 * A2;
                             float e = q1 * A2;
                             float f = q3 * A3;
                             float g = q1 * A3;
-                            float h = q0 * A3;
+                            float h = quatW * A3;
                             float k = q2 * A3;
                             // quaternion -> 3x3 rotation matrix (row-major, stored at +0x48)
                             rot[0] = 1.0f - (f + d);

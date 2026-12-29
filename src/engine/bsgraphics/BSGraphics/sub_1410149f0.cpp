@@ -35,6 +35,7 @@ struct Struct_1410149f0_self {
 static_assert(sizeof(Struct_1410149f0_self) == 0x2C8, "Struct_1410149f0_self layout");
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1410149f0(Struct_1410149f0_self* self /* src: GUESS (medium) */) {
     // header fields reset to "invalid" sentinels
     self->unk00 = 0xFFFFFFFF;
@@ -59,22 +60,22 @@ extern "C" void sub_1410149f0(Struct_1410149f0_self* self /* src: GUESS (medium)
     }
 
     // 16-entry uint32 array at 0xBC cleared
-    uint32_t* p1 = (uint32_t*)&self->unkBC;  // src: GUESS (low)
-    uint32_t* e1 = p1 + 16;  // src: GUESS (low)
-    for (; p1 != e1; ++p1)
-        *p1 = 0;
+    uint32_t* cursor = (uint32_t*)&self->unkBC;  // src: GUESS (low)
+    uint32_t* limit = cursor + 16;  // src: GUESS (low)
+    for (; cursor != limit; ++cursor)
+        *cursor = 0;
 
     // 16-entry uint32 array at 0xFC set to 3
-    uint32_t* p2 = (uint32_t*)&self->unkFC;  // src: GUESS (low)
-    uint32_t* e2 = p2 + 16;  // src: GUESS (low)
-    for (; p2 != e2; ++p2)
-        *p2 = 3;
+    uint32_t* fillCursor = (uint32_t*)&self->unkFC;  // src: GUESS (low)
+    uint32_t* fillLimit = fillCursor + 16;  // src: GUESS (low)
+    for (; fillCursor != fillLimit; ++fillCursor)
+        *fillCursor = 3;
 
     // 16-entry uint32 array at 0x1C0 cleared
-    uint32_t* p3 = (uint32_t*)&self->unk1C0;  // src: GUESS (low)
-    uint32_t* e3 = p3 + 16;  // src: GUESS (low)
-    for (; p3 != e3; ++p3)
-        *p3 = 0;
+    uint32_t* tailCursor = (uint32_t*)&self->unk1C0;  // src: GUESS (low)
+    uint32_t* tailLimit = tailCursor + 16;  // src: GUESS (low)
+    for (; tailCursor != tailLimit; ++tailCursor)
+        *tailCursor = 0;
 
     // 16-entry uint32 array at 0x200 set to 3
     uint32_t* p4 = (uint32_t*)&self->unk200;  // src: GUESS (low)

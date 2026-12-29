@@ -520,6 +520,7 @@ static_assert(sizeof(Controller) == 0x390, "controller prefix layout");
 }
 
 // sub_14106c040  name: bhkRagdollController::bhkRagdollController  // src: LE_MAP (??0bhkRagdollController@@QAE@PAVNiAVObject@@0PBD@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14106c040: bhkRagdollController constructor
 bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /* src: GUESS (low) */, void* actor /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
     SKD_FN(14106c040);
@@ -534,8 +535,8 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
     __m128 zero = _mm_setzero_ps();
     _mm_storeu_ps(&((Struct_14106c040_this*)this)->unk20, zero);
     _mm_storeu_ps(&((Struct_14106c040_this*)this)->unk30, kVec4_0_0_0_1_copy2);
-    __m128 x440 = kVec4_1;
-    _mm_storeu_ps(&((Struct_14106c040_this*)this)->unk40, x440);
+    __m128 unitVec = kVec4_1;
+    _mm_storeu_ps(&((Struct_14106c040_this*)this)->unk40, unitVec);
 
     this->ragdollInstance = nullptr;
     this->rigidBodyController = 0;
@@ -561,7 +562,7 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
     this->unk194 = 0xFFFFFFFF;
     _mm_storeu_ps((float*)&this->unk200, zero);
     _mm_storeu_ps((float*)&this->unk210, kVec4_0_0_0_1_copy2);
-    _mm_storeu_ps((float*)&this->unk220, x440);
+    _mm_storeu_ps((float*)&this->unk220, unitVec);
 
     this->unk230 = 0;
     this->unk23C = 0;
@@ -641,10 +642,10 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
 
     _mm_storeu_ps((float*)&this->unk1A0, zero);
     _mm_storeu_ps((float*)&this->unk1B0, kVec4_0_0_0_1_copy2);
-    _mm_storeu_ps((float*)&this->unk1C0, x440);
+    _mm_storeu_ps((float*)&this->unk1C0, unitVec);
     _mm_storeu_ps((float*)&this->unk1D0, zero);
     _mm_storeu_ps((float*)&this->unk1E0, kVec4_0_0_0_1_copy2);
-    _mm_storeu_ps((float*)&this->unk1F0, x440);
+    _mm_storeu_ps((float*)&this->unk1F0, unitVec);
 
     // root: the object the vtable call on `source` yields; later passed to SetMotionType/Update
     Opaque_14106c040_root* root /* src: GUESS (medium) */ = (Opaque_14106c040_root*)(source ? (void***)source->AsNode() : nullptr);
@@ -686,79 +687,79 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
         }
         bhkWorld_SetMotion(root, 4, 1, 0, 1);
     label_29:
-        PairArg v28;
-        v28.first = root;
-        v28.second = &sh.heap;
-        char* v29;
-        BSFixedString_ctor_b0f90(&v29, "Bip01 NonAccum");
-        sub_14107a2a0(child, &v28);
-        FloatIntPair v37;
-        v37.f = 0.0f;
-        v37.i = 0;
-        NiAVObject_Update((void**)root, &v37);
-        BSFixedString_Release((clib::BSFixedString*)&v29);
+        PairArg pairArg;
+        pairArg.first = root;
+        pairArg.second = &sh.heap;
+        char* boneNameBuf;
+        BSFixedString_ctor_b0f90(&boneNameBuf, "Bip01 NonAccum");
+        sub_14107a2a0(child, &pairArg);
+        FloatIntPair updateArgs;
+        updateArgs.f = 0.0f;
+        updateArgs.i = 0;
+        NiAVObject_Update((void**)root, &updateArgs);
+        BSFixedString_Release((clib::BSFixedString*)&boneNameBuf);
     }
 
     this->Init(source, (const char*)extra);
     ResetPose(root, &sh.heap, forceFlag, motionIndex);
 
-    uint32_t v19 = sh.v36;
-    Struct_14106c040_v20* v20 = (Struct_14106c040_v20*)sh.v31;
-    if (v19) {
-        u64 v21 = sh.v35;
+    uint32_t poolCount = sh.v36;
+    Struct_14106c040_v20* poolHead = (Struct_14106c040_v20*)sh.v31;
+    if (poolCount) {
+        u64 poolOffset = sh.v35;
         do {
-            v21 += 0x48;
-            sh.v35 = v21;
-            if (v21 >= (uint64_t)&v20->unk900) {
-                uint64_t v22 = v20->unk900;
-                if ((uint64_t)v20 == sh.v33) {
+            poolOffset += 0x48;
+            sh.v35 = poolOffset;
+            if (poolOffset >= (uint64_t)&poolHead->unk900) {
+                uint64_t poolNext = poolHead->unk900;
+                if ((uint64_t)poolHead == sh.v33) {
                     sh.v34_hi = 0;
                     sh.v35 = 0;
                     sh.v32 = &sh.v31;
                     sh.v33 = 0;
                 } else {
-                    sh.v35 = v22;
+                    sh.v35 = poolNext;
                 }
-                ScrapHeap_Deallocate(sh.heap, (uint64_t)v20);
-                v20 = (Struct_14106c040_v20*)v22;
-                sh.v31 = v22;
-                v19 = sh.v36;
-                v21 = sh.v35;
+                ScrapHeap_Deallocate(sh.heap, (uint64_t)poolHead);
+                poolHead = (Struct_14106c040_v20*)poolNext;
+                sh.v31 = poolNext;
+                poolCount = sh.v36;
+                poolOffset = sh.v35;
             }
-            --v19;
-            sh.v36 = v19;
-        } while (v19 != 0);
+            --poolCount;
+            sh.v36 = poolCount;
+        } while (poolCount != 0);
     }
-    if (v20) {
-        uint64_t v24;
+    if (poolHead) {
+        uint64_t poolChainNext;
         do {
-            v24 = v20->unk900;
-            if ((uint64_t)v20 == sh.v33) {
+            poolChainNext = poolHead->unk900;
+            if ((uint64_t)poolHead == sh.v33) {
                 sh.v34_hi = 0;
                 sh.v35 = 0;
                 sh.v32 = &sh.v31;
                 sh.v33 = 0;
             } else {
-                sh.v35 = v24;
+                sh.v35 = poolChainNext;
             }
-            ScrapHeap_Deallocate(sh.heap, (uint64_t)v20);
-            v20 = (Struct_14106c040_v20*)v24;
-            sh.v31 = v24;
-        } while (v24);
+            ScrapHeap_Deallocate(sh.heap, (uint64_t)poolHead);
+            poolHead = (Struct_14106c040_v20*)poolChainNext;
+            sh.v31 = poolChainNext;
+        } while (poolChainNext);
     }
     sh.v32 = &sh.v31;
     sh.v33 = 0;
     sh.v34_hi = 0;
     sh.v35 = 0;
-    Struct_14106c040_v25* v25 = (Struct_14106c040_v25*)sh.v34_lo;
-    if (v25) {
-        uint64_t v26;
+    Struct_14106c040_v25* poolLeftover = (Struct_14106c040_v25*)sh.v34_lo;
+    if (poolLeftover) {
+        uint64_t poolLeftNext;
         do {
-            v26 = v25->unk900;
-            ScrapHeap_Deallocate(sh.heap, (uint64_t)v25);
-            v25 = (Struct_14106c040_v25*)v26;
-            sh.v34_lo = v26;
-        } while (v26);
+            poolLeftNext = poolLeftover->unk900;
+            ScrapHeap_Deallocate(sh.heap, (uint64_t)poolLeftover);
+            poolLeftover = (Struct_14106c040_v25*)poolLeftNext;
+            sh.v34_lo = poolLeftNext;
+        } while (poolLeftNext);
     }
     ScrapHeapAllocator_Dtor(&sh.heap);
 

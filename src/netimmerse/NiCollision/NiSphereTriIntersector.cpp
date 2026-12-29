@@ -49,10 +49,10 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 // sub_140f49d30  name: NiSphereTriIntersector::NiSphereTriIntersector  // src: FO4_PDB (NiSphereTriIntersector::NiSphereTriIntersector, vtref sim 0.85)
 // NiSphereTriIntersector ctor: base init, vtable, sphere/triangle edge vectors, 1/r^2, returns this
-NiSphereTriIntersector* NiSphereTriIntersector::Construct(NiSphereBV* sphere /* src: GUESS (medium) */, float* pt0 /* src: GUESS (medium) */, float* pt1 /* src: GUESS (medium) */, float* pt2 /* src: GUESS (medium) */, float arg6 /* src: GUESS (low) */, float arg7 /* src: GUESS (low) */, float arg8 /* src: GUESS (low) */, int arg9 /* src: GUESS (low) */) {
+NiSphereTriIntersector* NiSphereTriIntersector::Construct(NiSphereBV* sphere /* src: GUESS (medium) */, float* triFirst /* src: GUESS (medium) */, float* triSecond /* src: GUESS (medium) */, float* triThird /* src: GUESS (medium) */, float maxTime /* src: GUESS (low) */, float derivStep /* src: GUESS (low) */, float pseudoThreshold /* src: GUESS (low) */, int iterLimit /* src: GUESS (low) */) {
     SKD_FN(140f49d30);
     // base init first, then the object fields
-    NiIntersector_ctor(this, arg6, arg7, arg8, arg9);
+    NiIntersector_ctor(this, maxTime, derivStep, pseudoThreshold, iterLimit);
     this->sphere = sphere;
     (*(void**)(this)) = NiSphereTriIntersector_vftable;
     this->tri.unk00 = NiPoint3_ZERO;
@@ -64,18 +64,18 @@ NiSphereTriIntersector* NiSphereTriIntersector::Construct(NiSphereBV* sphere /* 
     this->tri.unk18 = NiPoint3_ZERO;
     this->tri.unk1C = g_HighProcessData_ctor_float;
     this->tri.unk20 = g_HighProcessData_ctor_float_2;
-    *(unsigned int*)&this->tri.unk00 = *(unsigned*)pt0;
-    *(unsigned int*)&this->tri.unk04 = ((Struct_140f49d30_pt0*)pt0)->unk04;
-    *(unsigned int*)&this->tri.unk08 = ((Struct_140f49d30_pt0*)pt0)->unk08;
-    // edge vectors from pt0 to pt1 and pt0 to pt2
-    float edge01Z = pt1[2] - pt0[2];  // src: GUESS (medium)
-    float edge01X = pt1[0] - pt0[0];  // src: GUESS (medium)
-    this->tri.unk10 = pt1[1] - pt0[1];
+    *(unsigned int*)&this->tri.unk00 = *(unsigned*)triFirst;
+    *(unsigned int*)&this->tri.unk04 = ((Struct_140f49d30_pt0*)triFirst)->unk04;
+    *(unsigned int*)&this->tri.unk08 = ((Struct_140f49d30_pt0*)triFirst)->unk08;
+    // edge vectors from triFirst to triSecond and triFirst to triThird
+    float edge01Z = triSecond[2] - triFirst[2];  // src: GUESS (medium)
+    float edge01X = triSecond[0] - triFirst[0];  // src: GUESS (medium)
+    this->tri.unk10 = triSecond[1] - triFirst[1];
     this->tri.unk14 = edge01Z;
     this->tri.unk0C = edge01X;
-    float edge02Z = pt2[2] - pt0[2];  // src: GUESS (medium)
-    float edge02X = pt2[0] - pt0[0];  // src: GUESS (medium)
-    this->tri.unk1C = pt2[1] - pt0[1];
+    float edge02Z = triThird[2] - triFirst[2];  // src: GUESS (medium)
+    float edge02X = triThird[0] - triFirst[0];  // src: GUESS (medium)
+    this->tri.unk1C = triThird[1] - triFirst[1];
     this->tri.unk20 = edge02Z;
     this->tri.unk18 = edge02X;
     // sphere radius from the sphere's float at +0x14; store 1/r^2

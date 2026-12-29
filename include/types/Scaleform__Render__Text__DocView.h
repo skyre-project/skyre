@@ -10,12 +10,12 @@ struct Struct_140e48ee0;  // classhdr: method type
 struct Struct_140e323a0;  // classhdr: method type
 struct Scaleform__Render__Text__DocView {
     SKD_METHOD void AppendText(const char* str /* src: GUESS (confidence: medium) (text to write) */, long long len /* src: GUESS (confidence: medium) (text length) */); // sub_140e48710
-    SKD_METHOD long long AppendText_140e487d0(long long arg2 /* src: GUESS (confidence: low) */, unsigned long long arg3 /* src: GUESS (confidence: low) */); // sub_140e487d0
+    SKD_METHOD long long AppendText_140e487d0(long long text /* src: GUESS (confidence: low) */, unsigned long long textLength /* src: GUESS (confidence: low) */); // sub_140e487d0
     SKD_METHOD char* CreateHighlighterManager();        // sub_140e48c80
     SKD_METHOD char CreateVisibleTextLayout(Struct_140e48ee0* srcState /* src: GUESS (confidence: medium) */, Struct_140e323a0* ctx3 /* src: GUESS (confidence: low) */, void* ctx4__p, void* ctx5__p); // sub_140e48ee0
     SKD_METHOD unsigned long long FindFont(void* req__p, char allowLog /* src: GUESS (confidence: low) */); // sub_140e49d30
     SKD_METHOD void Format();                           // sub_140e4b740
-    SKD_METHOD bool GetCharBoundaries(float* a2, uint64_t a3); // sub_140e4c870
+    SKD_METHOD bool GetCharBoundaries(float* bounds /* src: GUESS (medium) */, uint64_t charIndex /* src: GUESS (medium) */); // sub_140e4c870
     SKD_METHOD uint64_t GetCharIndexAtPoint(float px /* src: GUESS (confidence: medium) */, float py /* src: GUESS (confidence: medium) */); // sub_140e4cb30
     SKD_METHOD unsigned long long GetCursorPosInLineByOffset(unsigned index /* src: GUESS (confidence: medium) */, float position /* src: GUESS (confidence: medium) */); // sub_140e4cf30
     SKD_METHOD unsigned char GetExactCharBoundaries(float* rect /* src: GUESS (confidence: high) */, unsigned long long index /* src: GUESS (confidence: high) */); // sub_140e4d140

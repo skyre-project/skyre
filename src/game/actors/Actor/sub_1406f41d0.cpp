@@ -84,6 +84,7 @@ static_assert(offsetof(Sphere, u14) == 0x14, "Sphere layout");
 static_assert(offsetof(Sphere, u20) == 0x20, "Sphere layout");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1406f41d0(AIProcess* self, Actor* unused /* src: GUESS (low) */, Struct_1406f41d0_sphereList* sphereList /* src: GUESS (medium) */) {
     if (self->processLevel) return;
     TESObjectREFR* target = (TESObjectREFR*)MenuTopicManager_GetActorIsInDialogue(MenuTopicManager_pInstance);  // src: GUESS (high)
@@ -115,11 +116,11 @@ extern "C" void sub_1406f41d0(AIProcess* self, Actor* unused /* src: GUESS (low)
         dz = 0.0f;
     }
     float pad = fAvoidNodeRadiusAdd_Pathfinding;
-    float r1 = player->GetBoundRadius() + pad;  // retail 0x1406f42bc: rcx = player (still live)  // src: GUESS (medium)
+    float playerRadius = player->GetBoundRadius() + pad;  // retail 0x1406f42bc: rcx = player (still live)  // src: GUESS (medium)
     float pad2 = fAvoidNodeRadiusAdd_Pathfinding;
-    float r2 = target->GetRadius() + pad2;  // src: GUESS (medium)
-    float halfGap = (dist + r1 + r2) * 0.5f;  // src: GUESS (medium)
-    float offset = halfGap - r1;  // src: GUESS (medium)
+    float targetRadius = target->GetRadius() + pad2;  // src: GUESS (medium)
+    float halfGap = (dist + playerRadius + targetRadius) * 0.5f;  // src: GUESS (medium)
+    float offset = halfGap - playerRadius;  // src: GUESS (medium)
     player = (PlayerCharacter*)g_pPlayer;
     float px = dx * offset + player->data.location.x;  // src: GUESS (medium)
     float py = dy * offset + player->data.location.y;  // src: GUESS (medium)

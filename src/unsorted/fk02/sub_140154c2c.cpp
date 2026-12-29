@@ -5,6 +5,6 @@
 struct ScrollItem;
 extern "C" ScrollItem* ScrollItem_dtor(ScrollItem* a1, char a2);  // 140154c60
 
-extern "C" ScrollItem* sub_140154c2c(BGSEquipType* a1, char a2) {
-    return ScrollItem_dtor((ScrollItem*)((char*)a1 - 0x90), a2);
+extern "C" ScrollItem* sub_140154c2c(BGSEquipType* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return ScrollItem_dtor((ScrollItem*)((char*)subobject - 0x90), deleteFlags);
 }

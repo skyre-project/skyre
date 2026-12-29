@@ -41,9 +41,9 @@ struct SpinLockGuard {
 };
 }
 
-extern "C" long long sub_140ce5570(Struct_140ce4c40* self /* src: GUESS (medium) */, Opaque_140ce5570_a2* a2, Opaque_140ce5570_a3* a3, Opaque_140ce5570_a4* a4, unsigned int a5) {
+extern "C" long long sub_140ce5570(Struct_140ce4c40* self /* src: GUESS (medium) */, Opaque_140ce5570_a2* a2, Opaque_140ce5570_a3* a3, Opaque_140ce5570_a4* size /* src: GUESS (low) */, unsigned int alignment /* src: GUESS (low) */) {
     HandleGuard hg;  // src: GUESS (medium)
-    if (CompactingStore_Store_Allocate(self, a2, a3, &hg.p, (unsigned long long)a4, a5, nullptr, true, true)) {
+    if (CompactingStore_Store_Allocate(self, a2, a3, &hg.p, (unsigned long long)size, alignment, nullptr, true, true)) {
         {
             // Lock guards the thread-id marker and the arena trim below.
             SpinLockGuard slg((volatile long*)&self->unk08);  // src: GUESS (medium)

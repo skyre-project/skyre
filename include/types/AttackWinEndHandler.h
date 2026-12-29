@@ -31,7 +31,7 @@ struct AttackWinEndHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD AttackWinEndHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d39d0
-    SKD_METHOD bool executeHandler_1407cc610(Actor* a2); // sub_1407cc610
+    SKD_METHOD bool executeHandler_1407cc610(Actor* actor /* src: GUESS (high) */); // sub_1407cc610
 };
 
 static_assert(sizeof(AttackWinEndHandler) == 0x10, "AttackWinEndHandler layout");

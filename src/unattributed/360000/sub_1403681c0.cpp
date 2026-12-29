@@ -11,7 +11,7 @@ struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" char CanPayCrimeGold_Condition(TESObjectREFR* a, __int64 b, int c, __int64* d);  // 14033cae0
 
-extern "C" char sub_1403681c0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (high) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* result /* src: GUESS (medium) */, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_1403681c0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (high) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* result /* src: GUESS (medium) */, int* offset /* src: GUESS (medium) */) {
     if (!form)
         return 1;
     TESForm* scriptRef = 0;  // src: GUESS (medium)
@@ -19,7 +19,7 @@ extern "C" char sub_1403681c0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         scriptRef = form;
     if (scriptRef) {
         TESFaction* pfaction /* name src: FO4_PDB */ = 0;  // name was: handle (GUESS medium)
-        if (Script_ParseParameters(self, (char*)data, offset, form, a4, script, ctx, &pfaction))
+        if (Script_ParseParameters(self, (char*)data, offset, form, secondRef, script, ctx, &pfaction))
             return CanPayCrimeGold_Condition(form, (__int64)pfaction, 0, (__int64*)result);
     }
     return 1;

@@ -1395,6 +1395,7 @@ unsigned int MovementPathManagerArbiter::IsActive() {
 }
 
 // sub_1411d4f60  name: MovementPathManagerArbiter::CompletePath  // src: FO4_PDB (order: between 1411d45f0 and 1411d59a0; position, no other candidate close, 2 direct neighbours paired; FO4 size 295, here 337)
+// locals: src: GUESS (confidence: low) (named from their use)
 void MovementPathManagerArbiter::CompletePath() {
     SKD_FN(1411d4f60);
     MovementPathManagerArbiter* const self = this;  // src: GUESS (high)
@@ -1412,26 +1413,26 @@ void MovementPathManagerArbiter::CompletePath() {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 MovementMessagePathComplete* newPath = (MovementMessagePathComplete*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
-                // splitlocal_fix: retail stack record rsp+0x50..0x60 {v9 +0x0, v10 +0x8} as ONE object (were separate locals)
+                // splitlocal_fix: retail stack record rsp+0x50..0x60 {sendRef +0x0, newMessage +0x8} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_v9[0x0 + 0x10];
                 using slf_v9_t0 = void*;
-                slf_v9_t0& v9 = *reinterpret_cast<slf_v9_t0*>(slf_v9 + 0x0 + 0x0);
-                static_assert(sizeof(slf_v9_t0) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
+                slf_v9_t0& sendRef = *reinterpret_cast<slf_v9_t0*>(slf_v9 + 0x0 + 0x0);
+                static_assert(sizeof(slf_v9_t0) <= 0x8, "splitlocal_fix: sendRef overruns its retail slot");
                 using slf_v9_t1 = void*;
-                slf_v9_t1& v10 = *reinterpret_cast<slf_v9_t1*>(slf_v9 + 0x0 + 0x8);
-                static_assert(sizeof(slf_v9_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
-                v10 = newPath;
+                slf_v9_t1& newMessage = *reinterpret_cast<slf_v9_t1*>(slf_v9 + 0x0 + 0x8);
+                static_assert(sizeof(slf_v9_t1) <= 0x8, "splitlocal_fix: newMessage overruns its retail slot");
+                newMessage = newPath;
                 if (newPath)
                     pathRef = (MovementMessagePathComplete*)MovementMessagePathComplete_ctor(newPath, (char*)&this->request, (char*)&this->path);
-                v10 = pathRef;
+                newMessage = pathRef;
                 if (pathRef)
                     _InterlockedIncrement((volatile long*)&pathRef->_refCount);
-                v9 = pathRef;
+                sendRef = pathRef;
                 if (pathRef)
                     _InterlockedIncrement((volatile long*)&pathRef->_refCount);
-                callback->PostMessage(&v9);
-                if (v9 && _InterlockedExchangeAdd((volatile long*)&((MovementMessage*)v9)->_refCount, -1) == 1)
-                    ((PolymorphicObject*)v9)->DeletingDtor(1);
+                callback->PostMessage(&sendRef);
+                if (sendRef && _InterlockedExchangeAdd((volatile long*)&((MovementMessage*)sendRef)->_refCount, -1) == 1)
+                    ((PolymorphicObject*)sendRef)->DeletingDtor(1);
                 if (pathRef && _InterlockedExchangeAdd((volatile long*)&pathRef->_refCount, -1) == 1)
                     ((PolymorphicObject*)pathRef)->DeletingDtor(1);
             }
@@ -1519,13 +1520,14 @@ void* MovementPathManagerArbiter::GetStaticName() {
 }
 
 // sub_1411d5690  name: MovementPathManagerArbiter::MovementPathManagerArbiter  // src: GUESS (confidence: medium) (zeroes header fields, sets sentinel 0x80000000, constructs subobject at +0x18, returns this)
+// locals: src: GUESS (confidence: low) (named from their use)
 char* MovementPathManagerArbiter::Construct_1411d5690() {
     SKD_FN(1411d5690);
-    Struct_140528cd0* a1 = (Struct_140528cd0*)this;  // src: GUESS (confidence: low) (read off the code: member Struct_140528cd0)
-    *(unsigned*)a1 = 0;
-    Struct_1411d5690_p* p = (Struct_1411d5690_p*)((Struct_1411d5690_a1*)a1)->unk08;
+    Struct_140528cd0* list = (Struct_140528cd0*)this;  // src: GUESS (confidence: low) (read off the code: member Struct_140528cd0)
+    *(unsigned*)list = 0;
+    Struct_1411d5690_p* p = (Struct_1411d5690_p*)((Struct_1411d5690_a1*)list)->unk08;
     p->unk00 = 0x80000000u;
     ((char* (*)(void* a))BSTArrayBase_ctor)(&p->unk18);
-    a1->unk28 = 0;
-    return (char*)a1;
+    list->unk28 = 0;
+    return (char*)list;
 }

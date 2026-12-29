@@ -170,6 +170,7 @@ __forceinline bool IsKindOf(long long* rtti, long long target) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long long* node /* src: GUESS (medium) */, int* statsOverride /* src: GUESS (medium) */, char forceRecurse /* src: GUESS (medium) */, long long parent /* src: GUESS (low) */) {
     int result = 0;  // src: GUESS (medium)
     int* stats = statsOverride;  // src: GUESS (medium)
@@ -184,22 +185,22 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
 
     base = (Struct_1402143a0_base*)(*(long long (**)(long long*))(*node + 0x18))(node);
     if (!base) {
-        Struct_1402143a0_v32* v32 = (Struct_1402143a0_v32*)(*(long long (**)(long long*))(*node + 0x38))(node);
-        long long* v33 = 0;
-        if (!v32) {
-            Opaque_1402143a0_v39* v39 = (Opaque_1402143a0_v39*)(*(long long (**)(long long*))(*node + 0x10))(node);
-            bool isT = IsKindOf((long long*)v39, NiLight_ms_RTTI);
-            long long* v41 = 0;
+        Struct_1402143a0_v32* skinObj = (Struct_1402143a0_v32*)(*(long long (**)(long long*))(*node + 0x38))(node);
+        long long* particleNode = 0;
+        if (!skinObj) {
+            Opaque_1402143a0_v39* lightBase = (Opaque_1402143a0_v39*)(*(long long (**)(long long*))(*node + 0x10))(node);
+            bool isT = IsKindOf((long long*)lightBase, NiLight_ms_RTTI);
+            long long* lightNode = 0;
             if (isT)
-                v41 = node;
-            if (v41 && g_pMainShadowSceneNode && ShadowSceneNode_FindLightRecord(g_pMainShadowSceneNode, v41))  // retail rdx = v41
+                lightNode = node;
+            if (lightNode && g_pMainShadowSceneNode && ShadowSceneNode_FindLightRecord(g_pMainShadowSceneNode, lightNode))  // retail rdx = lightNode
                 ++stats[0xC];
             goto tail;
         }
         ++stats[6];
-        long long* v34 = (long long*)v32->unk128;
-        if (!v34) {
-            for (long long* i = (long long*)v32->unk30; i; i = (long long*)i[6]) {
+        long long* textureObj = (long long*)skinObj->unk128;
+        if (!textureObj) {
+            for (long long* i = (long long*)skinObj->unk30; i; i = (long long*)i[6]) {
                 if ((*(long long (**)(long long*))(*i + 0x28))(i))
                     break;
             }
@@ -208,7 +209,7 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
         {
             TextureUse tu;
             tu.vt = BGSSceneInfo_TextureUse_vftable;
-            (*(void (**)(long long*, TextureUse*))(*v34 + 0x198))(v34, &tu);
+            (*(void (**)(long long*, TextureUse*))(*textureObj + 0x198))(textureObj, &tu);
             bool hit = false;
             if (tu.res) {
                 Opaque_1402143a0_r* r = (Opaque_1402143a0_r*)(*(long long (**)(long long*))(*tu.res + 0x10))(tu.res);
@@ -216,27 +217,27 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
                     hit = true;
             }
             if (!hit) {
-                s64 flags = v34[7];
+                s64 flags = textureObj[7];
                 if ((flags & 0x4000000) == 0 && (flags & 0x8000000) == 0)
                     goto model;
             }
             ++stats[0xE];
         }
     model: {
-        Struct_1402143a0_v38* v38 = (Struct_1402143a0_v38*)(*(long long (**)(long long))(v32->unk00 + 0x48))((long long)v32);
-        if (v38) {
-            stats[7] += v38->unk158;
-            stats[9] += v38->unk15A * ((4 * (unsigned char)v38->unk148) & 0x3C);
+        Struct_1402143a0_v38* modelInfo = (Struct_1402143a0_v38*)(*(long long (**)(long long))(skinObj->unk00 + 0x48))((long long)skinObj);
+        if (modelInfo) {
+            stats[7] += modelInfo->unk158;
+            stats[9] += modelInfo->unk15A * ((4 * (unsigned char)modelInfo->unk148) & 0x3C);
         }
     }
     tail: {
-        Opaque_1402143a0_v42* v42 = (Opaque_1402143a0_v42*)(*(long long (**)(long long*))(*node + 0x10))(node);
-        bool isF = IsKindOf((long long*)v42, NiParticleSystem_ms_RTTI);
+        Opaque_1402143a0_v42* rttiObj = (Opaque_1402143a0_v42*)(*(long long (**)(long long*))(*node + 0x10))(node);
+        bool isF = IsKindOf((long long*)rttiObj, NiParticleSystem_ms_RTTI);
         if (isF)
-            v33 = node;
-        if (v33) {
+            particleNode = node;
+        if (particleNode) {
             ++stats[5];
-            stats[4] += *(unsigned short*)(v33[0x2B] + 0x12);
+            stats[4] += *(unsigned short*)(particleNode[0x2B] + 0x12);
         }
     }
         goto done;
@@ -251,23 +252,23 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
             return 0;
     }
     {
-        Opaque_1402143a0_v14* v14 = (Opaque_1402143a0_v14*)(*(long long (**)(long long))(base->unk00 + 0x10))((long long)base);
-        if (v14 && IsKindOf((long long*)v14, BSValueNode_ms_RTTI)) {
-            long long v15 = *(unsigned*)(((char*)NiDynamicCast(BSValueNode_ms_RTTI, (long long)base)) + 0x12C);
-            if ((int)v15 >= 0 && (int)v15 < *(unsigned short*)((long long)g_pTESDataHandler + 0xD32) && (int)v15 < g_Static_Shutdown_BSTArrayBase) {
-                long long v16 = 0x10 * v15;
-                stats[4] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x10);
-                stats[5] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x14);
-                stats[6] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x18);
-                stats[7] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x1C);
-                stats[8] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x20);
-                stats[9] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x24);
-                stats[0xA] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x28);
-                stats[0xB] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x2C);
-                stats[0xC] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x30);
-                stats[0xD] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x34);
-                stats[0xE] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x38);
-                stats[0xF] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * v16 + 0x3C);
+        Opaque_1402143a0_v14* valueBase = (Opaque_1402143a0_v14*)(*(long long (**)(long long))(base->unk00 + 0x10))((long long)base);
+        if (valueBase && IsKindOf((long long*)valueBase, BSValueNode_ms_RTTI)) {
+            long long slotNum = *(unsigned*)(((char*)NiDynamicCast(BSValueNode_ms_RTTI, (long long)base)) + 0x12C);
+            if ((int)slotNum >= 0 && (int)slotNum < *(unsigned short*)((long long)g_pTESDataHandler + 0xD32) && (int)slotNum < g_Static_Shutdown_BSTArrayBase) {
+                long long slotOffset = 0x10 * slotNum;
+                stats[4] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x10);
+                stats[5] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x14);
+                stats[6] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x18);
+                stats[7] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x1C);
+                stats[8] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x20);
+                stats[9] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x24);
+                stats[0xA] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x28);
+                stats[0xB] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x2C);
+                stats[0xC] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x30);
+                stats[0xD] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x34);
+                stats[0xE] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x38);
+                stats[0xF] += *(int*)(g_CollectNodeStatistics_BSTArrayHeapAllocator + 4 * slotOffset + 0x3C);
             }
         }
     }
@@ -279,34 +280,34 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
     extra = base->unkF8;
     if (extra) {
         _InterlockedIncrement((volatile long*)((long long)extra + 0x28));
-        TESObject* v20 = (TESObject*)extra->unk40;
-        if (!v20 || !v20->IsMarker()) {
+        TESObject* markerObj = (TESObject*)extra->unk40;
+        if (!markerObj || !markerObj->IsMarker()) {
             ++*stats;
             if (sub_1402e56b0(node)) {
                 ++stats[2];
-                Struct_1402143a0_v21* v21 = (Struct_1402143a0_v21*)&g_TESForm_InitializeWithItems_data;
-                int* v22 = &g_TESForm_InitializeWithItems_data;
-                while (*v22 != extra->unk40->unk14) {
-                    v22 = *(int**)((long long*)v22 + 1);
-                    if (!v22) {
+                Struct_1402143a0_v21* listHead = (Struct_1402143a0_v21*)&g_TESForm_InitializeWithItems_data;
+                int* probeNode = &g_TESForm_InitializeWithItems_data;
+                while (*probeNode != extra->unk40->unk14) {
+                    probeNode = *(int**)((long long*)probeNode + 1);
+                    if (!probeNode) {
                         ++stats[3];
                         int key = extra->unk40->unk14;
                         if (key) {
                             for (Struct_1402143a0_j* j = (Struct_1402143a0_j*)g_pListNode; j; j = j->unk08)
-                                v21 = (Struct_1402143a0_v21*)j;
-                            if (v21->unk00) {
+                                listHead = (Struct_1402143a0_v21*)j;
+                            if (listHead->unk00) {
                                 if (MemoryManager_Instance_uiinitFence != 2)
                                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                                 Struct_1402143a0_v21* node2 = (Struct_1402143a0_v21*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
                                 if (node2) {
                                     node2->unk00 = key;
                                     node2->unk08 = 0;
-                                    v21->unk08 = (long long)node2;
+                                    listHead->unk08 = (long long)node2;
                                 } else {
-                                    v21->unk08 = 0;
+                                    listHead->unk08 = 0;
                                 }
                             } else {
-                                v21->unk00 = key;
+                                listHead->unk00 = key;
                             }
                         }
                         break;
@@ -319,22 +320,22 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
                 ++stats[1];
                 flagged = 1;
             }
-            long long v26 = node[8];
-            if (v26) {
-                Struct_1402143a0_t* t = (Struct_1402143a0_t*)(*(long long (**)(long long))(*(long long*)v26 + 0x90))(v26);
+            long long colorRec = node[8];
+            if (colorRec) {
+                Struct_1402143a0_t* t = (Struct_1402143a0_t*)(*(long long (**)(long long))(*(long long*)colorRec + 0x90))(colorRec);
                 if (t) {
                     Struct_1402143a0_u* u = t->unk20;
-                    long long v28 = 0;
+                    long long ptrVal = 0;
                     if (u) {
                         u = u->unk10;
-                        long long* v27 = (long long*)&u->unk20;
+                        long long* slotPtr = (long long*)&u->unk20;
                         if (!u)
-                            v27 = 0;
-                        if (v27)
-                            v28 = *v27;
+                            slotPtr = 0;
+                        if (slotPtr)
+                            ptrVal = *slotPtr;
                     }
-                    if (v28)
-                        stats[0xF] += sub_140215c20(v28);
+                    if (ptrVal)
+                        stats[0xF] += sub_140215c20(ptrVal);
                 }
             }
         }

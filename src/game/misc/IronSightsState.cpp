@@ -85,6 +85,7 @@ struct Vec3 {
 }
 
 // sub_1408f7700  name: IronSightsState::Update  // src: LE_MAP (?Update@IronSightsState@@UAEXAAV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0x3 of IronSightsState)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1408f7700: update ref-counted object transform from quaternion + position
 void IronSightsState::Update() {
     SKD_FN(1408f7700);
@@ -99,18 +100,18 @@ void IronSightsState::Update() {
 
     RefPtr sp;
     if (this->camera->GetCameraRoot((NiNode**)&sp.p)) {
-        float x2 = q.x * 2.0f;
-        float y2 = q.y * 2.0f;
-        float z2 = q.z * 2.0f;
-        float wx = q.w * x2;
-        float wy = q.w * y2;
-        float wz = q.w * z2;
-        float xx = q.x * x2;
-        float xy = q.x * y2;
-        float xz = q.x * z2;
-        float yy = q.y * y2;
-        float yz = q.y * z2;
-        float zz = q.z * z2;
+        float twiceX = q.x * 2.0f;
+        float twiceY = q.y * 2.0f;
+        float twiceZ = q.z * 2.0f;
+        float wx = q.w * twiceX;
+        float wy = q.w * twiceY;
+        float wz = q.w * twiceZ;
+        float xx = q.x * twiceX;
+        float xy = q.x * twiceY;
+        float xz = q.x * twiceZ;
+        float yy = q.y * twiceY;
+        float yz = q.y * twiceZ;
+        float zz = q.z * twiceZ;
 
         NiMatrix3 mat;
         mat.entry[0][0] = 1.0f - (zz + yy);
@@ -163,14 +164,14 @@ void IronSightsState::GetRotation_1408f7970(float* object /* src: GUESS (low) */
 
 // sub_1408f79a0  name: IronSightsState::GetTranslation  // src: LE_MAP (?GetTranslation@IronSightsState@@UBEXAAVNiPoint3@@@Z, matched by vtable slot 0x5 of IronSightsState)
 // Copies a 3-component vector from sub-object +0xA0 (or default global vector if null) into out.
-void IronSightsState::GetTranslation_1408f79a0(float* a2) {
+void IronSightsState::GetTranslation_1408f79a0(float* outTranslation /* src: GUESS (medium) */) {
     SKD_FN(1408f79a0);
     Struct_1408f79a0_p* p = (Struct_1408f79a0_p*)(*(char**)&this->cameraObject);
     if (p) {
-        *(Vec3*)a2 = *(const Vec3*)p->unkA0;
+        *(Vec3*)outTranslation = *(const Vec3*)p->unkA0;
     } else {
-        a2[0] = NiPoint3_ZERO;
-        a2[1] = g_HighProcessData_ctor_float;
-        a2[2] = g_HighProcessData_ctor_float_2;
+        outTranslation[0] = NiPoint3_ZERO;
+        outTranslation[1] = g_HighProcessData_ctor_float;
+        outTranslation[2] = g_HighProcessData_ctor_float_2;
     }
 }

@@ -237,9 +237,9 @@ bool NiPSysDragFieldModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB */
 
 // sub_140fabab0  name: NiPSysDragFieldModifier::NiPSysDragFieldModifier  // src: GUESS (confidence: high) (forwards to NiPSysFieldModifier base ctor, then sets vtable and copies fields into the object)
 // sub_140fabab0: NiPSysDragFieldModifier-style ctor; forwards to base init, sets vtable, copies 3 dwords from src.
-NiPSysDragFieldModifier* NiPSysDragFieldModifier::Construct_140fabab0(const char* name /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */, float arg7 /* src: GUESS (low) */, char flag50 /* src: GUESS (low) */, unsigned int* src /* src: GUESS (medium) */) {
+NiPSysDragFieldModifier* NiPSysDragFieldModifier::Construct_140fabab0(const char* name /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, float magnitude /* src: GUESS (low) */, float attenuation /* src: GUESS (low) */, char useMaxDistance /* src: GUESS (low) */, float maxDistance /* src: GUESS (low) */, char flag50 /* src: GUESS (low) */, unsigned int* src /* src: GUESS (medium) */) {
     SKD_FN(140fabab0);
-    NiPSysFieldModifier_ctor_c1110(this, name, arg3, arg4, arg5, arg6, arg7);
+    NiPSysFieldModifier_ctor_c1110(this, name, arg3, magnitude, attenuation, useMaxDistance, maxDistance);
     // Vtable is overwritten after the base ctor runs.
     (*(void**)this) = NiPSysDragFieldModifier_vftable;
     this->useDirection = flag50;
@@ -502,6 +502,7 @@ unsigned long long NiPSysDragFieldModifier::CopyMembers_140fab800(NiPSysDragFiel
 }
 
 // sub_140fab9d0  name: NiPSysDragFieldModifier::CreateObject  // src: FO4_PDB (NiPSysDragFieldModifier::CreateObject, obj order: same position between paired neighbours, sim 0.72)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Allocates and constructs NiPSysDragFieldModifier (0x60 bytes) under a TLS tag scope; returns it or nullptr.
 // static
 NiPSysDragFieldModifier* NiPSysDragFieldModifier::CreateObject() {
@@ -511,19 +512,19 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier::CreateObject() {
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiPSysDragFieldModifier* p = (NiPSysDragFieldModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60ULL, 0u, false);
-    Struct_140fab9d0_v3* v3;
+    Struct_140fab9d0_v3* modifier;
     if (p) {
         p->Construct_140fc12a0();
-        v3 = (Struct_140fab9d0_v3*)p;
-        v3->unk00 = NiPSysDragFieldModifier_vftable;
-        ((unsigned char*)v3)[0x50] = 0;
-        v3->unk54 = NiPoint3_ZERO;
-        v3->unk58 = g_HighProcessData_ctor_float;
-        v3->unk5C = g_HighProcessData_ctor_float_2;
+        modifier = (Struct_140fab9d0_v3*)p;
+        modifier->unk00 = NiPSysDragFieldModifier_vftable;
+        ((unsigned char*)modifier)[0x50] = 0;
+        modifier->unk54 = NiPoint3_ZERO;
+        modifier->unk58 = g_HighProcessData_ctor_float;
+        modifier->unk5C = g_HighProcessData_ctor_float_2;
     } else {
-        v3 = nullptr;
+        modifier = nullptr;
     }
-    return (NiPSysDragFieldModifier*)v3;
+    return (NiPSysDragFieldModifier*)modifier;
 }
 
 // sub_140fac590  name: NiPSysDragFieldModifier::Create  // src: GUESS (confidence: medium) (allocates 0x60-byte object via MemoryManager, calls base ctor, sets vtable and default floats)

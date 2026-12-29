@@ -455,6 +455,7 @@ void* BSOcclusionBox::Construct_140fe5e90(int* posA /* src: GUESS (low) */, int*
 }
 
 // sub_140fe6d90  name: BSOcclusionBox::WithinFrustum  // src: LE_MAP (?WithinFrustum@BSOcclusionBox@@QAE_NABVNiCamera@@ABVNiFrustumPlanes@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fe6d90 -- oriented-box vs view-frustum visibility test. `self` holds the frustum (its 8 corner points at +0x134,
 // the view basis at +0x1c.. and half extents at +0x48/+0x4c/+0x50), `fr` the six clip planes (mask at +0x60), `obj` the
 // oriented box/pyramid (centre +0xa0, axes +0x7c.., extents +0x154/+0x158, near/far +0x160/+0x164).
@@ -502,19 +503,19 @@ bool BSOcclusionBox::WithinFrustum(NiCamera* obj /* src: GUESS (medium) */, char
         bit = bit * 2;
     } while (i < 6);
     if (!ok) return ok;
-    float e0 = obj->viewFrustum.fNear;  // src: GUESS (medium)
-    float e1 = obj->viewFrustum.fFar;  // src: GUESS (medium)
+    float nearDistance = obj->viewFrustum.fNear;  // src: GUESS (medium)
+    float farDistance = obj->viewFrustum.fFar;  // src: GUESS (medium)
     float cx = obj->world.translate.x - this->translation.x;  // src: GUESS (medium)
     float cy = obj->world.translate.y - this->translation.y;  // src: GUESS (medium)
     float cz = obj->world.translate.z - this->translation.z;  // src: GUESS (medium)
-    float h0 = obj->viewFrustum.fTop;  // src: GUESS (low)
-    float h1 = obj->viewFrustum.fRight;  // src: GUESS (low)
-    float Bx = h0 * obj->world.rotate.entry[0][1];  // src: GUESS (low)
-    float By = h0 * obj->world.rotate.entry[1][1];  // src: GUESS (low)
-    float Bz = h0 * obj->world.rotate.entry[2][1];  // src: GUESS (low)
-    float Cx = h1 * obj->world.rotate.entry[0][2];  // src: GUESS (low)
-    float Cy = h1 * obj->world.rotate.entry[1][2];  // src: GUESS (low)
-    float Cz = h1 * obj->world.rotate.entry[2][2];  // src: GUESS (low)
+    float topExtent = obj->viewFrustum.fTop;  // src: GUESS (low)
+    float rightExtent = obj->viewFrustum.fRight;  // src: GUESS (low)
+    float Bx = topExtent * obj->world.rotate.entry[0][1];  // src: GUESS (low)
+    float By = topExtent * obj->world.rotate.entry[1][1];  // src: GUESS (low)
+    float Bz = topExtent * obj->world.rotate.entry[2][1];  // src: GUESS (low)
+    float Cx = rightExtent * obj->world.rotate.entry[0][2];  // src: GUESS (low)
+    float Cy = rightExtent * obj->world.rotate.entry[1][2];  // src: GUESS (low)
+    float Cz = rightExtent * obj->world.rotate.entry[2][2];  // src: GUESS (low)
     float Ax = obj->world.rotate.entry[0][0];  // src: GUESS (low)
     float Ay = obj->world.rotate.entry[1][0];  // src: GUESS (low)
     float Az = obj->world.rotate.entry[2][0];  // src: GUESS (low)
@@ -522,7 +523,7 @@ bool BSOcclusionBox::WithinFrustum(NiCamera* obj /* src: GUESS (medium) */, char
     float minY = 3.4028234e+38f, maxY = -3.4028234e+38f;  // src: GUESS (medium)
     float minZ = 3.4028234e+38f, maxZ = -3.4028234e+38f;  // src: GUESS (medium)
     for (int ei = 0; ei < 2; ++ei) {  // src: GUESS (medium)
-        float e = ei == 0 ? e1 : e0;  // src: GUESS (low)
+        float e = ei == 0 ? farDistance : nearDistance;  // src: GUESS (low)
         for (int k = 0; k < 4; ++k) {  // src: GUESS (medium)
             float sB = (k & 1) ? 1.0f : -1.0f;  // src: GUESS (low)
             float sC = (k & 2) ? 1.0f : -1.0f;  // src: GUESS (low)
@@ -540,15 +541,16 @@ bool BSOcclusionBox::WithinFrustum(NiCamera* obj /* src: GUESS (medium) */, char
             if (maxZ <= Z) maxZ = Z;
         }
     }
-    float x0 = this->size.x;  // src: GUESS (medium)
-    float y0 = this->size.y;  // src: GUESS (medium)
-    float z0 = this->size.z;  // src: GUESS (medium)
+    float halfSizeX = this->size.x;  // src: GUESS (medium)
+    float halfSizeY = this->size.y;  // src: GUESS (medium)
+    float halfSizeZ = this->size.z;  // src: GUESS (medium)
     // AABB of projected box vs half extents
-    if (x0 < minX || maxX < -x0 || y0 < minY || maxY < -y0 || z0 < minZ || maxZ < -z0) return false;
+    if (halfSizeX < minX || maxX < -halfSizeX || halfSizeY < minY || maxY < -halfSizeY || halfSizeZ < minZ || maxZ < -halfSizeZ) return false;
     return ok;
 }
 
 // sub_140fe7840  name: BSOcclusionBox::UpdateForViewPlanes  // src: LE_MAP (?UpdateForViewPlanes@BSOcclusionBox@@QAE_NABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fe7840 -- portal-vs-frustum visibility update. Takes the portal's 8 box corners (param_1+0x134, 3 floats each) relative to the camera point `cam`,
 // classifies the portal polygon's vertices (index list @+0x1c4, count @+0x1e4) against the active frustum planes (global plane array 14332de60, mask 14332dec0),
 // clips polygon edges against the other planes to decide which edge bits (word @ (i/6)*0x70+0xb4, bit i%6) stay visible, then for each of the 6 box faces
@@ -599,17 +601,17 @@ bool BSOcclusionBox::UpdateForViewPlanes(float* cam) {
                     unsigned diff = oc[j] ^ oc[i - 1];
                     bool inside = true;
                     if (diff != 0) {
-                        unsigned k0 = idxs[i - 1], k1 = idxs[j];
-                        float x0 = v[k0 * 3], y0 = v[k0 * 3 + 1], z0 = v[k0 * 3 + 2];
+                        unsigned firstVertex = idxs[i - 1], k1 = idxs[j];
+                        float startX = v[firstVertex * 3], y0 = v[firstVertex * 3 + 1], z0 = v[firstVertex * 3 + 2];
                         inside = false;
                         unsigned bitp = 1;
                         for (unsigned q = 0; q < 6 && !inside; q++, bitp <<= 1) {
                             if ((bitp & g_InitStaticTableAndMasks_qword) != 0 && (diff & bitp) != 0) {
                                 float* pl = &BSOcclusionShape_kAdjustedViewPlanes[q * 4];
                                 float nx = pl[0], ny = pl[1], nz = pl[2], d = pl[3];
-                                float den = (v[k1 * 3] - x0) * nx + (v[k1 * 3 + 1] - y0) * ny + (v[k1 * 3 + 2] - z0) * nz;
+                                float den = (v[k1 * 3] - startX) * nx + (v[k1 * 3 + 1] - y0) * ny + (v[k1 * 3 + 2] - z0) * nz;
                                 if (den != 0.0f) {
-                                    float t = ((ny * d - y0) * ny + (nx * d - x0) * nx + (nz * d - z0) * nz) / den;
+                                    float t = ((ny * d - y0) * ny + (nx * d - startX) * nx + (nz * d - z0) * nz) / den;
                                     if (t < 0.0f || 1.0f < t) {
                                         inside = false;
                                     } else {
@@ -617,7 +619,7 @@ bool BSOcclusionBox::UpdateForViewPlanes(float* cam) {
                                         for (unsigned r = 0, rb = 1; r < 6 && inside; r++, rb <<= 1) {
                                             float* pr = &BSOcclusionShape_kAdjustedViewPlanes[r * 4];
                                             if ((rb & g_InitStaticTableAndMasks_qword) != 0 && r != q &&
-                                                !((((v[k1 * 3 + 1] - y0) * t + y0) * pr[1] + ((v[k1 * 3] - x0) * t + x0) * pr[0] +
+                                                !((((v[k1 * 3 + 1] - y0) * t + y0) * pr[1] + ((v[k1 * 3] - startX) * t + startX) * pr[0] +
                                                    ((v[k1 * 3 + 2] - z0) * t + z0) * pr[2]) -
                                                       pr[3] >=
                                                   0.0f))
@@ -649,12 +651,12 @@ bool BSOcclusionBox::UpdateForViewPlanes(float* cam) {
         int id = faces[f];
         if (id != -1) {
             float q[12];
-            unsigned k0 = t[-1], k1 = t[0], k2 = t[1], k3 = t[4];
-            q[0] = v[k0 * 3];
-            q[2] = v[k0 * 3 + 2];
+            unsigned firstVertex = t[-1], k1 = t[0], k2 = t[1], k3 = t[4];
+            q[0] = v[firstVertex * 3];
+            q[2] = v[firstVertex * 3 + 2];
             q[3] = v[k1 * 3];
             q[5] = v[k1 * 3 + 2];
-            q[1] = v[k0 * 3 + 1];
+            q[1] = v[firstVertex * 3 + 1];
             q[6] = v[k2 * 3];
             q[4] = v[k1 * 3 + 1];
             q[8] = v[k2 * 3 + 2];

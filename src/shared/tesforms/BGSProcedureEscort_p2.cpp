@@ -13,13 +13,13 @@ extern "C" void* DAT_1431df300;
 
 // sub_140467090  name: BGSProcedureEscort::CreateFollower  // src: FO4_PDB (BGSProcedureEscort::CreateFollower, Diaphora partial match (Local affinity, ratio 0.789), agrees with candidate rank 1)
 // sub_140467090: if obj != DAT_1431df300 { if (sub_140679460(obj,0)) obj->vfunc[0x6F0](); else sub_1406816a0(obj,...); }
-void BGSProcedureEscort::CreateFollower(Actor* obj /* src: GUESS (medium) */, TESForm* arg3 /* src: GUESS (low) */, BGSPackageDataLocation* arg4 /* src: GUESS (low) */, TESPackage* arg5 /* src: GUESS (low) */, float floatArg0 /* src: GUESS (low) */, float floatArg1 /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
+void BGSProcedureEscort::CreateFollower(Actor* obj /* src: GUESS (medium) */, TESForm* leader /* src: GUESS (low) */, BGSPackageDataLocation* packageLocation /* src: GUESS (low) */, TESPackage* package /* src: GUESS (low) */, float floatArg0 /* src: GUESS (low) */, float floatArg1 /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(140467090);
     // Skip the call when obj is the sentinel object DAT_1431df300.
     if ((void*)obj != TESObjectREFR_pPlayerRefr) {
         if (Actor_IsInSittingSleepingState(obj, 0))
             obj->InitiateGetUpPackage();
         else
-            Actor_InitiateEscortFollowerPackage(obj, arg3, arg4, arg5, floatArg0, floatArg1, flag, false);
+            Actor_InitiateEscortFollowerPackage(obj, leader, packageLocation, package, floatArg0, floatArg1, flag, false);
     }
 }

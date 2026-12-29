@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct ActionPoints {
-    static SKD_METHOD unsigned int GetAttackAction(int a1); // sub_140441710
+    static SKD_METHOD unsigned int GetAttackAction(int weaponType /* src: GUESS (medium) */); // sub_140441710
 };

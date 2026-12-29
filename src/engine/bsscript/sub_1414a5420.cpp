@@ -314,6 +314,7 @@ __forceinline unsigned short ReadCount(char* L, unsigned char& ok, const char* m
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, CompiledScriptObjectTemplate* out) {
     unsigned char ok = 1;
     char bufDupVar[0x400];
@@ -366,7 +367,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
     VarTab vars(nVars);
     {
         unsigned short i = 0;
-        unsigned long long d1, d2;
+        unsigned long long varSlot, d2;
         if (ok) {
             do {
                 if (i >= nVars) break;
@@ -394,7 +395,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                             {
                                 VarEntry ve(&vtype);
                                 ve.flags = flags;
-                                ins = BSTScatterTable_Insert_a7560(&vars, &vname, &ve, &d1);
+                                ins = BSTScatterTable_Insert_a7560(&vars, &vname, &ve, &varSlot);
                             }
                             if (!ins) {
                                 crt_sprintf_s_18990(bufDupVar, 0x400, str_DuplicateVariableSInObjectS, vname.h, (const char*)out->name);
@@ -467,7 +468,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
     {
         unsigned short i = 0;
         u64 d4;
-        u64 d5;
+        u64 stateSlot;
         if (ok) {
             do {
                 if (i >= nStates) break;
@@ -520,7 +521,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                             stSlot = st;
                             out->functionCount += inst.t.cap - inst.t.freeCnt;
                             SwapTab(&inst.t, (clib::BSTScatterTableBody*)&st->unk08);
-                            BSTScatterTable_Insert_a7900(&states, &sname, &stSlot, &d5);
+                            BSTScatterTable_Insert_a7900(&states, &sname, &stSlot, &stateSlot);
                         }
                     }
                 } else {

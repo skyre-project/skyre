@@ -37,6 +37,7 @@ void Setting::Destroy() {
 }
 
 // sub_140fc2390  name: Setting::operator=  // src: FO4_PDB (Setting::operator=, tufill sim 0.94)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140fc2390: set a1->+8 from a2 (in-place or via pool alloc), rebuilding the a1->+0x10 string when needed.
 Setting* Setting::SetString(const char* value /* src: GUESS (medium) */) {
     SKD_FN(140fc2390);
@@ -51,7 +52,7 @@ Setting* Setting::SetString(const char* value /* src: GUESS (medium) */) {
     char* dst;  // src: GUESS (medium)
     long long delta;  // src: GUESS (low)
     char ch;  // src: GUESS (low)
-    char ch2;  // src: GUESS (low)
+    char nextChar;  // src: GUESS (low)
     char* prev;  // src: GUESS (medium)
     oldStr = self->name;
     src = value;
@@ -77,9 +78,9 @@ Setting* Setting::SetString(const char* value /* src: GUESS (medium) */) {
             while (curStr[dstLen]);
             if (srcSize <= dstLen + 1) {
                 do {
-                    ch2 = *src++;
-                    *curStr++ = ch2;
-                } while (ch2);
+                    nextChar = *src++;
+                    *curStr++ = nextChar;
+                } while (nextChar);
             } else {
             LABEL_17:
                 // Otherwise allocate one block holding the new value plus the old owner string.

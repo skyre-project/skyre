@@ -112,6 +112,7 @@ inline float& F(char* b, int o) { return *(float*)(b + o); }
 typedef void (*VDtor)(char*, unsigned);
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self* self, StatsMenu* menu /* src: GUESS (medium) */, u64 dir2D /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */, float* axis /* src: GUESS (medium) */, Opaque_140981670_mat* mat /* src: GUESS (medium) */,
                                                           Struct_140981670_star* star /* src: GUESS (medium) */, unsigned int a8 /* src: GUESS (low) */, char a9 /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: menu -> StatsMenu)
     self->unk08 = (char*)menu;
@@ -140,33 +141,33 @@ extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self*
     *(unsigned int*)&self->unk20 = 0;
     float y = ((_A0xd9af04ff__StatsStarSelector*)self)->directionY;  // src: GUESS (medium)
     float x = *(float*)&self->unk28;  // src: GUESS (medium)
-    float d0 = hi * ((Struct_140981670_unk5C_b*)self->unk5C)->unk04 + lo * ((Struct_140981670_unk5C_b*)self->unk5C)->unk08;  // src: GUESS (medium)
-    float d2 = x * ((Struct_140981670_unk5C_b*)self->unk5C)->unk20 + y * ((Struct_140981670_unk5C_b*)self->unk5C)->unk1C;  // src: GUESS (medium)
-    float d1 = x * ((Struct_140981670_unk5C_b*)self->unk5C)->unk14 + y * ((clib::NiMatrix3*)self->unk5C)->entry[1][1];  // src: GUESS (medium)
-    *(float*)&self->unk20 = d0;
-    *(float*)&self->unk28 = d2;
-    ((_A0xd9af04ff__StatsStarSelector*)self)->directionY = d1;
+    float dirX = hi * ((Struct_140981670_unk5C_b*)self->unk5C)->unk04 + lo * ((Struct_140981670_unk5C_b*)self->unk5C)->unk08;  // src: GUESS (medium)
+    float dirZ = x * ((Struct_140981670_unk5C_b*)self->unk5C)->unk20 + y * ((Struct_140981670_unk5C_b*)self->unk5C)->unk1C;  // src: GUESS (medium)
+    float dirY = x * ((Struct_140981670_unk5C_b*)self->unk5C)->unk14 + y * ((clib::NiMatrix3*)self->unk5C)->entry[1][1];  // src: GUESS (medium)
+    *(float*)&self->unk20 = dirX;
+    *(float*)&self->unk28 = dirZ;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->directionY = dirY;
     NiPoint3_Unitize((NiPoint3*)&self->unk20);
 
     ((_A0xd9af04ff__StatsStarSelector*)self)->unk38 = axis[1] * axis[1] + axis[2] * axis[2];
     ((_A0xd9af04ff__StatsStarSelector*)self)->unk40 = -(axis[0] * axis[2]);
     ((_A0xd9af04ff__StatsStarSelector*)self)->unk3C = -(axis[0] * axis[1]);
-    float b2 = axis[2], b0 = axis[0], b1 = axis[1];  // src: GUESS (medium)
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk44 = -(b0 * b1);
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk4C = -(b1 * b2);
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk48 = b0 * b0 + b2 * b2;
-    float c0 = axis[0], c1 = axis[1];  // src: GUESS (medium)
-    float m50 = -(c0 * axis[2]);  // src: GUESS (medium)
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk50 = m50;
-    float m54 = -(c1 * axis[2]);  // src: GUESS (medium)
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk54 = m54;
-    float m58 = c0 * c0 + c1 * c1;  // src: GUESS (medium)
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk58 = m58;
+    float normalZ = axis[2], b0 = axis[0], normalY = axis[1];  // src: GUESS (medium)
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk44 = -(b0 * normalY);
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk4C = -(normalY * normalZ);
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk48 = b0 * b0 + normalZ * normalZ;
+    float xPart = axis[0], yPart = axis[1];  // src: GUESS (medium)
+    float xzTerm = -(xPart * axis[2]);  // src: GUESS (medium)
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk50 = xzTerm;
+    float yzTerm = -(yPart * axis[2]);  // src: GUESS (medium)
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk54 = yzTerm;
+    float xySquared = xPart * xPart + yPart * yPart;  // src: GUESS (medium)
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk58 = xySquared;
     char* s = (char*)star->unk00;  // src: GUESS (medium)
-    float p1 = pos[1], p0 = pos[0], p2 = pos[2];  // src: GUESS (medium)
-    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.x = (p1 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk3C + p0 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk38) + p2 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk40;
-    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.y = (p0 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk44 + p1 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk48) + p2 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk4C;
-    *(float*)&self->unk34 = (p0 * m50 + p1 * m54) + p2 * m58;
+    float anchorY = pos[1], p0 = pos[0], p2 = pos[2];  // src: GUESS (medium)
+    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.x = (anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->unk3C + p0 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk38) + p2 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk40;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.y = (p0 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk44 + anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->unk48) + p2 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk4C;
+    *(float*)&self->unk34 = (p0 * xzTerm + anchorY * yzTerm) + p2 * xySquared;
     if (s && _InterlockedExchangeAdd((volatile long*)&((Struct_140981670_s_b*)s)->unk20[0], -1) == 1)
         ((PolymorphicObject*)s)->DeletingDtor(1);
     return (_A0xd9af04ff__StatsStarSelector*)self;

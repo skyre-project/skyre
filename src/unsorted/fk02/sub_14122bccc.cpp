@@ -5,6 +5,6 @@
 struct MovementHandlerAgentAngleGain;
 extern "C" MovementHandlerAgentAngleGain* MovementHandlerAgentAngleGain_dtor(void* a1, char a2);  // 14122bce0
 
-extern "C" MovementHandlerAgentAngleGain* sub_14122bccc(IMovementHandlerAgent* a1, char a2) {
-    return MovementHandlerAgentAngleGain_dtor((char*)a1 - 0x18, a2);
+extern "C" MovementHandlerAgentAngleGain* sub_14122bccc(IMovementHandlerAgent* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementHandlerAgentAngleGain_dtor((char*)subobject - 0x18, deleteFlags);
 }

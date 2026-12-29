@@ -4,6 +4,6 @@ struct Opaque_141125e38_a1;
 
 extern "C" void* hkCpuWorldLinearCastCollector_dtor(void* a1, char a2);  // 141125e80
 
-extern "C" void* sub_141125e38(Opaque_141125e38_a1* a1, char a2) {
-    return hkCpuWorldLinearCastCollector_dtor((char*)a1 - 0x10, a2);
+extern "C" void* sub_141125e38(Opaque_141125e38_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkCpuWorldLinearCastCollector_dtor((char*)subobject - 0x10, deleteFlags);
 }

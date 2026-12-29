@@ -257,13 +257,13 @@ void InventoryChanges::SetFavorite(InventoryEntryData* src__p, void* obj /* src:
 
 // sub_14023f770  name: InventoryChanges::CompletelyRemoveWornItem  // src: LE_MAP (?CompletelyRemoveWornItem@InventoryChanges@@AAEXPAVItemChange@@PAVTESObjectREFR@@AA_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 6.0)
 // sub_14023f770: two-pass search over a2's list for a matching entry, then dispatch via sub_140232330/sub_140721270/sub_14098dea0.
-void InventoryChanges::CompletelyRemoveWornItem(void* list__p, Actor* a3 /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */) {
+void InventoryChanges::CompletelyRemoveWornItem(void* list__p, Actor* wearer /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */) {
     SKD_FN(14023f770);
     Struct_14023f770_list* list /* src: GUESS (medium) */ = (Struct_14023f770_list*)list__p;
-    Actor* target = 0;  // src: GUESS (medium) (only set when a3 has type byte 0x3e)
+    Actor* target = 0;  // src: GUESS (medium) (only set when wearer has type byte 0x3e)
     *outFlag = 0;
-    if (a3 && (char)a3->formType == 0x3e)
-        target = a3;
+    if (wearer && (char)wearer->formType == 0x3e)
+        target = wearer;
     for (unsigned i = 0; i < 2; ++i) {
         if (*outFlag)
             break;

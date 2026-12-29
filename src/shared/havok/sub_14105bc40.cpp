@@ -11,10 +11,10 @@ struct Struct_14105bc40_self {
 };
 static_assert(sizeof(Struct_14105bc40_self) == 0x18, "Struct_14105bc40_self layout");
 }
-extern "C" int sub_14105bc40(Struct_14105bc40_self* self /* src: GUESS (medium) */, long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */) {
+extern "C" int sub_14105bc40(Struct_14105bc40_self* self /* src: GUESS (medium) */, long long object /* src: GUESS (low) */, long long context /* src: GUESS (low) */) {
     int flag = 1;  // src: GUESS (low)
     // Callee receives &flag plus a count of 1; its result is accumulated into self+0x8.
-    int result = (((int (*)(void*, long long, long long, int*, int))self->unk10))(self, arg2, arg3, &flag, 1);  // src: GUESS (medium)
+    int result = (((int (*)(void*, long long, long long, int*, int))self->unk10))(self, object, context, &flag, 1);  // src: GUESS (medium)
     self->unk08 += result;
     return result;
 }

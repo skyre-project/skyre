@@ -17,11 +17,12 @@ IMemoryHeap* IMemoryHeap::DeletingDtor(unsigned int flags) {
 }
 
 // sub_140cebe40  name: IMemoryHeap::DeallocateAlignImpl  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of IMemoryStore; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: low) (named from their use)
 void IMemoryHeap::DeallocateAlignImpl_140cebe40(char* b) {
     SKD_FN(140cebe40);
     char* a = (char*)this;
-    char* t1 = *(char**)(a);
-    char* t2 = *(char**)(b);
-    ((void (*)(char*, char*, unsigned long long))((const MemoryStoreAligned_vtbl*)t1)->Slot_09)(a, t2, (unsigned long long)(0));  // class: GUESS (confidence: low) (placeholder: class not known)
+    char* storeVtbl = *(char**)(a);
+    char* blockPtr = *(char**)(b);
+    ((void (*)(char*, char*, unsigned long long))((const MemoryStoreAligned_vtbl*)storeVtbl)->Slot_09)(a, blockPtr, (unsigned long long)(0));  // class: GUESS (confidence: low) (placeholder: class not known)
     return;
 }

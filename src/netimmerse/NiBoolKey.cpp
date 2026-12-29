@@ -47,7 +47,7 @@ int NiBoolKey::SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, void
 // sub_140f8ffb0  name: NiBoolKey::GenInterpDefault  // src: FO4_PDB (NiBoolKey::GenInterpDefault, exact hash of the masked bytes, unique on both sides)
 // Float-keyed table lookup with bounds fast-paths; falls back to sub_140f8fe00 for interior keys.
 // static
-__int64 NiBoolKey::GenInterpDefault(float key /* src: GUESS (medium) */, FloatKeyTableEntry* table /* src: GUESS (medium) */, unsigned int a3, unsigned int count /* src: GUESS (medium) */, unsigned char stride /* src: GUESS (low) */) {
+__int64 NiBoolKey::GenInterpDefault(float key /* src: GUESS (medium) */, FloatKeyTableEntry* table /* src: GUESS (medium) */, unsigned int lookupHint /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */, unsigned char stride /* src: GUESS (low) */) {
     SKD_FN(140f8ffb0);
     // Empty table: return the global default value.
     if (!count)
@@ -60,7 +60,7 @@ __int64 NiBoolKey::GenInterpDefault(float key /* src: GUESS (medium) */, FloatKe
     if (key > *(float*)((char*)table + lastOffset))
         return *(unsigned char*)((char*)table + lastOffset + 4);
     int searchState /* src: GUESS (low) */ = 0;
-    return NiBoolKey_GenInterp(key, table, a3, count, &searchState, stride);
+    return NiBoolKey_GenInterp(key, table, lookupHint, count, &searchState, stride);
 }
 
 // sub_140f8fdc0  name: NiBoolKey::Equal  // src: FO4_PDB (order: between 140f8e6a0 and 140f8fe00; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 59, here 57)

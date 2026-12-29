@@ -158,7 +158,7 @@ struct TESPackage : public TESForm {
     SKD_METHOD bool GetShouldReserveTarget();           // sub_14049d1c0
     SKD_METHOD char Revert(BGSLoadGameBuffer* buf /* src: GUESS (low) */);           // sub_14049d7a0
     SKD_METHOD unsigned long InitializeChosenPackage(Actor* actor /* src: GUESS (medium) */, Opaque_14049db00_unk3* unk3 /* src: GUESS (low) */, Opaque_14049db00_unk4* unk4 /* src: GUESS (low) */); // sub_14049db00
-    SKD_METHOD TESPackage* DeletingDtor(unsigned int a2);       // sub_14049e890
+    SKD_METHOD TESPackage* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14049e890
     SKD_METHOD bool MatchesLinkedForm(long long candidate /* src: GUESS (medium) */); // sub_1402f05b0
     SKD_METHOD unsigned char CopyAllFlags(TESPackage* src /* src: GUESS (high) */);     // sub_140496fb0
     SKD_METHOD void SetPackageSchedule(void* value__p); // sub_140498390
@@ -177,7 +177,7 @@ struct TESPackage : public TESForm {
     SKD_METHOD TESPackageData* GetOrCreateData_140499b30(); // sub_140499b30
     SKD_METHOD TESPackageData* GetOrCreateData_140499ba0(); // sub_140499ba0
     SKD_METHOD TESObjectREFR* ComputeInitialTarget(TESObjectREFR* resultRef /* src: GUESS (low) */); // sub_140499c30
-    SKD_METHOD TESWorldSpace* GetLocationWorld(Actor* target /* src: GUESS (medium) */, long long param_3, long long param_4);    // sub_140499cf0
+    SKD_METHOD TESWorldSpace* GetLocationWorld(Actor* target /* src: GUESS (medium) */, long long extraFirst /* src: GUESS (medium) */, long long extraSecond /* src: GUESS (medium) */);    // sub_140499cf0
     SKD_METHOD TESObjectCELL* GetLocationCell(Actor* target /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */);        // sub_140499f50
     SKD_METHOD unsigned* GetLocationCoord(unsigned* outPos /* src: GUESS (high) */, long long* target /* src: GUESS (medium) */, Struct_1407ba090* extra /* src: GUESS (low) */);    // sub_14049a190
     SKD_METHOD long long GetLocationRadius(Actor* target /* src: GUESS (low) */); // sub_14049a4b0
@@ -215,7 +215,7 @@ struct TESPackage : public TESForm {
     SKD_METHOD int QInterruptOverrideType();            // sub_140498840
     SKD_METHOD void SetInterruptOverrideType(unsigned char b); // sub_140498850
     SKD_METHOD unsigned int QMaxSpeed();                // sub_140498860
-    SKD_METHOD void* GetSecondLocationCell(Actor* a2);  // sub_14049aa90
+    SKD_METHOD void* GetSecondLocationCell(Actor* queryPerson /* src: GUESS (medium) */);  // sub_14049aa90
     SKD_METHOD TESPackageData* GetUseWeaponPackageData(); // sub_14049b340
     SKD_METHOD void* GetPatrolPackageData();            // sub_14049b360
     SKD_METHOD TESPackageData* GetFollowPackageData();  // sub_14049b380

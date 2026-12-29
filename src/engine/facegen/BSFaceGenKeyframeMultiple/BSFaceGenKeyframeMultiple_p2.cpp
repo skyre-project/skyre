@@ -53,51 +53,52 @@ struct FloatArrayObj {
 }
 
 // sub_140431880  name: BSFaceGenKeyframeMultiple::Interpolate  // src: COMMONLIB (vtable slot 0x2: bool Interpolate(BSFaceGenKeyframe* a_keyframe1, BSFaceGenKeyframe* a_keyframe2, float a_k) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Interpolates float array elements between two source objects into this object under a TLS allocation tag scope.
-unsigned int BSFaceGenKeyframeMultiple::Interpolate(BSFaceGenKeyframe* a2__p, BSFaceGenKeyframe* a3__p, float a4) {
+unsigned int BSFaceGenKeyframeMultiple::Interpolate(BSFaceGenKeyframe* a2__p, BSFaceGenKeyframe* a3__p, float blendAmount /* src: GUESS (medium) */) {
     SKD_FN(140431880);
-    BSFaceGenKeyframeMultiple* a1 = this;
-    FloatArrayObj* a2 = (FloatArrayObj*)a2__p;
-    FloatArrayObj* a3 = (FloatArrayObj*)a3__p;
+    BSFaceGenKeyframeMultiple* thisMultiple = this;
+    FloatArrayObj* keyframeA = (FloatArrayObj*)a2__p;
+    FloatArrayObj* keyframeB = (FloatArrayObj*)a3__p;
     TagScope tagScope(0x54u);
     uint32_t i = 0;
 
-    FloatArrayObj* srcA = (a2 && a2->IsValid()) ? a2 : nullptr;
-    FloatArrayObj* srcB = (a3 && a3->IsValid()) ? a3 : nullptr;
+    FloatArrayObj* srcA = (keyframeA && keyframeA->IsValid()) ? keyframeA : nullptr;
+    FloatArrayObj* srcB = (keyframeB && keyframeB->IsValid()) ? keyframeB : nullptr;
 
     bool changed = false;
     if (srcA && srcB && srcA != srcB && srcA->type == srcB->type) {
         float weight;
-        if (a4 >= 0.0f) {
-            weight = (a4 < 1.0f) ? a4 : 1.0f;
+        if (blendAmount >= 0.0f) {
+            weight = (blendAmount < 1.0f) ? blendAmount : 1.0f;
         } else {
             weight = 0.0f;
         }
 
-        if (srcA->type != a1->type) {
-            a1->type = srcA->type;
+        if (srcA->type != thisMultiple->type) {
+            thisMultiple->type = srcA->type;
         }
 
-        if (a1->count > 0) {
+        if (thisMultiple->count > 0) {
             do {
                 if (weight == 0.0f || !srcB->HasElem(i)) {
                     if (srcA->HasElem(i)) {
-                        changed = ((FloatArrayObj*)a1)->Set(i, srcA->Get(i));
+                        changed = ((FloatArrayObj*)thisMultiple)->Set(i, srcA->Get(i));
                     }
                 } else if (weight == 1.0f || !srcA->HasElem(i)) {
                     if (srcB->HasElem(i)) {
-                        changed = ((FloatArrayObj*)a1)->Set(i, srcB->Get(i));
+                        changed = ((FloatArrayObj*)thisMultiple)->Set(i, srcB->Get(i));
                     }
                 } else if (srcA->HasElem(i) && srcB->HasElem(i)) {
                     float valA = srcA->Get(i);
                     float valB = srcB->Get(i);
-                    changed = ((FloatArrayObj*)a1)->Set(i, ((1.0f - weight) * valA) + (valB * weight));
+                    changed = ((FloatArrayObj*)thisMultiple)->Set(i, ((1.0f - weight) * valA) + (valB * weight));
                 }
                 ++i;
-            } while (i < a1->count);
+            } while (i < thisMultiple->count);
         }
 
-        a1->isUpdated = a1->isUpdated && !changed;
+        thisMultiple->isUpdated = thisMultiple->isUpdated && !changed;
     } else {
         changed = false;
     }

@@ -545,8 +545,9 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
 }
 
 // sub_1405e5cb0  name: TelekinesisEffect::Update  // src: COMMONLIB (vtable slot 0x4: void Update(float a_delta) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405e5cb0: updates player dialogue/target tracking state and timers
-void TelekinesisEffect::Update(float a2) {
+void TelekinesisEffect::Update(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1405e5cb0);
     PlayerCharacter* mgr = g_pPlayer;
     unsigned count = mgr->grabSpringsSize;
@@ -563,9 +564,9 @@ void TelekinesisEffect::Update(float a2) {
             do {
                 Struct_1405e5cb0_item* item = (Struct_1405e5cb0_item*)*cur;
                 if (item) {
-                    Struct_1405e5cb0_p10* p10 = item->unk10;
-                    Struct_1405e5cb0_p30* p30 = (Struct_1405e5cb0_p30*)(p10 ? (char*)p10->unk30 : nullptr);
-                    if (p30 && p30->unk18 != nullptr) {
+                    Struct_1405e5cb0_p10* itemRecord = item->unk10;
+                    Struct_1405e5cb0_p30* itemDetail = (Struct_1405e5cb0_p30*)(itemRecord ? (char*)itemRecord->unk30 : nullptr);
+                    if (itemDetail && itemDetail->unk18 != nullptr) {
                         hasValid = true;
                     } else {
                         hasValid = false;
@@ -587,13 +588,13 @@ void TelekinesisEffect::Update(float a2) {
                     RefPtr_1405e5cb0 ref2;
                     BSPointerHandleManagerInterface_GetSmartPointer(&this->grabbedObject, &ref2.p);
 
-                    Struct_1405e5cb0_p1* p1 = (Struct_1405e5cb0_p1*)ref1.p;
-                    TESObjectCELL* c1 = (TESObjectCELL*)(p1 ? p1->unk60 : nullptr);
-                    TESObjectCELL* c2 = (TESObjectCELL*)(*(char**)&g_pPlayer->parentCell);
-                    bhkWorld* r1 = c1 ? c1->GetbhkWorld() : nullptr;
-                    bhkWorld* r2 = c2 ? c2->GetbhkWorld() : nullptr;
+                    Struct_1405e5cb0_p1* grabbedRef = (Struct_1405e5cb0_p1*)ref1.p;
+                    TESObjectCELL* grabbedCell = (TESObjectCELL*)(grabbedRef ? grabbedRef->unk60 : nullptr);
+                    TESObjectCELL* playerCell = (TESObjectCELL*)(*(char**)&g_pPlayer->parentCell);
+                    bhkWorld* grabbedWorld = grabbedCell ? grabbedCell->GetbhkWorld() : nullptr;
+                    bhkWorld* playerWorld = playerCell ? playerCell->GetbhkWorld() : nullptr;
 
-                    match = (ref2.p == (char*)p1 && (g_pPlayer->grabType) == 2 && r2 && r2 == r1);
+                    match = (ref2.p == (char*)grabbedRef && (g_pPlayer->grabType) == 2 && playerWorld && playerWorld == grabbedWorld);
                 }
 
                 if (match) {
@@ -604,7 +605,7 @@ void TelekinesisEffect::Update(float a2) {
                             this->moveVelocity = fMagicTelekinesisMoveBase;
                             val = fMagicTelekinesisMoveBase;
                         }
-                        float next = (fMagicTelekinesisMoveAccelerate * a2) + val;
+                        float next = (fMagicTelekinesisMoveAccelerate * deltaTime) + val;
                         this->moveVelocity = next;
                         if (next > fMagicTelekinesisMoveMax) {
                             this->moveVelocity = fMagicTelekinesisMoveMax;
@@ -613,7 +614,7 @@ void TelekinesisEffect::Update(float a2) {
                         *(int*)&this->moveVelocity = 0;  // src: GUESS (confidence: low) (read off the code: member TelekinesisEffect)
                         float val = this->throwVelocity;
                         if (val < fMagicTelekinesisThrowMax) {
-                            float next = (fMagicTelekinesisThrowAccelerate * a2) + val;
+                            float next = (fMagicTelekinesisThrowAccelerate * deltaTime) + val;
                             this->throwVelocity = next;
                             if (!*(char*)&this->throwObject) {
                                 this->throwObject = (next > 0.0f);
@@ -621,7 +622,7 @@ void TelekinesisEffect::Update(float a2) {
                         }
                     }
 
-                    float rem = g_pPlayer->grabDistance - (a2 * this->moveVelocity);
+                    float rem = g_pPlayer->grabDistance - (deltaTime * this->moveVelocity);
                     if (rem < fMagicTelekinesisDistanceMin) {
                         rem = fMagicTelekinesisDistanceMin;
                         if (state == 0) {
@@ -637,7 +638,7 @@ void TelekinesisEffect::Update(float a2) {
                         g_pPlayer->UpdateMouseSprings();
                     }
                     *(char*)&this->firstUpdate = 0;
-                    ((DetectLifeEffect*)this)->Update_1405bd8f0(a2);
+                    ((DetectLifeEffect*)this)->Update_1405bd8f0(deltaTime);
                     return;
                 }
             }

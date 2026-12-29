@@ -116,6 +116,7 @@ __forceinline void emitStr(void* self, Blk* k, void* v, void* u, unsigned tail) 
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     Struct_14079f450_s* s = (Struct_14079f450_s*)self;  // src: GUESS (medium) - byte view of the state block
     Arr arr;
@@ -141,15 +142,15 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     b.f1 = &s->unk520;
     b.f2 = &s->unk520;
     b.f3 = 0x100;
-    unsigned n17 = arr.n;
-    BSPathingStreamSimpleBufferWrite_DoWrite_eba00(&b, n17);
-    if (n17) {
+    unsigned arrCount = arr.n;
+    BSPathingStreamSimpleBufferWrite_DoWrite_eba00(&b, arrCount);
+    if (arrCount) {
         unsigned i = 0;
         do {
             void** base = (arr.cap >= 0) ? (void**)arr.buf[0] : (void**)arr.buf;
             ((void (*)(void*, void*))((const BSPathingStreamSimpleBufferWrite_vtbl*)b.f0)->DoWrite)(&b, &base[i++]);
-            --n17;
-        } while (n17);
+            --arrCount;
+        } while (arrCount);
     }
 
     b.f0 = BSPathingStreamSimpleBufferWrite_vftable;
@@ -195,9 +196,9 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     rel(&b.f1);
     rel(&b);
 
-    void* v28 = MovementStateFollowPath_GetStateName();
+    void* followName = MovementStateFollowPath_GetStateName();
     MovementHandlerArbiter* movementHandlerArbiter = MovementHandlerArbiter_GetSingleton();
-    sub_1407a1660(self, movementHandlerArbiter, v28, &s->unk520);
+    sub_1407a1660(self, movementHandlerArbiter, followName, &s->unk520);
 
     void* movementTweenerArbiter = MovementTweenerArbiter_GetSingleton();
     BSFixedString_ctor_b1040((void**)&b, (void* const*)movementTweenerArbiter);
@@ -226,9 +227,9 @@ extern "C" int* sub_14079f450(int* self /* src: GUESS (medium) */) {
     rel(&b.f1);
     rel(&b);
 
-    void* v38 = MovementStateFollowPath_GetStateName();
-    void* v40 = MovementAgentPathFollowerStandard::GetAgentType_1411cd050();
-    sub_1407a15e0(self, v40, v38, &s->unk630);
+    void* pathStateName = MovementStateFollowPath_GetStateName();
+    void* pathAgentType = MovementAgentPathFollowerStandard::GetAgentType_1411cd050();
+    sub_1407a15e0(self, pathAgentType, pathStateName, &s->unk630);
 
     void* followPathState = MovementStateFollowPath_GetStateName();
     void* actorStateAgent = MovementAgentActorState_GetStateName();

@@ -103,9 +103,9 @@ struct Array : ArrayAlloc, ArrayBase {
 
 }  // namespace
 
-// a1: flag forwarded to sub_140a690f0 and sub_140589070 // src: GUESS (low)
-// a2: when set, sub_14125b020 must also accept the record // src: GUESS (medium)
-extern "C" void sub_1405abe20(unsigned char a1 /* src: GUESS (low) */, unsigned char a2 /* src: GUESS (medium) */) {
+// flag: flag forwarded to sub_140a690f0 and sub_140589070 // src: GUESS (low)
+// checkRecord: when set, sub_14125b020 must also accept the record // src: GUESS (medium)
+extern "C" void sub_1405abe20(unsigned char flag /* src: GUESS (low) */, unsigned char checkRecord /* src: GUESS (medium) */) {
     Array arr;
     if (sub_140608210(g_pInstalledContent, &arr)) {
         for (unsigned int i = 0; i < arr.size; ++i) {
@@ -127,7 +127,7 @@ extern "C" void sub_1405abe20(unsigned char a1 /* src: GUESS (low) */, unsigned 
 
             if (proceed) {
                 bool ok = true;
-                if (a2) {
+                if (checkRecord) {
                     Rec tmp(localRec);
                     bool res = sub_14125b020(&tmp);
                     ok = res;
@@ -136,12 +136,12 @@ extern "C" void sub_1405abe20(unsigned char a1 /* src: GUESS (low) */, unsigned 
                     int result;  // src: GUESS (medium)
                     {
                         Rec tmp(localRec);
-                        result = sub_140a690f0(g_Main_Init_ptr, &tmp, a1);
+                        result = sub_140a690f0(g_Main_Init_ptr, &tmp, flag);
                     }
                     {
                         Rec tmp(localRec);
                         if (BSPlatform_ContentId_IsSet_AndRelease(&tmp) && result == 0 && !sub_1415c1d80()) {
-                            sub_140589070(&localRec, a1);
+                            sub_140589070(&localRec, flag);
                         }
                     }
                     if (g_SetGlobal_a7770_ptr) {

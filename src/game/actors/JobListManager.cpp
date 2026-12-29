@@ -445,13 +445,14 @@ void JobListManager::IO() {
 }
 
 // sub_1406e5d20  name: JobListManager::SkyUD  // src: FO4_PDB (matched by hand, confidence: high: text in the exe's job table; JobListManager::SkyUD: the exe's job table gives this function the text "Sky")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406e5d20: thunk -- rcx = DAT_143230530 (a global object pointer), tail-jump to sub_14065a210 with the
 // remaining argument registers untouched.
 // static
 void JobListManager::SkyUD(Opaque_1406e5d20_unusedArg* /*unused rcx*/, void* a2__p) {
     SKD_FN(1406e5d20);
-    Opaque_1406e5d20_a2* a2 = (Opaque_1406e5d20_a2*)a2__p;
-    sub_14065a210((*(char**)&appMain), a2);
+    Opaque_1406e5d20_a2* jobArg = (Opaque_1406e5d20_a2*)a2__p;
+    sub_14065a210((*(char**)&appMain), jobArg);
 }
 
 // sub_1406e63a0  name: JobListManager::ClonePools  // src: FO4_PDB (matched by hand, confidence: high: text in the exe's job table; JobListManager::ClonePools: the exe's job table gives this function the text "ClonePools Update")

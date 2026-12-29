@@ -507,11 +507,12 @@ unsigned int ItemChange::GetSoulLevel() {
 }
 
 // sub_140229260  name: ItemChange::HasUniqueID  // src: LE_MAP (?HasUniqueID@ItemChange@@QAE_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 2.2 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Iterates a linked list at self+8 and tests each item with sub_1401573e0(..., 0x9F) under its lock at +0x18.
 bool ItemChange::HasUniqueID() {
     SKD_FN(140229260);
-    ItemChange* a1 = this;
-    Node* cur = (Node*)a1->extraLists;
+    ItemChange* changeItem = this;
+    Node* cur = (Node*)changeItem->extraLists;
     bool res = false;
     while (cur && !res) {
         BaseExtraList* item = (BaseExtraList*)(cur->item);
@@ -599,25 +600,26 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
 }
 
 // sub_140229a20  name: ItemChange::SetItemCurrentCharge  // src: LE_MAP (?SetItemCurrentCharge@ItemChange@@QAEXMPAVInventoryChanges@@PAVExtraDataList@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.4, gap 3.5)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140229a20: updates or removes ExtraCharge on an inventory entry's extra data list
-void ItemChange::SetItemCurrentCharge(float a2, void* a3__p, BaseExtraList* a4) {
+void ItemChange::SetItemCurrentCharge(float newCharge /* src: GUESS (low) */, void* a3__p, BaseExtraList* targetExtra /* src: GUESS (low) */) {
     SKD_FN(140229a20);
-    EntryData* a1 = (EntryData*)this;
-    ContainerNode** a3 = (ContainerNode**)a3__p;
-    if (!RTDynamicCast_a97da(a1->obj, 0, desc_1420dba80, desc_1420dc328, 0))
+    EntryData* entryData = (EntryData*)this;
+    ContainerNode** containerHead = (ContainerNode**)a3__p;
+    if (!RTDynamicCast_a97da(entryData->obj, 0, desc_1420dba80, desc_1420dc328, 0))
         return;
 
-    ListNode* head = a1->extraLists;
+    ListNode* head = entryData->extraLists;
     BaseExtraList* firstExtra = (BaseExtraList*)(head ? head->item : nullptr);
-    unsigned short maxCharge = ((unsigned int (*)(TESForm* form, void* b))TESEnchantableForm_GetFormBaseCharge)((TESForm*)a1->obj, firstExtra);
+    unsigned short maxCharge = ((unsigned int (*)(TESForm* form, void* b))TESEnchantableForm_GetFormBaseCharge)((TESForm*)entryData->obj, firstExtra);
     float maxChargeF = maxCharge;
 
-    ListNode* list = a1->extraLists;
-    if (a2 <= maxChargeF) {
+    ListNode* list = entryData->extraLists;
+    if (newCharge <= maxChargeF) {
         if (!list) {
             ExtraDataList* extra = (ExtraDataList*)new ExtraListMM();  // src: GUESS (confidence: low) (read off the code: extra -> ExtraDataList)
             ListNode* newList = new ListNode();
-            extra->SetCurrentCharge(a2);
+            extra->SetCurrentCharge(newCharge);
             if (extra) {
                 if (newList->item) {
                     ListNode* n = new ListNode(newList->item);
@@ -626,7 +628,7 @@ void ItemChange::SetItemCurrentCharge(float a2, void* a3__p, BaseExtraList* a4) 
                 }
                 newList->item = extra;
             }
-            a1->extraLists = newList;
+            entryData->extraLists = newList;
             return;
         }
 
@@ -634,15 +636,15 @@ void ItemChange::SetItemCurrentCharge(float a2, void* a3__p, BaseExtraList* a4) 
             ExtraDataList* it = (ExtraDataList*)(cur->item);
             if (!it)
                 break;
-            if (((void*)it) == a4) {
-                it->SetCurrentCharge(a2);
+            if (((void*)it) == targetExtra) {
+                it->SetCurrentCharge(newCharge);
                 return;
             }
         }
 
         ExtraDataList* extra = (ExtraDataList*)new ExtraListWrap();
-        extra->SetCurrentCharge(a2);
-        ListNode* head2 = a1->extraLists;
+        extra->SetCurrentCharge(newCharge);
+        ListNode* head2 = entryData->extraLists;
         if (extra) {
             if (head2->item) {
                 ListNode* n = new ListNode(head2->item);
@@ -662,7 +664,7 @@ void ItemChange::SetItemCurrentCharge(float a2, void* a3__p, BaseExtraList* a4) 
         found = cur->item;
         if (!found)
             return;
-        if (found == a4)
+        if (found == targetExtra)
             break;
         if (!cur->next)
             return;
@@ -672,8 +674,8 @@ void ItemChange::SetItemCurrentCharge(float a2, void* a3__p, BaseExtraList* a4) 
     if (*((void**)found + 1) != nullptr)
         return;
 
-    Opaque_140229a20_targetObj* targetObj = (Opaque_140229a20_targetObj*)a1->obj;
-    ContainerNode* cnode = *a3;
+    Opaque_140229a20_targetObj* targetObj = (Opaque_140229a20_targetObj*)entryData->obj;
+    ContainerNode* cnode = *containerHead;
     bool searching = true;
     EntryData* matchedEntry = nullptr;
     if (cnode) {

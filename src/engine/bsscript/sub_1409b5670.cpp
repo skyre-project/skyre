@@ -213,13 +213,13 @@ inline void EraseNode(char* a1 /* src: GUESS (medium) */, unsigned key /* src: G
 }
 }  // namespace
 
-extern "C" unsigned long long sub_1409b5670(Struct_1409b5670_a1* object /* src: GUESS (medium) */, unsigned int a2 /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_1409b5670(Struct_1409b5670_a1* object /* src: GUESS (medium) */, unsigned int entryKey /* src: GUESS (medium) */) {
     unsigned h;  // src: GUESS (low)
-    unsigned key = a2;  // src: GUESS (medium)
+    unsigned key = entryKey;  // src: GUESS (medium)
 
     BSRecursiveLock_Lock(&object->unk30, 0);
-    BSCRC32_CRC_4Bytes(&h, a2);
-    EraseNode<Rel7200>((char*)object, a2, offsetof(Struct_1409b5670_tables, unk28), offsetof(Struct_1409b5670_tables, unk0C), offsetof(Struct_1409b5670_tables, unk18), offsetof(Struct_1409b5670_tables, unk10), h);
+    BSCRC32_CRC_4Bytes(&h, entryKey);
+    EraseNode<Rel7200>((char*)object, entryKey, offsetof(Struct_1409b5670_tables, unk28), offsetof(Struct_1409b5670_tables, unk0C), offsetof(Struct_1409b5670_tables, unk18), offsetof(Struct_1409b5670_tables, unk10), h);
     Unlock((char*)&object->unk30);
 
     BSRecursiveLock_Lock(&object->unk68, 0);
@@ -227,17 +227,17 @@ extern "C" unsigned long long sub_1409b5670(Struct_1409b5670_a1* object /* src: 
     Unlock((char*)&object->unk68);
 
     BSRecursiveLock_Lock(&object->unkA0, 0);
-    BSCRC32_CRC_4Bytes(&h, a2);
-    EraseNode<Rel90e0>((char*)object, a2, offsetof(Struct_1409b5670_tables, unk98), offsetof(Struct_1409b5670_tables, unk7C), offsetof(Struct_1409b5670_tables, unk88), offsetof(Struct_1409b5670_tables, unk80), h);
+    BSCRC32_CRC_4Bytes(&h, entryKey);
+    EraseNode<Rel90e0>((char*)object, entryKey, offsetof(Struct_1409b5670_tables, unk98), offsetof(Struct_1409b5670_tables, unk7C), offsetof(Struct_1409b5670_tables, unk88), offsetof(Struct_1409b5670_tables, unk80), h);
     Unlock((char*)&object->unkA0);
 
     BSRecursiveLock_Lock(&object->unkD8, 0);
-    BSCRC32_CRC_4Bytes(&h, a2);
-    EraseNode<Rel9000>((char*)object, a2, offsetof(Struct_1409b5670_tables, unkD0), offsetof(Struct_1409b5670_tables, unkB4), offsetof(Struct_1409b5670_tables, unkC0), offsetof(Struct_1409b5670_tables, unkB8), h);
+    BSCRC32_CRC_4Bytes(&h, entryKey);
+    EraseNode<Rel9000>((char*)object, entryKey, offsetof(Struct_1409b5670_tables, unkD0), offsetof(Struct_1409b5670_tables, unkB4), offsetof(Struct_1409b5670_tables, unkC0), offsetof(Struct_1409b5670_tables, unkB8), h);
     Unlock((char*)&object->unkD8);
 
     BSRecursiveLock_Lock(&object->unk110, 0);
-    BSCRC32_CRC_4Bytes(&h, a2);
-    EraseNode<Rel7100>((char*)object, a2, offsetof(Struct_1409b5670_tables, unk108), offsetof(Struct_1409b5670_tables, unkEC), offsetof(Struct_1409b5670_tables, unkF8), offsetof(Struct_1409b5670_tables, unkF0), h);
+    BSCRC32_CRC_4Bytes(&h, entryKey);
+    EraseNode<Rel7100>((char*)object, entryKey, offsetof(Struct_1409b5670_tables, unk108), offsetof(Struct_1409b5670_tables, unkEC), offsetof(Struct_1409b5670_tables, unkF8), offsetof(Struct_1409b5670_tables, unkF0), h);
     return Unlock((char*)&object->unk110);
 }

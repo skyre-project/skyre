@@ -139,7 +139,8 @@ struct HandleSlot {
 
 }  // namespace
 
-extern "C" void sub_140702720(AIProcess* self /* src: GUESS (medium) */, Actor* arg2 /* src: GUESS (low) */, TESBoundObject* value /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140702720(AIProcess* self /* src: GUESS (medium) */, Actor* actor /* src: GUESS (low) */, TESBoundObject* value /* src: GUESS (low) */) {
     if (self->high && value) {
         TESObjectREFR* obj /* src: GUESS (medium) */ = (TESObjectREFR*)(new AllocObj());  // src: GUESS (confidence: low) (read off the code: obj -> TESObjectREFR)
         SmartPtr sp((char*)obj);
@@ -149,8 +150,8 @@ extern "C" void sub_140702720(AIProcess* self /* src: GUESS (medium) */, Actor* 
         unsigned int handle /* src: GUESS (medium) */;
         obj->GetHandle(&handle);
 
-        TESForm* v7 = BGSDefaultObjectManager_GetDefaultObject(0x37);
-        TESActionData actionData(2, (void*)arg2, (void*)v7, obj);
+        TESForm* defaultObject = BGSDefaultObjectManager_GetDefaultObject(0x37);
+        TESActionData actionData(2, (void*)actor, (void*)defaultObject, obj);
         TESActionData_Process((char*)&actionData);
 
         if (handle) {

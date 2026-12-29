@@ -11,6 +11,7 @@ __forceinline float fast_sqrt(float x) {
 extern "C" float GetSquaredDistancePointToRay(void* a1p, void* a2p);
 
 // sub_140566400  name: CombatMathUtilities::CalculateAverageDistance  // src: LE_MAP (?CalculateAverageDistance@CombatMathUtilities@@YAMABVLineSegment@1@ABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 5.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140566400: computes weighted segment-to-point distance approximation
 // static
 float CombatMathUtilities::CalculateAverageDistance(const float* seg /* src: GUESS (medium) */, const float* pt /* src: GUESS (medium) */) {
@@ -46,22 +47,22 @@ float CombatMathUtilities::CalculateAverageDistance(const float* seg /* src: GUE
             float m_x = (dx * t + seg_x) - pt_x;  // src: GUESS (medium)
             float m_z = (dz * t + seg[2]) - pt_z;  // src: GUESS (medium)
 
-            float d1 = fast_sqrt(diff1_y * diff1_y + diff1_x * diff1_x + diff1_z * diff1_z);  // src: GUESS (medium)
+            float endDistance = fast_sqrt(diff1_y * diff1_y + diff1_x * diff1_x + diff1_z * diff1_z);  // src: GUESS (medium)
             float dm = fast_sqrt(m_y * m_y + m_x * m_x + m_z * m_z);  // src: GUESS (medium)
-            float d0 = fast_sqrt(diff0_y * diff0_y + diff0_x * diff0_x + diff0_z * diff0_z);  // src: GUESS (medium)
+            float startDistance = fast_sqrt(diff0_y * diff0_y + diff0_x * diff0_x + diff0_z * diff0_z);  // src: GUESS (medium)
 
-            return ((d1 + dm) * (1.0f - t) + (d0 + dm) * t) * 0.5f;
+            return ((endDistance + dm) * (1.0f - t) + (startDistance + dm) * t) * 0.5f;
         } else {
             // projection outside the segment: use the midpoint instead
             float m_y = pt_y - (dy * 0.5f + seg[1]);  // src: GUESS (medium)
             float m_x = pt_x - (dx * 0.5f + seg_x);  // src: GUESS (medium)
             float m_z = pt_z - (dz * 0.5f + seg[2]);  // src: GUESS (medium)
 
-            float d1 = fast_sqrt(diff1_y * diff1_y + diff1_x * diff1_x + diff1_z * diff1_z);  // src: GUESS (medium)
-            float d0 = fast_sqrt(diff0_y * diff0_y + diff0_x * diff0_x + diff0_z * diff0_z);  // src: GUESS (medium)
+            float endDistance = fast_sqrt(diff1_y * diff1_y + diff1_x * diff1_x + diff1_z * diff1_z);  // src: GUESS (medium)
+            float startDistance = fast_sqrt(diff0_y * diff0_y + diff0_x * diff0_x + diff0_z * diff0_z);  // src: GUESS (medium)
             float dm = fast_sqrt(m_y * m_y + m_x * m_x + m_z * m_z);  // src: GUESS (medium)
 
-            return (d1 + d0) * 0.25f + dm * 0.5f;
+            return (endDistance + startDistance) * 0.25f + dm * 0.5f;
         }
     }
 
@@ -69,7 +70,8 @@ float CombatMathUtilities::CalculateAverageDistance(const float* seg /* src: GUE
 }
 
 // sub_1405666c0  name: CombatMathUtilities::CalculateIntersection  // src: LE_MAP (?CalculateIntersection@CombatMathUtilities@@YA_NABVLineSegment@1@ABVSphere@1@AAM2@Z, matched by call graph: the one unmatched callee of a matched caller)
-// sub_1405666c0: segment-sphere intersection interval [t0, t1] clamped to [0, 1]
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_1405666c0: segment-sphere intersection interval [entryParam, exitParam] clamped to [0, 1]
 // static
 bool CombatMathUtilities::CalculateIntersection(Struct_1405655d0* arSegment /* name src: FO4_PDB */, float* arSphere /* name src: FO4_PDB */, float* arfIntersection1 /* name src: FO4_PDB */, float* arfIntersection2 /* name src: FO4_PDB */) {
     SKD_FN(1405666c0);
@@ -83,14 +85,14 @@ bool CombatMathUtilities::CalculateIntersection(Struct_1405655d0* arSegment /* n
         float dz = center[2] - arSegment->unk08;  // src: GUESS (high)
         float invLen2 = 1.0f / arSegment->unk18;  // src: GUESS (medium) segment[6] is squared length
         float proj = (dy * arSegment->unk10 + dx * arSegment->unk0C) + dz * arSegment->unk14;  // src: GUESS (medium) projection onto direction
-        float d2 = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (high)
-        float disc = ((proj * proj * invLen2 - d2) + radiusSq) * invLen2;  // src: GUESS (medium) discriminant
+        float offsetSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (high)
+        float disc = ((proj * proj * invLen2 - offsetSq) + radiusSq) * invLen2;  // src: GUESS (medium) discriminant
         float tc = invLen2 * proj;  // src: GUESS (medium) closest-approach parameter
         float th = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(disc)));  // src: GUESS (medium) half-chord
-        float t0 = tc - th;  // src: GUESS (medium)
-        float t1 = tc + th;  // src: GUESS (medium)
-        *arfIntersection1 = (t0 > 0.0f) ? t0 : 0.0f;
-        *arfIntersection2 = (t1 < 1.0f) ? t1 : 1.0f;
+        float entryParam = tc - th;  // src: GUESS (medium)
+        float exitParam = tc + th;  // src: GUESS (medium)
+        *arfIntersection1 = (entryParam > 0.0f) ? entryParam : 0.0f;
+        *arfIntersection2 = (exitParam < 1.0f) ? exitParam : 1.0f;
         return true;
     }
     return false;

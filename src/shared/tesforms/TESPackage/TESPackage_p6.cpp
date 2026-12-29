@@ -33,13 +33,14 @@ struct Struct_14049e030_this {
 }
 
 // sub_14049dca0  name: TESPackage::FormMatchesPackageObjectType  // src: FO4_PDB (order: between 14049d7a0 and 14049e030; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 857, here 892)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // static
 bool TESPackage::FormMatchesPackageObjectType(TESBoundObject* self, int category /* src: GUESS (high) */) {
     SKD_FN(14049dca0);
     if (self == 0) return false;
     if (category == 0) return false;
 
-    bool bVar3 /* src: GUESS (low) */;
+    bool isMatch /* src: GUESS (low) */;
     switch (self->formType) {
     case 0x18:
         return category == 1;  // src: GUESS (low)
@@ -49,23 +50,23 @@ bool TESPackage::FormMatchesPackageObjectType(TESBoundObject* self, int category
         if (category == 0x15) return true;
         if (2 < (unsigned)(category - 0x16)) return false;
         if (category == 0x16)
-            bVar3 = (int)((long long (*)(void*))(*(const MagicItem_vtbl**)self)->GetDelivery)(self) == 2;
+            isMatch = (int)((long long (*)(void*))(*(const MagicItem_vtbl**)self)->GetDelivery)(self) == 2;
         else if (category == 0x17)  // src: GUESS (low)
-            bVar3 = (int)((long long (*)(void*))(*(const MagicItem_vtbl**)self)->GetDelivery)(self) == 1;
+            isMatch = (int)((long long (*)(void*))(*(const MagicItem_vtbl**)self)->GetDelivery)(self) == 1;
         else {
             if (category != 0x18) return false;
-            bVar3 = (int)((long long (*)(void*))(*(const MagicItem_vtbl**)self)->GetDelivery)(self) == 0;
+            isMatch = (int)((long long (*)(void*))(*(const MagicItem_vtbl**)self)->GetDelivery)(self) == 0;
         }
         break;
     }
     case 0x1a:
-        bVar3 = category == 2;
+        isMatch = category == 2;
         goto de7c;
     case 0x1b: return category == 3;
     case 0x1c: return category == 4;
     case 0x1d: return category == 5;
     case 0x1e:
-        bVar3 = category == 6;
+        isMatch = category == 6;
         goto de4c;
     case 0x1f: return category == 7;
     case 0x20:
@@ -73,7 +74,7 @@ bool TESPackage::FormMatchesPackageObjectType(TESBoundObject* self, int category
     case 0x31: return category == 8;
     case 0x26:
         if (*(long long*)&static_cast<BGSDestructibleObjectForm&>(*(TESFurniture*)self) == 0) return false;
-        bVar3 = category == 9;
+        isMatch = category == 9;
         break;
     case 0x27: return category == 9;
     case 0x28:
@@ -88,24 +89,24 @@ bool TESPackage::FormMatchesPackageObjectType(TESBoundObject* self, int category
         if (1 < (unsigned)(category - 0x13)) return false;
         if ((unsigned)((int)((Struct_TESNPC_faceNPC*)self)->unk19D + 1) < 8 && category == 0x13) return true;
         if (2 < (unsigned char)(((Struct_TESNPC_faceNPC*)self)->unk19D - 7)) return false;
-        bVar3 = category == 0x14;
+        isMatch = category == 0x14;
         break;
     case 0x2a:
-        bVar3 = category == 0xc;
+        isMatch = category == 0xc;
     de7c:
-        if (bVar3) return true;
+        if (isMatch) return true;
         return (unsigned)(category - 0x10) < 2;
     case 0x2b: return category == 0x19;
     case 0x2d: return category == 0xd;
     case 0x2e:
-        bVar3 = category == 0xe;
+        isMatch = category == 0xe;
     de4c:
-        if (bVar3) return true;
+        if (isMatch) return true;
         if (category != 0xf) return false;
         return ((MagicItem*)self)->IsFood() != '\0';
     case 0x77: return category == 0x1c;
     }
-    return bVar3;
+    return isMatch;
 }
 
 // sub_14049e030  name: TESPackage::GetObjectTypeFromForm  // src: FO4_PDB (TESPackage::GetObjectTypeFromForm, Diaphora partial match (Same rare MD Index, ratio 0.953), agrees with candidate rank 1)

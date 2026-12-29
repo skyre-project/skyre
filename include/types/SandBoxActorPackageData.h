@@ -75,7 +75,7 @@ struct SandBoxActorPackageData : public ActorPackageData {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_1407bf6b0
     SKD_METHOD SandBoxActorPackageData* DeletingDtor(unsigned int flags);       // sub_1407c0040
     SKD_METHOD void UpdateTimeSlot();                   // sub_1407bd6a0
-    SKD_METHOD void InitLocation(Actor* a2, PackageLocation* a3);        // sub_1407bd8d0
+    SKD_METHOD void InitLocation(Actor* actor /* src: GUESS (medium) */, PackageLocation* location /* src: GUESS (medium) */);        // sub_1407bd8d0
     SKD_METHOD bool UpdateIsActorAtLocation(TESObjectREFR* refr /* src: GUESS (medium) */, float actor /* src: GUESS (medium) */);    // sub_1407bda30
     SKD_METHOD bool MoveToNextLocation();               // sub_1407bdce0
     SKD_METHOD void ForgetTargetAndPickProcedure(Actor* ctxA /* src: GUESS (low) */, TESPackage* ctxB /* src: GUESS (low) */); // sub_1407bddd0

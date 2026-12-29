@@ -434,18 +434,19 @@ void TESRegionGrassObjectList::MergeLists(float percentA /* src: GUESS (low) */,
 
 // sub_1402545b0  name: TESRegionGrassObjectList::TESRegionGrassObjectList  // src: FO4_PDB (TESRegionGrassObjectList::TESRegionGrassObjectList, confidence: high; stands at the same place in 2 paired functions; 3 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
 // sub_1402545b0: constructs TESRegionGrassObjectList
-Struct_1402545b0* TESRegionGrassObjectList::Construct_1402545b0(char a2) {
+Struct_1402545b0* TESRegionGrassObjectList::Construct_1402545b0(char ownsFlag /* src: GUESS (medium) */) {
     SKD_FN(1402545b0);
     (this->item) = 0;
     (this->next) = 0;
     *(void**)this = vtbl_14180a0b8;
-    this->ownsTESRegionGrassObjectMemory = a2;
+    this->ownsTESRegionGrassObjectMemory = ownsFlag;
     (this->count) = 0;
     return (Struct_1402545b0*)this;
 }
 
 // sub_1402549f0  name: TESRegionGrassObjectList::RemoveFormEntry  // src: GUESS (confidence: low) (looks up an entry, unlinks its node from the list at self+8, decrements count at +0x1c, conditionall)
-// Looks up an entry via vcalls, unlinks/frees its node from the intrusive list at a1+8, decrements count, optionally calls the entry's release vfunc.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Looks up an entry via vcalls, unlinks/frees its node from the intrusive list at firstKey+8, decrements count, optionally calls the entry's release vfunc.
 char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low) */, unsigned key1 /* src: GUESS (low) */) {
     SKD_FN(1402549f0);
     TESRegionGrassObjectList* self /* src: GUESS (medium) */ = this;
@@ -473,7 +474,7 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
         if ((Struct_1402549f0_cur*)cur != listHead) {
             prev->unk08 = cur->unk08;
             cur->unk08 = 0;
-            ((void* (*)(Struct_1402549f0* a1, void* (*a2)(void*, unsigned long long), unsigned long long a3))sub_140254ff0)(cur, 0, 0);
+            ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))sub_140254ff0)(cur, 0, 0);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(cur, 0x10);
             goto L19;
         }
@@ -481,7 +482,7 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
             self->next = listFirst->unk08;
             listHead->unk00 = listFirst->unk00;
             listFirst->unk08 = 0;
-            ((void* (*)(Struct_1402549f0* a1, void* (*a2)(void*, unsigned long long), unsigned long long a3))sub_140254ff0)(listFirst, 0, 0);
+            ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))sub_140254ff0)(listFirst, 0, 0);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(listFirst, 0x10);
             goto L19;
         }

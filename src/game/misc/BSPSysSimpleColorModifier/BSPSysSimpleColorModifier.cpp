@@ -459,6 +459,7 @@ void* BSPSysSimpleColorModifier::CreateObject() {
 }
 
 // sub_14157d790  name: BSPSysSimpleColorModifier::EnsureUniqueMaterials  // src: FO4_PDB (?EnsureUniqueMaterials@BSPSysSimpleColorModifier@@IEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 5.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14157d790: traverses skeleton/scene nodes, NiRTTI checks, and updates controllers/elements
 void BSPSysSimpleColorModifier::EnsureUniqueMaterials(u64 dummy_visitor) {
     SKD_FN(14157d790);
@@ -477,9 +478,9 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials(u64 dummy_visitor) {
     for (unsigned int i = 0; i < rootChildCount; ++i) {
         char** arr1 = (char**)((Struct_14157d790_rootNode*)rootNode)->unkC0;
         uint16_t sub_count = *(uint16_t*)(arr1[i] + 0x12);
-        Struct_14157d790_v9* v9 = (Struct_14157d790_v9*)NiMeshPSysData_GetPool(rootNode, i);
+        Struct_14157d790_v9* meshPool = (Struct_14157d790_v9*)NiMeshPSysData_GetPool(rootNode, i);
         for (uint16_t j = 0; j < sub_count; ++j) {
-            void** arr2 = (void**)v9->unk08;
+            void** arr2 = (void**)meshPool->unk08;
             NiAVObject_RefreshShaderPropertyRecursive(arr2[j], &dummy_visitor);
         }
     }
@@ -512,8 +513,8 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials(u64 dummy_visitor) {
         }
 
         {
-            unsigned int c2 = ((Struct_14157d790_elem*)elem)->unk42;
-            for (unsigned int k = 0; k < c2; ++k) {
+            unsigned int childCount = ((Struct_14157d790_elem*)elem)->unk42;
+            for (unsigned int k = 0; k < childCount; ++k) {
                 NodeItem* child = nullptr;
                 if (k < ((Struct_14157d790_elem*)elem)->unk42) {
                     NodeItem** carr = (NodeItem**)((Struct_14157d790_elem*)elem)->unk38;

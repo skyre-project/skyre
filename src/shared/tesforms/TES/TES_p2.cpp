@@ -136,6 +136,7 @@ void TES::PurgeBufferedCells() {
 }
 
 // sub_1401a28a0  name: TES::LoadInterior  // src: LE_MAP (?LoadInterior@TES@@QAEXPAVTESObjectCELL@@PBVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401a28a0: TES::LoadInterior - transitions interior/exterior cell state and updates grid/sky/lighting
 void TES::LoadInterior(TESObjectCELL* newCell__p /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */) {
     TESObjectCELL* newCell = newCell__p;
@@ -177,8 +178,8 @@ void TES::LoadInterior(TESObjectCELL* newCell__p /* src: GUESS (medium) */, floa
             }
         } else {
             if (g_pTESDataHandler) {
-                GridCellArray* p78 = this->gridCells;
-                p78->DetachAll();
+                GridCellArray* gridArray = this->gridCells;
+                gridArray->DetachAll();
             }
             unsigned int count = g_TES_index;
             for (unsigned int i = 0; i < count; ++i) {
@@ -205,9 +206,9 @@ void TES::LoadInterior(TESObjectCELL* newCell__p /* src: GUESS (medium) */, floa
         }
 
         if (!remainCount) {
-            TESWorldSpace* p148 = this->worldSpace;
-            if (p148) {
-                p148->FreeLoadedWorldData();
+            TESWorldSpace* worldSpaceToFree = this->worldSpace;
+            if (worldSpaceToFree) {
+                worldSpaceToFree->FreeLoadedWorldData();
                 this->worldSpace = nullptr;
             }
         }

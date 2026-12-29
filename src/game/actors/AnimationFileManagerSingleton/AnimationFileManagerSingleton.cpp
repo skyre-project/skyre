@@ -424,28 +424,28 @@ unsigned int AnimationFileManagerSingleton::Load(Opaque_140be87d0_hkbContext* hk
 }
 
 // sub_140be8940  name: AnimationFileManagerSingleton::Unload  // src: COMMONLIB (vtable slot 0x3: virtual std::int32_t Unload(const hkbContext& a_hkbContext, hkbClipGenerator* a_clipGenerator, BSSynchronizedClipGenerator* a_synchronizedClipGenerator))
-// sub_140be8940: cleans up state at a3+0x30 (8 or 12) under TLS tag 0x3A and releases refcounted item if acquired.
-void AnimationFileManagerSingleton::Unload(char** a2, hkbClipGenerator* a3, BSSynchronizedClipGenerator* synchronizedClipGenerator) {
+// sub_140be8940: cleans up state at clipBinding+0x30 (8 or 12) under TLS tag 0x3A and releases refcounted item if acquired.
+void AnimationFileManagerSingleton::Unload(char** loadContext /* src: GUESS (medium) */, hkbClipGenerator* clipBinding /* src: GUESS (medium) */, BSSynchronizedClipGenerator* synchronizedClipGenerator) {
     SKD_FN(140be8940);
     TagScope_140be8940 tagGuard(0x3A);
-    Struct_140be8940_cacheEntry* cacheEntry = (Struct_140be8940_cacheEntry*)((Struct_140be8940_a2*)(*a2))->unk58;  // src: GUESS (low) context slot holding the animation cache entry
+    Struct_140be8940_cacheEntry* cacheEntry = (Struct_140be8940_cacheEntry*)((Struct_140be8940_a2*)(*loadContext))->unk58;  // src: GUESS (low) context slot holding the animation cache entry
     if (cacheEntry) {
         BShkbAnimationGraph* owner = (BShkbAnimationGraph*)cacheEntry->unk30;  // src: GUESS (low) owner object at entry+0x30
         if (owner) {
             RefItemGuard item;
-            uint32_t* entry = BShkbAnimationGraph_GetProjectDBEntry(owner, a3->animationBindingIndex);  // src: GUESS (low) looked-up entry for the binding index
+            uint32_t* entry = BShkbAnimationGraph_GetProjectDBEntry(owner, clipBinding->animationBindingIndex);  // src: GUESS (low) looked-up entry for the binding index
             if (*(uint64_t*)entry != 0 || entry[2] != 0) {
-                int64_t userDataValue = a3->userData;  // src: GUESS (medium) selects cleanup path (8 or 12)
+                int64_t userDataValue = clipBinding->userData;  // src: GUESS (medium) selects cleanup path (8 or 12)
                 if (userDataValue == 8) {
                     SpinLockGuard_140be8940 lockGuard((unsigned*)&this->lockB);
                     sub_140be90e0(this, entry);
                 } else if (userDataValue == 12) {
-                    owner->SetAnimationForSlot(a3->animationBindingIndex, synchronizedClipGenerator, &item.p);
+                    owner->SetAnimationForSlot(clipBinding->animationBindingIndex, synchronizedClipGenerator, &item.p);
                 }
             }
         }
     }
-    a3->userData = 0;
+    clipBinding->userData = 0;
 }
 
 // sub_140be8ae0  name: AnimationFileManagerSingleton::SetupBindingForIndexImpl  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of IAnimationClipLoaderSingleton; the LE vtable of the class has the same number of slots and this function there)

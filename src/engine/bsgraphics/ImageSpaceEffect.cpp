@@ -363,14 +363,14 @@ unsigned int ImageSpaceEffect::IsActive_14150b480() {
 
 // sub_141553b90  name: ImageSpaceEffect::Render  // src: COMMONLIB (vtable slot 0x1: virtual void Render(BSTriShape* a_shape, ImageSpaceEffectParam* a_param))
 // sub_141553b90 -- iterate child array (count at +0x22) with vtable dispatch under an alloc-tag scope (0x21).
-long long ImageSpaceEffect::Render_141553b90(BSTriShape* shape, ImageSpaceShaderParam* a3) {
+long long ImageSpaceEffect::Render_141553b90(BSTriShape* shape, ImageSpaceShaderParam* renderParam /* src: GUESS (medium) */) {
     SKD_FN(141553b90);
     TagScope g;
     typedef long long (*Fn1)(void*);
-    this->BorrowTextures(a3);
+    this->BorrowTextures(renderParam);
     for (unsigned i = 0; i < this->effects.freeIdx; i++) {
         this->ApplyEffectTextures(i);
-        this->UpdateParams(a3);
+        this->UpdateParams(renderParam);
         ImageSpaceEffectParam* param = ((ImageSpaceEffectParam**)this->effectParams.data)[(unsigned long long)i];  // src: GUESS (medium)
         this->SetRenderStates(param);
         ImageSpaceEffect* effect = ((ImageSpaceEffect**)this->effects.data)[(unsigned long long)i];  // src: GUESS (medium)

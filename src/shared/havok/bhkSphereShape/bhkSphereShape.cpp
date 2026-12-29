@@ -148,10 +148,10 @@ struct TagScope_1410899b0 {
 
 // sub_1402f9660  name: bhkSphereShape::~bhkSphereShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkSphereShape, by order between named slots)
 // sub_1402f9660: call sub_141089970; if (flag & 1) release this via sub_1415a743c(this, 0x28); return this.
-bhkSphereShape* bhkSphereShape::DeletingDtor(unsigned int a2) {
+bhkSphereShape* bhkSphereShape::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f9660);
     bhkSphereShape_dtor_89970(this);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
     return this;
 }
@@ -193,15 +193,15 @@ void* bhkSphereShape::Clone(void* cloning /* src: GUESS (low) */) {
 }
 
 // sub_141089b20  name: bhkSphereShape::CopyMembers  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x32 of bhkShape; the LE vtable of the class has 50 slots, here 54; between two slots with known names the same number is open, and this is the function there)
-// sub_141089b20: vfunc(+0x178) out-param, scale float at result+4 by a3->f68, tail-call sub_141082e70
-void bhkSphereShape::GetScaledBounds(bhkSphereShape* a2 /* src: GUESS (low) */, void* a3 /* src: GUESS (low) */) {
+// sub_141089b20: vfunc(+0x178) out-param, scale float at result+4 by copyParams->f68, tail-call sub_141082e70
+void bhkSphereShape::GetScaledBounds(bhkSphereShape* destShape /* src: GUESS (low) */, void* copyParams /* src: GUESS (low) */) {
     SKD_FN(141089b20);
     char outBuf[16];  // src: GUESS (medium) out-param for vfunc slot 0x2F
     // vfunc at +0x178 fills outBuf and returns a pointer into it
     Struct_141089b20_boundsPtr* boundsPtr = (Struct_141089b20_boundsPtr*)this->CreateCinfo((bool*)outBuf);  // src: GUESS (medium) pointer into outBuf returned by the vfunc
-    // scale the float at +4 of the returned block by a3's scale factor
-    boundsPtr->unk04 = ((Struct_141089b20_a3*)a3)->unk68 * boundsPtr->unk04;
-    this->bhkShape::CopyMembers(a2, a3);
+    // scale the float at +4 of the returned block by copyParams's scale factor
+    boundsPtr->unk04 = ((Struct_141089b20_a3*)copyParams)->unk68 * boundsPtr->unk04;
+    this->bhkShape::CopyMembers(destShape, copyParams);
 }
 
 // sub_141089b80  name: bhkSphereShape::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)

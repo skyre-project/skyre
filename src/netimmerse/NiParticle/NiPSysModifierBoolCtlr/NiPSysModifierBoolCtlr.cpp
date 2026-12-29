@@ -225,10 +225,10 @@ NiPSysModifierBoolCtlr* NiPSysModifierBoolCtlr::Construct_140fc1a50() {
 
 // sub_140fc1a90  name: NiPSysModifierBoolCtlr::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysModifierBoolCtlr@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysModifierBoolCtlr::~NiPSysModifierBoolCtlr (src: FNV_XBOX_PDB))
 // sub_140fc1a90: deleting-dtor wrapper; runs sub_140fa0ab0(this), frees this (size 0x60) if flag&1, returns this.
-NiPSysModifierBoolCtlr* NiPSysModifierBoolCtlr::DeletingDtor(unsigned int a2) {
+NiPSysModifierBoolCtlr* NiPSysModifierBoolCtlr::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fc1a90);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;
 }

@@ -1646,22 +1646,22 @@ bool NativeFunction1::MarshallAndDispatch_Actor_UInt_ToInt(unsigned* arSelf /* n
 
 // sub_140a0f0c0  name: BSScript::NativeFunction1<Actor,int,Actor * __ptr64>::MarshallAndDispatch  // src: FO4_PDB (BSScript::NativeFunction1<Actor,int,Actor * __ptr64>::MarshallAndDispatch, vtable sim 0.64)
 // sub_140a0f0c0: resolve two callee results, invoke hook a1+0x50, pack a 2-qword Variant into a5.
-char NativeFunction1::MarshallAndDispatch_Actor_Actor_ToInt(int* target /* src: GUESS (low) */, long long a3 /* src: GUESS (low) */, unsigned a4 /* src: GUESS (low) */, long long outVariant /* src: GUESS (medium) */, unsigned long long* ctx__p /* src: GUESS (medium) */) {
+char NativeFunction1::MarshallAndDispatch_Actor_Actor_ToInt(int* target /* src: GUESS (low) */, long long vmContext /* src: GUESS (low) */, unsigned stackId /* src: GUESS (low) */, long long outVariant /* src: GUESS (medium) */, unsigned long long* ctx__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* ctx = (BSScript__StackFrame*)ctx__p;
     SKD_FN(140a0f0c0);
     unsigned idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)ctx->parent, (unsigned long long)ctx);  // src: GUESS (low)
     long long frameVar;  // src: GUESS (low)
     if (ctx->size != 0) {
         long long varRef = BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)ctx->parent, ctx, 0, idx);  // src: GUESS (low)
-        frameVar = ((long long (*)(void*, long long))BSScript_TypeTraits_Actor_ExtractFromVariable)((void*)varRef, a3);
+        frameVar = ((long long (*)(void*, long long))BSScript_TypeTraits_Actor_ExtractFromVariable)((void*)varRef, vmContext);
     } else {
         frameVar = 0;
     }
     HookFn hook = (HookFn)this->stub;  // src: GUESS (medium)
-    long long resolved = ((long long (*)(void*, long long))BSScript_TypeTraits_Actor_ExtractFromVariable)(target, a3);  // src: GUESS (low)
+    long long resolved = ((long long (*)(void*, long long))BSScript_TypeTraits_Actor_ExtractFromVariable)(target, vmContext);  // src: GUESS (low)
     if (resolved) {
         unsigned long long result[2];  // src: GUESS (medium)
-        unsigned ret = hook(a3, a4, resolved, frameVar, 0xFFFFFFFFFFFFFFFEULL);  // src: GUESS (medium)
+        unsigned ret = hook(vmContext, stackId, resolved, frameVar, 0xFFFFFFFFFFFFFFFEULL);  // src: GUESS (medium)
         result[0] = 3;
         result[1] = ret;
         BSScript_Variable_Assign((unsigned long long*)outVariant, result);
@@ -1822,23 +1822,24 @@ bool NativeFunction1::MarshallAndDispatch_Actor_Float(unsigned* target /* src: G
 }
 
 // sub_140a0faf0  name: BSScript::NativeFunction1<Actor,void,Actor *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Copies a Variant from sub_1409f1e30 result into dst via temp, invokes callback(argC,argD,...) when handle resolves; returns success flag.
 unsigned int NativeFunction1::MarshallAndDispatch_140a0faf0(void* target /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned argIndex /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, void* frame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a0faf0);
     unsigned varIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (low)
-    Character* arg4;  // src: GUESS (low)
+    Character* actor;  // src: GUESS (low)
     if (frame->size) {
         long long resolved = BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, 0, varIdx);  // src: GUESS (low)
-        arg4 = (Character*)((Call2Fn)&BSScript_TypeTraits_Actor_ExtractFromVariable)((void*)resolved, ctx);
+        actor = (Character*)((Call2Fn)&BSScript_TypeTraits_Actor_ExtractFromVariable)((void*)resolved, ctx);
     } else {
-        arg4 = 0;
+        actor = 0;
     }
     Fn5 callback = (Fn5)this->stub;  // src: GUESS (medium)
     unsigned char success = 1;  // src: GUESS (medium)
     long long handle = ((Call2Fn)&BSScript_TypeTraits_Actor_ExtractFromVariable)(target, ctx);  // src: GUESS (low)
     if (handle)
-        callback(ctx, argIndex, handle, arg4, 0xFFFFFFFFFFFFFFFEull);
+        callback(ctx, argIndex, handle, actor, 0xFFFFFFFFFFFFFFFEull);
     else
         success = 0;
     Opaque_140a0faf0_src* src = (Opaque_140a0faf0_src*)BSScript_GetNoneVariable();  // src: GUESS (low)
@@ -1852,19 +1853,20 @@ unsigned int NativeFunction1::MarshallAndDispatch_140a0faf0(void* target /* src:
 }
 
 // sub_140a0fbf0  name: BSScript::NativeFunction1<Actor,void,BGSPerk *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140a0fbf0: resolves a dispatch target via a1+0x50 and copies a Variant result into a5.
 // body: MUDCRAB (bsscript/NativeFunction1_a0fbf0.cpp)
 bool NativeFunction1::MarshallAndDispatch_Actor_BGSPerk(unsigned* target /* src: GUESS (medium) */, void* arg /* src: GUESS (medium) */, unsigned argCount /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* handle__p /* src: GUESS (medium) */) {
     SKD_FN(140a0fbf0);
     BSScript__StackFrame* handle = (BSScript__StackFrame*)handle__p;
     unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)handle->parent, (unsigned long long)handle);
-    long long arg0 = BSScript_TypeTraits_BGSPerk_GetFromStackFrame((unsigned long long*)handle, 0, page, arg);
+    long long perk = BSScript_TypeTraits_BGSPerk_GetFromStackFrame((unsigned long long*)handle, 0, page, arg);
     typedef void (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;
     bool success = true;
     void* base = (void*)((long long (*)(unsigned*, void*))BSScript_TypeTraits_Actor_ExtractFromVariable)((unsigned*)target, (void*)arg);
     if (base) {
-        callback(arg, argCount, base, arg0);
+        callback(arg, argCount, base, perk);
     } else {
         success = false;
     }
@@ -1927,19 +1929,20 @@ unsigned int NativeFunction1::Invoke_140a0fcd0(int* list /* src: GUESS (low) */,
 }
 
 // sub_140a0fe80  name: BSScript::NativeFunction1<Actor,void,TESFaction *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140a0fe80: resolve ids, conditionally invoke a[+0x50] callback, copy a temp Variant, return success flag
 // body: MUDCRAB (bsscript/NativeFunction1_a0fe80.cpp)
 bool NativeFunction1::MarshallAndDispatch_Actor_TESFaction(unsigned* key /* src: GUESS (low) */, void* arg /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* ref__p /* src: GUESS (low) */) {
     SKD_FN(140a0fe80);
     BSScript__StackFrame* ref = (BSScript__StackFrame*)ref__p;
     unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)ref->parent, (unsigned long long)ref);
-    long long arg0 = BSScript_Stack_GetFrameVariableObjectHandle(ref, 0, page, arg);
+    long long faction = BSScript_Stack_GetFrameVariableObjectHandle(ref, 0, page, arg);
     typedef void (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;
     bool success = true;
     void* base = (void*)((long long (*)(unsigned*, void*))BSScript_TypeTraits_Actor_ExtractFromVariable)((unsigned*)key, (void*)arg);
     if (base) {
-        callback(arg, flags, base, arg0);
+        callback(arg, flags, base, faction);
     } else {
         success = false;
     }
@@ -1949,19 +1952,20 @@ bool NativeFunction1::MarshallAndDispatch_Actor_TESFaction(unsigned* key /* src:
 }
 
 // sub_140a0ff60  name: BSScript::NativeFunction1<Actor,void,TESForm *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Dispatches through a1+0x50 vfunc on a resolved handler, then copies a temp Variant into a5.
 // body: MUDCRAB (bsscript/NativeFunction1_a0ff60.cpp)
 bool NativeFunction1::Call(int* targetHandle /* src: GUESS (low) */, void* vm /* src: GUESS (low) */, unsigned int stackID /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (low) */) {
     SKD_FN(140a0ff60);
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);
-    long long arg0 = BSScript_TypeTraits_TESForm_GetFromStackFrame(frame, 0, page, vm);
+    long long form = BSScript_TypeTraits_TESForm_GetFromStackFrame(frame, 0, page, vm);
     typedef void (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;
     bool success = true;
     void* base = (void*)((long long (*)(unsigned*, void*))BSScript_TypeTraits_Actor_ExtractFromVariable)((unsigned*)targetHandle, (void*)vm);
     if (base) {
-        callback(vm, stackID, base, arg0);
+        callback(vm, stackID, base, form);
     } else {
         success = false;
     }
@@ -2880,7 +2884,7 @@ NativeFunction1* NativeFunction1::DeletingDtor_BGSReferenceEffect(unsigned int f
 
 // sub_140a1ce20  name: BSScript::NativeFunction1<BGSReferenceEffect,void,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // Reconstructs sub_140a1ce20 (Papyrus native method binder helper).
-unsigned int NativeFunction1::MarshallAndDispatch_BGSReferenceEffect(int* key /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, unsigned int eventId /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* argRef__p /* src: GUESS (medium) */) {
+unsigned int NativeFunction1::MarshallAndDispatch_BGSReferenceEffect(int* key /* src: GUESS (medium) */, void* vm /* src: GUESS (low) */, unsigned int eventId /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* argRef__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* argRef = (BSScript__StackFrame*)argRef__p;
     SKD_FN(140a1ce20);
     unsigned int tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)argRef->parent, (unsigned long long)argRef);  // src: GUESS (medium)
@@ -2892,7 +2896,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSReferenceEffect(int* key /*
     bool res = true;  // src: GUESS (medium)
     long long selfObj = BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(key);  // src: GUESS (medium)
     if (selfObj) {
-        callback(arg3, eventId, selfObj, argVal);
+        callback(vm, eventId, selfObj, argVal);
     } else {
         res = false;
     }
@@ -2995,7 +2999,7 @@ NativeFunction1* NativeFunction1::DeletingDtor_BGSShaderParticleGeometryData(uns
 
 // sub_140a1e3d0  name: BSScript::NativeFunction1<BGSShaderParticleGeometryData,void,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction1@VBGSShaderParticleGeometryData@@XM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction1@VBGSShaderParticleGeometryData@@XM@BSScript)
 // sub_140a1e3d0: computes a float key from a6's record (type 4 -> float at +8), then tail-calls sub_140a1e1f0.
-unsigned int NativeFunction1::CallWithFloatParam(int* ctx /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, unsigned arg4 /* src: GUESS (low) */, void* target /* src: GUESS (low) */, void** ref /* src: GUESS (medium) */) {
+unsigned int NativeFunction1::CallWithFloatParam(int* ctx /* src: GUESS (low) */, void* vm /* src: GUESS (low) */, unsigned stackId /* src: GUESS (low) */, void* target /* src: GUESS (low) */, void** ref /* src: GUESS (medium) */) {
     SKD_FN(140a1e3d0);
     unsigned key = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*ref, (unsigned long long)(ref));  // src: GUESS (medium)
     float keyValue;  // src: GUESS (medium)
@@ -3010,7 +3014,7 @@ unsigned int NativeFunction1::CallWithFloatParam(int* ctx /* src: GUESS (low) */
     } else {
         keyValue = 0.0f;
     }
-    return (unsigned int)(unsigned char)(sub_140a1e1f0(ctx, *(void (**)(void*, unsigned, void*, float))(&this->stub), keyValue, arg3, arg4, (unsigned long long*)target));
+    return (unsigned int)(unsigned char)(sub_140a1e1f0(ctx, *(void (**)(void*, unsigned, void*, float))(&this->stub), keyValue, vm, stackId, (unsigned long long*)target));
 }
 
 // sub_140a1ea80  name: BSScript::NativeFunction1<BGSSoundCategory,void,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction1<BGSSoundCategory,void,float>::`scalar deleting destructor', vtable sim 0.74)
@@ -3563,15 +3567,16 @@ char NativeFunction1::MarshallAndDispatch_Global_Float(void* arSelf /* name src:
 }
 
 // sub_140a2c430  name: BSScript::NativeFunction1<StaticFunctionTag,void,TESImageSpaceModifier*>::MarshallAndDispatch  // src: COMMONLIB (NativeFunctionBase vtable slot 0x16: bool MarshallAndDispatch(Variable& a_baseValue, VirtualMachine& a_vm, VMStackID a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const; class from the RTTI of vtbl_1419a0ed8)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Unpacks argument 0 as a TESImageSpaceModifier* (object Variable -> handle -> handle policy DAT_1433d3750, form
 // type 0x5a), calls the native at +0x50 with a null static tag and stores the None Variable (inlined magic static).
 bool NativeFunction1::MarshallAndDispatch_Global_TESImageSpaceModifier(unsigned* base /* src: GUESS (medium) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a2c430);
     unsigned first = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium) first stack variable index
-    Opaque_140a2c430_arg0* arg0;  // src: GUESS (low) unpacked argument 0 handle
+    Opaque_140a2c430_arg0* imageSpaceModifier;  // src: GUESS (low) unpacked argument 0 handle
     if (((Struct_140a0f880_arStackFrame*)frame)->unk38 > 0) {
         Variant_140a2c430* v = (Variant_140a2c430*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, nullptr, first);  // src: GUESS (medium) argument 0 Variable
-        arg0 = 0;
+        imageSpaceModifier = 0;
         if (VarKind_140a2c430(v) == 1) {
             BSScript__Object* obj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference((unsigned*)v);  // src: GUESS (medium) argument object
             if (obj) {
@@ -3582,16 +3587,16 @@ bool NativeFunction1::MarshallAndDispatch_Global_TESImageSpaceModifier(unsigned*
                     if (obj) {
                         void* h = BSScript_Object_GetHandle((char*)obj);  // src: GUESS (low) object handle
                         if (((SkyrimScript__HandlePolicy*)(*(void**)&BSScript_Object_pHandlePolicy))->IsHandleLoaded((uint64_t)h))
-                            arg0 = (Opaque_140a2c430_arg0*)((void* (*)(void*, unsigned, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)BSScript_Object_pHandlePolicy)->GetObjectForHandle)(BSScript_Object_pHandlePolicy, 0x5a, h);  // class: GUESS (confidence: medium) (read, not recorded)
+                            imageSpaceModifier = (Opaque_140a2c430_arg0*)((void* (*)(void*, unsigned, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)BSScript_Object_pHandlePolicy)->GetObjectForHandle)(BSScript_Object_pHandlePolicy, 0x5a, h);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
                 }
             }
         }
     } else {
-        arg0 = 0;
+        imageSpaceModifier = 0;
     }
     typedef void (*Callback)(char*, unsigned, void*, void*);
-    (((Callback)this->stub))(vm, stackId, nullptr, arg0);
+    (((Callback)this->stub))(vm, stackId, nullptr, imageSpaceModifier);
     // inlined sub_1409f1e30: the function-static "None" Variable
     if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
@@ -3645,15 +3650,16 @@ bool NativeFunction1::ExecuteIntArgQuery(void* ctx /* src: GUESS (low) */, void*
 
 // packs its bool result into the result Variable.
 // body: MUDCRAB (bsscript/NativeFunction1_a2c970.cpp)
+// locals: src: GUESS (confidence: high) (named from their use)
 bool NativeFunction1::MarshallAndDispatch_Global_TESWordOfPower_ToBool(unsigned* base /* src: GUESS (low) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a2c970);
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)frame;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
-    long long arg0 = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_TESWordOfPower_GetFromStackFrame)(scriptFrame, 0, page, (void*)vm);  // src: GUESS (medium)
+    long long wordOfPower = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_TESWordOfPower_GetFromStackFrame)(scriptFrame, 0, page, (void*)vm);  // src: GUESS (medium)
     typedef bool (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;
-    bool value = callback((void*)vm, stackId, 0, arg0);
+    bool value = callback((void*)vm, stackId, 0, wordOfPower);
     ScriptValue packed = PackScriptBool(value);
     *(ScriptValue*)retVal = packed;
     return true;
@@ -3742,19 +3748,20 @@ NativeFunction1* NativeFunction1::DeletingDtor_BGSListForm_TESForm_ToBool(unsign
 }
 
 // sub_140a30530  name: BSScript::NativeFunction1<BGSListForm,void,TESForm *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
-// Papyrus native-call thunk for a void native taking one object-like arg: fetches arg0 with sub_140a0dee0,
-// resolves self with sub_140a2ffd0(a2, a3) and calls the bound native (a1+0x50)(vm, stackId, obj, arg0).
+// locals: src: GUESS (confidence: high) (named from their use)
+// Papyrus native-call thunk for a void native taking one object-like arg: fetches form with sub_140a0dee0,
+// resolves self with sub_140a2ffd0(a2, a3) and calls the bound native (a1+0x50)(vm, stackId, obj, form).
 // The "None" return Variant comes from a magic-static Variant pair (DAT_143259160/68, guard DAT_143259170).
 unsigned int NativeFunction1::MarshallAndDispatch_BGSListForm_TESForm(void* objHandle /* src: GUESS (low) */, void* vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (high) */, unsigned long long* result /* src: GUESS (medium) */, void** stackArgs /* src: GUESS (low) */) {
     SKD_FN(140a30530);
     unsigned int argTag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*stackArgs, (unsigned long long)stackArgs);  // src: GUESS (low)
-    long long arg0 = BSScript_TypeTraits_TESForm_GetFromStackFrame(stackArgs, 0, argTag, vm);  // src: GUESS (medium)
+    long long form = BSScript_TypeTraits_TESForm_GetFromStackFrame(stackArgs, 0, argTag, vm);  // src: GUESS (medium)
     void (*nativeFn)(void*, unsigned int, long long, long long) =  // src: GUESS (medium)
         *(void (**)(void*, unsigned int, long long, long long))(&this->stub);
     unsigned char invoked = 1;  // src: GUESS (medium)
     long long obj = BSScript_TypeTraits_BGSListForm_ExtractFromVariable(objHandle, vm);  // src: GUESS (high)
     if (obj)
-        nativeFn(vm, stackId, obj, arg0);
+        nativeFn(vm, stackId, obj, form);
     else
         invoked = 0;
     if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
@@ -3775,20 +3782,21 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSListForm_TESForm(void* objH
 }
 
 // sub_140a30670  name: BSScript::NativeFunction1<BGSListForm,bool,TESForm *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: high) (named from their use)
 // body: MUDCRAB (bsscript/NativeFunction1_a30670.cpp)
 bool NativeFunction1::MarshallAndDispatch_BGSListForm_TESForm_ToBool(int* lookup /* src: GUESS (low) */, void* key /* src: GUESS (medium) */, unsigned int arg /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* handle__p /* src: GUESS (low) */) {
     SKD_FN(140a30670);
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)handle__p;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
-    long long arg0 = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_TESForm_GetFromStackFrame)(scriptFrame, 0, page, (void*)key);
+    long long form = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_TESForm_GetFromStackFrame)(scriptFrame, 0, page, (void*)key);
     typedef bool (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;
     void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_BGSListForm_ExtractFromVariable)((void*)lookup, (void*)key);
     if (!base) {
         return false;
     }
-    bool value = callback((void*)key, arg, base, arg0);
+    bool value = callback((void*)key, arg, base, form);
     ScriptValue packed = PackScriptBool(value);
     *(ScriptValue*)result = packed;
     return true;
@@ -4005,18 +4013,19 @@ inline void* UnpackTESFactionArgument(BSScript__StackFrame* frame, unsigned inde
 
 // sub_140a36d50: resolves a dispatch target, invokes the callback at a1+0x50, and stores a Variant result into a5.
 // body: MUDCRAB (bsscript/NativeFunction1_a104d0.cpp)
+// locals: src: GUESS (confidence: high) (named from their use)
 bool NativeFunction1::MarshallAndDispatch_TESFaction_TESFaction_ToBool(unsigned* targetHandle /* src: GUESS (low) */, void* context /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (low) */) {
     SKD_FN(140a36d50);
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)frame__p;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
     bool success = true;
-    void* arg0 = UnpackTESFactionArgument(scriptFrame, 0, page, (void*)context);
+    void* faction = UnpackTESFactionArgument(scriptFrame, 0, page, (void*)context);
     typedef bool (*Stub)(void*, unsigned, void*, void*);
     Stub callback = (Stub)this->stub;
     void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESFaction_ExtractFromVariable)((void*)targetHandle, (void*)context);
     if (base) {
-        bool value = callback((void*)context, flags, base, arg0);
+        bool value = callback((void*)context, flags, base, faction);
         ScriptValue packed = PackScriptBool(value);
         *(ScriptValue*)result = packed;
     } else {
@@ -4083,6 +4092,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_TESForm(void* resolveCtx /* sr
 }
 
 // sub_140a39820  name: BSScript::NativeFunction1<TESForm,bool,BGSKeyword *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140a39820: Papyrus native function binder invoke thunk (unmarshals optional object arg, calls callback, packs bool Variable result)
 bool NativeFunction1::MarshallAndDispatch_140a39820(unsigned* argVar /* src: GUESS (low) */, void* callbackCtx /* src: GUESS (low) */, unsigned int callbackArg /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) (dst of packed Variant copy) */, char** stackFrame /* src: GUESS (medium) (passed to frame variable getters) */) {
     SKD_FN(140a39820);
@@ -4096,15 +4106,15 @@ bool NativeFunction1::MarshallAndDispatch_140a39820(unsigned* argVar /* src: GUE
             if (obj) {
                 SkyrimScript__HandlePolicy* mgr = (SkyrimScript__HandlePolicy*)(*(void**)&BSScript_Object_pHandlePolicy);  // src: GUESS (low) (global manager singleton)
                 Struct_140a39820_vtbl* vtbl = (Struct_140a39820_vtbl*)*(void**)mgr;  // src: GUESS (low) (manager vtable)
-                void* h1 = BSScript_Object_GetHandle((char*)obj);  // src: GUESS (low) (object handle)
-                if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 4, h1)) {
+                void* typeHandle = BSScript_Object_GetHandle((char*)obj);  // src: GUESS (low) (object handle)
+                if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 4, typeHandle)) {
                     BSScript__Object* obj2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(var);  // src: GUESS (low) (bound object, re-read)
                     if (obj2) {
-                        void* h2 = BSScript_Object_GetHandle((char*)obj2);  // src: GUESS (low) (object handle)
+                        void* loadedHandle = BSScript_Object_GetHandle((char*)obj2);  // src: GUESS (low) (object handle)
                         SkyrimScript__HandlePolicy* mgr2 = (SkyrimScript__HandlePolicy*)(*(void**)&BSScript_Object_pHandlePolicy);  // src: GUESS (low) (global manager singleton)
-                        if (mgr2->IsHandleLoaded((uint64_t)h2)) {
+                        if (mgr2->IsHandleLoaded((uint64_t)loadedHandle)) {
                             SkyrimScript__HandlePolicy* mgr3 = (SkyrimScript__HandlePolicy*)(*(void**)&BSScript_Object_pHandlePolicy);  // src: GUESS (low) (global manager singleton)
-                            argObj = mgr3->GetObjectForHandle(4, (uint64_t)h2);
+                            argObj = mgr3->GetObjectForHandle(4, (uint64_t)loadedHandle);
                         }
                     }
                 }
@@ -4158,22 +4168,23 @@ NativeFunction1* NativeFunction1::DeletingDtor_TESNPC(unsigned int flags /* src:
 }
 
 // sub_140a3e600  name: BSScript::NativeFunction1<TESNPC,void,bool>::MarshallAndDispatch  // src: COMMONLIB (NativeFunctionBase vtable slot 0x16: bool MarshallAndDispatch(Variable& a_baseValue, VirtualMachine& a_vm, VMStackID a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const; class from the RTTI of vtbl_1419a6cb0)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Unpacks argument 0 as a bool, resolves the TESNPC base (sub_140a3e170) and calls the native at +0x50 when it
 // resolves; always stores the None Variable (inlined magic static DAT_143259160) as the result.
 unsigned int NativeFunction1::MarshallAndDispatch_TESNPC(unsigned* arSelf /* name src: FO4_PDB */, char* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a3e600);
     unsigned first = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (low)
-    bool arg0;  // src: GUESS (medium) first bool argument
+    bool flag;  // src: GUESS (medium) first bool argument
     if (((Struct_140a0f880_arStackFrame*)arStackFrame)->unk38 > 0)
-        arg0 = VarBool_140a3e600((Variant_140a3e600*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, nullptr, first));
+        flag = VarBool_140a3e600((Variant_140a3e600*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, nullptr, first));
     else
-        arg0 = false;
+        flag = false;
     typedef void (*Callback)(char*, unsigned, long long, bool);  // src: GUESS (medium) native signature
     Callback cb = (Callback)this->stub;  // src: GUESS (medium) native function pointer
     bool ok = true;  // src: GUESS (medium) resolve succeeded
     long long obj = BSScript_TypeTraits_TESNPC_ExtractFromVariable(arSelf, arVM);  // src: GUESS (medium) resolved TESNPC base
     if (obj)
-        cb(arVM, auiStackID, obj, arg0);
+        cb(arVM, auiStackID, obj, flag);
     else
         ok = false;
     // inlined sub_1409f1e30: the function-static "None" Variable
@@ -4594,18 +4605,19 @@ NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_Bool_ToBool(unsigne
 
 // sub_140a58400: resolve a dispatch target via callbacks, invoke it with a tagged temp result, store into out-slot.
 // body: MUDCRAB (bsscript/NativeFunction1_a58400.cpp)
+// locals: src: GUESS (confidence: low) (named from their use)
 bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_String_ToInt(int* target /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned argIndex /* src: GUESS (low) */, void* ctx2 /* src: GUESS (low) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
     SKD_FN(140a58400);
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)frame__p;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
     bool success = true;
-    void* arg0 = UnpackStringArgument(scriptFrame, 0, page);
+    void* unpacked = UnpackStringArgument(scriptFrame, 0, page);
     typedef int (*Stub)(void*, unsigned, void*, void*);
     Stub callback = (Stub)this->stub;
     void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((void*)target, (void*)ctx);
     if (base) {
-        int value = callback((void*)ctx, argIndex, base, arg0);
+        int value = callback((void*)ctx, argIndex, base, unpacked);
         ScriptValue packed = PackScriptInt(value);
         *(ScriptValue*)ctx2 = packed;
     } else {
@@ -4641,18 +4653,19 @@ bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_UInt_ToUInt(unsigned* ar
 
 // sub_140a586e0: queries a6 for a value, dispatches via this->+0x50 callback, and stores the float result into a5 via a RAII variant slot.
 // body: MUDCRAB (bsscript/NativeFunction1_a586e0.cpp)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_String_ToFloat(int* argList /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned argIndex /* src: GUESS (low) */, void* result__p, unsigned long long* frame__p /* src: GUESS (medium) */) {
     SKD_FN(140a586e0);
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)frame__p;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
     bool success = true;
-    void* arg0 = UnpackStringArgument(scriptFrame, 0, page);
+    void* text = UnpackStringArgument(scriptFrame, 0, page);
     typedef float (*Stub)(void*, unsigned, void*, void*);
     Stub callback = (Stub)this->stub;  // src: GUESS (medium)
     void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((void*)argList, (void*)ctx);
     if (base) {
-        float value /* src: GUESS (low) */ = callback((void*)ctx, argIndex, base, arg0);
+        float value /* src: GUESS (low) */ = callback((void*)ctx, argIndex, base, text);
         ScriptValue packed = PackScriptFloat(value);
         *(ScriptValue*)result__p = packed;
     } else {
@@ -4675,18 +4688,19 @@ inline void* UnpackTESObjectREFRArgument(BSScript__StackFrame* frame, unsigned i
 
 // sub_140a587d0: conditional resolve of two lookups, call through self+0x50 vfn, emit variant record to out and return 1 if resolved
 // body: MUDCRAB (bsscript/NativeFunction1_a587d0.cpp)
+// locals: src: GUESS (confidence: high) (named from their use)
 bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESObjectREFR_ToFloat(int* key /* src: GUESS (low) */, long long context /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* argVar__p /* src: GUESS (low) */) {
     SKD_FN(140a587d0);
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)argVar__p;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
     bool success = true;
-    void* arg0 = UnpackTESObjectREFRArgument(scriptFrame, 0, page, (void*)context);
+    void* reference = UnpackTESObjectREFRArgument(scriptFrame, 0, page, (void*)context);
     typedef float (*Stub)(void*, unsigned, void*, void*);
     Stub callback = (Stub)this->stub;
     void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((void*)key, (void*)context);
     if (base) {
-        float value = callback((void*)context, flags, base, arg0);
+        float value = callback((void*)context, flags, base, reference);
         ScriptValue packed = PackScriptFloat(value);
         *(ScriptValue*)out = packed;
     } else {
@@ -4696,6 +4710,7 @@ bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESObjectREFR_ToFloat(in
 }
 
 // sub_140a58cc0  name: BSScript::NativeFunction1<TESObjectREFR,void,Actor *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140a58cc0: resolves a handler via a1+0x50 vtable slot, builds a temp Variant, copies into a5, and returns success flag.
 // body: MUDCRAB (bsscript/NativeFunction1_a58cc0.cpp)
 bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_Actor(int* key /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned eventId /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, unsigned long long* src__p /* src: GUESS (medium) */) {
@@ -4703,13 +4718,13 @@ bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_Actor(int* key /* src: G
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)src__p;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
-    long long arg0 = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_Actor_GetFromStackFrame)(scriptFrame, 0, page, (void*)ctx);
+    long long actor = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_Actor_GetFromStackFrame)(scriptFrame, 0, page, (void*)ctx);
     typedef void (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;
     bool success = true;
     void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((void*)key, (void*)ctx);
     if (base) {
-        callback((void*)ctx, eventId, base, arg0);
+        callback((void*)ctx, eventId, base, actor);
     } else {
         success = false;
     }
@@ -4755,18 +4770,19 @@ __forceinline void* UnpackFormArgument(BSScript__StackFrame* frame, unsigned ind
 
 // sub_140a58da0: resolves a vtable-dispatched handler from the object at a6, calls a1->[0x50] with it, then copies a result into a5.
 // body: MUDCRAB (bsscript/NativeFunction1_a58da0.cpp)
+// locals: src: GUESS (confidence: high) (named from their use)
 bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESFaction(int* ctx /* src: GUESS (low) */, void* resultOwner /* src: GUESS (low) */, unsigned tag /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* handle__p /* src: GUESS (medium) */) {
     SKD_FN(140a58da0);
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)handle__p;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
-    void* arg0 = UnpackFormArgument(scriptFrame, 0, page, 0xB);
+    void* form = UnpackFormArgument(scriptFrame, 0, page, 0xB);
     typedef void (*Stub)(void*, unsigned, void*, void*);
     Stub callback = (Stub)this->stub;
     bool success = true;
     void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((void*)ctx, (void*)resultOwner);
     if (base) {
-        callback((void*)resultOwner, tag, base, arg0);
+        callback((void*)resultOwner, tag, base, form);
     } else {
         success = false;
     }
@@ -4776,6 +4792,7 @@ bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESFaction(int* ctx /* s
 }
 
 // sub_140a59030  name: BSScript::NativeFunction1<TESObjectREFR,void,TESNPC *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140a59030: dispatches through a1+0x50 when a lookup succeeds, else clears result; builds a Variant and copies it into a5.
 // body: MUDCRAB (bsscript/NativeFunction1_a59030.cpp)
 bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESNPC(int* lookupKey /* src: GUESS (medium) */, void* ctx /* src: GUESS (medium) */, unsigned argId /* src: GUESS (medium) */, void* result /* src: GUESS (medium) */, unsigned long long* source__p /* src: GUESS (medium) */) {
@@ -4783,13 +4800,13 @@ bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESNPC(int* lookupKey /*
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)source__p;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
-    long long arg0 = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_TESNPC_GetFromStackFrame)(scriptFrame, 0, page, (void*)ctx);
+    long long npc = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_TESNPC_GetFromStackFrame)(scriptFrame, 0, page, (void*)ctx);
     typedef void (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;
     bool success /* src: GUESS (medium) */ = true;
     void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((void*)lookupKey, (void*)ctx);
     if (base) {
-        callback((void*)ctx, argId, base, arg0);
+        callback((void*)ctx, argId, base, npc);
     } else {
         success = false;
     }
@@ -4839,19 +4856,20 @@ long long NativeFunction1::MarshallAndDispatch_TESObjectREFR_Bool(unsigned* arSe
 
 // Dispatches a cached-value callback through a[+0x50], then stores the result via sub_141491b00/sub_141491a00.
 // body: MUDCRAB (bsscript/NativeFunction1_a59230.cpp)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool NativeFunction1::InvokeCallbackWithObject(int* frame /* src: GUESS (low) */, long long callbackCtx /* src: GUESS (low) */, unsigned callbackArg /* src: GUESS (low) */, void* outValue /* src: GUESS (medium) */, unsigned long long* args__p /* src: GUESS (medium) */) {
     SKD_FN(140a59230);
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)args__p;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
-    void* arg0 = UnpackStringArgument(scriptFrame, 0, page);
+    void* text = UnpackStringArgument(scriptFrame, 0, page);
     typedef bool (*Stub)(void*, unsigned, void*, void*);
     Stub callback = (Stub)this->stub;
     void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((void*)frame, (void*)callbackCtx);
     if (!base) {
         return false;
     }
-    bool value /* src: GUESS (medium) (callback argument or fallback) */ = callback((void*)callbackCtx, callbackArg, base, arg0);
+    bool value /* src: GUESS (medium) (callback argument or fallback) */ = callback((void*)callbackCtx, callbackArg, base, text);
     ScriptValue packed = PackScriptBool(value);
     *(ScriptValue*)outValue = packed;
     return true;
@@ -4884,18 +4902,19 @@ bool NativeFunction1::InvokeWithFloatArg(int* arSelf /* name src: FO4_PDB */, lo
 
 // sub_140a59450: resolves a dispatch target, invokes the callback at self+0x50, and stores a Variant result into result.
 // body: MUDCRAB (bsscript/NativeFunction1_a104d0.cpp)
-bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESObjectREFR_ToBool(unsigned* target /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, unsigned arg4 /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESObjectREFR_ToBool(unsigned* target /* src: GUESS (medium) */, void* context /* src: GUESS (low) */, unsigned index /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
     SKD_FN(140a59450);
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)frame__p;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
     bool success = true;
-    void* arg0 = UnpackTESObjectREFRArgument(scriptFrame, 0, page, (void*)arg3);
+    void* otherRef = UnpackTESObjectREFRArgument(scriptFrame, 0, page, (void*)context);
     typedef bool (*Stub)(void*, unsigned, void*, void*);
     Stub callback = (Stub)this->stub;
-    void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((void*)target, (void*)arg3);
+    void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((void*)target, (void*)context);
     if (base) {
-        bool value = callback((void*)arg3, arg4, base, arg0);
+        bool value = callback((void*)context, index, base, otherRef);
         ScriptValue packed = PackScriptBool(value);
         *(ScriptValue*)result = packed;
     } else {
@@ -4908,19 +4927,20 @@ bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESObjectREFR_ToBool(uns
 
 // sub_140a59550: resolves a handle via callees, calls the object's fn-ptr at +0x50, and on success stores {5, result!=0} and calls the 141491b00/141491a00 helpers.
 // body: MUDCRAB (bsscript/NativeFunction1_a59550.cpp)
+// locals: src: GUESS (confidence: high) (named from their use)
 bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_BGSKeyword_ToBool(int* handleSlot /* src: GUESS (low) */, long long context /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* handleRef__p /* src: GUESS (medium) */) {
     SKD_FN(140a59550);
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)handleRef__p;
     Struct_14149c7d0* stack = (Struct_14149c7d0*)scriptFrame->parent;
     unsigned page = BSScript_Stack_GetPageForFrame(stack, (unsigned long long)scriptFrame);
-    long long arg0 = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_BGSKeyword_GetFromStackFrame)(scriptFrame, 0, page, (void*)context);
+    long long keyword = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_BGSKeyword_GetFromStackFrame)(scriptFrame, 0, page, (void*)context);
     typedef bool (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;
     void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((void*)handleSlot, (void*)context);
     if (!base) {
         return false;
     }
-    bool value = callback((void*)context, flags, base, arg0);
+    bool value = callback((void*)context, flags, base, keyword);
     ScriptValue packed = PackScriptBool(value);
     *(ScriptValue*)outVariant = packed;
     return true;
@@ -4930,17 +4950,18 @@ bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_BGSKeyword_ToBool(int* h
 
 // sub_140a59620: vtable-driven type dispatch on DAT_1433d3750; calls a1->fn(+0x50) and stores result into a Variant.
 // body: MUDCRAB (bsscript/NativeFunction1_a59620.cpp)
+// locals: src: GUESS (confidence: high) (named from their use)
 bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_BGSLocationRefType_ToBool(int* target /* src: GUESS (low) */, long long receiver /* src: GUESS (low) */, unsigned argId /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* callArgs__p /* src: GUESS (low) */) {
     SKD_FN(140a59620);
     BSScript__StackFrame* scriptFrame = (BSScript__StackFrame*)callArgs__p;
     unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)scriptFrame->parent, (unsigned long long)scriptFrame);
     bool success = true;
-    void* arg0 = UnpackFormArgument(scriptFrame, 0, page, 5);
+    void* form = UnpackFormArgument(scriptFrame, 0, page, 5);
     typedef bool (*Stub)(void*, unsigned, void*, void*);
     Stub callback = (Stub)this->stub;  // src: GUESS (medium)
     void* base = (void*)((long long (*)(void*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((void*)target, (void*)receiver);
     if (base) {
-        bool value = callback((void*)receiver, argId, base, arg0);
+        bool value = callback((void*)receiver, argId, base, form);
         ScriptValue packed = PackScriptBool(value);
         *(ScriptValue*)out = packed;
     } else {

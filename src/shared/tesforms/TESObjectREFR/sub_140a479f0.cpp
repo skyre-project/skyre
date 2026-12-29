@@ -103,55 +103,56 @@ struct Variant {
 
 }  // namespace
 
-extern "C" char sub_140a479f0(BSScript__Internal__VirtualMachine* self, unsigned int a2, TESObjectREFR* a3, void* const* a4, void* const* a5, TESObjectREFR* a6, void* const* a7, void* const* a8) {
-    FixedStr s1(a4);
-    FixedStr s2(a5);
-    FixedStr s3(a7);
-    FixedStr s4(a8);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140a479f0(BSScript__Internal__VirtualMachine* self, unsigned int stackId /* src: GUESS (medium) */, TESObjectREFR* leftHolder /* src: GUESS (medium) */, void* const* leftClip /* src: GUESS (medium) */, void* const* leftCue /* src: GUESS (medium) */, TESObjectREFR* rightHolder /* src: GUESS (medium) */, void* const* rightClip /* src: GUESS (medium) */, void* const* rightCue /* src: GUESS (medium) */) {
+    FixedStr leftFixed(leftClip);
+    FixedStr leftCueFixed(leftCue);
+    FixedStr rightFixed(rightClip);
+    FixedStr rightCueFixed(rightCue);
 
     bool done = true;
-    TESObjectREFR* obj2 = a6;
+    TESObjectREFR* obj2 = rightHolder;
     u64 res = 0;
 
     if (!obj2) {
         ((void (*)(char*, const char*, unsigned int, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(
-            (char*)self, "Cannot play an animation on a None object", a2, 2);
+            (char*)self, "Cannot play an animation on a None object", stackId, 2);
         res = 0;
     } else {
-        TESObjectREFR* actor1 = (TESObjectREFR*)((a3->formType == 0x3E) ? ((char*)a3) : nullptr);
+        TESObjectREFR* actor1 = (TESObjectREFR*)((leftHolder->formType == 0x3E) ? ((char*)leftHolder) : nullptr);
         if (actor1) {
-            SkyrimScript_LogFormError((const TESForm*)a3, "is an Actor, and PlaySyncedAnimationSS should not be called on it.", self, a2, 2);
+            SkyrimScript_LogFormError((const TESForm*)leftHolder, "is an Actor, and PlaySyncedAnimationSS should not be called on it.", self, stackId, 2);
             res = 0;
         } else {
             TESForm* actor2 = (TESForm*)((obj2->formType == 0x3E) ? ((char*)obj2) : nullptr);
             if (actor2) {
-                SkyrimScript_LogFormError((const TESForm*)obj2, "is an Actor, and should not be passed to PlaySyncedAnimationSS.", self, a2, 2);
+                SkyrimScript_LogFormError((const TESForm*)obj2, "is an Actor, and should not be passed to PlaySyncedAnimationSS.", self, stackId, 2);
                 res = 0;
             } else {
-                char* sub1 = (char*)&static_cast<IAnimationGraphManagerHolder&>(*a3);
-                bool ok1 = (*(bool (**)(char*, FixedStr*))(*(char**)sub1 + 8))(sub1, &s1);
+                char* sub1 = (char*)&static_cast<IAnimationGraphManagerHolder&>(*leftHolder);
+                bool leftSucceeded = (*(bool (**)(char*, FixedStr*))(*(char**)sub1 + 8))(sub1, &leftFixed);
                 char* sub2 = (char*)((Struct_140a479f0_obj2*)obj2)->unk38;
-                bool ok2 = (*(bool (**)(char*, FixedStr*))(*(char**)sub2 + 8))(sub2, &s3);
-                if (!ok1 && !ok2) {
+                bool rightSucceeded = (*(bool (**)(char*, FixedStr*))(*(char**)sub2 + 8))(sub2, &rightFixed);
+                if (!leftSucceeded && !rightSucceeded) {
                     res = 0;
                 } else {
                     AnimArray arr;
-                    if (ok1) {
-                        AnimPair pair(a3->formID, s2);
+                    if (leftSucceeded) {
+                        AnimPair pair(leftHolder->formID, leftCueFixed);
                         sub_140a56190(&arr, (const char*)&pair);
                     }
-                    if (ok2) {
-                        AnimPair pair(obj2->formID, s4);
+                    if (rightSucceeded) {
+                        AnimPair pair(obj2->formID, rightCueFixed);
                         sub_140a56190(&arr, (const char*)&pair);
                     }
                     res = 1;
-                    if (SkyrimScript_AnimCallbackMgr_AddLatent(GameScript_AnimCallbackMgr_pInstance, &arr, self, a2)) {
+                    if (SkyrimScript_AnimCallbackMgr_AddLatent(GameScript_AnimCallbackMgr_pInstance, &arr, self, stackId)) {
                         done = false;
                     } else {
                         ((void (*)(char*, const char*, unsigned int, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(
                             (char*)self,
                             "Failed to register for animation callbacks, but the animations were started. Returning immediately.",
-                            a2,
+                            stackId,
                             1);
                     }
                 }
@@ -162,9 +163,9 @@ extern "C" char sub_140a479f0(BSScript__Internal__VirtualMachine* self, unsigned
     if (done) {
         TESObjectREFR* type_init = 0;
         *(unsigned int*)&type_init = 5;
-        a6 = type_init;
-        Variant var((uint64_t)a6, res);
-        self->ReturnFromLatent(a2, &var);
+        rightHolder = type_init;
+        Variant var((uint64_t)rightHolder, res);
+        self->ReturnFromLatent(stackId, &var);
     }
 
     return 1;

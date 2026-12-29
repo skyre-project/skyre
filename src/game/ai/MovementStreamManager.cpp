@@ -132,16 +132,17 @@ struct StrGuard {
 }
 
 // sub_14079db30  name: MovementStreamManager::MovementStreamManager  // src: GUESS (confidence: medium) (placement-news member arrays into self, sets singleton, registers movement arbiter streams)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14079db30: constructs pathing stream manager, sets singleton DAT_143242380, and registers 6 stream entries.
 unsigned* MovementStreamManager::Construct_14079db30() {
     SKD_FN(14079db30);
     MovementStreamManager* mgr /* src: GUESS (medium) pathing stream manager object */ = this;
     __assume(mgr != nullptr);
-    MemberArr1* m1 = new ((void*)mgr) MemberArr1();  // src: GUESS (low)
-    (void)m1;
+    MemberArr1* firstArray = new ((void*)mgr) MemberArr1();  // src: GUESS (low)
+    (void)firstArray;
     unsigned* m2_ptr = &mgr->unk110;  // src: GUESS (low)
-    MemberArr2* m2 = new ((void*)m2_ptr) MemberArr2();
-    (void)m2;
+    MemberArr2* secondArray = new ((void*)m2_ptr) MemberArr2();
+    (void)secondArray;
 
     char* base520 = (char*)mgr->unk520;  // src: GUESS (low)
     if (base520)
@@ -169,45 +170,45 @@ unsigned* MovementStreamManager::Construct_14079db30() {
         } while (--rem);
     }
 
-    // Six stream entries; each one is registered with the manager via sub_1407a2010 (last one via sub_1407a20d0 into m2).
+    // Six stream entries; each one is registered with the manager via sub_1407a2010 (last one via sub_1407a20d0 into secondArray).
     {
-        StrGuard g0(&slot.e.a0, MovementPathManagerArbiter_GetStaticName());
-        StrGuard g1(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
+        StrGuard nameGuard(&slot.e.a0, MovementPathManagerArbiter_GetStaticName());
+        StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = str_Empty_6;
         slot.e.flags = 4;
         sub_1407a2010(mgr, &slot);  // src: GUESS (low)
     }
     {
-        StrGuard g0(&slot.e.a0, MovementPlannerArbiter_GetSingleton());
-        StrGuard g1(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
+        StrGuard nameGuard(&slot.e.a0, MovementPlannerArbiter_GetSingleton());
+        StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = str_Empty_6;
         slot.e.flags = 4;
         sub_1407a2010(mgr, &slot);  // src: GUESS (low)
     }
     {
-        StrGuard g0(&slot.e.a0, MovementHandlerArbiter_GetSingleton());
-        StrGuard g1(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
+        StrGuard nameGuard(&slot.e.a0, MovementHandlerArbiter_GetSingleton());
+        StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = base520;
         slot.e.flags = 0x100;
         sub_1407a2010(mgr, &slot);  // src: GUESS (low)
     }
     {
-        StrGuard g0(&slot.e.a0, MovementPostUpdateArbiter_GetArbiterType_1b970());
-        StrGuard g1(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
+        StrGuard nameGuard(&slot.e.a0, MovementPostUpdateArbiter_GetArbiterType_1b970());
+        StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = str_Empty_6;
         slot.e.flags = 4;
         sub_1407a2010(mgr, &slot);  // src: GUESS (low)
     }
     {
-        StrGuard g0(&slot.e.a0, MovementTweenerArbiter_GetSingleton());
-        StrGuard g1(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
+        StrGuard nameGuard(&slot.e.a0, MovementTweenerArbiter_GetSingleton());
+        StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = str_Empty_6;
         slot.e.flags = 4;
         sub_1407a2010(mgr, &slot);  // src: GUESS (low)
     }
     {
-        StrGuard g0(&slot.e.a0, MovementTweenerAgentNodeFollower_GetAgentType_ab640());
-        StrGuard g1(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
+        StrGuard nameGuard(&slot.e.a0, MovementTweenerAgentNodeFollower_GetAgentType_ab640());
+        StrGuard typeGuard(&slot.e.a1, &MovementManager_CurrentMovementStateInterfaceName);
         slot.e.fn = str_Empty_6;
         slot.e.flags = 4;
         sub_1407a20d0(m2_ptr, &slot);

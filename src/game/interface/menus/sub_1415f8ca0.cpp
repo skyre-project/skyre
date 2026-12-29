@@ -90,23 +90,24 @@ struct FuncStorage {
 
 }  // namespace
 
-extern "C" void sub_1415f8ca0(UI_DialogMessage* unusedArg /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */, const char* text /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: unusedArg -> UI_DialogMessage)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1415f8ca0(UI_DialogMessage* unusedArg /* src: GUESS (low) */, long long panelBounds /* src: GUESS (low) */, const char* text /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: unusedArg -> UI_DialogMessage)
     (void)unusedArg;
     UI_DialogMessage* dialog = (UI_DialogMessage*)g_UI_DialogMessage_dtor_pUI_DialogMessage;  // src: GUESS (medium)
-    UI_panel_Init(dialog, (const void*)arg2);
+    UI_panel_Init(dialog, (const void*)panelBounds);
 
-    float y0 = dialog->top;
-    float x0 = dialog->left;
-    float ny0 = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(y0), kMask_AllS_copy3));
-    float nx0 = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(x0), kMask_AllS_copy3));
+    float topEdge = dialog->top;
+    float leftEdge = dialog->left;
+    float negTop = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(topEdge), kMask_AllS_copy3));
+    float negLeft = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(leftEdge), kMask_AllS_copy3));
 
-    float rx0 = x0 + nx0;
-    float rx1 = nx0 + dialog->right;
-    float ry1 = ny0 + dialog->bottom;
-    float rect0 = rx0 + kFloat_100;
-    float rect2 = rx1 - kFloat_100;
-    float rect1 = (y0 + ny0) + kFloat_50;
-    float rect3 = ry1 - kFloat_300;
+    float rowLeft = leftEdge + negLeft;
+    float rowRight = negLeft + dialog->right;
+    float rowBottom = negTop + dialog->bottom;
+    float rect0 = rowLeft + kFloat_100;
+    float rect2 = rowRight - kFloat_100;
+    float rect1 = (topEdge + negTop) + kFloat_50;
+    float rect3 = rowBottom - kFloat_300;
 
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -174,8 +175,8 @@ extern "C" void sub_1415f8ca0(UI_DialogMessage* unusedArg /* src: GUESS (low) */
         *(char***)&dialog->childrenEnd = listEnd + 1;
     }
 
-    float btnX = (rx1 + rx0) * kFloat_0p5_copy3 - kFloat_150;  // src: GUESS (medium)
-    float btnY = ry1 - kFloat_190;  // src: GUESS (medium)
+    float btnX = (rowRight + rowLeft) * kFloat_0p5_copy3 - kFloat_150;  // src: GUESS (medium)
+    float btnY = rowBottom - kFloat_190;  // src: GUESS (medium)
 
     FuncStorage funcObj;  // src: GUESS (medium)
     funcObj.vptr = &vtbl_141b5a268;

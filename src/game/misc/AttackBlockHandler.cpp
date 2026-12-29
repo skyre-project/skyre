@@ -191,17 +191,17 @@ void* AttackBlockHandler::DeletingDtor(unsigned int freeFlag /* src: GUESS (medi
 }
 
 // sub_1407b24e0  name: AttackBlockHandler::HandleDualAttackEvent  // src: FO4_PDB (?HandleDualAttackEvent@AttackBlockHandler@@IEAAXAEBVButtonEvent@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.9, gap 5.2)
-// sub_1407b24e0: state-machine dispatch on (a2+0x28, a2+0x2c) floats with a1+0x9c state word.
-char AttackBlockHandler::HandleDualAttackEvent(ButtonEvent* a2 /* src: GUESS (low) */) {
+// sub_1407b24e0: state-machine dispatch on (buttonEvent+0x28, buttonEvent+0x2c) floats with a1+0x9c state word.
+char AttackBlockHandler::HandleDualAttackEvent(ButtonEvent* buttonEvent /* src: GUESS (low) */) {
     SKD_FN(1407b24e0);
     char result;  // src: GUESS (high)
-    ButtonEvent* a2c = a2;  // src: GUESS (medium)
+    ButtonEvent* a2c = buttonEvent;  // src: GUESS (medium)
     result = g_pPlayer->HasCastableSpell(0);
     if (result) {
         result = g_pPlayer->HasCastableSpell(1);
         if (result) {
             if (a2c->value == 0.0f || a2c->heldDownSecs != 0.0f) {
-                result = AttackBlockHandler_HandleMagicEvent(this, a2, 0);
+                result = AttackBlockHandler_HandleMagicEvent(this, buttonEvent, 0);
             } else {
                 PlayerCharacter* mgr = g_pPlayer;  // src: GUESS (low)
                 Struct_1407b24e0_vt* vt = (Struct_1407b24e0_vt*)*(void**)mgr;
@@ -244,6 +244,7 @@ char AttackBlockHandler::HandleDualAttackEvent(ButtonEvent* a2 /* src: GUESS (lo
 }
 
 // sub_1407b28d0  name: AttackBlockHandler::ProcessButton  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of PlayerInputHandler; CommonLib's name; its number is 0x4: this build has two more slots here, the order follows from the event types the functions read)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407b28d0: processes a ButtonEvent for dual-wield / attack state and dispatches to sub-handlers
 void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium) */) {
     SKD_FN(1407b28d0);
@@ -285,9 +286,9 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
             if (tmp.value == 0.0f && tmp.heldDownSecs >= 0.0f) {
                 this->isAwaitingAttackRelease = 1;
                 UserEvents* sh = g_pUserEvents;  // src: GUESS (low)
-                const char** ev2 = (const char**)((ButtonEvent*)buttonEvent)->QUserEvent();  // src: GUESS (medium)
+                const char** eventName = (const char**)((ButtonEvent*)buttonEvent)->QUserEvent();  // src: GUESS (medium)
                 char** srcStr;  // src: GUESS (low)
-                if (*ev2 == (const char*)sh->leftAttack.data) {
+                if (*eventName == (const char*)sh->leftAttack.data) {
                     srcStr = (char**)&g_pUserEvents->rightAttack;
                 } else {
                     srcStr = (char**)&g_pUserEvents->leftAttack;
@@ -611,12 +612,13 @@ long long AttackBlockHandler::CastSpell(MagicCaster* caster /* src: GUESS (high)
 }
 
 // sub_1407b20d0  name: AttackBlockHandler::CheckForDualAttackInput  // src: FO4_PDB (order: between 1407b1e10 and 1407b28d0; position, no other candidate close, 1 direct neighbour paired; FO4 size 621, here 584)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407b20d0: processes button hold/tap timing and dispatches input event strings
 void AttackBlockHandler::CheckForDualAttackInput(void* a2__p, void* a3__p) {
     SKD_FN(1407b20d0);
-    AttackBlockHandler* a1 = this;
-    ButtonEvent_1407b20d0* a2 = (ButtonEvent_1407b20d0*)a2__p;
-    Struct_1407b20d0_a3* a3 = (Struct_1407b20d0_a3*)a3__p;
+    AttackBlockHandler* attackHandler = this;
+    ButtonEvent_1407b20d0* buttonEvent = (ButtonEvent_1407b20d0*)a2__p;
+    Struct_1407b20d0_a3* outEvent = (Struct_1407b20d0_a3*)a3__p;
     if (AttackBlockHandler_CheckForDualAttackInput_guard > boot_tls2a08) {
         crt_Init_thread_header(&AttackBlockHandler_CheckForDualAttackInput_guard);
         if (AttackBlockHandler_CheckForDualAttackInput_guard == -1) {
@@ -631,21 +633,21 @@ void AttackBlockHandler::CheckForDualAttackInput(void* a2__p, void* a3__p) {
         }
     }
 
-    float val = a2->value;
-    if (val != 0.0f && a2->duration == 0.0f) {
+    float val = buttonEvent->value;
+    if (val != 0.0f && buttonEvent->duration == 0.0f) {
         if (AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S == 0) {
             AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S = GetTickCount();
-            char** id = a2->GetControlID();
+            char** id = buttonEvent->GetControlID();
             ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, id);
             char** emptyStr = (char**)InputEvent_QUserEvent_7eed0();
-            ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&a3->userEvent, emptyStr);
+            ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&outEvent->userEvent, emptyStr);
             goto check_timer;
         }
-        char** id = a2->GetControlID();
+        char** id = buttonEvent->GetControlID();
         if (*id == AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent) {
             goto check_timer;
         }
-        a1->dualAttackStartTime = GetTickCount();
+        attackHandler->dualAttackStartTime = GetTickCount();
         AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S = 0;
         char** emptyStr = (char**)InputEvent_QUserEvent_7eed0();
         ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, emptyStr);
@@ -653,12 +655,12 @@ void AttackBlockHandler::CheckForDualAttackInput(void* a2__p, void* a3__p) {
     }
 
     if (AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S != 0) {
-        if ((val != 0.0f && fDualCastChordTime_Controls <= a2->duration && *a2->GetControlID() == AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent) ||
-            (a2->value == 0.0f && a2->duration >= 0.0f)) {
-            if (a2->value != 0.0f && a2->duration >= 0.0f) {
-                ButtonEvent_Init((char*)a3, a2->field_08, a2->field_20, a2->value, 0.0f);
-                char** id = a2->GetControlID();
-                ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&a3->userEvent, id);
+        if ((val != 0.0f && fDualCastChordTime_Controls <= buttonEvent->duration && *buttonEvent->GetControlID() == AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent) ||
+            (buttonEvent->value == 0.0f && buttonEvent->duration >= 0.0f)) {
+            if (buttonEvent->value != 0.0f && buttonEvent->duration >= 0.0f) {
+                ButtonEvent_Init((char*)outEvent, buttonEvent->field_08, buttonEvent->field_20, buttonEvent->value, 0.0f);
+                char** id = buttonEvent->GetControlID();
+                ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&outEvent->userEvent, id);
             }
             AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S = 0;
             char** emptyStr = (char**)InputEvent_QUserEvent_7eed0();
@@ -667,19 +669,19 @@ void AttackBlockHandler::CheckForDualAttackInput(void* a2__p, void* a3__p) {
     }
 
 check_timer:
-    if (a1->dualAttackStartTime != 0) {
+    if (attackHandler->dualAttackStartTime != 0) {
         float elapsed;
-        if (a2->value != 0.0f && a2->duration == 0.0f) {
+        if (buttonEvent->value != 0.0f && buttonEvent->duration == 0.0f) {
             elapsed = 0.0f;
         } else {
             u64 now = GetTickCount();
-            uint64_t diff = now - a1->dualAttackStartTime;
+            uint64_t diff = now - attackHandler->dualAttackStartTime;
             elapsed = (float)diff * 0.001f;
         }
-        ButtonEvent_Init((char*)a3, a2->field_08, a2->field_20, a2->value, elapsed);
-        ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&a3->userEvent, &g_pUserEvents->dualAttack);
-        if (a2->value == 0.0f && a2->duration >= 0.0f) {
-            a1->dualAttackStartTime = 0;
+        ButtonEvent_Init((char*)outEvent, buttonEvent->field_08, buttonEvent->field_20, buttonEvent->value, elapsed);
+        ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&outEvent->userEvent, &g_pUserEvents->dualAttack);
+        if (buttonEvent->value == 0.0f && buttonEvent->duration >= 0.0f) {
+            attackHandler->dualAttackStartTime = 0;
         }
     }
 }

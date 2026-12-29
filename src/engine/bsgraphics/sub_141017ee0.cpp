@@ -53,17 +53,17 @@ extern "C" BSDynamicTriShape* sub_141017ee0(
     const Opaque_14100c2f0_srcData* indexData /* src: GUESS (low) */,
     unsigned int vertexCount /* src: GUESS (medium) */,
     float* vertexData /* src: GUESS (medium) */,
-    long long a6,
-    long long a7,
-    long long a8,
-    long long a9,
-    long long a10,
-    long long a11,
-    long long a12,
-    int* a13,
-    long long a14,
-    long long a15,
-    long long a16) {
+    long long firstTexCoords /* src: GUESS (medium) */,
+    long long secondTexCoords /* src: GUESS (medium) */,
+    long long normals /* src: GUESS (medium) */,
+    long long tangents /* src: GUESS (medium) */,
+    long long bitangents /* src: GUESS (medium) */,
+    long long colors /* src: GUESS (medium) */,
+    long long boneWeights /* src: GUESS (medium) */,
+    int* boneIndices /* src: GUESS (medium) */,
+    long long extraFirst /* src: GUESS (medium) */,
+    long long extraSecond /* src: GUESS (medium) */,
+    long long extraThird /* src: GUESS (medium) */) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
@@ -72,7 +72,7 @@ extern "C" BSDynamicTriShape* sub_141017ee0(
 
     float* pVerts = vertexData;  // src: GUESS (low)
     unsigned long long descriptor = BSGraphics_BuildVertexDescAndPackStreams(
-        vertexCount, (NiPoint3*)pVerts, (const char*)a6, (const char*)a7, (const void*)a8, (const void*)a9, (const void*)a10, (const void*)a11, (const void*)a12, a13, (const void*)a14, (const void*)a15, (const void*)a16,
+        vertexCount, (NiPoint3*)pVerts, (const char*)firstTexCoords, (const char*)secondTexCoords, (const void*)normals, (const void*)tangents, (const void*)bitangents, (const void*)colors, (const void*)boneWeights, boneIndices, (const void*)extraFirst, (const void*)extraSecond, (const void*)extraThird,
         nullptr, &outSize, nullptr, flags, 0, 0);
     *(unsigned long long*)&vertexData = descriptor;
 
@@ -88,7 +88,7 @@ extern "C" BSDynamicTriShape* sub_141017ee0(
     }
 
     BSGraphics_BuildVertexDescAndPackStreams(
-        vertexCount, (NiPoint3*)pVerts, (const char*)a6, (const char*)a7, (const void*)a8, (const void*)a9, (const void*)a10, (const void*)a11, (const void*)a12, a13, (const void*)a14, (const void*)a15, (const void*)a16,
+        vertexCount, (NiPoint3*)pVerts, (const char*)firstTexCoords, (const char*)secondTexCoords, (const void*)normals, (const void*)tangents, (const void*)bitangents, (const void*)colors, (const void*)boneWeights, boneIndices, (const void*)extraFirst, (const void*)extraSecond, (const void*)extraThird,
         vertexBuffer, &outSize, nullptr, flags, (void*)extraBytes, stride);
 
     geometry->rendererData = BSGraphics_Renderer_DrawInstancedTriShape(  // src: GUESS (low)

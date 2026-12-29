@@ -118,6 +118,7 @@ extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408c45b0  name: CombatBehaviorMaintainOptimalRange::Enter  // src: LE_MAP (?Enter@CombatBehaviorMaintainOptimalRange@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 17.5, gap 3.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408c45b0: resolves source/target actor refs from TLS +0x6a0, computes aim offset, and spawns/attaches projectile
 void CombatBehaviorMaintainOptimalRange::Enter() {
     SKD_FN(1408c45b0);
@@ -208,14 +209,14 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     pos[2] = tgtZ + nz * step;
 
     float minVal = fCombatMaintainRangeDistanceMin;  // src: GUESS (medium)
-    float r0 = srcRef->GetBoundRadius();  // Actor::GetBoundRadius
-    float rScaled = r0 * kFloat_2_copy2;  // src: GUESS (low)
+    float boundRadius = srcRef->GetBoundRadius();  // Actor::GetBoundRadius
+    float rScaled = boundRadius * kFloat_2_copy2;  // src: GUESS (low)
     float rMax = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(rScaled), _mm_set_ss(minVal)));  // src: GUESS (medium)
 
     int within = !(dist > maxDist) ? 1 : 0;  // src: GUESS (low)
-    float f2 = CombatPath_CalculateSpeed_d9bb0((char*)srcRef, 1, within);  // src: GUESS (low)
+    float pathSpeed = CombatPath_CalculateSpeed_d9bb0((char*)srcRef, 1, within);  // src: GUESS (low)
 
-    if (CombatController_CheckStraightPath(ctx, pos, f2, rMax)) {
+    if (CombatController_CheckStraightPath(ctx, pos, pathSpeed, rMax)) {
         Struct_14080a650* cfg = (Struct_14080a650*)ctx->state;  // src: GUESS (medium)
         if (cfg->unk09 == 0 || CombatController_CheckAim((char*)ctx, (long long)pos)) {
             CombatPathT* newObj = (CombatPathT*)CombatPathUtilities_CreateStraightPath(srcRef, (int*)pos, kFloat_Neg1_copy2, 1);  // src: GUESS (medium)

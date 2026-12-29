@@ -53,7 +53,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void* sub_14125c3c0(void* dst, const void* src);
 
 extern "C" char* sub_1405f3200(Struct_1405f3200_record* record /* src: GUESS (medium) */, int id /* src: GUESS (medium) */,
-                               const char* name /* src: GUESS (medium) */, int a4 /* src: GUESS (low) */,
+                               const char* name /* src: GUESS (medium) */, int flags /* src: GUESS (low) */,
                                Struct_1405f3200_srcArray* srcArray /* src: GUESS (medium) */) {
     try {
         record->unk00 = id;
@@ -61,7 +61,7 @@ extern "C" char* sub_1405f3200(Struct_1405f3200_record* record /* src: GUESS (me
         nameField->unk00 = 0;
         nameField->unk08 = 0;
         BSString_Set_0d710(nameField, name, 0);  // BSString::Set
-        record->unk18 = a4;
+        record->unk18 = flags;
         record->unk28 = 0;
         record->unk30 = 0;
         BSTArrayHeapAllocator_ctor(&record->unk38);  // src: GUESS (low)

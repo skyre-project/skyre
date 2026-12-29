@@ -54,6 +54,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
 // sub_141207430  name: BSPathBuilder::BuildStraightPathForVirtualNodes  // src: FO4_PDB (order: between 141206750 and 141207650; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 411, here 537)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Batch-update loop over a BST array range [firstIdx..lastIdx]; per-entry copy/insert then tail update.
 char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: GUESS (medium) */, unsigned lastIdx /* src: GUESS (medium) */) {
     SKD_FN(141207430);
@@ -82,9 +83,9 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
             store = this->solution;
             char tmpB[48];  // src: GUESS (medium) second copy used for insert
             long long insertedEntry = BSPathingLocation_ctor_b6600(tmpB, tmpA);  // src: GUESS (medium) copy handle
-            float f0 = NiPoint3_ZERO;
-            float f1 = g_HighProcessData_ctor_float;
-            float f2 = g_HighProcessData_ctor_float_2;
+            float vecX = NiPoint3_ZERO;
+            float vecY = g_HighProcessData_ctor_float;
+            float vecZ = g_HighProcessData_ctor_float_2;
             args[0] = (long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             args[1] = (long long)&store->unk90;
             unsigned slot = BSTArrayBase_AddUninitialized(&store->unkA0, args,  // src: GUESS (low) allocator call
@@ -95,9 +96,9 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
                 char tmpC[104];  // src: GUESS (low) entry payload
                 long long payload = BSPathingLocation_ctor_b6600(tmpC, (char*)insertedEntry);  // src: GUESS (low) payload copy
                 float vec[3];  // src: GUESS (medium) float triple
-                vec[0] = f0;
-                vec[1] = f1;
-                vec[2] = f2;
+                vec[0] = vecX;
+                vec[1] = vecY;
+                vec[2] = vecZ;
                 BSPathBuilder_ctor_03cd0(((Struct_141207430_unk90_el*)store->unk90)[slotIdx].unk00, (void*)payload, (const NiPoint3*)vec);
                 BSPathingLocation_dtor_b6ab0((char*)payload);
             }

@@ -34,33 +34,34 @@ extern "C" void* DAT_1431e0138;
 extern "C" void* DAT_143220820;
 extern "C" void* DAT_1432207b0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140606940(Opaque_140606940_owner* owner /* src: GUESS (low) */) {
     void* records[3];  // src: GUESS (medium) BSTArray {data, cap} + size at +0x10 (sub_1406043d0 grows it)
     unsigned recordCount;  // src: GUESS (medium) element count of records
-    struct alignas(8) v8_frame {  // frame_fix: retail frame object v8 (v8,v9), class 25
+    struct alignas(8) v8_frame {  // frame_fix: retail frame object frameSlots (frameSlots,frameCursor), class 25
         void* v8[7];                    // 00
         void** v9;                      // 38
     } v8_ff;
     typedef void* v8_ff_t[7];
-    v8_ff_t& v8 = v8_ff.v8;
+    v8_ff_t& frameSlots = v8_ff.v8;
     typedef void** v9_ff_t;
-    v9_ff_t& v9 = v8_ff.v9;
+    v9_ff_t& frameCursor = v8_ff.v9;
     long long regResult;  // src: GUESS (medium) -1 signals registration failure
     char* cursor;  // src: GUESS (medium) walks records in 0x28 steps
     unsigned remaining;  // src: GUESS (medium) countdown over recordCount
 
     ShowDownloadWaitingMessageBox(owner);
-    v8[0] = std_int64_vftable_2;
-    v9 = v8;
-    regResult = BSPlatform_BSBethesdaPlatform_Mods_UpdateFirstPartyEntitlements(g_pBSPlatform_BSBethesdaPlatform, v8);
+    frameSlots[0] = std_int64_vftable_2;
+    frameCursor = frameSlots;
+    regResult = BSPlatform_BSBethesdaPlatform_Mods_UpdateFirstPartyEntitlements(g_pBSPlatform_BSBethesdaPlatform, frameSlots);
     if (regResult == -1) {
         BSTArrayHeapAllocator_ctor(records);
         BSTArrayBase_ctor(&recordCount);
         sub_1406043d0(records);
-        v8[0] = std_BSPlatform_BNetResult_int_vftable_2;
-        v8[1] = (void*)sub_140606890;
-        v9 = v8;
-        if (sub_140648f30(g_GlobalSingleton_ctor_ptr, records, v8)) {
+        frameSlots[0] = std_BSPlatform_BNetResult_int_vftable_2;
+        frameSlots[1] = (void*)sub_140606890;
+        frameCursor = frameSlots;
+        if (sub_140648f30(g_GlobalSingleton_ctor_ptr, records, frameSlots)) {
             MessageBoxData* oldObj = (MessageBoxData*)g_ShowDownloadWaitingMessageBox_pMessageBoxData;  // src: GUESS (low) previous holder, released below
             if (oldObj) {
                 g_ShowDownloadWaitingMessageBox_pMessageBoxData = 0;

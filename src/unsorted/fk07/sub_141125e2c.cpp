@@ -4,6 +4,6 @@
 
 extern "C" void* hkCpuWorldLinearCastCollector_dtor(void* a1, char a2);  // 141125e80
 
-extern "C" void* sub_141125e2c(hkKdTreeCastCollector* a1, char a2) {
-    return hkCpuWorldLinearCastCollector_dtor((char*)a1 - 8, a2);
+extern "C" void* sub_141125e2c(hkKdTreeCastCollector* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkCpuWorldLinearCastCollector_dtor((char*)subobject - 8, deleteFlags);
 }

@@ -28,6 +28,7 @@ struct Raw {
     unsigned long long a, b, next;
 };
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1414a7c40(clib::BSTScatterTableBody* t /* src: GUESS (medium) (scatter table object) */, unsigned long long* key /* src: GUESS (medium) (BSFixedString key) */, const Opaque_1414a7c40_val* val /* src: GUESS (medium) (BSFixedString value) */) {
     unsigned hv;  // src: GUESS (medium) (hash of key)
     BSCRC32_CRC_8Bytes(&hv, *key);
@@ -64,9 +65,9 @@ extern "C" char sub_1414a7c40(clib::BSTScatterTableBody* t /* src: GUESS (medium
             fr = c;
         } while (!fr);
         t->free = freecnt - 1;
-        unsigned h2;  // src: GUESS (medium) (hash of colliding key)
-        BSCRC32_CRC_8Bytes(&h2, home->a);
-        Raw* hh = &((Raw*)base)[(h2 & (t->capacity - 1))];  // src: GUESS (low) (colliding entry's home slot)
+        unsigned occupantHash;  // src: GUESS (medium) (hash of colliding key)
+        BSCRC32_CRC_8Bytes(&occupantHash, home->a);
+        Raw* hh = &((Raw*)base)[(occupantHash & (t->capacity - 1))];  // src: GUESS (low) (colliding entry's home slot)
         if (home == hh) {
             unsigned long long nx = home->next;  // src: GUESS (low) (saved chain link)
             new (fr) Slot(key, (const void*)val);

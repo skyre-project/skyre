@@ -4,6 +4,6 @@
 
 extern "C" void* hkpPairCollisionFilter_dtor_52200(void* a1, char a2);  // 140b52200
 
-extern "C" void* sub_140b518c0(hkpCollidableCollidableFilter* a1, char a2) {
-    return hkpPairCollisionFilter_dtor_52200((char*)a1 - 0x10, a2);
+extern "C" void* sub_140b518c0(hkpCollidableCollidableFilter* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkpPairCollisionFilter_dtor_52200((char*)subobject - 0x10, deleteFlags);
 }

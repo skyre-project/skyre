@@ -265,28 +265,29 @@ NiFloatsExtraData* NiFloatsExtraData::DeletingDtor(unsigned int deleteFlag /* sr
 }
 
 // sub_140f114c0  name: NiFloatsExtraData::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f114c0: compares two float-array objects (count at +0x18, float* at +0x20) for equality
 bool NiFloatsExtraData::IsEqual_140f114c0(void* a2__p) {
     SKD_FN(140f114c0);
-    const FloatArrayObj* a1 = (const FloatArrayObj*)this;
-    const FloatArrayObj* a2 = (const FloatArrayObj*)a2__p;
-    if (!a2) {
+    const FloatArrayObj* selfArray = (const FloatArrayObj*)this;
+    const FloatArrayObj* otherArray = (const FloatArrayObj*)a2__p;
+    if (!otherArray) {
         return false;
     }
-    uint32_t count = a1->count;
-    if (count != a2->count) {
+    uint32_t count = selfArray->count;
+    if (count != otherArray->count) {
         return false;
     }
-    const float* d1 = a1->data;
-    const float* d2 = a2->data;
-    if (!d1) {
-        return d2 == nullptr;
+    const float* selfData = selfArray->data;
+    const float* otherData = otherArray->data;
+    if (!selfData) {
+        return otherData == nullptr;
     }
-    if (!d2) {
+    if (!otherData) {
         return false;
     }
     for (uint32_t i = 0; i < count; ++i) {
-        if (d2[i] != d1[i]) {
+        if (otherData[i] != selfData[i]) {
             return false;
         }
     }

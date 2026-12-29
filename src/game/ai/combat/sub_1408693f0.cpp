@@ -11,9 +11,9 @@ struct NiPoint3;
 struct Opaque_1408693f0_arg3;
 extern "C" bool CombatNavmeshSearchT_ResolveMoveAlongSurface(void* self /* src: GUESS (low) */, NiPoint3* arg2, void* arg3 /* src: GUESS (low) */, void* out /* src: GUESS (medium) */);
 
-extern "C" bool sub_1408693f0(Struct_14086d1b0* self /* src: GUESS (low) */, NiPoint3* arg2 /* src: GUESS (low) */,
-                              Opaque_1408693f0_arg3* arg3 /* src: GUESS (low) */) {
+extern "C" bool sub_1408693f0(Struct_14086d1b0* self /* src: GUESS (low) */, NiPoint3* moveTarget /* src: GUESS (low) */,
+                              Opaque_1408693f0_arg3* rayCollector /* src: GUESS (low) */) {
     u64 scratch = 0;  // src: GUESS (high) -- discarded out value, only its address is passed
     // Forwards to CombatNavmeshSearchT::ResolveMoveAlongSurface (known name, comment only).
-    return CombatNavmeshSearchT_ResolveMoveAlongSurface(self, arg2, arg3, &scratch);
+    return CombatNavmeshSearchT_ResolveMoveAlongSurface(self, moveTarget, rayCollector, &scratch);
 }

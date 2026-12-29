@@ -170,7 +170,7 @@ struct BSShaderProperty : public NiShadeProperty {
     SKD_METHOD long long* GetSilhouetteRenderPass(long long payload /* src: GUESS (low) */); // sub_1414e7dd0
     SKD_METHOD void SetMaterial(BSShaderMaterial* source /* src: GUESS (low) */, bool force); // sub_1414e8000
     SKD_METHOD bool QCanBeAffectedByLight(BSLight* light /* src: GUESS (medium) */); // sub_1414e8350
-    SKD_METHOD BSShaderProperty* DeletingDtor(unsigned int a2);       // sub_1414e8580
+    SKD_METHOD BSShaderProperty* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1414e8580
     SKD_METHOD void sub_141533280(char* item__p /* src: GUESS (medium) */); // sub_141533280
     SKD_METHOD unsigned int sub_1415336e0();            // sub_1415336e0
     SKD_METHOD long long SetPreRegisteredMaterial(BSShaderMaterial* apMaterial /* name src: FO4_PDB */); // sub_1414e8080

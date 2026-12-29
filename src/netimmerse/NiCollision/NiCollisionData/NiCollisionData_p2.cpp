@@ -81,6 +81,7 @@ struct Obj {
 }
 
 // sub_140f23380  name: NiCollisionData::CopyMembers  // src: FO4_PDB (NiCollisionData::CopyMembers, obj order: same position between paired neighbours, sim 1.00)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140f23380: copy dwords +0x30/+0x34 from a1 to a2; if a1->[0x38] set, return sub_140f23b00((NiCollisionData*)a2, a1->[0x38]->vt[7]()).
 long long NiCollisionData::CopyMembers(NiCollisionData* dst /* src: GUESS (medium) */, long long kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140f23380);
@@ -92,8 +93,8 @@ long long NiCollisionData::CopyMembers(NiCollisionData* dst /* src: GUESS (mediu
     dst->collisionMode = r;
     NiBoundingVolume* v /* src: GUESS (medium) */ = (NiBoundingVolume*)this->modelABV;
     if (v) {
-        Opaque_140f23380_v7* v7 /* src: GUESS (medium) */ = (Opaque_140f23380_v7*)((void* (*)(void*))(*(const NiBoundingVolume_vtbl**)v)->Clone)(v);  // class: GUESS (confidence: medium) (read, not recorded)
-        return NiCollisionData_SetModelSpaceABV(dst, v7);
+        Opaque_140f23380_v7* modelClone /* src: GUESS (medium) */ = (Opaque_140f23380_v7*)((void* (*)(void*))(*(const NiBoundingVolume_vtbl**)v)->Clone)(v);  // class: GUESS (confidence: medium) (read, not recorded)
+        return NiCollisionData_SetModelSpaceABV(dst, modelClone);
     }
     return r;
 }

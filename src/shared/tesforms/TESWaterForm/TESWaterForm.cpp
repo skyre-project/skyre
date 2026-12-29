@@ -267,6 +267,7 @@ void TESWaterForm::InitializeData() {
 }
 
 // sub_1403065e0  name: TESWaterForm::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403065e0: TESRace::Load (chunk parser)
 bool TESWaterForm::Load(TESFile* mod /* src: COMMONLIB (vtable Load arg) */) {
     SKD_FN(1403065e0);
@@ -379,10 +380,10 @@ bool TESWaterForm::Load(TESFile* mod /* src: COMMONLIB (vtable Load arg) */) {
             for (int i = 0; i < 3; ++i, ++dst) {
                 uint32_t* next = cur + 1;  // src: GUESS (medium)
                 if ((uintptr_t)next <= end) {
-                    volatile uint32_t v28 = *cur;
+                    volatile uint32_t wordValue = *cur;
                     if (h.swap)
-                        v28 = _byteswap_ulong(v28);
-                    *dst = (uint32_t)v28;
+                        wordValue = _byteswap_ulong(wordValue);
+                    *dst = (uint32_t)wordValue;
                     cur = next;
                     h.cur = next;
                 }
@@ -557,10 +558,10 @@ bool TESWaterForm::Activate(TESObjectREFR* targetRef /* src: GUESS (medium) */, 
 }
 
 // sub_1403078e0  name: TESWaterForm::~TESWaterForm  // src: COMMONLIB (vtable slot 0x0: ~TESWaterForm() override)
-TESWaterForm* TESWaterForm::DeletingDtor(unsigned int a2) {
+TESWaterForm* TESWaterForm::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403078e0);
     this->Destruct();
-    if (a2 & 1) ((void (*)(void*, unsigned))operator_delete_sized)(this, 0x260);
+    if (deleteFlags & 1) ((void (*)(void*, unsigned))operator_delete_sized)(this, 0x260);
     return this;
 }
 

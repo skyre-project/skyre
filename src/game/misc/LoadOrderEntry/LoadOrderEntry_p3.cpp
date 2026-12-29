@@ -301,6 +301,7 @@ struct ImgCtrl {
 }
 
 // sub_1415fff20  name: LoadOrderEntry::Update  // src: GUESS (confidence: medium) (takes dt and forwards it to child vfunc 0x18; resets visibility, alpha, and layout rects each frame)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstructs sub_1415fff20 (UI element layout and state update)
 void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     SKD_FN(1415fff20);
@@ -487,17 +488,17 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
         if (elem60c->unk90 >= 0x10)
             strPtr = *(void**)strPtr;
         float v50_s[2];  // sub_141182970 writes two floats
-        float& v50 = v50_s[0];
+        float& measuredWidth = v50_s[0];
         MeasureTextExtent(g_pGFxDrawTextManager, v50_s, strPtr, span, (const TC*)&elem60c->unk98);
-        textWidth = v50;
+        textWidth = measuredWidth;
     } else {
         void* strPtr2 = &(*(unsigned char(*)[24])(&elem60c->unk58));  // src: GUESS (low) inline/heap string pointer
         if (elem60c->unk70 >= 0x10)
             strPtr2 = *(void**)strPtr2;
         float v52_s[2];  // sub_141182970 writes two floats
-        float& v52 = v52_s[0];
+        float& measuredAlt = v52_s[0];
         MeasureTextExtent(g_pGFxDrawTextManager, v52_s, strPtr2, span, (const TC*)&elem60c->unk98);
-        textWidth = v52;
+        textWidth = measuredAlt;
     }
 
     Struct_1415fff20_childAt68* elem68 = (Struct_1415fff20_childAt68*)this->unk68;  // src: GUESS (medium) element at 68
@@ -507,20 +508,20 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     rect.y1 = 256.0f;
     (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)elem68->unk00)->unk40)(elem68, &rect);
 
-    UI_image* p78 = this->unk78;
-    ((void (*)(void*, float))(*(UI_image_vtbl**)p78)->vf3)(p78, dt);
-    UI_image3* p90 = (UI_image3*)this->unk90;
-    (*(void (**)(void*, float))(*(char**)p90 + 0x18))(p90, dt);
-    UI_Text3* p58 = this->unk58;
-    ((void (*)(void*, float))(*(UI_Text3_vtbl**)p58)->vf3)(p58, dt);
-    Struct_1415fff20_childAt68* p68 = (Struct_1415fff20_childAt68*)this->unk68;
-    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)p68->unk00)->unk18)(p68, dt);
-    Struct_1415fff20_elem60c* p60 = (Struct_1415fff20_elem60c*)this->unk60;
-    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)p60->unk00)->unk18)(p60, dt);
-    Struct_1415fff20_elem80* p80 = (Struct_1415fff20_elem80*)this->unk80;
-    (*(void (**)(void*, float))(p80->unk00)->unk18)(p80, dt);
-    Struct_1415fff20_elem88* p88 = (Struct_1415fff20_elem88*)this->unk88;
-    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)p88->unk00)->unk18)(p88, dt);
+    UI_image* titleImage = this->unk78;
+    ((void (*)(void*, float))(*(UI_image_vtbl**)titleImage)->vf3)(titleImage, dt);
+    UI_image3* markerImage = (UI_image3*)this->unk90;
+    (*(void (**)(void*, float))(*(char**)markerImage + 0x18))(markerImage, dt);
+    UI_Text3* titleText = this->unk58;
+    ((void (*)(void*, float))(*(UI_Text3_vtbl**)titleText)->vf3)(titleText, dt);
+    Struct_1415fff20_childAt68* statusBox = (Struct_1415fff20_childAt68*)this->unk68;
+    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)statusBox->unk00)->unk18)(statusBox, dt);
+    Struct_1415fff20_elem60c* valueBox = (Struct_1415fff20_elem60c*)this->unk60;
+    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)valueBox->unk00)->unk18)(valueBox, dt);
+    Struct_1415fff20_elem80* iconImage = (Struct_1415fff20_elem80*)this->unk80;
+    (*(void (**)(void*, float))(iconImage->unk00)->unk18)(iconImage, dt);
+    Struct_1415fff20_elem88* frameImage = (Struct_1415fff20_elem88*)this->unk88;
+    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)frameImage->unk00)->unk18)(frameImage, dt);
 }
 
 // sub_141600d50  name: LoadOrderEntry::~LoadOrderEntry  // src: GUESS (confidence: high) (resets vptr, frees owned object at +0xA0 and refcounted at +0xB0, calls base teardown)
@@ -542,6 +543,7 @@ void LoadOrderEntry::Destruct_141600d50() {
 }
 
 // sub_1416007d0  name: LoadOrderEntry::InitControls  // src: GUESS (confidence: low) (creates 4 BtnCtrl and 2 ImgCtrl widgets into self fields, looks up textures by key, sets sizes and r)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1416007d0: initializes UI controls (4 buttons + 2 images) and font/texture refs on a UI screen
 void LoadOrderEntry::InitControls() {
     SKD_FN(1416007d0);
@@ -574,24 +576,24 @@ not_found_1:
     }
 
     {
-        Rect_1416007d0 r1;
-        r1.v = kVec4_0_0_1_1;
-        this->unk58 = (UI_Text3*)new BtnCtrl(((char*)this), r1);
+        Rect_1416007d0 buttonRectA;
+        buttonRectA.v = kVec4_0_0_1_1;
+        this->unk58 = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectA);
     }
     {
-        Rect_1416007d0 r2;
-        r2.v = kVec4_0_0_1_1;
-        this->unk60 = (UI_Text3*)new BtnCtrl(((char*)this), r2);
+        Rect_1416007d0 buttonRectB;
+        buttonRectB.v = kVec4_0_0_1_1;
+        this->unk60 = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectB);
     }
     {
-        Rect_1416007d0 r3;
-        r3.v = kVec4_0_0_1_1;
-        this->unk68 = (UI_Text3*)new BtnCtrl(((char*)this), r3);
+        Rect_1416007d0 buttonRectC;
+        buttonRectC.v = kVec4_0_0_1_1;
+        this->unk68 = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectC);
     }
     {
-        Rect_1416007d0 r4;
-        r4.v = kVec4_0_0_1_1;
-        this->unk70 = (UI_Text3*)new BtnCtrl(((char*)this), r4);
+        Rect_1416007d0 buttonRectD;
+        buttonRectD.v = kVec4_0_0_1_1;
+        this->unk70 = (UI_Text3*)new BtnCtrl(((char*)this), buttonRectD);
     }
 
     sub_141600640(nullptr, (char*)this->unk58, nullptr, 0x52);
@@ -602,24 +604,24 @@ not_found_1:
     ImgCtrl* img1 = new ImgCtrl(((char*)this));
     this->unk88 = img1;
 
-    MapNode* tn1 = (MapNode*)g_pPictureRecord;
+    MapNode* firstTexNode = (MapNode*)g_pPictureRecord;
     Struct_1416007d0_tex1* tex1 = nullptr;
-    if (tn1) {
-        while (tn1->key != 0x12) {
-            tn1 = tn1->next;
-            if (!tn1)
+    if (firstTexNode) {
+        while (firstTexNode->key != 0x12) {
+            firstTexNode = firstTexNode->next;
+            if (!firstTexNode)
                 goto tex1_done;
         }
-        tex1 = tn1->val;
+        tex1 = firstTexNode->val;
     }
 tex1_done:
     img1->tex = tex1;
     float defSz = kFloat_50;
-    float w1 = defSz;
-    float h1 = defSz;
+    float firstWidth = defSz;
+    float firstHeight = defSz;
     if (tex1) {
-        h1 = tex1->unk0C;
-        w1 = tex1->unk08;
+        firstHeight = tex1->unk0C;
+        firstWidth = tex1->unk08;
     }
     struct {
         long long xy;
@@ -627,42 +629,42 @@ tex1_done:
         float h;
     } b1;
     b1.xy = 0;
-    b1.w = w1;
-    b1.h = h1;
+    b1.w = firstWidth;
+    b1.h = firstHeight;
     (*(void (**)(ImgCtrl*, void*))((Struct_1416007d0_vtbl*)img1->vtbl)->unk40)(img1, &b1);
 
-    Rect_1416007d0 rc1;
-    rc1.v = kVec4_775_153_845_223;
-    ImgCtrl* p1 = (ImgCtrl*)this->unk88;
-    if (p1->vtbl == ((void**)vtbl_141b59880)) {
-        p1->rect[0] = 0x4441c000;
-        p1->rect[1] = 0x43190000;
-        p1->rect[2] = 0x44534000;
-        p1->rect[3] = 0x435f0000;
+    Rect_1416007d0 firstImageRect;
+    firstImageRect.v = kVec4_775_153_845_223;
+    ImgCtrl* firstImage = (ImgCtrl*)this->unk88;
+    if (firstImage->vtbl == ((void**)vtbl_141b59880)) {
+        firstImage->rect[0] = 0x4441c000;
+        firstImage->rect[1] = 0x43190000;
+        firstImage->rect[2] = 0x44534000;
+        firstImage->rect[3] = 0x435f0000;
     } else {
-        (*(void (**)(ImgCtrl*, Rect_1416007d0*))((Struct_1416007d0_vtbl*)p1->vtbl)->unk40)(p1, &rc1);
+        (*(void (**)(ImgCtrl*, Rect_1416007d0*))((Struct_1416007d0_vtbl*)firstImage->vtbl)->unk40)(firstImage, &firstImageRect);
     }
 
     ImgCtrl* img2 = new ImgCtrl(((char*)this));
     this->unk80 = (UI_image*)img2;
 
-    MapNode* tn2 = (MapNode*)g_pPictureRecord;
+    MapNode* secondTexNode = (MapNode*)g_pPictureRecord;
     Struct_1416007d0_tex1* tex2 = nullptr;
-    if (tn2) {
-        while (tn2->key != 0x8) {
-            tn2 = tn2->next;
-            if (!tn2)
+    if (secondTexNode) {
+        while (secondTexNode->key != 0x8) {
+            secondTexNode = secondTexNode->next;
+            if (!secondTexNode)
                 goto tex2_done;
         }
-        tex2 = tn2->val;
+        tex2 = secondTexNode->val;
     }
 tex2_done:
     img2->tex = tex2;
-    float w2 = defSz;
-    float h2 = defSz;
+    float secondWidth = defSz;
+    float secondHeight = defSz;
     if (tex2) {
-        h2 = tex2->unk0C;
-        w2 = tex2->unk08;
+        secondHeight = tex2->unk0C;
+        secondWidth = tex2->unk08;
     }
     struct {
         long long xy;
@@ -670,20 +672,20 @@ tex2_done:
         float h;
     } b2;
     b2.xy = 0;
-    b2.w = w2;
-    b2.h = h2;
+    b2.w = secondWidth;
+    b2.h = secondHeight;
     (*(void (**)(ImgCtrl*, void*))((Struct_1416007d0_vtbl*)img2->vtbl)->unk40)(img2, &b2);
 
-    Rect_1416007d0 rc2;
-    rc2.v = kVec4_1715_85_1805_175;
-    ImgCtrl* p2 = (ImgCtrl*)this->unk80;
-    if (p2->vtbl == ((void**)vtbl_141b59880)) {
-        p2->rect[0] = 0x44d66000;
-        p2->rect[1] = 0x42aa0000;
-        p2->rect[2] = 0x44e1a000;
-        p2->rect[3] = 0x432f0000;
+    Rect_1416007d0 secondImageRect;
+    secondImageRect.v = kVec4_1715_85_1805_175;
+    ImgCtrl* secondImage = (ImgCtrl*)this->unk80;
+    if (secondImage->vtbl == ((void**)vtbl_141b59880)) {
+        secondImage->rect[0] = 0x44d66000;
+        secondImage->rect[1] = 0x42aa0000;
+        secondImage->rect[2] = 0x44e1a000;
+        secondImage->rect[3] = 0x432f0000;
     } else {
-        ((UI_image*)p2)->vf8(&rc2);
+        ((UI_image*)secondImage)->vf8(&secondImageRect);
     }
 
     this->unk50 = 3;

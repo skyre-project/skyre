@@ -130,6 +130,7 @@ struct ArraySlice {
 }
 
 // sub_1408b9550  name: CombatBehaviorAttack::Enter  // src: LE_MAP (?Enter@CombatBehaviorAttack@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408b9550: script context actor/target handle resolution and message dispatch
 void CombatBehaviorAttack::Enter() {
     SKD_FN(1408b9550);
@@ -139,54 +140,54 @@ void CombatBehaviorAttack::Enter() {
     Struct_1408b9550_c* ctx = (Struct_1408b9550_c*)*slot;
     Struct_1408b9550_frame* frame = ctx->unk158->unk20;
 
-    Actor* p1;  // src: GUESS (confidence: low) (read off the code: p1 -> Actor)
-    unsigned int h1;
+    Actor* attacker;  // src: GUESS (confidence: low) (read off the code: attacker -> Actor)
+    unsigned int attackerId;
     if (frame->unkC8 != 0) {
-        p1 = (Actor*)frame->unkD0;
-        h1 = 0;
+        attacker = (Actor*)frame->unkD0;
+        attackerId = 0;
     } else {
-        h1 = frame->unk28;
-        p1 = nullptr;
+        attackerId = frame->unk28;
+        attacker = nullptr;
     }
 
-    HandlePair hp1;
-    hp1.handle = h1;
-    hp1.ptr = (char*)p1;
+    HandlePair attackerPair;
+    attackerPair.handle = attackerId;
+    attackerPair.ptr = (char*)attacker;
 
-    RefGuard g1;
-    if (h1 != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.handle, &g1.ref);
-        p1 = (Actor*)g1.ref;
-        g1.ptr = g1.ref;
+    RefGuard attackerGuard;
+    if (attackerId != 0) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&attackerPair.handle, &attackerGuard.ref);
+        attacker = (Actor*)attackerGuard.ref;
+        attackerGuard.ptr = attackerGuard.ref;
         ctx = (Struct_1408b9550_c*)*slot;
     } else {
-        g1.ptr = (char*)p1;
+        attackerGuard.ptr = (char*)attacker;
     }
 
     Struct_1408b9550_frame* frame2 = ctx->unk158->unk20;
-    char* p2;
-    unsigned int h2;
+    char* victim;
+    unsigned int victimId;
     if (frame2->unkC8 != 0) {
-        p2 = (char*)frame2->unkD8;
-        h2 = 0;
+        victim = (char*)frame2->unkD8;
+        victimId = 0;
     } else {
-        h2 = frame2->unk2C;
-        p2 = nullptr;
+        victimId = frame2->unk2C;
+        victim = nullptr;
     }
 
-    HandlePair hp2;
-    hp2.handle = h2;
-    hp2.ptr = p2;
+    HandlePair victimPair;
+    victimPair.handle = victimId;
+    victimPair.ptr = victim;
 
-    RefGuard g2;
-    if (h2 != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.handle, &g2.ref);
-        g2.ptr = g2.ref;
+    RefGuard victimGuard;
+    if (victimId != 0) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&victimPair.handle, &victimGuard.ref);
+        victimGuard.ptr = victimGuard.ref;
     } else {
-        g2.ptr = p2;
+        victimGuard.ptr = victim;
     }
 
-    if (sub_1406cbab0(p1)) {
+    if (sub_1406cbab0(attacker)) {
         Struct_1408b9550_cur* cur = (Struct_1408b9550_cur*)*slot;
         Actor* f = (Actor*)(cur->unk158)->unk20;
         Struct_1408b9550_info* info = (Struct_1408b9550_info*)f->sourceFiles.array;
@@ -197,15 +198,15 @@ void CombatBehaviorAttack::Enter() {
                 target = (Struct_1408b7d60*)(*slice.data + slice.offset);
             }
             if (sub_1408b7d60(target)) {
-                Struct_1408b9550_sub* sub = (Struct_1408b9550_sub*)*(char**)Actor_GetCurrentAttackData((char*)p1);
+                Struct_1408b9550_sub* sub = (Struct_1408b9550_sub*)*(char**)Actor_GetCurrentAttackData((char*)attacker);
                 unsigned int code = 0x1A;
                 if (sub != nullptr) {
                     unsigned int flags = sub->unk28;
                     code = ((flags >> 2) & 1) ? 0x1B : 0x1A;
                 }
                 Struct_1408b9550_c* cur2 = (Struct_1408b9550_c*)*slot;
-                CombatController* arg2 = (CombatController*)cur2->unk158->unk20;
-                CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, arg2, 3, code, 0);
+                CombatController* dialogueController = (CombatController*)cur2->unk158->unk20;
+                CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, dialogueController, 3, code, 0);
                 return;
             }
         }

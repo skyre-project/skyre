@@ -73,6 +73,7 @@ static __forceinline unsigned char PresenceByte(ExtraList* l, unsigned byteIdx) 
     return b;
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1401793e0(ExtraList* list, BGSLoadGameBuffer* state) {
     TagScope outerTag(0x61);
     WLock outer(list->lock);
@@ -127,13 +128,13 @@ extern "C" void sub_1401793e0(ExtraList* list, BGSLoadGameBuffer* state) {
             if (extra53 != 0)
                 FLD<unsigned>(extra53, 0x20) = 0;
         }
-        unsigned char f1 = 0;
+        unsigned char isTemporarilyPersistent = 0;
         {
             BSReadWriteLock_LockForRead(list->lock);
-            if (list->presence != 0) f1 = (list->presence[0x11] >> 4) & 1;
+            if (list->presence != 0) isTemporarilyPersistent = (list->presence[0x11] >> 4) & 1;
             if (list->lock) BSReadWriteLock_UnlockForRead(list->lock);
         }
-        if (f1 != 0 && ((FLD<unsigned>(state, 0x44) >> 0x19) & 1) != 0 &&
+        if (isTemporarilyPersistent != 0 && ((FLD<unsigned>(state, 0x44) >> 0x19) & 1) != 0 &&
             ((FLD<unsigned>(state, 0x40) >> 0x19) & 1) == 0) {
             if (TESObjectREFR_GetTemporarilyPersistent(cur) != 0)
                 TESObjectREFR_SetRefPersists(cur, 0);
@@ -158,25 +159,25 @@ extern "C" void sub_1401793e0(ExtraList* list, BGSLoadGameBuffer* state) {
                     (*(void (**)(void*, int, int)) * (void**)p)(p, 1, 1);
             }
         }
-        unsigned char f2 = 0;
+        unsigned char hasRevertData = 0;
         {
             BSReadWriteLock_LockForRead(list->lock);
-            if (list->presence != 0) f2 = (list->presence[0x15] >> 6) & 1;
+            if (list->presence != 0) hasRevertData = (list->presence[0x15] >> 6) & 1;
             if (list->lock) BSReadWriteLock_UnlockForRead(list->lock);
         }
-        if (f2 != 0) {
+        if (hasRevertData != 0) {
             BSExtraData* extraAE = (BSExtraData*)BaseExtraList_GetExtraByType(list, 0xae);  // src: GUESS (medium)
             if (extraAE != 0)
                 sub_14018c860(extraAE, cur);
             BaseExtraList_RemoveExtraByType(list, 0xae);
         }
-        unsigned char f3 = 0;
+        unsigned char hasAnimDependence = 0;
         {
             BSReadWriteLock_LockForRead(list->lock);
-            if (list->presence != 0) f3 = list->presence[0x15] >> 7;
+            if (list->presence != 0) hasAnimDependence = list->presence[0x15] >> 7;
             if (list->lock) BSReadWriteLock_UnlockForRead(list->lock);
         }
-        if (f3 != 0) {
+        if (hasAnimDependence != 0) {
             BSExtraData* extraAF = (BSExtraData*)BaseExtraList_GetExtraByType(list, 0xaf);  // src: GUESS (medium)
             if (extraAF != 0)
                 ExtraScriptedAnimDependence_Revert(extraAF, cur);

@@ -120,7 +120,7 @@ struct bhkNiCollisionObject : public NiCollisionObject {
     bhkWorldObject* body;                     // 20  NiPointer<bhkWorldObject>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void SetRigidBodyFlag(char* arg2 /* src: GUESS (low) */); // sub_14104db10
+    SKD_METHOD void SetRigidBodyFlag(char* stateArg /* src: GUESS (low) */); // sub_14104db10
     SKD_METHOD long long CloneBodyReference(bhkNiCollisionObject* dst /* src: GUESS (medium) */, char* cache__p /* src: GUESS (low) */); // sub_14106aa10
     SKD_METHOD bhkNiCollisionObject* Construct_14106add0(); // sub_14106add0
     SKD_METHOD bhkNiCollisionObject* Construct_14106ae10(NiNode* ctorArg /* src: GUESS (low) */); // sub_14106ae10

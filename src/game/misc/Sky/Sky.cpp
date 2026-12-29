@@ -933,16 +933,17 @@ Sky* Sky::GetInstance() {
 }
 
 // sub_140410900  name: Sky::PerformWeatherStateOp  // src: FO4_PDB (order: between 140410810 and 140410cd0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 774, here 961)
-// sub_140410900: Sky/weather state snapshot. a2 == 0 serialises (sub_140417b70) into a SaveGameBuffer and keeps a
-// heap copy in DAT_1431e0db0/DAT_1431e0db8; a2 == 1 replays that copy through a TempLoadGameBuffer
-// (sub_140417da0), frees it and refreshes dependent state; a2 == 2 just frees the copy.
-void Sky::PerformWeatherStateOp(int a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140410900: Sky/weather state snapshot. stateOp == 0 serialises (sub_140417b70) into a SaveGameBuffer and keeps a
+// heap copy in DAT_1431e0db0/DAT_1431e0db8; stateOp == 1 replays that copy through a TempLoadGameBuffer
+// (sub_140417da0), frees it and refreshes dependent state; stateOp == 2 just frees the copy.
+void Sky::PerformWeatherStateOp(int stateOp /* src: GUESS (medium) */) {
     SKD_FN(140410900);
-    Sky* a1 = this;
-    Sky* const self_ = a1;
+    Sky* weatherSky = this;
+    Sky* const self_ = weatherSky;
     // 0x28-byte stream object: +0 vtbl, +8 data, +0x10 heap, +0x14 size (save), +0x18 cap, +0x20/+0x24 pos
     alignas(8) char stream[0x28];
-    if (a2 == 0) {
+    if (stateOp == 0) {
         BGSSaveGameBuffer_ctor(stream);
         self_->SaveGame((BGSSaveGameBuffer*)stream);
         const Opaque_140410900_snapshot* snapshot = (Opaque_140410900_snapshot*)((Struct_140410900_stream*)stream)->unk08;  // src: GUESS (medium)
@@ -959,7 +960,7 @@ void Sky::PerformWeatherStateOp(int a2) {
         core1_tlsAllocTag = savedTlsTag;
         crt_memcpy_s_0c240(newCopy, copySize, snapshot, copySize);
         BGSSaveGameBuffer_dtor((void**)stream);
-    } else if (a2 == 1) {
+    } else if (stateOp == 1) {
         const Opaque_140410900_newCopy* retained = (Opaque_140410900_newCopy*)Sky_PerformWeatherStateOp_holdBuffer;  // src: GUESS (medium)
         if (retained && Sky_PerformWeatherStateOp_uibufferSize) {
             int savedMode = self_->mode;  // src: GUESS (medium)
@@ -1019,17 +1020,17 @@ void Sky::PerformWeatherStateOp(int a2) {
             unsigned skyFlags = self_->flags;  // src: GUESS (medium)
             unsigned flagBit = skyFlags >> 0x16;  // src: GUESS (low)
             self_->flags = skyFlags & ~0x400000u;
-            a1->UpdateSkyStaticReferences();
+            weatherSky->UpdateSkyStaticReferences();
             if (flagBit & 1)
                 self_->flags |= 0x400000u;
             else
                 self_->flags &= ~0x400000u;
             unsigned prevMode = self_->mode;  // src: GUESS (medium)
             self_->mode = savedMode;
-            Sky_SetMode(a1, prevMode);
+            Sky_SetMode(weatherSky, prevMode);
             BGSLoadGameBuffer_dtor((void**)stream);
         }
-    } else if (a2 == 2) {
+    } else if (stateOp == 2) {
         void* oldCopy = Sky_PerformWeatherStateOp_holdBuffer;  // src: GUESS (medium)
         mm_free(oldCopy);
         Sky_PerformWeatherStateOp_holdBuffer = 0;
@@ -1223,6 +1224,7 @@ after_cleanup:
 }
 
 // sub_140411ec0  name: Sky::Update  // src: LE_MAP (?Update@Sky@@QAEXM@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140411ec0: Sky::Update
 void Sky::Update(float delta /* src: GUESS (medium) */) {
     SKD_FN(140411ec0);
@@ -1237,18 +1239,18 @@ void Sky::Update(float delta /* src: GUESS (medium) */) {
     (void)appMain;
     char* lookupKey = sub_14065c8d0();  // src: GUESS (low)
     if (lookupKey) {
-        TESObjectCELL* v5 = (TESObjectCELL*)(*(void**)&g_pPlayer->parentCell);
-        if (v5) {
-            void** v6 = (void**)sub_1402cb190(v5);
-            unsigned int idx = ((unsigned int (*)(void*, char*))(*(NiTMapBase_vtbl**)v6)->KeyToHashIndex)(v6, lookupKey);
-            Struct_140411ec0_v7* v7 = (Struct_140411ec0_v7*)((void***)((Struct_140411ec0_ret*)v6)->unk10)[idx];
-            if (v7) {
-                while (!((bool (*)(void*, char*, void*))(*(NiTMapBase_vtbl**)v6)->IsKeysEqual)(v6, lookupKey, v7->unk08)) {
-                    v7 = v7->unk00;
-                    if (!v7)
+        TESObjectCELL* playerCell = (TESObjectCELL*)(*(void**)&g_pPlayer->parentCell);
+        if (playerCell) {
+            void** cellTable = (void**)sub_1402cb190(playerCell);
+            unsigned int idx = ((unsigned int (*)(void*, char*))(*(NiTMapBase_vtbl**)cellTable)->KeyToHashIndex)(cellTable, lookupKey);
+            Struct_140411ec0_v7* tableEntry = (Struct_140411ec0_v7*)((void***)((Struct_140411ec0_ret*)cellTable)->unk10)[idx];
+            if (tableEntry) {
+                while (!((bool (*)(void*, char*, void*))(*(NiTMapBase_vtbl**)cellTable)->IsKeysEqual)(cellTable, lookupKey, tableEntry->unk08)) {
+                    tableEntry = tableEntry->unk00;
+                    if (!tableEntry)
                         goto after_lookup;
                 }
-                resolvedId = v7->unk10;
+                resolvedId = tableEntry->unk10;
             }
         }
     }
@@ -1279,10 +1281,10 @@ after_lookup:
             this->lightingTransitionTimer = blendTime;
             float div = blendTime / *(float*)&fRoomLightingTransitionDuration;
             float mx = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(div), _mm_setzero_ps()));
-            float v12 = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(mx), _mm_set_ss(1.0f)));
-            float v13 = (3.0f - (v12 + v12)) * (v12 * v12);
-            this->lightingTransition = v13;
-            if (v13 >= 1.0f) {
+            float blendAmount = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(mx), _mm_set_ss(1.0f)));
+            float smoothBlend = (3.0f - (blendAmount + blendAmount)) * (blendAmount * blendAmount);
+            this->lightingTransition = smoothBlend;
+            if (smoothBlend >= 1.0f) {
                 this->previousRoom = (BSUntypedPointerHandle_16_10_hNull);
                 (*(unsigned long long*)&self->lightingTransition) = 0;
             }
@@ -1291,16 +1293,16 @@ after_lookup:
 
     long long blendA;  // src: GUESS (low)
     {
-        RefGuard_140411ec0 g1;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned int*)&self->previousRoom, &g1.p);
-        blendA = g1.p ? ExtraDataList_GetRoomImageSpace((long long)(g1.p + 0x70)) : 0;
+        RefGuard_140411ec0 previousRoomGuard;
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned int*)&self->previousRoom, &previousRoomGuard.p);
+        blendA = previousRoomGuard.p ? ExtraDataList_GetRoomImageSpace((long long)(previousRoomGuard.p + 0x70)) : 0;
     }
 
     long long blendB;  // src: GUESS (low)
     {
-        RefGuard_140411ec0 g2;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(idPtr, &g2.p);
-        blendB = g2.p ? ExtraDataList_GetRoomImageSpace((long long)(g2.p + 0x70)) : 0;
+        RefGuard_140411ec0 currentRoomGuard;
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(idPtr, &currentRoomGuard.p);
+        blendB = currentRoomGuard.p ? ExtraDataList_GetRoomImageSpace((long long)(currentRoomGuard.p + 0x70)) : 0;
     }
 
     void* poseA;  // src: GUESS (low)
@@ -1332,12 +1334,12 @@ after_blend:
     if ((int)this->mode == 1 && ((pSaveLoadGame->globalFlags >> 1) & 1) == 0) {
         Sky_UpdateColors((char*)self);
         Sky_UpdateFog((char*)self);
-        Atmosphere* v23 = this->atmosphere;
-        if (v23)
-            v23->Update((Sky*)self, delta);
-        Sun* v24 = this->sun;
-        if (v24)
-            v24->Update((Sky*)self, delta);
+        Atmosphere* atmosphereObj = this->atmosphere;
+        if (atmosphereObj)
+            atmosphereObj->Update((Sky*)self, delta);
+        Sun* sunObj = this->sun;
+        if (sunObj)
+            sunObj->Update((Sky*)self, delta);
 
         float x = this->skyColor[12].red * 0.83332998f;
         float y = this->skyColor[12].green * 0.83332998f;
@@ -1349,106 +1351,106 @@ after_blend:
         Sky_UpdateWeather((char*)self);
         Sky_UpdateColors((char*)self);
         Sky_UpdateFog((char*)self);
-        TESWeather* v27 = this->currentWeather;
-        if (v27 && this->mode == 3) {
-            float v28 = this->windSpeed;
-            float v29 = (float)v27->data.windSpeed * 0.0039215689f;
-            this->windSpeed = v29;
-            TESWeather* v30 = this->lastWeather;
-            if (v30) {
-                float v31 = this->currentWeatherPct;
-                float v32 = v29 * v31;
-                this->windSpeed = v32;
-                v29 = ((float)v30->data.windSpeed * (1.0f - v31) * 0.0039215689f) + v32;
-                this->windSpeed = v29;
+        TESWeather* weatherNow = this->currentWeather;
+        if (weatherNow && this->mode == 3) {
+            float previousWind = this->windSpeed;
+            float windSpeedNow = (float)weatherNow->data.windSpeed * 0.0039215689f;
+            this->windSpeed = windSpeedNow;
+            TESWeather* lastWeatherNow = this->lastWeather;
+            if (lastWeatherNow) {
+                float weatherPct = this->currentWeatherPct;
+                float scaledWind = windSpeedNow * weatherPct;
+                this->windSpeed = scaledWind;
+                windSpeedNow = ((float)lastWeatherNow->data.windSpeed * (1.0f - weatherPct) * 0.0039215689f) + scaledWind;
+                this->windSpeed = windSpeedNow;
             }
-            if (v28 != v29) {
+            if (previousWind != windSpeedNow) {
                 this->flags |= 0x100000u;
-                g_Sky_Update_float = v29;
+                g_Sky_Update_float = windSpeedNow;
                 g_Sky_float = this->windAngle;
             }
             unsigned char flag = (pSaveLoadGame->globalFlags >> 1) & 1;
             if (((*(unsigned char*)&this->flags) & 3) != 0 || flag) {
                 TESWeather* w = this->currentWeather;
-                float v33 = (float)*(unsigned char*)&w->data.windDirection * 1.4117647f;
-                float v34 = (float)*(unsigned char*)&w->data.windDirectionRange * 0.35294119f;
-                if (v34 > 0.0f) {
-                    float v35 = v33 - v34;
-                    float v37 = (v34 + v33) - v35;
-                    float v36 = v34;
-                    s64 v38 = 4;
+                float windDirBase = (float)*(unsigned char*)&w->data.windDirection * 1.4117647f;
+                float windDirRange = (float)*(unsigned char*)&w->data.windDirectionRange * 0.35294119f;
+                if (windDirRange > 0.0f) {
+                    float windMin = windDirBase - windDirRange;
+                    float windSpan = (windDirRange + windDirBase) - windMin;
+                    float windBest = windDirRange;
+                    s64 windTrials = 4;
                     do {
                         unsigned int* rng = (unsigned int*)GetSharedRandomGenerator();
                         unsigned r = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu);
-                        float v40 = (((float)r * 2.3283064e-10f) * v37 + v35) - v33;
-                        float v41 = fabsf(v40);
-                        if (v41 < v36)
-                            v34 = v40;
-                        v36 = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(v36), _mm_set_ss(v41)));
-                        --v38;
-                    } while (v38);
+                        float windOffset = (((float)r * 2.3283064e-10f) * windSpan + windMin) - windDirBase;
+                        float windDist = fabsf(windOffset);
+                        if (windDist < windBest)
+                            windDirRange = windOffset;
+                        windBest = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(windBest), _mm_set_ss(windDist)));
+                        --windTrials;
+                    } while (windTrials);
                 } else {
-                    v34 = 0.0f;
+                    windDirRange = 0.0f;
                 }
-                float v42 = (v34 + v33) * 0.017453292f;
-                if (v42 >= 6.2831855f) {
-                    v42 += -6.2831855f;
-                } else if (v42 < 0.0f) {
-                    v42 += 6.2831855f;
+                float windAngleNew = (windDirRange + windDirBase) * 0.017453292f;
+                if (windAngleNew >= 6.2831855f) {
+                    windAngleNew += -6.2831855f;
+                } else if (windAngleNew < 0.0f) {
+                    windAngleNew += 6.2831855f;
                 }
-                this->windAngle = v42;
+                this->windAngle = windAngleNew;
                 this->flags |= 0x100000u;
             }
         }
         Sky_UpdateSound((char*)self);
         Sky_UpdateAurora((char*)self);
-        Atmosphere* v43 = this->atmosphere;
-        if (v43)
-            v43->Update((Sky*)self, delta);
-        Stars* v44 = this->stars;
-        if (v44)
-            v44->Update((Sky*)self, delta);
-        Clouds* v45 = this->clouds;
-        if (v45)
-            v45->Update((Sky*)self, delta);
-        Sun* v46 = this->sun;
-        if (v46)
-            v46->Update((Sky*)self, delta);
-        NiNode* v47 = this->auroraRoot;
-        if (v47) {
+        Atmosphere* atmosphereNow = this->atmosphere;
+        if (atmosphereNow)
+            atmosphereNow->Update((Sky*)self, delta);
+        Stars* starsObj = this->stars;
+        if (starsObj)
+            starsObj->Update((Sky*)self, delta);
+        Clouds* cloudsObj = this->clouds;
+        if (cloudsObj)
+            cloudsObj->Update((Sky*)self, delta);
+        Sun* sunNow = this->sun;
+        if (sunNow)
+            sunNow->Update((Sky*)self, delta);
+        NiNode* auroraNode = this->auroraRoot;
+        if (auroraNode) {
             Arg28 arg;
             arg.f = fCellAppTime;
             arg.u = 1;
-            NiAVObject_Update((void**)v47, &arg);
+            NiAVObject_Update((void**)auroraNode, &arg);
         }
         Sky_UpdateEffects((char*)self);
         if ((((*(unsigned char*)&this->flags) & 0x20) != 0 && this->flashTime < Calendar_GetDaysPassed(Calendar_pInstance)) || ((pSaveLoadGame->globalFlags >> 1) & 1) != 0) {
-            char v49 = Moon_UpdatePhase((char*)self);
-            Moon* v50 = this->masser;
-            if (v50 && v49 && !v50->updateMoonTexture)
-                v50->updateMoonTexture = ((pSaveLoadGame->globalFlags >> 1) & 1) + 1;
-            Moon* v51 = this->secunda;
-            if (v51 && v49 && !v51->updateMoonTexture)
-                v51->updateMoonTexture = ((pSaveLoadGame->globalFlags >> 1) & 1) + 1;
+            char moonPhaseChanged = Moon_UpdatePhase((char*)self);
+            Moon* masserObj = this->masser;
+            if (masserObj && moonPhaseChanged && !masserObj->updateMoonTexture)
+                masserObj->updateMoonTexture = ((pSaveLoadGame->globalFlags >> 1) & 1) + 1;
+            Moon* secundaObj = this->secunda;
+            if (secundaObj && moonPhaseChanged && !secundaObj->updateMoonTexture)
+                secundaObj->updateMoonTexture = ((pSaveLoadGame->globalFlags >> 1) & 1) + 1;
             this->flashTime = Calendar_GetDaysPassed(Calendar_pInstance);
         }
-        SkyObject* v52 = this->masser;
-        if (v52)
-            v52->Update((Sky*)self, delta);
-        SkyObject* v53 = this->secunda;
-        if (v53)
-            v53->Update((Sky*)self, delta);
-        Precipitation* v54 = this->precip;
-        if (v54)
-            v54->Update(delta);
+        SkyObject* masserNow = this->masser;
+        if (masserNow)
+            masserNow->Update((Sky*)self, delta);
+        SkyObject* secundaNow = this->secunda;
+        if (secundaNow)
+            secundaNow->Update((Sky*)self, delta);
+        Precipitation* precipObj = this->precip;
+        if (precipObj)
+            precipObj->Update(delta);
 
-        float v55 = this->flash;
-        if (v55 > 0.0f) {
+        float flashLevel = this->flash;
+        if (flashLevel > 0.0f) {
             int diff = appTimer - (int)this->pad1CC;
-            v55 = 1.0f - ((float)(unsigned int)diff / (*(float*)&fWeatherFlashDuration * 1000.0f));
-            this->flash = v55;
+            flashLevel = 1.0f - ((float)(unsigned int)diff / (*(float*)&fWeatherFlashDuration * 1000.0f));
+            this->flash = flashLevel;
         }
-        if (v55 < 0.0f)
+        if (flashLevel < 0.0f)
             (*(unsigned int*)&self->flash) = 0;
 
         float x = this->skyColor[12].red * 0.83332998f;
@@ -1487,6 +1489,7 @@ unsigned int Sky::UpdateInterior(float scale /* src: GUESS (low) */) {
 }
 
 // sub_140412df0  name: Sky::UpdateColors  // src: FO4_PDB (Sky::UpdateColors, grow rv6 G1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140412df0: updates sky/weather color, directional ambient, and cloud layer state
 uint32_t Sky::UpdateColors() {
     SKD_FN(140412df0);
@@ -1537,23 +1540,23 @@ uint32_t Sky::UpdateColors() {
 
         float d = fLightLODStartFade_Display;
         BSShaderManager_fLightLODStartFadeSquared = d * d;
-        float d2 = d + fLightLODRange_Display;
-        BSShaderManager_fLightLODEndSquared = d2 * d2;
+        float lodEnd = d + fLightLODRange_Display;
+        BSShaderManager_fLightLODEndSquared = lodEnd * lodEnd;
     } else if (mode == 1) {
         Block70 blk = {};
-        Vec3 v74 = {};
-        float v90 = 1.0f;
+        Vec3 ambientColorA = {};
+        float ambientWeightA = 1.0f;
 
         if (Sky_GetCurrentRoomLightingTemplate(((char*)this)) || Sky_GetPreviousRoomLightingTemplate(((char*)this))) {
             ::Sky_UpdateColorsFromTemplate(((char*)this));
-            BGSLightingTemplate* p2 = Sky_GetPreviousRoomLightingTemplate(((char*)this));
-            BGSLightingTemplate* p1 = Sky_GetCurrentRoomLightingTemplate(((char*)this));
-            Sky_GetDirectionalAmbientColorsFromTemplate(((char*)this), p1, p2, *(float*)&this->lightingTransition, &blk, &v74, &v90);
-            BSShaderManager_SetDirectionalAmbientColors(&blk, &v74, v90);
+            BGSLightingTemplate* previousTemplate = Sky_GetPreviousRoomLightingTemplate(((char*)this));
+            BGSLightingTemplate* currentTemplate = Sky_GetCurrentRoomLightingTemplate(((char*)this));
+            Sky_GetDirectionalAmbientColorsFromTemplate(((char*)this), currentTemplate, previousTemplate, *(float*)&this->lightingTransition, &blk, &ambientColorA, &ambientWeightA);
+            BSShaderManager_SetDirectionalAmbientColors(&blk, &ambientColorA, ambientWeightA);
             this->UpdateLightFadeFromTemplate();
         } else {
-            float f1 = 0.0f;
-            float f2 = 0.0f;
+            float fadeStart = 0.0f;
+            float fadeEnd = 0.0f;
             bool hasDist = false;
             if ((g_tes) && (g_tes)->interiorCell) {
                 TESObjectCELL* cell = (TESObjectCELL*)(*(char**)&(g_tes)->interiorCell);
@@ -1561,23 +1564,23 @@ uint32_t Sky::UpdateColors() {
                 TESObjectCELL_GetDataAmbientColor((char*)(g_tes)->interiorCell, (float*)&this->skyColor[3].red);
                 TESObjectCELL_GetAmbientColor((char*)(g_tes)->interiorCell, (float*)&this->skyColor[1].red);
                 TESObjectCELL_GetLandColorRGB((char*)(g_tes)->interiorCell, (float*)&this->skyColor[12].red);
-                TESObjectCELL_GetDataDirectionalAmbientColors((char*)(g_tes)->interiorCell, &blk, &v74, &v90);
-                BSShaderManager_SetDirectionalAmbientColors(&blk, &v74, v90);
+                TESObjectCELL_GetDataDirectionalAmbientColors((char*)(g_tes)->interiorCell, &blk, &ambientColorA, &ambientWeightA);
+                BSShaderManager_SetDirectionalAmbientColors(&blk, &ambientColorA, ambientWeightA);
                 char* c2 = (char*)(g_tes)->interiorCell;
-                f2 = TESObjectCELL_GetLightFadeEnd(c2);
-                f1 = TESObjectCELL_GetLightFadeStart(c2);
+                fadeEnd = TESObjectCELL_GetLightFadeEnd(c2);
+                fadeStart = TESObjectCELL_GetLightFadeStart(c2);
                 hasDist = true;
             } else if (*(char**)&this->extLightingOverride) {
                 this->GetColorsFromTemplate((BGSLightingTemplate*)*(void**)&this->extLightingOverride, (clib::BSTArray<void>*)&this->skyColor[4].red, (char*)&this->skyColor[3].red, (char*)&this->skyColor[1].red, (Struct_140416ca0*)&this->skyColor[12].red);
-                Sky_GetDirectionalAmbientColorsFromTemplate(((char*)this), *(void**)&this->extLightingOverride, nullptr, 0.0f, &blk, &v74, &v90);
-                BSShaderManager_SetDirectionalAmbientColors(&blk, &v74, v90);
-                f2 = BGSLightingTemplate_GetLightFadeEnd(*(char**)&this->extLightingOverride);
-                f1 = BGSLightingTemplate_GetLightFadeStart(*(char**)&this->extLightingOverride);
+                Sky_GetDirectionalAmbientColorsFromTemplate(((char*)this), *(void**)&this->extLightingOverride, nullptr, 0.0f, &blk, &ambientColorA, &ambientWeightA);
+                BSShaderManager_SetDirectionalAmbientColors(&blk, &ambientColorA, ambientWeightA);
+                fadeEnd = BGSLightingTemplate_GetLightFadeEnd(*(char**)&this->extLightingOverride);
+                fadeStart = BGSLightingTemplate_GetLightFadeStart(*(char**)&this->extLightingOverride);
                 hasDist = true;
             }
             if (hasDist) {
-                BSShaderManager_fLightLODStartFadeSquared = f1 * f1;
-                BSShaderManager_fLightLODEndSquared = f2 * f2;
+                BSShaderManager_fLightLODStartFadeSquared = fadeStart * fadeStart;
+                BSShaderManager_fLightLODEndSquared = fadeEnd * fadeEnd;
             }
         }
 
@@ -1621,21 +1624,21 @@ uint32_t Sky::UpdateColors() {
         int idx1 = 0;
         Sky_FillColorBlend(((char*)this), &bp, *(void**)&this->currentWeather, *(float*)&this->currentWeatherPct, &idx1, &idx0);
 
-        intptr_t i1 = idx1;
+        intptr_t colorIndexA = idx1;
         int k = 0;
         intptr_t off = 0;
         int curIdx0 = 0;
         do {
-            char* w0 = *(char**)&this->currentWeather;
-            char* w1 = *(char**)&this->lastWeather;
-            if (w0) {
-                intptr_t i0 = idx0;
-                curIdx0 = i0;
-                bp.c0 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w0_h*)w0)->unk698, (off + i1));
-                bp.c1 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w0_h*)w0)->unk698, (off + i0));
-                if (w1) {
-                    bp.c2 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w1_h*)w1)->unk698, (off + i1));
-                    bp.c3 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w1_h*)w1)->unk698, (off + i0));
+            char* currentWeatherPtr = *(char**)&this->currentWeather;
+            char* lastWeatherPtr = *(char**)&this->lastWeather;
+            if (currentWeatherPtr) {
+                intptr_t colorIndexB = idx0;
+                curIdx0 = colorIndexB;
+                bp.c0 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w0_h*)currentWeatherPtr)->unk698, (off + colorIndexA));
+                bp.c1 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w0_h*)currentWeatherPtr)->unk698, (off + colorIndexB));
+                if (lastWeatherPtr) {
+                    bp.c2 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w1_h*)lastWeatherPtr)->unk698, (off + colorIndexA));
+                    bp.c3 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w1_h*)lastWeatherPtr)->unk698, (off + colorIndexB));
                 } else {
                     bp.c2 = 0;
                     bp.c3 = 0;
@@ -1645,7 +1648,7 @@ uint32_t Sky::UpdateColors() {
             }
 
             float mul = 0.0f;
-            if (!w1) {
+            if (!lastWeatherPtr) {
                 if (k == 4) {
                     mul = fWeatherFlashDirectional * *(float*)&this->flash;
                 } else if (k == 3) {
@@ -1673,26 +1676,26 @@ uint32_t Sky::UpdateColors() {
                     TESWeather* wB = (TESWeather*)*(void**)&this->lastWeather;
                     if (wA) {
                         bp.c0 = wA->GetCloudColor(layer, idx1);
-                        uint32_t c1 = wA->GetCloudColor(layer, curIdx0);
-                        bp.c1 = c1;
-                        float a0 = wA->GetCloudAlpha(layer, idx1) * w0_f;
+                        uint32_t cloudColorNow = wA->GetCloudColor(layer, curIdx0);
+                        bp.c1 = cloudColorNow;
+                        float cloudAlphaNow = wA->GetCloudAlpha(layer, idx1) * w0_f;
                         float a1_val = wA->GetCloudAlpha(layer, idx0) * w1_f;
-                        alpha = a0 + a1_val;
+                        alpha = cloudAlphaNow + a1_val;
                         if (wB) {
                             uint32_t c2 = wB->GetCloudColor(layer, idx1);
-                            uint32_t c3 = wB->GetCloudColor(layer, idx0);
-                            bp.c3 = c3;
+                            uint32_t cloudColorLast = wB->GetCloudColor(layer, idx0);
+                            bp.c3 = cloudColorLast;
                             alpha += wB->GetCloudAlpha(layer, idx1) * w2_f;
                             float a3_val = wB->GetCloudAlpha(layer, idx0) * w3_f;
-                            uint32_t c0 = bp.c0;
-                            if (!c0) c0 = c2;
-                            bp.c0 = c0;
-                            if (!c1) c1 = c3;
+                            uint32_t blendedColor = bp.c0;
+                            if (!blendedColor) blendedColor = c2;
+                            bp.c0 = blendedColor;
+                            if (!cloudColorNow) cloudColorNow = cloudColorLast;
                             alpha += a3_val;
-                            bp.c1 = c1;
-                            if (!c2) c2 = c0;
+                            bp.c1 = cloudColorNow;
+                            if (!c2) c2 = blendedColor;
                             bp.c2 = c2;
-                            if (!c3) bp.c3 = c1;
+                            if (!cloudColorLast) bp.c3 = cloudColorNow;
                         } else {
                             bp.c2 = 0;
                             bp.c3 = 0;
@@ -1719,53 +1722,53 @@ uint32_t Sky::UpdateColors() {
         }
 
         Block70 blk = {};
-        Vec3 v83 = {};
-        float v92 = 1.0f;
+        Vec3 ambientColorB = {};
+        float ambientWeightB = 1.0f;
         *(uint64_t*)&this->sunSpecularColor.red = *(uint64_t*)&this->skyColor[4].red;
         *(uint32_t*)&this->sunSpecularColor.blue = *(uint32_t*)&this->skyColor[4].blue;
 
         if (Sky_GetCurrentRoomLightingTemplate(((char*)this)) || Sky_GetPreviousRoomLightingTemplate(((char*)this))) {
             ::Sky_UpdateColorsFromTemplate(((char*)this));
-            BGSLightingTemplate* p2 = Sky_GetPreviousRoomLightingTemplate(((char*)this));
-            BGSLightingTemplate* p1 = Sky_GetCurrentRoomLightingTemplate(((char*)this));
-            Sky_GetDirectionalAmbientColorsFromTemplate(((char*)this), p1, p2, *(float*)&this->lightingTransition, &blk, &v83, &v92);
-            BSShaderManager_SetDirectionalAmbientColors(&blk, &v83, v92);
+            BGSLightingTemplate* previousTemplate = Sky_GetPreviousRoomLightingTemplate(((char*)this));
+            BGSLightingTemplate* currentTemplate = Sky_GetCurrentRoomLightingTemplate(((char*)this));
+            Sky_GetDirectionalAmbientColorsFromTemplate(((char*)this), currentTemplate, previousTemplate, *(float*)&this->lightingTransition, &blk, &ambientColorB, &ambientWeightB);
+            BSShaderManager_SetDirectionalAmbientColors(&blk, &ambientColorB, ambientWeightB);
             this->UpdateLightFadeFromTemplate();
         } else {
             int curMode = *(int*)&this->mode;
             if ((curMode == 2 && (g_tes)->interiorCell) || *(char**)&this->extLightingOverride) {
                 BGSLightingTemplate* is = (BGSLightingTemplate*)*(char**)&this->extLightingOverride;
-                float* d8 = (float*)&this->skyColor[4].red;
-                float f1, f2;
+                float* directionalColorPtr = (float*)&this->skyColor[4].red;
+                float fadeStart, fadeEnd;
                 if (is) {
-                    BGSLightingTemplate_GetDataDirectionalColor((char*)is, d8);
+                    BGSLightingTemplate_GetDataDirectionalColor((char*)is, directionalColorPtr);
                     BGSLightingTemplate_GetDataAmbientColor(*(char**)&this->extLightingOverride, (float*)&this->skyColor[3].red);
                     BGSLightingTemplate_UnpackPackedColorRGB(*(char**)&this->extLightingOverride, (float*)&this->skyColor[1].red);
                     BGSLightingTemplate_UnpackPackedRGBToFloat3(*(char**)&this->extLightingOverride, (float*)&this->skyColor[12].red);
-                    Sky_GetDirectionalAmbientColorsFromTemplate(((char*)this), *(void**)&this->extLightingOverride, nullptr, 0.0f, &blk, &v83, &v92);
-                    f1 = BGSLightingTemplate_GetLightFadeStart(*(char**)&this->extLightingOverride);
-                    f2 = BGSLightingTemplate_GetLightFadeEnd(*(char**)&this->extLightingOverride);
+                    Sky_GetDirectionalAmbientColorsFromTemplate(((char*)this), *(void**)&this->extLightingOverride, nullptr, 0.0f, &blk, &ambientColorB, &ambientWeightB);
+                    fadeStart = BGSLightingTemplate_GetLightFadeStart(*(char**)&this->extLightingOverride);
+                    fadeEnd = BGSLightingTemplate_GetLightFadeEnd(*(char**)&this->extLightingOverride);
                 } else {
-                    ((TESObjectCELL*)*(char**)&(g_tes)->interiorCell)->GetDataDirectionalColor(d8);
+                    ((TESObjectCELL*)*(char**)&(g_tes)->interiorCell)->GetDataDirectionalColor(directionalColorPtr);
                     TESObjectCELL_GetDataAmbientColor((char*)(g_tes)->interiorCell, (float*)&this->skyColor[3].red);
                     TESObjectCELL_GetAmbientColor((char*)(g_tes)->interiorCell, (float*)&this->skyColor[1].red);
                     TESObjectCELL_GetLandColorRGB((char*)(g_tes)->interiorCell, (float*)&this->skyColor[12].red);
-                    TESObjectCELL_GetDataDirectionalAmbientColors((char*)(g_tes)->interiorCell, &blk, &v83, &v92);
-                    f1 = TESObjectCELL_GetLightFadeStart((char*)(g_tes)->interiorCell);
-                    f2 = TESObjectCELL_GetLightFadeEnd((char*)(g_tes)->interiorCell);
+                    TESObjectCELL_GetDataDirectionalAmbientColors((char*)(g_tes)->interiorCell, &blk, &ambientColorB, &ambientWeightB);
+                    fadeStart = TESObjectCELL_GetLightFadeStart((char*)(g_tes)->interiorCell);
+                    fadeEnd = TESObjectCELL_GetLightFadeEnd((char*)(g_tes)->interiorCell);
                 }
                 uint32_t ez = *(uint32_t*)&this->skyColor[4].blue;
-                *(uint64_t*)&this->skyColor[9].red = *(uint64_t*)d8;
+                *(uint64_t*)&this->skyColor[9].red = *(uint64_t*)directionalColorPtr;
                 *(uint32_t*)&this->skyColor[9].blue = ez;
-                BSShaderManager_SetDirectionalAmbientColors(&blk, &v83, v92);
-                BSShaderManager_fLightLODStartFadeSquared = f1 * f1;
-                BSShaderManager_fLightLODEndSquared = f2 * f2;
+                BSShaderManager_SetDirectionalAmbientColors(&blk, &ambientColorB, ambientWeightB);
+                BSShaderManager_fLightLODStartFadeSquared = fadeStart * fadeStart;
+                BSShaderManager_fLightLODEndSquared = fadeEnd * fadeEnd;
             } else if (curMode == 3) {
                 this->SetDirectionalAmbientBlend((const float*)&bp, (TESWeather*)*(void**)&this->currentWeather, (TESWeather*)*(void**)&this->lastWeather, idx1, idx0);
                 float d = fLightLODStartFade_Display;
                 BSShaderManager_fLightLODStartFadeSquared = d * d;
-                float d2 = d + fLightLODRange_Display;
-                BSShaderManager_fLightLODEndSquared = d2 * d2;
+                float lodEnd = d + fLightLODRange_Display;
+                BSShaderManager_fLightLODEndSquared = lodEnd * lodEnd;
             }
         }
     }
@@ -1964,6 +1967,7 @@ void Sky::UpdateWind() {
 }
 
 // sub_140414780  name: Sky::UpdateAurora  // src: LE_MAP (?UpdateAurora@Sky@@QAEXXZ, LE les pick , LE-FO4 name edge closes with the accepted FO4 pair (lever B))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140414780: updates weather/sky model fade and queued model clone state
 void Sky::UpdateAurora() {
     SKD_FN(140414780);
@@ -1999,20 +2003,20 @@ void Sky::UpdateAurora() {
         if ((curr->data.flags & 0x10) == 0) {
             // aurora fade ramps between the in/out start and end hours
             float t = this->currentGameHour;
-            float t0 = this->auroraInStart;
-            if (t < t0 && t > this->auroraOut) {
+            float fadeInStart = this->auroraInStart;
+            if (t < fadeInStart && t > this->auroraOut) {
                 fade = 0.0f;
             } else {
-                float t1 = this->auroraIn;
-                if (t <= t1) {
-                    float t2 = this->auroraOutStart;
-                    if (t >= t2) {
+                float fadeInEnd = this->auroraIn;
+                if (t <= fadeInEnd) {
+                    float fadeOutStart = this->auroraOutStart;
+                    if (t >= fadeOutStart) {
                         float ratio;
-                        if (t > t0 && t < t1) {
-                            ratio = (t - t0) / (t1 - t0);
+                        if (t > fadeInStart && t < fadeInEnd) {
+                            ratio = (t - fadeInStart) / (fadeInEnd - fadeInStart);
                         } else {
-                            float t3 = this->auroraOut;
-                            ratio = (t - t3) / (t2 - t3);
+                            float fadeOutEnd = this->auroraOut;
+                            ratio = (t - fadeOutEnd) / (fadeOutStart - fadeOutEnd);
                         }
                         __m128 v = _mm_set_ss(ratio);
                         v = _mm_max_ss(v, _mm_setzero_ps());
@@ -2255,6 +2259,7 @@ void Sky::ForceWeather(TESWeather* x, bool flag) {
 // Opaque_140416760_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140416760_unusedArg;
 // sub_140416760  name: Sky::FillColorBlend  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstruct sub_140416760: Sky time-of-day climate blend weight calculation
 void Sky::FillColorBlend(float* blend /* src: GUESS (low) */, TESWeather* gate /* src: GUESS (low) */, Opaque_140416760_unusedArg* unusedArg /* src: GUESS (low) */, int* outModeA /* src: GUESS (low) */, int* outModeB /* src: GUESS (low) */) {
     SKD_FN(140416760);
@@ -2338,15 +2343,15 @@ void Sky::FillColorBlend(float* blend /* src: GUESS (low) */, TESWeather* gate /
     }
 
     // Split the base weight between the two climate sets, scaled by weather percentage.
-    float w0 = blend[4];  // src: GUESS (low)
-    float w1 = 1.0f - w0;  // src: GUESS (low)
-    blend[6] = w0;
-    blend[5] = w1;
-    blend[7] = w1;
-    blend[4] = w0 * this->currentWeatherPct;
-    blend[5] = w1 * this->currentWeatherPct;
-    blend[6] = (1.0f - this->currentWeatherPct) * w0;
-    blend[7] = (1.0f - this->currentWeatherPct) * w1;
+    float baseWeightA = blend[4];  // src: GUESS (low)
+    float baseWeightB = 1.0f - baseWeightA;  // src: GUESS (low)
+    blend[6] = baseWeightA;
+    blend[5] = baseWeightB;
+    blend[7] = baseWeightB;
+    blend[4] = baseWeightA * this->currentWeatherPct;
+    blend[5] = baseWeightB * this->currentWeatherPct;
+    blend[6] = (1.0f - this->currentWeatherPct) * baseWeightA;
+    blend[7] = (1.0f - this->currentWeatherPct) * baseWeightB;
 }
 
 // sub_140418880  name: Sky::PreloadWorldMapSkyTextures  // src: LE_MAP (?PreloadWorldMapSkyTextures@Sky@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -2432,10 +2437,10 @@ void Sky::UpdateSkyStaticReferences() {
 
 // sub_140419860  name: Sky::~Sky  // src: COMMONLIB (vtable slot 0x0: virtual ~Sky())
 // sub_140419860: run base cleanup on object; if flag bit0 set, free it with size 0x2c8; return object.
-Sky* Sky::DeletingDtor(unsigned int a2) {
+Sky* Sky::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140419860);
     this->Destruct();
-    if (a2 & 1)
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x2c8);
     return this;
 }
@@ -2492,18 +2497,18 @@ void Sky::UpdateWeather() {
 
 // sub_140415440  name: Sky::SetWeather  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140415440: sets Sky weather override/next pointer and updates transition flags, or delegates to sub_140415540
-void Sky::SetWeather(TESWeather* x, bool a3, bool a4) {
+void Sky::SetWeather(TESWeather* x, bool useOverride /* src: GUESS (medium) */, bool updateTransition /* src: GUESS (medium) */) {
     SKD_FN(140415440);
     Sky* p = this;
     if (p->currentWeather) {
-        if (a3) {
+        if (useOverride) {
             p->overrideWeather = x;
         } else {
             p->defaultWeather = x;
             PlayerRegionState_pInstance->lastKnownWeatherRegion = nullptr;
         }
         p->region = 0;
-        if (a4) {
+        if (updateTransition) {
             TESWeather* v = p->lastWeather;
             if (v && (p->flags & 8) == 0) {
                 p->flags |= 8u;
@@ -2516,7 +2521,7 @@ void Sky::SetWeather(TESWeather* x, bool a3, bool a4) {
             }
         }
     } else {
-        this->ForceWeather(x, a3);
+        this->ForceWeather(x, useOverride);
     }
 }
 

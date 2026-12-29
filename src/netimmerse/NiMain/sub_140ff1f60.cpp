@@ -68,6 +68,7 @@ struct NiColorA {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" NiAVObject* /* src: FO4_PDB */ sub_140ff1f60(
     const NiPoint3* arLeftCorner /* name src: FO4_PDB */,
     const NiPoint3* arRightCorner /* name src: FO4_PDB */,
@@ -79,8 +80,8 @@ extern "C" NiAVObject* /* src: FO4_PDB */ sub_140ff1f60(
     const NiColorA* apRightColor /* name src: FO4_PDB */) {
     float dx = arLeftCorner->y - arRightCorner->y;  // src: GUESS (medium)
     float dy = arRightCorner->x - arLeftCorner->x;  // src: GUESS (medium)
-    float z2 = arRightCorner->z;  // src: GUESS (medium)
-    float z1 = arLeftCorner->z;  // src: GUESS (medium)
+    float rightZ = arRightCorner->z;  // src: GUESS (medium)
+    float leftZ = arLeftCorner->z;  // src: GUESS (medium)
 
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));  // src: GUESS (medium)
     if (len > 0.000001f) {
@@ -93,63 +94,63 @@ extern "C" NiAVObject* /* src: FO4_PDB */ sub_140ff1f60(
     }
 
     float negWidth = -afBackwardDepth;  // src: GUESS (medium)
-    float ox1 = dx * negWidth;  // src: GUESS (medium)
-    float oy1 = dy * negWidth;  // src: GUESS (medium)
-    float ox2 = dx * afForwardDepth;  // src: GUESS (medium)
-    float oy2 = dy * afForwardDepth;  // src: GUESS (medium)
+    float backOffsetX = dx * negWidth;  // src: GUESS (medium)
+    float backOffsetY = dy * negWidth;  // src: GUESS (medium)
+    float frontOffsetX = dx * afForwardDepth;  // src: GUESS (medium)
+    float frontOffsetY = dy * afForwardDepth;  // src: GUESS (medium)
 
     NiPoint3 verts[8];  // src: GUESS (medium)
     NiColorA colors[8];  // src: GUESS (medium)
 
-    verts[0].x = ox1 + arRightCorner->x;
-    verts[0].y = oy1 + arRightCorner->y;
-    verts[0].z = z2 + afUpwardHeight;
+    verts[0].x = backOffsetX + arRightCorner->x;
+    verts[0].y = backOffsetY + arRightCorner->y;
+    verts[0].z = rightZ + afUpwardHeight;
 
-    verts[1].x = ox2 + arRightCorner->x;
-    verts[1].y = oy2 + arRightCorner->y;
-    verts[1].z = z2 + afUpwardHeight;
+    verts[1].x = frontOffsetX + arRightCorner->x;
+    verts[1].y = frontOffsetY + arRightCorner->y;
+    verts[1].z = rightZ + afUpwardHeight;
 
-    verts[2].x = ox1 + arRightCorner->x;
-    verts[2].y = oy1 + arRightCorner->y;
-    verts[2].z = z2 - afDownwardHeight;
+    verts[2].x = backOffsetX + arRightCorner->x;
+    verts[2].y = backOffsetY + arRightCorner->y;
+    verts[2].z = rightZ - afDownwardHeight;
 
-    verts[3].x = ox2 + arRightCorner->x;
-    verts[3].y = oy2 + arRightCorner->y;
-    verts[3].z = z2 - afDownwardHeight;
+    verts[3].x = frontOffsetX + arRightCorner->x;
+    verts[3].y = frontOffsetY + arRightCorner->y;
+    verts[3].z = rightZ - afDownwardHeight;
 
-    verts[4].x = ox1 + arLeftCorner->x;
-    verts[4].y = oy1 + arLeftCorner->y;
-    verts[4].z = z1 + afUpwardHeight;
+    verts[4].x = backOffsetX + arLeftCorner->x;
+    verts[4].y = backOffsetY + arLeftCorner->y;
+    verts[4].z = leftZ + afUpwardHeight;
 
-    verts[5].x = ox2 + arLeftCorner->x;
-    verts[5].y = oy2 + arLeftCorner->y;
-    verts[5].z = z1 + afUpwardHeight;
+    verts[5].x = frontOffsetX + arLeftCorner->x;
+    verts[5].y = frontOffsetY + arLeftCorner->y;
+    verts[5].z = leftZ + afUpwardHeight;
 
-    verts[6].x = ox1 + arLeftCorner->x;
-    verts[6].y = oy1 + arLeftCorner->y;
-    verts[6].z = z1 - afDownwardHeight;
+    verts[6].x = backOffsetX + arLeftCorner->x;
+    verts[6].y = backOffsetY + arLeftCorner->y;
+    verts[6].z = leftZ - afDownwardHeight;
 
-    verts[7].x = ox2 + arLeftCorner->x;
-    verts[7].y = oy2 + arLeftCorner->y;
-    verts[7].z = z1 - afDownwardHeight;
+    verts[7].x = frontOffsetX + arLeftCorner->x;
+    verts[7].y = frontOffsetY + arLeftCorner->y;
+    verts[7].z = leftZ - afDownwardHeight;
 
     memset(colors, 0, sizeof(colors));
 
-    const NiColorA* c1 = apLeftColor;  // src: GUESS (medium)
-    const NiColorA* c2 = apRightColor;  // src: GUESS (medium)
-    if (c1 || c2) {
-        if (!c1)
-            c1 = c2;
-        else if (!c2)
-            c2 = c1;
-        colors[0] = *c2;
-        colors[1] = *c2;
-        colors[2] = *c2;
-        colors[3] = *c2;
-        colors[4] = *c1;
-        colors[5] = *c1;
-        colors[6] = *c1;
-        colors[7] = *c1;
+    const NiColorA* leftColor = apLeftColor;  // src: GUESS (medium)
+    const NiColorA* rightColor = apRightColor;  // src: GUESS (medium)
+    if (leftColor || rightColor) {
+        if (!leftColor)
+            leftColor = rightColor;
+        else if (!rightColor)
+            rightColor = leftColor;
+        colors[0] = *rightColor;
+        colors[1] = *rightColor;
+        colors[2] = *rightColor;
+        colors[3] = *rightColor;
+        colors[4] = *leftColor;
+        colors[5] = *leftColor;
+        colors[6] = *leftColor;
+        colors[7] = *leftColor;
     }
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -157,7 +158,7 @@ extern "C" NiAVObject* /* src: FO4_PDB */ sub_140ff1f60(
     Opaque_140ff1f60_idxBuf* idxBuf = (Opaque_140ff1f60_idxBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
     memcpy(idxBuf, kInt4_60004_0_20006_30001_copy2, 0x48);
 
-    NiColorA* colorPtr = (c1 || c2) ? colors : nullptr;  // src: GUESS (medium)
+    NiColorA* colorPtr = (leftColor || rightColor) ? colors : nullptr;  // src: GUESS (medium)
 
     typedef void* (*CreateMeshFn)(void*, unsigned, unsigned, NiPoint3*, void*, NiColorA*, void*);
     void* factory = IRendererResourceManager_pInstance;  // src: GUESS (medium)

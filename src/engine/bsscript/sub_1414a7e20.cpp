@@ -15,6 +15,7 @@ struct Ent {
     unsigned long long q[4];
 };
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1414a7e20(clib::BSTScatterTableBody* t /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (medium) */, const Opaque_1414a7e20_val* val /* src: GUESS (medium) */) {
     unsigned hv;  // src: GUESS (low)
     BSCRC32_CRC_8Bytes(&hv, *key);
@@ -52,9 +53,9 @@ again:
             fr = c;
         } while (!fr);
         t->free = freecnt - 1;
-        unsigned h2;  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(&h2, home->q[0]);
-        Ent* hh = &((Ent*)base)[(h2 & (t->capacity - 1))];  // src: GUESS (low)
+        unsigned occupantHash;  // src: GUESS (low)
+        BSCRC32_CRC_8Bytes(&occupantHash, home->q[0]);
+        Ent* hh = &((Ent*)base)[(occupantHash & (t->capacity - 1))];  // src: GUESS (low)
         if (home == hh) {
             BSScript_Internal_InitValueEntry_ctor(fr, home->q[3], key, val);
             home->q[3] = (unsigned long long)fr;

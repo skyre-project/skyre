@@ -399,6 +399,7 @@ struct Struct_1414e1430_recBeg_a {
 }
 
 // sub_1414e1430  name: BSScript::LinkerProcessor::TypeCheckObjects  // src: LE_MAP (?TypeCheckObjects@LinkerProcessor@BSScript@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 9.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void BSScript__LinkerProcessor::TypeCheckObjects() {
     SKD_FN(1414e1430);
     for (unsigned i = 0; i < this->objectsToTypechecksSize; ++i) {
@@ -426,9 +427,9 @@ void BSScript__LinkerProcessor::TypeCheckObjects() {
             Functor functor((char*)this, (void* const*)&info->name);  // src: GUESS (medium)
             int convOk = 1;  // src: GUESS (medium)
             if (Loaded((char*)info)) {
-                unsigned f20 = F20((BSScript__ObjectTypeInfo*)info), f24 = info->initialValueCount;
-                char* recBeg = (char*)&((unsigned long long*)info->data)[((f20 >> 2 & 0x3F) + 2ull * (f20 >> 8 & 0x3FF) + 3ull * (f24 & 0x3FF))];  // src: GUESS (medium)
-                char* recEnd = (char*)((Struct_1414e1430_recBeg_a*)recBeg)->unk00[(f24 >> 10 & 0x3FF)].unk00;  // src: GUESS (medium)
+                unsigned typeFlags = F20((BSScript__ObjectTypeInfo*)info), initialCount = info->initialValueCount;
+                char* recBeg = (char*)&((unsigned long long*)info->data)[((typeFlags >> 2 & 0x3F) + 2ull * (typeFlags >> 8 & 0x3FF) + 3ull * (initialCount & 0x3FF))];  // src: GUESS (medium)
+                char* recEnd = (char*)((Struct_1414e1430_recBeg_a*)recBeg)->unk00[(initialCount >> 10 & 0x3FF)].unk00;  // src: GUESS (medium)
                 for (; recBeg != recEnd; recBeg += 0x48) {
                     if (convOk != 1) break;
                     convOk = BSScript_PropertyTypeCheck_call(&functor, recBeg, recBeg + 8);
@@ -455,8 +456,8 @@ void BSScript__LinkerProcessor::TypeCheckObjects() {
                 int memberOk = 1;  // src: GUESS (medium)
                 unsigned flags = F20((BSScript__ObjectTypeInfo*)info);  // src: GUESS (medium)
                 if ((flags & 3) == 3) {
-                    unsigned f24 = info->initialValueCount;
-                    void** memberBeg = &((void**)info->data)[((flags >> 2 & 0x3F) + (f24 >> 20 & 0x1FF) + 3ull * ((f24 & 0x3FF) + 3ull * (f24 >> 10 & 0x3FF)) + 2ull * (flags >> 8 & 0x3FF))];
+                    unsigned initialCount = info->initialValueCount;
+                    void** memberBeg = &((void**)info->data)[((flags >> 2 & 0x3F) + (initialCount >> 20 & 0x1FF) + 3ull * ((initialCount & 0x3FF) + 3ull * (initialCount >> 10 & 0x3FF)) + 2ull * (flags >> 8 & 0x3FF))];
                     void** memberEnd = memberBeg + (info->emptyStateMemberFunctionCount & 0x7FF);  // src: GUESS (medium)
                     for (; memberBeg != memberEnd; ++memberBeg) {
                         if (memberOk != 1) break;

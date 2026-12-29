@@ -24,16 +24,17 @@ BSImagespaceShaderDepthOfFieldMaskedFogged* BSImagespaceShaderDepthOfFieldMasked
 }
 
 // sub_14150a0a0  name: BSImagespaceShaderDepthOfFieldMaskedFogged::GetShaderMacros  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xd of BSImagespaceShader; the name our header has for it from CommonLib)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_14150a0a0: populates a 6-qword descriptor record with "FOGGED"/"MASKED" and default byte pointers
-void** BSImagespaceShaderDepthOfFieldMaskedFogged::GetShaderMacros_14150a0a0(void** a2) {
+void** BSImagespaceShaderDepthOfFieldMaskedFogged::GetShaderMacros_14150a0a0(void** macroTable /* src: GUESS (high) */) {
     SKD_FN(14150a0a0);
-    void* a1 = (void*)this;
-    (void)a1;
-    a2[0] = "FOGGED";
-    a2[1] = str_Empty_19;
-    a2[2] = "MASKED";
-    a2[3] = str_Empty_19;
-    a2[4] = 0;
-    a2[5] = 0;
-    return a2;
+    void* owner = (void*)this;
+    (void)owner;
+    macroTable[0] = "FOGGED";
+    macroTable[1] = str_Empty_19;
+    macroTable[2] = "MASKED";
+    macroTable[3] = str_Empty_19;
+    macroTable[4] = 0;
+    macroTable[5] = 0;
+    return macroTable;
 }

@@ -66,7 +66,7 @@ struct CompressedArchiveFile : public ArchiveFile {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140eb9da0
     SKD_METHOD bool Open();                             // sub_140eb9e60
-    SKD_METHOD CompressedArchiveFile* Construct(void* a2, Archive* a3, void* a4, int a5, int a6);           // sub_140eb9f70
+    SKD_METHOD CompressedArchiveFile* Construct(void* fileName /* src: GUESS (medium) */, Archive* archive /* src: GUESS (medium) */, void* a4, int a5, int a6);           // sub_140eb9f70
     SKD_METHOD CompressedArchiveFile* DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept;       // sub_140eba680
     SKD_METHOD unsigned StandardReadF(char* dst, unsigned n); // sub_140eba0b0
     SKD_METHOD unsigned Read_140eb9f30(void* buf /* src: GUESS (medium) */, size_t n /* src: GUESS (medium) */, void* sizes__p); // sub_140eb9f30

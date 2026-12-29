@@ -284,6 +284,7 @@ unsigned int BGSMusicType::DoPrepare_140327a40() {
 }
 
 // sub_140327c10  name: BGSMusicType::DoPlay  // src: COMMONLIB (vtable slot 0x1: void DoPlay() override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140327c10: BGSMusicType: advance the track-selection state at +0x48 (2 = keep playing, 4 = finished, 1 = playing).
 // With flag 4 set in +8 the track list at +0x30 is queried (sub_14055a440) into a scrap array of ids and every entry of
 // the id array at +0x18/+0x28 that matches one of them is removed (sub_140ce0980 shift, remembered in +0x14, appended back
@@ -291,7 +292,7 @@ unsigned int BGSMusicType::DoPrepare_140327a40() {
 // (+0x30[+0x14]) gets its vslot 2 called and the state becomes 1; otherwise 4.
 void BGSMusicType::DoPlay_140327c10() {
     SKD_FN(140327c10);
-    BGSMusicType* a1 = this;
+    BGSMusicType* musicType = this;
     ScrapArr ids;
     ids.alloc = 0;
     ids.data = 0;
@@ -301,17 +302,17 @@ void BGSMusicType::DoPlay_140327c10() {
     typedef void (*vfn_t)(void*);
     typedef char (*vfnb_t)(void*);
     bool toPlay = true;
-    if ((int)a1->trackHistory.size != 2) {
-        if (((*(unsigned int*)&a1->sourceFiles.array) & 4) != 0) {
+    if ((int)musicType->trackHistory.size != 2) {
+        if (((*(unsigned int*)&musicType->sourceFiles.array) & 4) != 0) {
             char removed = 0;
-            if (!CollectMatchingIndices((char*)&(*(void**)&a1->fadeTime), (char*)&ids, false, -1)) {
-                a1->trackHistory.size = 4;
+            if (!CollectMatchingIndices((char*)&(*(void**)&musicType->fadeTime), (char*)&ids, false, -1)) {
+                musicType->trackHistory.size = 4;
                 toPlay = false;
             } else {
-                int* it = a1->flags ? (int*)(*(void**)&a1->inGameFormFlags) : 0;
+                int* it = musicType->flags ? (int*)(*(void**)&musicType->inGameFormFlags) : 0;
                 for (;;) {
-                    unsigned n = a1->flags;
-                    int* end = n ? (int*)(&((unsigned int*)(*(void**)&a1->inGameFormFlags))[n]) : 0;
+                    unsigned n = musicType->flags;
+                    int* end = n ? (int*)(&((unsigned int*)(*(void**)&musicType->inGameFormFlags))[n]) : 0;
                     if (it == end)
                         break;
                     if (removed)
@@ -333,10 +334,10 @@ void BGSMusicType::DoPlay_140327c10() {
                                     break;
                             }
                             if (found != 0xFFFFFFFFu) {
-                                a1->formID = *it;
-                                char* data = (char*)(*(void**)&a1->inGameFormFlags);
+                                musicType->formID = *it;
+                                char* data = (char*)(*(void**)&musicType->inGameFormFlags);
                                 long long idx = ((char*)it - data) >> 2;
-                                unsigned* cnt = &a1->flags;
+                                unsigned* cnt = &musicType->flags;
                                 unsigned c = *cnt;
                                 if (c == 1) {
                                     if (data) {
@@ -348,10 +349,10 @@ void BGSMusicType::DoPlay_140327c10() {
                                     c = --*cnt;
                                 }
                                 if (c)
-                                    it = (int*)(&((unsigned int*)(*(void**)&a1->inGameFormFlags))[(unsigned)idx]);
+                                    it = (int*)(&((unsigned int*)(*(void**)&musicType->inGameFormFlags))[(unsigned)idx]);
                                 else
                                     it = 0;
-                                BSTArray_PushBack4((char*)&(*(void**)&a1->inGameFormFlags), &a1->formID);
+                                BSTArray_PushBack4((char*)&(*(void**)&musicType->inGameFormFlags), &musicType->formID);
                                 removed = 1;
                                 continue;
                             }
@@ -360,16 +361,16 @@ void BGSMusicType::DoPlay_140327c10() {
                     ++it;
                 }
                 if (!removed) {
-                    a1->trackHistory.size = 4;
+                    musicType->trackHistory.size = 4;
                     toPlay = false;
                 }
             }
         } else {
-            bool f = a1->trackHistory.capacity > 1u;
-            if (!SelectRandomPassingEntry((char*)&a1->formID, (char*)&(*(void**)&a1->fadeTime), f, a1->formID)) {
-                char* obj = ((char**)(*(void**)&a1->fadeTime))[a1->formID];
+            bool f = musicType->trackHistory.capacity > 1u;
+            if (!SelectRandomPassingEntry((char*)&musicType->formID, (char*)&(*(void**)&musicType->fadeTime), f, musicType->formID)) {
+                char* obj = ((char**)(*(void**)&musicType->fadeTime))[musicType->formID];
                 if (!((char (*)(void*))(*(const BSIMusicTrack_vtbl**)obj)->TestCanPlay)(obj)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                    a1->trackHistory.size = 4;
+                    musicType->trackHistory.size = 4;
                     toPlay = false;
                 }
             }
@@ -377,9 +378,9 @@ void BGSMusicType::DoPlay_140327c10() {
     }
     if (toPlay) {
     play:
-        char* obj = ((char**)(*(void**)&a1->fadeTime))[a1->formID];
+        char* obj = ((char**)(*(void**)&musicType->fadeTime))[musicType->formID];
         ((BSIMusicTrack*)obj)->DoPlay();
-        a1->trackHistory.size = 1;
+        musicType->trackHistory.size = 1;
     }
     if (ids.data) {
         BSScrapArrayAllocator_Deallocate(&ids);
@@ -401,6 +402,7 @@ long long BGSMusicType::DoPause_140327e40() {
 }
 
 // sub_140327e70  name: BGSMusicType::DoFinish  // src: COMMONLIB (vtable slot 0x3: void DoFinish(bool a_arg1) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 int BGSMusicType::DoFinish() {
     SKD_FN(140327e70);
     BGSMusicType* self = (BGSMusicType*)((char*)this - 0x20);  // `this` is the BSIMusicType part
@@ -413,8 +415,8 @@ int BGSMusicType::DoFinish() {
     o->DoFinish(0, m);
     arr = (char*)(*(void**)(float*)&self->tracks);
     idx = self->currentTrackIndex;
-    void* o2 = ((void**)arr)[(unsigned long long)idx];
-    int r = ((int (*)(void*))(*(const BSIMusicTrack_vtbl**)o2)->GetMusicStatus)(o2);
+    void* currentTrack = ((void**)arr)[(unsigned long long)idx];
+    int r = ((int (*)(void*))(*(const BSIMusicTrack_vtbl**)currentTrack)->GetMusicStatus)(currentTrack);
     self->typeStatus = r;
     return r;
 }
@@ -523,50 +525,51 @@ bool BGSMusicType::Load(TESFile* mod) {
 }
 
 // sub_140328410  name: BGSMusicType::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140328410: filter the form-pointer array at +0x50 (count +0x60) by RTTI type byte 0x74, compact it, then finalize via sub_1401e60b0.
 void BGSMusicType::InitItemImpl() {
     SKD_FN(140328410);
     unsigned int flags = this->formFlags;
     if ((unsigned char)(flags >> 3) & 1)
         return (void)(flags >> 3);
-    unsigned int v3 = 0;
+    unsigned int keptCount = 0;
     unsigned int tmpID /* name src: FO4_PDB */ = 0;
-    int v4 = 0;
-    long long* v5 = 0;
-    unsigned int v6 = 0;
+    int removedCount = 0;
+    long long* cursor = 0;
+    unsigned int trackCount = 0;
     if (this->tracks.size)
-        v5 = (long long*)this->tracks.data;
+        cursor = (long long*)this->tracks.data;
     for (;;) {
-        v6 = this->tracks.size;
-        long long* end = v6 ? (long long*)this->tracks.data + v6 : 0;
-        if (end == v5)
+        trackCount = this->tracks.size;
+        long long* end = trackCount ? (long long*)this->tracks.data + trackCount : 0;
+        if (end == cursor)
             break;
-        s64 v8 = *v5;
-        tmpID = v8;
+        s64 formId = *cursor;
+        tmpID = formId;
         Struct_140328410_p* p = (Struct_140328410_p*)0;
-        if ((unsigned int)v8 != 0) {
+        if ((unsigned int)formId != 0) {
             TESFile* r9 = TESForm_GetFile(this, -1);
             TESForm_AddCompileIndex(&tmpID, (long long)r9);
-            TESForm* r10 = TESForm_GetFormByNumericID(tmpID);
-            p = (Struct_140328410_p*)(char*)RTDynamicCast_a97da(r10, 0, TESForm_TypeDescriptor, BGSMusicTrackFormWrapper_TypeDescriptor, 0);
+            TESForm* formRecord = TESForm_GetFormByNumericID(tmpID);
+            p = (Struct_140328410_p*)(char*)RTDynamicCast_a97da(formRecord, 0, TESForm_TypeDescriptor, BGSMusicTrackFormWrapper_TypeDescriptor, 0);
         }
         if (p && p->unk1A == 0x74) {
-            unsigned int v11 = v3++;
-            ++v5;
-            ((long long*)this->tracks.data)[(long long)v11] = (long long)(p->unk20);
+            unsigned int writeIndex = keptCount++;
+            ++cursor;
+            ((long long*)this->tracks.data)[(long long)writeIndex] = (long long)(p->unk20);
         } else {
-            ++v4;
-            ++v5;
+            ++removedCount;
+            ++cursor;
         }
     }
-    if (v4) {
+    if (removedCount) {
         long long* base = (long long*)this->tracks.data;
-        if (v4 == (int)v6) {
+        if (removedCount == (int)trackCount) {
             if (base)
                 this->tracks.size = 0;
         } else {
-            BSTArrayBase_MoveItems(&this->tracks.size, (char*)base, v3, v4 + (int)v3, (int)v6 - v4 - (int)v3, 8);
-            *(int*)&this->tracks.size -= v4;
+            BSTArrayBase_MoveItems(&this->tracks.size, (char*)base, keptCount, removedCount + (int)keptCount, (int)trackCount - removedCount - (int)keptCount, 8);
+            *(int*)&this->tracks.size -= removedCount;
         }
     }
     return (void)(((unsigned int (*)(char* a, char* b))TESForm_SetInitialized)((char*)this, (char*)(uintptr_t)1));
@@ -594,31 +597,33 @@ BGSMusicType* BGSMusicType::DeletingDtor(unsigned int flags) {
 }
 
 // sub_140327ec0  name: BGSMusicType::DoApplyDuckingAttenuation  // src: FO4_PDB (order: between 140327e70 and 140328080; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 28, here 27)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int BGSMusicType::DoApplyDuckingAttenuation_140327ec0(char* b) {
     SKD_FN(140327ec0);
     BGSMusicType* a = (BGSMusicType*)this;
-    unsigned int t1 = a->formID;
-    unsigned int t2 = a->trackHistory.capacity;
-    if ((unsigned int)(t1) >= (unsigned int)(t2)) {
-        return t1;
+    unsigned int trackIndex = a->formID;
+    unsigned int trackCount = a->trackHistory.capacity;
+    if ((unsigned int)(trackIndex) >= (unsigned int)(trackCount)) {
+        return trackIndex;
     }
-    char* t3 = *(char**)&a->fadeTime;
-    char* t4 = ((char**)t3)[((long long)((unsigned long long)(t1)))];
-    char* t5 = *(char**)(t4);
-    return ((unsigned int (*)(char*, char*, unsigned long long))((const MusicTypeTracks_vtbl*)t5)->Slot_09)(t4, b, (unsigned long long)(t1));  // class: GUESS (confidence: low) (placeholder: class not known)
+    char* trackArray = *(char**)&a->fadeTime;
+    char* track = ((char**)trackArray)[((long long)((unsigned long long)(trackIndex)))];
+    char* vtable = *(char**)(track);
+    return ((unsigned int (*)(char*, char*, unsigned long long))((const MusicTypeTracks_vtbl*)vtable)->Slot_09)(track, b, (unsigned long long)(trackIndex));  // class: GUESS (confidence: low) (placeholder: class not known)
 }
 
 // sub_140327ef0  name: BGSMusicType::DoClearDucking  // src: FO4_PDB (order: between 140327e70 and 140328080; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 27, here 26)
+// locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int BGSMusicType::DoClearDucking_140327ef0() {
     SKD_FN(140327ef0);
     BGSMusicType* a = (BGSMusicType*)this;
-    unsigned int t1 = a->formID;
-    unsigned int t2 = a->trackHistory.capacity;
-    if ((unsigned int)(t1) >= (unsigned int)(t2)) {
-        return t1;
+    unsigned int trackIndex = a->formID;
+    unsigned int trackCount = a->trackHistory.capacity;
+    if ((unsigned int)(trackIndex) >= (unsigned int)(trackCount)) {
+        return trackIndex;
     }
-    char* t3 = *(char**)&a->fadeTime;
-    char* t4 = ((char**)t3)[((long long)((unsigned long long)(t1)))];
-    char* t5 = *(char**)(t4);
-    return ((unsigned int (*)(char*, unsigned long long))((const MusicTypeTracks_vtbl*)t5)->Slot_0A)(t4, (unsigned long long)(t1));  // class: GUESS (confidence: low) (placeholder: class not known)
+    char* trackArray = *(char**)&a->fadeTime;
+    char* track = ((char**)trackArray)[((long long)((unsigned long long)(trackIndex)))];
+    char* vtable = *(char**)(track);
+    return ((unsigned int (*)(char*, unsigned long long))((const MusicTypeTracks_vtbl*)vtable)->Slot_0A)(track, (unsigned long long)(trackIndex));  // class: GUESS (confidence: low) (placeholder: class not known)
 }

@@ -515,6 +515,7 @@ long long BSFile::GetLastWriteLocalTime(void* outLocalTime__p) {
 }
 
 // sub_140ebee50  name: BSFile::Read  // src: LE_MAP (by vtable slot, confidence: high: slot 0xc of BSFile; the LE vtable of the class has the same number of slots and this function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ebee50 -- read a NUL-terminated UTF-16 string from the stream into a counted wide string
 // object {wchar_t* data; u16 len (+8, 0xffff = unknown); u16 capacity (+0xa)}. The stream is
 // consumed in chunks of up to 0x104 characters (stopping at the terminator, the chunk limit,
@@ -530,10 +531,10 @@ unsigned BSFile::Read_140ebee50(void* str__p, unsigned byteLimit /* src: GUESS (
     unsigned chunkLen;  // src: GUESS (medium) -- characters in the current chunk
     unsigned got;  // src: GUESS (medium) -- bytes returned by the read call
     unsigned short ch;  // src: GUESS (medium) -- current UTF-16 code unit
-    unsigned long long v12, v15, v19, v20, v21, v22, v24, v23, v13;  // src: GUESS (low) -- scratch lengths/indices
+    unsigned long long chunkLength, v15, v19, v20, v21, v22, v24, v23, v13;  // src: GUESS (low) -- scratch lengths/indices
     unsigned short lw;  // src: GUESS (low) -- cached str->len
-    wchar_t* v14;  // src: GUESS (low) -- cached str->p
-    unsigned v16, v17, v18;  // src: GUESS (low) -- capacity / combined length scratch
+    wchar_t* text;  // src: GUESS (low) -- cached str->p
+    unsigned capacity, v17, v18;  // src: GUESS (low) -- capacity / combined length scratch
     wchar_t chunk[0x104];  // src: GUESS (medium) -- staging buffer for one chunk
     unsigned ioSize;  // src: GUESS (medium) -- in/out size argument for the read
     unsigned short wch;  // src: GUESS (medium) -- raw code unit read from the stream
@@ -558,35 +559,35 @@ unsigned BSFile::Read_140ebee50(void* str__p, unsigned byteLimit /* src: GUESS (
             chunk[k] = ch;
         } while (chunkLen != 0x104 && ch);
         if (!chunkCount) goto L61;
-        v12 = 0xffffffffffffffffull;
-        do { ++v12; } while (chunk[v12]);
+        chunkLength = 0xffffffffffffffffull;
+        do { ++chunkLength; } while (chunk[chunkLength]);
         lw = str->len;
-        v14 = str->p;
+        text = str->p;
         if (lw == 0xffff) {
             v15 = 0xffffffffffffffffull;
-            do { ++v15; } while (v14[v15]);
+            do { ++v15; } while (text[v15]);
         } else {
             v15 = lw;
         }
-        v16 = str->cap;
-        v17 = (unsigned)v15 + (unsigned)v12;
-        if (v17 >= v16) {
+        capacity = str->cap;
+        v17 = (unsigned)v15 + (unsigned)chunkLength;
+        if (v17 >= capacity) {
             WStr_Assign(str, str->p, v17);
-            v16 = str->cap;
+            capacity = str->cap;
             lw = str->len;
-            v18 = v16 - 1;
-            if (v17 < v16 - 1) v18 = v17;
+            v18 = capacity - 1;
+            if (v17 < capacity - 1) v18 = v17;
             v17 = v18;
-            v14 = str->p;
+            text = str->p;
             if (lw == 0xffff) {
                 v19 = 0xffffffffffffffffull;
-                do { ++v19; } while (v14[v19]);
+                do { ++v19; } while (text[v19]);
             } else {
                 v19 = lw;
             }
-            v12 = (unsigned)(v17 - (unsigned)v19);
+            chunkLength = (unsigned)(v17 - (unsigned)v19);
         }
-        if (!v14) {
+        if (!text) {
         L61:
             WStr_Assign(str, chunk, 0);
             goto L62;
@@ -594,44 +595,44 @@ unsigned BSFile::Read_140ebee50(void* str__p, unsigned byteLimit /* src: GUESS (
         v20 = lw;
         if (lw == 0xffff) {
             v21 = 0xffffffffffffffffull;
-            do { ++v21; } while (v14[v21]);
+            do { ++v21; } while (text[v21]);
         } else {
             v21 = lw;
         }
-        if (&v14[(unsigned)v21] <= chunk) {
-            v12 = (unsigned)v12;
+        if (&text[(unsigned)v21] <= chunk) {
+            chunkLength = (unsigned)chunkLength;
             goto L49;
         }
         if (lw == 0xffff) {
             v22 = 0xffffffffffffffffull;
-            do { ++v22; } while (v14[v22]);
+            do { ++v22; } while (text[v22]);
         } else {
             v22 = lw;
         }
-        v12 = (unsigned)v12;
-        v23 = (unsigned)v12;
-        if (&v14[(unsigned)v22] > &chunk[v23]) goto L49;
+        chunkLength = (unsigned)chunkLength;
+        v23 = (unsigned)chunkLength;
+        if (&text[(unsigned)v22] > &chunk[v23]) goto L49;
         if (lw == 0xffff) {
             v20 = 0xffffffffffffffffull;
-            do { ++v20; } while (v14[v20]);
+            do { ++v20; } while (text[v20]);
             v24 = 0xffffffffffffffffull;
-            do { ++v24; } while (v14[v24]);
+            do { ++v24; } while (text[v24]);
         } else {
             v24 = lw;
         }
-        crt_memmove_s_0c1d0(&v14[(unsigned)v24], 2ull * (unsigned)((unsigned short)v16 - v20), chunk, v23 * 2);
+        crt_memmove_s_0c1d0(&text[(unsigned)v24], 2ull * (unsigned)((unsigned short)capacity - v20), chunk, v23 * 2);
         goto L58;
     L49:
-        if (v14 != chunk) {
+        if (text != chunk) {
             if (lw == 0xffff) {
                 v20 = 0xffffffffffffffffull;
-                do { ++v20; } while (v14[v20]);
+                do { ++v20; } while (text[v20]);
                 v13 = 0xffffffffffffffffull;
-                do { ++v13; } while (v14[v13]);
+                do { ++v13; } while (text[v13]);
             } else {
                 v13 = lw;
             }
-            crt_memcpy_s_0c240(&v14[(unsigned)v13], 2ull * (unsigned)((unsigned short)v16 - v20), chunk, 2 * v12);
+            crt_memcpy_s_0c240(&text[(unsigned)v13], 2ull * (unsigned)((unsigned short)capacity - v20), chunk, 2 * chunkLength);
         }
     L58:
         str->p[v17] = 0;

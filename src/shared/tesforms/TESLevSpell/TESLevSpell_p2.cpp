@@ -82,6 +82,7 @@ void* TESLevSpell::GetLeveledSpell(unsigned lookupId /* src: GUESS (low) */, uns
 }
 
 // sub_1402729b0  name: TESLevSpell::GetLeveledSpells  // src: LE_MAP (?GetLeveledSpells@TESLevSpell@@QAEPAV?$BSSimpleList@PAVSpellItem@@@@W4School@MagicSystem@@F@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void* TESLevSpell::GetLeveledSpells(unsigned formID /* src: GUESS (medium) */, unsigned short count /* src: GUESS (medium) */) {
     SKD_FN(1402729b0);
     Node* head = 0;  // src: GUESS (medium) list head returned to caller
@@ -95,9 +96,9 @@ void* TESLevSpell::GetLeveledSpells(unsigned formID /* src: GUESS (medium) */, u
             if (sp != 0) {
                 head = mk0();
                 if (head->v != 0) {
-                    Node* n2 = mk1(head);  // src: GUESS (medium) new node
-                    n2->next = head->next;
-                    head->next = n2;
+                    Node* newNode = mk1(head);  // src: GUESS (medium) new node
+                    newNode->next = head->next;
+                    head->next = newNode;
                 }
                 head->v = sp;
             }
@@ -120,9 +121,9 @@ void* TESLevSpell::GetLeveledSpells(unsigned formID /* src: GUESS (medium) */, u
                 if (sp == 0) goto next;
             }
             if (head->v != 0) {
-                Node* n2 = mk1(head);  // src: GUESS (medium) new node
-                n2->next = head->next;
-                head->next = n2;
+                Node* newNode = mk1(head);  // src: GUESS (medium) new node
+                newNode->next = head->next;
+                head->next = newNode;
             }
             head->v = sp;
         next:

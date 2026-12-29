@@ -18,10 +18,10 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 
 // sub_141237c20  name: BSNavmeshVertHandle::BSNavmeshVertHandle  // src: FO4_PDB (order: between 141237880 and 141237c60; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 49, here 49)
 // sub_141237c20: out->qword0 = sub_1411deea0(in->ptr0); out->word8 = in->word8; return out; (src: GUESS (low))
-char* BSNavmeshVertHandle::Construct_141237c20(void* in__p) {
+char* BSNavmeshVertHandle::Construct_141237c20(void* source /* src: GUESS (low) */) {
     SKD_FN(141237c20);
     BSNavmeshVertHandle* out /* src: GUESS (medium) */ = this;
-    Struct_141237c20_in* in /* src: GUESS (medium) */ = (Struct_141237c20_in*)in__p;
+    Struct_141237c20_in* in /* src: GUESS (medium) */ = (Struct_141237c20_in*)source;
     out->navMeshInfo = BSNavmesh_QNavmeshInfo((char*)in->unk00);  // src: GUESS (low)
     out->vertex = in->unk08;
     return (char*)out;  // src: GUESS (low)

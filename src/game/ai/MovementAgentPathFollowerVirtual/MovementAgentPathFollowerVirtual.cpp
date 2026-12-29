@@ -502,25 +502,26 @@ unsigned int MovementAgentPathFollowerVirtual::IsPathing() {
 }
 
 // sub_14122a480  name: MovementAgentPathFollowerVirtual::StopMoving  // src: FO4_PDB (order: between 14122a270 and 14122a550; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 201, here 193)
-// sub_14122a480: release two ref-counted members under a lock (a2==0), then unlock.
-unsigned int MovementAgentPathFollowerVirtual::StopMoving(int a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14122a480: release two ref-counted members under a lock (release==0), then unlock.
+unsigned int MovementAgentPathFollowerVirtual::StopMoving(int release /* src: GUESS (medium) */) {
     SKD_FN(14122a480);
-    Struct_14122a480_a1* a1 = (Struct_14122a480_a1*)this;
+    Struct_14122a480_a1* follower = (Struct_14122a480_a1*)this;
     try {
-        clib::BSReadWriteLock* rbx = (clib::BSReadWriteLock*)&a1->unk08;
+        clib::BSReadWriteLock* rbx = (clib::BSReadWriteLock*)&follower->unk08;
         BSReadWriteLock_LockForWrite((volatile unsigned long*)rbx);
         unsigned int esi = 0;
-        if (!a2) {
-            a1->unk10 = 3;
-            Struct_14122a480_rc* rc = (Struct_14122a480_rc*)a1->unk18;
+        if (!release) {
+            follower->unk10 = 3;
+            Struct_14122a480_rc* rc = (Struct_14122a480_rc*)follower->unk18;
             if (rc) {
-                a1->unk18 = 0;
+                follower->unk18 = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&rc->unk08, -1) == 1)
                     ((PolymorphicObject*)rc)->DeletingDtor(1);
             }
-            volatile long* p = (volatile long*)a1->unk20;
+            volatile long* p = (volatile long*)follower->unk20;
             if (p) {
-                a1->unk20 = 0;
+                follower->unk20 = 0;
                 if (_InterlockedExchangeAdd(p, -1) == 1) {
                     BSPathingSolution_dtor((char*)p);
                     operator_delete_sized((void*)p, 0xb0);

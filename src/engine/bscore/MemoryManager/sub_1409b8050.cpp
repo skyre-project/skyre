@@ -33,6 +33,7 @@ struct Table {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409b8050(Table* self) {
     unsigned int oldCap = self->capacity;
     Entry* oldEntries = self->entries;
@@ -66,12 +67,12 @@ extern "C" void sub_1409b8050(Table* self) {
             do {
                 --oldCap;
                 if (cur->next != nullptr) {
-                    unsigned int h1;
-                    BSCRC32_CRC_4Bytes(&h1, cur->key);
+                    unsigned int hash;
+                    BSCRC32_CRC_4Bytes(&hash, cur->key);
                     Entry* table = self->entries;
                     if (table) {
                         unsigned int mask = self->capacity - 1;
-                        Entry* target = &table[h1 & mask];
+                        Entry* target = &table[hash & mask];
                         if (target->next == nullptr) {
                             *target = *cur;
                             target->next = self->sentinel;
@@ -95,9 +96,9 @@ extern "C" void sub_1409b8050(Table* self) {
                                 self->freeCount = fc - 1;
                             }
 
-                            unsigned int h2;
-                            BSCRC32_CRC_4Bytes(&h2, target->key);
-                            Entry* natural = &table[h2 & (self->capacity - 1)];
+                            unsigned int homeHash;
+                            BSCRC32_CRC_4Bytes(&homeHash, target->key);
+                            Entry* natural = &table[homeHash & (self->capacity - 1)];
                             if (target == natural) {
                                 if (freeSlot) {
                                     *freeSlot = *cur;

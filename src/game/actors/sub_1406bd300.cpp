@@ -12,8 +12,8 @@ struct AllocFunctor {
 };
 }
 
-extern "C" __int64 sub_1406bd300(clib::BSTArray<void>* a1) {
+extern "C" __int64 sub_1406bd300(clib::BSTArray<void>* elementArray /* src: GUESS (medium) */) {
     // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
-    AllocFunctor fn = {vtbl_1417e16e8, ((char*)a1)};  // src: GUESS (low)
-    return BSTArrayBase_AddUninitialized(&a1->size, &fn, a1->capacity, 8);
+    AllocFunctor fn = {vtbl_1417e16e8, ((char*)elementArray)};  // src: GUESS (low)
+    return BSTArrayBase_AddUninitialized(&elementArray->size, &fn, elementArray->capacity, 8);
 }

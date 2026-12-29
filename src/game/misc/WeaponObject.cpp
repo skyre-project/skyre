@@ -242,14 +242,14 @@ void WeaponObject::Destruct() {
 
 // sub_14107fba0  name: WeaponObject::WeaponObject  // src: LE_MAP (??0WeaponObject@@QAE@VCFilter@@PAVNiAVObject@@1PAVbhkCollisionObject@@_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.2, 9.2 above the next one)
 // sub_14107fba0: WeaponObject-style ctor; calls base ctor, sets vtable, forwards args to init sub_1410809a0.
-bhkBlendCollisionObject* WeaponObject::Construct(int initArg /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, NiNode* arg4 /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */) {
+bhkBlendCollisionObject* WeaponObject::Construct(int initArg /* src: GUESS (low) */, void* geometryRef /* src: GUESS (low) */, NiNode* sceneNode /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */) {
     SKD_FN(14107fba0);
     bhkBlendCollisionObject* self /* src: GUESS (high) */ = this;
     try {
         // base ctor first, then install this class's vtable
         self->Construct_14108cd10();
         (*(void**)self) = WeaponObject_vftable;
-        WeaponObject_Init(self, initArg, arg3, arg4, arg5, arg6);
+        WeaponObject_Init(self, initArg, geometryRef, sceneNode, arg5, arg6);
     } catch (...) {
         throw;
     }

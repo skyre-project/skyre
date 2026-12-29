@@ -83,7 +83,7 @@ struct Guard {
 
 // sub_1409c6480  name: GameScript::QuestCallbackMgr::WaitForQuestStage  // src: FO4_PDB (GameScript::QuestCallbackMgr::WaitForQuestStage, confidence: medium; stands at the same place in 1 paired function; 1 neighbours of the same source file paired; size 0.88; callees same 2, other 1)
 // sub_1409c6480: TLS-tagged lookup/insert under a recursive guard; dispatches to sub_1409c88f0 and returns its result.
-long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS (medium) */, unsigned int arg3 /* src: GUESS (low) */, unsigned int arg4 /* src: GUESS (low) */, unsigned long long arg5 /* src: GUESS (low) */) {
+long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS (medium) */, unsigned int stageIndex /* src: GUESS (low) */, unsigned int callbackFlags /* src: GUESS (low) */, unsigned long long callbackKey /* src: GUESS (low) */) {
     SKD_FN(1409c6480);
     SkyrimScript__QuestCallbackMgr* self /* src: GUESS (medium) */ = (SkyrimScript__QuestCallbackMgr*)this;
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) saved and restored around the call
@@ -95,7 +95,7 @@ long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS 
 
     Struct_1409c6480_found* found = nullptr;  // src: GUESS (medium) refcounted entry lookup result
     int keyCopy = key;  // src: GUESS (medium) key copy passed by address
-    unsigned int arg3Copy = arg3;  // src: GUESS (low) copy of arg3
+    unsigned int arg3Copy = stageIndex;  // src: GUESS (low) copy of stageIndex
     char hit = sub_1409cb510((char*)&self->questStageCallbacks, &keyCopy, (void**)&found);  // src: GUESS (low)
     long* entry = &found->unk00;  // src: GUESS (medium) current entry
     if (hit && found)
@@ -142,7 +142,7 @@ long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS 
     BSTScatterTable_InsertOrAssign_ca870((char*)SCATTER_BODY(&self->questStageCallbacks), &keyCopy, (void**)&found, (void**)&newNodeOut);
     if (entry) {
     LABEL_20:
-        result = sub_1409c88f0(entry, arg3Copy, arg4, arg5);
+        result = sub_1409c88f0(entry, arg3Copy, callbackFlags, callbackKey);
     }
     if (entry && _InterlockedExchangeAdd(entry, -1) == 1) {
         long* releasing = &found->unk00;  // src: GUESS (medium) entry being released

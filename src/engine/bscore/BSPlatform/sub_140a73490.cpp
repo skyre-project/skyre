@@ -173,6 +173,7 @@ struct Elem {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int64_t sub_140a73490(char* recs /* src: GUESS (medium) */,
                                  s64 first /* src: GUESS (medium) */,
                                  ptrdiff_t count /* src: GUESS (medium) */,
@@ -193,25 +194,25 @@ extern "C" int64_t sub_140a73490(char* recs /* src: GUESS (medium) */,
                 Elem right((char*)&pairBase->unk80);
                 Elem left((char*)&pairBase->unk100);
 
-                const char* s1 = str_Empty_19;
+                const char* rightExt = str_Empty_19;
                 for (uint32_t i = 0; i < right.m50.size; ++i) {
                     const char* cand = ((const char**)right.m50.data)[i];
                     if (IsPluginFileExtension(cand)) {
-                        s1 = cand;
+                        rightExt = cand;
                         break;
                     }
                 }
 
-                const char* s2 = str_Empty_19;
+                const char* leftExt = str_Empty_19;
                 for (uint32_t j = 0; j < left.m50.size; ++j) {
                     const char* cand = ((const char**)left.m50.data)[j];
                     if (IsPluginFileExtension(cand)) {
-                        s2 = cand;
+                        leftExt = cand;
                         break;
                     }
                 }
 
-                less = strcmp(s2, s1) < 0;
+                less = strcmp(leftExt, rightExt) < 0;
             }
 
             idx = base2 + 1 + (int64_t)(!less);

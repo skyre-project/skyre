@@ -238,6 +238,7 @@ __forceinline float FastSqrt(float v) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium) */, unsigned int* stamp /* src: GUESS (low) */, Struct_141225280_ret* ret /* src: GUESS (medium) */) {
     unsigned int count = self->agentsA.size;
     if (!count) {
@@ -381,19 +382,19 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         IMovementControllerRegisterInterface* obj60 = (IMovementControllerRegisterInterface*)self->registerInterface;
         void* ctx908 = obj60 ? obj60->GetInterface_3(IMovementQueryState_TypeString) : nullptr;
 
-        void* p1 = moveParams;
-        if (!p1) {
+        void* accelParams = moveParams;
+        if (!accelParams) {
             void* obj10 = self->movementState;
-            p1 = ((void* (*)(void*))(*(IMovementState_vtbl**)obj10)->DoGetDefaultMovementParameters)(obj10);
+            accelParams = ((void* (*)(void*))(*(IMovementState_vtbl**)obj10)->DoGetDefaultMovementParameters)(obj10);
         }
-        ComputeAccelerationDeceleration_26ed0(self->movementState, p1, ctx908, &ret->unk40, &ret->unk70, &ret->unk74, &ret->unk80);
+        ComputeAccelerationDeceleration_26ed0(self->movementState, accelParams, ctx908, &ret->unk40, &ret->unk70, &ret->unk74, &ret->unk80);
 
-        void* p2 = moveParams;
-        if (!p2) {
+        void* rotationParams = moveParams;
+        if (!rotationParams) {
             void* obj10 = self->movementState;
-            p2 = ((void* (*)(void*))(*(IMovementState_vtbl**)obj10)->DoGetDefaultMovementParameters)(obj10);
+            rotationParams = ((void* (*)(void*))(*(IMovementState_vtbl**)obj10)->DoGetDefaultMovementParameters)(obj10);
         }
-        ComputeRotationSpeed(self->movementState, p2, ctx908, &ret->unk40, &ret->unk78, &ret->unk7C);
+        ComputeRotationSpeed(self->movementState, rotationParams, ctx908, &ret->unk40, &ret->unk78, &ret->unk7C);
 
         VisitorRaw vis81;
         vis81.vftable = vtbl_141ac7448;
@@ -491,12 +492,12 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         void* ctx908 = obj60 ? obj60->GetInterface_3(IMovementQueryState_TypeString) : nullptr;
 
         IMovementState* obj10_b = self->movementState;
-        MovementParameters* p1 = (MovementParameters*)obj10_b->DoGetDefaultMovementParameters();
-        ComputeAccelerationDeceleration_26ed0(self->movementState, p1, ctx908, &ret->unk40, &ret->unk70, &ret->unk74, &ret->unk80);
+        MovementParameters* accelParams = (MovementParameters*)obj10_b->DoGetDefaultMovementParameters();
+        ComputeAccelerationDeceleration_26ed0(self->movementState, accelParams, ctx908, &ret->unk40, &ret->unk70, &ret->unk74, &ret->unk80);
 
         IMovementState* obj10_c = self->movementState;
-        MovementParameters* p2 = (MovementParameters*)obj10_c->DoGetDefaultMovementParameters();
-        ComputeRotationSpeed(self->movementState, p2, ctx908, &ret->unk40, &ret->unk78, &ret->unk7C);
+        MovementParameters* rotationParams = (MovementParameters*)obj10_c->DoGetDefaultMovementParameters();
+        ComputeRotationSpeed(self->movementState, rotationParams, ctx908, &ret->unk40, &ret->unk78, &ret->unk7C);
 
         self->stateArbitrateResults = 1;
     }

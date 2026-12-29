@@ -112,7 +112,7 @@ struct BGSCameraPath : public TESForm {
     SKD_METHOD void* Destruct();                        // sub_140315f30
     SKD_METHOD unsigned int InitItemImpl_140316780();   // sub_140316780
     SKD_METHOD int* FixNextPaths(NiTLargePrimitiveArray* list /* src: GUESS (low) */);      // sub_140316b90
-    SKD_METHOD BGSCameraPath* DeletingDtor(unsigned int a2);       // sub_140317ce0
+    SKD_METHOD BGSCameraPath* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140317ce0
     SKD_METHOD char ContainsChild(void* target /* src: GUESS (medium) */);     // sub_140317690
     SKD_METHOD void DetachFromParent();                 // sub_140317760
     SKD_METHOD bool IsFlag38Bit7Set();                  // sub_140316fa0

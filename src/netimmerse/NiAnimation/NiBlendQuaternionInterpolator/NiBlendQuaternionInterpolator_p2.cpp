@@ -72,6 +72,7 @@ NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator::Construct_140f7483
 }
 
 // sub_140f74870  name: NiBlendQuaternionInterpolator::Update4  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x28 of NiInterpolator; the name our header has for it from CommonLib)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Dispatches on this->+0x1A: mode 1 does a vtable query with a sentinel check; other nonzero modes call two helpers; stores the float arg into this->+0x10.
 char NiBlendQuaternionInterpolator::Update(float evalTime /* src: GUESS (medium) */, NiObjectNET* interpTarget /* src: GUESS (medium) */, void* outValue /* src: GUESS (medium) */) {
     SKD_FN(140f74870);
@@ -95,9 +96,9 @@ char NiBlendQuaternionInterpolator::Update(float evalTime /* src: GUESS (medium)
                 result = 1;
                 _mm_storeu_ps((float*)outValue, _mm_loadu_ps(&this->quaternionValueW));
             } else {
-                __m128 c2 = _mm_loadu_ps((float*)g_NiQuaternion_2);
-                _mm_storeu_ps((float*)outValue, c2);
-                _mm_storeu_ps(&this->quaternionValueW, c2);
+                __m128 fallbackQuat = _mm_loadu_ps((float*)g_NiQuaternion_2);
+                _mm_storeu_ps((float*)outValue, fallbackQuat);
+                _mm_storeu_ps(&this->quaternionValueW, fallbackQuat);
             }
         }
     } else if (mode) {

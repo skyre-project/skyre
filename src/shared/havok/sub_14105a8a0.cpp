@@ -60,6 +60,7 @@ extern "C" float bhkRigidBody_GetInverseMass(hkpMotion* a);  // 140b4f4b0
 extern "C" float sub_14105ca70(bhkRefObject* a);
 extern "C" float sub_14105ca20(bhkRefObject* a);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14105a8a0(bhkRefObject* self, HavokCachedTransform* dest /* src: GUESS (medium) */) {
     bhkWorldObject_GetCollisionFilterInfo(self, dest);
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium) (held referencedObject)
@@ -71,10 +72,10 @@ extern "C" void sub_14105a8a0(bhkRefObject* self, HavokCachedTransform* dest /* 
             if (target) {
                 dest->pos.x = bhkRigidBody_GetInverseMass((hkpMotion*)target);
                 _mm_storeu_ps(&((Struct_14105a8a0_dest_2*)dest)->unkC0, _mm_loadu_ps((float*)&target->unkA0));
-                unsigned t1 = (int)target->unkC4 << 16;
-                dest->pos.y = *(float*)&t1;
-                unsigned t2 = (int)target->unkC6 << 16;
-                dest->pos.z = *(float*)&t2;
+                unsigned yBits = (int)target->unkC4 << 16;
+                dest->pos.y = *(float*)&yBits;
+                unsigned zBits = (int)target->unkC6 << 16;
+                dest->pos.z = *(float*)&zBits;
                 (*(void (**)(void*, void*))(*(char**)target + 0x28))(target, ((Struct_14105a8a0_dest_2*)dest)->unk90);
                 _mm_storeu_ps(&((Struct_14105a8a0_dest_2*)dest)->unkC0, _mm_loadu_ps((float*)&target->unkA0));
             }

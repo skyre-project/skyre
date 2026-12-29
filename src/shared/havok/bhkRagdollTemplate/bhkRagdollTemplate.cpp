@@ -274,6 +274,7 @@ bhkRagdollTemplate* bhkRagdollTemplate::DeletingDtor(unsigned int freeMemory /* 
 }
 
 // sub_14109dbb0  name: bhkRagdollTemplate::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes via MemoryManager, sets vtable, runs field init, returns object or null)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14109dbb0: allocate and construct a bhkRagdollTemplate (0x30 bytes) under a TLS tag scope; returns object or null.
 // static
 bhkRagdollTemplate* bhkRagdollTemplate::Create_14109dbb0() {
@@ -286,9 +287,9 @@ bhkRagdollTemplate* bhkRagdollTemplate::Create_14109dbb0() {
     if (obj) {
         obj->Construct_140ef9a70();
         (*(void**)obj) = bhkRagdollTemplate_vftable;
-        Struct_14109dbb0_field18* field18 = (Struct_14109dbb0_field18*)&obj->ragdollTemplateA;  // src: GUESS (low)
-        ((char* (*)(void* field /* src: GUESS (low) */))BSTArrayHeapAllocator_ctor)(field18);
-        ((char* (*)(void* field /* src: GUESS (low) */))BSTArrayBase_ctor)(&field18->unk10);
+        Struct_14109dbb0_field18* templateSlots = (Struct_14109dbb0_field18*)&obj->ragdollTemplateA;  // src: GUESS (low)
+        ((char* (*)(void* field /* src: GUESS (low) */))BSTArrayHeapAllocator_ctor)(templateSlots);
+        ((char* (*)(void* field /* src: GUESS (low) */))BSTArrayBase_ctor)(&templateSlots->unk10);
         object = obj;
     } else {
         object = 0;

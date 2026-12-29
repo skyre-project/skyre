@@ -4,6 +4,6 @@
 #include "types/BSTEventSink.h"
 extern "C" HUDMenu* HUDMenu_dtor_3be70(void* self, char a2);  // 14093be70
 
-extern "C" HUDMenu* sub_14093bbc4(BSTEventSink* self, char a2) {
-    return HUDMenu_dtor_3be70((char*)self - 0x38, a2);
+extern "C" HUDMenu* sub_14093bbc4(BSTEventSink* self, char deleteFlags /* src: GUESS (medium) */) {
+    return HUDMenu_dtor_3be70((char*)self - 0x38, deleteFlags);
 }

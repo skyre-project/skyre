@@ -81,7 +81,7 @@ struct CombatPathingRequestGeneric : public CombatPathingRequest {
     SKD_METHOD __int64 CopyTo_CombatPathingGoalPolicyFlank(CombatPathingRequest* dstAddr /* src: GUESS (medium) */); // sub_1408951c0
     SKD_METHOD void* LoadGame_CombatPathingGoalPolicyFlank(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408952f0
     SKD_METHOD CombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFlank(unsigned int flags /* src: GUESS (medium) */); // sub_140895380
-    SKD_METHOD unsigned int SetupSearch_CombatPathingGoalPolicyFlee(void** a2 /* src: GUESS (low) */); // sub_1408a48d0
+    SKD_METHOD unsigned int SetupSearch_CombatPathingGoalPolicyFlee(void** dispatch /* src: GUESS (low) */); // sub_1408a48d0
     SKD_METHOD long long CopyTo_CombatPathingGoalPolicyFlee(char* dst /* src: GUESS (high) */); // sub_1408a4990
     SKD_METHOD void SaveGame_CombatPathingGoalPolicyFlee(BGSSaveGameBuffer* context /* src: GUESS (low) */); // sub_1408a4a10
     SKD_METHOD __int64 LoadGame_CombatPathingGoalPolicyFlee(BGSLoadGameBuffer* ctx /* src: GUESS (low) */); // sub_1408a4a50
@@ -110,7 +110,7 @@ struct CombatPathingRequestGeneric : public CombatPathingRequest {
     SKD_METHOD void SaveGame_CombatPathingGoalPolicySearch(BGSSaveGameBuffer* request /* src: GUESS (low) */); // sub_1408cd570
     SKD_METHOD long long LoadGame_CombatPathingGoalPolicySearch(BGSLoadGameBuffer* ctx /* src: GUESS (low) */); // sub_1408cd5b0
     SKD_METHOD CombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicySearch(unsigned int flags /* src: GUESS (high) */); // sub_1408cd5f0
-    SKD_METHOD unsigned int SetupSearch_CombatPathingGoalPolicyFindCover(void** a2 /* src: GUESS (low) */); // sub_1408d5b90
+    SKD_METHOD unsigned int SetupSearch_CombatPathingGoalPolicyFindCover(void** policyObj /* src: GUESS (low) */); // sub_1408d5b90
     SKD_METHOD long long CopyTo_CombatPathingGoalPolicyFindCover(char* dst /* src: GUESS (medium) */); // sub_1408d5c50
     SKD_METHOD long long SaveGame_CombatPathingGoalPolicyFindCover(void* stream /* src: GUESS (medium) */); // sub_1408d5cd0
     SKD_METHOD long long LoadGame_CombatPathingGoalPolicyFindCover(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408d5d10

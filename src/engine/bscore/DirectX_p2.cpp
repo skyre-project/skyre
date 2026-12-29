@@ -241,6 +241,7 @@ int DirectX::SaveToTGAMemory(Struct_1410250e0* self /* src: GUESS (medium) */, v
 }
 
 // sub_1410322d0  name: DirectX::_ResizeSeparateColorAndAlpha  // src: FO4_PDB (?_ResizeSeparateColorAndAlpha@DirectX@@YAJPEAUIWICImagingFactory@@PEAUIWICBitmap@@_K2KPEBUImage@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 5.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410322d0: WIC bitmap scaling and pixel format conversion
 // static
 int DirectX::_ResizeSeparateColorAndAlpha(void* factory /* src: GUESS (medium) */, void* srcBitmap /* src: GUESS (medium) */, size_t width /* src: GUESS (medium) */, size_t height /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */, void* dstBuffer__p) {
@@ -250,14 +251,14 @@ int DirectX::_ResizeSeparateColorAndAlpha(void* factory /* src: GUESS (medium) *
         return 0x80004003;
 
     // flags bits 20-23 select the interpolation mode
-    unsigned int v9 = flags & 0xF00000;
+    unsigned int interpBits = flags & 0xF00000;
     int interp;
-    if (v9 == 0x100000) {
+    if (interpBits == 0x100000) {
         interp = 0;
-    } else if (v9 == 0x200000) {
+    } else if (interpBits == 0x200000) {
         interp = 1;
     } else {
-        interp = (v9 != 0x300000) + 2;
+        interp = (interpBits != 0x300000) + 2;
     }
 
     __m128i fmtOrig = kInt4_6fddc324_4bfe4e03_773d85b1_c98d76;
@@ -280,22 +281,22 @@ int DirectX::_ResizeSeparateColorAndAlpha(void* factory /* src: GUESS (medium) *
         if (hr >= 0) {
             hr = (*(int (**)(void*, unsigned int*))(*(char**)pxInfo.p + 0x68))(pxInfo.p, &bpp);
             if (hr >= 0) {
-                __m128i f0, f1;
+                __m128i srcFormatId, f1;
                 if (bpp > 0x20) {
                     copyBytes = 0xC;
                     stepSrc = 0x10;
-                    f0 = kInt4_6fddc324_4bfe4e03_773d85b1_1bc98d76;
+                    srcFormatId = kInt4_6fddc324_4bfe4e03_773d85b1_1bc98d76;
                     stepDst = 0x10;
                     f1 = Table_DirectX_ConvertUsingWIC_30ff0;
                 } else {
                     stepSrc = 3;
                     copyBytes = 3;
-                    f0 = kInt4_6fddc324_4bfe4e03_773d85b1_cc98d76;
+                    srcFormatId = kInt4_6fddc324_4bfe4e03_773d85b1_cc98d76;
                     stepDst = 4;
                     f1 = kInt4_6fddc324_4bfe4e03_773d85b1_fc98d76;
                 }
                 fmtDst = f1;
-                fmtSrc = f0;
+                fmtSrc = srcFormatId;
             }
         }
     }
@@ -433,11 +434,11 @@ int DirectX::_ResizeSeparateColorAndAlpha(void* factory /* src: GUESS (medium) *
 }
 
 // sub_141028460  name: DirectX::IsTypeless  // src: GUESS (confidence: high) (the function of DirectXTex: true for the formats without a type; Convert refuses them)
-// sub_141028460: returns true if a1 is one of 26 specific integer IDs in [1, 0x61]
+// sub_141028460: returns true if format is one of 26 specific integer IDs in [1, 0x61]
 // static
-bool DirectX::IsTypeless_141028460(int a1) {
+bool DirectX::IsTypeless_141028460(int format /* src: GUESS (high) */) {
     SKD_FN(141028460);
-    switch (a1) {
+    switch (format) {
     case 1:
     case 5:
     case 9:
@@ -595,9 +596,9 @@ long DirectX::_EncodeMultiframe(unsigned int* records /* src: GUESS (medium) */,
 // sub_141028d40  name: DirectX::_DefaultDecompress  // src: FO4_PDB (matched by hand, confidence: medium: body, callers; DirectX::_DefaultDecompress: gives the uncompressed format for each block compressed one; the conversion decompresses to it)
 // Maps type/enum IDs (0x46..0x63) to associated category/slot indices.
 // static
-unsigned int DirectX::_DefaultDecompress(int a1) {
+unsigned int DirectX::_DefaultDecompress(int format /* src: GUESS (medium) */) {
     SKD_FN(141028d40);
-    switch (a1) {
+    switch (format) {
     case 0x46:
     case 0x47:
     case 0x49:

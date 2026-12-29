@@ -351,26 +351,27 @@ extern "C" char Actor_IsOnFlyingMount(Actor*);  // 1406abb10
 extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess*, Actor*, unsigned int, unsigned int, TESForm*, void*, unsigned char, unsigned char, unsigned char, unsigned char);  // 1406f45c0
 
 // sub_1406a8d40  name: Actor::OnPathFailed  // src: GUESS (confidence: medium) (takes MovementMessagePathEvent, dispatches on pathing request type IDs fly takeoff, hover, calls Act)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406a8d40: handles package event / action dispatch on an Actor
-int Actor::OnPathFailed_1406a8d40(MovementMessagePathEvent* a2) {
+int Actor::OnPathFailed_1406a8d40(MovementMessagePathEvent* pathEvent /* src: GUESS (medium) */) {
     SKD_FN(1406a8d40);
     Actor* const self_ = this;
-    RefPtr v62;
-    ActorMover_GetCurrentRequest(self_->GetCurrentActorMover(), (void**)&v62.p);
+    RefPtr currentRequest;
+    ActorMover_GetCurrentRequest(self_->GetCurrentActorMover(), (void**)&currentRequest.p);
 
-    RefObj* pathRequest = (RefObj*)a2->request;  // src: GUESS (confidence: medium)
-    if (pathRequest && (!v62.p || pathRequest == v62.p)) {
+    RefObj* pathRequest = (RefObj*)pathEvent->request;  // src: GUESS (confidence: medium)
+    if (pathRequest && (!currentRequest.p || pathRequest == currentRequest.p)) {
         if (((BSPathingRequest*)pathRequest)->GetType() == PathingRequestFlyTakeOff_GetClassType()) {
             uint32_t flags = this->actorState1.lifeState;
             if ((flags & 0x1C0000) == 0 || (flags & 0x1C0000) == 0x140000) {
                 Struct_1406a8d40_mgr* mgr = (Struct_1406a8d40_mgr*)BGSDefaultObjectManager_func();
                 void* act = mgr->unkC16 ? mgr->unk2D0 : nullptr;
                 TESActionData data(0, (char*)this, act, nullptr);
-                RefPtr v61;
-                ActorMover_GetCurrentRequest(self_->GetCurrentActorMover(), (void**)&v61.p);
-                if (v61.p && ((BSPathingRequest*)v61.p)->GetType() == PathingRequestFlyTakeOff_GetClassType()) {
-                    if (v61.p) {
-                        char* subObj = ((Struct_1406a8d40_p*)v61.p)->unk108;
+                RefPtr takeOffRequest;
+                ActorMover_GetCurrentRequest(self_->GetCurrentActorMover(), (void**)&takeOffRequest.p);
+                if (takeOffRequest.p && ((BSPathingRequest*)takeOffRequest.p)->GetType() == PathingRequestFlyTakeOff_GetClassType()) {
+                    if (takeOffRequest.p) {
+                        char* subObj = ((Struct_1406a8d40_p*)takeOffRequest.p)->unk108;
                         if (subObj) {
                             BSFixedString_assign_b11e0(&data.obj.str1, (char**)(subObj + 0x50));
                         }
@@ -386,11 +387,11 @@ int Actor::OnPathFailed_1406a8d40(MovementMessagePathEvent* a2) {
                 Struct_1406a8d40_mgr* mgr = (Struct_1406a8d40_mgr*)BGSDefaultObjectManager_func();
                 void* act = mgr->unkC19 ? mgr->unk2E8 : nullptr;
                 TESActionData data(0, (char*)this, act, nullptr);
-                RefPtr v60;
-                ActorMover_GetCurrentRequest(self_->GetCurrentActorMover(), (void**)&v60.p);
-                if (v60.p && ((BSPathingRequest*)v60.p)->GetType() == PathingRequestFlyTakeOff_GetClassType()) {
-                    if (v60.p) {
-                        char* subObj = ((Struct_1406a8d40_p*)v60.p)->unk108;
+                RefPtr lateTakeOffRequest;
+                ActorMover_GetCurrentRequest(self_->GetCurrentActorMover(), (void**)&lateTakeOffRequest.p);
+                if (lateTakeOffRequest.p && ((BSPathingRequest*)lateTakeOffRequest.p)->GetType() == PathingRequestFlyTakeOff_GetClassType()) {
+                    if (lateTakeOffRequest.p) {
+                        char* subObj = ((Struct_1406a8d40_p*)lateTakeOffRequest.p)->unk108;
                         if (subObj) {
                             BSFixedString_assign_b11e0(&data.obj.str1, (char**)(subObj + 0x50));
                         }
@@ -399,36 +400,36 @@ int Actor::OnPathFailed_1406a8d40(MovementMessagePathEvent* a2) {
                 ActorMediator_DoAction(ActorMediator_pInstance, (long long*)&data, 0, 0);
             }
         } else {
-            RefObj* p1 = (RefObj*)a2->request;
-            if (((BSPathingRequest*)p1)->GetType() == PathingRequestFlyHover_GetClassType()) {
+            RefObj* hoverPathRequest = (RefObj*)pathEvent->request;
+            if (((BSPathingRequest*)hoverPathRequest)->GetType() == PathingRequestFlyHover_GetClassType()) {
                 Struct_1406a8d40_mgr* mgr = (Struct_1406a8d40_mgr*)BGSDefaultObjectManager_func();
                 void* act = mgr->unkC18 ? mgr->unk2E0 : nullptr;
                 TESActionData data(0, (char*)this, act, nullptr);
-                RefPtr v59;
-                ActorMover_GetCurrentRequest(self_->GetCurrentActorMover(), (void**)&v59.p);
-                if (v59.p && ((BSPathingRequest*)v59.p)->GetType() == PathingRequestFlyHover_GetClassType()) {
-                    Struct_1406a8d40_p59* p59 = (Struct_1406a8d40_p59*)v59.p;
-                    char* subObj = p59->unk108;
+                RefPtr hoverRequest;
+                ActorMover_GetCurrentRequest(self_->GetCurrentActorMover(), (void**)&hoverRequest.p);
+                if (hoverRequest.p && ((BSPathingRequest*)hoverRequest.p)->GetType() == PathingRequestFlyHover_GetClassType()) {
+                    Struct_1406a8d40_p59* hoverRequestData = (Struct_1406a8d40_p59*)hoverRequest.p;
+                    char* subObj = hoverRequestData->unk108;
                     if (subObj) {
                         BSFixedString_assign_b11e0(&data.obj.str1, (char**)(subObj + 0x50));
                     }
-                    Struct_1406a8d40_p59_reload* p59_reload = (Struct_1406a8d40_p59_reload*)v59.p;
+                    Struct_1406a8d40_p59_reload* p59_reload = (Struct_1406a8d40_p59_reload*)hoverRequest.p;
                     float z = BSPathingGoal_GetZAngle(&p59_reload->unk48, &p59_reload->unk58);
                     RotVec rot;
                     rot.xy = 0;
                     rot.z = z;
-                    Actor_SetupGraphTweener(self_, ((Struct_1406a8d40_p59_2*)p59)->unk128, (float*)&rot);
+                    Actor_SetupGraphTweener(self_, ((Struct_1406a8d40_p59_2*)hoverRequestData)->unk128, (float*)&rot);
                 }
                 if (!(uint8_t)ActorMediator_DoAction(ActorMediator_pInstance, (long long*)&data, 0, 0)) {
                     this->SetFlyState(3, 0, 0);
                 }
             } else {
-                RefObj* p2 = (RefObj*)a2->request;
-                if (((BSPathingRequest*)p2)->GetType() == PathingRequestFlyLand_GetClassType()) {
+                RefObj* landPathRequest = (RefObj*)pathEvent->request;
+                if (((BSPathingRequest*)landPathRequest)->GetType() == PathingRequestFlyLand_GetClassType()) {
                     self_->StopFlight(false);
                 } else {
-                    RefObj* p3 = (RefObj*)a2->request;
-                    if (((BSPathingRequest*)p3)->GetType() == PathingRequestFlyAction_GetClassType()) {
+                    RefObj* actionPathRequest = (RefObj*)pathEvent->request;
+                    if (((BSPathingRequest*)actionPathRequest)->GetType() == PathingRequestFlyAction_GetClassType()) {
                         Actor_StartFlightActionEntry(self_);
                     }
                 }
@@ -437,15 +438,16 @@ int Actor::OnPathFailed_1406a8d40(MovementMessagePathEvent* a2) {
     }
 
     MovementControllerNPC* unk150 = self_->movementController;
-    void* v38 = ((IMovementControllerRegisterInterface*)unk150)->GetInterface_3(IMovementSetWarp_TypeString);
-    if (v38) {
-        ((void (*)(void*, void*))(*(const IMovementSetWarp_vtbl**)v38)->OnPathComplete)(v38, &a2->request);
+    void* warpInterface = ((IMovementControllerRegisterInterface*)unk150)->GetInterface_3(IMovementSetWarp_TypeString);
+    if (warpInterface) {
+        ((void (*)(void*, void*))(*(const IMovementSetWarp_vtbl**)warpInterface)->OnPathComplete)(warpInterface, &pathEvent->request);
     }
-    BSPathEventManager_TriggerEvents(BSPathEventManager_pInstance, (unsigned long long)a2->request, 1);
+    BSPathEventManager_TriggerEvents(BSPathEventManager_pInstance, (unsigned long long)pathEvent->request, 1);
     return 1;
 }
 
 // sub_1406be2f0  name: Actor::SnapToNavmeshAndUpdateController  // src: GUESS (confidence: medium) (queries navmesh triangle height, sets controller position and slope, called from Actor::Move)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406be2f0: actor navmesh ground snap and controller position/slope update
 unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUESS (medium) */, float* offset /* src: GUESS (medium) */, int snapMode /* src: GUESS (low) */) {
     SKD_FN(1406be2f0);
@@ -561,31 +563,31 @@ unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUE
             if ((ctrl->flags & 0x46000001) != 0) {
                 Pt norm;  // src: GUESS (medium) (navmesh surface normal)
                 BSNavmesh_GetNormal(mesh.p, &norm, tri);
-                __m128 v62 = _mm_setzero_ps();  // src: GUESS (low) (packed normal)
-                v62 = _mm_move_ss(v62, _mm_set_ss(norm.x));
-                v62 = _mm_shuffle_ps(v62, v62, 0xE1);
-                v62 = _mm_move_ss(v62, _mm_set_ss(norm.y));
-                v62 = _mm_shuffle_ps(v62, v62, 0xC6);
-                v62 = _mm_move_ss(v62, _mm_set_ss(norm.z));
-                v62 = _mm_shuffle_ps(v62, v62, 0xC9);
-                _mm_storeu_ps((float*)&ctrl->supportNorm, v62);
+                __m128 groundNormal = _mm_setzero_ps();  // src: GUESS (low) (packed normal)
+                groundNormal = _mm_move_ss(groundNormal, _mm_set_ss(norm.x));
+                groundNormal = _mm_shuffle_ps(groundNormal, groundNormal, 0xE1);
+                groundNormal = _mm_move_ss(groundNormal, _mm_set_ss(norm.y));
+                groundNormal = _mm_shuffle_ps(groundNormal, groundNormal, 0xC6);
+                groundNormal = _mm_move_ss(groundNormal, _mm_set_ss(norm.z));
+                groundNormal = _mm_shuffle_ps(groundNormal, groundNormal, 0xC9);
+                _mm_storeu_ps((float*)&ctrl->supportNorm, groundNormal);
                 *(unsigned int*)&ctrl->calculatePitchTimer = bhkCharacterController_fCalculatePitchTimeOut;
 
                 __m128 mat[3];  // src: GUESS (low) (controller basis rows)
                 ((void (*)(char*, __m128*))(*(bhkCharacterController_vtbl**)ctrl)->GetTransformImpl)((char*)ctrl, mat);
                 float maxAng = bhkCharacterController_fMaxSlopeDefaultS * kFloat_0p01745329;  // src: GUESS (low) (max slope angle)
 
-                __m128 u0 = _mm_unpacklo_ps(mat[0], mat[1]);  // src: GUESS (low) (transpose temp)
-                __m128 u1 = _mm_unpackhi_ps(mat[0], mat[1]);  // src: GUESS (low) (transpose temp)
-                __m128 c2 = _mm_shuffle_ps(u1, mat[2], 0xE4);  // src: GUESS (low) (basis column 2)
-                __m128 c0 = _mm_movelh_ps(u0, mat[2]);  // src: GUESS (low) (basis column 0)
-                __m128 c1 = _mm_shuffle_ps(_mm_movehl_ps(c0, u0), mat[2], 0xD4);  // src: GUESS (low) (basis column 1)
+                __m128 unpackLow = _mm_unpacklo_ps(mat[0], mat[1]);  // src: GUESS (low) (transpose temp)
+                __m128 unpackHigh = _mm_unpackhi_ps(mat[0], mat[1]);  // src: GUESS (low) (transpose temp)
+                __m128 columnTwo = _mm_shuffle_ps(unpackHigh, mat[2], 0xE4);  // src: GUESS (low) (basis column 2)
+                __m128 columnZero = _mm_movelh_ps(unpackLow, mat[2]);  // src: GUESS (low) (basis column 0)
+                __m128 columnOne = _mm_shuffle_ps(_mm_movehl_ps(columnZero, unpackLow), mat[2], 0xD4);  // src: GUESS (low) (basis column 1)
 
                 __m128 xform = _mm_add_ps(
                     _mm_add_ps(
-                        _mm_mul_ps(_mm_shuffle_ps(v62, v62, 0x55), c1),
-                        _mm_mul_ps(_mm_shuffle_ps(v62, v62, 0x00), c0)),
-                    _mm_mul_ps(_mm_shuffle_ps(v62, v62, 0xAA), c2));
+                        _mm_mul_ps(_mm_shuffle_ps(groundNormal, groundNormal, 0x55), columnOne),
+                        _mm_mul_ps(_mm_shuffle_ps(groundNormal, groundNormal, 0x00), columnZero)),
+                    _mm_mul_ps(_mm_shuffle_ps(groundNormal, groundNormal, 0xAA), columnTwo));
 
                 unsigned int flags = ctrl->flags;  // src: GUESS (medium) (controller flags)
                 float lerpFactor = kFloat_0p3;  // src: GUESS (low) (slope smoothing factor)
@@ -636,30 +638,30 @@ unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUE
 
             Struct_1406be2f0_rb* rb = (Struct_1406be2f0_rb*)((char* (*)(char*))(*(bhkCharacterController_vtbl**)ctrl)->GetBodyImpl)((char*)ctrl);  // src: GUESS (low) (rigid body)
             if (rb) {
-                bhkRefObject* v41 = (bhkRefObject*)rb->unk18;  // src: GUESS (low) (rigid body world)
-                if (v41) {
-                    Struct_1406be2f0_v42* v42 = (Struct_1406be2f0_v42*)*(char**)&v41->referencedObject;  // src: GUESS (low) (world child)
-                    Struct_1406be2f0_v43* v43 = (Struct_1406be2f0_v43*)(v42 ? (char*)&v42->unk20 : nullptr);  // src: GUESS (low) (child body)
-                    unsigned int v44 = (v42 && v43) ? v43->unk2C : 0;  // src: GUESS (low) (collision flags)
-                    if ((v44 & 0x7F) != 0x1E) {
-                        bhkWorldObject_SetCollisionFilter(v41, v44);
-                    } else if (((v44 >> 15) & 1) == 0) {
-                        v44 |= 0x8000u;
-                        bhkWorldObject_SetCollisionFilter(v41, v44);
+                bhkRefObject* rigidBodyRef = (bhkRefObject*)rb->unk18;  // src: GUESS (low) (rigid body world)
+                if (rigidBodyRef) {
+                    Struct_1406be2f0_v42* bodyRecord = (Struct_1406be2f0_v42*)*(char**)&rigidBodyRef->referencedObject;  // src: GUESS (low) (world child)
+                    Struct_1406be2f0_v43* bodyDetail = (Struct_1406be2f0_v43*)(bodyRecord ? (char*)&bodyRecord->unk20 : nullptr);  // src: GUESS (low) (child body)
+                    unsigned int collisionFilter = (bodyRecord && bodyDetail) ? bodyDetail->unk2C : 0;  // src: GUESS (low) (collision flags)
+                    if ((collisionFilter & 0x7F) != 0x1E) {
+                        bhkWorldObject_SetCollisionFilter(rigidBodyRef, collisionFilter);
+                    } else if (((collisionFilter >> 15) & 1) == 0) {
+                        collisionFilter |= 0x8000u;
+                        bhkWorldObject_SetCollisionFilter(rigidBodyRef, collisionFilter);
                     }
                 }
 
                 Struct_1406be2f0_rbx20* rbx20 = (Struct_1406be2f0_rbx20*)&rb->unk20;  // src: GUESS (low) (rigid body sub-object)
                 if (rbx20->unk28 == 1 && ((char*)rbx20 + rbx20->unk20) != nullptr) {
-                    bhkWorldObject* c340 = (bhkWorldObject*)((Struct_1406be2f0_ctrl*)ctrl)->unk340;  // src: GUESS (low) (controller sub-object)
-                    ahkpCharacterRigidBody* v45 = (ahkpCharacterRigidBody*)c340->referencedObject;  // src: GUESS (low) (sub-object child)
-                    if (v45 && v45->listener != nullptr) {
-                        Struct_1406be2f0_v46* v46 = (Struct_1406be2f0_v46*)c340->GetWorld1();  // src: GUESS (low) (lock owner)
-                        char* v47 = v46 ? (char*)v46->unk430 : nullptr;  // src: GUESS (low) (lock object)
+                    bhkWorldObject* listenerBody = (bhkWorldObject*)((Struct_1406be2f0_ctrl*)ctrl)->unk340;  // src: GUESS (low) (controller sub-object)
+                    ahkpCharacterRigidBody* bodyListener = (ahkpCharacterRigidBody*)listenerBody->referencedObject;  // src: GUESS (low) (sub-object child)
+                    if (bodyListener && bodyListener->listener != nullptr) {
+                        Struct_1406be2f0_v46* worldRecord = (Struct_1406be2f0_v46*)listenerBody->GetWorld1();  // src: GUESS (low) (lock owner)
+                        char* navLock = worldRecord ? (char*)worldRecord->unk430 : nullptr;  // src: GUESS (low) (lock object)
                         {
-                            LockGuard lock(v47);
-                            if (v45->listener != nullptr) {
-                                hkpCharacterRigidBody_dtor_988c0((char*)v45);
+                            LockGuard lock(navLock);
+                            if (bodyListener->listener != nullptr) {
+                                hkpCharacterRigidBody_dtor_988c0((char*)bodyListener);
                             }
                         }
                     }

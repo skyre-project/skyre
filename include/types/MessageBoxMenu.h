@@ -59,7 +59,7 @@ struct MessageBoxMenu : public IMenu {
     SKD_METHOD unsigned char QueueMessage();            // sub_140962a90
     static SKD_METHOD void buttonPress(FxDelegateArgs* self /* src: GUESS (low) */); // sub_140962f50
     static SKD_METHOD IMenu* Create_140964260();        // sub_140964260
-    SKD_METHOD unsigned char Create_1409625f0(long long callback /* src: GUESS (medium) */, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...); // sub_1409625f0
+    SKD_METHOD unsigned char Create_1409625f0(long long callback /* src: GUESS (medium) */, unsigned char isBlocking /* src: GUESS (medium) */, unsigned messageType /* src: GUESS (medium) */, unsigned messageCode /* src: GUESS (medium) */, long long buttonList /* src: GUESS (medium) */, ...); // sub_1409625f0
 };
 
 static_assert(sizeof(MessageBoxMenu) == 0x38, "MessageBoxMenu layout");

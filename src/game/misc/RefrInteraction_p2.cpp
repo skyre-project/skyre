@@ -288,6 +288,7 @@ bool RefrInteraction::EndInteraction(long long* self /* src: GUESS (medium) (han
 }
 
 // sub_14078d190  name: RefrInteraction::LoadGame  // src: FO4_PDB (order: between 14078c980 and 14078d580; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 611, here 767)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_14078d190: deserializes and attaches an object from stream to an Actor
 // static
 unsigned RefrInteraction::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
@@ -338,31 +339,31 @@ done_lookup: {
         ((PolymorphicObject*)found)->DeletingDtor(1);
     }
 
-    int id1 = 0;  // src: GUESS (medium)
-    stream->ReadTag3(&id1);
-    TESForm* f1 = TESForm_GetFormByNumericID(id1);  // src: GUESS (medium)
-    Actor* actor = (Actor*)RTDynamicCast_a97da(f1, 0, desc_1420db9f8, desc_1420df628, 0);  // src: GUESS (medium)
-    unsigned h1;  // src: GUESS (medium)
+    int actorFormId = 0;  // src: GUESS (medium)
+    stream->ReadTag3(&actorFormId);
+    TESForm* actorForm = TESForm_GetFormByNumericID(actorFormId);  // src: GUESS (medium)
+    Actor* actor = (Actor*)RTDynamicCast_a97da(actorForm, 0, desc_1420db9f8, desc_1420df628, 0);  // src: GUESS (medium)
+    unsigned actorHandle;  // src: GUESS (medium)
     if (actor && (actor->_refCount & 0x3FF) == 0) {
-        h1 = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
+        actorHandle = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
     } else {
         unsigned tmp1;  // src: GUESS (medium)
         BSPointerHandleManager_GetHandle(&tmp1, actor);
-        h1 = tmp1;
+        actorHandle = tmp1;
     }
-    unsigned handleCopy = h1;  // src: GUESS (medium)
+    unsigned handleCopy = actorHandle;  // src: GUESS (medium)
 
-    int id2 = 0;  // src: GUESS (medium)
-    stream->ReadTag3(&id2);
-    TESForm* f2 = TESForm_GetFormByNumericID(id2);  // src: GUESS (medium)
-    TESObjectREFR* refr = (TESObjectREFR*)RTDynamicCast_a97da(f2, 0, desc_1420db9f8, desc_1420de278, 0);  // src: GUESS (medium)
-    unsigned h2;  // src: GUESS (medium)
+    int refFormId = 0;  // src: GUESS (medium)
+    stream->ReadTag3(&refFormId);
+    TESForm* refForm = TESForm_GetFormByNumericID(refFormId);  // src: GUESS (medium)
+    TESObjectREFR* refr = (TESObjectREFR*)RTDynamicCast_a97da(refForm, 0, desc_1420db9f8, desc_1420de278, 0);  // src: GUESS (medium)
+    unsigned refHandle;  // src: GUESS (medium)
     if (refr && (refr->_refCount & 0x3FF) == 0) {
-        h2 = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
+        refHandle = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
     } else {
         unsigned tmp2;  // src: GUESS (medium)
         CreateRefHandle(&tmp2, refr);
-        h2 = tmp2;
+        refHandle = tmp2;
     }
 
     unsigned char flag = 1;  // src: GUESS (medium)
@@ -371,10 +372,10 @@ done_lookup: {
     }
 
     if (obj.p) {
-        if ((*(bool (**)(RefObj*, char*))(obj.p->vtbl)->unk58)(obj.p, (char*)stream) && h1 && h2) {
+        if ((*(bool (**)(RefObj*, char*))(obj.p->vtbl)->unk58)(obj.p, (char*)stream) && actorHandle && refHandle) {
             *((unsigned char*)((Struct_14078d190_p*)obj.p)->unk18) = flag;
-            *((unsigned*)obj.p + 5) = h1;
-            *((unsigned*)obj.p + 4) = h2;
+            *((unsigned*)obj.p + 5) = actorHandle;
+            *((unsigned*)obj.p + 4) = refHandle;
 
             ActorRefGuard actorRef;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handleCopy, &actorRef.p);

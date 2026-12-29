@@ -230,9 +230,9 @@ NiTriStripsData* NiTriStripsData::Construct_140f189d0(int numVertices /* src: GU
 }
 
 // sub_140f18a70  name: NiTriStripsData::NiTriStripsData  // src: GUESS (confidence: high) (calls base geometry-data constructor, writes vtable at offset 0, stores strip fields, returns this)
-NiTriStripsData* NiTriStripsData::Construct_140f18a70(int a2, NiPoint3* point, void* colors /* src: GUESS (medium) */, void* texcoords /* src: GUESS (medium) */, unsigned short triangleCount /* src: GUESS (medium) */, unsigned short stripCount /* src: GUESS (medium) */, void* stripLengths /* src: GUESS (medium) */, void* stripLists /* src: GUESS (medium) */) {
+NiTriStripsData* NiTriStripsData::Construct_140f18a70(int flags /* src: GUESS (high) */, NiPoint3* point, void* colors /* src: GUESS (medium) */, void* texcoords /* src: GUESS (medium) */, unsigned short triangleCount /* src: GUESS (medium) */, unsigned short stripCount /* src: GUESS (medium) */, void* stripLengths /* src: GUESS (medium) */, void* stripLists /* src: GUESS (medium) */) {
     SKD_FN(140f18a70);
-    this->Construct_140f1efc0(a2, point, nullptr, colors, texcoords, (unsigned short)(texcoords != nullptr), 0u, triangleCount);
+    this->Construct_140f1efc0(flags, point, nullptr, colors, texcoords, (unsigned short)(texcoords != nullptr), 0u, triangleCount);
     // derived vtable is installed after the base constructor runs
     *(void**)this = NiTriStripsData_vftable;
     this->strips = stripCount;
@@ -255,9 +255,9 @@ NiTriStripsData* NiTriStripsData::Construct_140f18b00(int vertexCount /* src: GU
 }
 
 // sub_140f18b90  name: NiTriStripsData::NiTriStripsData  // src: GUESS (confidence: high) (ctor: base init, vftable, then +0x70/+0x78/+0x80 stores)
-NiTriStripsData* NiTriStripsData::Construct_140f18b90(int extra /* src: GUESS (low) */, NiPoint3* arg3 /* src: GUESS (low) */, void* geomData /* src: GUESS (low) */, short extraShort /* src: GUESS (low) */, short stripCount /* src: GUESS (medium) */, void* stripLengths /* src: GUESS (medium) */, void* stripLists /* src: GUESS (medium) */) {
+NiTriStripsData* NiTriStripsData::Construct_140f18b90(int extra /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, void* geomData /* src: GUESS (low) */, short extraShort /* src: GUESS (low) */, short stripCount /* src: GUESS (medium) */, void* stripLengths /* src: GUESS (medium) */, void* stripLists /* src: GUESS (medium) */) {
     SKD_FN(140f18b90);
-    this->Construct_140f1efc0(extra, arg3, 0, 0, geomData, (unsigned short)(geomData != 0), 0, extraShort);
+    this->Construct_140f1efc0(extra, vertices, 0, 0, geomData, (unsigned short)(geomData != 0), 0, extraShort);
     (*(void**)this) = NiTriStripsData_vftable;
     this->strips = stripCount;
     this->pusStripLengths = stripLengths;
@@ -281,9 +281,9 @@ NiTriStripsData* NiTriStripsData::Construct_140f18c20(int flags /* src: GUESS (l
 
 // sub_140f18ca0  name: NiTriStripsData::NiTriStripsData  // src: GUESS (confidence: high) (Sets the vftable, stores strip fields, returns this; lives in the NiTriStripsData folder and is call)
 // sub_140f18ca0: NiTriStripsData-style ctor; calls base init, sets vftable, stores 3 fields, returns this.
-NiTriStripsData* NiTriStripsData::Construct_140f18ca0(int unkInt /* src: GUESS (low) */, NiPoint3* src /* src: GUESS (low) */, __int64 arg4 /* src: GUESS (low) */, short activeCount /* src: GUESS (low) */, short strips /* src: GUESS (high) */, __int64 pusStripLengths /* src: GUESS (medium) */, __int64 pusStripLists /* src: GUESS (medium) */) {
+NiTriStripsData* NiTriStripsData::Construct_140f18ca0(int unkInt /* src: GUESS (low) */, NiPoint3* src /* src: GUESS (low) */, __int64 colors /* src: GUESS (low) */, short activeCount /* src: GUESS (low) */, short strips /* src: GUESS (high) */, __int64 pusStripLengths /* src: GUESS (medium) */, __int64 pusStripLists /* src: GUESS (medium) */) {
     SKD_FN(140f18ca0);
-    this->Construct_140f1efc0(unkInt, src, 0, (void*)arg4, 0, 0, 0, activeCount);  // src: GUESS (low)
+    this->Construct_140f1efc0(unkInt, src, 0, (void*)colors, 0, 0, 0, activeCount);  // src: GUESS (low)
     (*(void**)this) = NiTriStripsData_vftable;
     // strips/pusStripLengths/pusStripLists are the FNV_XBOX_PDB-named fields at 0x70/0x78/0x80
     this->strips = strips;
@@ -438,6 +438,7 @@ NiTriStripsData* NiTriStripsData::DeletingDtor(unsigned int flags /* src: GUESS 
 }
 
 // sub_140f1f4d0  name: NiTriStripsData::CalculateNormals  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x29 of NiGeometryData; 1 of 1 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_140f1f4d0: accumulates triangle-strip face normals into vertex normals using fast table sqrt.
 unsigned long long NiTriStripsData::RecalcVertexNormals() {
     SKD_FN(140f1f4d0);
@@ -453,37 +454,37 @@ unsigned long long NiTriStripsData::RecalcVertexNormals() {
         do {
             for (unsigned short i = 2; i < stripLengths[stripIdx]; ++i)  // src: GUESS (high)
             {
-                unsigned short i0 = stripIndices[i - 2];  // src: GUESS (medium)
-                unsigned short i1;  // src: GUESS (medium)
-                unsigned short i2;  // src: GUESS (medium)
+                unsigned short firstIndex = stripIndices[i - 2];  // src: GUESS (medium)
+                unsigned short secondIndex;  // src: GUESS (medium)
+                unsigned short thirdIndex;  // src: GUESS (medium)
                 if ((i & 1) == 0) {
-                    i1 = stripIndices[i - 1];
-                    i2 = stripIndices[i];
+                    secondIndex = stripIndices[i - 1];
+                    thirdIndex = stripIndices[i];
                 } else {
-                    i1 = stripIndices[i];
-                    i2 = stripIndices[i - 1];
+                    secondIndex = stripIndices[i];
+                    thirdIndex = stripIndices[i - 1];
                 }
 
-                if (i0 != i1 && i1 != i2 && i2 != i0) {
-                    size_t o0 = 3 * (size_t)i0;  // src: GUESS (medium)
-                    size_t o1 = 3 * (size_t)i1;  // src: GUESS (medium)
-                    size_t o2 = 3 * (size_t)i2;  // src: GUESS (medium)
+                if (firstIndex != secondIndex && secondIndex != thirdIndex && thirdIndex != firstIndex) {
+                    size_t firstOffset = 3 * (size_t)firstIndex;  // src: GUESS (medium)
+                    size_t secondOffset = 3 * (size_t)secondIndex;  // src: GUESS (medium)
+                    size_t thirdOffset = 3 * (size_t)thirdIndex;  // src: GUESS (medium)
 
-                    float v1x = vertices[o1];  // src: GUESS (medium)
-                    float v1y = vertices[o1 + 1];  // src: GUESS (medium)
-                    float v1z = vertices[o1 + 2];  // src: GUESS (medium)
+                    float v1x = vertices[secondOffset];  // src: GUESS (medium)
+                    float v1y = vertices[secondOffset + 1];  // src: GUESS (medium)
+                    float v1z = vertices[secondOffset + 2];  // src: GUESS (medium)
 
-                    float dx1 = v1x - vertices[o0];  // src: GUESS (medium)
-                    float dy1 = v1y - vertices[o0 + 1];  // src: GUESS (medium)
-                    float dz1 = v1z - vertices[o0 + 2];  // src: GUESS (medium)
+                    float edgeAx = v1x - vertices[firstOffset];  // src: GUESS (medium)
+                    float edgeAy = v1y - vertices[firstOffset + 1];  // src: GUESS (medium)
+                    float edgeAz = v1z - vertices[firstOffset + 2];  // src: GUESS (medium)
 
-                    float dy2 = vertices[o2 + 1] - v1y;  // src: GUESS (medium)
-                    float dx2 = vertices[o2] - v1x;  // src: GUESS (medium)
-                    float dz2 = vertices[o2 + 2] - v1z;  // src: GUESS (medium)
+                    float edgeBy = vertices[thirdOffset + 1] - v1y;  // src: GUESS (medium)
+                    float edgeBx = vertices[thirdOffset] - v1x;  // src: GUESS (medium)
+                    float edgeBz = vertices[thirdOffset + 2] - v1z;  // src: GUESS (medium)
 
-                    float ny = dx2 * dz1 - dz2 * dx1;  // src: GUESS (medium)
-                    float nx = dz2 * dy1 - dy2 * dz1;  // src: GUESS (medium)
-                    float nz = dy2 * dx1 - dx2 * dy1;  // src: GUESS (medium)
+                    float ny = edgeBx * edgeAz - edgeBz * edgeAx;  // src: GUESS (medium)
+                    float nx = edgeBz * edgeAy - edgeBy * edgeAz;  // src: GUESS (medium)
+                    float nz = edgeBy * edgeAx - edgeBx * edgeAy;  // src: GUESS (medium)
 
                     float lenSq = ny * ny + nx * nx + nz * nz;  // src: GUESS (medium)
                     union {
@@ -510,23 +511,23 @@ unsigned long long NiTriStripsData::RecalcVertexNormals() {
                     ny *= invLen;
                     nz *= invLen;
 
-                    float n0x = nx + normals[o0];  // src: GUESS (medium)
-                    float n0y = ny + normals[o0 + 1];  // src: GUESS (medium)
-                    normals[o0] = n0x;
-                    float n0z = nz + normals[o0 + 2];  // src: GUESS (medium)
-                    normals[o0 + 1] = n0y;
-                    normals[o0 + 2] = n0z;
+                    float n0x = nx + normals[firstOffset];  // src: GUESS (medium)
+                    float n0y = ny + normals[firstOffset + 1];  // src: GUESS (medium)
+                    normals[firstOffset] = n0x;
+                    float n0z = nz + normals[firstOffset + 2];  // src: GUESS (medium)
+                    normals[firstOffset + 1] = n0y;
+                    normals[firstOffset + 2] = n0z;
 
-                    float n1x = nx + normals[o1];  // src: GUESS (medium)
-                    float n1y = ny + normals[o1 + 1];  // src: GUESS (medium)
-                    normals[o1] = n1x;
-                    float n1z = nz + normals[o1 + 2];  // src: GUESS (medium)
-                    normals[o1 + 1] = n1y;
-                    normals[o1 + 2] = n1z;
+                    float n1x = nx + normals[secondOffset];  // src: GUESS (medium)
+                    float n1y = ny + normals[secondOffset + 1];  // src: GUESS (medium)
+                    normals[secondOffset] = n1x;
+                    float n1z = nz + normals[secondOffset + 2];  // src: GUESS (medium)
+                    normals[secondOffset + 1] = n1y;
+                    normals[secondOffset + 2] = n1z;
 
-                    normals[o2] = nx + normals[o2];
-                    normals[o2 + 1] = ny + normals[o2 + 1];
-                    normals[o2 + 2] = nz + normals[o2 + 2];
+                    normals[thirdOffset] = nx + normals[thirdOffset];
+                    normals[thirdOffset + 1] = ny + normals[thirdOffset + 1];
+                    normals[thirdOffset + 2] = nz + normals[thirdOffset + 2];
                 }
                 stripLengths = (unsigned short*)this->pusStripLengths;
             }

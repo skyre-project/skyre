@@ -64,6 +64,7 @@ extern "C" float DAT_1420ced68;
 extern "C" float DAT_1420ced6c;
 extern "C" float DAT_1420ced70;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140813630(Struct_140811630* out /* src: GUESS (medium) */, unsigned short* query /* src: GUESS (medium) */) {
     char lookupBuf[32];  // src: GUESS (medium) scratch for lookup result
     Struct_141237d20* found = BSNavmeshEdgeHandle_ctor(lookupBuf, query);  // src: GUESS (medium)
@@ -76,33 +77,33 @@ extern "C" bool sub_140813630(Struct_140811630* out /* src: GUESS (medium) */, u
     out->unk20 = PathingCoverLocation_ComputeKey(ownerId, query[4], queryBase->unk10);
     bool hitOk = BSNavmesh_GetEdgeVertices_df7f0((BSNavmesh*)queryBase->unk00, query[4], *(unsigned*)&queryBase->unk10,  // src: GUESS (low)
                                                  &((*(float*)&out->unk30)), &((*(float*)&out->unk24)));  // src: GUESS (medium)
-    float d0 = ((*(float*)&out->unk34)) - ((*(float*)&out->unk28));  // src: GUESS (low) delta component
-    float d1 = ((*(float*)&out->unk30)) - ((*(float*)&out->unk24));  // src: GUESS (low) delta component
-    float d2 = ((*(float*)&out->unk38)) - ((*(float*)&out->unk2C));  // src: GUESS (low) delta component
-    float dirLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d0 * d0 + d1 * d1 + d2 * d2)));  // src: GUESS (medium) vector length
-    float n1, n2, n3;  // src: GUESS (low) normalized direction
+    float deltaX = ((*(float*)&out->unk34)) - ((*(float*)&out->unk28));  // src: GUESS (low) delta component
+    float deltaY = ((*(float*)&out->unk30)) - ((*(float*)&out->unk24));  // src: GUESS (low) delta component
+    float deltaZ = ((*(float*)&out->unk38)) - ((*(float*)&out->unk2C));  // src: GUESS (low) delta component
+    float dirLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ)));  // src: GUESS (medium) vector length
+    float unitY, n2, n3;  // src: GUESS (low) normalized direction
     if (dirLen > kFloat_1em6_copy2) {
         float inv = kFloat_1_copy10 / dirLen;  // src: GUESS (medium) reciprocal length
-        n3 = d2 * inv;
-        n2 = d0 * inv;
-        n1 = d1 * inv;
+        n3 = deltaZ * inv;
+        n2 = deltaX * inv;
+        unitY = deltaY * inv;
     } else {
         // zero-length guard: output a zero direction
         dirLen = 0.0f;
-        n1 = 0.0f;
+        unitY = 0.0f;
         n2 = 0.0f;
         n3 = 0.0f;
     }
-    *(float*)&out->unk48 = n1;
+    *(float*)&out->unk48 = unitY;
     *(float*)&out->unk4C = n2;
     *(float*)&out->unk50 = n3;
     *(float*)&out->unk54 = dirLen;
-    float p1 = *(float*)&out->unk48;  // src: GUESS (low) reloaded direction
-    float p2 = *(float*)&out->unk4C;  // src: GUESS (low) reloaded direction
-    float p3 = *(float*)&out->unk50;  // src: GUESS (low) reloaded direction
+    float dirY = *(float*)&out->unk48;  // src: GUESS (low) reloaded direction
+    float dirX = *(float*)&out->unk4C;  // src: GUESS (low) reloaded direction
+    float dirZ = *(float*)&out->unk50;  // src: GUESS (low) reloaded direction
     // derived perpendicular vectors (cross products with constants)
-    *(float*)&out->unk3C = p2 * g_BSCubeMapCamera_SetFace_float_8 - p3 * g_BSCubeMapCamera_SetFace_float_7;
-    *(float*)&out->unk44 = p1 * g_BSCubeMapCamera_SetFace_float_7 - p2 * g_BSCubeMapCamera_SetFace_float_6;
-    *(float*)&out->unk40 = p3 * g_BSCubeMapCamera_SetFace_float_6 - p1 * g_BSCubeMapCamera_SetFace_float_8;
+    *(float*)&out->unk3C = dirX * g_BSCubeMapCamera_SetFace_float_8 - dirZ * g_BSCubeMapCamera_SetFace_float_7;
+    *(float*)&out->unk44 = dirY * g_BSCubeMapCamera_SetFace_float_7 - dirX * g_BSCubeMapCamera_SetFace_float_6;
+    *(float*)&out->unk40 = dirZ * g_BSCubeMapCamera_SetFace_float_6 - dirY * g_BSCubeMapCamera_SetFace_float_8;
     return hitOk;  // src: GUESS (low)
 }

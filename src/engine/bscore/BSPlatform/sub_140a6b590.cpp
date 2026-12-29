@@ -97,6 +97,7 @@ struct Arr {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a6b590(Struct_140a67fa0* self /* src: GUESS (medium) */) {
     Arr arr;
     char* volatile cur;
@@ -116,16 +117,16 @@ extern "C" void sub_140a6b590(Struct_140a67fa0* self /* src: GUESS (medium) */) 
                 bool ok;
                 CALL(ok = BSPlatform_ContentId_IsSet_AndRelease((int*)&r));
                 if (ok) {
-                    R r2;
-                    Opaque_140a6b590_e* e2 = (Opaque_140a6b590_e*)*(char**)&self->unk10;
-                    CALL(BSPlatform_ContentId_ContentId_Copy((Rec*)&r2, (const Rec*)(*(char**)(off + (unsigned long long)e2) + 0x48)));
-                    cur = (char*)&r2;
-                    unsigned char v6;
-                    CALL(v6 = BSPlatform_ContentId_IsEmpty(&r2));
-                    CALL(BSPlatform_ContentId_dtor((char*)&r2));
-                    if (v6) {
-                        Opaque_140a6b590_e* e3 = (Opaque_140a6b590_e*)*(char**)&self->unk10;
-                        Struct_140a6b590_s* s = (Struct_140a6b590_s*)*(char**)(off + (unsigned long long)e3);
+                    R checkRec;
+                    Opaque_140a6b590_e* entryListA = (Opaque_140a6b590_e*)*(char**)&self->unk10;
+                    CALL(BSPlatform_ContentId_ContentId_Copy((Rec*)&checkRec, (const Rec*)(*(char**)(off + (unsigned long long)entryListA) + 0x48)));
+                    cur = (char*)&checkRec;
+                    unsigned char isEmptyKey;
+                    CALL(isEmptyKey = BSPlatform_ContentId_IsEmpty(&checkRec));
+                    CALL(BSPlatform_ContentId_dtor((char*)&checkRec));
+                    if (isEmptyKey) {
+                        Opaque_140a6b590_e* entryListB = (Opaque_140a6b590_e*)*(char**)&self->unk10;
+                        Struct_140a6b590_s* s = (Struct_140a6b590_s*)*(char**)(off + (unsigned long long)entryListB);
                         r.k0 = s->unk48;
                         r.k1 = s->unk4C;
                         r.a.p = 0;
@@ -184,17 +185,17 @@ extern "C" void sub_140a6b590(Struct_140a67fa0* self /* src: GUESS (medium) */) 
             CALL(BSPlatform_ContentId_ContentId_Copy((Rec*)&((Struct_140a6b590_impl*)impl)->unk10[0], (const Rec*)&t));
             fn.impl = impl;
             CALL(BSPlatform_ContentId_dtor((char*)&t));
-            R r2;
-            r2.k0 = r.k0;
-            r2.k1 = r.k1;
-            r2.a.p = 0;
-            r2.a.len = 0;
-            CALL(BSString_Set_0d710(&r2.a, r.a.p ? r.a.p : str_141b58020, 0));
-            r2.b.p = 0;
-            r2.b.len = 0;
-            CALL(BSString_Set_0d710(&r2.b, r.b.p ? r.b.p : str_141b58020, 0));
+            R checkRec;
+            checkRec.k0 = r.k0;
+            checkRec.k1 = r.k1;
+            checkRec.a.p = 0;
+            checkRec.a.len = 0;
+            CALL(BSString_Set_0d710(&checkRec.a, r.a.p ? r.a.p : str_141b58020, 0));
+            checkRec.b.p = 0;
+            checkRec.b.len = 0;
+            CALL(BSString_Set_0d710(&checkRec.b, r.b.p ? r.b.p : str_141b58020, 0));
             long long res;
-            CALL(res = sub_141256330(g_pBSPlatform_BSBethesdaPlatform, &r2, &fn));
+            CALL(res = sub_141256330(g_pBSPlatform_BSBethesdaPlatform, &checkRec, &fn));
             if (res != -1)
                 ++*(int*)&self->unk44;
             CALL(BSPlatform_ContentId_dtor((char*)&r));

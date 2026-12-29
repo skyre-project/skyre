@@ -65,14 +65,14 @@ HUDMeter* HUDMeter::Construct(void** sourceSlot /* src: GUESS (medium) */) {
 }
 
 // sub_14093c020  name: HUDMeter::~HUDMeter  // src: COMMONLIB (vtable slot 0x0: ~HUDMeter() override = default)
-// sub_14093c020: member cleanup on +0x38/+0x30/+0x28, then sub_14093ba60; optional sub_1415a743c(this,0x48) when a2&1; returns this.
-HUDMeter* HUDMeter::DeletingDtor(unsigned int a2) {
+// sub_14093c020: member cleanup on +0x38/+0x30/+0x28, then sub_14093ba60; optional sub_1415a743c(this,0x48) when deleteFlags&1; returns this.
+HUDMeter* HUDMeter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14093c020);
     BSFixedString_Release(&this->fadeOutName);
     BSFixedString_Release(&this->setBlinkingName);
     BSFixedString_Release(&this->setPctName);
     this->Teardown();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x48u);
     return this;
 }

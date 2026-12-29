@@ -3,6 +3,6 @@
 struct Opaque_141127444_a1;
 extern "C" void* hkCpuWorldRayCastCollector_dtor(void* a1, char a2);  // 141127450
 
-extern "C" void* sub_141127444(Opaque_141127444_a1* a1, char a2) {
-    return hkCpuWorldRayCastCollector_dtor((char*)a1 - 0x18, a2);
+extern "C" void* sub_141127444(Opaque_141127444_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return hkCpuWorldRayCastCollector_dtor((char*)subobject - 0x18, deleteFlags);
 }

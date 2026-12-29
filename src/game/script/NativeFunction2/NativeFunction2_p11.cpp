@@ -56,6 +56,7 @@ __forceinline bool UnpackBool(unsigned int* v /* src: GUESS (medium) */) {
 }
 
 // sub_140a36e50  name: BSScript::NativeFunction2<TESFaction,void,int,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@VTESFaction@@XH_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@VTESFaction@@XH_N@BSScript)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140a36e50: Papyrus native method dispatch wrapper (void(int, bool))
 unsigned int NativeFunction2::MarshallAndDispatch_140a36e50(unsigned* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a36e50);
@@ -70,12 +71,12 @@ unsigned int NativeFunction2::MarshallAndDispatch_140a36e50(unsigned* arSelf /* 
         arg0 = 0;
     }
 
-    bool arg1;  // src: GUESS (medium)
+    bool flag;  // src: GUESS (medium)
     if (count > 1) {
         unsigned int* arg1Var = (unsigned int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, (void*)1, offset);  // src: GUESS (low)
-        arg1 = UnpackBool(arg1Var);
+        flag = UnpackBool(arg1Var);
     } else {
-        arg1 = false;
+        flag = false;
     }
 
     typedef void (*CallbackFn)(void*, unsigned int, long long, unsigned int, bool);
@@ -83,7 +84,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_140a36e50(unsigned* arSelf /* 
     bool ok = true;  // src: GUESS (medium)
     long long baseObj = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf);  // src: GUESS (medium)
     if (baseObj) {
-        cb(arVM, auiStackID, baseObj, arg0, arg1);
+        cb(arVM, auiStackID, baseObj, arg0, flag);
     } else {
         ok = false;
     }

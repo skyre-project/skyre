@@ -196,6 +196,7 @@ void MovementPostUpdateArbiter::LoadGame(PathingStreamLoadGame* arStream /* name
 }
 
 // sub_14121be20  name: MovementPostUpdateArbiter::GetPredictedLocation  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of IMovementQueryDeltas; the LE vtable of the same class and base has the same number of slots (5) and this function there)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14121be20: composes two Euler-angle rotation matrices (a1[12..14] and a1[2..4], via sub_14120e350) and writes the
 // translated/rotated offset vector into a2: a2 = a1[9..11] + (M_a . M_b-weighted terms) * a1[5] * a1[0xf].
 void MovementPostUpdateArbiter::GetPredictedLocation(float* dst /* src: GUESS (low) */) {
@@ -209,19 +210,19 @@ void MovementPostUpdateArbiter::GetPredictedLocation(float* dst /* src: GUESS (l
     MovementUtils_ComputeRotationFromEulerAngles(*(float*)&src->movementState, *(float*)&src->_refCount, ((float*)src)[3], &B);
     float scaleA = ((float*)&src->movementState)[1];  // src: GUESS (medium) scale applied to both outputs
     float scaleB = src->unk3C;  // src: GUESS (medium) second scale applied to both outputs
-    float c0 = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->unk40, c1 = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->unk44, c2 = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->unk48;  // src: GUESS (medium) constant (0,1,0) components
+    float weight = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->unk40, c1 = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->unk44, c2 = ((Struct_14121be20_DAT_1420d4398*)fTweeningMaxPercentSpeedDelta_Pathfinding)->unk48;  // src: GUESS (medium) constant (0,1,0) components
     const float* matA = A.m;  // src: GUESS (medium) rotation matrix A
     const float* matB = B.m;  // src: GUESS (medium) rotation matrix B
-    float termX = (((((matB[1] * matA[0] + matB[4] * matA[1]) + matB[7] * matA[2]) * c1 + ((matB[0] * matA[0] + matB[3] * matA[1]) + matB[6] * matA[2]) * c0) +  // src: GUESS (low)
+    float termX = (((((matB[1] * matA[0] + matB[4] * matA[1]) + matB[7] * matA[2]) * c1 + ((matB[0] * matA[0] + matB[3] * matA[1]) + matB[6] * matA[2]) * weight) +  // src: GUESS (low)
                     ((matB[2] * matA[0] + matB[5] * matA[1]) + matB[8] * matA[2]) * c2) *
                    scaleA) *
                   scaleB;  // src: GUESS (medium) x term of the rotated offset
-    float termY = (((((matA[3] * matB[0] + matA[4] * matB[3]) + matA[5] * matB[6]) * c0 + ((matB[1] * matA[3] + matB[4] * matA[4]) + matB[7] * matA[5]) * c1) +  // src: GUESS (low)
+    float termY = (((((matA[3] * matB[0] + matA[4] * matB[3]) + matA[5] * matB[6]) * weight + ((matB[1] * matA[3] + matB[4] * matA[4]) + matB[7] * matA[5]) * c1) +  // src: GUESS (low)
                     ((matB[2] * matA[3] + matB[5] * matA[4]) + matB[8] * matA[5]) * c2) *
                    scaleA) *
                       scaleB +
                   dst[1];  // src: GUESS (medium) y term, adds original dst[1]
-    dst[2] = (((((matB[1] * matA[6] + matB[4] * matA[7]) + matB[7] * matA[8]) * c1 + ((matA[6] * matB[0] + matA[7] * matB[3]) + matA[8] * matB[6]) * c0) +
+    dst[2] = (((((matB[1] * matA[6] + matB[4] * matA[7]) + matB[7] * matA[8]) * c1 + ((matA[6] * matB[0] + matA[7] * matB[3]) + matA[8] * matB[6]) * weight) +
                ((matB[2] * matA[6] + matB[5] * matA[7]) + matB[8] * matA[8]) * c2) *
               scaleA) *
                  scaleB +

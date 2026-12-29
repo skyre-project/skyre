@@ -33,10 +33,10 @@ extern "C" float AngleSinCosArc_GetAngleLength(void* a1);  // 141244080
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" unsigned char BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(void* tr, void* a2, void* pt, void* out);  // 14120b960
 
-extern "C" unsigned char sub_1412431f0(long long a1, char* ctx /* src: GUESS (low) */, Pt* pt /* src: GUESS (medium) */, Xf* xf /* src: GUESS (medium) */, Opaque_1412431f0_outPt* outPt /* src: GUESS (low) */, float maxSeg /* src: GUESS (low) */) {
+extern "C" unsigned char sub_1412431f0(long long walkState /* src: GUESS (low) */, char* ctx /* src: GUESS (low) */, Pt* pt /* src: GUESS (medium) */, Xf* xf /* src: GUESS (medium) */, Opaque_1412431f0_outPt* outPt /* src: GUESS (low) */, float maxSeg /* src: GUESS (low) */) {
     unsigned char keepGoing = 1;  // src: GUESS (medium) loop flag returned by sub_14120b960
     Frame frame;  // src: GUESS (low) stack-local working copy of the point pair and transform
-    NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor_call(a1, pt, pt->n, ctx, xf);
+    NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor_call(walkState, pt, pt->n, ctx, xf);
     float arcLen = AngleSinCosArc_GetAngleLength(pt);  // src: GUESS (medium) total arc length
     if (arcLen <= maxSeg)
         goto L8;
@@ -69,7 +69,7 @@ extern "C" unsigned char sub_1412431f0(long long a1, char* ctx /* src: GUESS (lo
             frame.t2.f2 = 0;
             keepGoing = BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(&frame.tr, ctx + 4, &frame.pt, &frame.t2);  // src: GUESS (low) step callback, returns continue flag
             if (keepGoing) {
-                NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor_call(a1, &frame.pt.x2, pt->n, ctx, &frame.t2);
+                NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor_call(walkState, &frame.pt.x2, pt->n, ctx, &frame.t2);
                 frame.tr.q = frame.t2.q;
                 frame.tr.w = frame.t2.w;
                 frame.tr.d = frame.t2.d;
@@ -93,6 +93,6 @@ extern "C" unsigned char sub_1412431f0(long long a1, char* ctx /* src: GUESS (lo
         return keepGoing;  // src: GUESS (low) stopped early by callback
     }
 L8:
-    NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor_call(a1, &pt->x2, pt->n, ctx, outPt);
+    NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor_call(walkState, &pt->x2, pt->n, ctx, outPt);
     return keepGoing;  // src: GUESS (low) flag from last callback
 }

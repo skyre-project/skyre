@@ -45,6 +45,7 @@ struct Struct_1401f4280_slot {
 static_assert(sizeof(Struct_1401f4280_slot) == 0x10, "Struct_1401f4280_slot layout");
 }
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1401f4280(clib::BSTScatterTableBody* self) {
     int oldBucketCount = self->capacity;  // src: GUESS (medium)
     unsigned long long* oldEntries = (unsigned long long*)self->entries;  // src: GUESS (medium)
@@ -99,9 +100,9 @@ extern "C" void sub_1401f4280(clib::BSTScatterTableBody* self) {
                             } while (freeSlot == 0);
                             *(int*)&self->free -= 1;
                         }
-                        unsigned h2;  // src: GUESS (low)
-                        BSCRC32_CRC_8Bytes(&h2, *(unsigned long long*)slot);
-                        unsigned long long* home = (unsigned long long*)((Struct_1401f4280_entries_el*)entries)[(unsigned long long)((self->capacity - 1U) & h2)].unk00;  // src: GUESS (low)
+                        unsigned homeHash;  // src: GUESS (low)
+                        BSCRC32_CRC_8Bytes(&homeHash, *(unsigned long long*)slot);
+                        unsigned long long* home = (unsigned long long*)((Struct_1401f4280_entries_el*)entries)[(unsigned long long)((self->capacity - 1U) & homeHash)].unk00;  // src: GUESS (low)
                         if ((unsigned long long*)slot == home) {
                             if (freeSlot == 0) {
                                 *_errno() = 0x16;

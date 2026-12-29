@@ -19,10 +19,10 @@ struct Struct_14105bde0_self {
 };
 static_assert(sizeof(Struct_14105bde0_self) == 0x2A0, "Struct_14105bde0_self layout");
 }
-extern "C" int sub_14105bde0(Struct_14105bde0_self* self, long long a2 /* src: GUESS (low) */) {
+extern "C" int sub_14105bde0(Struct_14105bde0_self* self, long long context /* src: GUESS (low) */) {
     Struct_14105bde0_child* child = (Struct_14105bde0_child*)self->unk298;  // src: GUESS (low)
     int one = 1;  // src: GUESS (medium)
-    int delta = (((int (*)(char*, long long, int, int*, int))child->unk10))((char*)child, a2, 1, &one, 1);  // src: GUESS (medium)
+    int delta = (((int (*)(char*, long long, int, int*, int))child->unk10))((char*)child, context, 1, &one, 1);  // src: GUESS (medium)
     child->unk08 += delta;
     return delta;  // src: GUESS (low)
 }

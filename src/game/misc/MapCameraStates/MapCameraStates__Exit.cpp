@@ -83,12 +83,13 @@ TESCamera* MapCameraStates__Exit::GetHeadingDirection(Struct_140998970* outDirec
 }
 
 // sub_1409988b0  name: MapCameraStates::Exit::Begin  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of TESCameraState; the LE vtable of the class has the same number of slots and this function there; 14 of 14 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void MapCameraStates__Exit::Begin() {
     SKD_FN(1409988b0);
     MapCameraStates__Exit* a = (MapCameraStates__Exit*)this;
-    Struct_1409988b0_t1* t1 = (Struct_1409988b0_t1*)a->camera;
-    char* t2 = t1->unk58;
-    char* t3 = *(char**)(t2);
-    ((void (*)(char*))((const TESCameraState_vtbl*)t3)->Begin)(t2);  // class: GUESS (confidence: medium) (read, not recorded)
+    Struct_1409988b0_t1* cameraOwner = (Struct_1409988b0_t1*)a->camera;
+    char* innerState = cameraOwner->unk58;
+    char* innerStateVtbl = *(char**)(innerState);
+    ((void (*)(char*))((const TESCameraState_vtbl*)innerStateVtbl)->Begin)(innerState);  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }

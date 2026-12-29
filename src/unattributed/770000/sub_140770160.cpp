@@ -38,16 +38,17 @@ struct LockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140770160(BSTEventSource* self /* src: GUESS (high) */, Opaque_140770160_item* item /* src: GUESS (medium) */) {
     unsigned int foundIdx1;  // src: GUESS (medium) index of item in the first array
     unsigned int count1;  // src: GUESS (medium) element count at +0x28 or +0x10
-    unsigned int i1;  // src: GUESS (low) loop index
+    unsigned int registerIndex;  // src: GUESS (low) loop index
     unsigned int foundIdx2;  // src: GUESS (medium) index of item in the +0x10 array
     unsigned int count2;  // src: GUESS (medium) element count at +0x10
-    unsigned int i2;  // src: GUESS (low) loop index
+    unsigned int sinkIndex;  // src: GUESS (low) loop index
     unsigned int foundIdx3;  // src: GUESS (medium) index of item in the +0x30 array
     unsigned int count3;  // src: GUESS (medium) element count at +0x40
-    unsigned int i3;  // src: GUESS (low) loop index
+    unsigned int unregisterIndex;  // src: GUESS (low) loop index
     int moveCount;  // src: GUESS (medium) number of trailing elements to shift
     BSTEventSource* container;  // src: GUESS (medium) array-owner passed to sub_140769940
     if (!item)
@@ -58,12 +59,12 @@ extern "C" void sub_140770160(BSTEventSource* self /* src: GUESS (high) */, Opaq
         container = (BSTEventSource*)&self->pendingRegisters;
         foundIdx1 = 0xFFFFFFFF;
         count1 = self->pendingRegisters.size;
-        i1 = 0;
+        registerIndex = 0;
         if (count1) {
             while (foundIdx1 == 0xFFFFFFFF) {
-                if (((void**)container->sinks.data)[(size_t)i1] == item)
-                    foundIdx1 = i1;
-                if (++i1 >= count1) {
+                if (((void**)container->sinks.data)[(size_t)registerIndex] == item)
+                    foundIdx1 = registerIndex;
+                if (++registerIndex >= count1) {
                     if (foundIdx1 != 0xFFFFFFFF)
                         goto L18;
                     goto L17;
@@ -74,12 +75,12 @@ extern "C" void sub_140770160(BSTEventSource* self /* src: GUESS (high) */, Opaq
     } else {
         foundIdx2 = 0xFFFFFFFF;
         count2 = self->sinks.size;
-        i2 = 0;
+        sinkIndex = 0;
         if (count2) {
             while (foundIdx2 == 0xFFFFFFFF) {
-                if (((void**)self->sinks.data)[(size_t)i2] == item)
-                    foundIdx2 = i2;
-                if (++i2 >= count2) {
+                if (((void**)self->sinks.data)[(size_t)sinkIndex] == item)
+                    foundIdx2 = sinkIndex;
+                if (++sinkIndex >= count2) {
                     if (foundIdx2 != 0xFFFFFFFF)
                         goto L18;
                     goto L16;
@@ -95,12 +96,12 @@ L17:
 L18:
     foundIdx3 = 0xFFFFFFFF;
     count3 = self->pendingUnregisters.size;
-    i3 = 0;
+    unregisterIndex = 0;
     if (count3) {
         while (foundIdx3 == 0xFFFFFFFF) {
-            if (((void**)self->pendingUnregisters.data)[(size_t)i3] == item)
-                foundIdx3 = i3;
-            if (++i3 >= count3) {
+            if (((void**)self->pendingUnregisters.data)[(size_t)unregisterIndex] == item)
+                foundIdx3 = unregisterIndex;
+            if (++unregisterIndex >= count3) {
                 if (foundIdx3 == 0xFFFFFFFF)
                     return;
                 break;

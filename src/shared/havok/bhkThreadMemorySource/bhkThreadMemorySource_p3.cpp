@@ -1136,6 +1136,7 @@ void bhkThreadMemorySource::RemoveFreeBlock(HeapBlock* block /* src: GUESS (high
 }
 
 // sub_1410e3ca0  name: bhkThreadMemorySource::MergeBlocksAdjacentTo  // src: FO4_PDB (bhkThreadMemorySource::MergeBlocksAdjacentTo, obj order: same position between paired neighbours, sim 0.91)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410e3ca0: large-block allocator free-chunk coalesce -- merges chunk a2 with the free chunks before it
 // (back links at +8) and after it (up to the top chunk a1+0x68), unlinking each from its bucket list (a1+0x50) or
 // size tree (sub_140ced5d0); if anything merged, rewrites a2's size word, re-files it via sub_1410e3b80 and
@@ -1143,25 +1144,25 @@ void bhkThreadMemorySource::RemoveFreeBlock(HeapBlock* block /* src: GUESS (high
 unsigned long long* bhkThreadMemorySource::MergeBlocksAdjacentTo(unsigned long long* chunk /* src: GUESS (high) */) {
     SKD_FN(1410e3ca0);
     u64* nextChunk = (u64*)*(unsigned long long*)&((HeapBlock*)chunk)->previous;  // src: GUESS (medium) forward neighbour
-    u64* v3 = chunk;
+    u64* chunkHead = chunk;
     u64 headWord = *chunk;  // src: GUESS (medium) size word with flag bits
     int origSize = headWord;  // src: GUESS (medium) original size
     u64* topChunk = (u64*)this->lastBlock;  // src: GUESS (medium) top chunk
-    u64* afterChunk = (u64*)((char*)v3 + (headWord & 0x1fffffffffffffffULL) + 0x20);  // src: GUESS (medium) chunk after
+    u64* afterChunk = (u64*)((char*)chunkHead + (headWord & 0x1fffffffffffffffULL) + 0x20);  // src: GUESS (medium) chunk after
     u64 flagBit = headWord & 0x2000000000000000ULL;  // src: GUESS (low) flag bit
     int mergedSize = headWord;  // src: GUESS (medium) accumulated size
     if (nextChunk && ((*nextChunk >> 0x3e) & 1)) {
-        ((void (*)(bhkThreadMemorySource* a1, u64* chunk, long long size))bhkThreadMemorySource_RemoveFreeBlock)(this, v3, (long long)(int)headWord);
+        ((void (*)(bhkThreadMemorySource* a1, u64* chunk, long long size))bhkThreadMemorySource_RemoveFreeBlock)(this, chunkHead, (long long)(int)headWord);
         u64 nextWord = *nextChunk;  // src: GUESS (low) size word of next chunk
         do {
             unlinkFree(this, nextChunk, nextWord);
             mergedSize += ((*(unsigned*)nextChunk + 0xf) & 0xfffffff0u) + 0x20;
             flagBit |= *nextChunk & 0x2000000000000000ULL;
-            if (v3 == topChunk)
+            if (chunkHead == topChunk)
                 topChunk = nextChunk;
             else
                 *(u64*)&((HeapBlock*)afterChunk)->previous = (u64)nextChunk;
-            v3 = nextChunk;
+            chunkHead = nextChunk;
             nextChunk = (u64*)*(u64*)&((HeapBlock*)nextChunk)->previous;
             if (!nextChunk)
                 break;
@@ -1172,8 +1173,8 @@ unsigned long long* bhkThreadMemorySource::MergeBlocksAdjacentTo(unsigned long l
     if (afterChunk <= topChunk) {
         u64 scanWord = *afterChunk;  // src: GUESS (low) size word while scanning
         if ((scanWord >> 0x3e) & 1) {
-            if (v3 == chunk) {
-                ((void (*)(bhkThreadMemorySource* a1, u64* chunk, long long size))bhkThreadMemorySource_RemoveFreeBlock)(this, v3, origSize);
+            if (chunkHead == chunk) {
+                ((void (*)(bhkThreadMemorySource* a1, u64* chunk, long long size))bhkThreadMemorySource_RemoveFreeBlock)(this, chunkHead, origSize);
                 scanWord = *afterChunk;
             }
             do {
@@ -1182,9 +1183,9 @@ unsigned long long* bhkThreadMemorySource::MergeBlocksAdjacentTo(unsigned long l
                 mergedSize += ((*(unsigned*)scanChunk + 0xf) & 0xfffffff0u) + 0x20;
                 flagBit |= *scanChunk & 0x2000000000000000ULL;
                 if (scanChunk == topChunk)
-                    topChunk = v3;
+                    topChunk = chunkHead;
                 else
-                    *(u64*)&((HeapBlock*)afterChunk)->previous = (u64)v3;
+                    *(u64*)&((HeapBlock*)afterChunk)->previous = (u64)chunkHead;
                 scanChunk = afterChunk;
                 if (afterChunk > topChunk)
                     break;
@@ -1193,13 +1194,13 @@ unsigned long long* bhkThreadMemorySource::MergeBlocksAdjacentTo(unsigned long l
         }
     }
     if (mergedSize > origSize) {
-        *v3 &= 0xe000000000000000ULL;
-        *v3 |= (u64)(long long)mergedSize | (flagBit & 0x2000000000000000ULL);
-        this->AddFreeBlock(v3, (long long)mergedSize);
+        *chunkHead &= 0xe000000000000000ULL;
+        *chunkHead |= (u64)(long long)mergedSize | (flagBit & 0x2000000000000000ULL);
+        this->AddFreeBlock(chunkHead, (long long)mergedSize);
         *(u64**)&this->lastBlock = topChunk;
         this->allocEnd = (char*)topChunk + (*topChunk & 0x1fffffffffffffffULL) + 0x20;
     }
-    return v3;
+    return chunkHead;
 }
 
 // sub_1410e4100  name: bhkThreadMemorySource::CleanEndBlocks  // src: FO4_PDB (bhkThreadMemorySource::CleanEndBlocks, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.925), agrees with candidate rank 1)

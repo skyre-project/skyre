@@ -69,6 +69,7 @@ __forceinline unsigned int StrLen(const BSStr* s) {
 }
 
 // dst: string being rewritten in place; out: BSStr receiving the expanded token
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1401e1710(BSStr* dst /* src: GUESS (medium) */, BSStr* out /* src: GUESS (medium) */) {
     const char* s = dst->data ? dst->data : str_Empty_19;
     if (!crt_strchr_a97e0(s, '<'))
@@ -229,14 +230,14 @@ extern "C" void sub_1401e1710(BSStr* dst /* src: GUESS (medium) */, BSStr* out /
             }
             if (d) {
                 const char* lt = "<";
-                unsigned int l1 = StrLen(dst);
-                if (d + l1 > lt && d + StrLen(dst) <= lt + addLen) {
+                unsigned int widthBefore = StrLen(dst);
+                if (d + widthBefore > lt && d + StrLen(dst) <= lt + addLen) {
                     unsigned int rem = cap - BSString_GetLength_49ae0(dst);
                     unsigned int off = BSString_GetLength_49ae0(dst);
                     crt_memmove_s_0c1d0(d + off, rem, lt, addLen);
                 } else if (d != lt) {
-                    unsigned int l2 = StrLen(dst);
-                    crt_memcpy_s_0c240(d + l2, (uint16_t)cap - l2, lt, addLen);
+                    unsigned int widthAfter = StrLen(dst);
+                    crt_memcpy_s_0c240(d + widthAfter, (uint16_t)cap - widthAfter, lt, addLen);
                 }
                 dst->data[newLen] = 0;
                 dst->len = (newLen <= 0xFFFF) ? (uint16_t)newLen : 0xFFFF;

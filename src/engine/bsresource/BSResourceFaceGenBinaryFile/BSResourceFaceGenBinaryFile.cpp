@@ -92,14 +92,14 @@ bool BSResourceFaceGenBinaryFile::read(void* buffer /* src: GUESS (medium) */, i
 }
 
 // sub_140427680  name: BSResourceFaceGenBinaryFile::readHeader  // src: LE_MAP (?readHeader@BSResourceFaceGenBinaryFile@@UAE_NPAXII@Z, matched by vtable slot 0x6 of BSResourceFaceGenBinaryFile)
-// sub_140427680: guarded vtable dispatch (+0x40 with a3*a4); on failure, query sub_14010cbc0 + sub_14159f770 and call vtbl+0x50.
-char BSResourceFaceGenBinaryFile::readHeader(unsigned long long a2, int a3, int a4) {
+// sub_140427680: guarded vtable dispatch (+0x40 with itemCount*itemSize); on failure, query sub_14010cbc0 + sub_14159f770 and call vtbl+0x50.
+char BSResourceFaceGenBinaryFile::readHeader(unsigned long long readPosition /* src: GUESS (medium) */, int itemCount /* src: GUESS (medium) */, int itemSize /* src: GUESS (medium) */) {
     SKD_FN(140427680);
     // unk50 is the run-time stream; a null stream means nothing to dispatch on
     if (!this->stream)
         return 0;
     char ok /* src: GUESS (low) */ = ((char (*)(BSResourceFaceGenBinaryFile*, u64, int, unsigned int))(*(const BSResourceFaceGenBinaryFile_vtbl**)(this))->read)(
-        this, a2, 1, a3 * a4);
+        this, readPosition, 1, itemCount * itemSize);
     if (!ok) {
         u64 buf[5];  // src: GUESS (low) scratch out-buffer for sub_14010cbc0
         u64* msg /* src: GUESS (low) */ = std_string_ctor_0cbc0(buf, (u64*)this + 1);

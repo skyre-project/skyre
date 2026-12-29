@@ -760,6 +760,7 @@ unsigned char MapCameraStates__World::PickLand(TESWorldSpace* self, float x /* s
 }
 
 // sub_140998060  name: MapCameraStates::World::Init  // src: LE_MAP (?Init@World@MapCameraStates@@QAEXABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.4, gap 15.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140998060: initializes camera/map bounds polygon and view parameters
 unsigned char MapCameraStates__World::Init(void* viewParams__p) {
     SKD_FN(140998060);
@@ -780,17 +781,17 @@ unsigned char MapCameraStates__World::Init(void* viewParams__p) {
             }
             ((Struct_140998060_self*)this)->unk68 = new Poly();
 
-            Pt2* p1 = new Pt2((float)((int)bounds->minX << 12), (float)((int)bounds->maxY << 12));  // src: GUESS (low)
-            TESRegionPointList_Add(((Struct_140998060_self*)this)->unk68, p1, 0.0f);
+            Pt2* topLeftPoint = new Pt2((float)((int)bounds->minX << 12), (float)((int)bounds->maxY << 12));  // src: GUESS (low)
+            TESRegionPointList_Add(((Struct_140998060_self*)this)->unk68, topLeftPoint, 0.0f);
 
-            Pt2* p2 = new Pt2((float)((int)bounds->minX << 12), (float)((int)bounds->minY << 12));  // src: GUESS (low)
-            TESRegionPointList_Add(((Struct_140998060_self*)this)->unk68, p2, 0.0f);
+            Pt2* bottomLeftPoint = new Pt2((float)((int)bounds->minX << 12), (float)((int)bounds->minY << 12));  // src: GUESS (low)
+            TESRegionPointList_Add(((Struct_140998060_self*)this)->unk68, bottomLeftPoint, 0.0f);
 
-            Pt2* p3 = new Pt2((float)((int)bounds->maxX << 12), (float)((int)bounds->minY << 12));  // src: GUESS (low)
-            TESRegionPointList_Add(((Struct_140998060_self*)this)->unk68, p3, 0.0f);
+            Pt2* bottomRightPoint = new Pt2((float)((int)bounds->maxX << 12), (float)((int)bounds->minY << 12));  // src: GUESS (low)
+            TESRegionPointList_Add(((Struct_140998060_self*)this)->unk68, bottomRightPoint, 0.0f);
 
-            Pt2* p4 = new Pt2((float)((int)bounds->maxX << 12), (float)((int)bounds->maxY << 12));  // src: GUESS (low)
-            TESRegionPointList_Add(((Struct_140998060_self*)this)->unk68, p4, 0.0f);
+            Pt2* topRightPoint = new Pt2((float)((int)bounds->maxX << 12), (float)((int)bounds->maxY << 12));  // src: GUESS (low)
+            TESRegionPointList_Add(((Struct_140998060_self*)this)->unk68, topRightPoint, 0.0f);
         }
         float baseHeight = bounds->f10;  // src: GUESS (low)
         ((Struct_140998060_self*)this)->unk40 = baseHeight;

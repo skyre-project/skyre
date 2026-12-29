@@ -61,7 +61,7 @@ struct GHeapAllocEngine {
     void* pLimHandler;                        // 748  // src: SCALEFORM_SDK +0x748 (old: unk748)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* reallocSysDirect(void* a2__p, char* a3, unsigned long long a4); // sub_1411955e0
+    SKD_METHOD void* reallocSysDirect(void* a2__p, char* oldBlock /* src: GUESS (medium) */, unsigned long long requestedSize /* src: GUESS (medium) */); // sub_1411955e0
 };
 
 static_assert(sizeof(GHeapAllocEngine) == 0x750, "GHeapAllocEngine layout");

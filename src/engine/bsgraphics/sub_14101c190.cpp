@@ -91,6 +91,7 @@ struct Functor {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_14101c190(Struct_14101c190_self* self /* src: GUESS (high) */) {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -130,29 +131,29 @@ extern "C" char* sub_14101c190(Struct_14101c190_self* self /* src: GUESS (high) 
     functor.arr = (char*)sampleArr;
     BSTArrayBase_SetAllocSize(&sampleArr->unk10, &functor, sampleArr->unk08, 4, 0x290);
 
-    float c0 = kFloat_1_copy10;  // src: GUESS (low) sample coordinate constant
-    float c8 = kFloat_2_copy2;  // src: GUESS (low) sample coordinate constant
-    self->unkD4 = HaltonSequence(c8, c0);  // src: GUESS (low)
-    float c7 = kFloat_3_copy2;  // src: GUESS (low) sample coordinate constant
-    self->unkF4 = HaltonSequence(c7, c0);  // src: GUESS (low)
-    self->unkD8 = HaltonSequence(c8, c8);  // src: GUESS (low)
-    self->unkF8 = HaltonSequence(c7, c8);  // src: GUESS (low)
-    self->unkDC = HaltonSequence(c8, c7);  // src: GUESS (low)
-    self->unkFC = HaltonSequence(c7, c7);  // src: GUESS (low)
+    float unit = kFloat_1_copy10;  // src: GUESS (low) sample coordinate constant
+    float baseTwo = kFloat_2_copy2;  // src: GUESS (low) sample coordinate constant
+    self->unkD4 = HaltonSequence(baseTwo, unit);  // src: GUESS (low)
+    float baseThree = kFloat_3_copy2;  // src: GUESS (low) sample coordinate constant
+    self->unkF4 = HaltonSequence(baseThree, unit);  // src: GUESS (low)
+    self->unkD8 = HaltonSequence(baseTwo, baseTwo);  // src: GUESS (low)
+    self->unkF8 = HaltonSequence(baseThree, baseTwo);  // src: GUESS (low)
+    self->unkDC = HaltonSequence(baseTwo, baseThree);  // src: GUESS (low)
+    self->unkFC = HaltonSequence(baseThree, baseThree);  // src: GUESS (low)
     float c = kFloat_4;  // src: GUESS (low) sample coordinate constant
-    self->unkE0 = HaltonSequence(c8, c);  // src: GUESS (low)
-    self->unk100 = HaltonSequence(c7, c);  // src: GUESS (low)
+    self->unkE0 = HaltonSequence(baseTwo, c);  // src: GUESS (low)
+    self->unk100 = HaltonSequence(baseThree, c);  // src: GUESS (low)
     c = kFloat_5_copy2;
-    self->unkE4 = HaltonSequence(c8, c);  // src: GUESS (low)
-    self->unk104 = HaltonSequence(c7, c);  // src: GUESS (low)
+    self->unkE4 = HaltonSequence(baseTwo, c);  // src: GUESS (low)
+    self->unk104 = HaltonSequence(baseThree, c);  // src: GUESS (low)
     c = kFloat_6_copy2;
-    self->unkE8 = HaltonSequence(c8, c);  // src: GUESS (low)
-    self->unk108 = HaltonSequence(c7, c);  // src: GUESS (low)
+    self->unkE8 = HaltonSequence(baseTwo, c);  // src: GUESS (low)
+    self->unk108 = HaltonSequence(baseThree, c);  // src: GUESS (low)
     c = kFloat_7;
-    self->unkEC = HaltonSequence(c8, c);  // src: GUESS (low)
-    self->unk10C = HaltonSequence(c7, c);  // src: GUESS (low)
+    self->unkEC = HaltonSequence(baseTwo, c);  // src: GUESS (low)
+    self->unk10C = HaltonSequence(baseThree, c);  // src: GUESS (low)
     c = kFloat_8;
-    self->unkF0 = HaltonSequence(c8, c);  // src: GUESS (low)
-    self->unk110 = HaltonSequence(c7, c);  // src: GUESS (low)
+    self->unkF0 = HaltonSequence(baseTwo, c);  // src: GUESS (low)
+    self->unk110 = HaltonSequence(baseThree, c);  // src: GUESS (low)
     return (char*)self;  // src: GUESS (low)
 }

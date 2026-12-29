@@ -122,6 +122,7 @@ struct OutVarGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_1409fd810(unsigned long long* outVariant /* src: GUESS (low) (written back to caller as result) */,
                                              void* form /* src: GUESS (medium) (passed to vtbl+0x20 as lookup key) */,
                                              void** vm /* src: GUESS (medium) (type-system object with vtbl, calls at +0xE0/+0xA8/+0x168) */) {
@@ -131,13 +132,13 @@ extern "C" unsigned long long* sub_1409fd810(unsigned long long* outVariant /* s
 
     Struct_1409fd810_resolved* resolved;  // src: GUESS (low) (candidate variant value, 0 means none)
     {
-        Obj56Ptr p18;
-        bool ok = (*(bool (**)(void*, unsigned int, Obj56**))((char*)*vm + 0x50))(vm, 0x12, &p18.p);
-        Obj56* v7 = p18.p;
+        Obj56Ptr typeHolder;
+        bool ok = (*(bool (**)(void*, unsigned int, Obj56**))((char*)*vm + 0x50))(vm, 0x12, &typeHolder.p);
+        Obj56* typeRef = typeHolder.p;
         if (ok) {
             unsigned long long tmp = 0;
-            if (v7) {
-                resolved = (Struct_1409fd810_resolved*)v7;
+            if (typeRef) {
+                resolved = (Struct_1409fd810_resolved*)typeRef;
                 tmp = (unsigned long long)resolved;
             } else {
                 *(unsigned int*)&tmp = 1;
@@ -158,8 +159,8 @@ extern "C" unsigned long long* sub_1409fd810(unsigned long long* outVariant /* s
     RecGuard recGuard{(long long*)&recObj};
 
     void* ctx = (*(void* (**)(void*))((char*)*vm + 0x168))(vm);  // src: GUESS (low) (sub-object of vm)
-    void* v10 = (*(void* (**)(void*, unsigned int, void*))(*(char**)ctx + 0x20))(ctx, 0x12, form);
-    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)v10, (const char*)(resolved->unk08), &recObj)) {
+    void* lookupKey = (*(void* (**)(void*, unsigned int, void*))(*(char**)ctx + 0x20))(ctx, 0x12, form);
+    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)lookupKey, (const char*)(resolved->unk08), &recObj)) {
         if (!(*(bool (**)(void*, unsigned long long, long long*))((char*)*vm + 0xA8))(
                 vm, (unsigned long long)&resolved->unk08, (long long*)&recObj)) {
             goto LABEL_26;
@@ -167,24 +168,24 @@ extern "C" unsigned long long* sub_1409fd810(unsigned long long* outVariant /* s
         if (!recObj)
             return outVariant;  // src: GUESS (low)
 
-        void** v12 = (void**)(*(void* (**)(void*))((char*)*vm + 0x168))(vm);
-        unsigned int v22 = 0;
+        void** resolver = (void**)(*(void* (**)(void*))((char*)*vm + 0x168))(vm);
+        unsigned int typeFlags = 0;
         {
-            Obj56Ptr p19;
-            Obj56* v13 = nullptr;
-            Obj56* v14 = (Obj56*)recObj->unk08;
-            if (v14) {
-                v13 = v14;
-                _InterlockedIncrement(&v14->refCount);
-                p19.p = v14;
+            Obj56Ptr refHolder;
+            Obj56* refObject = nullptr;
+            Obj56* rawRef = (Obj56*)recObj->unk08;
+            if (rawRef) {
+                refObject = rawRef;
+                _InterlockedIncrement(&rawRef->refCount);
+                refHolder.p = rawRef;
             }
             if ((*(bool (**)(void*, char*, unsigned int*))((char*)*vm + 0x68))(
-                    vm, (char*)((Struct_1409fd810_v13*)v13)->unk08, &v22)) {
-                void* v15 = (*(void* (**)(void*, unsigned int, void*))((char*)*v12 + 0x20))(v12, 0x12, form);
-                if ((*(bool (**)(void*, unsigned int, void*))((char*)*v12 + 0x8))(v12, v22, v15) ||
-                    v15 == (*(void* (**)(void*))((char*)*v12 + 0x18))(v12)) {
-                    BSScript__ObjectBindPolicy* v16 = (BSScript__ObjectBindPolicy*)(*(char* (**)(void*))((char*)*vm + 0x178))(vm);
-                    v16->BindObject(&recObj, v15);
+                    vm, (char*)((Struct_1409fd810_v13*)refObject)->unk08, &typeFlags)) {
+                void* formHandle = (*(void* (**)(void*, unsigned int, void*))((char*)*resolver + 0x20))(resolver, 0x12, form);
+                if ((*(bool (**)(void*, unsigned int, void*))((char*)*resolver + 0x8))(resolver, typeFlags, formHandle) ||
+                    formHandle == (*(void* (**)(void*))((char*)*resolver + 0x18))(resolver)) {
+                    BSScript__ObjectBindPolicy* bindPolicy = (BSScript__ObjectBindPolicy*)(*(char* (**)(void*))((char*)*vm + 0x178))(vm);
+                    bindPolicy->BindObject(&recObj, formHandle);
                 }
             }
         }

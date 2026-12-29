@@ -71,7 +71,7 @@ struct BSFaceGenDB__TRI__QueuedHandles {
     SKD_METHOD void* Destruct_140434760(long long unused /* src: GUESS (low) */); // sub_140434760
     SKD_METHOD BSFaceGenDB__TRI__QueuedHandles* Destruct_140434a40(unsigned int flags /* src: GUESS (high) */); // sub_140434a40
     SKD_METHOD long long AddRequest(TESModel* model /* src: GUESS (medium) */, void* arg__p); // sub_140428340
-    SKD_METHOD void* sub_140434934(unsigned int a2);    // sub_140434934
+    SKD_METHOD void* sub_140434934(unsigned int deleteFlags /* src: GUESS (medium) */);    // sub_140434934
     SKD_METHOD void AddTRIEntry(void* slot__p, bool flag /* src: GUESS (high) */, void* name /* src: GUESS (high) */); // sub_14042bf50
 };
 

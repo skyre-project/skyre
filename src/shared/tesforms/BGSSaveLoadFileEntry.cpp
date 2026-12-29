@@ -153,6 +153,7 @@ void BGSSaveLoadFileEntry::PopulateFileEntryData() {
 }
 
 // sub_1406146d0  name: BGSSaveLoadFileEntry::GetOrLoadNode  // src: GUESS (confidence: low) (state byte gates a one-time init that copies a name into a BSFixedString, then returns a ref-counted)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406146d0: state-gated init/dispatch on self (+0x64 state byte), result released via vtable[0](obj,1).
 // Thumbnail: retail +0x88/+0x8b passes rcx = a2 (the caller's texture smart pointer), rdx = the save file stream;
 // the first draft had the two swapped (crash in sub_14061f470 once the save header was readable).
@@ -173,14 +174,14 @@ void BGSSaveLoadFileEntry::GetOrLoadNode(void* outRef__p) {
             *(unsigned char*)&this->loaded = 2;
             obj = (BSSaveDataSystemUtilityFile*)resultGuard.p;
         }
-        int field44 = this->screenshotWidth;  // src: GUESS (low)
+        int screenWidth = this->screenshotWidth;  // src: GUESS (low)
         int field4c = this->screenshotOffset;  // src: GUESS (low)
-        int field48 = this->screenshotHeight;  // src: GUESS (low)
+        int screenHeight = this->screenshotHeight;  // src: GUESS (low)
         // Branch selects the variant by comparing +0x30 against the global threshold.
         if (this->saveVersion < kInt32_10)
-            BGSSaveGameBuffer_ReadScreenshotTexture(outRef, obj, field4c, field44, field48);
+            BGSSaveGameBuffer_ReadScreenshotTexture(outRef, obj, field4c, screenWidth, screenHeight);
         else
-            sub_14061f470(outRef, obj, field4c, field44, field48);
+            sub_14061f470(outRef, obj, field4c, screenWidth, screenHeight);
     }
 }
 

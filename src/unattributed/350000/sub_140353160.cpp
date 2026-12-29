@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_140353160_child) == 0x158, "Struct_140353160_child l
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" void Script_AddPendingDisabledReference(TESObjectREFR* item, char flag);  // 140345830
 
-extern "C" char sub_140353160(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* a7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" char sub_140353160(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* a7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     int pendingCount = 0;  // src: GUESS (medium) out-count from parse call
     int outBuf[5];  // src: GUESS (low) scratch buffer for sub_140302ec0
-    char parseOk = Script_ParseParameters(self, (char*)data, offset, obj, a4, script, ctx, &pendingCount);  // src: GUESS (medium)
+    char parseOk = Script_ParseParameters(self, (char*)data, offset, obj, secondRef, script, ctx, &pendingCount);  // src: GUESS (medium)
     if (parseOk) {
         if (obj) {
             int flags = ((int*)obj)[4];  // src: GUESS (medium) flags word at +0x10

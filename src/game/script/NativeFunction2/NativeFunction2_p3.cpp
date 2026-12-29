@@ -51,6 +51,7 @@ struct ScopedVariant {
 }
 
 // sub_140a22200  name: BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 bool NativeFunction2::MarshallAndDispatch_140a22200(void* unusedArg /* src: GUESS (high) */, void* sink /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* outValue /* src: GUESS (medium) */, char** frameRef /* src: GUESS (low) */) {
     SKD_FN(140a22200);
     (void)unusedArg;
@@ -77,10 +78,10 @@ bool NativeFunction2::MarshallAndDispatch_140a22200(void* unusedArg /* src: GUES
                     BSScript__Object* handle2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(varPtr);  // src: GUESS (low)
                     if (handle2) {
                         void* obj2 = handle2->GetHandle();  // src: GUESS (low)
-                        SkyrimScript__HandlePolicy* vm2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
-                        if (vm2->IsHandleLoaded((uint64_t)obj2)) {
-                            SkyrimScript__HandlePolicy* vm3 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
-                            resultObj = vm3->GetObjectForHandle(0x3D, (uint64_t)obj2);
+                        SkyrimScript__HandlePolicy* handlePolicy = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
+                        if (handlePolicy->IsHandleLoaded((uint64_t)obj2)) {
+                            SkyrimScript__HandlePolicy* policyManager = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
+                            resultObj = policyManager->GetObjectForHandle(0x3D, (uint64_t)obj2);
                         }
                     }
                 }

@@ -574,6 +574,7 @@ extern "C" char* DAT_143242650;
 extern "C" void sub_140669480(char* a1, long long a2, char a3);
 
 // sub_140753580  name: PlayerCharacter::UpdateMouseSprings  // src: FO4_PDB (order: between 140752630 and 140754110; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2244, here 2939)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140753580 -- per-frame update of a held (Z-key / telekinesis) object. Resolve the grabbed reference from the
 // handle at +0x8d8; with no reference, no spring or a spring without a rigid body, or when the process's held
 // weapon (+0xf8 -> sub_140722110) is that body in state 1, drop it (sub_140754110). Otherwise: eye position and
@@ -597,9 +598,9 @@ void PlayerCharacter::UpdateMouseSprings() {
             ok = true;
             bhkCharacterController* held = (bhkCharacterController*)Actor_GetCharController((char*)this);
             if (held) {
-                Struct_140753580_a2* a2 = (Struct_140753580_a2*)*(char**)(Elems((char*)this)[0] + 0x10);
-                Struct_140753580_hk* hk2 = (Struct_140753580_hk*)(a2 ? (char*)a2->unk30 : 0);
-                char* bhk2 = hk2 ? (char*)hk2->unk18 : 0;
+                Struct_140753580_a2* springEntry = (Struct_140753580_a2*)*(char**)(Elems((char*)this)[0] + 0x10);
+                Struct_140753580_hk* rigidBody = (Struct_140753580_hk*)(springEntry ? (char*)springEntry->unk30 : 0);
+                char* bhk2 = rigidBody ? (char*)rigidBody->unk18 : 0;
                 if (sub_141066160((char*)held) == bhk2 && (int)held->supportCount == 1)
                     ok = false;
             }
@@ -900,37 +901,37 @@ void PlayerCharacter::GoToPrison_140759e50(TESFaction* faction, char removeStole
 
     TESFaction* currentPrisonFaction = this->currentPrisonFaction;
     TESObjectREFR* factionJailMarker = currentPrisonFaction->crimeData.factionJailMarker;  // src: GUESS (confidence: low) (read off the code: v12 -> TESObjectREFR)
-    long long v13 = 0;
+    long long jailLocation = 0;
     if (factionJailMarker)
-        v13 = (long long)factionJailMarker->GetCurrentLocation();
+        jailLocation = (long long)factionJailMarker->GetCurrentLocation();
 
     char buffer[40];
     {
-        unsigned h1 = MenuTopicManager_pInstance->speaker;
-        RefGuard g1;
+        unsigned speakerHandle = MenuTopicManager_pInstance->speaker;
+        RefGuard speakerGuard;
         char* out1 = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h1, &out1);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&speakerHandle, &out1);
         int crimeGold = this->GetCrimeGoldValue(faction);  // src: GUESS (confidence: high)
         long long v11_re = ((long long)this->currentPrisonFaction);
-        g1.p = out1;
-        BGSJailEvent_ctor(buffer, g1.p, crimeGold, (TESForm*)v11_re, (BGSLocation*)v13);
+        speakerGuard.p = out1;
+        BGSJailEvent_ctor(buffer, speakerGuard.p, crimeGold, (TESForm*)v11_re, (BGSLocation*)jailLocation);
     }
 
     BGSStoryEventManager* storyEventManager = (BGSStoryEventManager*)BGSStoryEventManager_func();
     storyEventManager->AddEvent_Impl(BGSJailEvent_uiIndex, buffer);
 
     Source* prisonStaticData = (Source*)sub_14076ed90();
-    int v23;
-    BSTEventSource_Event_SendEvent_6c210((BSTEventSource*)prisonStaticData, &v23);
+    int eventPayload;
+    BSTEventSource_Event_SendEvent_6c210((BSTEventSource*)prisonStaticData, &eventPayload);
 
     if (factionJailMarker) {
         typedef unsigned* (*GetHandleFn)(char*);
-        unsigned h2 = *((GetHandleFn)&TESObjectREFR_GetTeleport)((char*)factionJailMarker);
-        RefGuard g2;
+        unsigned markerHandle = *((GetHandleFn)&TESObjectREFR_GetTeleport)((char*)factionJailMarker);
+        RefGuard markerGuard;
         char* out2 = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h2, &out2);
-        g2.p = out2;
-        if (g2.p) {
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&markerHandle, &out2);
+        markerGuard.p = out2;
+        if (markerGuard.p) {
             if (ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*this), (char*)0x200))
                 PlayerControls_pInstance->DoAction(0x3B, 2);
             this->SetSneaking(0);
@@ -971,15 +972,15 @@ void PlayerCharacter::RemoveTemporaryPerk(BGSPerk* perk) {
 }
 
 // sub_14075d060  name: PlayerCharacter::GetNumTints  // src: COMMONLIB (CommonLibSSE-po3)
-// Counts elements in the array at +0xB20 whose +0x10 field equals a2.
-unsigned int PlayerCharacter::GetNumTints(int a2) {
+// Counts elements in the array at +0xB20 whose +0x10 field equals tintType.
+unsigned int PlayerCharacter::GetNumTints(int tintType /* src: GUESS (medium) */) {
     SKD_FN(14075d060);
     unsigned int n = this->tintMasks.size;
     unsigned int count = 0;
     if (n) {
         char** p = (char**)this->tintMasks.data;
         for (unsigned int i = 0; i < n; ++i, ++p) {
-            if (*(int*)(*p + 0x10) == a2)
+            if (*(int*)(*p + 0x10) == tintType)
                 ++count;
         }
     }

@@ -3,8 +3,8 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 extern "C" void* DAT_14369ae18;
-extern "C" __int64 sub_1415e1b80(float* pos /* src: GUESS (medium) */, unsigned int* rec /* src: GUESS (medium) */, float a3 /* src: GUESS (low) */, float a4 /* src: GUESS (low) */, float a5 /* src: GUESS (low) */, float a6 /* src: GUESS (low) */) {
-    float value = a3;  // src: GUESS (low)
+extern "C" __int64 sub_1415e1b80(float* pos /* src: GUESS (medium) */, unsigned int* rec /* src: GUESS (medium) */, float startValue /* src: GUESS (low) */, float heightScale /* src: GUESS (low) */, float a5 /* src: GUESS (low) */, float depthScale /* src: GUESS (low) */) {
+    float value = startValue;  // src: GUESS (low)
     unsigned int recCopy[13];  // src: GUESS (medium) copy of rec, passed to callee
     *(float*)&recCopy[10] = *(float*)&rec[10];
     *(float*)&recCopy[11] = *(float*)&rec[11];
@@ -22,5 +22,5 @@ extern "C" __int64 sub_1415e1b80(float* pos /* src: GUESS (medium) */, unsigned 
     value = *pos;
     void* obj = g_pGRenderer;  // src: GUESS (low) global singleton
     return (*(__int64 (**)(void*, float*, unsigned int*, float, float, float, float))(*(char**)obj + 0x60))(
-        obj, &value, recCopy, 0.0f, a4, 0.0f, a6);
+        obj, &value, recCopy, 0.0f, heightScale, 0.0f, depthScale);
 }

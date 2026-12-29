@@ -12,7 +12,7 @@ struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatBehaviorAttackFromCover {
     SKD_METHOD void Enter();                            // sub_1408d3d20
-    SKD_METHOD void Update(CombatBehaviorThread* a2);   // sub_1408d3e80
+    SKD_METHOD void Update(CombatBehaviorThread* behaviorThread /* src: GUESS (medium) */);   // sub_1408d3e80
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408d41f0
     SKD_METHOD __int64 LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_1408d4230
 

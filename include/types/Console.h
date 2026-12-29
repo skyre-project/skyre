@@ -53,14 +53,14 @@ struct Console : public IMenu {
     SKD_METHOD unsigned int ProcessMessage_1409092d0(UIMessage* message /* src: GUESS (high) */); // sub_1409092d0
     SKD_METHOD long long Accept_140909ad0(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (medium) */); // sub_140909ad0
     SKD_METHOD long long ExecuteCommand();              // sub_140909e00
-    SKD_METHOD long long SetSelectedRef_Impl(int* a2 /* src: GUESS (low) */); // sub_14090b9d0
+    SKD_METHOD long long SetSelectedRef_Impl(int* selectedHandleIn /* src: GUESS (low) */); // sub_14090b9d0
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14090cf00
     SKD_METHOD void CalculateConsolePickRefs();         // sub_14090a930
     SKD_METHOD __int64 ProcessConsoleLog();             // sub_14090bb40
     static SKD_METHOD void ExecuteCommand_140909f90(const char* line /* src: GUESS (high) */, void* a2__p, void* a3__p, unsigned long long a4); // sub_140909f90
     static SKD_METHOD void ExecuteQueuedCommand();      // sub_14090a2d0
     static SKD_METHOD void HideComplete();              // sub_14090a610
-    static SKD_METHOD void SetTargetREFR(unsigned int* a1); // sub_14090a680
+    static SKD_METHOD void SetTargetREFR(unsigned int* refHandle /* src: GUESS (medium) */); // sub_14090a680
     static SKD_METHOD void CreateConsoleMenu();         // sub_14090a8c0
     SKD_METHOD void DisplayRef(void* refSlot__p);       // sub_14090aeb0
     static SKD_METHOD char* InitModifierKeyCodes();     // sub_140909ba0

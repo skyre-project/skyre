@@ -64,65 +64,66 @@ extern "C" void Actor_SetSelectedSpell(Actor* a, unsigned long long b, void* c);
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(TESObjectREFR* a, void* b);  // 14098dea0
 extern "C" void ActorEquipManager_RestoreLastOneHandItem(Struct_1406de5c0* a, void* b, void* c, void* d);  // 1406dd7b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1406de920(Struct_1406de5c0* ctx /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */,
                               TESForm* item /* src: GUESS (medium) */, Struct_1406de920_equipState* equipState /* src: GUESS (low) */) {
     if ((long long*)actor == (long long*)TESObjectREFR_pPlayerRefr && actor->actorState1.lifeState >= 0x10000000u &&
         ((unsigned char)(item->formType - 0x16) < 2 || (unsigned char)(item->formType - 0x29) < 2)) {
         actor->StopAttack();
     }
-    BGSEquipType* plVar4 = BGSEquipType_GetFormAsEquipType(item);
-    BGSEquipSlot* lVar5 = 0;
-    if (plVar4 != 0) lVar5 = (BGSEquipSlot*)plVar4->GetEquipSlot();
+    BGSEquipType* equipType = BGSEquipType_GetFormAsEquipType(item);
+    BGSEquipSlot* equipSlot = 0;
+    if (equipType != 0) equipSlot = (BGSEquipSlot*)equipType->GetEquipSlot();
     long long local_res10 = 0;
-    long long lVar9 = 0;
-    BGSEquipSlot* lVar10 = lVar5;  // src: GUESS (confidence: medium) (read off the code: lVar10 -> BGSEquipSlot)
-    char cVar2 = 0;
-    if (lVar5 != 0) {
-        unsigned int uVar1 = actor->actorState2.weaponState;
-        cVar2 = sub_1406de4c0(ctx, actor, item, lVar5);
-        if (cVar2 == 0 || (lVar10 = (BGSEquipSlot*)equipState->unk10, lVar10 == 0)) {
-            if ((*(unsigned char*)&lVar5->flags & 1) != 0 || ((int)lVar5->parentSlots.size == 0 || ((lVar10 = (BGSEquipSlot*)equipState->unk10) == 0))) {
-                equipState->unk10 = lVar5;
-                lVar10 = lVar5;
+    long long restoredItem = 0;
+    BGSEquipSlot* slotToEquip = equipSlot;  // src: GUESS (confidence: medium) (read off the code: slotToEquip -> BGSEquipSlot)
+    char isHanded = 0;
+    if (equipSlot != 0) {
+        unsigned int weaponStateBefore = actor->actorState2.weaponState;
+        isHanded = sub_1406de4c0(ctx, actor, item, equipSlot);
+        if (isHanded == 0 || (slotToEquip = (BGSEquipSlot*)equipState->unk10, slotToEquip == 0)) {
+            if ((*(unsigned char*)&equipSlot->flags & 1) != 0 || ((int)equipSlot->parentSlots.size == 0 || ((slotToEquip = (BGSEquipSlot*)equipState->unk10) == 0))) {
+                equipState->unk10 = equipSlot;
+                slotToEquip = equipSlot;
             }
         }
         Struct_1406eb1a0* lVar5b = (Struct_1406eb1a0*)actor->currentProcess;
-        cVar2 = BGSEquipSlot_IsHandedSlot(lVar10);
+        isHanded = BGSEquipSlot_IsHandedSlot(slotToEquip);
         if (lVar5b != 0) {
-            TESBoundObject* uVar6 = (TESBoundObject*)AIProcess_GetEquippedLeftHand(lVar5b);
-            TESBoundObject* uVar7 = (TESBoundObject*)AIProcess_GetEquippedRightHand(lVar5b);
-            lVar9 = (long long)equipState->unk20;
-            ((Struct_1406de920_ret*)(moduleTls()))->unk680 = (char*)lVar10;  // retail: the slot being equipped, read by sub_1406df300
-            ActorEquipManager_UnequipSlot(ctx, actor, lVar10, lVar9);
-            AIProcess_SetEquippedItem(lVar5b, item, lVar10);
+            TESBoundObject* leftItem = (TESBoundObject*)AIProcess_GetEquippedLeftHand(lVar5b);
+            TESBoundObject* rightItem = (TESBoundObject*)AIProcess_GetEquippedRightHand(lVar5b);
+            restoredItem = (long long)equipState->unk20;
+            ((Struct_1406de920_ret*)(moduleTls()))->unk680 = (char*)slotToEquip;  // retail: the slot being equipped, read by sub_1406df300
+            ActorEquipManager_UnequipSlot(ctx, actor, slotToEquip, restoredItem);
+            AIProcess_SetEquippedItem(lVar5b, item, slotToEquip);
             if ((long long*)actor == (long long*)TESObjectREFR_pPlayerRefr) {
-                if (cVar2 == 0) {
-                    lVar9 = 0;
+                if (isHanded == 0) {
+                    restoredItem = 0;
                     goto LAB_1406deb73;
                 }
-                BGSEquipSlot* uVar8 = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
-                char cVar3 = lVar10->CheckForSlotConflict(uVar8);
-                if (cVar3 != 0) {
-                    uVar8 = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();
-                    cVar3 = lVar10->CheckForSlotConflict(uVar8);
-                    if (cVar3 != 0) {
-                        PlayerCharacter_SetLastOneHandItem(g_pPlayer, 0, uVar6);
-                        PlayerCharacter_SetLastOneHandItem(g_pPlayer, 1, uVar7);
+                BGSEquipSlot* handSlot = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
+                char hasConflict = slotToEquip->CheckForSlotConflict(handSlot);
+                if (hasConflict != 0) {
+                    handSlot = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();
+                    hasConflict = slotToEquip->CheckForSlotConflict(handSlot);
+                    if (hasConflict != 0) {
+                        PlayerCharacter_SetLastOneHandItem(g_pPlayer, 0, leftItem);
+                        PlayerCharacter_SetLastOneHandItem(g_pPlayer, 1, rightItem);
                         goto LAB_1406dead8;
                     }
                 }
                 PlayerCharacter* uVar6b = g_pPlayer;
                 char* lVar5c = (char*)BGSEquipSlot_GetLeftHandSlot();
-                local_res10 = PlayerCharacter_GetLastOneHandItem(uVar6b, (char*)lVar10 == lVar5c);
+                local_res10 = PlayerCharacter_GetLastOneHandItem(uVar6b, (char*)slotToEquip == lVar5c);
                 PlayerCharacter_SetLastOneHandItem(g_pPlayer, 0, 0);
                 PlayerCharacter_SetLastOneHandItem(g_pPlayer, 1, 0);
             }
         }
     LAB_1406dead8:
-        lVar9 = local_res10;
-        if (cVar2 != 0) {
-            Actor_StoreReplacedItemType(actor, lVar10);
-            if (((uVar1 & 0xe0) < 0x60) && ((actor->actorState2.weaponState) & 0xe0) != 0x40) {
+        restoredItem = local_res10;
+        if (isHanded != 0) {
+            Actor_StoreReplacedItemType(actor, slotToEquip);
+            if (((weaponStateBefore & 0xe0) < 0x60) && ((actor->actorState2.weaponState) & 0xe0) != 0x40) {
                 ((void (*)(void*, int))(*(const Actor_vtbl**)actor)->OnItemEquipped)(actor, 0);
             } else {
                 ((void (*)(void*, int))(*(const Actor_vtbl**)actor)->OnItemEquipped)(actor, 1);
@@ -137,13 +138,13 @@ LAB_1406deb73:
         else
             Actor_QueueEquipObject(actor, (char*)item, equipState);
         if (item->formType == FormType::kScroll && equipState->unk10 != nullptr) {
-            BGSEquipSlot* uVar6 = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();  // src: GUESS (confidence: medium) (read off the code: uVar6 -> BGSEquipSlot)
-            char cVar2b = BGSEquipSlot_CheckForSlotConflict(equipState->unk10, uVar6);
+            BGSEquipSlot* handSlot = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();  // src: GUESS (confidence: medium) (read off the code: handSlot -> BGSEquipSlot)
+            char cVar2b = BGSEquipSlot_CheckForSlotConflict(equipState->unk10, handSlot);
             u64 sel;
             bool skip = false;
             if (cVar2b == 0) {
-                uVar6 = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();
-                cVar2b = BGSEquipSlot_CheckForSlotConflict(equipState->unk10, uVar6);
+                handSlot = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();
+                cVar2b = BGSEquipSlot_CheckForSlotConflict(equipState->unk10, handSlot);
                 if (cVar2b == 0) skip = true;
                 sel = 1;
             } else {
@@ -155,10 +156,10 @@ LAB_1406deb73:
     }
     char cVar2c = ctx->unk01;
     ((Struct_1406de920_ret*)(moduleTls()))->unk680 = 0;
-    if (cVar2c != 0 && lVar9 != 0 && lVar10 != 0) {
+    if (cVar2c != 0 && restoredItem != 0 && slotToEquip != 0) {
         BGSEquipSlot* lVar5d = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
-        void* uVar6 = (lVar10 == lVar5d) ? BGSEquipSlot_GetRightHandSlot() : BGSEquipSlot_GetLeftHandSlot();
-        ActorEquipManager_RestoreLastOneHandItem(ctx, actor, (void*)lVar9, uVar6);
+        void* otherHandSlot = (slotToEquip == lVar5d) ? BGSEquipSlot_GetRightHandSlot() : BGSEquipSlot_GetLeftHandSlot();
+        ActorEquipManager_RestoreLastOneHandItem(ctx, actor, (void*)restoredItem, otherHandSlot);
     }
     Actor_ClearProcessFlag8(actor);
 }

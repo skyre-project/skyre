@@ -291,6 +291,7 @@ __forceinline void PushSmallPoint(char* path, void* loc) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** path) {
     bool result = false;
     Struct_1404ff050_target* target = nullptr;
@@ -420,11 +421,11 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
             float ey = e->unk0C, ex = e->unk08, ez = e->unk10;
             float y = ey * cs - ex * sn;
             float x = ex * cs + ey * sn;
-            Struct_1404ff050_b2* b2 = self->unk00;
+            Struct_1404ff050_b2* requestState = self->unk00;
             float to[3];
-            to[0] = b2->unk12C - x;
-            to[1] = b2->unk130 - y;
-            to[2] = b2->unk134 - ez;
+            to[0] = requestState->unk12C - x;
+            to[1] = requestState->unk130 - y;
+            to[2] = requestState->unk134 - ez;
             bool ok;
             if (i < cands.size - 1) {
                 float len = Sqrt(x * x + y * y + ez * ez);
@@ -442,15 +443,15 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
                 float d = radius;
                 float az = Abs(nz);
                 if (az > 0.0001f) d = (radius + radius) / az;
-                char* nip = (char*)b2;
-                BuilderAddRef((char*)b2);
+                char* nip = (char*)requestState;
+                BuilderAddRef((char*)requestState);
                 Struct_1404ff050_b2* c = self->unk00;
                 float from[3];
                 from[0] = c->unk12C - nx * d;
                 from[1] = c->unk130 - ny * d;
                 from[2] = c->unk134 - nz * d;
                 ok = PathBuilderFlight_ValidateVector(&nip, to, from, radius);
-                BuilderRelease((char*)b2);
+                BuilderRelease((char*)requestState);
             } else {
                 ok = true;
             }
@@ -495,11 +496,11 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
                     }
                     BSTArray_Add_f9830(*path, &self->unk00->unk10, (float*)NiPoint3_ZERO);
                     for (unsigned j = 0; j < pts.size; ++j) {
-                        LocInfo t1;
+                        LocInfo pointLocation;
                         char* space = BSPathingLocation_GetCell(&self->unk00->unk10);
-                        void* loc = BSPathingLocation_ctor_b6810(&t1, pts.data + (unsigned long long)j * 0xc, space);
+                        void* loc = BSPathingLocation_ctor_b6810(&pointLocation, pts.data + (unsigned long long)j * 0xc, space);
                         PushHeapPoint((char*)*path, loc);
-                        BSPathingLocation_dtor_b6ab0(&t1);
+                        BSPathingLocation_dtor_b6ab0(&pointLocation);
                     }
                     PushHeapPoint((char*)*path, &self->unk00->unk58);
                     if (pts.data) {
@@ -508,14 +509,14 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
                     }
                     BSTArrayBase_dtor_e0ca0(&pts.size);
                 }
-                Struct_1404ff050_b2* b3 = self->unk00;
-                if ((to[0] == b3->unk58 && to[1] == b3->unk5C && to[2] == b3->unk60) ||
+                Struct_1404ff050_b2* currentState = self->unk00;
+                if ((to[0] == currentState->unk58 && to[1] == currentState->unk5C && to[2] == currentState->unk60) ||
                     i == cands.size - 1) {
                     if ((unsigned)mode <= 1) {
-                        char* nip = (char*)b3;
-                        BuilderAddRef((char*)b3);
+                        char* nip = (char*)currentState;
+                        BuilderAddRef((char*)currentState);
                         PathBuilderFlight_PadSolution(&nip, (char**)path, radius);
-                        BuilderRelease((char*)b3);
+                        BuilderRelease((char*)currentState);
                     }
                     self->unk00->unk108 = (char*)e->unk00;
                     *(float*)((char*)self->unk00 + 0x110) = e->unk28;

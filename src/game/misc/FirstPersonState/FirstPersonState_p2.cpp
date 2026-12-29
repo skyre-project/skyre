@@ -50,14 +50,14 @@ extern "C" char DAT_1421a4280[];
 extern "C" char DAT_143255ab8[];
 
 // sub_1408f5370  name: FirstPersonState::InitializeNodes  // src: GUESS (confidence: medium) (looks up two named child nodes on the root, stores them in self, resets camera local transform from )
-// sub_1408f5370: caches two vtable lookups on a2, then fills a1's 0x48..0x6C block from constants.
-unsigned long long FirstPersonState::InitializeNodes(NiAVObject* a2) {
+// sub_1408f5370: caches two vtable lookups on sourceNode, then fills a1's 0x48..0x6C block from constants.
+unsigned long long FirstPersonState::InitializeNodes(NiAVObject* sourceNode /* src: GUESS (medium) */) {
     SKD_FN(1408f5370);
     // FixedStrings singleton; the 0x1E0 / 0x290 offsets select name strings
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium)
-    this->firstPersonCameraObj = a2->GetObjectByName(&fixedStrings->camera1st);
+    this->firstPersonCameraObj = sourceNode->GetObjectByName(&fixedStrings->camera1st);
     FixedStrings* fixedStrings2 = FixedStrings_GetSingleton();  // src: GUESS (medium)
-    unsigned long long fovControlValue = (unsigned long long)a2->GetObjectByName(&fixedStrings2->cameraControl);  // src: GUESS (low)
+    unsigned long long fovControlValue = (unsigned long long)sourceNode->GetObjectByName(&fixedStrings2->cameraControl);  // src: GUESS (low)
     if (fovControlValue)
         fovControlValue = (unsigned long long)((NiObject*)fovControlValue)->AsNode();
     NiAVObject* cameraObj = this->firstPersonCameraObj;  // src: GUESS (medium)

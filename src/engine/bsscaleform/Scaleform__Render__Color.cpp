@@ -18,6 +18,7 @@ extern "C" double crt_tan(double);
 extern "C" double crt_sqrt(double);
 
 // sub_140e74cc0  name: Scaleform::Render::Color::Blend  // src: FO4_PDB (?Blend@Color@Render@Scaleform@@SA?AV123@V123@0M@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 7.2 above the next one)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140e74cc0: linearly interpolate 4-byte color (indices 2, 1, 0, 3) with 0.5f rounding
 // static
 uint8_t* Scaleform__Render__Color::Blend(void* out__p, void* a__p, void* b__p, float t) {
@@ -25,17 +26,17 @@ uint8_t* Scaleform__Render__Color::Blend(void* out__p, void* a__p, void* b__p, f
     Struct_140e74cc0_a* out = (Struct_140e74cc0_a*)out__p;
     const Struct_140e74cc0_a* a = (const Struct_140e74cc0_a*)a__p;
     const Struct_140e74cc0_a* b = (const Struct_140e74cc0_a*)b__p;
-    float a2 = (float)(const uint8_t)a->unk02;
-    out->unk02 = (uint8_t)(int)(((float)(const uint8_t)b->unk02 - a2) * t + a2 + 0.5f);
+    float channelC = (float)(const uint8_t)a->unk02;
+    out->unk02 = (uint8_t)(int)(((float)(const uint8_t)b->unk02 - channelC) * t + channelC + 0.5f);
 
-    float a1 = (float)(const uint8_t)a->unk01;
-    out->unk01 = (uint8_t)(int)(((float)(const uint8_t)b->unk01 - a1) * t + a1 + 0.5f);
+    float channelB = (float)(const uint8_t)a->unk01;
+    out->unk01 = (uint8_t)(int)(((float)(const uint8_t)b->unk01 - channelB) * t + channelB + 0.5f);
 
-    float a0 = (float)(const uint8_t)a->unk00;
-    out->unk00 = (uint8_t)(int)(((float)(const uint8_t)b->unk00 - a0) * t + a0 + 0.5f);
+    float channelA = (float)(const uint8_t)a->unk00;
+    out->unk00 = (uint8_t)(int)(((float)(const uint8_t)b->unk00 - channelA) * t + channelA + 0.5f);
 
-    float a3 = (float)(const uint8_t)a->unk03;
-    out->unk03 = (uint8_t)(int)(((float)(const uint8_t)b->unk03 - a3) * t + a3 + 0.5f);
+    float channelD = (float)(const uint8_t)a->unk03;
+    out->unk03 = (uint8_t)(int)(((float)(const uint8_t)b->unk03 - channelD) * t + channelD + 0.5f);
 
     return (uint8_t*)out;
 }

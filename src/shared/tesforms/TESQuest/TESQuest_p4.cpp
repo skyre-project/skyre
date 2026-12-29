@@ -402,15 +402,15 @@ unsigned char TESQuest::GetAllMatchingInfos(Struct_1403d90a0* msg /* src: GUESS 
 }
 
 // sub_1403cff90  name: TESQuest::GetObjective  // src: FO4_PDB (TESQuest::GetObjective, confidence: high; stands at the same place in 9 paired functions; 6 neighbours of the same source file paired; size 0.53; callees same 0, other 0)
-// sub_1403cff90: find list entry at +0xF8 whose item (+0x1C) matches a2
-void* TESQuest::GetObjectiveByIndex(int a2) {
+// sub_1403cff90: find list entry at +0xF8 whose item (+0x1C) matches searchIndex
+void* TESQuest::GetObjectiveByIndex(int searchIndex /* src: GUESS (high) */) {
     SKD_FN(1403cff90);
     for (ListNode* node = reinterpret_cast<ListNode*>((char*)&this->objectives); node;) {
         ListNode* next = node->next;
         if (!next && !node->item)
             break;
         ListItem* item = node->item;
-        if (item && item->key == a2)
+        if (item && item->key == searchIndex)
             return item;
         node = next;
     }
@@ -418,23 +418,24 @@ void* TESQuest::GetObjectiveByIndex(int a2) {
 }
 
 // sub_1401c85c0  name: TESQuest::QRunning  // src: FO4_PDB (order: between 1401c8500 and 1401ca460; same size, bytes alike, no other candidate close; FO4 size 39, here 39)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1401c85c0: checks flags at +0xDC (bit 0 set, bit 7 clear) and null pointer at +0x248
 bool TESQuest::QRunning() {
     SKD_FN(1401c85c0);
-    const Struct_1401c85c0_a1* a1 = (const Struct_1401c85c0_a1*)this;
-    if (((const uint8_t)a1->unkDC & 1) != 0 && !test_bit7((const char*)a1) && (const uint64_t)a1->unk248 == 0) {
+    const Struct_1401c85c0_a1* questRec = (const Struct_1401c85c0_a1*)this;
+    if (((const uint8_t)questRec->unkDC & 1) != 0 && !test_bit7((const char*)questRec) && (const uint64_t)questRec->unk248 == 0) {
         return true;
     }
     return false;
 }
 
 // sub_1403d1b00  name: TESQuest::FindEntryByKey16  // src: GUESS (confidence: low) (walks the embedded linked list at +0xE8 and returns the item whose leading uint16 matches the key)
-// Searches embedded list at +0xE8 for an entry matching the 16-bit key a2.
-void* TESQuest::FindEntryByKey16(uint16_t a2) {
+// Searches embedded list at +0xE8 for an entry matching the 16-bit key searchId.
+void* TESQuest::FindEntryByKey16(uint16_t searchId /* src: GUESS (high) */) {
     SKD_FN(1403d1b00);
     for (ListNode_1403d1b00* node = (ListNode_1403d1b00*)&this->executedStages; node; node = node->next) {
         uint16_t* item = node->item;
-        if (item && *item == a2) {
+        if (item && *item == searchId) {
             return item;
         }
     }

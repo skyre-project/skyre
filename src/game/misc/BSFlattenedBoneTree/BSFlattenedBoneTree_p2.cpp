@@ -343,6 +343,7 @@ struct Handle141536850 {
 }
 
 // sub_140ef4030  name: BSFlattenedBoneTree::CopyMembers  // src: FO4_PDB (?CopyMembers@BSFlattenedBoneTree@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ef4030: clones an object's 0x80-stride element array, scatter table, and remaps cloned element pointers.
 void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* dst /* src: GUESS (medium) */, Opaque_140ef4030_ctx* ctx /* src: GUESS (medium) */) {
     SKD_FN(140ef4030);
@@ -432,8 +433,8 @@ void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* dst /* src: GUESS (me
             d->ptr = s->ptr;
             BSFixedString_assign_b11e0(&d->str, &s->str);
 
-            Elem* d2 = (Elem*)(*(char**)&dst->boneEntries + off);
-            uint64_t key = (uint64_t)d2->ptr;
+            Elem* destElement = (Elem*)(*(char**)&dst->boneEntries + off);
+            uint64_t key = (uint64_t)destElement->ptr;
             if (key) {
                 uint64_t mapped = 0;
                 BSCRC32_CRC_8Bytes(&tmpHash, key);
@@ -723,13 +724,14 @@ bool BSFlattenedBoneTree::GetBoneByName(BSFlattenedBoneTree* self /* src: GUESS 
 }
 
 // sub_141536850  name: BSFlattenedBoneTree::GetBoneWorldTranslate  // src: LE_MAP (?GetBoneWorldTranslate@BSFlattenedBoneTree@@QBEABVNiPoint3@@H@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.2, 2.4 above the next one)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141536850: returns an interior pointer (+0xA0 or entry +0x58) from an indexed 0x80-stride table, or &DAT_14331c458 if null.
 void* BSFlattenedBoneTree::GetBoneWorldTranslate() {
     SKD_FN(141536850);
-    Handle141536850* a1 = (Handle141536850*)this;
-    Owner141536850* owner = a1->owner;
+    Handle141536850* boneHandle = (Handle141536850*)this;
+    Owner141536850* owner = boneHandle->owner;
     if (owner) {
-        int idx = a1->index;
+        int idx = boneHandle->index;
         if (idx >= 0) {
             Entry141536850* entry = &owner->entries[idx];
             if (entry->target)

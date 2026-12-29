@@ -231,10 +231,10 @@ BGSSkillPerkTreeNode* BGSSkillPerkTreeNode::Construct(int id /* src: GUESS (medi
 
 // sub_140446e50  name: BGSSkillPerkTreeNode::~BGSSkillPerkTreeNode  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSSkillPerkTreeNode() = default)
 // sub_140446e50: unconditional base call, then optional sized free (size 0x68) of `this`; returns this.
-BGSSkillPerkTreeNode* BGSSkillPerkTreeNode::DeletingDtor(unsigned int a2) {
+BGSSkillPerkTreeNode* BGSSkillPerkTreeNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140446e50);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x68);
     return this;
 }

@@ -292,6 +292,7 @@ void BGSMaterialObject::ClearData() {
 }
 
 // sub_1403212d0  name: BGSMaterialObject::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403212d0 -- subrecord loader of a form (self = form, mod = load buffer) under alloc tag 0x65: base
 // loader, then per subrecord: EDID, VMAD, OBND, MODL/MODT (+0x20), DATA (sub_140321a50 into +0x50) and DNAM
 // (the raw payload is copied into a heap block and appended as {block, size} to the 16-byte-element array at
@@ -341,14 +342,14 @@ bool BGSMaterialObject::Load(TESFile* mod /* src: GUESS (high) */) {
             this->LoadVMData(mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned s2 = *tagp;  // src: GUESS (medium)
+            unsigned prevTag = *tagp;  // src: GUESS (medium)
             *tagp = 0x65;
             unsigned long long buf;  // src: GUESS (medium)
             MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
             mod->ReadData((void*)buf, 0x200);
             this->SetFormEditorID((const char*)buf);
             MemoryManager_AutoScrapBuffer_dtor(&buf);
-            *tagp = s2;
+            *tagp = prevTag;
             break;
         }
         default:

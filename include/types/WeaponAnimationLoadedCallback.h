@@ -38,7 +38,7 @@ struct WeaponAnimationLoadedCallback : public IAnimationSetCallbackFunctor, publ
     void* unk20;                              // 20
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DoAnimationSetLoadedCallback(Opaque_1407342c0_ctx* ctx /* src: GUESS (low) */, clib::BSTArray<void>* a3); // sub_1407342c0
+    SKD_METHOD long long DoAnimationSetLoadedCallback(Opaque_1407342c0_ctx* ctx /* src: GUESS (low) */, clib::BSTArray<void>* resultArray /* src: GUESS (low) */); // sub_1407342c0
     SKD_METHOD WeaponAnimationLoadedCallback* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);         // sub_140735a50
     SKD_METHOD WeaponAnimationLoadedCallback* Construct_140734270(AIProcess* aiProcess, Actor* actor, void* a4__p); // sub_140734270
 };

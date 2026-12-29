@@ -56,17 +56,18 @@ struct Walk {
 };
 }
 
-extern "C" unsigned long long sub_14120d640(Struct_14120d640_a1* a1, Rec* a2, float* a3, Struct_14120d640_a4* a4, Rec* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_14120d640(Struct_14120d640_a1* walkContext /* src: GUESS (medium) */, Rec* startLoc /* src: GUESS (medium) */, float* startPos /* src: GUESS (medium) */, Struct_14120d640_a4* dirVec /* src: GUESS (medium) */, Rec* outLoc /* src: GUESS (medium) */) {
     unsigned char res = 0;
-    float ang = (a4->unk10 != 0) ? -0.2617993950843811f : 0.2617993950843811f;
+    float ang = (dirVec->unk10 != 0) ? -0.2617993950843811f : 0.2617993950843811f;
     __m128 sc = sincosf_a8050(ang);
     float sn = _mm_cvtss_f32(sc);
     float cs = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
-    float dx = ((float*)a4)[0];
-    float dy = ((float*)a4)[1];
-    float x13 = a3[0];
-    float x14 = a3[1];
-    float x15 = a3[2];
+    float dx = ((float*)dirVec)[0];
+    float dy = ((float*)dirVec)[1];
+    float curX = startPos[0];
+    float curY = startPos[1];
+    float curZ = startPos[2];
     Rec R;
     Rec L;
     R.q = 0;
@@ -76,69 +77,69 @@ extern "C" unsigned long long sub_14120d640(Struct_14120d640_a1* a1, Rec* a2, fl
     R.x = 0.0f;
     R.y = 0.0f;
     R.z = 0.0f;
-    L.q = a2->q;
-    L.w = a2->w;
+    L.q = startLoc->q;
+    L.w = startLoc->w;
     float ndx = dx * cs - dy * sn;
     float ndy = dy * cs + dx * sn;
     dx = ndx;
     dy = ndy;
-    float t = a3[3];
+    float t = startPos[3];
     float to[3];
-    to[0] = dx * t + x13;
-    to[1] = dy * t + x14;
-    L.x = a2->x;
-    L.y = a2->y;
-    L.z = a2->z;
+    to[0] = dx * t + curX;
+    to[1] = dy * t + curY;
+    L.x = startLoc->x;
+    L.y = startLoc->y;
+    L.z = startLoc->z;
     float thr2 = 0.009999999776482582f * 0.009999999776482582f;
     unsigned n = 0;
     s64 outq;
     unsigned char fl[3];
     Walk W;
     for (;;) {
-        to[2] = x15;
+        to[2] = curZ;
         for (;;) {
-            float* P = (float*)a4;
-            float* Qv = (float*)a4 + 2;
-            if (a4->unk10 != 0) {
-                P = (float*)a4 + 2;
-                Qv = (float*)a4;
+            float* P = (float*)dirVec;
+            float* Qv = (float*)dirVec + 2;
+            if (dirVec->unk10 != 0) {
+                P = (float*)dirVec + 2;
+                Qv = (float*)dirVec;
             }
-            float p1 = P[1], p0 = P[0];
-            float q1 = Qv[1], q0 = Qv[0];
-            float v31 = p0 * q1 - p1 * q0;
-            float v32 = p0 * dy - p1 * dx;
-            int v29 = 3;
-            if (v32 >= 0.0f)
-                v29 = 0;
-            float v35 = p0 * q0 + p1 * q1;
-            float dot = p0 * dx + p1 * dy;
-            int v34 = v29 ^ 1;
+            float pointY = P[1], p0 = P[0];
+            float otherY = Qv[1], otherX = Qv[0];
+            float crossPQ = p0 * otherY - pointY * otherX;
+            float crossPDir = p0 * dy - pointY * dx;
+            int quadrantP = 3;
+            if (crossPDir >= 0.0f)
+                quadrantP = 0;
+            float dotPQ = p0 * otherX + pointY * otherY;
+            float dot = p0 * dx + pointY * dy;
+            int sideP = quadrantP ^ 1;
             if (dot >= 0.0f)
-                v34 = v29;
-            int v36 = 3;
-            if (v31 >= 0.0f)
-                v36 = 0;
-            int v37 = v36 ^ 1;
-            if (v35 >= 0.0f)
-                v37 = v36;
+                sideP = quadrantP;
+            int quadrantQ = 3;
+            if (crossPQ >= 0.0f)
+                quadrantQ = 0;
+            int sideQ = quadrantQ ^ 1;
+            if (dotPQ >= 0.0f)
+                sideQ = quadrantQ;
             bool body;
-            if (v34 < v37) {
+            if (sideP < sideQ) {
                 body = true;
-            } else if (v34 != v37) {
+            } else if (sideP != sideQ) {
                 body = false;
-            } else if (v34 == 0 || v34 == 3) {
-                body = !(v32 > v31);
-            } else if ((unsigned)(v34 - 1) > 1) {
+            } else if (sideP == 0 || sideP == 3) {
+                body = !(crossPDir > crossPQ);
+            } else if ((unsigned)(sideP - 1) > 1) {
                 body = false;
             } else {
-                body = !(v32 < v31 || v32 != v32 || v31 != v31);
+                body = !(crossPDir < crossPQ || crossPDir != crossPDir || crossPQ != crossPQ);
             }
             if (!body)
                 goto exitLoop;
             if (n >= 0x18)
                 goto limit;
             {
-                Struct_14120d640_walker* walker = (Struct_14120d640_walker*)a1->unk00;
+                Struct_14120d640_walker* walker = (Struct_14120d640_walker*)walkContext->unk00;
                 W.q = &L;
                 L.d = 0xFFFFFFFFu;
                 W.p = to;
@@ -152,21 +153,21 @@ extern "C" unsigned long long sub_14120d640(Struct_14120d640_a1* a1, Rec* a2, fl
             hitZ = R.z;
             if (!ok) {
                 n = 0x18;
-                a5->q = R.q;
-                a5->w = R.w;
-                a5->d = R.d;
-                a5->x = hitX;
-                a5->y = hitY;
-                a5->z = hitZ;
+                outLoc->q = R.q;
+                outLoc->w = R.w;
+                outLoc->d = R.d;
+                outLoc->x = hitX;
+                outLoc->y = hitY;
+                outLoc->z = hitZ;
                 continue;
             }
             float ex = to[0] - hitX;
             float ey = to[1] - hitY;
             float ez = to[2] - hitZ;
             if ((ey * ey + ex * ex) > thr2) {
-                x13 += ex;
-                x14 += ey;
-                x15 += ez;
+                curX += ex;
+                curY += ey;
+                curZ += ez;
             }
             ++n;
             L.q = R.q;
@@ -180,22 +181,22 @@ extern "C" unsigned long long sub_14120d640(Struct_14120d640_a1* a1, Rec* a2, fl
                 float ny = dx * sn + dy * cs;
                 dx = nx;
                 dy = ny;
-                to[0] = nx * t + x13;
-                to[1] = ny * t + x14;
+                to[0] = nx * t + curX;
+                to[1] = ny * t + curY;
             }
             break;
         }
     }
 exitLoop:
     if (n != 0x18) {
-        float to2[3];
-        Struct_14120d640_walker* walker = (Struct_14120d640_walker*)a1->unk00;
+        float finalTarget[3];
+        Struct_14120d640_walker* walker = (Struct_14120d640_walker*)walkContext->unk00;
         W.q = &L;
-        to2[2] = x15;
-        to2[0] = t * ((float*)a4)[2] + x13;
+        finalTarget[2] = curZ;
+        finalTarget[0] = t * ((float*)dirVec)[2] + curX;
         L.d = 0xFFFFFFFFu;
-        to2[1] = t * ((float*)a4)[3] + x14;
-        W.p = to2;
+        finalTarget[1] = t * ((float*)dirVec)[3] + curY;
+        W.p = finalTarget;
         fl[0] = walker->unk04;
         fl[1] = walker->unk05;
         fl[2] = walker->unk06;
@@ -203,20 +204,20 @@ exitLoop:
         hitX = R.x;
         hitY = R.y;
         hitZ = R.z;
-        a5->q = R.q;
-        a5->w = R.w;
-        a5->d = R.d;
+        outLoc->q = R.q;
+        outLoc->w = R.w;
+        outLoc->d = R.d;
     } else {
         goto limit;
     }
     goto finish;
 limit:
-    a5->q = R.q;
-    a5->w = R.w;
-    a5->d = R.d;
+    outLoc->q = R.q;
+    outLoc->w = R.w;
+    outLoc->d = R.d;
 finish:
-    a5->x = hitX;
-    a5->y = hitY;
-    a5->z = hitZ;
+    outLoc->x = hitX;
+    outLoc->y = hitY;
+    outLoc->z = hitZ;
     return res;
 }

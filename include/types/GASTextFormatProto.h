@@ -8,5 +8,5 @@
 
 struct GASFnCall;  // classhdr: method type
 struct GASTextFormatProto {
-    static SKD_METHOD void GetTextExtent(GASFnCall* a1); // sub_140dc7270
+    static SKD_METHOD void GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) */); // sub_140dc7270
 };

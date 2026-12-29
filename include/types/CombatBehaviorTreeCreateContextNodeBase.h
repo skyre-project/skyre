@@ -71,7 +71,7 @@ struct CombatBehaviorTreeCreateContextNodeBase : public CombatBehaviorTreeNode {
     SKD_METHOD void* LoadGame(char* self /* src: GUESS (medium) */);                   // sub_14087f730
     SKD_METHOD CombatBehaviorTreeCreateContextNodeBase* DeletingDtor_CombatBehaviorContextBlock(unsigned int flags /* src: GUESS (high) */); // sub_140881320
     SKD_METHOD long long Exit_CombatBehaviorContextBlock(CombatBehaviorThread* state__p /* src: GUESS (medium) */); // sub_1408817e0
-    SKD_METHOD __int64 LoadGame(__int64 a2, BGSLoadGameBuffer* a3);         // sub_140881ca0
+    SKD_METHOD __int64 LoadGame(__int64 thread /* src: GUESS (low) */, BGSLoadGameBuffer* stream /* src: GUESS (low) */);         // sub_140881ca0
     SKD_METHOD CombatBehaviorTreeCreateContextNodeBase* Destruct_140887f20(unsigned int flags); // sub_140887f20
     SKD_METHOD void Exit_CombatBehaviorContextCloseMovement(CombatBehaviorThread* ctx__p /* src: GUESS (medium) */); // sub_140889700
     SKD_METHOD long long LoadGame_CombatBehaviorContextCloseMovement(void** self /* src: GUESS (medium) */, void* stream /* src: GUESS (medium) */); // sub_14088b790
@@ -105,7 +105,7 @@ struct CombatBehaviorTreeCreateContextNodeBase : public CombatBehaviorTreeNode {
     SKD_METHOD __int64 LoadGame_CombatBehaviorContextSearch(void* buf /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408d0130
     SKD_METHOD void SaveGame(Struct_1408d0680* owner /* src: GUESS (low) */, BGSSaveGameBuffer* buf /* src: GUESS (medium) */);      // sub_1408d0680
     SKD_METHOD CombatBehaviorTreeCreateContextNodeBase* DeletingDtor_CombatBehaviorContextShout(unsigned int flag); // sub_1408d1d00
-    SKD_METHOD long long Exit(long long* a2 /* src: GUESS (low) */);                          // sub_1408d1f20
+    SKD_METHOD long long Exit(long long* thread /* src: GUESS (low) */);                          // sub_1408d1f20
     SKD_METHOD void* GetType_1408d2000();               // sub_1408d2000
     SKD_METHOD void** LoadGame_CombatBehaviorContextShout(char* node /* src: GUESS (medium) */, BGSLoadGameBuffer* text /* src: GUESS (medium) */); // sub_1408d2120
     SKD_METHOD void SaveGame(Struct_1408d2230* owner /* src: GUESS (medium) */, BGSSaveGameBuffer* target /* src: GUESS (medium) */);       // sub_1408d2230

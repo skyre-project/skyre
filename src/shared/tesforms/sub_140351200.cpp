@@ -9,10 +9,10 @@
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
-extern "C" char sub_140351200(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unk7 /* src: GUESS (low) */, unsigned* offsets /* src: GUESS (low) */) {
+extern "C" char sub_140351200(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unk7 /* src: GUESS (low) */, unsigned* offsets /* src: GUESS (low) */) {
     float scaleDelta = 0.0f;  // src: GUESS (low)
     // The parse call fills scaleDelta with a value read from the script
-    char condResult = Script_ParseParameters(self, (char*)data, offsets, form, a4, script, ctx, &scaleDelta);  // src: GUESS (low)
+    char condResult = Script_ParseParameters(self, (char*)data, offsets, form, secondRef, script, ctx, &scaleDelta);  // src: GUESS (low)
     if (condResult) {
         if (form) {
             float newScale = form->GetScale() + scaleDelta;  // src: GUESS (medium)

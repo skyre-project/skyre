@@ -39,6 +39,7 @@ extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_143211bb0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140604670(Struct_140604670_altEntry* query /* src: GUESS (medium) */, Opaque_140604670_filter* filter /* src: GUESS (medium) */) {
     unsigned int flags = 0;  // src: GUESS (low)
     char queryCopy[0x28];  // src: GUESS (medium)
@@ -68,9 +69,9 @@ extern "C" char sub_140604670(Struct_140604670_altEntry* query /* src: GUESS (me
             Struct_140604670_altEntry* altEntry = (Struct_140604670_altEntry*)sub_140605370(g_BSPlatform_ContentId_4 + (long long)index * 0x98, altBuf);  // src: GUESS (medium)
             flagsNext |= 2u;
             const char* filterName = str_Empty_19;  // src: GUESS (low)
-            char* s2 = ((Struct_140604670_queryCopy*)queryCopy)->unk08;  // src: GUESS (low)
-            if (s2)
-                filterName = s2;
+            char* filterText = ((Struct_140604670_queryCopy*)queryCopy)->unk08;  // src: GUESS (low)
+            if (filterText)
+                filterName = filterText;
             const char* altName = (char*)altEntry->unk08;  // src: GUESS (low)
             const char* altNameOrEmpty = str_Empty_19;  // src: GUESS (low)
             if (altName)

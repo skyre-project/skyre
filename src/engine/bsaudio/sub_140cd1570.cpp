@@ -127,6 +127,7 @@ struct Struct_140cd1570_mgr_a {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_140cd1570(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, Struct_140cd1570_key* key /* src: GUESS (medium) */) {
     TableEntry* cur = nullptr;  // src: GUESS (medium)
     TableEntry* end = nullptr;  // src: GUESS (medium)
@@ -154,8 +155,8 @@ extern "C" int sub_140cd1570(clib::BSTScatterTableBody* table /* src: GUESS (med
         if (key->unk00 == cur->key) {
             RefTarget* target = *(RefTarget**)key->unk08;  // src: GUESS (medium)
             BSAudioManager* mgr = (BSAudioManager*)tManagerInstanceS;  // src: GUESS (medium)
-            NiAVObject* p6 = nullptr;  // src: GUESS (low)
-            mgr->ComposeMessage(0x13, id, 0, nullptr, &p6, &target->unkA0);
+            NiAVObject* outNode = nullptr;  // src: GUESS (low)
+            mgr->ComposeMessage(0x13, id, 0, nullptr, &outNode, &target->unkA0);
 
             RefGuard refGuard(target);  // src: GUESS (low)
             if (*((char*)&mgr->flags) & 1) {

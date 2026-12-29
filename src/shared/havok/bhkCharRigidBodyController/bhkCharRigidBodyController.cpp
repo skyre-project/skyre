@@ -1037,20 +1037,21 @@ char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world 
 }
 
 // sub_14109a720  name: bhkCharRigidBodyController::Initialize  // src: GUESS (confidence: medium) (allocates a RigidBody, stores it in unk360, attaches the referenced object, registers with world at )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14109a720: initializes a rigid body for a physics object and registers it with the world
-char bhkCharRigidBodyController::Initialize(char* a2) {
+char bhkCharRigidBodyController::Initialize(char* initData /* src: GUESS (medium) */) {
     SKD_FN(14109a720);
-    ::bhkCharacterController_Init((char*)this, a2);
+    ::bhkCharacterController_Init((char*)this, initData);
 
     int idx = this->currentShapeIndex;
     RefObj* raw = (idx < 2 ? NiPtr(((RefObj**)this->shapes)[idx]) : NiPtr(nullptr)).p;
 
-    ((Struct_14109a720_a2*)a2)->unkC0 = ((Struct_14109a720_a2*)a2)->unk18;
-    ((Struct_14109a720_a2*)a2)->unkC8 = raw->unk10;
-    _mm_storeu_ps((float*)&((Struct_14109a720_a2*)a2)->unk100[0], _mm_loadu_ps(&((Struct_14109a720_this*)this)->unkF0));
-    ((Struct_14109a720_a2*)a2)->unkF8 = 0x42480000;
+    ((Struct_14109a720_a2*)initData)->unkC0 = ((Struct_14109a720_a2*)initData)->unk18;
+    ((Struct_14109a720_a2*)initData)->unkC8 = raw->unk10;
+    _mm_storeu_ps((float*)&((Struct_14109a720_a2*)initData)->unk100[0], _mm_loadu_ps(&((Struct_14109a720_this*)this)->unkF0));
+    ((Struct_14109a720_a2*)initData)->unkF8 = 0x42480000;
 
-    ((bhkSerializable*)&this->charRigidBody)->Init((char*)&((Struct_14109a720_a2*)a2)->unk130[0]);
+    ((bhkSerializable*)&this->charRigidBody)->Init((char*)&((Struct_14109a720_a2*)initData)->unk130[0]);
 
     RigidBody* rb = new RigidBody();
     if (rb) {
@@ -1074,17 +1075,17 @@ char bhkCharRigidBodyController::Initialize(char* a2) {
     hkReferencedObject* arg = (hkReferencedObject*)(unk350 ? hkpCharacterRigidBody_getRigidBody((char*)unk350) : 0);
     curRb->SetReferencedObject(arg);
 
-    ahkpCharacterRigidBody* p350 = this->charRigidBodyCharRigidObject;
-    if (p350) {
-        Struct_141099af0_hkBodyPrev* v16 = (Struct_141099af0_hkBodyPrev*)(char*)((bhkSerializable*)&this->charRigidBody)->GetWorld1();
-        char* v17 = v16 ? (char*)v16->unk430 : nullptr;
-        WorldLock lock(v17);
-        hkpCharacterRigidBody_setListener((char*)p350, (char*)((Struct_14109a720_this*)this)->unk330);
+    ahkpCharacterRigidBody* rigidHandle = this->charRigidBodyCharRigidObject;
+    if (rigidHandle) {
+        Struct_141099af0_hkBodyPrev* worldRecord = (Struct_141099af0_hkBodyPrev*)(char*)((bhkSerializable*)&this->charRigidBody)->GetWorld1();
+        char* lockTarget = worldRecord ? (char*)worldRecord->unk430 : nullptr;
+        WorldLock lock(lockTarget);
+        hkpCharacterRigidBody_setListener((char*)rigidHandle, (char*)((Struct_14109a720_this*)this)->unk330);
     }
 
-    bhkWorld* v20 = (bhkWorld*)((Struct_14109a720_a2*)a2)->unk20;
-    if (v20) {
-        this->SetWorldImpl(v20);
+    bhkWorld* worldObj = (bhkWorld*)((Struct_14109a720_a2*)initData)->unk20;
+    if (worldObj) {
+        this->SetWorldImpl(worldObj);
     }
 
     return sub_141064b30(this, 0x3EAu, (long long)this);
@@ -1291,25 +1292,26 @@ void bhkCharRigidBodyController::CheckSupportImpl() {
 }
 
 // sub_14109b640  name: bhkCharRigidBodyController::GetCurrentCollisionsImpl  // src: FO4_PDB (order: between 14109b570 and 14109bb50; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 944, here 1039)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14109b640: collect linked and furniture-associated actors into a BSScrapArray
 bool bhkCharRigidBodyController::GetCurrentCollisionsImpl(void* outActors__p) {
     SKD_FN(14109b640);
     ScrapArray* outActors /* src: GUESS (medium) */ = (ScrapArray*)outActors__p;
-    SmallArrGuard v36;
+    SmallArrGuard collisionEntries;
 
-    ahkpCharacterRigidBody* v8 = this->charRigidBodyCharRigidObject;
-    unsigned long long v9 = v8 ? hkpCharacterRigidBody_getRigidBody((char*)v8) : 0;
-    uintptr_t v10 = (uintptr_t)v9 + 0x20;
+    ahkpCharacterRigidBody* charBodyRef = this->charRigidBodyCharRigidObject;
+    unsigned long long rigidBodyAddr = charBodyRef ? hkpCharacterRigidBody_getRigidBody((char*)charBodyRef) : 0;
+    uintptr_t selfCollidableAddr = (uintptr_t)rigidBodyAddr + 0x20;
 
-    hkpLinkedCollidable_getCollisionEntriesSorted((char*)v10, &v36.a);
+    hkpLinkedCollidable_getCollisionEntriesSorted((char*)selfCollidableAddr, &collisionEntries.a);
 
-    ptrdiff_t count = v36.a.size;
+    ptrdiff_t count = collisionEntries.a.size;
     if (count > 0) {
         uintptr_t off = 0;
         do {
-            Struct_141099d00_pair* entry = (Struct_141099d00_pair*)*(uintptr_t*)(v36.a.data + off);
+            Struct_141099d00_pair* entry = (Struct_141099d00_pair*)*(uintptr_t*)(collisionEntries.a.data + off);
             uintptr_t val = entry->unk18;
-            if (val == v10)
+            if (val == selfCollidableAddr)
                 val = entry->unk20;
             PushScrapPtr(outActors, val);
             off += 0x10;
@@ -1318,46 +1320,46 @@ bool bhkCharRigidBodyController::GetCurrentCollisionsImpl(void* outActors__p) {
     }
 
     char* subObj = (char*)&this->charRigidBody;
-    uintptr_t v15 = (unsigned long long)((bhkCharacterRigidBody*)subObj)->GetWorld1();  // class: RECORDED (receiver seen in the original game)
-    if (v15) {
-        RefScrapGuard v44(0xAu);
-        PlainScrapGuard v41(0x14u);
+    uintptr_t worldAddr = (unsigned long long)((bhkCharacterRigidBody*)subObj)->GetWorld1();  // class: RECORDED (receiver seen in the original game)
+    if (worldAddr) {
+        RefScrapGuard proxyList(0xAu);
+        PlainScrapGuard otherCollisions(0x14u);
 
-        bhkCharProxyController_GetProxies(&v44.s);
+        bhkCharProxyController_GetProxies(&proxyList.s);
 
-        for (uint32_t i = 0; i < v44.s.size; ++i) {
-            u64 item = ((uintptr_t*)v44.s.data)[i];
-            hkpWorldObject* v18 = 0;
+        for (uint32_t i = 0; i < proxyList.s.size; ++i) {
+            u64 item = ((uintptr_t*)proxyList.s.data)[i];
+            hkpWorldObject* otherBody = 0;
             if (item) {
                 uintptr_t iface = item + 0x10;
-                v18 = (hkpWorldObject*)(unsigned long long)((bhkCharacterController*)iface)->GetBodyImpl();  // class: RECORDED (receiver seen in the original game)
+                otherBody = (hkpWorldObject*)(unsigned long long)((bhkCharacterController*)iface)->GetBodyImpl();  // class: RECORDED (receiver seen in the original game)
             }
-            u64 v19 = v18 ? (uintptr_t)&v18->collidable : 0;
-            if (v19 && (uintptr_t)v18->world == v15) {
-                uint32_t sz = v41.s.size;
-                if (v41.s.data != 0)
+            u64 otherCollidable = otherBody ? (uintptr_t)&otherBody->collidable : 0;
+            if (otherCollidable && (uintptr_t)otherBody->world == worldAddr) {
+                uint32_t sz = otherCollisions.s.size;
+                if (otherCollisions.s.data != 0)
                     sz = 0;
-                v41.s.size = sz;
+                otherCollisions.s.size = sz;
 
-                uintptr_t iface = ((uintptr_t*)v44.s.data)[i] + 0x10;
-                ((bhkCharacterController*)iface)->GetCurrentCollisionsImpl((void*)&v41.s);  // class: RECORDED (receiver seen in the original game)
+                uintptr_t iface = ((uintptr_t*)proxyList.s.data)[i] + 0x10;
+                ((bhkCharacterController*)iface)->GetCurrentCollisionsImpl((void*)&otherCollisions.s);  // class: RECORDED (receiver seen in the original game)
 
                 uint32_t found = 0xFFFFFFFFu;
                 uint32_t idx = 0;
-                if (v41.s.size > 0) {
-                    uintptr_t* ptr = (uintptr_t*)v41.s.data;
+                if (otherCollisions.s.size > 0) {
+                    uintptr_t* ptr = (uintptr_t*)otherCollisions.s.data;
                     do {
                         if (found != 0xFFFFFFFFu)
                             break;
                         found = idx;
-                        if (*ptr != v10)
+                        if (*ptr != selfCollidableAddr)
                             found = 0xFFFFFFFFu;
                         ++idx;
                         ++ptr;
-                    } while (idx < v41.s.size);
+                    } while (idx < otherCollisions.s.size);
 
                     if (found != 0xFFFFFFFFu) {
-                        PushScrapPtr(outActors, v19);
+                        PushScrapPtr(outActors, otherCollidable);
                     }
                 }
             }

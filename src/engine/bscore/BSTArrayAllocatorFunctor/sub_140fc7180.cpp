@@ -16,7 +16,7 @@ struct IOManager;
 extern "C" IOManager* DAT_14331f570;
 extern "C" void* BSTaskManager_WakeWorkerThread(void* a1, void* a2, void* a3, void* a4);  // 140fc3980
 
-extern "C" void* sub_140fc7180(Opaque_140fc7180_a1* unusedArg /* src: GUESS (low) */, Opaque_140fc7180_a2* workerIndex /* src: GUESS (medium) */, Opaque_140fc7180_a3* a3, Opaque_140fc7180_a4* a4) {
+extern "C" void* sub_140fc7180(Opaque_140fc7180_a1* unusedArg /* src: GUESS (low) */, Opaque_140fc7180_a2* workerIndex /* src: GUESS (medium) */, Opaque_140fc7180_a3* taskPtr /* src: GUESS (medium) */, Opaque_140fc7180_a4* wakeContext /* src: GUESS (medium) */) {
     (void)unusedArg;
-    return BSTaskManager_WakeWorkerThread(pIOManager, workerIndex, a3, a4);
+    return BSTaskManager_WakeWorkerThread(pIOManager, workerIndex, taskPtr, wakeContext);
 }

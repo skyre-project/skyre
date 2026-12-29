@@ -844,12 +844,12 @@ __forceinline void Deliver(AIProcess* process, Actor* actor, TESPackage* package
 // sub_1406f5520: dispatch for a per-actor query. When the object has no sub-object at +0x10 it
 // falls through to one of two helpers; otherwise it runs the main path, clears a pending flag,
 // and conditionally forwards to the global player-state helper.
-unsigned long long AIProcess::EnterCombat(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, Struct_140818d00* arg4 /* src: GUESS (low) */) {
+unsigned long long AIProcess::EnterCombat(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, Struct_140818d00* combatTeam /* src: GUESS (low) */) {
     SKD_FN(1406f5520);
     if (this->high == nullptr) {
         if (this->middleHigh == nullptr)
-            return sub_1406ece00(0, (long long)actor, (long long)target, (long long)arg4);
-        return AIProcess_EnterCombat_MiddleHigh(this, actor, target, (long long)arg4);
+            return sub_1406ece00(0, (long long)actor, (long long)target, (long long)combatTeam);
+        return AIProcess_EnterCombat_MiddleHigh(this, actor, target, (long long)combatTeam);
     }
     TESPackage* pkg = AIProcess_GetRunOncePackage((long long)this);  // src: GUESS (medium) active package
     int stateQuery = Actor_GetActorAggression((long long)actor);  // src: GUESS (low) state query result
@@ -866,7 +866,7 @@ unsigned long long AIProcess::EnterCombat(Actor* actor /* src: GUESS (medium) */
     }
     unsigned char dispatchResult;  // src: GUESS (low) value returned by the dispatch helper
     if (pkg == nullptr || pkg->packData.packType != 0x10)
-        dispatchResult = AIProcess_EnterCombat_MiddleHigh(this, actor, target, (long long)arg4);
+        dispatchResult = AIProcess_EnterCombat_MiddleHigh(this, actor, target, (long long)combatTeam);
     else
         dispatchResult = 0;
     if (this->high->allowForceReadyWeapon != 0) {
@@ -877,9 +877,9 @@ unsigned long long AIProcess::EnterCombat(Actor* actor /* src: GUESS (medium) */
     if (dispatchResult != 0) {
         bool playerAliasMatch = false;  // src: GUESS (medium) whether the player-alias check passes
         if (target == nullptr) {
-            if (arg4 != 0) {
+            if (combatTeam != 0) {
                 unsigned int lookupKey = *(unsigned int*)hPlayer;  // src: GUESS (low) lookup key
-                char lookupHit = CombatGroup_IsTarget_18d00((long long)arg4, &lookupKey);  // src: GUESS (low) lookup result
+                char lookupHit = CombatGroup_IsTarget_18d00((long long)combatTeam, &lookupKey);  // src: GUESS (low) lookup result
                 playerAliasMatch = (lookupHit != 0);
             }
         } else {
@@ -1154,20 +1154,21 @@ char AIProcess::IsTalking(Actor* target /* src: GUESS (medium) */) {
 }
 
 // sub_1406fc370  name: AIProcess::FinishLoadGame  // src: LE_MAP (?FinishLoadGame@AIProcess@@QAEXPAVBGSLoadFormBuffer@@@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1406fc370
-void AIProcess::FinishLoadGame(BGSLoadFormBuffer* a2) {
+void AIProcess::FinishLoadGame(BGSLoadFormBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1406fc370);
     AIProcess* const self_ = this;
-    ActorPackage_FinishLoadGame((char*)&this->currentPackage, (char*)a2);
+    ActorPackage_FinishLoadGame((char*)&this->currentPackage, (char*)loadBuffer);
     if (self_->middleHigh) {
         unsigned* tlsSlot = &core1_tlsAllocTag;
         unsigned oldTag = *tlsSlot;
         *tlsSlot = 0x71;
 
-        ActorPackage_FinishLoadGame((char*)&self_->middleHigh->runOncePackage, (char*)a2);
-        ActiveEffect_FinishLoadActiveEffectList(a2, (void**)self_->middleHigh->activeEffects);
+        ActorPackage_FinishLoadGame((char*)&self_->middleHigh->runOncePackage, (char*)loadBuffer);
+        ActiveEffect_FinishLoadActiveEffectList(loadBuffer, (void**)self_->middleHigh->activeEffects);
 
-        Struct_1406374d0* handleSlot = (Struct_1406374d0*)&a2->formID;  // src: GUESS (low)
+        Struct_1406374d0* handleSlot = (Struct_1406374d0*)&loadBuffer->formID;  // src: GUESS (low)
         Actor* actor = BGSLoadFormData_GetActor(handleSlot);  // src: GUESS (medium)
         if (actor) {
             bool altPath = (actor->actorState2.weaponState & 0xE0u) >= 0x60;  // src: GUESS (low)
@@ -1199,9 +1200,9 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* a2) {
                 ((actorFlagsC8 & 0x3C000u) >= 0x14000 && (actorFlagsC8 & 0x3C000u) <= 0x20000)) {
                 unsigned handleBuf[2];  // src: GUESS (low)
                 unsigned* handle = actor->GetInteractionHandle(handleBuf, nullptr, nullptr);  // src: GUESS (low)
-                RefObjGuard g38;
-                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &g38.p);
-                TESForm* targetForm = (TESForm*)(g38.p);  // src: GUESS (medium)
+                RefObjGuard interactionTarget;
+                BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &interactionTarget.p);
+                TESForm* targetForm = (TESForm*)(interactionTarget.p);  // src: GUESS (medium)
                 AIProcess_SetupCharacterControllerForSitSleep(self_, actor, targetForm, self_->middleHigh->currentFurnitureMarkerID);
                 if (!targetForm)
                     goto do_2b7b0;
@@ -1212,8 +1213,8 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* a2) {
                         unsigned int idx = hval & 0xFFFFF;
                         unsigned int tag = hval & 0x3F00000;
                         Struct_1406fc370_entry* entry = (Struct_1406fc370_entry*)&BSPointerHandleManager_5_HandleEntries[idx * 4];
-                        unsigned int e0 = ((unsigned int*)entry)[0];
-                        if (!_bittest((const long*)&e0, 26) || (e0 & 0x3F00000) != tag)
+                        unsigned int entryHeader = ((unsigned int*)entry)[0];
+                        if (!_bittest((const long*)&entryHeader, 26) || (entryHeader & 0x3F00000) != tag)
                             goto do_2b7b0;
                         Struct_1406fc370_eptr* eptr = (Struct_1406fc370_eptr*)entry->unk08;
                         if ((eptr->unk08 >> 11) != idx) {
@@ -1234,11 +1235,11 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* a2) {
         if (AIProcess_IsDeferredKill((char*)this))
             AIProcess_StartDeferredKillTimer(self_);
 
-        if (self_->high && ((*(unsigned char*)&a2->flags >> 4) & 1) == 0) {
+        if (self_->high && ((*(unsigned char*)&loadBuffer->flags >> 4) & 1) == 0) {
             Actor* refNode = BGSLoadFormData_GetActor(handleSlot);  // src: GUESS (low)
-            Ptr37Guard g37;
-            if (refNode && sub_1407217e0(self_, &g37.p)) {
-                BSAnimationGraphManager* sequencer = (BSAnimationGraphManager*)(g37.p);  // src: GUESS (low)
+            Ptr37Guard animGraph;
+            if (refNode && sub_1407217e0(self_, &animGraph.p)) {
+                BSAnimationGraphManager* sequencer = (BSAnimationGraphManager*)(animGraph.p);  // src: GUESS (low)
                 MiddleHighProcessData* middleHighData = self_->middleHigh;  // src: GUESS (medium)
                 Obj** slotObj = (Obj**)middleHighData->subGraphHandles.data;  // src: GUESS (low)
                 char* cbCtx = (char*)&middleHighData->lock;  // src: GUESS (low)
@@ -1301,7 +1302,7 @@ void AIProcess::ChangePackage(Actor* refSource /* src: GUESS (low) */, TESPackag
 
 // sub_1406fda00  name: AIProcess::ProcessGuardWarn  // src: LE_MAP (?ProcessGuardWarn@AIProcess@@QAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 6.4)
 // sub_1406fda00: if a1->ctx non-null, stash TLS slot, set flag at ctx+0x455, call two sub-routines, clear slot.
-void AIProcess::ProcessGuardWarn(Actor* arg2 /* src: GUESS (low) */) {
+void AIProcess::ProcessGuardWarn(Actor* target /* src: GUESS (low) */) {
     SKD_FN(1406fda00);
     if (this->high) {
         char* tlsArray = (char*)__readgsqword(0x58);  // TEB TLS array (src: GUESS (low))
@@ -1310,8 +1311,8 @@ void AIProcess::ProcessGuardWarn(Actor* arg2 /* src: GUESS (low) */) {
         threadSlot->unk00 = TESObjectCELL_GetOwner((char*)g_pPlayer->parentCell);
         // flag set on the AIProcess context before the special idle is set up
         this->high->pickNewIdle = 1;
-        this->SetupSpecialIdle(arg2, 0x60, 0, 1, 0, 0);  // AIProcess::SetupSpecialIdle
-        AIProcess_ProcessGreet_f45c0(this, arg2, 3, 0x31, (long long)(g_pPlayer), 0, 0, 1, 1, 0);  // Actor::DispatchTopicEvent
+        this->SetupSpecialIdle(target, 0x60, 0, 1, 0, 0);  // AIProcess::SetupSpecialIdle
+        AIProcess_ProcessGreet_f45c0(this, target, 3, 0x31, (long long)(g_pPlayer), 0, 0, 1, 1, 0);  // Actor::DispatchTopicEvent
         threadSlot->unk00 = 0;  // clear the thread slot again
     }
 }
@@ -1448,6 +1449,7 @@ void AIProcess::FadeIn(Actor* unused /* src: GUESS (high) */, unsigned char fade
 }
 
 // sub_1406fe1f0  name: AIProcess::FadeUpdate  // src: LE_MAP (?FadeUpdate@AIProcess@@QAE_NPAVActor@@M@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406fe1f0: updates actor fade state and alpha timer at *(self + 0x10) + 0x130..0x138
 bool AIProcess::FadeUpdate(Actor* apActor /* name src: FO4_PDB */, float afFadeDuration /* name src: FO4_PDB */) {
     SKD_FN(1406fe1f0);
@@ -1511,26 +1513,26 @@ bool AIProcess::FadeUpdate(Actor* apActor /* name src: FO4_PDB */, float afFadeD
         HighProcessData* s = (HighProcessData*)this->high;  // src: GUESS (low)
         if (0.0f > s->fadeAlpha) {
             *(int*)&s->fadeAlpha = 0;
-            HighProcessData* s2 = this->high;  // src: GUESS (low)
-            void* extra = s2->fadeTrigger;  // src: GUESS (medium)
-            s2->fadeTrigger = nullptr;
+            HighProcessData* processState = this->high;  // src: GUESS (low)
+            void* extra = processState->fadeTrigger;  // src: GUESS (medium)
+            processState->fadeTrigger = nullptr;
             if (extra) {
                 this->high->lastExtDoorActivated = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
                 TESObjectREFR_ActivateRef(extra, apActor, nullptr, nullptr, 1, false);
             }
             if (((char*)apActor) != (char*)g_pPlayer && Actor_GetDesiredProcessLevel(apActor) != 0) {
-                HighProcessData* s3 = this->high;  // src: GUESS (low)
-                if (s3)
-                    s3->fadeState = 0;
+                HighProcessData* stateRecord = this->high;  // src: GUESS (low)
+                if (stateRecord)
+                    stateRecord->fadeState = 0;
                 return true;
             }
-            HighProcessData* s4 = this->high;  // src: GUESS (low)
-            if (s4 && (unsigned int)(s4->fadeState - 5) > 1u) {
-                s4->fadeState = 3;
+            HighProcessData* activeState = this->high;  // src: GUESS (low)
+            if (activeState && (unsigned int)(activeState->fadeState - 5) > 1u) {
+                activeState->fadeState = 3;
                 this->high->fadeTrigger = nullptr;
-                HighProcessData* s5 = this->high;  // src: GUESS (low)
-                if (1.0f <= s5->fadeAlpha)
-                    *(int*)&s5->fadeAlpha = 0;
+                HighProcessData* fadeRecord = this->high;  // src: GUESS (low)
+                if (1.0f <= fadeRecord->fadeAlpha)
+                    *(int*)&fadeRecord->fadeAlpha = 0;
             }
         }
     } else if (mode == 6) {

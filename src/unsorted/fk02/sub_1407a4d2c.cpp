@@ -4,6 +4,6 @@
 struct MovementHandlerAgentPlayerControls;
 extern "C" MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls_delete_a4d90(MovementHandlerAgentPlayerControls* a1, char a2);  // 1407a4d90
 
-extern "C" MovementHandlerAgentPlayerControls* sub_1407a4d2c(char* a1, char a2) {
-    return MovementHandlerAgentPlayerControls_delete_a4d90((MovementHandlerAgentPlayerControls*)(a1 - 0x18), a2);
+extern "C" MovementHandlerAgentPlayerControls* sub_1407a4d2c(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return MovementHandlerAgentPlayerControls_delete_a4d90((MovementHandlerAgentPlayerControls*)(subobject - 0x18), deleteFlags);
 }

@@ -98,13 +98,13 @@ struct NiPosData : public NiObject {
     unsigned char _pad_25[0x3];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiPosData* DeletingDtor(unsigned int a2);        // sub_140f67140
+    SKD_METHOD NiPosData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);        // sub_140f67140
     SKD_METHOD void LoadBinary_140f714c0(NiStream* stream /* src: GUESS (high) */); // sub_140f714c0
     SKD_METHOD void* Destruct();                        // sub_140f71800
     SKD_METHOD void ReplaceAnim(void* dataPtr /* src: GUESS (medium) */, int uiNumKeys /* name src: FO4_PDB */, int eType /* name src: FO4_PDB */); // sub_140f71860
     static SKD_METHOD NiPosData* CreateObject();        // sub_140f71740
     SKD_METHOD void SetAnim(void* buf__p, unsigned int count, int type); // sub_140f718f0
-    SKD_METHOD long long GuaranteeKeysAtStartAndEnd(float a2 /* src: GUESS (low) */, float a3 /* src: GUESS (low) */); // sub_140f71940
+    SKD_METHOD long long GuaranteeKeysAtStartAndEnd(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */); // sub_140f71940
     SKD_METHOD long long GetSequenceData(float scaleY /* src: GUESS (low) */, float scaleX /* src: GUESS (low) */, volatile long** refSlot /* src: GUESS (medium) */); // sub_140f71990
     static SKD_METHOD NiPosData* Create();              // sub_140f71af0
 };

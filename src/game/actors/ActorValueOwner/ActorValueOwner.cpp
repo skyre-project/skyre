@@ -139,11 +139,11 @@ ActorValueOwner* ActorValueOwner::DeletingDtor(unsigned int flags /* src: GUESS 
 
 // sub_14041ec50  name: CombatFormulas::CalcWeaponDamagePerSecond  // src: LE_MAP (?CalcWeaponDamagePerSecond@CombatFormulas@@SAMPAVActorValueOwner@@PBVTESObjectWEAP@@PBVTESAmmo@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.0, gap 9.0)
 // sub_14041ec50 -- weighted float: sub_14041e9b0(...) scaled by owner+0x170 and one of two globals chosen by owner type byte (+0x19d) bits.
-float ActorValueOwner::CalcWeaponDamagePerSecond(TESObjectWEAP* owner__p /* src: GUESS (medium) */, TESAmmo* p3 /* src: GUESS (low) */) {
+float ActorValueOwner::CalcWeaponDamagePerSecond(TESObjectWEAP* owner__p /* src: GUESS (medium) */, TESAmmo* ammoRecord /* src: GUESS (low) */) {
     TESObjectWEAP* owner = owner__p;
     SKD_FN(14041ec50);
     if (!owner) owner = pUnarmed;  // null owner falls back to a global default
-    float weight = ((float (*)(void*, void*, void*, float, float, char))::CombatFormulas_CalcWeaponDamage_1e9b0)(this, owner, p3, 1.0f, 1.0f, 0);  // src: GUESS (low)
+    float weight = ((float (*)(void*, void*, void*, float, float, char))::CombatFormulas_CalcWeaponDamage_1e9b0)(this, owner, ammoRecord, 1.0f, 1.0f, 0);  // src: GUESS (low)
     // owner type byte 7 or 9 selects the second global; any other type selects the first
     if ((((unsigned)owner->weaponData.animationType - 7u) & 0xfd) != 0) return owner->weaponData.speed * fCombatDPSMeleeSpeedMult * weight;
     return owner->weaponData.speed * fCombatDPSBowSpeedMult * weight;

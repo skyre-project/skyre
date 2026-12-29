@@ -10,6 +10,6 @@ struct SinkObj;
 
 extern "C" void* UISaveLoadManager_dtor(UISaveLoadManager* a1, unsigned int a2);  // 1409915a0
 
-extern "C" void* sub_140991554(Opaque_140991554_a1* a1, unsigned int a2) {
-    return UISaveLoadManager_dtor((UISaveLoadManager*)((char*)a1 - 8), a2);
+extern "C" void* sub_140991554(Opaque_140991554_a1* subobject /* src: GUESS (medium) */, unsigned int deleteFlags /* src: GUESS (medium) */) {
+    return UISaveLoadManager_dtor((UISaveLoadManager*)((char*)subobject - 8), deleteFlags);
 }

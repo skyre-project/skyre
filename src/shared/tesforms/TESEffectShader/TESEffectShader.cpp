@@ -616,7 +616,7 @@ unsigned int TESEffectShader::InitItemImpl_14026b760() {
 
 // sub_14026b820  name: TESEffectShader::PrepareParticleShader  // src: LE_MAP (?PrepareParticleShader@TESEffectShader@@QAEPAVBSParticleShaderProperty@@PAVNiTexture@@0_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 7.2)
 // sub_14026b820: creates and attaches BSParticleShaderGeometry, NiAlphaProperty, and particle shader node
-void* TESEffectShader::PrepareParticleShader(NiSourceTexture* a2 /* src: GUESS (low) */, NiSourceTexture* a3 /* src: GUESS (low) */, bool reuseCached /* src: GUESS (medium) */) {
+void* TESEffectShader::PrepareParticleShader(NiSourceTexture* texture /* src: GUESS (low) */, NiSourceTexture* otherTexture /* src: GUESS (low) */, bool reuseCached /* src: GUESS (medium) */) {
     SKD_FN(14026b820);
     TagScope_14026b820 tag(0x5F);  // src: GUESS (low)
 
@@ -659,7 +659,7 @@ void* TESEffectShader::PrepareParticleShader(NiSourceTexture* a2 /* src: GUESS (
 
         ((NiAVObject*)geom)->AttachProperty((NiAlphaProperty*)alphaProp);
 
-        sub_14026bb70((char*)this, outObj, alphaProp, a2, a3);  // src: GUESS (low)
+        sub_14026bb70((char*)this, outObj, alphaProp, texture, otherTexture);  // src: GUESS (low)
 
         if (reuseCached) {
             BSParticleShaderProperty* prevUnk210 = this->cachedParticleShaderProperty;  // src: GUESS (low)
@@ -791,8 +791,9 @@ unsigned int TESEffectShader::StartEffectShader(void* root /* src: GUESS (medium
 }
 
 // sub_14026c830  name: TESEffectShader::AnimateEffectShader  // src: LE_MAP (?AnimateEffectShader@TESEffectShader@@QAEXPAVBSEffectShaderData@@MMM_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14026c830: interpolates color/alpha keyframes and updates sine-modulated effect parameters
-void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (medium) */, float arg3 /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float time /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
+void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (medium) */, float timeStep /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float time /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(14026c830);
     if (!dst)
         return;
@@ -821,8 +822,8 @@ void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (m
 
     float clampedTime = keyTimes[2];  // src: GUESS (medium)
     if (time <= clampedTime) {
-        float t0 = keyTimes[0];  // src: GUESS (low)
-        clampedTime = (t0 > time) ? t0 : time;
+        float firstKeyTime = keyTimes[0];  // src: GUESS (low)
+        clampedTime = (firstKeyTime > time) ? firstKeyTime : time;
     }
 
     uint32_t idx = 0;  // src: GUESS (medium)
@@ -847,8 +848,8 @@ void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (m
 
     float clampedTime2 = keyTimes[2];  // src: GUESS (medium)
     if (time <= clampedTime2) {
-        float t0 = keyTimes[0];  // src: GUESS (low)
-        clampedTime2 = (t0 > time) ? t0 : time;
+        float firstKeyTime = keyTimes[0];  // src: GUESS (low)
+        clampedTime2 = (firstKeyTime > time) ? firstKeyTime : time;
     }
 
     uint32_t idx2 = 0;  // src: GUESS (medium)
@@ -874,7 +875,7 @@ void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (m
     float val1 = TESEffectShader_AnimateValue(  // src: GUESS (medium)
         this,
         dst->unk50,
-        arg3,
+        timeStep,
         arg4,
         flag,
         this->data.fillTextureEffectAlphaFadeInTime,
@@ -898,7 +899,7 @@ void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (m
     float val2 = TESEffectShader_AnimateValue(  // src: GUESS (medium)
         this,
         dst->unk54,
-        arg3,
+        timeStep,
         arg4,
         flag,
         this->data.edgeEffectAlphaFadeInTime,
@@ -917,8 +918,8 @@ void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (m
         mod2 = one;
     dst->unk48 = mod2;
 
-    dst->unk58 += arg3 * this->data.fillTextureEffectTextureAnimationSpeedU;
-    dst->unk5C += arg3 * this->data.fillTextureEffectTextureAnimationSpeedV;
+    dst->unk58 += timeStep * this->data.fillTextureEffectTextureAnimationSpeedU;
+    dst->unk5C += timeStep * this->data.fillTextureEffectTextureAnimationSpeedV;
 
     float rangeStart = this->data.holesStartTime;  // src: GUESS (medium)
     float rangeEnd = this->data.holesEndTime;  // src: GUESS (medium)
@@ -1232,12 +1233,13 @@ float TESEffectShader::EnvelopeStepWrapper(float x /* src: GUESS (low) */, float
 }
 
 // sub_14026cfd0  name: TESEffectShader::GetMaxAxisExtentSum  // src: GUESS (confidence: low) (sums two triples of float fields indices 0x0D-0x0F, 0x17-0x19 and returns their max)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14026cfd0: returns the max of two 3-component float sums on the object.
 float TESEffectShader::GetMaxAxisExtentSum() {
     SKD_FN(14026cfd0);
-    float s0 = (this->data.edgeEffectFullAlphaTime + this->data.edgeEffectAlphaFadeInTime) + this->data.edgeEffectAlphaFadeOutTime;  // src: GUESS (low)
-    float s1 = (this->data.fillTextureEffectFullAlphaTime + this->data.fillTextureEffectAlphaFadeInTime) + this->data.fillTextureEffectAlphaFadeOutTime;  // src: GUESS (low)
-    return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(s0), _mm_set_ss(s1)));
+    float edgeExtentSum = (this->data.edgeEffectFullAlphaTime + this->data.edgeEffectAlphaFadeInTime) + this->data.edgeEffectAlphaFadeOutTime;  // src: GUESS (low)
+    float fillExtentSum = (this->data.fillTextureEffectFullAlphaTime + this->data.fillTextureEffectAlphaFadeInTime) + this->data.fillTextureEffectAlphaFadeOutTime;  // src: GUESS (low)
+    return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(edgeExtentSum), _mm_set_ss(fillExtentSum)));
 }
 
 // sub_14026d000  name: TESEffectShader::ShaderReferenceEffect_GetMaxExtent  // src: GUESS (confidence: low) (returns max of two float pair sums; sole named caller is ShaderReferenceEffect::Update)

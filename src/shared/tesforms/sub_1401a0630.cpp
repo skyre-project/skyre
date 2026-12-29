@@ -101,6 +101,7 @@ static __forceinline int iabs_(int v) {
     return (v ^ s) - s;
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8 doFlag /* src: GUESS (low) */) {
     if (TES_bLODFadeInProgress != 0 && g_TES_flag == 0 && F(u64, 0xc0) == 0) {
         TES_bLODFadeInProgress = 0;
@@ -230,9 +231,9 @@ extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8
                                 do {
                                     for (; x <= xEnd; ++x) {
                                         unsigned ddy = y - F(int, 0xb4);  // src: GUESS (medium)
-                                        int s1 = (int)ddy >> 31;  // src: GUESS (medium)
+                                        int rowStep = (int)ddy >> 31;  // src: GUESS (medium)
                                         unsigned ddx;  // src: GUESS (medium)
-                                        if (rad < (int)((ddy ^ s1) - s1) ||
+                                        if (rad < (int)((ddy ^ rowStep) - rowStep) ||
                                             (ddx = x - F(int, 0xb0), rad < iabs_(ddx))) {
                                             TESObjectCELL* c = self->GetGridCellCell(x, y);  // src: GUESS (medium)
                                             if (c != 0) BGSGrassManager_RemoveCellGrass(BGSGrassManager_pInstance, c);
@@ -243,16 +244,16 @@ extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8
                                 } while (y <= yEnd);
                                 by = F(int, 0xb4);
                             }
-                            int y2 = by - rad;  // src: GUESS (medium)
-                            if (y2 <= by + rad) {
-                                unsigned dd = y2 - oy;  // src: GUESS (medium)
+                            int rowBandY = by - rad;  // src: GUESS (medium)
+                            if (rowBandY <= by + rad) {
+                                unsigned dd = rowBandY - oy;  // src: GUESS (medium)
                                 do {
-                                    int x2 = F(int, 0xb0) - rad;  // src: GUESS (medium)
-                                    if (x2 <= F(int, 0xb0) + rad) {
-                                        unsigned ee = x2 - ox;  // src: GUESS (medium)
+                                    int rowBandX = F(int, 0xb0) - rad;  // src: GUESS (medium)
+                                    if (rowBandX <= F(int, 0xb0) + rad) {
+                                        unsigned ee = rowBandX - ox;  // src: GUESS (medium)
                                         do {
                                             if (rad < iabs_(dd) || rad < iabs_(ee)) {
-                                                void* c = self->GetGridCellCell(x2, y2);  // src: GUESS (medium)
+                                                void* c = self->GetGridCellCell(rowBandX, rowBandY);  // src: GUESS (medium)
                                                 if (c != 0) {
                                                     if (FLD<char>(BGSGrassManager_pInstance, 1) == 0) {
                                                         AddCellGrassTask_CreateGrassLoadTaskForCell(c);
@@ -262,13 +263,13 @@ extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8
                                                     }
                                                 }
                                             }
-                                            ++x2;
+                                            ++rowBandX;
                                             ++ee;
-                                        } while (x2 <= F(int, 0xb0) + rad);
+                                        } while (rowBandX <= F(int, 0xb0) + rad);
                                     }
-                                    ++y2;
+                                    ++rowBandY;
                                     ++dd;
-                                } while (y2 <= F(int, 0xb4) + rad);
+                                } while (rowBandY <= F(int, 0xb4) + rad);
                             }
                         }
                     }
@@ -306,14 +307,14 @@ extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8
                                         TESObjectCELL_GetDataXandY(ent, &gx, &gy);
                                         unsigned half = uGridsToLoad_General >> 1;  // src: GUESS (medium)
                                         int lo = FLD<int>(tes2, 0xb0) - half;  // src: GUESS (medium)
-                                        int lo2 = FLD<int>(tes2, 0xb4) - half;  // src: GUESS (medium)
+                                        int lowBand = FLD<int>(tes2, 0xb4) - half;  // src: GUESS (medium)
                                         cnt = g_TES_index;
-                                        if (gx < lo || (int)(lo + uGridsToLoad_General) <= gx || gy < lo2 ||
-                                            (int)(uGridsToLoad_General + lo2) <= gy) {
+                                        if (gx < lo || (int)(lo + uGridsToLoad_General) <= gx || gy < lowBand ||
+                                            (int)(uGridsToLoad_General + lowBand) <= gy) {
                                             lo = FLD<int>(tes2, 0xb8) - half;
-                                            lo2 = FLD<int>(tes2, 0xbc) - half;
-                                            if (gx < lo || (int)(lo + uGridsToLoad_General) <= gx || gy < lo2 ||
-                                                (int)(uGridsToLoad_General + lo2) <= gy)
+                                            lowBand = FLD<int>(tes2, 0xbc) - half;
+                                            if (gx < lo || (int)(lo + uGridsToLoad_General) <= gx || gy < lowBand ||
+                                                (int)(uGridsToLoad_General + lowBand) <= gy)
                                                 goto evict;
                                         }
                                     } else
@@ -402,18 +403,18 @@ extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8
     bool otherThread = GetCurrentThreadId() != FLD<unsigned long>(tm, 0xd8);  // src: GUESS (medium)
     if (otherThread) IOManager_Pause(tm);
     if (g_pTESDataHandler != 0 && F(u64, 0xc0) == 0 && h10_tlsFlag5d8 == 0) {
-        char* w2 = F(char*, 0x148);  // src: GUESS (medium)
+        char* worldPtr = F(char*, 0x148);  // src: GUESS (medium)
         int gx = F(int, 0xb0);  // src: GUESS (medium)
         int gy = F(int, 0xb4);  // src: GUESS (medium)
-        if (w2 == 0) {
+        if (worldPtr == 0) {
             TESWorldSpace* nw = (TESWorldSpace*)TESDataHandler_GetFormOfTypeAtIndex(g_pTESDataHandler, 0x47, 0);  // src: GUESS (medium)
             TES_SetWorldSpace(self, nw, 1);
-            w2 = F(char*, 0x148);
+            worldPtr = F(char*, 0x148);
         }
-        if (w2 != 0 && (FLD<u8>(w2, 0xa0) & 0x40) != 0) {
-            gx = FLD<short>(w2, 0xa4);
+        if (worldPtr != 0 && (FLD<u8>(worldPtr, 0xa0) & 0x40) != 0) {
+            gx = FLD<short>(worldPtr, 0xa4);
             F(int, 0xb0) = gx;
-            gy = FLD<short>(w2, 0xa6);
+            gy = FLD<short>(worldPtr, 0xa6);
             F(int, 0xb4) = gy;
         } else if (pos == 0) {
             F(int, 0xb0) = gx;

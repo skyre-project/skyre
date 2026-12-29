@@ -22,7 +22,7 @@ extern "C" bool BSSoundHandle_Play(void* self);  // 140cc95d0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_GetSoundHandleByNumericID(void* self, void* out, unsigned int a, unsigned int b);  // 140ccb0e0
 
-extern "C" char sub_140351da0(SCRIPT_PARAMETER* self /* src: GUESS (medium) (first arg to Script::ParseParameters) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) (second arg to Script::ParseParameters) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* scriptHandle /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* ctx /* src: GUESS (medium) (ctx parameter of ParseParameters) */, unsigned* off /* src: GUESS (medium) (offset out of ParseParameters) */) {
+extern "C" char sub_140351da0(SCRIPT_PARAMETER* self /* src: GUESS (medium) (first arg to Script::ParseParameters) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) (second arg to Script::ParseParameters) */, TESObjectREFR* target /* src: GUESS (low) */, TESObjectREFR* otherRef /* src: GUESS (low) */, Script* scriptHandle /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* ctx /* src: GUESS (medium) (ctx parameter of ParseParameters) */, unsigned* off /* src: GUESS (medium) (offset out of ParseParameters) */) {
     // splitlocal_fix: retail stack record rsp+0x60..0x65 {soundHandle +0x0, handleFlag +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v14[0x0 + 0x10];
     using slf_v14_t0 = unsigned;
@@ -37,7 +37,7 @@ extern "C" char sub_140351da0(SCRIPT_PARAMETER* self /* src: GUESS (medium) (fir
     int& handleState = *reinterpret_cast<int*>(slf_v14 + 0x8);  // recneighbour: retail BSSoundHandle state field (+0x8) of the record, was a separate local (src: GUESS (low))
     handleState = 0;
     int count = 0;  // src: GUESS (low) (out count, tested > 0)
-    if (Script_ParseParameters((char*)self, (char*)data, off, arg3, (long long)arg4, (char*)script, (long long)ctx, &record, &count)) {
+    if (Script_ParseParameters((char*)self, (char*)data, off, target, (long long)otherRef, (char*)script, (long long)ctx, &record, &count)) {
         unsigned fieldValue = record->unk14;  // src: GUESS (low)
         unsigned flags = (count > 0) ? 0x1a : 0x12;  // src: GUESS (low)
         BSAudio* audioManager = (BSAudio*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) (returned by BSAudioManager::GetSingleton)

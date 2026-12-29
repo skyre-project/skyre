@@ -46,6 +46,7 @@ struct TagScope {
 }
 
 // sub_140531a60  name: BGSServedTime::CreateMembers  // src: LE_MAP (?CreateMembers@BGSServedTime@@KAXXZ, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140531a60: TLS-tagged registration of five BSTArray location/crime slots, then calls sub_1405330a0 and stores its result to DAT_1420b3ac0.
 // static
 __int64 BGSServedTime::CreateMembers(s64 result /* src: GUESS (low) (returned unchanged) */, void* ctx__p, char* aux /* src: GUESS (low) (passed through as p3) */, char flag /* src: GUESS (low) (passed as unsigned char p5) */) {
@@ -57,31 +58,31 @@ __int64 BGSServedTime::CreateMembers(s64 result /* src: GUESS (low) (returned un
 
     v[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     v[1] = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray;
-    unsigned r0 = BSTArrayBase_AddUninitialized(g_BGSServedTime_CreateMembers_BSTArrayBase, v, g_BGSServedTime_CreateMembers_int, 0x18);  // src: GUESS (low) (index into slot array, 0xFFFFFFFF = none)
+    unsigned firstMemberIndex = BSTArrayBase_AddUninitialized(g_BGSServedTime_CreateMembers_BSTArrayBase, v, g_BGSServedTime_CreateMembers_int, 0x18);  // src: GUESS (low) (index into slot array, 0xFFFFFFFF = none)
     v[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (r0 != 0xFFFFFFFF)
-        BGSStoryEventMember_ctor(((Struct_140531a60_DAT_1432042f8_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray)[r0].unk00, 2, str_Location, str_L1);
+    if (firstMemberIndex != 0xFFFFFFFF)
+        BGSStoryEventMember_ctor(((Struct_140531a60_DAT_1432042f8_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray)[firstMemberIndex].unk00, 2, str_Location, str_L1);
 
     v[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     v[1] = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray;
-    unsigned r1 = BSTArrayBase_AddUninitialized(g_BGSServedTime_CreateMembers_BSTArrayBase, v, g_BGSServedTime_CreateMembers_int, 0x18);  // src: GUESS (low) (index into slot array, 0xFFFFFFFF = none)
+    unsigned secondMemberIndex = BSTArrayBase_AddUninitialized(g_BGSServedTime_CreateMembers_BSTArrayBase, v, g_BGSServedTime_CreateMembers_int, 0x18);  // src: GUESS (low) (index into slot array, 0xFFFFFFFF = none)
     v[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (r1 != 0xFFFFFFFF)
-        BGSStoryEventMember_ctor(((Struct_140531a60_DAT_1432042f8_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray)[r1].unk00, 1, str_pCrimeGroup, str_F1);
+    if (secondMemberIndex != 0xFFFFFFFF)
+        BGSStoryEventMember_ctor(((Struct_140531a60_DAT_1432042f8_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray)[secondMemberIndex].unk00, 1, str_pCrimeGroup, str_F1);
 
     v[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     v[1] = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray;
-    unsigned r2 = BSTArrayBase_AddUninitialized(g_BGSServedTime_CreateMembers_BSTArrayBase, v, g_BGSServedTime_CreateMembers_int, 0x18);  // src: GUESS (low) (index into slot array, 0xFFFFFFFF = none)
+    unsigned thirdMemberIndex = BSTArrayBase_AddUninitialized(g_BGSServedTime_CreateMembers_BSTArrayBase, v, g_BGSServedTime_CreateMembers_int, 0x18);  // src: GUESS (low) (index into slot array, 0xFFFFFFFF = none)
     v[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (r2 != 0xFFFFFFFF)
-        BGSStoryEventMember_ctor(((Struct_140531a60_DAT_1432042f8_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray)[r2].unk00, 3, str_CrimeGold, str_V1);
+    if (thirdMemberIndex != 0xFFFFFFFF)
+        BGSStoryEventMember_ctor(((Struct_140531a60_DAT_1432042f8_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray)[thirdMemberIndex].unk00, 3, str_CrimeGold, str_V1);
 
     v[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     v[1] = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray;
-    unsigned r3 = BSTArrayBase_AddUninitialized(g_BGSServedTime_CreateMembers_BSTArrayBase, v, g_BGSServedTime_CreateMembers_int, 0x18);  // src: GUESS (low) (index into slot array, 0xFFFFFFFF = none)
+    unsigned fourthMemberIndex = BSTArrayBase_AddUninitialized(g_BGSServedTime_CreateMembers_BSTArrayBase, v, g_BGSServedTime_CreateMembers_int, 0x18);  // src: GUESS (low) (index into slot array, 0xFFFFFFFF = none)
     v[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (r3 != 0xFFFFFFFF)
-        BGSStoryEventMember_ctor(((Struct_140531a60_DAT_1432042f8_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray)[r3].unk00, 3, str_DaysJail, str_V2);
+    if (fourthMemberIndex != 0xFFFFFFFF)
+        BGSStoryEventMember_ctor(((Struct_140531a60_DAT_1432042f8_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray)[fourthMemberIndex].unk00, 3, str_DaysJail, str_V2);
 
     BGSStoryEventManager* p = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium) (BGSStoryEventManager::func, per known callee names)
     BGSServedTime_uiIndex = p->RegisterEvent((Opaque_1405330a0_str*)ctx, aux, (Opaque_1405330a0_ptr*)&BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSServedTime_MemberArray, flag);

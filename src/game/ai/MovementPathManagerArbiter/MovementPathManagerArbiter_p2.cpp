@@ -136,21 +136,22 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 // sub_1411d4880  name: MovementPathManagerArbiter::UpdateProcessingPath  // src: FO4_PDB (order: between 1411d45f0 and 1411d59a0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 513, here 503)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Builds a per-entry scrap array of 0x40-byte records, calls each entry's virtual hooks, and tears the array down.
 void MovementPathManagerArbiter::UpdateProcessingPath(Opaque_1411d4650_arg* context /* src: GUESS (low) */) {
     SKD_FN(1411d4880);
     unsigned int entryCount = this->agentsA.size;  // src: GUESS (high)
-    // splitlocal_fix: retail stack record rsp+0x38..0x4c {v18 +0x0, v19 +0x10} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x38..0x4c {scrapArray +0x0, scrapFlag +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v18[0x8 + 0x20];
     using slf_v18_t0 = void* [2];
-    slf_v18_t0& v18 = *reinterpret_cast<slf_v18_t0*>(slf_v18 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v18_t0) <= 0x10, "splitlocal_fix: v18 overruns its retail slot");
+    slf_v18_t0& scrapArray = *reinterpret_cast<slf_v18_t0*>(slf_v18 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v18_t0) <= 0x10, "splitlocal_fix: scrapArray overruns its retail slot");
     using slf_v18_t1 = int;
-    slf_v18_t1& v19 = *reinterpret_cast<slf_v18_t1*>(slf_v18 + 0x8 + 0x10);
-    static_assert(sizeof(slf_v18_t1) <= 0x4, "splitlocal_fix: v19 overruns its retail slot");
-    v18[0] = 0;
-    v18[1] = 0;
-    v19 = 0;
+    slf_v18_t1& scrapFlag = *reinterpret_cast<slf_v18_t1*>(slf_v18 + 0x8 + 0x10);
+    static_assert(sizeof(slf_v18_t1) <= 0x4, "splitlocal_fix: scrapFlag overruns its retail slot");
+    scrapArray[0] = 0;
+    scrapArray[1] = 0;
+    scrapFlag = 0;
     // the size block is the scrap array's +0x18 field (retail passes array+0x18 to sub_140ce0970/09f0/0ca0);
     // it was a separate local
     unsigned int* countField = reinterpret_cast<unsigned int*>(slf_v18 + 0x8 + 0x18);  // src: GUESS (medium)
@@ -158,11 +159,11 @@ void MovementPathManagerArbiter::UpdateProcessingPath(Opaque_1411d4650_arg* cont
     countField[0] = 0;
     void* scrapArgs[2];  // src: GUESS (medium)
     scrapArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    scrapArgs[1] = v18;
+    scrapArgs[1] = scrapArray;
     char allocOk = BSTArrayBase_InitialReserve(countField, (void***)scrapArgs, entryCount, 0x40);  // src: GUESS (medium)
     scrapArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (allocOk && entryCount) {
-        Struct_1411d4880_rec* rec = (Struct_1411d4880_rec*)((char*)v18[1] + 0x32);  // src: GUESS (medium)
+        Struct_1411d4880_rec* rec = (Struct_1411d4880_rec*)((char*)scrapArray[1] + 0x32);  // src: GUESS (medium)
         unsigned int remaining = entryCount;  // src: GUESS (medium)
         do {
             *(int*)&((Struct_1411d4880_rec_b*)rec)[-1].unk06 = 0;
@@ -178,8 +179,8 @@ void MovementPathManagerArbiter::UpdateProcessingPath(Opaque_1411d4650_arg* cont
     for (unsigned int i = 0; i < this->agentsA.size; ++i) {
         IMovementPathManagerAgent* entry = (IMovementPathManagerAgent*)((void**)(*(void**)&this->agentsA))[i];  // src: GUESS (medium) [retyped entry -> IMovementPathManagerAgent: GUESS (confidence: medium), read off the code]
         unsigned long long recOffset = (unsigned long long)i << 6;  // src: GUESS (medium)
-        entry->PathManagerUpdate(context, (char*)v18[1] + recOffset);
-        int hitCount = *(int*)((char*)v18[1] + recOffset);  // src: GUESS (medium)
+        entry->PathManagerUpdate(context, (char*)scrapArray[1] + recOffset);
+        int hitCount = *(int*)((char*)scrapArray[1] + recOffset);  // src: GUESS (medium)
         MovementPathManagerNullTracker* tracker = this->dataTracker;  // src: GUESS (medium)
         ((void (*)(void*, void*, int*))(*(MovementPathManagerNullTracker_vtbl**)(tracker))->TrackAgentData)(tracker, entry, &hitCount);
         if (hitCount > (int)maxValue)
@@ -192,7 +193,7 @@ void MovementPathManagerArbiter::UpdateProcessingPath(Opaque_1411d4650_arg* cont
         this->ProcessAgentResult(maxValue, (bool*)&flag);
         if (*(char*)&flag) {
             for (unsigned int j = 0; j < this->agentsA.size; ++j) {
-                Struct_1411d4880_rec2* rec2 = &((Struct_1411d4880_rec2*)v18[1])[(unsigned long long)j];  // src: GUESS (medium)
+                Struct_1411d4880_rec2* rec2 = &((Struct_1411d4880_rec2*)scrapArray[1])[(unsigned long long)j];  // src: GUESS (medium)
                 if (rec2->unk00 == 4 && (rec2->unk32 & 2) == 0) {
                     StaticAvoidNodeManager* obj = (StaticAvoidNodeManager*)g_pStaticAvoidNodeManager;  // src: GUESS (low)
                     ((void (*)(void*, void*, float))(*(StaticAvoidNodeManager_vtbl**)(obj))->AddAvoidNode)(obj, &rec2->unk08, rec2->unk38);
@@ -200,9 +201,9 @@ void MovementPathManagerArbiter::UpdateProcessingPath(Opaque_1411d4650_arg* cont
             }
         }
     }
-    if (v18[1]) {
+    if (scrapArray[1]) {
         if (countField[0]) {
-            char* cur = (char*)v18[1] + 8;  // src: GUESS (medium)
+            char* cur = (char*)scrapArray[1] + 8;  // src: GUESS (medium)
             unsigned int remaining2 = countField[0];  // src: GUESS (medium)
             do {
                 BSPathingLocation_dtor_b6ab0(cur);
@@ -210,7 +211,7 @@ void MovementPathManagerArbiter::UpdateProcessingPath(Opaque_1411d4650_arg* cont
                 --remaining2;
             } while (remaining2);
         }
-        BSScrapArrayAllocator_Deallocate((ScrapArray*)v18);
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)scrapArray);
         countField[0] = 0;
     }
     BSTArrayBase_dtor_e0ca0();

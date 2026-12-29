@@ -32,6 +32,7 @@ struct LockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140663130(BSTEventSource* owner /* src: GUESS (low) */, BSWin32SystemUtility* item /* src: GUESS (medium) */) {
     if (!item)
         return;
@@ -40,13 +41,13 @@ extern "C" void sub_140663130(BSTEventSource* owner /* src: GUESS (low) */, BSWi
     LockGuard g(((char*)self));
     unsigned foundIdx1;  // src: GUESS (medium)
     unsigned count1;  // src: GUESS (medium)
-    unsigned i1;  // src: GUESS (medium)
+    unsigned registerIndex;  // src: GUESS (medium)
     unsigned foundIdx0;  // src: GUESS (medium)
     unsigned count0;  // src: GUESS (medium)
-    unsigned i0;  // src: GUESS (medium)
+    unsigned sinkIndex;  // src: GUESS (medium)
     unsigned foundIdx2;  // src: GUESS (medium)
     unsigned count2;  // src: GUESS (medium)
-    unsigned i2;  // src: GUESS (medium)
+    unsigned unregisterIndex;  // src: GUESS (medium)
     unsigned moveCount;  // src: GUESS (medium)
     BSTEventSource* listField;  // src: GUESS (low)
 
@@ -54,12 +55,12 @@ extern "C" void sub_140663130(BSTEventSource* owner /* src: GUESS (low) */, BSWi
         listField = (BSTEventSource*)&self->pendingRegisters;
         foundIdx1 = 0xFFFFFFFF;
         count1 = self->pendingRegisters.size;
-        i1 = 0;
+        registerIndex = 0;
         if (count1) {
             while (foundIdx1 == 0xFFFFFFFF) {
-                if (((void**)listField->sinks.items)[i1] == item)
-                    foundIdx1 = i1;
-                if (++i1 >= count1) {
+                if (((void**)listField->sinks.items)[registerIndex] == item)
+                    foundIdx1 = registerIndex;
+                if (++registerIndex >= count1) {
                     if (foundIdx1 != 0xFFFFFFFF)
                         goto LABEL_18;
                     goto LABEL_17;
@@ -70,12 +71,12 @@ extern "C" void sub_140663130(BSTEventSource* owner /* src: GUESS (low) */, BSWi
     } else {
         foundIdx0 = 0xFFFFFFFF;
         count0 = self->sinks.size;
-        i0 = 0;
+        sinkIndex = 0;
         if (count0) {
             while (foundIdx0 == 0xFFFFFFFF) {
-                if (((void**)self->sinks.items)[i0] == item)
-                    foundIdx0 = i0;
-                if (++i0 >= count0) {
+                if (((void**)self->sinks.items)[sinkIndex] == item)
+                    foundIdx0 = sinkIndex;
+                if (++sinkIndex >= count0) {
                     if (foundIdx0 != 0xFFFFFFFF)
                         goto LABEL_18;
                     goto LABEL_16;
@@ -91,12 +92,12 @@ LABEL_17:
 LABEL_18:
     foundIdx2 = 0xFFFFFFFF;
     count2 = self->pendingUnregisters.size;
-    i2 = 0;
+    unregisterIndex = 0;
     if (count2) {
         while (foundIdx2 == 0xFFFFFFFF) {
-            if (((void**)self->pendingUnregisters.items)[i2] == item)
-                foundIdx2 = i2;
-            if (++i2 >= count2) {
+            if (((void**)self->pendingUnregisters.items)[unregisterIndex] == item)
+                foundIdx2 = unregisterIndex;
+            if (++unregisterIndex >= count2) {
                 if (foundIdx2 == 0xFFFFFFFF)
                     return;
                 break;

@@ -338,11 +338,11 @@ CombatBehaviorResource* CombatBehaviorResource::DeletingDtor(unsigned int flags 
 
 // sub_140871650  name: CombatBehaviorResource::CombatBehaviorResource  // src: LE_MAP (??0CombatBehaviorResource@@QAE@PAVCombatBehaviorController@@ABVBSFixedString@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140871650: CombatBehaviorResource constructor
-void* CombatBehaviorResource::Construct_140871650(char* a2, void* const* a3) {
+void* CombatBehaviorResource::Construct_140871650(char* owner /* src: GUESS (medium) */, void* const* fixedName /* src: GUESS (medium) */) {
     SKD_FN(140871650);
     CombatBehaviorResource_140871650* self = (CombatBehaviorResource_140871650*)this;
     __assume(self != nullptr);
-    return new (self) CombatBehaviorResource_140871650(a2, a3);
+    return new (self) CombatBehaviorResource_140871650(owner, fixedName);
 }
 
 // sub_140871950  name: CombatBehaviorResource::ReleaseResource  // src: FO4_PDB (order: between 140871700 and 140871a70; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 264, here 270)

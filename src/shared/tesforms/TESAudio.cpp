@@ -724,6 +724,7 @@ void TESAudio::KillSDM() {
 }
 
 // sub_1405e8e30  name: TESAudio::UpdateRegionSounds  // src: FO4_PDB (?UpdateRegionSounds@TESAudio@@YAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405e8e30: updates weather/ambient sound handles and spatial audio triggers
 // static
 void TESAudio::UpdateRegionSounds() {
@@ -877,10 +878,10 @@ void TESAudio::UpdateRegionSounds() {
                         unsigned short fade = BSAudioUtil_ClampFadeTimeSeconds(fRegionLoopFadeOutTime_Audio);
                         BSSoundHandle_FadeOutAndRelease((int*)foundVal, fade);
                         unsigned int fid = form->unk14;
-                        unsigned int h2;
-                        BSCRC32_CRC_4Bytes(&h2, fid);
+                        unsigned int fidHash;
+                        BSCRC32_CRC_4Bytes(&fidHash, fid);
                         if ((*(char**)&g_TESAudio_qword)) {
-                            ScatterEntry* cur = &((ScatterEntry*)(*(char**)&g_TESAudio_qword))[(h2 & ((*(unsigned int*)&g_TESAudio_int) - 1))];
+                            ScatterEntry* cur = &((ScatterEntry*)(*(char**)&g_TESAudio_qword))[(fidHash & ((*(unsigned int*)&g_TESAudio_int) - 1))];
                             if (cur->next) {
                                 ScatterEntry* prev = nullptr;
                                 ScatterEntry* sen = (ScatterEntry*)g_TESAudio_UpdateRegionSounds_pScatterEntry;
@@ -949,29 +950,29 @@ void TESAudio::UpdateRegionSounds() {
             }
 
             if (countLeft != 0 && !geOne && active && RollRandomChance(item->unk0C * half)) {
-                BSAudioManager* m1 = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
-                m1->GetSoundHandle((int*)&localHandle, ((Struct_1405e8e30_form_2*)form)->unk20, 0x90);
-                unsigned long long m2 = BSAudioManager_GetSingleton_ca610();
-                float* pos = ((float* (*)(unsigned long long a1))BSAudioManager_GetListenerPosition)(m2);
+                BSAudioManager* placementAudio = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
+                placementAudio->GetSoundHandle((int*)&localHandle, ((Struct_1405e8e30_form_2*)form)->unk20, 0x90);
+                unsigned long long listenerAudio = BSAudioManager_GetSingleton_ca610();
+                float* pos = ((float* (*)(unsigned long long a1))BSAudioManager_GetListenerPosition)(listenerAudio);
                 float px = pos[0];
                 float py = pos[1];
                 float pz = pos[2];
                 float maxDist = fRegionSoundPlacementRandomOffset_Audio;
                 float minDist = fRegionRandomSoundPlacementBase_Audio;
 
-                unsigned int r1 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);
-                float dx = (float)(unsigned long long)r1 * invMax * (maxDist - minDist) + minDist;
+                unsigned int randomX = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);
+                float dx = (float)(unsigned long long)randomX * invMax * (maxDist - minDist) + minDist;
 
-                unsigned int r2 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);
-                if ((float)(unsigned long long)r2 * invMax <= half) {
+                unsigned int signRollX = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);
+                if ((float)(unsigned long long)signRollX * invMax <= half) {
                     dx = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(dx), _mm_set_ss(signMask)));
                 }
                 float fx = dx + px;
 
                 BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);
-                unsigned int r4 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);
+                unsigned int signRollY = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);
                 float dy = minDist;
-                if ((float)(unsigned long long)r4 * invMax <= half) {
+                if ((float)(unsigned long long)signRollY * invMax <= half) {
                     dy = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(dy), _mm_set_ss(signMask)));
                 }
                 float fy = dy + py;

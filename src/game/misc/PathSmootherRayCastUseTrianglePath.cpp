@@ -198,6 +198,7 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
 }
 
 // sub_14120ae00  name: PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of IPathSmootherRayCast; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14120ae00 -- path smoother ray test: builds the query frames (layout kept as retail: one 0x70-byte block
 // from rsp+0x20), runs sub_14120de60 / sub_14120c1d0 and writes the accumulated distance to *outDistance.
 unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(float* query /* src: GUESS (medium) */, Opaque_14120ae00_queryAux* queryAux /* src: GUESS (low) */, char* segment__p /* src: GUESS (medium) */, float* outDistance /* src: GUESS (high) */) {
@@ -212,10 +213,10 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
     f.p18[1] = this->trianglePath;
     t.v33 = this->isLarge;
     t.v34 = this->canSwim;
-    char v9 = this->canWalk;
+    char walkAllowed = this->canWalk;
     f.p17[1] = queryAux;
     unsigned long long sampleIndex = ((Struct_14120ae00_query*)query)->unk08;  // src: GUESS (low) (16-bit index, scaled by 16 below)
-    t.v35 = v9;
+    t.v35 = walkAllowed;
     Struct_14120ae00_srcBase* srcBase = (Struct_14120ae00_srcBase*)*(char**)query;  // src: GUESS (medium)
     f.p17[0] = query;
     f.v21 = sampleIndex;

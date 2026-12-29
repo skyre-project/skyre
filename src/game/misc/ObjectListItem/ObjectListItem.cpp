@@ -198,20 +198,21 @@ struct HandleEntry {
 extern "C" HandleEntry DAT_1421a4280[];
 
 // sub_140450e00  name: ObjectListItem::AllocateLocation  // src: LE_MAP (?AllocateLocation@ObjectListItem@@UBEPBVIAIWorldLocation@@AAVAIWorldLocationContext@@@Z, matched by vtable slot 0x1 of ObjectListItem)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140450e00: TLS-tagged scope; resolves a refcounted object pointer via sub_14017ed00/sub_140448940 with a float score, releasing both refs on exit.
 __int64 ObjectListItem::AllocateLocation(__int64* handleSlot /* src: GUESS (medium) */) {
     SKD_FN(140450e00);
     TagScope ts;  // src: GUESS (low)
-    Holder h15((char*)*handleSlot);  // src: GUESS (low)
-    Holder h14(0);  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&this->ref, &h14.p);
+    Holder fallbackRef((char*)*handleSlot);  // src: GUESS (low)
+    Holder resolvedRef(0);  // src: GUESS (low)
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&this->ref, &resolvedRef.p);
     float score = this->aiDistanceRadiusMinLocation;  // src: GUESS (medium)
     if (!(score > 0.0f)) {
         score = *(float*)fAIDistanceRadiusMinLocation;
-        if (h14.p && h14.p[0x1a] == 0x3e)
-            score = score + TESObjectREFR_GetRadius(h14.p);
+        if (resolvedRef.p && resolvedRef.p[0x1a] == 0x3e)
+            score = score + TESObjectREFR_GetRadius(resolvedRef.p);
     }
-    char** target = h14.p ? &h14.p : &h15.p;  // src: GUESS (medium)
+    char** target = resolvedRef.p ? &resolvedRef.p : &fallbackRef.p;  // src: GUESS (medium)
     __int64 result = BGSAIWorldLocationRefRadius_Allocate((__int64*)target, score);  // src: GUESS (low)
     return result;
 }
@@ -378,11 +379,12 @@ unsigned int ObjectListItem::GetCount_140451160() {
 }
 
 // sub_140451170  name: ObjectListItem::Validate  // src: LE_MAP (?Validate@ObjectListItem@@UBE_NAAVBGSPackageDataValidationContext@@@Z, matched by vtable slot 0x5 of ObjectListItem (+0x8))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Validates a handle stored at self+8 against the global handle table and object entry.
 unsigned int ObjectListItem::Validate_140451170() {
     SKD_FN(140451170);
-    const Struct_140451170_a1* a1 = (const Struct_140451170_a1*)this;
-    uint32_t handle = a1->unk08;
+    const Struct_140451170_a1* item = (const Struct_140451170_a1*)this;
+    uint32_t handle = item->unk08;
     uint32_t idx = handle & 0xFFFFFu;
     const HandleEntry* entry = &BSPointerHandleManager_5_HandleEntries[idx];
     uint32_t val = entry->flags;

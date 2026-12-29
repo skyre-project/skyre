@@ -58,15 +58,16 @@ uint32_t EffectItem::GetDuration() {
 }
 
 // sub_1401488a0  name: EffectItem::GetMagnitude  // src: FO4_PDB (order: between 1401483b0 and 140148960; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 24, here 24)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Returns 0.0f if bit 10 at *(this+0x10)+0x68 is set, else *(float*)this.
 float EffectItem::GetMagnitude() {
     SKD_FN(1401488a0);
-    const void* a1 = (const void*)this;
-    const Struct_1401488a0_sub* sub = (Struct_1401488a0_sub*)((Struct_1401488a0_a1*)a1)->unk10;
+    const void* item = (const void*)this;
+    const Struct_1401488a0_sub* sub = (Struct_1401488a0_sub*)((Struct_1401488a0_a1*)item)->unk10;
     uint32_t flags = sub->unk68;
     if ((uint8_t)(flags >> 10) & 1)
         return 0.0f;
-    return *(const float*)a1;
+    return *(const float*)item;
 }
 
 // sub_140148900  name: EffectItem::GetArea  // src: FO4_PDB (order: between 1401483b0 and 140148960; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 22, here 22)
@@ -111,15 +112,16 @@ float EffectItem::GetFullDuration() {
 }
 
 // sub_140148660  name: EffectItem::InitItem  // src: FO4_PDB (EffectItem::InitItem; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+// locals: src: GUESS (confidence: low) (named from their use)
 unsigned int EffectItem::InitItem(char* b) {
     SKD_FN(140148660);
     char* a = (char*)this;
-    unsigned int t1 = *(unsigned int*)(b + 0x10);
-    if (((unsigned char)((unsigned int)(t1 >> 3)) & 0x1u) != 0) {
-        return (unsigned int)(t1 >> 3);
+    unsigned int flagWord = *(unsigned int*)(b + 0x10);
+    if (((unsigned char)((unsigned int)(flagWord >> 3)) & 0x1u) != 0) {
+        return (unsigned int)(flagWord >> 3);
     }
     if ((unsigned long long)(unsigned long long)((a + 0x20)) != 0) {
         return ((unsigned int (*)(char*))TESCondition_InitItem)((a + 0x20));
     }
-    return (unsigned int)(t1 >> 3);
+    return (unsigned int)(flagWord >> 3);
 }

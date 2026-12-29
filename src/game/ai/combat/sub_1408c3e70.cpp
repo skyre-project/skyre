@@ -96,16 +96,17 @@ __forceinline HandleOrPtr GetSlot1(Struct_1408c3e70_GetSlot0_tls* tls) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1408c3e70() {
-    RefPair p1(GetSlot0((Struct_1408c3e70_GetSlot0_tls*)ptr_tls6a0));  // src: GUESS (low) first actor from slot 0
-    RefPair p2(GetSlot1((Struct_1408c3e70_GetSlot0_tls*)ptr_tls6a0));  // src: GUESS (low) second actor from slot 1
+    RefPair firstRef(GetSlot0((Struct_1408c3e70_GetSlot0_tls*)ptr_tls6a0));  // src: GUESS (low) first actor from slot 0
+    RefPair secondRef(GetSlot1((Struct_1408c3e70_GetSlot0_tls*)ptr_tls6a0));  // src: GUESS (low) second actor from slot 1
 
     float minVal = 0.0f;  // src: GUESS (medium) lower angle bound
     float maxVal = 0.0f;  // src: GUESS (medium) upper angle bound
-    sub_1408f36d0(p1.ptr, &minVal, &maxVal);
+    sub_1408f36d0(firstRef.ptr, &minVal, &maxVal);
 
     bool res = true;  // src: GUESS (medium) result: angle is outside the bounds
-    float val = CombatNavmeshSearchT_Distance((TESObjectREFR*)p1.ptr, p2.ptr, fCombatAnticipateTime);  // src: GUESS (medium) measured angle
+    float val = CombatNavmeshSearchT_Distance((TESObjectREFR*)firstRef.ptr, secondRef.ptr, fCombatAnticipateTime);  // src: GUESS (medium) measured angle
     if (val >= minVal) {
         res = maxVal < val;
     }

@@ -172,6 +172,7 @@ typedef uint64_t undefined8;
 typedef long long longlong;
 
 // sub_1401a2360  name: TES::GetLoadedGridBounds  // src: GUESS (confidence: medium) (computes min/max grid extents from currentGrid X/Y ± half buffer, trims edges via LAND water/height )
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401a2360 -- compute the loaded-grid bounds (xmin, ymin, xmax, ymax in world units) around
 // the TES centre, trimming each side by one cell when that edge cell's water/height factor < 1.
 void TES::GetLoadedGridBounds(int* out /* src: GUESS (medium) */) {
@@ -182,21 +183,21 @@ void TES::GetLoadedGridBounds(int* out /* src: GUESS (medium) */) {
     int xmax = this->currentGridX + half;  // src: GUESS (medium) right grid bound
     int ymax = this->currentGridY + half;  // src: GUESS (medium) top grid bound
     bool b = edgeLow(this, xmin, this->currentGridY);
-    int x0 = xmin + 1;  // src: GUESS (low) trimmed left edge
-    if (!b) x0 = xmin;
+    int boundMinX = xmin + 1;  // src: GUESS (low) trimmed left edge
+    if (!b) boundMinX = xmin;
     b = edgeLow(this, this->currentGridX, ymin);
-    int y0 = ymin + 1;  // src: GUESS (low) trimmed bottom edge
-    if (!b) y0 = ymin;
+    int boundMinY = ymin + 1;  // src: GUESS (low) trimmed bottom edge
+    if (!b) boundMinY = ymin;
     b = edgeLow(this, xmax, this->currentGridY);
-    int x1 = xmax - 1;  // src: GUESS (low) trimmed right edge
-    if (!b) x1 = xmax;
+    int boundMaxX = xmax - 1;  // src: GUESS (low) trimmed right edge
+    if (!b) boundMaxX = xmax;
     b = edgeLow(this, this->currentGridX, ymax);
-    out[2] = (x1 + 1) * 0x1000;
-    out[0] = x0 << 12;
-    int y1 = ymax - 1;  // src: GUESS (low) trimmed top edge
-    if (!b) y1 = ymax;
-    out[3] = y0 << 12;
-    out[1] = (y1 + 1) * 0x1000;
+    out[2] = (boundMaxX + 1) * 0x1000;
+    out[0] = boundMinX << 12;
+    int boundMaxY = ymax - 1;  // src: GUESS (low) trimmed top edge
+    if (!b) boundMaxY = ymax;
+    out[3] = boundMinY << 12;
+    out[1] = (boundMaxY + 1) * 0x1000;
 }
 
 // sub_1401a30a0  name: TES::LeaveInterior  // src: LE_MAP (?LeaveInterior@TES@@QAEXPAVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -561,9 +562,9 @@ char TES::GetLandColor(float* pos /* src: GUESS (high) */, void* context /* src:
 
 // sub_1401a5a00  name: TES::GetLandFriction  // src: GUESS (confidence: medium) (fetches land texture via GetLandTexture, returns a float from it, defaults to 0.3f when unbound)
 // sub_1401a5a00 -- r = sub_1401a5860(); if (r) return tail-call sub_1402b7280(r) (float); else 0.3f.
-float TES::GetLandFriction(void* a2 /* src: GUESS (low) */) {
+float TES::GetLandFriction(void* position /* src: GUESS (low) */) {
     SKD_FN(1401a5a00);
-    TESLandTexture* landTexture = (TESLandTexture*)this->GetLandTexture((float*)a2);  // src: GUESS (medium)
+    TESLandTexture* landTexture = (TESLandTexture*)this->GetLandTexture((float*)position);  // src: GUESS (medium)
     if (landTexture != nullptr) {
         return TESLandTexture_GetHavokFriction(landTexture);
     }

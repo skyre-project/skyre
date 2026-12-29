@@ -380,6 +380,7 @@ typedef long long (*GetterFn)();
 }
 
 // sub_14092c660  name: FavoritesMenu::FavoritesMenu  // src: LE_MAP (??0FavoritesMenu@@QAE@XZ, matched by unique string "bPCControlsReady")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // FavoritesMenu constructor: sets vtables/fields, creates the MenuHolder movie refs, and caches UI flags.
 FavoritesMenu* FavoritesMenu::Construct() {
     SKD_FN(14092c660);
@@ -397,18 +398,18 @@ FavoritesMenu* FavoritesMenu::Construct() {
     this->menuFlags = 0xa401;
     BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->unk10, str_FavoritesMenu, 2, 0.0f);  // src: GUESS (low)
     this->inputContext = 6;
-    Hold h1;  // src: GUESS (low)
-    Hold h2;  // src: GUESS (low)
-    h1.p = 0;
-    h1.flags = 0;
-    h2.p = 0;
-    h2.flags = 0;
+    Hold menuHolder;  // src: GUESS (low)
+    Hold controlsFlag;  // src: GUESS (low)
+    menuHolder.p = 0;
+    menuHolder.flags = 0;
+    controlsFlag.p = 0;
+    controlsFlag.flags = 0;
     void* obj = this->uiMovie;  // src: GUESS (low)
-    (*(void (**)(void*, Hold*, const char*))(*(char**)obj + 0x88))(obj, &h1, str_MenuHolder);
-    GFxValue_ObjectInterface_GetMember((void**)h1.p, (VObj*)h1.q, str_MenuMc, (char*)&self->unk40,  // src: GUESS (low)
-                                       (unsigned char)(h1.flags & 0x8f) == 8);
+    (*(void (**)(void*, Hold*, const char*))(*(char**)obj + 0x88))(obj, &menuHolder, str_MenuHolder);
+    GFxValue_ObjectInterface_GetMember((void**)menuHolder.p, (VObj*)menuHolder.q, str_MenuMc, (char*)&self->unk40,  // src: GUESS (low)
+                                       (unsigned char)(menuHolder.flags & 0x8f) == 8);
     if (GFxValue_ObjectInterface_GetMember((void**)this->root.objectInterface, (VObj*)this->root.value, str_bPCControlsReady,  // src: GUESS (low)
-                                           (char*)&h2, (unsigned char)((int)this->root.type & 0x8f) == 8)) {
+                                           (char*)&controlsFlag, (unsigned char)((int)this->root.type & 0x8f) == 8)) {
         *(unsigned char*)&this->pcControlsReady = 1;
     }
     TESRace* playerRace = g_pPlayer->race;  // src: GUESS (medium) (compared against race form 0x15a)

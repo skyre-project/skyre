@@ -110,10 +110,10 @@ struct TagScope_141093030 {
 
 // sub_1403f9390  name: bhkPrismaticConstraint::~bhkPrismaticConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkPrismaticConstraint, by order between named slots)
 // sub_1403f9390: calls sub_141092c20; if (flag & 1) calls sub_1415a743c(p, 0x20); returns p
-bhkPrismaticConstraint* bhkPrismaticConstraint::DeletingDtor(unsigned int a2) {
+bhkPrismaticConstraint* bhkPrismaticConstraint::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403f9390);
     this->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x20);
     return this;
 }

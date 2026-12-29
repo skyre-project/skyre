@@ -137,7 +137,7 @@ struct BSTerrainEffect : public BSTempEffect, public BSTEventSinkT<PositionPlaye
     SKD_METHOD char SetFollowNode(volatile long* newRef /* src: GUESS (medium) */); // sub_1404b7590
     SKD_METHOD unsigned int SetupTerrainEffect(void* refProbe /* src: GUESS (low) */, unsigned* targetHandle /* src: GUESS (medium) */, int collisionFilter /* src: GUESS (medium) */); // sub_1404b76f0
     SKD_METHOD unsigned int Update_1404b7820(float deltaTime /* src: GUESS (medium) */); // sub_1404b7820
-    SKD_METHOD BSTerrainEffect* DeletingDtor(unsigned int a2);       // sub_1404b8680
+    SKD_METHOD BSTerrainEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1404b8680
     SKD_METHOD int LoadGame_1404b7a60(BGSLoadGameBuffer* buf /* src: GUESS (medium) */); // sub_1404b7a60
     SKD_METHOD bool InitializeModel(char* request /* src: GUESS (medium) */); // sub_1404b7ee0
     SKD_METHOD void** ReleaseResources();               // sub_1404b6fd0

@@ -162,10 +162,10 @@ fail:
 
 // sub_140fb13d0  name: NiPSysGravityStrengthCtlr::~NiPSysGravityStrengthCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysGravityStrengthCtlr, by order between named slots)
 // sub_140fb13d0: deleting-dtor style wrapper; runs dtor sub_140fa0ab0, frees 0x60-byte object if flag bit0 set, returns this.
-NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::DeletingDtor(unsigned int a2) {
+NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fb13d0);
     ((NiPSysModifierCtlr*)this)->Destruct();
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;
 }

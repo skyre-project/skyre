@@ -202,6 +202,7 @@ void BSOffsetAnimationGenerator::SetupOffset(Struct_140bb4e00* arContext /* name
 }
 
 // sub_140bb5200  name: BSOffsetAnimationGenerator::SampleOffsetData  // src: FO4_PDB (BSOffsetAnimationGenerator::SampleOffsetData, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.794), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bb5200: evaluates transform array and writes active bone indices
 uint8_t* BSOffsetAnimationGenerator::SampleOffsetData(uint8_t* anyActive /* src: GUESS (medium) */, hkaAnimationBinding* binding /* src: GUESS (medium) */, hkaSplineCompressedAnimation* owner /* src: GUESS (low) */, float unused /* src: GUESS (low) */) {
     SKD_FN(140bb5200);
@@ -221,13 +222,13 @@ uint8_t* BSOffsetAnimationGenerator::SampleOffsetData(uint8_t* anyActive /* src:
         __m128 ident[3];  // src: GUESS (low) identity/constant block passed to sub_140aa8470
         bool resBuf;  // src: GUESS (medium) out-flag written by sub_140aa8470
         __m128 zero = _mm_setzero_ps();  // src: GUESS (low)
-        __m128 c2 = xmmword_141829440;  // src: GUESS (low)
+        __m128 identityZ = xmmword_141829440;  // src: GUESS (low)
         float eps = dword_141B5BDC4;  // src: GUESS (low) tolerance
         do {
-            __m128 c1 = xmmword_1419BA510;  // src: GUESS (low)
+            __m128 identityY = xmmword_1419BA510;  // src: GUESS (low)
             ident[0] = zero;
-            ident[1] = c1;
-            ident[2] = c2;
+            ident[1] = identityY;
+            ident[2] = identityZ;
             Opaque_140bb5200_elem* elem = (Opaque_140bb5200_elem*)&((Struct_140bb5200_boneOffsetAData_el*)this->boneOffsetAData)[i];  // src: GUESS (medium) current 0x30-byte entry
             if (*NiTransform_IsApproximatelyEqual(elem, &resBuf, ident, eps)) {
                 ((uint16_t*)this->boneIndexAData)[i] = 0xFFFF;

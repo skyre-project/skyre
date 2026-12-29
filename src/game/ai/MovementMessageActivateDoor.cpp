@@ -168,6 +168,7 @@ unsigned int MovementMessageActivateDoor::Init(Struct_1412175d0* ctx /* src: GUE
 }
 
 // sub_1412176b0  name: MovementMessageActivateDoor::Prepare  // src: FO4_PDB (order: between 1412175d0 and 141217a10; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 359, here 396)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1412176b0: door approach check; posts MovementMessageApproachingDoor to the owner's queue and writes a float result to a3.
 char MovementMessageActivateDoor::Prepare(Struct_1412176b0* ctx /* src: GUESS (low) */, unsigned* outResult /* src: GUESS (medium) */) {
     SKD_FN(1412176b0);
@@ -190,15 +191,15 @@ char MovementMessageActivateDoor::Prepare(Struct_1412176b0* ctx /* src: GUESS (l
                 MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MovementMessageApproachingDoor* msg = (MovementMessageApproachingDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
             MovementMessageApproachingDoor* msgRef = msg;  // src: GUESS (medium)
-            // splitlocal_fix: retail stack record rsp+0x50..0x70 {v16 +0x0, v17 +0x18} as ONE object (were separate locals)
+            // splitlocal_fix: retail stack record rsp+0x50..0x70 {messageSlot +0x0, messageRef +0x18} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v16[0x0 + 0x20];
             using slf_v16_t0 = void*;
-            slf_v16_t0& v16 = *reinterpret_cast<slf_v16_t0*>(slf_v16 + 0x0 + 0x0);
-            static_assert(sizeof(slf_v16_t0) <= 0x18, "splitlocal_fix: v16 overruns its retail slot");
+            slf_v16_t0& messageSlot = *reinterpret_cast<slf_v16_t0*>(slf_v16 + 0x0 + 0x0);
+            static_assert(sizeof(slf_v16_t0) <= 0x18, "splitlocal_fix: messageSlot overruns its retail slot");
             using slf_v16_t1 = void*;
-            slf_v16_t1& v17 = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x0 + 0x18);
-            static_assert(sizeof(slf_v16_t1) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
-            v16 = msg;
+            slf_v16_t1& messageRef = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x0 + 0x18);
+            static_assert(sizeof(slf_v16_t1) <= 0x8, "splitlocal_fix: messageRef overruns its retail slot");
+            messageSlot = msg;
             if (msg) {
                 msg->_refCount = 0;
                 *(void**)msg = MovementMessageDoor_vftable;
@@ -210,15 +211,15 @@ char MovementMessageActivateDoor::Prepare(Struct_1412176b0* ctx /* src: GUESS (l
             } else {
                 msgRef = 0;
             }
-            v17 = msgRef;
-            (void)v17;
+            messageRef = msgRef;
+            (void)messageRef;
             if (msgRef)
                 _InterlockedIncrement((volatile long*)&msgRef->_refCount);
-            v16 = msgRef;
+            messageSlot = msgRef;
             if (msgRef)
                 _InterlockedIncrement((volatile long*)&msgRef->_refCount);
-            msgSink->PostMessage(&v16);
-            Struct_1412176b0_held* held = (Struct_1412176b0_held*)v16;  // src: GUESS (medium)
+            msgSink->PostMessage(&messageSlot);
+            Struct_1412176b0_held* held = (Struct_1412176b0_held*)messageSlot;  // src: GUESS (medium)
             if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
                 ((PolymorphicObject*)held)->DeletingDtor(1);
             if (msgRef && _InterlockedExchangeAdd((volatile long*)&msgRef->_refCount, -1) == 1)

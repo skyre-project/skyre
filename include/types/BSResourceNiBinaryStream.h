@@ -53,7 +53,7 @@ struct BSResourceNiBinaryStream : public NiBinaryStream {
     SKD_METHOD void dtor();                             // sub_140f014c0
     SKD_METHOD unsigned int ReadLine(char* dst /* src: GUESS (high) */, int maxLen /* src: GUESS (medium) */, int terminator /* src: GUESS (medium) */); // sub_140f01720
     SKD_METHOD __int64 Read(__int64 dest /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */); // sub_140f01830
-    SKD_METHOD long long Read_140f018a0(long long arg2 /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */); // sub_140f018a0
+    SKD_METHOD long long Read_140f018a0(long long dest /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */); // sub_140f018a0
     SKD_METHOD long long Read_140f01910(void* req /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */); // sub_140f01910
     SKD_METHOD unsigned ReadAndEndianSwap(char* buf /* src: GUESS (low) */, unsigned size /* src: GUESS (low) */, unsigned* sizes /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */); // sub_140f019f0
     SKD_METHOD unsigned WrSwap(const void* src /* src: GUESS (low) */, unsigned srcSize /* src: GUESS (low) */, unsigned* sizes /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */);             // sub_140f01a70

@@ -30,7 +30,7 @@ struct BSNavmeshMath {
     static SKD_METHOD float ComputeTriangleXYArea(const float* pointA /* src: GUESS (medium) */, const float* pointB /* src: GUESS (medium) */, const float* pointC /* src: GUESS (medium) */); // sub_1411fc180
     static SKD_METHOD void ComputeTriangleNormalAndXYArea(const float* vertA /* src: GUESS (medium) */, const float* vertB /* src: GUESS (medium) */, const float* vertC /* src: GUESS (medium) */, float* outNormal /* src: GUESS (medium) */, float* outArea /* src: GUESS (medium) */); // sub_1411fc1d0
     static SKD_METHOD bool DoCircleAndSegmentIntersect(float* point /* src: GUESS (high) */, float radius /* src: GUESS (high) */, float* segA /* src: GUESS (high) */, float* segB /* src: GUESS (high) */); // sub_1411fc300
-    static SKD_METHOD char CircleLineIntersection(float* p0 /* src: GUESS (low) */, float* p1 /* src: GUESS (low) */, void* out__p); // sub_1411fc480
+    static SKD_METHOD char CircleLineIntersection(float* circle /* src: GUESS (low) */, float* segment /* src: GUESS (low) */, void* out__p); // sub_1411fc480
     static SKD_METHOD char CircleSegmentIntersection(float* segStart /* src: GUESS (medium) */, float* segEnd /* src: GUESS (medium) */, void* state__p); // sub_1411fc6c0
     static SKD_METHOD unsigned ComputeTangentPoints(float* circleA /* src: GUESS (medium) */, float* circleB /* src: GUESS (medium) */, int flipSign /* src: GUESS (low) */, void* outRecords__p); // sub_1411fc8b0
     static SKD_METHOD bool CheckArcAgainstCircle(float* sphereA /* src: GUESS (medium) */, void* probe__p, float* sphereB /* src: GUESS (medium) */); // sub_1411fcae0

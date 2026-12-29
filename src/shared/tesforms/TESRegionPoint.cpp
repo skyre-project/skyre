@@ -36,28 +36,30 @@ void* TESRegionPoint::Copy(unsigned int* dst /* src: GUESS (medium) */) {
 }
 
 // sub_140259560  name: TESRegionPoint::GetDistance  // src: FO4_PDB (order: between 140258d90 and 1402595a0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 48, here 49)
-// Computes 2D Euclidean distance between two points, or -1.0f if a2 is null.
-float TESRegionPoint::GetDistance(const float* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Computes 2D Euclidean distance between two points, or -1.0f if otherPoint is null.
+float TESRegionPoint::GetDistance(const float* otherPoint /* src: GUESS (medium) */) {
     SKD_FN(140259560);
-    const float* a1 = (const float*)this;
-    if (!a2)
+    const float* selfPoint = (const float*)this;
+    if (!otherPoint)
         return -1.0f;
 
-    float dx = a1[0] - a2[0];
-    float dy = a1[1] - a2[1];
-    float d2 = dy * dy + dx * dx;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d2)));
+    float dx = selfPoint[0] - otherPoint[0];
+    float dy = selfPoint[1] - otherPoint[1];
+    float sumSquares = dy * dy + dx * dx;
+    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSquares)));
 }
 
 // sub_1402595a0  name: TESRegionPoint::GetDistanceSquared  // src: FO4_PDB (TESRegionPoint::GetDistanceSquared, exact hash of the masked bytes, unique on both sides)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1402595a0: 2D squared distance between two points, or -1.0f if a2 is null.
 float TESRegionPoint::GetDistanceSquared(const float* point /* src: GUESS (medium) */) {
     SKD_FN(1402595a0);
-    const float* a1 = (const float*)this;
+    const float* selfPoint = (const float*)this;
     if (!point)
         return -1.0f;
-    float dx = a1[0] - point[0];
-    float dy = a1[1] - point[1];
+    float dx = selfPoint[0] - point[0];
+    float dy = selfPoint[1] - point[1];
     return dy * dy + dx * dx;
 }
 
@@ -134,35 +136,36 @@ char TESRegionPoint::LineSegmentsIntersect(float* apP1 /* name src: FO4_PDB */, 
 }
 
 // sub_140259830  name: TESRegionPoint::PointLiesOnLine  // src: FO4_PDB (TESRegionPoint::PointLiesOnLine, Diaphora partial match (Local affinity, ratio 0.879), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Retail 0x140259830 (284 B, leaf). Callers: TESRegion point tests (sub_140259f70, sub_14025ac10).
 // static
 bool TESRegionPoint::PointLiesOnLine(const float* apVertex1 /* name src: FO4_PDB */, const float* apVertex2 /* name src: FO4_PDB */, const float* apTest /* name src: FO4_PDB */, float afDelta /* name src: FO4_PDB */) {
     SKD_FN(140259830);
-    float r2 = afDelta * afDelta;  // src: GUESS (high)
+    float radiusSq = afDelta * afDelta;  // src: GUESS (high)
     if (!apVertex1 || !apVertex2 || !apTest || afDelta < 0.0f) return false;
     float ax = apVertex1[0], ay = apVertex1[1];  // src: GUESS (medium)
     float dax = ax - apVertex2[0];  // src: GUESS (medium)
     float px = apTest[0];  // src: GUESS (medium)
     float day = ay - apVertex2[1];  // src: GUESS (medium)
     float py = apTest[1];  // src: GUESS (medium)
-    float ab2 = day * day + dax * dax;  // src: GUESS (medium)
+    float edgeSq = day * day + dax * dax;  // src: GUESS (medium)
     float pbx = px - apVertex2[0];  // src: GUESS (medium)
     float pax = px - ax;  // src: GUESS (medium)
     float pby = py - apVertex2[1];  // src: GUESS (medium)
     float pay = py - ay;  // src: GUESS (medium)
-    float pa2 = pay * pay + pax * pax;  // src: GUESS (medium)  squared distance point-to-A
-    float pb2 = pby * pby + pbx * pbx;  // src: GUESS (medium)  squared distance point-to-B
-    float s = pa2 + ab2;  // src: GUESS (medium)
+    float toStartSq = pay * pay + pax * pax;  // src: GUESS (medium)  squared distance point-to-A
+    float toEndSq = pby * pby + pbx * pbx;  // src: GUESS (medium)  squared distance point-to-B
+    float s = toStartSq + edgeSq;  // src: GUESS (medium)
     float d;  // src: GUESS (medium)
-    if (s == pb2) {
-        d = pa2;
-    } else if (pb2 + ab2 == pa2) {
-        d = pb2;
+    if (s == toEndSq) {
+        d = toStartSq;
+    } else if (toEndSq + edgeSq == toStartSq) {
+        d = toEndSq;
     } else {
-        if (!(s > pb2)) return false;
-        // Right-angle case: t is the projection offset along AB, so d = pa2 - t^2 is the squared perpendicular distance.
-        float t = 0.5f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(ab2))) * (s - pb2);  // src: GUESS (low)
-        d = pa2 - t * t;
+        if (!(s > toEndSq)) return false;
+        // Right-angle case: t is the projection offset along AB, so d = toStartSq - t^2 is the squared perpendicular distance.
+        float t = 0.5f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(edgeSq))) * (s - toEndSq);  // src: GUESS (low)
+        d = toStartSq - t * t;
     }
-    return !(d > r2);
+    return !(d > radiusSq);
 }

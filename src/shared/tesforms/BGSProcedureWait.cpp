@@ -93,6 +93,7 @@ extern "C" char DAT_1418d2938[];
 extern "C" unsigned int DAT_14369a278;
 
 // sub_140494500  name: BGSProcedureWait::Process  // src: LE_MAP (?Process@BGSProcedureWait@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureWait)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140494500: timer-step update over object chain (a2 -> P -> S), returns low-byte status
 char BGSProcedureWait::Process(char** arContext /* name src: FO4_PDB */) {
     SKD_FN(140494500);
@@ -119,9 +120,9 @@ char BGSProcedureWait::Process(char** arContext /* name src: FO4_PDB */) {
             if (status & 1) {
                 status = actor->IsMoving();
                 if (status) {
-                    Opaque_140494500_arg3* arg3;  // src: GUESS (low)
-                    Opaque_140494500_arg4* arg4;  // src: GUESS (low)
-                    actor->StopMoving(*(float*)kFloat_1_copy10, (Opaque_1406a6050_arg3*)arg3, (Opaque_1406a6050_arg4*)arg4);
+                    Opaque_140494500_arg3* stopTarget;  // src: GUESS (low)
+                    Opaque_140494500_arg4* stopEffect;  // src: GUESS (low)
+                    actor->StopMoving(*(float*)kFloat_1_copy10, (Opaque_1406a6050_arg3*)stopTarget, (Opaque_1406a6050_arg4*)stopEffect);
                 }
             }
         }

@@ -523,6 +523,7 @@ long long TESObjectARMO::Copy(TESObjectARMO* apCopy /* name src: FO4_PDB */) {
 }
 
 // sub_14027e780  name: TESObjectARMO::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14027e780 -- record (re)initialisation: when flag bit3 at +0x10 clear, run sub_1401e1e90, resolve the
 // record form at +0x220 (RTTI-cast to TESObjectARMO) and either initialise the sub-objects from the null branch
 // (per-entry sub_1401d2dc0 / sub_1401df480 / ... with p1 as context, then compact the +0x208 list by RTTI-cast to
@@ -533,17 +534,17 @@ void TESObjectARMO::InitItemImpl() {
         return;
     }
     TESEnchantableForm_InitComponent(&static_cast<TESEnchantableForm&>(*this), this);
-    TESObjectARMO* plVar2 = this->templateArmor;
-    unsigned long long uVar6 = 0;
+    TESObjectARMO* baseArmor = this->templateArmor;
+    unsigned long long addonIndex = 0;
     unsigned int local[2];
-    if (plVar2 != nullptr && (local[0] = (unsigned int)(unsigned long long)plVar2) != 0) {
-        TESFile* uVar1 = TESForm_GetFile(this, 0xffffffffu);  // src: GUESS (confidence: medium) (read off the code: uVar1 -> TESFile)
-        TESForm_AddCompileIndex(local, uVar1);
-        uVar1 = (TESFile*)TESForm_GetFormByNumericID(local[0]);
-        plVar2 = (TESObjectARMO*)RTDynamicCast_a97da(uVar1, 0, desc_1420db9f8, desc_1420dfe70, 0);
-        this->templateArmor = plVar2;
+    if (baseArmor != nullptr && (local[0] = (unsigned int)(unsigned long long)baseArmor) != 0) {
+        TESFile* loadFile = TESForm_GetFile(this, 0xffffffffu);  // src: GUESS (confidence: medium) (read off the code: loadFile -> TESFile)
+        TESForm_AddCompileIndex(local, loadFile);
+        loadFile = (TESFile*)TESForm_GetFormByNumericID(local[0]);
+        baseArmor = (TESObjectARMO*)RTDynamicCast_a97da(loadFile, 0, desc_1420db9f8, desc_1420dfe70, 0);
+        this->templateArmor = baseArmor;
     }
-    if (plVar2 == nullptr) {
+    if (baseArmor == nullptr) {
         BGSDestructibleObjectForm_ResolveDestructionStages(&static_cast<BGSDestructibleObjectForm&>(*this), this);
         TESBipedModelForm_InitComponent(&static_cast<TESBipedModelForm&>(*this), this);
         BGSBipedObjectForm_InitComponent(&static_cast<BGSBipedObjectForm&>(*this), this);
@@ -553,33 +554,33 @@ void TESObjectARMO::InitItemImpl() {
         BGSKeywordForm_InitComponent(&static_cast<BGSKeywordForm&>(*this), this);
         ::TESRaceForm_InitComponent(&static_cast<TESRaceForm&>(*this), this);
         if ((int)this->armorAddons.size != 0) {
-            int iVar7 = 0;
+            int prevAddonIndex = 0;
             do {
-                iVar7 = uVar6;
-                local[0] = *(unsigned int*)&((Struct_14027e780_data_el*)this->armorAddons.data)[uVar6].unk00;
-                void* uVar1 = TESForm_GetFile(this, 0xffffffffu);
-                TESForm_AddCompileIndex(local, uVar1);
-                uVar1 = TESForm_GetFormByNumericID(local[0]);
-                Opaque_14027e780_lVar3* lVar3 = (Opaque_14027e780_lVar3*)RTDynamicCast_a97da(uVar1, 0, desc_1420db9f8, desc_1420e3b58, 0);
-                if (lVar3 == nullptr) {
-                    unsigned int uVar4 = (int)this->armorAddons.size - iVar7 != 1;
-                    BSTArrayBase_MoveItems(&this->armorAddons.size, this->armorAddons.data, uVar6, this->armorAddons.size - uVar4,
-                                           uVar4, 8);
+                prevAddonIndex = addonIndex;
+                local[0] = *(unsigned int*)&((Struct_14027e780_data_el*)this->armorAddons.data)[addonIndex].unk00;
+                void* loadFile = TESForm_GetFile(this, 0xffffffffu);
+                TESForm_AddCompileIndex(local, loadFile);
+                loadFile = TESForm_GetFormByNumericID(local[0]);
+                Opaque_14027e780_lVar3* addonRecord = (Opaque_14027e780_lVar3*)RTDynamicCast_a97da(loadFile, 0, desc_1420db9f8, desc_1420e3b58, 0);
+                if (addonRecord == nullptr) {
+                    unsigned int moveCount = (int)this->armorAddons.size - prevAddonIndex != 1;
+                    BSTArrayBase_MoveItems(&this->armorAddons.size, this->armorAddons.data, addonIndex, this->armorAddons.size - moveCount,
+                                           moveCount, 8);
                     this->armorAddons.size = (int)this->armorAddons.size - 1;
-                    iVar7 = iVar7 - 1;
+                    prevAddonIndex = prevAddonIndex - 1;
                 } else {
-                    ((Struct_14027e780_data_el*)this->armorAddons.data)[uVar6].unk00 = lVar3;
+                    ((Struct_14027e780_data_el*)this->armorAddons.data)[addonIndex].unk00 = addonRecord;
                 }
-                uVar6 = iVar7 + 1U;
-            } while (iVar7 + 1U < this->armorAddons.size);
+                addonIndex = prevAddonIndex + 1U;
+            } while (prevAddonIndex + 1U < this->armorAddons.size);
         }
     } else {
-        if ((plVar2->formFlags >> 3 & 1) == 0) {
-            plVar2->InitItemImpl();
-            plVar2 = this->templateArmor;
+        if ((baseArmor->formFlags >> 3 & 1) == 0) {
+            baseArmor->InitItemImpl();
+            baseArmor = this->templateArmor;
         }
-        if (plVar2 != nullptr) {
-            TESRaceForm_CopyComponent(&static_cast<TESRaceForm&>(*this), &static_cast<TESRaceForm&>(*plVar2));
+        if (baseArmor != nullptr) {
+            TESRaceForm_CopyComponent(&static_cast<TESRaceForm&>(*this), &static_cast<TESRaceForm&>(*baseArmor));
             TESWeightForm_CopyComponent(&static_cast<TESWeightForm&>(*this), e29b_blk(this));
             BGSDestructibleObjectForm_CopyComponent(&static_cast<BGSDestructibleObjectForm&>(*this), e29b_blk(this));
             BGSPickupPutdownSounds_CopyComponent(&static_cast<BGSPickupPutdownSounds&>(*this), e29b_blk(this));

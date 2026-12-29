@@ -418,6 +418,7 @@ void BGSDestructibleObjectForm::UpdateDamageStageNodes(TESObjectREFR* self, unsi
 }
 
 // sub_1401d4dd0  name: BGSDestructibleObjectForm::ApplyTerminalDamage  // src: LE_MAP (?ApplyTerminalDamage@BGSDestructibleObjectForm@@QAEXPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(1401d4dd0);
     TESObjectREFR* self = (TESObjectREFR*)this;
@@ -425,20 +426,20 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* ref /* src: G
     TESForm* const self_ = list;
     float pct = ExtraDataList_GetObjectHealth(&ref->extraList);  // src: GUESS (medium)
     if (pct != -1.0f) {
-        Struct_1401d4dd0_entries2* r8 = (Struct_1401d4dd0_entries2*)*(char**)&self_->sourceFiles.array;  // src: GUESS (low)
-        float count = r8->unk00;  // src: GUESS (medium)
+        Struct_1401d4dd0_entries2* stageTable = (Struct_1401d4dd0_entries2*)*(char**)&self_->sourceFiles.array;  // src: GUESS (low)
+        float count = stageTable->unk00;  // src: GUESS (medium)
         float scaled = (pct * 100.0f) / count;  // src: GUESS (medium)
         float thresh = (float)(int)scaled;  // src: GUESS (medium)
         if (thresh - scaled < 0.0f)
             thresh = thresh + 1.0f;
-        unsigned int entryCount = r8->unk04;  // src: GUESS (medium)
+        unsigned int entryCount = stageTable->unk04;  // src: GUESS (medium)
         unsigned int prevVal = 0;  // src: GUESS (low)
         long long fallbackPtr = 0;  // src: GUESS (low)
         unsigned int idx = 0;  // src: GUESS (medium)
         unsigned char prevPct = 100;  // src: GUESS (low)
         unsigned char cutoff = (unsigned char)(int)thresh;  // src: GUESS (medium)
         if (entryCount) {
-            char* entries = (char*)r8->unk08;  // src: GUESS (medium)
+            char* entries = (char*)stageTable->unk08;  // src: GUESS (medium)
             do {
                 Struct_1401d4dd0_entry* entry = (Struct_1401d4dd0_entry*)*(char**)(entries + idx * 8);  // src: GUESS (medium)
                 unsigned char pct8 = entry->unk01;  // src: GUESS (medium)

@@ -1296,7 +1296,7 @@ struct Struct_1402bc750_unk00_a {
 
 // sub_1402bc750  name: TESObjectCELL::GetDataDirectionalAmbientColor  // src: FO4_PDB (order: between 1402bbf30 and 1402be530; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 50, here 50)
 // sub_1402bc750: returns an indexed value from a1's sub-object or delegates to sub_140295960.
-unsigned int TESObjectCELL::GetDataDirectionalAmbientColor(intptr_t a2) {
+unsigned int TESObjectCELL::GetDataDirectionalAmbientColor(intptr_t index /* src: GUESS (medium) */) {
     SKD_FN(1402bc750);
     if (*(char*)&this->cellFlags & 1) {
         Struct_1402bc750_unk00* unk00 = (Struct_1402bc750_unk00*)this->cellData.unk00;
@@ -1304,9 +1304,9 @@ unsigned int TESObjectCELL::GetDataDirectionalAmbientColor(intptr_t a2) {
             if (unk00->unk58 & 1) {
                 BGSLightingTemplate* lightingTemplate = this->lightingTemplate;
                 if (lightingTemplate)
-                    return BGSLightingTemplate_GetDataDirectionalAmbientColor(lightingTemplate, (char*)a2);
+                    return BGSLightingTemplate_GetDataDirectionalAmbientColor(lightingTemplate, (char*)index);
             }
-            return *ARRAY_ELEMENT(unsigned int, ((Struct_1402bc750_unk00_a*)unk00)->unk28, (int)a2);
+            return *ARRAY_ELEMENT(unsigned int, ((Struct_1402bc750_unk00_a*)unk00)->unk28, (int)index);
         }
     }
     return 0;
@@ -1525,6 +1525,7 @@ LABEL_12:
 }
 
 // sub_1402c4400  name: TESObjectCELL::LineSegmentIntersectsCell  // src: FO4_PDB (TESObjectCELL::LineSegmentIntersectsCell, Diaphora partial match (Local affinity, ratio 0.851), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Tests whether segment endpoints a2/a3 fall in the grid cell at a1+0x68 (4096-unit tiles), else calls sub_140fccc30 for a clipped range check.
 bool TESObjectCELL::LineSegmentIntersectsCell(float* aStartPt /* name src: FO4_PDB */, float* aEndPt /* name src: FO4_PDB */) {
     SKD_FN(1402c4400);
@@ -1540,11 +1541,11 @@ bool TESObjectCELL::LineSegmentIntersectsCell(float* aStartPt /* name src: FO4_P
     float seg_b_x;  // src: GUESS (medium)
     float seg_a_y;  // src: GUESS (medium)
     float seg_b_y;  // src: GUESS (medium)
-    // splitlocal_fix: retail stack record rsp+0x20..0x2c {v17 +0x0, v18 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x20..0x2c {clipPoint +0x0, v18 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x10];
     using slf_v17_t0 = __int64;
-    slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v17_t0& clipPoint = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: clipPoint overruns its retail slot");
     using slf_v17_t1 = int;
     slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x8);
     static_assert(sizeof(slf_v17_t1) <= 0x4, "splitlocal_fix: v18 overruns its retail slot");
@@ -1586,28 +1587,28 @@ bool TESObjectCELL::LineSegmentIntersectsCell(float* aStartPt /* name src: FO4_P
     // Cell bounds as {minX, maxX, minY, maxY} in world units
     clip_rect[0] = cell_x << 0xC;
     clip_rect[3] = cell_y << 0xC;
-    v17 = 0;
+    clipPoint = 0;
     clip_rect[2] = (cell_x << 0xC) + 0x1000;
     v18 = 0;
     clip_rect[1] = (cell_y << 0xC) + 0x1000;
-    if (!ClipSegmentToRect(clip_rect, aStartPt, aEndPt, &v17))
+    if (!ClipSegmentToRect(clip_rect, aStartPt, aEndPt, &clipPoint))
         return false;
 
     seg_a_x = *aStartPt;
     seg_b_x = *aEndPt;
     if (*aStartPt >= *aEndPt) {
-        if (*(float*)&v17 > seg_a_x || *(float*)&v17 < seg_b_x)
+        if (*(float*)&clipPoint > seg_a_x || *(float*)&clipPoint < seg_b_x)
             return false;
-    } else if (*(float*)&v17 < seg_a_x || *(float*)&v17 > seg_b_x) {
+    } else if (*(float*)&clipPoint < seg_a_x || *(float*)&clipPoint > seg_b_x) {
         return false;
     }
     seg_a_y = aStartPt[1];
     seg_b_y = aEndPt[1];
     if (seg_a_y >= seg_b_y)
-        return *((float*)&v17 + 1) <= seg_a_y && *((float*)&v17 + 1) >= seg_b_y;
-    if (*((float*)&v17 + 1) < seg_a_y)
+        return *((float*)&clipPoint + 1) <= seg_a_y && *((float*)&clipPoint + 1) >= seg_b_y;
+    if (*((float*)&clipPoint + 1) < seg_a_y)
         return false;
-    return *((float*)&v17 + 1) <= seg_b_y;
+    return *((float*)&clipPoint + 1) <= seg_b_y;
 }
 
 // sub_1402c45b0  name: TESObjectCELL::GetDistanceFromPoint  // src: FO4_PDB (TESObjectCELL::GetDistanceFromPoint, Diaphora partial match (Local affinity, ratio 0.737), agrees with candidate rank 1)
@@ -2003,6 +2004,7 @@ unsigned long long TESObjectCELL::UpdateSeenDataForPlayerLoc(float* aWorldCoord 
 }
 
 // sub_1402c9140  name: TESObjectCELL::GetSeenValue  // src: FO4_PDB (order: between 1402c89c0 and 1402c9900; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 1225, here 1207)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402c9140: counts active/valid quadrants (0..4) around a world position across cell boundaries
 // static
 unsigned int TESObjectCELL::GetSeenValue(float* pos /* src: GUESS (high) */) {
@@ -2017,44 +2019,44 @@ unsigned int TESObjectCELL::GetSeenValue(float* pos /* src: GUESS (high) */) {
         int cy = ((int)pos[1] - 0x800) >> 12;
         SeenData_GetPosForCoord(pos, true, &qx, &qy);
 
-        SeenData* c00 = (SeenData*)(grid->GetIntSeenSection(cx, cy, 0));
-        if (c00 && SeenData_IsSeenBitTrue(c00, qx, qy))
+        SeenData* centerSection = (SeenData*)(grid->GetIntSeenSection(cx, cy, 0));
+        if (centerSection && SeenData_IsSeenBitTrue(centerSection, qx, qy))
             count = 1;
 
-        SeenData* c01 = nullptr;
+        SeenData* northSection = nullptr;
         bool crossY = false;
         if (qy == 15) {
             crossY = true;
-            c01 = (SeenData*)grid->GetIntSeenSection(cx, cy + 1, 0);
-            if (c01 && SeenData_IsSeenBitTrue(c01, qx, 0))
+            northSection = (SeenData*)grid->GetIntSeenSection(cx, cy + 1, 0);
+            if (northSection && SeenData_IsSeenBitTrue(northSection, qx, 0))
                 ++count;
-        } else if (c00 && SeenData_IsSeenBitTrue(c00, qx, qy + 1)) {
+        } else if (centerSection && SeenData_IsSeenBitTrue(centerSection, qx, qy + 1)) {
             ++count;
         }
 
-        SeenData* c10 = nullptr;
+        SeenData* eastSection = nullptr;
         bool crossX = false;
         if (qx == 15) {
             crossX = true;
-            c10 = (SeenData*)grid->GetIntSeenSection(cx + 1, cy, 0);
-            if (c10 && SeenData_IsSeenBitTrue(c10, 0, qy))
+            eastSection = (SeenData*)grid->GetIntSeenSection(cx + 1, cy, 0);
+            if (eastSection && SeenData_IsSeenBitTrue(eastSection, 0, qy))
                 ++count;
-        } else if (c00 && SeenData_IsSeenBitTrue(c00, qx + 1, qy)) {
+        } else if (centerSection && SeenData_IsSeenBitTrue(centerSection, qx + 1, qy)) {
             ++count;
         }
 
         if (crossY) {
             if (crossX) {
-                SeenData* c11 = (SeenData*)(grid->GetIntSeenSection(cx + 1, cy + 1, 0));
-                if (c11 && SeenData_IsSeenBitTrue(c11, 0, 0))
+                SeenData* northEastSection = (SeenData*)(grid->GetIntSeenSection(cx + 1, cy + 1, 0));
+                if (northEastSection && SeenData_IsSeenBitTrue(northEastSection, 0, 0))
                     ++count;
-            } else if (c01 && SeenData_IsSeenBitTrue(c01, qx + 1, 0)) {
+            } else if (northSection && SeenData_IsSeenBitTrue(northSection, qx + 1, 0)) {
                 ++count;
             }
         } else if (crossX) {
-            if (c10 && SeenData_IsSeenBitTrue(c10, 0, qy + 1))
+            if (eastSection && SeenData_IsSeenBitTrue(eastSection, 0, qy + 1))
                 ++count;
-        } else if (c00 && SeenData_IsSeenBitTrue(c00, qx + 1, qy + 1)) {
+        } else if (centerSection && SeenData_IsSeenBitTrue(centerSection, qx + 1, qy + 1)) {
             ++count;
         }
         return count;
@@ -2079,40 +2081,40 @@ unsigned int TESObjectCELL::GetSeenValue(float* pos /* src: GUESS (high) */) {
     SeenData_GetPosForCoord(pos, false, &qx, &qy);
 
     Struct_1402c9140_cell00* cell00 = (Struct_1402c9140_cell00*)ws->LookupFormByID(cx, cy);
-    SeenData* l00 = nullptr;
+    SeenData* centerData = nullptr;
     if (cell00) {
-        l00 = ExtraDataList_GetSeenData(&cell00->unk48);
-        if ((l00 && SeenData_IsSeenBitTrue(l00, qx, qy)) || (cell00->unk40 & 1) != 0)
+        centerData = ExtraDataList_GetSeenData(&cell00->unk48);
+        if ((centerData && SeenData_IsSeenBitTrue(centerData, qx, qy)) || (cell00->unk40 & 1) != 0)
             count = 1;
     }
 
-    SeenData* l01 = nullptr;
+    SeenData* northData = nullptr;
     Struct_1402c9140_cell01* cell01 = (Struct_1402c9140_cell01*)nullptr;
     bool crossY = false;
     if (qy == 15) {
         crossY = true;
         cell01 = (Struct_1402c9140_cell01*)ws->LookupFormByID(cx, cy + 1);
         if (cell01) {
-            l01 = ExtraDataList_GetSeenData(cell01->unk48);
-            if ((l01 && SeenData_IsSeenBitTrue(l01, qx, 0)) || (cell01->unk40 & 1) != 0)
+            northData = ExtraDataList_GetSeenData(cell01->unk48);
+            if ((northData && SeenData_IsSeenBitTrue(northData, qx, 0)) || (cell01->unk40 & 1) != 0)
                 ++count;
         }
-    } else if ((l00 && SeenData_IsSeenBitTrue(l00, qx, qy + 1)) || (cell00 && (cell00->unk40 & 1) != 0)) {
+    } else if ((centerData && SeenData_IsSeenBitTrue(centerData, qx, qy + 1)) || (cell00 && (cell00->unk40 & 1) != 0)) {
         ++count;
     }
 
-    SeenData* l10 = nullptr;
+    SeenData* eastData = nullptr;
     Struct_1402c9140_cell01* cell10 = (Struct_1402c9140_cell01*)nullptr;
     bool crossX = false;
     if (qx == 15) {
         crossX = true;
         cell10 = (Struct_1402c9140_cell01*)ws->LookupFormByID(cx + 1, cy);
         if (cell10) {
-            l10 = ExtraDataList_GetSeenData(cell10->unk48);
-            if ((l10 && SeenData_IsSeenBitTrue(l10, 0, qy)) || (cell10->unk40 & 1) != 0)
+            eastData = ExtraDataList_GetSeenData(cell10->unk48);
+            if ((eastData && SeenData_IsSeenBitTrue(eastData, 0, qy)) || (cell10->unk40 & 1) != 0)
                 ++count;
         }
-    } else if ((l00 && SeenData_IsSeenBitTrue(l00, qx + 1, qy)) || (cell00 && (cell00->unk40 & 1) != 0)) {
+    } else if ((centerData && SeenData_IsSeenBitTrue(centerData, qx + 1, qy)) || (cell00 && (cell00->unk40 & 1) != 0)) {
         ++count;
     }
 
@@ -2121,18 +2123,18 @@ unsigned int TESObjectCELL::GetSeenValue(float* pos /* src: GUESS (high) */) {
             Struct_1402c9140_cell01* cell11 = (Struct_1402c9140_cell01*)ws->LookupFormByID(cx + 1, cy + 1);
             if (!cell11)
                 return count;
-            SeenData* l11 = ExtraDataList_GetSeenData(cell11->unk48);
-            if ((l11 && SeenData_IsSeenBitTrue(l11, 0, 0)) || (cell11->unk40 & 1) != 0)
+            SeenData* northEastData = ExtraDataList_GetSeenData(cell11->unk48);
+            if ((northEastData && SeenData_IsSeenBitTrue(northEastData, 0, 0)) || (cell11->unk40 & 1) != 0)
                 ++count;
         } else {
-            if ((l01 && SeenData_IsSeenBitTrue(l01, qx + 1, 0)) || (cell01 && (cell01->unk40 & 1) != 0))
+            if ((northData && SeenData_IsSeenBitTrue(northData, qx + 1, 0)) || (cell01 && (cell01->unk40 & 1) != 0))
                 ++count;
         }
     } else if (crossX) {
-        if ((l10 && SeenData_IsSeenBitTrue(l10, 0, qy + 1)) || (cell10 && (cell10->unk40 & 1) != 0))
+        if ((eastData && SeenData_IsSeenBitTrue(eastData, 0, qy + 1)) || (cell10 && (cell10->unk40 & 1) != 0))
             ++count;
     } else {
-        if ((l00 && SeenData_IsSeenBitTrue(l00, qx + 1, qy + 1)) || (cell00 && (cell00->unk40 & 1) != 0))
+        if ((centerData && SeenData_IsSeenBitTrue(centerData, qx + 1, qy + 1)) || (cell00 && (cell00->unk40 & 1) != 0))
             ++count;
     }
 
@@ -2172,19 +2174,20 @@ void* TESObjectCELL::DecCriticalQueuedRefCount() {
 }
 
 // sub_1402c9b90  name: TESObjectCELL::TestObjectAgainstRoom  // src: LE_MAP (?TestObjectAgainstRoom@TESObjectCELL@@QAE_NPAVTESObjectREFR@@PAVNiAVObject@@0AA_N_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 5.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402c9b90: updates actor/reference cell and multibound room portal state
-bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* a2, NiAVObject* a3, TESObjectREFR* a4, bool* a5, bool a6) {
+bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* objectRef /* src: GUESS (medium) */, NiAVObject* objectNode /* src: GUESS (medium) */, TESObjectREFR* portalRef /* src: GUESS (medium) */, bool* wasPlaced /* src: GUESS (medium) */, bool allowAttach /* src: GUESS (medium) */) {
     SKD_FN(1402c9b90);
     TESObjectCELL* const self_ = this;
     TagScope_1402c9b90 tagScope(0x6A);
 
     float pos[3];
-    pos[0] = a3->worldBound.center.x;
-    pos[1] = a3->worldBound.center.y;
-    pos[2] = a3->worldBound.center.z;
+    pos[0] = objectNode->worldBound.center.x;
+    pos[1] = objectNode->worldBound.center.y;
+    pos[2] = objectNode->worldBound.center.z;
     bool hasExtra = false;
 
-    BaseExtraList* extra70 = (BaseExtraList*)&a2->extraList;
+    BaseExtraList* extra70 = (BaseExtraList*)&objectRef->extraList;
     if (ExtraDataList_GetOcclusionShape(extra70)) {
         BSOcclusionBox* p = ExtraDataList_GetOcclusionShape(extra70);
         pos[0] = p->translation.x;
@@ -2204,9 +2207,9 @@ bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* a2, NiAVObject* a3, TES
     }
 
     unsigned outBuf[2];
-    unsigned* keyPtr = a4->GetHandle(outBuf);
-    unsigned k1 = *keyPtr;
-    unsigned idx = ((unsigned int (*)(void*, unsigned int*))(*(NiTMapBase_vtbl**)map)->KeyToHashIndex)(map, &k1);
+    unsigned* keyPtr = portalRef->GetHandle(outBuf);
+    unsigned handleKey = *keyPtr;
+    unsigned idx = ((unsigned int (*)(void*, unsigned int*))(*(NiTMapBase_vtbl**)map)->KeyToHashIndex)(map, &handleKey);
     Struct_1402c9b90_node* node = (Struct_1402c9b90_node*)((void***)((Struct_1402c9b90_map*)map)->unk10)[idx];
     if (!node) {
         return false;
@@ -2214,8 +2217,8 @@ bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* a2, NiAVObject* a3, TES
 
     while (true) {
         unsigned nk = node->unk08;
-        unsigned k2 = *keyPtr;
-        if (((bool (*)(void*, unsigned int*, unsigned int*))(*(NiTMapBase_vtbl**)map)->IsKeysEqual)(map, &k2, &nk)) {
+        unsigned secondKey = *keyPtr;
+        if (((bool (*)(void*, unsigned int*, unsigned int*))(*(NiTMapBase_vtbl**)map)->IsKeysEqual)(map, &secondKey, &nk)) {
             break;
         }
         node = (Struct_1402c9b90_node*)node->unk00;
@@ -2235,66 +2238,66 @@ bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* a2, NiAVObject* a3, TES
     if (!found->GetMultiBoundRoom()) {
         return false;
     }
-    if ((a4->formFlags >> 5) & 1) {
+    if ((portalRef->formFlags >> 5) & 1) {
         return false;
     }
 
-    TESObjectREFR* actor = (a2->formType == 0x3E) ? a2 : nullptr;  // src: GUESS (confidence: low) (read off the code: actor -> TESObjectREFR)
-    if (a6 && ((BSPortalGraph*)(TESObjectCELL_GetPortalGraph((char*)this)))->portals.numItems != 0) {
+    TESObjectREFR* actor = (objectRef->formType == 0x3E) ? objectRef : nullptr;  // src: GUESS (confidence: low) (read off the code: actor -> TESObjectREFR)
+    if (allowAttach && ((BSPortalGraph*)(TESObjectCELL_GetPortalGraph((char*)this)))->portals.numItems != 0) {
         if (actor) {
             if (!TaskQueueInterface_ShouldUseTaskQueue()) {
                 NiNode* t = (NiNode*)TESObjectCELL_ActorNode(self_);  // src: GUESS (confidence: low) (read off the code: t -> NiNode)
-                t->AttachChild(a3, true);
-                *a5 = true;
+                t->AttachChild(objectNode, true);
+                *wasPlaced = true;
                 return true;
             }
             NiNode* t = (NiNode*)TESObjectCELL_ActorNode(self_);
-            TESObjectCELL::QueueAttachChild(a2, t);
+            TESObjectCELL::QueueAttachChild(objectRef, t);
         } else {
             char* c = (char*)TESObjectCELL_GetPortalGraph((char*)this);
-            BSPortalGraph_AttachAlwaysRenderChild(c, (long long)a3);
-            if ((char*)a3->parent != (char*)actor) {
+            BSPortalGraph_AttachAlwaysRenderChild(c, (long long)objectNode);
+            if ((char*)objectNode->parent != (char*)actor) {
                 if (!TaskQueueInterface_ShouldUseTaskQueue()) {
-                    char* p30 = (char*)a3->parent;
-                    ((NiNode*)p30)->DetachChild2(a3);
-                    *a5 = true;
+                    char* parentNode = (char*)objectNode->parent;
+                    ((NiNode*)parentNode)->DetachChild2(objectNode);
+                    *wasPlaced = true;
                     return true;
                 }
-                TESObjectCELL::QueueAttachChild(a2, nullptr);
+                TESObjectCELL::QueueAttachChild(objectRef, nullptr);
             }
         }
-        *a5 = true;
+        *wasPlaced = true;
         return true;
     }
 
     if (!((BSMultiBoundNode*)cell)->QPointWithin(pos)) {
-        if (!a6 || !((unsigned int (*)(char*, float*))(*(const BSMultiBoundNode_vtbl**)cell)->CheckBound2)((char*)cell, (float*)&a3->worldBound)) {  // class: GUESS (confidence: medium) (read, not recorded)
+        if (!allowAttach || !((unsigned int (*)(char*, float*))(*(const BSMultiBoundNode_vtbl**)cell)->CheckBound2)((char*)cell, (float*)&objectNode->worldBound)) {  // class: GUESS (confidence: medium) (read, not recorded)
             return false;
         }
     }
 
-    TESObjectREFR_SetMultiBoundRef(a2, a4);
-    if (a6 && *a5) {
+    TESObjectREFR_SetMultiBoundRef(objectRef, portalRef);
+    if (allowAttach && *wasPlaced) {
         if (actor) {
             if (!TaskQueueInterface_ShouldUseTaskQueue()) {
                 NiNode* t = (NiNode*)TESObjectCELL_ActorNode(self_);
-                t->AttachChild(a3, true);
+                t->AttachChild(objectNode, true);
             } else {
                 NiNode* t = (NiNode*)TESObjectCELL_ActorNode(self_);
-                TESObjectCELL::QueueAttachChild(a2, t);
+                TESObjectCELL::QueueAttachChild(objectRef, t);
             }
             return true;
         } else {
             char* c = (char*)TESObjectCELL_GetPortalGraph((char*)this);
-            BSPortalGraph_AttachAlwaysRenderChild(c, (long long)a3);
-            if ((char*)a3->parent == (char*)actor) {
+            BSPortalGraph_AttachAlwaysRenderChild(c, (long long)objectNode);
+            if ((char*)objectNode->parent == (char*)actor) {
                 return true;
             }
             if (!TaskQueueInterface_ShouldUseTaskQueue()) {
-                char* p30 = (char*)a3->parent;
-                ((NiNode*)p30)->DetachChild2(a3);
+                char* parentNode = (char*)objectNode->parent;
+                ((NiNode*)parentNode)->DetachChild2(objectNode);
             } else {
-                TESObjectCELL::QueueAttachChild(a2, nullptr);
+                TESObjectCELL::QueueAttachChild(objectRef, nullptr);
             }
             return true;
         }
@@ -2320,10 +2323,10 @@ bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* a2, NiAVObject* a3, TES
                 float** valPtr = (float**)&cur->unk10;
                 cur = cur->unk00;
                 float* val = *valPtr;
-                if (val && BSOcclusionPlane_TestIntersection(val, (float*)&a3->worldBound)) {
+                if (val && BSOcclusionPlane_TestIntersection(val, (float*)&objectNode->worldBound)) {
                     if (anyFound) {
                         multFound = true;
-                        char* cur30 = (char*)a3->parent;
+                        char* cur30 = (char*)objectNode->parent;
                         bool same;
                         if (actor) {
                             same = (cur30 == TESObjectCELL_ActorNode(self_));
@@ -2334,20 +2337,20 @@ bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* a2, NiAVObject* a3, TES
                             if (actor) {
                                 if (!TaskQueueInterface_ShouldUseTaskQueue()) {
                                     NiNode* t = (NiNode*)TESObjectCELL_ActorNode(self_);
-                                    t->AttachChild(a3, true);
+                                    t->AttachChild(objectNode, true);
                                 } else {
                                     NiNode* t = (NiNode*)TESObjectCELL_ActorNode(self_);
-                                    TESObjectCELL::QueueAttachChild(a2, t);
+                                    TESObjectCELL::QueueAttachChild(objectRef, t);
                                 }
                             } else {
                                 char* c = (char*)TESObjectCELL_GetPortalGraph((char*)this);
-                                BSPortalGraph_AttachAlwaysRenderChild(c, (long long)a3);
+                                BSPortalGraph_AttachAlwaysRenderChild(c, (long long)objectNode);
                                 if (cur30) {
-                                    TESObjectREFR_SetMultiBoundRef(a2, nullptr);
+                                    TESObjectREFR_SetMultiBoundRef(objectRef, nullptr);
                                     if (!TaskQueueInterface_ShouldUseTaskQueue()) {
-                                        ((NiNode*)cur30)->DetachChild2(a3);
+                                        ((NiNode*)cur30)->DetachChild2(objectNode);
                                     } else {
-                                        TESObjectCELL::QueueAttachChild(a2, nullptr);
+                                        TESObjectCELL::QueueAttachChild(objectRef, nullptr);
                                     }
                                 }
                             }
@@ -2363,38 +2366,38 @@ bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* a2, NiAVObject* a3, TES
 
     if (anyFound) {
         if (!multFound) {
-            char* cur30 = (char*)a3->parent;
+            char* cur30 = (char*)objectNode->parent;
             char* mTarget = firstMatch->unk128;
             if (cur30 != mTarget) {
                 char* c = (char*)TESObjectCELL_GetPortalGraph((char*)this);
                 if (!cur30) {
-                    BSPortalGraph_DetachAlwaysRenderChild(c, (char*)a3);
+                    BSPortalGraph_DetachAlwaysRenderChild(c, (char*)objectNode);
                 }
                 if (!TaskQueueInterface_ShouldUseTaskQueue()) {
                     NiNode* mt = (NiNode*)firstMatch->unk128;
-                    mt->AttachChild(a3, true);
+                    mt->AttachChild(objectNode, true);
                 } else {
-                    TESObjectCELL::QueueAttachChild(a2, (NiNode*)firstMatch->unk128);
+                    TESObjectCELL::QueueAttachChild(objectRef, (NiNode*)firstMatch->unk128);
                 }
             }
         }
     } else {
-        char* cur30 = (char*)a3->parent;
+        char* cur30 = (char*)objectNode->parent;
         if (cur30 != (char*)cell) {
             char* c = (char*)TESObjectCELL_GetPortalGraph((char*)this);
             if (!cur30) {
-                BSPortalGraph_DetachAlwaysRenderChild(c, (char*)a3);
+                BSPortalGraph_DetachAlwaysRenderChild(c, (char*)objectNode);
             }
             if (!TaskQueueInterface_ShouldUseTaskQueue()) {
-                cell->AttachChild(a3, true);
+                cell->AttachChild(objectNode, true);
             } else {
-                TESObjectCELL::QueueAttachChild(a2, cell);
+                TESObjectCELL::QueueAttachChild(objectRef, cell);
             }
         }
     }
 
-    *a5 = true;
-    if (!a6 || multFound) {
+    *wasPlaced = true;
+    if (!allowAttach || multFound) {
         return true;
     }
     return false;
@@ -2483,6 +2486,7 @@ unsigned int TESObjectCELL::KillStatics() {
 }
 
 // sub_1402cc880  name: TESObjectCELL::CreateWorld  // src: LE_MAP (?CreateWorld@TESObjectCELL@@KAPAVbhkWorld@@AAVNiPoint3@@PAV1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_1402cc880 (SkyrimSE.exe 1.7.104.0)
 // static
 bhkWorld* TESObjectCELL::CreateWorld(const float* pos /* src: GUESS (medium) */, TESObjectCELL* src /* src: GUESS (medium) */) {
@@ -2515,12 +2519,12 @@ bhkWorld* TESObjectCELL::CreateWorld(const float* pos /* src: GUESS (medium) */,
         FOIslandActivationListener_AddToWorld((*(char**)&TESObjectCELL_pIslandListener), res);
     }
 
-    Listener50* l50 = new Listener50();
-    bhkWorld_AddEntity_4a1f0(reinterpret_cast<void**>(world), l50);
-    world->unkC5C8 = l50;
+    Listener50* primaryListener = new Listener50();
+    bhkWorld_AddEntity_4a1f0(reinterpret_cast<void**>(world), primaryListener);
+    world->unkC5C8 = primaryListener;
 
-    Listener40* l40 = new Listener40();
-    long long l40_adj = l40 ? (reinterpret_cast<long long>(l40) + 0x10) : 0;
+    Listener40* secondaryListener = new Listener40();
+    long long l40_adj = secondaryListener ? (reinterpret_cast<long long>(secondaryListener) + 0x10) : 0;
     bhkWorld_AddEntity_4a3c0((char*)world, l40_adj);
 
     float z;

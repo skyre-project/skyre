@@ -57,8 +57,8 @@ struct SkyrimScript__QuestCallbackMgr {
     SKD_METHOD BSEventNotifyControl UnregisterFormEntry(TESQuestStartStopEvent* key /* src: GUESS (medium) */); // sub_1409c69e0
     SKD_METHOD BSEventNotifyControl RemoveEntry(unsigned int* key /* src: GUESS (medium) */); // sub_1409c6d30
     SKD_METHOD SkyrimScript__QuestCallbackMgr* Construct(char flags /* src: GUESS (low) */); // sub_1409cb120
-    SKD_METHOD SkyrimScript__QuestCallbackMgr* sub_1409cb0d4(char a2); // sub_1409cb0d4
-    SKD_METHOD SkyrimScript__QuestCallbackMgr* sub_1409cb0e0(char a2); // sub_1409cb0e0
+    SKD_METHOD SkyrimScript__QuestCallbackMgr* sub_1409cb0d4(char deleteFlags /* src: GUESS (high) */); // sub_1409cb0d4
+    SKD_METHOD SkyrimScript__QuestCallbackMgr* sub_1409cb0e0(char deleteFlags /* src: GUESS (high) */); // sub_1409cb0e0
     SKD_METHOD bool SaveGame(BSMemStorage* memStorage); // sub_1409c7060
     SKD_METHOD void RemoveEventHandler(unsigned key /* src: GUESS (medium) */, int handler /* src: GUESS (low) */, int context /* src: GUESS (low) */); // sub_1409c66c0
     SKD_METHOD bool Load(void* a2__p);                  // sub_1409c7330

@@ -3,6 +3,6 @@
 #include "types/SkyrimSpeechRecognition.h"
 extern "C" SkyrimSpeechRecognition* SkyrimSpeechRecognition_dtor(void** a1, char a2);  // 140a67e80
 
-extern "C" SkyrimSpeechRecognition* sub_140a67d8c(void** a1, char a2) {
-    return SkyrimSpeechRecognition_dtor(a1 - 1, a2);
+extern "C" SkyrimSpeechRecognition* sub_140a67d8c(void** subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+    return SkyrimSpeechRecognition_dtor(subobject - 1, deleteFlags);
 }

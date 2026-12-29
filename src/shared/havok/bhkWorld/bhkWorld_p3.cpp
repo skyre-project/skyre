@@ -292,6 +292,7 @@ struct Owner {
 }
 
 // sub_14104ac30  name: bhkWorld::Update  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x32 of bhkWorld; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14104ac30: per-frame physics world update (the object at a1 owns the Havok world wrapper at vtable +0x138 and
 // its listener arrays). Steps the world in time slices, pumping the registered listener arrays under the world lock
 // (a1+0xC5A0), then re-syncs inactive rigid bodies and fires the post-step listeners. Returns whether a step ran.
@@ -311,9 +312,9 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         this->AddBatchedActions();
     }
     if (*(unsigned char*)&this->toggleCollision && g_UpdateSimulationTimeStep_float > 0.0f && g_bhkWorld_float > 0.0f) {
-        Struct_14104ac30_v54* v54 = (Struct_14104ac30_v54*)vslot<char* (*)(char*)>(this, SlotOf(bhkWorld, GetWorld2))((char*)this);
-        if (v54) {
-            char* c = (char*)v54->unk430;
+        Struct_14104ac30_v54* worldLockOwner = (Struct_14104ac30_v54*)vslot<char* (*)(char*)>(this, SlotOf(bhkWorld, GetWorld2))((char*)this);
+        if (worldLockOwner) {
+            char* c = (char*)worldLockOwner->unk430;
             if (c && bUseWorldLock_HAVOK)
                 BSReadWriteLock_LockForWrite(c + 0xC598);
         }
@@ -349,35 +350,35 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
                 }
             }
         }
-        Struct_14104ac30_v18* v18 = (Struct_14104ac30_v18*)vslot<char* (*)(char*)>(this, SlotOf(bhkWorld, GetWorld1))((char*)this);
+        Struct_14104ac30_v18* timingRec = (Struct_14104ac30_v18*)vslot<char* (*)(char*)>(this, SlotOf(bhkWorld, GetWorld1))((char*)this);
         float C = g_BSTimer_SetGlobalTimeMultiplier_float;
-        float v20;
+        float stepFraction;
         if (C == 0.0f)
-            v20 = 0.0f;
+            stepFraction = 0.0f;
         else
-            v20 = g_bhkWorld_float / (fMaxTime_HAVOK * C);
-        float x39 = C * 3.9000001f;
-        int ci = x39;
-        if (ci != (int)0x80000000 && (float)ci != x39) {
-            int sgn = (_mm_movemask_ps(_mm_unpacklo_ps(_mm_set_ss(x39), _mm_set_ss(x39))) & 1) ^ 1;
+            stepFraction = g_bhkWorld_float / (fMaxTime_HAVOK * C);
+        float timeScaleLimit = C * 3.9000001f;
+        int ci = timeScaleLimit;
+        if (ci != (int)0x80000000 && (float)ci != timeScaleLimit) {
+            int sgn = (_mm_movemask_ps(_mm_unpacklo_ps(_mm_set_ss(timeScaleLimit), _mm_set_ss(timeScaleLimit))) & 1) ^ 1;
             ci += sgn;
         }
-        int v22 = (int)(float)ci;
-        if (v22 < 4)
-            v22 = 4;
-        float t = (float)v22 * v20;
+        int sliceCount = (int)(float)ci;
+        if (sliceCount < 4)
+            sliceCount = 4;
+        float t = (float)sliceCount * stepFraction;
         if (!(t > 2.0f))
             t = 2.0f;
-        int v23 = t;
-        v18->unk3D4 = v23;
-        v18->unk3E0 = 1.0f / (float)v23;
+        int sliceSteps = t;
+        timingRec->unk3D4 = sliceSteps;
+        timingRec->unk3E0 = 1.0f / (float)sliceSteps;
         float f1770 = g_Main_OnIdle_UpdateTimer_float;
         g_bhkWorld_Update_float = f1770;
-        float v24 = ((v20 * f1770) + (1.0f - f1770)) * 0.60000002f;
-        v18->unk2C4 = v24;
-        float v25 = v18->unk2C8;
-        v18->unk310 = v25 / v24;
-        v18->unk314 = v24 / v25;
+        float adaptBlend = ((stepFraction * f1770) + (1.0f - f1770)) * 0.60000002f;
+        timingRec->unk2C4 = adaptBlend;
+        float adaptBase = timingRec->unk2C8;
+        timingRec->unk310 = adaptBase / adaptBlend;
+        timingRec->unk314 = adaptBlend / adaptBase;
         if (!wrapper->criticalOperationsLockCount && !wrapper->blockExecutingPendingOperations) {
             if (wrapper->pendingOperationsCount)
                 hkpWorld_executePendingOperations((char*)wrapper);
@@ -385,9 +386,9 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
                 hkpWorld_executePendingBodyOperations((char*)wrapper);
         }
         float b3b0 = hkpWorld_getCurrentPsiTime((char*)wrapper);
-        float dt2 = g_UpdateSimulationTimeStep_float;
-        float x6 = dt2 + b3b0;
-        sub_140b5b220((char*)wrapper, dt2);
+        float stepDtFixed = g_UpdateSimulationTimeStep_float;
+        float elapsedTime = stepDtFixed + b3b0;
+        sub_140b5b220((char*)wrapper, stepDtFixed);
         hkpWorld_advanceTime((char*)wrapper);
         unsigned char done = sub_140b5b230((char*)wrapper);
         if (done) {
@@ -399,8 +400,8 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
             if (lk)
                 BSReadWriteLock_UnlockForRead(lk);
         } else {
-            x6 = x6 - b3b0;
-            float inv = 1.0f / x6;
+            elapsedTime = elapsedTime - b3b0;
+            float inv = 1.0f / elapsedTime;
             do {
                 float a = sub_140b5b3c0((char*)wrapper);
                 a = a + g_bhkWorld_float;
@@ -452,13 +453,13 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
                 char* rb = ((char**)isl->unk60)[j];
                 if (!rb || ((Struct_14104ac30_rb*)rb)->unk160 != 4)
                     continue;
-                Struct_14104ac30_p18* p18 = (Struct_14104ac30_p18*)((Struct_14104ac30_rb*)rb)->unk18;
-                if (p18) {
-                    Struct_14104ac30_p10* p10 = (Struct_14104ac30_p10*)p18->unk10;
-                    Struct_14104ac30_p20* p20 = (Struct_14104ac30_p20*)(p10 ? (char*)&p10->unk20 : 0);
+                Struct_14104ac30_p18* rbExtra = (Struct_14104ac30_p18*)((Struct_14104ac30_rb*)rb)->unk18;
+                if (rbExtra) {
+                    Struct_14104ac30_p10* rbInfo = (Struct_14104ac30_p10*)rbExtra->unk10;
+                    Struct_14104ac30_p20* rbFlags = (Struct_14104ac30_p20*)(rbInfo ? (char*)&rbInfo->unk20 : 0);
                     unsigned e = 0;
-                    if (p10 && p20)
-                        e = p20->unk2C;
+                    if (rbInfo && rbFlags)
+                        e = rbFlags->unk2C;
                     e &= 0x7F;
                     if (e == 8)
                         continue;
@@ -494,8 +495,8 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
             }
         }
         stepped = 1;
-        if (v54) {
-            char* c = (char*)v54->unk430;
+        if (worldLockOwner) {
+            char* c = (char*)worldLockOwner->unk430;
             if (c && bUseWorldLock_HAVOK)
                 BSReadWriteLock_UnlockForWrite(c + 0xC598);
         }

@@ -46,27 +46,28 @@ struct Str {
 };
 }
 
-extern "C" long long sub_14060a720(InstalledContent* a1, Struct_14060a410* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14060a720(InstalledContent* owner /* src: GUESS (medium) */, Struct_14060a410* entry /* src: GUESS (medium) */) {
     unsigned code = 2;  // src: GUESS (medium) result code, default 2
-    char tmp[40];  // src: GUESS (medium) parse buffer for a2+0x10
-    BSPlatform_ContentId_ContentId_Copy(tmp, (char**)a2 + 2);
-    if (!BSPlatform_ContentId_IsSet_AndRelease(tmp)) return InstalledContent_LoadDataFile(a1, a2);
-    if (FileFinder_Exist(FileFinder_pFinder, (char*)a2->unk00, 0, 1, -1)) {
-        TESFile* rec = g_pTESDataHandler->GetListFile((char*)a2->unk00);  // src: GUESS (medium) registered archive record
+    char tmp[40];  // src: GUESS (medium) parse buffer for entry+0x10
+    BSPlatform_ContentId_ContentId_Copy(tmp, (char**)entry + 2);
+    if (!BSPlatform_ContentId_IsSet_AndRelease(tmp)) return InstalledContent_LoadDataFile(owner, entry);
+    if (FileFinder_Exist(FileFinder_pFinder, (char*)entry->unk00, 0, 1, -1)) {
+        TESFile* rec = g_pTESDataHandler->GetListFile((char*)entry->unk00);  // src: GUESS (medium) registered archive record
         if (rec) {
             TESFile_SetChecked(rec, 0);
             rec->CloseTES(true);
             g_pTESDataHandler->RemoveFile(rec);
         }
-        code = BSResource_DeleteFile(a2->unk08);
+        code = BSResource_DeleteFile(entry->unk08);
     }
     char name[272];  // src: GUESS (medium) archive file name split from path
-    _splitpath_s((char*)a2->unk00, nullptr, 0, nullptr, 0, name, 0x104, nullptr, 0);
-    Str s1;  // src: GUESS (medium) "<name>.bsa" temp
-    FormatString_27190(&s1, str_SBsa, name);
-    sub_14060b4f0(s1.c());
-    Str s2;  // src: GUESS (medium) "<name> - textures.bsa" temp
-    FormatString_27190(&s2, str_STexturesBsa, name);
-    sub_14060b4f0(s2.c());
+    _splitpath_s((char*)entry->unk00, nullptr, 0, nullptr, 0, name, 0x104, nullptr, 0);
+    Str sbsaPath;  // src: GUESS (medium) "<name>.bsa" temp
+    FormatString_27190(&sbsaPath, str_SBsa, name);
+    sub_14060b4f0(sbsaPath.c());
+    Str texturePath;  // src: GUESS (medium) "<name> - textures.bsa" temp
+    FormatString_27190(&texturePath, str_STexturesBsa, name);
+    sub_14060b4f0(texturePath.c());
     return code;
 }

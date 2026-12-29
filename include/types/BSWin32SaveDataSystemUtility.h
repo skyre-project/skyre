@@ -60,11 +60,11 @@ struct BSWin32SaveDataSystemUtility : public BSSaveDataSystemUtility {
 
     // ---- class methods (classhdr.py) ----
     static __declspec(noinline) BSWin32SaveDataSystemUtility* GetSingleton(); // sub_14159a8d0
-    SKD_METHOD BSWin32SaveDataSystemUtility* DeletingDtor(unsigned int a2);       // sub_14159a970
+    SKD_METHOD BSWin32SaveDataSystemUtility* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14159a970
     SKD_METHOD void WriteSaveFileAndNotify(long long* objRef /* src: GUESS (medium) */, void* source /* src: GUESS (low) */); // sub_14159c460
     SKD_METHOD int CreateSaveDirectory_14159ca60(char* pathBuf /* src: GUESS (medium) */, bool ignoreINI /* src: GUESS (high) */);                     // sub_14159ca60
     SKD_METHOD void LoadSaveDataFile(void* key /* src: GUESS (low) */, void* extra /* src: GUESS (low) */); // sub_14159cb90
-    SKD_METHOD __int64 OpenSaveFile(__int64 arg2 /* src: GUESS (high) */, __int64 arg3 /* src: GUESS (low) */, unsigned char mode /* src: GUESS (medium) */); // sub_14159aad0
+    SKD_METHOD __int64 OpenSaveFile(__int64 outFile /* src: GUESS (high) */, __int64 path /* src: GUESS (low) */, unsigned char mode /* src: GUESS (medium) */); // sub_14159aad0
     SKD_METHOD void SinkDtor();                         // sub_14098ef20
 };
 

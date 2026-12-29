@@ -65,7 +65,7 @@ struct QueuedActor : public QueuedReference {
     SKD_METHOD QueuedActor* sub_140198630(unsigned* ahRef /* name src: FO4_PDB */, unsigned aePriority /* name src: FO4_PDB */); // sub_140198630
     SKD_METHOD char ProcessQueuedUpdate();              // sub_140198680
     SKD_METHOD void ProcessHandleTarget();              // sub_1401987a0
-    SKD_METHOD void QueueAdditionalAnimations(void* param_2 /* src: GUESS (low) */, Struct_140198870* param_3 /* src: GUESS (low) */); // sub_140198870
+    SKD_METHOD void QueueAdditionalAnimations(void* eventContext /* src: GUESS (low) */, Struct_140198870* eventHolder /* src: GUESS (low) */); // sub_140198870
     SKD_METHOD void Destruct();                         // sub_14019b5e0
     SKD_METHOD QueuedActor* DeletingDtor(unsigned int flags);       // sub_14019bf90
 };

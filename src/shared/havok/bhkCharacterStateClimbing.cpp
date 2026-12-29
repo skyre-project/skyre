@@ -58,13 +58,13 @@ bhkCharacterStateClimbing* bhkCharacterStateClimbing::DeletingDtor(unsigned int 
 
 // sub_1410c7c20  name: bhkCharacterStateClimbing::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of bhkCharacterState; the LE vtable of the class has the same number of slots and this function there)
 // sub_1410c7c20: updates vector at +0x90 from float at +0xB4 when type at +0x21C == 0xB, else delegates to sub_141065f00
-void bhkCharacterStateClimbing::Update_1410c7c20(bhkCharacterController* a2) {
+void bhkCharacterStateClimbing::Update_1410c7c20(bhkCharacterController* controller /* src: GUESS (high) */) {
     SKD_FN(1410c7c20);  // src: GUESS (confidence: low) (read off the code: this -> bhkCharacterStateClimbing)
     (void)this;
-    if ((int)a2->wantState == 0xB) {
-        a2->flags |= 0x400u;
-        _mm_storeu_ps((float*)&a2->outVelocity, _mm_set_ps(0.0f, ((Struct_1410c7c20_a2*)a2)->unkB4, 0.0f, 0.0f));
+    if ((int)controller->wantState == 0xB) {
+        controller->flags |= 0x400u;
+        _mm_storeu_ps((float*)&controller->outVelocity, _mm_set_ps(0.0f, ((Struct_1410c7c20_a2*)controller)->unkB4, 0.0f, 0.0f));
     } else {
-        bhkCharacterController_SwitchState(a2);
+        bhkCharacterController_SwitchState(controller);
     }
 }

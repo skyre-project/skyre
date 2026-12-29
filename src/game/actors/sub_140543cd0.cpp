@@ -58,14 +58,14 @@ struct Closure19 {
     unsigned char ok;
 };
 }
-extern "C" unsigned char sub_140543cd0(Struct_140543cd0_self* self, BSAnimationGraphManager* p2, void* p3, Opaque_140543cd0_p4* p4) {
+extern "C" unsigned char sub_140543cd0(Struct_140543cd0_self* self, BSAnimationGraphManager* targetGraph /* src: GUESS (low) */, void* payload /* src: GUESS (low) */, Opaque_140543cd0_p4* p4) {
     StrArr19 arr;
     Closure19 cl;
     cl.owner = (char*)&self->unk08;
     cl.arr = &arr;
     cl.p4 = p4;
-    cl.p3 = p3;
+    cl.p3 = payload;
     cl.ok = 1;
-    sub_140544260(p2, &cl);
+    sub_140544260(targetGraph, &cl);
     return cl.ok;
 }

@@ -119,6 +119,7 @@ struct ParamBlock {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140791210(ActorMover* owner /* src: GUESS (low) */, float param2 /* src: GUESS (low) */, float param3 /* src: GUESS (low) */, RefObj** expectedRef /* src: GUESS (medium) */) {
     bool failed = false;  // src: GUESS (medium)  (return value is !failed)
     failed = true;
@@ -141,15 +142,15 @@ extern "C" bool sub_140791210(ActorMover* owner /* src: GUESS (low) */, float pa
 
                     {
                         Rec tmp1;
-                        Rec* r1 = (Rec*)Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &tmp1, owner->actor);
-                        BSPathingLocation_assign(((Struct_140791210_p*)obj.p)->unk10, r1);
+                        Rec* startRecord = (Rec*)Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &tmp1, owner->actor);
+                        BSPathingLocation_assign(((Struct_140791210_p*)obj.p)->unk10, startRecord);
                     }
                     {
                         Rec tmp2;
-                        Rec* r2 = (Rec*)Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &tmp2, owner->actor);
+                        Rec* endRecord = (Rec*)Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &tmp2, owner->actor);
                         // preserve the byte at +0x83 across the second record copy
                         char saved = *((char*)((Struct_140791210_p*)obj.p)->unk83);
-                        BSPathingLocation_assign(((Struct_140791210_p*)obj.p)->unk58, r2);
+                        BSPathingLocation_assign(((Struct_140791210_p*)obj.p)->unk58, endRecord);
                         *((char*)((Struct_140791210_p*)obj.p)->unk83) = saved;
                     }
 

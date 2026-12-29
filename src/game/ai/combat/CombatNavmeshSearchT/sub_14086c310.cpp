@@ -107,6 +107,7 @@ struct Struct_14086c310_tris_a {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* unusedA /* src: GUESS (low) */, void* unusedB /* src: GUESS (low) */, NavResult* outResult /* src: GUESS (medium) */) {
     (void)unusedA;
     (void)unusedB;
@@ -158,13 +159,13 @@ extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* u
             uint16_t t = curLoc.tri;
             float* verts = (float*)m->vertices.data;
             uint16_t* triPtr = (uint16_t*)&((Struct_14086c310_triangles_data_el*)m->triangles.data)[t];
-            uint16_t i0 = triPtr[0];
-            uint16_t i1 = triPtr[1];
-            uint16_t i2 = triPtr[2];
+            uint16_t firstVertex = triPtr[0];
+            uint16_t secondVertex = triPtr[1];
+            uint16_t thirdVertex = triPtr[2];
 
-            float cx = (verts[3 * i0] + verts[3 * i1] + verts[3 * i2]) * 0.33333299f;
-            float cy = (verts[3 * i1 + 1] + verts[3 * i0 + 1] + verts[3 * i2 + 1]) * 0.33333299f;
-            float cz = (verts[3 * i1 + 2] + verts[3 * i0 + 2] + verts[3 * i2 + 2]) * 0.33333299f;
+            float cx = (verts[3 * firstVertex] + verts[3 * secondVertex] + verts[3 * thirdVertex]) * 0.33333299f;
+            float cy = (verts[3 * secondVertex + 1] + verts[3 * firstVertex + 1] + verts[3 * thirdVertex + 1]) * 0.33333299f;
+            float cz = (verts[3 * secondVertex + 2] + verts[3 * firstVertex + 2] + verts[3 * thirdVertex + 2]) * 0.33333299f;
 
             curPos.x = curPos.x + (cx - curPos.x) * 0.0099999998f;
             curPos.y = curPos.y + (cy - curPos.y) * 0.0099999998f;
@@ -208,16 +209,16 @@ extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* u
         float ty;
 
         if (portal) {
-            V3_1411df7f0 p1 = {0.0f, 0.0f, 0.0f};
-            V3_1411df7f0 p2 = {0.0f, 0.0f, 0.0f};
-            ok = BSNavmesh_GetEdgeVertices_df7f0(nextLoc.mesh, nextLoc.tri, nextLoc.edge, &p1, &p2);
+            V3_1411df7f0 edgeStart = {0.0f, 0.0f, 0.0f};
+            V3_1411df7f0 edgeEnd = {0.0f, 0.0f, 0.0f};
+            ok = BSNavmesh_GetEdgeVertices_df7f0(nextLoc.mesh, nextLoc.tri, nextLoc.edge, &edgeStart, &edgeEnd);
             if (!ok) {
                 edge = curLoc.edge;
                 break;
             }
 
             frac = 0.5f;
-            BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&p1, &p2, &curPos, &targetPos, &frac);
+            BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&edgeStart, &edgeEnd, &curPos, &targetPos, &frac);
             float f = frac;
             if (f > 1.0f) {
                 f = 1.0f;
@@ -227,31 +228,31 @@ extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* u
                 frac = f;
             }
 
-            float dx = p2.x - p1.x;
-            float dy = p2.y - p1.y;
-            float dz = p2.z - p1.z;
+            float dx = edgeEnd.x - edgeStart.x;
+            float dy = edgeEnd.y - edgeStart.y;
+            float dz = edgeEnd.z - edgeStart.z;
 
             nMesh = (Struct_14086c310_nMesh*)nextLoc.mesh;
             nTri = nextLoc.tri;
 
-            float px = dx * f + p1.x;
-            float py = dy * f + p1.y;
-            float pz = dz * f + p1.z;
+            float px = dx * f + edgeStart.x;
+            float py = dy * f + edgeStart.y;
+            float pz = dz * f + edgeStart.z;
             curPos.x = px;
             curPos.y = py;
             curPos.z = pz;
 
             float* verts = (float*)nMesh->unk10;
             uint16_t* triPtr = (uint16_t*)(nMesh->unk28)[nTri].unk00;
-            uint16_t i0 = triPtr[0];
-            uint16_t i1 = triPtr[1];
-            uint16_t i2 = triPtr[2];
+            uint16_t firstVertex = triPtr[0];
+            uint16_t secondVertex = triPtr[1];
+            uint16_t thirdVertex = triPtr[2];
 
             ty = targetPos.y;
-            float ny = ((verts[3 * i1 + 1] + verts[3 * i0 + 1] + verts[3 * i2 + 1]) * 0.33333299f - py) * 0.0099999998f + py;
-            float nx = ((verts[3 * i1] + verts[3 * i0] + verts[3 * i2]) * 0.33333299f - px) * 0.0099999998f + px;
+            float ny = ((verts[3 * secondVertex + 1] + verts[3 * firstVertex + 1] + verts[3 * thirdVertex + 1]) * 0.33333299f - py) * 0.0099999998f + py;
+            float nx = ((verts[3 * secondVertex] + verts[3 * firstVertex] + verts[3 * thirdVertex]) * 0.33333299f - px) * 0.0099999998f + px;
             tx = targetPos.x;
-            float nz = ((verts[3 * i1 + 2] + verts[3 * i0 + 2] + verts[3 * i2 + 2]) * 0.33333299f - pz) * 0.0099999998f + pz;
+            float nz = ((verts[3 * secondVertex + 2] + verts[3 * firstVertex + 2] + verts[3 * thirdVertex + 2]) * 0.33333299f - pz) * 0.0099999998f + pz;
 
             curPos.y = ny;
             curPos.x = nx;
@@ -274,13 +275,13 @@ extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* u
         if (flagEnd) {
             float* verts = (float*)nMesh->unk10;
             uint16_t* triPtr = (uint16_t*)(nMesh->unk28)[nTri].unk00;
-            uint16_t i0 = triPtr[0];
-            uint16_t i1 = triPtr[1];
-            uint16_t i2 = triPtr[2];
+            uint16_t firstVertex = triPtr[0];
+            uint16_t secondVertex = triPtr[1];
+            uint16_t thirdVertex = triPtr[2];
 
-            float ntx = tx + ((verts[3 * i0] + verts[3 * i1] + verts[3 * i2]) * 0.33333299f - tx) * 0.0099999998f;
-            float nty = ty + ((verts[3 * i1 + 1] + verts[3 * i0 + 1] + verts[3 * i2 + 1]) * 0.33333299f - ty) * 0.0099999998f;
-            float ntz = targetPos.z + ((verts[3 * i1 + 2] + verts[3 * i0 + 2] + verts[3 * i2 + 2]) * 0.33333299f - targetPos.z) * 0.0099999998f;
+            float ntx = tx + ((verts[3 * firstVertex] + verts[3 * secondVertex] + verts[3 * thirdVertex]) * 0.33333299f - tx) * 0.0099999998f;
+            float nty = ty + ((verts[3 * secondVertex + 1] + verts[3 * firstVertex + 1] + verts[3 * thirdVertex + 1]) * 0.33333299f - ty) * 0.0099999998f;
+            float ntz = targetPos.z + ((verts[3 * secondVertex + 2] + verts[3 * firstVertex + 2] + verts[3 * thirdVertex + 2]) * 0.33333299f - targetPos.z) * 0.0099999998f;
 
             targetPos.x = ntx;
             targetPos.y = nty;

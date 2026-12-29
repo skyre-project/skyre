@@ -5,6 +5,6 @@ struct MovementAgentPathFollowerStandard;
 struct Opaque_1411d2a3c_a1;
 extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_delete(void* a1, unsigned char a2);  // 1411d2e30
 
-extern "C" MovementAgentPathFollowerStandard* sub_1411d2a3c(Opaque_1411d2a3c_a1* a1, unsigned char a2) {
-    return MovementAgentPathFollowerStandard_delete((char*)a1 - 0x40, a2);
+extern "C" MovementAgentPathFollowerStandard* sub_1411d2a3c(Opaque_1411d2a3c_a1* subobject /* src: GUESS (medium) */, unsigned char deleteFlags /* src: GUESS (medium) */) {
+    return MovementAgentPathFollowerStandard_delete((char*)subobject - 0x40, deleteFlags);
 }

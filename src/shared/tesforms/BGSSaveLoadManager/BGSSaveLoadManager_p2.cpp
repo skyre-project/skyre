@@ -415,6 +415,7 @@ void** BGSSaveLoadManager::Destruct() {
 }
 
 // sub_140626380  name: BGSSaveLoadManager::ProcessEvent  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of BSTEventSink<BSSaveDataEvent>; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: low) (named from their use)
 // flags: -Ot -EHs /MD
 // sub_140626380: BGSSaveLoadManager handler for a queued save/load request (request = request wrapper; a1 = manager).
 // Request type 0: build a load/validate command and queue it (sub_14062a160 / vcall on a1+0x3b8); report 0x102 to the
@@ -461,12 +462,12 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
     if (saveInfo && sub_14159b4f0((char*)request) == 0) {
         BSStringPool__Entry* saveList = (BSStringPool__Entry*)sub_14159b400((char*)payload);  // src: GUESS (low)
         char Destination[272], Source[272], v49[272], FileName[272], NewFilename[272], v55[272];
-        char v53[0x1a0];
+        char entryBuffer[0x1a0];
         const char* name = (const char*)saveInfo->unkBB0;
         strcpy_s(Destination, 0x104, name ? name : "");
-        bool v10 = strstr((char*)&saveInfo->unk64, sLocalCharacterDataPath_General) != 0;
+        bool isLocalCharacterData = strstr((char*)&saveInfo->unk64, sLocalCharacterDataPath_General) != 0;
         BSWin32SaveDataSystemUtility* util = BSWin32SaveDataSystemUtility::GetSingleton();
-        ((void (*)(void*, char*, char*, int, bool))(*(BSWin32SaveDataSystemUtility_vtbl**)(util))->PrepareFileSavePath)(util, Destination, Source, 1, v10);
+        ((void (*)(void*, char*, char*, int, bool))(*(BSWin32SaveDataSystemUtility_vtbl**)(util))->PrepareFileSavePath)(util, Destination, Source, 1, isLocalCharacterData);
         strcpy_s(v49, 0x104, Source);
         size_t len = strlen(v49);
         v49[len - 4] = 0;
@@ -490,12 +491,12 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
             BGSSaveLoadStatsMap_OutputSaveLoadStats(v55, sub_14159b410((char*)payload));
         }
         if (this->isSaveListBuilt) {
-            BSSaveDataSystemUtility_Entry_ctor(v53);
+            BSSaveDataSystemUtility_Entry_ctor(entryBuffer);
             const char* nm = (const char*)saveInfo->unkBB0;
-            sub_14159ad60(v53, nm ? nm : "");
-            v53[0x18A] = 1;
-            BGSSaveLoadManager_AddSaveFileEntry(this, v53, (char*)&this->saveGameList, -1);
-            BSSaveDataSystemUtility_Entry_dtor(v53);
+            sub_14159ad60(entryBuffer, nm ? nm : "");
+            entryBuffer[0x18A] = 1;
+            BGSSaveLoadManager_AddSaveFileEntry(this, entryBuffer, (char*)&this->saveGameList, -1);
+            BSSaveDataSystemUtility_Entry_dtor(entryBuffer);
         }
         if (BSSaveDataEvent_GetKind(sub_14159b4e0((char*)request)) != 1 && BSSaveDataEvent_GetKind(sub_14159b4e0((char*)request)) != 2) {
             BGSSaveLoadManagerEntry* r = this->FindOrAllocateEntry((char*)&this->currentCharacterID);
@@ -536,9 +537,10 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
 }
 
 // sub_1406297f0  name: BGSSaveLoadManager::RefreshSaveFileStates  // src: GUESS (confidence: medium) (walks loadedEntries and reverse-iterates save file list, calls FindOrAllocateEntry and PopulateFileE)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406297f0: updates quest/entry state array from reverse-iterated entry list
-void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /* src: GUESS (medium) list */, int32_t* a3 /* src: GUESS (medium) wantId */) {
-    clib::BSTArray<void>* a2 = (clib::BSTArray<void>*)a2__p;
+void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /* src: GUESS (medium) list */, int32_t* characterKey /* src: GUESS (medium) wantId */) {
+    clib::BSTArray<void>* contextArray = (clib::BSTArray<void>*)a2__p;
     SKD_FN(1406297f0);
     uint32_t entryCount = this->loadedEntries.size;  // src: GUESS (medium)
     if (entryCount) {
@@ -547,7 +549,7 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
         if ((char*)cur != end) {
             char* slot = (char*)&cur->unk0C;  // src: GUESS (medium) per-entry field
             do {
-                if (SaveCharacterID_Equal(slot - 0xC, (char*)a3) || *a3 == -1) {
+                if (SaveCharacterID_Equal(slot - 0xC, (char*)characterKey) || *characterKey == -1) {
                     *(uint64_t*)&((Struct_1406297f0_slot*)slot)[-1].unk04 = 1;
                     FixedStr empty;
                     BSFixedString_MoveAssign(slot + 0x34, (char*)&empty);
@@ -557,11 +559,11 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
         }
     }
 
-    uint32_t listCount = a2->size;  // src: GUESS (medium)
-    char*** it = listCount ? (char***)(&((unsigned long long*)a2->data)[listCount - 1]) : nullptr;  // src: GUESS (medium) reverse iterator
+    uint32_t listCount = contextArray->size;  // src: GUESS (medium)
+    char*** it = listCount ? (char***)(&((unsigned long long*)contextArray->data)[listCount - 1]) : nullptr;  // src: GUESS (medium) reverse iterator
 
     while (true) {
-        char*** rend = a2->size ? (char***)((char*)a2->data - 8) : nullptr;
+        char*** rend = contextArray->size ? (char***)((char*)contextArray->data - 8) : nullptr;
         if (it == rend)
             break;
 
@@ -571,17 +573,17 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
         key.id = sub_1406149b0((char*)item);
         key.flag = (unsigned char)item->modded != 0;
 
-        if (SaveCharacterID_Equal((char*)&key, (char*)a3) || *a3 == -1) {
+        if (SaveCharacterID_Equal((char*)&key, (char*)characterKey) || *characterKey == -1) {
             BGSSaveLoadManagerEntry* rec = this->FindOrAllocateEntry((char*)&key);  // src: GUESS (medium) state record
-            bool b1 = sub_1406148c0(item);  // src: GUESS (low)
-            bool b2 = sub_140614880((char*)item);  // src: GUESS (low)
+            bool isCustomSave = sub_1406148c0(item);  // src: GUESS (low)
+            bool hasLocationName = sub_140614880((char*)item);  // src: GUESS (low)
             uint32_t val = item->saveNumber;  // src: GUESS (medium)
             if (val == 0xFFFFFFFF) {
                 item->PopulateFileEntryData();
                 val = item->saveNumber;
             }
             uint32_t valCopy = val;  // src: GUESS (low)
-            if (b1) {
+            if (isCustomSave) {
                 if (rec->flags == 0)
                     rec->flags = val;
                 if (rec->fileSize - rec->saveTime != iAutoSaveCount_SaveGame) {
@@ -589,12 +591,12 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
                     char dummy;
                     BSScatterTable_Insert_2b060(((Struct_1406297f0_rec*)rec)->unk18, &valCopy, &tmp, &dummy);
                 }
-            } else if (b2 && !(uint32_t)BSFixedString_length((char* const*)((Struct_1406297f0_rec*)rec)->unk40)) {
+            } else if (hasLocationName && !(uint32_t)BSFixedString_length((char* const*)((Struct_1406297f0_rec*)rec)->unk40)) {
                 FixedStr tmp(str);
                 BSFixedString_MoveAssign((char*)((Struct_1406297f0_rec*)rec)->unk40, (char*)&tmp);
             }
 
-            if ((uint32_t)rec->saveIndex <= 1u && !b2 && !b1)
+            if ((uint32_t)rec->saveIndex <= 1u && !hasLocationName && !isCustomSave)
                 rec->saveIndex = val + 1;
 
             if (this->lastFileNameLength == 0) {
@@ -613,7 +615,7 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
     if (count2) {
         Struct_1406297f0_cur* cur = (Struct_1406297f0_cur*)this->loadedEntries.data;  // src: GUESS (medium)
         for (char* end = (char*)&((Struct_1406297f0_cur_el*)cur)[count2]; (char*)cur != end; ++cur) {
-            if (SaveCharacterID_Equal((char*)cur, (char*)a3) || *a3 == -1) {
+            if (SaveCharacterID_Equal((char*)cur, (char*)characterKey) || *characterKey == -1) {
                 cur->unk0C = (cur->unk0C % iAutoSaveCount_SaveGame) + 1;
             }
         }
@@ -754,20 +756,22 @@ char BGSSaveLoadManager::FinalizePendingSave() {
     return 1;
 }
 
-// sub_1406259e0  name: BGSSaveLoadManager::DispatchByFlagSign  // src: GUESS (confidence: low) (branches on sign of *a2's +0xC field, routing to +0x3B8 vfunc or sub_14062a160 at +0x2F8)
-// Dispatches an item to sub-object at +0x3B8 (via vfunc +8) if (*a2)->field_C < 0, else to sub_14062a160 on +0x2F8.
+// sub_1406259e0  name: BGSSaveLoadManager::DispatchByFlagSign  // src: GUESS (confidence: low) (branches on sign of *dispatchItem's +0xC field, routing to +0x3B8 vfunc or sub_14062a160 at +0x2F8)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Dispatches an item to sub-object at +0x3B8 (via vfunc +8) if (*dispatchItem)->field_C < 0, else to sub_14062a160 on +0x2F8.
 void BGSSaveLoadManager::DispatchByFlagSign(void* a2__p) {
     SKD_FN(1406259e0);
-    Struct_1406259e0_a2* a2 = (Struct_1406259e0_a2*)a2__p;
-    if (a2->unk00->unk0C < 0) {
+    Struct_1406259e0_a2* dispatchItem = (Struct_1406259e0_a2*)a2__p;
+    if (dispatchItem->unk00->unk0C < 0) {
         void* sub = &this->mainThreadRequestQueue;
-        (*(void (**)(void*, void**))(*(char**)sub + 0x8))(sub, (void**)a2);
+        (*(void (**)(void*, void**))(*(char**)sub + 0x8))(sub, (void**)dispatchItem);
     } else {
-        sub_14062a160(&this->saveLoadThread, a2);
+        sub_14062a160(&this->saveLoadThread, dispatchItem);
     }
 }
 
 // sub_140626e00  name: BGSSaveLoadManager::ProcessPendingStateTransition  // src: GUESS (confidence: low) (dirty flag at +0x2F0 gates a switch over state 0-4 that rebuilds string arrays, then a deferred-flag)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140626e00: processes pending state transitions and string array updates
 void BGSSaveLoadManager::ProcessPendingStateTransition() {
     SKD_FN(140626e00);
@@ -816,14 +820,14 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
                 BSTArrayHeapAllocator_Deallocate((void**)&g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2);
                 g_ProcessPendingStateTransition_BSTArrayBase_2 = 0;
             }
-            char** p2 = (char**)arr.data;
-            if (p2) {
+            char** remainingNames = (char**)arr.data;
+            if (remainingNames) {
                 unsigned int cnt = arr.size;
                 if (cnt) {
                     size_t rem = cnt;
                     do {
-                        ((void (*)(char** str))BSFixedString_Release)(p2);
-                        ++p2;
+                        ((void (*)(char** str))BSFixedString_Release)(remainingNames);
+                        ++remainingNames;
                         --rem;
                     } while (rem);
                 }
@@ -884,14 +888,14 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
                 BSTArrayHeapAllocator_Deallocate((void**)&g_ProcessPendingStateTransition_BSTArrayHeapAllocator);
                 g_ProcessPendingStateTransition_BSTArrayBase = 0;
             }
-            char** p2 = (char**)arr.data;
-            if (p2) {
+            char** remainingNames = (char**)arr.data;
+            if (remainingNames) {
                 unsigned int cnt = arr.size;
                 if (cnt) {
                     size_t rem = cnt;
                     do {
-                        ((void (*)(char** str))BSFixedString_Release)(p2);
-                        ++p2;
+                        ((void (*)(char** str))BSFixedString_Release)(remainingNames);
+                        ++remainingNames;
                         --rem;
                     } while (rem);
                 }
@@ -961,9 +965,9 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
         }
     } else if (((Struct_140626e00_a1*)this)->unk2B1 != 0) {
         this->isReplayingPendingLoad = 1;
-        BGSSaveLoadFileEntry* v28 = (BGSSaveLoadFileEntry*)this->pendingLoadEntry;
-        if (v28) {
-            if (!sub_140614900(v28)) {
+        BGSSaveLoadFileEntry* pendingEntry = (BGSSaveLoadFileEntry*)this->pendingLoadEntry;
+        if (pendingEntry) {
+            if (!sub_140614900(pendingEntry)) {
                 UISaveLoadManager_LoadEntry_Thunk(UISaveLoadManager_pInstance, (long long)this->pendingLoadEntry);
             }
         } else {

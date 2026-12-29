@@ -47,6 +47,7 @@ struct StrG {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140a68b00(char* ctx /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
     char recBuf[0x28];  // src: GUESS (medium)
     const char* str;  // src: GUESS (medium)
@@ -55,21 +56,21 @@ extern "C" bool sub_140a68b00(char* ctx /* src: GUESS (medium) */, const char* n
     int* found;  // src: GUESS (medium)
 
     if (((Struct_140a68b00_ctx*)ctx)->unk08) {
-        // ONE 0x40 output object (retail rsp0-0x48): g14 (0x28) and g17 (+0x28, rsp0-0x20); sub_140a6d1e0 writes into
+        // ONE 0x40 output object (retail rsp0-0x48): lookupResult (0x28) and lookupName (+0x28, rsp0-0x20); sub_140a6d1e0 writes into
         // both (+0x28 dword)
         struct {
             PairG g14;
             StrG g17;
         } scratch;  // src: GUESS (medium)
-        static_assert(sizeof(PairG) == 0x28, "g17 must sit at +0x28");
-        PairG& g14 = scratch.g14;  // src: GUESS (medium)
-        StrG& g17 = scratch.g17;  // src: GUESS (medium)
+        static_assert(sizeof(PairG) == 0x28, "lookupName must sit at +0x28");
+        PairG& lookupResult = scratch.g14;  // src: GUESS (medium)
+        StrG& lookupName = scratch.g17;  // src: GUESS (medium)
         if (sub_140a6d1e0(((Struct_140a68b00_ctx*)ctx)->unk08, (void*)name, (unsigned int*)&scratch)) {
-            out[0] = g14.p.a;
-            out[1] = g14.p.b;
-            str = g14.p.s1 ? g14.p.s1 : (const char*)str_Empty_19;
+            out[0] = lookupResult.p.a;
+            out[1] = lookupResult.p.b;
+            str = lookupResult.p.s1 ? lookupResult.p.s1 : (const char*)str_Empty_19;
             BSString_Set_0d710((BSStr*)(out + 2), str, 0);
-            str = g14.p.s2 ? g14.p.s2 : (const char*)str_Empty_19;
+            str = lookupResult.p.s2 ? lookupResult.p.s2 : (const char*)str_Empty_19;
             BSString_Set_0d710((BSStr*)(out + 6), str, 0);
             ret = BSPlatform_ContentId_ContentId_Copy((Rec*)recBuf, (const Rec*)out);
             ok = BSPlatform_ContentId_IsSet_AndRelease((int*)ret);  // src: GUESS (low)

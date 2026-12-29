@@ -5,6 +5,6 @@
 struct TESFlora;
 extern "C" TESFlora* TESFlora_dtor_6dc90(TESFlora* p, char a2);  // 14026dc90
 
-extern "C" TESFlora* sub_14026dc6c(BGSKeywordForm* p, char a2) {
-    return TESFlora_dtor_6dc90((TESFlora*)((char*)p - 0x90), a2);
+extern "C" TESFlora* sub_14026dc6c(BGSKeywordForm* p, char deleteFlags /* src: GUESS (medium) */) {
+    return TESFlora_dtor_6dc90((TESFlora*)((char*)p - 0x90), deleteFlags);
 }

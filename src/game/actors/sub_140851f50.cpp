@@ -71,7 +71,7 @@ struct RelGuard {
 }
 
 // Iterates the global table, resolves each entry via sub_1402676c0, calls sub_140ebb070 on the result, and releases the refcounted object.
-extern "C" void sub_140851f50(NiTPrimitiveArray* arg1 /* src: GUESS (low) unused */, void* arg2 /* src: GUESS (medium) passed as self to sub_140ebb070 */) {
+extern "C" void sub_140851f50(NiTPrimitiveArray* arg1 /* src: GUESS (low) unused */, void* jobList /* src: GUESS (medium) passed as self to sub_140ebb070 */) {
     Struct_140851f50_table* table = (Struct_140851f50_table*)pCombatManager;  // src: GUESS (medium) global table pointer
     for (unsigned i = 0; i < table->unk12; ++i) {
         Struct_140851f50_bucket* bucket = (Struct_140851f50_bucket*)*ARRAY_ELEMENT(char*, table->unk08, i);  // src: GUESS (medium) bucket of handles
@@ -87,7 +87,7 @@ extern "C" void sub_140851f50(NiTPrimitiveArray* arg1 /* src: GUESS (low) unused
                     unsigned flags = 0;  // src: GUESS (low) out param of sub_140687400
                     unsigned* idPtr = Actor_GetActorHandle((Actor*)resolved, &flags);  // src: GUESS (low) pointer to id value
                     ((void (*)(char**, void*, unsigned, int))BSJobs_JobList_AddJob)(
-                        (char**)arg2, (void*)CombatUpdateJob, *idPtr, 0);
+                        (char**)jobList, (void*)CombatUpdateJob, *idPtr, 0);
                 }
             }
         }

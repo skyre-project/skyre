@@ -310,10 +310,11 @@ void* Script::CreateLocalList() {
 }
 
 // sub_140343960  name: Script::Run  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Script::Run: runs the compiled script for a reference if it is due, a quest script by its delay; CompileAndRun, RunPartialScript and ExecConsoleBatch end with it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Dispatch wrapper: float-timer gate, TLS context save/restore around sub_140386f20, then linked-list cleanup.
-char Script::Run(TESForm* form /* src: GUESS (medium) */, long long a3 /* src: GUESS (low) */, long long a4 /* src: GUESS (low) */, char a5 /* src: GUESS (low) */) {
+char Script::Run(TESForm* form /* src: GUESS (medium) */, long long a3 /* src: GUESS (low) */, long long a4 /* src: GUESS (low) */, char forceRun /* src: GUESS (low) */) {
     SKD_FN(140343960);
-    if (!a5 && this->header.dataSize <= 4u)
+    if (!forceRun && this->header.dataSize <= 4u)
         return 0;
     if (*(char*)&this->header.isQuestScript) {
         float questDelay = this->questScriptDelay;  // src: GUESS (medium)
@@ -341,7 +342,7 @@ char Script::Run(TESForm* form /* src: GUESS (medium) */, long long a3 /* src: G
     Opaque_140343960_savedRef* savedRef = (Opaque_140343960_savedRef*)tls->unk640;  // src: GUESS (low)
     tls->unk640 = 0;
     Opaque_1403426b0_manager* ctx = (Opaque_1403426b0_manager*)ScriptRunManager_Instance();  // src: GUESS (medium) per-thread scratch context
-    char result = ScriptRunManager_Run((long long*)ctx, this, (long long)form, a3, a4, a5, 0, 0, 0.0f);  // src: GUESS (medium)
+    char result = ScriptRunManager_Run((long long*)ctx, this, (long long)form, a3, a4, forceRun, 0, 0, 0.0f);  // src: GUESS (medium)
     tls->unk620 = savedQuest;
     tls->unk650 = savedQuestData;
     tls->unk648 = savedTarget;
@@ -350,9 +351,9 @@ char Script::Run(TESForm* form /* src: GUESS (medium) */, long long a3 /* src: G
         TESQuest* parentQuestData = this->parentQuest;  // src: GUESS (low)
         float questTimer;  // src: GUESS (low)
         if (parentQuestData && (questTimer = parentQuestData->data.questDelayTime) > 0.0f) {
-            float v22 = questTimer + this->questScriptDelay;  // src: GUESS (low)
+            float scheduledDelay = questTimer + this->questScriptDelay;  // src: GUESS (low)
             *(int*)&this->questScriptGetSecondsBuffer = 0;
-            this->questScriptDelay = v22;
+            this->questScriptDelay = scheduledDelay;
         } else {
             float scriptDelay = fQuestScriptDelayTime_MAIN + this->questScriptDelay;  // src: GUESS (low)
             *(int*)&this->questScriptGetSecondsBuffer = 0;
@@ -818,13 +819,13 @@ char Script::ParseRefParamCondition(char* data /* src: GUESS (medium) */, TESObj
 
 // sub_140357660  name: Script::ParseKeywordParameter  // src: GUESS (confidence: low) (calls ParseParameters, zeroes output, sets 1.0 when owner key check passes)
 // sub_140357660: calls sub_140344ca0 into a local slot; on success zeroes *a7 and stores 1.0 if the a6 key check passes; returns true on success.
-bool Script::ParseKeywordParameter(char* data /* src: GUESS (medium) */, TESObjectREFR* flag /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, void* owner__p, s64* outValue /* src: GUESS (medium) */, unsigned* offset /* src: GUESS (medium) */) {
+bool Script::ParseKeywordParameter(char* data /* src: GUESS (medium) */, TESObjectREFR* flag /* src: GUESS (low) */, TESObjectREFR* otherRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, void* owner__p, s64* outValue /* src: GUESS (medium) */, unsigned* offset /* src: GUESS (medium) */) {
     SKD_FN(140357660);
     SCRIPT_PARAMETER* self /* src: GUESS (medium) */ = (SCRIPT_PARAMETER*)this;
     Owner* owner /* src: GUESS (medium) */ = (Owner*)owner__p;
     long long parsedParams[3];  // src: GUESS (medium) (3 slots passed to the parser; slot 0 is the key)
     parsedParams[0] = 0;
-    bool parsed = Script_ParseParameters(self, data, offset, flag, a4, script, owner, parsedParams);  // src: GUESS (medium)
+    bool parsed = Script_ParseParameters(self, data, offset, flag, otherRef, script, owner, parsedParams);  // src: GUESS (medium)
     if (parsed) {
         *outValue = 0;
         if (flag && owner && ((bool (*)(ScriptLocals* self /* src: GUESS (low) */, TESForm* key, unsigned int mask))ScriptLocals_CheckActionFlag)((ScriptLocals*)owner, (TESForm*)parsedParams[0], 0x10))

@@ -906,6 +906,7 @@ char BSScript__Object::SaveEmptyObject(BSMemStorage* arkStorage /* name src: FO4
 }
 
 // sub_14148e8a0  name: BSScript::Object::LoadObject  // src: LE_MAP (?LoadObject@Object@BSScript@@SA_NPAV12@ABVBSStorage@@ABVIVMSaveLoadInterface@2@AAVIVirtualMachine@2@AA_N@Z, matched by unique string "Variable index %u from variable index table on s...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14148e8a0: reads script object state and variables from save storage
 // static
 bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScript__IVMSaveLoadInterface* vm /* src: GUESS (low) */, BSScript__Internal__VirtualMachine* reporter /* src: GUESS (low) */, bool* okFlag /* src: GUESS (low) */, unsigned int* outHandle /* src: GUESS (low) */) {
@@ -917,7 +918,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
     uint8_t flagsByte = 0;
     int readResult = ((BSStorage*)reader)->Read(1, &flagsByte);  // src: GUESS (low)
     uint8_t flags = (readResult == 0) ? flagsByte : 0;  // src: GUESS (medium)
-    bool ok0 = (readResult == 0);  // src: GUESS (low)
+    bool isFlagsRead = (readResult == 0);  // src: GUESS (low)
 
     if (scriptState) {
         scriptState->constructed &= 0xFFFFFFF8u;
@@ -928,7 +929,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
 
     uint32_t val1 = 0;
     bool ok = false;
-    if (ok0) {
+    if (isFlagsRead) {
         CompiledScriptStringTable* strtab = (CompiledScriptStringTable*)((char* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)vm)->GetReadableStringTable)(vm);
         if (BSScript_Internal_ReadableStringTable_ReadString(strtab, reader, &stateStr)) {
             uint32_t tmp1;

@@ -57,7 +57,7 @@ struct FurnitureCameraState : public TESCameraState {
     SKD_METHOD long long End_1408f6810();               // sub_1408f6810
     SKD_METHOD FurnitureCameraState* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1408fc5f0
     SKD_METHOD void GetTranslation_1408f6a70(float* out /* src: GUESS (medium) */, const float* m /* src: GUESS (medium) */); // sub_1408f6a70
-    SKD_METHOD void SetFurniture(const TESFurniture* a2); // sub_1408f69b0
+    SKD_METHOD void SetFurniture(const TESFurniture* furniture /* src: GUESS (high) */); // sub_1408f69b0
 };
 
 static_assert(sizeof(FurnitureCameraState) == 0x40, "FurnitureCameraState layout");

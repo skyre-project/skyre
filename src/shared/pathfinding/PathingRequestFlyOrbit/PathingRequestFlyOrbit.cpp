@@ -117,14 +117,14 @@ unsigned int PathingRequestFlyOrbit::GetClassType_1404f7530() {
 // sub_1404f75f0  name: PathingRequestFlyOrbit::Read  // src: COMMONLIB (slot 0x4 of BSPathingRequest: virtual void Read(BSPathingStreamRead* a_stream); class PathingRequestFlyOrbit by the exe's RTTI, vtbl_1418df9f8+0x20)
 // sub_1404f75f0: serializes fields at +0x128..+0x138 (version >= 0x43 for +0x130..+0x138)
 // Draft fk04 checked line by line against the retail asm (2026-11-25); it was a trap stub.
-void PathingRequestFlyOrbit::Read_1404f75f0(long long* a2) {
+void PathingRequestFlyOrbit::Read_1404f75f0(long long* readStream /* src: GUESS (medium) */) {
     SKD_FN(1404f75f0);
-    this->PathingRequestFly::Read(a2);
-    ((BSPathingStreamRead*)a2)->DoRead_1((void*)&this->radius);
-    ((BSPathingStreamRead*)a2)->DoRead_4((void*)&this->direction);
-    if ((*(unsigned int (**)(long long*))(*a2 + 0x98))(a2) >= 0x43) {
-        ((BSPathingStreamRead*)a2)->DoRead_1((void*)&this->unk130);
-        ((BSPathingStreamRead*)a2)->DoRead_1((void*)&this->unk134);
-        ((BSPathingStreamRead*)a2)->DoRead_1((void*)&this->unk138);
+    this->PathingRequestFly::Read(readStream);
+    ((BSPathingStreamRead*)readStream)->DoRead_1((void*)&this->radius);
+    ((BSPathingStreamRead*)readStream)->DoRead_4((void*)&this->direction);
+    if ((*(unsigned int (**)(long long*))(*readStream + 0x98))(readStream) >= 0x43) {
+        ((BSPathingStreamRead*)readStream)->DoRead_1((void*)&this->unk130);
+        ((BSPathingStreamRead*)readStream)->DoRead_1((void*)&this->unk134);
+        ((BSPathingStreamRead*)readStream)->DoRead_1((void*)&this->unk138);
     }
 }

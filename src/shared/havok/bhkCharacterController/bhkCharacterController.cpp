@@ -944,18 +944,19 @@ float bhkCharacterController::GetFallDistance() {
 
 // sub_141064b30  name: bhkCharacterController::ApplyBodyProperty  // src: GUESS (confidence: low) (fetches body via vtable slot 0x80, checks a flag helper, then forwards id and payload to a setter)
 // sub_141064b30: vtable slot 0x80 lookup on a1; if non-null and sub_141047ea0 is false, forward a3 via sub_141047e00.
-char bhkCharacterController::ApplyBodyProperty(unsigned id /* src: GUESS (low) */, long long p3 /* src: GUESS (low) */) {
+char bhkCharacterController::ApplyBodyProperty(unsigned id /* src: GUESS (low) */, long long propValue /* src: GUESS (low) */) {
     SKD_FN(141064b30);
     hkpWorldObject* body = this->GetBodyImpl();  // src: GUESS (medium) (body from GetBodyImpl slot 0x10)
     if (!body) return 0;
     char result = body->hasProperty(id);  // src: GUESS (medium)
     if (result) return result;
-    long long p3Copy = p3;  // src: GUESS (low) (copy so its address can be passed)
+    long long p3Copy = propValue;  // src: GUESS (low) (copy so its address can be passed)
     body->SetPropertyLocked(id, &p3Copy);  // forwards to hkpWorldObject::SetPropertyLocked
     return 0;
 }
 
 // sub_141064d20  name: bhkCharacterController::Move  // src: LE_MAP (?Move@bhkCharacterController@@QAE?AW4MOVE_RESULTS@@AAUMoveData@@@Z, matched by unique string "Ttupdate character state")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141064d20 -- bhkCharacterController step ("update character state" / "Character movement" Havok timer
 // scopes).  self = controller, sd = step data {+0x00 dt, +0x04 pitch, +0x08 roll, +0x0c heading, +0x10 velocity
 // vec3, +0x1c float, +0x20 byte}.  State 4 (keyframed) just moves the transform; otherwise the velocity is
@@ -978,13 +979,13 @@ int bhkCharacterController::Move(char* sd) {
         this->pitchAngle = ((Struct_141064d20_a1*)sd)->unk04;
         this->rollAngle = ((Struct_141064d20_a1*)sd)->unk08;
         ((void (*)(char*, __m128*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->GetTransformImpl)((char*)self, f.T);  // class: GUESS (confidence: medium) (read, not recorded)
-        __m128 r0 = f.T[0], r1 = f.T[1], r2 = f.T[2];  // src: GUESS (medium) (transform rows)
+        __m128 rowX = f.T[0], r1 = f.T[1], r2 = f.T[2];  // src: GUESS (medium) (transform rows)
         float vx = ((Struct_141064d20_sd*)sd)->unk10, vy = ((Struct_141064d20_sd*)sd)->unk14, vz = ((Struct_141064d20_sd*)sd)->unk18;  // src: GUESS (medium) (velocity components)
-        float nz = _mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0xaa)) * vx + _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0xaa)) * vy +
+        float nz = _mm_cvtss_f32(_mm_shuffle_ps(rowX, rowX, 0xaa)) * vx + _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0xaa)) * vy +
                    _mm_cvtss_f32(_mm_shuffle_ps(r2, r2, 0xaa)) * vz;  // src: GUESS (medium) (velocity rotated to world z)
-        float ny = _mm_cvtss_f32(_mm_shuffle_ps(r0, r0, 0x55)) * vx + _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0x55)) * vy +
+        float ny = _mm_cvtss_f32(_mm_shuffle_ps(rowX, rowX, 0x55)) * vx + _mm_cvtss_f32(_mm_shuffle_ps(r1, r1, 0x55)) * vy +
                    _mm_cvtss_f32(_mm_shuffle_ps(r2, r2, 0x55)) * vz;  // src: GUESS (medium) (velocity rotated to world y)
-        float nx = _mm_cvtss_f32(r0) * vx + _mm_cvtss_f32(r1) * vy + _mm_cvtss_f32(r2) * vz;  // src: GUESS (medium) (velocity rotated to world x)
+        float nx = _mm_cvtss_f32(rowX) * vx + _mm_cvtss_f32(r1) * vy + _mm_cvtss_f32(r2) * vz;  // src: GUESS (medium) (velocity rotated to world x)
         ((Struct_141064d20_sd*)sd)->unk10 = nx;
         ((Struct_141064d20_sd*)sd)->unk14 = ny;
         ((Struct_141064d20_sd*)sd)->unk18 = nz;
@@ -1004,22 +1005,22 @@ int bhkCharacterController::Move(char* sd) {
             char* h = hkpCharacterStateManager_getState(tbl, hkpCharacterContext_getState(st));  // src: GUESS (medium) (state handler)
             ((void (*)(char*, char*))((const bhkCharacterState_vtbl*)(vt(h)))->Update_8)(h, (char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
         }
-        float a0, a1, a2;  // src: GUESS (medium) (velocity per unit dt)
+        float normVelX, a1, a2;  // src: GUESS (medium) (velocity per unit dt)
         float dt = F(sd, 0);  // src: GUESS (high) (step dt at sd+0x00)
         if (dt > 0.0f) {
             float inv = 1.0f / dt;  // src: GUESS (medium) (reciprocal dt)
             a2 = inv * ((Struct_141064d20_sd*)sd)->unk18;
             a1 = inv * ((Struct_141064d20_sd*)sd)->unk14;
-            a0 = inv * ((Struct_141064d20_sd*)sd)->unk10;
+            normVelX = inv * ((Struct_141064d20_sd*)sd)->unk10;
         } else {
-            a0 = gf(NiPoint3_ZERO);
+            normVelX = gf(NiPoint3_ZERO);
             a1 = gf(g_HighProcessData_ctor_float);
             a2 = gf(g_HighProcessData_ctor_float_2);
         }
-        self->unk180 = a0;
+        self->unk180 = normVelX;
         self->unk184 = a1;
         self->unk188 = a2;
-        this->outVelocity.unk00 = a0 * k;
+        this->outVelocity.unk00 = normVelX * k;
         this->outVelocity.unk04 = self->unk184 * k;
         this->outVelocity.unk08 = self->unk188 * k;
         this->outVelocity.unk0C = 0;
@@ -1038,23 +1039,23 @@ int bhkCharacterController::Move(char* sd) {
     this->bumpedCharCollisionObject = nullptr;
     this->speedPct = ((Struct_141064d20_a1*)sd)->unk1C / gf(bhkCharacterController_fGravFrictionDampSpeed);
     {
-        const float dt0 = F(sd, 0);  // xmm14  // src: GUESS (medium) (step dt kept across the update)
+        const float stepDt = F(sd, 0);  // xmm14  // src: GUESS (medium) (step dt kept across the update)
         Opaque_141064d20_world* world = (Opaque_141064d20_world*)((char* (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->GetWorldImpl)((char*)self);  // src: GUESS (medium) (world object); class: GUESS (confidence: medium) (read, not recorded)
         const float tiny = 9.999999747378752e-05f;  // src: GUESS (medium) (near-zero threshold)
         if (tiny >= F(sd, 0)) goto done;
         if (!world) goto done;
         unsigned fl = this->flags;  // src: GUESS (medium) (controller flags)
         if ((fl >> 0x16) & 1) {
-            Struct_141064d20_w2* w2 = (Struct_141064d20_w2*)((char* (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->GetWorldImpl)((char*)self);  // src: GUESS (low) (world re-query); class: GUESS (confidence: medium) (read, not recorded)
-            if (w2->unkC6F4 > 0) goto done;
+            Struct_141064d20_w2* charWorld = (Struct_141064d20_w2*)((char* (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->GetWorldImpl)((char*)self);  // src: GUESS (low) (world re-query); class: GUESS (confidence: medium) (read, not recorded)
+            if (charWorld->unkC6F4 > 0) goto done;
             this->flags &= 0xffbfffff;
             fl = this->flags;
         }
         bool slow = ((fl >> 0x14) & 1) != 0;  // src: GUESS (medium) (slow-speed flag)
         if (!slow && !((fl >> 2) & 1)) {
             float x = ((Struct_141064d20_sd*)sd)->unk10, y = ((Struct_141064d20_sd*)sd)->unk14, z = ((Struct_141064d20_sd*)sd)->unk18;  // src: GUESS (medium) (velocity components)
-            float m2 = x * x + y * y + z * z;  // src: GUESS (medium) (squared speed)
-            slow = gf(bhkCharacterController_fMultipleStepSpeedSquared) > m2;
+            float velSqMag = x * x + y * y + z * z;  // src: GUESS (medium) (squared speed)
+            slow = gf(bhkCharacterController_fMultipleStepSpeedSquared) > velSqMag;
         }
         const float eps = 0.05000000074505806f;  // src: GUESS (medium) (motion epsilon)
         bool settled;  // [rbp+0xe0]  // src: GUESS (medium) (controller at rest)
@@ -1142,7 +1143,7 @@ int bhkCharacterController::Move(char* sd) {
         } else {
             steps = 1;
         }
-        bhkCharacterController_ChangeSize((char*)self, dt0);
+        bhkCharacterController_ChangeSize((char*)self, stepDt);
         if (!support) *(unsigned long long*)((Struct_141064d20_self_2*)self)->unk304 = 0;
         {
             float h = bhkCharacterController_ApplyRotationModifier((char*)self, ((Struct_141064d20_sd*)sd)->unk0C, F(sd, 0));  // src: GUESS (medium) (heading angle)
@@ -1150,14 +1151,14 @@ int bhkCharacterController::Move(char* sd) {
             hkQuaternion_setAxisAngle((float*)&f.q50, bhkCharacterController_UpVecSC, -h);
         }
         {
-            float st1;  // src: GUESS (medium) (surface step length)
+            float stepTime;  // src: GUESS (medium) (surface step length)
             float d = gf(g_UpdateSimulationTimeStep_float);  // src: GUESS (low) (support distance)
             if (support && ne(d, 0.0f))
-                st1 = d;
+                stepTime = d;
             else
-                st1 = F(sd, 0);
-            this->stepInfo.unk08 = st1;
-            self->unk8C = 1.0f / st1;
+                stepTime = F(sd, 0);
+            this->stepInfo.unk08 = stepTime;
+            self->unk8C = 1.0f / stepTime;
         }
         {
             float vx = ((Struct_141064d20_sd*)sd)->unk10, vy = ((Struct_141064d20_sd*)sd)->unk14, vz = ((Struct_141064d20_sd*)sd)->unk18;  // src: GUESS (medium) (velocity components)
@@ -1211,13 +1212,13 @@ int bhkCharacterController::Move(char* sd) {
                     char* lst = (char*)this->orientationCtrl;  // src: GUESS (medium) (listener object)
                     ((void (*)(char*, char*))((const bhkICharOrientationController_vtbl*)(vt(lst)))->UpdateSupportQueryLocationsImpl)(lst, (char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
                     ((void (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->CheckSupportImpl)((char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
-                    unsigned c2 = this->flags & ~0x10000u;  // src: GUESS (medium) (flags after update)
-                    this->flags = c2;
+                    unsigned flagsCopy = this->flags & ~0x10000u;  // src: GUESS (medium) (flags after update)
+                    this->flags = flagsCopy;
                     bool onGround = self->unk1A0 == 2 && ((Struct_141064d20_self_v*)self)->unk31C == 0;  // src: GUESS (medium) (on-ground test)
                     unsigned e;  // src: GUESS (medium) (new flags)
-                    if ((c2 >> 0xd) & 1) {
-                        e = c2;
-                        if (onGround || ((c2 >> 9) & 1)) {
+                    if ((flagsCopy >> 0xd) & 1) {
+                        e = flagsCopy;
+                        if (onGround || ((flagsCopy >> 9) & 1)) {
                             if (!(0.0f >= *(float*)&self->unk98)) {
                                 // L_d3a
                                 __m128 v = _mm_loadu_ps((float*)vel);  // src: GUESS (medium) (velocity vector)
@@ -1226,7 +1227,7 @@ int bhkCharacterController::Move(char* sd) {
                                 float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(l)));  // src: GUESS (medium) (length)
                                 if (len > 0.0f) {
                                     __m128 n = _mm_mul_ps(v, _mm_set1_ps(1.0f / len));  // src: GUESS (medium) (unit velocity)
-                                    if (onGround && ((c2 >> 9) & 1) && !((*(float*)&((bhkCharacterController*)self)->maxSlope) > ((float*)self->unk110)[2])) {
+                                    if (onGround && ((flagsCopy >> 9) & 1) && !((*(float*)&((bhkCharacterController*)self)->maxSlope) > ((float*)self->unk110)[2])) {
                                         float dd = dot3(_mm_mul_ps(_mm_loadu_ps((float*)&self->unk110), n));  // src: GUESS (low) (projection onto surface)
                                         if (!(dd > eps)) e &= ~(1u << 13);
                                     }
@@ -1236,11 +1237,11 @@ int bhkCharacterController::Move(char* sd) {
                                 goto L_b69;
                             }
                         }
-                        e = c2 & ~(1u << 13);
+                        e = flagsCopy & ~(1u << 13);
                         e &= ~(1u << 8);
                     } else {
-                        e = c2;
-                        if (onGround || ((c2 >> 9) & 1))
+                        e = flagsCopy;
+                        if (onGround || ((flagsCopy >> 9) & 1))
                             e |= 1u << 8;
                         else
                             e &= ~(1u << 8);
@@ -1276,7 +1277,7 @@ int bhkCharacterController::Move(char* sd) {
         {
             float t = *(float*)&self->unk220;  // src: GUESS (medium) (countdown timer)
             if (t > 0.0f) {
-                t = t - dt0;
+                t = t - stepDt;
                 this->velocityTime = t;
                 if (!(t > 0.0f)) {
                     self->unk220 = 0;
@@ -1284,7 +1285,7 @@ int bhkCharacterController::Move(char* sd) {
                 }
             }
             float u = ((bhkCharacterController*)self)->calculatePitchTimer;  // src: GUESS (medium) (countdown timer)
-            if (u > 0.0f) this->calculatePitchTimer = u - dt0;
+            if (u > 0.0f) this->calculatePitchTimer = u - stepDt;
         }
         this->flags &= 0xffffefff;
     }
@@ -1421,6 +1422,7 @@ void bhkCharacterController::SetProxyObject(char* newObj /* src: GUESS (high) */
 }
 
 // sub_141066290  name: bhkCharacterController::ApplyRotation  // src: LE_MAP (?ApplyRotation@bhkCharacterController@@QAEXABVhkQuaternion@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Normalise the 4-vector *vec (rsqrtss + one Newton step, zero stays zero), turn it into a matrix, optionally
 // compose two axis rotations scaled by the floats at +0x24c / +0x250 (flag word at +0x218), then call vfn +0x98.
 void* bhkCharacterController::ApplyRotation(const float* vec /* src: GUESS (medium) */) {
@@ -1429,14 +1431,14 @@ void* bhkCharacterController::ApplyRotation(const float* vec /* src: GUESS (medi
     if (this->flags & 0x46020001) {
         __m128 x = _mm_loadu_ps(vec);  // src: GUESS (medium)
         __m128 sq = _mm_mul_ps(x, x);  // src: GUESS (medium)
-        __m128 s1 = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4e), sq);  // src: GUESS (medium)
-        __m128 s2 = _mm_add_ps(_mm_shuffle_ps(s1, s1, 0xb1), s1);  // src: GUESS (medium)
-        __m128 d = _mm_shuffle_ps(s2, s2, 0);  // src: GUESS (medium)
+        __m128 partialSum = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4e), sq);  // src: GUESS (medium)
+        __m128 totalSum = _mm_add_ps(_mm_shuffle_ps(partialSum, partialSum, 0xb1), partialSum);  // src: GUESS (medium)
+        __m128 d = _mm_shuffle_ps(totalSum, totalSum, 0);  // src: GUESS (medium)
         __m128 r = _mm_rsqrt_ss(d);  // src: GUESS (medium)
         __m128 mask = _mm_cmpeq_ss(d, _mm_setzero_ps());  // src: GUESS (medium)
         __m128 t = _mm_mul_ss(_mm_set_ss(0.5f), r);  // src: GUESS (medium)
-        __m128 t2 = _mm_mul_ss(_mm_mul_ss(d, r), r);  // src: GUESS (medium)
-        t = _mm_mul_ss(t, _mm_sub_ss(_mm_set_ss(3.0f), t2));
+        __m128 normCorr = _mm_mul_ss(_mm_mul_ss(d, r), r);  // src: GUESS (medium)
+        t = _mm_mul_ss(t, _mm_sub_ss(_mm_set_ss(3.0f), normCorr));
         __m128 m = _mm_andnot_ps(mask, t);  // src: GUESS (medium)
         __m128 normVec = _mm_mul_ps(_mm_shuffle_ps(m, m, 0), x);  // src: GUESS (medium)
 
@@ -1637,184 +1639,185 @@ void bhkCharacterController::SetSupportMaterial(char* node /* src: GUESS (low) *
 }
 
 // sub_141067e90  name: bhkCharacterController::IsStep  // src: FO4_PDB (?IsStep@bhkCharacterController@@IEAA_NAEBUContact@hknpCharacterProxy@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141067e90: Havok collision contact validation and shape raycast query
 bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
     SKD_FN(141067e90);
     Struct_141067e90_queryBytes* queryBytes = (Struct_141067e90_queryBytes*)query;  // src: GUESS (low) raw byte view of query
 
-    char* p20 = (char*)queryBytes->unk20;
-    Opaque_141067e90_v5* v5 = (Opaque_141067e90_v5*)(p20 + (intptr_t)((hkpCollidable*)p20)->ownerOffset);
+    char* ownerBytes = (char*)queryBytes->unk20;
+    Opaque_141067e90_v5* ownerAddr = (Opaque_141067e90_v5*)(ownerBytes + (intptr_t)((hkpCollidable*)ownerBytes)->ownerOffset);
 
-    hkpCollidable* v6 = (hkpCollidable*)queryBytes->unk30;
-    __m128* v7 = nullptr;
-    if ((unsigned char)v6->broadPhaseHandle.type == 1) {
-        v7 = (__m128*)((char*)v6 + (intptr_t)(int8_t)(unsigned char)v6->ownerOffset);
+    hkpCollidable* queryCollidable = (hkpCollidable*)queryBytes->unk30;
+    __m128* collidableData = nullptr;
+    if ((unsigned char)queryCollidable->broadPhaseHandle.type == 1) {
+        collidableData = (__m128*)((char*)queryCollidable + (intptr_t)(int8_t)(unsigned char)queryCollidable->ownerOffset);
     }
 
-    bool v8 = false;
-    bool v9 = false;
-    unsigned int v10 = 0xFFFFFFFF;
+    bool contactFlag = false;
+    bool tooHighFlag = false;
+    unsigned int shapeKeyHit = 0xFFFFFFFF;
 
-    if (v7) {
-        Struct_141067e90* v11 = (Struct_141067e90*)sub_141051d10(v6->shape);
-        unsigned int v12 = queryBytes->unk38;
-        if (v11) {
-            v11 = v11->unk10;
+    if (collidableData) {
+        Struct_141067e90* shapeWrap = (Struct_141067e90*)sub_141051d10(queryCollidable->shape);
+        unsigned int keyIndex = queryBytes->unk38;
+        if (shapeWrap) {
+            shapeWrap = shapeWrap->unk10;
         }
-        v8 = false;
-        if (v11) {
+        contactFlag = false;
+        if (shapeWrap) {
             unsigned int code;
-            if (v12 != 0xFFFFFFFF) {
-                code = bhkShape_func((void***)v11, v12);
+            if (keyIndex != 0xFFFFFFFF) {
+                code = bhkShape_func((void***)shapeWrap, keyIndex);
             } else {
-                code = v11->unk20;
+                code = shapeWrap->unk20;
             }
-            v8 = ((bool (*)(unsigned int a1))sub_1410542b0)(code);
+            contactFlag = ((bool (*)(unsigned int a1))sub_1410542b0)(code);
         }
-        if (v8) {
+        if (contactFlag) {
             bhkICharOrientationController* mgr = this->orientationCtrl;
             ((void (*)(void*, void*))(*(bhkICharOrientationController_vtbl**)(mgr))->AddToClosestSupportImpl)(mgr, queryBytes);
-            return v8;
+            return contactFlag;
         }
     }
 
-    if (!v5 || !v7) {
-        return v8;
+    if (!ownerAddr || !collidableData) {
+        return contactFlag;
     }
 
-    hkpShape* v13 = (hkpShape*)*(void**)queryBytes->unk30;
-    void* v74 = v13;
-    float v14 = this->radius;
-    Struct_141067e90_v16* v15 = (Struct_141067e90_v16*)*(char**)queryBytes->unk20;
-    void* v71_ptr = v15;
-    uint32_t type89 = v15->unk18;
+    hkpShape* shapeObj = (hkpShape*)*(void**)queryBytes->unk30;
+    void* shapeCopy = shapeObj;
+    float radiusVal = this->radius;
+    Struct_141067e90_v16* contactHolder = (Struct_141067e90_v16*)*(char**)queryBytes->unk20;
+    void* v71_ptr = contactHolder;
+    uint32_t type89 = contactHolder->unk18;
     if (type89 == 5) {
-        v14 = v15->unk20;
+        radiusVal = contactHolder->unk20;
     }
 
-    __m128 v72 = *(__m128*)queryBytes;
-    float v70 = _mm_cvtss_f32(_mm_shuffle_ps(v72, v72, 0xAA));
+    __m128 queryPos = *(__m128*)queryBytes;
+    float queryHeight = _mm_cvtss_f32(_mm_shuffle_ps(queryPos, queryPos, 0xAA));
 
-    __m128 v69;
-    this->GetPositionImpl(&v69, true);
+    __m128 originPos;
+    this->GetPositionImpl(&originPos, true);
 
-    Struct_141067e90_v16* v16 = (Struct_141067e90_v16*)((type89 == 5) ? v71_ptr : nullptr);
+    Struct_141067e90_v16* convexHolder = (Struct_141067e90_v16*)((type89 == 5) ? v71_ptr : nullptr);
     bhkICharOrientationController* mgr1 = this->orientationCtrl;
-    int v17 = ((int (*)(void*, void*, void*, __m128*, __m128*))(*(bhkICharOrientationController_vtbl**)(mgr1))->AdjustCastBasedOnSupportImpl)(mgr1, this, v16, &v72, &v69);
+    int adjustResult = ((int (*)(void*, void*, void*, __m128*, __m128*))(*(bhkICharOrientationController_vtbl**)(mgr1))->AdjustCastBasedOnSupportImpl)(mgr1, this, convexHolder, &queryPos, &originPos);
 
-    __m128 v18 = v69;
+    __m128 curPos = originPos;
     struct alignas(16) {
         unsigned char v71[0x18];
-    } v71_ff;  // frame_fix: retail frame object v71 (v71), class 20
+    } v71_ff;  // frame_fix: retail frame object moveDelta (moveDelta), class 20
     typedef __m128 v71_ff_t;
-    v71_ff_t& v71 = *reinterpret_cast<v71_ff_t*>(v71_ff.v71);
-    v71 = _mm_sub_ps(v69, v72);
-    v71.m128_i32[2] = 0;
+    v71_ff_t& moveDelta = *reinterpret_cast<v71_ff_t*>(v71_ff.v71);
+    moveDelta = _mm_sub_ps(originPos, queryPos);
+    moveDelta.m128_i32[2] = 0;
 
     __m128 half = _mm_load_ss(&kFloat_0p5_copy3);
     __m128 three = _mm_load_ss(&kFloat_3_copy2);
     __m128 zero = _mm_setzero_ps();
-    __m128 v27 = v71;
-    __m128 sq = _mm_mul_ps(v27, v27);
+    __m128 moveDir = moveDelta;
+    __m128 sq = _mm_mul_ps(moveDir, moveDir);
     __m128 sum = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
     sq = _mm_shuffle_ps(sq, sq, 0xAA);
     sq = _mm_add_ss(sq, sum);
     sq = _mm_shuffle_ps(sq, sq, 0);
-    __m128 eq0 = _mm_cmpeq_ss(sq, zero);
+    __m128 zeroLen = _mm_cmpeq_ss(sq, zero);
     __m128 rsqrt = _mm_rsqrt_ss(sq);
     __m128 nr = _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(sq, rsqrt), rsqrt));
     __m128 invLen = _mm_mul_ss(_mm_mul_ss(half, rsqrt), nr);
-    __m128 masked = _mm_andnot_ps(eq0, invLen);
-    v27 = _mm_mul_ps(v27, _mm_shuffle_ps(masked, masked, 0));
+    __m128 masked = _mm_andnot_ps(zeroLen, invLen);
+    moveDir = _mm_mul_ps(moveDir, _mm_shuffle_ps(masked, masked, 0));
 
-    __m128 v28 = _mm_mul_ps((*(__m128*)&queryBytes->unk10), v27);
-    float dot = _mm_cvtss_f32(_mm_add_ss(_mm_shuffle_ps(v28, v28, 0xAA), _mm_add_ss(_mm_shuffle_ps(v28, v28, 0x55), v28)));
-    float v89 = dot;
+    __m128 dirDotVec = _mm_mul_ps((*(__m128*)&queryBytes->unk10), moveDir);
+    float dot = _mm_cvtss_f32(_mm_add_ss(_mm_shuffle_ps(dirDotVec, dirDotVec, 0xAA), _mm_add_ss(_mm_shuffle_ps(dirDotVec, dirDotVec, 0x55), dirDotVec)));
+    float dotScalar = dot;
 
     if (dot < 0.0f) {
-        hkpCollidable* v29 = (hkpCollidable*)queryBytes->unk20;
-        if ((unsigned char)v29->broadPhaseHandle.type != 1 || ((char*)v29 + (intptr_t)(int8_t)(unsigned char)v29->ownerOffset) == nullptr) {
-            v9 = true;
+        hkpCollidable* backCollidable = (hkpCollidable*)queryBytes->unk20;
+        if ((unsigned char)backCollidable->broadPhaseHandle.type != 1 || ((char*)backCollidable + (intptr_t)(int8_t)(unsigned char)backCollidable->ownerOffset) == nullptr) {
+            tooHighFlag = true;
         }
     }
 
-    float v30 = this->stepHeight;
-    if (v17 == -1) {
-        float newZ = v69.m128_f32[2] + v30;
-        __m128 shuf = _mm_shuffle_ps(v69, v69, 0xD2);
+    float stepLimit = this->stepHeight;
+    if (adjustResult == -1) {
+        float newZ = originPos.m128_f32[2] + stepLimit;
+        __m128 shuf = _mm_shuffle_ps(originPos, originPos, 0xD2);
         shuf = _mm_move_ss(shuf, _mm_set_ss(newZ));
-        v18 = _mm_shuffle_ps(shuf, shuf, 0xC9);
-        v69 = v18;
+        curPos = _mm_shuffle_ps(shuf, shuf, 0xC9);
+        originPos = curPos;
     }
 
-    float z18 = _mm_cvtss_f32(_mm_shuffle_ps(v18, v18, 0xAA));
-    v72.m128_f32[2] = z18;
-    float dz = v70 - z18;
-    bool v88 = dz > 0.0f;
+    float contactZ = _mm_cvtss_f32(_mm_shuffle_ps(curPos, curPos, 0xAA));
+    queryPos.m128_f32[2] = contactZ;
+    float dz = queryHeight - contactZ;
+    bool risingContact = dz > 0.0f;
 
-    if (dz > v30 * kFloat_0p3333333) {
-        if (v9) {
-            return v8;
+    if (dz > stepLimit * kFloat_0p3333333) {
+        if (tooHighFlag) {
+            return contactFlag;
         }
         bhkICharOrientationController* mgr2 = this->orientationCtrl;
-        v9 = ((bool (*)(void*, void*, __m128*, __m128*, int, bool*))(*(bhkICharOrientationController_vtbl**)(mgr2))->IsContactPointTooHighImpl)(mgr2, this, &v69, &v72, v17, &v88);
-        v18 = v69;
+        tooHighFlag = ((bool (*)(void*, void*, __m128*, __m128*, int, bool*))(*(bhkICharOrientationController_vtbl**)(mgr2))->IsContactPointTooHighImpl)(mgr2, this, &originPos, &queryPos, adjustResult, &risingContact);
+        curPos = originPos;
     }
 
-    if (v9) {
-        return v8;
+    if (tooHighFlag) {
+        return contactFlag;
     }
 
     RayHitInput rayIn;
     RayHitOutput rayOut;
-    char v85[584];
+    char rayBuffer[584];
 
     if (queryBytes->unk38 != 0xFFFFFFFF) {
-        Struct_141067e90* v32 = (Struct_141067e90*)sub_141051d10(v13);
-        if (v32) {
-            hkpShapeContainer* subObj = (hkpShapeContainer*)&v32->unk20;
-            __m128* v33 = (__m128*)((void* (*)(void*, unsigned int, char*))(*(const hkpShapeContainer_vtbl**)subObj)->getChildShape)(subObj, queryBytes->unk38, v85);
-            __m128 v34 = v7[0x17];
-            __m128 v35 = v7[0x18];
-            __m128 v36 = v7[0x19];
-            __m128 v37 = v7[0x1A];
+        Struct_141067e90* subShape = (Struct_141067e90*)sub_141051d10(shapeObj);
+        if (subShape) {
+            hkpShapeContainer* subObj = (hkpShapeContainer*)&subShape->unk20;
+            __m128* childShape = (__m128*)((void* (*)(void*, unsigned int, char*))(*(const hkpShapeContainer_vtbl**)subObj)->getChildShape)(subObj, queryBytes->unk38, rayBuffer);
+            __m128 transformRowA = collidableData[0x17];
+            __m128 transformRowB = collidableData[0x18];
+            __m128 transformRowC = collidableData[0x19];
+            __m128 transformRowD = collidableData[0x1A];
 
-            __m128 p5 = v33[5];
+            __m128 pointC = childShape[5];
             rayIn.filter0 = 0;
             *(__m128*)&rayIn.filter0 = _mm_add_ps(
-                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(p5, p5, 0x55), v35), _mm_mul_ps(_mm_shuffle_ps(p5, p5, 0), v34)),
-                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(p5, p5, 0xAA), v36), v37));
+                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(pointC, pointC, 0x55), transformRowB), _mm_mul_ps(_mm_shuffle_ps(pointC, pointC, 0), transformRowA)),
+                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(pointC, pointC, 0xAA), transformRowC), transformRowD));
 
-            __m128 p4 = v33[4];
+            __m128 pointB = childShape[4];
             rayIn.to = _mm_add_ps(
-                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(p4, p4, 0x55), v35), _mm_mul_ps(_mm_shuffle_ps(p4, p4, 0), v34)),
-                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(p4, p4, 0xAA), v36), v37));
+                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(pointB, pointB, 0x55), transformRowB), _mm_mul_ps(_mm_shuffle_ps(pointB, pointB, 0), transformRowA)),
+                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(pointB, pointB, 0xAA), transformRowC), transformRowD));
 
-            __m128 p3 = v33[3];
+            __m128 pointA = childShape[3];
             rayIn.from = _mm_add_ps(
-                _mm_add_ps(v37, _mm_mul_ps(v36, _mm_shuffle_ps(p3, p3, 0xAA))),
-                _mm_add_ps(_mm_mul_ps(v35, _mm_shuffle_ps(p3, p3, 0x55)), _mm_mul_ps(v34, _mm_shuffle_ps(p3, p3, 0))));
+                _mm_add_ps(transformRowD, _mm_mul_ps(transformRowC, _mm_shuffle_ps(pointA, pointA, 0xAA))),
+                _mm_add_ps(_mm_mul_ps(transformRowB, _mm_shuffle_ps(pointA, pointA, 0x55)), _mm_mul_ps(transformRowA, _mm_shuffle_ps(pointA, pointA, 0))));
 
-            hkpCollideTriangleUtil_setupPointTriangleDistanceCache(&rayIn.from, (long long)&v71);
+            hkpCollideTriangleUtil_setupPointTriangleDistanceCache(&rayIn.from, (long long)&moveDelta);
 
             __m128 seg[2];
-            seg[0] = v72;
-            seg[1] = v72;
-            float v38 = this->castDepthC;
-            seg[1].m128_f32[0] = v72.m128_f32[0] - (v27.m128_f32[0] * v38);
-            seg[1].m128_f32[1] = v72.m128_f32[1] - (_mm_cvtss_f32(_mm_shuffle_ps(v27, v27, 0x55)) * v38);
+            seg[0] = queryPos;
+            seg[1] = queryPos;
+            float castDepth = this->castDepthC;
+            seg[1].m128_f32[0] = queryPos.m128_f32[0] - (moveDir.m128_f32[0] * castDepth);
+            seg[1].m128_f32[1] = queryPos.m128_f32[1] - (_mm_cvtss_f32(_mm_shuffle_ps(moveDir, moveDir, 0x55)) * castDepth);
 
-            hkCollideCapsuleUtilCapsVsTri(seg, kFloat_0p05, &rayIn.from, v33[2].m128_f32[0], &v71, 0.0f, 0, &rayOut, nullptr);
+            hkCollideCapsuleUtilCapsVsTri(seg, kFloat_0p05, &rayIn.from, childShape[2].m128_f32[0], &moveDelta, 0.0f, 0, &rayOut, nullptr);
 
             if (rayOut.hitParam < 0.0f || *(float*)&rayOut.shapeKeys[7] < 0.0f) {
                 return false;
             }
-            v8 = true;
+            contactFlag = true;
             bhkICharOrientationController* mgr3 = this->orientationCtrl;
             ((void (*)(void*, void*))(*(bhkICharOrientationController_vtbl**)(mgr3))->AddToClosestSupportImpl)(mgr3, queryBytes);
-            return v8;
+            return contactFlag;
         }
-        v18 = v69;
+        curPos = originPos;
     }
 
     rayIn.filter0 = 0;
@@ -1824,25 +1827,25 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
     rayOut.shapeKeyTerm = 0;
     rayOut.shapeKeys[0] = 0xFFFFFFFF;
 
-    __m128 v73 = v18;
-    float v40 = v14 + this->castDepthC;
-    float dirX = v27.m128_f32[0];
-    v89 = dirX;
-    v73.m128_f32[0] = v18.m128_f32[0] - (dirX * v40);
-    float dirY = _mm_cvtss_f32(_mm_shuffle_ps(v27, v27, 0x55));
-    v89 = dirY;
-    v73.m128_f32[1] = v18.m128_f32[1] - (dirY * v40);
+    __m128 castEnd = curPos;
+    float castLength = radiusVal + this->castDepthC;
+    float dirX = moveDir.m128_f32[0];
+    dotScalar = dirX;
+    castEnd.m128_f32[0] = curPos.m128_f32[0] - (dirX * castLength);
+    float dirY = _mm_cvtss_f32(_mm_shuffle_ps(moveDir, moveDir, 0x55));
+    dotScalar = dirY;
+    castEnd.m128_f32[1] = curPos.m128_f32[1] - (dirY * castLength);
 
-    __m128 v84[4];
-    v84[0] = v7[0x17];
-    v84[1] = v7[0x18];
-    v84[2] = v7[0x19];
-    v84[3] = v7[0x1A];
+    __m128 shapeTransform[4];
+    shapeTransform[0] = collidableData[0x17];
+    shapeTransform[1] = collidableData[0x18];
+    shapeTransform[2] = collidableData[0x19];
+    shapeTransform[3] = collidableData[0x1A];
 
-    hkVector4_setTransformedInversePos(&rayIn.from, v84, &v69);
-    hkVector4_setTransformedInversePos(&rayIn.to, v84, &v73);
+    hkVector4_setTransformedInversePos(&rayIn.from, shapeTransform, &originPos);
+    hkVector4_setTransformedInversePos(&rayIn.to, shapeTransform, &castEnd);
 
-    ((void (*)(void*, float*, RayHitInput*, RayHitOutput*))(*(const hkpShape_vtbl**)v13)->castRayImpl)(v13, &v89, &rayIn, &rayOut);
+    ((void (*)(void*, float*, RayHitInput*, RayHitOutput*))(*(const hkpShape_vtbl**)shapeObj)->castRayImpl)(shapeObj, &dotScalar, &rayIn, &rayOut);
 
     if (rayOut.hitFraction < kFloat_1_copy10) {
         ScrapBuf scrap;
@@ -1851,37 +1854,37 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
         if (arr.d.size == 9) {
             hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &arr.d, 8);
         }
-        arr.d.data[arr.d.size] = v13;
+        arr.d.data[arr.d.size] = shapeObj;
         int32_t curSize = ++arr.d.size;
 
-        int v52 = 0;
-        bool v53 = false;
-        size_t v54 = 0;
-        uint32_t* v55 = rayOut.shapeKeys;
+        int visitedCount = 0;
+        bool prevWasTag = false;
+        size_t byteOffset = 0;
+        uint32_t* keyPtr = rayOut.shapeKeys;
 
         do {
-            if (*v55 == 0xFFFFFFFF) {
+            if (*keyPtr == 0xFFFFFFFF) {
                 break;
             }
             void** dataPtr = arr.d.data;
             Struct_141067e90_curShape* curShape;
-            if (!v53 && (curShape = (Struct_141067e90_curShape*)*(void**)((char*)dataPtr + v54), curShape->unk18 == 0xA)) {
+            if (!prevWasTag && (curShape = (Struct_141067e90_curShape*)*(void**)((char*)dataPtr + byteOffset), curShape->unk18 == 0xA)) {
                 if (curSize == (arr.d.capAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &arr.d, 8);
-                    curShape = (Struct_141067e90_curShape*)*(void**)((char*)dataPtr + v54);
+                    curShape = (Struct_141067e90_curShape*)*(void**)((char*)dataPtr + byteOffset);
                     curSize = arr.d.size;
                     dataPtr = arr.d.data;
                 }
                 dataPtr[curSize] = curShape;
                 curSize = ++arr.d.size;
-                v53 = true;
+                prevWasTag = true;
             } else {
-                v53 = false;
-                void* s1 = *(void**)((char*)dataPtr + v54);
-                if (((void* (*)(void*))(*(const bhkICharOrientationController_vtbl**)s1)->AdjustCastBasedOnSupportImpl)(s1)) {
-                    void* s2 = *(void**)((char*)arr.d.data + v54);
-                    hkpShapeContainer* container = (hkpShapeContainer*)((void* (*)(void*))(*(const bhkICharOrientationController_vtbl**)s2)->AdjustCastBasedOnSupportImpl)(s2);
-                    Opaque_141067e90_child* child = (Opaque_141067e90_child*)((void* (*)(void*, unsigned int, unsigned long long))(*(const hkpShapeContainer_vtbl**)container)->getChildShape)(container, *v55, scrap.ptr + ((uintptr_t)(intptr_t)v52 << 9));
+                prevWasTag = false;
+                void* stepShape = *(void**)((char*)dataPtr + byteOffset);
+                if (((void* (*)(void*))(*(const bhkICharOrientationController_vtbl**)stepShape)->AdjustCastBasedOnSupportImpl)(stepShape)) {
+                    void* stepChild = *(void**)((char*)arr.d.data + byteOffset);
+                    hkpShapeContainer* container = (hkpShapeContainer*)((void* (*)(void*))(*(const bhkICharOrientationController_vtbl**)stepChild)->AdjustCastBasedOnSupportImpl)(stepChild);
+                    Opaque_141067e90_child* child = (Opaque_141067e90_child*)((void* (*)(void*, unsigned int, unsigned long long))(*(const hkpShapeContainer_vtbl**)container)->getChildShape)(container, *keyPtr, scrap.ptr + ((uintptr_t)(intptr_t)visitedCount << 9));
                     if (arr.d.size == (arr.d.capAndFlags & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &arr.d, 8);
                     }
@@ -1891,29 +1894,29 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
                     curSize = arr.d.size;
                 }
             }
-            ++v52;
-            v54 += 8;
-            ++v55;
-        } while (v52 < 8);
+            ++visitedCount;
+            byteOffset += 8;
+            ++keyPtr;
+        } while (visitedCount < 8);
 
-        void* v59;
-        if (v52) {
-            v10 = rayOut.shapeKeys[v52 - 1];
-            v59 = arr.d.data[curSize - 2];
+        void* penetratingShape;
+        if (visitedCount) {
+            shapeKeyHit = rayOut.shapeKeys[visitedCount - 1];
+            penetratingShape = arr.d.data[curSize - 2];
         } else {
-            v59 = v74;
+            penetratingShape = shapeCopy;
         }
 
-        v8 = !bhkCharacterController_IsShapeConsideredPenetrating(v59, true, v88, v10);
+        contactFlag = !bhkCharacterController_IsShapeConsideredPenetrating(penetratingShape, true, risingContact, shapeKeyHit);
     } else {
-        v8 = true;
+        contactFlag = true;
     }
 
-    if (v8) {
+    if (contactFlag) {
         bhkICharOrientationController* mgr4 = this->orientationCtrl;
         ((void (*)(void*, void*))(*(bhkICharOrientationController_vtbl**)(mgr4))->AddToClosestSupportImpl)(mgr4, queryBytes);
     }
-    return v8;
+    return contactFlag;
 }
 
 // sub_141063880  name: bhkCharacterController::bhkCharacterController  // src: LE_MAP (??0bhkCharacterController@@QAE@ABVbhkCharacterControllerCinfo@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -2020,10 +2023,10 @@ char* bhkCharacterController::Construct_141063880(bhkCharacterControllerCinfo* c
 
 // sub_141064670  name: bhkCharacterController::SetSize  // src: FO4_PDB (order: between 141063de0 and 141064d20; same size, no other candidate close; FO4 size 20, here 20)
 // Forwards a virtual call to the sub-object at +0x190 with self and a float argument.
-void* bhkCharacterController::SetSize(float a2) {
+void* bhkCharacterController::SetSize(float size /* src: GUESS (high) */) {
     SKD_FN(141064670);
     bhkICharOrientationController* obj = this->orientationCtrl;
-    return ((void* (*)(void*, void*, float))(*(bhkICharOrientationController_vtbl**)obj)->SetSizeImpl)(obj, this, a2);
+    return ((void* (*)(void*, void*, float))(*(bhkICharOrientationController_vtbl**)obj)->SetSizeImpl)(obj, this, size);
 }
 
 namespace {
@@ -2103,6 +2106,7 @@ float bhkCharacterController::ApplyRotationModifier(float base /* src: GUESS (me
 }
 
 // sub_1410663f0  name: bhkCharacterController::CheckInsideOfObject  // src: LE_MAP (?CheckInsideOfObject@bhkCharacterController@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1410663f0: checks character/actor collision obstacles via scrap-allocated shape raycasts
 bool bhkCharacterController::CheckInsideOfObject() {
     SKD_FN(1410663f0);
@@ -2111,16 +2115,16 @@ bool bhkCharacterController::CheckInsideOfObject() {
     this->GetCurrentCollisionsImpl(&shapes);
     float zStep = this->actorHeight * kFloat_0p25;  // src: GUESS (medium) (added to ray z each pass)
 
-    __m128 v38[6];  // src: GUESS (low) (matrix-like data passed to sub_140aa7180)
-    this->GetTransformImpl(v38);
+    __m128 transformCols[6];  // src: GUESS (low) (matrix-like data passed to sub_140aa7180)
+    this->GetTransformImpl(transformCols);
 
     float probeRadius = this->radius;  // src: GUESS (medium) (radius, may come from a shape field)
     bhkShape* firstShape = this->shapes[0];  // src: GUESS (confidence: high)
     if (firstShape) {
-        Struct_1410663f0_v5* v5 = (Struct_1410663f0_v5*)firstShape->referencedObject;
-        if (v5 && v5->unk18 == 5) {
-            if (v5) {
-                probeRadius = v5->unk20;
+        Struct_1410663f0_v5* shapeRef = (Struct_1410663f0_v5*)firstShape->referencedObject;
+        if (shapeRef && shapeRef->unk18 == 5) {
+            if (shapeRef) {
+                probeRadius = shapeRef->unk20;
             } else {
                 probeRadius = g_bhkConvexVerticesShape_Create_af070_float;
             }
@@ -2131,7 +2135,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
     __m128 radiusSplat = _mm_set_ss(probeRadius);  // src: GUESS (medium)
     __m128 zero = _mm_setzero_ps();
     __m128 offsetA = _mm_unpacklo_ps(zero, _mm_unpacklo_ps(radiusSplat, zero));  // src: GUESS (low)
-    hkVector4_setRotatedDir(&offsetA, v38, &offsetA);
+    hkVector4_setRotatedDir(&offsetA, transformCols, &offsetA);
 
     __m128 posA;  // src: GUESS (medium) (filled by vtbl slot 0x10 on this)
     this->GetPositionImpl(&posA, true);

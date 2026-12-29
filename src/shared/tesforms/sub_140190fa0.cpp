@@ -60,6 +60,7 @@ extern "C" long long MemoryManager_Allocate_0b9f0(unsigned long long);  // 14010
 extern "C" unsigned DAT_1420ced98, DAT_1420ced9c, DAT_1420ceda0, DAT_1420ceda4,
     DAT_1420ceda8, DAT_1420cedac, DAT_1420cedb0, DAT_1420cedb4, DAT_1420cedb8;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long* sub_140190fa0(long long handleIn /* src: GUESS (low) */,
                                     Opaque_140190fa0_unusedArg2* unusedArg2 /* src: GUESS (low) */,
                                     Opaque_140190fa0_resolveArg3* resolveArg3 /* src: GUESS (low) */,
@@ -81,18 +82,18 @@ extern "C" long long* sub_140190fa0(long long handleIn /* src: GUESS (low) */,
             obj->unk2C = src[0];
             obj->unk30 = src[1];
             obj->unk34 = src[2];
-            unsigned u8 = g_MovementTweenerArbiter_Update_float_3, u7 = g_MovementTweenerArbiter_Update_float_2, u6 = g_MovementTweenerArbiter_Update_float;
+            unsigned packedW = g_MovementTweenerArbiter_Update_float_3, u7 = g_MovementTweenerArbiter_Update_float_2, u6 = g_MovementTweenerArbiter_Update_float;
             obj->unk40 = NiMatrix3_IDENTITY;
             obj->unk44 = u6;
             obj->unk48 = u7;
-            obj->unk4C = u8;
-            u8 = g_MovementTweenerArbiter_Update_float_6;
+            obj->unk4C = packedW;
+            packedW = g_MovementTweenerArbiter_Update_float_6;
             u7 = g_MovementTweenerArbiter_Update_float_5;
             u6 = g_MovementTweenerArbiter_Update_float_4;
             obj->unk50 = g_Sun_Update_float;
             obj->unk54 = u6;
             obj->unk58 = u7;
-            obj->unk5C = u8;
+            obj->unk5C = packedW;
             obj->unk60 = g_Sun_Update_float_2;
             char xform[0x38];  // out NiTransform: sub_1402eee20 writes the scale at +0x30 (src: GUESS (low))
             *(unsigned long long*)((Struct_140190fa0_xform*)xform)->unk24 = 0;
