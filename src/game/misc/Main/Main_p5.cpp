@@ -40,7 +40,7 @@ extern "C" long long BSGraphics_Renderer_End(char* a);  // 141009f70
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
 extern "C" void BSGraphics_Renderer_SetClearColor(char* self, float r, float g, float b, float a);  // 14100a3f0
 extern "C" void BSGraphics_UpdatePerFrameConstants(char* self, unsigned int a2);  // 14100ae80
-extern "C" long long sub_1410107b0(char* a1);
+extern "C" long long BSGraphics_Renderer_SetPerFrameBuffers(char* a1);  // 1410107b0
 extern "C" float ReturnZero_10dd0(char* a1);  // 141010dd0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* self, int a2, int a3, int a4, char a5);  // 141015670
@@ -54,7 +54,7 @@ struct ImageSpaceShaderParam;
 extern "C" unsigned long sub_14116b080(char* a1);
 extern "C" __int64 ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* self, unsigned index, unsigned value0, unsigned value1, ImageSpaceShaderParam* hookArg);  // 1414ee060
 extern "C" void* sub_141537ec0();
-extern "C" void* sub_141555ca0();
+extern "C" void* DrainRenderPassDeferredFreeQueue();  // 141555ca0
 extern "C" void sub_1415606d0();
 extern "C" unsigned int sub_141562bf0(char* a1);
 extern "C" char DAT_1419144c8[];
@@ -248,18 +248,18 @@ struct ProcessLists;
 struct TES;
 extern "C" unsigned int sub_140784e70(void*, float);
 extern "C" unsigned int sub_1407f8400(void*);
-extern "C" long long TES_UpdateTempNodes(void*);
+extern "C" long long TES_UpdateTempNodes(void*);  // 1401a17f0
 extern "C" char DAT_1432303b3[];
 extern "C" char DAT_143230520[];
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" void* DAT_1421a36d0;
 extern "C" TES* DAT_1432303b8;
 extern "C" float DAT_143275608;
-extern "C" void Main_PerformGameReset(void* a1);
-extern "C" void QueueArchiveRegistrationTask(void* a1, long long a2, long long a3, long long a4);
-extern "C" void ReleaseGlobalObjectArray();
+extern "C" void Main_PerformGameReset(void* a1);  // 14065b6c0
+extern "C" void QueueArchiveRegistrationTask(void* a1, long long a2, long long a3, long long a4);  // 140ecf540
+extern "C" void ReleaseGlobalObjectArray();  // 140ecf6d0
 extern "C" void sub_140ecf760();
-extern "C" long long MoviePlayer_StartSequence(long long a1, void* a2, long long a3, long long a4);
+extern "C" long long MoviePlayer_StartSequence(long long a1, void* a2, long long a3, long long a4);  // 1411b2560
 extern "C" char DAT_1420b5968;
 extern "C" void* DAT_1420b59b0;
 extern "C" void* DAT_1420b5728;
@@ -275,12 +275,12 @@ int Main::Swap() {
     BSGraphics_Renderer_Begin((long long)BSGraphics_gRenderer, 0);
     RenderRequests(this);
     sub_14043c9d0();
-    sub_1410107b0(BSGraphics_gRenderer);
+    BSGraphics_Renderer_SetPerFrameBuffers(BSGraphics_gRenderer);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, 3, 1);  // none
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, -1, 3, 0, 0);
     BeginFullSize();
     sub_14116b080(UI_pInstance);
-    sub_1410107b0(BSGraphics_gRenderer);
+    BSGraphics_Renderer_SetPerFrameBuffers(BSGraphics_gRenderer);
     sub_141562bf0(g_BSShaderManager_Free_ptr);
     sub_1415606d0();
     AllowSmallPicture(true);
@@ -311,7 +311,7 @@ int Main::Swap() {
 
     BSThreadStagesManager_SetThreadStage(kStage8);
     BSSceneGraph_SetCameraScene(Main_spWorldRoot, nullptr, 0);
-    sub_141555ca0();
+    DrainRenderPassDeferredFreeQueue();
     BSGraphics_Renderer_End(BSGraphics_gRenderer);
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
     if (bEnableAutoDynamicResolution_Display) {

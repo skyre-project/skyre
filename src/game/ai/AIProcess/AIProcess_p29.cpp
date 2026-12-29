@@ -542,7 +542,7 @@ struct Struct_140722da0_owner {
 };
 static_assert(sizeof(Struct_140722da0_owner) == 0x10, "Struct_140722da0_owner layout");
 }
-extern "C" long long sub_14026eb30(BSFadeNode* obj, unsigned int idx);
+extern "C" long long BSFadeNode_GetFurnitureMarkerAt(BSFadeNode* obj, unsigned int idx);  // 14026eb30
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(TESObjectREFR* a);  // 1402ffa60
 namespace {
 // Struct_1407233b0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1135,7 +1135,7 @@ bool AIProcess::ShouldDisableCharController(TESObjectREFR* target /* src: GUESS 
         if (target) {
             bool flagged = TESObjectREFR_IsFurniture_ffa60(target);  // src: GUESS (medium)
             BSFadeNode* childObj = (BSFadeNode*)target->Get3D2();  // src: GUESS (medium)
-            if (flagged || sub_14026eb30(childObj, slot))
+            if (flagged || BSFadeNode_GetFurnitureMarkerAt(childObj, slot))
                 return true;
         }
     }

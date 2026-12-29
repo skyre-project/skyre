@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_14104dac0_info) == 0x18, "Struct_14104dac0_info layo
 }
 extern "C" unsigned char* hkpEntity_isActive(hkpEntity* a, void* b);  // 140b4b240
 
-// sub_14104dac0  name: Havok_AccumulateActiveIslandCount  // src: GUESS (confidence: low) (vcall to child info, calls GetSimulationIslandActiveBits, increments dst+0x10 counter when active, c)
+// sub_14104dac0  name: bhkNiCollisionObject::IncrementActiveRigidBodyCount  // src: COMMUNITY (CrashLogger; the code agrees: increments counter when the collision object's rigid body is active)
 // sub_14104dac0: vcall chain on a1+0x20; conditional dword++ at a2+0x10; clear byte a2+8
-void bhkBlendCollisionObject::sub_14104dac0(void* dst /* src: GUESS (low) */) {
+void bhkBlendCollisionObject::IncrementActiveRigidBodyCount(void* dst /* src: GUESS (low) */) {
     SKD_FN(14104dac0);
     char outByte;  // src: GUESS (low)
     bhkWorldObject* child = this->body;  // src: GUESS (medium)

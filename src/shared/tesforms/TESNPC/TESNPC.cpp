@@ -940,7 +940,7 @@ extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c)
 extern "C" void sub_14020c650(void* node);
 extern "C" u8 AIProcess_Test3DUpdateFlags(char* a, int b);  // 140724660
 extern "C" u8 TESNPC_QueueHead(char* a1, char** a2, char** a3);  // 1403c2ec0
-extern "C" u32 sub_140eec430(char** a1);
+extern "C" u32 QueueNiRefObjectForDeferredRelease(char** a1);  // 140eec430
 extern "C" u32 TESRace_CreateHead(TESRace* a1, char** a2, TESNPC* a3, bool a4, bool a5);  // 1403e7d10
 extern "C" void RecurseAndAddObjectsToPalette(void* a, void* b);  // 140eff550
 extern "C" bool BucketTable_InsertOrAssign(char* self, u64* a2, char** a3);  // 1403cae40
@@ -2474,7 +2474,7 @@ __forceinline void GetHead(TESNPC* self, BSFaceGenNiNode** head, char** model) {
         if (bUseFaceGenPreprocessedHeads_General && self != (TESNPC*)Player()->data.objectReference) {
             BSFaceGenNiNode* old = *head;
             if (old) _InterlockedIncrement((volatile long*)&old->_refCount);
-            sub_140eec430((char**)&old);
+            QueueNiRefObjectForDeferredRelease((char**)&old);
             if (old) refs::Release(old);
             refs::Assign<NiRefObject>(*(NiRefObject**)head, nullptr);
             sub_1403c14a0(self);

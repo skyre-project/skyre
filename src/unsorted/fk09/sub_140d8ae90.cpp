@@ -98,7 +98,7 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" unsigned long long* sub_140d8c630(unsigned long long* a1, unsigned long long* a2);
 extern "C" unsigned long long GHashsetCachedNodeEntry_GStringLH_HashNode_GStringLH_HashNode_NodeHashF_Clear(void* self);  // 140d8fa70
 extern "C" void* GFxTextDocView_CreateImageSubstitutor(char* self);  // 140d90780
-extern "C" char* sub_140e249e0(void* a1, unsigned int a2);
+extern "C" char* GFxShapeWithStyles_ctor_249e0(void* a1, unsigned int a2);  // 140e249e0
 extern "C" long GFxResource_AddRef_26370(void* a1);  // 140e26370
 extern "C" void GFxResource_Release_2b2b0(void* a1);  // 140e2b2b0
 extern "C" long long GFxShapeWithStyles_SetToImage(char* a1, char* a2, char a3);  // 140e2b960
@@ -271,7 +271,7 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
                             char* netStream = (char*)obj->unk68;
                             void* heap = *(void**)(*(uintptr_t*)((uintptr_t)call->unk30 + 0xF0) + 0x520);
                             Opaque_140d8ae90_mem* mem = (Opaque_140d8ae90_mem*)(*(void* (**)(void*, size_t, size_t))(*(uintptr_t*)heap + 0x50))(heap, 0xD0, 0);
-                            char* audio = mem ? sub_140e249e0(mem, 0x1FF0) : nullptr;
+                            char* audio = mem ? GFxShapeWithStyles_ctor_249e0(mem, 0x1FF0) : nullptr;
                             GFxShapeWithStyles_SetToImage(audio, netStream, 1);
                             if (audio)
                                 GFxResource_AddRef_26370(audio);

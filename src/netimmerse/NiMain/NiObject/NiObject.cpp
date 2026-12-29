@@ -394,7 +394,7 @@ extern "C" int DAT_142079068;
 extern "C" unsigned int sub_1401eec60(NiAVObject* self, const unsigned char* enable);
 extern "C" unsigned int sub_140202650(unsigned long long, void*);
 extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects_DoAddDecal(NiNode* self, unsigned long long ctx);  // 140201d80
-extern "C" char sub_14021cd70(NiNode* self);
+extern "C" char NiAVObject_HasSkinInstanceRecursive(NiNode* self);  // 14021cd70
 extern "C" int BSVisit_TraverseScenegraphObjects_268a0(NiNode*, int (*visitor /* src: GUESS (medium) */)(void*));  // 1402268a0
 extern "C" unsigned int BSVisit_TraverseScenegraphObjects_5bfe0(NiNode*, unsigned int (*callback)(void*) /* src: GUESS (medium) */);  // 14025bfe0
 extern "C" char DAT_143435be8[];
@@ -631,10 +631,10 @@ unsigned long long NiObject::TraverseScenegraphAVObjects(unsigned long long ctx 
     return result;
 }
 
-// sub_14021cd70  name: NiAVObject::HasCollisionObjectRecursive  // src: GUESS (confidence: low) (recursive child walk via vfn[3] and vfn[7]; tests node +0x130 for non-null; caller is MissileProject)
+// sub_14021cd70  name: NiAVObject::HasSkinInstanceRecursive  // src: COMMUNITY (CrashLogger; the code agrees: looks for geometry with skinInstance, recursing over children)
 // sub_14021cd70 -- true if obj (or any descendant reached through vfn[3]'s child array at +0x118,
 // count u16 at +0x122) has a non-null +0x130 on its vfn[7] result.
-char NiObject::HasCollisionObjectRecursive() {
+char NiObject::HasSkinInstanceRecursive_1cd70() {
     SKD_FN(14021cd70);
     NiNode* self /* src: GUESS (high) */ = (NiNode*)this;
     char found = 0;  // src: GUESS (medium) result of the recursive child search
@@ -648,7 +648,7 @@ char NiObject::HasCollisionObjectRecursive() {
             do {
                 NiNode* child = (NiNode*)((long long**)container->children.data)[idx];  // src: GUESS (medium) child object
                 if (child != 0) {
-                    found = sub_14021cd70(child);  // src: GUESS (low)
+                    found = NiAVObject_HasSkinInstanceRecursive(child);  // src: GUESS (low)
                     if (found != 0) return found;
                 }
                 idx = idx + 1;

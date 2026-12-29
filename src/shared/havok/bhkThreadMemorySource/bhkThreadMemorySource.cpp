@@ -74,7 +74,7 @@ extern "C" void crt_memcpy(void* d, void* s, long long n);  // 1415a97ec
 extern "C" void crt_memset(void* d, int c, long long n);  // 1415a97f8
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-extern "C" unsigned char sub_1410e49f0(char* a);
+extern "C" unsigned char anonymous_namespace_IsLargeRowBlockSize(char* a);  // 1410e49f0
 extern "C" unsigned long long* bhkThreadMemorySource_AllocLargeBlock(bhkThreadMemorySource* self, unsigned long long size, unsigned* outChunkSize);  // 1410e31d0
 extern "C" void bhkThreadMemorySource_BaseNonRowBlockFree(bhkThreadMemorySource* self, char* block);  // 1410e3850
 extern "C" void bhkThreadMemorySource_BaseRowBlockFree(bhkThreadMemorySource* self, void* base, void* p);  // 1410e3910
@@ -268,13 +268,15 @@ void bhkThreadMemorySource::blockAllocBatch(void** ptrsOut /* src: GUESS (high) 
     CRITICAL_SECTION* lockCS = (CRITICAL_SECTION*)&this->lock;  // src: GUESS (high) BSCriticalSection at +0x10
     int largeBucket = ((unsigned long long)(alignedSize64 - 1)) >> 10;  // src: GUESS (low) large-list index
 
+// sub_1410e49f0  name: `anonymous_namespace'::IsLargeRowBlockSize  // src: COMMUNITY (CrashLogger; the code agrees: tests large block size to choose the row allocator)
+// sub_1410e49f0  name: `anonymous_namespace'::IsLargeRowBlockSize  // src: COMMUNITY (CrashLogger; the code agrees: tests large block size to choose the row allocator)
 top:
     retryStateSaved = retryState;
     EnterCriticalSection(lockCS);
     if ((int)granuleCount >= 0x29) {
         if (largeBucket >= 8)
             goto L18;
-        if (sub_1410e49f0((char*)(unsigned long long)(unsigned)alignedSize)) {
+        if (anonymous_namespace_IsLargeRowBlockSize((char*)(unsigned long long)(unsigned)alignedSize)) {
             if (numPtrs) {
                 do {
                     char* rowPtr = (char*)&((Struct_bhkThreadMemorySource_rows_el*)this->rows)[(unsigned long long)((unsigned short*)this->largeRowIndexes)[(long long)largeBucket]];

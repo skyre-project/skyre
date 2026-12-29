@@ -89,7 +89,7 @@ extern "C" {
 char TESNPC_GetNumBaseOverlays(void*);
 char TESNPC_QueueHead(void*, void*, void*);
 void sub_1403c14a0(void*);
-void sub_140eec430(void*);
+void QueueNiRefObjectForDeferredRelease(void*);
 long long TESRace_CreateHead(void*, void*, void*, bool, int);
 extern char DAT_1420b06b8;
 extern char* DAT_143230778;
@@ -268,7 +268,7 @@ long long TESNPC::InitHead(BSFaceGenNiNode* heldRef__p, Struct_140fcb560* arg /*
         if (bUseFaceGenPreprocessedHeads_General && ((char*)this) != ((Struct_1403c3b70_DAT_143230778*)g_pPlayer)->unk40 && !baseOverlays) {
             {
                 Holder tempHolder(*heldRef);  // src: GUESS (medium)
-                sub_140eec430(&tempHolder.p);
+                QueueNiRefObjectForDeferredRelease(&tempHolder.p);
             }
             RefObj* heldObj = *heldRef;  // src: GUESS (medium)
             if (heldObj) {

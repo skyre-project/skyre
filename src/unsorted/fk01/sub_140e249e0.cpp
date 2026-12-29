@@ -1,4 +1,4 @@
-// name: GFxImageTag::GFxImageTag  // src: GUESS (confidence: low) (two-stage vtable constructor, 0xD0 size, uint16 arg stored at +0x52, called from ProcessImageTags)
+// name: GFxShapeWithStyles::GFxShapeWithStyles  // src: COMMUNITY (CrashLogger; the code agrees: constructed object is passed to GFxShapeWithStyles_SetToImage)
 // sub_140e249e0: constructor for an 0xD0-byte object (vtable 0x141a3e7f0, base 0x141a3e628)
 #include <stdint.h>
 #include <intrin.h>

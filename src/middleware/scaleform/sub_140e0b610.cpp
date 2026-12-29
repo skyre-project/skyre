@@ -54,7 +54,7 @@ extern "C" char DAT_141a3d0a8[];
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" char* sub_140e17d70(void*);
-extern "C" char* sub_140e17dd0(void*);
+extern "C" char* GFxFontDataCompactedGfx_ctor(void*);  // 140e17dd0
 extern "C" char* sub_140e17e40(void*);
 extern "C" void GFxFontData_Read(char*, char*, int*, UnusedR9);  // 140e1b3a0
 extern "C" long long GFxFontDataCompactedGfx_Read(char*, char*, int*, UnusedR9);  // 140e1c390
@@ -81,7 +81,7 @@ extern "C" void sub_140e0b610(char* p /* name src: FO4_PDB */, int* tagInfo /* n
         char* factory = owner->unk38;  // src: GUESS (medium)
         void* alloc = (*(void* (**)(void*, unsigned int, void*))(*(char**)factory + 0x50))(factory, 0x98u, nullptr);  // src: GUESS (medium)
         if (alloc)
-            record = sub_140e17dd0(alloc);
+            record = GFxFontDataCompactedGfx_ctor(alloc);
         GFxFontDataCompactedGfx_Read(record, p, tagInfo, UnusedR9());
     } else if ((kind == 0x30 || kind == 0x4B) && !hasFlag && ((Struct_140e0b610_x10*)(((Struct_140e0b610_unk18*)(((Struct_140e0b610_task*)task)->unk18))->unk10))->unk48) {
         char* factory = owner->unk38;  // src: GUESS (medium)

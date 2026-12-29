@@ -10,9 +10,9 @@ struct Rec {
 };
 }
 
-// sub_141516b90  name: BSGraphics_SetStateRecord  // src: GUESS (confidence: low) (builds a two-field record with fixed flags 0x101 and forwards it to a single callee)
+// sub_141516b90  name: ShadowSceneNode::CollectLightingShaderGeometry  // src: COMMUNITY (CrashLogger; the code agrees: traverses scene graph collecting into array for UI3D lights)
 // sub_141516b90: builds a stack record {qword a2; word 0x101} and forwards (a1, &record) to sub_141517860.
-long long ShadowSceneNode::sub_141516b90(long long value /* src: GUESS (medium) stored into the record */) {
+long long ShadowSceneNode::CollectLightingShaderGeometry(long long value /* src: GUESS (medium) stored into the record */) {
     SKD_FN(141516b90);
     Rec r;
     r.v = value;

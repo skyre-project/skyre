@@ -35,7 +35,7 @@ struct TagScope {
 }
 extern "C" void BSMultiIndexTriShape_ctor_75020(BSMultiIndexTriShape* self, unsigned* a2);  // 141575020
 extern "C" unsigned DAT_14369a278;
-extern "C" bool sub_14158a710(BSGeometry* a1, unsigned a2, unsigned a3, unsigned a4, bool a5);
+extern "C" bool BSLODMultiIndexTriShape_HasDrawableLOD(BSGeometry* a1, unsigned a2, unsigned a3, unsigned a4, bool a5);  // 14158a710
 extern "C" void* BSGeometry_OnVisible(BSGeometry* a1, NiCullingProcess* a2, unsigned a3);  // 140efc980
 // module TLS +0x768
 namespace {
@@ -123,8 +123,8 @@ void* BSLODMultiIndexTriShape::OnVisible(NiCullingProcess* cullingProcess /* src
     unsigned flagsOr80 = baseFlags | 0x80;  // src: GUESS (low)
     bool modeBit = ((unsigned char)(char)shaderData->fadeStateFlags & 0x70) != 0x20;  // src: GUESS (low)
     Opaque_140fe3940_planeResult* drawResult = 0;  // src: GUESS (low)
-    if (sub_14158a710(this, baseFlags, flagsOr80, 0, modeBit)) {
-        if (sub_14158a710(this, baseFlags, flagsOr80, 1, modeBit))
+    if (BSLODMultiIndexTriShape_HasDrawableLOD(this, baseFlags, flagsOr80, 0, modeBit)) {
+        if (BSLODMultiIndexTriShape_HasDrawableLOD(this, baseFlags, flagsOr80, 1, modeBit))
             drawResult = (Opaque_140fe3940_planeResult*)BSGeometry_OnVisible(this, cullingProcess, alphaGroupIndex);  // src: GUESS (low)
     }
     return drawResult;  // src: GUESS (low)

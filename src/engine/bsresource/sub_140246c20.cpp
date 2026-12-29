@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140246c20_node) == 0x10, "Struct_140246c20_node layo
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void BSResource_QueueEntryForDeferredRelease(void*, void*, unsigned int);  // 140246e80
 extern "C" void BSResourcePool_ReturnSlot(void*, unsigned long long);  // 140245d60
-extern "C" unsigned int sub_140246ab0(void*, BSResourceEntry*, void*, void*, int);
+extern "C" unsigned int LipSynchAnimDB_DecompressTask(void*, BSResourceEntry*, void*, void*, int);  // 140246ab0
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void sub_140246c20(Struct_140246c20_mgr* mgr /* src: GUESS (medium) */, BSResourceEntry* job /* src: GUESS (medium) */) {
     volatile long* state = (volatile long*)&job->refCount;  // src: GUESS (medium)
@@ -116,7 +116,7 @@ extern "C" void sub_140246c20(Struct_140246c20_mgr* mgr /* src: GUESS (medium) *
     }
     Struct_140246c20* slot = (Struct_140246c20*)job->loadRequest;  // src: GUESS (medium)
     job->loadRequest = 0;
-    int cancelled = sub_140246ab0(mgr, job, (void*)slot->unk08, slot, kind);  // src: GUESS (medium)
+    int cancelled = LipSynchAnimDB_DecompressTask(mgr, job, (void*)slot->unk08, slot, kind);  // src: GUESS (medium)
     BSResourcePool_ReturnSlot(((Struct_140246c20_mgr_2*)mgr)->unk168, (unsigned long long)slot);
     if (cancelled) {
         int cur = *state, seen;  // src: GUESS (medium)

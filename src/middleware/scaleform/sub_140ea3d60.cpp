@@ -69,7 +69,7 @@ extern "C" void libpadGiantUnlock(void);  // 140ea4a30: _libpadGiantUnlock
 extern "C" void sub_140ea4520(Pad* pad);  // tells the listeners about the pad
 extern "C" void sub_140ea4bd0(void* block);
 extern "C" int pad_SetSensorCalibration(Pad* pad, const Calibration* calibration);  // 140ea4de0: pad::SetSensorCalibration
-extern "C" void* sub_140eabfd0(void* motion);  // resets the motion filter
+extern "C" void* gbeInit(void* motion);  // 140eabfd0: resets the motion filter
 extern "C" void sub_140eac030(void* motion, const MotionLimits* limits);
 
 extern "C" int sub_140ea3d60(int handle /* src: GUESS (high) */, unsigned versionNumber /* src: GUESS (high) */, const char* unused /* src: GUESS (high) (not read) */,
@@ -110,7 +110,7 @@ extern "C" int sub_140ea3d60(int handle /* src: GUESS (high) */, unsigned versio
         sub_140ea4bd0(pad->unk0118);
         pad->unk0128 = 0;
         pad_SetSensorCalibration(pad, calibration);
-        sub_140eabfd0(pad->motion);
+        gbeInit(pad->motion);
         const short* numbers = (const short*)calibration;
         MotionLimits limits = {};
         limits.gyroPitchBias = numbers[0];

@@ -100,12 +100,12 @@ struct Struct_ViewOfDepth_RaceSexMenu_spFaceTintTexture_el {
 };
 }
 struct NiCamera;
-extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);
-extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);
-extern "C" int sub_141015790(void* self);
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);
+extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
+extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
+extern "C" int GetDepthStencilTarget_MAIN(void* self);  // 141015790
+extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
 extern "C" char* sub_14101ccb0(void* a1, NiCamera* a2, char a3);
-extern "C" void BSImagespaceShader_SetShaderConstants(void* a1, void* a2);
+extern "C" void BSImagespaceShader_SetShaderConstants(void* a1, void* a2);  // 14158b7a0
 extern "C" __m128 DAT_141865ba0;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420d8710;
@@ -285,7 +285,7 @@ int BSImagespaceShader::SetupAndRenderPass(int index /* src: GUESS (high) */) {
 
     UseTexture(0, ViewOfTarget(self->unk34), kPoint);
     UseTexture(1, ViewOfTarget(index), kBilinear);
-    const int depth = sub_141015790(BSGraphics_gRenderTargetManager);
+    const int depth = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     if (renderstate::SetTexture(2, depth == kNoTarget ? 0 : ViewOfDepth(depth))) {
         g_BSGraphics_RenderLocalMap_pStateCache |= renderstate::kRenderTarget;  // a depth buffer that is read can't be written at the same time
         g_BSGraphics_ExecuteImagespacePass_flag = 1;

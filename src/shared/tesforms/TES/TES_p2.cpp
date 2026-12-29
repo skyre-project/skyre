@@ -66,7 +66,7 @@ extern "C" void TESDataHandler_UnloadCell_bbc80(undefined8 param_1, TESObjectCEL
 extern "C" void BGSGrassManager_RemoveCellGrass(char* self, char* src);  // 1402085e0
 extern "C" unsigned long long GridCellArray_Get(char* a, char* b, char* c);  // 140227120
 extern "C" void TESObjectCELL_AttachModels(char* self, char flag);  // 1402c1f60
-extern "C" bool sub_1402c9600(char* a);  // 1402c9600
+extern "C" bool TESObjectCELL_IsReferenceListLocked(char* a);  // 1402c9600
 extern "C" long long TESWorldSpace_DetachPortalGraph(char* a1);  // 14030fca0
 extern "C" long long LoadedAreaBound_Clear(char* a1);  // 140400d80
 extern "C" void NavMeshObstacleManager_ForceUpdateAllObstacles(char* self);  // 1404ca020
@@ -160,7 +160,7 @@ void TES::LoadInterior(TESObjectCELL* newCell__p /* src: GUESS (medium) */, floa
                 if (cell) {
                     u8 st = cell->unk44;
                     if ((st < 6 || st > 7) && ((cell->unk10 >> 21) & 1) == 0) {
-                        if (!sub_1402c9600((char*)cell)) {
+                        if (!TESObjectCELL_IsReferenceListLocked((char*)cell)) {
                             TESDataHandler_UnloadCell_bbc80((undefined8)g_pTESDataHandler, (TESObjectCELL*)((char**)this->exteriorBuffer)[i], 0, 0);
                             ++removedCount;
                             ((char**)this->exteriorBuffer)[i] = nullptr;
@@ -187,7 +187,7 @@ void TES::LoadInterior(TESObjectCELL* newCell__p /* src: GUESS (medium) */, floa
                 if (cell) {
                     u8 st = cell->unk44;
                     if ((st < 6 || st > 7) && ((cell->unk10 >> 21) & 1) == 0) {
-                        if (!sub_1402c9600((char*)cell)) {
+                        if (!TESObjectCELL_IsReferenceListLocked((char*)cell)) {
                             TESDataHandler_UnloadCell_bbc80((undefined8)g_pTESDataHandler, (TESObjectCELL*)((char**)this->exteriorBuffer)[i], 0, 0);
                             ++removedCount;
                             ((char**)this->exteriorBuffer)[i] = nullptr;

@@ -414,7 +414,7 @@ extern "C" void BSJobs_JobList_AddJob(void* self, void* a, void* b, void* c);  /
 extern "C" void BSJobs_JobList_Submit(void* a, Struct_140ebb1b0* b, Opaque_140ebb1b0_c* c);
 extern "C" void TaskGroupHandle_Wait(void* a);  // 140ebb1d0
 extern "C" void* sub_14152bb50(char* a1);
-extern "C" void sub_14152bb40(char* a);
+extern "C" void FlushAlphaGroupQueueJob(char* a);  // 14152bb40
 extern "C" void BSCullingProcess_Process_2b740(char* a1, int a2, unsigned int a3);  // 14152b740
 extern "C" void sub_14153af90(char* a1);
 extern "C" void* vtbl_1417efb40[];
@@ -651,7 +651,7 @@ void BSShadowDirectionalLight::UpdateFullFrustumCulling(char** contextTable /* s
     if ((g_BSCullingProcess_GatherRenderableRoots_index)) {
         unsigned int finishIdx = 0;  // src: GUESS (medium)
         do {
-            sub_14152bb40((char*)&((Struct_14157ed80_data_el*)arr.data)[(unsigned long long)finishIdx]);
+            FlushAlphaGroupQueueJob((char*)&((Struct_14157ed80_data_el*)arr.data)[(unsigned long long)finishIdx]);
             ++finishIdx;
         } while (finishIdx < (g_BSCullingProcess_GatherRenderableRoots_index));
     }

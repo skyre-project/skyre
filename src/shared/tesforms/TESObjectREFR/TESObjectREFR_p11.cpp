@@ -443,7 +443,7 @@ struct ArrGuard {
     }
 };
 }
-extern "C" __int64 sub_14043db20(NiObject* a, void* b);
+extern "C" __int64 UpdateModelHair(NiObject* a, void* b);  // 14043db20
 struct Pathing;
 // Opaque_14068be80_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14068be80_extra;
@@ -1593,7 +1593,7 @@ __int64 TESObjectREFR::Set3DNodeFlags(s64 value /* src: GUESS (low) */) {
     s64 valueCopy = value;  // src: GUESS (low) -- address taken below, so kept as a local copy
     NiAVObject* obj3D = this->Get3D2();  // src: GUESS (medium) -- result of Get3D2 slot
     // helper sub_14043db20 is SetValueRecursive; it receives the 3D object and a pointer to the value
-    return sub_14043db20(obj3D, &valueCopy);
+    return UpdateModelHair(obj3D, &valueCopy);
 }
 
 // sub_1405532c0  name: IAnimationGraphManagerHolder::RevertAnimationGraphManager  // src: LE_MAP (?RevertAnimationGraphManager@IAnimationGraphManagerHolder@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -78,7 +78,7 @@ extern "C" float DAT_14331c65c;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420cf9e0;
 extern "C" float DAT_1420ccacc;
-extern "C" bool sub_1406cb9f0(char* a);
+extern "C" bool Character_IsRangedAttackState(char* a);  // 1406cb9f0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" int BGSEquipType_GetEquipTypeID(char* p);  // 1401d74a0
 extern "C" bool sub_1407b4490(void* unused, int a2);
@@ -177,7 +177,7 @@ LookHandler* LookHandler::DeletingDtor(unsigned int flags) {
 void LookHandler::ProcessSixaxis(MouseMoveEvent* ev /* src: GUESS (medium) */, PlayerControlsData* data /* src: GUESS (medium) */) {
     SKD_FN(1407b32a0);
     bool active;  // src: GUESS (medium) whether the motion-control state is allowed
-    if (bEnableSixaxisBowAiming_Controls && sub_1406cb9f0(g_pPlayer)) {
+    if (bEnableSixaxisBowAiming_Controls && Character_IsRangedAttackState(g_pPlayer)) {
         Actor* pc = (Actor*)g_pPlayer;  // src: GUESS (high) player character from the singleton
         unsigned state = pc->actorState1.lifeState >> 0x1c;  // src: GUESS (medium) attack state nibble
         int type = (short)BGSEquipType_GetEquipTypeID((char*)AIProcess_GetEquippedRightHand((char*)pc->currentProcess));  // src: GUESS (medium) weapon type

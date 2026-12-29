@@ -31,7 +31,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSTArray_assign_AtOffset_0x28(char* a, void* outArr);  // 14125bf70
-extern "C" unsigned char sub_14125bfe0(char* a);
+extern "C" unsigned char BSPlatform_BSBNetAccountInfo_ValidForQuickCreate(char* a);  // 14125bfe0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
 extern "C" void bnet_DocumentStatus_ctor_abc90(void* a);  // 1412abc90
@@ -106,12 +106,14 @@ struct CallbackObj {
 
 }  // namespace
 
+// sub_14125bfe0  name: BSPlatform::BSBNetAccountInfo::ValidForQuickCreate  // src: COMMUNITY (CrashLogger; the code agrees: check gating the bnet Account QuickCreate request)
+// sub_14125bfe0  name: BSPlatform::BSBNetAccountInfo::ValidForQuickCreate  // src: COMMUNITY (CrashLogger; the code agrees: check gating the bnet Account QuickCreate request)
 extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, Struct_1412a48c0_a3* a3) {
     Guard ehGuard;
     unsigned long long result = 0xFFFFFFFFFFFFFFFFULL;
 
     Struct_1412a48c0_p0* p0 = (Struct_1412a48c0_p0*)*(unsigned long long*)a1;
-    if (p0 && p0->unk0A != 0 && sub_14125bfe0((char*)a2)) {
+    if (p0 && p0->unk0A != 0 && BSPlatform_BSBNetAccountInfo_ValidForQuickCreate((char*)a2)) {
         RequestObj req;
         char* argStr = *a2 ? *a2 : str_Empty_19;
         FixedString_ctor_18400(&req, argStr);

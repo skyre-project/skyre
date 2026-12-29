@@ -1,4 +1,4 @@
-// name: ScalarDeletingDestructor  // src: GUESS (confidence: low) (flag bit 0 gates a call passing self and size 8, then returns self; the owning class is unknown)
+// name: _anonymous_namespace::LZ4Compression::~LZ4Compression  // src: COMMUNITY (CrashLogger; the code agrees: scalar deleting destructor, size 8, in LZ4Compression file)
 // sub_14159b990: if (flag & 1) sub_1415a743c(this, 8); return this;
 #include "types/_A0x5fbdcd4e__LZ4Compression.h"
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

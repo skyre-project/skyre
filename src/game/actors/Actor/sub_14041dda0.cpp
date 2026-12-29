@@ -1,4 +1,4 @@
-// name: Actor::GetAccumulatedFloatScaled  // src: GUESS (confidence: low) (switches on formType, sums up to four float fields from a sub-object at +0x1d8, then scales by a glo)
+// name: TESBoundObject::GetWarmthRating  // src: COMMUNITY (CrashLogger; the code agrees: sums survival warmth keyword values for armor or torch)
 // sub_14041dda0: reads a[0x1a] tag; if 0x1a, sums up to 4 float fields via sub_14041e180 result and scales; if 0x1f returns DAT_1420a1588; else 0.
 #include "types/TESObjectARMO.h"
 #include "types/Actor.h"

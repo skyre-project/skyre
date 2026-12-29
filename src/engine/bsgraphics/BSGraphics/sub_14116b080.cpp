@@ -15,7 +15,7 @@ struct Struct_14116b080_cur {
 };
 }
 
-extern "C" int sub_141015790(void*);
+extern "C" int GetDepthStencilTarget_MAIN(void*);  // 141015790
 extern "C" void sub_14117bd50(void* a);
 extern "C" long long sub_14117bd70(void* a1);
 
@@ -75,7 +75,7 @@ struct SpinLockGuard {
 
 extern "C" void sub_14116b080(Struct_1411693c0* self /* src: GUESS (high) */) {
     SpinLockGuard guard(&g_UI_pFastSpinLock);
-    g_UI_RenderMenus_6ac80_int = sub_141015790(BSGraphics_gRenderTargetManager);
+    g_UI_RenderMenus_6ac80_int = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     // Walk the pointer array at self+0x110 (count at self+0x120), from begin to end.
     char** cur = self->unk120 ? (char**)self->unk110 : nullptr;  // src: GUESS (medium)
     while (1) {

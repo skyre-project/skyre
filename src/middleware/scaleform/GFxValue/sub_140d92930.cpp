@@ -283,7 +283,7 @@ extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03
 extern "C" int* Scaleform_GFx_TextField_UpdateAndGetGeomData(char* a1, int* a2, bool a3);  // 140d9e080
 extern "C" char GASValue_SetNumber(unsigned char* a1, double a2);  // 140d2e430
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" long long sub_140d27ac0(char* a);
+extern "C" long long GASEnvironment_GetLog(char* a);  // 140d27ac0
 extern "C" long long GFxLogBase_GFxLog_LogWarning(long long a1, const char* fmt, ...);  // 140d816c0
 extern "C" Struct_140d9e690* GFxTextDocView_GetText(char* a1, void* a2);  // 140e4de40
 extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
@@ -405,7 +405,7 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
     case 0x19: {
         GASValue_DropRefs((unsigned char*)object);
         *(unsigned char*)object = 0;
-        long long gameLog = sub_140d27ac0(a2);
+        long long gameLog = GASEnvironment_GetLog(a2);
         if (gameLog) GFxLogBase_GFxLog_LogWarning(gameLog + 0x18, "Error: Retrieval of the TextField.filters property is not implemented.");
         return 1;
     }

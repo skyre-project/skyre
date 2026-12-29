@@ -1,4 +1,4 @@
-// name: menus_ReleaseEntryArray  // src: GUESS (confidence: low) (loops 16-byte entries at +0x30, dispatches on flag at +8, frees array, zeros count at +0x40)
+// name: MenuControls::FlushQueuedRegistrations  // src: COMMUNITY (CrashLogger; the code agrees: registers or unregisters queued menu handlers, then clears)
 // sub_1409608c0: iterate 16-byte entries at a1+0x30 (count a1+0x40), dispatch each, then release the array and zero the count.
 #include "types/MenuEventHandler.h"
 #include "types/MenuControls.h"

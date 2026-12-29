@@ -86,7 +86,7 @@ struct BSLight : public NiRefObject {
     SKD_METHOD BSLight* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);          // sub_141578840
     SKD_METHOD BSLight* Construct();                    // sub_141575930
     SKD_METHOD float CalculateLuminance(float* worldPos /* src: GUESS (medium) */, char* other /* src: GUESS (low) */); // sub_141576ca0
-    SKD_METHOD void ClearGeometryList();                // sub_141577170
+    SKD_METHOD void RemoveStaleGeometry_77170();                // sub_141577170
     SKD_METHOD void CollectLitGeometry(void* root__p);  // sub_141577940
     SKD_METHOD bool FrustumFrustumIntersection(float* cameraA /* src: GUESS (high) */, float* cameraB /* src: GUESS (high) */); // sub_141577a10
     SKD_METHOD void AddGeometry(BSGeometry* geom /* src: GUESS (high) */);    // sub_1415765d0

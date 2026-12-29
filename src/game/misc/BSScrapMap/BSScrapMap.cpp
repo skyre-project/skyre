@@ -228,8 +228,8 @@ BSScrapMap* BSScrapMap::DeletingDtor_UInt_Bool(unsigned int flags /* src: GUESS 
     return this;  // src: GUESS (low)
 }
 
-// sub_140304390  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: low) (finalizer call, then frees 0x28-byte object when flag bit 0 is set)
-long long BSScrapMap::DeletingDtor_140304390(unsigned int flags /* src: GUESS (medium) */) {
+// sub_140304390  name: BSScrapMap<TESObjectREFR*,bool>::~BSScrapMap  // src: COMMUNITY (CrashLogger; the code agrees: deleting destructor of the TESObjectREFR scrap map)
+long long BSScrapMap::dtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140304390);
     this->Destruct_TESObjectREFR();  // src: GUESS (low)
     if ((flags & 1) != 0)

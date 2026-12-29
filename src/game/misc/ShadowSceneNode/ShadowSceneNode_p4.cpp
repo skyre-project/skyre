@@ -24,8 +24,8 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char DAT_143327818[];
 extern "C" char DAT_14332e278[];
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" void sub_141511ff0(ShadowSceneNode*, NiNode*);
-extern "C" void sub_141568f90(long long, BSGeometry*);
+extern "C" void ShadowSceneNode_UnlinkChildLights(ShadowSceneNode*, NiNode*);  // 141511ff0
+extern "C" void BSShaderPropertyLightData_RemoveGeometryFromLights(long long, BSGeometry*);  // 141568f90
 extern "C" void BSLight_RemoveFromPortalGraph(BSLight*);  // 1415772e0
 extern "C" void BSTArray_RemoveRange_14530(long long, unsigned, int);  // 141514530
 extern "C" void BSLight_RemoveAllGeometry(BSLight*);  // 141576870
@@ -124,9 +124,9 @@ __forceinline void LightObjects(ShadowSceneNode* scene, const Objects& objects, 
 __forceinline void TakeOutOfLight(ShadowSceneNode* scene, NiAVObject* object) {
     if (object->AsGeometry()) {
         const BSShaderProperty* const shader = ((BSGeometry*)object)->shaderProperty;
-        if (shader && shader->lightData) sub_141568f90((long long)shader->lightData, (BSGeometry*)object);
+        if (shader && shader->lightData) BSShaderPropertyLightData_RemoveGeometryFromLights((long long)shader->lightData, (BSGeometry*)object);
     } else if (NiNode* const node = (NiNode*)object->AsNode()) {
-        sub_141511ff0(scene, node);
+        ShadowSceneNode_UnlinkChildLights(scene, node);
     }
 }
 

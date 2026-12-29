@@ -16,7 +16,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141a8f298[];
 extern "C" int DAT_1433389b0;
-extern "C" void* sub_1410c3770(bhkGenericConstraint* self) throw(...);
+extern "C" void* bhkGenericConstraint_dtor(bhkGenericConstraint* self) throw(...);  // 1410c3770
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -95,7 +95,7 @@ void* bhkFixedConstraint::Destruct() {
     }
     --g_bhkFixedConstraint_count;
     // tail-call the free of the object
-    return sub_1410c3770(this);
+    return bhkGenericConstraint_dtor(this);
 }
 
 // sub_1410b8510  name: bhkFixedConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
@@ -177,7 +177,7 @@ namespace {
 // the destructor of the base class, run after the body of the class's destructor
 struct DtorBase_1410b8c60 {
     ~DtorBase_1410b8c60() {
-        sub_1410c3770((bhkGenericConstraint*)this);
+        bhkGenericConstraint_dtor((bhkGenericConstraint*)this);
     }
 };
 // the class's own destructor body: vptr, the base-class Kill, the instance count

@@ -1,4 +1,4 @@
-// name: scePad_InitOrientation  // src: GUESS (confidence: low) (sets the four numbers of an orientation to the start value)
+// name: _libpadResetAccl  // src: COMMUNITY (CrashLogger; the code agrees: resets a three-float vector to 0,1,0, accel at rest)
 // sub_140ea4bb0: initializes a 3-dword struct (+0 = 0, +4 = 0x3f80000000000000ULL) and returns 0
 #include <stdint.h>
 

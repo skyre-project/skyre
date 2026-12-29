@@ -17,9 +17,9 @@ BSAudio* BSAudio::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     return this;
 }
 
-// sub_140cd4b80  name: BSAudio::GetAudioListenerData  // src: GUESS (confidence: low) (returns member pointer +8 if set, else a static default; the field name and meaning are guessed)
+// sub_140cd4b80  name: BSAudio::GetListenerFront  // src: COMMUNITY (CrashLogger; the code agrees: returns listener vector at +8 front slot else infinity point)
 // sub_140cd4b80 -- &this->ptr[+8] when this+0x10 is set, else the address of the static default DAT_1420ced88.
-void* BSAudio::GetAudioListenerData() {
+void* BSAudio::GetListenerFront_d4b80() {
     SKD_FN(140cd4b80);
     // Byte-level pointer: the +8 offset is in bytes, so keep this as char*.
     BSAudioListener* listener = this->audioListener;  // src: GUESS (medium)

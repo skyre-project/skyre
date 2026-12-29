@@ -77,7 +77,7 @@ struct IAllocatorFunctor {
 extern "C" void* BSTScatterTable_Insert_c5ad0(void* a1, unsigned* a2, void* a3, void* a4);  // 1401c5ad0
 extern "C" void ClearEntriesAndFree(char* a1);  // 1401c6630
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" uint64_t* sub_1403d1b00(void* a1, uint16_t a2);
+extern "C" uint64_t* TESQuest_FindStage(void* a1, uint16_t a2);  // 1403d1b00
 extern "C" void* BSTScatterTable_Insert_ca680(void* a1, unsigned* a2, void* a3, void* a4);  // 1409ca680
 extern "C" void ReleaseAllEntries(void** self);  // 1409cad00
 extern "C" bool BSTScrapHashMap_Find_cb430(char* self, unsigned* key, long long* out);  // 1409cb430
@@ -157,7 +157,7 @@ struct Entry {
         *(void**)&((Struct_1409c88f0_Entry_setStorage*)setStorage)->unk10 = g_SkyrimScript_RegisterEventListener_data;
         ((Struct_1409c88f0_Entry_setStorage*)setStorage)->unk20 = 0;
         ((Struct_1409c88f0_Entry_setStorage*)setStorage)->unk28 = 0;
-        uint64_t* list = sub_1403d1b00(form, idx);
+        uint64_t* list = TESQuest_FindStage(form, idx);
         if (list) {
             uint64_t* node = list + 1;
             if (node) {

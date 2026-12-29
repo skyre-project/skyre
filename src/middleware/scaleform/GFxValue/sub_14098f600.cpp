@@ -118,7 +118,7 @@ extern "C" void sub_14098f600(Struct_14098f600_self* self, Struct_14098f170* a2)
     self->unk58 = 0;
     self->unk50 = 0;
     self->unk61 = 0;
-    // list.ClearElements(): RemoveElements(0, -1)
+    // list.dtor(): RemoveElements(0, -1)
     GFxValue_ObjectInterface_RemoveElements(self->unk30, self->unk40, 0, -1);
 
     GFxValue idVal;

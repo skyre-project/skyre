@@ -1,4 +1,4 @@
-// name: GFxMovieDefImpl::BindTaskData::`scalar deleting destructor'  // src: GUESS (confidence: low) (destroys condition, mutex and base and by the flags frees 0x48 bytes)
+// name: GFxLoadUpdateSync::~GFxLoadUpdateSync  // src: COMMUNITY (CrashLogger; the code agrees: destroys wait condition, mutex and refcount base)
 // sub_140d7d060: init this (+0x38, +0x10, base), then flag-dependent vtable dispatch or sub_141177a80(this,0x48); returns this.
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names

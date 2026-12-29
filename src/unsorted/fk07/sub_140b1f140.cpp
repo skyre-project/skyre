@@ -1,4 +1,4 @@
-// name: ReadWriteSByteProperty  // src: GUESS (confidence: low) (switch on type byte at a2+0x22 selects typed storage; a8 chooses read or write direction; optional m)
+// name: hkbVariableBindingSetUtils::updateBindingInt8  // src: COMMUNITY (CrashLogger; the code agrees: transfers int8 binding value with type conversion and clamp)
 // sub_140b1f140: reads or writes a signed 8-bit property value across typed storage slots with optional clamping
 #include "types/Struct_140aff450.h"
 #include <stdint.h>

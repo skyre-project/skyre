@@ -376,8 +376,8 @@ struct Struct_140518fa0_unk160_el {
 static_assert(sizeof(Struct_140518fa0_unk160_el) == 0x14, "Struct_140518fa0_unk160_el layout");
 }
 extern "C" bool TESWorldSpace_IsGridCellLoaded(void* a1, int a2, int a3);  // 140291cf0
-extern "C" bool sub_1402c5ce0(TESObjectCELL* a1);
-extern "C" unsigned int sub_14051a6c0(char* a);
+extern "C" bool TESObjectCELL_QCanHideLOD(TESObjectCELL* a1);  // 1402c5ce0
+extern "C" unsigned int GetNumSegments(char* a);  // 14051a6c0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
@@ -1495,6 +1495,8 @@ long long BGSTerrainNode::GetNodeForPoint(long long aPoint /* name src: FO4_PDB 
 
 // sub_140518fa0  name: BGSTerrainNode::UpdateBlockVisibility  // src: LE_MAP (?UpdateBlockVisibility@BGSTerrainNode@@QAEXXZ, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140518fa0: updates cell grass/object visibility states across grid sub-cells
+// sub_14051a6c0  name: GetNumSegments  // src: COMMUNITY (CrashLogger; the code agrees: returns segment count used to bound segment loop)
+// sub_14051a6c0  name: GetNumSegments  // src: COMMUNITY (CrashLogger; the code agrees: returns segment count used to bound segment loop)
 void BGSTerrainNode::UpdateBlockVisibility() {
     SKD_FN(140518fa0);
     Struct_140517800* self /* src: GUESS (low) */ = (Struct_140517800*)this;
@@ -1531,7 +1533,7 @@ void BGSTerrainNode::UpdateBlockVisibility() {
                     unsigned int rowBase = i * gridDim;
                     do {
                         unsigned int linearIdx = rowBase + j;
-                        if (linearIdx < sub_14051a6c0((char*)subObj)) {
+                        if (linearIdx < GetNumSegments((char*)subObj)) {
                             int x = (int)self->baseCellX + (int)i;
                             int y = (int)self->unk4A + (int)j;
                             unsigned int key = ((unsigned int)x << 16) | (unsigned short)y;
@@ -1562,7 +1564,7 @@ void BGSTerrainNode::UpdateBlockVisibility() {
                             }
                             if (flag14 && found &&
                                 ((Struct_140518fa0_unk160_el*)subObj->unk160)[(size_t)linearIdx].unk04 != 0 &&
-                                (BGSTerrainManager_bLoadScreen != 0 || sub_1402c5ce0(found)) &&
+                                (BGSTerrainManager_bLoadScreen != 0 || TESObjectCELL_QCanHideLOD(found)) &&
                                 found->cellState == 7) {
                                 sub_140ff6830((char*)subObj, (char*)(uintptr_t)linearIdx);
                             } else if (flag15 &&
@@ -2014,7 +2016,7 @@ unsigned long long BGSTerrainNode::UpdateWaterVisibility(NiNode* node /* src: GU
                         int rowBase = cellSpan * cellY;  // src: GUESS (low)
                         do {
                             unsigned cellIdx = cellX + rowBase;  // src: GUESS (low)
-                            if (cellIdx < sub_14051a6c0((char*)target)) {
+                            if (cellIdx < GetNumSegments((char*)target)) {
                                 unsigned cellKey = (unsigned short)(cellX + self->unk4A)  // src: GUESS (low)
                                                    | ((unsigned)(short)(cellY + self->baseCellX) << 16);  // src: GUESS (low)
                                 TESObjectCELL* cacheEntry = 0;  // src: GUESS (low)

@@ -112,7 +112,7 @@ extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
 extern "C" bool sub_1402297b0(char* a1, char* a2, bool a3);
 extern "C" char* sub_14027ff40(void* a1);
 extern "C" char* TESSoulGem_GetSoulLevelName(unsigned int a1);  // 14028ef00
-extern "C" float sub_14041dda0(void* a1);
+extern "C" float TESBoundObject_GetWarmthRating(void* a1);  // 14041dda0
 extern "C" void* ActorValueList_GetActorValueName(unsigned int a1);  // 140442fd0
 extern "C" int MagicUtilities_GetAssociatedResource(MagicItem* o, int flag);  // 1405d51c0
 extern "C" long long sub_1409149e0(char* self);

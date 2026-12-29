@@ -1,4 +1,4 @@
-// name: ProcessTableEntryByIndex  // src: GUESS (confidence: low) (bounds-checked index into 16-byte table, refcounted entry dispatched to sub_1402b9e10)
+// name: UpdateAnimatedRefsJob  // src: COMMUNITY (CrashLogger; the code agrees: job body updating one queued animated ref by index)
 // sub_1402b7c40: indexed table lookup and refcounted dispatch to sub_1402b9e10
 #include "types/NiRefObject.h"
 #include <stdint.h>

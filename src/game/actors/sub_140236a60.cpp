@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_140236a60_node) == 0x10, "Struct_140236a60_node layo
 }
 
 extern "C" unsigned DAT_14369a278;
-extern "C" unsigned char sub_1401e0a10(InventoryChanges* self, TESBoundObject* key);
+extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, TESBoundObject* key);  // 1401e0a10
 
 namespace {
 struct TagScope {
@@ -147,7 +147,7 @@ L24:
                     if (found->formType == 0x1f && found && listItem->unk10) {
                         ownerRef = (TESObjectREFR*)self->unk08;
                         ownerContainer = ownerRef ? (InventoryChanges*)ownerRef->GetCalcLevel() : 0;
-                        if (!sub_1401e0a10(ownerContainer, found))  // src: GUESS (low)
+                        if (!TESContainer_HasItem(ownerContainer, found))  // src: GUESS (low)
                             break;
                     }
                 }

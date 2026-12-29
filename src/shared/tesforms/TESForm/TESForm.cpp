@@ -1391,7 +1391,7 @@ extern "C" void TESQuestStage_SetDone(void* rcx, void* rdx, bool r8);  // 1403e1
 extern "C" void BGSQuestObjective_SetState(void* rcx, int edx);  // 14039b500
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char desc_1420de1a8[];
-extern "C" long long sub_14043da10(NiObject* a, void* b);
+extern "C" long long UpdateModelSkin(NiObject* a, void* b);  // 14043da10
 extern "C" void* DAT_1431df300;
 extern "C" bool GuardUtils_CheckSuspicionsVsForm(char* self, Actor* other);  // 140447270
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
@@ -2339,7 +2339,7 @@ long long TESForm::UpdateBodyTintOnActor(long long arg2 /* src: GUESS (low) */) 
     SKD_FN(14043d430);
     s64 arg_copy = arg2;  // src: GUESS (medium) local copy whose address is passed on
     NiObject* result = (NiObject*)((TESObjectREFR*)this)->Get3D2();  // src: GUESS (medium) virtual call result; class: GUESS (confidence: medium) (read, not recorded)
-    return sub_14043da10(result, &arg_copy);
+    return UpdateModelSkin(result, &arg_copy);
 }
 
 // sub_140447270  name: GuardUtils::CheckSuspicionsVsForm  // src: LE_MAP (?CheckSuspicionsVsForm@GuardUtils@@YA_NPAVTESForm@@AAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

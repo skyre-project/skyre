@@ -191,7 +191,7 @@ static_assert(sizeof(Struct_1408d3e80_ctx2) == 0xE0, "Struct_1408d3e80_ctx2 layo
 namespace {
 }
 extern "C" bool CombatUtilities_IsInAttackRange(Actor* a1, char* a2, float a3);  // 14086b3d0
-extern "C" void sub_1408728f0(char* a1, char* a2);
+extern "C" void CombatBehaviorAccessors_Fail(char* a1, char* a2);  // 1408728f0
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" __m128 sub_1408f2280(Actor* a1);
@@ -385,7 +385,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
     } else {
         float elapsed = now - coverNode->waitTimer.startTime;
         if (elapsed > coverNode->waitTimer.targetTime) {
-            sub_1408728f0((char*)coverNode, (char*)behaviorThread);
+            CombatBehaviorAccessors_Fail((char*)coverNode, (char*)behaviorThread);
             return;
         }
         Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_tls6a0;

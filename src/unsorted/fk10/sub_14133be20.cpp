@@ -1,4 +1,4 @@
-// name: Outer::DestroyInner  // src: GUESS (confidence: low) (thin wrapper explicitly calling Inner's destructor on self->inner at +0x10)
+// name: std::_Ref_count_obj<BSPlatform::pagedAuthorContentSearch>::~_Ref_count_obj  // src: COMMUNITY (CrashLogger; the code agrees: destroys the paged search object held at +0x10)
 // sub_14133be20: destructor for sub-object at +0x10 (tears down members +0x930, +0x400, +0x3b8, +0x58, std::function at +0x18, base at +0x10)
 #include <stdint.h>
 

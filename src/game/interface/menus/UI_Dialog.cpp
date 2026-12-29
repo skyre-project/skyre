@@ -12,7 +12,7 @@ struct Opaque_141607330_buttons;
 extern "C" char DAT_141b5ab68[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
-extern "C" void sub_14160a9a0(UI_element2* self);
+extern "C" void UI_element2_dtor(UI_element2* self);  // 14160a9a0
 extern "C" char DAT_141b5c180[];
 
 // sub_141607f20  name: UI_Dialog::~UI_Dialog  // src: GUESS (confidence: medium) (resets vtable, frees buffer at +0x88 with large-block adjust, chains to base dtor; called from UI_Di)
@@ -34,7 +34,7 @@ void UI_Dialog::Destruct() {
         ((void**)this)[0x12] = 0;
         ((void**)this)[0x13] = 0;
     }
-    sub_14160a9a0(this);
+    UI_element2_dtor(this);
 }
 
 // sub_141607fb0  name: UI_Dialog::UI_Dialog  // src: GUESS (confidence: medium) (Constructor calling base init, setting vtable and defaults; comment and 12 callers suggest shared di)

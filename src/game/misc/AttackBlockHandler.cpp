@@ -65,7 +65,7 @@ extern "C" char Actor_GetCanDualCast(void** a1);  // 1406d6b50
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" void AttackBlockHandler_CheckForDualAttackInput(void* a1, void* a2, void* a3);  // 1407b20d0
-extern "C" ButtonEvent* sub_140cfafe0(char* a1, unsigned* a2);
+extern "C" ButtonEvent* ButtonEvent_ctor_fafe0(char* a1, unsigned* a2);  // 140cfafe0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void* vtbl_141935110[];
 extern "C" UserEvents* DAT_1432048d0;  // class: UserEvents (qw1: typed_globals.csv)
@@ -100,7 +100,7 @@ struct ButtonEventLocal {
     }
 
     __forceinline explicit ButtonEventLocal(void* src) {
-        sub_140cfafe0((char*)this, (unsigned*)src);
+        ButtonEvent_ctor_fafe0((char*)this, (unsigned*)src);
     }
 
     __forceinline ~ButtonEventLocal() {}
@@ -110,7 +110,7 @@ struct ButtonEventLocal {
 extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" char Actor_IsBlocking(Actor* self);  // 1406aef60
 extern "C" void* Actor_GetCurrentShield(void* self);  // 1406ca230
-extern "C" bool sub_1406cb9f0(char* a);
+extern "C" bool Character_IsRangedAttackState(char* a);  // 1406cb9f0
 extern "C" InventoryEntryData* AIProcess_GetEquippedSlotIfType0x1f(char* a1, bool a2);  // 1407206c0
 extern "C" long long sub_1407513d0(PlayerCharacter* self);
 extern "C" void sub_1407b2320(char* a1, char* a2, char* a3);
@@ -374,7 +374,7 @@ __forceinline bool IsTwoHanded(int type) { return (unsigned)(type - kTwoHandSwor
 __forceinline int LeftType() { return (int16_t)BGSEquipType_GetEquipTypeID((char*)AIProcess_GetEquippedLeftHand((char*)g_pPlayer->currentProcess)); }
 __forceinline int RightType() { return (int16_t)BGSEquipType_GetEquipTypeID((char*)AIProcess_GetEquippedRightHand((char*)g_pPlayer->currentProcess)); }
 __forceinline bool IsMounted() { return Actor_IsOnHorse(g_pPlayer); }
-__forceinline bool IsShooting() { return sub_1406cb9f0((char*)g_pPlayer); }
+__forceinline bool IsShooting() { return Character_IsRangedAttackState((char*)g_pPlayer); }
 __forceinline void Send(Action action) { PlayerControls_DoAction(PlayerControls_pInstance, action, 2); }
 
 // Is it still too early after an earlier gesture? (the settings iGestureShieldTickBuffer and iMountedGestureAttackBuffer)

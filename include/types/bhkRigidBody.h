@@ -147,7 +147,7 @@ struct bhkRigidBody : public bhkEntity {
     SKD_METHOD void* LoadBinary_1410568d0(NiStream* stream); // sub_1410568d0
     SKD_METHOD long long LinkObject_141056a60(NiStream* stream); // sub_141056a60
     SKD_METHOD unsigned int RegisterStreamables_141056b40(NiStream* stream /* src: GUESS (high) (RegisterStreamables argument) */); // sub_141056b40
-    SKD_METHOD void* DestroyBase();                     // sub_141056cf0
+    SKD_METHOD void* dtor();                     // sub_141056cf0
     SKD_METHOD void CloneNodeHierarchy(char* dstNode /* src: GUESS (medium) */, char* state /* src: GUESS (medium) */); // sub_141058280
     SKD_METHOD unsigned int MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (high) */); // sub_1410583d0
     SKD_METHOD char RemoveFromCurrentWorld_141058610(); // sub_141058610

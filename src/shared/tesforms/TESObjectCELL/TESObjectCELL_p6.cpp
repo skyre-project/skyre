@@ -182,7 +182,7 @@ void TESObjectCELL_ClearAcousticSpaceHandles(void*, bool);
 void CellMopp_Remove(void*);
 void bhkWorld_RemoveObjects(void*, bool, int);
 void TESObjectCELL_SetWaterObjectsDisabled(void*, bool);
-void sub_1402be380(void*);
+void TESObjectCELL_UnloadCellMopp(void*);
 void BSTArrayBase_ctor(void*);
 void BSTArrayBase_InitialReserve(void*, void*, int, int);
 void BSScrapArrayAllocator_Deallocate(void*);
@@ -717,7 +717,7 @@ __forceinline void TakeOutOfWorld(TESObjectCELL* cell) {
         }
     }
     TESObjectCELL_SetWaterObjectsDisabled(cell, true);
-    sub_1402be380(cell);
+    TESObjectCELL_UnloadCellMopp(cell);
 }
 
 struct References {  // BSScrapArray<NiPointer<TESObjectREFR>>

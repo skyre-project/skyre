@@ -67,7 +67,7 @@ extern "C" void Actor_RequestFlight(char* actor /* src: GUESS (high) */);  // 14
 extern "C" unsigned char Actor_HasRequestedFlight(char* self);  // 1406a4470
 extern "C" char Actor_IsMidAction(Actor* self);  // 1406cba30
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* rcx, unsigned* rdx);  // 140725300
-extern "C" void sub_1408728f0(char* target, CombatBehaviorThread* arg);
+extern "C" void CombatBehaviorAccessors_Fail(char* target, CombatBehaviorThread* arg);  // 1408728f0
 extern "C" void CombatBehaviorThread_Ascend(char* combatThread /* src: GUESS (medium) */);  // 140872fa0
 extern "C" bool CombatBehaviorPerchAttack_CheckTargetAngle(void* self /* src: GUESS (low) */, float* a2 /* src: GUESS (low) */, float* a3 /* src: GUESS (low) */);  // 1408ac630
 extern "C" void CombatPath_Update(char* s /* src: GUESS (low) */);  // 1408d8da0
@@ -247,7 +247,7 @@ void CombatBehaviorPerchAttack::Update() {
             RefObj* c = self->obj0;
             int state = c->state;  // src: GUESS (medium)
             if (state == 5) {
-                sub_1408728f0((char*)c, nullptr);
+                CombatBehaviorAccessors_Fail((char*)c, nullptr);
             } else if ((unsigned int)(state - 1) > 2) {
                 if (c) {
                     self->obj0 = nullptr;

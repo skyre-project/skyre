@@ -738,8 +738,8 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
     return true;
 }
 
-// sub_14151e940  name: BSShaderAccumulator::ProcessGeometryList  // src: GUESS (confidence: low) (queries a list via vtable slot on target, walks linked nodes at +0x28, dispatches each node with a c)
-char BSShaderAccumulator::ProcessGeometryList(void* key /* src: GUESS (low) */, unsigned int* target /* src: GUESS (low) */) {
+// sub_14151e940  name: BSShaderAccumulator::FinishAccumulatingAppendLitPassesUngrouped  // src: COMMUNITY (CrashLogger; the code agrees: gets render passes and registers them all unsorted, no groups)
+char BSShaderAccumulator::FinishAccumulatingAppendLitPassesUngrouped_1e940(void* key /* src: GUESS (low) */, unsigned int* target /* src: GUESS (low) */) {
     SKD_FN(14151e940);
     Struct_14151e940_list* list = (Struct_14151e940_list*)((BSShaderProperty*)target)->GetRenderPasses((BSGeometry*)key, this->renderMode, this);  // src: GUESS (low)
     target[0x20] = g_BSGraphics_Renderer_End_count;
@@ -800,9 +800,9 @@ char BSShaderAccumulator::RegisterObject_LocalMap(void* ref /* src: GUESS (low) 
     return 1;
 }
 
-// sub_14151eba0  name: BSShaderAccumulator::ProcessGeometryList  // src: GUESS (confidence: low) (gated by flag +0x129, walks a list from source vfunc 0x1c0, dispatches each node to a sub-object vfu)
+// sub_14151eba0  name: BSShaderAccumulator::FinishAccumulatingAppendWaterFogPasses  // src: COMMUNITY (CrashLogger; the code agrees: flag-gated append of a second pass list; mode 24 register slot)
 // sub_14151eba0: if this->flag129, walk list from a3->vf[0x1c0]() calling this->+0x130 vfunc+8 per node; returns 1
-char BSShaderAccumulator::ProcessGeometryList_14151eba0(void* unused2 /* src: GUESS (low) */, void* source /* src: GUESS (medium) */) {
+char BSShaderAccumulator::FinishAccumulatingAppendWaterFogPasses_1eba0(void* unused2 /* src: GUESS (low) */, void* source /* src: GUESS (medium) */) {
     SKD_FN(14151eba0);
     Struct_14151eba0_nodeList* nodeList;  // src: GUESS (medium)
     Struct_14151eba0_node* node;  // src: GUESS (medium)
@@ -818,9 +818,9 @@ char BSShaderAccumulator::ProcessGeometryList_14151eba0(void* unused2 /* src: GU
     return 1;
 }
 
-// sub_14151ec10  name: BSShaderAccumulator::ProcessShaderPasses  // src: GUESS (confidence: low) (flag-gated walk of shader pass list dispatching each node to batch renderer by type)
+// sub_14151ec10  name: BSShaderAccumulator::FinishAccumulatingAppendPasses  // src: COMMUNITY (CrashLogger; the code agrees: gets render passes and appends to groups or unsorted lists)
 // sub_14151ec10: flag-gated walk of a record list at a3->vt[0x158]() result; per-node type dispatch; returns 1.
-char BSShaderAccumulator::ProcessShaderPasses(BSGeometry* geometry /* src: GUESS (high) */, BSShaderProperty* shaderProp /* src: GUESS (high) */) {
+char BSShaderAccumulator::FinishAccumulatingAppendPasses_1ec10(BSGeometry* geometry /* src: GUESS (high) */, BSShaderProperty* shaderProp /* src: GUESS (high) */) {
     SKD_FN(14151ec10);
     u64 propFlags = shaderProp->flags;  // src: GUESS (medium) [retyped propFlags -> u64: GUESS (confidence: low), read off the code]
     NiAlphaProperty* alphaProp;  // src: GUESS (low)
@@ -874,9 +874,9 @@ void BSShaderAccumulator::FinishAccumulatingPostResolveDepth(unsigned int render
     NiAccumulator_FinishAccumulating((char*)this);
 }
 
-// sub_141520f70  name: BSGraphics::sub_141520f70  // src: GUESS (confidence: low) (three-slot decay aggregate over this+0x84)
+// sub_141520f70  name: BSShaderAccumulator::UpdateSunOcclusionTestResults  // src: COMMUNITY (CrashLogger; the code agrees: polls three sun occlusion queries and stores occlusion percent)
 // Three-slot decay/aggregate update over this+0x84; writes summary fields at +0x60..+0xA8.
-long long BSShaderAccumulator::sub_141520f70() {
+long long BSShaderAccumulator::UpdateSunOcclusionTestResults() {
     SKD_FN(141520f70);
     u64 retVal = 0;  // src: GUESS (medium)
     char* slot = (char*)&this->sunOcclusionTests[0].waiting;  // src: GUESS (medium)  // first of three 0x18-byte slots
@@ -1103,9 +1103,9 @@ __int64 BSShaderAccumulator::FinishAccumulating_Standard_PostResolveDepth(Struct
     return BSBatchRenderer_EndPass(0);
 }
 
-// sub_14151e430  name: BSShaderAccumulator::ExecuteLockedCommand  // src: GUESS (confidence: low) (takes a scoped recursive lock from self, calls target with {self,flag}, then releases)
+// sub_14151e430  name: BSShaderAccumulator::AccumulateSceneGraph  // src: COMMUNITY (CrashLogger; the code agrees: locks, then visits node tree recursively with this accumulator)
 // Recursive-lock scoped helper: acquire lock for a1, call sub_141521890(a2,{a1,a3}), then release.
-unsigned int BSShaderAccumulator::ExecuteLockedCommand(BSFadeNode* target /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
+unsigned int BSShaderAccumulator::AccumulateSceneGraph_1e430(BSFadeNode* target /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(14151e430);
     Guard guard(BSGraphics_GetThreadRenderContext(this));  // src: GUESS (medium) lock object owned by this
     LockArg lockArg;  // src: GUESS (medium) argument block passed to target
@@ -1130,7 +1130,7 @@ unsigned int BSShaderAccumulator::ExecuteLockedCommand(BSFadeNode* target /* src
     return status;  // src: GUESS (low)
 }
 
-// sub_14151ed40  name: BSShaderAccumulator::ProcessEntryList  // src: GUESS (confidence: low) (virtual lookup on target returns a list; walks entries, dispatching types 6/7 to a helper)
+// sub_14151ed40  name: BSShaderAccumulator::FinishAccumulatingAppendLitPassesGroupsOnly  // src: COMMUNITY (CrashLogger; the code agrees: only registers pass types 6 and 7 into geometry groups)
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_14151ed40: vtable-dispatch lookup on a3, then walks the result list calling sub_141561610 for entries with type 6/7.
 char BSShaderAccumulator::ProcessEntryList(void* arg2__p, char* target /* src: GUESS (medium) */) {
@@ -1162,8 +1162,8 @@ char BSShaderAccumulator::ProcessEntryList(void* arg2__p, char* target /* src: G
     return 1;
 }
 
-// sub_1415210e0  name: BSShaderAccumulator::ReleaseResourceSlots  // src: GUESS (confidence: low) (loops over three 0x18-byte slots at +0x70, frees each non-null pointer via a global manager, clears )
-void BSShaderAccumulator::ReleaseResourceSlots() {
+// sub_1415210e0  name: BSShaderAccumulator::ClearSunOcclusionTests  // src: COMMUNITY (CrashLogger; the code agrees: releases three sun occlusion test queries, clears waiting flag)
+void BSShaderAccumulator::ClearSunOcclusionTests_210e0() {
     SKD_FN(1415210e0);
     Struct_1415210e0_entry* entry = (Struct_1415210e0_entry*)&this->sunOcclusionTests[0];  // src: GUESS (medium) first of three 0x18-byte slots
     s64 remaining = 3;  // src: GUESS (medium) loop counter

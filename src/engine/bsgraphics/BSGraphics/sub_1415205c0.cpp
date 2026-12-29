@@ -1,4 +1,4 @@
-// name: BSGraphics_FlushPendingStateFlags  // src: GUESS (confidence: low) (checks a1+0x10 pointer, calls helper, then ORs 0x80 into a global state word and clears a pending fl)
+// name: FinishAccumulatingMode20_LodLandscapePass  // src: COMMUNITY (CrashLogger; the code agrees: installed at finish-accumulating table index 20 in BSShaderManager init)
 // Conditional: if a1->+0x10 non-null, call helper; if DAT_1420cfca8 set, OR 0x80 into DAT_1420cfc00 and clear the flag.
 #include "types/Struct_1415205c0.h"
 #include "global_names.h"  // global names

@@ -300,7 +300,7 @@ extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(void* a);  // 141
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int a2, int a3, int a4, char a5);  // 141015670
-extern "C" int sub_141015790(void* unused);
+extern "C" int GetDepthStencilTarget_MAIN(void* unused);  // 141015790
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
 extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
 extern "C" void sub_14158c9f0(void* a1, void* a2);
@@ -846,6 +846,8 @@ unsigned long long BSGraphics::VolumetricLightingUpdateConstants(Struct_1415312d
 // holds the picture now.
 // locals: src: GUESS (confidence: high) (named from their use)
 // static
+// sub_141015790  name: GetDepthStencilTarget_MAIN  // src: COMMUNITY (CrashLogger; the code agrees: returns 0, used as the main depth-stencil target index)
+// sub_141015790  name: GetDepthStencilTarget_MAIN  // src: COMMUNITY (CrashLogger; the code agrees: returns 0, used as the main depth-stencil target index)
 int BSGraphics::RenderImageSpaceEffect(void* blend__p, int source, unsigned int target) {
     SKD_FN(1415466e0);
     WaterBlend* blend = (WaterBlend*)blend__p;
@@ -862,7 +864,7 @@ int BSGraphics::RenderImageSpaceEffect(void* blend__p, int source, unsigned int 
     SetInput(kSourceSlot, ViewOfTarget(source), kNearest);
     SetInput(kLastWaterSlot, ViewOfTarget(kWater2 - thisWater), kBilinear);
     SetInput(kMotionSlot, ViewOfTarget(kMotionVector), kNearest);
-    if (renderstate::SetTexture(kDepthSlot, ViewOfDepth(sub_141015790(BSGraphics_gRenderTargetManager)))) {
+    if (renderstate::SetTexture(kDepthSlot, ViewOfDepth(GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager)))) {
         g_BSGraphics_RenderLocalMap_pStateCache |= renderstate::kRenderTarget;
         g_BSGraphics_ExecuteImagespacePass_flag = true;  // the depth buffer is read, so nothing can be written to it
     }

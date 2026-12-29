@@ -1,4 +1,4 @@
-// name: BSGraphics_ResetRecord  // src: GUESS (confidence: low) (clears links at +8/+0x10, releases object at +0 via sub_14155ec70, zeroes flag word at +0x24)
+// name: BSBatchRenderer::ClearGeometryGroupPasses  // src: COMMUNITY (CrashLogger; the code agrees: clears group pass list and batch renderer cache)
 // Reset a 0x26-byte record under TLS alloc tag 0x20: clear links at +8/+0x10, tear down the object at +0 if
 // present, clear the flag word at +0x24.
 #include "types/Struct_14155dec0.h"

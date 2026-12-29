@@ -328,7 +328,7 @@ extern "C" BSMusicManager* DAT_1431a57a0;
 extern "C" void* DAT_1421a3df8;
 extern "C" long long DAT_143230780;
 extern "C" char DAT_1420b58c0;
-extern "C" void sub_1415210e0(void* p);
+extern "C" void BSShaderAccumulator_ClearSunOcclusionTests(void* p);  // 1415210e0
 extern "C" void sub_1401fff20(void* p);
 extern "C" void Main_PerformGameReset(void* p);  // 14065b6c0
 namespace {
@@ -413,7 +413,7 @@ extern "C" void DestructibleObjectMapManager_KillSDM(void);  // 1401d26b0
 extern "C" void BSAttachTechniques_KillAll_Thunk();  // 1401f6160
 extern "C" long long sub_1401fee00(char* a1);
 extern "C" void BGSDynamicPersistenceManager_Destroy(void);  // 140204490
-extern "C" long long sub_140206b80(char* a1);
+extern "C" long long GrassManager_dtor(char* a1);  // 140206b80
 extern "C" void BGSLocalizedStrings_KillSDM();  // 14020dd20
 extern "C" void sub_140213cd0(void);
 extern "C" void sub_140227c10(void);
@@ -524,7 +524,7 @@ extern "C" void BSPlatform_BSBethesdaPlatform_DestroySingleton();  // 141251f20
 extern "C" void BSShaderManager_Free(bool a1);  // 1414e9f80
 extern "C" long long sub_14152bd80();
 extern "C" void BSImagespaceShaderLensFlare_ShutdownLensFlare(void);  // 14152f670
-extern "C" void sub_141555be0(void);
+extern "C" void BSRenderPassCache_Kill(void);  // 141555be0
 extern "C" void BSBatchRenderer_KillSDM();  // 141561200
 extern "C" void BSShaderSDM_KillSDM(void);  // 1415623d0
 extern "C" long long sub_141563ce0(char* a1);
@@ -1395,7 +1395,7 @@ void Main::Run() {
                 pauseKind = 3;
                 idling = 1;
                 (*(void (**)(void*, void*, unsigned))(*(char**)g_pBSMusicManager + 8))(g_pBSMusicManager, &pauseRequest, 0);
-                sub_1415210e0((*(BSShaderAccumulator**)&g_pBSShaderAccumulator_3));
+                BSShaderAccumulator_ClearSunOcclusionTests((*(BSShaderAccumulator**)&g_pBSShaderAccumulator_3));
                 sub_1401fff20(BGSDecalManager_pInstance);
             }
             Sleep(0x32u);
@@ -1704,7 +1704,7 @@ void Main::Shutdown() {
     sub_1402965b0();
     sub_14014d460();
     if (BGSGrassManager_pInstance) {
-        sub_140206b80(BGSGrassManager_pInstance);
+        GrassManager_dtor(BGSGrassManager_pInstance);
         BGSGrassManager_pInstance = nullptr;
     }
     TESObjectLAND_KillStatics();
@@ -1910,7 +1910,7 @@ void Main::Shutdown() {
         sub_141563ce0(BSMaterialManager_pInstance);
         BSMaterialManager_pInstance = nullptr;
     }
-    sub_141555be0();
+    BSRenderPassCache_Kill();
     BGSLocalizedStrings_KillSDM();
 
     if (g_ActorProcessManager_ctor_ptr) {

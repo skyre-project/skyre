@@ -21,5 +21,5 @@ struct GamePlayFormulas {
     static SKD_METHOD float CalculateItemHealthDamageBonus(float value /* src: GUESS (low) */); // sub_140421a40
     static SKD_METHOD float CalculateItemHealthArmorBonus(float value /* src: GUESS (medium) */, TESObjectARMO* owner /* src: GUESS (medium) */); // sub_140421ab0
     static SKD_METHOD float GetSkillTrainingCost(unsigned int skill /* src: GUESS (medium) */); // sub_140421c40
-    static SKD_METHOD float ConvertIntToScaledFloat(int a1); // sub_140421420
+    static SKD_METHOD float SwimBreathDamage_21420(int a1); // sub_140421420
 };

@@ -4,13 +4,13 @@
 #include "types/GFxASCharacter.h"
 // Opaque_140d36c40_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d36c40_a2;
-extern "C" long long sub_140d4ff00(void* a, void* b);
+extern "C" long long GFxMovieRoot_RemovePrePassCharacter(void* a, void* b);  // 140d4ff00
 
 extern "C" long long sub_140d36c40(GFxASCharacter* a1, Opaque_140d36c40_a2* a2) {
     unsigned x = a1->unkE8;
     s64 result = x >> 21;
     if ((unsigned char)(x >> 21) & 1) {
-        result = sub_140d4ff00(a2, a1);
+        result = GFxMovieRoot_RemovePrePassCharacter(a2, a1);
         a1->unkE8 &= ~0x200000u;
     }
     return result;

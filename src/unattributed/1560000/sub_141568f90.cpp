@@ -1,4 +1,4 @@
-// name: RemoveAllEntriesForKey  // src: GUESS (confidence: low) (loops over pointer array calling sub_141569cc0entry+0x18, key, 0 then erases each entry; caller is S)
+// name: BSShaderPropertyLightData::RemoveGeometryFromLights  // src: COMMUNITY (CrashLogger; the code agrees: removes geometry from each light in property list, dropping entries)
 // sub_141568f90 -- remove every entry of the pointer array (data, size@+0x10, cursor@+0x18) after calling sub_141569cc0(entry+0x18,
 // key, 0) on it, resetting the cursor to -1 each time.
 #include "types/BSGeometry.h"

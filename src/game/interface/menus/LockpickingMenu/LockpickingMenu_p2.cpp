@@ -384,7 +384,7 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char DAT_141979af8[];
 struct Obj;
-extern "C" float sub_1404215f0(int);
+extern "C" float LockpickingMenu_GetSkillUsage(int);  // 1404215f0
 extern "C" unsigned char LockpickingMenu_CheckForLockpickingCrime(LockpickingMenu* self);  // 140950420
 extern "C" void* LocksPicked_func();  // 140950ba0
 extern "C" void BSTEventSource_SendEvent_50960(void* picks /* src: GUESS (medium) */, float* outChance /* src: GUESS (medium) */);  // 140950960
@@ -786,7 +786,7 @@ void LockpickingMenu::OnLockOpen() {
         if (*(int*)((char*)(LockpickingMenu_pLockTarget_S)->GetLock() + 0x18) == 0) {
             PlayerCharacter* playerObj = g_pPlayer;  // src: GUESS (low)
             Struct_14094f0c0_vtbl* vtbl = (Struct_14094f0c0_vtbl*)*(void**)playerObj;  // src: GUESS (low)
-            float lockLevelChance = sub_1404215f0(LockpickingMenu_eLockLevel_S);  // src: GUESS (low)
+            float lockLevelChance = LockpickingMenu_GetSkillUsage(LockpickingMenu_eLockLevel_S);  // src: GUESS (low)
             (*(void (**)(void*, unsigned, float, void*, int))vtbl->unk7B8)(playerObj, 0xE, lockLevelChance, LockpickingMenu_pLockTarget_S, 3);
             int* counter = (int*)((char*)(LockpickingMenu_pLockTarget_S)->GetLock() + 0x18);  // src: GUESS (low)
             ++*counter;

@@ -169,7 +169,7 @@ struct Arg3 {
     float z;
 };
 }
-extern "C" long long sub_1407e0970(void* a, void* b);
+extern "C" long long BeamProjectile_RegisterProceduralGeomSinks(void* a, void* b);  // 1407e0970
 extern "C" char* DAT_1431a5720;
 extern "C" char DAT_14193d618[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -177,13 +177,13 @@ extern "C" void BeamProjectile_ReleaseSmartPointers(void*);  // 1407e0b90
 struct NiNode;
 struct NiObject;
 struct Obj_1407e0700;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void BSFixedString_Release_On_a0690();
-extern "C" int NiAVObject_VisitGeometry(NiObject* a1, void* a2);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" void BSFixedString_Release_On_a0690();  // 1417a0690
+extern "C" int NiAVObject_VisitGeometry(NiObject* a1, void* a2);  // 1407e08a0
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" int DAT_143252920;
 extern "C" char* DAT_143252918;
@@ -466,7 +466,7 @@ void BeamProjectile::Handle3DLoaded() {
     this->flags = newFlags;
     NiAVObject* root3D = this->Get3D2();  // src: GUESS (medium) vtbl slot 0x70 returns 3D root
     BeamProjectile* selfRef = this;  // src: GUESS (medium) pointer passed by address to dispatcher
-    return (void)(sub_1407e0970(root3D, &selfRef));
+    return (void)(BeamProjectile_RegisterProceduralGeomSinks(root3D, &selfRef));
 }
 
 // sub_1407e0630  name: BeamProjectile::ShouldUseDesiredTarget  // src: COMMONLIB (vtable slot 0xc1: bool ShouldUseDesiredTarget() override)

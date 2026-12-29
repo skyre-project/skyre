@@ -1,6 +1,6 @@
 #include "d3d11_slots.h"
 #include "global_names.h"  // global names
-// name: BSGraphics_SetStateAndDispatchDraw  // src: GUESS (confidence: low) (sets cached flags, two vtable calls bind handles and offsets, tail-calls vtbl+0x60 with scale)
+// name: BSGraphics::Renderer::DrawLinesDynamicStream  // src: COMMUNITY (CrashLogger; the code agrees: line list, adds dynamic ring buffer stream, DrawIndexed 2*count)
 // Sets render/state flags, issues two vtable calls with a 0x39 table lookup, then tail-dispatches vtbl+0x60.
 
 // Opaque_14100d520_context: an object the code only passes on; src: SHAPE (class not known)

@@ -1,4 +1,4 @@
-// name: FormatNameOrUnknown  // src: GUESS (confidence: low) (null check on self; formats via sub_140abb660, else assigns "Unknown" to out)
+// name: hkTrackerTypeTreeNode::dumpType  // src: COMMUNITY (CrashLogger; the code agrees: calls dumpType on node, or writes Unknown)
 // Null-safe string formatter wrapper: delegates to sub_140abb660 or sets "(Unknown)".
 
 // Opaque_140abb980_self: an object the code only passes on; src: SHAPE (class not known)

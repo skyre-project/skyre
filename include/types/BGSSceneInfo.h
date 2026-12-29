@@ -25,7 +25,7 @@ struct BGSSceneInfo {
     unsigned char _pad_8[0x48];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSSceneInfo* sub_140216300(char flags /* src: GUESS (medium) */); // sub_140216300
+    SKD_METHOD BGSSceneInfo* dtor(char flags /* src: GUESS (medium) */); // sub_140216300
 };
 
 static_assert(sizeof(BGSSceneInfo) == 0x50, "BGSSceneInfo layout");

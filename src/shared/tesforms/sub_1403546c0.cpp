@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1403546c0_entry) == 0x8, "Struct_1403546c0_entry lay
 }
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" void* sub_1403d1b00(TESQuest* a, unsigned short b);
+extern "C" void* TESQuest_FindStage(TESQuest* a, unsigned short b);  // 1403d1b00
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int _tls_index;  // retail reads its TLS index slot; this was a misspelled data name linking to a zero stub until 2026-11-12
@@ -37,7 +37,7 @@ extern "C" char sub_1403546c0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         if (pquest && ((*(unsigned char*)&pquest->data.flags & 1) || (int)pquest->eventID == -1)) {
             unsigned char isDeferred = 0;  // src: GUESS (low)
             if (pquest->EnsureQuestStarted(&isDeferred, true)) {
-                Struct_1403546c0_entry* entry = (Struct_1403546c0_entry*)sub_1403d1b00(pquest, stageIndex);  // src: GUESS (medium)
+                Struct_1403546c0_entry* entry = (Struct_1403546c0_entry*)TESQuest_FindStage(pquest, stageIndex);  // src: GUESS (medium)
                 if (entry && (!isDeferred || (entry->unk02 & 2) == 0) && pquest->SetStage(stageIndex))
                     *((unsigned long long*)successOut) = 0x3FF0000000000000ULL;
                 if (*((unsigned char*)(*((char**)__readgsqword(0x58) + _tls_index)) + 0x600)) {

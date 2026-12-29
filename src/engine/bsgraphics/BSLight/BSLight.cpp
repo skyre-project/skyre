@@ -175,7 +175,7 @@ extern "C" volatile long DAT_14331c620;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
-extern "C" void sub_141569260(void* self, BSLight* arg);
+extern "C" void BSShaderPropertyLightData_RemoveLight(void* self, BSLight* arg);  // 141569260
 extern "C" void sub_141578890(void* p);
 extern "C" void BSLight_dtor_787b0(void* p);  // 1415787b0
 #define CALL1(x) try { x; } catch (...) { throw; }
@@ -386,7 +386,7 @@ void BSLight::Destruct() {
             Struct_141575af0_ownerObj* ownerObj = owner->unk128;  // src: GUESS (low) owner's sub-object
             char* notifyTarget = (char*)ownerObj->unk70;  // src: GUESS (low) notify target
             if (notifyTarget)
-                CALL1(sub_141569260(notifyTarget, self_));
+                CALL1(BSShaderPropertyLightData_RemoveLight(notifyTarget, self_));
         }
     }
     CALL1(sub_141578890(&((BSLight*)self)->geomList));
@@ -565,7 +565,7 @@ void BSLight::RemoveAllGeometry() {
     entry = (long long*)*entry;  // advance to next node before processing
     if (*valueSlot != 0) {
       long long handle = ((Struct_141576870_x128*)(((Struct_141576870_valueSlot*)(*valueSlot))->unk128))->unk70;  // src: GUESS (low) handle reached through payload
-      if (handle != 0) sub_141569260((void*)handle, this);
+      if (handle != 0) BSShaderPropertyLightData_RemoveLight((void*)handle, this);
     }
   }
   sub_141578890(&this->geomList);  // clear the list head after flushing

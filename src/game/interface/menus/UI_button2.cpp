@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1416094d0_elem) == 0x40, "Struct_1416094d0_elem layo
 extern "C" char DAT_141b5ac60[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void _invalid_parameter_noinfo_noreturn();
-extern "C" long long sub_14160a9a0(void* self);
+extern "C" long long UI_element2_dtor(void* self);  // 14160a9a0
 extern "C" __declspec(align(16)) const float DAT_141b5c180[4];
 
 // sub_1416094d0  name: UI_button2::~UI_button2  // src: GUESS (confidence: medium) (resets vtable first, releases element array, buffer free, then tail-calls base dtor)
@@ -54,7 +54,7 @@ long long UI_button2::DeletingDtor(long long unused /* src: GUESS (low) (not rea
         this->unk80 = 0;
         this->unk88 = 0;
     }
-    return sub_14160a9a0(this);
+    return UI_element2_dtor(this);
 }
 
 // sub_141609b10  name: UI_button2::UI_button2  // src: GUESS (confidence: high) (calls base init, writes vtable pointer at offset 0, sets field defaults, returns this)

@@ -5,7 +5,7 @@
 // Opaque_140d6aaf0_v4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d6aaf0_v4;
 extern "C" void GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
-extern "C" void sub_140d27ac0(char* a);
+extern "C" void GASEnvironment_GetLog(char* a);  // 140d27ac0
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 extern "C" void GStringLH_ctor_fd1b0(char* p);  // 140cfd1b0
 extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  // 140cf8630
@@ -16,7 +16,7 @@ extern "C" GVClass_141a2c670* sub_140d6aaf0(GVClass_141a2c670* self, GASEnvironm
     GASObject_ctor_10f50((void**)self, (char*)environment);
     *(void**)self = DAT_141a2c670;
     self->unk20 = DAT_141a2c6b8;
-    self->unk68 = ((void* (*)(char*))sub_140d27ac0)((char*)environment);
+    self->unk68 = ((void* (*)(char*))GASEnvironment_GetLog)((char*)environment);
     self->unk70 = 0;
     self->unk78 = 0;
     self->unk80 = 0;

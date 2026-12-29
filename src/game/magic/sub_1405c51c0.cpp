@@ -1,4 +1,4 @@
-// name: MagicEffect::CreateActiveEffect  // src: GUESS (confidence: low) (allocates 0x98-byte object from memory manager, runs base init, sets vtable and flag fields, returns)
+// name: CureDisease::Allocate  // src: COMMUNITY (CrashLogger; the code agrees: builds CureEffect; factory registers it at effect type 3)
 // sub_1405c51c0: TLS-tagged allocate + construct CureEffect-like object (0x98 bytes), returns it or null
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/ActiveEffect.h"

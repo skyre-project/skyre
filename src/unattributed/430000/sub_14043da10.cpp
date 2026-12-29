@@ -1,4 +1,4 @@
-// name: SetGeometryShaderVec3Recursive  // src: GUESS (confidence: low) (recurses over node children at +0x118, copies 12-byte vector into shader property +0xA0 after RTTI a)
+// name: UpdateModelSkin  // src: COMMUNITY (CrashLogger; the code agrees: recursively sets skin tint color on lighting materials)
 // sub_14043da10: recursive scene graph visitor copying 12-byte vector to matching shader property
 #include "types/BSShaderMaterial.h"
 #include "types/NiNode.h"

@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_14026eb30_castResult) == 0x2C, "Struct_14026eb30_cas
 extern "C" long long BSFurnitureMarkerNode_GetMarker(long long, unsigned);  // 140ff13a0
 extern "C" char DAT_14332e398[];
 
-// sub_14026eb30  name: GetIndexedExtraEntry  // src: GUESS (confidence: low) (casts obj via typeinfo lookup, returns idx-th entry if count at +0x28 exceeds idx)
+// sub_14026eb30  name: BSFadeNode::GetFurnitureMarkerAt  // src: COMMUNITY (CrashLogger; the code agrees: gets FRN extra data and returns marker at index)
 // sub_14026eb30 -- cast obj with sub_140eeae90(obj, &typeinfo); when the result's count (+0x28) exceeds idx return its idx-th item
 // (sub_140ff13a0), else 0.
-long long BSFadeNode::sub_14026eb30(unsigned idx /* src: GUESS (medium) */) {
+long long BSFadeNode::GetFurnitureMarkerAt(unsigned idx /* src: GUESS (medium) */) {
     SKD_FN(14026eb30);
     if (this != nullptr) {
         Struct_14026eb30_castResult* castResult = (Struct_14026eb30_castResult*)this->GetExtraData((long long*)g_strFRN);  // src: GUESS (medium)

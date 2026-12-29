@@ -1,4 +1,4 @@
-// name: FindSlotIndexByID  // src: GUESS (confidence: low) (linear scan of a global 0xA78-byte slot table comparing the +0x40 id field, returning index or -1)
+// name: BSJobs::GetThreadIndexForId  // src: COMMUNITY (CrashLogger; the code agrees: finds job thread index by thread ID)
 // sub_140ebb760 -- linear search of the global table of 0xA78-byte slots (count at DAT_14330188c, base
 // DAT_1433018d0) for the slot whose id (+0x40) equals `id`; returns its index or 0xFFFFFFFF.
 #include "global_names.h"  // global names

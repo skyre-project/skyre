@@ -1,4 +1,4 @@
-// name: ApplyRandomFloatRangeOffset  // src: GUESS (confidence: low) (draws a random value in [lo,hi] from a shared RNG and adds it to *out; class unclear)
+// name: BGSEntryPointPerkEntry::AddRangeToValue  // src: COMMUNITY (CrashLogger; the code agrees: adds random value within range data to the value)
 // Guarded float blend: validates ptr array + vtable check, one-time TLS-guarded init, then *out = lerp(a5[2],a5[3],rng)+*out.
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>

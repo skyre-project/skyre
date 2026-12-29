@@ -126,7 +126,7 @@ extern "C" unsigned long long NiAVObject_SetCollisionFilterInfoRecursive(long lo
 typedef long long (*VF)(void*);
 extern "C" unsigned char ShadowSceneNode_UpdateQueuedObjectLighting_0ee90(void*, ShadowSceneNode*, unsigned char, BSMultiBoundRoom*, void*);  // 14150ee90
 extern "C" void sub_141569460(void*);
-extern "C" void sub_141569470(void*, void*);
+extern "C" void BSShaderPropertyLightData_PopLightListFence(void*, void*);  // 141569470
 extern "C" void BSLight_AddGeometry(void*, void*);  // 1415765d0
 extern "C" unsigned char ShadowSceneNode_UpdateQueuedObjectLightingList(long long* obj, void* data, long long* handlers, unsigned char flag);  // 14150f0c0
 // Opaque_1407e08a0_arg2: an object the code only passes on; src: SHAPE (class not known)
@@ -418,7 +418,7 @@ unsigned char NiAVObject::DispatchHandlersToChildren(void* data /* src: GUESS (l
                                     BSLight_AddGeometry(handler, child);
                                     ++handlerIdx;
                                 }
-                                sub_141569470(payload->lightData, child);
+                                BSShaderPropertyLightData_PopLightListFence(payload->lightData, child);
                                 child->flags = child->flags | 0x400000;
                             }
                         }

@@ -4,7 +4,7 @@
 // node's own reference(s) (refcount @+8, release = vtbl slot 1), free the node, finally clear tail. Compile: -EHs.
 #include <intrin.h>
 #include "ref_release.h"
-extern "C" unsigned long sub_140eec430(void* pRef);
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* pRef);  // 140eec430
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 namespace {
@@ -39,7 +39,7 @@ extern "C" void sub_140cd4c50(Node** list) {
             if (obj) {
                 RefHold holder(obj);  // src: GUESS (medium) temporary reference scope
                 _InterlockedIncrement(&obj->rc);
-                sub_140eec430(&holder.p);
+                QueueNiRefObjectForDeferredRelease(&holder.p);
                 RC* objAfterCall = node->obj;  // src: GUESS (low) reload kept for the original access pattern
                 (void)objAfterCall;
             }

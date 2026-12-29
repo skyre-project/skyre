@@ -89,7 +89,7 @@ long long GASValue_ToFunction(void* val, void* ref, long long ctx);
 void* GASValue_ToObject(void* val, long long ctx);
 void* GASValue_ctor_0baa0(void* dst, void* src);
 void GASValue_dtor(void* v);
-long long sub_140d11370(long long mem, long long ctx, long long fn);
+long long GASObjectProto_ctor(long long mem, long long ctx, long long fn);
 void GASFunctionObject_SetPrototype(long long obj, long long ctx, long long fn);
 void GASPagedStack_GASValue_32_PopPage(void* p);
 void GRefCountBaseGC_323_ReleaseInternal(long long p);
@@ -145,7 +145,7 @@ extern "C" long long sub_140d240a0(GASExecutionContext* self) {
             long long v8 = (*(AllocFn*)(*(long long*)contextHeap + 0x50))(contextHeap, 0xA8, 0);
             Struct_140d240a0_v9* objectProto;
             if (v8)
-                objectProto = (Struct_140d240a0_v9*)sub_140d11370(v8, (long long)self->environment + 0xF0, (long long)object);
+                objectProto = (Struct_140d240a0_v9*)GASObjectProto_ctor(v8, (long long)self->environment + 0xF0, (long long)object);
             else
                 objectProto = 0;
             GASFunctionObject_SetPrototype(r27.p, (long long)self->environment + 0xF0, (long long)objectProto);

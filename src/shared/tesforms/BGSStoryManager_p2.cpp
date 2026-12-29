@@ -261,9 +261,9 @@ long long BGSStoryManager::AddEventNode(long long registeredEvent /* src: GUESS 
     return BGSStoryManagerBranchNode_AddChild((void*)this->root, eventNode, -1, (formFlags >> 3) & 1);
 }
 
-// sub_1405340e0  name: TESForm::~TESForm  // src: GUESS (confidence: low) (resets vtable, frees +0x58 and +0x48 members, calls base teardown on +0x20; class unclear)
+// sub_1405340e0  name: BGSStoryManager::~BGSStoryManager  // src: COMMUNITY (CrashLogger; the code agrees: writes BGSStoryManager vtable, frees members, clears singleton)
 // sub_1405340e0: destructor-like teardown; resets vtable, releases +0x58 and +0x48 members, runs sub_1405350d0 on +0x20.
-void BGSStoryManager::Destruct_1405340e0() {
+void BGSStoryManager::dtor() {
     SKD_FN(1405340e0);
     // Read the owned block first; the vtable is overwritten below.
     Struct_140ff9de0* ownedBlock = (Struct_140ff9de0*)((void**)this)[0xB];  // src: GUESS (medium) (+0x58 member, freed with size 0x58)

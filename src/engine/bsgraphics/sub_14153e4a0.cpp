@@ -1,4 +1,4 @@
-// name: BSImagespaceShaderISSAO::BSImagespaceShaderISSAO  // src: GUESS (confidence: low) (constructor storing six shader pointers, zeroing render-target state, refreshing INI-backed paramete)
+// name: BSImageSpace::Init::IBLF  // src: COMMUNITY (CrashLogger; the code agrees: initializes IBLF shader set and copies fIBLF settings)
 // sub_14153e4a0 -- composite image-space effect ctor (shader slots 0x69, 0x77..0x7a, 0x7c): six shader pointers,
 // two cached render-target descriptors, and a refresh of the effect parameter block from its INI settings.
 #include "types/BSImagespaceShaderISDownsampleIgnoreBrightest.h"

@@ -29,7 +29,7 @@ extern "C" __declspec(dllimport) int MessageBoxA(void*, const char*, const char*
 extern "C" void BSTimer_Disable(BSTimer*);  // 140ce3ab0
 extern "C" long long BSTimer_Enable(BSTimer*);  // 140ce3a50
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
-extern "C" unsigned char sub_140cf9770(char* a);
+extern "C" unsigned char BSInputDeviceManager_GetBackgroundMouse(char* a);  // 140cf9770
 extern "C" void sub_140cf9790(void*, bool);
 extern "C" void sub_14065f6d0();
 extern "C" char DAT_1432755f0[];
@@ -44,6 +44,8 @@ extern "C" void* DAT_1420b6190;
 extern "C" void* DAT_1420b61a8;
 extern "C" unsigned int DAT_14369a278;
 
+// sub_140cf9770  name: BSInputDeviceManager::GetBackgroundMouse  // src: COMMUNITY (CrashLogger; the code agrees: reads flag +0x70 of device at +0x68, used before MessageBoxA)
+// sub_140cf9770  name: BSInputDeviceManager::GetBackgroundMouse  // src: COMMUNITY (CrashLogger; the code agrees: reads flag +0x70 of device at +0x68, used before MessageBoxA)
 extern "C" int sub_14065f6e0(const char* lpText /* src: GUESS (high) message body */, const char* lpCaption /* src: GUESS (high) message title */, unsigned int uType /* src: GUESS (high) MessageBox style flags */) {
     unsigned char buttonType = uType & 0xF;  // src: GUESS (medium) low nibble of uType selects buttons
     unsigned int result = 6;  // src: GUESS (medium) default return = IDYES
@@ -52,7 +54,7 @@ extern "C" int sub_14065f6e0(const char* lpText /* src: GUESS (high) message bod
     BSTimer_Disable((BSTimer*)g_appTimer);
     if (!g_MessageBoxA_5f6e0_flag || !g_Main_ctor_ptr) {
         if (!g_MessageBoxA_5f6e0_flag_2 || g_MessageBoxA_5f6e0_int != 1) {
-            if (appMain && GetCurrentThreadId() != appMain->threadID && !sub_140cf9770(g_Main_ctor_ptr)) {
+            if (appMain && GetCurrentThreadId() != appMain->threadID && !BSInputDeviceManager_GetBackgroundMouse(g_Main_ctor_ptr)) {
                 ((void (*)(char*, unsigned char))sub_140cf9790)(g_Main_ctor_ptr, 1);
             }
             result = MessageBoxA(nullptr, lpText, lpCaption, uType);
@@ -84,7 +86,7 @@ extern "C" int sub_14065f6e0(const char* lpText /* src: GUESS (high) message bod
             result = 5;
         g_MessageBoxA_5f6e0_flag = 1;
     } else {
-        if (appMain && GetCurrentThreadId() != appMain->threadID && !sub_140cf9770(g_Main_ctor_ptr)) {
+        if (appMain && GetCurrentThreadId() != appMain->threadID && !BSInputDeviceManager_GetBackgroundMouse(g_Main_ctor_ptr)) {
             ((void (*)(char*, unsigned char))sub_140cf9790)(g_Main_ctor_ptr, 1);
         }
         result = MessageBoxA(nullptr, lpText, lpCaption, uType);

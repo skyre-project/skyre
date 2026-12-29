@@ -1,4 +1,4 @@
-// name: FindPrecedingNodeById  // src: GUESS (confidence: low) (bitmap-gated list walk comparing vfunc[1] id, returns predecessor node)
+// name: ExtraDataList::GetPreviousExtraDataToTypeUnsafe  // src: COMMUNITY (CrashLogger; the code agrees: returns the node preceding the given extra data type)
 // Bitmap-gated linked-list search: returns the node preceding the first node whose vfunc[1]() == id, else null.
 
 namespace {

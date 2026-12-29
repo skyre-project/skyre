@@ -383,7 +383,7 @@ void AIProcess_SetGreetingFlag(char* ai, char* b);
 unsigned* AIProcess_GetCommandingActor(char* ai, unsigned* out);
 char* ActorKill_GetEventSource();
 void BSTEventSource_Event_SendEvent_bf030(char* src, void* evt);
-void sub_14074c500(char* player);
+void PlayerCharacter_SetIsAMurderer(char* player);
 unsigned* AIProcess_GetOccupiedFurniture(char* ai, unsigned* out);
 bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
 unsigned AIProcess_GetFurnitureIndex(char* ai);
@@ -826,7 +826,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         char* evt[2] = {killer, (char*)self};
         BSTEventSource_Event_SendEvent_bf030(ActorKill_GetEventSource(), evt);
         char* player = (char*)g_pPlayer;
-        if (killer == player && (self->boolBits & 4)) sub_14074c500(player);
+        if (killer == player && (self->boolBits & 4)) PlayerCharacter_SetIsAMurderer(player);
     }
     if (AI((char*)self)) {
         unsigned tmp;

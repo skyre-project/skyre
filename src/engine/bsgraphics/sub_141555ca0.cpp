@@ -1,4 +1,4 @@
-// name: BSRenderPass::DrainPendingRenderPtrs  // src: GUESS (confidence: low) (pops nodes from a ring until empty, pushes each into per-slot lists under a spinlock, then re-queues)
+// name: DrainRenderPassDeferredFreeQueue  // src: COMMUNITY (CrashLogger; the code agrees: pops deferred passes and returns them to free lists)
 // Spin-lock-guarded intrusive list pop/push over the 0x28-byte slot table at DAT_143436660.
 #include <windows.h>
 #include <intrin.h>

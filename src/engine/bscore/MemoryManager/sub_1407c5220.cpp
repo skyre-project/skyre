@@ -1,4 +1,4 @@
-// name: PathingRequestQueue::ProcessRequests  // src: GUESS (confidence: low) (time-sliced queue drain under spin lock, distance-to-player checks, scrap heap scope)
+// name: DoDetectionJob  // src: COMMUNITY (CrashLogger; the code agrees: time-sliced job computing detection formula and updating detection states)
 // sub_1407c5220: processes priority-queued items with ref-counted resources and spin-lock synchronization
 #include "types/Actor.h"
 #include "types/DetectionState.h"

@@ -1,4 +1,4 @@
-// name: ReadWriteTypedPropertyValue  // src: GUESS (confidence: low) (switches on a type byte at a2+0x22, transfers to or from a3 with optional min/max clamp from a1 arra)
+// name: hkbVariableBindingSetUtils::updateBindingInt16  // src: COMMUNITY (CrashLogger; the code agrees: transfers int16 binding value with type conversion and clamp)
 // sub_140b1f2a0: reads or writes a typed property value between a3 and a5 with optional clamping
 #include "types/Struct_140aff450.h"
 #include <stdint.h>

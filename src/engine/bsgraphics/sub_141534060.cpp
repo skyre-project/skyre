@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_141534060_self) == 0x160, "Struct_141534060_self lay
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_143331f40[];
-extern "C" void* sub_14100d7e0(void* obj, unsigned int n, void* p, bool f);
+extern "C" void* CreateIndexBuffer(void* obj, unsigned int n, void* p, bool f);  // 14100d7e0
 
 namespace {
 struct TagScope {
@@ -67,7 +67,7 @@ extern "C" unsigned int sub_141534060(Struct_141534060_self* self /* src: GUESS 
     Opaque_14100d7e0_context* lookupObj = (Opaque_14100d7e0_context*)self->unk138->unk28;  // src: GUESS (low)
     if (lookupObj) {
         result = 3 * self->unk158;
-        outPtr->unk00 = sub_14100d7e0(BSGraphics_gRenderer, result, lookupObj, true);
+        outPtr->unk00 = CreateIndexBuffer(BSGraphics_gRenderer, result, lookupObj, true);
     }
     return result;
 }

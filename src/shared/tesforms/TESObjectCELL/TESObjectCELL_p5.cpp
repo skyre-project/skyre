@@ -317,7 +317,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSJobs_JobList_AddJob(char** self, void* a, void* b);  // 140ebb070
-extern "C" void sub_1402b7c40(unsigned int a1);
+extern "C" void UpdateAnimatedRefsJob(unsigned int a1);  // 1402b7c40
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char* DAT_1431df168;
@@ -444,7 +444,7 @@ __forceinline void walk(char* cell /* src: GUESS (high) */, char* tmpl /* src: G
 }
 }
 struct IAllocatorFunctor_1402bae30;
-extern "C" void sub_1402cd200(unsigned a1);
+extern "C" void UpdateAnimationJob(unsigned a1);  // 1402cd200
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" unsigned DAT_1431df160;
@@ -756,7 +756,7 @@ static_assert(sizeof(Struct_1402ccce0_unk118) == 0x18, "Struct_1402ccce0_unk118 
 }
 extern "C" bhkWorld* ExtraDataList_GetbhkWorld(void* list);  // 14016f140
 extern "C" char* ExtraDataList_GetCellHfCollision(void* self);  // 14016f330
-extern "C" void sub_1402be380(TESObjectCELL* self);
+extern "C" void TESObjectCELL_UnloadCellMopp(TESObjectCELL* self);  // 1402be380
 extern "C" void TESObjectCELL_SetWaterObjectsDisabled(TESObjectCELL* self, unsigned char flag);  // 1402c1330
 extern "C" void TESObjectCELL_ClearAcousticSpaceHandles(BGSAcousticSpaceListener* self);  // 1403f6530
 extern "C" void CellMopp_Remove(CellMopp* self);  // 1403faed0
@@ -1094,7 +1094,7 @@ void TESObjectCELL::QueueValidRefHandles(Opaque_1402b9b90_queue* queue /* src: G
                     pair.second = guard.p;
                     slot->unk08 = pair.second;
                 }
-                BSJobs_JobList_AddJob((char**)queue, (void*)&sub_1402b7c40, (void*)(uintptr_t)i);
+                BSJobs_JobList_AddJob((char**)queue, (void*)&UpdateAnimatedRefsJob, (void*)(uintptr_t)i);
                 ++i;
             } else {
                 LOADED_CELL_DATA* tmpl2 = this->loadedData;  // src: GUESS (medium)
@@ -1377,7 +1377,7 @@ void TESObjectCELL::DispatchChunkedWork(void* ctx /* src: GUESS (low) */) {
                     if (slot != 0xFFFFFFFFu)
                         *(Ent*)((Struct_1402bae30_DAT_1431df150_el*)g_ReleaseAndReinitGlobalHolder_BSTArrayHeapAllocator)[(unsigned long long)slot].unk00 = ent;
                     ((void (*)(void*, void*, unsigned, unsigned))BSJobs_JobList_AddJob)(
-                        ctx, (void*)sub_1402cd200, slot, 0);
+                        ctx, (void*)UpdateAnimationJob, slot, 0);
                     step = uiTESAnimationBatchSize_Jobs;
                     base += step;
                     tmpl = this->loadedData;
@@ -2085,7 +2085,7 @@ void TESObjectCELL::DetachHavok() {
         }
     }
     TESObjectCELL_SetWaterObjectsDisabled(this, 1);
-    sub_1402be380(this);
+    TESObjectCELL_UnloadCellMopp(this);
 }
 
 // sub_1402cfda0  name: TESObjectCELL::VisitMatchingReferences  // src: GUESS (confidence: low) (locked scan of a count-bounded entry array at +0xB0, filters by form type 0x1D, forwards matches to )

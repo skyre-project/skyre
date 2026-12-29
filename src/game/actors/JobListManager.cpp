@@ -33,31 +33,31 @@ static_assert(sizeof(Struct_14060e7f0_tableEntry) == 0x10, "Struct_14060e7f0_tab
 }
 struct FileObj;
 extern "C" void sub_1406e4c10();
-extern "C" void BSFile_Release(void* pp);
+extern "C" void BSFile_Release(void* pp);  // 140ebae20
 extern "C" void sub_140ebb260(void* a);
-extern "C" void operator_delete_sized(void*, unsigned long long);
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* DAT_143220a10[];
 extern "C" unsigned int DAT_143220a88;
 extern "C" void** DAT_143220a78;
 extern "C" char* DAT_143220a90;
 struct UIMessageQueueNode;
-extern "C" int BSThreadStagesManager_SetThreadStage(unsigned int idx);
-extern "C" void UI_ProcessMessages(void* p);
-extern "C" void UI_AdvanceMenus(void* p);
+extern "C" int BSThreadStagesManager_SetThreadStage(unsigned int idx);  // 140ec1d30
+extern "C" void UI_ProcessMessages(void* p);  // 141169d20
+extern "C" void UI_AdvanceMenus(void* p);  // 14116aa10
 extern "C" void* sub_140992740();
-extern "C" UIMessageQueueNode* sub_1409928f0(void* p);
+extern "C" UIMessageQueueNode* Console_ProcessConsoleCommandQueue(void* p);  // 1409928f0
 extern "C" char DAT_14219e5f6;
 extern "C" void* DAT_14219e5c0;
 extern "C" void* DAT_143254a78;
-extern "C" void CombatManager_Update(void* obj, int flag);
+extern "C" void CombatManager_Update(void* obj, int flag);  // 140851910
 struct TES;
 // Opaque_140ebb1b0_c: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebb1b0_c;
 // Opaque_1406e4f20_alloc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406e4f20_alloc;
-extern "C" char* JobListManager_GetJobList(void* a);
-extern "C" void BSJobs_JobList_Submit(void* a, void* b, void*);
-extern "C" void TaskGroupHandle_Wait(void* a);
+extern "C" char* JobListManager_GetJobList(void* a);  // 14060e940
+extern "C" void BSJobs_JobList_Submit(void* a, void* b, void*);  // 140ebb1b0
+extern "C" void TaskGroupHandle_Wait(void* a);  // 140ebb1d0
 extern "C" char* sub_140ebb430(char* a);
 extern "C" void sub_140ebb440();
 extern "C" void sub_1402b7960(char v);
@@ -69,7 +69,7 @@ struct InitScope {
     ~InitScope() { sub_140ebb440(); }
 };
 }
-extern "C" void ProcessLists_RunActorRagdollAnimationUpdates(void* p);
+extern "C" void ProcessLists_RunActorRagdollAnimationUpdates(void* p);  // 140783ae0
 // 140783ae0
 struct ProcessLists;
 extern "C" ProcessLists* DAT_14219e570;
@@ -87,11 +87,11 @@ extern "C" volatile long DAT_1420b6ec0;
 extern "C" volatile long DAT_143244170;
 extern "C" unsigned long DAT_14369a278;
 extern "C" GarbageCollector* DAT_14219e5d0;
-extern "C" void GarbageCollector_Update(GarbageCollector*);
-extern "C" void ProcessDeferredReleaseQueue(void);
+extern "C" void GarbageCollector_Update(GarbageCollector*);  // 14064e8a0
+extern "C" void ProcessDeferredReleaseQueue(void);  // 140eec5f0
 extern "C" long long sub_1406e4a90(unsigned char);
 extern "C" long long DAT_1421a05a8;
-extern "C" void NavMeshObstacleManager_Update(__int64) throw(...);
+extern "C" void NavMeshObstacleManager_Update(__int64) throw(...);  // 1404c9e50
 // 1404c9e50
 extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;  // the allocation tag of this thread
 namespace {
@@ -102,7 +102,7 @@ struct TagScope {
 };
 }
 extern "C" void* DAT_143230a08;
-extern "C" long long MovementAvoidanceManager_Update(void* a);
+extern "C" long long MovementAvoidanceManager_Update(void* a);  // 1407935f0
 // 1407935f0
 namespace {
 struct TagScope_1406e5b70 {
@@ -115,7 +115,7 @@ struct TagScope_1406e5b70 {
 struct Main;
 extern "C" __declspec(thread) unsigned int boot_tls688;
 extern "C" Main* DAT_143230530;
-extern "C" void Main_OnIdle_UpdateMessageBox(void* p);
+extern "C" void Main_OnIdle_UpdateMessageBox(void* p);  // 140659d00
 extern "C" void sub_1406594f0(void* p);
 namespace {
 struct ThreadBitScope {
@@ -142,8 +142,8 @@ struct Opaque_1406e5d20_a2;
 extern "C" void sub_14065a210(char* a1, void* a2);
 struct MemoryManager;
 struct Opaque_1406e63a0_block;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" char* BSSimpleList_Clear_21d10(void* p);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" char* BSSimpleList_Clear_21d10(void* p);  // 140221d10
 extern "C" void* sub_140221f00(void* p);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -158,9 +158,9 @@ static_assert(sizeof(Struct_14060eb80_self) == 0x70, "Struct_14060eb80_self layo
 }
 // Opaque_14060eb80_workDoneEvent: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14060eb80_workDoneEvent;
-extern "C" void BSThreadStagesManager_WaitOnThreadStage(void* a, void* b);
+extern "C" void BSThreadStagesManager_WaitOnThreadStage(void* a, void* b);  // 140ec1dd0
 struct ProcessLists_1406e5040;
-extern "C" void sub_140783130(ProcessLists_1406e5040* a, float b, bool c, void* d);
+extern "C" void ProcessLists_UpdateHighActors(ProcessLists_1406e5040* a, float b, bool c, void* d);  // 140783130
 namespace {
 typedef char* (*Ctor2Fn)(char*, char*);
 struct Guard {
@@ -192,10 +192,10 @@ struct Struct_140ebb1b0;
 // 140ec1d30
 struct ProcessLists_1406e5420;
 extern "C" void sub_140851f50(void* a, void* b);
-extern "C" void ProcessLists_RunActorMagicUpdates(ProcessLists_1406e5420* self);
+extern "C" void ProcessLists_RunActorMagicUpdates(ProcessLists_1406e5420* self);  // 140783a30
 extern "C" void* DAT_143243338;
 extern "C" void sub_140783c60(void* a1, void* a2);
-extern "C" void Actor_ProcessPendingImpulses(void* a1);
+extern "C" void Actor_ProcessPendingImpulses(void* a1);  // 1407dbe30
 // 140ec1d30
 namespace {
 struct ScopeObj_1406e55a0 {
@@ -220,8 +220,8 @@ struct TagRestore {
 extern "C" char DAT_143336529;
 extern "C" float DAT_143337750;
 struct Struct_140ebb1b0_1406e5d40;
-extern "C" void BSReadWriteLock_LockForRead_On();
-extern "C" void BSReadWriteLock_UnlockForRead_On();
+extern "C" void BSReadWriteLock_LockForRead_On();  // 140fefbc0
+extern "C" void BSReadWriteLock_UnlockForRead_On();  // 140fefbe0
 extern "C" unsigned int sub_14065b340(void* a);
 namespace {
 struct Guard_1406e5d40 {
@@ -230,7 +230,7 @@ struct Guard_1406e5d40 {
     __forceinline ~Guard_1406e5d40() { ((void (*)(void* self))sub_140ebb440)(d); }
 };
 }
-extern "C" void Main_OnIdle_UpdatePathingAndNavMesh(Main* self, void* arg);
+extern "C" void Main_OnIdle_UpdatePathingAndNavMesh(Main* self, void* arg);  // 140659a50
 namespace {
 struct Guard_1406e5fc0 {
     char buf[8];  // src: GUESS (low)
@@ -242,7 +242,7 @@ struct Guard_1406e5fc0 {
 struct Opaque_1406e6050_task;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" float DAT_141b5be14;
-extern "C" void Main_OnIdle_PostThreadsProcess(Main* p);
+extern "C" void Main_OnIdle_PostThreadsProcess(Main* p);  // 14065a3c0
 // 140ec1d30
 namespace {
 struct ThreadBitScope_1406e6050 {
@@ -262,7 +262,7 @@ struct ThreadBitScope_1406e6050 {
 };
 
 }
-extern "C" void BSFaceGenNiNode_ReleaseAllNodes(char* a);
+extern "C" void BSFaceGenNiNode_ReleaseAllNodes(char* a);  // 14043a3b0
 namespace {
 struct Guard_1406e6250 {
     char v[8];
@@ -276,8 +276,8 @@ struct Opaque_1406e6310_newObj;
 struct Opaque_1406e6310_self;
 extern "C" void sub_14066c250(char* a);
 struct Struct_140ebb1b0_1406e6310;
-extern "C" void BSDeferredRefQueue_FlushPendingReleases(char* a);
-extern "C" void TES_UpdateDeferredCellAnimationTransforms(void* a);
+extern "C" void BSDeferredRefQueue_FlushPendingReleases(char* a);  // 14066c370
+extern "C" void TES_UpdateDeferredCellAnimationTransforms(void* a);  // 1401a18a0
 extern "C" char DAT_1420b64b0;
 
 // sub_14060e7f0  name: JobListManager::Kill  // src: FO4_PDB (?Kill@JobListManager@@YAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 6.8)
@@ -343,7 +343,7 @@ int JobListManager::UIJob() {
         UI_ProcessMessages(UI_pInstance);  // MenuManager::ProcessMessages
         UI_AdvanceMenus(UI_pInstance);  // BSTaskPool::Update
         Struct_140992a70* setupObj = (Struct_140992a70*)sub_140992740();  // GetThreadLocalStaticInstance  // src: GUESS (low)
-        sub_1409928f0(setupObj);  // Script::FlushQueuedCommands
+        Console_ProcessConsoleCommandQueue(setupObj);  // Script::FlushQueuedCommands
     }
     return BSThreadStagesManager_SetThreadStage(2);
 }
@@ -509,7 +509,7 @@ int JobListManager::ActorUpdate() {
     char* manager = JobListManager_GetJobList((char*)3);  // src: GUESS (medium)
     {
         Guard g(manager);  // src: GUESS (low) (scope guard for the setup call)
-        sub_140783130((*(ProcessLists_1406e5040**)&ProcessLists_pInstance), 0.0f, 0, manager);
+        ProcessLists_UpdateHighActors((*(ProcessLists_1406e5040**)&ProcessLists_pInstance), 0.0f, 0, manager);
     }
     BSJobs_JobList_Submit(manager, 0, 0);
     TaskGroupHandle_Wait(manager);

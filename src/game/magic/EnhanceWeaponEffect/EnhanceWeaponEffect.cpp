@@ -38,7 +38,7 @@ struct Obj;
 extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
 extern "C" void Actor_SetSelectedSpell(Actor* self, int slot, SpellItem* p);  // 1406d6d40
 extern "C" void* AIProcess_GetCurrentWeapon(void* p, bool b);  // 140720660
-extern "C" void* sub_1406ca170(char* p, bool b);
+extern "C" void* Actor_GetEquippedWeaponEnchantment(char* p, bool b);  // 1406ca170
 extern "C" void ItemChange_SetEnchantment(EnhanceWeaponEffect* self, long long earlyOutArg, char flagArg);  // 14022a220
 extern "C" void* ValueModifierEffect_Finish(ValueModifierEffect* a);  // 1405e7570
 extern "C" void ActiveEffect_Revert(char* a);  // 1405bc0b0
@@ -51,7 +51,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14190e8f8[];
 struct MemoryManager;
 extern "C" char DAT_14190ea18[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -150,12 +150,12 @@ void EnhanceWeaponEffect::Finish() {
             secondWeapon = actorBytes->currentProcess->GetCurrentWeapon(false);
         }
         if (primaryWeapon) {
-            if ((char*)sub_1406ca170((char*)actorBytes, true) == enchantEffect) {
+            if ((char*)Actor_GetEquippedWeaponEnchantment((char*)actorBytes, true) == enchantEffect) {
                 ((EnhanceWeaponEffect*)primaryWeapon)->UpdateEnchantment(0, true);
                 actorBytes->SetSelectedSpell(0, 0);
             }
         }
-        if (secondWeapon && (char*)sub_1406ca170((char*)actorBytes, false) == enchantEffect) {
+        if (secondWeapon && (char*)Actor_GetEquippedWeaponEnchantment((char*)actorBytes, false) == enchantEffect) {
             ((EnhanceWeaponEffect*)secondWeapon)->UpdateEnchantment(0, true);
             actorBytes->SetSelectedSpell(1, 0);
         }
@@ -288,7 +288,7 @@ char EnhanceWeaponEffect::SetWeaponEnchantment() {
         return 0;
     sub_140728520(actor->currentProcess, &effectRaw->unkA0);
     if (primaryWeapon) {
-        if (((TESForm * (*)(Actor * p, bool b)) sub_1406ca170)(actor, true)) {
+        if (((TESForm * (*)(Actor * p, bool b)) Actor_GetEquippedWeaponEnchantment)(actor, true)) {
             if (!(pSaveLoadGame->globalFlags & 2))
                 primaryWeapon = 0;
         } else {
@@ -297,7 +297,7 @@ char EnhanceWeaponEffect::SetWeaponEnchantment() {
         }
     }
     if (secondaryWeapon) {
-        if (((TESForm * (*)(Actor * p, bool b)) sub_1406ca170)(actor, false)) {
+        if (((TESForm * (*)(Actor * p, bool b)) Actor_GetEquippedWeaponEnchantment)(actor, false)) {
             if (!(pSaveLoadGame->globalFlags & 2))
                 secondaryWeapon = 0;
         } else {

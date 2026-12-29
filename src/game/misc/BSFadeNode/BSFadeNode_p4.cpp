@@ -17,7 +17,7 @@ struct BSMultiIndexTriShape;
 // Opaque_1415343e0_skinData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415343e0_skinData;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void* sub_14100d7e0(void* self, int a2, void* a3);
+extern "C" void* CreateIndexBuffer(void* self, int a2, void* a3);  // 14100d7e0
 extern "C" long long sub_14100d890(void* a1, void* a2);
 extern "C" BSMultiIndexTriShape* BSMultiIndexTriShape_ctor_75020(BSMultiIndexTriShape* self, void* src);  // 141575020
 extern "C" void BSMultiIndexTriShape_AddAdditionalTriList(void* self, int a2, void* a3);  // 141575270
@@ -148,7 +148,7 @@ LABEL_8:
     Opaque_1415343e0_skinData* skinData = (Opaque_1415343e0_skinData*)*(void**)((char*)(geom->rendererData) + 0x28);
     if (skinData) {
         numVerts3 = 3 * geom->triangleCount;
-        allocMem = (volatile signed __int32*)sub_14100d7e0(BSGraphics_gRenderer, numVerts3, skinData);
+        allocMem = (volatile signed __int32*)CreateIndexBuffer(BSGraphics_gRenderer, numVerts3, skinData);
     }
     *tlsSlot = oldTag;
 

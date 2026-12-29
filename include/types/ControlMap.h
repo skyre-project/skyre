@@ -55,7 +55,7 @@ struct ControlMap {
     SKD_METHOD void SetMappings(int deviceIndex /* src: GUESS (medium) */, const uint8_t* record /* src: GUESS (high) */, uint32_t recordEnd /* src: GUESS (medium) */); // sub_140cf12f0
     SKD_METHOD bool DoRemapButton(const clib::BSFixedString* eventID /* src: GUESS (high) */, int device /* src: GUESS (high) */, int newKey /* src: GUESS (high) */, clib::BSFixedString* otherEventID /* src: GUESS (high) */, int* oldKey /* src: GUESS (high) */); // sub_140cf1470
     SKD_METHOD void DoLoadControlMapFile(const char* path /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */); // sub_140cf17d0
-    SKD_METHOD void RemapKeyTable(int keyBase /* src: GUESS (medium) */); // sub_140ceed20
+    SKD_METHOD void SetGamePadType_eed20(int keyBase /* src: GUESS (medium) */); // sub_140ceed20
 };
 
 static_assert(sizeof(ControlMap) == 0x130, "ControlMap layout");

@@ -5,7 +5,7 @@
 #include "types/BSShaderPassData.h"
 #include <stdint.h>
 #include "skd_ints.h"
-extern "C" void sub_141555ca0();
+extern "C" void DrainRenderPassDeferredFreeQueue();  // 141555ca0
 extern "C" void* sub_141555f00(void* p);
 extern "C" long long BSLockFreeQueue_Push_55e30(void* a, void* b);  // 141555e30
 extern "C" unsigned int DAT_1434866c8;
@@ -37,7 +37,7 @@ void BSRenderPass::ClearRenderPass() {
         if ((g_LockFreeRingQueue_InitAndProduce_index & 0x3FFFu) < prevCounter)
             counterDiff += 0x4000;
         if (!counterDiff)
-            sub_141555ca0();
+            DrainRenderPassDeferredFreeQueue();
         void** slot = (void**)sub_141555f00(g_LockFreeRingQueue_InitAndProduce_lock_2);  // src: GUESS (low)
         *slot = this;
         BSLockFreeQueue_Push_55e30(g_LockFreeRingQueue_InitAndProduce_lock, slot);

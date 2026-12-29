@@ -1,4 +1,4 @@
-// name: HandleMenuTaskRequest  // src: GUESS (confidence: low) (dispatches on request kind at +0xC, creates a task under TLS tag 0x46, queues it to a global's +0xD0)
+// name: MenuControls::ProcessInputEventByType  // src: COMMUNITY (CrashLogger; the code agrees: dispatches button, mouse move and char events by type)
 // sub_14095fb80: event handler creating and queuing task objects under TLS alloc tag 0x46
 #include <stdint.h>
 #include "types/ControlMap.h"

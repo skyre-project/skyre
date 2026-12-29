@@ -1,4 +1,4 @@
-// name: TESObjectREFR::CreateHavokRefObject  // src: GUESS (confidence: low) (builds a temp scrap array, calls sub_141055690 with target and value, returns a bhkRefObject*; calle)
+// name: BSFadeNode::FindCollisionObjectInHierarchy  // src: COMMUNITY (CrashLogger; the code agrees: searches node hierarchy for a collision object with scrap array)
 // sub_1410520c0 -- build a temporary scrap array (cap 0x20, elem 0x10), call sub_141055690 with it, free scrap storage
 #include "types/BSFadeNode.h"
 #include "types/bhkRefObject.h"

@@ -1,4 +1,4 @@
-// name: BSIStream::Open  // src: GUESS (confidence: low) (mode-dispatched open; sets stream+0x28 from a helper, refcounts stream+0x20 ref)
+// name: LipSynchAnimDB::DecompressTask  // src: COMMUNITY (CrashLogger; the code agrees: opens stream and loads LipSynchAnim for a queued job)
 // Reconstruct sub_140246ab0
 #include "types/Struct_140246c20.h"
 #include "polymorphic_object.h"

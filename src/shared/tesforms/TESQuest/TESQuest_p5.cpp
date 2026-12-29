@@ -279,7 +279,7 @@ extern "C" char* TESObjectREFR_ctor(void* mem);  // 1402dd7d0
 extern "C" char* Character_ctor_39280(void* mem, int a2);  // 140739280
 extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
 extern "C" void ExtraDataList_SetLocation(char* self, BGSLocation* p);  // 14016a220
-extern "C" long long sub_1403e0030(BGSRefAlias* a1);
+extern "C" long long BGSRefAlias_QForcedRefType(BGSRefAlias* a1);  // 1403e0030
 extern "C" void ExtraDataList_SetLocationRefType(char* list, long long val);  // 140166d20
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -1428,7 +1428,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 ((void (*)(char*, unsigned, bool))(*(const TESObjectREFR_vtbl**)r)->SetFormID)(r, *(unsigned*)&((Struct_1403d5ef0_data_el*)arr.data)[(unsigned long long)idx].unk08, true);  // class: GUESS (confidence: medium) (read, not recorded)
                 ExtraDataList_SetLocation((char*)&((TESObjectREFR*)r)->extraList, loc);
                 ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->ForceEditorLocation)(r, (char*)loc);  // class: GUESS (confidence: medium) (read, not recorded)
-                ExtraDataList_SetLocationRefType((char*)&((TESObjectREFR*)r)->extraList, sub_1403e0030(aliasDef));
+                ExtraDataList_SetLocationRefType((char*)&((TESObjectREFR*)r)->extraList, BGSRefAlias_QForcedRefType(aliasDef));
                 unsigned h;
                 char* cell;
                 unsigned out;

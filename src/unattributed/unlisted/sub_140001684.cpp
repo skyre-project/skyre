@@ -1,4 +1,4 @@
-// name: ImageDescriptor_IsConsistent  // src: GUESS (confidence: low) (only the caller's tag-3 branch is known; the checks look like a texture or image header validator)
+// name: XAPOBaseWaveHlpNameSpace::IsValidFloatWaveFormat  // src: COMMUNITY (CrashLogger; the code agrees: validates 32-bit float WAVEFORMATEX fields)
 // sub_140001684: checks that a small descriptor is self-consistent: the 0x20 format marker, the row size in bytes from width and bit count, and the total size from row size and height. Returns 1 when all checks pass, else 0.
 
 #include <cstdint>

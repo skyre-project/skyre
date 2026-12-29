@@ -374,7 +374,7 @@ extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char sub_140856750(char* a);
-extern "C" void sub_1408728f0();
+extern "C" void CombatBehaviorAccessors_Fail();  // 1408728f0
 extern "C" char DAT_1420b9e90[];
 extern "C" float DAT_14324430c;
 extern "C" void CombatController_ForceUpdateCombatArea(void* p);  // 140562db0
@@ -580,7 +580,7 @@ char CombatBehaviorTreeCreateContextNode::ExchangeTransform(char* self /* src: G
         if (result) {
             result = target->unk3C >> 5;
             if ((target->unk3C & 0x20) == 0)
-                sub_1408728f0();
+                CombatBehaviorAccessors_Fail();
         }
     } else {
         // Idle path: reset the AI actor and ascend the combat behavior thread.

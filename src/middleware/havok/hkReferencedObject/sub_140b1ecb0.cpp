@@ -81,8 +81,8 @@ static_assert(sizeof(Struct_140b1ecb0_s) == 0x60, "Struct_140b1ecb0_s layout");
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(long long a, long long b, long long c);  // 140aa6960
 extern "C" unsigned* hkbVariableBindingSet_Binding_getMemberAddress(Struct_140aff450* o, long long p4);  // 140b1f120
 extern "C" void sub_140b1f750(void* s, Struct_140aff450* o, unsigned* v, int i, unsigned* p, unsigned char a, int b, unsigned char c);
-extern "C" void sub_140b1f140(void* s, Struct_140aff450* o, unsigned* v, int i, unsigned* p, unsigned char a, bool b, unsigned char c);
-extern "C" void sub_140b1f2a0(void* s, Struct_140aff450* o, unsigned* v, int i, unsigned* p, unsigned char a, bool b, unsigned char c);
+extern "C" void hkbVariableBindingSetUtils_updateBindingInt8(void* s, Struct_140aff450* o, unsigned* v, int i, unsigned* p, unsigned char a, bool b, unsigned char c);  // 140b1f140
+extern "C" void hkbVariableBindingSetUtils_updateBindingInt16(void* s, Struct_140aff450* o, unsigned* v, int i, unsigned* p, unsigned char a, bool b, unsigned char c);  // 140b1f2a0
 extern "C" void TransferTypedSettingValue(void* s, Struct_140aff450* o, unsigned* v, int i, unsigned* p, unsigned char a, bool b, unsigned char c);  // 140b1f400
 extern "C" void hkbVariableBindingSetUtils_copyVariableToMemberInternal_float(void* s, Struct_140aff450* o, unsigned* v, int i, unsigned* p, unsigned char a, bool b, unsigned char c);  // 140b1f540
 extern "C" unsigned hkClass_getObjectSize(long long a);  // 140ab1cb0
@@ -160,8 +160,8 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
             }
             break;
         }
-        case 1: sub_140b1f140(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, p5); break;
-        case 2: sub_140b1f2a0(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, p5); break;
+        case 1: hkbVariableBindingSetUtils_updateBindingInt8(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, p5); break;
+        case 2: hkbVariableBindingSetUtils_updateBindingInt16(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, p5); break;
         case 3: TransferTypedSettingValue(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, p5); break;
         case 4: hkbVariableBindingSetUtils_copyVariableToMemberInternal_float(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, p5); break;
         case 5: {

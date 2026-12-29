@@ -20,7 +20,7 @@ extern "C" void sub_1411a1060(char* a);
 extern "C" void png_error(PngReadContext* obj, const char* s);  // 1411a14b0
 extern "C" unsigned int sub_1411a2100(char* a, char* b);
 extern "C" unsigned int sub_1411a2140(char* a, char* b, char* c);
-extern "C" unsigned int sub_1411a2360(char* a, char* b, char* c);
+extern "C" unsigned int png_get_valid(char* a, char* b, char* c);  // 1411a2360
 extern "C" void* png_malloc(PngReadContext* ctx, unsigned int size);  // 1411a6f40
 extern "C" void sub_1411a7690(char* a);
 extern "C" void sub_1411a7730(char* a);
@@ -33,6 +33,8 @@ extern "C" void png_read_start_row(long long param_1);  // 1411ab750
 extern "C" int png_warning_a16f0(PngReadContext* a, const char* s);  // 1411a16f0
 extern "C" void png_read_transform_info(char* a, PngInfo* b);  // 1411a01a0
 
+// sub_1411a2360  name: png_get_valid  // src: COMMUNITY (CrashLogger; the code agrees: returns info valid mask and given flag, used by png_read_png)
+// sub_1411a2360  name: png_get_valid  // src: COMMUNITY (CrashLogger; the code agrees: returns info valid mask and given flag, used by png_read_png)
 extern "C" void sub_141198720(Struct_141198720* png_ptr /* src: GUESS (medium) */, PngInfo* info_ptr /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
     Opaque_141198720_v10_slot* v10_slot;
     unsigned long long trans_arg;  // src: GUESS (low)
@@ -48,12 +50,12 @@ extern "C" void sub_141198720(Struct_141198720* png_ptr /* src: GUESS (medium) *
             sub_1411a1060((char*)png_ptr);
         if ((flags & 8) != 0)
             sub_1411a7770((char*)png_ptr);
-        if ((flags & 0x10) != 0 && (png_ptr->unk257 < 8u || png_ptr->unk256 == 3 || sub_1411a2360((char*)png_ptr, (char*)info_ptr, (char*)0x10))) {
+        if ((flags & 0x10) != 0 && (png_ptr->unk257 < 8u || png_ptr->unk256 == 3 || png_get_valid((char*)png_ptr, (char*)info_ptr, (char*)0x10))) {
             sub_1411a0e50((char*)png_ptr);
         }
         if ((flags & 0x20) != 0)
             sub_1411a7740((char*)png_ptr);
-        if ((flags & 0x40) != 0 && sub_1411a2360((char*)png_ptr, (char*)info_ptr, (char*)2)) {
+        if ((flags & 0x40) != 0 && png_get_valid((char*)png_ptr, (char*)info_ptr, (char*)2)) {
             sub_1411a2140((char*)png_ptr, (char*)info_ptr, (char*)&trans_arg);
             sub_1411a7790((char*)png_ptr, (char*)trans_arg);
         }

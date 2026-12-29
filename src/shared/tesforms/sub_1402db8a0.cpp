@@ -1,4 +1,4 @@
-// name: TESForm::ForEachLiveEntry  // src: GUESS (confidence: low) (walks 16-byte entries at self+0x20 skipping null slots, refcounts each, calls sub_1402dc620 per entr)
+// name: TESObjectCELL::ClearReferenceParentCellsIterate  // src: COMMUNITY (CrashLogger; the code agrees: visits cell references with callback that sets parent cell null)
 // Walks the 16-byte-entry table at a1+0x20, refcounts each live entry, forwards it through sub_1402dc620 and a scrap-array insert.
 #include "types/NiRefObject.h"
 #include <intrin.h>

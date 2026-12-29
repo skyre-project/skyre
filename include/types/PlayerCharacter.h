@@ -862,7 +862,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD long long YieldRequest(char abYield /* name src: FO4_PDB */);                   // sub_1407568c0
     SKD_METHOD int SetGrabbedObjectRef(void** refSlot /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_140772a90
     SKD_METHOD void UpdateMagnetism(float delta /* src: GUESS (medium) */, void* a3, float* output /* src: GUESS (medium) */);           // sub_140776290
-    SKD_METHOD void ApplyDeferredSlotValue(int flag /* src: GUESS (medium) zero means active */, unsigned char key /* src: GUESS (medium) compared to DAT_14209a1f0 */, unsigned int** slots /* src: GUESS (medium) null-terminated array of pointers */, clib::BSTArray<void>* obj /* src: GUESS (medium) virtual-call target */); // sub_14038d2c0
+    SKD_METHOD void SetValue(int flag /* src: GUESS (medium) zero means active */, unsigned char key /* src: GUESS (medium) compared to DAT_14209a1f0 */, unsigned int** slots /* src: GUESS (medium) null-terminated array of pointers */, clib::BSTArray<void>* obj /* src: GUESS (medium) virtual-call target */); // sub_14038d2c0
     static SKD_METHOD bool StopRevertSound();           // sub_1405e9ca0
     static SKD_METHOD void SyncItemCounterToInventory(); // sub_14066f5f0
     static SKD_METHOD long long RefreshAfterCellChange(); // sub_1406e5db0
@@ -950,12 +950,12 @@ struct PlayerCharacter : public Character {
     SKD_METHOD void ShowStealthMeter(float scale /* src: GUESS (medium) */); // sub_140756950
     SKD_METHOD __int64 InterruptSleep();                // sub_140741580
     SKD_METHOD unsigned char SetBit7ReturnPrevious(unsigned char bit /* src: GUESS (low) */); // sub_1407419c0
-    SKD_METHOD void fk03_MarkPendingAndIncrementCounter(); // sub_14074c500
+    SKD_METHOD void SetIsAMurderer_4c500(); // sub_14074c500
     static SKD_METHOD void DeathMenu(unsigned char button /* src: GUESS (medium) */); // sub_1407544b0
     SKD_METHOD void ResetMagicCastSound_140754690(int soundId /* src: GUESS (low) */); // sub_140754690
     SKD_METHOD void IncrementCounterAndInitTimer();     // sub_140755950
     SKD_METHOD void fk03_IncrementCounterInitSentinel(); // sub_140755980
-    SKD_METHOD bool IsTimerExpired();                   // sub_1407559b0
+    SKD_METHOD bool QWarnToLeave_559b0();                   // sub_1407559b0
     SKD_METHOD bool IsImportantConversationRunning();   // sub_140756930
     SKD_METHOD bool TestAiControlledFromPos();          // sub_140756b80
     SKD_METHOD void SetFlagBit1AndNotify(bool isEnabled /* src: GUESS (medium) */);      // sub_140756ba0

@@ -89,7 +89,7 @@ __forceinline void MMFree(void* p) {
     MemoryManager_Instance_cbuffer.Deallocate(p, 0);
 }
 }
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void ImageSpaceTexture_SetTextureDepthBuffer(char* a, int b);  // 141554f90
 extern "C" unsigned int sub_1415550b0(char* a);
 extern "C" void sub_141555120(char* a, unsigned int b);
@@ -233,7 +233,7 @@ long long ImageSpaceEffectWorldMap::Setup(char* srcObj__p /* src: GUESS (low) */
 char ImageSpaceEffectWorldMap::UpdateParams() {
     SKD_FN(14156a510);
     char* textureSlot = ((Struct_14156a510_data*)this->effectTextures.data)->unk10;  // src: GUESS (low)
-    int handle = ((int (*)(char*))sub_141015790)(BSGraphics_gRenderTargetManager);  // src: GUESS (low)
+    int handle = ((int (*)(char*))GetDepthStencilTarget_MAIN)(BSGraphics_gRenderTargetManager);  // src: GUESS (low)
     // Release the old texture handle before rebinding the new one.
     ImageSpaceTexture_SetTextureDepthBuffer(textureSlot, handle);
     sub_141555120(((Struct_14156a510_data*)this->effectTextures.data)->unk08, 1);

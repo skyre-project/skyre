@@ -1,4 +1,4 @@
-// name: ScrapHeap_IsNodeInListRecursive  // src: GUESS (confidence: low) (walks a sentinel-terminated list via vtable slot, sets out flag, recurses into children)
+// name: NiAVObject::ContainsParticleSystemRecursive  // src: COMMUNITY (CrashLogger; the code agrees: recursively searches children for NiParticleSystem RTTI)
 // sub_140fdf410 -- walk: membership of self in the sentinel list (vt[2] head, sentinel DAT_14331f120)
 // sets the out byte and seeds the running result; then child results are folded (early out on 1).
 #include "types/BSFadeNode.h"

@@ -1,4 +1,4 @@
-// name: CallVirtualSlot40OnArg2  // src: GUESS (confidence: low) (pure tail-call thunk; loads vtable slot +0x40 of a2, passes a1+8, no class context)
+// name: NiTextKey::RegisterStreamables  // src: COMMUNITY (CrashLogger; the code agrees: registers the key's fixed string with NiStream)
 // sub_140f98740: tail-call vfunc +0x40 on a2 with (char*)((Struct_140f98740_a1*)a1)->unk08
 #include "types/NiStream.h"
 #include <stdint.h>

@@ -1,4 +1,4 @@
-// name: FindActiveEntryByID  // src: GUESS (confidence: low) (scans a fixed-stride global array, returns the entry whose active byte is set and whose int at offse)
+// name: getDeviceByDeviceId  // src: COMMUNITY (CrashLogger; the code agrees: finds active pad entry matching device ID)
 // sub_140ea4790: find active entry with matching ID in DAT_143276910..DAT_14327f7f0
 #include "global_names.h"  // global names
 

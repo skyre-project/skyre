@@ -503,7 +503,7 @@ static_assert(sizeof(Struct_1406790a0_formRef) == 0x68, "Struct_1406790a0_formRe
 }
 typedef unsigned int u32;
 extern "C" int* AIProcess_GetOccupiedFurniture(AIProcess* a, void* tmp);  // 140725300
-extern "C" int* sub_14026eb30(BSFadeNode* a, u32 id);
+extern "C" int* BSFadeNode_GetFurnitureMarkerAt(BSFadeNode* a, u32 id);  // 14026eb30
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
 extern "C" __m128 sincosf_a8050(float a);  // 1415a8050
 extern "C" void NiTransform_times(void* a, void* out, void* m);  // 1403059a0
@@ -1323,7 +1323,7 @@ unsigned int Actor::InitializeChairBedQuickPosition() {
                 if (formRef->Get3D2()) {
                     if (formRefData) {
                         BSFadeNode* furnitureObj = (BSFadeNode*)(formRef->Get3D2());  // src: GUESS (low)
-                        float* markerData = (float*)sub_14026eb30(furnitureObj, markerId);  // src: GUESS (medium)
+                        float* markerData = (float*)BSFadeNode_GetFurnitureMarkerAt(furnitureObj, markerId);  // src: GUESS (medium)
                         if (markerData) {
                             Actor_ClearPath(this);
                             Xf xf;

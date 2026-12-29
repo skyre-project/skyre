@@ -408,7 +408,7 @@ extern "C" void GRenderer_Cxform_Concatenate(float* cx, const float* other);  //
 extern "C" void GRenderer_Cxform_Transform(const char* cx, unsigned* out, const unsigned* color);  // 140d6ea60
 extern "C" void GFxMatrix2D_SetIdentity(void* m);  // 140d03aa0
 extern "C" void sub_140e2f7d0(char* line, void* it, char* hl);
-extern "C" int sub_140e33200(char* line);
+extern "C" int Scaleform_Render_Text_LineBuffer_Line_GetHeight(char* line);  // 140e33200
 extern "C" float sub_140e33190(char* line);
 extern "C" void GMatrix2D_Append(float* m, const float* other);  // 140d034f0
 extern "C" void GMatrix2D_SetInverse(float* dst, const float* src);  // 140d03ac0
@@ -1151,7 +1151,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                         break;
                     if (!(self->unk2C > (float)adv + adjox)) {
                         if (newLine) {
-                            float desc = sub_140e33200(line);
+                            float desc = Scaleform_Render_Text_LineBuffer_Line_GetHeight(line);
                             desc = desc - sub_140e33190(line);
                             float bl = sub_140e33190(line) + yOffset;
                             off[1] = off[1] + (bl + desc * 0.5f);

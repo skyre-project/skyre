@@ -1,4 +1,4 @@
-// name: ProcessCullingMode  // src: GUESS (confidence: low) (dispatches on mode over a BSCullingProcess singleton, clears portalGraphEntry when value is set)
+// name: CullJob_AccumulateAndFlush  // src: COMMUNITY (CrashLogger; the code agrees: flushes to accumulator or processes pending geometry)
 // sub_14152ba60: mode-dispatched helper on sub_140feea70() result; clears +0x30190 if *a2 != 0
 #include "types/BSCullingProcess.h"
 #include "skd_ints.h"

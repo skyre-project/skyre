@@ -26,7 +26,7 @@ struct HostEntX {
 
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
-extern "C" char* sub_140abb370(char* a, char* b);
+extern "C" char* hkIsDigit(char* a, char* b);  // 140abb370
 
 extern "C" __declspec(dllimport) unsigned short htons(unsigned short);
 extern "C" __declspec(dllimport) unsigned long inet_addr(const char*);
@@ -34,6 +34,8 @@ extern "C" __declspec(dllimport) HostEntX* gethostbyname(const char*);
 extern "C" __declspec(dllimport) int connect(unsigned long long, const void*, int);
 extern "C" __declspec(dllimport) int WSAGetLastError(void);
 
+// sub_140abb370  name: hkIsDigit  // src: COMMUNITY (CrashLogger; the code agrees: returns whether character is between '0' and '9')
+// sub_140abb370  name: hkIsDigit  // src: COMMUNITY (CrashLogger; the code agrees: returns whether character is between '0' and '9')
 extern "C" int sub_140abac00(hkBsdSocket* a1, const char* a2, unsigned short a3) {
     SockAddrX name;
     char v11;
@@ -41,7 +43,7 @@ extern "C" int sub_140abac00(hkBsdSocket* a1, const char* a2, unsigned short a3)
     name.sa_family = 2;
     unsigned short port = htons(a3);
     *(unsigned short*)name.sa_data = port;
-    if (*sub_140abb370(&v11, (char*)(intptr_t)*a2)) {
+    if (*hkIsDigit(&v11, (char*)(intptr_t)*a2)) {
         *(unsigned long*)&((Struct_140abac00_sa_data*)name.sa_data)->unk02 = inet_addr(a2);
     } else {
         HostEntX* h = gethostbyname(a2);

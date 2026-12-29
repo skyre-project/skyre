@@ -1,4 +1,4 @@
-// name: ActorProcessManager::GetNearbyActorHandles  // src: GUESS (confidence: low) (walks a per-index 64-entry record table, stops at a float threshold, applies an optional filter, wri)
+// name: NearbyActors::Copy  // src: COMMUNITY (CrashLogger; the code agrees: copies nearby actor handles from distance table with filter)
 #include <windows.h>
 #include "global_names.h"  // global names
 

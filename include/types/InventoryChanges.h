@@ -65,7 +65,7 @@ struct InventoryChanges {
     SKD_METHOD void SetFavorite(InventoryEntryData* src__p, void* obj /* src: GUESS (medium) -- object to add */); // sub_1402374c0
     SKD_METHOD void InitScripts();                      // sub_140232ac0
     SKD_METHOD char HasQuestItem();                     // sub_140234c20
-    SKD_METHOD unsigned char ContainsBoundObject(TESBoundObject* key /* src: GUESS (medium) */); // sub_1401e0a10
+    SKD_METHOD unsigned char HasItem_e0a10(TESBoundObject* key /* src: GUESS (medium) */); // sub_1401e0a10
     SKD_METHOD void AddItem(TESForm* baseForm /* src: GUESS (high) */, void** extraList /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, TESObjectREFR* fromRef /* src: GUESS (low) */); // sub_14022c310
     SKD_METHOD long long* RemoveEntry(long long key /* src: GUESS (medium) */); // sub_14022d220
     SKD_METHOD void AddContainerItems(TESContainer* container /* src: GUESS (high) */, TESQuest* extraSource /* src: GUESS (low) */, int aux /* src: GUESS (low) */); // sub_14022d340

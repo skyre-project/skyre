@@ -1150,8 +1150,8 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD TESBoundObject* FindBestWeapon(TESNPC* query /* src: GUESS (low) */); // sub_1401e0de0
     SKD_METHOD bool RelayTargetAccepts();               // sub_1402e6a40
     SKD_METHOD int UpdateTargetNodeLinks(int* handle /* src: GUESS (medium) */, long long altHandle /* src: GUESS (low) */); // sub_140304cf0
-    SKD_METHOD void ApplyScaledOffsetIfCountMatches(int skipCheck /* src: GUESS (medium) */, unsigned char count /* src: GUESS (medium) */, float** values /* src: GUESS (medium) */, float* scale /* src: GUESS (medium) */); // sub_14038d330
-    SKD_METHOD void ScaleFirstEntryIfGateAllows(int flag /* src: GUESS (low) */, unsigned char count /* src: GUESS (medium) */, float** entries /* src: GUESS (medium) */, float* scale /* src: GUESS (low) */); // sub_14038d3a0
+    SKD_METHOD void AddValue_8d330(int skipCheck /* src: GUESS (medium) */, unsigned char count /* src: GUESS (medium) */, float** values /* src: GUESS (medium) */, float* scale /* src: GUESS (medium) */); // sub_14038d330
+    SKD_METHOD void MultiplyValue_8d3a0(int flag /* src: GUESS (low) */, unsigned char count /* src: GUESS (medium) */, float** entries /* src: GUESS (medium) */, float* scale /* src: GUESS (low) */); // sub_14038d3a0
     SKD_METHOD int CalculateWeaponDamageBonus(Actor* ctx /* src: GUESS (low) */, float baseValue /* src: GUESS (low) */, int scaleFlag /* src: GUESS (low) */, float threshold /* src: GUESS (low) */, int pct /* src: GUESS (low) */, int mult /* src: GUESS (low) */, char skipFalloff /* src: GUESS (low) */, int unk9 /* src: GUESS (low) */, int unk10 /* src: GUESS (low) */, int level /* src: GUESS (low) */, int count /* src: GUESS (low) */, char isHeavy /* src: GUESS (low) */); // sub_14041d230
     SKD_METHOD float ComputeClampedActorValueCurve(float x /* src: GUESS (medium) */); // sub_140420900
     SKD_METHOD unsigned char IsValidForAIProcessing();  // sub_1405606e0
@@ -1164,7 +1164,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void BuildCollisionCapsule(const float* point /* src: GUESS (medium) */, void* desc__p); // sub_140566ce0
     SKD_METHOD NiNode* GetNamedNodeOr3D();              // sub_1405d58e0
     SKD_METHOD void* CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Struct_1405baa30* sourceData /* src: GUESS (low) */); // sub_1405e5380
-    SKD_METHOD unsigned long long SetSpeechHandle(TESObjectREFR* src /* src: GUESS (medium) */); // sub_1405f0a10
+    SKD_METHOD unsigned long long SetLastSpeaker(TESObjectREFR* src /* src: GUESS (medium) */); // sub_1405f0a10
     SKD_METHOD char ResetStateAfterTeleport();          // sub_14066fe00
     SKD_METHOD BGSBodyPartData* GetBodyPartData();        // sub_140671af0
     SKD_METHOD void RagdollInstant(void* actionData__p);    // sub_140671dc0
@@ -1210,7 +1210,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void UpdateHeadTrackAngles();            // sub_140687590
     SKD_METHOD bool CanRotate();                        // sub_140687940
     SKD_METHOD bool CanUseOrCheckState();               // sub_140687a40
-    SKD_METHOD void UpdateLifeStateForStop(char forceStop /* src: GUESS (low) */); // sub_140687ba0
+    SKD_METHOD void SetDontMove_87ba0(char forceStop /* src: GUESS (low) */); // sub_140687ba0
     SKD_METHOD void ProcessActivateRef(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_140687f70
     SKD_METHOD void UpdateCurrentPathTarget();          // sub_140688200
     SKD_METHOD bool CalculateIntimidateSuccess();       // sub_1406885e0
@@ -1343,7 +1343,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void* UpdateRootNodeHeight();            // sub_1406a7c90
     SKD_METHOD void* SyncProcessMovementSpeed();        // sub_1406a7ce0
     SKD_METHOD void* UpdateModelScale();                // sub_1406a7d30
-    SKD_METHOD void* RefreshCachedBoundParams();        // sub_1406a7dd0
+    SKD_METHOD void* PrecacheData_a7dd0();        // sub_1406a7dd0
     SKD_METHOD long long OnWarpActor(MovementMessageWarpToLocation* warp /* src: GUESS (medium) */);                 // sub_1406a7fb0
     SKD_METHOD long long OnMovementBlocked();           // sub_1406a8460
     SKD_METHOD __int64 OnSetStaticPath(MovementMessageSetStaticPath* src /* src: GUESS (low) */);            // sub_1406a9570
@@ -1352,7 +1352,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD unsigned int OnApproachDoor(void* source__p);             // sub_1406a9700
     SKD_METHOD long long DispatchHandlerByTypeId(MovementMessageMovementTypeChange* obj /* src: GUESS (low) */); // sub_1406a98a0
     SKD_METHOD void SendPlacementRequest(unsigned int* formId /* src: GUESS (low) */, float* pos /* src: GUESS (low) */, float* rot /* src: GUESS (low) */, float scaleX /* src: GUESS (low) */, float scaleY /* src: GUESS (low) */); // sub_1406a9c90
-    SKD_METHOD void ResetMovementController();          // sub_1406a9dd0
+    SKD_METHOD void ClearKeepOffsetFromActor_a9dd0();          // sub_1406a9dd0
     SKD_METHOD char HasDefaultKeywordOrRaceFlag();      // sub_1406ab930
     SKD_METHOD bool QMountCanEnterCombat();             // sub_1406abaa0
     SKD_METHOD long long SetCart(int* id /* src: GUESS (medium) */); // sub_1406abc00
@@ -1428,7 +1428,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD long long SetCombatStyle(long long apCombatStyle /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_1406c8060
     SKD_METHOD bool IsDeadState();                      // sub_1406c8a60
     SKD_METHOD unsigned char IsIgnoringCombat();        // sub_1406c98c0
-    SKD_METHOD TESForm* GetCurrentWeaponForm(void* param2__p); // sub_1406ca170
+    SKD_METHOD TESForm* GetEquippedWeaponEnchantment_ca170(void* param2__p); // sub_1406ca170
     SKD_METHOD TESObjectARMO* GetEquippedShieldObject(); // sub_1406ca230
     SKD_METHOD int GetPackedProcessState();             // sub_1406ca290
     SKD_METHOD __int64 LookupRaceKeyedData(int key /* src: GUESS (medium) */); // sub_1406ca2f0
@@ -1469,7 +1469,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void InitCommandedActor(Actor* apCommander /* name src: FO4_PDB */, ActiveEffect* apActiveEffect /* name src: FO4_PDB */); // sub_1406d87a0
     SKD_METHOD long long CleanupCommandedActor(ActiveEffect* apActiveEffect /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_1406d8ac0
     SKD_METHOD long long CheckSummonedActor(char flag); // sub_1406d8d00
-    SKD_METHOD int GetLevelScaledValue();               // sub_1406d9500
+    SKD_METHOD int GetSoul();               // sub_1406d9500
     SKD_METHOD void PostReanimate();                    // sub_1406d98f0
     SKD_METHOD void HandleKillBlowRecharge(Actor* record /* src: GUESS (medium) */, TESBoundObject* sourceObject /* src: GUESS (medium) */, MagicItem* resourceRecord /* src: GUESS (low) */, int resourceValue /* src: GUESS (low) */);           // sub_1406d9c70
     static SKD_METHOD void NotifyAndReleaseHandle();    // sub_1406e5320

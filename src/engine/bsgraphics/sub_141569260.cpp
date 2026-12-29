@@ -1,4 +1,4 @@
-// name: BSTArray_RemoveItemByValue  // src: GUESS (confidence: low) (linear search for arg in data array, then shifts tail via sub_140ce0980 and decrements count; sets d)
+// name: BSShaderPropertyLightData::RemoveLight  // src: COMMUNITY (CrashLogger; the code agrees: removes BSLight from array and marks dirty)
 // sub_141569260 -- if this[+0x18]==-1: idx = first index i with data[i]==arg (else -1); if idx!=-1: count==1 -> (data? count=0); else sub_140ce0980(this+0x10, data, idx, idx+1, count-idx-1, 8) and count-=1. Then this[+0x20]=1.
 #include "types/BSLight.h"
 

@@ -44,7 +44,7 @@ void ProcessLists_UnloadAllActorPermanentMagic(void*);
 void BGSWaterCollisionManager_SetAllEnabled(int);
 void TESWorldSpace_ClearPortalGraph(void*);
 void sub_140291f50(void*);
-char sub_1402c9600(void*);
+char TESObjectCELL_IsReferenceListLocked(void*);
 void TESDataHandler_UnloadCell_bbc80(void*, void*);
 void TESWorldSpace_FreeLoadedWorldData(void*);
 void sub_1401a4900(void*);
@@ -59,7 +59,7 @@ void TESDataHandler_ClearData(void*);
 void sub_1405297d0(void*);
 void sub_140520fe0(void*);
 void ShadowSceneNode_RemoveAllLights(void*);
-extern "C" void ShadowSceneNode_ProcessQueuedLights(void*, long long);
+extern "C" void ShadowSceneNode_ProcessQueuedLights(void*, long long);  // 14150d410
 void sub_140eec730(int);
 void GarbageCollector_ClearAll(void*, int);
 void SetCurrentThreadFlag(void*, int);
@@ -173,7 +173,7 @@ void TES::Destruct_14019f8d0() {
             u64 off = (u64)i * 8;
             void* e = *(void**)(off + FLD<u64>(self, 0xd0));
             if (e != 0 && ((FLD<unsigned>(e, 0x10) >> 0x15) & 1) == 0) {
-                if (sub_1402c9600(e) == 0) {
+                if (TESObjectCELL_IsReferenceListLocked(e) == 0) {
                     TESDataHandler_UnloadCell_bbc80(g_pTESDataHandler, *(void**)(off + FLD<u64>(self, 0xd0)));
                     *(u64*)(off + FLD<u64>(self, 0xd0)) = 0;
                 }
@@ -215,7 +215,7 @@ void TES::Destruct_14019f8d0() {
         do {
             u64 off = (u64)i * 8;
             void* e = *(void**)(FLD<u64>(self, 0xc8) + off);
-            if (e != 0 && sub_1402c9600(e) == 0) {
+            if (e != 0 && TESObjectCELL_IsReferenceListLocked(e) == 0) {
                 TESDataHandler_UnloadCell_bbc80(g_pTESDataHandler, *(void**)(FLD<u64>(self, 0xc8) + off));
                 *(u64*)(FLD<u64>(self, 0xc8) + off) = 0;
             }

@@ -310,7 +310,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD void CullNonMarkerNodeMarkers(unsigned char flag /* src: GUESS (medium) */); // sub_1402c72b0
     SKD_METHOD void Detach(bool full);                  // sub_1402c73b0
     SKD_METHOD void ClearPortalGraph();                 // sub_1402cb090
-    SKD_METHOD void ProcessAttachedObjects();           // sub_1402be380
+    SKD_METHOD void UnloadCellMopp_be380();           // sub_1402be380
     SKD_METHOD bool GetActorInLockList(TESObjectREFR* other /* src: GUESS (medium) */); // sub_1402be800
     SKD_METHOD bhkWorld* GetbhkWorld();                 // sub_1402be9b0
     SKD_METHOD long long SetTempPublic(char on /* src: GUESS (high) */);         // sub_1402bf5c0
@@ -322,7 +322,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD bool IsPointInCellExterior(float* pos /* src: GUESS (high) */); // sub_1402c4b80
     SKD_METHOD unsigned long long GetLightingTemplateFlags(); // sub_1402c97a0
     SKD_METHOD unsigned long long GetVisibilityData();  // sub_1402cb250
-    SKD_METHOD void sub_1402cb300();                    // sub_1402cb300
+    SKD_METHOD void UpdateGrassFade();                    // sub_1402cb300
     SKD_METHOD char* GetMultiBoundNode(unsigned int* handle /* src: GUESS (high) */);          // sub_1402da8d0
     SKD_METHOD void RemoveEmittanceRef(int* key /* src: GUESS (medium) (key searched for in the lists) */);        // sub_1402d9280
     SKD_METHOD void AddEmittanceRef(unsigned* handle);         // sub_1402d94b0
@@ -414,7 +414,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD void InsertMapEntry(long long val);      // sub_1402c1800
     SKD_METHOD unsigned long Unlock_1402c1ed0();        // sub_1402c1ed0
     static SKD_METHOD unsigned char CheckShouldReset(unsigned current /* src: GUESS (low) */, unsigned base /* src: GUESS (low) */, unsigned char useAltThreshold /* src: GUESS (medium) */); // sub_1402c4080
-    SKD_METHOD bool GetAllRefsLoaded();                 // sub_1402c9600
+    SKD_METHOD bool IsReferenceListLocked_c9600();                 // sub_1402c9600
     SKD_METHOD long long ProcessLoadedStateEvents();    // sub_1402c9620
     SKD_METHOD uint32_t fk03_GetSubobjectU32Field();    // sub_1402c9700
     SKD_METHOD LOADED_CELL_DATA* AcquireRuntimeDataRef(); // sub_1402c9740

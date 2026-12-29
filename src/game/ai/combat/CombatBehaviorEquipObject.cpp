@@ -100,7 +100,7 @@ struct Struct_14088cff0_cache {
 extern "C" void ActorEquipManager_EquipObject_dc310(void* param_1, long long param_2, long long param_3, long long param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
 extern "C" void ActorEquipManager_UnequipSlot(void* self, Actor* actor, BGSEquipSlot* x, bool flag);  // 1406dce50
 extern "C" bool CombatInventoryItemDataMap_GetCount_247e0(char* a1, void* a2);  // 1408247e0
-extern "C" void sub_1408728f0(char* a1, char* a2);
+extern "C" void CombatBehaviorAccessors_Fail(char* a1, char* a2);  // 1408728f0
 extern "C" char CombatBehaviorEquipContext_EquipItem(char* a1);  // 14088ce20
 extern "C" void* DAT_1431a42f8;
 extern "C" TESObjectWEAP* DAT_1431df2c0;
@@ -232,7 +232,7 @@ void CombatBehaviorEquipObject::Enter() {
                     }
                     unsigned int count = found ? foundValue : 0xFFFFFFFFu;  // src: GUESS (low)
                     if (count <= 1) {
-                        sub_1408728f0((char*)node, (char*)table);
+                        CombatBehaviorAccessors_Fail((char*)node, (char*)table);
                     } else {
                         ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, (long long)actor, (long long)item, 0, 1, (long long)equipCtx, 1, 0, 1, 0);
                     }

@@ -46,7 +46,7 @@ extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" BSDirectInputManager* DAT_1432309d0;
 extern "C" char DAT_14190f2a0[];
 extern "C" char DAT_141a40330[];
-extern "C" void sub_140cfb3f0(void* a1, unsigned int ch);
+extern "C" void BSInputEventQueue_EnqueueCharEvent(void* a1, unsigned int ch);  // 140cfb3f0
 extern "C" void* DAT_14325a7d8;
 extern "C" unsigned char DAT_143276710[];
 namespace {
@@ -156,7 +156,7 @@ void BSWin32KeyboardDevice::Poll(float timeDelta /* src: GUESS (high) */) {
                 }
             }
             if (chr) {
-                sub_140cfb3f0(BSInputEventQueue_pInstance, chr);
+                BSInputEventQueue_EnqueueCharEvent(BSInputEventQueue_pInstance, chr);
             } else if (vscan) {
                 char leftShift = ((Struct_140e127c0_this*)this)->unk292;
                 char rightShift = ((Struct_140e127c0_this*)this)->unk29E;
@@ -180,7 +180,7 @@ void BSWin32KeyboardDevice::Poll(float timeDelta /* src: GUESS (high) */) {
                 if (ToUnicode(vscan, keyCode, g_BSWin32KeyboardDevice_Poll_data, (LPWSTR)&pwszBuff, 2, 0) == 1) {
                     chr = (unsigned short)pwszBuff;
                     if ((unsigned short)pwszBuff)
-                        sub_140cfb3f0(BSInputEventQueue_pInstance, chr);
+                        BSInputEventQueue_EnqueueCharEvent(BSInputEventQueue_pInstance, chr);
                 }
             }
         }

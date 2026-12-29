@@ -32,7 +32,7 @@ extern "C" void UI_ProcessMessages(void* self);  // 141169d20
 extern "C" void UI_AdvanceMenus(void* self);  // 14116aa10
 extern "C" char* sub_140992740(void);
 struct Struct_141169d20;
-extern "C" UIMessageQueueNode* sub_1409928f0(void* p);
+extern "C" UIMessageQueueNode* Console_ProcessConsoleCommandQueue(void* p);  // 1409928f0
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* lookupKey);  // 141169530
 extern "C" void* ButtonEvent_Init(ButtonEvent* self, int a2, int a3, float a4, float a5);  // 140cfb060
 struct IUIMessageData;
@@ -63,7 +63,7 @@ extern "C" Struct_140352f10* sub_14095f9d0(Struct_14095f9d0_self* self /* src: G
     UI_ProcessMessages(UI_pInstance);
     UI_AdvanceMenus(UI_pInstance);
     Struct_140992a70* handle = (Struct_140992a70*)sub_140992740();  // src: GUESS (low)
-    sub_1409928f0(handle);
+    Console_ProcessConsoleCommandQueue(handle);
     Struct_141169070* target = (Struct_141169070*)UI_pInstance;  // src: GUESS (medium)
     if ((unsigned)((UI*)UI_pInstance)->numPausesGame == 0) {
         if (!UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->faderMenu)) {

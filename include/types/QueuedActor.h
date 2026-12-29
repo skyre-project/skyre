@@ -62,7 +62,7 @@ struct QueuedActor : public QueuedReference {
     void* queuedHelmet;                       // 2E8  // src: GUESS (confidence: medium) (filled by QueueBipedParts and given to QueuedHelmet::PostProcess)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD QueuedActor* sub_140198630(unsigned* ahRef /* name src: FO4_PDB */, unsigned aePriority /* name src: FO4_PDB */); // sub_140198630
+    SKD_METHOD QueuedActor* ctor(unsigned* ahRef /* name src: FO4_PDB */, unsigned aePriority /* name src: FO4_PDB */); // sub_140198630
     SKD_METHOD char ProcessQueuedUpdate();              // sub_140198680
     SKD_METHOD void ProcessHandleTarget();              // sub_1401987a0
     SKD_METHOD void QueueAdditionalAnimations(void* eventContext /* src: GUESS (low) */, Struct_140198870* eventHolder /* src: GUESS (low) */); // sub_140198870

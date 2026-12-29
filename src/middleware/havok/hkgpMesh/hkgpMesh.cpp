@@ -140,9 +140,9 @@ int hkgpMesh::countParts() {
     return max_val + 1;
 }
 
-// sub_141146130  name: hkgpMesh::SetLinkedListField54  // src: GUESS (confidence: low) (loops over singly-linked list at +0x18, writes a2 to each node's +0x54; owner class unknown)
+// sub_141146130  name: hkgpMesh::setVerticesTag  // src: COMMUNITY (CrashLogger; the code agrees: writes the tag to every element of the mesh list)
 // Sets field +0x54 on every node in the singly-linked list rooted at +0x18.
-void hkgpMesh::SetLinkedListField54(uint32_t a2) {
+void hkgpMesh::setVerticesTag_46130(uint32_t a2) {
     SKD_FN(141146130);
     Struct_141146130_a1* a1 = (Struct_141146130_a1*)this;
     for (Struct_141146130_p* p = a1->unk18; p; p = p->unk00)

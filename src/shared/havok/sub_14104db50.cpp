@@ -1,4 +1,4 @@
-// name: bhkRefObject::UpdateMaskedFlagsFromQuery  // src: GUESS (confidence: low) (masks a 0x2c flag word with 0x7f, conditionally writes it back via refcounted object, returns masked)
+// name: bhkNiCollisionObject::ReplaceCollisionLayerIfMatching  // src: COMMUNITY (CrashLogger; the code agrees: replaces collision layer only when it matches the given one)
 // Looks up a 0x2c-offset flag word via a2's keys, updates it through sub_141047b20, then calls sub_141047ba0.
 #include "types/HavokCollidableRecord.h"
 #include "types/bhkRefObject.h"

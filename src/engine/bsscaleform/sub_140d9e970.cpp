@@ -1,4 +1,4 @@
-// name: BSScaleformStringTable::GetOrInsertName  // src: GUESS (confidence: low) (hashes a name from a vfunc on the key object, probes a bucket table, inserts on miss, releases the t)
+// name: GASTextFieldCtorFunction::GetFontList::FontsVisitor::Visit  // src: COMMUNITY (CrashLogger; the code agrees: visitor adds font resource names to a string set)
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
 #include "skd_ints.h"

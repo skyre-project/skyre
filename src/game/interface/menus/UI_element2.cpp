@@ -7,9 +7,9 @@
 extern "C" char DAT_141b5ad50[];
 extern "C" char DAT_141b5c180[];
 
-// sub_14160a9a0  name: UI_element2::ClearElements  // src: GUESS (confidence: low) (resets vtable, calls vfunc[0]1 on each vector element, clears end pointer, tail-calls base cleanup)
+// sub_14160a9a0  name: UI_element2::~UI_element2  // src: COMMUNITY (CrashLogger; the code agrees: resets UI_element2 vtable, deletes children, base destructor)
 // sub_14160a9a0: UI_element2 ctor-style reset: set vtable, release vector elements via vfunc[0](1), clear end, tail-call base cleanup.
-void UI_element2::ClearElements() {
+void UI_element2::dtor() {
     SKD_FN(14160a9a0);
     UI_element2* self /* src: GUESS (high) */ = this;
     unsigned long long index = 0;  // src: GUESS (medium) loop counter over element slots
@@ -29,8 +29,8 @@ void UI_element2::ClearElements() {
     return self->Destruct();
 }
 
-// sub_14160aa20  name: UIComponent::UIComponent  // src: GUESS (confidence: low) (sets vtable at offset 0, initializes fields, calls base init with a rect; looks like a constructor)
-UI_element2* UI_element2::UIComponent() {
+// sub_14160aa20  name: UI_element2::UI_element2  // src: COMMUNITY (CrashLogger; the code agrees: constructs base and installs UI_element2 vtable)
+UI_element2* UI_element2::ctor() {
     SKD_FN(14160aa20);
     UI_element2* self /* src: GUESS (high) */ = this;
     __m128 rect = _mm_load_ps((const float*)kVec4_0_0_1_1);  // src: GUESS (medium) passed as float rect to sub_1415e7a50

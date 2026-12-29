@@ -14,12 +14,12 @@ struct Struct_140d36b90_v5 {
 static_assert(sizeof(Struct_140d36b90_v5) == 0xB8, "Struct_140d36b90_v5 layout");
 }
 
-extern "C" void sub_140d4ff00(GFxMovieRoot* a, void* b);
+extern "C" void GFxMovieRoot_RemovePrePassCharacter(GFxMovieRoot* a, void* b);  // 140d4ff00
 extern "C" void GFxASCharacter_RemoveFromOptimizedPlayList(void* a, GFxMovieRoot* b);  // 140d36b00
 
 extern "C" long long sub_140d36b90(GFxASCharacter* self, GFxMovieRoot* proot) {
     if (((self->unkE8) >> 21) & 1) {
-        sub_140d4ff00(proot, self);
+        GFxMovieRoot_RemovePrePassCharacter(proot, self);
         self->unkE8 &= 0xffdfffffu;
     }
     GFxASCharacter_RemoveFromOptimizedPlayList(self, proot);

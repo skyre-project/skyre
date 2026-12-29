@@ -73,7 +73,7 @@ extern "C" char DAT_141a405c0[];
 extern "C" unsigned char DAT_1420ce5b8;
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void*);  // 141598ef0
 extern "C" unsigned int sub_141599450(BSSystemUtility* a);
-extern "C" long long sub_140cfb460(void* a, int b, int c);
+extern "C" long long BSInputEventQueue_EnqueueMouseMoveEvent(void* a, int b, int c);  // 140cfb460
 extern "C" void BSInputDevice_SetButtonState(BSInputDevice* self, int idx, float f, bool a, bool b);  // 140d6f410
 extern "C" void* DAT_14325a7d8;
 namespace {
@@ -200,7 +200,7 @@ void BSWin32MouseDevice::Poll(float timeDelta /* src: GUESS (high) */) {
     g_pBSDirectInputManager->GetDeviceState(this->dInputDevice, 0x14, this->dInputNextState);
     unsigned buttonBits /* src: GUESS (low) */ = *(unsigned*)this->dInputNextState;
     if (buttonBits || ((Struct_140e13130_this*)this)->unk98 || *(unsigned*)this->dInputPrevState || ((Struct_140e13130_this*)this)->unk84)
-        sub_140cfb460(BSInputEventQueue_pInstance, buttonBits, ((Struct_140e13130_this*)this)->unk98);
+        BSInputEventQueue_EnqueueMouseMoveEvent(BSInputEventQueue_pInstance, buttonBits, ((Struct_140e13130_this*)this)->unk98);
     int slotBase /* src: GUESS (low) */ = 0;
     char* cursor /* src: GUESS (low) */ = (char*)((Struct_140e13130_this*)this)->unk8C;
     for (int i = 0; i < 8; ++i) {

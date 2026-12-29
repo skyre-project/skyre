@@ -1,4 +1,4 @@
-// name: BSGraphics_InitPointerArrayObject  // src: GUESS (confidence: low) (initializes two fields and a flag, pre-grows array at +0x18 to 8, returns self)
+// name: InitReflectionsRayTracingHelper  // src: COMMUNITY (CrashLogger; the code agrees: constructor storing reflections raytracing and debug spec mask shaders)
 // sub_141541850 -- init of an object holding (a2,a3), a flag copied from DAT_1420d86b0, and a pointer array at +0x18
 // whose capacity is pre-grown to 8 entries.
 #include "types/BSImagespaceShaderReflectionsDebugSpecMask.h"

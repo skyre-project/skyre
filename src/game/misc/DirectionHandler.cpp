@@ -13,7 +13,7 @@ struct DirectionHandler;
 extern "C" char DAT_1418f02e0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" UserEvents* DAT_1432048d0;
-extern "C" bool sub_1409623d0(DirectionHandler* a1, float a2);
+extern "C" bool DirectionHandler_UpdateRepeat(DirectionHandler* a1, float a2);  // 1409623d0
 extern "C" void QueueKeyEvent_61f70(DirectionHandler* a1, int a2, int a3);  // 140961f70
 namespace {
 typedef void* (*GetFn)(void*);
@@ -95,7 +95,7 @@ bool DirectionHandler::ProcessDirectionalButtonEvent(ButtonEvent* event__p /* sr
             this->nextRepeat = this->menuKeyRepeatLong;
             this->currentRepeatCount = 0;
         } else if (val != 0.0f && event->heldDownSecs >= 0.0f && (char)this->repeatEnabled != 0) {
-            if (sub_1409623d0(this, event->heldDownSecs)) {
+            if (DirectionHandler_UpdateRepeat(this, event->heldDownSecs)) {
                 state = 5;
             }
         } else if (val == 0.0f && !(event->heldDownSecs < 0.0f)) {
@@ -202,9 +202,9 @@ bool DirectionHandler::ProcessThumbstick_140960fc0(void* ev__p) {
     return false;
 }
 
-// sub_1409623d0  name: DirectionHandler::UpdateThreshold  // src: GUESS (confidence: low) (compares a2 to +0x10, lerps interval by clamped ratio of two counters, returns true when elapsed)
+// sub_1409623d0  name: DirectionHandler::UpdateRepeat  // src: COMMUNITY (CrashLogger; the code agrees: returns true when held time passes next repeat)
 // sub_1409623d0: updates timer threshold at +0x10 by lerping between +0x18 and +0x14 based on ratio +0x20/+0x24
-bool DirectionHandler::UpdateThreshold(float value /* src: GUESS (low) */) {
+bool DirectionHandler::UpdateRepeat_623d0(float value /* src: GUESS (low) */) {
     SKD_FN(1409623d0);
     float nextRepeat = this->nextRepeat;
     if (value > nextRepeat) {

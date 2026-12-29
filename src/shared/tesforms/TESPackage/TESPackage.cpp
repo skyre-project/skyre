@@ -2043,9 +2043,9 @@ void TESPackage::SetLifeStateFlagBit(bool set) {
         *flags &= ~0x4000u;
 }
 
-// sub_140497710  name: TESPackage::GetTypedObjectFlagByte  // src: GUESS (confidence: low) (checks type byte at +0x24 against 0x0F/0x1C, then returns byte at +0x21 of pointer at +0x30)
+// sub_140497710  name: TESPackage::GetDialogueDoNotControlTarget  // src: COMMUNITY (CrashLogger; the code agrees: returns dialogue package data byte, checked when ending dialogue)
 // sub_140497710: returns byte at *(self + 0x30) + 0x21 when type byte at +0x24 is 0x0F or 0x1C.
-uint8_t TESPackage::GetTypedObjectFlagByte() {
+uint8_t TESPackage::GetDialogueDoNotControlTarget_97710() {
     SKD_FN(140497710);
     uint8_t type = static_cast<uint8_t>((const char)this->packData.packType);
     if (type == 0x0F || type == 0x1C) {

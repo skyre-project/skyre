@@ -1,4 +1,4 @@
-// name: BSCullingProcess::ProcessSubState  // src: GUESS (confidence: low) (thin wrapper forwarding +0x128 sub-state and camera to sub_140fee650; called from BSCullingProcess::)
+// name: BSGeometryListCullingProcess::SubmitCollectedGeometry  // src: COMMUNITY (CrashLogger; the code agrees: submits the culling process's collected object array)
 // sub_140ff5c90: forwards to sub_140fee650(a2, a1+0x128, *(a2+0x18), true, a3).
 #include "types/NiCamera.h"
 #include "types/BSGeometryListCullingProcess.h"

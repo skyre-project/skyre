@@ -22,7 +22,7 @@ extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* self, unsig
 extern "C" void BSGraphics_State_SetShaderResourceSlot(BSGraphics__State* self, unsigned int a, void* b);  // 14100f720
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char flag);  // 141010de0
-extern "C" int sub_141015790();
+extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" int crt_strcmp(const char* lhs /* src: GUESS (low) */, const char* rhs /* src: GUESS (low) */);  // 1415a990c
 extern "C" __declspec(dllimport) int atoi(const char*);
 
@@ -36,7 +36,7 @@ extern "C" char sub_141540540(Struct_141540300* ctx /* src: GUESS (low) */, int 
     gridSizeX = atoi(macros[1]);
     sub_1415409a0(ctx, gridIndex, groupId, useAltScale);
     BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, gridIndex);
-    int cellCount = sub_141015790();  // src: GUESS (low)
+    int cellCount = GetDepthStencilTarget_MAIN();  // src: GUESS (low)
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 1, cellCount);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 0);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 1, 0, 0);

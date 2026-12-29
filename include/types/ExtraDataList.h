@@ -128,7 +128,7 @@ struct ExtraDataList {
     SKD_METHOD void SetCellHfCollision(long long* payload /* src: GUESS (medium) (new value stored into node+0x18) */); // sub_14016f200
     SKD_METHOD void SetCanTalkToPlayer(char isTalkAllowed /* src: GUESS (medium) */);        // sub_1401701c0
     SKD_METHOD long long AddFactionChangesExtra();      // sub_140170f10
-    SKD_METHOD void SetExtra5BValue(TESFaction* val /* src: GUESS (medium) */); // sub_140171180
+    SKD_METHOD void SetCrimeFaction_71180(TESFaction* val /* src: GUESS (medium) */); // sub_140171180
     SKD_METHOD bool IsIgnoredBySandbox();               // sub_140171b40
     SKD_METHOD void SetInteraction(void** valuePtr /* src: GUESS (medium) */);     // sub_1401739a0
     SKD_METHOD void SetItemDropper(TESObjectREFR* refr /* src: GUESS (medium) */); // sub_140166140

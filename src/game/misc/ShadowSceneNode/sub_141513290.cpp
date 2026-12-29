@@ -103,7 +103,7 @@ extern "C" void BSTArray_void_push_back_124e0(char* self, void* v);  // 1415124e
 extern "C" void BSLight_AddObject(long long* self, long long* a, BSParabolicCullingProcess* b, char c);  // 141576390
 extern "C" void BSLight_AddObjectCullVis(BSLight* self, long long* a, long long* b, char c);  // 141576490
 extern "C" void BSLight_AddAffectedGeometry(BSLight* self);  // 141577100
-extern "C" void sub_141577170(BSLight* self);
+extern "C" void BSLight_RemoveStaleGeometry(BSLight* self);  // 141577170
 extern "C" void* BSParabolicCullingProcess_ctor(char* self, void*);  // 1415868e0
 extern "C" void sub_141586c90(BSParabolicCullingProcess* self, char* a, float p3, char flag);
 
@@ -488,6 +488,6 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
 
     unsigned char res = bsLight->IsShadowLight();
     if (!res)
-        sub_141577170(bsLight);
+        BSLight_RemoveStaleGeometry(bsLight);
     return res;
 }

@@ -18,7 +18,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" AnimationClipDataSingleton* AnimationClipDataSingleton_ctor(AnimationClipDataSingleton* a1);  // 14053ebf0
 extern "C" char* AnimationSetDataSingleton_ctor(void* a1);  // 140542d30
 extern "C" long long BGSFootIkRaycastInterfaceDB_ctor_4a6e0();  // 14054a6e0
-extern "C" BGSGamebryoSequenceGeneratorHolderSingleton* sub_14054c7e0(void* a1);
+extern "C" BGSGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGeneratorHolderSingleton_ctor(void* a1);  // 14054c7e0
 extern "C" char* sub_14054f690(void* a1);
 extern "C" BSLimbIKModifierUtility* BSLimbIKModifierUtility_ctor(void* a1);  // 140552760
 extern "C" void hkbRagdollDriver_setPhysicsToAnimationScale(float a1);  // 140ac8fe0
@@ -131,7 +131,7 @@ extern "C" void sub_1405498e0() {
 
     Opaque_1405498e0_cachedObjA* cachedObjA = (Opaque_1405498e0_cachedObjA*)(g_pBGSGamebryoSequenceGeneratorHolderSingleton);  // src: GUESS (low) cached factory object
     if (!cachedObjA) {
-        cachedObjA = (Opaque_1405498e0_cachedObjA*)(sub_14054c7e0(g_BGSGamebryoSequenceGeneratorHolderSingleton));
+        cachedObjA = (Opaque_1405498e0_cachedObjA*)(BGSGamebryoSequenceGeneratorHolderSingleton_ctor(g_BGSGamebryoSequenceGeneratorHolderSingleton));
         g_pBGSGamebryoSequenceGeneratorHolderSingleton = cachedObjA;
     }
     IGamebryoSequenceGeneratorHolderSingleton_pInstance = cachedObjA;

@@ -11,7 +11,7 @@ struct UIImageTextureSlot;
 extern "C" void* std_vector_void_Reallocate_insert_2cb60(void* vec, void* pos, void* val);  // 14012cb60
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long sub_14160a660(void* p, UIImageTextureSlot* a2);
-extern "C" void* sub_14160a6e0(void* self);
+extern "C" void* UI_image2_ctor(void* self);  // 14160a6e0
 extern "C" void sub_1415e76a0(void* self, float* rect);
 
 extern "C" void* vtbl_141b5acd8[];
@@ -70,7 +70,7 @@ struct UI_image2 {
     static void operator delete(void*) noexcept {}
 
     __forceinline UI_image2() {
-        sub_14160a6e0(this);
+        UI_image2_ctor(this);
     }
 };
 

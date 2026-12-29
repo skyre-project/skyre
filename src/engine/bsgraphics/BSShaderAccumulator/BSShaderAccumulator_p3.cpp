@@ -98,8 +98,8 @@ extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 141
 extern "C" void BSGraphics_Renderer_ClearDepthStencil(void* self, unsigned int mode);  // 14100a530
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* self, int v, int mode, int flag, char flush);  // 141015670
-extern "C" int sub_141015790(void* self);
-extern "C" void sub_14151ff00(BSShaderAccumulator* self, unsigned int flags);
+extern "C" int GetDepthStencilTarget_MAIN(void* self);  // 141015790
+extern "C" void BSShaderAccumulator_RenderDecalPassesAlt(BSShaderAccumulator* self, unsigned int flags);  // 14151ff00
 struct BSGraphics__State;
 extern "C" void BSGraphics_UpdateCameraProjection();  // 1415377f0
 extern "C" void BSGraphics_RefreshCameraViewport();  // 141537950
@@ -154,7 +154,7 @@ extern "C" void BSGraphics_UpdatePerFrameConstants(char* a, unsigned b);  // 141
 extern "C" unsigned int sub_141010600(char* a, char b);
 extern "C" void sub_1415606f0();
 extern "C" __int64 BSBatchRenderer_EndPass(int);  // 1415608d0
-extern "C" void sub_14155dec0(Struct_14155dec0* self);
+extern "C" void BSBatchRenderer_ClearGeometryGroupPasses(Struct_14155dec0* self);
 extern "C" float BSBatchRenderer_GetNextAlphaDepth(BSBatchRenderer*, float*, float);  // 1415617f0
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_141b5be28;
@@ -219,8 +219,8 @@ extern "C" char sub_14155fc90(void* p, int* a, int* b, long long* r);
 extern "C" char sub_1415602b0(void* p, int* a, int* b, long long* r);
 extern "C" char sub_14155ff40(void* p, int* a, int* b, long long* r, unsigned int a5);
 
-// sub_14151ee60  name: BSGraphics_ApplyStateAndQuery  // src: GUESS (confidence: low) (thin wrapper calling two helpers with identical args, returning the second result)
-long long BSShaderAccumulator::sub_14151ee60(unsigned int value /* src: GUESS (low) */) {
+// sub_14151ee60  name: BSShaderAccumulator::FinishAccumulatingDefaultMode  // src: COMMUNITY (CrashLogger; the code agrees: renderBatches then post composite; default finish-accumulating table entry)
+long long BSShaderAccumulator::FinishAccumulatingDefaultMode(unsigned int value /* src: GUESS (low) */) {
     SKD_FN(14151ee60);
     this->RenderBatches(value);
     return this->RenderPostComposite(value);
@@ -276,7 +276,7 @@ void BSShaderAccumulator::RenderBatches(unsigned int renderFlags /* src: GUESS (
     this->RenderDecalGroups(renderFlags);
 
     SetAlphaBlendState(0xB);
-    sub_14151ff00(this, renderFlags);
+    BSShaderAccumulator_RenderDecalPassesAlt(this, renderFlags);
 
     unsigned int flags /* src: GUESS (medium) */ = g_BSGraphics_RenderLocalMap_pStateCache;
     if (g_BSGraphics_Renderer_Init_07b70_index_3 != 0) {
@@ -291,7 +291,7 @@ void BSShaderAccumulator::RenderBatches(unsigned int renderFlags /* src: GUESS (
     }
 
     if ((signed char)renderFlags < 0 && BSImagespaceShader_ContainsValueInRange(this->batchRenderer, 0x5C000071, 0x5C006071)) {
-        int idx /* src: GUESS (medium) */ = sub_141015790(BSGraphics_gRenderTargetManager);
+        int idx /* src: GUESS (medium) */ = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
         void* dev /* src: GUESS (medium) */ = BSGraphics_pContext;
         Opaque_14151ef40_arg2* copyDest /* src: GUESS (medium) */ = (Opaque_14151ef40_arg2*)g_BSShaderAccumulator_RenderBatches_1ef40_ptr;
         Opaque_14151ef40_arg3* copySource /* src: GUESS (medium) */ = (Opaque_14151ef40_arg3*)((Struct_14151ef40_RaceSexMenu_spFaceTintTexture_el*)((Struct_14151ef40_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk2018)[(long long)idx].unk00;
@@ -322,7 +322,7 @@ void BSShaderAccumulator::RenderBatches(unsigned int renderFlags /* src: GUESS (
         BSGraphics_Renderer_ApplyState((long long)BSGraphics_gRenderer, 1);
         sub_14153a6b0();
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 1, 3, 1);
-        int ds /* src: GUESS (medium) */ = sub_141015790(BSGraphics_gRenderTargetManager);
+        int ds /* src: GUESS (medium) */ = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
         BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, ds, 3, 0, 0);
         if (g_BSGraphics_RenderLocalMap_index != 1) {
             g_BSGraphics_RenderLocalMap_index = 1;
@@ -363,7 +363,7 @@ long long BSShaderAccumulator::RenderPostComposite(unsigned passFlags /* src: GU
         SetRenderTarget(0, 1);
     }
     SetRenderTarget(1, kNoTarget);
-    if (g_TESWaterSystem_UpdateWaterSystem_int) BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, sub_141015790(BSGraphics_gRenderTargetManager), 5, 0, 0);
+    if (g_TESWaterSystem_UpdateWaterSystem_int) BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager), 5, 0, 0);
     ((BSGraphics__State*)g_BSGraphics_ShadowSampleSet)->SetCameraData(this->camera, passFlags);
 
     SetAlphaBlendWriteMode(0);
@@ -473,7 +473,7 @@ void BSShaderAccumulator::RenderBatches_14151fb80(int renderFlags /* src: GUESS 
                 this->batchRenderer->RenderAlphaGroup(direction, closestPointBias, minDepth, renderFlags);
                 depth = BSBatchRenderer_GetNextAlphaDepth(this->batchRenderer, direction, closestPointBias);
             } else {
-                sub_14155dec0((Struct_14155dec0*)this->batchRenderer->alphaGroup);
+                BSBatchRenderer_ClearGeometryGroupPasses((Struct_14155dec0*)this->batchRenderer->alphaGroup);
                 done = true;
             }
         }
@@ -551,9 +551,9 @@ void BSShaderAccumulator::RenderDecalGroups(unsigned int flags /* src: GUESS (lo
     }
 }
 
-// sub_14151ff00  name: BSShaderAccumulator::RenderDecalPass  // src: GUESS (confidence: low) (early-outs on drawDecals/unk12D, updates global render-state flags, draws batch group 4, called from)
+// sub_14151ff00  name: BSShaderAccumulator::RenderDecalPassesAlt  // src: COMMUNITY (CrashLogger; the code agrees: renders decal group when drawDecals or blended decals set)
 // sub_14151ff00: updates render-state flag globals from a2 bits and calls into the state object at +0x130.
-void BSShaderAccumulator::RenderDecalPass(unsigned int flags /* src: GUESS (medium) */) {
+void BSShaderAccumulator::RenderDecalPassesAlt_1ff00(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14151ff00);
     unsigned int globalFlags;  // src: GUESS (medium)
     if (!this->drawDecals && !this->drawBlendedDecals)
@@ -644,7 +644,7 @@ void BSShaderAccumulator::RenderBatchPass(unsigned renderFlags /* src: GUESS (me
     SetAlphaBlendWriteMode(10);
     this->RenderDecalGroups(renderFlags);
     SetAlphaBlendWriteMode(11);
-    sub_14151ff00(this, renderFlags);
+    BSShaderAccumulator_RenderDecalPassesAlt(this, renderFlags);
     SetAlphaBlendWriteMode(1);
     sub_1415617d0((char*)this->batchRenderer, (char*)this->camera, this->sortByClosestPoint);
     if (g_TESWaterSystem_UpdateWaterSystem_int == 2) this->RenderBatches_14151fb80(renderFlags | 4);
@@ -681,9 +681,9 @@ void BSShaderAccumulator::RenderBatchPass(unsigned renderFlags /* src: GUESS (me
     sub_14155ee00(this->batchRenderer);
 }
 
-// sub_1415206a0  name: BSShaderAccumulator::EmitRenderState  // src: GUESS (confidence: low) (Operates on accumulator's batchRenderer state entries under flag masks, calling state-set and camera)
+// sub_1415206a0  name: BSShaderAccumulator::FinishAccumulatingSharedModes  // src: COMMUNITY (CrashLogger; the code agrees: one handler installed for six consecutive finish-accumulating modes)
 // sub_1415206a0: conditional text/flag emission on the object at a1 (size 386).
-void BSShaderAccumulator::EmitRenderState(unsigned int flags /* src: GUESS (medium) */) {
+void BSShaderAccumulator::FinishAccumulatingSharedModes_206a0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1415206a0);
     unsigned char emitFlag;  // src: GUESS (medium) set when the 0x22 mask test passes
     Struct_14155dec0* renderState;  // src: GUESS (low) batchRenderer+0xE8 entry
@@ -730,7 +730,7 @@ void BSShaderAccumulator::EmitRenderState(unsigned int flags /* src: GUESS (medi
                     }
                 }
             }
-            sub_14151ff00(this, flags);
+            BSShaderAccumulator_RenderDecalPassesAlt(this, flags);
         }
         if (emitFlag)
             ((void (*)(void*))BSGraphics_RefreshCameraViewport)(renderState);
@@ -768,9 +768,9 @@ __int64 BSShaderAccumulator::RenderGeometryGroups(unsigned int renderFlags /* sr
     return dispatchResult;  // src: GUESS (low)
 }
 
-// sub_141520900  name: BSShaderAccumulator::FlushBatchRenderer  // src: GUESS (confidence: low) (guarded dispatch on camera and batchRenderer+0xE0 flag, tail-calls two render helpers)
+// sub_141520900  name: FinishAccumulatingMode28_PrecipitationOcclusionMap  // src: COMMUNITY (CrashLogger; the code agrees: installed at finish-accumulating index 28; renders batch group 14)
 // sub_141520900: guarded dispatch on a1->+0x130->+0xE0 flag bit, tail-calls sub_14155df50 or sub_141521190
-long long BSShaderAccumulator::FlushBatchRenderer(int arg /* src: GUESS (low) */) {
+long long BSShaderAccumulator::FinishAccumulatingMode28_PrecipitationOcclusionMap_20900(int arg /* src: GUESS (low) */) {
     SKD_FN(141520900);
     BSBatchRenderer* result;  // src: GUESS (medium)
     if (this->camera) {
@@ -827,7 +827,7 @@ char BSShaderAccumulator::RenderBatches_141520a10(NiCamera* cameraValue /* src: 
         }
     }
 
-    sub_14155dec0((Struct_14155dec0*)this->batchRenderer->geometryGroups[6]);
+    BSBatchRenderer_ClearGeometryGroupPasses((Struct_14155dec0*)this->batchRenderer->geometryGroups[6]);
 
     Struct_141520a10_firstBatch* secondBatch = (Struct_141520a10_firstBatch*)this->batchRenderer->geometryGroups[5];  // src: GUESS (medium)
     if (secondBatch->unk24 > 0) {
@@ -941,6 +941,6 @@ long long BSShaderAccumulator::RenderBatchGroup(int dataA /* src: GUESS (low) */
         } while (again);
     }
     if (slot)
-        sub_14155dec0((Struct_14155dec0*)slot);
+        BSBatchRenderer_ClearGeometryGroupPasses((Struct_14155dec0*)slot);
     return BSBatchRenderer_EndPass(0);
 }

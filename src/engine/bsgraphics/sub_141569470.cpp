@@ -1,4 +1,4 @@
-// name: BSGraphics_ProcessPendingEntries  // src: GUESS (confidence: low) (walks array backwards, updates entries with flag at +0x46 then removes them via memmove-like helper)
+// name: BSShaderPropertyLightData::PopLightListFence  // src: COMMUNITY (CrashLogger; the code agrees: removes entries after fence index, resets fence to -1)
 #include "types/BSTriShape.h"
 
 namespace {

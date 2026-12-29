@@ -116,7 +116,7 @@ extern "C" unsigned int scePad_FindHandle(unsigned int a1, char** out, bool b); 
 extern "C" void crt_libpadGetMotionFilter(unsigned int a1, char* out);  // 140ea4b80
 extern "C" unsigned int GetGlobal_a5f30();  // 140ea5f30
 extern "C" void libpadGiantUnlock();  // 140ea4a30
-extern "C" unsigned int sub_140ea4bb0(char* a);
+extern "C" unsigned int crt_libpadResetAccl(char* a);  // 140ea4bb0
 extern "C" unsigned int sub_140ea4bc0(char* a);
 extern "C" unsigned int sub_140ea4bd0(char* a);
 
@@ -163,7 +163,7 @@ extern "C" unsigned int sub_140e7b860(unsigned int a1, Struct_140e7b860_a2* obje
                     object->unk30 = s->unk5C;
                 } else {
                     sub_140ea4bd0((char*)&object->unk0C);
-                    sub_140ea4bb0((char*)&object->unk1C);
+                    crt_libpadResetAccl((char*)&object->unk1C);
                     sub_140ea4bc0((char*)&object->unk28);
                 }
                 copy = (Struct_140e7b860_v7*)v16;

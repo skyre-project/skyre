@@ -1,4 +1,4 @@
-// name: GetIndexedFloatConstant  // src: GUESS (confidence: low) (switch maps indices 0-4 to five global floats, default returns 0.0f)
+// name: LockpickingMenu::GetSkillUsage  // src: COMMUNITY (CrashLogger; the code agrees: returns fSkillUsageLockPick setting by lock level)
 // sub_1404215f0: returns a float setting value indexed by 0..4, or 0.0f otherwise.
 #include "global_names.h"  // global names
 

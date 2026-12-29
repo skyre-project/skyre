@@ -88,7 +88,7 @@ extern "C" void MemoryManager_FreeBlock_0ba70(void* p);  // 14010ba70
 extern "C" void* sub_14153dd30(void* p, void* a);
 extern "C" void* CompositeImageSpaceEffect_ctor_3df40(void* p, void* a);  // 14153df40
 extern "C" void* sub_14153e420(void* p, void* a);
-extern "C" void* sub_14153e4a0(void* p, void* a, void* b, void* c, void* d, void* e, void* f);
+extern "C" void* BSImageSpace_Init_IBLF(void* p, void* a, void* b, void* c, void* d, void* e, void* f);  // 14153e4a0
 extern "C" void* sub_141540300(void* p, void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h);
 extern "C" void* sub_141540ac0(void* p, void* a, void* b, void* c);
 extern "C" void* sub_141540d80(void* p, void* a);
@@ -96,7 +96,7 @@ extern "C" void* sub_141540fa0(void* p, void* a);
 extern "C" void* sub_1415410e0(void* p, void* a);
 extern "C" void* sub_141541210(void* p, void* a, void* b, void* c);
 extern "C" void* sub_141541630(void* p, void* a, void* b);
-extern "C" void* sub_141541850(void* p, void* a, void* b);
+extern "C" void* InitReflectionsRayTracingHelper(void* p, void* a, void* b);  // 141541850
 extern "C" void* BSImageSpaceShaderISComposite_ctor(void* p, void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h, void* i,
                                                     void* j);
 extern "C" void* sub_1415434c0(void* p, void* a, void* b, void* c, void* d);
@@ -1334,7 +1334,7 @@ void ImageSpaceManager::InitEffects() {
     self_->unk178 = mem ? sub_14153e420(mem, Sh((char*)this, 0x68)) : nullptr;
     mem = MemoryManager_Allocate_0b9f0(0x88);
     self_->unk180 =
-        mem ? sub_14153e4a0(mem, Sh((char*)this, 0x69), Sh((char*)this, 0x77), Sh((char*)this, 0x78), Sh((char*)this, 0x79), Sh((char*)this, 0x7a), Sh((char*)this, 0x7c)) : nullptr;
+        mem ? BSImageSpace_Init_IBLF(mem, Sh((char*)this, 0x69), Sh((char*)this, 0x77), Sh((char*)this, 0x78), Sh((char*)this, 0x79), Sh((char*)this, 0x7a), Sh((char*)this, 0x7c)) : nullptr;
     mem = MemoryManager_Allocate_0b9f0(0x48);
     self_->unk188 = mem ? sub_141540300(mem, Sh((char*)this, 0x6a), Sh((char*)this, 0x6b), Sh((char*)this, 0x6c), Sh((char*)this, 0x6d), Sh((char*)this, 0x6e),
                                         Sh((char*)this, 0x6f), Sh((char*)this, 0x70), Sh((char*)this, 0x71))
@@ -1352,7 +1352,7 @@ void ImageSpaceManager::InitEffects() {
     mem = MemoryManager_Allocate_0b9f0(0x18);
     self_->unk1B8 = mem ? sub_141541630(mem, Sh((char*)this, 0x80), Sh((char*)this, 0x81)) : nullptr;
     mem = MemoryManager_Allocate_0b9f0(0x38);
-    self_->unk1C0 = mem ? sub_141541850(mem, Sh((char*)this, 0x82), Sh((char*)this, 0x83)) : nullptr;
+    self_->unk1C0 = mem ? InitReflectionsRayTracingHelper(mem, Sh((char*)this, 0x82), Sh((char*)this, 0x83)) : nullptr;
     mem = MemoryManager_Allocate_0b9f0(0x70);
     self_->unk1C8 = mem ? BSImageSpaceShaderISComposite_ctor(mem, Sh((char*)this, 0x84), Sh((char*)this, 0x85), Sh((char*)this, 0x88), Sh((char*)this, 0x8a), Sh((char*)this, 0x8b),
                                                              Sh((char*)this, 0x8c), Sh((char*)this, 0x8d), Sh((char*)this, 0x8e), Sh((char*)this, 0x8f), Sh((char*)this, 0x90))

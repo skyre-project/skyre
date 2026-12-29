@@ -324,7 +324,7 @@ extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_1433d3e90;
 extern "C" char* DAT_1433d3e80;
 extern "C" void** BSShaderAccumulator_ctor(void** p, unsigned long long param_2, unsigned long long param_3, unsigned long long param_4);  // 14151dea0
-extern "C" void sub_14151e430(BSShaderAccumulator* p, void* q, int r);
+extern "C" void BSShaderAccumulator_AccumulateSceneGraph(BSShaderAccumulator* p, void* q, int r);  // 14151e430
 struct Mat {
     __m128 r[4];
 };
@@ -588,7 +588,7 @@ void BSShadowLight::UpdateShadowSlots() {
         obj->unk148 = (*(long long*)&g_pMainShadowSceneNode);
         BSShaderAccumulator* current = (BSShaderAccumulator*)slot->unk1A8;  // src: GUESS (medium)
         if (current)
-            sub_14151e430(current, *(void**)&((Struct_g_pElem_el*)g_pElem)[(size_t)i].unk08, 0);
+            BSShaderAccumulator_AccumulateSceneGraph(current, *(void**)&((Struct_g_pElem_el*)g_pElem)[(size_t)i].unk08, 0);
     }
 }
 

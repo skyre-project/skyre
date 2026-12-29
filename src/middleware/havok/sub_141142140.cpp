@@ -19,7 +19,7 @@ constexpr int kAllMarks = -1;
 extern "C" bool hkgpMesh_setPlane_40440(GpMesh* self, const GpTriangle* triangle, clib::hkVector4f* plane, bool checkSize);  // 141140440: the plane of a triangle
 extern "C" void hkgpMesh_removeOrphanVertices(GpMesh* self);  // 141145c00: renumberVertices
 extern "C" void hkgpMesh_invalidateConvexHull(GpMesh* self);  // 141143b40: invalidateConvexHull
-extern "C" void sub_141146130(GpMesh* self, int mark);  // sets the mark of all vertices
+extern "C" void hkgpMesh_setVerticesTag(GpMesh* self, int mark);  // 141146130: sets the mark of all vertices
 
 namespace {
 __forceinline GpEdge MakeEdge(GpTriangle* triangle, int index) {
@@ -136,5 +136,5 @@ extern "C" void sub_141142140(GpMesh* self, const Tolerances* tolerances) {
     } while (isChanged);
     hkgpMesh_removeOrphanVertices(self);
     hkgpMesh_invalidateConvexHull(self);
-    sub_141146130(self, kAllMarks);
+    hkgpMesh_setVerticesTag(self, kAllMarks);
 }

@@ -2216,7 +2216,7 @@ extern "C" unsigned DAT_143255344;
 extern "C" void sub_14086ff60(void* p, BGSSaveGameBuffer* q);
 extern "C" long long CombatBehavior_StartChildThread(char* a1, Struct_14086d870* a2, unsigned int a3, char a4);
 extern "C" int ConditionalChildSelector_SelectChild(void* a1, char* a2, int a3);  // 140870110
-extern "C" void sub_1408728f0(char* a1, char* a2);
+extern "C" void CombatBehaviorAccessors_Fail(char* a1, char* a2);  // 1408728f0
 extern "C" void CombatBehaviorFallbackSelector_Enter(char* a);  // 1408b0010
 namespace {
 struct RefGuard_1408b2aa0 {
@@ -6473,7 +6473,7 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorDynamicSelector(Comb
         if (state == 2) {
             unsigned int idx = entry->unk10;  // src: GUESS (medium)
             if (idx == 0xFFFFFFFFu) {
-                sub_1408728f0((char*)ctx, (char*)(uintptr_t)state);
+                CombatBehaviorAccessors_Fail((char*)ctx, (char*)(uintptr_t)state);
                 return;
             }
             CombatBehavior_StartChildThread((char*)entry, target, idx, 1);
@@ -6918,7 +6918,7 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorCastImmediateSpell(C
                 *(int*)&state->unk04 = 0x3e800000;  // reset timer to 0.25f
             }
         } else {
-            ((void (*)(unsigned int tlsSlot /* src: GUESS (low) */, char* component /* src: GUESS (low) */))sub_1408728f0)(g_tls_index, (char*)component);
+            ((void (*)(unsigned int tlsSlot /* src: GUESS (low) */, char* component /* src: GUESS (low) */))CombatBehaviorAccessors_Fail)(g_tls_index, (char*)component);
         }
     }
 }

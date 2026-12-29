@@ -1,4 +1,4 @@
-// name: ExtraDataHolder::ExtraDataHolder  // src: GUESS (confidence: low) (sets vtable, zeroes fields, constructs BaseExtraList at +0x40; class unknown)
+// name: Inventory3DManager::Inventory3DManager  // src: COMMUNITY (CrashLogger; the code agrees: sets Inventory3DManager vtable, singleton and member defaults)
 #include "types/Inventory3DManager.h"
 #include "types/BaseExtraList.h"
 #include "global_names.h"  // global names

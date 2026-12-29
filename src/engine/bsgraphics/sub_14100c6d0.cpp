@@ -1,4 +1,4 @@
-// name: BSGraphics::Renderer::BindResourceDescriptor  // src: GUESS (confidence: low) (wrapper defaults index from record+0x1C, forwards record+0x18 to sub_14100c560)
+// name: BSGraphics::Renderer::MapDynamicShapeBuffer  // src: COMMUNITY (CrashLogger; the code agrees: allocates and maps dynamic buffer range for shape data)
 // sub_14100c6d0: tail-call wrapper forwarding (a3 + 0x18) and (a5 ? a5 : *(int*)(a3 + 0x1C)) to sub_14100c560
 #include "types/Struct_14100c6d0.h"
 #include "types/BSDynamicTriShape.h"

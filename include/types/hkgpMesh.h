@@ -36,7 +36,7 @@ struct hkgpMesh : public hkgpAbstractMesh {
     SKD_METHOD int* fetchPositions(void*** alloc /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */, int insertCount /* src: GUESS (medium) */); // sub_14112e9b0
     SKD_METHOD bool isClosedManifold();                 // sub_141140160
     SKD_METHOD int countParts();                        // sub_141140b80
-    SKD_METHOD void SetLinkedListField54(uint32_t a2);  // sub_141146130
+    SKD_METHOD void setVerticesTag_46130(uint32_t a2);  // sub_141146130
     unsigned char unk10[0x18];                // 10
     unsigned char unk28[0x8];                 // 28
     void* unk30;                              // 30

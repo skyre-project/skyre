@@ -1,4 +1,4 @@
-// name: BSLoadOrderData::~BSLoadOrderData  // src: GUESS (confidence: low) (resets vtable, frees entry array at +0xb0, releases +0x78, conditional delete of 0xC8 bytes)
+// name: LoadOrder::dtor_deleting  // src: COMMUNITY (CrashLogger; the code agrees: writes LoadOrder vtable, destroys members, frees 0xC8)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // LoadOrder-style teardown: resets vtable, frees entry array at +0xb0, releases +0x78, optional free (flags&1).
 #include "polymorphic_object.h"

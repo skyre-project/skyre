@@ -34,9 +34,9 @@ static_assert(sizeof(Struct_1408b2560_node) == 0x20, "Struct_1408b2560_node layo
 extern "C" __declspec(thread) char* tls_6a0;
 extern "C" float DAT_14324430c;
 
-extern "C" long long CombatBehavior_StartChildThread(void* a1, void* a2, unsigned int a3, char a4);
+extern "C" long long CombatBehavior_StartChildThread(void* a1, void* a2, unsigned int a3, char a4);  // 14086d870
 extern "C" int ConditionalChildSelector_SelectChild(void* a1, const CombatBehaviorTreeNode* a2, int a3);  // 140870110
-extern "C" void sub_1408728f0(void* a1, CombatBehaviorThread* a2);
+extern "C" void CombatBehaviorAccessors_Fail(void* a1, CombatBehaviorThread* a2);  // 1408728f0
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
@@ -51,7 +51,7 @@ extern "C" void sub_1408b2560(Struct_1408b2560_node* node /* src: GUESS (medium)
             // Child state 2: restart or stamp the timer
             unsigned int targetIndex = node->currentChild;  // src: GUESS (low) (target index, -1 = none)
             if (targetIndex == 0xFFFFFFFF) {
-                sub_1408728f0(threadCtx, (CombatBehaviorThread*)(uintptr_t)childState);
+                CombatBehaviorAccessors_Fail(threadCtx, (CombatBehaviorThread*)(uintptr_t)childState);
                 return;
             }
             CombatBehavior_StartChildThread(node, owner, targetIndex, 1);
