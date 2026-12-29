@@ -173,6 +173,26 @@ def note_address(t, inv):
     return "\n".join(out)
 
 
+NOTED = re.compile(r"(?m)^[ \t]*extern[ \t]+\"C\"[^\n;(){}]*?\b(\w+)[ \t]*\([^\n;{}]*\)[^\n;{}()]*;[ \t]*//[ \t]*(14[0-9a-f]{7})\b")
+
+
+def untied(text, known):
+    """{name: (address, file)}: functions declared as `extern "C" ... Name(...);  // <address>` whose name nothing ties to
+    the address. They compile, but the build can't be linked."""
+    out = {}
+    for f, t in text.items():
+        for m in NOTED.finditer(t):
+            if m.group(1) not in known and not SUB.fullmatch(m.group(1)):
+                out.setdefault(m.group(1), (m.group(2), f))
+    if out:                                                                    # some are defined under their name
+        body = re.compile(r"(?m)^(?![ \t]*(?:return|else)\b)[^\n;=(){}]*?\b(%s)[ \t]*\([^;{}]*\)[^;{}()]*\{|/alternatename:(%s)=" % (
+            ("|".join(sorted(out, key=len, reverse=True)),) * 2))
+        for t in text.values():
+            for m in body.finditer(t):
+                out.pop(m.group(1) or m.group(2), None)
+    return out
+
+
 def set_global(va, name, src):
     """name (or rename) the global DAT_<va>: the #define in include/global_names.h and all uses"""
     G = "include/global_names.h"
@@ -318,9 +338,12 @@ def main():
     stale = new.replace("\r\n", "\n") != table.replace("\r\n", "\n")
     if stale and not a.check:
         write(ALIAS, new)
+    loose = untied(text, set(inv) | {i for i, _, _ in now.values()})
+    for i, (va, f) in sorted(loose.items()):
+        print("%s: %s has no line in the table and no body; declare and call sub_%s, then run this tool" % (f, i, va))
     print("%d name(s) moved, %d file(s) %s; table %s" % (
         len(moves), changed, "to change" if a.check else "changed", ("out of step" if a.check else "rewritten") if stale else "in step"))
-    return 1 if a.check and (moves or stale) else 0
+    return 1 if loose or a.check and (moves or stale) else 0
 
 
 if __name__ == "__main__":
