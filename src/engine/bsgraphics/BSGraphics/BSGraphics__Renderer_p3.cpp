@@ -2,6 +2,7 @@
 // Layout: types/BSGraphics__Renderer.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSGraphics__Renderer.cpp.
 #include "types/BSGraphics__Renderer.h"
+#include "types/BSGraphics__RenderTargetProperties.h"
 #include "public_slots.h"
 #include "d3d11_slots.h"
 #include "types/RendererContext.h"
@@ -296,25 +297,18 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
     RECT hostRect;  // src: GUESS (medium)
     GetClientRect(*(HWND*)BSGraphics_pCurrentRenderWindow, &hostRect);
     int bottom = hostRect.bottom;  // src: GUESS (medium)
-    // splitlocal_fix: retail stack record rsp+0x40..0x4d {v19 +0x0, v20 +0xc} as ONE object (were separate locals)
-    alignas(16) unsigned char slf_v19[0x0 + 0x10];
-    using slf_v19_t0 = int[3];
-    slf_v19_t0& layoutArgs = *reinterpret_cast<slf_v19_t0*>(slf_v19 + 0x0 + 0x0);  // src: GUESS (low)
-    static_assert(sizeof(slf_v19_t0) <= 0xc, "splitlocal_fix: v19 overruns its retail slot");
-    using slf_v19_t1 = char;
-    slf_v19_t1& layoutFlag = *reinterpret_cast<slf_v19_t1*>(slf_v19 + 0x0 + 0xc);  // src: GUESS (low)
-    static_assert(sizeof(slf_v19_t1) <= 0x1, "splitlocal_fix: v20 overruns its retail slot");
-    layoutFlag = 0;
-    layoutArgs[2] = 0x1C;
+    BSGraphics__RenderTargetProperties properties;  // src: GUESS (high); the rest stays unset, as in the original
+    properties.copyable = false;
+    properties.format = 0x1C;  // DXGI_FORMAT_R8G8B8A8_UNORM
     // Fall back to default size when the host rect reports zero.
     if (!hostRect.bottom)
         bottom = g_BSGraphics_Renderer_Init_07b70_int_34;
-    layoutArgs[1] = bottom;
+    properties.height = bottom;
     int right = hostRect.right;  // src: GUESS (medium)
     if (!hostRect.right)
         right = g_BSGraphics_Renderer_Init_07b70_int_33;
-    layoutArgs[0] = right;
-    return sub_141015400(BSGraphics_gRenderTargetManager, layoutArgs);
+    properties.width = right;
+    return sub_141015400(BSGraphics_gRenderTargetManager, &properties);
 }
 
 // sub_14100ad40  name: BSGraphics::Renderer::CreateCubeMapRenderTargetSlot  // src: GUESS (confidence: medium) (called by CreateCubeMapRenderTarget; builds a texture descriptor, then six per-face views and a cube)
