@@ -27,8 +27,6 @@ struct TreeIter {
     TreeNode* ptr;
 };
 
-struct NilTag {};
-
 __forceinline void Lrotate(Tree* tree, TreeNode* where) {
     TreeNode* pnode = where->right;
     where->right = pnode->left;
@@ -72,8 +70,8 @@ extern "C" TreeIter* sub_14058e330(
     TreeIter* result, /* src: GUESS (medium) */
     bool addLeft, /* src: GUESS (medium) */
     TreeNode* where, /* src: GUESS (medium) */
-    TreeNode* newNode, /* src: GUESS (medium) */
-    NilTag) {
+    const void* value, /* src: GUESS (medium) the key and value newNode was made from; not used */
+    TreeNode* newNode /* src: GUESS (high) */) {
     // Throw if the tree is already at max_size; newNode is released first.
     if (self->mysize >= 0x38E38E38E38E38DULL) {
         DestroyStringTreeNode(self, newNode);

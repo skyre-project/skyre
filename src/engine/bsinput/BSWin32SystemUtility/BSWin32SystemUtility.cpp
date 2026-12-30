@@ -38,7 +38,6 @@ struct Struct_14159e800_appsIface {
 static_assert(sizeof(Struct_14159e800_appsIface) == 0x8, "Struct_14159e800_appsIface layout");
 }
 
-struct Opaque_14159ec40_callHandle;
 // Opaque_14159e490_flag: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14159e490_flag;
 // Opaque_14159e490_self: an object the code only passes on; src: SHAPE (class not known)
@@ -89,7 +88,7 @@ extern "C" char DAT_141b52668[];
 extern "C" char DAT_141b52688[];
 extern "C" void BSWin32SystemUtility_UpdateSteamRegionAndDlc();  // 14159e520
 extern "C" __declspec(dllimport) void* SteamAPI_RegisterCallResult(void*, void*);
-extern "C" __declspec(dllimport) void* SteamAPI_UnregisterCallResult(void*);
+extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallResult(void* callback, unsigned long long apiCall);
 namespace {
 struct CbSlot {
     void* fn;
@@ -351,7 +350,7 @@ struct SteamCallResult_14159e950 {
 
     __forceinline void Set(unsigned long long call, void* a_object, SteamHandler_14159e950 a_handler) {
         if (apiCall)
-            ((void (*)(void*, unsigned long long))(void*)&SteamAPI_UnregisterCallResult)(this, apiCall);
+            SteamAPI_UnregisterCallResult(this, apiCall);
         apiCall = call;
         object = a_object;
         handler = a_handler;
@@ -424,10 +423,10 @@ char BSWin32SystemUtility::EnumerateActiveControllers() {
 // sub_14159ec40: Steam callback-holder teardown; re-arms vtables, unregisters live callbacks, base cleanup, optional free(0x210) when a2&1.
 BSWin32SystemUtility* BSWin32SystemUtility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14159ec40);
-    Opaque_14159ec40_callHandle* callHandle = (Opaque_14159ec40_callHandle*)(this->steamcallresult_EncryptedAppTicketResponse.unk10);  // src: GUESS (medium) pending call-result handle
+    unsigned long long callHandle = (unsigned long long)this->steamcallresult_EncryptedAppTicketResponse.unk10;  // src: GUESS (medium) pending call-result handle
     *(void**)&this->steamcallresult_EncryptedAppTicketResponse = CCallResult_BSWin32SystemUtility_EncryptedAppTicketResponse_t_vftable;
     if (callHandle) {
-        SteamAPI_UnregisterCallResult(&this->steamcallresult_EncryptedAppTicketResponse);
+        SteamAPI_UnregisterCallResult(&this->steamcallresult_EncryptedAppTicketResponse, callHandle);
         this->steamcallresult_EncryptedAppTicketResponse.unk10 = 0;
     }
     if (this->steamcallback_GamepadTextInputDismissed.unk08 & 1)
