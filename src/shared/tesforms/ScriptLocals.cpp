@@ -23,7 +23,7 @@ namespace {
 // Struct_1403420d0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403420d0_src {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* actionList;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403420d0_src) == 0x18, "Struct_1403420d0_src layout");
 }
@@ -254,7 +254,7 @@ void ScriptLocals::CopyActionList(void* pCopy__p) {
     if (dest->actionList)
         ScriptLocals_ClearActionList(dest);
     if (pCopy) {
-        Struct_1403420d0* srcNode = (Struct_1403420d0*)pCopy->unk10;  // src: GUESS (medium) list head of source
+        Struct_1403420d0* srcNode = (Struct_1403420d0*)pCopy->actionList;  // src: GUESS (medium) list head of source
         if (srcNode) {
             if (srcNode->unk08 || srcNode->unk00) {
                 Struct_1403420d0* destTail = dest->actionList;  // src: GUESS (low) current dest chain position

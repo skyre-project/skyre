@@ -24,9 +24,9 @@ struct Struct_140b69bd0_a1 {
     unsigned char _pad_19[0x1];
     unsigned short unk1A;  // 1A
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float position;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    float unk30;  // 30
+    float rotation;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
     float unk40;  // 40
     unsigned char _pad_44[0xC];
@@ -63,8 +63,8 @@ extern "C" char DAT_1419ba510[];  // 16-byte constant (identity quaternion)
 
 extern "C" char* sub_140b69bd0(Struct_140b69bd0_a1* self /* src: GUESS (high) */) {
     __m128 z = _mm_setzero_ps();
-    _mm_store_ps(&self->unk20, z);
-    _mm_store_ps(&self->unk30, _mm_loadu_ps((const float*)kVec4_0_0_0_1_copy2));
+    _mm_store_ps(&self->position, z);
+    _mm_store_ps(&self->rotation, _mm_loadu_ps((const float*)kVec4_0_0_0_1_copy2));
     _mm_store_ps(&self->unk40, z);
     _mm_store_ps(&self->unk50, z);
     _mm_store_ps((float*)&self->unk60, z);

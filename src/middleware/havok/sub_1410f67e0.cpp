@@ -33,17 +33,17 @@ namespace {
 // Struct_1410f67e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f67e0_self {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x10];          // F0  src: SHAPE (embedded object: address only)
-    unsigned char unk100[0x20];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x10];         // 120  src: SHAPE (embedded object: address only)
-    unsigned char unk130[0x10];         // 130  src: SHAPE (embedded object: address only)
-    unsigned char unk140[0x10];         // 140  src: SHAPE (embedded object: address only)
-    unsigned char unk150[0x10];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk160[0x10];         // 160  src: SHAPE (embedded object: address only)
-    unsigned char unk170[0x20];         // 170  src: SHAPE (embedded object: address only)
-    unsigned char unk190[0x10];         // 190  src: SHAPE (embedded object: address only)
-    unsigned char unk1A0[0x14];         // 1A0  src: SHAPE (embedded object: address only)
-    float unk1B4;                       // 1B4
+    unsigned char flatNormal[0x10];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char offset[0x20];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x10];         // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char principalAxisX[0x10];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char principalAxisY[0x10];         // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char principalAxisZ[0x10];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char centerOfMass[0x10];         // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char principalMoments[0x20];         // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inertiaColumnY[0x10];         // 190  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inertiaColumnZ[0x14];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float surfaceArea;                       // 1B4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f67e0_self) == 0x1B8, "Struct_1410f67e0_self layout");
 }
@@ -132,8 +132,8 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
         float surface = 0.0f;
 
         for (char** tri = (char**)self->unk40; tri; tri = *(char***)tri) {
-            const __m128 scale = *(__m128*)((Struct_1410f67e0_self*)self)->unk120;
-            const __m128 offset = *(__m128*)((Struct_1410f67e0_self*)self)->unk100;
+            const __m128 scale = *(__m128*)((Struct_1410f67e0_self*)self)->scale;
+            const __m128 offset = *(__m128*)((Struct_1410f67e0_self*)self)->offset;
             __m128 t[3];
             t[0] = _mm_sub_ps(VertexPos(tri[2], scale, offset), ref);
             t[1] = _mm_sub_ps(VertexPos(tri[3], scale, offset), ref);
@@ -174,14 +174,14 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
         }
 
         const __m128 com = _mm_add_ps(_mm_mul_ps(Splat(_mm_set_ss(1.0f / (volume * 4.0f))), sum), ref);
-        *(__m128*)((Struct_1410f67e0_self*)self)->unk160 = com;
+        *(__m128*)((Struct_1410f67e0_self*)self)->centerOfMass = com;
 
         if (self->unk0D != 0) {
             float maxDist = 0.0f;
             char** tri = (char**)self->unk40;
             if (tri) {
-                const __m128 scale = *(__m128*)((Struct_1410f67e0_self*)self)->unk120;
-                const __m128 offset = *(__m128*)((Struct_1410f67e0_self*)self)->unk100;
+                const __m128 scale = *(__m128*)((Struct_1410f67e0_self*)self)->scale;
+                const __m128 offset = *(__m128*)((Struct_1410f67e0_self*)self)->offset;
                 do {
                     const __m128 triOrigin = VertexPos(tri[2], scale, offset);
                     const __m128 e2 = _mm_sub_ps(VertexPos(tri[4], scale, offset), triOrigin);
@@ -224,7 +224,7 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
             }
         }
 
-        ((Struct_1410f67e0_self*)self)->unk1B4 = surface * 0.5f;
+        ((Struct_1410f67e0_self*)self)->surfaceArea = surface * 0.5f;
         const float vol6 = volume * 0.16666667f;
         *(float*)&self->unk1B0 = vol6;
         if (vol6 > 1.1920929e-07f) {
@@ -281,23 +281,23 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
             hkMatrix3_Transpose(eigenVectors);
             hkRotation_renormalize(eigenVectors);
             *(__m128*)&self->unk180 = inertia[0];
-            *(__m128*)((Struct_1410f67e0_self*)self)->unk1A0 = inertia[2];
-            *(__m128*)((Struct_1410f67e0_self*)self)->unk190 = inertia[1];
+            *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnZ = inertia[2];
+            *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnY = inertia[1];
             hkMatrix3f_changeBasis(inertia, eigenVectors);
-            *(__m128*)((Struct_1410f67e0_self*)self)->unk170 = _mm_setr_ps(((float*)inertia)[0], ((float*)inertia)[5],
+            *(__m128*)((Struct_1410f67e0_self*)self)->principalMoments = _mm_setr_ps(((float*)inertia)[0], ((float*)inertia)[5],
                                                                            ((float*)inertia)[10], 0.0f);
             hkMatrix3_Transpose(eigenVectors);
-            *(__m128*)((Struct_1410f67e0_self*)self)->unk130 = eigenVectors[0];
-            *(__m128*)((Struct_1410f67e0_self*)self)->unk150 = eigenVectors[2];
-            *(__m128*)((Struct_1410f67e0_self*)self)->unk140 = eigenVectors[1];
+            *(__m128*)((Struct_1410f67e0_self*)self)->principalAxisX = eigenVectors[0];
+            *(__m128*)((Struct_1410f67e0_self*)self)->principalAxisZ = eigenVectors[2];
+            *(__m128*)((Struct_1410f67e0_self*)self)->principalAxisY = eigenVectors[1];
         } else {
-            hkRotation_set(((Struct_1410f67e0_self*)self)->unk130, &kVec4_0_0_0_1_copy3);
+            hkRotation_set(((Struct_1410f67e0_self*)self)->principalAxisX, &kVec4_0_0_0_1_copy3);
             self->unk1C5 = 1;
             *(int*)&self->unk1B0 = 0;
             *(__m128*)&self->unk180 = kVec4_Zero_copy2;
-            *(__m128*)((Struct_1410f67e0_self*)self)->unk190 = kVec4_Zero_copy2;
-            *(__m128*)((Struct_1410f67e0_self*)self)->unk1A0 = kVec4_Zero_copy2;
-            *(__m128*)((Struct_1410f67e0_self*)self)->unk170 = kVec4_Zero_copy2;
+            *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnY = kVec4_Zero_copy2;
+            *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnZ = kVec4_Zero_copy2;
+            *(__m128*)((Struct_1410f67e0_self*)self)->principalMoments = kVec4_Zero_copy2;
         }
         self->unk1C4 = 1;
     } else if (dim == 2) {
@@ -317,11 +317,11 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
             const __m128 y = _mm_cvtsi32_ss(_mm_setzero_ps(), v->unk24);
             const __m128 z = _mm_cvtsi32_ss(_mm_setzero_ps(), v->unk28);
             const __m128 p = _mm_unpacklo_ps(_mm_unpacklo_ps(x, z), _mm_unpacklo_ps(y, _mm_setzero_ps()));
-            *dst++ = _mm_add_ps(_mm_mul_ps(p, *(__m128*)((Struct_1410f67e0_self*)self)->unk120), *(__m128*)((Struct_1410f67e0_self*)self)->unk100);
+            *dst++ = _mm_add_ps(_mm_mul_ps(p, *(__m128*)((Struct_1410f67e0_self*)self)->scale), *(__m128*)((Struct_1410f67e0_self*)self)->offset);
         }
         long long n = pts.size - 1;
         if (n > 1) {
-            const __m128 normal = *(__m128*)((Struct_1410f67e0_self*)self)->unkF0;
+            const __m128 normal = *(__m128*)((Struct_1410f67e0_self*)self)->flatNormal;
             const __m128 v0 = pts.data[0];
             const __m128* p = pts.data + 1;
             for (long long k = n - 1; k; --k) {
@@ -337,12 +337,12 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
         }
         const float inv = 1.0f / area;
         self->unk1C4 = 1;
-        ((Struct_1410f67e0_self*)self)->unk1B4 = area * 0.5f;
+        ((Struct_1410f67e0_self*)self)->surfaceArea = area * 0.5f;
         self->unk180 = 0x3f800000;
-        *(__m128*)((Struct_1410f67e0_self*)self)->unk170 = kVec4_1_0_0_0;
+        *(__m128*)((Struct_1410f67e0_self*)self)->principalMoments = kVec4_1_0_0_0;
         const __m128 c = _mm_add_ps(_mm_mul_ps(Splat(_mm_set_ss(inv)), centroid), pts.data[0]);
         pts.size = 0;
-        *(__m128*)((Struct_1410f67e0_self*)self)->unk160 = c;
+        *(__m128*)((Struct_1410f67e0_self*)self)->centerOfMass = c;
         if (pts.capAndFlags >= 0) {
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(pts.data, (pts.capAndFlags & 0x3fffffff) << 4);
         }
@@ -351,13 +351,13 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
         self->unk1B0 = 0;
         const __m128* m = (const __m128*)GetHkTransformIdentity();
         *(__m128*)&self->unk180 = m[0];
-        *(__m128*)((Struct_1410f67e0_self*)self)->unk190 = m[1];
-        *(__m128*)((Struct_1410f67e0_self*)self)->unk1A0 = m[2];
-        *(__m128*)((Struct_1410f67e0_self*)self)->unk170 = kVec4_Zero_copy2;
-        *(__m128*)((Struct_1410f67e0_self*)self)->unk130 = ((const __m128*)hkTransformIdentity)[0];
-        *(__m128*)((Struct_1410f67e0_self*)self)->unk140 = ((const __m128*)hkTransformIdentity)[1];
-        *(__m128*)((Struct_1410f67e0_self*)self)->unk150 = ((const __m128*)hkTransformIdentity)[2];
-        *(__m128*)((Struct_1410f67e0_self*)self)->unk160 = ((const __m128*)hkTransformIdentity)[3];
+        *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnY = m[1];
+        *(__m128*)((Struct_1410f67e0_self*)self)->inertiaColumnZ = m[2];
+        *(__m128*)((Struct_1410f67e0_self*)self)->principalMoments = kVec4_Zero_copy2;
+        *(__m128*)((Struct_1410f67e0_self*)self)->principalAxisX = ((const __m128*)hkTransformIdentity)[0];
+        *(__m128*)((Struct_1410f67e0_self*)self)->principalAxisY = ((const __m128*)hkTransformIdentity)[1];
+        *(__m128*)((Struct_1410f67e0_self*)self)->principalAxisZ = ((const __m128*)hkTransformIdentity)[2];
+        *(__m128*)((Struct_1410f67e0_self*)self)->centerOfMass = ((const __m128*)hkTransformIdentity)[3];
     }
 
     return self->unk1C4 == 0;

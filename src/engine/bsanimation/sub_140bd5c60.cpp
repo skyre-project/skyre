@@ -38,13 +38,13 @@ static_assert(sizeof(Struct_140bd5c60_bucket_2) == 0x4, "Struct_140bd5c60_bucket
 namespace {
 // Struct_140bd5c60_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd5c60_bucket {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned char arrays[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned long long unk48;           // 48
+    unsigned long long next;           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd5c60_bucket) == 0x50, "Struct_140bd5c60_bucket layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140bd5c60_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd5c60_candidate {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long next;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd5c60_candidate) == 0x50, "Struct_140bd5c60_candidate layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140bd5c60_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd5c60_homeBucket {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* next;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd5c60_homeBucket) == 0x50, "Struct_140bd5c60_homeBucket layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140bd5c60_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd5c60_next {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* next;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd5c60_next) == 0x50, "Struct_140bd5c60_next layout");
 }
@@ -79,9 +79,9 @@ static_assert(sizeof(Struct_140bd5c60_next) == 0x50, "Struct_140bd5c60_next layo
 namespace {
 // Struct_140bd5c60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd5c60_node {
-    void* unk00;                        // 00
-    unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
-    char* unk48;                        // 48
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned char arrays[0x40];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* next;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd5c60_node) == 0x50, "Struct_140bd5c60_node layout");
 }
@@ -112,17 +112,17 @@ extern "C" char sub_140bd5c60(clib::BSTScatterTableBody* table /* src: GUESS (me
 
     uint32_t bucketMask = table->capacity - 1;  // src: GUESS (medium)
     Struct_140bd5c60_bucket* bucket = (Struct_140bd5c60_bucket*)(slots + 0x50ULL * (hash & bucketMask));  // src: GUESS (medium)
-    if (bucket->unk48) {
+    if (bucket->next) {
         Struct_140bd5c60_node* node = (Struct_140bd5c60_node*)bucket;  // src: GUESS (medium)
         const Opaque_140bd5c60_key* key = (Opaque_140bd5c60_key*)*keyRef;  // src: GUESS (medium)
         do {
-            if ((const void*)node->unk00 == key) {
-                char* valueDst = (char*)&node->unk08;  // src: GUESS (medium)
+            if ((const void*)node->key == key) {
+                char* valueDst = (char*)&node->arrays;  // src: GUESS (medium)
                 BSTArray_16B_CopyFrom(valueSrc, valueDst);
                 BSTArray_16B_CopyFrom(valueSrc + 0x20, valueDst + 0x20);
                 return 1;
             }
-            node = (Struct_140bd5c60_node*)node->unk48;
+            node = (Struct_140bd5c60_node*)node->next;
         } while ((char*)node != (char*)table->sentinel);
 
         Struct_140bd5c60_freeBucket* freeBucket = nullptr;  // src: GUESS (medium)
@@ -135,7 +135,7 @@ extern "C" char sub_140bd5c60(clib::BSTScatterTableBody* table /* src: GUESS (me
             probeIdx = (probeIdx - 1) & bucketMask;
             table->good = probeIdx;
             Struct_140bd5c60_candidate* candidate = (Struct_140bd5c60_candidate*)(slots + 0x50ULL * probeIdx);  // src: GUESS (medium)
-            if (candidate->unk48)
+            if (candidate->next)
                 candidate = (Struct_140bd5c60_candidate*)freeBucket;
             freeBucket = (Struct_140bd5c60_freeBucket*)candidate;
         } while (!freeBucket);
@@ -145,13 +145,13 @@ extern "C" char sub_140bd5c60(clib::BSTScatterTableBody* table /* src: GUESS (me
             goto grow_table;
 
         unsigned keyHash2;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&keyHash2, bucket->unk00);
+        BSCRC32_CRC_8Bytes(&keyHash2, bucket->key);
         Struct_140bd5c60_homeBucket* homeBucket = (Struct_140bd5c60_homeBucket*)(slots + 0x50ULL * (keyHash2 & (table->capacity - 1)));  // src: GUESS (medium)
         if ((char*)bucket == (char*)homeBucket) {
-            sub_140bd9e20(freeBucket, bucket->unk48, (void*)keyRef, valueSrc);
-            *(char**)&bucket->unk48 = (char*)freeBucket;
+            sub_140bd9e20(freeBucket, bucket->next, (void*)keyRef, valueSrc);
+            *(char**)&bucket->next = (char*)freeBucket;
         } else {
-            for (Struct_140bd5c60_next* next = (Struct_140bd5c60_next*)homeBucket->unk48; (char*)next != (char*)bucket; next = (Struct_140bd5c60_next*)next->unk48)  // src: GUESS (medium)
+            for (Struct_140bd5c60_next* next = (Struct_140bd5c60_next*)homeBucket->next; (char*)next != (char*)bucket; next = (Struct_140bd5c60_next*)next->next)  // src: GUESS (medium)
                 homeBucket = (Struct_140bd5c60_homeBucket*)next;
 
             _mm_storeu_ps(&((Struct_140bd5c60_freeBucket_2*)freeBucket)->unk00, _mm_loadu_ps(&((Struct_140bd5c60_bucket_2*)bucket)->unk00));
@@ -159,16 +159,16 @@ extern "C" char sub_140bd5c60(clib::BSTScatterTableBody* table /* src: GUESS (me
             _mm_storeu_ps(&freeBucket->unk20, _mm_loadu_ps((const float*)&bucket->unk20));
             _mm_storeu_ps(&freeBucket->unk30, _mm_loadu_ps((const float*)&bucket->unk30));
             _mm_storeu_ps(&freeBucket->unk40, _mm_loadu_ps((const float*)&bucket->unk40));
-            homeBucket->unk48 = (char*)freeBucket;
+            homeBucket->next = (char*)freeBucket;
             sub_140bd9e20(bucket, (unsigned long long)table->sentinel, (void*)keyRef, valueSrc);
         }
     } else {
         uint64_t sentinelLink = (uint64_t)table->sentinel;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(bucket, (void*)keyRef);
-        char* valueDst = (char*)&bucket->unk08;  // src: GUESS (medium)
+        char* valueDst = (char*)&bucket->arrays;  // src: GUESS (medium)
         BSScrapArray_Record0x10_ctor(valueDst, valueSrc);
         BSScrapArray_Record0x10_ctor(valueDst + 0x20, valueSrc + 0x20);
-        bucket->unk48 = sentinelLink;
+        bucket->next = sentinelLink;
         --table->free;
     }
     return 1;

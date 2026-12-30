@@ -16,7 +16,7 @@ namespace {
 // Struct_140cc3bf0_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc3bf0_unk40 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* meshShape;  // 58  src: GUESS (low)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140cc3bf0_unk30: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc3bf0_unk30 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* filter;  // 18  src: GUESS (low)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140cc3bf0_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc3bf0_buf {
     unsigned char _pad_0[0x200];
-    unsigned char unk200[0x8];  // 200  src: SHAPE (embedded object: address only)
+    unsigned char endMarker[0x8];  // 200  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc3bf0_buf) == 0x208, "Struct_140cc3bf0_buf layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140cc3bf0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc3bf0_owner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc3bf0_owner) == 0x28, "Struct_140cc3bf0_owner layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140cc3bf0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc3bf0_unk18 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char domainOrigin[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc3bf0_unk18) == 0x18, "Struct_140cc3bf0_unk18 layout");
 }
@@ -59,9 +59,9 @@ namespace {
 // Struct_140cc3bf0_ci: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc3bf0_ci {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* input;                        // 30  src: GUESS (medium)
+    void* otherBody;                        // 38  src: GUESS (low)
+    void* meshBody;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc3bf0_ci) == 0x48, "Struct_140cc3bf0_ci layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140cc3bf0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc3bf0_parent {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* motion;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc3bf0_parent) == 0x18, "Struct_140cc3bf0_parent layout");
 }
@@ -107,15 +107,15 @@ namespace {
 // Struct_140cc3bf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc3bf0_a1 {
     unsigned char _pad_0[0x18];
-    Struct_140cc3bf0_a1_unk18* unk18;   // 18
-    float unk20;                        // 20
+    Struct_140cc3bf0_a1_unk18* moppCode;   // 18  src: GUESS (medium)
+    float codeScale;                        // 20  src: GUESS (low)
     int row;                          // 24  src: GUESS (low)
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    Struct_140cc3bf0_a1_unk30* unk30;   // 30
-    void* unk38;                        // 38
-    Struct_140cc3bf0_ci* unk40;         // 40
-    int unk48;                          // 48
+    float hitFraction;                        // 28  src: GUESS (medium)
+    float clippedFraction;                        // 2C  src: GUESS (low)
+    Struct_140cc3bf0_a1_unk30* collector;   // 30  src: GUESS (medium)
+    void* startCollector;                        // 38  src: GUESS (low)
+    Struct_140cc3bf0_ci* castContext;         // 40  src: GUESS (low)
+    int keyMask;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140cc3bf0_a1) == 0x50, "Struct_140cc3bf0_a1 layout");
@@ -263,14 +263,14 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* query /* src: GUES
             continue;
         case 0xC:
             a5 = ((b1 << 8) | b2) << 9;
-            code = (const unsigned char*)a1->unk18->unk20 + (long long)a5;
+            code = (const unsigned char*)a1->moppCode->unk20 + (long long)a5;
             continue;
         case 0xD:
             code += 5;
             continue;
         case 0x70:
             a5 = (((((b1 << 8) + b2) << 8) + b3) << 8) + code[4];
-            code = (const unsigned char*)a1->unk18->unk20 + (long long)a5;
+            code = (const unsigned char*)a1->moppCode->unk20 + (long long)a5;
             continue;
 
         case 0x10:
@@ -409,13 +409,13 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* query /* src: GUES
                 sub_140cc3bf0(a1, query, cur + (long long)skipA, seg, a5);
                 if (!(l1 * l0 >= 0.0f))
                     segment[0] = lerp(l0 / (l0 - l1), segment[0], segment[1]);
-                float hit = a1->unk28;
-                if (!(hit >= a1->unk2C)) {
-                    __m128* ci = (__m128*)a1->unk40;
-                    a1->unk2C = hit;
+                float hit = a1->hitFraction;
+                if (!(hit >= a1->clippedFraction)) {
+                    __m128* ci = (__m128*)a1->castContext;
+                    a1->clippedFraction = hit;
                     __m128 s = _mm_set1_ps(hit);
                     __m128 e = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_set1_ps(1.0f), s), ci[0]), _mm_mul_ps(ci[1], s)),
-                                          *(__m128*)((Struct_140cc3bf0_unk18*)a1->unk18)->unk10);
+                                          *(__m128*)((Struct_140cc3bf0_unk18*)a1->moppCode)->domainOrigin);
                     segment[1] = e;
                     segment[1] = _mm_mul_ps(_mm_set1_ps(query->scale), e);
                     segment[1] = _mm_sub_ps(segment[1], query->offset);
@@ -429,13 +429,13 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* query /* src: GUES
                 sub_140cc3bf0(a1, query, code, seg, a5);
                 if (!(h1 * h0 >= 0.0f))
                     segment[0] = lerp(h0 / (h0 - h1), segment[0], segment[1]);
-                float hit = a1->unk28;
-                if (!(hit >= a1->unk2C)) {
-                    __m128* ci = (__m128*)a1->unk40;
-                    a1->unk2C = hit;
+                float hit = a1->hitFraction;
+                if (!(hit >= a1->clippedFraction)) {
+                    __m128* ci = (__m128*)a1->castContext;
+                    a1->clippedFraction = hit;
                     __m128 s = _mm_set1_ps(hit);
                     __m128 e = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_set1_ps(1.0f), s), ci[0]), _mm_mul_ps(ci[1], s)),
-                                          *(__m128*)((Struct_140cc3bf0_unk18*)a1->unk18)->unk10);
+                                          *(__m128*)((Struct_140cc3bf0_unk18*)a1->moppCode)->domainOrigin);
                     segment[1] = e;
                     segment[1] = _mm_mul_ps(_mm_set1_ps(query->scale), e);
                     segment[1] = _mm_sub_ps(segment[1], query->offset);
@@ -464,8 +464,8 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* query /* src: GUES
             int vlo = (((b1 << 8) + b2) << 8) + b3;
             code += 7;
             const float* off = (const float*)&query->offset;
-            x8 = (float)vlo * a1->unk20 * query->scale - off[axis];
-            x9 = (float)vhi * a1->unk20 * query->scale - off[axis];
+            x8 = (float)vlo * a1->codeScale * query->scale - off[axis];
+            x9 = (float)vhi * a1->codeScale * query->scale - off[axis];
         }
         single: {
             float h = x9 + ex[axis];
@@ -550,48 +550,48 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* query /* src: GUES
         }
 
     terminal: {
-        unsigned key = (v + query->keyOffset) | (a1->unk48 & ((a5 >> 9) << 8));
+        unsigned key = (v + query->keyOffset) | (a1->keyMask & ((a5 >> 9) << 8));
         a5 = key;
-        Struct_140cc3bf0_ci* ci = a1->unk40;
-        Struct_140cc3bf0_owner* owner = (Struct_140cc3bf0_owner*)((Struct_140cc3bf0_unk40*)(*(char**)ci->unk40))->unk58;
+        Struct_140cc3bf0_ci* ci = a1->castContext;
+        Struct_140cc3bf0_owner* owner = (Struct_140cc3bf0_owner*)((Struct_140cc3bf0_unk40*)(*(char**)ci->meshBody))->meshShape;
         char* cont;
         if (owner) {
-            cont = (char*)&owner->unk20;
+            cont = (char*)&owner->shapeContainer;
             container = cont;
         } else {
             cont = nullptr;
         }
         hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         Struct_140cc3bf0_buf* buf = (Struct_140cc3bf0_buf*)lifo->stack.cur;
-        char* bufEnd = (char*)&buf->unk200;
+        char* bufEnd = (char*)&buf->endMarker;
         if (lifo->stack.slabSize < 0x200 || bufEnd > (char*)lifo->stack.end)
             buf = (Struct_140cc3bf0_buf*)hkLifoAllocator_allocateFromNewSlab(lifo, 0x200);
         else
             lifo->stack.cur = bufEnd;
 
         Struct_140cc3bf0_child* child = (Struct_140cc3bf0_child*)(*(void* (**)(void*, unsigned, void*))(*(char**)cont + 0x28))(cont, key, buf);
-        ci = a1->unk40;
-        char* filt = ((Struct_140cc3bf0_unk30*)ci->unk30)->unk18 + 0x18;
+        ci = a1->castContext;
+        char* filt = ((Struct_140cc3bf0_unk30*)ci->input)->filter + 0x18;
         unsigned char ok;
         unsigned char* res = (*(unsigned char* (**)(void*, unsigned char*, void*, void*, void*, void*, unsigned))(*(char**)filt + 8))(
-            filt, &ok, ci->unk30, ci->unk38, ci->unk40, container, key);
+            filt, &ok, ci->input, ci->otherBody, ci->meshBody, container, key);
         if (*res) {
-            ci = a1->unk40;
+            ci = a1->castContext;
             CdBody cd;
-            cd.parent = ci->unk40;
-            cd.motion = ((Struct_140cc3bf0_parent*)cd.parent)->unk10;
+            cd.parent = ci->meshBody;
+            cd.motion = ((Struct_140cc3bf0_parent*)cd.parent)->motion;
             long long row = a1->row;
             cd.shape = child;
             long long col = child->col;
             cd.key = key;
-            char* disp = *(char**)ci->unk30;
+            char* disp = *(char**)ci->input;
             unsigned long long t = *(unsigned char*)(disp + row * 32 + col + 0x2B0);
             (*(void (**)(void*, CdBody*, void*, void*, void*))(disp + (t + 0x45) * 0x28))(
-                ci->unk38, &cd, ci->unk30, a1->unk30, a1->unk38);
-            *(int*)&a1->unk28 = a1->unk30->unk08;
+                ci->otherBody, &cd, ci->input, a1->collector, a1->startCollector);
+            *(int*)&a1->hitFraction = a1->collector->unk08;
         }
         lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        if (lifo->stack.slabSize < 0x200 || (char*)&buf->unk200 != (char*)lifo->stack.cur || (char*)lifo->stack.firstNonLifoEnd == (char*)buf)
+        if (lifo->stack.slabSize < 0x200 || (char*)&buf->endMarker != (char*)lifo->stack.cur || (char*)lifo->stack.firstNonLifoEnd == (char*)buf)
             hkLifoAllocator_slowBlockFree(lifo, (char*)buf, 0x200);
         else
             lifo->stack.cur = buf;

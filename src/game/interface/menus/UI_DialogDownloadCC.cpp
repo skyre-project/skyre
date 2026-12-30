@@ -100,7 +100,7 @@ namespace {
 struct Struct_14160fea0_img {
     Struct_14160fea0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
+    unsigned int imgL;                 // 0C  src: GUESS (medium)
     float imgT;                        // 10  src: GUESS (low)
     float imgR;                        // 14  src: GUESS (low)
     float imgB;                        // 18  src: GUESS (low)
@@ -112,13 +112,13 @@ namespace {
 // Struct_14160fea0_w: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160fea0_w {
     unsigned char _pad_0[0x9C];
-    int unk9C;                          // 9C
-    int unkA0;                          // A0
+    int horizontalAlign;                          // 9C  src: GUESS (low)
+    int verticalAlign;                          // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
-    float unkA8;  // A8
+    float fontSize;  // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x2C];
-    void* unkD8;                        // D8
-    unsigned char unkE0;                // E0
+    void* textLayout;                        // D8  src: GUESS (medium)
+    unsigned char isUpperCase;                // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_14160fea0_w) == 0xE8, "Struct_14160fea0_w layout");
@@ -340,35 +340,35 @@ void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium
     (*(void (**)(char*, float*))(*(char**)textWidget + 0x40))(textWidget, rect);
 
     Struct_14160fea0_w* w = (Struct_14160fea0_w*)dialog->unkA8;
-    if (w->unk9C != 2) {
-        if (w->unkD8)
-            GRefCountNTSImpl_Release(w->unkD8);
-        w->unkD8 = nullptr;
-        w->unk9C = 2;
+    if (w->horizontalAlign != 2) {
+        if (w->textLayout)
+            GRefCountNTSImpl_Release(w->textLayout);
+        w->textLayout = nullptr;
+        w->horizontalAlign = 2;
     }
 
     w = (Struct_14160fea0_w*)dialog->unkA8;
-    if (w->unkA0 != 1) {
-        if (w->unkD8)
-            GRefCountNTSImpl_Release(w->unkD8);
-        w->unkD8 = nullptr;
-        w->unkA0 = 1;
+    if (w->verticalAlign != 1) {
+        if (w->textLayout)
+            GRefCountNTSImpl_Release(w->textLayout);
+        w->textLayout = nullptr;
+        w->verticalAlign = 1;
     }
 
     w = (Struct_14160fea0_w*)dialog->unkA8;
-    if (w->unkA8 != 75.0f) {
-        if (w->unkD8)
-            GRefCountNTSImpl_Release(w->unkD8);
-        w->unkD8 = nullptr;
-        w->unkA8 = 75.0f;
+    if (w->fontSize != 75.0f) {
+        if (w->textLayout)
+            GRefCountNTSImpl_Release(w->textLayout);
+        w->textLayout = nullptr;
+        w->fontSize = 75.0f;
     }
 
     w = (Struct_14160fea0_w*)dialog->unkA8;
-    if (w->unkE0 != 0) {
-        if (w->unkD8)
-            GRefCountNTSImpl_Release(w->unkD8);
-        w->unkD8 = nullptr;
-        w->unkE0 = 0;
+    if (w->isUpperCase != 0) {
+        if (w->textLayout)
+            GRefCountNTSImpl_Release(w->textLayout);
+        w->textLayout = nullptr;
+        w->isUpperCase = 0;
     }
 
     w = (Struct_14160fea0_w*)dialog->unkA8;
@@ -411,7 +411,7 @@ set_tex:
 
     float imgRect[4] = {80.0f, imgT, imgR, imgB};
     if (img->unk00 == (void*)vtbl_141b5acd8) {
-        img->unk0C = 0x42a00000;
+        img->imgL = 0x42a00000;
         img->imgT = imgT;
         img->imgR = imgR;
         img->imgB = imgB;

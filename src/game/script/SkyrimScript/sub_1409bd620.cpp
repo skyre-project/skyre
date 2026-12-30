@@ -11,7 +11,7 @@
 namespace {
 // Struct_1409bd620_entryBase_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1409bd620_entryBase_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char propertyEntry[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_1409bd620_cursor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409bd620_cursor_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char variable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bd620_cursor_2) == 0x10, "Struct_1409bd620_cursor_2 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1409bd620_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409bd620_ctx {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long bindInterface;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_1409bd620_ctx) == 0x18, "Struct_1409bd620_ctx layout");
@@ -38,7 +38,7 @@ namespace {
 // Struct_1409bd620_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409bd620_cursor {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bd620_cursor) == 0x28, "Struct_1409bd620_cursor layout");
 }
@@ -47,12 +47,12 @@ namespace {
 // Struct_1409bd620_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409bd620_dst {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    char* unk20;                        // 20
-    void* unk28;                        // 28
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    unsigned int freeCount;                 // 10  src: GUESS (low)
+    unsigned int freeIndex;                 // 14  src: GUESS (low)
+    void* sentinel;                        // 18  src: GUESS (medium)
+    char* scrapHeap;                        // 20  src: GUESS (medium)
+    void* entries;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bd620_dst) == 0x30, "Struct_1409bd620_dst layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_1409bd620_valPtr: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1409bd620_valPtr {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_1409bd620_valPtr) == 0x20, "Struct_1409bd620_valPtr layout");
@@ -210,15 +210,15 @@ extern "C" void sub_1409bd620(u64 ctx /* src: GUESS (low) */, u64 srcRef /* src:
     RefPtr resultObj;  // src: GUESS (medium)
 
     if ((keys->unk00 || keys->unk08) &&
-        ((bool(__fastcall*)(u64, void**, RefObj**))(*(const BSScript__IVMObjectBindInterface_vtbl**)(((Struct_1409bd620_ctx*)ctx)->unk08))->CreateObject)(  // class: GUESS (confidence: medium) (read, not recorded)
-            ((Struct_1409bd620_ctx*)ctx)->unk08, sub_141498b60((void**)keys), &resultObj.p) &&
+        ((bool(__fastcall*)(u64, void**, RefObj**))(*(const BSScript__IVMObjectBindInterface_vtbl**)(((Struct_1409bd620_ctx*)ctx)->bindInterface))->CreateObject)(  // class: GUESS (confidence: medium) (read, not recorded)
+            ((Struct_1409bd620_ctx*)ctx)->bindInterface, sub_141498b60((void**)keys), &resultObj.p) &&
         resultObj.p) {
         TableA tableA(BSScript_MergedBoundScript_GetPropertyCount((void**)keys));  // src: GUESS (medium)
         TableB tableB;  // src: GUESS (medium)
         BSScript_MergedBoundScript_GetProperties((char*)keys, (char*)&tableB);
 
         u64 ctxF18 = ((Struct_1409bd620_ctx*)ctx)->unk10;  // src: GUESS (low)
-        u64 ctxF10 = ((Struct_1409bd620_ctx*)ctx)->unk08;  // src: GUESS (low)
+        u64 ctxF10 = ((Struct_1409bd620_ctx*)ctx)->bindInterface;  // src: GUESS (low)
         Visitor visitor(srcRef, resultObj.p, ctxF10, ctxF18, &tableA);  // src: GUESS (medium)
 
         Struct_1409bd620_cursor* cursor = nullptr;  // src: GUESS (medium)
@@ -235,7 +235,7 @@ extern "C" void sub_1409bd620(u64 ctx /* src: GUESS (low) */, u64 srcRef /* src:
             do {
                 if ((char*)cursor >= blockEnd)
                     break;
-                if (cursor->unk20)
+                if (cursor->next)
                     hasEntry = true;
                 else
                     ++cursor;
@@ -250,60 +250,60 @@ extern "C" void sub_1409bd620(u64 ctx /* src: GUESS (low) */, u64 srcRef /* src:
             do {
                 if (callStatus != 1)
                     break;
-                callStatus = SkyrimScript_ConvertPropertyFunctor_call(&visitor, cursor, ((Struct_1409bd620_cursor_2*)cursor)->unk08);
+                callStatus = SkyrimScript_ConvertPropertyFunctor_call(&visitor, cursor, ((Struct_1409bd620_cursor_2*)cursor)->variable);
                 do {
                     ++cursor;
-                } while ((char*)cursor < blockEnd && !cursor->unk20);
+                } while ((char*)cursor < blockEnd && !cursor->next);
             } while ((char*)cursor != scanEnd);
             finalCount = visitor.count;
         }
 
         // swap the table's cached fields with the destination record
         unsigned int oldF0C = tableA.f0C;  // src: GUESS (low)
-        tableA.f0C = ((Struct_1409bd620_dst*)dst)->unk0C;
-        ((Struct_1409bd620_dst*)dst)->unk0C = oldF0C;
+        tableA.f0C = ((Struct_1409bd620_dst*)dst)->capacity;
+        ((Struct_1409bd620_dst*)dst)->capacity = oldF0C;
 
         unsigned int oldF10 = tableA.f10;  // src: GUESS (low)
-        tableA.f10 = ((Struct_1409bd620_dst*)dst)->unk10;
-        ((Struct_1409bd620_dst*)dst)->unk10 = oldF10;
+        tableA.f10 = ((Struct_1409bd620_dst*)dst)->freeCount;
+        ((Struct_1409bd620_dst*)dst)->freeCount = oldF10;
 
         unsigned int oldF14 = tableA.f14;  // src: GUESS (low)
-        tableA.f14 = ((Struct_1409bd620_dst*)dst)->unk14;
-        ((Struct_1409bd620_dst*)dst)->unk14 = oldF14;
+        tableA.f14 = ((Struct_1409bd620_dst*)dst)->freeIndex;
+        ((Struct_1409bd620_dst*)dst)->freeIndex = oldF14;
 
         Opaque_1409bd620_oldF18* oldF18 = (Opaque_1409bd620_oldF18*)tableA.f18;  // src: GUESS (low)
-        tableA.f18 = ((Struct_1409bd620_dst*)dst)->unk18;
-        ((Struct_1409bd620_dst*)dst)->unk18 = oldF18;
+        tableA.f18 = ((Struct_1409bd620_dst*)dst)->sentinel;
+        ((Struct_1409bd620_dst*)dst)->sentinel = oldF18;
 
         Opaque_1409bd620_oldF28* oldF28 = (Opaque_1409bd620_oldF28*)tableA.f28;  // src: GUESS (low)
-        tableA.f28 = ((Struct_1409bd620_dst*)dst)->unk28;
-        ((Struct_1409bd620_dst*)dst)->unk28 = oldF28;
+        tableA.f28 = ((Struct_1409bd620_dst*)dst)->entries;
+        ((Struct_1409bd620_dst*)dst)->entries = oldF28;
 
         *outCount = finalCount;
     } else {
-        char* entries = (char*)((Struct_1409bd620_dst*)dst)->unk28;  // src: GUESS (medium)
+        char* entries = (char*)((Struct_1409bd620_dst*)dst)->entries;  // src: GUESS (medium)
         if (entries) {
-            unsigned int cap = ((Struct_1409bd620_dst*)dst)->unk0C;  // src: GUESS (medium)
+            unsigned int cap = ((Struct_1409bd620_dst*)dst)->capacity;  // src: GUESS (medium)
             if (cap) {
                 Struct_1409bd620_valPtr* valPtr = (Struct_1409bd620_valPtr*)(entries + 8);  // src: GUESS (medium)
                 do {
                     --cap;
-                    if (valPtr->unk10) {
+                    if (valPtr->next) {
                         EmptyFunction_c1390(entries, valPtr);
-                        valPtr->unk10 = 0;
+                        valPtr->next = 0;
                         BSScript_Variable_Cleanup((Variant*)valPtr);
                         BSFixedString_Release(entries);
                     }
                     entries += 0x20;
                     ++valPtr;
                 } while (cap);
-                entries = (char*)((Struct_1409bd620_dst*)dst)->unk28;
+                entries = (char*)((Struct_1409bd620_dst*)dst)->entries;
             }
-            ScrapHeap_Deallocate(((Struct_1409bd620_dst*)dst)->unk20, (u64)entries);
-            ((Struct_1409bd620_dst*)dst)->unk28 = nullptr;
+            ScrapHeap_Deallocate(((Struct_1409bd620_dst*)dst)->scrapHeap, (u64)entries);
+            ((Struct_1409bd620_dst*)dst)->entries = nullptr;
         }
-        ((Struct_1409bd620_dst*)dst)->unk0C = 0;
-        *(u64*)&((Struct_1409bd620_dst*)dst)->unk10 = 0;
+        ((Struct_1409bd620_dst*)dst)->capacity = 0;
+        *(u64*)&((Struct_1409bd620_dst*)dst)->freeCount = 0;
         *outCount = 0;
     }
 }

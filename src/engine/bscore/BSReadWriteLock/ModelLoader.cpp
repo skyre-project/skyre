@@ -67,7 +67,7 @@ namespace {
 // Struct_1401960c0_freeList: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1401960c0_freeList {
     unsigned char _pad_0[0xC00];
-    unsigned long long unkC00;  // C00
+    unsigned long long next;  // C00  src: GUESS (medium)
 };
 }
 
@@ -75,8 +75,8 @@ namespace {
 // Struct_1401960c0_writePtr: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401960c0_writePtr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long reference;           // 08  src: GUESS (medium)
+    unsigned long long queuedReference;           // 10  src: GUESS (medium)
 };
 }
 
@@ -84,7 +84,7 @@ namespace {
 // Struct_1401960c0_curChunk: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1401960c0_curChunk {
     unsigned char _pad_0[0xC00];
-    unsigned long long unkC00;  // C00
+    unsigned long long next;  // C00  src: GUESS (medium)
 };
 }
 
@@ -92,8 +92,8 @@ namespace {
 // Struct_1401960c0_rdPtr: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1401960c0_rdPtr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long reference;           // 08  src: GUESS (medium)
+    unsigned long long queuedReference;           // 10  src: GUESS (medium)
 };
 }
 
@@ -101,7 +101,7 @@ namespace {
 // Struct_1401960c0_rdChunk: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1401960c0_rdChunk {
     unsigned char _pad_0[0xC00];
-    unsigned long long unkC00;  // C00
+    unsigned long long next;  // C00  src: GUESS (medium)
 };
 }
 
@@ -109,7 +109,7 @@ namespace {
 // Struct_1401960c0_chunkHead: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1401960c0_chunkHead {
     unsigned char _pad_0[0xC00];
-    unsigned long long unkC00;  // C00
+    unsigned long long next;  // C00  src: GUESS (medium)
 };
 }
 
@@ -299,7 +299,7 @@ struct TESObjectCELL;
 namespace {
 // Struct_1401960c0_reentryGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401960c0_reentryGuard {
-    unsigned char unk00;  // 00
+    unsigned char isReentryAllowed;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1401960c0_reentryGuard) == 0x8, "Struct_1401960c0_reentryGuard layout");
@@ -308,9 +308,9 @@ namespace {
 // Struct_1401960c0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401960c0_ref {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
-    unsigned char unk28[0x38];  // +28
-    long long unk60;  // 60
+    long long refObject;  // 20  src: GUESS (low)
+    unsigned char refCount[0x38];  // +28  src: GUESS (medium)
+    long long parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1401960c0_ref) == 0x68, "Struct_1401960c0_ref layout");
 }
@@ -1060,7 +1060,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
             unsigned keyBuf[2];
             keyBuf[0] = entryKey;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer(keyBuf, &ref);  // src: GUESS (low)
-            if (ref == 0 || ref->unk60 != (long long)cell) {
+            if (ref == 0 || ref->parentCell != (long long)cell) {
                 do {
                     cursor = entry + 3;
                     if (bucketEnd <= cursor) break;
@@ -1069,7 +1069,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
                     if (*probe != 0) break;
                 } while (true);
             } else {
-                _InterlockedExchangeAdd((long*)&ref->unk28[0], 1);
+                _InterlockedExchangeAdd((long*)&ref->refCount[0], 1);
                 if (heldRef != 0)
                     _InterlockedExchangeAdd((long*)(heldRef + 1), 1);
                 if (curChunk == 0 || writePtr == curChunk + 0x180) {
@@ -1077,7 +1077,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
                         writePtr = (u64*)AllocateFromScrapHeap(scrapAlloc, 0xc08);
                     } else {
                         writePtr = freeList;
-                        freeList = (u64*)((Struct_1401960c0_freeList*)freeList)->unkC00;
+                        freeList = (u64*)((Struct_1401960c0_freeList*)freeList)->next;
                     }
                     u64** link = (u64**)(writePtr + 0x180);  // src: GUESS (medium) chunk tail link
                     *link = 0;
@@ -1090,9 +1090,9 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
                 u64* nextSlot = writePtr + 3;  // src: GUESS (medium) slot after this entry
                 entryCount = entryCount + 1;
                 *(unsigned*)writePtr = entryKey;
-                _InterlockedExchangeAdd((long*)&ref->unk28[0], 1);
-                ((Struct_1401960c0_writePtr*)writePtr)->unk08 = (u64)ref;
-                ((Struct_1401960c0_writePtr*)writePtr)->unk10 = (u64)heldRef;
+                _InterlockedExchangeAdd((long*)&ref->refCount[0], 1);
+                ((Struct_1401960c0_writePtr*)writePtr)->reference = (u64)ref;
+                ((Struct_1401960c0_writePtr*)writePtr)->queuedReference = (u64)heldRef;
                 if (heldRef != 0)
                     _InterlockedExchangeAdd((long*)(heldRef + 1), 1);
                 writePtr = nextSlot;
@@ -1102,9 +1102,9 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
                         ((PolymorphicObject*)heldRef)->DeletingDtor(1);
                 }
                 {
-                    long prevCount = _InterlockedExchangeAdd((long*)&ref->unk28[0], -1);  // src: GUESS (low)
+                    long prevCount = _InterlockedExchangeAdd((long*)&ref->refCount[0], -1);  // src: GUESS (low)
                     if (((prevCount - 1) & 0x3ff) == 0)
-                        ((NiRefObject*)&ref->unk20)->DeleteThis();
+                        ((NiRefObject*)&ref->refObject)->DeleteThis();
                 }
                 // retail 0x1401962f0: the erase takes the WHOLE iterator {current, end} (v42, 16 bytes) and reads
                 // its end (a3[1]) to skip to the next used entry; passing only &here handed it stack garbage as the
@@ -1118,9 +1118,9 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
                 bucketEnd = (u64*)eraseOut[1];
             }
             if (ref != 0) {
-                long prevCount = _InterlockedExchangeAdd((long*)&ref->unk28[0], -1);  // src: GUESS (low)
+                long prevCount = _InterlockedExchangeAdd((long*)&ref->refCount[0], -1);  // src: GUESS (low)
                 if (((prevCount - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&ref->unk20)->DeleteThis();
+                    ((NiRefObject*)&ref->refObject)->DeleteThis();
             }
             if (heldRef != 0) {
                 long prevCount = _InterlockedExchangeAdd((long*)(heldRef + 1), -1);  // src: GUESS (low)
@@ -1139,30 +1139,30 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
     // process collected entries
     u64* rdPtr = readPtr;  // src: GUESS (medium) dispatch cursor
     u64* rdEnd = writePtr;  // src: GUESS (medium) dispatch end
-    if (curChunk != 0 && curChunk + 0x180 <= writePtr && ((u64*)((Struct_1401960c0_curChunk*)curChunk)->unkC00) != 0)
-        rdEnd = (u64*)((Struct_1401960c0_curChunk*)curChunk)->unkC00;
+    if (curChunk != 0 && curChunk + 0x180 <= writePtr && ((u64*)((Struct_1401960c0_curChunk*)curChunk)->next) != 0)
+        rdEnd = (u64*)((Struct_1401960c0_curChunk*)curChunk)->next;
 
     Struct_1401960c0_reentryGuard* reentryGuard = (Struct_1401960c0_reentryGuard*)((unsigned char*)&boot_tls5d4 - 4);  // src: GUESS (medium) TLS +0x5d0
-    reentryGuard->unk00 = 0;
+    reentryGuard->isReentryAllowed = 0;
     u64* rdChunk = chunkHead;  // src: GUESS (medium) chunk the dispatch cursor is in
     while (rdPtr != rdEnd) {
         unsigned keyBuf2[2];
         keyBuf2[0] = *rdPtr;  // src: GUESS (low)
-        ModelLoader_CancelReferenceHelper(manager, (TESObjectREFR*)((Struct_1401960c0_rdPtr*)rdPtr)->unk08, keyBuf2, (QueuedReference*)((Struct_1401960c0_rdPtr*)rdPtr)->unk10);  // src: GUESS (low)
+        ModelLoader_CancelReferenceHelper(manager, (TESObjectREFR*)((Struct_1401960c0_rdPtr*)rdPtr)->reference, keyBuf2, (QueuedReference*)((Struct_1401960c0_rdPtr*)rdPtr)->queuedReference);  // src: GUESS (low)
         rdPtr = rdPtr + 3;
         if (rdChunk + 0x180 <= rdPtr) {
-            rdChunk = (u64*)((Struct_1401960c0_rdChunk*)rdChunk)->unkC00;
+            rdChunk = (u64*)((Struct_1401960c0_rdChunk*)rdChunk)->next;
             if (rdChunk != 0)
                 rdPtr = rdChunk;
         }
     }
-    reentryGuard->unk00 = 1;
+    reentryGuard->isReentryAllowed = 1;
 
     while (entryCount != 0) {
         sub_14019b4c0(readPtr);
         readPtr = readPtr + 3;
         if (chunkHead + 0x180 <= readPtr) {
-            u64* nextChunk = (u64*)((Struct_1401960c0_chunkHead*)chunkHead)->unkC00;  // src: GUESS (medium) following chunk
+            u64* nextChunk = (u64*)((Struct_1401960c0_chunkHead*)chunkHead)->next;  // src: GUESS (medium) following chunk
             readPtr = nextChunk;
             if (chunkHead == curChunk) {
                 writePtr = 0;
@@ -1176,7 +1176,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
         entryCount = entryCount - 1;
     }
     while (chunkHead != 0) {
-        u64* nextChunk = (u64*)((Struct_1401960c0_chunkHead*)chunkHead)->unkC00;  // src: GUESS (low)
+        u64* nextChunk = (u64*)((Struct_1401960c0_chunkHead*)chunkHead)->next;  // src: GUESS (low)
         readPtr = nextChunk;
         if (chunkHead == curChunk) {
             writePtr = 0;
@@ -1193,7 +1193,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
     readPtr = 0;
     chunkHead = 0;
     while (freeList != 0) {
-        u64* nextFree = (u64*)((Struct_1401960c0_freeList*)freeList)->unkC00;  // src: GUESS (medium) next recycled chunk
+        u64* nextFree = (u64*)((Struct_1401960c0_freeList*)freeList)->next;  // src: GUESS (medium) next recycled chunk
         DeallocateFromScrapHeap(scrapAlloc, freeList);
         freeList = nextFree;
     }

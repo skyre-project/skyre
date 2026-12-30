@@ -6,27 +6,27 @@ namespace {
 // Struct_14143ac60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14143ac60_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x110];         // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk130[0x58];         // 130  src: SHAPE (embedded object: address only)
-    unsigned char unk188[0xE8];         // 188  src: SHAPE (embedded object: address only)
-    unsigned char unk270[0x70];         // 270  src: SHAPE (embedded object: address only)
-    unsigned char unk2E0[0x8];          // 2E0  src: SHAPE (embedded object: address only)
-    unsigned char unk2E8[0x8];          // 2E8  src: SHAPE (embedded object: address only)
-    unsigned char unk2F0[0x8];          // 2F0  src: SHAPE (embedded object: address only)
-    unsigned char unk2F8[0x8];          // 2F8  src: SHAPE (embedded object: address only)
-    unsigned char unk300[0x8];          // 300  src: SHAPE (embedded object: address only)
-    unsigned char unk308[0x8];          // 308  src: SHAPE (embedded object: address only)
-    unsigned char unk310[0x48];         // 310  src: SHAPE (embedded object: address only)
-    unsigned char unk358[0x1];          // 358  src: SHAPE (embedded object: address only)
-    unsigned char unk359[0x1];          // 359  src: SHAPE (embedded object: address only)
-    unsigned char unk35A[0x6];          // 35A  src: SHAPE (embedded object: address only)
-    unsigned char unk360[0x8];          // 360  src: SHAPE (embedded object: address only)
-    unsigned char unk368[0x48];         // 368  src: SHAPE (embedded object: address only)
-    unsigned char unk3B0[0x110];        // 3B0  src: SHAPE (embedded object: address only)
-    unsigned char unk4C0[0x8];          // 4C0  src: SHAPE (embedded object: address only)
+    unsigned char entitlementValidity[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entitlementMappingId[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char mappingValidity[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inGameId[0x110];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char name[0x58];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char description[0xE8];         // 188  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char businessId[0x70];         // 270  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char status[0x8];          // 2E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char franchiseId[0x8];          // 2E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char productId[0x8];          // 2F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char publisherId[0x8];          // 2F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char categoryId[0x8];          // 300  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char creationTime[0x8];          // 308  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char creationDateText[0x48];         // 310  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isConsumable[0x1];          // 358  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isStackable[0x1];          // 359  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isConsumed[0x6];          // 35A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char quantity[0x8];          // 360  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char buid[0x48];         // 368  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char annotation[0x110];        // 3B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char platformIds[0x8];          // 4C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143ac60_a2) == 0x4C8, "Struct_14143ac60_a2 layout");
 }
@@ -75,7 +75,7 @@ extern "C" bool sub_14143ac60(void* jsonObject /* src: GUESS (low) */, Struct_14
             (const char**)&ctxNumericMembers,
             "status",
             reinterpret_cast<long long (*)(char*, char*)>(&bnet_Construct_bnet_ParseFilter),
-            reinterpret_cast<int*>((char*)&item->unk2E0),
+            reinterpret_cast<int*>((char*)&item->status),
             false))
         return false;
 
@@ -90,7 +90,7 @@ extern "C" bool sub_14143ac60(void* jsonObject /* src: GUESS (low) */, Struct_14
     ctxNumericMembers.doc = jsonObject;
     ctxNumericMembers.err = errorOut;
     ctxNumericMembers.ctx = extra;
-    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "entitlementMappingID", reinterpret_cast<long long*>((char*)&item->unk10), 0, 0))
+    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "entitlementMappingID", reinterpret_cast<long long*>((char*)&item->entitlementMappingId), 0, 0))
         return false;
 
     TimeWindowCtx tw;
@@ -100,78 +100,78 @@ extern "C" bool sub_14143ac60(void* jsonObject /* src: GUESS (low) */, Struct_14
     ConvertItemState(reinterpret_cast<char*>(&tw), reinterpret_cast<char*>(&ctxNumericMembers), "entitlementNotYetValid", "entitlementExpired");
     if (!reinterpret_cast<uint8_t*>(&ctxNumericMembers)[4])
         return false;
-    *(uint32_t*)&item->unk08 = *reinterpret_cast<uint32_t*>(&ctxNumericMembers);
+    *(uint32_t*)&item->entitlementValidity = *reinterpret_cast<uint32_t*>(&ctxNumericMembers);
 
     ConvertItemState(reinterpret_cast<char*>(&tw), reinterpret_cast<char*>(&ctxNumericMembers), "mappingNotYetValid", "mappingExpired");
     if (!reinterpret_cast<uint8_t*>(&ctxNumericMembers)[4])
         return false;
-    *(uint32_t*)&item->unk18 = *reinterpret_cast<uint32_t*>(&ctxNumericMembers);
+    *(uint32_t*)&item->mappingValidity = *reinterpret_cast<uint32_t*>(&ctxNumericMembers);
 
-    if (!ReadJsonString_389a0(reinterpret_cast<char**>(&ctxStrings), "name", &item->unk130, 0, 0))
+    if (!ReadJsonString_389a0(reinterpret_cast<char**>(&ctxStrings), "name", &item->name, 0, 0))
         return false;
 
-    if (!ReadJsonString_38d60(reinterpret_cast<char**>(&ctxStrings), "description", &item->unk188, 0, 0))
+    if (!ReadJsonString_38d60(reinterpret_cast<char**>(&ctxStrings), "description", &item->description, 0, 0))
         return false;
 
     ctxNumericMembers.name = nullptr;
     ctxNumericMembers.doc = nullptr;
     if (bnet_JsonNode_ReadStringView(jsonObject, "businessID", reinterpret_cast<unsigned long long*>(&ctxNumericMembers)) == 0)
-        UnescapeJsonText_06b80(reinterpret_cast<const char* const*>(&ctxNumericMembers), &item->unk270, 0, 0);
+        UnescapeJsonText_06b80(reinterpret_cast<const char* const*>(&ctxNumericMembers), &item->businessId, 0, 0);
 
     ctxNumericMembers.name = "ConvertItem";
     ctxNumericMembers.doc = jsonObject;
     ctxNumericMembers.err = errorOut;
     ctxNumericMembers.ctx = extra;
-    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "franchiseID", reinterpret_cast<long long*>((char*)&item->unk2E8), 0, 0))
-        return false;
-
-    ctxNumericMembers.name = "ConvertItem";
-    ctxNumericMembers.doc = jsonObject;
-    ctxNumericMembers.err = errorOut;
-    ctxNumericMembers.ctx = extra;
-    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "productID", reinterpret_cast<long long*>((char*)&item->unk2F0), 0, 0))
+    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "franchiseID", reinterpret_cast<long long*>((char*)&item->franchiseId), 0, 0))
         return false;
 
     ctxNumericMembers.name = "ConvertItem";
     ctxNumericMembers.doc = jsonObject;
     ctxNumericMembers.err = errorOut;
     ctxNumericMembers.ctx = extra;
-    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "categoryID", reinterpret_cast<long long*>((char*)&item->unk300), 0, 0))
+    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "productID", reinterpret_cast<long long*>((char*)&item->productId), 0, 0))
         return false;
 
     ctxNumericMembers.name = "ConvertItem";
     ctxNumericMembers.doc = jsonObject;
     ctxNumericMembers.err = errorOut;
     ctxNumericMembers.ctx = extra;
-    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "publisherID", reinterpret_cast<long long*>((char*)&item->unk2F8), 0, 0))
+    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "categoryID", reinterpret_cast<long long*>((char*)&item->categoryId), 0, 0))
         return false;
 
-    ReadJsonString_38650(reinterpret_cast<const char**>(&ctxStrings), "inGameID", (char*)&item->unk20, 1, 1);
-
-    if (!bnet_Json_ReadString_Required(reinterpret_cast<char**>(&ctxStrings), "buid", &item->unk368, false, false))
+    ctxNumericMembers.name = "ConvertItem";
+    ctxNumericMembers.doc = jsonObject;
+    ctxNumericMembers.err = errorOut;
+    ctxNumericMembers.ctx = extra;
+    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "publisherID", reinterpret_cast<long long*>((char*)&item->publisherId), 0, 0))
         return false;
 
-    if (!ReadJsonString_0d8e0(reinterpret_cast<void**>(&ctxStrings), "creationDate", &item->unk310, 0, 0))
+    ReadJsonString_38650(reinterpret_cast<const char**>(&ctxStrings), "inGameID", (char*)&item->inGameId, 1, 1);
+
+    if (!bnet_Json_ReadString_Required(reinterpret_cast<char**>(&ctxStrings), "buid", &item->buid, false, false))
         return false;
 
-    if (!ReadJsonDate(reinterpret_cast<void**>(&ctxDates), "creationDate", reinterpret_cast<unsigned long long*>((char*)&item->unk308), false))
+    if (!ReadJsonString_0d8e0(reinterpret_cast<void**>(&ctxStrings), "creationDate", &item->creationDateText, 0, 0))
         return false;
 
-    if (!ReadJsonBool(reinterpret_cast<void**>(&ctxBools), "consumable", (char*)&item->unk358, 0, 0))
+    if (!ReadJsonDate(reinterpret_cast<void**>(&ctxDates), "creationDate", reinterpret_cast<unsigned long long*>((char*)&item->creationTime), false))
         return false;
 
-    if (!ReadJsonBool(reinterpret_cast<void**>(&ctxBools), "stackable", (char*)&item->unk359, 0, 0))
+    if (!ReadJsonBool(reinterpret_cast<void**>(&ctxBools), "consumable", (char*)&item->isConsumable, 0, 0))
         return false;
 
-    ReadJsonBool(reinterpret_cast<void**>(&ctxBools), "consumed", (char*)&item->unk35A, 1, 0);
-    bnet_Json_ReadNumberMember(reinterpret_cast<void**>(&ctxNumbers), "quantity", reinterpret_cast<long long*>((char*)&item->unk360), 1, 0);
-    ReadJsonString_38650(reinterpret_cast<const char**>(&ctxStrings), "annotation", (char*)&item->unk3B0, 1, 1);
+    if (!ReadJsonBool(reinterpret_cast<void**>(&ctxBools), "stackable", (char*)&item->isStackable, 0, 0))
+        return false;
+
+    ReadJsonBool(reinterpret_cast<void**>(&ctxBools), "consumed", (char*)&item->isConsumed, 1, 0);
+    bnet_Json_ReadNumberMember(reinterpret_cast<void**>(&ctxNumbers), "quantity", reinterpret_cast<long long*>((char*)&item->quantity), 1, 0);
+    ReadJsonString_38650(reinterpret_cast<const char**>(&ctxStrings), "annotation", (char*)&item->annotation, 1, 1);
 
     bool res = bnet_Json_ReadArray_38050(
         reinterpret_cast<const char**>(&ctxArrays),
         "platformIDs",
         reinterpret_cast<void (*)(uint64_t, void*, const char*, const char*)>(&bnet_Entitlements_ConvertPlatformId),
-        reinterpret_cast<long long*>((char*)&item->unk4C0),
+        reinterpret_cast<long long*>((char*)&item->platformIds),
         true,
         false);
     *errorOut = 0;

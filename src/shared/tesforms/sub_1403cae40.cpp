@@ -9,7 +9,7 @@ namespace {
 // Struct_1403cae40_unk10: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_1403cae40_unk10 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -17,16 +17,16 @@ namespace {
 // Struct_1403cae40_it: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1403cae40_it {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1403cae40_home: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403cae40_home {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long ref;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403cae40_home) == 0x18, "Struct_1403cae40_home layout");
 }
@@ -54,10 +54,10 @@ extern "C" bool sub_1403cae40(clib::BSTScatterTableBody* self, unsigned long lon
     }
     unsigned bucketMask = self->capacity - 1;  // src: GUESS (medium)
     Struct_1403cae40_home* home = &((Struct_1403cae40_home*)buckets)[(hash & bucketMask)];  // src: GUESS (medium)
-    if (home->unk10) {
+    if (home->next) {
         Struct_1403cae40_home* node = home;  // src: GUESS (medium)
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 RC* oldVal = (RC*)node->ref;  // src: GUESS (medium)
                 RC* newVal = *valueRef;  // src: GUESS (medium)
                 if (oldVal != newVal) {
@@ -68,7 +68,7 @@ extern "C" bool sub_1403cae40(clib::BSTScatterTableBody* self, unsigned long lon
                 }
                 return true;
             }
-            node = (Struct_1403cae40_home*)node->unk10;
+            node = (Struct_1403cae40_home*)node->next;
         } while ((unsigned long long*)node != (unsigned long long*)self->sentinel);
         unsigned freeCount = self->free;  // src: GUESS (medium)
         Struct_1403cae40_home* freeNode = 0;  // src: GUESS (medium)
@@ -79,47 +79,47 @@ extern "C" bool sub_1403cae40(clib::BSTScatterTableBody* self, unsigned long lon
             freeCursor = bucketMask & (freeCursor - 1);
             self->good = freeCursor;
             candidate = buckets + 3 * freeCursor;
-            if (((Struct_1403cae40_unk10*)candidate)->unk10) candidate = (unsigned long long*)freeNode;
+            if (((Struct_1403cae40_unk10*)candidate)->next) candidate = (unsigned long long*)freeNode;
             freeNode = (Struct_1403cae40_home*)candidate;
         } while (!candidate);
         self->free = freeCount - 1;
         unsigned homeHash32;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&homeHash32, home->unk00);
+        BSCRC32_CRC_8Bytes(&homeHash32, home->key);
         u64 homeHash = homeHash32;  // src: GUESS (medium)
         unsigned long long* homeBucket = buckets + 3 * (homeHash & (self->capacity - 1));  // src: GUESS (medium)
         if ((unsigned long long*)home == homeBucket) {
-            unsigned long long nextNode = home->unk10;  // src: GUESS (medium)
-            freeNode->unk00 = *key;
+            unsigned long long nextNode = home->next;  // src: GUESS (medium)
+            freeNode->key = *key;
             freeNode->ref = (unsigned long long)*valueRef;
             RC* newRef = *valueRef;  // src: GUESS (medium)
             if (*valueRef) _InterlockedIncrement(&newRef->rc);
             freeNode->ref = (unsigned long long)newRef;
-            freeNode->unk10 = nextNode;
-            home->unk10 = (unsigned long long)freeNode;
+            freeNode->next = nextNode;
+            home->next = (unsigned long long)freeNode;
         } else {
-            for (unsigned long long* it = (unsigned long long*)((Struct_1403cae40_unk10*)homeBucket)->unk10; it != (unsigned long long*)home; it = (unsigned long long*)((Struct_1403cae40_it*)it)->unk10)  // src: GUESS (medium)
+            for (unsigned long long* it = (unsigned long long*)((Struct_1403cae40_unk10*)homeBucket)->next; it != (unsigned long long*)home; it = (unsigned long long*)((Struct_1403cae40_it*)it)->next)  // src: GUESS (medium)
                 homeBucket = it;
-            freeNode->unk00 = home->unk00;
+            freeNode->key = home->key;
             freeNode->ref = home->ref;
-            freeNode->unk10 = home->unk10;
-            ((Struct_1403cae40_unk10*)homeBucket)->unk10 = (unsigned long long)freeNode;
+            freeNode->next = home->next;
+            ((Struct_1403cae40_unk10*)homeBucket)->next = (unsigned long long)freeNode;
             unsigned long long sentinel = (unsigned long long)self->sentinel;  // src: GUESS (medium)
-            home->unk00 = *key;
+            home->key = *key;
             home->ref = (unsigned long long)*valueRef;
             RC* newRef = *valueRef;  // src: GUESS (medium)
             if (*valueRef) _InterlockedIncrement(&newRef->rc);
             home->ref = (unsigned long long)newRef;
-            home->unk10 = sentinel;
+            home->next = sentinel;
         }
         goto grow_done;
     } else {
         unsigned long long sentinel = (unsigned long long)self->sentinel;  // src: GUESS (medium)
-        home->unk00 = *key;
+        home->key = *key;
         home->ref = (unsigned long long)*valueRef;
         RC* newRef = *valueRef;  // src: GUESS (medium)
         if (*valueRef) _InterlockedIncrement(&newRef->rc);
         home->ref = (unsigned long long)newRef;
-        home->unk10 = sentinel;
+        home->next = sentinel;
         --*(int*)&self->free;
     }
 grow_done:

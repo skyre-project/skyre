@@ -11,7 +11,7 @@ namespace {
 // Struct_1405f9d00_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f9d00_owner {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9d00_owner) == 0x50, "Struct_1405f9d00_owner layout");
 }
@@ -22,7 +22,7 @@ struct Opaque_1405f9d00_payload;
 namespace {
 // Struct_1405f9d00_desc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9d00_desc {
-    int unk00;  // 00
+    int requestId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
@@ -37,21 +37,21 @@ namespace {
 // Struct_1405f9d00_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9d00_req {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    int requestId;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* name;                        // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int requestKind;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     int unk30;                          // 30
     int unk34;                          // 34
     void* unk38;                        // 38
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x1];  // 48 only its address is used: extent unknown
+    unsigned char bundlePreview[0x1];  // 48 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9d00_req) == 0x50, "Struct_1405f9d00_req layout");
 }
@@ -95,33 +95,33 @@ extern "C" void sub_1405f9d00(Struct_1405f9d00_owner* owner /* src: GUESS (low) 
     Struct_1405f9d00_req* req = (Struct_1405f9d00_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, 0);  // src: GUESS (medium)
     Struct_1405f9d00_req* obj;  // src: GUESS (medium)
     if (req) {
-        req->unk08 = 1;
-        req->unk0C = 1;
+        req->useCount = 1;
+        req->weakCount = 1;
         req->unk00 = std_Ref_count_obj_BNETRequester_BundlePreviewRequestResponse_vftable;
-        req->unk10 = desc->unk00;
-        req->unk18 = 0;
+        req->requestId = desc->requestId;
+        req->name = 0;
         req->unk20 = 0;
-        BSString_Set_0d710(&req->unk18, name, 0);
-        req->unk28 = kind;
+        BSString_Set_0d710(&req->name, name, 0);
+        req->requestKind = kind;
         req->unk38 = 0;
         req->unk40 = 0;
-        BSPlatform_Vccs_BundlePreviewInfo_ctor_86690(&req->unk48, payload);
+        BSPlatform_Vccs_BundlePreviewInfo_ctor_86690(&req->bundlePreview, payload);
         obj = req;
     } else {
         obj = 0;
     }
     releaser.p = (char*)obj;
-    char* objData = (char*)&obj->unk10;  // src: GUESS (low)
+    char* objData = (char*)&obj->requestId;  // src: GUESS (low)
     obj->unk30 = desc->unk18;
     obj->unk34 = desc->unk1C;
     if (desc->defaultName) defaultName = (char*)desc->defaultName;
     BSString_Set_0d710(&obj->unk38, defaultName, 0);
     PairRef pairOut = {0, 0};  // src: GUESS (medium)
     if (obj) {
-        _InterlockedIncrement((volatile long*)&obj->unk08);
-        objData = (char*)&obj->unk10;
+        _InterlockedIncrement((volatile long*)&obj->useCount);
+        objData = (char*)&obj->requestId;
     }
     pairOut.a = objData;
     pairOut.b = obj;
-    BNETRequester_QueueResponse(&owner->unk48, &pairOut);
+    BNETRequester_QueueResponse(&owner->responseQueue, &pairOut);
 }

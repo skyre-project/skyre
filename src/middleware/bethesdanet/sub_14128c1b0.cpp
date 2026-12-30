@@ -7,9 +7,9 @@ namespace {
 // Struct_14128c1b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14128c1b0_v4 {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long callableDeleter;                    // 10  src: GUESS (medium)
+    unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -52,7 +52,7 @@ extern "C" long long* sub_14128c1b0(long long* source /* src: GUESS (medium) */,
     Pair emptyPair = {0, 0};
     Pair tempPair = {0, 0};
     if (source[1]) {
-        void* r = (*(void* (**)(void*, void*, void*, int, int))(*(char**)source[1] + 0x10))((void*)source[1], &tempPair, &newCallback->unk18, 0x60, 0);
+        void* r = (*(void* (**)(void*, void*, void*, int, int))(*(char**)source[1] + 0x10))((void*)source[1], &tempPair, &newCallback->callableStorage, 0x60, 0);
         pair = (Pair*)r;
         cleanupFlags = 4;
         unk08 = pair->a;
@@ -62,8 +62,8 @@ extern "C" long long* sub_14128c1b0(long long* source /* src: GUESS (medium) */,
         cleanupFlags = 8;
         unk08 = 0;
     }
-    newCallback->unk08 = unk08;
-    newCallback->unk10 = pair->b;
+    newCallback->callable = unk08;
+    newCallback->callableDeleter = pair->b;
     pair->a = 0;
     pair->b = 0;
     if ((cleanupFlags & 8) != 0) {

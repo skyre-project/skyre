@@ -127,8 +127,8 @@ struct Struct_140960440_handler {
     unsigned short unk0C;               // 0C
     unsigned char _pad_E[0x2];
     unsigned int unk10;                 // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float longRepeatDelay;                        // 14  src: GUESS (medium)
+    float shortRepeatDelay;                        // 18  src: GUESS (medium)
     unsigned char unk1C[0x8];           // 1C
     unsigned int unk24;                 // 24
     unsigned char unk28;                // 28
@@ -487,8 +487,8 @@ void MenuControls::CreateInputHandlers() {
         handler->unk0C = 0;
         handler->unk00 = vtbl_14197c2c0;
         handler->unk10 = 0;
-        handler->unk14 = fMenuKeyRepeatLong_Interface;
-        handler->unk18 = fMenuKeyRepeatShort_Interface;
+        handler->longRepeatDelay = fMenuKeyRepeatLong_Interface;
+        handler->shortRepeatDelay = fMenuKeyRepeatShort_Interface;
         (*(unsigned long long*)&handler->unk1C) = 0;
         handler->unk24 = 5;
         handler->unk28 = 1;

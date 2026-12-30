@@ -28,9 +28,9 @@ namespace {
 // Struct_140d346e0_unkF0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d346e0_unkF0_2 {
     unsigned char _pad_0[0x4F8];
-    long long unk4F8;  // 4F8
+    long long stringManager;  // 4F8  src: GUESS (medium)
     unsigned char _pad_500[0x20];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d346e0_unkF0_2) == 0x528, "Struct_140d346e0_unkF0_2 layout");
 }
@@ -48,9 +48,9 @@ namespace {
 // Struct_140d346e0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d346e0_cur {
     unsigned char _pad_0[0x30];
-    Struct_140d346e0_cur* unk30;  // 30
+    Struct_140d346e0_cur* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x98];
-    long long unkD0;  // D0
+    long long nameHandle;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d346e0_cur) == 0xD8, "Struct_140d346e0_cur layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140d346e0_d8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d346e0_d8 {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d346e0_d8) == 0xF8, "Struct_140d346e0_d8 layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_140d346e0_a8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d346e0_a8 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float y;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d346e0_a8) == 0x8, "Struct_140d346e0_a8 layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_140d346e0_stop: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d346e0_stop {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d346e0_stop) == 0xC, "Struct_140d346e0_stop layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_140d346e0_ad8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d346e0_ad8 {
     unsigned char _pad_0[0xF0];
-    Struct_140d346e0_unkF0* unkF0;  // F0
+    Struct_140d346e0_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d346e0_ad8) == 0xF8, "Struct_140d346e0_ad8 layout");
 }
@@ -116,7 +116,7 @@ namespace {
 // Struct_140d346e0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d346e0_item {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d346e0_item) == 0x14, "Struct_140d346e0_item layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_140d346e0_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d346e0_v25 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d346e0_v25) == 0x18, "Struct_140d346e0_v25 layout");
 }
@@ -134,8 +134,8 @@ namespace {
 // Struct_140d346e0_v33: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d346e0_v33 {
     unsigned char _pad_0[0x9C8];
-    float unk9C8;                       // 9C8
-    float unk9CC;                       // 9CC
+    float mouseX;                       // 9C8  src: GUESS (medium)
+    float mouseY;                       // 9CC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d346e0_v33) == 0x9D0, "Struct_140d346e0_v33 layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_140d346e0_v37: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d346e0_v37 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d346e0_v37) == 0x18, "Struct_140d346e0_v37 layout");
 }
@@ -349,26 +349,26 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         GStringBuffer_ctor_fcaa0((char*)sb, (char*)GMemory_pGlobalHeap);
         Struct_140d346e0_stop* stop = (Struct_140d346e0_stop*)((char* (*)(GFxASCharacter*, long long))(*(const GFxASCharacter_vtbl**)self)->vf1A)(self, 0);
         if (stop)
-            ++stop->unk08;
+            ++stop->refCount;
         for (Struct_140d346e0_cur* cur = (Struct_140d346e0_cur*)self; (char*)cur != (char*)stop;) {
-            Struct_140d346e0_v25* nameHandle = (Struct_140d346e0_v25*)cur->unkD0;
+            Struct_140d346e0_v25* nameHandle = (Struct_140d346e0_v25*)cur->nameHandle;
             if (!nameHandle) {
                 nameHandle = (Struct_140d346e0_v25*)GFxASCharacter_CreateCharacterHandle((GFxASCharacter*)cur);
                 if (!nameHandle) {
                     Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)(*(char* (**)(char*))(*(char**)cur + 0xD8))((char*)cur);
-                    nameHandle = (Struct_140d346e0_v25*)d8->unkF0;
+                    nameHandle = (Struct_140d346e0_v25*)d8->globalContext;
                 }
             }
-            GStringBuffer_Insert(sb, *(char**)nameHandle->unk10, 0, -1);
+            GStringBuffer_Insert(sb, *(char**)nameHandle->name, 0, -1);
             GStringBuffer_Insert(sb, "/", 0, -1);
-            cur = cur->unk30;
+            cur = cur->parent;
             if (!cur)
                 break;
         }
         const char* str = sb[0] ? (const char*)sb[0] : "";
         unsigned long long len = sb[1];
         Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
+        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->globalContext)->stringManager;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, const_cast<char*>(str), len);
         AssignStringNode(outValue, node);
         if (stop)
@@ -382,7 +382,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
             handleRef = GFxASCharacter_CreateCharacterHandle(self);
             if (!handleRef) {
                 Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-                handleRef = d8->unkF0;
+                handleRef = d8->globalContext;
             }
         }
         GASValue_SetString(outValue, (long long*)&((GFxCharacterHandle*)handleRef)->Name);
@@ -394,13 +394,13 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         char* d8 = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         Struct_140d346e0_v33* movieRoot = (Struct_140d346e0_v33*)GASEnvironment_GetMovieRoot(d8);
         float pt[2];
-        pt[0] = movieRoot->unk9C8;
-        pt[1] = movieRoot->unk9CC;
+        pt[0] = movieRoot->mouseX;
+        pt[1] = movieRoot->mouseY;
         Struct_140d346e0_cur* cur = (Struct_140d346e0_cur*)GFxMovieRoot_GetTopMostEntity((char*)movieRoot, pt, 0, true, (long long)self);
         long long sb[6];
         GStringBuffer_ctor_fcaa0((char*)sb, (char*)GMemory_pGlobalHeap);
-        for (; cur; cur = cur->unk30) {
-            Struct_140d346e0_v37* pathHandle = (Struct_140d346e0_v37*)cur->unkD0;
+        for (; cur; cur = cur->parent) {
+            Struct_140d346e0_v37* pathHandle = (Struct_140d346e0_v37*)cur->nameHandle;
             if (!pathHandle) {
                 pathHandle = (Struct_140d346e0_v37*)GFxASCharacter_CreateCharacterHandle((GFxASCharacter*)cur);
                 if (!pathHandle) {
@@ -408,13 +408,13 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
                     pathHandle = cd8->pathHandle;
                 }
             }
-            GStringBuffer_Insert(sb, *(char**)pathHandle->unk10, 0, -1);
+            GStringBuffer_Insert(sb, *(char**)pathHandle->name, 0, -1);
             GStringBuffer_Insert(sb, "/", 0, -1);
         }
         const char* str = sb[0] ? (const char*)sb[0] : "";
         unsigned long long len = sb[1];
         Struct_140d346e0_ad8* ad8 = (Struct_140d346e0_ad8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-        long long mgr = ad8->unkF0->unk4F8;
+        long long mgr = ad8->globalContext->unk4F8;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, const_cast<char*>(str), len);
         AssignStringNode(outValue, node);
         sub_140cfd1d0((char*)sb);
@@ -445,7 +445,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         sub_140d1f2f0(dst, (char*)len, (char*)&strObj);
         Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         unsigned long long sptr = strObj & ~3ull;
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
+        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->globalContext)->stringManager;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)sptr)->Data[0], *(unsigned long long*)sptr & 0x7FFFFFFFFFFFFFFFull);
         AssignStringNode(outValue, node);
         unsigned long long sptr2 = strObj & ~3ull;
@@ -482,7 +482,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
     case 19: {
         Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         const char* s = "HIGH";
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
+        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->globalContext)->stringManager;
         Obj* node = GASStringManager_CreateStringNode_09c80(mgr, s);
         AssignStringNode(outValue, node);
         return true;
@@ -491,7 +491,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         Struct_140d346e0_a8* a8 = (Struct_140d346e0_a8*)(((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf15)(self) + 0x9C8);
         float inPt[2];
         inPt[0] = *(float*)a8;
-        inPt[1] = a8->unk04;
+        inPt[1] = a8->y;
         float mat[6];
         GFxCharacter_GetWorldMatrix_358e0(self, mat);
         float outPt[2];
@@ -503,7 +503,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         Struct_140d346e0_a8* a8 = (Struct_140d346e0_a8*)(((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf15)(self) + 0x9C8);
         float inPt[2];
         inPt[0] = *(float*)a8;
-        inPt[1] = a8->unk04;
+        inPt[1] = a8->y;
         float mat[6];
         GFxCharacter_GetWorldMatrix_358e0(self, mat);
         float outPt[2];
@@ -527,14 +527,14 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         int idx = ((int (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf5)(self);
         const char* s = DAT_1420cd7f0[idx];
         Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
+        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->globalContext)->stringManager;
         Obj* node = GASStringManager_CreateStringNode_09c80(mgr, s);
         AssignStringNode(outValue, node);
         return true;
     }
     case 25: {
         Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-        void* heap = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk520;
+        void* heap = ((Struct_140d346e0_unkF0_2*)d8->globalContext)->heap;
         char* mem = (*(char* (**)(void*, unsigned long long, unsigned long long))(*(char**)heap + 0x50))(heap, 0x98, 0);
         GVClass_141a2c670* arrObj = (GVClass_141a2c670*)(mem ? (char*)GASArrayObject_ctor_6aaf0(mem, (char*)d8) : nullptr);
         Struct_140d346e0* filt = (Struct_140d346e0*)self->pFilters;
@@ -549,9 +549,9 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
                     GASValue_ctor_0bb00(valTmp, (char*)item);
                     GASArrayObject_PushBack_6cd40((char*)arrObj, (char*)valTmp);
                     GASValue_dtor((char*)valTmp);
-                    int rc = item->unk10;
+                    int rc = item->refCount;
                     if (rc & 0x3FFFFFF) {
-                        item->unk10 = rc - 1;
+                        item->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)item);
                     }
                 }

@@ -50,13 +50,13 @@ namespace {
 // Struct_140c263b0_unk08: the fields this code uses; src: SHAPE (15 accesses, class not known)
 struct Struct_140c263b0_unk08 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    float rhs;                        // 04  src: GUESS (medium)
+    float impulseY;                        // 08  src: GUESS (low)
+    int rhsY;                          // 0C  src: GUESS (low)
+    int impulseZ;                          // 10  src: GUESS (low)
+    int rhsZ;                          // 14  src: GUESS (low)
     unsigned char _pad_18[0x4];
-    unsigned char unk1C[0x8];  // 1C
+    unsigned char angularRhs[0x8];  // 1C  src: GUESS (medium)
 };
 }
 
@@ -64,10 +64,10 @@ namespace {
 // Struct_140c263b0_unk90: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140c263b0_unk90 {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float impulseSquared;                        // 10  src: GUESS (medium)
+    float angularRhs;                        // 14  src: GUESS (low)
+    float rhsX;                        // 18  src: GUESS (medium)
+    float rhsY;                        // 1C  src: GUESS (medium)
 };
 }
 
@@ -82,9 +82,9 @@ namespace {
 // Struct_140c263b0_ang: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c263b0_ang {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int angularB;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    float unk10;  // 10
+    float rhs;  // 10  src: GUESS (medium)
 };
 }
 
@@ -92,8 +92,8 @@ namespace {
 // Struct_140c263b0_m_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140c263b0_m_b {
     unsigned char _pad_0[0x48];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
+    float maxForce;                        // 48  src: GUESS (medium)
+    float minForce;                        // 4C  src: GUESS (medium)
     unsigned char _pad_50[0x4];
     float unk54;  // 54
 };
@@ -119,9 +119,9 @@ static_assert(sizeof(Struct_140c263b0_s_2) == 0xA8, "Struct_140c263b0_s_2 layout
 namespace {
 // Struct_140c263b0_schemas: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c263b0_schemas {
-    int unk00;  // 00
+    int eventCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char events[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c263b0_schemas) == 0x18, "Struct_140c263b0_schemas layout");
 }
@@ -131,13 +131,13 @@ namespace {
 struct Struct_140c263b0_s {
     unsigned char _pad_0[0x1];
     unsigned char stride;                // 01  src: GUESS (low)
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
-    char* unk08;                        // 08
+    unsigned short rowCount;               // 02  src: GUESS (medium)
+    unsigned short bodyIndexA;               // 04  src: GUESS (medium)
+    unsigned short bodyIndexB;               // 06  src: GUESS (medium)
+    char* output;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x7C];
-    char* unk90;  // 90
+    char* frictionOutput;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c263b0_s) == 0x98, "Struct_140c263b0_s layout");
 }
@@ -146,13 +146,13 @@ namespace {
 // Struct_140c263b0_j: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c263b0_j {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int bodyIndex;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x18];
-    float unk2C;  // 2C
+    float maxImpulse;  // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x18];
-    char* unk48;  // 48
+    char* rollingOutput;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x18];
-    char* unk68;  // 68
+    char* frictionOutput;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c263b0_j) == 0x70, "Struct_140c263b0_j layout");
 }
@@ -161,8 +161,8 @@ namespace {
 // Struct_140c263b0_results: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c263b0_results {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int secondImpulse;                          // 04  src: GUESS (low)
+    int thirdImpulse;                          // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c263b0_results) == 0xC, "Struct_140c263b0_results layout");
 }
@@ -171,7 +171,7 @@ namespace {
 // Struct_140c263b0_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c263b0_res {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int angularImpulse;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c263b0_res) == 0x10, "Struct_140c263b0_res layout");
 }
@@ -180,7 +180,7 @@ namespace {
 // Struct_140c263b0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c263b0_m {
     unsigned char _pad_0[0x44];
-    unsigned char unk44;  // 44
+    unsigned char limitFlags;  // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c263b0_m) == 0x45, "Struct_140c263b0_m layout");
 }
@@ -189,9 +189,9 @@ namespace {
 // Struct_140c263b0_cp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c263b0_cp {
     unsigned char _pad_0[0xA];
-    short unk0A;                        // 0A
-    short unk0C;                        // 0C
-    short unk0E;                        // 0E
+    short impulseSquared;                        // 0A  src: GUESS (medium)
+    short rhsX;                        // 0C  src: GUESS (low)
+    short rhsY;                        // 0E  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c263b0_cp) == 0x10, "Struct_140c263b0_cp layout");
 }
@@ -200,13 +200,13 @@ namespace {
 // Struct_140c263b0_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c263b0_info {
     unsigned char _pad_0[0x50];
-    float unk50;  // 50
+    float tau;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
-    float unk58;  // 58
+    float frictionTau;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0xB0];
-    float unk10C;  // 10C
+    float deltaTime;  // 10C  src: GUESS (medium)
     unsigned char _pad_110[0x4];
-    int unk114;  // 114
+    int substepFactor;  // 114  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c263b0_info) == 0x118, "Struct_140c263b0_info layout");
 }
@@ -265,13 +265,13 @@ static __forceinline float jacAng(const char* j, const Accum* a, const Accum* b)
 }  // namespace
 
 extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struct_140c263b0_schemas* schemas, char* accums) {
-    const float dt = info->unk10C;
-    const float k = (float)info->unk114 * dt;
-    const float tauA = dt * info->unk50;
-    const float tauB = dt * info->unk58;
+    const float dt = info->deltaTime;
+    const float k = (float)info->substepFactor * dt;
+    const float tauA = dt * info->tau;
+    const float tauB = dt * info->frictionTau;
 
     Struct_140c263b0_s* s = (Struct_140c263b0_s*)schemas;
-    Event* ev = (Event*)&schemas->unk10;
+    Event* ev = (Event*)&schemas->events;
     int numEvents = 0;
     char* out = 0;
     int stride = 0;
@@ -291,9 +291,9 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             return;
 
         case 1: {  // header
-            A = (Accum*)&((Struct_140c263b0_a2_el*)accums)[(unsigned long long)s->unk04];
-            B = (Accum*)&((Struct_140c263b0_a2_el*)accums)[(unsigned long long)s->unk06];
-            out = s->unk08;
+            A = (Accum*)&((Struct_140c263b0_a2_el*)accums)[(unsigned long long)s->bodyIndexA];
+            B = (Accum*)&((Struct_140c263b0_a2_el*)accums)[(unsigned long long)s->bodyIndexB];
+            out = s->output;
             stride = s->stride;
             hdrProps = *(void**)&s->unk10;
             s = (Struct_140c263b0_s*)((Struct_140c263b0_s_2*)s)->unk20;
@@ -307,11 +307,11 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
         }
 
         case 2:  // goto
-            s = (Struct_140c263b0_s*)((char*)s + ((long long)s->unk08));
+            s = (Struct_140c263b0_s*)((char*)s + ((long long)s->output));
             break;
 
         case 3:  // shift output
-            out += (long long)(int)((short)stride * *(unsigned char*)&s->unk04);
+            out += (long long)(int)((short)stride * *(unsigned char*)&s->bodyIndexA);
             s = (Struct_140c263b0_s*)&s->unk10;
             break;
 
@@ -319,7 +319,7 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
         case 20: {  // 1d with contact event when the impulse exceeds 99% of the limit
             j = (Struct_140c263b0_j*)s;
             s = (Struct_140c263b0_s*)((Struct_140c263b0_s_2*)s)->unk30;
-            if (j->unk2C * 0.99f < *results) {
+            if (j->maxImpulse * 0.99f < *results) {
                 Event* e = ev++;
                 ++numEvents;
                 e->kind = 0x10000;
@@ -339,7 +339,7 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             j = (Struct_140c263b0_j*)s;
             float mag = fabsf(*results);
             s = (Struct_140c263b0_s*)((Struct_140c263b0_s_2*)s)->unk30;
-            if (mag > j->unk2C * 0.99f)
+            if (mag > j->maxImpulse * 0.99f)
                 pending = 1;
             if (*(char*)s != 6 && pending) {
                 Event* e = ev++;
@@ -361,7 +361,7 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             float h = jac1d((char*)j, A, B);
             float r = tauA * ((Struct_hkpCdBody_motion_el*)j)->unk0C;
             I(out, 0) = *(int*)results;
-            ((Struct_140c263b0_unk08*)out)->unk04 = r - h * k;
+            ((Struct_140c263b0_unk08*)out)->rhs = r - h * k;
             out += stride;
             ++results;
             break;
@@ -384,7 +384,7 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             float* next = results + kSchemaResults[type];
             I(out, 0) = *(int*)results;
             results = next;
-            ((Struct_140c263b0_unk08*)out)->unk04 = r;
+            ((Struct_140c263b0_unk08*)out)->rhs = r;
             out += stride;
             break;
         }
@@ -396,7 +396,7 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             float h = jacAng(j, A, B);
             float r = ((Struct_hkpCdBody_motion_el*)j)->unk1C * dt;
             I(out, 0) = *(int*)results;
-            ((Struct_140c263b0_unk08*)out)->unk04 = r - h * k;
+            ((Struct_140c263b0_unk08*)out)->rhs = r - h * k;
             out += stride;
             ++results;
             break;
@@ -419,7 +419,7 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             float* next = results + kSchemaResults[type];
             I(out, 0) = *(int*)results;
             results = next;
-            ((Struct_140c263b0_unk08*)out)->unk04 = r;
+            ((Struct_140c263b0_unk08*)out)->rhs = r;
             out += stride;
             break;
         }
@@ -428,11 +428,11 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             char* j = (char*)s;
             s = (Struct_140c263b0_s*)((Struct_140c263b0_s_2*)s)->unk40;
             __m128 v = _mm_add_ps(_mm_mul_ps(B->v50, *(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk30[0]), _mm_mul_ps(A->v50, *(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0]));
-            v = _mm_add_ps(v, _mm_sub_ps(_mm_mul_ps(A->v40, V(j, 0)), _mm_mul_ps(B->v40, *(const __m128*)&((Struct_140c263b0_j*)j)->unk10)));
+            v = _mm_add_ps(v, _mm_sub_ps(_mm_mul_ps(A->v40, V(j, 0)), _mm_mul_ps(B->v40, *(const __m128*)&((Struct_140c263b0_j*)j)->bodyIndex)));
             float r = ((Struct_hkpCdBody_motion_el*)j)->unk0C * tauA;
             float h = dot3(v);
             I(out, 0) = *(int*)results;
-            ((Struct_140c263b0_unk08*)out)->unk04 = r - h * k;
+            ((Struct_140c263b0_unk08*)out)->rhs = r - h * k;
             out += stride;
             ++results;
             break;
@@ -444,13 +444,13 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             float r1 = results[1];
             float r2 = results[2];
             s = (Struct_140c263b0_s*)((Struct_140c263b0_s_2*)s)->unk40;
-            ((Struct_140c263b0_unk08*)out)->unk08 = r1;
+            ((Struct_140c263b0_unk08*)out)->impulseY = r1;
             F(out, 0) = r0;
-            *(int*)&((Struct_140c263b0_unk08*)out)->unk04 = 0;
-            ((Struct_140c263b0_unk08*)out)->unk0C = 0;
-            ((Struct_140c263b0_unk08*)out)->unk10 = ((Struct_140c263b0_results*)results)->unk08;
+            *(int*)&((Struct_140c263b0_unk08*)out)->rhs = 0;
+            ((Struct_140c263b0_unk08*)out)->rhsY = 0;
+            ((Struct_140c263b0_unk08*)out)->impulseZ = ((Struct_140c263b0_results*)results)->thirdImpulse;
             results += 3;
-            ((Struct_140c263b0_unk08*)out)->unk14 = 0;
+            ((Struct_140c263b0_unk08*)out)->rhsZ = 0;
             out += (long long)(stride * 3);
             float sq = r1 * r1 + r0 * r0 + r2 * r2;
             if (sq > ((Struct_hkpCdBody_motion_el*)j)->unk0C) {
@@ -470,7 +470,7 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             s = (Struct_140c263b0_s*)((Struct_140c263b0_s_2*)s)->unk70;
             __m128 d = _mm_sub_ps(A->v40, B->v40);
             float r0 = tauA * ((Struct_hkpCdBody_motion_el*)j)->unk0C;
-            __m128 s0 = _mm_add_ps(_mm_mul_ps(*(const __m128*)&((Struct_140c263b0_j*)j)->unk10, A->v50), _mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0], B->v50));
+            __m128 s0 = _mm_add_ps(_mm_mul_ps(*(const __m128*)&((Struct_140c263b0_j*)j)->bodyIndex, A->v50), _mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0], B->v50));
             s0 = _mm_add_ps(s0, _mm_mul_ps(d, V(j, 0)));
             float h0 = dot3(s0);
             __m128 s1 = _mm_add_ps(_mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk40[0], A->v50), _mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk50[0], B->v50));
@@ -479,10 +479,10 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             r0 = r0 - h0 * k;
             float r1 = tauA * ((Struct_hkpCdBody_motion_el*)j)->unk3C;
             I(out, 0) = *(int*)results;
-            ((Struct_140c263b0_unk08*)out)->unk04 = r0;
+            ((Struct_140c263b0_unk08*)out)->rhs = r0;
             out += stride;
-            I(out, 0) = ((Struct_140c263b0_results*)results)->unk04;
-            ((Struct_140c263b0_unk08*)out)->unk04 = r1 - h1 * k;
+            I(out, 0) = ((Struct_140c263b0_results*)results)->secondImpulse;
+            ((Struct_140c263b0_unk08*)out)->rhs = r1 - h1 * k;
             out += stride;
             results += 2;
             break;
@@ -493,8 +493,8 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             __m128 d = _mm_sub_ps(A->v40, B->v40);
             float scale = results[2];
             s = (Struct_140c263b0_s*)((Struct_140c263b0_s_2*)s)->unk70;
-            char* fp = j->unk68;
-            __m128 s0 = _mm_add_ps(_mm_mul_ps(*(const __m128*)&j->unk10, A->v50), _mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0], B->v50));
+            char* fp = j->frictionOutput;
+            __m128 s0 = _mm_add_ps(_mm_mul_ps(*(const __m128*)&j->bodyIndex, A->v50), _mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0], B->v50));
             __m128 s1 = _mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk40[0], A->v50);
             s0 = _mm_add_ps(s0, _mm_mul_ps(d, V(j, 0)));
             float h0 = dot3(s0);
@@ -503,9 +503,9 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             float h1 = dot3(s1);
             float r0 = (tauB * ((Struct_hkpCdBody_motion_el*)j)->unk0C - h0 * k) * scale;
             float r1 = (tauB * ((Struct_hkpCdBody_motion_el*)j)->unk3C - h1 * k) * scale;
-            ((Struct_140c263b0_unk90*)fp)->unk18 = r0;
-            ((Struct_140c263b0_unk90*)fp)->unk1C = r1;
-            ((Struct_140c263b0_unk90*)fp)->unk10 = results[0] * results[0] + results[1] * results[1];
+            ((Struct_140c263b0_unk90*)fp)->rhsX = r0;
+            ((Struct_140c263b0_unk90*)fp)->rhsY = r1;
+            ((Struct_140c263b0_unk90*)fp)->impulseSquared = results[0] * results[0] + results[1] * results[1];
             results += 3;
             break;
         }
@@ -516,9 +516,9 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             __m128 aAng = A->v50;
             __m128 d = _mm_sub_ps(A->v40, B->v40);
             float scale = results[3];
-            char* fp = s->unk90;
+            char* fp = s->frictionOutput;
             s = (Struct_140c263b0_s*)((Struct_140c263b0_s_2*)s)->unkA0;
-            __m128 s0 = _mm_add_ps(_mm_mul_ps(*(const __m128*)&((Struct_140c263b0_j*)j)->unk10, aAng), _mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0], bAng));
+            __m128 s0 = _mm_add_ps(_mm_mul_ps(*(const __m128*)&((Struct_140c263b0_j*)j)->bodyIndex, aAng), _mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0], bAng));
             __m128 s1 = _mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk40[0], aAng);
             __m128 a60 = _mm_mul_ps(aAng, *(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk60[0]);
             s0 = _mm_add_ps(s0, _mm_mul_ps(d, V(j, 0)));
@@ -532,10 +532,10 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             float r2 = ((Struct_hkpCdBody_motion_el*)j)->unk7C * tauB;
             float r0 = (tauB * ((Struct_hkpCdBody_motion_el*)j)->unk0C - h0 * k) * scale;
             float r1 = (tauB * ((Struct_hkpCdBody_motion_el*)j)->unk3C - h1 * k) * scale;
-            ((Struct_140c263b0_unk90*)fp)->unk18 = r0;
-            ((Struct_140c263b0_unk90*)fp)->unk1C = r1;
-            ((Struct_140c263b0_unk90*)fp)->unk14 = (r2 - h2 * k) * scale;
-            ((Struct_140c263b0_unk90*)fp)->unk10 = results[0] * results[0] + results[1] * results[1] + results[2] * results[2];
+            ((Struct_140c263b0_unk90*)fp)->rhsX = r0;
+            ((Struct_140c263b0_unk90*)fp)->rhsY = r1;
+            ((Struct_140c263b0_unk90*)fp)->angularRhs = (r2 - h2 * k) * scale;
+            ((Struct_140c263b0_unk90*)fp)->impulseSquared = results[0] * results[0] + results[1] * results[1] + results[2] * results[2];
             results += 4;
             break;
         }
@@ -545,18 +545,18 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             const __m128 aAng = A->v50;
             s = (Struct_140c263b0_s*)((Struct_140c263b0_s_2*)s)->unk60;
             int n = kSchemaResults[type];
-            __m128 s0 = _mm_add_ps(_mm_mul_ps(*(const __m128*)&j->unk10, B->v50), _mm_mul_ps(aAng, V(j, 0)));
+            __m128 s0 = _mm_add_ps(_mm_mul_ps(*(const __m128*)&j->bodyIndex, B->v50), _mm_mul_ps(aAng, V(j, 0)));
             __m128 s1 = _mm_add_ps(_mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk30[0], B->v50), _mm_mul_ps(aAng, *(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0]));
             float h0 = dot3(s0);
             float r1 = (dt * ((Struct_hkpCdBody_motion_el*)j)->unk1C - h0 * k) * results[2];
             float h1 = dot3(s1);
-            Struct_140c263b0_cp* cp = (Struct_140c263b0_cp*)j->unk48;
+            Struct_140c263b0_cp* cp = (Struct_140c263b0_cp*)j->rollingOutput;
             float r2 = (dt * ((Struct_hkpCdBody_motion_el*)j)->unk3C - h1 * k) * results[2];
             float r0 = results[0] * results[0] + results[1] * results[1];
             results += n;
-            cp->unk0A = *(int*)&r0 >> 16;
-            cp->unk0C = *(int*)&r1 >> 16;
-            cp->unk0E = *(int*)&r2 >> 16;
+            cp->impulseSquared = *(int*)&r0 >> 16;
+            cp->rhsX = *(int*)&r1 >> 16;
+            cp->rhsY = *(int*)&r2 >> 16;
             break;
         }
 
@@ -568,7 +568,7 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             Struct_140c263b0_j* j = (Struct_140c263b0_j*)s;
             s = (Struct_140c263b0_s*)((Struct_140c263b0_s_2*)s)->unk20;
             Accum* t;
-            if (j->unk10 == 0) {
+            if (j->bodyIndex == 0) {
                 localA = *A;
                 A = &localA;
                 t = &localA;
@@ -604,66 +604,66 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
         case 30: {  // chain: n 1d rows, accumulator byte offsets in a u32 list
             char* j = (char*)&s->unk10;
             if (!out) {
-                results += s->unk02;
-                s = (Struct_140c263b0_s*)((char*)s + (*(unsigned int*)&s->unk04));
+                results += s->rowCount;
+                s = (Struct_140c263b0_s*)((char*)s + (*(unsigned int*)&s->bodyIndexA));
                 break;
             }
-            unsigned n = s->unk02;
+            unsigned n = s->rowCount;
             unsigned* idx = (unsigned*)&((Struct_140c263b0_140c263b0_el*)(((Struct_140c263b0_s_2*)s)->unk14))[(unsigned long long)n];
-            for (int i = 0; i < (int)s->unk02; ++i) {
+            for (int i = 0; i < (int)s->rowCount; ++i) {
                 const Accum* a = (const Accum*)(accums + idx[0]);
                 const Accum* b = (const Accum*)(accums + idx[1]);
                 ++idx;
-                __m128 v = _mm_add_ps(_mm_mul_ps(b->v50, *(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0]), _mm_mul_ps(a->v50, *(const __m128*)&((Struct_140c263b0_j*)j)->unk10));
+                __m128 v = _mm_add_ps(_mm_mul_ps(b->v50, *(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0]), _mm_mul_ps(a->v50, *(const __m128*)&((Struct_140c263b0_j*)j)->bodyIndex));
                 int imp = *(int*)results;
                 ++results;
                 v = _mm_add_ps(v, _mm_mul_ps(_mm_sub_ps(a->v40, b->v40), V(j, 0)));
                 float r = dt * ((Struct_hkpCdBody_motion_el*)j)->unk0C;
                 j += 0x30;
                 I(out, 0) = imp;
-                ((Struct_140c263b0_unk08*)out)->unk04 = r - dot3(v) * k;
+                ((Struct_140c263b0_unk08*)out)->rhs = r - dot3(v) * k;
                 out += stride;
             }
-            s = (Struct_140c263b0_s*)((char*)s + (*(unsigned int*)&s->unk04));
+            s = (Struct_140c263b0_s*)((char*)s + (*(unsigned int*)&s->bodyIndexA));
             break;
         }
 
         case 31: {  // ball socket chain: n x 3 rows
             char* j = (char*)&s->unk10;
-            unsigned n = s->unk02;
+            unsigned n = s->rowCount;
             if (!out) {
                 results += (int)(n * 3);
-                s = (Struct_140c263b0_s*)((char*)s + (*(unsigned int*)&s->unk04));
+                s = (Struct_140c263b0_s*)((char*)s + (*(unsigned int*)&s->bodyIndexA));
                 break;
             }
             unsigned* idx = (unsigned*)&((Struct_140c263b0_s_el*)s)[((long long)(int)(n + 1) + 1 + 18 * (long long)n)];
-            for (int i = 0; i < (int)s->unk02; ++i) {
+            for (int i = 0; i < (int)s->rowCount; ++i) {
                 const Accum* a = (const Accum*)(accums + idx[0]);
                 const Accum* b = (const Accum*)(accums + idx[1]);
                 ++idx;
                 for (int r = 3; r != 0; --r) {
-                    __m128 v = _mm_add_ps(_mm_mul_ps(*(const __m128*)&((Struct_140c263b0_j*)j)->unk10, a->v50), _mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0], b->v50));
+                    __m128 v = _mm_add_ps(_mm_mul_ps(*(const __m128*)&((Struct_140c263b0_j*)j)->bodyIndex, a->v50), _mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)j)->unk20[0], b->v50));
                     int imp = *(int*)results;
                     ++results;
                     v = _mm_add_ps(v, _mm_mul_ps(_mm_sub_ps(a->v40, b->v40), V(j, 0)));
                     float rr = dt * ((Struct_hkpCdBody_motion_el*)j)->unk0C;
                     j += 0x30;
                     I(out, 0) = imp;
-                    ((Struct_140c263b0_unk08*)out)->unk04 = rr - dot3(v) * k;
+                    ((Struct_140c263b0_unk08*)out)->rhs = rr - dot3(v) * k;
                     out += stride;
                 }
             }
-            s = (Struct_140c263b0_s*)((char*)s + (*(unsigned int*)&s->unk04));
+            s = (Struct_140c263b0_s*)((char*)s + (*(unsigned int*)&s->bodyIndexA));
             break;
         }
 
         case 32: {  // powered chain: n x (3 linear + 3 angular) with motor limits
-            for (int i = 0; i < (int)s->unk04; ++i) {
-                unsigned nn = s->unk04;
-                ((unsigned char*)s->unk08)[i] =
+            for (int i = 0; i < (int)s->bodyIndexA; ++i) {
+                unsigned nn = s->bodyIndexA;
+                ((unsigned char*)s->output)[i] =
                     *(unsigned char*)((char*)s + 0x4f4 * (long long)nn + 0x40 * (long long)i + 0x44);
             }
-            unsigned n = s->unk04;
+            unsigned n = s->bodyIndexA;
             const long long angOff = 0x90 * (long long)n;
             if (!out) {
                 results += (int)(n * 3 * 2);
@@ -676,11 +676,11 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
                 char* ang = (char*)((Struct_140c263b0_s_2*)s)->unk2C + angOff;
                 char* lin = (char*)((Struct_140c263b0_s_2*)s)->unk30;
                 long long k2 = 0;
-                for (int c = 0; c < (int)s->unk04; ++c) {
+                for (int c = 0; c < (int)s->bodyIndexA; ++c) {
                     const Accum* a = (const Accum*)(accums + idx[0]);
                     const Accum* b = (const Accum*)(accums + idx[1]);
                     float* res = results;
-                    float* angOut = (float*)&((Struct_140c263b0_unk08*)out)->unk1C[0];
+                    float* angOut = (float*)&((Struct_140c263b0_unk08*)out)->angularRhs[0];
                     long long lim = 0;
                     for (int r = 0; r < 3; ++r) {
                         __m128 v = _mm_add_ps(_mm_mul_ps(*(const __m128*)&((Struct_hkpCdBody_motion_el*)lin)->unk10[0], b->v50), _mm_mul_ps(V(lin, 0), a->v50));
@@ -688,25 +688,25 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
                         v = _mm_add_ps(v, _mm_mul_ps(_mm_sub_ps(a->v40, b->v40), V(lin, -0x10)));
                         float rl = dt * F(lin, -4);
                         I(out, 0) = imp;
-                        ((Struct_140c263b0_unk08*)out)->unk04 = rl - dot3(v) * k;
+                        ((Struct_140c263b0_unk08*)out)->rhs = rl - dot3(v) * k;
 
-                        __m128 w = _mm_add_ps(_mm_mul_ps(V(ang, -0xc), a->v50), _mm_mul_ps(*(const __m128*)&((Struct_140c263b0_ang*)ang)->unk04, b->v50));
-                        float ra = dt * ((Struct_140c263b0_ang*)ang)->unk10;
-                        ((int*)angOut)[-1] = ((Struct_140c263b0_res*)res)->unk0C;
+                        __m128 w = _mm_add_ps(_mm_mul_ps(V(ang, -0xc), a->v50), _mm_mul_ps(*(const __m128*)&((Struct_140c263b0_ang*)ang)->angularB, b->v50));
+                        float ra = dt * ((Struct_140c263b0_ang*)ang)->rhs;
+                        ((int*)angOut)[-1] = ((Struct_140c263b0_res*)res)->angularImpulse;
                         float x = ra - dot3(w) * k;
                         angOut[0] = x;
 
-                        unsigned nn = s->unk04;
+                        unsigned nn = s->bodyIndexA;
                         Struct_140c263b0_m* m = (Struct_140c263b0_m*)((char*)s + 0x4f4 * (long long)nn + (k2 << 5));
                         const int sh = (unsigned char)r * 2;
-                        if (((m->unk44 >> sh) & 3) == 3) {
-                            float lo = ((Struct_140c263b0_m_b*)((char*)m + lim))->unk4C / *(float*)ang * info->unk10C /
+                        if (((m->limitFlags >> sh) & 3) == 3) {
+                            float lo = ((Struct_140c263b0_m_b*)((char*)m + lim))->minForce / *(float*)ang * info->deltaTime /
                                        ((Struct_140c263b0_m_b*)((char*)m + lim))->unk54 * 1.5f;
                             if (!(x > lo)) x = lo;
                             angOut[0] = x;
                         }
-                        if (((m->unk44 >> sh) & 3) == 1) {
-                            float hi = ((Struct_140c263b0_m_b*)((char*)m + lim))->unk48 / *(float*)ang * info->unk10C /
+                        if (((m->limitFlags >> sh) & 3) == 1) {
+                            float hi = ((Struct_140c263b0_m_b*)((char*)m + lim))->maxForce / *(float*)ang * info->deltaTime /
                                        ((Struct_140c263b0_m_b*)((char*)m + lim))->unk54 * 1.5f;
                             if (hi <= x) x = hi;
                             angOut[0] = x;

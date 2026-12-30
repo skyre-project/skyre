@@ -24,7 +24,7 @@ struct Struct_RefPtr_rc {
 namespace {
 // Struct_140994c20_a1_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140994c20_a1_el {
-    unsigned char unk00[0x38];  // 00
+    unsigned char marker[0x38];  // 00  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_140994c20_DAT_1432303b8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140994c20_DAT_1432303b8 {
     unsigned char _pad_0[0x2B8];
-    void* unk2B8;  // 2B8
+    void* loadedAreaBound;  // 2B8  src: GUESS (low) (field of TES)
 };
 static_assert(sizeof(Struct_140994c20_DAT_1432303b8) == 0x2C0, "Struct_140994c20_DAT_1432303b8 layout");
 }
@@ -61,11 +61,11 @@ struct Struct_140994c20_a1 {
     void* markerDataInterface;                        // 18
     unsigned int markerDataType;                 // 20
     unsigned char _pad_24[0x4];
-    long long unk28;                    // 28
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
+    long long markerDataHandle;                    // 28  src: GUESS (medium)
+    float boundsMinX;                        // 30  src: GUESS (medium)
+    float boundsMinY;                        // 34  src: GUESS (medium)
+    float boundsMaxX;                        // 38  src: GUESS (medium)
+    float boundsMaxY;                        // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x302B8];
     long long unk302F8;  // 302F8
     unsigned char _pad_30300[0xD0];
@@ -228,8 +228,8 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium
     float curY = cursor->unk08;
     float curX = cursor->unk04;
 
-    float normY = (curY - markers->unk34) / (markers->unk3C - markers->unk34);
-    float normX = (curX - markers->unk30) / (markers->unk38 - markers->unk30);
+    float normY = (curY - markers->boundsMinY) / (markers->boundsMaxY - markers->boundsMinY);
+    float normX = (curX - markers->boundsMinX) / (markers->boundsMaxX - markers->boundsMinX);
 
     bool cursorInBounds;
     if (normX < 0.0f || normX > kFloat_1_copy10 || normY < 0.0f || (cursorInBounds = true, normY > kFloat_1_copy10)) {
@@ -301,7 +301,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium
             }
         }
 
-        GFxValue_ObjectInterface_SetArraySize((long long)markers->markerDataInterface, markers->unk28, markers->markerCount * 4);
+        GFxValue_ObjectInterface_SetArraySize((long long)markers->markerDataInterface, markers->markerDataHandle, markers->markerCount * 4);
 
         if (markers->unk303FE != 0) {
             float safeX = GetAspectRatioAdjustedValue_703b0(BSScaleformManager_pInstance);
@@ -324,7 +324,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium
             float clampMinX = (safeX + pad) * invW;
             float clampMinY = (safeY + pad) * invH;
 
-            float* boundsSrc = (float*)((Struct_140994c20_DAT_1432303b8*)g_tes)->unk2B8;
+            float* boundsSrc = (float*)((Struct_140994c20_DAT_1432303b8*)g_tes)->loadedAreaBound;
             float worldMaxX = boundsSrc[0x1E];
             float worldMaxY = boundsSrc[0x1F];
             float worldMinX = boundsSrc[0x21];
@@ -417,19 +417,19 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium
 
                     {
                         GFxVal visibleVal(visible);
-                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx - 2, (__int64)&visibleVal);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->markerDataHandle, arrIdx - 2, (__int64)&visibleVal);
                     }
                     {
                         GFxVal outXVal((double)outX);
-                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx - 1, (__int64)&outXVal);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->markerDataHandle, arrIdx - 1, (__int64)&outXVal);
                     }
                     {
                         GFxVal outYVal((double)outY);
-                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx, (__int64)&outYVal);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->markerDataHandle, arrIdx, (__int64)&outYVal);
                     }
                     {
                         GFxVal angleVal((double)angle);
-                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx + 1, (__int64)&angleVal);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->markerDataHandle, arrIdx + 1, (__int64)&angleVal);
                     }
 
                     ++idx;
@@ -438,7 +438,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium
             }
         }
 
-        if (GFxValue_ObjectInterface_GetArraySize((char*)markers->markerDataInterface, (char*)markers->unk28)) {
+        if (GFxValue_ObjectInterface_GetArraySize((char*)markers->markerDataInterface, (char*)markers->markerDataHandle)) {
             GFxValue_ObjectInterface_Invoke(
                 (void**)markers->unk303D0,
                 markers->unk303E0,

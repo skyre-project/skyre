@@ -25,7 +25,7 @@ namespace {
 // Struct_140bcd240_a1_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bcd240_a1_b {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* skeleton;  // 40  src: GUESS (low)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_140bcd240_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcd240_a1 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* skeleton;  // 40  src: GUESS (low)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_140bcd240_x40_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bcd240_x40_b {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* bones;  // 28  src: GUESS (low)
 };
 }
 
@@ -115,7 +115,7 @@ namespace {
 // Struct_140bcd240_ret: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140bcd240_ret {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* skeleton;  // 40  src: GUESS (low)
 };
 }
 
@@ -157,8 +157,8 @@ namespace {
 // Struct_140bcd240_x40: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bcd240_x40 {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    int unk30;                          // 30
+    char* bones;                        // 28  src: GUESS (low)
+    int boneCount;                          // 30  src: GUESS (low)
 };
 }
 
@@ -166,7 +166,7 @@ namespace {
 // Struct_140bcd240_x28: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bcd240_x28 {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char isTranslationLocked;  // 08  src: GUESS (low)
 };
 }
 
@@ -191,9 +191,9 @@ static_assert(sizeof(Struct_140bcd240_bs) == 0x10, "Struct_140bcd240_bs layout")
 namespace {
 // Struct_140bcd240_bf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcd240_bf {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* heapWords;                        // 00  src: GUESS (medium)
+    void* inlineWords;                        // 08  src: GUESS (medium)
+    unsigned int wordCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bcd240_bf) == 0x18, "Struct_140bcd240_bf layout");
@@ -663,7 +663,7 @@ __forceinline void BuildRig(char* a1, LoadInfo& info) {
     hkbCharacterSetup_setCharacterPropertyIdMap(ch, hkbCharacterSetup_GetCharacterPropertyIdMap(rig));
     hkpPointToPathConstraintData_setPath(ch, ((Struct_BuildRig_a0*)rig)->unk40);
 
-    char* sk1 = CloneSkeleton(((Struct_140bcd240_ret*)(GetSub(a1)))->unk40);
+    char* sk1 = CloneSkeleton(((Struct_140bcd240_ret*)(GetSub(a1)))->skeleton);
     char* sk2 = CloneSkeleton(((Struct_BuildRig_a0*)rig)->unk20);
 
     if (*(void**)&((Struct_BuildRig_a0*)rig)->unk28) {
@@ -779,15 +779,15 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) *
 
                     Struct_140bcd240_bf* bf = (Struct_140bcd240_bf*)info.p[2];
                     unsigned words = (*(unsigned*)&self->projectDBData->animationSlots.size + 0x1F) >> 5;
-                    if (words > *(unsigned*)&bf->unk10) {
+                    if (words > *(unsigned*)&bf->wordCount) {
                         if (words > 1) {
                             if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
                             unsigned* newBits = (unsigned*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, (unsigned long long)words * 4, 0, 0);
                             *(void**)bf = newBits;
-                            unsigned old = *(unsigned*)&bf->unk10;
+                            unsigned old = *(unsigned*)&bf->wordCount;
                             if (old == 1) {
-                                unsigned w = *(unsigned*)&bf->unk08;
-                                *(void**)&bf->unk08 = newBits;
+                                unsigned w = *(unsigned*)&bf->inlineWords;
+                                *(void**)&bf->inlineWords = newBits;
                                 *newBits = w;
                             } else {
                                 if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -796,14 +796,14 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) *
                                 crt_memcpy_s_0c240(grownBits, old * 4, newBits, old * 4);
                                 if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
                                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(newBits, 0);
-                                *(void**)&bf->unk08 = *(void**)bf;
+                                *(void**)&bf->inlineWords = *(void**)bf;
                             }
                         }
-                        *(unsigned*)&bf->unk10 = words;
+                        *(unsigned*)&bf->wordCount = words;
                         bf = (Struct_140bcd240_bf*)info.p[2];
                     }
-                    unsigned cnt = *(unsigned*)&bf->unk10;
-                    memset(cnt <= 1 ? (void*)&bf->unk08 : *(void**)&bf->unk08, 0, cnt * 4);
+                    unsigned cnt = *(unsigned*)&bf->wordCount;
+                    memset(cnt <= 1 ? (void*)&bf->inlineWords : *(void**)&bf->inlineWords, 0, cnt * 4);
 
                     unsigned d = *(unsigned*)&((hkbAnimationBindingSet*)(*(char**)&self->projectDBData->animationBindingSet))->bindings.size - base;
                     if (d) {
@@ -836,13 +836,13 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) *
                 if (!fullLoad && g_pBSSpeedSamplerDBManager) BSSpeedSamplerDBManager_LoadSampleData(g_pBSSpeedSamplerDBManager, (char*)&self->projectName, info.p[9]);
 
                 if (self->characterInstance.unk50 && (char*)self->characterInstance.unk30 && hkbRagdollDriver_getRagdoll((char*)self->characterInstance.unk30) &&
-                    *(void**)&((Struct_140bcd240_ret*)(GetSub((char*)self)))->unk40) {
+                    *(void**)&((Struct_140bcd240_ret*)(GetSub((char*)self)))->skeleton) {
                     bool found = false;
                     long long off = 0x10;
                     for (int i = 1;; ++i, off += 0x10) {
-                        if (i >= ((Struct_140bcd240_x40*)(((Struct_140bcd240_a1*)(GetSub((char*)self)))->unk40))->unk30) break;
+                        if (i >= ((Struct_140bcd240_x40*)(((Struct_140bcd240_a1*)(GetSub((char*)self)))->skeleton))->boneCount) break;
                         if (found) break;
-                        found = *(char*)&((Struct_140bcd240_x28*)((char*)(((Struct_140bcd240_x40_b*)(((Struct_140bcd240_a1_b*)(GetSub((char*)self)))->unk40))->unk28) + off))->unk08 == 0;
+                        found = *(char*)&((Struct_140bcd240_x28*)((char*)(((Struct_140bcd240_x40_b*)(((Struct_140bcd240_a1_b*)(GetSub((char*)self)))->skeleton))->bones) + off))->isTranslationLocked == 0;
                     }
                     if (found) BuildRig((char*)self, info);
                 }

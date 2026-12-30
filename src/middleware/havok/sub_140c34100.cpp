@@ -9,21 +9,21 @@ namespace {
 // Struct_140c34100_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140c34100_a0 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30
-    unsigned char unk40[0x10];          // 40
-    unsigned char unk50[0x10];          // 50
-    unsigned char unk60[0x20];          // 60
-    unsigned char unk80[0x8];           // 80
+    unsigned char transformAxisX[0x10];          // 30  src: GUESS (medium)
+    unsigned char transformAxisY[0x10];          // 40  src: GUESS (medium)
+    unsigned char transformAxisZ[0x10];          // 50  src: GUESS (medium)
+    unsigned char translation[0x20];          // 60  src: GUESS (medium)
+    unsigned char linearTimInfo[0x8];           // 80  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140c34100_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c34100_cur {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c34100_cur) == 0x18, "Struct_140c34100_cur layout");
 }
@@ -31,10 +31,10 @@ static_assert(sizeof(Struct_140c34100_cur) == 0x18, "Struct_140c34100_cur layout
 namespace {
 // Struct_140c34100_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c34100_cur2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c34100_cur2) == 0x18, "Struct_140c34100_cur2 layout");
 }
@@ -42,13 +42,13 @@ static_assert(sizeof(Struct_140c34100_cur2) == 0x18, "Struct_140c34100_cur2 layo
 namespace {
 // Struct_140c34100_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c34100_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    void* bodyA;                        // 00  src: GUESS (medium)
+    void* bodyB;                        // 08  src: GUESS (medium)
+    void* overrideBodyA;                        // 10  src: GUESS (low)
+    unsigned long long input;           // 18  src: GUESS (medium)
+    unsigned long long contactMgr;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    float unk70;  // 70
+    float distanceAtTime;  // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140c34100_a1) == 0x78, "Struct_140c34100_a1 layout");
@@ -58,9 +58,9 @@ namespace {
 // Struct_140c34100_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c34100_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c34100_tls) == 0x20, "Struct_140c34100_tls layout");
 }
@@ -69,9 +69,9 @@ namespace {
 // Struct_140c34100_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c34100_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c34100_tls2) == 0x20, "Struct_140c34100_tls2 layout");
 }
@@ -146,27 +146,27 @@ static_assert(sizeof(CollectorObj) == 0x90, "hkpListShape on the stack");
 
 extern "C" int32_t* sub_140c34100(Struct_140c34100_a1* bodyPair /* src: GUESS (medium) */, int32_t* outKeys /* src: GUESS (medium) */, KeyStream* keyStream /* src: GUESS (medium) */) {
     Struct_140c34100_tls* tls = (Struct_140c34100_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c34100_cur* cur = (Struct_140c34100_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TtColl3;
+    Struct_140c34100_cur* cur = (Struct_140c34100_cur*)tls->current;
+    if ((uint64_t)cur < tls->end) {
+        cur->name = str_TtColl3;
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->current = (uint64_t)&cur->next;
     }
 
     QueryCtx ctx;
-    uint64_t* src0 = (uint64_t*)bodyPair->unk00;
+    uint64_t* src0 = (uint64_t*)bodyPair->bodyA;
     ctx.p0 = src0;
-    ctx.p8 = bodyPair->unk08;
-    ctx.p10 = bodyPair->unk10;
-    ctx.p18 = bodyPair->unk18;
-    ctx.p20 = bodyPair->unk20;
-    ctx.m30 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->unk30[0];
-    ctx.m40 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->unk40[0];
-    ctx.m50 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->unk50[0];
-    ctx.m60 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->unk60[0];
-    ctx.f70 = bodyPair->unk70;
-    ctx.m80 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->unk80[0];
+    ctx.p8 = bodyPair->bodyB;
+    ctx.p10 = bodyPair->overrideBodyA;
+    ctx.p18 = bodyPair->input;
+    ctx.p20 = bodyPair->contactMgr;
+    ctx.m30 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->transformAxisX[0];
+    ctx.m40 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->transformAxisY[0];
+    ctx.m50 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->transformAxisZ[0];
+    ctx.m60 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->translation[0];
+    ctx.f70 = bodyPair->distanceAtTime;
+    ctx.m80 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->linearTimInfo[0];
 
     uint64_t shapeKey = *src0;
 
@@ -190,7 +190,7 @@ extern "C" int32_t* sub_140c34100(Struct_140c34100_a1* bodyPair /* src: GUESS (m
     CollectorObj collector;
     char* res = hkpListShape_ctor_3ffa0((char*)&collector, (char*)&shapeKey, 1, 0);
 
-    uint64_t* s0 = (uint64_t*)bodyPair->unk00;
+    uint64_t* s0 = (uint64_t*)bodyPair->bodyA;
     if (s0[3] == 0) {
         node.f30[0] = _mm_loadu_ps((const float*)(s0 + 6));
         node.f30[1] = _mm_loadu_ps((const float*)(s0 + 8));
@@ -215,12 +215,12 @@ extern "C" int32_t* sub_140c34100(Struct_140c34100_a1* bodyPair /* src: GUESS (m
     collector.vftable[0](&collector, 0);
 
     Struct_140c34100_tls2* tls2 = (Struct_140c34100_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c34100_cur2* cur2 = (Struct_140c34100_cur2*)tls2->unk08;
-    if ((uint64_t)cur2 < tls2->unk18) {
-        cur2->unk00 = str_Et;
+    Struct_140c34100_cur2* cur2 = (Struct_140c34100_cur2*)tls2->current;
+    if ((uint64_t)cur2 < tls2->end) {
+        cur2->name = str_Et;
         uint64_t tsc2 = __rdtsc();
-        cur2->unk08 = tsc2;
-        tls2->unk08 = (uint64_t)&cur2->unk10;
+        cur2->timestamp = tsc2;
+        tls2->current = (uint64_t)&cur2->next;
     }
 
     return ret;

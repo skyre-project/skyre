@@ -13,7 +13,7 @@ namespace {
 // Struct_1415d24e0_unk70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d24e0_unk70 {
     unsigned char _pad_0[0x68];
-    Struct_1415d24e0_widget* unk68;  // 68
+    Struct_1415d24e0_widget* textField;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d24e0_unk70) == 0x70, "Struct_1415d24e0_unk70 layout");
 }
@@ -33,9 +33,9 @@ struct Struct_1415d24e0_subWidget {
     Struct_1415d24e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
     float posX;                        // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
-    float unk14;                        // 14
-    unsigned int unk18;                 // 18
+    unsigned int posY;                 // 10  src: GUESS (low)
+    float endX;                        // 14  src: GUESS (medium)
+    unsigned int endY;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415d24e0_subWidget) == 0x20, "Struct_1415d24e0_subWidget layout");
@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_1415d24e0_uiState) == 0x90, "Struct_1415d24e0_uiStat
 namespace {
 // Struct_1415d24e0_argPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d24e0_argPtr {
-    void* unk00;  // 00
+    void* number;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d24e0_argPtr) == 0x8, "Struct_1415d24e0_argPtr layout");
 }
@@ -65,9 +65,9 @@ namespace {
 // Struct_1415d24e0_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d24e0_parent {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float startX;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float endX;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x58];
     Struct_1415d24e0_subWidget* subWidget;  // 70  src: GUESS (low)
 };
@@ -78,16 +78,16 @@ namespace {
 // Struct_1415d24e0_widget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d24e0_widget {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float startX;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float endX;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x40];
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    unsigned long long unk70;           // 70
-    unsigned char unk78[0x18];          // 78  src: SHAPE (embedded object: address only)
-    unsigned long long unk90;           // 90
-    unsigned char unk98[0x48];          // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkE0;                // E0
+    unsigned char primaryText[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long primaryTextCapacity;           // 70  src: GUESS (medium)
+    unsigned char altText[0x18];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long altTextCapacity;           // 90  src: GUESS (medium)
+    unsigned char textStyle[0x48];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isAltText;                // E0  src: GUESS (low)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_1415d24e0_widget) == 0xE8, "Struct_1415d24e0_widget layout");
@@ -120,28 +120,28 @@ extern "C" void sub_1415d24e0(Opaque_1415d24e0_self* self /* src: GUESS (low) */
     float rect[4];  // src: GUESS (low)
     float measured[2];  // sub_141182970 writes two floats (src: GUESS (low))
     // format the id into the local buffer (sprintf_s)
-    crt_sprintf_s_18990(textBuf, 0x80, str_D, *(long long*)argPtr->unk00);
+    crt_sprintf_s_18990(textBuf, 0x80, str_D, *(long long*)argPtr->number);
     // UI_Button3::SetText
     UI_Button3_SetText((UI_Button3*)uiMenu->unk70, textBuf);
-    Struct_1415d24e0_widget* widget = ((Struct_1415d24e0_unk70*)uiMenu->unk70)->unk68;  // src: GUESS (medium)
-    float span = widget->unk14 - widget->unk0C;  // src: GUESS (low)
+    Struct_1415d24e0_widget* widget = ((Struct_1415d24e0_unk70*)uiMenu->unk70)->textField;  // src: GUESS (medium)
+    float span = widget->endX - widget->startX;  // src: GUESS (low)
     float newValue;  // src: GUESS (low)
-    if (widget->unkE0) {
-        char* textPtr = (char*)&widget->unk78;  // src: GUESS (low)
-        if (widget->unk90 >= 0x10) textPtr = *(char**)textPtr;
+    if (widget->isAltText) {
+        char* textPtr = (char*)&widget->altText;  // src: GUESS (low)
+        if (widget->altTextCapacity >= 0x10) textPtr = *(char**)textPtr;
         // MeasureTextExtent: measure the text width
-        MeasureTextExtent(g_pGFxDrawTextManager, measured, textPtr, span, &widget->unk98);  // src: GUESS (low)
+        MeasureTextExtent(g_pGFxDrawTextManager, measured, textPtr, span, &widget->textStyle);  // src: GUESS (low)
         newValue = measured[0];
     } else {
-        char* textPtr2 = (char*)&widget->unk58;  // src: GUESS (low)
-        if (widget->unk70 >= 0x10) textPtr2 = *(char**)textPtr2;
-        MeasureTextExtent(g_pGFxDrawTextManager, rect, textPtr2, span, &widget->unk98);
+        char* textPtr2 = (char*)&widget->primaryText;  // src: GUESS (low)
+        if (widget->primaryTextCapacity >= 0x10) textPtr2 = *(char**)textPtr2;
+        MeasureTextExtent(g_pGFxDrawTextManager, rect, textPtr2, span, &widget->textStyle);
         newValue = rect[0];
     }
     Struct_1415d24e0_parent* parent = (Struct_1415d24e0_parent*)uiMenu->unk70;  // src: GUESS (medium)
     uiMenu->unk68 = newValue;
     Struct_1415d24e0_subWidget* subWidget = parent->subWidget;  // src: GUESS (medium)
-    float remaining = (parent->unk14 - parent->unk0C) - newValue;  // src: GUESS (low)
+    float remaining = (parent->endX - parent->startX) - newValue;  // src: GUESS (low)
     rect[1] = kFloat_5_copy2;
     rect[3] = kFloat_75;
     float posX = remaining - kFloat_95;  // src: GUESS (medium)
@@ -150,9 +150,9 @@ extern "C" void sub_1415d24e0(Opaque_1415d24e0_self* self /* src: GUESS (low) */
     // direct field write when the widget is the known UI_image3 vtable, otherwise virtual call slot +0x40
     if ((void**)subWidget->unk00 == (void**)UI_image3_vftable) {
         subWidget->posX = posX;
-        subWidget->unk14 = posX + kFloat_70;
-        subWidget->unk10 = 0x40A00000u;
-        subWidget->unk18 = 0x42960000u;
+        subWidget->endX = posX + kFloat_70;
+        subWidget->posY = 0x40A00000u;
+        subWidget->endY = 0x42960000u;
     } else {
         (*(void (**)(void*, float*))(subWidget->unk00)->unk40)(subWidget, rect);
     }

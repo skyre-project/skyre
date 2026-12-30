@@ -30,7 +30,7 @@ namespace {
 // Struct_14026f900_loadedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026f900_loadedRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026f900_loadedRef) == 0x10, "Struct_14026f900_loadedRef layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_14026f900_markerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026f900_markerRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char modelPath[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026f900_markerRef) == 0x10, "Struct_14026f900_markerRef layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_14026f900_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026f900_newNode {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026f900_newNode) == 0xC, "Struct_14026f900_newNode layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_14026f900_entryList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026f900_entryList {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int markerCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026f900_entryList) == 0x2C, "Struct_14026f900_entryList layout");
 }
@@ -66,8 +66,8 @@ namespace {
 // Struct_14026f900_markerForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026f900_markerForm {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char modelPath[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026f900_markerForm) == 0x40, "Struct_14026f900_markerForm layout");
 }
@@ -85,11 +85,11 @@ namespace {
 // Struct_14026f900_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026f900_holder {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x24];          // 48  src: SHAPE (embedded object: address only)
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    unsigned char refCount[0x40];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotation[0x24];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026f900_holder) == 0x78, "Struct_14026f900_holder layout");
 }
@@ -169,10 +169,10 @@ __forceinline int lookup(char* selfArg /* src: GUESS (medium) */, int key /* src
 namespace {
 // Struct_14026f900_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14026f900_entry {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float offsetX;                        // 00  src: GUESS (medium)
+    float offsetY;                        // 04  src: GUESS (medium)
+    float offsetZ;                        // 08  src: GUESS (medium)
+    float angle;                        // 0C  src: GUESS (medium)
     unsigned short flagBits;               // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
@@ -410,7 +410,7 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
     if (!entryList)
         return;
     unsigned entryIdx = 0;  // src: GUESS (high)
-    if (!((Struct_14026f900_entryList*)entryList)->unk28)
+    if (!((Struct_14026f900_entryList*)entryList)->markerCount)
         return;
     do {
         if (entryIdx < 0x19 && ((1u << entryIdx) & this->furnFlags)) {
@@ -423,10 +423,10 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
                 Struct_14026f900_holder* holder = 0;  // node holder (also the retail "held" slot) (src: GUESS (low))
                 TESForm* markerForm = TESForm_GetFormByNumericID(bitIndex + 0x64);  // src: GUESS (medium)
                 if (markerForm) {
-                    if (BSFixedString_length(((Struct_14026f900_markerForm*)markerForm)->unk38)) {
-                        Struct_14026f900_markerRef* markerRef = (Struct_14026f900_markerRef*)((Struct_14026f900_markerForm*)markerForm)->unk30;  // src: GUESS (medium)
+                    if (BSFixedString_length(((Struct_14026f900_markerForm*)markerForm)->modelPath)) {
+                        Struct_14026f900_markerRef* markerRef = (Struct_14026f900_markerRef*)((Struct_14026f900_markerForm*)markerForm)->model;  // src: GUESS (medium)
                         if (markerRef) {
-                            if (BSFixedString_length(&markerRef->unk08)) {
+                            if (BSFixedString_length(&markerRef->modelPath)) {
                                 NiObject* loadedObj = 0;  // src: GUESS (medium)
                                 unsigned loadParams[4];  // src: GUESS (low)
                                 loadParams[0] = 3;
@@ -447,7 +447,7 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
                                         if (newNode)
                                             newNode = (Struct_14026f900_newNode*)NiNode_Ctor(newNode, 0);
                                         if (newNode) {
-                                            _InterlockedIncrement((volatile long*)&newNode->unk08);
+                                            _InterlockedIncrement((volatile long*)&newNode->refCount);
                                             holder = (Struct_14026f900_holder*)newNode;
                                         }
                                         (*(VFn2*)(*(char**)holder + 0x1A8))(holder, holderSrc, true);
@@ -456,7 +456,7 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
                                     loadedRef = (Struct_14026f900_loadedRef*)loadedObj;
                                 }
                                 if (loadedRef) {
-                                    if (_InterlockedExchangeAdd((volatile long*)&loadedRef->unk08, -1) == 1)
+                                    if (_InterlockedExchangeAdd((volatile long*)&loadedRef->refCount, -1) == 1)
                                         ((NiRefObject*)loadedRef)->DeleteThis();
                                 }
                             }
@@ -464,10 +464,10 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
                     }
                 }
                 if (holder) {
-                    __m128 sincos = sincosf_a8050(entry->unk0C);  // src: GUESS (medium)
+                    __m128 sincos = sincosf_a8050(entry->angle);  // src: GUESS (medium)
                     float sinA = sincos.m128_f32[0];  // sin   // src: GUESS (medium)
                     float cosA = sincos.m128_f32[1];  // cos   // src: GUESS (medium)
-                    float* rot = (float*)&holder->unk48;  // src: GUESS (medium)
+                    float* rot = (float*)&holder->rotation;  // src: GUESS (medium)
                     rot[0] = cosA;
                     rot[1] = sinA;
                     rot[2] = 0.0f;
@@ -477,20 +477,20 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
                     rot[6] = 0.0f;
                     rot[7] = 0.0f;
                     rot[8] = 1.0f;
-                    float tz = holder->unk74 + entry->unk08;  // src: GUESS (medium)
-                    float ty = holder->unk70 + entry->unk04;  // src: GUESS (medium)
-                    float tx = entry->unk00 + holder->unk6C;  // src: GUESS (medium)
-                    holder->unk6C = tx;
-                    holder->unk70 = ty;
-                    holder->unk74 = tz;
+                    float tz = holder->translateZ + entry->offsetZ;  // src: GUESS (medium)
+                    float ty = holder->translateY + entry->offsetY;  // src: GUESS (medium)
+                    float tx = entry->offsetX + holder->translateX;  // src: GUESS (medium)
+                    holder->translateX = tx;
+                    holder->translateY = ty;
+                    holder->translateZ = tz;
                     (*(VFn2*)(parentNode->unk00)->unk1A8)(parentNode, holder, true);
-                    if (_InterlockedExchangeAdd((volatile long*)&holder->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
                         ((NiRefObject*)holder)->DeleteThis();
                 }
             }
         }
         ++entryIdx;
-    } while (entryIdx < ((Struct_14026f900_entryList*)entryList)->unk28);
+    } while (entryIdx < ((Struct_14026f900_entryList*)entryList)->markerCount);
 }
 
 // sub_14026fc90  name: TESFurniture::UpdateKeywordCacheFlag  // src: GUESS (confidence: medium) (calls keyword-form virtual +0x20 with a global form, then sets or clears flag bit 29 from the result)

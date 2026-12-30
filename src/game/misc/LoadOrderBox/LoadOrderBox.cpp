@@ -30,8 +30,8 @@ namespace {
 struct Struct_141601df0_b1 {
     char* unk00;  // 00
     unsigned char _pad_8[0x30];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long childrenBegin;                    // 38  src: GUESS (medium)
+    long long childrenEnd;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141601df0_b1) == 0x48, "Struct_141601df0_b1 layout");
 }
@@ -41,8 +41,8 @@ namespace {
 struct Struct_141601df0_b2 {
     char* unk00;  // 00
     unsigned char _pad_8[0x30];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long childrenBegin;                    // 38  src: GUESS (medium)
+    long long childrenEnd;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141601df0_b2) == 0x48, "Struct_141601df0_b2 layout");
 }
@@ -55,16 +55,16 @@ namespace {
 struct Struct_141601df0_btn1 {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x3C];
     float padY;                        // 58  src: GUESS (low)
     float padX;                        // 5C  src: GUESS (low)
     unsigned char _pad_60[0x8];
-    char* unk68;                        // 68
-    Struct_141601df0_img1* unk70;       // 70
+    char* label;                        // 68  src: GUESS (medium)
+    Struct_141601df0_img1* content;       // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141601df0_btn1) == 0x78, "Struct_141601df0_btn1 layout");
 }
@@ -77,16 +77,16 @@ namespace {
 struct Struct_141601df0_btn2 {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    unsigned int unk10;                 // 10
-    float unk14;                        // 14
-    unsigned int unk18;                 // 18
+    float left;                        // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x3C];
     float padY;                        // 58  src: GUESS (low)
     float padX;                        // 5C  src: GUESS (low)
     unsigned char _pad_60[0x8];
-    char* unk68;                        // 68
-    Struct_141601df0_img2* unk70;       // 70
+    char* label;                        // 68  src: GUESS (medium)
+    Struct_141601df0_img2* content;       // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141601df0_btn2) == 0x78, "Struct_141601df0_btn2 layout");
 }
@@ -102,9 +102,9 @@ namespace {
 struct Struct_141601df0_img2 {
     Struct_141601df0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned char unk14[0x4];           // 14
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    unsigned char bottomRight[0x4];           // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141601df0_img2) == 0x18, "Struct_141601df0_img2 layout");
 }
@@ -114,9 +114,9 @@ namespace {
 struct Struct_141601df0_img1 {
     Struct_141601df0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
+    unsigned int right;                 // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141601df0_img1) == 0x20, "Struct_141601df0_img1 layout");
@@ -298,11 +298,11 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
 
     Struct_141601df0_btn1* btn1 = (Struct_141601df0_btn1*)this->unk98;  // src: GUESS (medium)
     *(__m128*)innerRect = kVec4_0_0_160_70;
-    Struct_141601df0_img1* img1 = btn1->unk70;  // src: GUESS (low)
+    Struct_141601df0_img1* img1 = btn1->content;  // src: GUESS (low)
     if ((char*)img1->unk00 == vtbl_141b59880) {
-        (*(uint64_t*)&img1->unk0C) = 0;
-        img1->unk14 = 0x43200000;
-        img1->unk18 = 0x428C0000;
+        (*(uint64_t*)&img1->topLeft) = 0;
+        img1->right = 0x43200000;
+        img1->bottom = 0x428C0000;
     } else {
         (*(void (**)(void*, float*))(img1->unk00)->unk40)(img1, innerRect);
     }
@@ -321,13 +321,13 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
 
     void (*setRect1)(void*, float*) = *(void (**)(void*, float*))(btn1->unk00 + 0x40);  // src: GUESS (low)
     if (btn1->unk00 == vtbl_141b59cc8) {
-        btn1->unk14 = x1_1;
-        btn1->unk0C = x0_1;
-        btn1->unk10 = y0_1;
-        btn1->unk18 = y1_1;
+        btn1->right = x1_1;
+        btn1->left = x0_1;
+        btn1->top = y0_1;
+        btn1->bottom = y1_1;
         float padY = btn1->padY;  // src: GUESS (low)
         float padX = btn1->padX;  // src: GUESS (low)
-        char* child = btn1->unk68;  // src: GUESS (low)
+        char* child = btn1->label;  // src: GUESS (low)
         float dy = (rect[3] - rect[1]) - padY;  // src: GUESS (low)
         float dx = rect[2] - rect[0];  // src: GUESS (low)
         if (child) {
@@ -347,11 +347,11 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
 
     Struct_141601df0_btn2* btn2 = (Struct_141601df0_btn2*)this->unkA8;  // src: GUESS (medium)
     *(__m128*)innerRect = kVec4_0_70_160_0;
-    Struct_141601df0_img2* img2 = btn2->unk70;  // src: GUESS (low)
+    Struct_141601df0_img2* img2 = btn2->content;  // src: GUESS (low)
     if ((char*)img2->unk00 == vtbl_141b59880) {
-        img2->unk0C = 0;
-        img2->unk10 = 0x428C0000;
-        *(uint64_t*)&img2->unk14 = 0x43200000;
+        img2->left = 0;
+        img2->top = 0x428C0000;
+        *(uint64_t*)&img2->bottomRight = 0x43200000;
     } else {
         (*(void (**)(void*, float*))(img2->unk00)->unk40)(img2, innerRect);
     }
@@ -367,13 +367,13 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
 
     void (*setRect2)(void*, float*) = *(void (**)(void*, float*))(btn2->unk00 + 0x40);  // src: GUESS (low)
     if (btn2->unk00 == vtbl_141b59cc8) {
-        btn2->unk0C = x0_2;
-        btn2->unk14 = x1_2;
-        btn2->unk10 = 0xC2340000;
-        btn2->unk18 = 0x42340000;
+        btn2->left = x0_2;
+        btn2->right = x1_2;
+        btn2->top = 0xC2340000;
+        btn2->bottom = 0x42340000;
         float padY = btn2->padY;  // src: GUESS (low)
         float padX = btn2->padX;  // src: GUESS (low)
-        char* child = btn2->unk68;  // src: GUESS (low)
+        char* child = btn2->label;  // src: GUESS (low)
         float dy = (rect[3] - rect[1]) - padY;  // src: GUESS (low)
         float dx = rect[2] - rect[0];  // src: GUESS (low)
         if (child) {
@@ -395,13 +395,13 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
     Struct_141601df0_b1* primaryGroup = (Struct_141601df0_b1*)this->unk98;  // src: GUESS (medium)
     void (*upd1)(void*, float) = *(void (**)(void*, float))(primaryGroup->unk00 + 0x18);  // src: GUESS (low)
     if (primaryGroup->unk00 == vtbl_141b59cc8) {
-        uint64_t count = ((int64_t)primaryGroup->unk40 - (int64_t)primaryGroup->unk38) >> 3;  // src: GUESS (low)
+        uint64_t count = ((int64_t)primaryGroup->childrenEnd - (int64_t)primaryGroup->childrenBegin) >> 3;  // src: GUESS (low)
         for (uint64_t j = 0; j < count;)  // src: GUESS (low)
         {
-            char* sub = ((char**)primaryGroup->unk38)[j];  // src: GUESS (low)
+            char* sub = ((char**)primaryGroup->childrenBegin)[j];  // src: GUESS (low)
             (*(void (**)(void*, float))(*(char**)sub + 0x18))(sub, dt);
             ++j;
-            count = ((int64_t)primaryGroup->unk40 - (int64_t)primaryGroup->unk38) >> 3;
+            count = ((int64_t)primaryGroup->childrenEnd - (int64_t)primaryGroup->childrenBegin) >> 3;
         }
     } else {
         upd1(primaryGroup, dt);
@@ -410,13 +410,13 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
     Struct_141601df0_b2* secondaryGroup = (Struct_141601df0_b2*)this->unkA8;  // src: GUESS (medium)
     void (*upd2)(void*, float) = *(void (**)(void*, float))(secondaryGroup->unk00 + 0x18);  // src: GUESS (low)
     if (secondaryGroup->unk00 == vtbl_141b59cc8) {
-        uint64_t count = ((int64_t)secondaryGroup->unk40 - (int64_t)secondaryGroup->unk38) >> 3;  // src: GUESS (low)
+        uint64_t count = ((int64_t)secondaryGroup->childrenEnd - (int64_t)secondaryGroup->childrenBegin) >> 3;  // src: GUESS (low)
         for (uint64_t k = 0; k < count;)  // src: GUESS (low)
         {
-            char* sub = ((char**)secondaryGroup->unk38)[k];  // src: GUESS (low)
+            char* sub = ((char**)secondaryGroup->childrenBegin)[k];  // src: GUESS (low)
             (*(void (**)(void*, float))(*(char**)sub + 0x18))(sub, dt);
             ++k;
-            count = ((int64_t)secondaryGroup->unk40 - (int64_t)secondaryGroup->unk38) >> 3;
+            count = ((int64_t)secondaryGroup->childrenEnd - (int64_t)secondaryGroup->childrenBegin) >> 3;
         }
     } else {
         upd2(secondaryGroup, dt);

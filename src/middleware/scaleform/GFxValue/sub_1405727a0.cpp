@@ -13,7 +13,7 @@ namespace {
 // Struct_1405727a0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405727a0_old {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405727a0_old) == 0xC, "Struct_1405727a0_old layout");
 }
@@ -22,10 +22,10 @@ namespace {
 // Struct_1405727a0_unk1B8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405727a0_unk1B8 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
+    unsigned char buttonText[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int warningType;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xC];
-    unsigned int unk48;  // 48
+    unsigned int menuDepth;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405727a0_unk1B8) == 0x4C, "Struct_1405727a0_unk1B8 layout");
 }
@@ -34,9 +34,9 @@ namespace {
 // Struct_1405727a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405727a0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405727a0_arr) == 0x18, "Struct_1405727a0_arr layout");
 }
@@ -53,9 +53,9 @@ static_assert(sizeof(Struct_1405727a0_mb) == 0x48, "Struct_1405727a0_mb layout")
 namespace {
 // Struct_1405727a0_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405727a0_v25 {
-    char* unk00;                        // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    char* buffer;                        // 00  src: GUESS (medium)
+    unsigned short length;               // 08  src: GUESS (medium)
+    unsigned short capacity;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1405727a0_v25) == 0x10, "Struct_1405727a0_v25 layout");
@@ -65,12 +65,12 @@ namespace {
 // Struct_1405727a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405727a0_a1 {
     unsigned char _pad_0[0x68];
-    long long unk68;                    // 68
-    unsigned int unk70;                 // 70
+    long long rootInterface;                    // 68  src: GUESS (medium)
+    unsigned int rootType;                 // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
-    long long unk78;  // 78
+    long long rootHandle;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x7D];
-    unsigned char unkFD;  // FD
+    unsigned char isLoggingIn;  // FD  src: GUESS (low)
     unsigned char _pad_FE[0xBA];
     void* messageBoxData;  // 1B8  src: GUESS (low)
 };
@@ -149,7 +149,7 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
     BSString_Set_0d710(&text, BSPlatform_BSBethesdaPlatform_GetBNetResultString(code), 0);
     unsigned shownMenuErrorCode = GetShownMenuErrorCode(code);
     BSString_Set_0d710(&text, BSPlatform_BSBethesdaPlatform_GetBNetResultString(shownMenuErrorCode), 0);
-    object->unkFD = 0;
+    object->isLoggingIn = 0;
     sub_1405f3ce0(g_pRequester);
     if (IsLoginError(shownMenuErrorCode)) {
         const char* s = text.p ? text.p : "";
@@ -161,13 +161,13 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
         arg.v38 = 0;
         arg.v39 = 4;
         arg.v40 = s;
-        GFxValue_ObjectInterface_Invoke(object->unk68, object->unk78, 0, "ShowLoginScreen_AfterFailure", &arg, 1,
-                                        (object->unk70 & 0x8F) == 8);
+        GFxValue_ObjectInterface_Invoke(object->rootInterface, object->rootHandle, 0, "ShowLoginScreen_AfterFailure", &arg, 1,
+                                        (object->rootType & 0x8F) == 8);
         if (arg.v39 & 0x40) GFxValue_ObjectInterface_ObjectRelease(arg.v38, &arg.v38, arg.v40);
         return;
     }
-    GFxValue_ObjectInterface_Invoke(object->unk68, object->unk78, 0, "HideSpinner", 0, 0,
-                                    (object->unk70 & 0x8F) == 8);
+    GFxValue_ObjectInterface_Invoke(object->rootInterface, object->rootHandle, 0, "HideSpinner", 0, 0,
+                                    (object->rootType & 0x8F) == 8);
     BNetLogin_LogOut();
 
     // new MessageBoxData
@@ -219,32 +219,32 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
     }
 
     // button "$CONTINUE"
-    ((Struct_1405727a0_unk1B8*)object->messageBoxData)->unk38 = 0x19;
-    Struct_1405727a0_arr* arr = (Struct_1405727a0_arr*)((Struct_1405727a0_unk1B8*)object->messageBoxData)->unk20;
+    ((Struct_1405727a0_unk1B8*)object->messageBoxData)->warningType = 0x19;
+    Struct_1405727a0_arr* arr = (Struct_1405727a0_arr*)((Struct_1405727a0_unk1B8*)object->messageBoxData)->buttonText;
     void* functor[2] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)arr};
-    unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, functor, arr->unk08, 0x10);
+    unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, functor, arr->capacity, 0x10);
     functor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFFu) {
         Struct_1405727a0_v25* newButton = &((Struct_1405727a0_v25*)(*(char**)arr))[idx];
-        newButton->unk00 = 0;
-        *(unsigned*)&newButton->unk08 = 0;
+        newButton->buffer = 0;
+        *(unsigned*)&newButton->length = 0;
         char* b = (char*)poolAlloc(0xA);
-        newButton->unk00 = b;
+        newButton->buffer = b;
         unsigned unk0A = b != 0 ? 0xA : 0;
-        newButton->unk0A = unk0A;
+        newButton->capacity = unk0A;
         unsigned curUnk0A = 0xA;
         if (unk0A < 0xA) curUnk0A = unk0A;
-        char* unk00 = newButton->unk00;
+        char* unk00 = newButton->buffer;
         unsigned lineLength = 9;
         if (curUnk0A <= 9) lineLength = curUnk0A - 1;
         if (unk00) {
             if (unk0A) {
                 copyChecked(unk00, unk0A, "$CONTINUE", lineLength);
-                *(char*)(lineLength + newButton->unk00) = 0;
+                *(char*)(lineLength + newButton->buffer) = 0;
                 if (lineLength <= 0xFFFF) unk08 = lineLength;
-                newButton->unk08 = unk08;
+                newButton->length = unk08;
             } else {
-                newButton->unk08 = 0;
+                newButton->length = 0;
             }
         }
     }
@@ -261,9 +261,9 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
     if ((char*)cb != (char*)old) {
         if (cb) _InterlockedIncrement((volatile long*)&cb->_refCount);
         mb->callback = (char*)cb;
-        if (old && _InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+        if (old && _InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
             (**(void (***)(char*, int))old)((char*)old, 1);
     }
-    ((Struct_1405727a0_unk1B8*)object->messageBoxData)->unk48 = 0xA;
+    ((Struct_1405727a0_unk1B8*)object->messageBoxData)->menuDepth = 0xA;
     MessageBoxMenu_QueueMessage((long long)object->messageBoxData);
 }

@@ -20,7 +20,7 @@ namespace {
 // Struct_140d5b9b0_environment: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d5b9b0_environment {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 }
 
@@ -36,7 +36,7 @@ namespace {
 // Struct_140d5b9b0_name: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d5b9b0_name {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_140d5b9b0_clipObject: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d5b9b0_clipObject {
     unsigned char _pad_0[0x72];
-    unsigned char unk72;  // 72
+    unsigned char hasButtonHandlers;  // 72  src: GUESS (low)
 };
 }
 
@@ -52,7 +52,7 @@ namespace {
 // Struct_140d5b9b0_resourceOwner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d5b9b0_resourceOwner {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int resourceId;  // 18  src: GUESS (medium)
 };
 }
 
@@ -60,7 +60,7 @@ namespace {
 // Struct_140d5b9b0_xF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d5b9b0_xF0 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -68,7 +68,7 @@ namespace {
 // Struct_140d5b9b0_x258: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d5b9b0_x258 {
     unsigned char _pad_0[0x448];
-    char* unk448;  // 448
+    char* hitAreaName;  // 448  src: GUESS (medium)
 };
 }
 
@@ -76,9 +76,9 @@ namespace {
 // Struct_140d5b9b0_v120: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5b9b0_v120 {
     unsigned char _pad_0[0x2510];
-    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_2518[0x98];
-    int unk25B0;  // 25B0
+    int currentSessionId;  // 25B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5b9b0_v120) == 0x25B4, "Struct_140d5b9b0_v120 layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140d5b9b0_v64: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5b9b0_v64 {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5b9b0_v64) == 0xF8, "Struct_140d5b9b0_v64 layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_140d5b9b0_unk258: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5b9b0_unk258 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char emptyString[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d5b9b0_unk258) == 0x18, "Struct_140d5b9b0_unk258 layout");
 }
@@ -105,17 +105,17 @@ namespace {
 // Struct_140d5b9b0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5b9b0_node {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x10];  // +18
-    unsigned char unk28[0x10];  // +28
-    unsigned char unk38[0x10];  // +38
+    unsigned char colorMultiply[0x10];  // +18  src: GUESS (low)
+    unsigned char colorAdd[0x10];  // +28  src: GUESS (low)
+    unsigned char matrix[0x10];  // +38  src: GUESS (low)
     unsigned int unk48;                 // 48
     unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned short unk5C;               // 5C
-    unsigned char unk5E;                // 5E
-    unsigned char unk5F;                // 5F
+    unsigned int ratio;                 // 50  src: GUESS (low)
+    unsigned int depth;                 // 54  src: GUESS (medium)
+    unsigned int characterId;                 // 58  src: GUESS (medium)
+    unsigned short clipDepth;               // 5C  src: GUESS (low)
+    unsigned char blendMode;                // 5E  src: GUESS (low)
+    unsigned char placeFlags;                // 5F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5b9b0_node) == 0x60, "Struct_140d5b9b0_node layout");
 }
@@ -124,7 +124,7 @@ namespace {
 // Struct_140d5b9b0_v22: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5b9b0_v22 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5b9b0_v22) == 0x40, "Struct_140d5b9b0_v22 layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_140d5b9b0_v51: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5b9b0_v51 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventId[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5b9b0_v51) == 0x28, "Struct_140d5b9b0_v51 layout");
 }
@@ -142,7 +142,7 @@ namespace {
 // Struct_140d5b9b0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5b9b0_v17 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* namePath;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d5b9b0_v17) == 0x20, "Struct_140d5b9b0_v17 layout");
 }
@@ -151,20 +151,20 @@ namespace {
 // Struct_140d5b9b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5b9b0_a2 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long colorMultiply;           // 18  src: GUESS (low)
+    unsigned long long colorMultiplyRest;           // 20  src: GUESS (low)
+    unsigned long long colorAdd;           // 28  src: GUESS (low)
+    unsigned long long colorAddRest;           // 30  src: GUESS (low)
+    unsigned long long matrix;           // 38  src: GUESS (low)
+    unsigned long long matrixRest;           // 40  src: GUESS (low)
     unsigned int unk48;                 // 48
     unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    int unk54;                          // 54
+    unsigned int ratio;                 // 50  src: GUESS (low)
+    int depth;                          // 54  src: GUESS (medium)
     int rid;                          // 58  src: GUESS (low)
-    unsigned short unk5C;               // 5C
-    unsigned char unk5E;                // 5E
-    unsigned char unk5F;                // 5F
+    unsigned short clipDepth;               // 5C  src: GUESS (low)
+    unsigned char blendMode;                // 5E  src: GUESS (low)
+    unsigned char placeFlags;                // 5F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5b9b0_a2) == 0x60, "Struct_140d5b9b0_a2 layout");
 }
@@ -173,7 +173,7 @@ namespace {
 // Struct_140d5b9b0_v116: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5b9b0_v116 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d5b9b0_v116) == 0x18, "Struct_140d5b9b0_v116 layout");
@@ -183,9 +183,9 @@ namespace {
 // Struct_140d5b9b0_v26: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5b9b0_v26 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d5b9b0_v26) == 0x20, "Struct_140d5b9b0_v26 layout");
@@ -197,9 +197,9 @@ struct Struct_140d5b9b0_v49;
 namespace {
 // Struct_140d5b9b0_v48: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5b9b0_v48 {
-    int unk00;  // 00
+    int eventFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    Struct_140d5b9b0_v49* unk10;  // 10
+    Struct_140d5b9b0_v49* actionData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d5b9b0_v48) == 0x18, "Struct_140d5b9b0_v48 layout");
 }
@@ -208,8 +208,8 @@ namespace {
 // Struct_140d5b9b0_v49: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5b9b0_v49 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* code;                        // 10  src: GUESS (medium)
+    unsigned int codeLength;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d5b9b0_v49) == 0x20, "Struct_140d5b9b0_v49 layout");
@@ -353,12 +353,12 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
         Struct_140d5b9b0_v17* characterHandle = (Struct_140d5b9b0_v17*)self->pNameHandle;
         int missingId = *(unsigned short*)&position->rid;
         if (!characterHandle) characterHandle = (Struct_140d5b9b0_v17*)GFxASCharacter_CreateCharacterHandle((char*)self);
-        GFxLogBase_GFxCharacter_LogError((char*)&self->unk18, "%s, GFxSprite::AddDisplayObject(): unknown cid = %d\n", *(const char**)characterHandle->unk18,
+        GFxLogBase_GFxCharacter_LogError((char*)&self->unk18, "%s, GFxSprite::AddDisplayObject(): unknown cid = %d\n", *(const char**)characterHandle->namePath,
                                          missingId);
         return 0;
     }
     bool pisMarkedForRemove = false;
-    Struct_140d3aaa0* character = GFxDisplayList_GetCharacterAtDepth(&self->DisplayList_DisplayObjectArray, position->unk54, &pisMarkedForRemove);
+    Struct_140d3aaa0* character = GFxDisplayList_GetCharacterAtDepth(&self->DisplayList_DisplayObjectArray, position->depth, &pisMarkedForRemove);
     bool goto48 = false;
     bool ret0 = false;
     if ((addFlags & 4) == 0) {
@@ -388,21 +388,21 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
             } else {
                 char* v25pp;
                 if ((signed char)character->unk96 >= 0)
-                    v25pp = (char*)((Struct_140d5b9b0_unk258*)self->ASEnvironment_StringContext_pContext)->unk10;
+                    v25pp = (char*)((Struct_140d5b9b0_unk258*)self->ASEnvironment_StringContext_pContext)->emptyString;
                 else
                     v25pp = (char*)GFxASCharacter_GetOriginalName((char*)character);
                 Struct_140d5b9b0_v26* object = (Struct_140d5b9b0_v26*)*(char**)v25pp;
-                int unk10 = object->unk10;
-                object->unk10 = unk10 + 1;
+                int unk10 = object->refCount;
+                object->refCount = unk10 + 1;
                 bool to28 = false, to45 = false;
                 if ((signed char)character->unk96 >= 0) {
                     to28 = true;
-                } else if (*(unsigned*)&((Struct_140d5b9b0_name*)(*(char**)name))->unk18) {
+                } else if (*(unsigned*)&((Struct_140d5b9b0_name*)(*(char**)name))->length) {
                     if ((char*)object != *(char**)name)
                         to45 = true;
                     else
                         to28 = true;
-                } else if (!object->unk18 || (character->unkE8 & 0x4000) != 0) {
+                } else if (!object->length || (character->unkE8 & 0x4000) != 0) {
                     to28 = true;
                 } else {
                     to45 = true;
@@ -416,39 +416,39 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                     } else {
                         unsigned char node[0x60];
                         GArray_GFxFilterDesc_ctor((unsigned long long*)node, (unsigned long long*)position);
-                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->unk18[0])[0] = position->unk18;
-                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->unk18[0])[1] = position->unk20;
-                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->unk28[0])[0] = position->unk28;
-                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->unk28[0])[1] = position->unk30;
-                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->unk38[0])[0] = position->unk38;
-                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->unk38[0])[1] = position->unk40;
-                        unsigned char unk5F = position->unk5F;
-                        ((Struct_140d5b9b0_node*)node)->unk54 = position->unk54;
-                        ((Struct_140d5b9b0_node*)node)->unk58 = position->rid;
-                        ((Struct_140d5b9b0_node*)node)->unk5C = position->unk5C;
-                        ((Struct_140d5b9b0_node*)node)->unk5E = position->unk5E;
+                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->colorMultiply[0])[0] = position->colorMultiply;
+                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->colorMultiply[0])[1] = position->colorMultiplyRest;
+                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->colorAdd[0])[0] = position->colorAdd;
+                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->colorAdd[0])[1] = position->colorAddRest;
+                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->matrix[0])[0] = position->matrix;
+                        ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->matrix[0])[1] = position->matrixRest;
+                        unsigned char unk5F = position->placeFlags;
+                        ((Struct_140d5b9b0_node*)node)->depth = position->depth;
+                        ((Struct_140d5b9b0_node*)node)->characterId = position->rid;
+                        ((Struct_140d5b9b0_node*)node)->clipDepth = position->clipDepth;
+                        ((Struct_140d5b9b0_node*)node)->blendMode = position->blendMode;
                         ((Struct_140d5b9b0_node*)node)->unk48 = position->unk48;
-                        ((Struct_140d5b9b0_node*)node)->unk50 = position->unk50;
-                        ((Struct_140d5b9b0_node*)node)->unk5F = unk5F;
+                        ((Struct_140d5b9b0_node*)node)->ratio = position->ratio;
+                        ((Struct_140d5b9b0_node*)node)->placeFlags = unk5F;
                         ((Struct_140d5b9b0_node*)node)->unk4C = position->unk4C;
                         if (((character->unk96 >> 7) & 1) && (unk5F & 0x20) == 0 && character->unkF8) node[0x5F] = unk5F | 0x20;
                         if ((signed char)unk5F >= 0 && ((unsigned (*)(void*))VT(character, 0x28))(character)) {
                             node[0x5F] |= 0x80;
                             node[0x5E] = 0;
                         }
-                        if ((position->unk5F & 8) == 0 && !GRenderer_Cxform_IsIdentity((char*)((Struct_140d5b9b0_v22*)character)->unk38)) {
+                        if ((position->placeFlags & 8) == 0 && !GRenderer_Cxform_IsIdentity((char*)((Struct_140d5b9b0_v22*)character)->colorTransform)) {
                             node[0x5F] |= 8;
-                            sub_140d6e9b0((char*)&((Struct_140d5b9b0_node*)node)->unk18[0]);
+                            sub_140d6e9b0((char*)&((Struct_140d5b9b0_node*)node)->colorMultiply[0]);
                         }
                         GFxDisplayList_MoveDisplayObject(&self->DisplayList_DisplayObjectArray, node);
                         self->pRoot->Flags |= 0x400;
                         freeBlock((void*)*(unsigned long long*)node);
-                        if (--object->unk10 == 0) GASStringNode_ReleaseNode(object);
+                        if (--object->refCount == 0) GASStringNode_ReleaseNode(object);
                         return 0;
                     }
                 }
                 if (to45) {
-                    object->unk10 = unk10;
+                    object->refCount = unk10;
                     if (!unk10) GASStringNode_ReleaseNode(object);
                 }
             }
@@ -483,7 +483,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
         }
     }
     if (pcharacter) {
-        if (*(unsigned*)&((Struct_140d5b9b0_name*)(*(char**)name))->unk18) {
+        if (*(unsigned*)&((Struct_140d5b9b0_name*)(*(char**)name))->length) {
             ((void (*)(void*, void*))VT(ch, 0x58))(ch, name);
             isSprite = 1;
         }
@@ -509,17 +509,17 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                 if (v40) {
                     if ((U32(((char**)peventHandlers[0])[index], 0) & 0xFBFC00) != 0) {
                         char* movieClipASObject = (char*)GFxSprite_GetMovieClipASObject(v40);
-                        if (movieClipASObject) ((Struct_140d5b9b0_clipObject*)movieClipASObject)->unk72 = 1;
+                        if (movieClipASObject) ((Struct_140d5b9b0_clipObject*)movieClipASObject)->hasButtonHandlers = 1;
                     }
                 }
                 if (isSet) {
                     Struct_140d5b9b0_v48* eventHandler = (Struct_140d5b9b0_v48*)((char**)peventHandlers[0])[index];
-                    if (eventHandler->unk00 == 0x200) {
-                        Struct_140d5b9b0_v49* unk10 = eventHandler->unk10;
+                    if (eventHandler->eventFlags == 0x200) {
+                        Struct_140d5b9b0_v49* unk10 = eventHandler->actionData;
                         if (unk10) {
-                            if (unk10->unk18) {
-                                if (*(unsigned char*)unk10->unk10) {
-                                    Struct_140d5df40* queuedAction = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->unk2510, 1);
+                            if (unk10->codeLength) {
+                                if (*(unsigned char*)unk10->code) {
+                                    Struct_140d5df40* queuedAction = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 1);
                                     if (queuedAction) {
                                         queuedAction->unk08 = 2;
                                         int refCount = pcharacter->RefCount + 1;
@@ -534,7 +534,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                                         o = (char*)queuedAction->unk18;
                                         if (o) GRefCountNTSImpl_Release(o);
                                         queuedAction->unk18 = 0;
-                                        *(Q16*)((Struct_140d5b9b0_v51*)queuedAction)->unk20 = q;
+                                        *(Q16*)((Struct_140d5b9b0_v51*)queuedAction)->eventId = q;
                                     }
                                 }
                             }
@@ -559,23 +559,23 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
         pctorFunction.a = 0;
         pctorFunction.b = 0;
         pctorFunction.flags = 0;
-        int rid = ((Struct_140d5b9b0_resourceOwner*)resourceOwner)->unk18;
+        int rid = ((Struct_140d5b9b0_resourceOwner*)resourceOwner)->resourceId;
         long long ownerDefinition = ((long long (*)(void*))VT(ch, 0xB8))(ch);
         Struct_140d5b9b0* exportedName = (Struct_140d5b9b0*)GFxMovieDefImpl_GetNameOfExportedResource(ownerDefinition, (unsigned char*)&rid);
-        unk2510 = (char*)&movieRoot->unk2510;
-        v117lo = GFxMovieRoot_ActionQueueType_StartNewSession((char*)&movieRoot->unk2510, &v125);
+        unk2510 = (char*)&movieRoot->actionQueue;
+        v117lo = GFxMovieRoot_ActionQueueType_StartNewSession((char*)&movieRoot->actionQueue, &v125);
         hasSession = 0;
         hasQueuedInit = 0;
         if (exportedName) {
             char* environment = ((char* (*)(void*))VT(self, 0xE0))(self);
             GString__DataDesc* nameNode = (GString__DataDesc*)(exportedName->unk00 & ~3ULL);
-            className = (Struct_140d5b9b0_v116*)GASStringManager_CreateStringNode_0a130((long long)((Struct_140d5b9b0_xF0*)(((Struct_140d5b9b0_environment*)environment)->unkF0))->unk4F8, (char*)&nameNode->Data[0],
+            className = (Struct_140d5b9b0_v116*)GASStringManager_CreateStringNode_0a130((long long)((Struct_140d5b9b0_xF0*)(((Struct_140d5b9b0_environment*)environment)->globalContext))->stringManager, (char*)&nameNode->Data[0],
                                                                                         nameNode->Size & 0x7FFFFFFFFFFFFFFFULL);
-            ++className->unk10;
+            ++className->refCount;
             Struct_140d5b9b0_v64* spriteEnvironment = (Struct_140d5b9b0_v64*)((char* (*)(void*))VT(self, 0xE0))(self);
             unsigned long long* arr;
             unsigned long long arrA[3];
-            if (GASGlobalContext_FindRegisteredClass(globalContext, (char*)&spriteEnvironment->unkF0, (long long)&className, (long long*)&pctorFunction)) {
+            if (GASGlobalContext_FindRegisteredClass(globalContext, (char*)&spriteEnvironment->stringContext, (long long)&className, (long long*)&pctorFunction)) {
                 arrA[0] = arrA[1] = arrA[2] = 0;
                 Struct_140d4aca0* constructAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 1);
                 Val v145;
@@ -610,7 +610,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                     o = (char*)loadAction->unk18;
                     if (o) GRefCountNTSImpl_Release(o);
                     loadAction->unk18 = 0;
-                    *(Q16*)((Struct_140d5b9b0_v51*)loadAction)->unk20 = q;
+                    *(Q16*)((Struct_140d5b9b0_v51*)loadAction)->eventId = q;
                 }
                 needsConstruct = false;
                 if (GFxCharacter_GetVersion(self) >= 6) {
@@ -661,7 +661,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                     arrB[2] = 0;
                     v142.p = (long long)className;
                     arrB[0] = arrB[1] = 0;
-                    ++className->unk10;
+                    ++className->refCount;
                     GArrayDataBase_GASValue_ResizeNoConstruct((long long*)arrB, (long long)arrB, 1);
                     GASValue_ctor_0b700((void*)(arrB[0] - 0x20 + 0x20 * arrB[1]), &v142);
                     GASValue_dtor(&v142);
@@ -684,7 +684,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
             }
             // LABEL_132
             Struct_140d5b9b0_v116* heldStringNode = className;
-            if (--heldStringNode->unk10 == 0) GASStringNode_ReleaseNode(heldStringNode);
+            if (--heldStringNode->refCount == 0) GASStringNode_ReleaseNode(heldStringNode);
             hasSession = hasQueuedInit;
         }
         // LABEL_135
@@ -705,7 +705,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                     o = (char*)constructLoadAction->unk18;
                     if (o) GRefCountNTSImpl_Release(o);
                     constructLoadAction->unk18 = 0;
-                    *(Q16*)((Struct_140d5b9b0_v51*)constructLoadAction)->unk20 = q;
+                    *(Q16*)((Struct_140d5b9b0_v51*)constructLoadAction)->eventId = q;
                 }
             }
         } else if (!hasSession && GFxCharacter_GetVersion(self) >= 6 && pinitSource) {
@@ -734,7 +734,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
             GArray_GASValue_2_GArrayDefaultPolicy_dtor(arrC);
         }
         proot = (char*)movieRoot;
-        movieRoot->unk25B0 = v125;
+        movieRoot->currentSessionId = v125;
         destroyPair(pctorFunction);
     }
 
@@ -770,7 +770,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
         }
     }
     (void)doTail;
-    if (pcharacter && isSpriteAdded && *(char**)name == ((Struct_140d5b9b0_x258*)(*(char**)&self->ASEnvironment_StringContext_pContext))->unk448) GFxSprite_SetHitArea(self, (char*)pcharacter);
+    if (pcharacter && isSpriteAdded && *(char**)name == ((Struct_140d5b9b0_x258*)(*(char**)&self->ASEnvironment_StringContext_pContext))->hitAreaName) GFxSprite_SetHitArea(self, (char*)pcharacter);
     GRefCountNTSImpl_Release(ch);
     return ch;
 }

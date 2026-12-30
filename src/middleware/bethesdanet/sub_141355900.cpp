@@ -23,7 +23,7 @@ namespace {
 // Struct_141355900_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141355900_target_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char answerDeleter[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141355900_target_2) == 0x90, "Struct_141355900_target_2 layout");
 }
@@ -31,8 +31,8 @@ static_assert(sizeof(Struct_141355900_target_2) == 0x90, "Struct_141355900_targe
 namespace {
 // Struct_141355900_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141355900_obj {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long textBegin;           // 00  src: GUESS (low)
+    unsigned long long textEnd;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned char unk20;                // 20
@@ -46,9 +46,9 @@ namespace {
 // Struct_141355900_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141355900_target {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* answer;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x440];
-    unsigned char unk4C8;  // 4C8
+    unsigned char isDone;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_141355900_target) == 0x4D0, "Struct_141355900_target layout");
@@ -121,12 +121,12 @@ extern "C" void** sub_141355900(uint64_t* self /* src: GUESS (medium) */, void**
             *(uint32_t*)((Struct_141355900_obj_2*)obj)->unk41 = 0;
             *(uint16_t*)((Struct_141355900_obj_2*)obj)->unk45 = 0;
             obj->unk47 = 0;
-            obj->unk00 = 0;
-            obj->unk08 = 0;
+            obj->textBegin = 0;
+            obj->textEnd = 0;
             obj->unk10 = 0;
             obj->unk18 = 0;
             obj->unk20 = 0;
-            obj->unk08 = obj->unk00;
+            obj->textEnd = obj->textBegin;
 
             PtrGuard guard((void**)obj, Delete_551f0);
             MsgBuf msg;
@@ -139,16 +139,16 @@ extern "C" void** sub_141355900(uint64_t* self /* src: GUESS (medium) */, void**
                 (*(void (**)(uint64_t*, void**, unsigned long long))(*self + 0x20))(self, out, parseErr);
             } else {
                 Struct_141355900_target* target = (Struct_141355900_target*)self[0x4605];
-                void* (*oldDel)(void**) = *(void* (**)(void**))((Struct_141355900_target_2*)target)->unk88;
-                *(void* (**)(void**))((Struct_141355900_target_2*)target)->unk88 = Delete_551f0;
+                void* (*oldDel)(void**) = *(void* (**)(void**))((Struct_141355900_target_2*)target)->answerDeleter;
+                *(void* (**)(void**))((Struct_141355900_target_2*)target)->answerDeleter = Delete_551f0;
                 guard.del = oldDel;
-                void** oldPtr = (void**)target->unk80;
-                target->unk80 = obj;
+                void** oldPtr = (void**)target->answer;
+                target->answer = obj;
                 guard.p = oldPtr;
                 if (oldDel) {
                     oldDel(oldPtr);
                 }
-                target->unk4C8 = 1;
+                target->isDone = 1;
                 *(uint64_t*)(self[0x4605] + 0x90) = 0;
                 void* res = (void*)self[0x4605];
                 self[0x4605] = 0;

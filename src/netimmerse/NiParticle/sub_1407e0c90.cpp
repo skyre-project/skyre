@@ -47,7 +47,7 @@ namespace {
 struct Struct_1407e0c90_mod {
     Struct_1407e0c90_unk00* unk00;  // 00
     unsigned char _pad_8[0x74];
-    float unk7C;  // 7C
+    float emitterRadius;  // 7C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e0c90_mod) == 0x80, "Struct_1407e0c90_mod layout");
 }
@@ -59,41 +59,41 @@ struct Struct_1407e0c90_obj {
     unsigned char _pad_8[0x40];
     float firstX;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
-    float unk50;                        // 50
-    float unk54;                        // 54
+    float rotationXz;                        // 50  src: GUESS (low)
+    float rotationYx;                        // 54  src: GUESS (low)
     unsigned char _pad_58[0x4];
-    float unk5C;                        // 5C
-    float unk60;                        // 60
+    float rotationYz;                        // 5C  src: GUESS (low)
+    float rotationZx;                        // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
-    float unk68;  // 68
+    float rotationZz;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x10];
-    float unk7C;                        // 7C
-    float unk80;                        // 80
-    float unk84;                        // 84
-    float unk88;                        // 88
-    float unk8C;                        // 8C
-    float unk90;                        // 90
-    float unk94;                        // 94
-    float unk98;                        // 98
-    float unk9C;                        // 9C
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldRotationXx;                        // 7C  src: GUESS (medium)
+    float worldRotationXy;                        // 80  src: GUESS (medium)
+    float worldRotationXz;                        // 84  src: GUESS (medium)
+    float worldRotationYx;                        // 88  src: GUESS (medium)
+    float worldRotationYy;                        // 8C  src: GUESS (medium)
+    float worldRotationYz;                        // 90  src: GUESS (medium)
+    float worldRotationZx;                        // 94  src: GUESS (medium)
+    float worldRotationZy;                        // 98  src: GUESS (medium)
+    float worldRotationZz;                        // 9C  src: GUESS (medium)
+    float worldTranslateX;                        // A0  src: GUESS (medium)
+    float worldTranslateY;                        // A4  src: GUESS (medium)
+    float worldTranslateZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x38];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
-    float unkF0;                        // F0
-    unsigned int unkF4;                 // F4
+    float worldBoundX;                        // E4  src: GUESS (medium)
+    float worldBoundY;                        // E8  src: GUESS (medium)
+    float worldBoundZ;                        // EC  src: GUESS (medium)
+    float worldBoundRadius;                        // F0  src: GUESS (medium)
+    unsigned int flags;                 // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x18];
-    float unk110;                       // 110
-    float unk114;                       // 114
-    float unk118;                       // 118
-    float unk11C;                       // 11C
+    float boundCenterX;                       // 110  src: GUESS (medium)
+    float boundCenterY;                       // 114  src: GUESS (medium)
+    float boundCenterZ;                       // 118  src: GUESS (medium)
+    float boundRadius;                       // 11C  src: GUESS (medium)
     unsigned char _pad_120[0x48];
-    void* unk168;  // 168
+    void* modifierList;  // 168  src: GUESS (medium)
     unsigned char _pad_170[0x8];
-    unsigned int unk178;  // 178
+    unsigned int modifierCount;  // 178  src: GUESS (medium)
     unsigned char _pad_17C[0x4];
 };
 static_assert(sizeof(Struct_1407e0c90_obj) == 0x180, "Struct_1407e0c90_obj layout");
@@ -111,12 +111,12 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
         if (r) {
             do {
                 if ((char*)r == NiParticleSystem_ms_RTTI) {
-                    unsigned n = obj->unk178;  // src: GUESS (medium)
+                    unsigned n = obj->modifierCount;  // src: GUESS (medium)
                     unsigned i = 0;  // src: GUESS (medium)
                     if (!n)
                         return 0;
                     do {
-                        void** node = (void**)obj->unk168;  // src: GUESS (medium)
+                        void** node = (void**)obj->modifierList;  // src: GUESS (medium)
                         unsigned k = 0;  // src: GUESS (medium)
                         while (node) {
                             unsigned cur = k;  // src: GUESS (low)
@@ -129,7 +129,7 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
                                     Struct_1407e0c90_mr* mr = (Struct_1407e0c90_mr*)((void** (*)(void*, unsigned int))(*(const NiObject_vtbl**)mod)->GetRTTI)(mod, k);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
                                     while (mr) {
                                         if ((char*)mr == NiPSysCylinderEmitter_ms_RTTI) {
-                                            mod->unk7C = mod->unk7C * *scale;
+                                            mod->emitterRadius = mod->emitterRadius * *scale;
                                             break;
                                         }
                                         mr = mr->next;
@@ -138,7 +138,7 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
                                 break;
                             }
                         }
-                        n = obj->unk178;
+                        n = obj->modifierCount;
                         ++i;
                     } while (i < n);
                     return 0;
@@ -149,7 +149,7 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
     }
 
     float* m = &obj->firstX;  // src: GUESS (high) local rotation, 9 floats
-    unsigned m8bits = *(unsigned int*)&obj->unk68;  // src: GUESS (medium)
+    unsigned m8bits = *(unsigned int*)&obj->rotationZz;  // src: GUESS (medium)
     float axisAx = m[0], axisBx = m[1], m2 = m[2], m3 = m[3];  // src: GUESS (low)
     float axisBy = m[4], m5 = m[5], m6 = m[6], axisBz = m[7];  // src: GUESS (low)
     float len = sqrtf((axisBy * axisBy + axisBx * axisBx) + axisBz * axisBz);  // src: GUESS (medium) column 1 length
@@ -165,14 +165,14 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
     }
     if (cross) {
         // cross product of the other two columns (retail order)
-        float a3 = obj->unk54, a6 = obj->unk60, firstX = obj->firstX;  // src: GUESS (low)
-        float a5 = obj->unk5C, a2f = obj->unk50, a8 = obj->unk68;  // src: GUESS (low)
+        float a3 = obj->rotationYx, a6 = obj->rotationZx, firstX = obj->firstX;  // src: GUESS (low)
+        float a5 = obj->rotationYz, a2f = obj->rotationXz, a8 = obj->rotationZz;  // src: GUESS (low)
         x = a6 * a5 - a3 * a8;
         z = a3 * a2f - firstX * a5;
         y = firstX * a8 - a6 * a2f;
     }
     float s = *scale;  // src: GUESS (medium)
-    obj->unkF4 |= 0x2000u;
+    obj->flags |= 0x2000u;
     y = y * s;
     x = x * s;
     z = z * s;
@@ -184,19 +184,19 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
     m[5] = m5;
     m[6] = m6;
     m[7] = z;
-    *(unsigned int*)&obj->unk68 = m8bits;
+    *(unsigned int*)&obj->rotationZz = m8bits;
 
     // world bound from model bound and world transform
-    float bx = obj->unk110;  // src: GUESS (medium)
-    float by = obj->unk114;  // src: GUESS (medium)
-    float bz = obj->unk118;  // src: GUESS (medium)
-    float br = obj->unk11C * *scale;  // src: GUESS (medium) scaled radius
-    float wx = ((by * obj->unk80 + bx * obj->unk7C) + bz * obj->unk84) + obj->unkA0;  // src: GUESS (low)
-    float wz = (obj->unk98 * by + obj->unk94 * bx) + obj->unk9C * bz;  // src: GUESS (low)
-    float wy = (obj->unk88 * bx + obj->unk8C * by) + obj->unk90 * bz;  // src: GUESS (low)
-    obj->unkE4 = wx;
-    obj->unkE8 = wy + obj->unkA4;
-    obj->unkEC = wz + obj->unkA8;
-    obj->unkF0 = br;
+    float bx = obj->boundCenterX;  // src: GUESS (medium)
+    float by = obj->boundCenterY;  // src: GUESS (medium)
+    float bz = obj->boundCenterZ;  // src: GUESS (medium)
+    float br = obj->boundRadius * *scale;  // src: GUESS (medium) scaled radius
+    float wx = ((by * obj->worldRotationXy + bx * obj->worldRotationXx) + bz * obj->worldRotationXz) + obj->worldTranslateX;  // src: GUESS (low)
+    float wz = (obj->worldRotationZy * by + obj->worldRotationZx * bx) + obj->worldRotationZz * bz;  // src: GUESS (low)
+    float wy = (obj->worldRotationYx * bx + obj->worldRotationYy * by) + obj->worldRotationYz * bz;  // src: GUESS (low)
+    obj->worldBoundX = wx;
+    obj->worldBoundY = wy + obj->worldTranslateY;
+    obj->worldBoundZ = wz + obj->worldTranslateZ;
+    obj->worldBoundRadius = br;
     return 0;
 }

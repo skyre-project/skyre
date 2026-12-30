@@ -63,12 +63,12 @@ namespace {
 // Struct_1411bb8d0_a0: the fields this code uses; src: SHAPE (8 accesses, class not known)
 struct Struct_1411bb8d0_a0 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* triangleScores;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    unsigned int unk48;  // 48
+    unsigned int navmeshCount;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x10];
-    signed char unk5C;                  // 5C
-    unsigned char unk5D;                // 5D
+    signed char maxScore;                  // 5C  src: GUESS (medium)
+    unsigned char minScore;                // 5D  src: GUESS (medium)
 };
 }
 
@@ -84,7 +84,7 @@ namespace {
 // Struct_1411bb8d0_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411bb8d0_i {
     unsigned char _pad_0[0x4];
-    signed char unk04;  // 04
+    signed char edgeCount;  // 04  src: GUESS (medium)
 };
 }
 
@@ -92,7 +92,7 @@ namespace {
 // Struct_1411bb8d0_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411bb8d0_j {
     unsigned char _pad_0[0x4];
-    signed char unk04;  // 04
+    signed char edgeCount;  // 04  src: GUESS (medium)
 };
 }
 
@@ -100,7 +100,7 @@ namespace {
 // Struct_1411bb8d0_k: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411bb8d0_k {
     unsigned char _pad_0[0x4];
-    signed char unk04;  // 04
+    signed char edgeCount;  // 04  src: GUESS (medium)
 };
 }
 
@@ -108,7 +108,7 @@ namespace {
 // Struct_1411bb8d0_m: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411bb8d0_m {
     unsigned char _pad_0[0x4];
-    signed char unk04;  // 04
+    signed char edgeCount;  // 04  src: GUESS (medium)
 };
 }
 
@@ -120,8 +120,8 @@ struct Struct_1411bf0c0_e_b {
     unsigned short unk30;               // 30
     unsigned char _pad_32[0x6];
     unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
+    unsigned int goalY;                 // 3C  src: GUESS (low)
+    unsigned int goalZ;                 // 40  src: GUESS (low)
 };
 }
 
@@ -129,7 +129,7 @@ namespace {
 // Struct_1411bf0c0_o: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411bf0c0_o {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* goalAction;  // 48  src: GUESS (medium)
 };
 }
 
@@ -137,14 +137,14 @@ namespace {
 // Struct_1411bf0c0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411bf0c0_a0 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* action;  // 30  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1411bf0c0_pieceArr_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411bf0c0_pieceArr_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char node[0x48];  // 00  src: GUESS (low)
 };
 }
 
@@ -159,7 +159,7 @@ struct Struct_1411c0530_refs {
 namespace {
 // Struct_1411be3c0_srcData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411be3c0_srcData_el {
-    unsigned char unk00[0x38];  // 00
+    unsigned char location[0x38];  // 00  src: GUESS (low)
 };
 }
 
@@ -167,7 +167,7 @@ namespace {
 // Struct_1411be3c0_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411be3c0_slot {
     unsigned char _pad_0[0xD0];
-    unsigned int unkD0;  // D0
+    unsigned int flags;  // D0  src: GUESS (medium)
 };
 }
 
@@ -188,7 +188,7 @@ struct Struct_1411bfa50_unk28_el {
 namespace {
 // Struct_1411bf0c0_src_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411bf0c0_src_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char node[0x48];  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411bf0c0_src_el) == 0x48, "Struct_1411bf0c0_src_el layout");
 }
@@ -196,7 +196,7 @@ static_assert(sizeof(Struct_1411bf0c0_src_el) == 0x48, "Struct_1411bf0c0_src_el 
 namespace {
 // Struct_1411bf0c0_unk08_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1411bf0c0_unk08_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char location[0x20];  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411bf0c0_unk08_el) == 0x20, "Struct_1411bf0c0_unk08_el layout");
 }
@@ -384,16 +384,16 @@ namespace {
 // Struct_1411bb8d0_area_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411bb8d0_area_2 {
     unsigned char _pad_0[0x60];
-    float unk60;                        // 60
-    float unk64;                        // 64
-    float unk68;                        // 68
-    float unk6C;                        // 6C
+    float centerX;                        // 60  src: GUESS (medium)
+    float centerY;                        // 64  src: GUESS (medium)
+    float centerZ;                        // 68  src: GUESS (medium)
+    float radius;                        // 6C  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1411bb8d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411bb8d0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char edgeInfo[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x4];
 };
 }
@@ -401,14 +401,14 @@ namespace {
 // Struct_1411bb8d0_wt_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411bb8d0_wt_2 {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x2];  // 06  src: SHAPE (embedded object: address only)
+    unsigned char extraEdgeIndices[0x2];  // 06  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1411bb8d0_wt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411bb8d0_wt {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int flags;  // 0C  src: GUESS (medium)
 };
 }
 extern "C" char vtbl_1417efb40[];
@@ -509,11 +509,11 @@ namespace {
 // Struct_1411bf0c0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411bf0c0_e {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int startX;                 // 10  src: GUESS (low)
+    unsigned int startY;                 // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    char* unk20;  // 20
+    char* startAction;  // 20  src: GUESS (medium)
 };
 }
 namespace {
@@ -522,11 +522,11 @@ struct Struct_1411bf0c0_a {
     unsigned char _pad_0[0x8];
     unsigned short unk08;  // 08
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int x;                 // 10  src: GUESS (low)
+    unsigned int y;                 // 14  src: GUESS (low)
+    unsigned int z;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    char* unk20;  // 20
+    char* action;  // 20  src: GUESS (medium)
 };
 }
 namespace {
@@ -545,9 +545,9 @@ struct Struct_1411bf0c0_last {
     unsigned char _pad_0[0x8];
     unsigned short unk08;  // 08
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int x;                 // 10  src: GUESS (low)
+    unsigned int y;                 // 14  src: GUESS (low)
+    unsigned int z;                 // 18  src: GUESS (low)
 };
 }
 namespace {
@@ -564,7 +564,7 @@ namespace {
 // Struct_1411bf0c0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411bf0c0_c {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long action;  // 30  src: GUESS (medium)
 };
 }
 namespace {
@@ -574,16 +574,16 @@ namespace {
 // Struct_1411bf0c0_curA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411bf0c0_curA {
     unsigned char _pad_0[0x8];
-    Struct_1411bf0c0_dst* unk08;  // 08
+    Struct_1411bf0c0_dst* entries;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1411bf0c0_a10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411bf0c0_a10 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 }
@@ -605,10 +605,10 @@ struct Struct_1411bf0c0_cur {
     unsigned short unk30;               // 30
     unsigned char _pad_32[0x6];
     unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
+    unsigned int goalY;                 // 3C  src: GUESS (low)
+    unsigned int goalZ;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    char* unk48;  // 48
+    char* goalAction;  // 48  src: GUESS (medium)
 };
 }
 namespace {
@@ -617,11 +617,11 @@ struct Struct_1411bf0c0_ne {
     long long unk00;                    // 00
     unsigned short unk08;               // 08
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int startX;                 // 10  src: GUESS (low)
+    unsigned int startY;                 // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    char* unk20;  // 20
+    char* startAction;  // 20  src: GUESS (medium)
 };
 }
 extern "C" char DAT_1417efb40[];
@@ -1153,7 +1153,7 @@ namespace {
 // Struct_1411be3c0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411be3c0_target {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x2B];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char goalLocation[0x2B];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk83[0x5];           // 83  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1411be3c0_target) == 0x88, "Struct_1411be3c0_target layout");
@@ -1174,7 +1174,7 @@ static_assert(sizeof(Struct_1411be3c0_request_unk00) == 0x88, "Struct_1411be3c0_
 namespace {
 // Struct_1411be3c0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411be3c0_request {
-    Struct_1411be3c0_request_unk00* unk00;  // 00
+    Struct_1411be3c0_request_unk00* solution;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411be3c0_request) == 0x8, "Struct_1411be3c0_request layout");
 }
@@ -1635,7 +1635,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
     unsigned savedTag = *tag;
     *tag = 0x4e;
     bool result;
-    if (!((Struct_1411bb8d0_a0*)(*areaRef))->unk48 || !BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)target)) {
+    if (!((Struct_1411bb8d0_a0*)(*areaRef))->navmeshCount || !BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)target)) {
         *tag = savedTag;
         return false;
     }
@@ -1648,10 +1648,10 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
         float endX = target->unk00;
         unsigned endY = *(unsigned int*)&target->unk04;
         Struct_141203070* area = *areaRef;
-        float cx = (((Struct_1411bb8d0_area_2*)area)->unk60);
-        float cy = (((Struct_1411bb8d0_area_2*)area)->unk64);
-        float cz = (((Struct_1411bb8d0_area_2*)area)->unk68);
-        float cr = (((Struct_1411bb8d0_area_2*)area)->unk6C);
+        float cx = (((Struct_1411bb8d0_area_2*)area)->centerX);
+        float cy = (((Struct_1411bb8d0_area_2*)area)->centerY);
+        float cz = (((Struct_1411bb8d0_area_2*)area)->centerZ);
+        float cr = (((Struct_1411bb8d0_area_2*)area)->radius);
         float crSq = cr * cr;
         float hx = *(float*)NiPoint3_ZERO;
         float hy = *(float*)g_HighProcessData_ctor_float;
@@ -1675,7 +1675,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
                     unsigned tri = 0;
                     unsigned curBase = base;
                     for (;;) {
-                        signed char* scores = *(signed char**)&((Struct_1411bb8d0_a0*)(*areaRef))->unk30;
+                        signed char* scores = *(signed char**)&((Struct_1411bb8d0_a0*)(*areaRef))->triangleScores;
                         do {
                             if (scores[tri + curBase] == 0x7f && !(((Struct_BSNavmesh_triangles_data_el_2*)(Tri(mesh, tri)))->unk0C & 0x20)) break;
                             ++tri;
@@ -1741,11 +1741,11 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
                                     if (!walk->GetNeighborFaceAndEdge(walkTri, edge, (long long*)&next, &nextTri, &nextEdge)) break;
                                     if (edge <= 2) {
                                         Struct_1411bb8d0_wt* wt = (Struct_1411bb8d0_wt*)Tri(walk, walkTri);
-                                        int fl = wt->unk0C;
+                                        int fl = wt->flags;
                                         if (_bittest((long*)&fl, edge)) {
-                                            unsigned pi = *ARRAY_ELEMENT(unsigned short, (((Struct_1411bb8d0_wt_2*)wt)->unk06), (int)edge);
+                                            unsigned pi = *ARRAY_ELEMENT(unsigned short, (((Struct_1411bb8d0_wt_2*)wt)->extraEdgeIndices), (int)edge);
                                             if (pi < walk->extraEdgeInfo.size) {
-                                                int* portal = (int*)((Struct_1411bb8d0_data_el*)walk->extraEdgeInfo.data)[pi].unk00;
+                                                int* portal = (int*)((Struct_1411bb8d0_data_el*)walk->extraEdgeInfo.data)[pi].edgeInfo;
                                                 if (portal && *portal == 1) break;
                                             }
                                         }
@@ -1776,15 +1776,15 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
                             if (reached) {
                                 unsigned n = arr.size;
                                 for (unsigned i = 0; i < arr.size; n = arr.size, ++i)
-                                    *(char*)(*(long long*)&((Struct_1411bb8d0_a0*)(*areaRef))->unk30 + (uint32_t)arr.data[i]) =
-                                        ((Struct_1411bb8d0_i*)(&arr.data[i]))->unk04;
+                                    *(char*)(*(long long*)&((Struct_1411bb8d0_a0*)(*areaRef))->triangleScores + (uint32_t)arr.data[i]) =
+                                        ((Struct_1411bb8d0_i*)(&arr.data[i]))->edgeCount;
                                 n = arr.size;
                                 for (unsigned j = 0; j < n; ++j) {
-                                    char mx = ((Struct_1411bb8d0_a0*)(*areaRef))->unk5C;
+                                    char mx = ((Struct_1411bb8d0_a0*)(*areaRef))->maxScore;
                                     if (mx == 3) break;
-                                    char v = ((Struct_1411bb8d0_j*)(&arr.data[j]))->unk04;
+                                    char v = ((Struct_1411bb8d0_j*)(&arr.data[j]))->edgeCount;
                                     if (v > mx) {
-                                        ((Struct_1411bb8d0_a0*)(*areaRef))->unk5C = v;
+                                        ((Struct_1411bb8d0_a0*)(*areaRef))->maxScore = v;
                                         n = arr.size;
                                     }
                                 }
@@ -1792,17 +1792,17 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
                                 unsigned n = arr.size;
                                 for (unsigned k = 0; k < n; ++k) {
                                     uint32_t ix = arr.data[k];
-                                    char* sc = *(char**)&((Struct_1411bb8d0_a0*)(*areaRef))->unk30;
+                                    char* sc = *(char**)&((Struct_1411bb8d0_a0*)(*areaRef))->triangleScores;
                                     if (sc[ix] == 0x7f) {
-                                        sc[ix] = -((Struct_1411bb8d0_k*)(&arr.data[k]))->unk04;
+                                        sc[ix] = -((Struct_1411bb8d0_k*)(&arr.data[k]))->edgeCount;
                                         n = arr.size;
                                     }
                                 }
                                 for (unsigned m = 0; m < n; ++m) {
-                                    char mn = ((Struct_1411bb8d0_a0*)(*areaRef))->unk5D;
+                                    char mn = ((Struct_1411bb8d0_a0*)(*areaRef))->minScore;
                                     if (mn == (char)0xfd) break;
-                                    if (-((Struct_1411bb8d0_m*)(&arr.data[m]))->unk04 < mn) {
-                                        ((Struct_1411bb8d0_a0*)(*areaRef))->unk5D = -((Struct_1411bb8d0_m*)(&arr.data[m]))->unk04;
+                                    if (-((Struct_1411bb8d0_m*)(&arr.data[m]))->edgeCount < mn) {
+                                        ((Struct_1411bb8d0_a0*)(*areaRef))->minScore = -((Struct_1411bb8d0_m*)(&arr.data[m]))->edgeCount;
                                         n = arr.size;
                                     }
                                 }
@@ -1863,7 +1863,7 @@ struct Struct_1411bf0c0_a9d_a_e0 {
 static_assert(sizeof(Struct_1411bf0c0_a9d_a_e0) == 0x20, "Struct_1411bf0c0_a9d_a_e0 layout");
 // Struct_1411bf0c0_a9d_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1411bf0c0_a9d_a {
-    Struct_1411bf0c0_a9d_a_e0 unk00[1];  // 00
+    Struct_1411bf0c0_a9d_a_e0 items[1];  // 00  src: GUESS (low)
 };
 }
 
@@ -1875,7 +1875,7 @@ struct Struct_1411bf0c0_arr1_data_a_e0 {
 static_assert(sizeof(Struct_1411bf0c0_arr1_data_a_e0) == 0x90, "Struct_1411bf0c0_arr1_data_a_e0 layout");
 // Struct_1411bf0c0_arr1_data_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1411bf0c0_arr1_data_a {
-    Struct_1411bf0c0_arr1_data_a_e0 unk00[1];  // 00
+    Struct_1411bf0c0_arr1_data_a_e0 segments[1];  // 00  src: GUESS (medium)
 };
 }
 
@@ -1905,14 +1905,14 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
     }
     {
         Struct_1411bf0c0_e* e = (Struct_1411bf0c0_e*)arr1.data;
-        copyRec((char*)e, (char*)a9->unk08);
+        copyRec((char*)e, (char*)a9->entries);
         unsigned* startCoords = startPos;
-        e->unk10 = startCoords[0];
-        e->unk14 = startCoords[1];
+        e->startX = startCoords[0];
+        e->startY = startCoords[1];
         e->unk18 = startCoords[2];
-        char* rp = e->unk20;
+        char* rp = e->startAction;
         if (rp) {
-            e->unk20 = nullptr;
+            e->startAction = nullptr;
             release(rp);
         }
     }
@@ -1920,33 +1920,33 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
     unsigned curIdx = 0;
     unsigned i = 0;
     unsigned long long off = 0;  // 0x90 * curIdx
-    if (a10->unk18 != 0) {
+    if (a10->count != 0) {
         do {
             NodePair np;
-            *(long long*)&((Struct_1411bf0c0_a*)np.a)->unk10 = 0;
-            ((Struct_1411bf0c0_a*)np.a)->unk18 = 0;
-            ((Struct_1411bf0c0_a*)np.a)->unk20 = nullptr;
-            *(long long*)&((Struct_1411bf0c0_a*)np.b)->unk10 = 0;
-            ((Struct_1411bf0c0_a*)np.b)->unk18 = 0;
-            ((Struct_1411bf0c0_a*)np.b)->unk20 = nullptr;
-            char* nodesA = (char*)a9->unk08;
-            char* nodesB = (char*)a10->unk08;
+            *(long long*)&((Struct_1411bf0c0_a*)np.a)->x = 0;
+            ((Struct_1411bf0c0_a*)np.a)->z = 0;
+            ((Struct_1411bf0c0_a*)np.a)->action = nullptr;
+            *(long long*)&((Struct_1411bf0c0_a*)np.b)->x = 0;
+            ((Struct_1411bf0c0_a*)np.b)->z = 0;
+            ((Struct_1411bf0c0_a*)np.b)->action = nullptr;
+            char* nodesA = (char*)a9->entries;
+            char* nodesB = (char*)a10->entries;
             unsigned idx = i;
             ++i;
             u64 tripleIndex = 3ull * idx;
             u64 rdi = (unsigned long long)idx << 5;
-            char hit = ((char (*)(void*, void*, void*, void*, void*))(*(const ITrianglePathSplitter_vtbl**)splitter)->ShouldSplit)(splitter, nodesA + rdi, (char*)ARRAY_ELEMENT(void*, nodesB, (unsigned long long)tripleIndex), (char*)((Struct_1411bf0c0_a9d_a*)nodesA)->unk00[(unsigned long long)i].unk00, np.a);  // class: RECORDED (receiver seen in the original game)
-            char* a9d2 = (char*)a9->unk08;
+            char hit = ((char (*)(void*, void*, void*, void*, void*))(*(const ITrianglePathSplitter_vtbl**)splitter)->ShouldSplit)(splitter, nodesA + rdi, (char*)ARRAY_ELEMENT(void*, nodesB, (unsigned long long)tripleIndex), (char*)((Struct_1411bf0c0_a9d_a*)nodesA)->items[(unsigned long long)i].unk00, np.a);  // class: RECORDED (receiver seen in the original game)
+            char* a9d2 = (char*)a9->entries;
             Struct_1411bf0c0_curA* curA = (Struct_1411bf0c0_curA*)(arr1.data + 0x50 + off);
             if (!hit) {
                 unsigned r = reserveScrap((char*)curA, 0x20);
                 if (r != 0xFFFFFFFFu)
-                    copyRec((char*)ARRAY_ELEMENT(Struct_1411bf0c0_unk08_el, curA->unk08, (unsigned long long)((unsigned long long)r)), a9d2 + rdi);
-                char* a10d2 = (char*)a10->unk08;
+                    copyRec((char*)ARRAY_ELEMENT(Struct_1411bf0c0_unk08_el, curA->entries, (unsigned long long)((unsigned long long)r)), a9d2 + rdi);
+                char* a10d2 = (char*)a10->entries;
                 Struct_1411bf0c0_curA* curB = (Struct_1411bf0c0_curA*)(arr1.data + 0x70 + off);
                 unsigned pieceSlot = reserveScrap((char*)curB, 0x18);
                 if (pieceSlot != 0xFFFFFFFFu) {
-                    Struct_1411bf0c0_dst* dst = &curB->unk08[pieceSlot];
+                    Struct_1411bf0c0_dst* dst = &curB->entries[pieceSlot];
                     const Struct_1411bf0c0_src* src = (Struct_1411bf0c0_src*)ARRAY_ELEMENT(void*, a10d2, (unsigned long long)tripleIndex);
                     dst->unk00 = *(const long long*)src;
                     dst->unk08 = src->unk08;
@@ -1955,51 +1955,51 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
             } else {
                 unsigned r = reserveScrap((char*)curA, 0x20);
                 if (r != 0xFFFFFFFFu)
-                    copyRec((char*)ARRAY_ELEMENT(Struct_1411bf0c0_unk08_el, curA->unk08, (unsigned long long)((unsigned long long)r)), a9d2 + rdi);
+                    copyRec((char*)ARRAY_ELEMENT(Struct_1411bf0c0_unk08_el, curA->entries, (unsigned long long)((unsigned long long)r)), a9d2 + rdi);
                 Struct_1411bf0c0_cur* cur = (Struct_1411bf0c0_cur*)(arr1.data + off);
                 cur->unk28 = *(long long*)(np.a);
                 cur->unk30 = ((Struct_1411bf0c0_a*)np.a)->unk08;
-                cur->unk38 = ((Struct_1411bf0c0_a*)np.a)->unk10;
-                cur->unk3C = ((Struct_1411bf0c0_a*)np.a)->unk14;
-                cur->unk40 = ((Struct_1411bf0c0_a*)np.a)->unk18;
-                assignRef(&cur->unk48, ((Struct_1411bf0c0_a*)np.a)->unk20);
+                cur->unk38 = ((Struct_1411bf0c0_a*)np.a)->x;
+                cur->goalY = ((Struct_1411bf0c0_a*)np.a)->y;
+                cur->goalZ = ((Struct_1411bf0c0_a*)np.a)->z;
+                assignRef(&cur->goalAction, ((Struct_1411bf0c0_a*)np.a)->action);
                 unsigned segmentSlot = reserveScrap((char*)&arr1, 0x90);
                 if (segmentSlot != 0xFFFFFFFFu)
-                    initElem((char*)((Struct_1411bf0c0_arr1_data_a*)arr1.data)->unk00[segmentSlot].unk00);
+                    initElem((char*)((Struct_1411bf0c0_arr1_data_a*)arr1.data)->segments[segmentSlot].unk00);
                 ++curIdx;
                 off = 0x90ull * curIdx;
                 Struct_1411bf0c0_ne* ne = (Struct_1411bf0c0_ne*)(arr1.data + off);
                 ne->unk00 = *(long long*)(np.b);
                 ne->unk08 = ((Struct_1411bf0c0_a*)np.b)->unk08;
-                ne->unk10 = ((Struct_1411bf0c0_a*)np.b)->unk10;
-                ne->unk14 = ((Struct_1411bf0c0_a*)np.b)->unk14;
-                ne->unk18 = ((Struct_1411bf0c0_a*)np.b)->unk18;
-                assignRef(&ne->unk20, ((Struct_1411bf0c0_a*)np.b)->unk20);
+                ne->startX = ((Struct_1411bf0c0_a*)np.b)->x;
+                ne->startY = ((Struct_1411bf0c0_a*)np.b)->y;
+                ne->unk18 = ((Struct_1411bf0c0_a*)np.b)->z;
+                assignRef(&ne->startAction, ((Struct_1411bf0c0_a*)np.b)->action);
             }
-            release(((Struct_1411bf0c0_a*)np.b)->unk20);
-            release(((Struct_1411bf0c0_a*)np.a)->unk20);
-        } while (i < a10->unk18);
+            release(((Struct_1411bf0c0_a*)np.b)->action);
+            release(((Struct_1411bf0c0_a*)np.a)->action);
+        } while (i < a10->count);
     }
 
     {
         unsigned long long o = 0x90ull * curIdx;
-        Struct_1411bf0c0_last* last = (Struct_1411bf0c0_last*)ARRAY_ELEMENT(Struct_1411bf0c0_unk08_el, a9->unk08, (unsigned long long)(unsigned long long)(a9->unk18 - 1));
+        Struct_1411bf0c0_last* last = (Struct_1411bf0c0_last*)ARRAY_ELEMENT(Struct_1411bf0c0_unk08_el, a9->entries, (unsigned long long)(unsigned long long)(a9->count - 1));
         BSTScrapArray_Push_e9760(arr1.data + 0x50 + o, (char*)last);
-        last = (Struct_1411bf0c0_last*)ARRAY_ELEMENT(Struct_1411bf0c0_unk08_el, a9->unk08, (unsigned long long)(unsigned long long)(a9->unk18 - 1));
+        last = (Struct_1411bf0c0_last*)ARRAY_ELEMENT(Struct_1411bf0c0_unk08_el, a9->entries, (unsigned long long)(unsigned long long)(a9->count - 1));
         char* e = arr1.data;
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk28 = *(long long*)last;
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk30 = last->unk08;
-        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk38 = last->unk10;
-        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk3C = last->unk14;
-        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk40 = last->unk18;
+        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk38 = last->x;
+        ((Struct_1411bf0c0_e_b*)((char*)e + o))->goalY = last->y;
+        ((Struct_1411bf0c0_e_b*)((char*)e + o))->goalZ = last->z;
         unsigned* endCoords = endPos;
         e = arr1.data;
         ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk38 = endCoords[0];
-        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk3C = endCoords[1];
-        ((Struct_1411bf0c0_e_b*)((char*)e + o))->unk40 = endCoords[2];
-        char* rp = ((Struct_1411bf0c0_o*)((char*)(arr1.data) + o))->unk48;
+        ((Struct_1411bf0c0_e_b*)((char*)e + o))->goalY = endCoords[1];
+        ((Struct_1411bf0c0_e_b*)((char*)e + o))->goalZ = endCoords[2];
+        char* rp = ((Struct_1411bf0c0_o*)((char*)(arr1.data) + o))->goalAction;
         if (rp) {
-            *(long long*)&((Struct_1411bf0c0_o*)((char*)(arr1.data) + o))->unk48 = 0;
+            *(long long*)&((Struct_1411bf0c0_o*)((char*)(arr1.data) + o))->goalAction = 0;
             release(rp);
         }
     }
@@ -2034,8 +2034,8 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
                 if (pieceCount < 2) {
                     if (segIdx) {
                         Struct_1411bf0c0_c* c = (Struct_1411bf0c0_c*)BSPathingSolution_GetLastNode_c7090(solution);
-                        if (c->unk30) {
-                            Struct_1411bf0c0_obj* obj = (Struct_1411bf0c0_obj*)((Struct_1411bf0c0_a0*)(BSPathingSolution_GetLastNode_c7090(solution)))->unk30;
+                        if (c->action) {
+                            Struct_1411bf0c0_obj* obj = (Struct_1411bf0c0_obj*)((Struct_1411bf0c0_a0*)(BSPathingSolution_GetLastNode_c7090(solution)))->action;
                             int h = ((int (*)(void*))(*(const ITrianglePathSplitter_vtbl**)obj)->ShouldSplit)(obj);
                             if (h == MovementMessageJump_GetClassType()) {
                                 Opaque_1411bf0c0_tmp* tmp = 0;
@@ -2607,7 +2607,7 @@ char BSPathing::MakeSimpleRequestFromPath(void* request__p, volatile long** slot
     int* tagSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope_1411be3c0 tagGuard(tagSlot);  // src: GUESS (low)
     char success = 0;  // src: GUESS (high)
-    if (request->unk00 && request->unk00->unk80 > 1u) {
+    if (request->solution && request->solution->unk80 > 1u) {
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         volatile long* newObj = (volatile long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100ull, 0u, false);  // src: GUESS (medium)
@@ -2621,19 +2621,19 @@ char BSPathing::MakeSimpleRequestFromPath(void* request__p, volatile long** slot
             if (oldObj && _InterlockedExchangeAdd(oldObj + 2, 0xFFFFFFFF) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }
-        Rec* nameData = (Rec*)&request->unk00->unk10;  // src: GUESS (medium) [retyped nameData -> Rec: GUESS (confidence: medium), read off the code]
-        if (request->unk00->unk08 >= 0)
-            nameData = (Rec*)request->unk00->unk10;
+        Rec* nameData = (Rec*)&request->solution->unk10;  // src: GUESS (medium) [retyped nameData -> Rec: GUESS (confidence: medium), read off the code]
+        if (request->solution->unk08 >= 0)
+            nameData = (Rec*)request->solution->unk10;
         BSPathingLocation_assign((char*)*slot + 0x10, nameData);
-        int lastIdx = request->unk00->unk80;  // src: GUESS (medium)
-        char* srcData = (char*)&request->unk00->unk10;  // src: GUESS (medium)
-        if (request->unk00->unk08 >= 0)
-            srcData = request->unk00->unk10;
+        int lastIdx = request->solution->unk80;  // src: GUESS (medium)
+        char* srcData = (char*)&request->solution->unk10;  // src: GUESS (medium)
+        if (request->solution->unk08 >= 0)
+            srcData = request->solution->unk10;
         volatile Struct_1411be3c0_target* target = (Struct_1411be3c0_target*)*slot;  // src: GUESS (medium)
         char savedFlag = *(char*)&target->unk83;  // src: GUESS (low)
-        BSPathingLocation_assign((Rec*)&target->unk58, (char*)&((Struct_1411be3c0_srcData_el*)srcData)[(unsigned)(lastIdx - 1)]);
+        BSPathingLocation_assign((Rec*)&target->goalLocation, (char*)&((Struct_1411be3c0_srcData_el*)srcData)[(unsigned)(lastIdx - 1)]);
         *(char*)&target->unk83 = savedFlag;
-        ((Struct_1411be3c0_slot*)(*slot))->unkD0 |= 0x100u;
+        ((Struct_1411be3c0_slot*)(*slot))->flags |= 0x100u;
         success = 1;
     }
     return success;  // src: GUESS (low)

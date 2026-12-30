@@ -18,30 +18,30 @@ static_assert(sizeof(Struct_141470200_unk170) == 0x80, "Struct_141470200_unk170 
 namespace {
 // Struct_141470200_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141470200_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* jobVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC0];
-    void* unkE0;                        // E0
-    int unkE8;                          // E8
+    void* jobQueueVtbl;                        // E0  src: GUESS (medium)
+    int jobCount;                          // E8  src: GUESS (low)
     unsigned char _pad_EC[0x4];
-    unsigned char unkF0[0x30];          // F0  src: SHAPE (embedded object: address only)
-    void* unk120;                       // 120
+    unsigned char jobQueues[0x30];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* asyncOperation;                       // 120  src: GUESS (medium)
     long long unk128;                   // 128
     long long unk130;                   // 130
-    char* unk138;                       // 138
+    char* sharedMutex;                       // 138  src: GUESS (medium)
     long long unk140;                   // 140
-    unsigned char unk148[0x28];         // 148  src: SHAPE (embedded object: address only)
-    long long unk170;                   // 170
-    long long unk178;                   // 178
+    unsigned char operation[0x28];         // 148  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long pendingTask;                   // 170  src: GUESS (medium)
+    long long pendingDeleter;                   // 178  src: GUESS (low)
     long long context;                   // 180  src: GUESS (low)
-    long long unk188;                   // 188
-    char unk190;                        // 190
+    long long queueSet;                   // 188  src: GUESS (medium)
+    char isCancelled;                        // 190  src: GUESS (low)
     unsigned char _pad_191[0x3];
     int flags;                         // 194  src: GUESS (low)
-    char unk198;                        // 198
+    char isRetryScheduled;                        // 198  src: GUESS (medium)
     unsigned char _pad_199[0x7];
-    long long unk1A0;  // 1A0
+    long long retryTime;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141470200_a1) == 0x1A8, "Struct_141470200_a1 layout");
 }
@@ -49,10 +49,10 @@ static_assert(sizeof(Struct_141470200_a1) == 0x1A8, "Struct_141470200_a1 layout"
 namespace {
 // Struct_141470200_cs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141470200_cs {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141470200_cs) == 0x18, "Struct_141470200_cs layout");
 }
@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_141470200_cs) == 0x18, "Struct_141470200_cs layout")
 namespace {
 // Struct_141470200_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141470200_sub {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long unk08;                    // 08
     long long unk10;                    // 10
     long long unk18;                    // 18
@@ -145,30 +145,30 @@ struct TaskParams {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char* sub_141470200(Struct_141470200_a1* self /* src: GUESS (low) */, long long* config /* src: GUESS (low) */, int flags /* src: GUESS (low) */, long long* pairRef /* src: GUESS (low) */) {
     bnet_TaskList_ctor(self);
-    self->unk00 = vtbl_141ae8860;
-    self->unk18 = vtbl_141ae88b0;
-    self->unkE0 = vtbl_141ae8830;
-    self->unkE8 = 0;
-    EHVectorConstructorIterator(&self->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
-    self->unk00 = vtbl_141ae88c0;
-    self->unk18 = vtbl_141ae8910;
-    bnet_AsyncOperation_ctor(&self->unk120);
-    self->unk120 = vtbl_141ae8920;
+    self->vtbl = vtbl_141ae8860;
+    self->jobVtbl = vtbl_141ae88b0;
+    self->jobQueueVtbl = vtbl_141ae8830;
+    self->jobCount = 0;
+    EHVectorConstructorIterator(&self->jobQueues, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
+    self->vtbl = vtbl_141ae88c0;
+    self->jobVtbl = vtbl_141ae8910;
+    bnet_AsyncOperation_ctor(&self->asyncOperation);
+    self->asyncOperation = vtbl_141ae8920;
     self->unk130 = 0;
     Struct_141470200_cs* cs = (Struct_141470200_cs*)g_bnet_ModDetails_dtor_pItem(0x38);
-    cs->unk08 = 1;
-    cs->unk00 = vtbl_141ae87c8;
-    bnet_CriticalSection_ctor(&cs->unk10);
-    self->unk138 = (char*)cs;
+    cs->refCount = 1;
+    cs->vtbl = vtbl_141ae87c8;
+    bnet_CriticalSection_ctor(&cs->lock);
+    self->sharedMutex = (char*)cs;
     self->unk140 = 0;
-    self->unk00 = vtbl_141b1e0f0;
-    self->unk18 = vtbl_141b1e140;
-    self->unk120 = vtbl_141b1e150;
+    self->vtbl = vtbl_141b1e0f0;
+    self->jobVtbl = vtbl_141b1e140;
+    self->asyncOperation = vtbl_141b1e150;
 
-    Struct_141470200_sub* sub = (Struct_141470200_sub*)&self->unk148;
-    sub->unk00 = vtbl_141ae7a98;
+    Struct_141470200_sub* sub = (Struct_141470200_sub*)&self->operation;
+    sub->vtbl = vtbl_141ae7a98;
     _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
-    sub->unk00 = vtbl_141ae7aa0;
+    sub->vtbl = vtbl_141ae7aa0;
     sub->unk08 = 0;
     sub->unk10 = 0;
     if (config[2])
@@ -181,21 +181,21 @@ extern "C" char* sub_141470200(Struct_141470200_a1* self /* src: GUESS (low) */,
         _InterlockedIncrement((volatile long*)(config[4] + 8));
     sub->unk18 = config[3];
     sub->unk20 = config[4];
-    self->unk170 = pairRef[0];
-    self->unk178 = pairRef[1];
+    self->pendingTask = pairRef[0];
+    self->pendingDeleter = pairRef[1];
     pairRef[0] = 0;
     pairRef[1] = 0;
 
     long long mgr = *(long long*)(bnet_GetGlobalContext() + 0x1A70);
     self->context = mgr ? mgr + 8 : 0;
-    self->unk188 = *(long long*)(bnet_GetGlobalContext() + 0x1A70) + 0x6B0;
-    self->unk190 = 0;
+    self->queueSet = *(long long*)(bnet_GetGlobalContext() + 0x1A70) + 0x6B0;
+    self->isCancelled = 0;
     self->flags = flags;
-    self->unk198 = 0;
+    self->isRetryScheduled = 0;
     long long freq = crt_Query_perf_frequency();
     long long counter = crt_Query_perf_counter();
-    self->unk1A0 = 1000000000LL * (counter / freq) + 1000000000LL * (counter % freq) / freq;
-    ((Struct_141470200_unk170*)self->unk170)->unk78 = self->unk128;
+    self->retryTime = 1000000000LL * (counter / freq) + 1000000000LL * (counter % freq) / freq;
+    ((Struct_141470200_unk170*)self->pendingTask)->unk78 = self->unk128;
 
     long long topicId = 0;
     long long ctx = self->context;
@@ -211,6 +211,6 @@ extern "C" char* sub_141470200(Struct_141470200_a1* self /* src: GUESS (low) */,
     } pair;
     pair.t = task;
     pair.f = bnet_DeleteObject_8be50;
-    bnet_TaskList_AddTask(&self->unk18, &pair);
+    bnet_TaskList_AddTask(&self->jobVtbl, &pair);
     return (char*)self;
 }

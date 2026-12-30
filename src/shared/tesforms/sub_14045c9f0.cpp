@@ -11,7 +11,7 @@ namespace {
 // Struct_14045c9f0_unk1818_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14045c9f0_unk1818_el {
     unsigned char unk00[0x10];          // 00
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 struct Struct_14045c9f0_slot_b {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 struct Struct_14045c9f0_cur {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_14045c9f0_squatterHome: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_14045c9f0_squatterHome {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_14045c9f0_pred: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14045c9f0_pred {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -63,9 +63,9 @@ namespace {
 // Struct_14045c9f0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045c9f0_slot {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int keyHigh;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int payloadHigh;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045c9f0_slot) == 0x10, "Struct_14045c9f0_slot layout");
 }
@@ -85,13 +85,13 @@ extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS
             unsigned mask = self->unk04 - 1;  // src: GUESS (medium) capacity - 1
             unsigned long long homeIdx = mask & hashOut[0];  // src: GUESS (medium) home bucket
             long long* slot = (long long*)&((Struct_14045c9f0_unk1818_el*)buckets)[homeIdx];  // src: GUESS (medium) home entry
-            if (((Struct_14045c9f0_unk1818_el*)buckets)[homeIdx].unk10 == 0) {
+            if (((Struct_14045c9f0_unk1818_el*)buckets)[homeIdx].next == 0) {
                 // home bucket is empty: place the new entry directly
                 long long sentinel = self->unk10;  // src: GUESS (medium) list terminator
                 BSFixedString_ctor_b1040(slot, key);
                 long long* newVal = (long long*)(*value);  // src: GUESS (medium) value to store
                 ((Struct_14045c9f0_slot_b*)slot)->unk08 = (long long)newVal;
-                ((Struct_14045c9f0_slot_b*)slot)->unk10 = sentinel;
+                ((Struct_14045c9f0_slot_b*)slot)->next = sentinel;
                 self->unk08 = self->unk08 - 1;
                 return (unsigned long long)((unsigned long long)newVal & 0xffffffffffffff00ULL) | 1;
             }
@@ -102,7 +102,7 @@ extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS
                     ((Struct_14045c9f0_cur*)cur)->unk08 = *value;
                     return (unsigned long long)((unsigned long long)cur & 0xffffffffffffff00ULL) | 1;
                 }
-                cur = (long long*)((Struct_14045c9f0_cur*)cur)->unk10;
+                cur = (long long*)((Struct_14045c9f0_cur*)cur)->next;
             } while (cur != (long long*)self->unk10);
             if (self->unk08 != 0) {
                 unsigned probe = self->unk0C;  // src: GUESS (medium) free-slot scan cursor
@@ -111,7 +111,7 @@ extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS
                     probe = (probe - 1) & mask;
                     self->unk0C = probe;
                     unsigned* cand = (unsigned*)&((Struct_14045c9f0_unk1818_el*)buckets)[(unsigned long long)probe];  // src: GUESS (low)
-                    if (((Struct_14045c9f0_unk1818_el*)buckets)[(unsigned long long)probe].unk10 != 0)
+                    if (((Struct_14045c9f0_unk1818_el*)buckets)[(unsigned long long)probe].next != 0)
                         cand = (unsigned*)freeSlot;
                     freeSlot = (Struct_14045c9f0_freeSlot*)cand;
                 } while (freeSlot == 0);
@@ -122,31 +122,31 @@ extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS
                     long long* ret;  // src: GUESS (medium) stored value pointer for the return
                     if (slot == squatterHome) {
                         // occupant belongs here: new entry goes into the free slot, chained after slot
-                        long long nxt = ((Struct_14045c9f0_slot_b*)slot)->unk10;  // src: GUESS (medium) old chain link
+                        long long nxt = ((Struct_14045c9f0_slot_b*)slot)->next;  // src: GUESS (medium) old chain link
                         BSFixedString_ctor_b1040(freeSlot, key);
                         ret = (long long*)(*value);
                         freeSlot->unk08 = ret;
                         freeSlot->nxt = nxt;
-                        ((Struct_14045c9f0_slot_b*)slot)->unk10 = (long long)freeSlot;
+                        ((Struct_14045c9f0_slot_b*)slot)->next = (long long)freeSlot;
                     } else {
                         // occupant is displaced: move it to the free slot, then reuse slot for the new key
                         long long* pred;  // src: GUESS (medium) predecessor of slot in its chain
-                        for (pred = (long long*)((Struct_14045c9f0_squatterHome*)squatterHome)->unk10; pred != slot; pred = (long long*)((Struct_14045c9f0_pred*)pred)->unk10)
+                        for (pred = (long long*)((Struct_14045c9f0_squatterHome*)squatterHome)->next; pred != slot; pred = (long long*)((Struct_14045c9f0_pred*)pred)->next)
                             squatterHome = pred;
-                        unsigned slotWord = ((Struct_14045c9f0_slot*)slot)->unk04;  // src: GUESS (low) copied header word
+                        unsigned slotWord = ((Struct_14045c9f0_slot*)slot)->keyHigh;  // src: GUESS (low) copied header word
                         long long slotPayload = ((Struct_14045c9f0_slot_b*)slot)->unk08;  // src: GUESS (medium) occupant value
-                        unsigned slotExtra = ((Struct_14045c9f0_slot*)slot)->unk0C;  // src: GUESS (low) copied header word
+                        unsigned slotExtra = ((Struct_14045c9f0_slot*)slot)->payloadHigh;  // src: GUESS (low) copied header word
                         *(unsigned*)freeSlot = (int)*slot;
                         ((unsigned*)freeSlot)[1] = slotWord;
                         ((unsigned*)freeSlot)[2] = (int)slotPayload;
                         ((unsigned*)freeSlot)[3] = slotExtra;
-                        freeSlot->nxt = ((Struct_14045c9f0_slot_b*)slot)->unk10;
-                        ((Struct_14045c9f0_squatterHome*)squatterHome)->unk10 = (long long)freeSlot;
+                        freeSlot->nxt = ((Struct_14045c9f0_slot_b*)slot)->next;
+                        ((Struct_14045c9f0_squatterHome*)squatterHome)->next = (long long)freeSlot;
                         long long sentinel = self->unk10;  // src: GUESS (medium) list terminator
                         BSFixedString_ctor_b1040(slot, key);
                         ret = (long long*)(*value);
                         ((Struct_14045c9f0_slot_b*)slot)->unk08 = (long long)ret;
-                        ((Struct_14045c9f0_slot_b*)slot)->unk10 = sentinel;
+                        ((Struct_14045c9f0_slot_b*)slot)->next = sentinel;
                     }
                     return (unsigned long long)((unsigned long long)ret & 0xffffffffffffff00ULL) | 1;
                 }

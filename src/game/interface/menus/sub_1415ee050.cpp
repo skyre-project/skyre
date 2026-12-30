@@ -11,7 +11,7 @@ namespace {
 // Struct_1415ee050_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ee050_elem {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ee050_elem) == 0x80, "Struct_1415ee050_elem layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1415ee050_DAT_1420db8b0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ee050_DAT_1420db8b0 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float extraHeightRatio;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ee050_DAT_1420db8b0) == 0xC, "Struct_1415ee050_DAT_1420db8b0 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 struct Struct_1415ee050_str {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long size;           // 10  src: GUESS (medium)
     unsigned long long capacity;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
     unsigned int unk30;  // 30
@@ -42,8 +42,8 @@ static_assert(sizeof(Struct_1415ee050_str) == 0x38, "Struct_1415ee050_str layout
 namespace {
 // Struct_1415ee050_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415ee050_args {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* argsBegin;                        // 00  src: GUESS (medium)
+    void* argsEnd;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ee050_args) == 0x10, "Struct_1415ee050_args layout");
 }
@@ -51,12 +51,12 @@ static_assert(sizeof(Struct_1415ee050_args) == 0x10, "Struct_1415ee050_args layo
 namespace {
 // Struct_1415ee050_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415ee050_p {
-    void* unk00;                        // 00
+    void* searchText;                        // 00  src: GUESS (medium)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
-    unsigned int unk10;  // 10
+    unsigned int sortDirection;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int sortOrder;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415ee050_p) == 0x20, "Struct_1415ee050_p layout");
@@ -67,14 +67,14 @@ namespace {
 struct Struct_1415ee050_p5 {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    float unk18;                        // 18
+    unsigned char origin[0x8];           // 0C  src: GUESS (low)
+    unsigned int right;                 // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4C];
-    unsigned char unk68[0x8];           // 68
-    void* unk70;                        // 70
+    unsigned char message[0x8];           // 68  src: GUESS (low)
+    void* lists;                        // 70  src: GUESS (low)
     unsigned char _pad_78[0x28];
-    char unkA0;                         // A0
+    char isLoading;                         // A0  src: GUESS (low)
     char unkA1;                         // A1
     unsigned char _pad_A2[0x6];
 };
@@ -133,33 +133,33 @@ extern "C" void sub_1415ee050(char** mgr /* src: GUESS (low) */, int pageId /* s
                 SearchResultsPage_RefreshListItems(mgr[4]);
                 mgr[14] = mgr[4];
             } else {
-                Struct_1415ee050_p* p = (Struct_1415ee050_p*)args->unk00;
+                Struct_1415ee050_p* p = (Struct_1415ee050_p*)args->argsBegin;
                 if (p->unk08 != 0) {
                     mgr[4][0x71] = 0;
-                    p = (Struct_1415ee050_p*)args->unk00;
+                    p = (Struct_1415ee050_p*)args->argsBegin;
                 }
                 unsigned int v_r15 = 2;  // src: GUESS (low)
                 unsigned int v_rbp = 4;  // src: GUESS (low)
-                if ((size_t)(((char*)args->unk08 - (char*)p) >> 3) > 2) {
-                    v_r15 = p->unk10;
-                    v_rbp = p->unk18;
+                if ((size_t)(((char*)args->argsEnd - (char*)p) >> 3) > 2) {
+                    v_r15 = p->sortDirection;
+                    v_rbp = p->sortOrder;
                 }
                 if (p->unk08 != 0) {
                     mgr[4][0x71] = 0;
                 } else {
-                    Struct_1415cfa00* res = (Struct_1415cfa00*)FindMarketplaceCategory((const char*)p->unk00);  // src: GUESS (low)
+                    Struct_1415cfa00* res = (Struct_1415cfa00*)FindMarketplaceCategory((const char*)p->searchText);  // src: GUESS (low)
                     if (res) {
                         SearchResultsPage_ShowCategory(mgr[4], res, v_rbp, v_r15);
                         mgr[14] = mgr[4];
                         break;
                     }
                 }
-                SearchResultsPage_ShowSearch(mgr[4], *(void**)args->unk00, v_rbp, v_r15);
+                SearchResultsPage_ShowSearch(mgr[4], *(void**)args->argsBegin, v_rbp, v_r15);
                 mgr[14] = mgr[4];
             }
             break;
         case 1: {
-            Struct_1415cad60* arg = (Struct_1415cad60*)(*(void**)args->unk00);  // src: GUESS (low)
+            Struct_1415cad60* arg = (Struct_1415cad60*)(*(void**)args->argsBegin);  // src: GUESS (low)
             if (arg)
                 UI_detailsPage_SetItem(mgr[6], arg);
             mgr[14] = mgr[6];
@@ -173,9 +173,9 @@ extern "C" void sub_1415ee050(char** mgr /* src: GUESS (low) */, int pageId /* s
                     size_t off = 0;  // src: GUESS (low)
                     size_t cnt = 4;  // src: GUESS (low)
                     do {
-                        Struct_1415ee050_elem* elem = (Struct_1415ee050_elem*)*(char**)((char*)detailPage->unk70 + off);  // src: GUESS (low)
-                        ClearOwnedElementVector((char**)&elem->unk78);
-                        elem = (Struct_1415ee050_elem*)*(char**)((char*)detailPage->unk70 + off);
+                        Struct_1415ee050_elem* elem = (Struct_1415ee050_elem*)*(char**)((char*)detailPage->lists + off);  // src: GUESS (low)
+                        ClearOwnedElementVector((char**)&elem->items);
+                        elem = (Struct_1415ee050_elem*)*(char**)((char*)detailPage->lists + off);
                         (*(void (**)(char*, unsigned int))(*(void***)elem + 6))((char*)elem, 0);
                         off += 8;
                         --cnt;
@@ -196,17 +196,17 @@ extern "C" void sub_1415ee050(char** mgr /* src: GUESS (low) */, int pageId /* s
             break;
         case 5: {
             Struct_1415ee050_p5* loadingPage = (Struct_1415ee050_p5*)mgr[5];  // src: GUESS (low)
-            loadingPage->unkA0 = 1;
-            float f = ((Struct_1415ee050_DAT_1420db8b0*)g_MenuManager_UpdateViewportLayout_vector_6)->unk08 + 1.0f;  // src: GUESS (low)
-            (*(uint64_t*)&loadingPage->unk0C) = 0;
-            loadingPage->unk14 = 0x45700000;
-            loadingPage->unk18 = f * 2160.0f;
+            loadingPage->isLoading = 1;
+            float f = ((Struct_1415ee050_DAT_1420db8b0*)g_MenuManager_UpdateViewportLayout_vector_6)->extraHeightRatio + 1.0f;  // src: GUESS (low)
+            (*(uint64_t*)&loadingPage->origin) = 0;
+            loadingPage->right = 0x45700000;
+            loadingPage->bottom = f * 2160.0f;
             SendMarketplaceEvent(22);
             loadingPage->unkA1 = 0;
-            Struct_1415ee050_str* str = (Struct_1415ee050_str*)&loadingPage->unk68;  // src: GUESS (low)
+            Struct_1415ee050_str* str = (Struct_1415ee050_str*)&loadingPage->message;  // src: GUESS (low)
             str->unk30 = 0;
             uint64_t cap = str->capacity;  // src: GUESS (low)
-            str->unk10 = 0;
+            str->size = 0;
             if (cap >= 0x10)
                 str = (Struct_1415ee050_str*)str->next;
             *(char*)str = 0;

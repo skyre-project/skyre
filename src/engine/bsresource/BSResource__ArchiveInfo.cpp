@@ -21,7 +21,7 @@ namespace {
 // Struct_140ec8f90_unk00_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ec8f90_unk00_unk00 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int fileCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140ec8f90_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec8f90_unk00 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int fileCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_140ec8f90_unk00_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec8f90_unk00_b {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int fileCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_140ec8f90_unk00_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec8f90_unk00_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int fileCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_140ec8f90_unk00_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec8f90_unk00_d {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int fileCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -61,7 +61,7 @@ namespace {
 // Struct_140ec8f90_unk00_e: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec8f90_unk00_e {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int fileCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -69,7 +69,7 @@ namespace {
 // Struct_140ec8f90_unk00_f: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec8f90_unk00_f {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int fileCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -77,9 +77,9 @@ namespace {
 // Struct_140ec8f90_roff: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ec8f90_roff {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int fileCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x14];
-    unsigned int unk20;  // 20
+    unsigned int nextFileCount;  // 20  src: GUESS (medium)
 };
 }
 
@@ -87,18 +87,18 @@ namespace {
 // Struct_140ec8f90_unk00_unk00_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec8f90_unk00_unk00_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int fileCount;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140ec8f90_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec8f90_stream {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int lock;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x20];
-    long long unk28;  // 28
+    long long reader;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x30];
-    unsigned int unk60;  // 60
+    unsigned int endOffset;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec8f90_stream) == 0x68, "Struct_140ec8f90_stream layout");
 }
@@ -106,7 +106,7 @@ namespace {
 // Struct_140ec8f90_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec8f90_unk28 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int fileCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec8f90_unk28) == 0xC, "Struct_140ec8f90_unk28 layout");
 }
@@ -149,7 +149,7 @@ struct Struct_140ec8f90_rbase_a_e0 {
 static_assert(sizeof(Struct_140ec8f90_rbase_a_e0) == 0x18, "Struct_140ec8f90_rbase_a_e0 layout");
 // Struct_140ec8f90_rbase_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140ec8f90_rbase_a {
-    Struct_140ec8f90_rbase_a_e0 unk00[1];  // 00
+    Struct_140ec8f90_rbase_a_e0 folders[1];  // 00  src: GUESS (medium)
 };
 }
 
@@ -161,7 +161,7 @@ struct Struct_140ec8f90_unk28_a_e0 {
 static_assert(sizeof(Struct_140ec8f90_unk28_a_e0) == 0x18, "Struct_140ec8f90_unk28_a_e0 layout");
 // Struct_140ec8f90_unk28_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140ec8f90_unk28_a {
-    Struct_140ec8f90_unk28_a_e0 unk00[1];  // 00
+    Struct_140ec8f90_unk28_a_e0 folders[1];  // 00  src: GUESS (medium)
 };
 }
 
@@ -180,8 +180,8 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
     this->folderNames = 0;
     this->fileNames = 0;
     unsigned char nameLen = 0;
-    volatile long* spinLock = (volatile long*)&stream->unk04;  // src: GUESS (medium) -- lock guarding the stream reads
-    long long* reader = &stream->unk28;  // src: GUESS (medium) -- stream reader handle
+    volatile long* spinLock = (volatile long*)&stream->lock;  // src: GUESS (medium) -- lock guarding the stream reads
+    long long* reader = &stream->reader;  // src: GUESS (medium) -- stream reader handle
     long long got1, got2, got3, got4, got5, got6;
 
     {
@@ -213,19 +213,19 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
         do {
             __m128i lanesLow = _mm_unpacklo_epi32(
                 _mm_unpacklo_epi32(
-                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_unk00*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[i].unk00))->unk08),
-                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_unk00*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[j].unk00))->unk08)),
+                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_unk00*)(((Struct_140ec8f90_rbase_a*)rbase)->folders[i].unk00))->fileCount),
+                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_unk00*)(((Struct_140ec8f90_rbase_a*)rbase)->folders[j].unk00))->fileCount)),
                 _mm_unpacklo_epi32(
-                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j - 1)].unk00))->unk08),
-                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_b*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j + 1)].unk00))->unk08)));
+                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00*)(((Struct_140ec8f90_rbase_a*)rbase)->folders[(j - 1)].unk00))->fileCount),
+                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_b*)(((Struct_140ec8f90_rbase_a*)rbase)->folders[(j + 1)].unk00))->fileCount)));
             sum0 = _mm_add_epi32(_mm_mullo_epi32(lanesLow, mult), sum0);
             __m128i lanesHigh = _mm_unpacklo_epi32(
                 _mm_unpacklo_epi32(
-                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_c*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j + 2)].unk00))->unk08),
-                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_d*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j + 4)].unk00))->unk08)),
+                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_c*)(((Struct_140ec8f90_rbase_a*)rbase)->folders[(j + 2)].unk00))->fileCount),
+                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_d*)(((Struct_140ec8f90_rbase_a*)rbase)->folders[(j + 4)].unk00))->fileCount)),
                 _mm_unpacklo_epi32(
-                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_e*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j + 3)].unk00))->unk08),
-                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_f*)(((Struct_140ec8f90_rbase_a*)rbase)->unk00[(j + 5)].unk00))->unk08)));
+                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_e*)(((Struct_140ec8f90_rbase_a*)rbase)->folders[(j + 3)].unk00))->fileCount),
+                    _mm_cvtsi32_si128(((Struct_140ec8f90_unk00_f*)(((Struct_140ec8f90_rbase_a*)rbase)->folders[(j + 5)].unk00))->fileCount)));
             sum1 = _mm_add_epi32(_mm_mullo_epi32(lanesHigh, mult), sum1);
             i += 8;
             j += 8;
@@ -245,14 +245,14 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
             i += pairs * 2;
             u64 pcnt = pairs;
             do {
-                rem0 += ((Struct_140ec8f90_roff*)(rbase + roff))->unk08 * 20u;
-                rem1 += ((Struct_140ec8f90_roff*)(rbase + roff))->unk20 * 20u;
+                rem0 += ((Struct_140ec8f90_roff*)(rbase + roff))->fileCount * 20u;
+                rem1 += ((Struct_140ec8f90_roff*)(rbase + roff))->nextFileCount * 20u;
                 roff += 0x30;
                 --pcnt;
             } while (pcnt);
         }
         if (i < recCount) {
-            total += ((Struct_140ec8f90_unk00_unk00_2*)(((Struct_140ec8f90_unk28_a*)this->folderRecords)->unk00[i].unk00))->unk08 * 20u;
+            total += ((Struct_140ec8f90_unk00_unk00_2*)(((Struct_140ec8f90_unk28_a*)this->folderRecords)->folders[i].unk00))->fileCount * 20u;
         }
         total += rem0 + rem1;
     }
@@ -280,14 +280,14 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
             u64 n = nameLen;
             {
                 SpinGuard g(spinLock);
-                BSBufferedStream_Read(&stream->unk28, names, (void*)readOffset, n, &got4);
+                BSBufferedStream_Read(&stream->reader, names, (void*)readOffset, n, &got4);
             }
             readOffset += got4;
             names += n;
             u64 fc = ((Struct_ArchiveInfo_folder*)((char*)this->folderRecords + roff))->unk08;  // src: GUESS (low)
             {
                 SpinGuard g(spinLock);
-                reader = &stream->unk28;
+                reader = &stream->reader;
                 BSBufferedStream_Read(reader, frecs, (void*)readOffset, 0x10ull * fc, &got5);
             }
             readOffset += got5;
@@ -307,7 +307,7 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
 
     if (recCount) {
         unsigned acc = this->fileCount;  // src: GUESS (low)
-        unsigned* pfc = &((Struct_140ec8f90_unk28*)this->folderRecords)->unk08;  // src: GUESS (low)
+        unsigned* pfc = &((Struct_140ec8f90_unk28*)this->folderRecords)->fileCount;  // src: GUESS (low)
         u64 n = cnt64;
         do {
             acc += *pfc;
@@ -316,6 +316,6 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
             --n;
         } while (n);
     }
-    stream->unk60 = end;
+    stream->endOffset = end;
     return (char*)this;  // src: GUESS (low)
 }

@@ -24,10 +24,10 @@ static_assert(sizeof(Struct_1413e8b80_a1_unk18) == 0x18, "Struct_1413e8b80_a1_un
 namespace {
 // Struct_1413e8b80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413e8b80_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    Struct_1413e8b80_a1_unk18* unk18;   // 18
+    void* requestName;                        // 00  src: GUESS (low)
+    void* root;                        // 08  src: GUESS (medium)
+    void* errorCode;                        // 10  src: GUESS (medium)
+    Struct_1413e8b80_a1_unk18* errorText;   // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e8b80_a1) == 0x20, "Struct_1413e8b80_a1 layout");
 }
@@ -78,7 +78,7 @@ extern "C" bool sub_1413e8b80(
     bool optional /* src: GUESS (low) */,
     bool quiet /* src: GUESS (low) */) {
     FixedVec vec;
-    unsigned err = bnet_Json_CollectElements_4(reader->unk08, node, &vec);
+    unsigned err = bnet_Json_CollectElements_4(reader->root, node, &vec);
     if (err == 0) {
         uint64_t cap;
         if ((int64_t)target->unk00 == (int64_t)target->unk08) {
@@ -102,8 +102,8 @@ extern "C" bool sub_1413e8b80(
         for (; cur != end; ++cur) {
             bnet_FixedVector_emplace_back_05470(target);
             Opaque_1413e8b80_elem* elem = (Opaque_1413e8b80_elem*)ElementBuffer_GetLast(target);
-            a3(*cur, elem, (char*)reader->unk10, (char*)reader->unk18);
-            if (*(uint64_t*)reader->unk10 != 0)
+            a3(*cur, elem, (char*)reader->errorCode, (char*)reader->errorText);
+            if (*(uint64_t*)reader->errorCode != 0)
                 return false;
         }
         return true;
@@ -111,24 +111,24 @@ extern "C" bool sub_1413e8b80(
 
     if (err == 0x22) {
         if (!quiet) {
-            FixedText512_Format((char*)reader->unk18, "%s: \"%s\" was null in JSON", (char*)reader->unk00, (char*)node);
-            *(uint64_t*)reader->unk10 = 0x1000000010002ULL;
+            FixedText512_Format((char*)reader->errorText, "%s: \"%s\" was null in JSON", (char*)reader->requestName, (char*)node);
+            *(uint64_t*)reader->errorCode = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 1)
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", (char*)&reader->unk18->unk10);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", (char*)&reader->errorText->unk10);
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", (char*)&reader->unk18->unk10);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", (char*)&reader->errorText->unk10);
             }
         }
     } else {
         if (!optional) {
-            FixedText512_Format((char*)reader->unk18, "%s: \"%s\" not found in JSON", (char*)reader->unk00, (char*)node);
-            *(uint64_t*)reader->unk10 = 0x1000000010001ULL;
+            FixedText512_Format((char*)reader->errorText, "%s: \"%s\" not found in JSON", (char*)reader->requestName, (char*)node);
+            *(uint64_t*)reader->errorCode = 0x1000000010001ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 1)
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", (char*)reader->unk00, (char*)node);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", (char*)reader->requestName, (char*)node);
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", (char*)reader->unk00, (char*)node);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", (char*)reader->requestName, (char*)node);
             }
         }
     }

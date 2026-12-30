@@ -13,9 +13,9 @@ struct Struct_141079790_nextNode;
 namespace {
 // Struct_141079790_nextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079790_nextNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long refObject;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141079790_nextNode) == 0x18, "Struct_141079790_nextNode layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_141079790_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079790_table {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     Struct_141079790_nextNode* sentinel;  // 10  src: GUESS (low)
 };
@@ -42,20 +42,20 @@ typedef void (*sub_100000000000001a3_fn)(void);
 extern "C" unsigned char sub_141079790(Struct_141079790_table* table /* src: GUESS (low) */, char* buckets /* src: GUESS (medium) */, unsigned int hash /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */, volatile signed __int32*** outValue /* src: GUESS (medium) */) {
     unsigned char found = 0;  // src: GUESS (high)
     if (buckets) {
-        unsigned __int64 bucketIndex = (unsigned __int64)(unsigned int)(table->unk04 - 1) & (unsigned __int64)hash;  // src: GUESS (medium)
+        unsigned __int64 bucketIndex = (unsigned __int64)(unsigned int)(table->capacity - 1) & (unsigned __int64)hash;  // src: GUESS (medium)
         Struct_141079790_nextNode* node = (Struct_141079790_nextNode*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             Struct_141079790_nextNode* prevNode = 0;  // src: GUESS (medium)
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 prevNode = node;
-                node = (Struct_141079790_nextNode*)node->unk10;
+                node = (Struct_141079790_nextNode*)node->next;
                 // Chain ran back to the sentinel: key not present.
                 if ((unsigned __int64*)node == (unsigned long long*)table->sentinel)
                     return found;  // src: GUESS (low)
             }
             volatile signed __int32** outRef = *outValue;  // src: GUESS (medium)
             volatile signed __int32* oldObj = **outValue;  // src: GUESS (medium)
-            volatile signed __int32* newObj = (volatile signed __int32*)node->unk08;  // src: GUESS (medium)
+            volatile signed __int32* newObj = (volatile signed __int32*)node->refObject;  // src: GUESS (medium)
             if (oldObj != newObj) {
                 // Take a ref on the new value before storing it; release the old one below.
                 if (newObj)
@@ -66,36 +66,36 @@ extern "C" unsigned char sub_141079790(Struct_141079790_table* table /* src: GUE
                     ((void (*)(volatile int*))(*(const NiRefObject_vtbl**)oldObj)->DeleteThis)(oldObj);
             }
             found = 1;
-            Struct_141079790_nextNode* nextNode = (Struct_141079790_nextNode*)node->unk10;  // src: GUESS (medium)
+            Struct_141079790_nextNode* nextNode = (Struct_141079790_nextNode*)node->next;  // src: GUESS (medium)
             Struct_141079790_nextNode* sentinel = table->sentinel;  // src: GUESS (medium)
             if (nextNode == sentinel) {
                 if (prevNode)
-                    prevNode->unk10 = (unsigned __int64)sentinel;
-                node->unk10 = 0;
-                volatile signed __int32* releasedA = (volatile signed __int32*)node->unk08;  // src: GUESS (low)
+                    prevNode->next = (unsigned __int64)sentinel;
+                node->next = 0;
+                volatile signed __int32* releasedA = (volatile signed __int32*)node->refObject;  // src: GUESS (low)
                 if (releasedA && _InterlockedExchangeAdd((long volatile*)(releasedA + 2), -1) == 1)
                     ((void (*)(volatile int*))(*(const NiRefObject_vtbl**)releasedA)->DeleteThis)(releasedA);
             } else {
-                node->unk10 = 0;
-                volatile signed __int32* releasedB = (volatile signed __int32*)node->unk08;  // src: GUESS (low)
+                node->next = 0;
+                volatile signed __int32* releasedB = (volatile signed __int32*)node->refObject;  // src: GUESS (low)
                 if (releasedB && _InterlockedExchangeAdd((long volatile*)(releasedB + 2), -1) == 1)
                     ((void (*)(volatile int*))(*(const NiRefObject_vtbl**)releasedB)->DeleteThis)(releasedB);
                 if (nextNode) {
                     // Move the following node's contents into the freed slot.
-                    node->unk00 = nextNode->unk00;
-                    node->unk08 = nextNode->unk08;
-                    node->unk10 = nextNode->unk10;
+                    node->key = nextNode->key;
+                    node->refObject = nextNode->refObject;
+                    node->next = nextNode->next;
                 } else {
-                    node->unk00 = 0;
-                    node->unk08 = 0;
-                    node->unk10 = 0;
+                    node->key = 0;
+                    node->refObject = 0;
+                    node->next = 0;
                     // No successor: report EINVAL (0x16) through errno and the invalid-parameter handler.
                     *(int*)sub_100000000000001a1() = 0x16;
                     sub_100000000000001a3();
                 }
-                nextNode->unk10 = 0;
+                nextNode->next = 0;
             }
-            ++table->unk08;
+            ++table->freeCount;
         }
     }
     return found;  // src: GUESS (low)

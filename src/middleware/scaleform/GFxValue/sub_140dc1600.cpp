@@ -34,7 +34,7 @@ namespace {
 // Struct_140dc1600_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc1600_a2 {
     unsigned char _pad_0[0x280];
-    long long unk280;  // 280
+    long long protoName;  // 280  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc1600_a2) == 0x288, "Struct_140dc1600_a2 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140dc1600_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc1600_v16 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc1600_v16) == 0x14, "Struct_140dc1600_v16 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140dc1600_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc1600_v7 {
     unsigned char _pad_0[0xA78];
-    void* unkA78;  // A78
+    void* mouseListener;  // A78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc1600_v7) == 0xA80, "Struct_140dc1600_v7 layout");
 }
@@ -69,7 +69,7 @@ struct Struct_140dc1600_v15 {
     unsigned char _pad_28[0x8];
     long long pProto;  // 30
     unsigned char _pad_38[0x30];
-    void* unk68;                        // 68
+    void* membersVtable;                        // 68  src: GUESS (low)
     long long unk70;                    // 70
     long long unk78;                    // 78
     unsigned char unk80;                // 80
@@ -175,7 +175,7 @@ extern "C" GASFunctionRef* sub_140dc1600(GASFunctionRef* functionRef, Struct_140
         mouseCtorFunction->SetCursorTypeFunc_Flags = 0;
         ((unsigned long long*)mouseCtorFunction)[0x12] = 0;
         ((unsigned long long*)mouseCtorFunction)[0x13] = 0;
-        movieRoot->unkA78 = &mouseCtorFunction->unk70;
+        movieRoot->mouseListener = &mouseCtorFunction->unk70;
         GASAsBroadcaster_InitializeInstance_b95c0((long long*)&stringContext, (long long*)&mouseCtorFunction->unk20);
         GASMouseCtorFunction_UpdateListenersArray(mouseCtorFunction, (long long*)&stringContext, 0);
         GASNameFunction_AddConstMembers(&mouseCtorFunction->unk20, (long long*)&stringContext, (long long*)DAT_141a35b00, 7);
@@ -225,12 +225,12 @@ extern "C" GASFunctionRef* sub_140dc1600(GASFunctionRef* functionRef, Struct_140
             unsigned char mode = 3;
             Var tag;
             tag.type = 0xA;
-            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&stringContext, &object->unk280, (char*)&tag,
+            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&stringContext, &object->protoName, (char*)&tag,
                                    &mode);
             GASValue_dtor((char*)&tag);
         }
         if (prototype)
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
+            prototype->refCount = (prototype->refCount + 1) & 0x8FFFFFFF;
         release(pthis->pProto);
         pthis->pProto = (unsigned long long)prototype;
         pthis->unk80 = 0;
@@ -242,13 +242,13 @@ extern "C" GASFunctionRef* sub_140dc1600(GASFunctionRef* functionRef, Struct_140
         pthis->unkA0 = 0;
         pthis->__vftable = GASPrototype_GASMouse_GASEnvironment_vftable;
         pthis->objectInterfaceVtable = GASPrototype_GASMouse_GASEnvironment_vftable_20;
-        pthis->unk68 = GASPrototype_GASMouse_GASEnvironment_vftable_68;
-        GASObject_SetConstMemberRaw((char*)&pthis->unk68, (char*)pthis, (long long**)&stringContext, functionRef);
+        pthis->membersVtable = GASPrototype_GASMouse_GASEnvironment_vftable_68;
+        GASObject_SetConstMemberRaw((char*)&pthis->membersVtable, (char*)pthis, (long long**)&stringContext, functionRef);
         unsigned char b1 = 1;
         pthis->__vftable = DAT_141a35da8;
         pthis->objectInterfaceVtable = DAT_141a35df0;
-        pthis->unk68 = DAT_141a35e98;
-        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk68, (long long)pthis, (long long*)&stringContext, (long long*)DAT_141a35b30,
+        pthis->membersVtable = DAT_141a35e98;
+        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->membersVtable, (long long)pthis, (long long*)&stringContext, (long long*)DAT_141a35b30,
                                              (unsigned long long)&b1);
         pthis->RefCount = (pthis->RefCount + 1) & 0x8FFFFFFF;
     } else {

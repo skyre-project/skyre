@@ -9,7 +9,7 @@ namespace {
 // Struct_141354980_subObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141354980_subObj_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char contentDeleter[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141354980_subObj_2) == 0x90, "Struct_141354980_subObj_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141354980_unk23028: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141354980_unk23028 {
     unsigned char _pad_0[0x90];
-    long long unk90;  // 90
+    long long status;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141354980_unk23028) == 0x98, "Struct_141354980_unk23028 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_141354980_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141354980_p {
     unsigned char _pad_0[0x59A8];
-    unsigned char unk59A8[0x5A8];       // 59A8  src: SHAPE (embedded object: address only)
+    unsigned char mediaInfo[0x5A8];       // 59A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk5F50;                  // 5F50
     long long unk5F58;                  // 5F58
     long long unk5F60;                  // 5F60
@@ -56,9 +56,9 @@ namespace {
 // Struct_141354980_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141354980_subObj {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* content;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x440];
-    char unk4C8;  // 4C8
+    char isDone;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_141354980_subObj) == 0x4D0, "Struct_141354980_subObj layout");
@@ -115,8 +115,8 @@ extern "C" void** sub_141354980(Struct_141354980_a1* client /* src: GUESS (mediu
         Struct_141354980_p* p = (Struct_141354980_p*)g_bnet_ModDetails_dtor_pItem(0xAC78);
         memset(p, 0, 0xAC78);
         bnet_Mods_BundleInfo_ctor((char*)p);
-        memset(&p->unk59A8, 0, 0x5A8);
-        bnet_Mods_MediaInfo_ctor((char*)&p->unk59A8);
+        memset(&p->mediaInfo, 0, 0x5A8);
+        bnet_Mods_MediaInfo_ctor((char*)&p->mediaInfo);
         p->unk5F50 = 0;
         p->unk5F58 = 0;
         p->unk5F60 = 0;
@@ -151,18 +151,18 @@ extern "C" void** sub_141354980(Struct_141354980_a1* client /* src: GUESS (mediu
                 (*(void (**)(char*, void**, long long))(*(char**)client + 0x20))((char*)client, out, err);
             } else {
                 Struct_141354980_subObj* subObj = (Struct_141354980_subObj*)client->unk23028;
-                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_141354980_subObj_2*)subObj)->unk88;
-                *(void* (**)(char*))((Struct_141354980_subObj_2*)subObj)->unk88 = DeleteContent_539f0;
+                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_141354980_subObj_2*)subObj)->contentDeleter;
+                *(void* (**)(char*))((Struct_141354980_subObj_2*)subObj)->contentDeleter = DeleteContent_539f0;
                 guard.deleter = oldDel;
-                char* oldPtr = subObj->unk80;
-                subObj->unk80 = (char*)p;
+                char* oldPtr = subObj->content;
+                subObj->content = (char*)p;
                 guard.ptr = oldPtr;
                 if (oldDel) {
                     oldDel(oldPtr);
                     guard.ptr = 0;
                 }
-                subObj->unk4C8 = 1;
-                ((Struct_141354980_unk23028*)client->unk23028)->unk90 = status;
+                subObj->isDone = 1;
+                ((Struct_141354980_unk23028*)client->unk23028)->status = status;
                 void* resObj = client->unk23028;
                 client->unk23028 = 0;
                 out[0] = resObj;

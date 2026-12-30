@@ -18,15 +18,15 @@ namespace {
 // Struct_14161caa0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14161caa0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isVisible;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x17];
-    char* unk20;  // 20
+    char* viewport;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* childrenBegin;                        // 38  src: GUESS (medium)
+    void* childrenEnd;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x18];
-    Struct_14161caa0_obj* unk60;        // 60
-    unsigned long long unk68;           // 68
+    Struct_14161caa0_obj* content;        // 60  src: GUESS (medium)
+    unsigned long long textLength;           // 68  src: GUESS (low)
     unsigned char _pad_70[0x1C];
     unsigned char unk8C;  // 8C
     unsigned char _pad_8D[0x4B];
@@ -89,11 +89,11 @@ namespace {
 struct Struct_14161ce30_item {
     Struct_14161ce30_unk00* unk00;  // 00
     unsigned char _pad_8[0x90];
-    unsigned int unk98;  // 98
+    unsigned int textColor;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0xC];
-    float unkA8;  // A8
+    float fontSize;  // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x2C];
-    void* unkD8;  // D8
+    void* textLayout;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161ce30_item) == 0xE0, "Struct_14161ce30_item layout");
 }
@@ -103,9 +103,9 @@ namespace {
 struct Struct_14161ce30_layoutElem {
     Struct_14161ce30_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
+    float leftX;                        // 0C  src: GUESS (medium)
     float topY;                        // 10  src: GUESS (low)
-    float unk14;                        // 14
+    float rightX;                        // 14  src: GUESS (medium)
     float bottomY;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -384,13 +384,13 @@ void FilterSideBar::UpdateChildren() {
         char* vtbl = *(char**)obj;  // src: GUESS (medium) child vtable
         void (*fn)(char*) = *(void (**)(char*))(vtbl + 0x10);  // src: GUESS (medium) virtual slot 2
         if (vtbl == vtbl_141b599b8) {
-            if (obj->unk68 > 0) {
+            if (obj->textLength > 0) {
                 if (obj->drawTarget == 0) {
                     (*(void (**)(char*))(vtbl + 0x70))((char*)obj);
                 }
             }
-            if (obj->drawTarget != 0 && obj->unk08 != 0) {
-                PushMenuViewport(obj->unk20);
+            if (obj->drawTarget != 0 && obj->isVisible != 0) {
+                PushMenuViewport(obj->viewport);
                 GFxDrawTextManager_SetDisplayState();
                 void* drawTarget = (void*)obj->drawTarget;  // src: GUESS (low) nested object
                 (*(void (**)(void*))(*(char**)drawTarget + 0x110))(drawTarget);
@@ -421,13 +421,13 @@ void FilterSideBar::UpdateChildren() {
         char* vtbl = *(char**)obj;  // src: GUESS (medium) child vtable
         void (*fn)(char*) = *(void (**)(char*))(vtbl + 0x10);  // src: GUESS (medium) virtual slot 2
         if (vtbl == vtbl_141b599b8) {
-            if (obj->unk68 > 0) {
+            if (obj->textLength > 0) {
                 if (obj->drawTarget == 0) {
                     (*(void (**)(char*))(vtbl + 0x70))((char*)obj);
                 }
             }
-            if (obj->drawTarget != 0 && obj->unk08 != 0) {
-                PushMenuViewport(obj->unk20);
+            if (obj->drawTarget != 0 && obj->isVisible != 0) {
+                PushMenuViewport(obj->viewport);
                 GFxDrawTextManager_SetDisplayState();
                 void* drawTarget = (void*)obj->drawTarget;  // src: GUESS (low) nested object
                 (*(void (**)(void*))(*(char**)drawTarget + 0x110))(drawTarget);
@@ -456,20 +456,20 @@ void FilterSideBar::UpdateChildren() {
         void (*fn)(char*) = *(void (**)(char*))(vtbl + 0x10);  // src: GUESS (medium) virtual slot 2
         if (vtbl == vtbl_141b59b80) {
             if (obj->unk8C != 0) {
-                void* sub = (void*)obj->unk68;  // src: GUESS (low) sub-object
+                void* sub = (void*)obj->textLength;  // src: GUESS (low) sub-object
                 (*(void (**)(void*))(*(char**)sub + 0x10))(sub);
             }
-            if (obj->unk08 != 0) {
-                obj = obj->unk60;
+            if (obj->isVisible != 0) {
+                obj = obj->content;
                 vtbl = *(char**)obj;
                 fn = *(void (**)(char*))(vtbl + 0x10);
                 if (vtbl == vtbl_141b59cc8) {
-                    if (obj->unk08 != 0) {
-                        size_t n = (char**)obj->unk40 - (char**)obj->unk38;  // src: GUESS (medium) element count
+                    if (obj->isVisible != 0) {
+                        size_t n = (char**)obj->childrenEnd - (char**)obj->childrenBegin;  // src: GUESS (medium) element count
                         for (size_t j = 0; j < n; ++j) {  // src: GUESS (medium) loop index
-                            void* item = ((void**)obj->unk38)[j];  // src: GUESS (medium) list element
+                            void* item = ((void**)obj->childrenBegin)[j];  // src: GUESS (medium) list element
                             (*(void (**)(void*))(*(char**)item + 0x10))(item);
-                            n = (char**)obj->unk40 - (char**)obj->unk38;
+                            n = (char**)obj->childrenEnd - (char**)obj->childrenBegin;
                         }
                     }
                 } else {
@@ -487,20 +487,20 @@ void FilterSideBar::UpdateChildren() {
         void (*fn)(char*) = *(void (**)(char*))(vtbl + 0x10);  // src: GUESS (medium) virtual slot 2
         if (vtbl == vtbl_141b59b80) {
             if (obj->unk8C != 0) {
-                void* sub = (void*)obj->unk68;  // src: GUESS (low) sub-object
+                void* sub = (void*)obj->textLength;  // src: GUESS (low) sub-object
                 (*(void (**)(void*))(*(char**)sub + 0x10))(sub);
             }
-            if (obj->unk08 != 0) {
-                obj = obj->unk60;
+            if (obj->isVisible != 0) {
+                obj = obj->content;
                 vtbl = *(char**)obj;
                 fn = *(void (**)(char*))(vtbl + 0x10);
                 if (vtbl == vtbl_141b59cc8) {
-                    if (obj->unk08 != 0) {
-                        size_t n = (char**)obj->unk40 - (char**)obj->unk38;  // src: GUESS (medium) element count
+                    if (obj->isVisible != 0) {
+                        size_t n = (char**)obj->childrenEnd - (char**)obj->childrenBegin;  // src: GUESS (medium) element count
                         for (size_t k = 0; k < n; ++k) {  // src: GUESS (medium) loop index
-                            void* item = ((void**)obj->unk38)[k];  // src: GUESS (medium) list element
+                            void* item = ((void**)obj->childrenBegin)[k];  // src: GUESS (medium) list element
                             (*(void (**)(void*))(*(char**)item + 0x10))(item);
-                            n = (char**)obj->unk40 - (char**)obj->unk38;
+                            n = (char**)obj->childrenEnd - (char**)obj->childrenBegin;
                         }
                     }
                 } else {
@@ -517,16 +517,16 @@ void FilterSideBar::UpdateChildren() {
         char* vtbl = *(char**)obj;  // src: GUESS (medium) child vtable
         void (*fn)(char*) = *(void (**)(char*))(vtbl + 0x10);  // src: GUESS (medium) virtual slot 2
         if (vtbl == vtbl_141b59790) {
-            if (*(uint8_t*)&obj->unk68 == 0) {
+            if (*(uint8_t*)&obj->textLength == 0) {
                 I_bottomBar_UpdateLayout((char*)obj);
-                *(uint8_t*)&obj->unk68 = 1;
+                *(uint8_t*)&obj->textLength = 1;
             }
-            if (obj->unk08 != 0) {
-                size_t n = (char**)obj->unk40 - (char**)obj->unk38;  // src: GUESS (medium) element count
+            if (obj->isVisible != 0) {
+                size_t n = (char**)obj->childrenEnd - (char**)obj->childrenBegin;  // src: GUESS (medium) element count
                 for (size_t m = 0; m < n; ++m) {  // src: GUESS (medium) loop index
-                    void* item = ((void**)obj->unk38)[m];  // src: GUESS (medium) list element
+                    void* item = ((void**)obj->childrenBegin)[m];  // src: GUESS (medium) list element
                     (*(void (**)(void*))(*(char**)item + 0x10))(item);
-                    n = (char**)obj->unk40 - (char**)obj->unk38;
+                    n = (char**)obj->childrenEnd - (char**)obj->childrenBegin;
                 }
             }
         } else {
@@ -560,8 +560,8 @@ void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
     if ((char*)layoutElem->unk00 == vtbl_141b59880) {
         layoutElem->topY = topY;
         layoutElem->bottomY = bottomY;
-        layoutElem->unk0C = 30.0f;
-        layoutElem->unk14 = 990.0f;
+        layoutElem->leftX = 30.0f;
+        layoutElem->rightX = 990.0f;
     } else {
         (*(void (**)(void*, Rect*))(layoutElem->unk00)->unk40)(layoutElem, &r);
     }
@@ -583,37 +583,37 @@ void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
             r.right = 945.0f;
             (*(void (**)(void*, Rect*))(item->unk00)->unk40)(item, &r);
 
-            float curSize = item->unkA8;  // src: GUESS (medium)
+            float curSize = item->fontSize;  // src: GUESS (medium)
             // The selected entry (index unk9C) gets the larger size and the sentinel style.
             if (idx == (int64_t)this->unk9C) {
                 if (curSize != 72.0f) {
-                    void* sub = item->unkD8;  // src: GUESS (low)
+                    void* sub = item->textLayout;  // src: GUESS (low)
                     if (sub)
                         GRefCountNTSImpl_Release(sub);
-                    item->unkD8 = 0;
-                    item->unkA8 = 72.0f;
+                    item->textLayout = 0;
+                    item->fontSize = 72.0f;
                 }
-                if (item->unk98 != 0xFFFFFFFFu) {
-                    void* sub = item->unkD8;  // src: GUESS (low)
+                if (item->textColor != 0xFFFFFFFFu) {
+                    void* sub = item->textLayout;  // src: GUESS (low)
                     if (sub)
                         GRefCountNTSImpl_Release(sub);
-                    item->unkD8 = 0;
-                    item->unk98 = 0xFFFFFFFFu;
+                    item->textLayout = 0;
+                    item->textColor = 0xFFFFFFFFu;
                 }
             } else {
                 if (curSize != 66.0f) {
-                    void* sub = item->unkD8;  // src: GUESS (low)
+                    void* sub = item->textLayout;  // src: GUESS (low)
                     if (sub)
                         GRefCountNTSImpl_Release(sub);
-                    item->unkD8 = 0;
-                    item->unkA8 = 66.0f;
+                    item->textLayout = 0;
+                    item->fontSize = 66.0f;
                 }
-                if (item->unk98 != 0xFF888888u) {
-                    void* sub = item->unkD8;  // src: GUESS (low)
+                if (item->textColor != 0xFF888888u) {
+                    void* sub = item->textLayout;  // src: GUESS (low)
                     if (sub)
                         GRefCountNTSImpl_Release(sub);
-                    item->unkD8 = 0;
-                    item->unk98 = 0xFF888888u;
+                    item->textLayout = 0;
+                    item->textColor = 0xFF888888u;
                 }
             }
 

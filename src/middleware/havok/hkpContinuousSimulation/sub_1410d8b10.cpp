@@ -11,8 +11,8 @@ namespace {
 // Struct_1410d8b10_entries: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410d8b10_entries {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long entityA;           // 08  src: GUESS (medium)
+    unsigned long long entityB;           // 10  src: GUESS (medium)
 };
 }
 
@@ -20,8 +20,8 @@ namespace {
 // Struct_1410d8b10_body_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d8b10_body_2 {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x40];         // 170  src: SHAPE (embedded object: address only)
-    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x40];         // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sweptTransform[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d8b10_body_2) == 0x1B8, "Struct_1410d8b10_body_2 layout");
 }
@@ -33,10 +33,10 @@ struct Struct_1410d8b10_body {
     unsigned short index;  // FC  src: GUESS (low)
     unsigned char _pad_FE[0x2];
     char* entries;                       // 100  src: GUESS (low)
-    unsigned short unk108;              // 108
+    unsigned short masterCount;              // 108  src: GUESS (low)
     unsigned char _pad_10A[0x6];
     char* listPtr;                       // 110  src: GUESS (low)
-    int unk118;                         // 118
+    int slaveCount;                         // 118  src: GUESS (low)
     unsigned char _pad_11C[0x4];
 };
 static_assert(sizeof(Struct_1410d8b10_body) == 0x120, "Struct_1410d8b10_body layout");
@@ -46,7 +46,7 @@ namespace {
 // Struct_1410d8b10_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d8b10_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufferFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d8b10_DAT_1420bce08) == 0x28, "Struct_1410d8b10_DAT_1420bce08 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_1410d8b10_constraint: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d8b10_constraint {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char priority;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d8b10_constraint) == 0x39, "Struct_1410d8b10_constraint layout");
 }
@@ -66,7 +66,7 @@ struct Struct_1410d8b10_other {
     unsigned char _pad_0[0xFC];
     unsigned short otherIndex;  // FC  src: GUESS (low)
     unsigned char _pad_FE[0x62];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x1];
 };
 static_assert(sizeof(Struct_1410d8b10_other) == 0x162, "Struct_1410d8b10_other layout");
@@ -76,7 +76,7 @@ namespace {
 // Struct_1410d8b10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d8b10_node {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* entry;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d8b10_node) == 0x68, "Struct_1410d8b10_node layout");
 }
@@ -85,8 +85,8 @@ namespace {
 // Struct_1410d8b10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d8b10_entry {
     unsigned long long constraint;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long entityA;           // 08  src: GUESS (medium)
+    unsigned long long entityB;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d8b10_entry) == 0x18, "Struct_1410d8b10_entry layout");
 }
@@ -104,7 +104,7 @@ namespace {
 // Struct_1410d8b10_firstBody: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d8b10_firstBody {
     unsigned char _pad_0[0x10];
-    Struct_1410d8b10_firstBody_unk10* unk10;  // 10
+    Struct_1410d8b10_firstBody_unk10* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x118];
     void* island;  // 130  src: GUESS (low)
 };
@@ -183,7 +183,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
             uint8_t* flags = (uint8_t*)*flagMap;
             if (flags[idx] == 0) {
                 flags[idx] = 1;
-                hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)body)->unk1B0, time, (__m128*)((Struct_1410d8b10_body_2*)body)->unk170);
+                hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)body)->sweptTransform, time, (__m128*)((Struct_1410d8b10_body_2*)body)->transform);
             }
             (((uint8_t*)*flagMap))[body->index] = 8;
             hkLs_collectAgentEntriesToProcess(body, phase, time, flagMap, &localArr);
@@ -204,7 +204,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
     collisionInput->stepInfo.invDeltaTime = invDiff;
 
     Struct_1410d8b10_firstBody* firstBody = (Struct_1410d8b10_firstBody*)bodies->m_data[0];
-    void* simulation = firstBody->unk10->unk10;
+    void* simulation = firstBody->world->unk10;
     void* island = firstBody->island;
     hkpContinuousSimulation_processAgentNnEntries(simulation, (void**)mem, localArr.m_size, (char*)collisionInput, island, 2);
 
@@ -229,7 +229,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
     int capFlags = localArr.m_capacityAndFlags;
     localArr.m_size = 0;
     if (capFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410d8b10_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410d8b10_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree)(
             &hkContainerHeapAllocator_s_alloc,
             localArr.m_data,
             (capFlags & 0x3FFFFFFF) << 3);
@@ -244,13 +244,13 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
 
             int j = 0;
             int64_t entryOff = 0;
-            if (body->unk108 != 0) {
+            if (body->masterCount != 0) {
                 do {
                     char* entries = body->entries;
                     Struct_1410d8b10_constraint* constraint = (Struct_1410d8b10_constraint*)*(void**)(entries + entryOff);
-                    if (phase <= constraint->unk38) {
-                        Struct_1410d8b10_other* other = (Struct_1410d8b10_other*)((uintptr_t)body ^ *(uintptr_t*)&((Struct_1410d8b10_entries*)((char*)entries + entryOff))->unk08 ^ *(uintptr_t*)&((Struct_1410d8b10_entries*)((char*)entries + entryOff))->unk10);
-                        if (other->unk160 == 5) {
+                    if (phase <= constraint->priority) {
+                        Struct_1410d8b10_other* other = (Struct_1410d8b10_other*)((uintptr_t)body ^ *(uintptr_t*)&((Struct_1410d8b10_entries*)((char*)entries + entryOff))->entityA ^ *(uintptr_t*)&((Struct_1410d8b10_entries*)((char*)entries + entryOff))->entityB);
+                        if (other->motionType == 5) {
                             if (agentList->m_size == (agentList->m_capacityAndFlags & 0x3FFFFFFF)) {
                                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, agentList, 8);
                             }
@@ -269,7 +269,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
                                 uint8_t* flags = (uint8_t*)*flagMap;
                                 if (flags[otherIdx] == 0) {
                                     flags[otherIdx] = 1;
-                                    hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)other)->unk1B0, time, (__m128*)((Struct_1410d8b10_body_2*)other)->unk170);
+                                    hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)other)->sweptTransform, time, (__m128*)((Struct_1410d8b10_body_2*)other)->transform);
                                 }
                                 (((uint8_t*)*flagMap))[other->otherIndex] = 2;
                             }
@@ -277,22 +277,22 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
                     }
                     ++j;
                     entryOff += 0x40;
-                } while (j < body->unk108);
+                } while (j < body->masterCount);
             }
 
             int k = 0;
             int startA7 = agentList->m_size;
             int startA6 = sweepList->m_size;
-            if (body->unk118 > 0) {
+            if (body->slaveCount > 0) {
                 int64_t ptrOff = 0;
                 do {
                     char* listPtr = body->listPtr;
                     Struct_1410d8b10_node* node = (Struct_1410d8b10_node*)*(char**)(listPtr + ptrOff);
-                    Struct_1410d8b10_entry* entry = (Struct_1410d8b10_entry*)node->unk60;
+                    Struct_1410d8b10_entry* entry = (Struct_1410d8b10_entry*)node->entry;
                     Struct_1410d8b10_constraint* constraint = (Struct_1410d8b10_constraint*)entry->constraint;
-                    if (phase <= constraint->unk38) {
-                        Struct_1410d8b10_other* other = (Struct_1410d8b10_other*)((uintptr_t)body ^ (uintptr_t)entry->unk08 ^ (uintptr_t)entry->unk10);
-                        if (other->unk160 == 5) {
+                    if (phase <= constraint->priority) {
+                        Struct_1410d8b10_other* other = (Struct_1410d8b10_other*)((uintptr_t)body ^ (uintptr_t)entry->entityA ^ (uintptr_t)entry->entityB);
+                        if (other->motionType == 5) {
                             if (agentList->m_size == (agentList->m_capacityAndFlags & 0x3FFFFFFF)) {
                                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, agentList, 8);
                             }
@@ -311,7 +311,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
                                 uint8_t* flags = (uint8_t*)*flagMap;
                                 if (flags[otherIdx] == 0) {
                                     flags[otherIdx] = 1;
-                                    hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)other)->unk1B0, time, (__m128*)((Struct_1410d8b10_body_2*)other)->unk170);
+                                    hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)other)->sweptTransform, time, (__m128*)((Struct_1410d8b10_body_2*)other)->transform);
                                 }
                                 (((uint8_t*)*flagMap))[other->otherIndex] = 2;
                             }
@@ -319,7 +319,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
                     }
                     ++k;
                     ptrOff += 8;
-                } while (k < body->unk118);
+                } while (k < body->slaveCount);
             }
 
             int diffA7 = agentList->m_size - startA7;

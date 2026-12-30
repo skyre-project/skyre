@@ -45,8 +45,8 @@ static_assert(sizeof(Struct_1412f8ee0_a1) == 0x1880, "Struct_1412f8ee0_a1 layout
 namespace {
 // Struct_1412f8ee0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f8ee0_p {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long treeHead;           // 00  src: GUESS (medium)
+    unsigned long long treeSize;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412f8ee0_p) == 0x10, "Struct_1412f8ee0_p layout");
 }
@@ -174,8 +174,8 @@ extern "C" char* sub_1412f8ee0(Struct_1412f8ee0_a1* self /* src: GUESS (medium) 
     rbx->unk1458 = 0;
     *(unsigned int*)((Struct_1412f8ee0_rdi_2*)rdi)->unk1471 = 0;
     Struct_1412f8ee0_p* p = (Struct_1412f8ee0_p*)&self->entries;
-    p->unk00 = 0;
-    p->unk08 = 0;
-    *(void**)&p->unk00 = std_Tree_Buyheadnode_0xD8(p);
+    p->treeHead = 0;
+    p->treeSize = 0;
+    *(void**)&p->treeHead = std_Tree_Buyheadnode_0xD8(p);
     return (char*)self;
 }

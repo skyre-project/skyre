@@ -28,14 +28,14 @@ namespace {
 // Struct_140ce9830_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce9830_bucket {
     unsigned char _pad_0[0x8];
-    Struct_140ce9830_nx* unk08;         // 08
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    int unk20;                          // 20
+    Struct_140ce9830_nx* headPage;         // 08  src: GUESS (medium)
+    void* cachedPage;                        // 10  src: GUESS (low)
+    unsigned int freeBlockCount;                 // 18  src: GUESS (low)
+    unsigned int usedBlockCount;                 // 1C  src: GUESS (low)
+    int reservedBytes;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* heap;                        // 28  src: GUESS (low)
-    unsigned int unk30;                 // 30
+    unsigned int minFreeBlocks;                 // 30  src: GUESS (low)
     int unk34;                          // 34
 };
 static_assert(sizeof(Struct_140ce9830_bucket) == 0x38, "Struct_140ce9830_bucket layout");
@@ -44,11 +44,11 @@ static_assert(sizeof(Struct_140ce9830_bucket) == 0x38, "Struct_140ce9830_bucket 
 namespace {
 // Struct_140ce9830_page: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce9830_page {
-    Struct_140ce9830_unk00* unk00;      // 00
-    Struct_140ce9830_nx* unk08;         // 08
+    Struct_140ce9830_unk00* prev;      // 00  src: GUESS (medium)
+    Struct_140ce9830_nx* next;         // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned short capacity;               // 18  src: GUESS (low)
-    unsigned short unk1A;               // 1A
+    unsigned short freeCount;               // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140ce9830_page) == 0x20, "Struct_140ce9830_page layout");
@@ -61,26 +61,26 @@ extern "C" void sub_140ce9830(Struct_140ce9830_bucket* bucket /* src: GUESS (med
     unsigned long long base = (unsigned long long)heap->allocBase;  // src: GUESS (medium)
     unsigned long long chunk = base + (((unsigned long long)block - base) & 0xFFFFFFFFFFE00000ull);  // src: GUESS (medium)
     Struct_140ce9830_page* page = (Struct_140ce9830_page*)(chunk + 0x20 * (((long long)((long long)block - (long long)chunk) >> 13) + 0xFF00));  // src: GUESS (medium)
-    if (BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(&bucket->unk08, page, block)) {
-        unsigned tot = bucket->unk18 + bucket->unk1C;  // src: GUESS (low)
-        unsigned fc = page->unk1A;  // src: GUESS (low)
-        if (tot > fc && tot - fc >= bucket->unk30) {
-            char* nx = (char*)page->unk08;  // src: GUESS (medium)
+    if (BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(&bucket->headPage, page, block)) {
+        unsigned tot = bucket->freeBlockCount + bucket->usedBlockCount;  // src: GUESS (low)
+        unsigned fc = page->freeCount;  // src: GUESS (low)
+        if (tot > fc && tot - fc >= bucket->minFreeBlocks) {
+            char* nx = (char*)page->next;  // src: GUESS (medium)
             if (nx == (char*)page) {
-                bucket->unk08 = 0;
+                bucket->headPage = 0;
             } else {
-                if ((char*)page == (char*)bucket->unk08) *(char**)&bucket->unk08 = nx;
-                *(char**)nx = (char*)page->unk00;
-                page->unk00->unk08 = nx;
+                if ((char*)page == (char*)bucket->headPage) *(char**)&bucket->headPage = nx;
+                *(char**)nx = (char*)page->prev;
+                page->prev->unk08 = nx;
             }
-            if ((char*)page == (char*)bucket->unk10) bucket->unk10 = 0;
-            int n = page->unk1A;  // src: GUESS (low)
-            *(int*)&bucket->unk18 -= n;
+            if ((char*)page == (char*)bucket->cachedPage) bucket->cachedPage = 0;
+            int n = page->freeCount;  // src: GUESS (low)
+            *(int*)&bucket->freeBlockCount -= n;
             int cap = page->capacity;  // src: GUESS (low)
-            bucket->unk20 -= 0x2000;
-            *(int*)&bucket->unk1C += n - cap;
-            page->unk08 = 0;
-            page->unk00 = 0;
+            bucket->reservedBytes -= 0x2000;
+            *(int*)&bucket->usedBlockCount += n - cap;
+            page->next = 0;
+            page->prev = 0;
             LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)(&heap->lock);  // heap lock at 0x1208  // src: GUESS (medium)
             EnterCriticalSection(cs);
             BSSmallBlockAllocator_FreeBlockPage(heap, page, (void*)chunk, bucket->unk34 == 0);

@@ -17,7 +17,7 @@ namespace {
 // Struct_140d8d660_unk118_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d8d660_unk118_b {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long pDocument;  // 10  src: GUESS (low) (field of GFxTextDocView)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140d8d660_x10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d8d660_x10 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char documentFlags;  // 40  src: GUESS (low)
 };
 }
 
@@ -33,11 +33,11 @@ namespace {
 // Struct_140d8d660_unk118: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140d8d660_unk118 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long pDocument;  // 10  src: GUESS (low) (field of GFxTextDocView)
     unsigned char _pad_18[0x168];
-    long long unk180;  // 180
+    long long pEditorKit;  // 180  src: GUESS (low) (field of GFxTextDocView)
     unsigned char _pad_188[0x3E];
-    unsigned char unk1C6;  // 1C6
+    unsigned char Flags;  // 1C6  src: GUESS (low) (field of GFxTextDocView)
 };
 }
 
@@ -71,9 +71,9 @@ namespace {
 // Struct_140d8d660_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d8d660_a1 {
     unsigned char _pad_0[0x12F];
-    unsigned char unk12F;  // 12F
+    unsigned char backgroundAlpha;  // 12F  src: GUESS (low)
     unsigned char _pad_130[0x3];
-    unsigned char unk133;  // 133
+    unsigned char borderAlpha;  // 133  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8d660_a1) == 0x134, "Struct_140d8d660_a1 layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_140d8d660_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d8d660_a2 {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x4];  // 34  src: SHAPE (embedded object: address only)
+    unsigned char textRect[0x4];  // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8d660_a2) == 0x38, "Struct_140d8d660_a2 layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_140d8d660_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8d660_v10 {
     unsigned char _pad_0[0xF0];
-    Struct_140d8d660_unkF0* unkF0;  // F0
+    Struct_140d8d660_unkF0* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
 };
 static_assert(sizeof(Struct_140d8d660_v10) == 0xF8, "Struct_140d8d660_v10 layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140d8d660_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8d660_v12 {
     unsigned char _pad_0[0x10];
-    Struct_140d8d660_unk10* unk10;  // 10
+    Struct_140d8d660_unk10* stateBag;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8d660_v12) == 0x18, "Struct_140d8d660_v12 layout");
 }
@@ -127,7 +127,7 @@ namespace {
 // Struct_140d8d660_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8d660_v23 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8d660_v23) == 0x14, "Struct_140d8d660_v23 layout");
 }
@@ -136,7 +136,7 @@ namespace {
 // Struct_140d8d660_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8d660_v30 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8d660_v30) == 0xC, "Struct_140d8d660_v30 layout");
 }
@@ -145,7 +145,7 @@ namespace {
 // Struct_140d8d660_v41: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8d660_v41 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88;  // 88
+    unsigned char editorFlags;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8d660_v41) == 0x89, "Struct_140d8d660_v41 layout");
 }
@@ -195,7 +195,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     self->unk118 = 0;
     Struct_140d8d660_v10* parentEnvironment = (Struct_140d8d660_v10*)(*(VFn0*)(*(char**)pparent + 0xE0))(pparent);
     unsigned long long nameRec = object->unk68 & 0xFFFFFFFFFFFFFFFCull;
-    GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(parentEnvironment->unkF0->unk4F8, (const char*)(nameRec + 0xC),
+    GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(parentEnvironment->StringContext_pContext->unk4F8, (const char*)(nameRec + 0xC),
                                                                                         *(unsigned long long*)nameRec & 0x7FFFFFFFFFFFFFFFll);
     self->unk138 = stringNode;
     ++stringNode->RefCount;
@@ -209,7 +209,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     self->unk180 = vtbl_141a2fcd0;
     self->unk190 = 0xE;
     Struct_140d8d660_v12* movieRoot = (Struct_140d8d660_v12*)(*(VFn0*)(*(char**)self + 0xA8))((long long)self);
-    Struct_140d8d660_v13* textClipboard = (Struct_140d8d660_v13*)(*(VFn1*)(movieRoot->unk10)->unk18)((long long)&movieRoot->unk10, 3);
+    Struct_140d8d660_v13* textClipboard = (Struct_140d8d660_v13*)(*(VFn1*)(movieRoot->stateBag)->unk18)((long long)&movieRoot->stateBag, 3);
     if (textClipboard) {
         if (textClipboard->unk18)
             self->unk190 |= 1;
@@ -235,8 +235,8 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     self->unk12C = 0x00FFFFFF;
     self->unk130 = 0;
     if ((*(unsigned char*)&object->unk70 & 0x40) != 0) {
-        ((Struct_140d8d660_a1*)self)->unk12F = 0xFF;
-        ((Struct_140d8d660_a1*)self)->unk133 = 0xFF;
+        ((Struct_140d8d660_a1*)self)->backgroundAlpha = 0xFF;
+        ((Struct_140d8d660_a1*)self)->borderAlpha = 0xFF;
     }
     Struct_140d8d660_v20* parentCharacter = (Struct_140d8d660_v20*)(*(VFn0*)(*(char**)pparent + 0xA8))(pparent);
     long long asEnvironment = GFxCharacter_GetASEnvironment((char*)self);
@@ -244,7 +244,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     Struct_140d8d660_v23* actualPrototype = (Struct_140d8d660_v23*)GASGlobalContext_GetActualPrototype(globalContext, asEnvironment, 0xA);
     long long savedActualPrototype = (long long)actualPrototype;
     if (actualPrototype)
-        actualPrototype->unk10 = (actualPrototype->unk10 + 1) & 0x8FFFFFFF;
+        actualPrototype->refCount = (actualPrototype->refCount + 1) & 0x8FFFFFFF;
     GFxValueStorage* unkA8 = (GFxValueStorage*)self->unkA8;
     if (unkA8) {
         int valueType = unkA8->valueType;
@@ -260,7 +260,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     GASAsBroadcaster_AddListener(environment, (char*)&self->unk98, (char*)&self->unk98);
     Struct_140d8d660_v30* pallocator = (Struct_140d8d660_v30*)sub_140d48da0((long long)parentCharacter);
     if (pallocator)
-        ++pallocator->unk08;
+        ++pallocator->refCount;
     long long heap = parentCharacter->heap;
     long long docViewMem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x1D0, 0);
     if (docViewMem) {
@@ -278,16 +278,16 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     if (documentListener)
         GRefCountNTSImpl_Release((void*)documentListener);
     *(void**)&textDocView->pDocumentListener = &self->unk180;
-    ((Struct_140d8d660_x10*)(((Struct_140d8d660_unk118_b*)self->unk118)->unk10))->unk40 |= 2;
+    ((Struct_140d8d660_x10*)(((Struct_140d8d660_unk118_b*)self->unk118)->pDocument))->documentFlags |= 2;
     GFxEditTextCharacter_SetInitialFormatsAsDefault((char*)self);
     int unk4C = object->unk4C;
     if (unk4C > 0)
         *(int*)((long long)self->unk118 + 0x170) = unk4C;
-    Scaleform_Render_Text_DocView_SetViewRect((long long)self->unk118, (char*)((Struct_140d8d660_a2*)object)->unk34, 1);
+    Scaleform_Render_Text_DocView_SetViewRect((long long)self->unk118, (char*)((Struct_140d8d660_a2*)object)->textRect, 1);
     short definitionFlags = object->unk70;
     if ((definitionFlags & 0x100) != 0) {
-        ((Struct_140d8d660_unk118*)self->unk118)->unk1C6 |= 0x20;
-        ((Struct_140d8d660_unk118*)self->unk118)->unk1C6 |= 0x40;
+        ((Struct_140d8d660_unk118*)self->unk118)->Flags |= 0x20;
+        ((Struct_140d8d660_unk118*)self->unk118)->Flags |= 0x40;
         definitionFlags = object->unk70;
     }
     Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->unk118;
@@ -307,10 +307,10 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
         *(unsigned char*)((long long)self->unk118 + 0x1C6) |= 0x10;
     if ((((Struct_GFxEditTextCharacter_unk110*)self->unk110)->unk70 & 0x400) != 0)
         *(unsigned char*)((long long)self->unk118 + 0x1C6) |= 0x40;
-    Struct_140d8d660_v41* documentText = (Struct_140d8d660_v41*)((Struct_140d8d660_unk118*)self->unk118)->unk180;
+    Struct_140d8d660_v41* documentText = (Struct_140d8d660_v41*)((Struct_140d8d660_unk118*)self->unk118)->pEditorKit;
     short unk88;
     if (documentText)
-        unk88 = documentText->unk88;
+        unk88 = documentText->editorFlags;
     else
         unk88 = ((Struct_GFxEditTextCharacter_unk110*)self->unk110)->unk70 >> 3;
     if ((unk88 & 1) == 0 || (*(unsigned char*)&((Struct_GFxEditTextCharacter_unk110*)self->unk110)->unk70 & 0x20) != 0)

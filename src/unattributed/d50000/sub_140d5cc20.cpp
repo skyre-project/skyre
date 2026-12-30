@@ -9,7 +9,7 @@ namespace {
 struct Struct_140d5cc20_found {
     unsigned char _pad_0[0x10];
     int stamp;                          // 10  src: GUESS (low)
-    int unk14;                          // 14
+    int key;                          // 14  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -19,7 +19,7 @@ struct Struct_140d5cc20_found {
     void* unk48;                        // 48
     void* unk50;                        // 50
     void* unk58;                        // 58
-    char unk60;                         // 60
+    char mode;                         // 60  src: GUESS (low)
     unsigned char _pad_61[0x7];
 };
 static_assert(sizeof(Struct_140d5cc20_found) == 0x68, "Struct_140d5cc20_found layout");
@@ -30,7 +30,7 @@ namespace {
 struct Struct_140d5cc20_rec {
     unsigned char _pad_0[0x10];
     int stamp;                          // 10  src: GUESS (low)
-    int unk14;                          // 14
+    int key;                          // 14  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -40,8 +40,8 @@ struct Struct_140d5cc20_rec {
     void* unk48;                        // 48
     void* unk50;                        // 50
     void* unk58;                        // 58
-    unsigned char unk60;                // 60
-    unsigned char unk61;                // 61
+    unsigned char mode;                // 60  src: GUESS (low)
+    unsigned char boolFlags;                // 61  src: GUESS (medium)
     unsigned char _pad_62[0x6];
 };
 static_assert(sizeof(Struct_140d5cc20_rec) == 0x68, "Struct_140d5cc20_rec layout");
@@ -78,7 +78,7 @@ extern "C" long long sub_140d5cc20(GVClass_141a2abc0* self /* src: GUESS (high) 
         half_step = bound_hi >> 1;
         mid_idx = (bound_hi >> 1) + bound_lo;
         found = (Struct_140d5cc20_found*)((long long*)record_slots)[mid_idx];
-        if (key >= found->unk14) {
+        if (key >= found->key) {
             bound_lo = mid_idx + 1;
             found = (Struct_140d5cc20_found*)(0xFFFFFFFFFFFFFFFFull - half_step);
             bound_hi += (long long)(0xFFFFFFFFFFFFFFFFull - half_step);
@@ -86,7 +86,7 @@ extern "C" long long sub_140d5cc20(GVClass_141a2abc0* self /* src: GUESS (high) 
             bound_hi >>= 1;
         }
     } while (bound_hi > 0);
-    if (bound_lo && (rec = (Struct_140d5cc20_rec*)((long long*)record_slots)[bound_lo - 1], rec->unk14 == key) && rec && (rec->unk61 & 2) == 0) {
+    if (bound_lo && (rec = (Struct_140d5cc20_rec*)((long long*)record_slots)[bound_lo - 1], rec->key == key) && rec && (rec->boolFlags & 2) == 0) {
         if (mode == 1) {
             ((void (*)(void*, unsigned char*))(*(const GVClass_141a2abc0_vtbl**)self)->ReadU8)(self, &flags);  // class: GUESS (confidence: medium) (read, not recorded)
             found = (Struct_140d5cc20_found*)flags;
@@ -108,8 +108,8 @@ extern "C" long long sub_140d5cc20(GVClass_141a2abc0* self /* src: GUESS (high) 
                 rec->unk58 = self;
         } else if (mode == 2) {
             // a previously flagged record is reset to state 2 before refresh
-            if (rec->unk60)
-                rec->unk60 = 2;
+            if (rec->mode)
+                rec->mode = 2;
             ((void (*)(void*, unsigned char*))(*(const GVClass_141a2abc0_vtbl**)self)->ReadU8)(self, &flags);  // class: GUESS (confidence: medium) (read, not recorded)
             found = (Struct_140d5cc20_found*)flags;
             if ((flags & 4) != 0)
@@ -145,7 +145,7 @@ extern "C" long long sub_140d5cc20(GVClass_141a2abc0* self /* src: GUESS (high) 
     LABEL_49:
         // no matching record: insert a new one at the searched position
         found = (Struct_140d5cc20_found*)GFxTimelineSnapshot_Add(table, key);  // src: GUESS (low)
-        found->unk60 = mode;
+        found->mode = mode;
         found->unk58 = self;
         found->unk50 = self;
         found->unk48 = self;

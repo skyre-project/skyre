@@ -25,7 +25,7 @@ namespace {
 // Struct_140b98af0_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b98af0_ret {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int entryCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -33,14 +33,14 @@ namespace {
 // Struct_140b98af0_off: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b98af0_off {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* contactManager;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b98af0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b98af0_data_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char supportPoint[0x30];  // 00  src: GUESS (medium)
 };
 }
 
@@ -48,15 +48,15 @@ namespace {
 // Struct_140b98af0_unk68: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b98af0_unk68 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30
-    unsigned char unk40[0x8];           // 40
+    unsigned char position[0x10];          // 30  src: GUESS (medium)
+    unsigned char normal[0x8];           // 40  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b98af0_data_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b98af0_data_el_b {
-    unsigned char unk00[0x40];  // 00
+    unsigned char surfaceConstraint[0x40];  // 00  src: GUESS (low)
 };
 }
 
@@ -64,8 +64,8 @@ namespace {
 // Struct_140b98af0_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b98af0_data {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    long long unk20;                    // 20
+    unsigned char normal[0x10];          // 10  src: GUESS (medium)
+    long long body;                    // 20  src: GUESS (medium)
 };
 }
 
@@ -73,7 +73,7 @@ namespace {
 // Struct_140b98af0_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b98af0_body {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b98af0_body) == 0x28, "Struct_140b98af0_body layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_140b98af0_v38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b98af0_v38 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* body;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b98af0_v38) == 0x28, "Struct_140b98af0_v38 layout");
 }
@@ -100,9 +100,9 @@ namespace {
 // Struct_140b98af0_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b98af0_v34 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char broadPhaseType;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b98af0_v34) == 0x29, "Struct_140b98af0_v34 layout");
 }
@@ -111,7 +111,7 @@ namespace {
 // Struct_140b98af0_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b98af0_v36 {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b98af0_v36) == 0x161, "Struct_140b98af0_v36 layout");
 }
@@ -120,9 +120,9 @@ namespace {
 // Struct_140b98af0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b98af0_tbl {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short pointCapacity;  // 06  src: GUESS (low)
     unsigned char _pad_8[0x2];
-    unsigned char unk0A;  // 0A
+    unsigned char propertySize;  // 0A  src: GUESS (low)
     unsigned char _pad_B[0x15];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -133,7 +133,7 @@ namespace {
 // Struct_140b98af0_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b98af0_v31 {
     unsigned char _pad_0[0x13];
-    unsigned char unk13;  // 13
+    unsigned char pointFlags;  // 13  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b98af0_v31) == 0x14, "Struct_140b98af0_v31 layout");
 }
@@ -142,8 +142,8 @@ namespace {
 // Struct_140b98af0_v75: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b98af0_v75 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
+    unsigned char normal[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long body;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b98af0_v75) == 0x28, "Struct_140b98af0_v75 layout");
 }
@@ -151,9 +151,9 @@ static_assert(sizeof(Struct_140b98af0_v75) == 0x28, "Struct_140b98af0_v75 layout
 namespace {
 // Struct_140b98af0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b98af0_a3 {
-    Struct_140b98af0_unk00_el* unk00;   // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    Struct_140b98af0_unk00_el* entries;   // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b98af0_a3) == 0x10, "Struct_140b98af0_a3 layout");
 }
@@ -171,10 +171,10 @@ namespace {
 // Struct_140b98af0_v25: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b98af0_v25 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int managerType;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2C];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* pointIds;                        // 40  src: GUESS (low)
+    int pointCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x1C];
     Struct_140b98af0_v25_unk68* table;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x28];
@@ -187,8 +187,8 @@ namespace {
 // Struct_140b98af0_v32: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b98af0_v32 {
     unsigned char _pad_0[0x18];
-    Struct_140b98af0_v34* unk18;        // 18
-    Struct_140b98af0_v34* unk20;        // 20
+    Struct_140b98af0_v34* collidableA;        // 18  src: GUESS (medium)
+    Struct_140b98af0_v34* collidableB;        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b98af0_v32) == 0x28, "Struct_140b98af0_v32 layout");
 }
@@ -197,10 +197,10 @@ namespace {
 // Struct_140b98af0_v43: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b98af0_v43 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char velocity[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     long long unk20;                    // 20
     long long unk28;                    // 28
-    int unk30;                          // 30
+    int priority;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140b98af0_v43) == 0x38, "Struct_140b98af0_v43 layout");
@@ -307,7 +307,7 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
     B.cap = 0x80000014u;
 
     Struct_140b98af0_body* body = (Struct_140b98af0_body*)*(char**)&self->character;
-    int n = ((Struct_140b98af0_ret*)(hkpLinkedCollidable_GetCollisionEntriesAddress_03970((char*)&body->unk20)))->unk08;
+    int n = ((Struct_140b98af0_ret*)(hkpLinkedCollidable_GetCollisionEntriesAddress_03970((char*)&body->collidable)))->entryCount;
     Scrap C;  // contact entries
     C.data = 0;
     C.size = 0;
@@ -330,8 +330,8 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
     if (csize > 0) {
         long long off = 0;
         for (int idx = 0; idx < csize; ++idx, off += 0x10) {
-            Struct_140b98af0_v25* contactManager = (Struct_140b98af0_v25*)((Struct_140b98af0_off*)(*(char**)(C.data + off)))->unk08;
-            if (contactManager->unk10 != 0)
+            Struct_140b98af0_v25* contactManager = (Struct_140b98af0_v25*)((Struct_140b98af0_off*)(*(char**)(C.data + off)))->contactManager;
+            if (contactManager->managerType != 0)
                 continue;
             unsigned short* unk98 = (unsigned short*)contactManager->unk98;
             if (unk98 && *unk98 == 0x1E)
@@ -340,11 +340,11 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
             if (contactManager->table->unk04 == 0)
                 continue;
             do {
-                int lastPointIndex = contactManager->unk48 - 1;
+                int lastPointIndex = contactManager->pointCount - 1;
                 unsigned short w = lastPointIndex;
                 if (lastPointIndex >= 0) {
                     for (long long i = lastPointIndex; i >= 0; --i) {
-                        if (*(unsigned char*)((char*)contactManager->unk40 + i) == index)
+                        if (*(unsigned char*)((char*)contactManager->pointIds + i) == index)
                             break;
                         w = w - 1;
                     }
@@ -352,20 +352,20 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
                 long long propertyIndex = w;
                 Struct_140b98af0_tbl* tbl = (Struct_140b98af0_tbl*)contactManager->table;
                 Struct_140b98af0_v31* pointProperties;
-                unsigned char bi = *(unsigned char*)((char*)contactManager->unk40 + w);
+                unsigned char bi = *(unsigned char*)((char*)contactManager->pointIds + w);
                 if (bi == 0xFF)
                     pointProperties = 0;
                 else
-                    pointProperties = (Struct_140b98af0_v31*)((char*)tbl + 0x20LL * tbl->unk06 + (long long)tbl->unk0A * bi + 0x30);
-                if ((pointProperties->unk13 & 8) == 0) {
+                    pointProperties = (Struct_140b98af0_v31*)((char*)tbl + 0x20LL * tbl->pointCapacity + (long long)tbl->propertySize * bi + 0x30);
+                if ((pointProperties->pointFlags & 8) == 0) {
                     Struct_140b98af0_v32* constraintEntry = (Struct_140b98af0_v32*)*(char**)(C.data + off);
                     char* self20 = (char*)&self->character->collidable.shape;
-                    Struct_140b98af0_v34* unk18 = constraintEntry->unk18;
+                    Struct_140b98af0_v34* unk18 = constraintEntry->collidableA;
                     bool isSelfFirst = (char*)unk18 == self20;
                     if (isSelfFirst)
-                        unk18 = constraintEntry->unk20;
-                    if (unk18->unk28 == 1) {
-                        Struct_140b98af0_v36* unk20 = (Struct_140b98af0_v36*)((char*)unk18 + unk18->unk20);
+                        unk18 = constraintEntry->collidableB;
+                    if (unk18->broadPhaseType == 1) {
+                        Struct_140b98af0_v36* unk20 = (Struct_140b98af0_v36*)((char*)unk18 + unk18->ownerOffset);
                         if (unk20) {
                             int size = B.size;
                             if (size == (int)(B.cap & 0x3FFFFFFF)) {
@@ -374,11 +374,11 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
                             }
                             B.size = size + 1;
                             __m128* supportPoint = (__m128*)&((Struct_140b98af0_data_el*)B.data)[size];
-                            ((Struct_140b98af0_v38*)supportPoint)->unk20 = (char*)unk20;
+                            ((Struct_140b98af0_v38*)supportPoint)->body = (char*)unk20;
                             char* unk68 = (char*)contactManager->table;
-                            long long pointOffset = 0x20LL * *(unsigned char*)((char*)contactManager->unk40 + propertyIndex);
-                            supportPoint[0] = *(__m128*)&((Struct_140b98af0_unk68*)((char*)unk68 + pointOffset))->unk30[0];
-                            __m128 supportDirection = *(__m128*)&((Struct_140b98af0_unk68*)((char*)unk68 + pointOffset))->unk40[0];
+                            long long pointOffset = 0x20LL * *(unsigned char*)((char*)contactManager->pointIds + propertyIndex);
+                            supportPoint[0] = *(__m128*)&((Struct_140b98af0_unk68*)((char*)unk68 + pointOffset))->position[0];
+                            __m128 supportDirection = *(__m128*)&((Struct_140b98af0_unk68*)((char*)unk68 + pointOffset))->normal[0];
                             supportPoint[1] = supportDirection;
                             if (!isSelfFirst) {
                                 supportPoint[0] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(supportDirection, supportDirection, 0xFF), supportDirection), supportPoint[0]);
@@ -392,17 +392,17 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
                             Struct_140b98af0_v43* entry = (Struct_140b98af0_v43*)&((Struct_140b98af0_data_el_b*)A.data)[(long long)reloadedSize];
                             A.size = reloadedSize + 1;
                             *(__m128*)entry = supportPoint[1];
-                            (*(__m128*)&entry->unk10) = _mm_setzero_ps();
+                            (*(__m128*)&entry->velocity) = _mm_setzero_ps();
                             entry->unk20 = 0;
                             entry->unk28 = 0;
-                            int motionKind = unk20->unk160 - 4;
+                            int motionKind = unk20->motionType - 4;
                             if (motionKind) {
                                 if (motionKind == 1)
-                                    entry->unk30 = 2;
+                                    entry->priority = 2;
                                 else
-                                    entry->unk30 = 0;
+                                    entry->priority = 0;
                             } else {
-                                entry->unk30 = 1;
+                                entry->priority = 1;
                             }
                         }
                     }
@@ -489,15 +489,15 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
                 if (*(unsigned char*)(D.data + planeUsedIndex)) {
                     __m128 normalProducts = _mm_mul_ps(*(__m128*)(A.data + entryOffset), *(__m128*)&self->up);
                     if (sum3(normalProducts) > *(float*)DAT_1419f5584) {
-                        if (object->unk08 == (int)(object->unk0C & 0x3FFFFFFF))
+                        if (object->count == (int)(object->capacityFlags & 0x3FFFFFFF))
                             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, object, 0x30);
-                        long long unk08 = object->unk08;
-                        object->unk08 = (int)unk08 + 1;
-                        Struct_140b98af0_v75* unk00 = (Struct_140b98af0_v75*)(object->unk00)[unk08].unk00;
+                        long long unk08 = object->count;
+                        object->count = (int)unk08 + 1;
+                        Struct_140b98af0_v75* unk00 = (Struct_140b98af0_v75*)(object->entries)[unk08].unk00;
                         ++planeIndex;
                         *(__m128*)unk00 = *(__m128*)(B.data + offset);
-                        (*(__m128*)&unk00->unk10) = *(__m128*)&((Struct_140b98af0_data*)((char*)B.data + offset))->unk10[0];
-                        unk00->unk20 = ((Struct_140b98af0_data*)((char*)B.data + offset))->unk20;
+                        (*(__m128*)&unk00->normal) = *(__m128*)&((Struct_140b98af0_data*)((char*)B.data + offset))->normal[0];
+                        unk00->body = ((Struct_140b98af0_data*)((char*)B.data + offset))->body;
                     }
                 }
                 planeUsedIndex += 0x10;

@@ -20,7 +20,7 @@ namespace {
 // Struct_140d884e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d884e0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char functionFlags[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d884e0_a1) == 0x18, "Struct_140d884e0_a1 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d884e0_baseProto: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d884e0_baseProto {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d884e0_baseProto) == 0x14, "Struct_140d884e0_baseProto layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140d884e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d884e0_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d884e0_p) == 0x14, "Struct_140d884e0_p layout");
 }
@@ -57,9 +57,9 @@ struct Struct_140d884e0_proto {
     unsigned char _pad_28[0x8];
     GASObject* pProto;  // 30
     unsigned char _pad_38[0x30];
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    void* unk78;                        // 78
+    unsigned long long bytesLoaded;           // 68  src: GUESS (low)
+    unsigned long long bytesTotal;           // 70  src: GUESS (low)
+    void* membersVtable;                        // 78  src: GUESS (low)
     unsigned long long unk80;           // 80
     unsigned long long unk88;           // 88
     unsigned char unk90;                // 90
@@ -131,7 +131,7 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medi
         fnObj = nullptr;
     }
 
-    *(unsigned char*)&src->unk10 = 0;
+    *(unsigned char*)&src->functionFlags = 0;
     ((long long*)src)[0] = (long long)fnObj;
     ((long long*)src)[1] = 0;
 
@@ -149,7 +149,7 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medi
             GASValue_dtor((char*)kv);
         }
         if (baseProto) {
-            baseProto->unk10 = (baseProto->unk10 + 1) & 0x8FFFFFFFu;
+            baseProto->refCount = (baseProto->refCount + 1) & 0x8FFFFFFFu;
         }
         GASObject* oldProto = proto->pProto;
         if (oldProto) {
@@ -160,8 +160,8 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medi
             }
         }
         *(unsigned long long*)&proto->pProto = (unsigned long long)baseProto;
-        proto->unk68 = 0xBFF0000000000000ULL;
-        proto->unk70 = 0xBFF0000000000000ULL;
+        proto->bytesLoaded = 0xBFF0000000000000ULL;
+        proto->bytesTotal = 0xBFF0000000000000ULL;
         proto->unk90 = 0;
         proto->unk80 = 0;
         proto->unk88 = 0;
@@ -171,13 +171,13 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medi
         proto->unkB0 = 0;
         proto->__vftable = vtbl_141a2e9e0;
         proto->objectInterfaceVtable = vtbl_141a2ea28;
-        proto->unk78 = vtbl_141a2ead0;
-        GASObject_SetConstMemberRaw((char*)&proto->unk78, (char*)proto, (long long**)&envRef, src);
+        proto->membersVtable = vtbl_141a2ead0;
+        GASObject_SetConstMemberRaw((char*)&proto->membersVtable, (char*)proto, (long long**)&envRef, src);
         *(unsigned char*)&protoSlot = 1;
         proto->__vftable = vtbl_141a2ead8;
         proto->objectInterfaceVtable = vtbl_141a2eb20;
-        proto->unk78 = vtbl_141a2ebc8;
-        GASPrototypeBase_InitFunctionMembers((unsigned long long)&proto->unk78, (long long)proto, (long long*)&envRef, (long long*)DAT_141a2e860, (unsigned long long)&protoSlot);
+        proto->membersVtable = vtbl_141a2ebc8;
+        GASPrototypeBase_InitFunctionMembers((unsigned long long)&proto->membersVtable, (long long)proto, (long long*)&envRef, (long long*)DAT_141a2e860, (unsigned long long)&protoSlot);
         propFlags = 1;
         GASValue* fnVal = GASValue_ctor_0bc20((char*)val, (void**)&envRef, (void*)LoadVars_Load);
         strOnData = GASStringManager_CreateConstStringNode((char*)envRef.env[0x9F], "onData", 6, 0);
@@ -204,9 +204,9 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medi
 
     Struct_140d884e0_p* p = (Struct_140d884e0_p*)protoSlot;
     if (p) {
-        unsigned int rc = p->unk10;
+        unsigned int rc = p->refCount;
         if ((rc & 0x3FFFFFFu) != 0) {
-            p->unk10 = rc - 1;
+            p->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)p);
         }
     }

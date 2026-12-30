@@ -5,20 +5,20 @@
 namespace {
 // Struct_1413adbe0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413adbe0_r {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long firstBegin;           // 00  src: GUESS (low)
+    unsigned long long firstEnd;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned char unk20;                // 20
     unsigned char _pad_21[0x27];
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
+    unsigned long long secondBegin;           // 48  src: GUESS (low)
+    unsigned long long secondEnd;           // 50  src: GUESS (low)
     unsigned long long unk58;           // 58
     unsigned long long unk60;           // 60
     unsigned char unk68;                // 68
     unsigned char _pad_69[0x3F];
-    unsigned long long unkA8;           // A8
-    unsigned long long unkB0;           // B0
+    unsigned long long thirdBegin;           // A8  src: GUESS (low)
+    unsigned long long thirdEnd;           // B0  src: GUESS (low)
     unsigned long long unkB8;           // B8
     unsigned long long unkC0;           // C0
     unsigned char unkC8;                // C8
@@ -65,24 +65,24 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 
 extern "C" void* sub_1413adbe0(void) {
     Struct_1413adbe0_r* r = (Struct_1413adbe0_r*)g_bnet_ModDetails_dtor_pItem(0x420);
-    r->unk00 = 0;
-    r->unk08 = 0;
+    r->firstBegin = 0;
+    r->firstEnd = 0;
     r->unk10 = 0;
     r->unk18 = 0;
     r->unk20 = 0;
-    r->unk08 = *(volatile unsigned long long*)&r->unk00;
-    r->unk48 = 0;
-    r->unk50 = 0;
+    r->firstEnd = *(volatile unsigned long long*)&r->firstBegin;
+    r->secondBegin = 0;
+    r->secondEnd = 0;
     r->unk58 = 0;
     r->unk60 = 0;
     r->unk68 = 0;
-    r->unk50 = *(volatile unsigned long long*)&r->unk48;
-    r->unkA8 = 0;
-    r->unkB0 = 0;
+    r->secondEnd = *(volatile unsigned long long*)&r->secondBegin;
+    r->thirdBegin = 0;
+    r->thirdEnd = 0;
     r->unkB8 = 0;
     r->unkC0 = 0;
     r->unkC8 = 0;
-    r->unkB0 = *(volatile unsigned long long*)&r->unkA8;
+    r->thirdEnd = *(volatile unsigned long long*)&r->thirdBegin;
     r->unk1C8 = 0;
     r->unk1D0 = 0;
     r->unk1D8 = 0;

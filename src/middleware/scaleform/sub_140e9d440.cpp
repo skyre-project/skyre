@@ -8,8 +8,8 @@
 namespace {
 // Struct_140e9d440_base_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e9d440_base_el {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    unsigned char entry[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long nextInChain;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
 };
 static_assert(sizeof(Struct_140e9d440_base_el) == 0x28, "Struct_140e9d440_base_el layout");
@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140e9d440_base_el) == 0x28, "Struct_140e9d440_base_e
 namespace {
 // Struct_140e9d440_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9d440_a3 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* mappedRef;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9d440_a3) == 0x10, "Struct_140e9d440_a3 layout");
 }
@@ -29,9 +29,9 @@ namespace {
 struct Struct_140e9d440_e {
     unsigned char _pad_0[0x10];
     long long nextLink;                    // 10  src: GUESS (low)
-    long long unk18;                    // 18
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    long long unk30;                    // 30
+    long long hashValue;                    // 18  src: GUESS (medium)
+    unsigned char key[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long mappedNode;                    // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9d440_e) == 0x38, "Struct_140e9d440_e layout");
 }
@@ -52,48 +52,48 @@ extern "C" Struct_140e9ebb0* sub_140e9d440(Struct_140e9e790* self /* src: GUESS 
     unsigned long long bucket = hashKey & self->unk00->unk08;
     ++*(unsigned long long*)self->unk00;
     Struct_140e9ebb0* base = self->unk00;
-    long long nextLink = ((Struct_140e9d440_base_el*)base)[bucket].unk10;
-    Struct_140e9d440_e* e = (Struct_140e9d440_e*)((Struct_140e9d440_base_el*)base)[bucket].unk00;
+    long long nextLink = ((Struct_140e9d440_base_el*)base)[bucket].nextInChain;
+    Struct_140e9d440_e* e = (Struct_140e9d440_e*)((Struct_140e9d440_base_el*)base)[bucket].entry;
     Struct_140e9ebb0* result;
     if (nextLink == -2) {
         e->nextLink = -1;
-        _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)entrySource->unk00));
-        result = (Struct_140e9ebb0*)entrySource->unk08;
-        e->unk30 = result->unk00;
+        _mm_storeu_si128((__m128i*)&e->key, _mm_loadu_si128((const __m128i*)entrySource->key));
+        result = (Struct_140e9ebb0*)entrySource->mappedRef;
+        e->mappedNode = result->unk00;
     } else {
         unsigned long long r = bucket;
         do {
             r = base->unk08 & (r + 1);
-        } while (((Struct_140e9d440_base_el*)base)[r].unk10 != -2);
-        Struct_140e9d440_e* p = (Struct_140e9d440_e*)((Struct_140e9d440_base_el*)base)[r].unk00;
-        long long otherBucket = e->unk18;
+        } while (((Struct_140e9d440_base_el*)base)[r].nextInChain != -2);
+        Struct_140e9d440_e* p = (Struct_140e9d440_e*)((Struct_140e9d440_base_el*)base)[r].entry;
+        long long otherBucket = e->hashValue;
         if (otherBucket == (long long)bucket) {
             p->nextLink = nextLink;
-            p->unk18 = e->unk18;
-            _mm_storeu_si128((__m128i*)&p->unk20, _mm_loadu_si128((const __m128i*)&e->unk20));
-            p->unk30 = e->unk30;
-            _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)entrySource->unk00));
-            e->unk30 = *(long long*)entrySource->unk08;
+            p->hashValue = e->hashValue;
+            _mm_storeu_si128((__m128i*)&p->key, _mm_loadu_si128((const __m128i*)&e->key));
+            p->mappedNode = e->mappedNode;
+            _mm_storeu_si128((__m128i*)&e->key, _mm_loadu_si128((const __m128i*)entrySource->key));
+            e->mappedNode = *(long long*)entrySource->mappedRef;
             e->nextLink = r;
             result = (Struct_140e9ebb0*)r;
         } else {
-            Struct_140e9ebb0* q = (Struct_140e9ebb0*)(&((Struct_140e9d440_base_el*)base)[otherBucket].unk10);
+            Struct_140e9ebb0* q = (Struct_140e9ebb0*)(&((Struct_140e9d440_base_el*)base)[otherBucket].nextInChain);
             long long i = q->unk00;
             while (i != (long long)bucket) {
-                q = (Struct_140e9ebb0*)(&((Struct_140e9d440_base_el*)base)[i].unk10);
+                q = (Struct_140e9ebb0*)(&((Struct_140e9d440_base_el*)base)[i].nextInChain);
                 i = q->unk00;
             }
             p->nextLink = nextLink;
-            p->unk18 = e->unk18;
-            _mm_storeu_si128((__m128i*)&p->unk20, _mm_loadu_si128((const __m128i*)&e->unk20));
-            p->unk30 = e->unk30;
+            p->hashValue = e->hashValue;
+            _mm_storeu_si128((__m128i*)&p->key, _mm_loadu_si128((const __m128i*)&e->key));
+            p->mappedNode = e->mappedNode;
             q->unk00 = (long long)r;
-            _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)entrySource->unk00));
-            result = (Struct_140e9ebb0*)entrySource->unk08;
-            e->unk30 = result->unk00;
+            _mm_storeu_si128((__m128i*)&e->key, _mm_loadu_si128((const __m128i*)entrySource->key));
+            result = (Struct_140e9ebb0*)entrySource->mappedRef;
+            e->mappedNode = result->unk00;
             e->nextLink = -1;
         }
     }
-    e->unk18 = bucket;
+    e->hashValue = bucket;
     return result;
 }

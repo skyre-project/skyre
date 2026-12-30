@@ -27,9 +27,9 @@ namespace {
 // Struct_1410d5600_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1410d5600_base {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-    void* unk20;                        // 20
+    char* entityA;                        // 10  src: GUESS (medium)
+    char* entityB;                        // 18  src: GUESS (medium)
+    void* contactMgr;                        // 20  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_1410d5600_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d5600_unk18 {
     unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0[0x8];  // 2B0  src: SHAPE (embedded object: address only)
+    unsigned char stepInfo[0x8];  // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d5600_unk18) == 0x2B8, "Struct_1410d5600_unk18 layout");
 }
@@ -55,8 +55,8 @@ namespace {
 // Struct_1410d5600_island: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d5600_island {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
-    int unk68;                          // 68
+    void* entities;                        // 60  src: GUESS (medium)
+    int entityCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1410d5600_island) == 0x70, "Struct_1410d5600_island layout");
@@ -66,9 +66,9 @@ namespace {
 // Struct_1410d5600_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d5600_obj {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* island;  // 130  src: GUESS (medium)
     unsigned char _pad_138[0x28];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_1410d5600_obj) == 0x168, "Struct_1410d5600_obj layout");
@@ -93,12 +93,12 @@ namespace {
 // Struct_1410d5600_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d5600_a1 {
     unsigned char _pad_0[0x18];
-    Struct_1410d5600_a1_unk18* unk18;  // 18
+    Struct_1410d5600_a1_unk18* world;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x18];
     int unk38;  // 38
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* toiEvents;                        // 40  src: GUESS (medium)
+    int toiEventCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1410d5600_a1) == 0x50, "Struct_1410d5600_a1 layout");
@@ -108,8 +108,8 @@ namespace {
 // Struct_1410d5600_w: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d5600_w {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* activeIslands;                        // 40  src: GUESS (medium)
+    int activeIslandCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x380];
     float unk3CC;                       // 3CC
     float unk3D0;                       // 3D0
@@ -172,60 +172,60 @@ extern "C" void sub_1410d5600(Struct_1410d5600_a1* sim /* src: GUESS (medium) */
     TimerBegin(str_TtCollide);
 
     if (sim->unk38) {
-        int64_t idx = sim->unk48 - 1;
+        int64_t idx = sim->toiEventCount - 1;
         if (idx >= 0) {
             int64_t off = idx * 0x90;
             do {
-                char* base = (char*)sim->unk40;
-                Struct_1410d5600_obj* obj = (Struct_1410d5600_obj*)((Struct_1410d5600_base*)((char*)base + off))->unk10;
-                if (obj->unk160 == 5)
-                    obj = (Struct_1410d5600_obj*)((Struct_1410d5600_base*)((char*)base + off))->unk18;
-                void* mgr = ((Struct_1410d5600_base*)((char*)base + off))->unk20;
+                char* base = (char*)sim->toiEvents;
+                Struct_1410d5600_obj* obj = (Struct_1410d5600_obj*)((Struct_1410d5600_base*)((char*)base + off))->entityA;
+                if (obj->motionType == 5)
+                    obj = (Struct_1410d5600_obj*)((Struct_1410d5600_base*)((char*)base + off))->entityB;
+                void* mgr = ((Struct_1410d5600_base*)((char*)base + off))->contactMgr;
                 (*(void(__fastcall**)(void*, void*, char*))(*(uintptr_t*)mgr + 0x40))(
-                    mgr, obj->unk130, base + off + 0x28);
+                    mgr, obj->island, base + off + 0x28);
                 off -= 0x90;
                 --idx;
             } while (idx >= 0);
         }
-        sim->unk48 = 0;
+        sim->toiEventCount = 0;
     }
 
-    *(__m128i*)((Struct_1410d5600_unk18*)sim->unk18)->unk2B0 = _mm_load_si128((const __m128i*)stepInfo);
-    *(__m128i*)(sim->unk18->unkC8)->unk60 = _mm_load_si128((const __m128i*)stepInfo);
+    *(__m128i*)((Struct_1410d5600_unk18*)sim->world)->stepInfo = _mm_load_si128((const __m128i*)stepInfo);
+    *(__m128i*)(sim->world->unkC8)->unk60 = _mm_load_si128((const __m128i*)stepInfo);
 
-    Struct_1410d5600_w* w = (Struct_1410d5600_w*)sim->unk18;
+    Struct_1410d5600_w* w = (Struct_1410d5600_w*)sim->world;
     float f = w->unk3D4;
     w->unk3CC = w->unk3E0 * stepInfo->deltaTime;
     w->unk3D0 = f * stepInfo->invDeltaTime;
 
-    ++sim->unk18->unkF8;
-    Struct_1410d5600_w* w1 = (Struct_1410d5600_w*)sim->unk18;
-    for (int i = 0; i < w1->unk48; ++i) {
-        Struct_1410d5600_island* island = (Struct_1410d5600_island*)((char**)w1->unk40)[i];
-        hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(sim, island->unk60, island->unk68, sim->unk18, nullptr);
+    ++sim->world->unkF8;
+    Struct_1410d5600_w* w1 = (Struct_1410d5600_w*)sim->world;
+    for (int i = 0; i < w1->activeIslandCount; ++i) {
+        Struct_1410d5600_island* island = (Struct_1410d5600_island*)((char**)w1->activeIslands)[i];
+        hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(sim, island->entities, island->entityCount, sim->world, nullptr);
         if (hkOutOfMemoryState == 1) {
-            UnlockWorld((char*)sim->unk18);
+            UnlockWorld((char*)sim->world);
             TimerEnd();
             return;
         }
     }
 
-    UnlockWorld((char*)sim->unk18);
+    UnlockWorld((char*)sim->world);
 
-    ++sim->unk18->unkF8;
-    Struct_1410d5600_w* w2 = (Struct_1410d5600_w*)sim->unk18;
-    for (int j = 0; j < w2->unk48; ++j) {
-        void* island = ((void**)w2->unk40)[j];
-        hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(sim, island, sim->unk18->unkC8);
+    ++sim->world->unkF8;
+    Struct_1410d5600_w* w2 = (Struct_1410d5600_w*)sim->world;
+    for (int j = 0; j < w2->activeIslandCount; ++j) {
+        void* island = ((void**)w2->activeIslands)[j];
+        hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(sim, island, sim->world->unkC8);
         if (hkOutOfMemoryState == 1)
             break;
-        if (sim->unk18->unk250) {
+        if (sim->world->unk250) {
             TimerBegin(str_TtIslandPostCollideCb);
-            hkpWorldCallbackUtil_fireIslandPostCollideCallback(sim->unk18, island, stepInfo);
+            hkpWorldCallbackUtil_fireIslandPostCollideCallback(sim->world, island, stepInfo);
             TimerEnd();
         }
     }
 
-    UnlockWorld((char*)sim->unk18);
+    UnlockWorld((char*)sim->world);
     TimerEnd();
 }

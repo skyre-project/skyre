@@ -284,9 +284,9 @@ namespace {
 // Struct_140684f20_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140684f20_children {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* followers;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int followerCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140684f20_children) == 0x28, "Struct_140684f20_children layout");
@@ -295,10 +295,10 @@ namespace {
 // Struct_140684f20_scrap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140684f20_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140684f20_scrap) == 0x20, "Struct_140684f20_scrap layout");
@@ -1158,31 +1158,31 @@ void Actor::WarpActorAndFollowers(void* position /* src: GUESS (low) */, float h
 bool Actor::CollectFollowers(void* scrap__p) {
     SKD_FN(140684f20);
     Struct_140684f20_scrap* scrap /* src: GUESS (high) */ = (Struct_140684f20_scrap*)scrap__p;
-    if (scrap->unk08) scrap->unk18 = 0;
+    if (scrap->entries) scrap->count = 0;
     {
         Functor fn(((char*)scrap));  // src: GUESS (low)
-        unsigned slot = BSTArrayBase_AddUninitialized(&scrap->unk18, &fn, scrap->unk10, 8);  // src: GUESS (low)
-        ((char**)scrap->unk08)[slot] = (char*)this;
+        unsigned slot = BSTArrayBase_AddUninitialized(&scrap->count, &fn, scrap->capacity, 8);  // src: GUESS (low)
+        ((char**)scrap->entries)[slot] = (char*)this;
     }
     unsigned objIdx = 0;  // src: GUESS (high)
     // scrap+0x18 = element count, scrap+8 = element buffer; the count grows while the BFS runs
-    unsigned count = scrap->unk18;  // src: GUESS (high)
+    unsigned count = scrap->count;  // src: GUESS (high)
     unsigned result = count;  // src: GUESS (medium)
     if (count) {
         do {
-            Struct_140684f20_children* children = (Struct_140684f20_children*)ExtraDataList_GetFollowerExtra(((char**)scrap->unk08)[objIdx] + 0x70);  // src: GUESS (medium)
+            Struct_140684f20_children* children = (Struct_140684f20_children*)ExtraDataList_GetFollowerExtra(((char**)scrap->entries)[objIdx] + 0x70);  // src: GUESS (medium)
             if (children) {
                 unsigned childIdx = 0;  // src: GUESS (high)
-                if (children->unk20) {
+                if (children->followerCount) {
                     do {
-                        Ref child((char*)&((unsigned long long*)children->unk10)[childIdx], 0);  // src: GUESS (medium)
+                        Ref child((char*)&((unsigned long long*)children->followers)[childIdx], 0);  // src: GUESS (medium)
                         if (child.p && ((Struct_140684f20_p*)child.p)->unkF8) {
                             unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
-                            unsigned size = scrap->unk18;  // src: GUESS (medium)
+                            unsigned size = scrap->count;  // src: GUESS (medium)
                             unsigned scanIdx = 0;  // src: GUESS (medium)
                             if (size) {
                                 while (foundIdx == 0xFFFFFFFFu) {
-                                    if (((char**)scrap->unk08)[scanIdx] == child.p) foundIdx = scanIdx;
+                                    if (((char**)scrap->entries)[scanIdx] == child.p) foundIdx = scanIdx;
                                     ++scanIdx;
                                     if (scanIdx >= size) {
                                         if (foundIdx != 0xFFFFFFFFu) break;
@@ -1194,31 +1194,31 @@ bool Actor::CollectFollowers(void* scrap__p) {
                                 Ref tmp(child.p);  // src: GUESS (low)
                                 Ref copy(tmp);  // src: GUESS (low)
                                 Functor appendFunctor(((char*)scrap));  // src: GUESS (low)
-                                unsigned slot2 = BSTArrayBase_AddUninitialized(&scrap->unk18, &appendFunctor, scrap->unk10, 8);  // src: GUESS (medium)
+                                unsigned slot2 = BSTArrayBase_AddUninitialized(&scrap->count, &appendFunctor, scrap->capacity, 8);  // src: GUESS (medium)
                                 if (slot2 != 0xFFFFFFFFu) {
                                     Ref copy2(copy);  // src: GUESS (low)
-                                    ((char**)scrap->unk08)[slot2] = copy2.p;
+                                    ((char**)scrap->entries)[slot2] = copy2.p;
                                 }
                                 ++count;
                             }
                         }
                         ++childIdx;
-                    } while (childIdx < children->unk20);
+                    } while (childIdx < children->followerCount);
                 }
             }
             ++objIdx;
         } while (objIdx < count);
-        count = scrap->unk18;
+        count = scrap->count;
         result = count;
     }
     if (result == 1) {
-        if (scrap->unk08) {
-            scrap->unk18 = 0;
+        if (scrap->entries) {
+            scrap->count = 0;
             result = 0;
         }
     } else {
-        BSTArrayBase_MoveItems(&scrap->unk18, scrap->unk08, 0, 1, count - 1, 8);
-        result = --scrap->unk18;
+        BSTArrayBase_MoveItems(&scrap->count, scrap->entries, 0, 1, count - 1, 8);
+        result = --scrap->count;
     }
     return result != 0;
 }

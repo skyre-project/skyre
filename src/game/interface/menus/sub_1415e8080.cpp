@@ -25,12 +25,12 @@ namespace {
 // Struct_1415e8080_w: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e8080_w {
     unsigned char _pad_0[0x9C];
-    int unk9C;                          // 9C
-    int unkA0;                          // A0
+    int horizontalAlign;                          // 9C  src: GUESS (low)
+    int verticalAlign;                          // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
-    float unkA8;  // A8
+    float fontSize;  // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x34];
-    unsigned char unkE0;  // E0
+    unsigned char isUpperCase;  // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_1415e8080_w) == 0xE8, "Struct_1415e8080_w layout");
@@ -41,8 +41,8 @@ namespace {
 struct Struct_1415e8080_im {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float imageLeft;                        // 0C  src: GUESS (medium)
+    float imageTop;                        // 10  src: GUESS (medium)
     float imageRight;                        // 14  src: GUESS (low)
     float imageBottom;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -56,14 +56,14 @@ struct Struct_1415e8080_self {
     unsigned char _pad_0[0xC];
     float leftEdge;                        // 0C  src: GUESS (low)
     float topEdge;                        // 10  src: GUESS (low)
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float rightEdge;                        // 14  src: GUESS (medium)
+    float bottomEdge;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x8C];
-    void* unkA8;                        // A8
+    void* messageText;                        // A8  src: GUESS (medium)
     void* img;                        // B0  src: GUESS (low)
     unsigned char _pad_B8[0x10];
-    unsigned char unkC8[0x40];          // C8
-    unsigned char unk108[0x1];          // 108 only its address is used: extent unknown
+    unsigned char onYes[0x40];          // C8  src: GUESS (medium)
+    unsigned char onNo[0x1];          // 108 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e8080_self) == 0x110, "Struct_1415e8080_self layout");
 }
@@ -139,15 +139,15 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     float negLeft = -leftEdge;  // src: GUESS (low)
     float negTop = -topEdge;  // src: GUESS (low)
     float leftInset = negLeft + leftEdge;  // src: GUESS (low)
-    float rightInset = negLeft + self->unk14;  // src: GUESS (low)
-    float bottomInset = negTop + self->unk18;  // src: GUESS (low)
+    float rightInset = negLeft + self->rightEdge;  // src: GUESS (low)
+    float bottomInset = negTop + self->bottomEdge;  // src: GUESS (low)
     float topInset = (topEdge + negTop) + 50.0f;  // src: GUESS (low)
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xE8, 0, 0);  // src: GUESS (medium)
     UI_Text2* bg = (UI_Text2*)(mem ? UI_Text2_Init(mem) : 0);  // src: GUESS (medium)
-    self->unkA8 = bg;
+    self->messageText = bg;
     float rect[4];  // src: GUESS (medium)
     rect[0] = leftInset + 100.0f;
     rect[1] = topInset;
@@ -155,28 +155,28 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     rect[3] = bottomInset - 300.0f;
     ((void (*)(char*, float*))(*(void***)bg)[8])((char*)bg, rect);
 
-    Struct_1415e8080_w* w = (Struct_1415e8080_w*)self->unkA8;  // src: GUESS (medium)
-    if (w->unk9C != 2) {
+    Struct_1415e8080_w* w = (Struct_1415e8080_w*)self->messageText;  // src: GUESS (medium)
+    if (w->horizontalAlign != 2) {
         ResetField((char*)w, 0x9C);
-        w->unk9C = 2;
+        w->horizontalAlign = 2;
     }
-    w = (Struct_1415e8080_w*)self->unkA8;
-    if (w->unkA0 != 1) {
+    w = (Struct_1415e8080_w*)self->messageText;
+    if (w->verticalAlign != 1) {
         ResetField((char*)w, 0xA0);
-        w->unkA0 = 1;
+        w->verticalAlign = 1;
     }
-    w = (Struct_1415e8080_w*)self->unkA8;
-    if (w->unkA8 != 75.0f) {
+    w = (Struct_1415e8080_w*)self->messageText;
+    if (w->fontSize != 75.0f) {
         ResetField((char*)w, 0xA8);
-        w->unkA8 = 75.0f;
+        w->fontSize = 75.0f;
     }
-    w = (Struct_1415e8080_w*)self->unkA8;
-    if (w->unkE0) {
+    w = (Struct_1415e8080_w*)self->messageText;
+    if (w->isUpperCase) {
         ResetField((char*)w, 0xE0);
-        w->unkE0 = 0;
+        w->isUpperCase = 0;
     }
-    UI_Text2_SetText_08c20((char*)self->unkA8, labelText);
-    AppendChild((char*)self, (char*)self->unkA8);
+    UI_Text2_SetText_08c20((char*)self->messageText, labelText);
+    AppendChild((char*)self, (char*)self->messageText);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -193,7 +193,7 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     UI_image2_SetTexture(img, key);
 
     Struct_1415e8080_im* im = (Struct_1415e8080_im*)self->img;  // src: GUESS (medium)
-    float t = im->unk10;  // src: GUESS (low)
+    float t = im->imageTop;  // src: GUESS (low)
     float nt = -t;  // src: GUESS (low)
     float h = nt + im->imageBottom;  // src: GUESS (low)
     float imageBaseY = bottomInset - 360.0f;  // src: GUESS (low)
@@ -205,8 +205,8 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     rect[2] = imageRight;
     rect[3] = imageBottom;
     if (im->unk00 == (void*)UI_image2_vftable) {
-        im->unk0C = 80.0f;
-        im->unk10 = y;
+        im->imageLeft = 80.0f;
+        im->imageTop = y;
         im->imageRight = imageRight;
         im->imageBottom = imageBottom;
     } else {
@@ -234,8 +234,8 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
 
     if (g_UIPageManager_SetPageState_flag)
         UIListMenu_SetSelectedIndex((char*)self, 0);
-    std_function_assign_2d340(&self->unkC8, yesHandler);
-    std_function_assign_2d340(&self->unk108, noHandler);
+    std_function_assign_2d340(&self->onYes, yesHandler);
+    std_function_assign_2d340(&self->onNo, noHandler);
     DestroyFunctor((char*)yesHandler);
     DestroyFunctor((char*)noHandler);
 }

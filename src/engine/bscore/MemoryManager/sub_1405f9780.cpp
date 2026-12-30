@@ -10,7 +10,7 @@ namespace {
 // Struct_1405f9780_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f9780_owner {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9780_owner) == 0x50, "Struct_1405f9780_owner layout");
 }
@@ -19,11 +19,11 @@ namespace {
 // Struct_1405f9780_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9780_req {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    int requestId;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* name;                        // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
     int flags;  // 28  src: GUESS (low)
@@ -33,7 +33,7 @@ struct Struct_1405f9780_req {
     void* unk38;                        // 38
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x1];  // 48 only its address is used: extent unknown
+    unsigned char creationList[0x1];  // 48 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9780_req) == 0x50, "Struct_1405f9780_req layout");
 }
@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_1405f9780_req) == 0x50, "Struct_1405f9780_req layout
 namespace {
 // Struct_1405f9780_srcDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9780_srcDesc {
-    int unk00;  // 00
+    int requestId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
@@ -98,23 +98,23 @@ extern "C" void sub_1405f9780(Struct_1405f9780_owner* owner /* src: GUESS (low) 
     SharedPair pair;  // src: GUESS (medium) (shared_ptr pair passed to sub_1405f7ea0)
     char* ptrOut;  // src: GUESS (medium) (pair element pointing at ref-count block)
     if (obj) {
-        obj->unk08 = 1;
-        obj->unk0C = 1;
+        obj->useCount = 1;
+        obj->weakCount = 1;
         obj->unk00 = std_Ref_count_obj_BNETRequester_CreationListRequestResponse_vftable;
-        pair.a = &obj->unk10;
-        obj->unk10 = srcDesc->unk00;
-        obj->unk18 = 0;
+        pair.a = &obj->requestId;
+        obj->requestId = srcDesc->requestId;
+        obj->name = 0;
         obj->unk20 = 0;
-        BSString_Set_0d710(&obj->unk18, name, 0);
+        BSString_Set_0d710(&obj->name, name, 0);
         req->flags = flags;
         req->unk38 = 0;
         req->unk40 = 0;
-        BSTArray_ModListRecord_ctor(&req->unk48, srcData);
+        BSTArray_ModListRecord_ctor(&req->creationList, srcData);
     } else {
         req = 0;
     }
     g.obj = (char*)req;
-    ptrOut = (char*)&req->unk10;
+    ptrOut = (char*)&req->requestId;
     req->unk30 = srcDesc->unk18;
     req->unk34 = srcDesc->unk1C;
     if (srcDesc->defaultName)
@@ -123,10 +123,10 @@ extern "C" void sub_1405f9780(Struct_1405f9780_owner* owner /* src: GUESS (low) 
     pair.a = 0;
     pair.b = 0;
     if (req) {
-        _InterlockedIncrement((volatile long*)&req->unk08);
-        ptrOut = (char*)&req->unk10;
+        _InterlockedIncrement((volatile long*)&req->useCount);
+        ptrOut = (char*)&req->requestId;
     }
     pair.a = ptrOut;
     pair.b = req;
-    BNETRequester_QueueResponse(&owner->unk48, &pair);
+    BNETRequester_QueueResponse(&owner->responseQueue, &pair);
 }

@@ -13,7 +13,7 @@ namespace {
 // Struct_141246930_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141246930_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141246930_oldRef) == 0x10, "Struct_141246930_oldRef layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_141246930_sharedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141246930_sharedRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141246930_sharedRef) == 0x10, "Struct_141246930_sharedRef layout");
@@ -33,18 +33,18 @@ namespace {
 // Struct_141246930_output: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141246930_output {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float angleX;                        // 04  src: GUESS (low)
+    float angleY;                        // 08  src: GUESS (low)
+    float angleZ;                        // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float targetAngleX;                        // 18  src: GUESS (low)
+    float targetAngleY;                        // 1C  src: GUESS (low)
+    float targetAngleZ;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    char* unk30;  // 30
+    char* parameters;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141246930_output) == 0x38, "Struct_141246930_output layout");
 }
@@ -106,31 +106,31 @@ int PathFollowerStateTurnToAngle::Update(Struct_141246930* input /* src: GUESS (
     pos[2] = input->unk14;
     ComputeAimAngles_442d0(&this->faceTargetType, input->unk28, pos);
     ((Struct_141246930_output*)output)->unk14 = 0x3f000000u;
-    ((Struct_141246930_output*)output)->unk18 = pos[0];
-    ((Struct_141246930_output*)output)->unk1C = pos[1];
-    ((Struct_141246930_output*)output)->unk20 = pos[2];
+    ((Struct_141246930_output*)output)->targetAngleX = pos[0];
+    ((Struct_141246930_output*)output)->targetAngleY = pos[1];
+    ((Struct_141246930_output*)output)->targetAngleZ = pos[2];
     *(unsigned*)output = 0x3f800000u;
-    ((Struct_141246930_output*)output)->unk04 = pos[0];
-    ((Struct_141246930_output*)output)->unk08 = pos[1];
-    ((Struct_141246930_output*)output)->unk0C = pos[2];
+    ((Struct_141246930_output*)output)->angleX = pos[0];
+    ((Struct_141246930_output*)output)->angleY = pos[1];
+    ((Struct_141246930_output*)output)->angleZ = pos[2];
     ((Struct_141246930_output*)output)->unk10 = 0;
     Struct_141246930_sharedRef* sharedRef = ((Struct_141246930_unk18*)input->request)->defaultParameters;  // src: GUESS (low) refcounted object
     if (sharedRef)
-        _InterlockedIncrement((volatile long*)&sharedRef->unk08);  // take a reference before storing it
+        _InterlockedIncrement((volatile long*)&sharedRef->refCount);  // take a reference before storing it
     ((Struct_141246930_output*)output)->unk28 = 0x3f800000u;
-    Struct_141246930_oldRef* oldRef = (Struct_141246930_oldRef*)((Struct_141246930_output*)output)->unk30;  // src: GUESS (low) previous refcounted value
+    Struct_141246930_oldRef* oldRef = (Struct_141246930_oldRef*)((Struct_141246930_output*)output)->parameters;  // src: GUESS (low) previous refcounted value
     if ((char*)sharedRef != (char*)oldRef) {
         if (sharedRef)
-            _InterlockedIncrement((volatile long*)&sharedRef->unk08);
-        ((Struct_141246930_output*)output)->unk30 = (char*)sharedRef;
+            _InterlockedIncrement((volatile long*)&sharedRef->refCount);
+        ((Struct_141246930_output*)output)->parameters = (char*)sharedRef;
         if (oldRef) {
-            int oldCount = _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1);  // src: GUESS (medium) refcount before decrement
+            int oldCount = _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1);  // src: GUESS (medium) refcount before decrement
             if (oldCount == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);  // last reference released
         }
     }
     if (sharedRef) {
-        int oldCount = _InterlockedExchangeAdd((volatile long*)&sharedRef->unk08, -1);  // src: GUESS (medium) refcount before decrement
+        int oldCount = _InterlockedExchangeAdd((volatile long*)&sharedRef->refCount, -1);  // src: GUESS (medium) refcount before decrement
         if (oldCount == 1)
             ((PolymorphicObject*)sharedRef)->DeletingDtor(oldCount);  // last reference released
     }

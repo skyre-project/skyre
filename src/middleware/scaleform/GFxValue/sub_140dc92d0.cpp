@@ -15,7 +15,7 @@ namespace {
 // Struct_140dc92d0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc92d0_ctx {
     unsigned char _pad_0[0x520];
-    char* unk520;  // 520
+    char* pHeap;  // 520  src: GUESS (low) (field of GASGlobalContext)
 };
 static_assert(sizeof(Struct_140dc92d0_ctx) == 0x528, "Struct_140dc92d0_ctx layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_140dc92d0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140dc92d0_a2 {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x3F0];        // 110  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
+    unsigned char textFormatName[0x3F0];        // 110  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char Prototypes[0x20];         // 500  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASGlobalContext)
     void* pHeap;                       // 520
     unsigned char _pad_528[0x28];
     char* pGlobal;  // 550
@@ -37,7 +37,7 @@ namespace {
 // Struct_140dc92d0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc92d0_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc92d0_v8) == 0x14, "Struct_140dc92d0_v8 layout");
 }
@@ -71,25 +71,25 @@ struct Struct_140dc92d0_v7 {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x30];
-    int unk68;  // 68
+    int TextFormat_RefCount;  // 68  src: GUESS (low) (field of GASTextFormatObject)
     unsigned char _pad_6C[0x4];
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    long long unk90;                    // 90
-    long long unk98;                    // 98
-    unsigned int unkA0;                 // A0
-    int unkA4;                          // A4
-    unsigned char unkA8;                // A8
+    unsigned char fontList[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char TextFormat_Url_pData[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASTextFormatObject)
+    long long TextFormat_pImageDesc;                    // 90  src: GUESS (low) (field of GASTextFormatObject)
+    long long TextFormat_pFontHandle;                    // 98  src: GUESS (low) (field of GASTextFormatObject)
+    unsigned int TextFormat_Color;                 // A0  src: GUESS (low) (field of GASTextFormatObject)
+    int TextFormat_LetterSpacing;                          // A4  src: GUESS (low) (field of GASTextFormatObject)
+    unsigned char TextFormat_FormatFlags;                // A8  src: GUESS (low) (field of GASTextFormatObject)
     unsigned char _pad_A9[0x1];
-    unsigned short unkAA;  // AA
+    unsigned short TextFormat_PresentMask;  // AA  src: GUESS (low) (field of GASTextFormatObject)
     unsigned char _pad_AC[0x4];
-    int unkB0;  // B0
+    int ParagraphFormat_RefCount;  // B0  src: GUESS (low) (field of GASTextFormatObject)
     unsigned char _pad_B4[0x4];
-    long long unkB8;                    // B8
-    long long unkC0;                    // C0
-    int unkC8;                          // C8
+    long long ParagraphFormat_pTabStops;                    // B8  src: GUESS (low) (field of GASTextFormatObject)
+    long long ParagraphFormat_BlockIndent;                    // C0  src: GUESS (low) (field of GASTextFormatObject)
+    int ParagraphFormat_RightMargin;                          // C8  src: GUESS (low) (field of GASTextFormatObject)
     unsigned char _pad_CC[0x4];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc92d0_v7) == 0xD8, "Struct_140dc92d0_v7 layout");
 }
@@ -167,20 +167,20 @@ extern "C" long long* sub_140dc92d0(GASFunctionRef* functionRef, Struct_140dc92d
         GASObject_ctor_10ff0((char*)pthis, &ref);
         pthis->__vftable = vtbl_141a37198;
         pthis->objectInterfaceVtable = vtbl_141a371e0;
-        char* unk520 = ((Struct_140dc92d0_ctx*)ref.ctx)->unk520;
-        pthis->unk68 = 1;
-        GFxValue_ctor_fcc30(&pthis->unk70, unk520);
-        GFxValue_ctor_fcc30(&pthis->unk80, unk520);
-        pthis->unk90 = 0;
-        pthis->unk98 = 0;
-        pthis->unkA0 = 0xff000000;
-        pthis->unkA4 = 0;
-        pthis->unkA8 = 0;
-        pthis->unkAA = 0;
-        pthis->unkB0 = 1;
-        pthis->unkB8 = 0;
-        pthis->unkC0 = 0;
-        pthis->unkC8 = 0;
+        char* unk520 = ((Struct_140dc92d0_ctx*)ref.ctx)->pHeap;
+        pthis->TextFormat_RefCount = 1;
+        GFxValue_ctor_fcc30(&pthis->fontList, unk520);
+        GFxValue_ctor_fcc30(&pthis->TextFormat_Url_pData, unk520);
+        pthis->TextFormat_pImageDesc = 0;
+        pthis->TextFormat_pFontHandle = 0;
+        pthis->TextFormat_Color = 0xff000000;
+        pthis->TextFormat_LetterSpacing = 0;
+        pthis->TextFormat_FormatFlags = 0;
+        pthis->TextFormat_PresentMask = 0;
+        pthis->ParagraphFormat_RefCount = 1;
+        pthis->ParagraphFormat_pTabStops = 0;
+        pthis->ParagraphFormat_BlockIndent = 0;
+        pthis->ParagraphFormat_RightMargin = 0;
         if (!pthis->pProto) {
             void** vt = (void**)pthis->objectInterfaceVtable;
             propertyFlags.b = 3;
@@ -189,10 +189,10 @@ extern "C" long long* sub_140dc92d0(GASFunctionRef* functionRef, Struct_140dc92d
             GASValue_dtor(vals);
         }
         if (prototype)
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8fffffff;
+            prototype->refCount = (prototype->refCount + 1) & 0x8fffffff;
         relRef((char*)pthis->pProto);
         pthis->pProto = prototype;
-        Struct_140dc92d0_rbx* rbx = (Struct_140dc92d0_rbx*)&pthis->unkD0;
+        Struct_140dc92d0_rbx* rbx = (Struct_140dc92d0_rbx*)&pthis->prototypeBase;
         rbx->unk18 = 0;
         rbx->unk08 = 0;
         rbx->unk10 = 0;
@@ -217,14 +217,14 @@ extern "C" long long* sub_140dc92d0(GASFunctionRef* functionRef, Struct_140dc92d
     propertyFlags.i = 0x20;
     vals[0] = (long long)&propertyFlags;
     vals[1] = (long long)&flags;
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->unk500, (char*)&object->unk500, vals, 0xB8908FFCB768F025ull);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->Prototypes, (char*)&object->Prototypes, vals, 0xB8908FFCB768F025ull);
     relRef(flags.p);
 
     GASCFunctionObject* unk550 = (GASCFunctionObject*)object->pGlobal;
     propertyFlags.b = 0;
     Struct_140d17a90* vt2 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0(vals, functionRef);
-    ((void (*)(char*, void*, char*, void*, void*))vt2->unk50)((char*)&unk550->objectInterfaceVtable, &ref, (char*)&object->unk110, value, &propertyFlags);
+    ((void (*)(char*, void*, char*, void*, void*))vt2->unk50)((char*)&unk550->objectInterfaceVtable, &ref, (char*)&object->textFormatName, value, &propertyFlags);
     GASValue_dtor(vals);
     relRef((char*)pthis);
     return (long long*)functionRef;

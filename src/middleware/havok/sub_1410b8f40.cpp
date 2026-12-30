@@ -12,13 +12,13 @@ namespace {
 // Struct_1410b8f40_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b8f40_v4 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x20];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x20];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x22];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkC2[0x66];          // C2  src: SHAPE (embedded object: address only)
+    unsigned char frameAxisXOfA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisYOfA[0x20];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pivotA[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char frameAxisXOfB[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisYOfB[0x20];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pivotB[0x22];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isMotorEnabled[0x66];          // C2  src: SHAPE (embedded object: address only); name src: GUESS (low)
     float unk128;                       // 128
     unsigned char _pad_12C[0x8];
     unsigned char unk134[0x4];          // 134  src: SHAPE (embedded object: address only)
@@ -82,8 +82,8 @@ extern "C" void sub_1410b8f40(hkRagdollConstraintCinfo* cinfo /* src: GUESS (med
     hkConstraintCinfo_LoadBinary((char*)cinfo, (NiStream*)stream);
     Struct_1410b8f40_v4* dataRec = (Struct_1410b8f40_v4*)cinfo->unk08;
 
-    ReadStream((char*)stream, (char*)&dataRec->unk30, 0x40, &elemSize);
-    ReadStream((char*)stream, (char*)&dataRec->unk70, 0x40, &elemSize);
+    ReadStream((char*)stream, (char*)&dataRec->frameAxisXOfA, 0x40, &elemSize);
+    ReadStream((char*)stream, (char*)&dataRec->frameAxisXOfB, 0x40, &elemSize);
     ReadStream((char*)stream, (char*)&dataRec->unk14C, 0x4, &elemSize);
     ReadStream((char*)stream, (char*)&dataRec->unk15C, 0x4, &elemSize);
     ReadStream((char*)stream, (char*)&dataRec->unk160, 0x4, &elemSize);
@@ -98,10 +98,10 @@ extern "C" void sub_1410b8f40(hkRagdollConstraintCinfo* cinfo /* src: GUESS (med
     __m128 zero = _mm_setzero_ps();
     __m128 three = _mm_load_ss(&kFloat_3_copy2);
 
-    NormalizeVec((char*)&dataRec->unk40, half, three, zero);
-    NormalizeVec((char*)&dataRec->unk30, half, three, zero);
-    NormalizeVec((char*)&dataRec->unk80, half, three, zero);
-    NormalizeVec((char*)&dataRec->unk70, half, three, zero);
+    NormalizeVec((char*)&dataRec->frameAxisYOfA, half, three, zero);
+    NormalizeVec((char*)&dataRec->frameAxisXOfA, half, three, zero);
+    NormalizeVec((char*)&dataRec->frameAxisYOfB, half, three, zero);
+    NormalizeVec((char*)&dataRec->frameAxisXOfB, half, three, zero);
 
     if (stream->header.version > 0x1Du) {
         char* motorObj = (char*)hkConstraintCinfo_LoadMotor(cinfo, (NiStream*)stream);
@@ -109,21 +109,21 @@ extern "C" void sub_1410b8f40(hkRagdollConstraintCinfo* cinfo /* src: GUESS (med
         sub_140b65840((char*)dataRec, motorObj);
         sub_140b65810((char*)dataRec, motorObj);
         if (motorObj) {
-            ReadStream((char*)stream, (char*)&dataRec->unkC2, 0x1, &elemSize);
+            ReadStream((char*)stream, (char*)&dataRec->isMotorEnabled, 0x1, &elemSize);
             hkReferencedObject_RemoveReference((RefObj*)motorObj);
         }
     }
 
     uint32_t ver = stream->header.version;
     if (ver < 0x2Fu) {
-        _mm_storeu_ps((float*)&dataRec->unk60, _mm_mul_ps(_mm_loadu_ps((const float*)&dataRec->unk60), kVec4_0p1));
-        _mm_storeu_ps((float*)&dataRec->unkA0, _mm_mul_ps(_mm_loadu_ps((const float*)&dataRec->unkA0), kVec4_0p1));
+        _mm_storeu_ps((float*)&dataRec->pivotA, _mm_mul_ps(_mm_loadu_ps((const float*)&dataRec->pivotA), kVec4_0p1));
+        _mm_storeu_ps((float*)&dataRec->pivotB, _mm_mul_ps(_mm_loadu_ps((const float*)&dataRec->pivotB), kVec4_0p1));
         ver = stream->header.version;
     }
 
     if (ver < 0x36u && dataRec->unk128 == kFloat_100)
         *(uint32_t*)&dataRec->unk128 = 0x41200000;
 
-    hkRotation_renormalize((char*)&dataRec->unk30);
-    hkRotation_renormalize((char*)&dataRec->unk70);
+    hkRotation_renormalize((char*)&dataRec->frameAxisXOfA);
+    hkRotation_renormalize((char*)&dataRec->frameAxisXOfB);
 }

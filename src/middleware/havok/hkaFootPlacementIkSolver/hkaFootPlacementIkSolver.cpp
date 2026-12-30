@@ -50,7 +50,7 @@ namespace {
 // Struct_140a9dd40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a9dd40_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int memSizeAndFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x84];
     unsigned long long unk90;  // 90
     unsigned char _pad_98[0x18];
@@ -69,7 +69,7 @@ extern "C" char vtbl_1419ba1e8[];
 char* hkaFootPlacementIkSolver::Construct_140a9dd40(const char* src /* src: GUESS (medium) */) {
     SKD_FN(140a9dd40);
     Struct_140a9dd40_self* self /* src: GUESS (high) */ = (Struct_140a9dd40_self*)this;
-    self->unk08 = 0x1ffff;
+    self->memSizeAndFlags = 0x1ffff;
     *(void**)self = vtbl_1419ba1e8;
     _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->unk10, _mm_load_ps((const float*)src));
     _mm_storeu_ps(&((Struct_140a9dd40_self_2*)self)->unk20, _mm_load_ps((const float*)&((Struct_140a9dd40_a1*)src)->unk10[0]));

@@ -19,9 +19,9 @@ namespace {
 // Struct_14147b750_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147b750_v8 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* jobCollection;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x180];
-    char* unk1A0;  // 1A0
+    char* socket;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14147b750_v8) == 0x1A8, "Struct_14147b750_v8 layout");
 }
@@ -29,21 +29,21 @@ static_assert(sizeof(Struct_14147b750_v8) == 0x1A8, "Struct_14147b750_v8 layout"
 namespace {
 // Struct_14147b750_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147b750_rsi {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
-    char* unk18;                        // 18
+    char* subscription;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
     unsigned char _pad_28[0x18];
-    char* unk40;                        // 40
-    char* unk48;                        // 48
+    char* secureSocket;                        // 40  src: GUESS (low)
+    char* socket;                        // 48  src: GUESS (medium)
     Struct_14147b750_unk50* unk50;      // 50
     unsigned char _pad_58[0x8];
-    void* unk60;                        // 60
+    void* callback;                        // 60  src: GUESS (low)
     unsigned char unk68;                // 68
     unsigned char _pad_69[0x7];
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk80;                 // 80
     unsigned char _pad_84[0x4];
     void* unk88;                        // 88
@@ -86,23 +86,23 @@ extern "C" void** sub_14147b750(void*** state /* src: GUESS (low) */, void** pro
     }
 
     Struct_14147b750_rsi* rsi = (Struct_14147b750_rsi*)g_bnet_ModDetails_dtor_pItem(0x98);
-    char* rbx = unk40->unk1A0;
+    char* rbx = unk40->socket;
 
-    rsi->unk00 = off_141AFD3E0;
+    rsi->vtbl = off_141AFD3E0;
     rsi->unk08 = 0;
     rsi->unk10 = 0;
-    bnet_Subscription_ctor((void**)&rsi->unk18);
+    bnet_Subscription_ctor((void**)&rsi->subscription);
 
-    rsi->unk00 = off_141B1F3A0;
-    rsi->unk18 = off_141B1F3D8;
-    rsi->unk40 = (char*)unk40;
-    rsi->unk48 = rbx;
+    rsi->vtbl = off_141B1F3A0;
+    rsi->subscription = off_141B1F3D8;
+    rsi->secureSocket = (char*)unk40;
+    rsi->socket = rbx;
 
     (*(void (**)(void*, void*))(*(char**)factory + 0x20))(factory, &rsi->unk50);
 
-    rsi->unk60 = *callbackRef;
+    rsi->callback = *callbackRef;
     rsi->unk68 = 0;
-    _mm_storeu_si128((__m128i*)&rsi->unk70, _mm_loadu_si128((const __m128i*)argument));
+    _mm_storeu_si128((__m128i*)&rsi->buffer, _mm_loadu_si128((const __m128i*)argument));
     rsi->unk80 = 0;
     rsi->unk88 = 0;
     rsi->unk90 = 0;
@@ -111,7 +111,7 @@ extern "C" void** sub_14147b750(void*** state /* src: GUESS (low) */, void** pro
     Frame f;
     f.t0 = rsi;
     f.t1 = (void*)bnet_DeleteObject_78fa0;
-    bnet_AsyncOperationProxy_ctor_ed4b0(proxyOut, (Op*)&rsi->unk18);
+    bnet_AsyncOperationProxy_ctor_ed4b0(proxyOut, (Op*)&rsi->subscription);
 
     f.n = 8;
     f.v0 = rsi;
@@ -119,8 +119,8 @@ extern "C" void** sub_14147b750(void*** state /* src: GUESS (low) */, void** pro
     f.t0 = 0;
     f.t1 = 0;
 
-    void** vt = (void**)unk40->unk18;
-    ((void (*)(void*, void*))vt[0])(&unk40->unk18, &f.v0);
+    void** vt = (void**)unk40->jobCollection;
+    ((void (*)(void*, void*))vt[0])(&unk40->jobCollection, &f.v0);
 
     return proxyOut;
 }

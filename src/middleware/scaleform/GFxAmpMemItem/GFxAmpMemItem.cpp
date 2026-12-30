@@ -10,16 +10,16 @@ namespace {
 // Struct_140e582b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e582b0_a2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char unk1C;                // 1C
     unsigned char unk1D;                // 1D
     unsigned char _pad_1E[0x2];
     int unk20;  // 20
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    unsigned long long unk38;           // 38
+    void* extraInfo;                        // 28  src: GUESS (low)
+    void* children;                        // 30  src: GUESS (medium)
+    unsigned long long childCount;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e582b0_a2) == 0x40, "Struct_140e582b0_a2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140e582b0_allocNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e582b0_allocNode {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -39,18 +39,18 @@ namespace {
 // Struct_140e582b0_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e582b0_child {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10
+    unsigned char name[0x8];           // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned short unk1C;               // 1C
     unsigned char _pad_1E[0x2];
     int childTag;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long extraInfo;           // 28  src: GUESS (low)
+    unsigned long long children;           // 30  src: GUESS (low)
+    unsigned long long childCount;           // 38  src: GUESS (low)
+    unsigned long long childCapacity;           // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e582b0_child) == 0x48, "Struct_140e582b0_child layout");
 }
@@ -114,19 +114,19 @@ void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
     void* dest = (void*)this;
     Struct_140e582b0_a2* src = (Struct_140e582b0_a2*)src__p;
     Struct_140e582b0_a2* self = (Struct_140e582b0_a2*)dest;
-    GString_assign_fd1f0(&self->unk10, &src->unk10);
+    GString_assign_fd1f0(&self->name, &src->name);
     self->unk18 = src->unk18;
     self->unk1C = src->unk1C;
     self->unk1D = src->unk1D;
     self->unk20 = src->unk20;
-    if (src->unk28) {
+    if (src->extraInfo) {
         int allocArg = 2;  // src: GUESS (medium) allocator flags argument
         void* obj = GMemory_pGlobalHeap;
         Struct_140e582b0_allocNode* allocNode = (Struct_140e582b0_allocNode*)(*(AllocFn*)(*(char**)obj + 0x70))(obj, dest, 0x28, &allocArg);  // src: GUESS (medium) node allocated from the pool
         Struct_140e582b0_newSlot* newSlot;  // src: GUESS (medium) new block stored at self+0x28
         if (allocNode) {
             allocNode->unk00 = GRefCountImplCore_vftable;
-            allocNode->unk08 = 1;
+            allocNode->refCount = 1;
             allocNode->unk00 = FunctionTable_BSScaleformObject_dtor_2;
             allocNode->unk10 = 0;
             allocNode->unk18 = 0;
@@ -135,11 +135,11 @@ void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
         } else {
             newSlot = 0;
         }
-        void* old = self->unk28;
+        void* old = self->extraInfo;
         if (old)
             RefCountImpl_Release(old);
-        self->unk28 = newSlot;
-        int* srcBlock = (int*)src->unk28;  // src: GUESS (medium) source block being copied
+        self->extraInfo = newSlot;
+        int* srcBlock = (int*)src->extraInfo;  // src: GUESS (medium) source block being copied
         newSlot->unk10 = srcBlock[4];
         newSlot->unk14 = srcBlock[5];
         int srcVal9 = srcBlock[9];  // src: GUESS (low) copied field
@@ -150,35 +150,35 @@ void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
         newSlot->unk20 = srcVal8;
         newSlot->unk24 = srcVal9;
     } else {
-        void* old = self->unk28;
+        void* old = self->extraInfo;
         if (old)
             RefCountImpl_Release(old);
-        self->unk28 = 0;
+        self->extraInfo = 0;
     }
-    BSTArrayBase_Resize_5fbb0(&self->unk30, &self->unk30, 0);
-    for (unsigned long long i = 0; i < src->unk38; ++i) {
+    BSTArrayBase_Resize_5fbb0(&self->children, &self->children, 0);
+    for (unsigned long long i = 0; i < src->childCount; ++i) {
         int allocArg2 = 2;  // src: GUESS (medium) allocator flags argument
         void* obj = GMemory_pGlobalHeap;
         Struct_140e582b0_child* child = (Struct_140e582b0_child*)(*(AllocFn*)(*(char**)obj + 0x70))(obj, dest, 0x48, &allocArg2);  // src: GUESS (medium) child node allocated from the pool
         if (child) {
-            int childTag = *(int*)(((char**)src->unk30)[i] + 0x20);  // src: GUESS (low) tag copied from the source child
+            int childTag = *(int*)(((char**)src->children)[i] + 0x20);  // src: GUESS (low) tag copied from the source child
             child->unk00 = GRefCountImplCore_vftable;
-            child->unk08 = 1;
+            child->refCount = 1;
             child->unk00 = FunctionTable_BSScaleform_GFxObjectArray_dtor;
-            GStringLH_ctor_fd1b0(&child->unk10);
+            GStringLH_ctor_fd1b0(&child->name);
             child->unk18 = 0;
             child->unk1C = 0;
             child->childTag = childTag;
-            child->unk28 = 0;
-            child->unk30 = 0;
-            child->unk38 = 0;
-            child->unk40 = 0;
+            child->extraInfo = 0;
+            child->children = 0;
+            child->childCount = 0;
+            child->childCapacity = 0;
         } else {
             child = 0;
         }
-        ::sub_140e582b0(child, (Struct_140e582b0_a2*)(((void**)src->unk30)[i]));
-        BSTArrayBase_Resize_5fbb0(&self->unk30, &self->unk30, self->unk38 + 1);
-        char* slot = (char*)&((unsigned long long*)self->unk30)[self->unk38];  // src: GUESS (medium) child-array slot being filled
+        ::sub_140e582b0(child, (Struct_140e582b0_a2*)(((void**)src->children)[i]));
+        BSTArrayBase_Resize_5fbb0(&self->children, &self->children, self->childCount + 1);
+        char* slot = (char*)&((unsigned long long*)self->children)[self->childCount];  // src: GUESS (medium) child-array slot being filled
         if (child)
             RefCountImpl_AddRef(child);
         *(void**)(slot - 8) = child;

@@ -33,8 +33,8 @@ namespace {
 // Struct_141225280_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141225280_cur {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0xC];           // 04  src: SHAPE (embedded object: address only)
-    float unk10;                        // 10
+    unsigned char eulerAngles[0xC];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float speed;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141225280_cur) == 0x18, "Struct_141225280_cur layout");
@@ -46,7 +46,7 @@ struct Struct_141225280_entry {
     unsigned char _pad_0[0x48];
     unsigned int unk48;                 // 48
     unsigned int unk4C;                 // 4C
-    char unk50;                         // 50
+    char hasOverride;                         // 50  src: GUESS (low)
     char unk51;                         // 51
     unsigned char _pad_52[0x6];
 };
@@ -56,21 +56,21 @@ static_assert(sizeof(Struct_141225280_entry) == 0x58, "Struct_141225280_entry la
 namespace {
 // Struct_141225280_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141225280_elem {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    unsigned long long unk10;           // 10
+    unsigned int weight;                 // 00  src: GUESS (low)
+    float angleX;                        // 04  src: GUESS (medium)
+    float angleY;                        // 08  src: GUESS (medium)
+    float angleZ;                        // 0C  src: GUESS (medium)
+    unsigned long long speed;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
     unsigned long long unk30;           // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* plannerResult;                        // 38  src: GUESS (medium)
+    void* resultDetails;                        // 40  src: GUESS (low)
     unsigned long long unk48;           // 48
-    unsigned short unk50;               // 50
+    unsigned short hasOverride;               // 50  src: GUESS (low)
     unsigned char _pad_52[0x6];
 };
 static_assert(sizeof(Struct_141225280_elem) == 0x58, "Struct_141225280_elem layout");
@@ -81,24 +81,24 @@ namespace {
 struct Struct_141225280_ret {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x20];          // 20
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
+    float moveAngleX;                        // 40  src: GUESS (low)
+    float moveAngleY;                        // 44  src: GUESS (low)
+    float moveAngleZ;                        // 48  src: GUESS (low)
     float speed;                        // 4C  src: GUESS (low)
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    char unk5C;                         // 5C
+    float facingAngleX;                        // 50  src: GUESS (medium)
+    float facingAngleY;                        // 54  src: GUESS (medium)
+    float facingAngleZ;                        // 58  src: GUESS (medium)
+    char hasOverride;                         // 5C  src: GUESS (low)
     unsigned char _pad_5D[0x3];
     unsigned int unk60;                 // 60
     unsigned int unk64;                 // 64
     char unk68;                         // 68
     unsigned char _pad_69[0x3];
-    unsigned int unk6C;                 // 6C
-    unsigned char unk70[0x4];           // 70
-    unsigned char unk74[0x4];           // 74
-    unsigned char unk78[0x4];           // 78
-    unsigned char unk7C[0x4];           // 7C
+    unsigned int updateStamp;                 // 6C  src: GUESS (medium)
+    unsigned char acceleration[0x4];           // 70  src: GUESS (low)
+    unsigned char deceleration[0x4];           // 74  src: GUESS (low)
+    unsigned char limitedRotationSpeed[0x4];           // 78  src: GUESS (low)
+    unsigned char scaledRotationSpeed[0x4];           // 7C  src: GUESS (low)
     unsigned char unk80[0x1];           // 80 only its address is used: extent unknown
 };
 static_assert(sizeof(Struct_141225280_ret) == 0x84, "Struct_141225280_ret layout");
@@ -242,21 +242,21 @@ __forceinline float FastSqrt(float v) {
 extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium) */, unsigned int* stamp /* src: GUESS (low) */, Struct_141225280_ret* ret /* src: GUESS (medium) */) {
     unsigned int count = self->agentsA.size;
     if (!count) {
-        ret->unk6C = *stamp;
+        ret->updateStamp = *stamp;
         Vec3 dir;
         ((IMovementState*)self->movementState)->GetDirectionVector((long long)&dir, 0);
         float dy = dir.y;
         float dx = dir.x;
-        ret->unk40 = -atan2f(dir.z, FastSqrt(dy * dy + dx * dx));
-        *(unsigned int*)&ret->unk44 = 0;
-        ret->unk48 = atan2f(dx, dy);
+        ret->moveAngleX = -atan2f(dir.z, FastSqrt(dy * dy + dx * dx));
+        *(unsigned int*)&ret->moveAngleY = 0;
+        ret->moveAngleZ = atan2f(dx, dy);
         *(unsigned int*)&ret->speed = 0;
         Vec3 pos;
         IMovementState* obj10 = self->movementState;
         ((void (*)(void*, Vec3*))(*(IMovementState_vtbl**)obj10)->DoGetEulerAngles)(obj10, &pos);
-        ret->unk50 = pos.x;
-        ret->unk54 = pos.y;
-        ret->unk58 = pos.z;
+        ret->facingAngleX = pos.x;
+        ret->facingAngleY = pos.y;
+        ret->facingAngleZ = pos.z;
         return;
     }
 
@@ -278,19 +278,19 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         }
         if (idx != 0xFFFFFFFFu) {
             Struct_141225280_elem* elem = &((Struct_141225280_elem*)arrayGuard.arr.data)[(uint64_t)idx];
-            elem->unk00 = 0;
-            elem->unk04 = NiPoint3_ZERO;
-            elem->unk08 = g_HighProcessData_ctor_float;
-            elem->unk0C = g_HighProcessData_ctor_float_2;
-            elem->unk10 = 0;
+            elem->weight = 0;
+            elem->angleX = NiPoint3_ZERO;
+            elem->angleY = g_HighProcessData_ctor_float;
+            elem->angleZ = g_HighProcessData_ctor_float_2;
+            elem->speed = 0;
             elem->unk18 = 0;
             elem->unk20 = 0;
             elem->unk28 = 0;
             elem->unk30 = 0;
-            elem->unk38 = ret;
-            elem->unk40 = &ret->unk20;
+            elem->plannerResult = ret;
+            elem->resultDetails = &ret->unk20;
             elem->unk48 = 0;
-            elem->unk50 = 0;
+            elem->hasOverride = 0;
         }
         void* mod = *(void**)((char*)self->agentsA.data + off7);
         ((IMovementPlannerAgent*)mod)->UpdateSmallDelta(stamp, arrayGuard.arr.data + off8);
@@ -302,9 +302,9 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
             Vec3 tmp;
             Struct_141225280_cur* cur = (Struct_141225280_cur*)(dataPtr + off6);
             float vx, vy, vz;
-            if (cur->unk10 > 0.0f) {
-                MovementUtils_ComputeDirectionFromEulerAngles((long long)&cur->unk04, &tmp.x);
-                float s = cur->unk10;
+            if (cur->speed > 0.0f) {
+                MovementUtils_ComputeDirectionFromEulerAngles((long long)&cur->eulerAngles, &tmp.x);
+                float s = cur->speed;
                 vx = tmp.x * s;
                 vy = tmp.y * s;
                 vz = tmp.z * s;
@@ -328,7 +328,7 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         --loopCnt;
     } while (loopCnt != 0);
 
-    ret->unk6C = *stamp;
+    ret->updateStamp = *stamp;
     if (self->stateArbitrateResults != 0) {
         RefObj* moveParams = nullptr;
         VisitorRaw vis87;
@@ -374,9 +374,9 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         }
 
         float newSpeed = IMovementState_DenormalizeSpeed((void**)self->movementState, speed);
-        ret->unk40 = moveVec.x;
-        ret->unk44 = moveVec.y;
-        ret->unk48 = moveVec.z;
+        ret->moveAngleX = moveVec.x;
+        ret->moveAngleY = moveVec.y;
+        ret->moveAngleZ = moveVec.z;
         ret->speed = newSpeed;
 
         IMovementControllerRegisterInterface* obj60 = (IMovementControllerRegisterInterface*)self->registerInterface;
@@ -387,14 +387,14 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
             void* obj10 = self->movementState;
             accelParams = ((void* (*)(void*))(*(IMovementState_vtbl**)obj10)->DoGetDefaultMovementParameters)(obj10);
         }
-        ComputeAccelerationDeceleration_26ed0(self->movementState, accelParams, ctx908, &ret->unk40, &ret->unk70, &ret->unk74, &ret->unk80);
+        ComputeAccelerationDeceleration_26ed0(self->movementState, accelParams, ctx908, &ret->moveAngleX, &ret->acceleration, &ret->deceleration, &ret->unk80);
 
         void* rotationParams = moveParams;
         if (!rotationParams) {
             void* obj10 = self->movementState;
             rotationParams = ((void* (*)(void*))(*(IMovementState_vtbl**)obj10)->DoGetDefaultMovementParameters)(obj10);
         }
-        ComputeRotationSpeed(self->movementState, rotationParams, ctx908, &ret->unk40, &ret->unk78, &ret->unk7C);
+        ComputeRotationSpeed(self->movementState, rotationParams, ctx908, &ret->moveAngleX, &ret->limitedRotationSpeed, &ret->scaledRotationSpeed);
 
         VisitorRaw vis81;
         vis81.vftable = vtbl_141ac7448;
@@ -402,7 +402,7 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         vis81.idx = 0xFFFFFFFFu;
         vis81.offset = 0x14;
         MovementArbitrationMaxWeightPoint* obj50 = self->angleArbitrationScheme;
-        float* out50 = &ret->unk50;
+        float* out50 = &ret->facingAngleX;
         if (!obj50 || !((bool (*)(void*, VisitorRaw*, float*))(*(MovementArbitrationMaxWeightPoint_vtbl**)obj50)->Arbitrate)(obj50, &vis81, out50)) {
             void* obj10 = self->movementState;
             ((void (*)(void*, float*))(*(IMovementState_vtbl**)obj10)->DoGetEulerAngles)(obj10, out50);
@@ -410,9 +410,9 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
 
         void* obj10 = self->movementState;
         if (((bool (*)(void*))(*(IMovementState_vtbl**)obj10)->DoGetCollisionFilter)(obj10)) {
-            float rx = ret->unk40;
-            float ry = ret->unk44;
-            float rz = ret->unk48;
+            float rx = ret->moveAngleX;
+            float ry = ret->moveAngleY;
+            float rz = ret->moveAngleZ;
             float rw = ret->speed;
             Vec4 rot;
             rot.x = rx;
@@ -444,8 +444,8 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
                     out50[1] = ry;
                     out50[2] = rz;
                 } else {
-                    float tx = ret->unk40;
-                    float tz = ret->unk48;
+                    float tx = ret->moveAngleX;
+                    float tz = ret->moveAngleZ;
                     out50[2] = tz;
                     out50[1] = 0.0f;
                     out50[0] = tx;
@@ -453,8 +453,8 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
             }
         } else {
             if (NiPoint3_INFINITY_POINT3 == out50[0] && g_ConstructElem34Range_float == out50[1] && g_ConstructElem34Range_float_2 == out50[2]) {
-                float tx = ret->unk40;
-                float tz = ret->unk48;
+                float tx = ret->moveAngleX;
+                float tz = ret->moveAngleZ;
                 out50[2] = tz;
                 out50[1] = 0.0f;
                 out50[0] = tx;
@@ -464,8 +464,8 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         char* base = arrayGuard.arr.data;
         for (unsigned int i = 0; i < count; ++i) {
             Struct_141225280_entry* entry = &((Struct_141225280_entry*)base)[(uint64_t)i];
-            if (entry->unk50) {
-                ret->unk5C = entry->unk50;
+            if (entry->hasOverride) {
+                ret->hasOverride = entry->hasOverride;
                 ret->unk60 = entry->unk48;
                 ret->unk64 = entry->unk4C;
                 ret->unk68 = entry->unk51;
@@ -480,24 +480,24 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         Vec3 pos;
         void* obj10 = self->movementState;
         ((void (*)(void*, Vec3*))(*(IMovementState_vtbl**)obj10)->DoGetEulerAngles)(obj10, &pos);
-        ret->unk40 = pos.x;
-        ret->unk44 = pos.y;
-        ret->unk48 = pos.z;
+        ret->moveAngleX = pos.x;
+        ret->moveAngleY = pos.y;
+        ret->moveAngleZ = pos.z;
         *(unsigned int*)&ret->speed = 0;
-        *(unsigned int*)&ret->unk50 = *(unsigned int*)&ret->unk40;
-        *(unsigned int*)&ret->unk54 = *(unsigned int*)&ret->unk44;
-        *(unsigned int*)&ret->unk58 = *(unsigned int*)&ret->unk48;
+        *(unsigned int*)&ret->facingAngleX = *(unsigned int*)&ret->moveAngleX;
+        *(unsigned int*)&ret->facingAngleY = *(unsigned int*)&ret->moveAngleY;
+        *(unsigned int*)&ret->facingAngleZ = *(unsigned int*)&ret->moveAngleZ;
 
         IMovementControllerRegisterInterface* obj60 = (IMovementControllerRegisterInterface*)self->registerInterface;
         void* ctx908 = obj60 ? obj60->GetInterface_3(IMovementQueryState_TypeString) : nullptr;
 
         IMovementState* obj10_b = self->movementState;
         MovementParameters* accelParams = (MovementParameters*)obj10_b->DoGetDefaultMovementParameters();
-        ComputeAccelerationDeceleration_26ed0(self->movementState, accelParams, ctx908, &ret->unk40, &ret->unk70, &ret->unk74, &ret->unk80);
+        ComputeAccelerationDeceleration_26ed0(self->movementState, accelParams, ctx908, &ret->moveAngleX, &ret->acceleration, &ret->deceleration, &ret->unk80);
 
         IMovementState* obj10_c = self->movementState;
         MovementParameters* rotationParams = (MovementParameters*)obj10_c->DoGetDefaultMovementParameters();
-        ComputeRotationSpeed(self->movementState, rotationParams, ctx908, &ret->unk40, &ret->unk78, &ret->unk7C);
+        ComputeRotationSpeed(self->movementState, rotationParams, ctx908, &ret->moveAngleX, &ret->limitedRotationSpeed, &ret->scaledRotationSpeed);
 
         self->stateArbitrateResults = 1;
     }

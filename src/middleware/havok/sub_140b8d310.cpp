@@ -18,7 +18,7 @@
 namespace {
 // Struct_140b8d310_unk30_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b8d310_unk30_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char contactPoint[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140b8d310_dynamicsInfo: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b8d310_dynamicsInfo {
     unsigned char _pad_0[0x70];
-    float unk70;  // 70
+    float velocityThreshold;  // 70  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140b8d310_row_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b8d310_row_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char extension[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b8d310_row_2) == 0x28, "Struct_140b8d310_row_2 layout");
 }
@@ -46,11 +46,11 @@ struct Struct_140b8d310_row {
     float biasTerm;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned char unk10;                // 10
-    unsigned char unk11;                // 11
-    unsigned char unk12;                // 12
-    unsigned char unk13;                // 13
+    unsigned char restitution;                // 11  src: GUESS (medium)
+    unsigned char maxImpulseCode;                // 12  src: GUESS (low)
+    unsigned char flags;                // 13  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int targetVelocity;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b8d310_row) == 0x1C, "Struct_140b8d310_row layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140b8d310_vec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b8d310_vec {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float distance;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b8d310_vec) == 0x20, "Struct_140b8d310_vec layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_140b8d310_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b8d310_prev {
     unsigned char _pad_0[0x12];
-    unsigned char unk12;  // 12
+    unsigned char maxImpulseCode;  // 12  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b8d310_prev) == 0x13, "Struct_140b8d310_prev layout");
 }
@@ -77,12 +77,12 @@ namespace {
 // Struct_140b8d310_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8d310_a3 {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
+    unsigned short contactCount;               // 04  src: GUESS (medium)
+    unsigned short contactCapacity;               // 06  src: GUESS (medium)
     unsigned char _pad_8[0x2];
     unsigned char stride;  // 0A  src: GUESS (low)
     unsigned char _pad_B[0x25];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char contactPoints[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8d310_a3) == 0x38, "Struct_140b8d310_a3 layout");
 }
@@ -140,22 +140,22 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* contactData /* sr
     hkpConstraintInstance* solver = solverQuery->constraintInstance;
     hkpSimpleConstraintContactMgr* owner = (hkpSimpleConstraintContactMgr*)sub_140b8d220((char*)contactData);
     Struct_140b53110* obj0 = (Struct_140b53110*)solver->entities[0];
-    Struct_140b8d310_vec* vec = (Struct_140b8d310_vec*)&rowsIn->unk30;
+    Struct_140b8d310_vec* vec = (Struct_140b8d310_vec*)&rowsIn->contactPoints;
     Struct_140b8ac70* obj1 = (Struct_140b8ac70*)solver->entities[1];
     hkpWorld* world = (hkpWorld*)obj0->unk10;
     bool hasFlag = (solver->internal->callbackRequest & 8) != 0;
     char* ctx0 = (char*)solverQuery->bodyA;
     char* ctx1 = (char*)solverQuery->bodyB;
     Struct_140b8d310_prev* prev = 0;
-    Struct_140b8d310_row* row = (Struct_140b8d310_row*)&((Struct_140b8d310_unk30_el*)(&rowsIn->unk30))[(unsigned long long)rowsIn->unk06];
+    Struct_140b8d310_row* row = (Struct_140b8d310_row*)&((Struct_140b8d310_unk30_el*)(&rowsIn->contactPoints))[(unsigned long long)rowsIn->contactCapacity];
     unsigned long long stride = rowsIn->stride;
-    int last = (int)rowsIn->unk04 - 1;
+    int last = (int)rowsIn->contactCount - 1;
     int i = last;
 
     if (i >= 0) {
         do {
             JobRec job;
-            if (row->unk13 & 1) {
+            if (row->flags & 1) {
                 float separatingVelocity = hkpContactPoint_GetSeparatingVelocity(obj0, obj1, (char*)&solverQuery->bodyA->scratch3, (char*)&solverQuery->bodyB->scratch3, (char*)vec);
                 job.owner = (char*)owner;
                 job.a4 = level;
@@ -163,7 +163,7 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* contactData /* sr
                 job.isLast = (i == last);
                 job.resPtr = &separatingVelocity;
                 job.res2 = 0;
-                job.rowExt = (char*)((Struct_140b8d310_row_2*)row)->unk20;
+                job.rowExt = (char*)((Struct_140b8d310_row_2*)row)->extension;
                 job.ctx0 = ctx0;
                 job.ctx1 = ctx1;
                 job.type = 2;
@@ -179,11 +179,11 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* contactData /* sr
                 job.type = 1;
                 if (obj1->unk298 != 0)
                     hkpEntityCallbackUtil_fireContactPointCallbackInternal((char*)obj1, &job);
-                if (i < last && prev->unk12)
-                    row->unk13 &= 0xFD;
+                if (i < last && prev->maxImpulseCode)
+                    row->flags &= 0xFD;
 
                 bool zero = false;
-                if (row->unk13 & 8) {
+                if (row->flags & 8) {
                     zero = true;
                 } else {
                     char* st = (char*)owner->constraint.constraintModifiers;
@@ -192,19 +192,19 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* contactData /* sr
                 }
                 if (zero) {
                     *(unsigned long long*)row = 0;
-                    row->unk18 = 0;
+                    row->targetVelocity = 0;
                 } else {
-                    float velScale = (float)(int)row->unk11 * 0.0078125f;
-                    float thr = -((Struct_140b8d310_dynamicsInfo*)world->collisionInput->dynamicsInfo)->unk70;
+                    float velScale = (float)(int)row->restitution * 0.0078125f;
+                    float thr = -((Struct_140b8d310_dynamicsInfo*)world->collisionInput->dynamicsInfo)->velocityThreshold;
                     if (separatingVelocity >= thr || !(velScale > 0.30000001f)) {
                         float sum = obj1->unk22C + obj0->unk22C;
                         *(float*)row = ((1.0f / (sum + 1.0e-10f)) * -0.2f) * separatingVelocity * (velScale + 1.0f);
                         float biasTerm = ((velScale * separatingVelocity) * solverQuery->substepDeltaTime) * -1.3f;
                         row->biasTerm = biasTerm;
                         if (velScale > 0.0f)
-                            *(float*)&row->unk18 = biasTerm + vec->unk1C;
+                            *(float*)&row->targetVelocity = biasTerm + vec->distance;
                         else
-                            *(float*)&row->unk18 = 0.0f;
+                            *(float*)&row->targetVelocity = 0.0f;
                     } else {
                         QueryRec q;
                         q.f1 = velScale;
@@ -212,7 +212,7 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* contactData /* sr
                         q.z = 0;
                         q.f0 = str_Empty_11[row->unk10];
                         q.f2 = 3.40282e38f;
-                        unsigned char b12 = row->unk12;
+                        unsigned char b12 = row->maxImpulseCode;
                         if (b12)
                             q.f2 = str_Empty_11[b12];
                         char out[16];
@@ -227,10 +227,10 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* contactData /* sr
                             hkpWorldCallbackUtil_fireContactImpulseLimitBreached(world, &ev, 1);
                         }
                         *(int*)row = 0;
-                        row->unk18 = 0;
+                        row->targetVelocity = 0;
                     }
                 }
-                row->unk13 &= 0xFE;
+                row->flags &= 0xFE;
             } else if (hasFlag) {
                 job.type = 2;
                 job.a4 = level;
@@ -244,7 +244,7 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* contactData /* sr
                 job.flag = 1;
                 job.resPtr = 0;
                 job.res2 = 0;
-                job.rowExt = (char*)((Struct_140b8d310_row_2*)row)->unk20;
+                job.rowExt = (char*)((Struct_140b8d310_row_2*)row)->extension;
                 job.ctx0 = ctx0;
                 job.ctx1 = ctx1;
                 hkpWorldCallbackUtil_fireContactPointCallback(world, &job);
@@ -254,8 +254,8 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* contactData /* sr
                 job.type = 1;
                 if (obj1->unk298 != 0)
                     hkpEntityCallbackUtil_fireContactPointCallbackInternal((char*)obj1, &job);
-                if (i < last && prev->unk12)
-                    row->unk13 &= 0xFD;
+                if (i < last && prev->maxImpulseCode)
+                    row->flags &= 0xFD;
             }
             prev = (Struct_140b8d310_prev*)row;
             ++vec;

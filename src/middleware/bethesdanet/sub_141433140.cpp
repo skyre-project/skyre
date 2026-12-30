@@ -9,7 +9,7 @@ namespace {
 // Struct_141433140_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141433140_v20 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char deleter[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141433140_v20) == 0x10, "Struct_141433140_v20 layout");
 }
@@ -18,19 +18,19 @@ namespace {
 // Struct_141433140_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141433140_a1 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11;  // 11
+    unsigned char isNotified;  // 11  src: GUESS (low)
     unsigned char _pad_12[0xE];
     void* firstStep;                        // 20  src: GUESS (low)
     void* currentStep;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x100];         // 40  src: SHAPE (embedded object: address only)
+    unsigned char stepCount[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineSteps[0x100];         // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk140[0x18];         // 140  src: SHAPE (embedded object: address only)
-    unsigned char unk158[0x38];         // 158  src: SHAPE (embedded object: address only)
-    unsigned char unk190[0x8];          // 190  src: SHAPE (embedded object: address only)
-    unsigned char unk198[0x10];         // 198  src: SHAPE (embedded object: address only)
-    unsigned char unk1A8[0x8];          // 1A8  src: SHAPE (embedded object: address only)
-    unsigned char unk1B0;               // 1B0
+    unsigned char userSession[0x38];         // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];          // 190  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingTask[0x10];         // 198  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char stateTable[0x8];          // 1A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isCancelled;               // 1B0  src: GUESS (low)
     unsigned char _pad_1B1[0x7];
 };
 static_assert(sizeof(Struct_141433140_a1) == 0x1B8, "Struct_141433140_a1 layout");
@@ -55,7 +55,7 @@ namespace {
 struct Struct_141433140_v8 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10;                // 10
+    unsigned char isStarted;                // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141433140_v8) == 0x11, "Struct_141433140_v8 layout");
 }
@@ -116,10 +116,10 @@ struct ScopedTaskPtr {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141433140(Struct_141433140_a1* self /* src: GUESS (medium) */) {
     {
-        SRWLockGuard guard((void*)&self->unk190);
-        if (self->unk1B0 != 0) {
-            if (self->unk11 == 0) {
-                char prev = _InterlockedExchange8((volatile char*)&self->unk11, 1);
+        SRWLockGuard guard((void*)&self->lock);
+        if (self->isCancelled != 0) {
+            if (self->isNotified == 0) {
+                char prev = _InterlockedExchange8((volatile char*)&self->isNotified, 1);
                 if (!prev) {
                     (*(void (**)(uintptr_t))(*(uintptr_t*)self + 0x20))((uintptr_t)self);
                 }
@@ -134,21 +134,21 @@ extern "C" void sub_141433140(Struct_141433140_a1* self /* src: GUESS (medium) *
     uintptr_t* firstSlot = firstStep;
     uintptr_t* lastSlot;
     if (firstStep == currentStep) {
-        firstSlot = (uintptr_t*)&self->unk40;
-        lastSlot = (uintptr_t*)((uintptr_t)self + ((*(uintptr_t*)&self->unk38 + 4) << 4));
+        firstSlot = (uintptr_t*)&self->inlineSteps;
+        lastSlot = (uintptr_t*)((uintptr_t)self + ((*(uintptr_t*)&self->stepCount + 4) << 4));
     } else {
-        lastSlot = (uintptr_t*)((char*)firstStep + (*(uintptr_t*)&self->unk38 << 4));
+        lastSlot = (uintptr_t*)((char*)firstStep + (*(uintptr_t*)&self->stepCount << 4));
     }
 
     if (firstSlot != lastSlot) {
         if (firstStep == currentStep) {
-            firstStep = (uintptr_t*)&self->unk40;
+            firstStep = (uintptr_t*)&self->inlineSteps;
         }
         Struct_141433140_v8* step = (Struct_141433140_v8*)*firstStep;
         if (!(*(uint8_t (**)(uintptr_t))(*(uintptr_t*)step + 0x30))((uintptr_t)step)) {
-            if (step->unk10 == 0) {
+            if (step->isStarted == 0) {
                 (*(void (**)(uintptr_t))(*(uintptr_t*)step + 0x10))((uintptr_t)step);
-                _InterlockedExchange8((volatile char*)&step->unk10, 1);
+                _InterlockedExchange8((volatile char*)&step->isStarted, 1);
             }
             (*(void (**)(uintptr_t))(*(uintptr_t*)step + 0x18))((uintptr_t)step);
         }
@@ -160,11 +160,11 @@ extern "C" void sub_141433140(Struct_141433140_a1* self /* src: GUESS (medium) *
 
     (*(void (**)(uintptr_t))(*(uintptr_t*)self + 0x38))((uintptr_t)self);
     uintptr_t stepList = (*(uintptr_t (**)(uintptr_t))(*(uintptr_t*)self + 0x40))((uintptr_t)self);
-    uintptr_t currentIndex = *(uintptr_t*)&self->unk38;
+    uintptr_t currentIndex = *(uintptr_t*)&self->stepCount;
     uintptr_t v9_res = (*(uintptr_t (**)(uintptr_t))(*(uintptr_t*)stepList + 0x28))(stepList);
     if (v9_res + currentIndex == 0) {
         SharedPair sp;
-        bnet_unknown_GetShared(&self->unk158, &sp);
+        bnet_unknown_GetShared(&self->userSession, &sp);
         uintptr_t ptr = sp.ptr;
         RefBlock* rep = sp.rep;
         if (rep) {
@@ -178,7 +178,7 @@ extern "C" void sub_141433140(Struct_141433140_a1* self /* src: GUESS (medium) *
 
         if (!ptr) {
             *(uint64_t*)(*(uintptr_t*)((uintptr_t)self + 0x198) + 0x90) = 0x3000000000003ULL;
-        } else if (self->unk1B0 != 0) {
+        } else if (self->isCancelled != 0) {
             *(uint64_t*)(*(uintptr_t*)((uintptr_t)self + 0x198) + 0x90) = 0x200000000000BULL;
         }
 
@@ -188,7 +188,7 @@ extern "C" void sub_141433140(Struct_141433140_a1* self /* src: GUESS (medium) *
         *(uintptr_t*)((uintptr_t)self + 0x198) = 0;
 
         ScopedTaskPtr task(pendingTask, &bnet_DeleteObject_09e30);
-        Struct_1412dd9e0* stateTable = (Struct_1412dd9e0*)*(uintptr_t*)&self->unk1A8;
+        Struct_1412dd9e0* stateTable = (Struct_1412dd9e0*)*(uintptr_t*)&self->stateTable;
         if (stateTable) {
             void* cs1 = &(*(unsigned char*)&stateTable->unk10);
             ((LockFn)bnet_CriticalSection_Lock)(cs1);
@@ -203,7 +203,7 @@ extern "C" void sub_141433140(Struct_141433140_a1* self /* src: GUESS (medium) *
                 std_vector_Emplace_reallocate_dbc10(vec, (char*)v20, (unsigned long long*)&task);
             } else {
                 *(uintptr_t*)v20 = task.ptr;
-                *(DeleterFn*)&v20->unk08 = task.deleter;
+                *(DeleterFn*)&v20->deleter = task.deleter;
                 task.ptr = 0;
                 task.deleter = nullptr;
                 vec[1] += 0x10;

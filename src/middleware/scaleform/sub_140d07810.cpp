@@ -10,8 +10,8 @@ namespace {
 // Struct_140d07810_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d07810_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char resourceSet[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d07810_self) == 0x48, "Struct_140d07810_self layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d07810_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d07810_out {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long resource;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d07810_out) == 0x10, "Struct_140d07810_out layout");
 }
@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_140d07810_out) == 0x10, "Struct_140d07810_out layout
 namespace {
 // Struct_140d07810_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d07810_e {
-    int unk00;  // 00
+    int nodeType;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long resource;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d07810_e) == 0x10, "Struct_140d07810_e layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d07810_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d07810_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d07810_obj) == 0xC, "Struct_140d07810_obj layout");
 }
@@ -47,8 +47,8 @@ static_assert(sizeof(Struct_140d07810_obj) == 0xC, "Struct_140d07810_obj layout"
 namespace {
 // Struct_140d07810_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d07810_key {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long keyInterface;                    // 00  src: GUESS (medium)
+    long long keyData;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d07810_key) == 0x10, "Struct_140d07810_key layout");
 }
@@ -57,16 +57,16 @@ namespace {
 // Struct_140d07810_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d07810_p {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* weakLib;                        // 10  src: GUESS (medium)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
     long long unk20;                    // 20
-    void* unk28;                        // 28
-    long long unk30;                    // 30
+    void* keyInterface;                        // 28  src: GUESS (medium)
+    long long keyData;                    // 30  src: GUESS (medium)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char loadEvent[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d07810_p) == 0x48, "Struct_140d07810_p layout");
 }
@@ -90,28 +90,28 @@ struct LocalRec {
 }
 extern "C" unsigned sub_140d07810(Struct_140d07810_self* self, Struct_140d07810_out* out, Struct_140d07810_key* key) {
     unsigned ret;
-    EnterCriticalSection(&self->unk18);
-    Struct_140d07810_e* e = (Struct_140d07810_e*)GHashSet_GFxResourceWeakLib_ResourceNode_GetAlt(&self->unk40, key);
+    EnterCriticalSection(&self->lock);
+    Struct_140d07810_e* e = (Struct_140d07810_e*)GHashSet_GFxResourceWeakLib_ResourceNode_GetAlt(&self->resourceSet, key);
     if (e) {
-        Struct_140d07810_obj* obj = (Struct_140d07810_obj*)e->unk08;
-        if (e->unk00 != 0) {
-            out->unk08 = (long long)obj;
+        Struct_140d07810_obj* obj = (Struct_140d07810_obj*)e->resource;
+        if (e->nodeType != 0) {
+            out->resource = (long long)obj;
             *(int*)out = 2;
             RefCountImpl_AddRef(obj);
             ret = *(int*)out;
             goto done;
         }
-        int c = obj->unk08;
+        int c = obj->refCount;
         while (c != 0) {
-            if (_InterlockedCompareExchange((long*)&obj->unk08, c + 1, c) == c) {
+            if (_InterlockedCompareExchange((long*)&obj->refCount, c + 1, c) == c) {
                 ret = 1;
-                out->unk08 = e->unk08;
+                out->resource = e->resource;
                 *(int*)out = 1;
                 goto done;
             }
-            c = obj->unk08;
+            c = obj->refCount;
         }
-        GHashSetBase_RemoveAlt(&self->unk40, key);
+        GHashSetBase_RemoveAlt(&self->resourceSet, key);
     }
     {
         Struct_140d07810_p* p = (Struct_140d07810_p*)(char*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x98, 0);
@@ -120,33 +120,33 @@ extern "C" unsigned sub_140d07810(Struct_140d07810_self* self, Struct_140d07810_
         } else {
             p->unk00 = vtbl_1418ef390;
             p->unk00 = vtbl_141a27a08;
-            p->unk08 = 1;
-            p->unk10 = 0;
-            p->unk28 = 0;
-            p->unk30 = 0;
+            p->refCount = 1;
+            p->weakLib = 0;
+            p->keyInterface = 0;
+            p->keyData = 0;
             GString_ctor_fc9d0(&p->unk38);
-            GEvent_ctor(&p->unk40, 0, 0);
+            GEvent_ctor(&p->loadEvent, 0, 0);
             if (self) RefCountImpl_AddRef(self);
-            if (p->unk10) RefCountImpl_Release(p->unk10);
-            p->unk10 = self;
+            if (p->weakLib) RefCountImpl_Release(p->weakLib);
+            p->weakLib = self;
             p->unk18 = 0;
             p->unk20 = 0;
-            void** k = (void**)key->unk00;
-            if (k) (*(void (**)(void*, long long))(*(char**)k + 8))(k, key->unk08);
-            void** o = (void**)p->unk28;
-            if (o) (*(void (**)(void*, long long))(*(char**)o + 0x10))(o, p->unk30);
-            *(long long*)&p->unk28 = key->unk00;
-            p->unk30 = key->unk08;
+            void** k = (void**)key->keyInterface;
+            if (k) (*(void (**)(void*, long long))(*(char**)k + 8))(k, key->keyData);
+            void** o = (void**)p->keyInterface;
+            if (o) (*(void (**)(void*, long long))(*(char**)o + 0x10))(o, p->keyData);
+            *(long long*)&p->keyInterface = key->keyInterface;
+            p->keyData = key->keyData;
             LocalRec lr;
             lr.st = 1;
             lr.p = p;
-            GHashSet_GFxResourceWeakLib_ResourceNode_Add(&self->unk40, &self->unk40, &lr);
+            GHashSet_GFxResourceWeakLib_ResourceNode_Add(&self->resourceSet, &self->resourceSet, &lr);
             ret = 3;
-            *(char**)&out->unk08 = (char*)p;
+            *(char**)&out->resource = (char*)p;
             *(int*)out = 3;
         }
     }
 done:
-    LeaveCriticalSection(&self->unk18);
+    LeaveCriticalSection(&self->lock);
     return ret;
 }

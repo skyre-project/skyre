@@ -22,7 +22,7 @@ namespace {
 // Struct_140d12240_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d12240_v18 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d12240_v18) == 0x18, "Struct_140d12240_v18 layout");
 }
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_140d12240_v18) == 0x18, "Struct_140d12240_v18 layout
 namespace {
 // Struct_140d12240_v9_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d12240_v9_el {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    unsigned long long unk10;           // 10
+    unsigned char entry[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long nextInChain;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
 };
 static_assert(sizeof(Struct_140d12240_v9_el) == 0x30, "Struct_140d12240_v9_el layout");
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d12240_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d12240_v9 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d12240_v9) == 0x10, "Struct_140d12240_v9 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140d12240_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d12240_v7 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lowercaseName;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d12240_v7) == 0x10, "Struct_140d12240_v7 layout");
 }
@@ -67,8 +67,8 @@ static_assert(sizeof(Struct_140d12240_a2_unk00) == 0x348, "Struct_140d12240_a2_u
 namespace {
 // Struct_140d12240_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d12240_a2 {
-    Struct_140d12240_a2_unk00* unk00;   // 00
-    char unk08;                         // 08
+    Struct_140d12240_a2_unk00* globalContext;   // 00  src: GUESS (medium)
+    char swfVersion;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140d12240_a2) == 0x10, "Struct_140d12240_a2 layout");
@@ -85,12 +85,12 @@ extern "C" void GHashsetNodeEntry_GHashNode_GASString_GASMember_Clear(Struct_140
 extern "C" char sub_140d12240(GASObject* self, Struct_140d12240_a2* stringContext, unsigned long long* name) {
     Struct_140d12190* unk18 = (Struct_140d12190*)&self->unk18;
     long long index;
-    if ((unsigned char)stringContext->unk08 > 6) {
+    if ((unsigned char)stringContext->swfVersion > 6) {
         index = GHashSetBase_GHashNode_GASString_GASMember_findIndex(unk18, name);
     } else {
         Struct_140d12240_v7* nameNode = (Struct_140d12240_v7*)*name;
         unsigned long long* namePtr = name;
-        if (!nameNode->unk08)
+        if (!nameNode->lowercaseName)
             GASString_ResolveLowercase_Impl((unsigned long long*)nameNode);
         index = GHashSetBase_GHashNode_GASString_GASMember_findIndex_NoCase(unk18, &namePtr);
     }
@@ -108,12 +108,12 @@ extern "C" char sub_140d12240(GASObject* self, Struct_140d12240_a2* stringContex
     if (!tableData || (long long)hi > (long long)tableData->unk08 ||
         (((Struct_140d12190_unk00_el*)tableData)[hi].unk21 & 2) != 0)
         return 0;
-    if (*name == stringContext->unk00->unk340)
+    if (*name == stringContext->globalContext->unk340)
         sub_140d2b1f0((char*)stringContext);
     Struct_140d12240_v9* unk00 = (Struct_140d12240_v9*)unk18->unk00;
     if (unk00) {
         Struct_140d10e80* searchedNode = (Struct_140d10e80*)*name;
-        unsigned long long unk08 = unk00->unk08;
+        unsigned long long unk08 = unk00->sizeMask;
         unsigned long long slotIndex = (unsigned int)unk08 & searchedNode->unk14;
         Struct_140d12190* unk10 = (Struct_140d12190*)&((Struct_140d12190_unk00_el*)unk00)[slotIndex].unk10[0];
         if ((unsigned long long)unk10->unk00 != 0xFFFFFFFFFFFFFFFEULL &&
@@ -134,13 +134,13 @@ extern "C" char sub_140d12240(GASObject* self, Struct_140d12240_a2* stringContex
             unsigned long long nextIndex = (unsigned long long)unk10->unk00;
             if (naturalIndex == slotIndex) {
                 if (nextIndex != 0xFFFFFFFFFFFFFFFFULL) {
-                    Struct_140d12240_v18* nextEntry = (Struct_140d12240_v18*)((Struct_140d12240_v9_el*)unk00)[nextIndex].unk00;
+                    Struct_140d12240_v18* nextEntry = (Struct_140d12240_v18*)((Struct_140d12240_v9_el*)unk00)[nextIndex].entry;
                     GHashsetNodeEntry_GHashNode_GASString_GASMember_Clear(unk10);
-                    GHashNode_GASString_GASMember_GHashNode_Copy(unk10, (void**)&nextEntry->unk10);
-                    unk10 = (Struct_140d12190*)&nextEntry->unk10;
+                    GHashNode_GASString_GASMember_GHashNode_Copy(unk10, (void**)&nextEntry->entry);
+                    unk10 = (Struct_140d12190*)&nextEntry->entry;
                 }
             } else {
-                ((Struct_140d12240_v9_el*)unk00)[previousIndex].unk10 = nextIndex;
+                ((Struct_140d12240_v9_el*)unk00)[previousIndex].nextInChain = nextIndex;
             }
             GHashsetNodeEntry_GHashNode_GASString_GASMember_Clear(unk10);
             --*(unsigned long long*)unk18->unk00;

@@ -10,11 +10,11 @@ namespace {
 // Struct_1405f9920_mem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9920_mem {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    int requestId;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* name;                        // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
     int requestKind;  // 28  src: GUESS (low)
@@ -24,7 +24,7 @@ struct Struct_1405f9920_mem {
     void* unk38;                        // 38
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x1];  // 48 only its address is used: extent unknown
+    unsigned char collection[0x1];  // 48 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9920_mem) == 0x50, "Struct_1405f9920_mem layout");
 }
@@ -32,9 +32,9 @@ static_assert(sizeof(Struct_1405f9920_mem) == 0x50, "Struct_1405f9920_mem layout
 namespace {
 // Struct_1405f9920_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9920_request {
-    int unk00;  // 00
+    int requestId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1405f9920_request) == 0x28, "Struct_1405f9920_reques
 namespace {
 struct Struct_1405f9920_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only; the request queue)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only; the request queue); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9920_self) == 0x50, "Struct_1405f9920_self layout");
 // Opaque_1405f9920_src: an object the code only passes on, never accesses (copied into the response at +0x48); src: SHAPE (opaque placeholder, class not known)
@@ -90,31 +90,31 @@ extern "C" void sub_1405f9920(Struct_1405f9920_self* self /* src: GUESS (medium)
                               Opaque_1405f9920_src* src /* src: GUESS (low) */) {
     const char* defaultStr = str_Empty_19;  // src: GUESS (low)
     const char* str = str_Empty_19;  // src: GUESS (medium)
-    if (request->unk08)
-        str = (char*)request->unk08;
+    if (request->name)
+        str = (char*)request->name;
     // One-time init guard for the allocator.
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1405f9920_mem* mem = (Struct_1405f9920_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1e0, 0, 0);  // src: GUESS (medium)
     Struct_1405f9920_mem* obj;  // src: GUESS (medium)
     if (mem) {
-        mem->unk08 = 1;
-        mem->unk0C = 1;
+        mem->useCount = 1;
+        mem->weakCount = 1;
         mem->unk00 = std_Ref_count_obj_BNETRequester_CollectionRequestResponse_vftable;
-        mem->unk10 = request->unk00;
-        mem->unk18 = 0;
+        mem->requestId = request->requestId;
+        mem->name = 0;
         mem->unk20 = 0;
-        BSString_Set_0d710(&mem->unk18, str, 0);
+        BSString_Set_0d710(&mem->name, str, 0);
         mem->requestKind = requestKind;
         mem->unk38 = 0;
         mem->unk40 = 0;
-        BSPlatform_BSUserContentCollection_ctor((char*)&mem->unk48, (char*)src);
+        BSPlatform_BSUserContentCollection_ctor((char*)&mem->collection, (char*)src);
         obj = mem;
     } else {
         obj = 0;
     }
     Holder h = {(char*)obj};  // src: GUESS (low)
-    int* ref = &obj->unk10;  // src: GUESS (low)
+    int* ref = &obj->requestId;  // src: GUESS (low)
     obj->unk30 = request->unk18;
     obj->unk34 = request->unk1C;
     if (request->defaultStr)
@@ -124,10 +124,10 @@ extern "C" void sub_1405f9920(Struct_1405f9920_self* self /* src: GUESS (medium)
     pair.a = 0;
     pair.b = 0;
     if (obj) {
-        _InterlockedIncrement((volatile long*)&obj->unk08);
-        ref = &obj->unk10;
+        _InterlockedIncrement((volatile long*)&obj->useCount);
+        ref = &obj->requestId;
     }
     pair.a = ref;
     pair.b = obj;
-    BNETRequester_QueueResponse(self->unk48, &pair);
+    BNETRequester_QueueResponse(self->responseQueue, &pair);
 }

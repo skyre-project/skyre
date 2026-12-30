@@ -10,8 +10,8 @@ namespace {
 // Struct_140c082c0_nodes_el_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c082c0_nodes_el_b {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short minXIndex;               // 08  src: GUESS (medium)
+    unsigned short maxXIndex;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0xC];          // 0C
 };
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140c082c0_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c082c0_src {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char aabbMax[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140c082c0_p0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c082c0_p0 {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short nodeIndex;  // 02  src: GUESS (medium)
 };
 }
 
@@ -36,14 +36,14 @@ namespace {
 // Struct_140c082c0_p0_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c082c0_p0_b {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short nodeIndex;  // 02  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140c082c0_ax1Base_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140c082c0_ax1Base_el {
-    unsigned char unk00[0x4];  // 00
+    unsigned char endPoint[0x4];  // 00  src: GUESS (medium)
 };
 }
 
@@ -51,8 +51,8 @@ namespace {
 // Struct_140c082c0_nodes_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140c082c0_nodes_el {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short minXIndex;               // 08  src: GUESS (medium)
+    unsigned short maxXIndex;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0xC];          // 0C
 };
 }
@@ -60,8 +60,8 @@ struct Struct_140c082c0_nodes_el {
 namespace {
 // Struct_140c082c0_sortedNew_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c082c0_sortedNew_el {
-    unsigned char unk00[0x8];           // 00
-    unsigned short unk08;               // 08
+    unsigned char bounds[0x8];           // 00  src: GUESS (low)
+    unsigned short minXIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0xE];          // 0A
 };
 }
@@ -69,8 +69,8 @@ struct Struct_140c082c0_sortedNew_el {
 namespace {
 // Struct_140c082c0_sortedHits_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c082c0_sortedHits_el {
-    unsigned char unk00[0x8];           // 00
-    unsigned short unk08;               // 08
+    unsigned char bounds[0x8];           // 00  src: GUESS (low)
+    unsigned short minXIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0xE];          // 0A
 };
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_140c082c0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c082c0_p_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char nextEndPoint[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c082c0_p_2) == 0x8, "Struct_140c082c0_p_2 layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_140c082c0_np_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c082c0_np_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x18];          // 0C  src: SHAPE (embedded object: address only)
+    unsigned char thirdHandleFlags[0x18];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c082c0_np_2) == 0x28, "Struct_140c082c0_np_2 layout");
@@ -98,7 +98,7 @@ namespace {
 // Struct_140c082c0_ax1Base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c082c0_ax1Base {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char firstEndPoint[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c082c0_ax1Base) == 0x8, "Struct_140c082c0_ax1Base layout");
 }
@@ -107,7 +107,7 @@ namespace {
 // Struct_140c082c0_ax2Base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c082c0_ax2Base {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char firstEndPoint[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c082c0_ax2Base) == 0x8, "Struct_140c082c0_ax2Base layout");
 }
@@ -115,10 +115,10 @@ static_assert(sizeof(Struct_140c082c0_ax2Base) == 0x8, "Struct_140c082c0_ax2Base
 namespace {
 // Struct_140c082c0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c082c0_data_el {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
-    unsigned short unk08;               // 08
+    unsigned char bounds[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned short minXIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    void* unk10;  // 10
+    void* handleRef;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c082c0_data_el) == 0x18, "Struct_140c082c0_data_el layout");
 }
@@ -127,15 +127,15 @@ namespace {
 // Struct_140c082c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c082c0_a1 {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
-    int unkB8;                          // B8
+    unsigned char nodes[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int nodeCount;                          // B8  src: GUESS (medium)
     unsigned char _pad_BC[0x4];
-    unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x10];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x10];          // E0  src: SHAPE (embedded object: address only)
-    int unkF0;                          // F0
-    int unkF4;                          // F4
-    char* unkF8;                        // F8
+    unsigned char axisX[0x10];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char axisY[0x10];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char axisZ[0x10];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int markerCount;                          // F0  src: GUESS (medium)
+    int markerCountLog;                          // F4  src: GUESS (low)
+    char* markers;                        // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c082c0_a1) == 0x100, "Struct_140c082c0_a1 layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_140c082c0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c082c0_data {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char firstEndPoint[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c082c0_data) == 0x8, "Struct_140c082c0_data layout");
 }
@@ -153,9 +153,9 @@ namespace {
 // Struct_140c082c0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c082c0_p {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short nodeIndex;  // 02  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned short unk08;  // 08
+    unsigned short minXIndex;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c082c0_p) == 0xA, "Struct_140c082c0_p layout");
 }
@@ -164,7 +164,7 @@ namespace {
 // Struct_140c082c0_data_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c082c0_data_2 {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x4];  // 34  src: SHAPE (embedded object: address only)
+    unsigned char groupAnchor[0x4];  // 34  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c082c0_data_2) == 0x38, "Struct_140c082c0_data_2 layout");
 }
@@ -173,8 +173,8 @@ namespace {
 // Struct_140c082c0_np: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140c082c0_np {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int minYz;                 // 14  src: GUESS (medium)
+    unsigned int maxYz;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x44];
 };
 static_assert(sizeof(Struct_140c082c0_np) == 0x60, "Struct_140c082c0_np layout");
@@ -184,7 +184,7 @@ namespace {
 // Struct_140c082c0_axIter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c082c0_axIter {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextAxis[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c082c0_axIter) == 0x18, "Struct_140c082c0_axIter layout");
 }
@@ -193,7 +193,7 @@ namespace {
 // Struct_140c082c0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c082c0_dst {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long handleRef;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c082c0_dst) == 0x18, "Struct_140c082c0_dst layout");
 }
@@ -201,7 +201,7 @@ static_assert(sizeof(Struct_140c082c0_dst) == 0x18, "Struct_140c082c0_dst layout
 namespace {
 // Struct_140c082c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c082c0_a2 {
-    void* unk00;                        // 00
+    void* handles;                        // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -212,8 +212,8 @@ namespace {
 // Struct_140c082c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c082c0_elem {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
+    unsigned short maxYIndex;               // 04  src: GUESS (low)
+    unsigned short maxZIndex;               // 06  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c082c0_elem) == 0x8, "Struct_140c082c0_elem layout");
 }
@@ -223,8 +223,8 @@ namespace {
 struct Struct_140c082c0_entry {
     unsigned short refId;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x6];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* nodeIds;                        // 08  src: GUESS (medium)
+    int nodeIdCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140c082c0_entry) == 0x18, "Struct_140c082c0_entry layout");
@@ -277,7 +277,7 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
         return;
 
     int count = a2->count;
-    int oldSize = ((Struct_140c082c0_a1*)a1)->unkB8;
+    int oldSize = ((Struct_140c082c0_a1*)a1)->nodeCount;
     int count2 = count * 2;
     int hitCount = 0;
 
@@ -323,7 +323,7 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
         hitCount = hitArr.size;
     }
 
-    ArrData* mainArr = (ArrData*)((Struct_140c082c0_a1*)a1)->unkB0;
+    ArrData* mainArr = (ArrData*)((Struct_140c082c0_a1*)a1)->nodes;
     int req = mainArr->size + count;
     int curCap = mainArr->capAndFlags & 0x3FFFFFFF;
     if (curCap < req) {
@@ -356,7 +356,7 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
         do {
             char* src = *(char**)a3;
             __m128 lo = *(__m128*)(src + off);
-            __m128 hi = *(__m128*)&((Struct_140c082c0_src*)((char*)src + off))->unk10[0];
+            __m128 hi = *(__m128*)&((Struct_140c082c0_src*)((char*)src + off))->aabbMax[0];
             minB = _mm_min_ps(minB, lo);
             maxB = _mm_max_ps(maxB, hi);
 
@@ -376,8 +376,8 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
             uint32_t qMaxY = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(iMax, 4)) >> 7) | 1;
             uint32_t qMaxZ = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(iMax, 8)) >> 7) | 1;
 
-            int* objPtr = ((int**)a2->unk00)[idx - oldSize];  // handles[i]
-            *(int**)&((Struct_140c082c0_data_el*)mainArr->data)[(int64_t)idx].unk10 = objPtr;
+            int* objPtr = ((int**)a2->handles)[idx - oldSize];  // handles[i]
+            *(int**)&((Struct_140c082c0_data_el*)mainArr->data)[(int64_t)idx].handleRef = objPtr;
             *objPtr = idx;
 
             p0[-2] = (uint16_t)qMinX;
@@ -388,11 +388,11 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
             *(uint16_t*)((char*)p0 + d1 - 4) = (uint16_t)qMinY;
             *(uint16_t*)((char*)p0 + d1) = (uint16_t)qMaxY;
             *(uint16_t*)((char*)p0 + d1 - 2) = (uint16_t)idx;
-            *(uint16_t*)&((Struct_140c082c0_p0*)((char*)p0 + d1))->unk02 = (uint16_t)idx;
+            *(uint16_t*)&((Struct_140c082c0_p0*)((char*)p0 + d1))->nodeIndex = (uint16_t)idx;
 
             *(uint16_t*)((char*)p0 + d2 - 4) = (uint16_t)qMinZ;
             *(uint16_t*)((char*)p0 + d2 - 2) = (uint16_t)idx;
-            *(uint16_t*)&((Struct_140c082c0_p0_b*)((char*)p0 + d2))->unk02 = (uint16_t)idx;
+            *(uint16_t*)&((Struct_140c082c0_p0_b*)((char*)p0 + d2))->nodeIndex = (uint16_t)idx;
             idx++;
             *(uint16_t*)((char*)p0 + d2) = (uint16_t)qMaxZ;
 
@@ -404,7 +404,7 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
     }
 
     mainArr->size = oldSize;
-    int curSize = ((Struct_140c082c0_a1*)a1)->unkB8;
+    int curSize = ((Struct_140c082c0_a1*)a1)->nodeCount;
     int bitWords = (curSize >> 5) + 8;
     uint32_t* bitmask;
     if (bitWords) {
@@ -428,10 +428,10 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
         hitCount = hitArr.size;
     }
 
-    ArrData* axis0 = (ArrData*)((Struct_140c082c0_a1*)a1)->unkC0;
+    ArrData* axis0 = (ArrData*)((Struct_140c082c0_a1*)a1)->axisX;
     __m128 bMin = _mm_add_ps(a1[5], minB);
     __m128 bMax = _mm_add_ps(a1[6], maxB);
-    uint16_t* scanPtr = (uint16_t*)((Struct_140c082c0_data*)axis0->data)->unk04;
+    uint16_t* scanPtr = (uint16_t*)((Struct_140c082c0_data*)axis0->data)->firstEndPoint;
 
     __m128i ibMin = _mm_castps_si128(_mm_add_ps(_mm_max_ps(_mm_min_ps(_mm_mul_ps(bMin, a1[7]), hkp3AxisSweep_MaxVal), zero), addC));
     __m128i ibMax = _mm_castps_si128(_mm_add_ps(_mm_max_ps(_mm_min_ps(_mm_mul_ps(bMax, a1[7]), hkp3AxisSweep_MaxVal), zero), addC));
@@ -444,31 +444,31 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
     uint32_t bMaxY = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(ibMax, 4)) >> 7) | 1;
     uint32_t bMaxZ = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(ibMax, 8)) >> 7) | 1;
 
-    if (((Struct_140c082c0_a1*)a1)->unkF0 != 0) {
-        int shift = 16 - ((Struct_140c082c0_a1*)a1)->unkF4;
+    if (((Struct_140c082c0_a1*)a1)->markerCount != 0) {
+        int shift = 16 - ((Struct_140c082c0_a1*)a1)->markerCountLog;
         int cell = (int)bMinX >> shift;
         if (cell > 0) {
-            char* grid = ((Struct_140c082c0_a1*)a1)->unkF8;
+            char* grid = ((Struct_140c082c0_a1*)a1)->markers;
             Struct_140c082c0_entry* entry = &((Struct_140c082c0_entry*)grid)[(int64_t)(cell - 1)];
             int id0 = entry->refId;
             bitmask[id0 >> 5] ^= 1u << (id0 & 0x1F);
-            int n = entry->unk10 - 1;
-            for (uint16_t* p = (uint16_t*)entry->unk08; n >= 0; --n) {
+            int n = entry->nodeIdCount - 1;
+            for (uint16_t* p = (uint16_t*)entry->nodeIds; n >= 0; --n) {
                 int id = *p++;
                 bitmask[id >> 5] ^= 1u << (id & 0x1F);
             }
             uint16_t refId = entry->refId;
             char* nodes = (char*)mainArr->data;
             char* axData = (char*)axis0->data;
-            char* endP = (char*)&((Struct_140c082c0_ax1Base_el*)axData)[(size_t)*(uint16_t*)&((Struct_140c082c0_nodes_el_b*)nodes)[(size_t)refId].unk0A];
-            for (Struct_140c082c0_p* p = (Struct_140c082c0_p*)&((Struct_140c082c0_ax1Base_el*)axData)[(int64_t)((int)*(uint16_t*)&((Struct_140c082c0_nodes_el_b*)nodes)[(size_t)refId].unk08 + 1)]; (char*)p < endP; p = (Struct_140c082c0_p*)((Struct_140c082c0_p_2*)p)->unk04) {
+            char* endP = (char*)&((Struct_140c082c0_ax1Base_el*)axData)[(size_t)*(uint16_t*)&((Struct_140c082c0_nodes_el_b*)nodes)[(size_t)refId].maxXIndex];
+            for (Struct_140c082c0_p* p = (Struct_140c082c0_p*)&((Struct_140c082c0_ax1Base_el*)axData)[(int64_t)((int)*(uint16_t*)&((Struct_140c082c0_nodes_el_b*)nodes)[(size_t)refId].minXIndex + 1)]; (char*)p < endP; p = (Struct_140c082c0_p*)((Struct_140c082c0_p_2*)p)->nextEndPoint) {
                 if ((*(char*)p & 1) == 0) {
-                    int id = *(uint16_t*)&p->unk02;
+                    int id = *(uint16_t*)&p->nodeIndex;
                     bitmask[id >> 5] &= ~(1u << (id & 0x1F));
                 }
             }
             hitCount = hitArr.size;
-            scanPtr = (uint16_t*)((char*)&((unsigned int*)axis0->data)[(int64_t)((int)*(uint16_t*)&((Struct_140c082c0_nodes_el*)nodes)[(size_t)refId].unk08 + 1)]);
+            scanPtr = (uint16_t*)((char*)&((unsigned int*)axis0->data)[(int64_t)((int)*(uint16_t*)&((Struct_140c082c0_nodes_el*)nodes)[(size_t)refId].minXIndex + 1)]);
         }
     }
 
@@ -494,24 +494,24 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
         hitCount = hitArr.size;
     }
 
-    ArrData* axis1 = (ArrData*)((Struct_140c082c0_a1*)a1)->unkD0;
+    ArrData* axis1 = (ArrData*)((Struct_140c082c0_a1*)a1)->axisY;
     Struct_140c082c0_ax1Base* ax1Base = (Struct_140c082c0_ax1Base*)axis1->data;
     char* ax1End = (char*)&((Struct_140c082c0_ax1Base_el*)ax1Base)[(int64_t)axis1->size];
-    uint16_t rMinY = (uint16_t)((hkp3AxisSweep_LowerBoundEndpoint(axis1, (char*)&ax1Base->unk04, ax1End - 8, (uint16_t)bMinY) - (char*)ax1Base) >> 2);
-    uint16_t rMaxY = (uint16_t)((hkp3AxisSweep_LowerBoundEndpoint(axis1, (char*)&ax1Base->unk04, ax1End - 8, (uint16_t)bMaxY) - 4 - (char*)ax1Base) >> 2);
+    uint16_t rMinY = (uint16_t)((hkp3AxisSweep_LowerBoundEndpoint(axis1, (char*)&ax1Base->firstEndPoint, ax1End - 8, (uint16_t)bMinY) - (char*)ax1Base) >> 2);
+    uint16_t rMaxY = (uint16_t)((hkp3AxisSweep_LowerBoundEndpoint(axis1, (char*)&ax1Base->firstEndPoint, ax1End - 8, (uint16_t)bMaxY) - 4 - (char*)ax1Base) >> 2);
 
-    ArrData* axis2 = (ArrData*)((Struct_140c082c0_a1*)a1)->unkE0;
+    ArrData* axis2 = (ArrData*)((Struct_140c082c0_a1*)a1)->axisZ;
     Struct_140c082c0_ax2Base* ax2Base = (Struct_140c082c0_ax2Base*)axis2->data;
     char* ax2End = (char*)&((Struct_140c082c0_ax1Base_el*)ax2Base)[(int64_t)axis2->size];
-    uint16_t rMinZ = (uint16_t)((hkp3AxisSweep_LowerBoundEndpoint(axis2, (char*)&ax2Base->unk04, ax2End - 8, (uint16_t)bMinZ) - (char*)ax2Base) >> 2);
-    uint16_t rMaxZ = (uint16_t)((hkp3AxisSweep_LowerBoundEndpoint(axis2, (char*)&ax2Base->unk04, ax2End - 8, (uint16_t)bMaxZ) - 4 - (char*)ax2Base) >> 2);
+    uint16_t rMinZ = (uint16_t)((hkp3AxisSweep_LowerBoundEndpoint(axis2, (char*)&ax2Base->firstEndPoint, ax2End - 8, (uint16_t)bMinZ) - (char*)ax2Base) >> 2);
+    uint16_t rMaxZ = (uint16_t)((hkp3AxisSweep_LowerBoundEndpoint(axis2, (char*)&ax2Base->firstEndPoint, ax2End - 8, (uint16_t)bMaxZ) - 4 - (char*)ax2Base) >> 2);
 
     uint32_t minYZ = (uint32_t)rMinY | ((uint32_t)rMinZ << 16);
     uint32_t maxYZ = (uint32_t)rMaxY | ((uint32_t)rMaxZ << 16);
 
     uint32_t* bmCur = bitmask;
-    uint32_t* bmEnd = bitmask + ((((Struct_140c082c0_a1*)a1)->unkB8 >> 5) + 1);
-    char* nodeBlock = (char*)((Struct_140c082c0_data_2*)mainArr->data)->unk34;
+    uint32_t* bmEnd = bitmask + ((((Struct_140c082c0_a1*)a1)->nodeCount >> 5) + 1);
+    char* nodeBlock = (char*)((Struct_140c082c0_data_2*)mainArr->data)->groupAnchor;
     if (bmCur < bmEnd) {
         do {
             uint32_t bits = *bmCur;
@@ -527,12 +527,12 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
                             ((char**)hitArr.data)[hitCount] = (char*)np - 0x1C;
                             hitCount = ++hitArr.size;
                         }
-                        if ((bits & 4) && (((maxYZ - *(uint32_t*)((char*)np - 4)) | (*(uint32_t*)np - minYZ)) & 0x80008000u) == 0 && (*((char*)((Struct_140c082c0_np_2*)np)->unk0C) & 1) == 0) {
+                        if ((bits & 4) && (((maxYZ - *(uint32_t*)((char*)np - 4)) | (*(uint32_t*)np - minYZ)) & 0x80008000u) == 0 && (*((char*)((Struct_140c082c0_np_2*)np)->thirdHandleFlags) & 1) == 0) {
                             ((char**)hitArr.data)[hitCount] = (char*)np - 4;
                             hitCount = ++hitArr.size;
                         }
-                        if ((bits & 8) && (((maxYZ - *(uint32_t*)&np->unk14) | (*(uint32_t*)&np->unk18 - minYZ)) & 0x80008000u) == 0 && (*((char*)((Struct_140c082c0_np_2*)np)->unk24) & 1) == 0) {
-                            ((char**)hitArr.data)[hitCount] = (char*)&np->unk14;
+                        if ((bits & 8) && (((maxYZ - *(uint32_t*)&np->minYz) | (*(uint32_t*)&np->maxYz - minYZ)) & 0x80008000u) == 0 && (*((char*)((Struct_140c082c0_np_2*)np)->unk24) & 1) == 0) {
+                            ((char**)hitArr.data)[hitCount] = (char*)&np->minYz;
                             hitCount = ++hitArr.size;
                         }
                     }
@@ -568,21 +568,21 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
     ArrData* axIter = axis0;
     for (int k = 0; k < 3; ++k) {
         outRes[k] = (int)hkp3AxisSweep_hkpBpAxis_mergeInsert(axIter, mainData, k, bufs[k], count2);
-        axIter = (ArrData*)((Struct_140c082c0_axIter*)axIter)->unk10;
+        axIter = (ArrData*)((Struct_140c082c0_axIter*)axIter)->nextAxis;
     }
 
     hkp3AxisSweep_mergeNewEndPointsX(axis0, mainData, (unsigned)outRes[0], buf0, count2);
     hkp3AxisSweep_mergeNewEndPointsY(axis1, mainData, (unsigned)outRes[1], buf1, count2);
     hkp3AxisSweep_mergeNewEndPointsZ(axis2, mainData, (unsigned)outRes[2], buf2, count2);
 
-    int gridCnt = ((Struct_140c082c0_a1*)a1)->unkF0;
+    int gridCnt = ((Struct_140c082c0_a1*)a1)->markerCount;
     if (gridCnt > 0) {
         size_t off = 0;
         for (int i = 0; i < gridCnt; ++i, off += 0x18) {
-            uint16_t id = *(uint16_t*)(((Struct_140c082c0_a1*)a1)->unkF8 + off);
-            Struct_140c082c0_elem* elem = (Struct_140c082c0_elem*)((char*)((Struct_140c082c0_data_el*)mainArr->data)[(size_t)id].unk00);
-            elem->unk04 += (uint16_t)count2;
-            elem->unk06 += (uint16_t)count2;
+            uint16_t id = *(uint16_t*)(((Struct_140c082c0_a1*)a1)->markers + off);
+            Struct_140c082c0_elem* elem = (Struct_140c082c0_elem*)((char*)((Struct_140c082c0_data_el*)mainArr->data)[(size_t)id].bounds);
+            elem->maxYIndex += (uint16_t)count2;
+            elem->maxZIndex += (uint16_t)count2;
         }
     }
 
@@ -622,7 +622,7 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
 
     for (int i = 0; i < count; ++i) {
         keys1[i * 2 + 1] = (uint16_t)(oldSize + i);
-        keys1[i * 2] = *(uint16_t*)&((Struct_140c082c0_data_el*)mainArr->data)[(int64_t)(oldSize + i)].unk08;
+        keys1[i * 2] = *(uint16_t*)&((Struct_140c082c0_data_el*)mainArr->data)[(int64_t)(oldSize + i)].minXIndex;
     }
     keys1[count * 2] = 0xFFFF;
     keys1[(count + 1) * 2] = 0xFFFF;
@@ -631,12 +631,12 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
 
     for (int i = 0; i < count; ++i) {
         uint16_t idx = keys1[i * 2 + 1];
-        Struct_140c082c0_dst* src = (Struct_140c082c0_dst*)((Struct_140c082c0_data_el*)mainArr->data)[(size_t)idx].unk00;
+        Struct_140c082c0_dst* src = (Struct_140c082c0_dst*)((Struct_140c082c0_data_el*)mainArr->data)[(size_t)idx].bounds;
         Struct_140c082c0_dst* dst = (Struct_140c082c0_dst*)&((Struct_140c082c0_sortedNew_el*)sortedNew)[(size_t)i];
         *(__m128i*)dst = _mm_loadu_si128((const __m128i*)src);
-        *(uint64_t*)&dst->unk10 = *(uint64_t*)&src->unk10;
+        *(uint64_t*)&dst->handleRef = *(uint64_t*)&src->handleRef;
     }
-    *(uint16_t*)&((Struct_140c082c0_sortedNew_el*)sortedNew)[(int64_t)count].unk08 = 0xFFFF;
+    *(uint16_t*)&((Struct_140c082c0_sortedNew_el*)sortedNew)[(int64_t)count].minXIndex = 0xFFFF;
 
     if (keys2Cap >= 0)
         hkFree(&hkContainerTempAllocator_s_alloc, keys2, (keys2Cap & 0x3FFFFFFFu) * 4);
@@ -682,7 +682,7 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
     for (int64_t i = 0; i < hCount; ++i) {
         Struct_140c082c0_p* p = (Struct_140c082c0_p*)((char**)hitArr.data)[i];
         hKeys1[i * 2 + 1] = (uint16_t)(((char*)p - baseNodes) / 0x18);
-        hKeys1[i * 2] = *(uint16_t*)&p->unk08;
+        hKeys1[i * 2] = *(uint16_t*)&p->minXIndex;
     }
     hKeys1[hCount * 2] = 0xFFFF;
     hKeys1[(hCount + 1) * 2] = 0xFFFF;
@@ -691,12 +691,12 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
 
     for (int64_t i = 0; i < hCount; ++i) {
         uint16_t idx = hKeys1[i * 2 + 1];
-        Struct_140c082c0_dst* src = (Struct_140c082c0_dst*)((Struct_140c082c0_data_el*)mainArr->data)[(size_t)idx].unk00;
+        Struct_140c082c0_dst* src = (Struct_140c082c0_dst*)((Struct_140c082c0_data_el*)mainArr->data)[(size_t)idx].bounds;
         Struct_140c082c0_dst* dst = (Struct_140c082c0_dst*)&((Struct_140c082c0_sortedHits_el*)sortedHits)[(size_t)i];
         *(__m128i*)dst = _mm_loadu_si128((const __m128i*)src);
-        *(uint64_t*)&dst->unk10 = *(uint64_t*)&src->unk10;
+        *(uint64_t*)&dst->handleRef = *(uint64_t*)&src->handleRef;
     }
-    *(uint16_t*)&((Struct_140c082c0_sortedHits_el*)sortedHits)[(int64_t)hCount].unk08 = 0xFFFF;
+    *(uint16_t*)&((Struct_140c082c0_sortedHits_el*)sortedHits)[(int64_t)hCount].minXIndex = 0xFFFF;
 
     if (hKeys2Cap >= 0)
         hkFree(&hkContainerTempAllocator_s_alloc, hKeys2, (hKeys2Cap & 0x3FFFFFFFu) * 4);

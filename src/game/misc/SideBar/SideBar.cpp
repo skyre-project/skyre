@@ -49,8 +49,8 @@ namespace {
 struct Struct_1415fb300_bar {
     char* unk00;  // 00
     unsigned char _pad_8[0x30];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* childrenBegin;                        // 38  src: GUESS (medium)
+    void* childrenEnd;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fb300_bar) == 0x48, "Struct_1415fb300_bar layout");
 }
@@ -77,13 +77,13 @@ namespace {
 // Struct_1415fb300_text: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fb300_text {
     Struct_1415fb300_unk00* unk00;      // 00
-    char unk08;                         // 08
+    char isVisible;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x17];
-    void* unk20;  // 20
+    void* viewport;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
-    unsigned long long unk68;  // 68
+    unsigned long long textLength;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x68];
-    void* unkD8;  // D8
+    void* drawText;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fb300_text) == 0xE0, "Struct_1415fb300_text layout");
 }
@@ -604,15 +604,15 @@ void SideBar::Render() {
             Struct_1415fb300_text* text = entry->text;  // src: GUESS (medium)
             void (*text_fn)(void*) = *(void (**)(void*))(text->unk00)->unk10;  // src: GUESS (medium)
             if ((char*)text->unk00 == vtbl_141b599b8) {
-                if (text->unk68 > 0) {
-                    if (text->unkD8 == nullptr) {
+                if (text->textLength > 0) {
+                    if (text->drawText == nullptr) {
                         (*(void (**)(void*))(text->unk00)->unk70)(text);
                     }
                 }
-                if (text->unkD8 != nullptr && text->unk08) {
-                    PushMenuViewport((char*)text->unk20);  // MemoryManager::QueueDeferredRequest
+                if (text->drawText != nullptr && text->isVisible) {
+                    PushMenuViewport((char*)text->viewport);  // MemoryManager::QueueDeferredRequest
                     GFxDrawTextManager_SetDisplayState();  // GFxDrawTextManager::SetDisplayState
-                    void* sub_obj = text->unkD8;  // src: GUESS (low)
+                    void* sub_obj = text->drawText;  // src: GUESS (low)
                     (*(void (**)(void*))(*(char**)sub_obj + 0x110))(sub_obj);
                     PopMenuViewport();  // MemoryManager::ProcessPendingOperations
                 }
@@ -634,9 +634,9 @@ void SideBar::Render() {
             ((char*)bar)[0x68] = 1;
         }
         if (((char*)bar)[0x8]) {
-            size_t child_count = (char**)bar->unk40 - (char**)bar->unk38;  // src: GUESS (medium)
+            size_t child_count = (char**)bar->childrenEnd - (char**)bar->childrenBegin;  // src: GUESS (medium)
             for (size_t i = 0; i < child_count; ++i) {  // src: GUESS (low)
-                Opaque_1415fb300_child* child = (Opaque_1415fb300_child*)((char**)bar->unk38)[i];  // src: GUESS (medium)
+                Opaque_1415fb300_child* child = (Opaque_1415fb300_child*)((char**)bar->childrenBegin)[i];  // src: GUESS (medium)
                 call_vfunc_10(child);
             }
         }

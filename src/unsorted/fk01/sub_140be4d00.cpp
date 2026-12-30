@@ -16,7 +16,7 @@ namespace {
 // Struct_140be4d00_el: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140be4d00_el {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int toStateId;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140be4d00_el) == 0x28, "Struct_140be4d00_el layout");
@@ -33,10 +33,10 @@ struct Struct_140be3ac0_unk08 {
 namespace {
 // Struct_140be4d00_unk10_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140be4d00_unk10_el {
-    char* unk00;                        // 00
+    char* node;                        // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned char _pad_10[0x10];
-    void* unk20;                        // 20
+    void* indexTable;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];         // 28
 };
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140be4d00_b0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4d00_b0 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char machineMap[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4d00_b0) == 0x58, "Struct_140be4d00_b0 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140be4d00_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4d00_v15 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventMapping[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4d00_v15) == 0x28, "Struct_140be4d00_v15 layout");
 }
@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140be4d00_v15) == 0x28, "Struct_140be4d00_v15 layout
 namespace {
 // Struct_140be4d00_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be4d00_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char transition[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_140be4d00_data_el) == 0x48, "Struct_140be4d00_data_el layout");
@@ -72,7 +72,7 @@ namespace {
 // Struct_140be4d00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be4d00_unk00 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be4d00_unk00) == 0x60, "Struct_140be4d00_unk00 layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_140be4d00_v48_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be4d00_v48_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char indexMap[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be4d00_v48_2) == 0x38, "Struct_140be4d00_v48_2 layout");
 }
@@ -90,11 +90,11 @@ namespace {
 // Struct_140be4d00_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4d00_v22 {
     unsigned char _pad_0[0x34];
-    int unk34;  // 34
+    int toStateId;  // 34  src: GUESS (medium)
     unsigned char _pad_38[0x4];
-    int unk3C;  // 3C
+    int toNestedStateId;  // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x2];
-    unsigned short unk42;  // 42
+    unsigned short boolFlags;  // 42  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be4d00_v22) == 0x44, "Struct_140be4d00_v22 layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_140be4d00_v48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4d00_v48 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* nodeInfos;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4d00_v48) == 0x18, "Struct_140be4d00_v48 layout");
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_140be4d00_p50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4d00_p50 {
     unsigned char _pad_0[0x10];
-    Struct_140be4d00_data_el* unk10;  // 10
+    Struct_140be4d00_data_el* transitions;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be4d00_p50) == 0x18, "Struct_140be4d00_p50 layout");
 }
@@ -136,9 +136,9 @@ static_assert(sizeof(Struct_140be4d00_p50) == 0x18, "Struct_140be4d00_p50 layout
 namespace {
 // Struct_140be4d00_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4d00_v18 {
-    unsigned short unk00;               // 00
+    unsigned short stateIndex;               // 00  src: GUESS (low)
     unsigned short index;               // 02  src: GUESS (low)
-    unsigned short unk04;               // 04
+    unsigned short machineIndex;               // 04  src: GUESS (low)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_140be4d00_v18) == 0x8, "Struct_140be4d00_v18 layout");
@@ -147,7 +147,7 @@ static_assert(sizeof(Struct_140be4d00_v18) == 0x8, "Struct_140be4d00_v18 layout"
 namespace {
 // Struct_140be4d00_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4d00_v29 {
-    void* unk00;  // 00
+    void* indices;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be4d00_v29) == 0x8, "Struct_140be4d00_v29 layout");
 }
@@ -258,7 +258,7 @@ struct OutEntry {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateMachine, int startState /* src: GUESS (low) */, int eventID /* src: GUESS (medium) */, clib::BSScrapArray<void>* object /* src: GUESS (low) */) {
     bool result = false;
-    hkbBehaviorGraph* unk58 = (hkbBehaviorGraph*)((Struct_140be4d00_unk00*)context->unk00)->unk58;
+    hkbBehaviorGraph* unk58 = (hkbBehaviorGraph*)((Struct_140be4d00_unk00*)context->unk00)->behaviorGraph;
     if (!unk58) {
         return false;
     }
@@ -272,7 +272,7 @@ extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateM
         int64_t size = stateMachine->activeTransitions.size;
         if ((int32_t)size > 0) {
             char* base = (char*)stateMachine->activeTransitions.data;
-            startState = ((Struct_140be4d00_el*)base)[size - 1].unk20;
+            startState = ((Struct_140be4d00_el*)base)[size - 1].toStateId;
         } else {
             startState = stateMachine->currentStateID;
         }
@@ -282,7 +282,7 @@ extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateM
         Opaque_140be4d00_v14* unk00 = (Opaque_140be4d00_v14*)unk58->eventIDMap.unk00;
         Struct_140be4d00_v15* eventMap = (Struct_140be4d00_v15*)((Struct_140be3ac0_unk08*)context->unk08)->unkB8;
         if (eventMap && eventID >= 0) {
-            eventID = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&eventMap->unk20, (int64_t)(eventID + 1), ~0ULL);
+            eventID = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&eventMap->eventMapping, (int64_t)(eventID + 1), ~0ULL);
         }
         hkbStateMachine_findBestTransitions(stateMachine, (char*)unk58, eventID, startState, 0, 0, 1, unk00, (long long*)context, (Out16*)&arr);
     }
@@ -292,52 +292,52 @@ extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateM
         int64_t offset = 0;
         do {
             Struct_140be4d00_v18* transitionInfo = (Struct_140be4d00_v18*)(arr.m_data + offset);
-            int16_t unk00 = transitionInfo->unk00;
+            int16_t unk00 = transitionInfo->stateIndex;
             Struct_140be4d00_v22* transitionData;
             if (unk00 == -1) {
-                int16_t unk04 = transitionInfo->unk04;
+                int16_t unk04 = transitionInfo->machineIndex;
                 hkbStateMachine* curStateMachine;
                 if (unk04 == -1) {
                     curStateMachine = stateMachine;
                 } else {
                     Struct_140be4d00_b0* globalTable = (Struct_140be4d00_b0*)unk58->globalTransitionData.unk00;
-                    curStateMachine = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&globalTable->unk50, (int64_t)unk04, 0);
+                    curStateMachine = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&globalTable->machineMap, (int64_t)unk04, 0);
                 }
                 int64_t idx = (int16_t)transitionInfo->index;
                 hkbStateMachine__TransitionInfoArray* wildcardTransitions = curStateMachine->wildcardTransitions;
-                transitionData = (Struct_140be4d00_v22*)((Struct_140be4d00_data_el*)wildcardTransitions->transitions.data)[idx].unk00;
+                transitionData = (Struct_140be4d00_v22*)((Struct_140be4d00_data_el*)wildcardTransitions->transitions.data)[idx].transition;
             } else {
                 char* arr90 = (char*)stateMachine->states.data;
                 Struct_140be4d00_elem* elem = (Struct_140be4d00_elem*)((char**)arr90)[(int64_t)unk00];
                 Struct_140be4d00_p50* stateTransitions = elem->stateTransitions;
                 int64_t idx = (int16_t)transitionInfo->index;
-                transitionData = (Struct_140be4d00_v22*)(stateTransitions->unk10)[idx].unk00;
+                transitionData = (Struct_140be4d00_v22*)(stateTransitions->transitions)[idx].transition;
             }
 
             if (transitionData) {
                 hkbStateMachine* machine = stateMachine;  // src: GUESS (confidence: low) (read off the code: v23 -> hkbStateMachine)
                 uint64_t extra = 0;
-                int unk34 = transitionData->unk34;
-                if ((transitionData->unk42 & 0x2000) != 0) {
+                int unk34 = transitionData->toStateId;
+                if ((transitionData->boolFlags & 0x2000) != 0) {
                     int stateIndex = hkbStateMachine_getStateIndex(stateMachine, unk34, 0x2000);
                     hkbStateMachine* nestedMachine = nullptr;
                     if (hkbBehaviorGraph_getGlobalTransitionData((char*)unk58)) {
                         Struct_140be4d00_v48* globalInfo = (Struct_140be4d00_v48*)hkbBehaviorGraph_getGlobalTransitionData((char*)unk58);
                         hkbStateMachine* cloneMachine = (stateMachine->cloneState == 2) ? (hkbStateMachine*)hkbBehaviorGraph_getNodeClone_ce660((char*)unk58, (char*)stateMachine) : stateMachine;  // src: GUESS (confidence: low) (read off the code: cloneMachine -> hkbStateMachine)
-                        int cloneIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)((Struct_140be4d00_v48_2*)globalInfo)->unk30, (uint64_t)cloneMachine, ~0ULL);
-                        char* unk10 = globalInfo->unk10;
-                        Struct_140be4d00_v29* indexTable = (Struct_140be4d00_v29*)*(uint64_t***)&((Struct_140be4d00_unk10_el*)unk10)[(int64_t)cloneIndex].unk20;
+                        int cloneIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)((Struct_140be4d00_v48_2*)globalInfo)->indexMap, (uint64_t)cloneMachine, ~0ULL);
+                        char* unk10 = globalInfo->nodeInfos;
+                        Struct_140be4d00_v29* indexTable = (Struct_140be4d00_v29*)*(uint64_t***)&((Struct_140be4d00_unk10_el*)unk10)[(int64_t)cloneIndex].indexTable;
                         if (indexTable) {
-                            int64_t mappedIndex = ((int32_t*)indexTable->unk00)[(int64_t)stateIndex];
+                            int64_t mappedIndex = ((int32_t*)indexTable->indices)[(int64_t)stateIndex];
                             if ((int32_t)mappedIndex != -1) {
-                                nestedMachine = (hkbStateMachine*)((Struct_140be4d00_unk10_el*)unk10)[mappedIndex].unk00;
+                                nestedMachine = (hkbStateMachine*)((Struct_140be4d00_unk10_el*)unk10)[mappedIndex].node;
                                 extra = *(uint64_t*)&((Struct_140be4d00_unk10_el*)unk10)[mappedIndex].unk08;
                             }
                         }
                     }
                     if (nestedMachine) {
                         machine = nestedMachine;
-                        unk34 = transitionData->unk3C;
+                        unk34 = transitionData->toNestedStateId;
                     }
                 }
                 if (machine && (int32_t)hkbStateMachine_getStateIndex(machine, unk34, 0) >= 0) {

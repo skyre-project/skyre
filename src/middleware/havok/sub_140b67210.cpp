@@ -37,11 +37,11 @@ namespace {
 // Struct_140b67210_e_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b67210_e_2 {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int aabbMin;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0xC];
-    int unk60;  // 60
+    int aabbMax;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x10C];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char motionState[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b67210_e_2) == 0x178, "Struct_140b67210_e_2 layout");
 }
@@ -52,16 +52,16 @@ struct Struct_140b67210_e {
     unsigned char _pad_0[0x20];
     char* shape;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x48];
-    unsigned short unk70;               // 70
-    unsigned short unk72;               // 72
+    unsigned short childKeyCount;               // 70  src: GUESS (medium)
+    unsigned short childKeyCapacity;               // 72  src: GUESS (medium)
     unsigned char _pad_74[0x4];
-    void* unk78;                        // 78
+    void* childAabbs;                        // 78  src: GUESS (medium)
     void* dkeys;                        // 80  src: GUESS (low)
     unsigned char _pad_88[0x128];
-    unsigned char unk1B0[0x10];         // 1B0  src: SHAPE (embedded object: address only)
-    unsigned char unk1C0[0x4C];         // 1C0  src: SHAPE (embedded object: address only)
-    float unk20C;                       // 20C
-    float unk210;                       // 210
+    unsigned char previousCenter[0x10];         // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char center[0x4C];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float deltaAngle;                       // 20C  src: GUESS (medium)
+    float objectRadius;                       // 210  src: GUESS (medium)
     unsigned char _pad_214[0x4];
 };
 static_assert(sizeof(Struct_140b67210_e) == 0x218, "Struct_140b67210_e layout");
@@ -71,8 +71,8 @@ namespace {
 // Struct_140b67210_motion: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b67210_motion {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char centerOfMass[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char deltaAngle[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b67210_motion) == 0x98, "Struct_140b67210_motion layout");
 }
@@ -81,9 +81,9 @@ namespace {
 // Struct_140b67210_m: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b67210_m {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];  // +10
-    unsigned char unk20[0x10];  // +20
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char yAxis[0x10];  // +10  src: GUESS (low)
+    unsigned char zAxis[0x10];  // +20  src: GUESS (low)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b67210_m) == 0x38, "Struct_140b67210_m layout");
 }
@@ -93,7 +93,7 @@ namespace {
 struct Struct_140b67210_shape {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140b67210_shape) == 0x20, "Struct_140b67210_shape layout");
@@ -194,9 +194,9 @@ struct alignas(16) Frame {
 };
 
 __forceinline __m128 xform(__m128 v, const char* m) {  // (y*r1 + x*r0) + (z*r2 + r3)
-    __m128 a = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), *(const __m128*)&((Struct_140b67210_m*)m)->unk10[0]);
+    __m128 a = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), *(const __m128*)&((Struct_140b67210_m*)m)->yAxis[0]);
     __m128 b = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), *(const __m128*)(m + 0x00));
-    __m128 c = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), *(const __m128*)&((Struct_140b67210_m*)m)->unk20[0]), *(const __m128*)((Struct_140b67210_m*)m)->unk30);
+    __m128 c = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), *(const __m128*)&((Struct_140b67210_m*)m)->zAxis[0]), *(const __m128*)((Struct_140b67210_m*)m)->translation);
     return _mm_add_ps(_mm_add_ps(a, b), c);
 }
 
@@ -211,11 +211,11 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
         Struct_140b67210_e* e = (Struct_140b67210_e*)ents[n];
         Struct_140b67210_shape* shape = (Struct_140b67210_shape*)e->shape;
         alignas(16) __m128 aabb[2];
-        if (shape->unk18 == 0x11 || e->unk72 == 0) {
-            ((GetAabb)((void**)shape->unk00)[0x38 / 8])((char*)shape, ((Struct_140b67210_e_2*)e)->unk170, half, aabb);
-            float r = e->unk210;
-            __m128 c = *(__m128*)e->unk1C0;
-            float rr = r * e->unk20C;
+        if (shape->shapeType == 0x11 || e->childKeyCapacity == 0) {
+            ((GetAabb)((void**)shape->unk00)[0x38 / 8])((char*)shape, ((Struct_140b67210_e_2*)e)->motionState, half, aabb);
+            float r = e->objectRadius;
+            __m128 c = *(__m128*)e->center;
+            float rr = r * e->deltaAngle;
             float rh = r + half;
             __m128 mn = aabb[0];
             __m128 mx = aabb[1];
@@ -223,7 +223,7 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
             __m128 lo = _mm_sub_ps(mn, s);
             __m128 hi = _mm_add_ps(mx, s);
             __m128 h = _mm_set1_ps(rh);
-            __m128 sweep = _mm_sub_ps(*(__m128*)e->unk1B0, c);
+            __m128 sweep = _mm_sub_ps(*(__m128*)e->previousCenter, c);
             lo = _mm_max_ps(lo, _mm_sub_ps(c, h));
             hi = _mm_min_ps(hi, _mm_add_ps(h, c));
             lo = _mm_min_ps(lo, mn);
@@ -231,9 +231,9 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
             __m128 z = _mm_setzero_ps();
             lo = _mm_add_ps(lo, _mm_min_ps(z, sweep));
             hi = _mm_add_ps(hi, _mm_max_ps(z, sweep));
-            storeInts(&((Struct_140b67210_e_2*)e)->unk50, quant(mn, (char*)info, 0x30));
-            storeInts(&((Struct_140b67210_e_2*)e)->unk60, quant(mx, (char*)info, 0x40));
-            packDeltas((char*)&((Struct_140b67210_e_2*)e)->unk50, lo, hi, (char*)info);
+            storeInts(&((Struct_140b67210_e_2*)e)->aabbMin, quant(mn, (char*)info, 0x30));
+            storeInts(&((Struct_140b67210_e_2*)e)->aabbMax, quant(mx, (char*)info, 0x40));
+            packDeltas((char*)&((Struct_140b67210_e_2*)e)->aabbMin, lo, hi, (char*)info);
             continue;
         }
         char* cont = ((char* (*)(char*))((void**)shape->unk00)[0x20 / 8])((char*)shape);
@@ -243,8 +243,8 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
         int bytesB = (kids * 4 + 0x7f) & 0xffffff80;
         char* B = lifoAlloc(bytesB);
         Frame f;
-        hkAabbUtil_initOffsetAabbInput(((Struct_140b67210_e_2*)e)->unk170, f.interp);
-        __m128 bmin = *(__m128*)e->unk1C0;
+        hkAabbUtil_initOffsetAabbInput(((Struct_140b67210_e_2*)e)->motionState, f.interp);
+        __m128 bmin = *(__m128*)e->center;
         __m128 bmax = bmin;
         __m128 xmin = bmin;
         __m128 xmax = bmin;
@@ -256,13 +256,13 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
             char* d = A;
             do {
                 char* child = ((char* (*)(char*, unsigned, char*))(*(void***)cont)[0x28 / 8])(cont, key, f.shapeBuf);
-                ((GetAabb)(*(void***)child)[0x38 / 8])(child, ((Struct_140b67210_e_2*)e)->unk170, half, aabb);
+                ((GetAabb)(*(void***)child)[0x38 / 8])(child, ((Struct_140b67210_e_2*)e)->motionState, half, aabb);
                 __m128 mx = aabb[1];
                 __m128 mn = aabb[0];
                 __m128 ext = _mm_mul_ps(_mm_sub_ps(mx, mn), k6);
                 int steps = *(int*)(f.interp + 0x110);
                 Struct_140b67210_motion* motion = (Struct_140b67210_motion*)*(char**)f.interp;
-                __m128 m80 = *(__m128*)motion->unk80;
+                __m128 m80 = *(__m128*)motion->centerOfMass;
                 __m128 c = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(L(kVec4_1_copy2), k13), mx), _mm_mul_ps(mn, k13));
                 __m128 midPt = xform(c, f.interp + 0x160);
                 __m128 basePt = xform(midPt, f.interp + 0x120);
@@ -272,7 +272,7 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
                     __m128 dp = _mm_sub_ps(midPt, m80);
                     const Struct_140b67210_m* m = (Struct_140b67210_m*)(f.interp + 0x10);
                     for (long long i = steps; i; --i) {
-                        __m128 r3 = *(const __m128*)m->unk30;
+                        __m128 r3 = *(const __m128*)m->translation;
                         __m128 w = _mm_shuffle_ps(r3, r3, 0xff);
                         __m128 v = _mm_add_ps(_mm_mul_ps(dp, _mm_shuffle_ps(w, w, 0)), m80);
                         __m128 t = xform(v, (const char*)m);
@@ -288,7 +288,7 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
                 bmax = _mm_max_ps(bmax, mx);
                 __m128 len = _mm_shuffle_ps(_mm_sqrt_ss(_mm_set_ss(s)), _mm_sqrt_ss(_mm_set_ss(s)), 0);
                 __m128 lk = _mm_mul_ps(L(DAT_1419f5670), len);
-                __m128 mw = *(__m128*)motion->unk90;
+                __m128 mw = *(__m128*)motion->deltaAngle;
                 __m128 r = _mm_min_ps(_mm_shuffle_ps(mw, mw, 0xff), _mm_shuffle_ps(lk, lk, 0));
                 r = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r, r, 0), len), ext);
                 r = _mm_min_ps(len, r);
@@ -305,10 +305,10 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
                 key = ((unsigned (*)(char*, unsigned))(*(void***)cont)[0x18 / 8])(cont, key);
             } while (key != 0xFFFFFFFFu);
         }
-        e->unk70 = ((char*)outKey - B) >> 2;
-        storeInts(&((Struct_140b67210_e_2*)e)->unk50, quant(bmin, (char*)info, 0x30));
-        storeInts(&((Struct_140b67210_e_2*)e)->unk60, quant(bmax, (char*)info, 0x40));
-        packDeltas((char*)&((Struct_140b67210_e_2*)e)->unk50, xmin, xmax, (char*)info);
+        e->childKeyCount = ((char*)outKey - B) >> 2;
+        storeInts(&((Struct_140b67210_e_2*)e)->aabbMin, quant(bmin, (char*)info, 0x30));
+        storeInts(&((Struct_140b67210_e_2*)e)->aabbMax, quant(bmax, (char*)info, 0x40));
+        packDeltas((char*)&((Struct_140b67210_e_2*)e)->aabbMin, xmin, xmax, (char*)info);
         if (kids) {
             int bytesC = (kids * 8 + 0x7f) & 0xffffff80;
             int* C = (int*)lifoAlloc(bytesC);
@@ -325,7 +325,7 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
             } else if (kids == 1) {
                 C[1] = 0;
             }
-            int* dst = (int*)e->unk78;
+            int* dst = (int*)e->childAabbs;
             unsigned* dkeys = (unsigned int*)e->dkeys;
             if (kids > 0) {
                 const int* ord = C + 1;

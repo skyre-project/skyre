@@ -30,7 +30,7 @@ namespace {
 // Struct_140157900_x_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140157900_x_b {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* roomData;  // 10  src: GUESS (low)
 };
 }
 
@@ -85,7 +85,7 @@ namespace {
 // Struct_140157900_a0: the fields this code uses; src: SHAPE (62 accesses, class not known)
 struct Struct_140157900_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
     int unk10;                          // 10
     short unk14;                        // 14
     unsigned char _pad_16[0x2];
@@ -123,8 +123,8 @@ namespace {
 // Struct_140157900_unk28: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140157900_unk28 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    unsigned int next;                 // 08  src: GUESS (medium)
+    int count;                          // 0C  src: GUESS (medium)
     int unk10;                          // 10
 };
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_140157900_x_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140157900_x_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -141,7 +141,7 @@ namespace {
 // Struct_140157900_tail: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140157900_tail {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -149,7 +149,7 @@ namespace {
 // Struct_140157900_x10_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140157900_x10_b {
     unsigned char _pad_0[0x12];
-    unsigned char unk12;  // 12
+    unsigned char presenceBits;  // 12  src: GUESS (low)
 };
 }
 
@@ -157,7 +157,7 @@ namespace {
 // Struct_140157900_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140157900_p {
     unsigned char _pad_0[0x8];
-    int* unk08;  // 08
+    int* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140157900_p) == 0x10, "Struct_140157900_p layout");
 }
@@ -166,7 +166,7 @@ namespace {
 // Struct_140157900_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140157900_chain {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140157900_chain) == 0x10, "Struct_140157900_chain layout");
 }
@@ -175,9 +175,9 @@ namespace {
 // Struct_140157900_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140157900_d {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int linkedRooms;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    signed char unk20;  // 20
+    signed char flags;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140157900_d) == 0x24, "Struct_140157900_d layout");
 }
@@ -501,7 +501,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                 if (m == 0) {
                     ADD(0);
                 } else {
-                    *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                    *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                     FLD<char*>(m, 0) = vtbl_1417e9cb8;
                     *(unsigned*)&((Struct_140157900_a0*)m)->unk10 = handle;
                     ADD(m);
@@ -525,7 +525,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
             char* m = (char*)MMAlloc(0x18);
             char* e = 0;
             if (m != 0) {
-                *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                 FLD<char*>(m, 0) = vtbl_1417e9ab8;
                 *(int*)&((Struct_140157900_a0*)m)->unk10 = v;
                 e = m;
@@ -740,7 +740,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
             char* m = (char*)MemoryManager_Allocate_0b9f0(0x28);
             x = 0;
             if (m != 0) {
-                *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                 FLD<char*>(m, 0) = vtbl_1417e9ed8;
                 *(long long*)&((Struct_140157900_a0*)m)->unk10 = 0;
                 *(long long*)&((Struct_140157900_a0*)m)->unk18 = 0;
@@ -761,7 +761,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
             char* m = (char*)MMAlloc(0x18);
             char* e = 0;
             if (m != 0) {
-                *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                 FLD<char*>(m, 0) = vtbl_1417ea298;
                 *(char*)&((Struct_140157900_a0*)m)->unk10 = v;
                 e = m;
@@ -855,7 +855,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
         unsigned* p = 0;
         if (m != 0) {
             m[0] = 0;
-            *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+            *(long long*)&((Struct_140157900_a0*)m)->next = 0;
             p = (unsigned*)m;
         }
         unsigned* src = N(0x10, unsigned*);
@@ -892,11 +892,11 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     case 0x77: {
         Struct_140157900_d* d = (Struct_140157900_d*)(N(0x10, char*));
         int id = 0;
-        for (int* p = &d->unk10; p != 0 && (id = *p) != 0; p = ((Struct_140157900_p*)p)->unk08)
+        for (int* p = &d->linkedRooms; p != 0 && (id = *p) != 0; p = ((Struct_140157900_p*)p)->next)
             ExtraDataList_AddRoomLinkedRoomRef(list, &id);
-        char flag = *(char*)&d->unk20;
+        char flag = *(char*)&d->flags;
         char* x = (char*)FIND(0x77);
-        if (x != 0) *(bool*)&((Struct_140157900_x10*)(((Struct_140157900_x_b*)x)->unk10))->unk20 = flag != 0;
+        if (x != 0) *(bool*)&((Struct_140157900_x10*)(((Struct_140157900_x_b*)x)->roomData))->unk20 = flag != 0;
         for (int round = 0; round < 2; round++) {
             long long v = FLD<long long>(d, round == 0 ? 0x28 : 0x30);
             TagScope tag(0x61);
@@ -907,7 +907,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                 void* e = 0;
                 if (m != 0) {
                     FLD<unsigned>(m, 0) = 0;
-                    *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                    *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                     *(unsigned*)&((Struct_140157900_a0*)m)->unk10 = 0;
                     *(long long*)&((Struct_140157900_a0*)m)->unk18 = 0;
                     *(char*)&((Struct_140157900_a0*)m)->unk20 = 0;
@@ -935,7 +935,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
             char* m = (char*)MemoryManager_Allocate_0b9f0(0x20);
             x = 0;
             if (m != 0) {
-                *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                 FLD<char*>(m, 0) = vtbl_1417e9f58;
                 *(long long*)&((Struct_140157900_a0*)m)->unk10 = 0;
                 *(long long*)&((Struct_140157900_a0*)m)->unk18 = 0;
@@ -952,7 +952,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
             char* m = (char*)MemoryManager_Allocate_0b9f0(0x20);
             x = 0;
             if (m != 0) {
-                *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                 FLD<char*>(m, 0) = vtbl_1417e9f78;
                 *(long long*)&((Struct_140157900_a0*)m)->unk10 = 0;
                 *(long long*)&((Struct_140157900_a0*)m)->unk18 = 0;
@@ -984,7 +984,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
         *(int*)&((Struct_140157900_x*)x)->unk10 = (int)N(0x10, long long);
         Struct_140157900_chain* chain = (Struct_140157900_chain*)*(char**)&((Struct_140157900_x*)x)->unk30;
         while (chain != 0) {
-            char** pn = (char**)&chain->unk08;
+            char** pn = (char**)&chain->next;
             chain = (Struct_140157900_chain*)*pn;
             *pn = 0;
             char* old = *(char**)&((Struct_140157900_x*)x)->unk30;
@@ -995,21 +995,21 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
             *(char**)&((Struct_140157900_x*)x)->unk30 = (char*)chain;
         }
         *(long long*)&((Struct_140157900_x*)x)->unk28 = 0;
-        for (char* src = (char*)((Struct_140157900_n*)n)->unk28; src != 0; src = *(char**)&((Struct_140157900_unk28*)src)->unk08) {
+        for (char* src = (char*)((Struct_140157900_n*)n)->unk28; src != 0; src = *(char**)&((Struct_140157900_unk28*)src)->next) {
             if (FLD<long long>(src, 0) != 0) {
                 char* tail = (char*)&((BGSListForm*)x)->forms.capacity;
-                for (char* q = *(char**)&((Struct_140157900_x*)x)->unk30; q != 0; q = *(char**)&((Struct_140157900_x_2*)q)->unk08)
+                for (char* q = *(char**)&((Struct_140157900_x*)x)->unk30; q != 0; q = *(char**)&((Struct_140157900_x_2*)q)->next)
                     tail = q;
                 if (FLD<long long>(tail, 0) == 0) {
                     FLD<long long>(tail, 0) = FLD<long long>(src, 0);
                 } else {
                     long long* m = (long long*)MMAlloc(0x10);
                     if (m == 0) {
-                        *(long long*)&((Struct_140157900_tail*)tail)->unk08 = 0;
+                        *(long long*)&((Struct_140157900_tail*)tail)->next = 0;
                     } else {
                         m[0] = FLD<long long>(src, 0);
-                        *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
-                        *(long long**)&((Struct_140157900_tail*)tail)->unk08 = m;
+                        *(long long*)&((Struct_140157900_a0*)m)->next = 0;
+                        *(long long**)&((Struct_140157900_tail*)tail)->next = m;
                     }
                 }
             }
@@ -1057,7 +1057,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                 ADD(0);
             } else {
                 long long v = N(0x10, long long);
-                *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                 FLD<char*>(m, 0) = vtbl_1417e9d38;
                 *(int*)&((Struct_140157900_a0*)m)->unk10 = v;
                 ADD(m);
@@ -1086,7 +1086,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                 char* m = (char*)MMAlloc(0x28);
                 char* e = 0;
                 if (m != 0) {
-                    *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                    *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                     FLD<char*>(m, 0) = vtbl_1417ea558;
                     *(long long*)&((Struct_140157900_a0*)m)->unk10 = 0;
                     *(unsigned*)&((Struct_140157900_a0*)m)->unk18 = 0;
@@ -1113,7 +1113,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                 if (m == 0) {
                     ADD(0);
                 } else {
-                    *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                    *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                     FLD<char*>(m, 0) = vtbl_1417ea578;
                     *(long long*)&((Struct_140157900_a0*)m)->unk10 = v;
                     ADD(m);
@@ -1134,7 +1134,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
         BSReadWriteLock_LockForRead(&list->_lock);
         unsigned char b = 0;
         if (*(char**)&list->_extraData.presence != 0)
-            b = *(unsigned char*)&((Struct_140157900_x10_b*)(*(char**)&list->_extraData.presence))->unk12 >> 6 & 1;
+            b = *(unsigned char*)&((Struct_140157900_x10_b*)(*(char**)&list->_extraData.presence))->presenceBits >> 6 & 1;
         if ((&list->_lock)) BSReadWriteLock_UnlockForRead(&list->_lock);
         if (b == 0) {
             char* m = (char*)MMAlloc(0x18);
@@ -1155,7 +1155,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
             char* e = 0;
             if (m != 0) {
                 long long a = N(0x28, long long), b = N(0x20, long long), c = N(0x18, long long);
-                *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                 FLD<char*>(m, 0) = vtbl_1417ea638;
                 *(long long*)&((Struct_140157900_a0*)m)->unk10 = 0;
                 *(long long*)&((Struct_140157900_a0*)m)->unk18 = c;
@@ -1191,7 +1191,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                 char* m = (char*)MMAlloc(0x20);
                 char* e = 0;
                 if (m != 0) {
-                    *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                    *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                     FLD<char*>(m, 0) = vtbl_1417e9fd8;
                     *(long long*)&((Struct_140157900_a0*)m)->unk10 = v;
                     *(short*)&((Struct_140157900_a0*)m)->unk18 = s;
@@ -1221,7 +1221,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                 if (m == 0) {
                     ADD(0);
                 } else {
-                    *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                    *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                     FLD<char*>(m, 0) = type == 0x9d ? vtbl_1417ea6b8 : vtbl_1417ea6d8;
                     *(int*)&((Struct_140157900_a0*)m)->unk10 = v;
                     ADD(m);
@@ -1245,7 +1245,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                 char* m = (char*)MMAlloc(0x18);
                 x = 0;
                 if (m != 0) {
-                    *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                    *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                     FLD<char*>(m, 0) = vtbl_1417ea6f8;
                     *(int*)&((Struct_140157900_a0*)m)->unk10 = 0;
                     *(short*)&((Struct_140157900_a0*)m)->unk14 = 0;
@@ -1278,7 +1278,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                     char* m = (char*)MemoryManager_Allocate_0b9f0(0x28);
                     x = 0;
                     if (m != 0) {
-                        *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                        *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                         FLD<char*>(m, 0) = vtbl_1417ea798;
                         *(long long*)&((Struct_140157900_a0*)m)->unk10 = 0;
                         *(long long*)&((Struct_140157900_a0*)m)->unk18 = 0;
@@ -1300,7 +1300,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
             char* m = (char*)MemoryManager_Allocate_0b9f0(0x28);
             x = 0;
             if (m != 0) {
-                *(long long*)&((Struct_140157900_a0*)m)->unk08 = 0;
+                *(long long*)&((Struct_140157900_a0*)m)->next = 0;
                 FLD<char*>(m, 0) = vtbl_1417ea798;
                 *(long long*)&((Struct_140157900_a0*)m)->unk10 = 0;
                 *(long long*)&((Struct_140157900_a0*)m)->unk18 = 0;
@@ -1319,10 +1319,10 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
             }
             char* repl = 0;
             char* src = N(0x20, char*);
-            if (src != 0 && *(int*)&((Struct_140157900_unk28*)src)->unk0C != 0) {
+            if (src != 0 && *(int*)&((Struct_140157900_unk28*)src)->count != 0) {
                 void* m = MemoryManager_Allocate_0b9f0(0x18);
                 if (m != 0)
-                    repl = (char*)BSCurrent_ActionArray_ctor_cc2f0(m, FLD<void*>(src, 0), *(unsigned*)&((Struct_140157900_unk28*)src)->unk0C, 0x400);
+                    repl = (char*)BSCurrent_ActionArray_ctor_cc2f0(m, FLD<void*>(src, 0), *(unsigned*)&((Struct_140157900_unk28*)src)->count, 0x400);
             }
             *(char**)&((Struct_140157900_x*)x)->unk20 = repl;
         }

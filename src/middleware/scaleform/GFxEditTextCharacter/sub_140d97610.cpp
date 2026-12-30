@@ -25,9 +25,9 @@ namespace {
 // Struct_140d97610_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d97610_base {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    int unk30;                          // 30
+    unsigned int width;                 // 28  src: GUESS (medium)
+    unsigned int height;                 // 2C  src: GUESS (medium)
+    int baselineOffset;                          // 30  src: GUESS (low)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_140d97610_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d97610_unkF0 {
     unsigned char _pad_0[0x520];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d97610_unkF0) == 0x528, "Struct_140d97610_unkF0 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140d97610_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d97610_unk118 {
     unsigned char _pad_0[0x1C8];
-    unsigned char unk1C8;  // 1C8
+    unsigned char layoutFlags;  // 1C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d97610_unk118) == 0x1C9, "Struct_140d97610_unk118 layout");
 }
@@ -65,9 +65,9 @@ namespace {
 // Struct_140d97610_img: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d97610_img {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x54];
-    Struct_140d97610_r15* unk68;  // 68
+    Struct_140d97610_r15* image;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d97610_img) == 0x70, "Struct_140d97610_img layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140d97610_menuRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d97610_menuRoot {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int Flags;  // 25E0  src: GUESS (low) (field of GFxMovieRoot)
 };
 static_assert(sizeof(Struct_140d97610_menuRoot) == 0x25E4, "Struct_140d97610_menuRoot layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140d97610_r15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d97610_r15 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* bitmap;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d97610_r15) == 0x20, "Struct_140d97610_r15 layout");
 }
@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_140d97610_r15) == 0x20, "Struct_140d97610_r15 layout
 namespace {
 // Struct_140d97610_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d97610_a2 {
-    unsigned long long unk00;           // 00
+    unsigned long long images;           // 00  src: GUESS (medium)
     unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d97610_a2) == 0x10, "Struct_140d97610_a2 layout");
@@ -105,14 +105,14 @@ struct Struct_140d97610_dst {
     unsigned char _pad_0[0x10];
     void* shape;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
-    float unk44;                        // 44
+    int width;                          // 28  src: GUESS (medium)
+    int height;                          // 2C  src: GUESS (medium)
+    float scaleX;                        // 30  src: GUESS (low)
+    float shearX;                        // 34  src: GUESS (low)
+    float translateX;                        // 38  src: GUESS (low)
+    float shearY;                        // 3C  src: GUESS (low)
+    float scaleY;                        // 40  src: GUESS (low)
+    float translateY;                        // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d97610_dst) == 0x48, "Struct_140d97610_dst layout");
 }
@@ -152,11 +152,11 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (med
     {
         Struct_140d97610_menuRoot* menuRoot = (Struct_140d97610_menuRoot*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)((char*)textField);  // src: GUESS (low)
         if (menuRoot)
-            menuRoot->unk25E0 |= 0x400u;
+            menuRoot->Flags |= 0x400u;
     }
     long long off = 0;
     do {
-        char* base = (char*)images->unk00;
+        char* base = (char*)images->images;
         unsigned long long resourceRef[2] = {0, 0};  // src: GUESS (low)
         char* obj;
         {
@@ -219,10 +219,10 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (med
                     GFxResource_Release_07fb0((void**)obj);
                     goto next;
                 }
-                Struct_140d97610_r15* r15 = img->unk68;
+                Struct_140d97610_r15* r15 = img->image;
                 char* shapeMem;
                 {
-                    char* heap = ((Struct_140d97610_unkF0*)(void*)loader->StringContext_pContext)->unk520;
+                    char* heap = ((Struct_140d97610_unkF0*)(void*)loader->StringContext_pContext)->heap;
                     shapeMem = (*(char* (**)(char*, unsigned int, unsigned long long))(*(char**)heap + 0x50))(heap, 0xD0, 0);
                 }
                 char* shape = 0;
@@ -237,48 +237,48 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (med
                 dst->shape = shape;
                 int rect[4];
                 {
-                    char* rs = r15->unk18;
+                    char* rs = r15->bitmap;
                     (*(void (**)(char*, int*))(*(char**)rs + 0x28))(rs, rect);
                 }
                 float fw = (rect[2] - rect[0]) * 20;
                 float fh = (rect[3] - rect[1]) * 20;
                 float tw = fw;
                 float th = fh;
-                unsigned int e28 = ((Struct_140d97610_base*)((char*)base + off))->unk28;
+                unsigned int e28 = ((Struct_140d97610_base*)((char*)base + off))->width;
                 if (e28)
                     tw = (float)(long long)e28;
-                unsigned int e2c = ((Struct_140d97610_base*)((char*)base + off))->unk2C;
+                unsigned int e2c = ((Struct_140d97610_base*)((char*)base + off))->height;
                 if (e2c)
                     th = (float)(long long)e2c;
-                float adj = (fh - 20.0f) + (float)((Struct_140d97610_base*)((char*)base + off))->unk30;
+                float adj = (fh - 20.0f) + (float)((Struct_140d97610_base*)((char*)base + off))->baselineOffset;
                 dst = (Struct_140d97610_dst*)*(char**)(base + off);
-                dst->unk28 = (int)(long long)tw;
+                dst->width = (int)(long long)tw;
                 dst = (Struct_140d97610_dst*)*(char**)(base + off);
-                dst->unk2C = (int)(long long)th;
+                dst->height = (int)(long long)th;
                 float sx = tw / fw;
                 dst = (Struct_140d97610_dst*)*(char**)(base + off);
-                dst->unk38 = dst->unk38 + 0.0f;
+                dst->translateX = dst->translateX + 0.0f;
                 float sy = th / fh;
-                dst->unk44 = dst->unk44 - adj;
+                dst->translateY = dst->translateY - adj;
                 dst = (Struct_140d97610_dst*)*(char**)(base + off);
-                float n30 = sx * dst->unk30;
-                float n34 = sx * dst->unk34;
-                float n38 = sx * dst->unk38;
-                dst->unk30 = n30;
-                float n3c = sy * dst->unk3C;
-                dst->unk34 = n34;
-                float n40 = sy * dst->unk40;
-                float n44 = sy * dst->unk44;
-                dst->unk3C = n3c;
-                dst->unk40 = n40;
-                dst->unk38 = n38;
-                dst->unk44 = n44;
-                ((Struct_140d97610_unk118*)textField->unk118)->unk1C8 |= 2;
+                float n30 = sx * dst->scaleX;
+                float n34 = sx * dst->shearX;
+                float n38 = sx * dst->translateX;
+                dst->scaleX = n30;
+                float n3c = sy * dst->shearY;
+                dst->shearX = n34;
+                float n40 = sy * dst->scaleY;
+                float n44 = sy * dst->translateY;
+                dst->shearY = n3c;
+                dst->scaleY = n40;
+                dst->translateX = n38;
+                dst->translateY = n44;
+                ((Struct_140d97610_unk118*)textField->unk118)->layoutFlags |= 2;
                 if (shape)
                     GFxResource_Release_2b2b0(shape);
-                unsigned int rc = img->unk10;
+                unsigned int rc = img->refCount;
                 if (rc & 0x3FFFFFF) {
-                    img->unk10 = rc - 1;
+                    img->refCount = rc - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)img);
                 }
                 GFxResource_Release_07fb0((void**)obj);

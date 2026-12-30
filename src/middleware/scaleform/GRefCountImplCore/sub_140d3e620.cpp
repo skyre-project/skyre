@@ -30,19 +30,19 @@ static_assert(sizeof(Struct_140d3e620_p60) == 0x30, "Struct_140d3e620_p60 layout
 namespace {
 // Struct_140d3e620_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3e620_self {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* __vftable;                        // 00  src: GUESS (low) (field of GFxMoviePreloadTask)
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int taskId;                 // 10  src: GUESS (low)
+    unsigned int taskState;                 // 14  src: GUESS (low)
     void* loadStates;                        // 18  src: GUESS (low)
     unsigned int loadFlags;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned int unk48;                 // 48
+    unsigned char basePath[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long Url;           // 30  src: GUESS (low) (field of GFxMoviePreloadTask)
+    unsigned long long UrlStrGfx;           // 38  src: GUESS (low) (field of GFxMoviePreloadTask)
+    unsigned long long pDefImpl;           // 40  src: GUESS (low) (field of GFxMoviePreloadTask)
+    unsigned int Done;                 // 48  src: GUESS (low) (field of GFxMoviePreloadTask)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140d3e620_self) == 0x50, "Struct_140d3e620_self layout");
@@ -70,18 +70,18 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRoot* src, void* url, bool stripped, bool quietOpen) {
     Struct_140d3e620_self* self = (Struct_140d3e620_self*)moviePreloadTask;
     GFxLoadStates* loadStates = 0;
-    self->unk10 = 0x20001;
-    self->unk00 = GRefCountImplCore_vftable;
-    self->unk08 = 1;
-    self->unk00 = GFxTask_vftable;
-    self->unk14 = 0;
-    self->unk00 = DAT_141a2ad28;
+    self->taskId = 0x20001;
+    self->__vftable = GRefCountImplCore_vftable;
+    self->refCount = 1;
+    self->__vftable = GFxTask_vftable;
+    self->taskState = 0;
+    self->__vftable = DAT_141a2ad28;
     self->loadStates = 0;
-    GString_ctor_fc9d0((unsigned long long*)&self->unk28);
-    GString_ctor_fc640(&self->unk30, (unsigned long long*)url);
-    GString_ctor_fc9d0(&self->unk38);
-    self->unk40 = 0;
-    self->unk48 = 0;
+    GString_ctor_fc9d0((unsigned long long*)&self->basePath);
+    GString_ctor_fc640(&self->Url, (unsigned long long*)url);
+    GString_ctor_fc9d0(&self->UrlStrGfx);
+    self->pDefImpl = 0;
+    self->Done = 0;
     void* stateMemory = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x98, 0);
     if (stateMemory) {
         Struct_140d3e620_p60* rootDef = (Struct_140d3e620_p60*)(void*)src->pLevel0Def;
@@ -100,27 +100,27 @@ extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRo
         self->loadFlags = loadFlags;
     }
     if ((void*)src->pLevel0Movie == 0) {
-        GString_Clear((unsigned long long*)&self->unk28);
+        GString_Clear((unsigned long long*)&self->basePath);
     } else {
         GFxMovieDefImpl* rootDef = (GFxMovieDefImpl*)((void*)src->pLevel0Def);
         const char* str = (const char*)((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)rootDef)->vfC)(rootDef);
-        BSFixedString_Set((unsigned long long*)&self->unk28, str);
-        if (!StripFilenameFromPath(&self->unk28))
-            GString_Clear((unsigned long long*)&self->unk28);
+        BSFixedString_Set((unsigned long long*)&self->basePath, str);
+        if (!StripFilenameFromPath(&self->basePath))
+            GString_Clear((unsigned long long*)&self->basePath);
     }
     if (stripped) {
         unsigned long long urlCopy;
         GString_ctor_fc9d0(&urlCopy);
-        const char* urlText = (const char*)(self->unk30 & ~3ULL);
+        const char* urlText = (const char*)(self->Url & ~3ULL);
         unsigned long long urlLength = *(unsigned long long*)urlText & 0x7fffffffffffffffULL;
         if (urlLength > 4 && ((int (*)(const char*, const char*))GString_CompareNoCase)(&urlText[urlLength + 8], str_swf) == 0) {
             GString_Clear(&urlCopy);
             GString_AppendString_fdd30(&urlCopy,
-                                       ((GString__DataDesc*)(self->unk30 & ~3ULL))->Data,
-                                       (long long)(*(unsigned long long*)(self->unk30 & ~3ULL) & 0x7fffffffffffffffULL) - 4);
+                                       ((GString__DataDesc*)(self->Url & ~3ULL))->Data,
+                                       (long long)(*(unsigned long long*)(self->Url & ~3ULL) & 0x7fffffffffffffffULL) - 4);
             GString_AppendString_fdd30(&urlCopy, str_gfx, -1LL);
         }
-        GString_assign_fd1f0(&self->unk38, &urlCopy);
+        GString_assign_fd1f0(&self->UrlStrGfx, &urlCopy);
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)(urlCopy & ~3ULL))->RefCount, -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(urlCopy & ~3ULL));
     }

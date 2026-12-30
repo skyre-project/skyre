@@ -96,8 +96,8 @@ namespace {
 // Struct_140469970_unk00: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140469970_unk00 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long package;                    // 08  src: GUESS (medium)
+    long long packageData;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140469970_unk00) == 0x18, "Struct_140469970_unk00 layout");
 }
@@ -105,19 +105,19 @@ namespace {
 // Struct_140469970_inst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140469970_inst {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;                 // 2C
-    float unk30;                        // 30
+    unsigned int fleeDistance;                 // 2C  src: GUESS (low)
+    float maxDistance;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x1C];
-    unsigned int unk58;  // 58
+    unsigned int avoidedRefCount;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x8];
-    unsigned int unk64;  // 64
+    unsigned int chaserHandle;  // 64  src: GUESS (medium)
     unsigned char _pad_68[0x1];
     unsigned char unk69;                // 69
     unsigned short unk6A;               // 6A
-    unsigned char unk6C;                // 6C
-    unsigned char unk6D;                // 6D
+    unsigned char skipDeadThreats;                // 6C  src: GUESS (low)
+    unsigned char suppressDialogue;                // 6D  src: GUESS (low)
     unsigned char _pad_6E[0x2];
 };
 static_assert(sizeof(Struct_140469970_inst) == 0x70, "Struct_140469970_inst layout");
@@ -126,7 +126,7 @@ namespace {
 // Struct_140469970_list_begin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140469970_list_begin {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char nextItem[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140469970_list_begin) == 0x38, "Struct_140469970_list_begin layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_140469970_node_7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140469970_node_7 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140469970_node_7) == 0x10, "Struct_140469970_node_7 layout");
@@ -153,7 +153,7 @@ namespace {
 // Struct_140469970_node_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140469970_node_b {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float floatSetting;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140469970_node_b) == 0x18, "Struct_140469970_node_b layout");
@@ -367,12 +367,12 @@ void BGSProcedureFlee::UpdateExecState(Struct_1404696e0* params /* src: GUESS (m
     char* list_end;  // src: GUESS (medium) iterator end
     Pair16 query;  // src: GUESS (medium) query key pair
 
-    if ((((Struct_140469970_inst*)inst)->unk58) == 0) {
+    if ((((Struct_140469970_inst*)inst)->avoidedRefCount) == 0) {
         char* found = ((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 0, key_b);  // src: GUESS (medium) lookup result
         if (found) {
             char* obj = found - 8;  // src: GUESS (medium) object behind node
             if (obj) {
-                query.b = ((Struct_140469970_unk00*)params->params)->unk08;
+                query.b = ((Struct_140469970_unk00*)params->params)->package;
                 query.a = key_a;
                 Opaque_140469970_container* container = (Opaque_140469970_container*)((void*(__fastcall*)(void*))(*(const PackageObjectList_vtbl**)obj)->GetContainer)(obj);  // src: GUESS (low) container; class: GUESS (confidence: low) (placeholder: class not known)
                 if (container) {
@@ -381,7 +381,7 @@ void BGSProcedureFlee::UpdateExecState(Struct_1404696e0* params /* src: GUESS (m
                     for (char* it = (char*)list_begin; it != list_end;) {  // src: GUESS (medium) iterator
                         Opaque_140469970_item_result* item_result = (Opaque_140469970_item_result*)((void*(__fastcall*)(void*, unsigned int*, Pair16*))(*(const PackageObjectList_vtbl**)it)->Slot_04)(it, &handle, &query);  // src: GUESS (low); class: GUESS (confidence: low) (placeholder: class not known)
                         BGSProcedureFleeExecState_AddAvoidedRef(inst, item_result);
-                        it = (char*)&list_begin->unk30;
+                        it = (char*)&list_begin->nextItem;
                         list_begin = (Struct_140469970_list_begin*)it;
                     }
                 } else {
@@ -397,25 +397,25 @@ void BGSProcedureFlee::UpdateExecState(Struct_1404696e0* params /* src: GUESS (m
     Struct_140469970_node_c* node_c = (Struct_140469970_node_c*)((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 4, key_b);  // src: GUESS (low) property node
     Struct_140469970_node_c* node_d = (Struct_140469970_node_c*)((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 5, key_b);  // src: GUESS (low) property node
 
-    ((Struct_140469970_inst*)inst)->unk69 = (node_a->unk08 >> 1) & 1;
+    ((Struct_140469970_inst*)inst)->unk69 = (node_a->flags >> 1) & 1;
 
-    float raw_val = node_b->unk10;  // src: GUESS (medium) float property
+    float raw_val = node_b->floatSetting;  // src: GUESS (medium) float property
     float clamped_val = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(raw_val), _mm_set_ss(fAIDistanceRadiusMinLocation)));  // src: GUESS (medium) clamped to minimum
-    (((Struct_140469970_inst*)inst)->unk30) = clamped_val;
+    (((Struct_140469970_inst*)inst)->maxDistance) = clamped_val;
 
     ((Struct_140469970_inst*)inst)->unk38 = node_c->unk10;
-    ((Struct_140469970_inst*)inst)->unk2C = node_d->unk10;
+    ((Struct_140469970_inst*)inst)->fleeDistance = node_d->unk10;
     ((Struct_140469970_inst*)inst)->unk6A = 0x100;
 
-    Struct_140469970_node_7* node_7 = (Struct_140469970_node_7*)((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 7, ((Struct_140469970_unk00*)params->params)->unk10);  // src: GUESS (low) flag node
-    unsigned char flag_6c = node_7 ? ((node_7->unk08 >> 1) & 1) : 0;  // src: GUESS (low) flag bit
-    ((Struct_140469970_inst*)inst)->unk6C = flag_6c;
+    Struct_140469970_node_7* node_7 = (Struct_140469970_node_7*)((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 7, ((Struct_140469970_unk00*)params->params)->packageData);  // src: GUESS (low) flag node
+    unsigned char flag_6c = node_7 ? ((node_7->flags >> 1) & 1) : 0;  // src: GUESS (low) flag bit
+    ((Struct_140469970_inst*)inst)->skipDeadThreats = flag_6c;
 
-    Struct_140469970_node_7* node_8 = (Struct_140469970_node_7*)((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 8, ((Struct_140469970_unk00*)params->params)->unk10);  // src: GUESS (low) flag node
-    unsigned char flag_6d = node_8 ? ((node_8->unk08 >> 1) & 1) : 0;  // src: GUESS (low) flag bit
+    Struct_140469970_node_7* node_8 = (Struct_140469970_node_7*)((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 8, ((Struct_140469970_unk00*)params->params)->packageData);  // src: GUESS (low) flag node
+    unsigned char flag_6d = node_8 ? ((node_8->flags >> 1) & 1) : 0;  // src: GUESS (low) flag bit
     bool is_zero = ((((Struct_140469970_inst*)inst)->unk69) == 0);  // src: GUESS (medium) flag 0x69 clear
     IAIWorldLocation* ref_obj = (IAIWorldLocation*)inst->unk08;  // src: GUESS (medium) held reference
-    ((Struct_140469970_inst*)inst)->unk6D = flag_6d;
+    ((Struct_140469970_inst*)inst)->suppressDialogue = flag_6d;
 
     if (!is_zero) {
         if (ref_obj) {
@@ -435,11 +435,11 @@ void BGSProcedureFlee::UpdateExecState(Struct_1404696e0* params /* src: GUESS (m
             if (obj_25 && ((bool(__fastcall*)(void*))(*(const IAIWorldLocation_vtbl**)obj_25)->IsValid)(obj_25)) {  // class: GUESS (confidence: medium) (read, not recorded)
                 IAIWorldLocation* obj_cur = (IAIWorldLocation*)inst->unk08;  // src: GUESS (medium) current reference
                 unsigned int* res_ptr = ((unsigned int*(__fastcall*)(void*, unsigned int*))(*(const IAIWorldLocation_vtbl**)obj_cur)->GetAsRef)(obj_cur, &handle);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-                ((Struct_140469970_inst*)inst)->unk64 = *res_ptr;
+                ((Struct_140469970_inst*)inst)->chaserHandle = *res_ptr;
             } else {
                 ((Struct_140469970_inst*)inst)->unk69 = 1;
                 CreateRefHandle(&handle, 0);  // CreateRefHandle
-                ((Struct_140469970_inst*)inst)->unk64 = handle;
+                ((Struct_140469970_inst*)inst)->chaserHandle = handle;
             }
         }
     }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140cc2120_tbl_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc2120_tbl_h {
     unsigned char _pad_0[0xAC0];
-    unsigned char unkAC0[0x8];  // AC0
+    unsigned char castFunctions[0x8];  // AC0  src: GUESS (medium)
 };
 }
 
@@ -35,14 +35,14 @@ namespace {
 // Struct_140cc2120_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc2120_a2 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140cc2120_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc2120_tbl_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char linearCastFunc[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_140cc2120_unk78: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc2120_unk78 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int maxIterations;  // 04  src: GUESS (medium)
 };
 }
 
@@ -58,9 +58,9 @@ namespace {
 // Struct_140cc2120_c2: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140cc2120_c2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int earlyOutDistance;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x20];
-    int unk2C;  // 2C
+    int distance;  // 2C  src: GUESS (low)
 };
 }
 
@@ -68,15 +68,15 @@ namespace {
 // Struct_140cc2120_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc2120_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    float unk70;                        // 70
-    float unk74;                        // 74
+    unsigned char castPath[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float minApproach;                        // 70  src: GUESS (low)
+    float extraTolerance;                        // 74  src: GUESS (low)
     void* limit;                        // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc2120_a3) == 0x80, "Struct_140cc2120_a3 layout");
@@ -86,7 +86,7 @@ namespace {
 // Struct_140cc2120_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc2120_unk10 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc2120_unk10) == 0x38, "Struct_140cc2120_unk10 layout");
 }
@@ -112,9 +112,9 @@ static_assert(sizeof(Struct_140cc2120_a1_unk10) == 0x38, "Struct_140cc2120_a1_un
 namespace {
 // Struct_140cc2120_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc2120_a1 {
-    Struct_140cc2120_a1_unk00* unk00;  // 00
+    Struct_140cc2120_a1_unk00* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140cc2120_a1_unk10* unk10;  // 10
+    Struct_140cc2120_a1_unk10* motion;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc2120_a1) == 0x18, "Struct_140cc2120_a1 layout");
 }
@@ -174,25 +174,25 @@ extern "C" void sub_140cc2120(Struct_140cc2120_a1* cdBodyA /* src: GUESS (low) *
     Wrap wrap;
     Event ev;
     q[0] = *(__m128*)castQuery;
-    q[1] = *(__m128*)&castQuery->unk10;
+    q[1] = *(__m128*)&castQuery->tolerance;
     q[2] = *(__m128*)castQuery->unk20;
     q[3] = *(__m128*)castQuery->unk30;
     q[4] = *(__m128*)castQuery->unk40;
     q[5] = *(__m128*)castQuery->unk50;
-    *(float*)&q[1] = *(float*)&q[1] + castQuery->unk74;
+    *(float*)&q[1] = *(float*)&q[1] + castQuery->extraTolerance;
     initColl(&c1);
     ((Struct_140cc2120_q*)(&q[0]))->unk0C = 1;
     char* tbl = *(char**)castQuery;
-    int ia = cdBodyA->unk00->unk18;
-    int ib = ((Struct_140cc2120_a2*)(*(char**)shapeKey))->unk18;
+    int ia = cdBodyA->shape->unk18;
+    int ib = ((Struct_140cc2120_a2*)(*(char**)shapeKey))->shapeType;
     unsigned char kind = *(unsigned char*)(tbl + (int64_t)ia * 32 + ib + 0x2b0);
-    CastFn fn = *(CastFn*)&((Struct_140cc2120_tbl_el*)((Struct_140cc2120_tbl_h*)tbl)->unkAC0)[(uint64_t)kind].unk00[0];
+    CastFn fn = *(CastFn*)&((Struct_140cc2120_tbl_el*)((Struct_140cc2120_tbl_h*)tbl)->castFunctions)[(uint64_t)kind].linearCastFunc[0];
     fn(cdBodyA, shapeKey, q, &c1);
     if (c1.hit == 0) return;
     __m128 contactNormal = c1.info;
     __m128 contactPos = c1.pos;
     float w = _mm_cvtss_f32(_mm_shuffle_ps(contactNormal, contactNormal, 0xff));
-    if (w < castQuery->unk10 && eventSink) {
+    if (w < castQuery->tolerance && eventSink) {
         ev.a = contactPos;
         ev.b = contactNormal;
         ev.o1 = cdBodyA;
@@ -200,10 +200,10 @@ extern "C" void sub_140cc2120(Struct_140cc2120_a1* cdBodyA /* src: GUESS (low) *
         ev.c = contactNormal;
         fire(eventSink, &ev);
     }
-    float dot = sum3(_mm_mul_ps(c1.normal, *(__m128*)castQuery->unk60));
+    float dot = sum3(_mm_mul_ps(c1.normal, *(__m128*)castQuery->castPath));
     float sepDepth = w + dot;
     if (!(sepDepth <= 0.0f)) return;
-    if (!(dot + castQuery->unk70 < 0.0f)) return;
+    if (!(dot + castQuery->minApproach < 0.0f)) return;
     float* limit = (float*)castQuery->limit;
     if (!(w > *limit)) {
         if (w <= 0.0f || !(w > (w - sepDepth) * pointSink->earlyOutDistance)) {
@@ -219,30 +219,30 @@ extern "C" void sub_140cc2120(Struct_140cc2120_a1* cdBodyA /* src: GUESS (low) *
     }
     initColl(&c2);
     float t = w / (w - sepDepth);
-    sub_140cc24f0(movedMotion, cdBodyA->unk10);
+    sub_140cc24f0(movedMotion, cdBodyA->motion);
     wrap.obj = movedMotion;
     wrap.owner = cdBodyA;
-    wrap.base = (char*)cdBodyA->unk00;
+    wrap.base = (char*)cdBodyA->shape;
     wrap.idx = 0xffffffff;
-    int edi = ((Struct_140cc2120_unk78*)castQuery->limit)->unk04 - 1;
+    int edi = ((Struct_140cc2120_unk78*)castQuery->limit)->maxIterations - 1;
     float tcur = t;
     if (edi >= 0) {
         for (;;) {
             c2.hit = 0;
-            __m128 base = *(__m128*)((Struct_140cc2120_unk10*)cdBodyA->unk10)->unk30;
-            *(__m128*)((Struct_140cc2120_unk10*)movedMotion)->unk30 = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(tcur), *(__m128*)castQuery->unk60), base);
-            ((Struct_140cc2120_c2*)(&c2))->unk2C = 0x7f7fffee;
-            ((Struct_140cc2120_c2*)(&c2))->unk08 = 0x7f7fffee;
+            __m128 base = *(__m128*)((Struct_140cc2120_unk10*)cdBodyA->motion)->translation;
+            *(__m128*)((Struct_140cc2120_unk10*)movedMotion)->translation = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(tcur), *(__m128*)castQuery->castPath), base);
+            ((Struct_140cc2120_c2*)(&c2))->distance = 0x7f7fffee;
+            ((Struct_140cc2120_c2*)(&c2))->earlyOutDistance = 0x7f7fffee;
             fn(&wrap, shapeKey, q, &c2);
             if (!c2.hit) return;
             contactPos = c2.pos;
             __m128 nrm = c2.normal;
             contactNormal = nrm;
             contactNormal.m128_f32[3] = tcur;
-            float d = sum3(_mm_mul_ps(nrm, *(__m128*)castQuery->unk60));
+            float d = sum3(_mm_mul_ps(nrm, *(__m128*)castQuery->castPath));
             if (!(d < 0.0f)) return;
             float ndv = -d;
-            float w2 = *(float*)&((Struct_140cc2120_c2*)(&c2))->unk2C;
+            float w2 = *(float*)&((Struct_140cc2120_c2*)(&c2))->distance;
             if ((ndv * tcur) + w2 > ndv) return;
             if (w2 > *(float*)castQuery->limit) {
                 tcur = tcur + w2 / ndv;

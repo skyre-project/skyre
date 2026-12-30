@@ -28,9 +28,9 @@ namespace {
 // Struct_1401749e0_a0_2: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1401749e0_a0_2 {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B;  // 1B
+    unsigned char changeFlags;  // 1B  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
-    unsigned long long unk28;  // 28
+    unsigned long long currentForm;  // 28  src: GUESS (medium)
 };
 }
 
@@ -52,7 +52,7 @@ namespace {
 // Struct_1401749e0_x10: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1401749e0_x10 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* key;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
 };
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_1401749e0_1401749e0_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401749e0_1401749e0_2 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int changeFlags;  // 68  src: GUESS (medium)
 };
 }
 
@@ -83,7 +83,7 @@ namespace {
 // Struct_1401749e0_ent: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401749e0_ent {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 }
 
@@ -91,7 +91,7 @@ namespace {
 // Struct_1401749e0_x19: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401749e0_x19 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long package;  // 10  src: GUESS (medium)
 };
 }
 
@@ -195,7 +195,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
         unsigned type = ((unsigned int (*)(void*))(*(const BSExtraData_vtbl**)n)->GetType)(n);  // src: GUESS (medium)
         char hit = 0;  // src: GUESS (low)
         unsigned mask = iExtraChangeFlags[type];  // src: GUESS (medium)
-        if (mask != 0 && (*(unsigned*)&((Struct_1401749e0_a0_2*)buf)->unk1B & mask) != 0)
+        if (mask != 0 && (*(unsigned*)&((Struct_1401749e0_a0_2*)buf)->changeFlags & mask) != 0)
             hit = 1;
         if (((refFlag == 0) && (hit == 0 || ((mask >> 0x1e) & 1) != 0)) || hit == 0)
             goto next;
@@ -291,7 +291,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 char* o = *(char**)&((Struct_1401749e0_n*)n)->unk10;  // src: GUESS (low)
                 W(o, 1, 1);
                 W(*(char**)&((Struct_1401749e0_n*)n)->unk10 + 0x10, 1, 1);
-                WF(*(void**)&((Struct_1401749e0_x10*)(((Struct_1401749e0_n*)n)->unk10))->unk08);
+                WF(*(void**)&((Struct_1401749e0_x10*)(((Struct_1401749e0_n*)n)->unk10))->key);
                 W(*(char**)&((Struct_1401749e0_n*)n)->unk10 + 0x14, 4, 4);
                 fieldPtr = *(char**)&((Struct_1401749e0_n*)n)->unk10 + 0x18;
                 goto write4;
@@ -309,12 +309,12 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk10);
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk18);
                 char* o = *(char**)&((Actor*)ctx)->data.objectReference;  // src: GUESS (low)
-                unsigned changeFlags = *(unsigned*)&((Struct_1401749e0_1401749e0_2*)o)->unk68;  // src: GUESS (low)
+                unsigned changeFlags = *(unsigned*)&((Struct_1401749e0_1401749e0_2*)o)->changeFlags;  // src: GUESS (low)
                 W(&changeFlags, 4, 4);
-                unsigned saved = *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->unk1B;  // src: GUESS (low)
-                *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->unk1B = changeFlags;
+                unsigned saved = *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->changeFlags;  // src: GUESS (low)
+                *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->changeFlags = changeFlags;
                 ((TESForm*)o)->SaveGame((BGSSaveFormBuffer*)buf);
-                *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->unk1B = saved;
+                *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->changeFlags = saved;
                 break;
             }
             case 0x2e: {
@@ -424,7 +424,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                         W(*ent + 0x1a, 1, 1);
                         W(*ent + 0x1b, 1, 1);
                         if (*ent != 0)
-                            inner = *(unsigned*)&((Struct_1401749e0_ent*)(*ent))->unk10;
+                            inner = *(unsigned*)&((Struct_1401749e0_ent*)(*ent))->count;
                         BGSSaveGameBuffer_SaveVariableSizedValue(buf, inner);
                         if (inner != 0) {
                             long long savedObject = 0;  // src: GUESS (low)
@@ -470,11 +470,11 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                     long long saved = (long long)buf->GetForm();  // src: GUESS (low)
                     BSExtraData* packageExtra = (BSExtraData*)BaseExtraList_GetExtraByType(this, 0x19);  // src: GUESS (low)
                     if (packageExtra != 0)
-                        acc = *(unsigned long long*)&((Struct_1401749e0_x19*)packageExtra)->unk10;
-                    *(unsigned long long*)&((Struct_1401749e0_a0_2*)buf)->unk28 = acc;
+                        acc = *(unsigned long long*)&((Struct_1401749e0_x19*)packageExtra)->package;
+                    *(unsigned long long*)&((Struct_1401749e0_a0_2*)buf)->currentForm = acc;
                     char* savedObject = *(char**)&((Struct_1401749e0_n*)n)->unk10;  // src: GUESS (low)
                     ((VF1)(*(const SavedExtraObject_vtbl**)savedObject)->Save)(savedObject, buf);  // class: GUESS (confidence: low) (placeholder: class not known)
-                    *(long long*)&((Struct_1401749e0_a0_2*)buf)->unk28 = saved;
+                    *(long long*)&((Struct_1401749e0_a0_2*)buf)->currentForm = saved;
                 }
                 break;
             }

@@ -12,7 +12,7 @@ namespace {
 // Struct_140e7f1b0_unk90: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e7f1b0_unk90 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140e7f1b0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e7f1b0_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e7f1b0_result) == 0x10, "Struct_140e7f1b0_result layout");
 }
@@ -38,16 +38,16 @@ namespace {
 // Struct_140e7f1b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e7f1b0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* fontStream;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x78];
-    void* unk90;                        // 90
+    void* glyphSet;                        // 90  src: GUESS (low)
     unsigned long long unk98;           // 98
     unsigned char _pad_A0[0x18];
     unsigned long long unkB8;  // B8
     unsigned char _pad_C0[0x18];
-    unsigned int unkD8;  // D8
+    unsigned int fontStartPos;  // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x8];
-    unsigned int unkE4;  // E4
+    unsigned int offsetTablePos;  // E4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e7f1b0_a1) == 0xE8, "Struct_140e7f1b0_a1 layout");
 }
@@ -63,11 +63,11 @@ extern "C" unsigned long long sub_140e7f1b0(Struct_140e7f1b0_a1* self, char* nam
     char ch = *name;
     char* i = name;
     while (ch) {
-        Struct_140e7f1b0* unk10 = (Struct_140e7f1b0*)self->unk10;
+        Struct_140e7f1b0* unk10 = (Struct_140e7f1b0*)self->fontStream;
         unsigned long long unk00 = unk10->unk00;
         unsigned long long pageIndex = unk00 >> 0xC;
         if (pageIndex >= unk10->unk08) {
-            GArrayPagedBase_allocatePage_81170(self->unk10, unk00 >> 0xC);
+            GArrayPagedBase_allocatePage_81170(self->fontStream, unk00 >> 0xC);
             unk00 = unk10->unk00;
         }
         ++i;
@@ -75,40 +75,40 @@ extern "C" unsigned long long sub_140e7f1b0(Struct_140e7f1b0_a1* self, char* nam
         ++unk10->unk00;
         ch = *i;
     }
-    Struct_140e7f1b0* nameData = (Struct_140e7f1b0*)self->unk10;
+    Struct_140e7f1b0* nameData = (Struct_140e7f1b0*)self->fontStream;
     unsigned long long nameSize = nameData->unk00;
     unsigned long long lastPage = nameSize >> 0xC;
     if (lastPage >= nameData->unk08) {
-        GArrayPagedBase_allocatePage_81170(self->unk10, nameSize >> 0xC);
+        GArrayPagedBase_allocatePage_81170(self->fontStream, nameSize >> 0xC);
         nameSize = nameData->unk00;
     }
     *(char*)((nameSize & 0xFFF) + ((unsigned long long*)nameData->unk18)[lastPage]) = 0;
     ++nameData->unk00;
-    self->unkD8 = *(unsigned int*)self->unk10;
-    GFxPathDataEncoder_GArrayPagedLH_POD_WriteUInt16fixlen(&self->unk10, flags);
-    GFxPathDataEncoder_GArrayPagedLH_POD_WriteUInt16fixlen(&self->unk10, nominalSize);
-    GFxPathDataEncoder_GArrayPagedLH_POD_WriteSInt16fixlen(&self->unk10, ascent);
-    GFxPathDataEncoder_GArrayPagedLH_POD_WriteSInt16fixlen(&self->unk10, descent);
-    GFxPathDataEncoder_GArrayPagedLH_POD_WriteSInt16fixlen(&self->unk10, leading);
-    unsigned int* dataSize = (unsigned int*)self->unk10;
+    self->fontStartPos = *(unsigned int*)self->fontStream;
+    GFxPathDataEncoder_GArrayPagedLH_POD_WriteUInt16fixlen(&self->fontStream, flags);
+    GFxPathDataEncoder_GArrayPagedLH_POD_WriteUInt16fixlen(&self->fontStream, nominalSize);
+    GFxPathDataEncoder_GArrayPagedLH_POD_WriteSInt16fixlen(&self->fontStream, ascent);
+    GFxPathDataEncoder_GArrayPagedLH_POD_WriteSInt16fixlen(&self->fontStream, descent);
+    GFxPathDataEncoder_GArrayPagedLH_POD_WriteSInt16fixlen(&self->fontStream, leading);
+    unsigned int* dataSize = (unsigned int*)self->fontStream;
     *(unsigned long long*)((Struct_140e7f1b0_a1_2*)self)->unkDC = 0;
-    self->unkE4 = *dataSize;
-    GFxPathDataEncoder_WriteUInt32fixlen(&self->unk10, 0);
-    GFxPathDataEncoder_WriteUInt32fixlen(&self->unk10, 0);
-    Struct_140e7f1b0_result* result = (Struct_140e7f1b0_result*)self->unk90;
+    self->offsetTablePos = *dataSize;
+    GFxPathDataEncoder_WriteUInt32fixlen(&self->fontStream, 0);
+    GFxPathDataEncoder_WriteUInt32fixlen(&self->fontStream, 0);
+    Struct_140e7f1b0_result* result = (Struct_140e7f1b0_result*)self->glyphSet;
     if (result) {
         unsigned long long offset = 0;
-        unsigned long long remaining = result->unk08 + 1;
+        unsigned long long remaining = result->sizeMask + 1;
         do {
-            char* unk90 = (char*)self->unk90;
-            if (((Struct_140e7f1b0_unk90*)((char*)unk90 + offset))->unk10 != 0xFFFFFFFFFFFFFFFEull)
+            char* unk90 = (char*)self->glyphSet;
+            if (((Struct_140e7f1b0_unk90*)((char*)unk90 + offset))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
                 *(unsigned long long*)(unk90 + offset + 0x10) = 0xFFFFFFFFFFFFFFFEull;
             offset += 0x18;
             --remaining;
         } while (remaining);
         result = (Struct_140e7f1b0_result*)((unsigned long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(
-            GMemory_pGlobalHeap, self->unk90);
-        self->unk90 = 0;
+            GMemory_pGlobalHeap, self->glyphSet);
+        self->glyphSet = 0;
     }
     self->unkB8 = 0;
     self->unk98 = 0;

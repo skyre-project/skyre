@@ -18,13 +18,13 @@ struct Opaque_14153e4a0_shader5;
 namespace {
 // Struct_14153e4a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14153e4a0_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* blurShader;                        // 00  src: GUESS (medium)
+    void* downsampleShader;                        // 08  src: GUESS (medium)
+    void* ignoreBrightestShader;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
-    unsigned char unk30;                // 30
+    unsigned char isEnabled;                // 30  src: GUESS (medium)
     unsigned char unk31;                // 31
     unsigned char _pad_32[0x6];
     unsigned long long unk38;           // 38
@@ -98,13 +98,13 @@ extern "C" char* sub_14153e4a0(Struct_14153e4a0_self* self, BSImagespaceShaderIS
     self->unk80 = 0;
     self->unk70 = 0xffffffff;
     // store the six shader pointers in their slots (0x00..0x28)
-    self->unk00 = shader0;
-    self->unk08 = shader1;
-    self->unk10 = shader2;
+    self->blurShader = shader0;
+    self->downsampleShader = shader1;
+    self->ignoreBrightestShader = shader2;
     self->unk18 = shader3;
     self->unk20 = shader4;
     self->unk28 = shader5;
-    self->unk30 = *(unsigned char*)bIBLFEnable_Display;
+    self->isEnabled = *(unsigned char*)bIBLFEnable_Display;
     // refresh the effect parameter block from INI-backed globals
     F(g_ConfigureIBLF_Execute_float) = F(fIBLFFlaresDispersal_Display);
     F(g_ConfigureIBLF_Execute_float_3) = F(fIBLFLightsBurn_Display);

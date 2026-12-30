@@ -13,10 +13,10 @@
 namespace {
 // Struct_140bb6ca0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb6ca0_cursor {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* tagName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb6ca0_cursor) == 0x18, "Struct_140bb6ca0_cursor layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_140bb6ca0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb6ca0_owner {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* eventIdArray;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventIdMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb6ca0_owner) == 0x28, "Struct_140bb6ca0_owner layout");
 }
@@ -53,7 +53,7 @@ namespace {
 struct Struct_140bb6ca0_actor {
     unsigned char _pad_0[0x80];
     void* list;                        // 80  src: GUESS (low)
-    void* unk88;                        // 88
+    void* position;                        // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb6ca0_actor) == 0x90, "Struct_140bb6ca0_actor layout");
 }
@@ -62,9 +62,9 @@ namespace {
 // Struct_140bb6ca0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6ca0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long writeEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb6ca0_tls) == 0x20, "Struct_140bb6ca0_tls layout");
 }
@@ -72,13 +72,13 @@ static_assert(sizeof(Struct_140bb6ca0_tls) == 0x20, "Struct_140bb6ca0_tls layout
 namespace {
 // Struct_140bb6ca0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6ca0_list {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    int capacity;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    void* unk18;                        // 18
-    unsigned char unk20;                // 20
+    int writeIndex;                          // 10  src: GUESS (medium)
+    int count;                          // 14  src: GUESS (medium)
+    void* symbolMapping;                        // 18  src: GUESS (low)
+    unsigned char isDirectLookup;                // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140bb6ca0_list) == 0x28, "Struct_140bb6ca0_list layout");
@@ -184,15 +184,15 @@ void BSDistTriggerModifier::modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */)
     SKD_FN(140bb6ca0);
     // timing tag buffer lives in TLS; each stamp appends a 16-byte record
     Struct_140bb6ca0_tls* tls = (Struct_140bb6ca0_tls*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_140bb6ca0_cursor* cursor = (Struct_140bb6ca0_cursor*)tls->unk08;  // src: GUESS (medium)
-    if ((unsigned long long)cursor < tls->unk18) {
-        cursor->unk00 = str_TtBSDistTriggerModifier;
-        cursor->unk08 = __rdtsc();
-        tls->unk08 = (unsigned long long)&cursor->unk10;
+    Struct_140bb6ca0_cursor* cursor = (Struct_140bb6ca0_cursor*)tls->writeCursor;  // src: GUESS (medium)
+    if ((unsigned long long)cursor < tls->writeEnd) {
+        cursor->tagName = str_TtBSDistTriggerModifier;
+        cursor->timestamp = __rdtsc();
+        tls->writeCursor = (unsigned long long)&cursor->nextRecord;
     }
     bool noIndex = this->triggerEventId == -1;  // src: GUESS (medium)
     Struct_140bb6ca0_actor* actor = (Struct_140bb6ca0_actor*)ctx->unk00;  // src: GUESS (low)
-    __m128 delta = _mm_sub_ps(*(__m128*)&this->targetPosition, *(__m128*)actor->unk88);  // src: GUESS (medium)
+    __m128 delta = _mm_sub_ps(*(__m128*)&this->targetPosition, *(__m128*)actor->position);  // src: GUESS (medium)
     __m128 sq = _mm_mul_ps(delta, delta);  // src: GUESS (medium)
     __m128 squaredY = _mm_shuffle_ps(sq, sq, 0x55);
     __m128 squaredXY = _mm_add_ss(squaredY, sq);
@@ -205,15 +205,15 @@ void BSDistTriggerModifier::modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */)
         Struct_140bb6ca0_list* list = (Struct_140bb6ca0_list*)ctx->unk18;  // src: GUESS (low)
         if (!list)
             list = (Struct_140bb6ca0_list*)actor->list;
-        Struct_140bb6ca0_owner* owner = (Struct_140bb6ca0_owner*)list->unk18;  // src: GUESS (low)
+        Struct_140bb6ca0_owner* owner = (Struct_140bb6ca0_owner*)list->symbolMapping;  // src: GUESS (low)
         int idx = this->triggerEventId;  // src: GUESS (medium)
         unsigned long long hi = (unsigned long long)this->triggerEventPayload;  // src: GUESS (low)
         if (owner) {
-            if (list->unk20) {
+            if (list->isDirectLookup) {
                 if (idx >= 0)
-                    idx = *(int*)(owner->unk10 + 4 * (long long)idx);
+                    idx = *(int*)(owner->eventIdArray + 4 * (long long)idx);
             } else if (idx >= 0) {
-                idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&owner->unk20, idx + 1, 0xFFFFFFFFFFFFFFFFull);
+                idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&owner->eventIdMap, idx + 1, 0xFFFFFFFFFFFFFFFFull);
             }
         }
         struct Ent {
@@ -226,24 +226,24 @@ void BSDistTriggerModifier::modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */)
         e.idx = idx;
         e.hi = hi;
         e.obj = this;
-        if (list->unk14 >= list->unk08) {
-            int want = list->unk08 ? 2 * list->unk08 : 8;  // src: GUESS (low) requested capacity
+        if (list->count >= list->capacity) {
+            int want = list->capacity ? 2 * list->capacity : 8;  // src: GUESS (low) requested capacity
             hkbEventQueue_Reserve((RingBuf*)list, want);
         }
-        if (list->unk10 == list->unk08)
-            list->unk10 = 0;
-        long long head = list->unk10;  // src: GUESS (medium)
-        char* data = (char*)list->unk00;  // src: GUESS (medium)
+        if (list->writeIndex == list->capacity)
+            list->writeIndex = 0;
+        long long head = list->writeIndex;  // src: GUESS (medium)
+        char* data = (char*)list->entries;  // src: GUESS (medium)
         *(Ent*)(data + head * 24) = e;
-        ++list->unk10;
-        ++list->unk14;
+        ++list->writeIndex;
+        ++list->count;
     }
     tls = (Struct_140bb6ca0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    cursor = (Struct_140bb6ca0_cursor*)tls->unk08;
-    if ((unsigned long long)cursor < tls->unk18) {
-        cursor->unk00 = str_Et;
-        cursor->unk08 = __rdtsc();
-        tls->unk08 = (unsigned long long)&cursor->unk10;
+    cursor = (Struct_140bb6ca0_cursor*)tls->writeCursor;
+    if ((unsigned long long)cursor < tls->writeEnd) {
+        cursor->tagName = str_Et;
+        cursor->timestamp = __rdtsc();
+        tls->writeCursor = (unsigned long long)&cursor->nextRecord;
     }
 }
 

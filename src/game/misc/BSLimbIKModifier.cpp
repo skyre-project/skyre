@@ -24,10 +24,10 @@ struct Struct_140bb8930_out {
     unsigned char _pad_0[0x4];
     int unk04;  // 04
     unsigned char _pad_8[0xC];
-    short unk14;  // 14
+    short modelTransformOffset;  // 14  src: GUESS (low)
     unsigned char _pad_16[0x1C];
-    short unk32;                        // 32
-    short unk34;                        // 34
+    short boneCount;                        // 32  src: GUESS (medium)
+    short poseOffset;                        // 34  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ struct Struct_hkLifoAllocator_cur_el_3 {
 namespace {
 // Struct_140bb8930_model_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bb8930_model_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char boneTransform[0x30];  // 00  src: GUESS (medium)
 };
 }
 
@@ -49,15 +49,15 @@ namespace {
 // Struct_140bb8930_local: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140bb8930_local {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140bb8930_local_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bb8930_local_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char boneTransform[0x30];  // 00  src: GUESS (medium)
 };
 }
 
@@ -87,7 +87,7 @@ namespace {
 // Struct_140bb8930_skel: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb8930_skel {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parentIndices;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb8930_skel) == 0x20, "Struct_140bb8930_skel layout");
 }
@@ -96,8 +96,8 @@ namespace {
 // Struct_140bb8930_mb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb8930_mb {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb8930_mb) == 0x28, "Struct_140bb8930_mb layout");
 }
@@ -106,7 +106,7 @@ namespace {
 // Struct_140bb8930_lx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb8930_lx {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb8930_lx) == 0x18, "Struct_140bb8930_lx layout");
 }
@@ -126,7 +126,7 @@ static_assert(sizeof(Struct_140bb88d0_tls_ctx) == 0x60, "Struct_140bb88d0_tls_ct
 namespace {
 // Struct_140bb8930_lp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb8930_lp {
-    void* unk00;  // 00
+    void* transforms;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb8930_lp) == 0x8, "Struct_140bb8930_lp layout");
 }
@@ -135,10 +135,10 @@ namespace {
 // Struct_140bb8930_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb8930_t {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int slabSize;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* cursor;                        // 18  src: GUESS (medium)
+    void* slabEnd;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb8930_t) == 0x28, "Struct_140bb8930_t layout");
 }
@@ -323,29 +323,29 @@ namespace {
 // Struct_140bb8750_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb8750_self {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndFlags;                 // 08  src: GUESS (low) (field of BSLimbIKModifier)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long variableBindingSet;           // 10  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned long long cachedBindables;           // 18  src: GUESS (low) (field of BSLimbIKModifier)
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    unsigned char unk28;                // 28
+    unsigned char areBindablesCached;                // 28  src: GUESS (low) (field of BSLimbIKModifier)
     unsigned char _pad_29[0x7];
-    unsigned long long unk30;           // 30
-    unsigned char unk38[0x8];           // 38
-    unsigned short unk40;               // 40
-    unsigned char unk42;                // 42
+    unsigned long long userData;           // 30  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned char name[0x8];           // 38  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned short id;               // 40  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned char cloneState;                // 42  src: GUESS (low) (field of BSLimbIKModifier)
     unsigned char _pad_43[0x5];
-    unsigned char unk48;  // 48
+    unsigned char enable;  // 48  src: GUESS (low) (field of BSLimbIKModifier)
     unsigned char _pad_49[0x7];
-    unsigned long long unk50;           // 50
-    unsigned short unk58;               // 58
-    unsigned short unk5A;               // 5A
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned char unk64[0x8];           // 64
+    unsigned long long limitAngleDegrees;           // 50  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned short startBoneIndex;               // 58  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned short endBoneIndex;               // 5A  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned int gain;                 // 5C  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned int boneRadius;                 // 60  src: GUESS (low) (field of BSLimbIKModifier)
+    unsigned char castOffset[0x8];           // 64  src: GUESS (low) (field of BSLimbIKModifier)
     unsigned char _pad_6C[0x4];
-    unsigned long long unk70;  // 70
+    unsigned long long skeletonMemory;  // 70  src: GUESS (low) (field of BSLimbIKModifier)
 };
 static_assert(sizeof(Struct_140bb8750_self) == 0x78, "Struct_140bb8750_self layout");
 }
@@ -409,7 +409,7 @@ void* BSLimbIKModifier::Clone() {
 // conversion inlined) and the local pose is copied back into the output (sub_140aa5f70 + sub_140ad84b0).
 void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     SKD_FN(140bb8930);
-    int nb = (((Struct_140bb8930_out*)(*out))->unk04 > 2) ? (int)((Struct_140bb8930_out*)(*out))->unk32 : 0;
+    int nb = (((Struct_140bb8930_out*)(*out))->unk04 > 2) ? (int)((Struct_140bb8930_out*)(*out))->boneCount : 0;
     Struct_140bb8930* skel = (Struct_140bb8930*)*(char**)&ctx->character->setup->animationSkeleton;
     Mark(str_TtBSLimbIKModifier);
     if (skel && nb > 0 && *(short*)&this->startBoneIndex >= 0 && *(short*)&this->endBoneIndex >= 0 &&
@@ -418,12 +418,12 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
         int bytes = ((((skel->unk30 + 3) & ~3) * 0x19 + ((skel->unk60 + 3) & ~3)) * 4 + 0xf) & ~0xf;
         Struct_140bb8930_t* t = (Struct_140bb8930_t*)Lifo();
         int psz = (bytes + 0x7f) & ~0x7f;
-        char* pmem = (char*)t->unk18;
+        char* pmem = (char*)t->cursor;
         char* pend = pmem + psz;
-        if (psz > t->unk10 || pend > (char*)t->unk20)
+        if (psz > t->slabSize || pend > (char*)t->slabEnd)
             pmem = (char*)hkLifoAllocator_allocateFromNewSlab(t, psz);
         else
-            t->unk18 = pend;
+            t->cursor = pend;
         Pose pose;
         long long nbl = skel->unk30;
         unsigned nbc = (unsigned)skel->unk30 | 0x80000000;
@@ -462,7 +462,7 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                 __m128* mx = ModelXf(&pose, i);
                 long long o = j;
                 bonePos.data[o] = SetXYZ(mx[0], bonePos.data[o]);
-                hkVector4_setTransformedPos_a7390(&bonePos.data[o], (char*)*out + ((Struct_140bb8930_out*)(*out))->unk14, &bonePos.data[o]);
+                hkVector4_setTransformedPos_a7390(&bonePos.data[o], (char*)*out + ((Struct_140bb8930_out*)(*out))->modelTransformOffset, &bonePos.data[o]);
                 rayStart.data[o] = SetXYZ(bonePos.data[o], rayStart.data[o]);
                 rayStart.data[o].m128_f32[2] = h + rayStart.data[o].m128_f32[2];
                 rayEnd.data[o] = SetXYZ(rayStart.data[o], rayEnd.data[o]);
@@ -506,8 +506,8 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                 if (bestBone != -1) {
                     __m128* root = ModelXf(&pose, (short)this->startBoneIndex);
                     alignas(16) __m128 to, hit;
-                    hkQuaternion_RotatePointAboutAxis(&to, (char*)*out + ((Struct_140bb8930_out*)(*out))->unk14, &bestTo);
-                    hkQuaternion_RotatePointAboutAxis(&hit, (char*)*out + ((Struct_140bb8930_out*)(*out))->unk14, &bestHit);
+                    hkQuaternion_RotatePointAboutAxis(&to, (char*)*out + ((Struct_140bb8930_out*)(*out))->modelTransformOffset, &bestTo);
+                    hkQuaternion_RotatePointAboutAxis(&hit, (char*)*out + ((Struct_140bb8930_out*)(*out))->modelTransformOffset, &bestHit);
                     __m128 targetDir = _mm_sub_ps(to, root[0]);
                     __m128 targetUnit = _mm_mul_ps(InvLenSplat(Sum3(_mm_mul_ps(targetDir, targetDir)), 0.5f, 3.0f), targetDir);
                     __m128 hitDir = _mm_sub_ps(hit, root[0]);
@@ -565,11 +565,11 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                             if (pose.flags[b] & 1) {
                                 long long ob = (long long)b * 0x30;
                                 Struct_140bb8930_mb* mb = (Struct_140bb8930_mb*)(pose.model + ob);
-                                short pb = ((short*)(((Struct_140bb8930_skel*)pose.skel)->unk18))[(long long)b];
+                                short pb = ((short*)(((Struct_140bb8930_skel*)pose.skel)->parentIndices))[(long long)b];
                                 if (pb == -1) {
                                     *(__m128*)(pose.local + ob) = *(__m128*)(mb);
-                                    *(__m128*)&((Struct_140bb8930_local*)((char*)pose.local + ob))->unk10[0] = *(__m128*)mb->unk10;
-                                    *(__m128*)&((Struct_140bb8930_local*)((char*)pose.local + ob))->unk20[0] = *(__m128*)mb->unk20;
+                                    *(__m128*)&((Struct_140bb8930_local*)((char*)pose.local + ob))->rotation[0] = *(__m128*)mb->rotation;
+                                    *(__m128*)&((Struct_140bb8930_local*)((char*)pose.local + ob))->scale[0] = *(__m128*)mb->scale;
                                 } else {
                                     __m128* pm = ModelXf(&pose, pb);
                                     __m128 T = pm[0], Q = pm[1];
@@ -598,14 +598,14 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                                     __m128 lt = _mm_add_ps(conjRotated, parallelTerm);
                                     *(__m128*)(pose.local + ob) = _mm_add_ps(_mm_add_ps(lt, lt), nt);
                                     // conj(Q) * Q_bone
-                                    __m128 Q2 = *(__m128*)mb->unk10;
+                                    __m128 Q2 = *(__m128*)mb->rotation;
                                     __m128 pr = _mm_mul_ps(qi, Q2);
                                     __m128 v = _mm_sub_ps(_mm_mul_ps(SH(Q2, 0xd2), qiyzx), _mm_mul_ps(SH(Q2, 0xc9), qizxy));
                                     v = _mm_add_ps(v, _mm_mul_ps(Q2, qiw));
                                     v = _mm_add_ps(v, _mm_mul_ps(qi, SH(Q2, 0xff)));
                                     __m128 w = _mm_sub_ps(pr, _mm_set1_ps(Sum3(pr)));
-                                    *(__m128*)&((Struct_140bb8930_local*)((char*)pose.local + ob))->unk10[0] = SetXYZ(v, w);
-                                    *(__m128*)&((Struct_140bb8930_local*)((char*)pose.local + ob))->unk20[0] = _mm_mul_ps(*(__m128*)mb->unk20, inv);
+                                    *(__m128*)&((Struct_140bb8930_local*)((char*)pose.local + ob))->rotation[0] = SetXYZ(v, w);
+                                    *(__m128*)&((Struct_140bb8930_local*)((char*)pose.local + ob))->scale[0] = _mm_mul_ps(*(__m128*)mb->scale, inv);
                                 }
                                 pose.flags[b] &= ~1u;
                                 lx = (Struct_140bb8930_lx*)(pose.local + ob);
@@ -613,7 +613,7 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                                 lx = (Struct_140bb8930_lx*)&((Struct_140bb8930_local_el*)pose.local)[(long long)b];
                             }
                             // new local rotation = rq * Q_local
-                            __m128 Ql = *(__m128*)lx->unk10;
+                            __m128 Ql = *(__m128*)lx->rotation;
                             __m128 R = rq;
                             __m128 v = _mm_sub_ps(_mm_mul_ps(SH(R, 0xc9), SH(Ql, 0xd2)), _mm_mul_ps(SH(R, 0xd2), SH(Ql, 0xc9)));
                             v = _mm_add_ps(v, _mm_mul_ps(Ql, SH(R, 0xff)));
@@ -621,7 +621,7 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                             __m128 pr = _mm_mul_ps(R, Ql);
                             __m128 nq = SetXYZ(v, _mm_sub_ps(pr, _mm_set1_ps(Sum3(pr))));
                             Struct_140bb8930_lx* acc = (Struct_140bb8930_lx*)hkaPose_accessBoneLocalSpace(&pose, chain.data[chainIndex]);
-                            *(__m128*)acc->unk10 = nq;
+                            *(__m128*)acc->rotation = nq;
                             // q = q * nq
                             __m128 u = _mm_sub_ps(_mm_mul_ps(SH(q, 0xc9), SH(nq, 0xd2)), _mm_mul_ps(SH(q, 0xd2), SH(nq, 0xc9)));
                             u = _mm_add_ps(u, _mm_mul_ps(nq, SH(q, 0xff)));
@@ -630,7 +630,7 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                             q = SetXYZ(u, _mm_sub_ps(pq, _mm_set1_ps(Sum3(pq))));
                         }
                         Struct_140bb8930_lp* lp = (Struct_140bb8930_lp*)hkaPose_getSyncedPoseLocalSpace(&pose);
-                        hkString_memCpy((char*)*out + ((Struct_140bb8930_out*)(*out))->unk34, lp->unk00, nb * 3 << 4);
+                        hkString_memCpy((char*)*out + ((Struct_140bb8930_out*)(*out))->poseOffset, lp->transforms, nb * 3 << 4);
                         hkbGeneratorOutput_setAllPoseBonesValid(out);
                     }
                     chain.size = 0;
@@ -700,25 +700,25 @@ void* BSLimbIKModifier::Construct_140bb9aa0(BSLimbIKModifier* mod /* name src: F
 char* BSLimbIKModifier::Construct_140bb8750() {
     SKD_FN(140bb8750);
     Struct_140bb8750_self* self /* src: GUESS (high) */ = (Struct_140bb8750_self*)this;
-    self->unk08 = 0x1ffff;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->memSizeAndFlags = 0x1ffff;
+    self->variableBindingSet = 0;
+    self->cachedBindables = 0;
     self->unk20 = 0;
     self->unk24 = 0x80000000u;
-    self->unk28 = 0;
+    self->areBindablesCached = 0;
     self->unk00 = hkbNode_vftable;  // base (hkbNode) vtable
-    self->unk30 = 0;
-    hkStringPtr_ctor_a76c0(&self->unk38);  // src: GUESS (low)
-    self->unk40 = 0xFFFF;
-    self->unk42 = 0;
-    self->unk48 = 1;
+    self->userData = 0;
+    hkStringPtr_ctor_a76c0(&self->name);  // src: GUESS (low)
+    self->id = 0xFFFF;
+    self->cloneState = 0;
+    self->enable = 1;
     self->unk00 = BSLimbIKModifier_vftable;  // BSLimbIKModifier vtable overrides base
-    self->unk50 = 0x42B40000ull;
-    self->unk58 = 0xFFFF;
-    self->unk5A = 0xFFFF;
-    self->unk5C = 0x3F000000u;
-    self->unk60 = 0x3F4CCCCDu;
-    *(u64*)&self->unk64 = 0x40400000ull;
-    self->unk70 = 0;
+    self->limitAngleDegrees = 0x42B40000ull;
+    self->startBoneIndex = 0xFFFF;
+    self->endBoneIndex = 0xFFFF;
+    self->gain = 0x3F000000u;
+    self->boneRadius = 0x3F4CCCCDu;
+    *(u64*)&self->castOffset = 0x40400000ull;
+    self->skeletonMemory = 0;
     return (char*)self;  // src: GUESS (low)
 }

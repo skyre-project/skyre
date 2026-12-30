@@ -129,14 +129,14 @@ namespace {
 // Struct_1407c23f0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c23f0_rec {
     unsigned char _pad_0[0x1C];
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    char unk34;                         // 34
-    char unk35;                         // 35
+    float firstPointX;                        // 1C  src: GUESS (medium)
+    float firstPointY;                        // 20  src: GUESS (medium)
+    float firstPointZ;                        // 24  src: GUESS (medium)
+    float secondPointX;                        // 28  src: GUESS (medium)
+    float secondPointY;                        // 2C  src: GUESS (medium)
+    float secondPointZ;                        // 30  src: GUESS (medium)
+    char hasFirstPoint;                         // 34  src: GUESS (medium)
+    char hasSecondPoint;                         // 35  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_1407c23f0_rec) == 0x38, "Struct_1407c23f0_rec layout");
@@ -241,8 +241,8 @@ struct Struct_1407c1aa0_src {
     unsigned int unk28;                 // 28
     float unk2C;                        // 2C
     float unk30;                        // 30
-    unsigned char unk34;                // 34
-    unsigned char unk35;                // 35
+    unsigned char hasFirstPoint;                // 34  src: GUESS (medium)
+    unsigned char hasSecondPoint;                // 35  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_1407c1aa0_src) == 0x38, "Struct_1407c1aa0_src layout");
@@ -253,11 +253,11 @@ struct Struct_1407c1aa0_dst {
     unsigned int handleBits;                 // 00  src: GUESS (low)
     float posX;                        // 04  src: GUESS (low)
     float posY;                        // 08  src: GUESS (low)
-    unsigned char unk0C[0x8];           // 0C
+    unsigned char secondPoint[0x8];           // 0C  src: GUESS (medium)
     float heightOffset;                        // 14  src: GUESS (low)
     float bound;                        // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int isSegment;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1407c1aa0_dst) == 0x28, "Struct_1407c1aa0_dst layout");
@@ -660,29 +660,29 @@ void* SpectatorPackage::CreateAvoidNodeArray() {
             uint64_t idx9 = (uint64_t)oldSize * 9;
             Struct_1407c1aa0_src* src = (Struct_1407c1aa0_src*)(base + offset);
             Struct_1407c1aa0_dst* dst = (Struct_1407c1aa0_dst*)(data + idx9 * 4);
-            if (src->unk34 != 0) {
+            if (src->hasFirstPoint != 0) {
                 float bound = src->bound;
                 uint32_t handleBits = src->unk1C;
-                if (src->unk35 != 0) {
+                if (src->hasSecondPoint != 0) {
                     __m128 positionPacked = _mm_loadu_ps(&src->unk20);
                     float heightOffset = src->unk30;
                     dst->handleBits = handleBits;
                     _mm_storeu_ps(&dst->posX, positionPacked);
                     dst->heightOffset = heightOffset;
                     dst->unk1C = 0x42C80000;
-                    dst->unk20 = 1;
+                    dst->isSegment = 1;
                 } else {
                     float posX = src->unk20;
                     float posY = src->posY;
                     dst->handleBits = handleBits;
                     dst->posX = posX;
                     dst->posY = posY;
-                    (*(uint64_t*)&dst->unk0C) = 0;
+                    (*(uint64_t*)&dst->secondPoint) = 0;
                     *(uint32_t*)&dst->heightOffset = 0;
                     *(uint64_t*)&dst->unk1C = 0x42C80000ULL;  // src: GUESS (confidence: low) (read off the code: member Struct_1407c1aa0_dst)
                 }
                 dst->bound = bound;
-            } else if (src->unk35 != 0) {
+            } else if (src->hasSecondPoint != 0) {
                 float posX = src->unk2C;
                 float posY = src->unk30;
                 float bound = src->bound;
@@ -690,7 +690,7 @@ void* SpectatorPackage::CreateAvoidNodeArray() {
                 dst->handleBits = handleBits;
                 dst->posX = posX;
                 dst->posY = posY;
-                (*(uint64_t*)&dst->unk0C) = 0;
+                (*(uint64_t*)&dst->secondPoint) = 0;
                 *(uint32_t*)&dst->heightOffset = 0;
                 *(uint64_t*)&dst->unk1C = 0x42C80000ULL;
                 dst->bound = bound;
@@ -730,22 +730,22 @@ void SpectatorPackage::ComputeCenterPoint() {
         do {
             seedIdx = seedIdx;
             Struct_1407c23f0_rec* rec = (Struct_1407c23f0_rec*)&((Struct_SpectatorPackage_threatInfoList_el*)records)[(unsigned long long)seedIdx];  // src: GUESS (medium)
-            if (rec->unk34 != 0) {
-                if (rec->unk35 == 0) {
-                    boxMin0 = rec->unk1C;
-                    boxMin1 = rec->unk20;
-                    boxMin2 = rec->unk24;
+            if (rec->hasFirstPoint != 0) {
+                if (rec->hasSecondPoint == 0) {
+                    boxMin0 = rec->firstPointX;
+                    boxMin1 = rec->firstPointY;
+                    boxMin2 = rec->firstPointZ;
                 } else {
-                    boxMin0 = rec->unk1C;
+                    boxMin0 = rec->firstPointX;
                     activeCount = 2;
-                    boxMin1 = rec->unk20;
-                    boxMin2 = rec->unk24;
-                    boxMax0 = fmax_(boxMin0, rec->unk28);
-                    boxMax1 = fmax_(boxMin1, rec->unk2C);
-                    boxMax2 = fmax_(boxMin2, rec->unk30);
-                    boxMin0 = fmin_(boxMin0, rec->unk28);
-                    boxMin1 = fmin_(boxMin1, rec->unk2C);
-                    boxMin2 = fmin_(boxMin2, rec->unk30);
+                    boxMin1 = rec->firstPointY;
+                    boxMin2 = rec->firstPointZ;
+                    boxMax0 = fmax_(boxMin0, rec->secondPointX);
+                    boxMax1 = fmax_(boxMin1, rec->secondPointY);
+                    boxMax2 = fmax_(boxMin2, rec->secondPointZ);
+                    boxMin0 = fmin_(boxMin0, rec->secondPointX);
+                    boxMin1 = fmin_(boxMin1, rec->secondPointY);
+                    boxMin2 = fmin_(boxMin2, rec->secondPointZ);
                     goto phase1_done;
                 }
                 boxMax0 = boxMin0;
@@ -754,10 +754,10 @@ void SpectatorPackage::ComputeCenterPoint() {
                 activeCount = 1;
                 goto phase1_done;
             }
-            if (rec->unk35 != 0) {
-                boxMin0 = rec->unk28;
-                boxMin1 = rec->unk2C;
-                boxMin2 = rec->unk30;
+            if (rec->hasSecondPoint != 0) {
+                boxMin0 = rec->secondPointX;
+                boxMin1 = rec->secondPointY;
+                boxMin2 = rec->secondPointZ;
                 boxMax0 = boxMin0;
                 boxMax1 = boxMin1;
                 boxMax2 = boxMin2;
@@ -773,9 +773,9 @@ phase1_done:
     // +0x18; flag +0x35 uses offsets +0x28..+0x30 around the same base.
     for (int i = phase2Start; i < recordCount; ++i) {
         Struct_1407c23f0_rec* rec = (Struct_1407c23f0_rec*)&((Struct_SpectatorPackage_threatInfoList_el*)records)[(unsigned long long)i];  // src: GUESS (medium)
-        float* comp = &rec->unk1C;  // src: GUESS (medium)
+        float* comp = &rec->firstPointX;  // src: GUESS (medium)
         float radius = comp[-1];  // src: GUESS (medium)
-        if (rec->unk34 != 0) {
+        if (rec->hasFirstPoint != 0) {
             activeCount += 1;
             boxMin0 = fmin_(boxMin0, comp[0] - radius);
             boxMax0 = fmax_(boxMax0, radius + comp[0]);
@@ -784,7 +784,7 @@ phase1_done:
             boxMin2 = fmin_(boxMin2, comp[2] - radius);
             boxMax2 = fmax_(boxMax2, radius + comp[2]);
         }
-        if (rec->unk35 != 0) {
+        if (rec->hasSecondPoint != 0) {
             activeCount += 1;
             boxMin0 = fmin_(boxMin0, comp[3] - radius);
             boxMax0 = fmax_(boxMax0, comp[3] + radius);
@@ -806,8 +806,8 @@ phase1_done:
     boxMin2 = (boxMin2 + boxMax2) * 0.5f;
     for (int i = 0; i < recordCount; ++i) {
         Struct_1407c23f0_rec* rec = (Struct_1407c23f0_rec*)&((Struct_SpectatorPackage_threatInfoList_el*)records)[(unsigned long long)i];  // src: GUESS (medium)
-        float* comp = &rec->unk1C;  // src: GUESS (medium)
-        if (rec->unk34 != 0) {
+        float* comp = &rec->firstPointX;  // src: GUESS (medium)
+        if (rec->hasFirstPoint != 0) {
             float dx = boxMin1 - comp[1], dy = boxMin0 - comp[0], dz = boxMin2 - comp[2];
             float centerDistSq = dx * dx + dy * dy + dz * dz;
             if (bestDist2 <= centerDistSq) {
@@ -815,7 +815,7 @@ phase1_done:
                 bestDist2 = centerDistSq;
             }
         }
-        if (rec->unk35 != 0) {
+        if (rec->hasSecondPoint != 0) {
             float dx = boxMin1 - comp[4], dy = boxMin0 - comp[3], dz = boxMin2 - comp[5];
             float centerDistSq = dx * dx + dy * dy + dz * dz;
             if (bestDist2 <= centerDistSq) {

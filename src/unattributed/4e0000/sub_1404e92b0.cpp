@@ -5,7 +5,7 @@ namespace {
 // Struct_1404e92b0_free: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1404e92b0_free {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long lastChunk;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned long long unk20;  // 20
 };
@@ -15,11 +15,11 @@ namespace {
 // Struct_1404e92b0_pool: the fields this code uses; src: SHAPE (21 accesses, class not known)
 struct Struct_1404e92b0_pool {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long tailSlot;                    // 08  src: GUESS (low)
+    long long lastChunk;                    // 10  src: GUESS (low)
+    long long freeChunks;                    // 18  src: GUESS (low)
     long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long readCursor;                    // 28  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_1404e92b0_next: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e92b0_next {
     unsigned char _pad_0[0xC000];
-    long long unkC000;  // C000
+    long long next;  // C000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e92b0_next) == 0xC008, "Struct_1404e92b0_next layout");
 }
@@ -52,20 +52,20 @@ extern "C" void sub_1404e92b0(long long* pool /* src: GUESS (medium) */) {
     long long nextPending;  // src: GUESS (medium) link in pending list
     if (*((int*)pool + 0xC)) {
         do {
-            ((Struct_1404e92b0_pool*)pool)->unk28 += 0x60;
+            ((Struct_1404e92b0_pool*)pool)->readCursor += 0x60;
             head = *pool;
             blockEnd = (long long*)(head + 0xC000);
-            if ((unsigned long long)((Struct_1404e92b0_pool*)pool)->unk28 < (unsigned long long)blockEnd) {
+            if ((unsigned long long)((Struct_1404e92b0_pool*)pool)->readCursor < (unsigned long long)blockEnd) {
                 next = *pool;
             } else {
                 next = *blockEnd;
-                if (head == ((Struct_1404e92b0_pool*)pool)->unk10) {
+                if (head == ((Struct_1404e92b0_pool*)pool)->lastChunk) {
                     ((Struct_1404e92b0_pool*)pool)->unk20 = 0;
-                    ((Struct_1404e92b0_pool*)pool)->unk28 = 0;
-                    ((Struct_1404e92b0_pool*)pool)->unk08 = (long long)pool;
-                    ((Struct_1404e92b0_pool*)pool)->unk10 = 0;
+                    ((Struct_1404e92b0_pool*)pool)->readCursor = 0;
+                    ((Struct_1404e92b0_pool*)pool)->tailSlot = (long long)pool;
+                    ((Struct_1404e92b0_pool*)pool)->lastChunk = 0;
                 } else {
-                    ((Struct_1404e92b0_pool*)pool)->unk28 = next;
+                    ((Struct_1404e92b0_pool*)pool)->readCursor = next;
                 }
                 Free_e3eb0(pool, (void*)head);
                 *pool = next;
@@ -76,31 +76,31 @@ extern "C" void sub_1404e92b0(long long* pool /* src: GUESS (medium) */) {
     }
     if (next) {
         do {
-            nextBlock = ((Struct_1404e92b0_next*)next)->unkC000;
-            if (next == ((Struct_1404e92b0_pool*)pool)->unk10) {
+            nextBlock = ((Struct_1404e92b0_next*)next)->next;
+            if (next == ((Struct_1404e92b0_pool*)pool)->lastChunk) {
                 ((Struct_1404e92b0_free*)pool)->unk20 = 0;
-                ((Struct_1404e92b0_pool*)pool)->unk28 = 0;
-                ((Struct_1404e92b0_pool*)pool)->unk08 = (long long)pool;
-                ((Struct_1404e92b0_free*)pool)->unk10 = 0;
+                ((Struct_1404e92b0_pool*)pool)->readCursor = 0;
+                ((Struct_1404e92b0_pool*)pool)->tailSlot = (long long)pool;
+                ((Struct_1404e92b0_free*)pool)->lastChunk = 0;
             } else {
-                ((Struct_1404e92b0_pool*)pool)->unk28 = nextBlock;
+                ((Struct_1404e92b0_pool*)pool)->readCursor = nextBlock;
             }
             Free_e3eb0(pool, (void*)next);
             *pool = nextBlock;
             next = nextBlock;
         } while (nextBlock);
     }
-    ((Struct_1404e92b0_pool*)pool)->unk08 = (long long)pool;
-    ((Struct_1404e92b0_pool*)pool)->unk10 = 0;
+    ((Struct_1404e92b0_pool*)pool)->tailSlot = (long long)pool;
+    ((Struct_1404e92b0_pool*)pool)->lastChunk = 0;
     ((Struct_1404e92b0_pool*)pool)->unk20 = 0;
-    ((Struct_1404e92b0_pool*)pool)->unk28 = 0;
+    ((Struct_1404e92b0_pool*)pool)->readCursor = 0;
     // drain the pending list, releasing each block
-    if (((Struct_1404e92b0_pool*)pool)->unk18) {
+    if (((Struct_1404e92b0_pool*)pool)->freeChunks) {
         do {
-            pending = (Struct_1404e92b0_nextPending*)((Struct_1404e92b0_pool*)pool)->unk18;
+            pending = (Struct_1404e92b0_nextPending*)((Struct_1404e92b0_pool*)pool)->freeChunks;
             nextPending = pending->nextPending;
             Free_e3eb0(pool, pending);
-            ((Struct_1404e92b0_pool*)pool)->unk18 = nextPending;
+            ((Struct_1404e92b0_pool*)pool)->freeChunks = nextPending;
         } while (nextPending);
     }
 }

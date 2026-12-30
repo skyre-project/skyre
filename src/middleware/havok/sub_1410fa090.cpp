@@ -11,7 +11,7 @@ namespace {
 // Struct_1410fa090_pos: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410fa090_pos {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int taggedIndex;  // 0C  src: GUESS (low)
 };
 }
 
@@ -29,11 +29,11 @@ namespace {
 // Struct_1410fa090_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410fa090_a1 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x10];          // E0  src: SHAPE (embedded object: address only)
-    unsigned char unkF0[0x10];          // F0  src: SHAPE (embedded object: address only)
-    unsigned char unk100[0x10];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x10];         // 110  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char lineDirection[0x10];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char flatNormal[0x10];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char offset[0x10];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inverseScale[0x10];         // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410fa090_a1) == 0x128, "Struct_1410fa090_a1 layout");
 }
@@ -173,13 +173,13 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
     int dim = 3;
     float half = kFloat_0p5_copy3;
     if (source) {
-        *(__m128*)((Struct_1410fa090_a1*)hull)->unk100 = source[16];
-        *(__m128*)((Struct_1410fa090_a1*)hull)->unk110 = source[17];
-        *(__m128*)((Struct_1410fa090_a1*)hull)->unk120 = source[18];
+        *(__m128*)((Struct_1410fa090_a1*)hull)->offset = source[16];
+        *(__m128*)((Struct_1410fa090_a1*)hull)->inverseScale = source[17];
+        *(__m128*)((Struct_1410fa090_a1*)hull)->scale = source[18];
     } else if (hull->unk0C) {
-        *(__m128*)((Struct_1410fa090_a1*)hull)->unk100 = _mm_setzero_ps();
-        *(__m128*)((Struct_1410fa090_a1*)hull)->unk110 = kVec4_1_1_1_0;
-        *(__m128*)((Struct_1410fa090_a1*)hull)->unk120 = kVec4_1_1_1_0;
+        *(__m128*)((Struct_1410fa090_a1*)hull)->offset = _mm_setzero_ps();
+        *(__m128*)((Struct_1410fa090_a1*)hull)->inverseScale = kVec4_1_1_1_0;
+        *(__m128*)((Struct_1410fa090_a1*)hull)->scale = kVec4_1_1_1_0;
     } else {
         __m128 minV = points[0];
         __m128 maxV = minV;
@@ -227,27 +227,27 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
         __m128 center = _mm_add_ps(span, minBuf);
         __m128 spanW = _mm_shuffle_ps(span, _mm_unpackhi_ps(span, kVec4_1_copy3), 0xC4);
         __m128 rcp1 = _mm_rcp_ps(spanW);
-        *(__m128*)((Struct_1410fa090_a1*)hull)->unk100 = center;
-        *(__m128*)((Struct_1410fa090_a1*)hull)->unk110 = _mm_sub_ps(_mm_add_ps(rcp1, rcp1), _mm_mul_ps(_mm_mul_ps(rcp1, spanW), rcp1));
+        *(__m128*)((Struct_1410fa090_a1*)hull)->offset = center;
+        *(__m128*)((Struct_1410fa090_a1*)hull)->inverseScale = _mm_sub_ps(_mm_add_ps(rcp1, rcp1), _mm_mul_ps(_mm_mul_ps(rcp1, spanW), rcp1));
         hull->unk10C = 0;
         hull->unk11C = 0;
-        __m128 scaled = _mm_mul_ps(_mm_load_ps(k_141a979c0), *(__m128*)((Struct_1410fa090_a1*)hull)->unk110);
-        *(__m128*)((Struct_1410fa090_a1*)hull)->unk110 = scaled;
+        __m128 scaled = _mm_mul_ps(_mm_load_ps(k_141a979c0), *(__m128*)((Struct_1410fa090_a1*)hull)->inverseScale);
+        *(__m128*)((Struct_1410fa090_a1*)hull)->inverseScale = scaled;
         __m128 scaledW = _mm_shuffle_ps(scaled, _mm_unpackhi_ps(scaled, kVec4_1_copy3), 0xC4);
         __m128 rcp2 = _mm_rcp_ps(scaledW);
-        *(__m128*)((Struct_1410fa090_a1*)hull)->unk120 = _mm_sub_ps(_mm_add_ps(rcp2, rcp2), _mm_mul_ps(_mm_mul_ps(rcp2, scaledW), rcp2));
+        *(__m128*)((Struct_1410fa090_a1*)hull)->scale = _mm_sub_ps(_mm_add_ps(rcp2, rcp2), _mm_mul_ps(_mm_mul_ps(rcp2, scaledW), rcp2));
     }
 
     if (cmpLess - 1 < 3)
         dim = cmpLess - 1;
     hull->unk1B8 = dim;
-    *(__m128*)((Struct_1410fa090_a1*)hull)->unkE0 = kVec4_Zero_copy2;
+    *(__m128*)((Struct_1410fa090_a1*)hull)->lineDirection = kVec4_Zero_copy2;
     if (isFlat) {
         hull->unk1B8 = 2;
     } else {
-        *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0 = kVec4_Zero_copy2;
+        *(__m128*)((Struct_1410fa090_a1*)hull)->flatNormal = kVec4_Zero_copy2;
         if (cmpLess > 1)
-            *(__m128*)((Struct_1410fa090_a1*)hull)->unkE0 = _mm_sub_ps(points[1], points[0]);
+            *(__m128*)((Struct_1410fa090_a1*)hull)->lineDirection = _mm_sub_ps(points[1], points[0]);
         if (cmpLess > 2) {
             float thresh = kFloat_0p0001;
             int i32 = 0;
@@ -264,7 +264,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                             __m128 d1_yzx = _mm_shuffle_ps(d1, d1, 0xD2);
                             __m128 d1_zxy = _mm_shuffle_ps(d1, d1, 0xC9);
                             do {
-                                __m128 curN = *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0;
+                                __m128 curN = *(__m128*)((Struct_1410fa090_a1*)hull)->flatNormal;
                                 __m128 curSq = _mm_mul_ps(curN, curN);
                                 __m128 d2 = _mm_sub_ps(points[k], pi);
                                 count64 = cmpLess;
@@ -275,7 +275,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                                 float lenCr = _mm_cvtss_f32(_mm_shuffle_ps(crSq, crSq, 0xAA)) + (_mm_cvtss_f32(_mm_shuffle_ps(crSq, crSq, 0x55)) + _mm_cvtss_f32(crSq));
                                 float lenCur = _mm_cvtss_f32(_mm_shuffle_ps(curSq, curSq, 0xAA)) + (_mm_cvtss_f32(_mm_shuffle_ps(curSq, curSq, 0x55)) + _mm_cvtss_f32(curSq));
                                 if (lenCr > lenCur) {
-                                    *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0 = cr;
+                                    *(__m128*)((Struct_1410fa090_a1*)hull)->flatNormal = cr;
                                     if (lenCr > thresh) {
                                         k32 = cmpLess;
                                         k = count64;
@@ -294,7 +294,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                     } while (j32 < cmpLess);
                 }
             }
-            __m128 nrm = *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0;
+            __m128 nrm = *(__m128*)((Struct_1410fa090_a1*)hull)->flatNormal;
             __m128 nSq = _mm_mul_ps(nrm, nrm);
             __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(nSq, nSq, 0x55), nSq);
             __m128 sumXYZ = _mm_add_ss(_mm_shuffle_ps(nSq, nSq, 0xAA), sumXY);
@@ -303,11 +303,11 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
             if (_mm_movemask_ps(_mm_shuffle_ps(negLen, negLen, 0)) & 1) {
                 __m128 rsq = _mm_rsqrt_ps(lenSq);
                 __m128 nr = _mm_mul_ps(_mm_sub_ps(kVec4_3, _mm_mul_ps(_mm_mul_ps(rsq, lenSq), rsq)), _mm_mul_ps(rsq, hkQuadRealHalf));
-                *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0 = _mm_mul_ps(_mm_shuffle_ps(nr, nr, 0), nrm);
+                *(__m128*)((Struct_1410fa090_a1*)hull)->flatNormal = _mm_mul_ps(_mm_shuffle_ps(nr, nr, 0), nrm);
             } else {
-                *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0 = kVec4_1_0_0_0;
+                *(__m128*)((Struct_1410fa090_a1*)hull)->flatNormal = kVec4_1_0_0_0;
             }
-            __m128 d0 = _mm_mul_ps(points[0], *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0);
+            __m128 d0 = _mm_mul_ps(points[0], *(__m128*)((Struct_1410fa090_a1*)hull)->flatNormal);
             __m128 dXY = _mm_add_ss(_mm_shuffle_ps(d0, d0, 0x55), d0);
             __m128 dXYZ = _mm_add_ss(_mm_shuffle_ps(d0, d0, 0xAA), dXY);
             __m128 wPlane = _mm_sub_ps(kVec4_Zero, _mm_shuffle_ps(dXYZ, dXYZ, 0));
@@ -343,7 +343,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
         float negHalf = kFloat_Neg0p5;
         for (int idx = 0; idx < cmpLess; ++idx) {
             __m128 pt = points[idx];
-            __m128 qf = _mm_mul_ps(_mm_sub_ps(pt, *(__m128*)((Struct_1410fa090_a1*)hull)->unk100), *(__m128*)((Struct_1410fa090_a1*)hull)->unk110);
+            __m128 qf = _mm_mul_ps(_mm_sub_ps(pt, *(__m128*)((Struct_1410fa090_a1*)hull)->offset), *(__m128*)((Struct_1410fa090_a1*)hull)->inverseScale);
             float qx_f = _mm_cvtss_f32(qf);
             float adjX = half;
             if (qx_f > maxQ) {
@@ -389,7 +389,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
             dst->pad2C = 0;
             dst->field34 = -1;
             if (hull->unk08) {
-                *(uint32_t*)&((Struct_1410fa090_pos*)(&dst->pos))->unk0C = (uint32_t)idx | 0x3F000000u;
+                *(uint32_t*)&((Struct_1410fa090_pos*)(&dst->pos))->taggedIndex = (uint32_t)idx | 0x3F000000u;
             }
         }
     }
@@ -454,7 +454,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
             int64_t minIdx = 0;
             int64_t maxIdx = 0;
             if (cmpLess > 1) {
-                __m128 dir = *(__m128*)((Struct_1410fa090_a1*)hull)->unkE0;
+                __m128 dir = *(__m128*)((Struct_1410fa090_a1*)hull)->lineDirection;
                 VertexNode* base = (VertexNode*)vtxArr->data;
                 for (int64_t i = 1; i < cmpLess; ++i) {
                     __m128 pCur = _mm_mul_ps(base[i].pos, dir);
@@ -583,7 +583,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
             int hullCount = 0;
             int64_t hullIdx = 0;
 
-            __m128 absN = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)hull)->unkF0, kMask_AllA_copy2), kMask_FFF0_copy2);
+            __m128 absN = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)hull)->flatNormal, kMask_AllA_copy2), kMask_FFF0_copy2);
             __m128 m1 = _mm_max_ps(_mm_shuffle_ps(absN, absN, 0x4E), absN);
             __m128 m2 = _mm_max_ps(m1, _mm_shuffle_ps(m1, m1, 0xB1));
             int axis = (0xAA50 >> (2 * _mm_movemask_ps(_mm_cmple_ps(m2, absN)))) & 3;
@@ -689,7 +689,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
 
             bool retry = false;
             if (hullCount <= 3) {
-                __m128 absN2 = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)hull)->unkF0, kMask_AllA_copy2), kMask_FFF0_copy2);
+                __m128 absN2 = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)hull)->flatNormal, kMask_AllA_copy2), kMask_FFF0_copy2);
                 __m128 m1_2 = _mm_max_ps(_mm_shuffle_ps(absN2, absN2, 0x4E), absN2);
                 __m128 m2_2 = _mm_max_ps(m1_2, _mm_shuffle_ps(m1_2, m1_2, 0xB1));
                 int axis2 = (0xAA50 >> (2 * _mm_movemask_ps(_mm_cmple_ps(m2_2, absN2)))) & 3;
@@ -734,7 +734,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                 }
                 vtxArr->size = newSz;
 
-                __m128 absN2 = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)hull)->unkF0, kMask_AllA_copy2), kMask_FFF0_copy2);
+                __m128 absN2 = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)hull)->flatNormal, kMask_AllA_copy2), kMask_FFF0_copy2);
                 __m128 m1_2 = _mm_max_ps(_mm_shuffle_ps(absN2, absN2, 0x4E), absN2);
                 __m128 m2_2 = _mm_max_ps(m1_2, _mm_shuffle_ps(m1_2, m1_2, 0xB1));
                 int axis2 = (0xAA50 >> (2 * _mm_movemask_ps(_mm_cmple_ps(m2_2, absN2)))) & 3;

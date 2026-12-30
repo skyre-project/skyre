@@ -102,7 +102,7 @@ namespace {
 // Struct_140642420_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140642420_unk10 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* tail;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642420_unk10) == 0x10, "Struct_140642420_unk10 layout");
 }
@@ -111,7 +111,7 @@ namespace {
 // Struct_140642420_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140642420_found {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int timestamp;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642420_found) == 0x1C, "Struct_140642420_found layout");
 }
@@ -168,10 +168,10 @@ static_assert(sizeof(Struct_140642140_target) == 0x200, "Struct_140642140_target
 namespace {
 // Struct_140642420_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140642420_it {
-    Struct_140642420_it* unk00;  // 00
+    Struct_140642420_it* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int firstFormId;                          // 10  src: GUESS (medium)
+    int secondFormId;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642420_it) == 0x18, "Struct_140642420_it layout");
 }
@@ -180,7 +180,7 @@ namespace {
 // Struct_140642420_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140642420_mgr {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* head;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642420_mgr) == 0x18, "Struct_140642420_mgr layout");
 }
@@ -188,10 +188,10 @@ static_assert(sizeof(Struct_140642420_mgr) == 0x18, "Struct_140642420_mgr layout
 namespace {
 // Struct_140642420_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140642420_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
-    int unk18;                          // 18
+    void* next;                        // 00  src: GUESS (medium)
+    void* prev;                        // 08  src: GUESS (medium)
+    unsigned long long pairKey;           // 10  src: GUESS (medium)
+    int timestamp;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140642420_node) == 0x20, "Struct_140642420_node layout");
@@ -611,20 +611,20 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(unsigned int* keyPair /* src
     BGSMaterialType* matB = BGSMaterialType_GetMaterialType(keyPair[1]);  // lookup of second form ID (src: GUESS (low))
     if (!matA || !matB)
         return BSEventNotifyControl::kContinue;
-    char* listHead = (char*)mgr->unk10;  // sentinel of circular list (src: GUESS (low))
+    char* listHead = (char*)mgr->head;  // sentinel of circular list (src: GUESS (low))
     unsigned int idA = keyPair[0];  // src: GUESS (high)
     unsigned int idB = keyPair[1];  // src: GUESS (high)
     int nowTick = appTimer;  // src: GUESS (medium)
     u64 pairKey = ((unsigned long long)idB << 32) | idA;  // packed pair key (src: GUESS (medium))
     Struct_140642420_it* it = (Struct_140642420_it*)(listHead ? *(char**)listHead : 0);  // src: GUESS (low)
-    Struct_140642420_found* found = (Struct_140642420_found*)mgr->unk10;  // src: GUESS (low)
+    Struct_140642420_found* found = (Struct_140642420_found*)mgr->head;  // src: GUESS (low)
     if ((char*)it != listHead) {
         while ((char*)found == listHead) {
-            int nodeA = it->unk10;  // src: GUESS (low)
-            bool match = (nodeA == (int)idA && it->unk14 == (int)idB) ||  // src: GUESS (low)
-                         (nodeA == (int)idB && it->unk14 == (int)idA);
+            int nodeA = it->firstFormId;  // src: GUESS (low)
+            bool match = (nodeA == (int)idA && it->secondFormId == (int)idB) ||  // src: GUESS (low)
+                         (nodeA == (int)idB && it->secondFormId == (int)idA);
             char* tmp = (char*)it;  // src: GUESS (low)
-            it = it->unk00;
+            it = it->next;
             if (!match)
                 tmp = (char*)found;
             found = (Struct_140642420_found*)tmp;
@@ -638,21 +638,21 @@ l17:
         goto l18;
     goto l20;
 l18:
-    if ((unsigned int)(appTimer - found->unk18) <= iCollisionSoundTimeDelta_Audio)
+    if ((unsigned int)(appTimer - found->timestamp) <= iCollisionSoundTimeDelta_Audio)
         return BSEventNotifyControl::kContinue;
 l20: {
     char ok = PlayCollisionSound(matA, matB, keyPair);  // src: GUESS (low)
     if (PlayCollisionSound((BGSMaterialType*)(matB /* src: GUESS (low) */), (BGSMaterialType*)(matA /* src: GUESS (low) */), keyPair) || ok /* src: GUESS (low) */) {
-        if (mgr->unk10)
+        if (mgr->head)
             goto l27;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         char* newHead = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
-        mgr->unk10 = newHead;
+        mgr->head = newHead;
         if (newHead) {
             *(char**)newHead = newHead;
-            ((Struct_140642420_unk10*)mgr->unk10)->unk08 = (char*)mgr->unk10;
-            if (mgr->unk10)
+            ((Struct_140642420_unk10*)mgr->head)->tail = (char*)mgr->head;
+            if (mgr->head)
                 goto l27;
         }
     }
@@ -664,12 +664,12 @@ l27:
     {
         Struct_140642420_node* node = (Struct_140642420_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // new list node (src: GUESS (low))
         if (node) {
-            node->unk10 = pairKey;
-            node->unk18 = nowTick;
-            node->unk00 = mgr->unk10;
-            node->unk08 = ((Struct_140642420_unk10*)mgr->unk10)->unk08;
-            *(char**)((Struct_140642420_unk10*)mgr->unk10)->unk08 = (char*)node;
-            ((Struct_140642420_unk10*)mgr->unk10)->unk08 = (char*)node;
+            node->pairKey = pairKey;
+            node->timestamp = nowTick;
+            node->next = mgr->head;
+            node->prev = ((Struct_140642420_unk10*)mgr->head)->tail;
+            *(char**)((Struct_140642420_unk10*)mgr->head)->tail = (char*)node;
+            ((Struct_140642420_unk10*)mgr->head)->tail = (char*)node;
         }
     }
     return BSEventNotifyControl::kContinue;

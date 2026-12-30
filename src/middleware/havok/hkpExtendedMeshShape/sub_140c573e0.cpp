@@ -24,10 +24,10 @@ namespace {
 // Struct_140c573e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c573e0_a1 {
     unsigned char _pad_0[0x108];
-    int unk108;  // 108
+    int trianglesSubpartCount;  // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x2C];
-    int unk138;                         // 138
-    unsigned char unk13C[0x4];          // 13C  src: SHAPE (embedded object: address only)
+    int childShapeCount;                         // 138  src: GUESS (medium)
+    unsigned char triangleRadius[0x4];          // 13C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c573e0_a1) == 0x140, "Struct_140c573e0_a1 layout");
 }
@@ -39,19 +39,19 @@ struct Struct_140c573e0_d {
     unsigned char _pad_1[0xF];
     unsigned char unk10;  // 10
     unsigned char _pad_11[0xF];
-    double unk20;                       // 20
-    unsigned int unk28;                 // 28
+    double userData;                       // 20  src: GUESS (medium)
+    unsigned int numTriangleShapes;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    long long unk30;                    // 30
+    long long vertexBase;                    // 30  src: GUESS (medium)
     int numVertices;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    long long unk40;                    // 40
+    long long indexBase;                    // 40  src: GUESS (medium)
     unsigned short vertexStriding;               // 48  src: GUESS (medium)
     unsigned char _pad_4A[0x2];
-    unsigned int unk4C;                 // 4C
+    unsigned int triangleOffset;                 // 4C  src: GUESS (medium)
     unsigned short indexStriding;               // 50  src: GUESS (medium)
-    unsigned char unk52;                // 52
-    unsigned char unk53;                // 53
+    unsigned char stridingType;                // 52  src: GUESS (medium)
+    unsigned char flipAlternateTriangles;                // 53  src: GUESS (medium)
     unsigned char _pad_54[0xC];
     unsigned char unk60;  // 60
     unsigned char _pad_61[0xF];
@@ -75,17 +75,17 @@ extern "C" int sub_140c573e0(__m128* self, hkpExtendedMeshShape__TrianglesSubpar
     Struct_140c573e0_d* d = (Struct_140c573e0_d*)hkpExtendedMeshShape_expandTrianglesSubparts(self);
     _mm_storeu_ps((float*)&d->unk0, _mm_loadu_ps((float*)((Struct_140c573e0_a2*)part)->unk00));
     _mm_storeu_ps((float*)&d->unk10, _mm_loadu_ps((float*)((Struct_140c573e0_a2*)part)->unk10));
-    d->unk20 = *(double*)&part->userData;
+    d->userData = *(double*)&part->userData;
     unsigned int unk28 = part->numTriangleShapes;
-    d->unk28 = unk28;
-    d->unk30 = *(int64_t*)&part->vertexBase;
+    d->numTriangleShapes = unk28;
+    d->vertexBase = *(int64_t*)&part->vertexBase;
     d->numVertices = part->numVertices;
-    d->unk40 = *(int64_t*)&part->indexBase;
+    d->indexBase = *(int64_t*)&part->indexBase;
     d->vertexStriding = part->vertexStriding;
-    d->unk4C = *(uint32_t*)&part->triangleOffset;
+    d->triangleOffset = *(uint32_t*)&part->triangleOffset;
     d->indexStriding = part->indexStriding;
-    d->unk52 = *(uint8_t*)&part->stridingType;
-    d->unk53 = *(uint8_t*)&part->flipAlternateTriangles;
+    d->stridingType = *(uint8_t*)&part->stridingType;
+    d->flipAlternateTriangles = *(uint8_t*)&part->flipAlternateTriangles;
     *(__m128*)&d->unk60 = *(__m128*)((Struct_140c573e0_a2*)part)->unk60;
     *(__m128*)&d->unk70 = *(__m128*)((Struct_140c573e0_a2*)part)->unk70;
     *(__m128*)&d->unk80 = *(__m128*)((Struct_140c573e0_a2*)part)->unk80;
@@ -97,15 +97,15 @@ extern "C" int sub_140c573e0(__m128* self, hkpExtendedMeshShape__TrianglesSubpar
     __m128 currentMaximum = _mm_add_ps(halfExtent, self[0xE]);
     hkpExtendedMeshShape_calcAabbExtents_581a0(d, partExtents, unk28);
 
-    __m128 t = _mm_load_ss((float*)((Struct_140c573e0_a1*)self)->unk13C);
+    __m128 t = _mm_load_ss((float*)((Struct_140c573e0_a1*)self)->triangleRadius);
     __m128 radiusVector = _mm_shuffle_ps(t, t, 0);
-    unsigned int subpartIndex = ((Struct_140c573e0_a1*)self)->unk108 - 1;
+    unsigned int subpartIndex = ((Struct_140c573e0_a1*)self)->trianglesSubpartCount - 1;
     __m128 newMaximum = _mm_max_ps(currentMaximum, _mm_add_ps(partExtents[1], radiusVector));
     __m128 newMinimum = _mm_min_ps(currentMinimum, _mm_sub_ps(partExtents[0], radiusVector));
     self[0xE] = _mm_mul_ps(_mm_add_ps(newMaximum, newMinimum), *(__m128*)hkQuadRealHalf);
     self[0xD] = _mm_mul_ps(_mm_sub_ps(newMaximum, newMinimum), *(__m128*)hkQuadRealHalf);
 
     int result = hkpExtendedMeshShape_getNumChildShapesInTrianglesSubpart(self, part, subpartIndex);
-    ((Struct_140c573e0_a1*)self)->unk138 += result;
+    ((Struct_140c573e0_a1*)self)->childShapeCount += result;
     return result;
 }

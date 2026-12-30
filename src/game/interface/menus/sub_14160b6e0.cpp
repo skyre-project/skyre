@@ -7,7 +7,7 @@ namespace {
 // Struct_14160b6e0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14160b6e0_slot {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* textElements;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160b6e0_slot) == 0x30, "Struct_14160b6e0_slot layout");
 }
@@ -16,19 +16,19 @@ namespace {
 // Struct_14160b6e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160b6e0_entry {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x40];
-    unsigned char unk58[0x18];          // 58
-    unsigned long long unk70;           // 70
-    unsigned char unk78[0x18];          // 78
-    unsigned long long unk90;           // 90
-    unsigned char unk98[0x10];          // 98
-    float unkA8;                        // A8
+    unsigned char text[0x18];          // 58  src: GUESS (medium)
+    unsigned long long textCapacity;           // 70  src: GUESS (medium)
+    unsigned char upperText[0x18];          // 78  src: GUESS (medium)
+    unsigned long long upperTextCapacity;           // 90  src: GUESS (medium)
+    unsigned char textStyle[0x10];          // 98  src: GUESS (medium)
+    float fontSize;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x2C];
-    void* unkD8;                        // D8
-    char unkE0;                         // E0
+    void* textLayout;                        // D8  src: GUESS (medium)
+    char isUpperCase;                         // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_14160b6e0_entry) == 0xE8, "Struct_14160b6e0_entry layout");
@@ -50,7 +50,7 @@ extern "C" void sub_14160b6e0(int* slot /* src: GUESS (low) */, int input /* src
     } else if ((unsigned)(mode - 4) < 2) {
         long long scaled = (float)input * 0.8f;  // src: GUESS (low)
         slot[0x14] = scaled;
-        UI_Text_SetFontSize((UI_Text*)*(void**)((Struct_14160b6e0_slot*)slot)->unk28, scaled);
+        UI_Text_SetFontSize((UI_Text*)*(void**)((Struct_14160b6e0_slot*)slot)->textElements, scaled);
         mode = *slot;
     } else {
         slot[0x14] = input;
@@ -59,42 +59,42 @@ extern "C" void sub_14160b6e0(int* slot /* src: GUESS (low) */, int input /* src
         int curValue = slot[0x14];  // src: GUESS (medium)
         Struct_14160b6e0_entry* entry = (Struct_14160b6e0_entry*)back23(slot);  // src: GUESS (medium)
         float curFloat = curValue;  // src: GUESS (medium)
-        if (curFloat != entry->unkA8) {
-            if (entry->unkD8 != 0) GRefCountNTSImpl_Release(entry->unkD8);
-            entry->unkD8 = 0;
-            entry->unkA8 = curFloat;
+        if (curFloat != entry->fontSize) {
+            if (entry->textLayout != 0) GRefCountNTSImpl_Release(entry->textLayout);
+            entry->textLayout = 0;
+            entry->fontSize = curFloat;
         }
         entry = (Struct_14160b6e0_entry*)back23(slot);
-        float left = entry->unk0C;  // src: GUESS (medium)
-        float top = entry->unk10;  // src: GUESS (medium)
-        float span = entry->unk14 - left;  // src: GUESS (medium)
+        float left = entry->left;  // src: GUESS (medium)
+        float top = entry->top;  // src: GUESS (medium)
+        float span = entry->right - left;  // src: GUESS (medium)
         float locA[2];
         float locB[2];
         float textW;  // src: GUESS (low)
-        if (entry->unkE0 == 0) {
-            const void* text = &entry->unk58;  // src: GUESS (low)
-            if (entry->unk70 > 0xf) text = *(const void**)text;
-            MeasureTextExtent(g_pGFxDrawTextManager, locB, text, span, &entry->unk98);  // src: GUESS (low)
+        if (entry->isUpperCase == 0) {
+            const void* text = &entry->text;  // src: GUESS (low)
+            if (entry->textCapacity > 0xf) text = *(const void**)text;
+            MeasureTextExtent(g_pGFxDrawTextManager, locB, text, span, &entry->textStyle);  // src: GUESS (low)
             textW = locB[0];
         } else {
-            const void* text = &entry->unk78;  // src: GUESS (low)
-            if (entry->unk90 > 0xf) text = *(const void**)text;
-            MeasureTextExtent(g_pGFxDrawTextManager, locA, text, span, &entry->unk98);  // src: GUESS (low)
+            const void* text = &entry->upperText;  // src: GUESS (low)
+            if (entry->upperTextCapacity > 0xf) text = *(const void**)text;
+            MeasureTextExtent(g_pGFxDrawTextManager, locA, text, span, &entry->textStyle);  // src: GUESS (low)
             textW = locA[0];
         }
         float right = left + textW;  // src: GUESS (low)
         entry = (Struct_14160b6e0_entry*)back23(slot);
-        float spanV = entry->unk14 - entry->unk0C;  // src: GUESS (low)
+        float spanV = entry->right - entry->left;  // src: GUESS (low)
         float textH;  // src: GUESS (low)
-        if (entry->unkE0 == 0) {
-            const void* text = &entry->unk58;  // src: GUESS (low)
-            if (entry->unk70 > 0xf) text = *(const void**)text;
-            MeasureTextExtent(g_pGFxDrawTextManager, locB, text, spanV, &entry->unk98);  // src: GUESS (low)
+        if (entry->isUpperCase == 0) {
+            const void* text = &entry->text;  // src: GUESS (low)
+            if (entry->textCapacity > 0xf) text = *(const void**)text;
+            MeasureTextExtent(g_pGFxDrawTextManager, locB, text, spanV, &entry->textStyle);  // src: GUESS (low)
             textH = locB[1];
         } else {
-            const void* text = &entry->unk78;  // src: GUESS (low)
-            if (entry->unk90 > 0xf) text = *(const void**)text;
-            MeasureTextExtent(g_pGFxDrawTextManager, locA, text, spanV, &entry->unk98);  // src: GUESS (low)
+            const void* text = &entry->upperText;  // src: GUESS (low)
+            if (entry->upperTextCapacity > 0xf) text = *(const void**)text;
+            MeasureTextExtent(g_pGFxDrawTextManager, locA, text, spanV, &entry->textStyle);  // src: GUESS (low)
             textH = locA[1];
         }
         float rect[4];  // src: GUESS (medium)

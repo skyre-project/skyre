@@ -10,7 +10,7 @@ namespace {
 // Struct_140c760c0_entries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c760c0_entries {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* targetAddress;  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140c760c0_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c760c0_unk18 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int offset;  // 04  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140c760c0_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c760c0_unk20 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* className;  // 08  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140c760c0_hkStructureLayout_HostLayoutRules: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c760c0_hkStructureLayout_HostLayoutRules {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;  // 01
+    unsigned char isLittleEndian;  // 01  src: GUESS (low)
 };
 }
 
@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140c760c0_unk18_el) == 0x8, "Struct_140c760c0_unk18_
 namespace {
 // Struct_140c760c0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c760c0_data_el {
-    char* unk00;  // 00
+    char* address;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_140c760c0_data_el) == 0x28, "Struct_140c760c0_data_el layout");
@@ -78,9 +78,9 @@ namespace {
 // Struct_140c760c0_sec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c760c0_sec {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int dataStart;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    int unk1C;  // 1C
+    int globalFixupsOffset;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c760c0_sec) == 0x20, "Struct_140c760c0_sec layout");
 }
@@ -89,9 +89,9 @@ namespace {
 // Struct_140c760c0_sec2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c760c0_sec2 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int dataStart;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int virtualFixupsOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c760c0_sec2) == 0x24, "Struct_140c760c0_sec2 layout");
 }
@@ -100,17 +100,17 @@ namespace {
 // Struct_140c760c0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c760c0_a2 {
     unsigned char _pad_0[0x8];
-    Struct_140c760c0_unk08_el* unk08;   // 08
-    int unk10;                          // 10
+    Struct_140c760c0_unk08_el* sectionHeaders;   // 08  src: GUESS (medium)
+    int sectionCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     Struct_140c760c0_unk18_el* pairs;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    unsigned char unk30[0x20];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x18];          // 50  src: SHAPE (embedded object: address only)
-    void* unk68;                        // 68
+    void* streamWriter;                        // 28  src: GUESS (medium)
+    unsigned char platformWriter[0x20];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char stringOffsetMap[0x18];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* sectionFixups;                        // 68  src: GUESS (medium)
     unsigned char _pad_70[0x8];
-    char unk78;  // 78
+    char byteSwap;  // 78  src: GUESS (medium)
     unsigned char _pad_79[0x7];
 };
 static_assert(sizeof(Struct_140c760c0_a2) == 0x80, "Struct_140c760c0_a2 layout");
@@ -121,7 +121,7 @@ namespace {
 struct Struct_140c760c0_fix {
     unsigned char _pad_0[0x10];
     void* entries;                        // 10  src: GUESS (low)
-    int unk18;                          // 18
+    int fixupCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140c760c0_fix) == 0x20, "Struct_140c760c0_fix layout");
@@ -131,8 +131,8 @@ namespace {
 // Struct_140c760c0_fix2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c760c0_fix2 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* virtualFixups;                        // 20  src: GUESS (medium)
+    int virtualFixupCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140c760c0_fix2) == 0x30, "Struct_140c760c0_fix2 layout");
@@ -175,22 +175,22 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
     void* writer1[4];
     void* writer2[4];
 
-    hkOArchive_ctor((char*)writer1, (char*)blob->unk28, blob->unk78);
+    hkOArchive_ctor((char*)writer1, (char*)blob->streamWriter, blob->byteSwap);
 
     int idx = 0;
-    if (blob->unk10 > 0) {
+    if (blob->sectionCount > 0) {
         long long off30 = 0;
         long long off48 = 0;
         do {
-            Struct_140c760c0_sec* sec = (Struct_140c760c0_sec*)((char*)blob->unk08 + off30);
-            Struct_140c760c0_fix* fix = (Struct_140c760c0_fix*)((char*)blob->unk68 + off48);
+            Struct_140c760c0_sec* sec = (Struct_140c760c0_sec*)((char*)blob->sectionHeaders + off30);
+            Struct_140c760c0_fix* fix = (Struct_140c760c0_fix*)((char*)blob->sectionFixups + off48);
 
             ArrData arr1;
             arr1.data = nullptr;
             arr1.size = 0;
             arr1.capAndFlags = 0x80000000u;
 
-            int newSize1 = 3 * fix->unk18;
+            int newSize1 = 3 * fix->fixupCount;
             int curSize1 = 0;
             int* data1 = nullptr;
             if (newSize1 > 0) {
@@ -206,34 +206,34 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
             arr1.size = newSize1;
 
             int i = 0;
-            if (fix->unk18 > 0) {
+            if (fix->fixupCount > 0) {
                 char* lookup = (char*)&packWriter->knownObjects;
                 long long outOff = 8;
                 long long inOff = 0;
                 do {
                     char* entries = (char*)fix->entries;
-                    int res = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(lookup, ((Struct_140c760c0_entries*)((char*)entries + inOff))->unk08, 0xFFFFFFFFFFFFFFFDull);
+                    int res = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(lookup, ((Struct_140c760c0_entries*)((char*)entries + inOff))->targetAddress, 0xFFFFFFFFFFFFFFFDull);
                     if (res >= 0) {
                         long long pairOff = (long long)res * 8;
                         char* pairs = (char*)blob->pairs;
                         if (*(int*)(pairs + pairOff) >= 0) {
                             char* base1 = (char*)fix->entries;
-                            int val0 = *(int*)(base1 + inOff) - sec->unk14;
+                            int val0 = *(int*)(base1 + inOff) - sec->dataStart;
                             *(int*)((char*)arr1.data + outOff - 8) = val0;
                             *(int*)((char*)arr1.data + outOff - 4) = *(int*)((char*)blob->pairs + pairOff);
-                            *(int*)((char*)arr1.data + outOff) = ((Struct_140c760c0_unk18*)((char*)blob->pairs + pairOff))->unk04;
+                            *(int*)((char*)arr1.data + outOff) = ((Struct_140c760c0_unk18*)((char*)blob->pairs + pairOff))->offset;
                             outOff += 0xC;
                         }
                     }
                     ++i;
                     inOff += 0x20;
-                } while (i < fix->unk18);
+                } while (i < fix->fixupCount);
             }
 
-            void* stream1 = blob->unk28;
+            void* stream1 = blob->streamWriter;
             (*(void (**)(void*, unsigned int, unsigned int))(*(char**)stream1 + 0x38))(
                 stream1,
-                sec->unk1C + sec->unk14,
+                sec->globalFixupsOffset + sec->dataStart,
                 0);
             sub_140ab7b90((char*)writer1, (char*)arr1.data, (char*)(uintptr_t)(unsigned int)arr1.size);
 
@@ -245,15 +245,15 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
                     (arr1.capAndFlags & 0x3FFFFFFFu) << 2);
             }
 
-            Struct_140c760c0_fix2* fix2 = (Struct_140c760c0_fix2*)((char*)blob->unk68 + off48);
-            Struct_140c760c0_sec2* sec2 = (Struct_140c760c0_sec2*)((char*)blob->unk08 + off30);
+            Struct_140c760c0_fix2* fix2 = (Struct_140c760c0_fix2*)((char*)blob->sectionFixups + off48);
+            Struct_140c760c0_sec2* sec2 = (Struct_140c760c0_sec2*)((char*)blob->sectionHeaders + off30);
 
             ArrData arr2;
             arr2.data = nullptr;
             arr2.size = 0;
             arr2.capAndFlags = 0x80000000u;
 
-            int count2 = fix2->unk28;
+            int count2 = fix2->virtualFixupCount;
             arr1.data = nullptr;
             arr1.capAndFlags = 0x80000000u;
 
@@ -264,29 +264,29 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
             arr2.size = newSize2;
 
             int k = 0;
-            if (fix2->unk28 > 0) {
+            if (fix2->virtualFixupCount > 0) {
                 long long inOff2 = 0;
                 long long outOff2 = 8;
                 do {
-                    char* entries2 = (char*)fix2->unk20;
-                    int relOffset = *(int*)(entries2 + inOff2) - sec2->unk14;
+                    char* entries2 = (char*)fix2->virtualFixups;
+                    int relOffset = *(int*)(entries2 + inOff2) - sec2->dataStart;
                     *(int*)((char*)arr2.data + outOff2 - 8) = relOffset;
                     *(int*)((char*)arr2.data + outOff2 - 4) = 0;
                     void* mappedIdx = hkCachedHashMap_getWithDefault(
-                        &blob->unk50,
-                        ((Struct_140c760c0_unk20*)((char*)fix2->unk20 + inOff2))->unk08,
+                        &blob->stringOffsetMap,
+                        ((Struct_140c760c0_unk20*)((char*)fix2->virtualFixups + inOff2))->className,
                         (void*)-1ll);
                     inOff2 += 0x10;
                     ++k;
                     outOff2 += 0xC;
                     *(int*)((char*)arr2.data + outOff2 - 0xC) = (int)(intptr_t)mappedIdx;
-                } while (k < fix2->unk28);
+                } while (k < fix2->virtualFixupCount);
             }
 
-            void* stream2 = blob->unk28;
+            void* stream2 = blob->streamWriter;
             (*(void (**)(void*, unsigned int, unsigned int))(*(char**)stream2 + 0x38))(
                 stream2,
-                sec2->unk20 + sec2->unk14,
+                sec2->virtualFixupsOffset + sec2->dataStart,
                 0);
             sub_140ab7b90((char*)writer1, (char*)arr2.data, (char*)(uintptr_t)(unsigned int)arr2.size);
 
@@ -303,13 +303,13 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
             arr2.data = nullptr;
             arr2.capAndFlags = 0x80000000u;
             ++idx;
-        } while (idx < blob->unk10);
+        } while (idx < blob->sectionCount);
     }
 
-    void* stream3 = blob->unk28;
+    void* stream3 = blob->streamWriter;
     (*(void (**)(void*, unsigned int, unsigned int))(*(char**)stream3 + 0x38))(stream3, seekPos, 0);
 
-    for (int j = 0; j < blob->unk10; ++j) {
+    for (int j = 0; j < blob->sectionCount; ++j) {
         TempBlock tmp;
         tmp.a0.data = nullptr;
         tmp.a0.size = 0;
@@ -325,22 +325,22 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
         tmp.a3.capAndFlags = 0x80000000u;
         tmp.tail = nullptr;
 
-        char* obj30 = (char*)&blob->unk30;
+        char* obj30 = (char*)&blob->platformWriter;
         (*(void (**)(char*, void*, char*, char*, TempBlock*))(*(char**)obj30 + 0x18))(
             obj30,
-            blob->unk28,
-            (char*)(blob->unk08)[(long long)j].unk00,
+            blob->streamWriter,
+            (char*)(blob->sectionHeaders)[(long long)j].unk00,
             hkPackfileSectionHeaderClass,
             &tmp);
         hkRelocationInfo_dtor((char*)&tmp);
     }
 
-    void* stream4 = blob->unk28;
+    void* stream4 = blob->streamWriter;
     (*(void (**)(void*, unsigned int, unsigned int))(*(char**)stream4 + 0x38))(stream4, 0x18u, 0);
 
-    unsigned int* hdr = (unsigned int*)hkPlatformObjectWriter_getLayout((char*)&blob->unk30);
-    char diffByte = (unsigned char)(*hdr >> 8) != ((Struct_140c760c0_hkStructureLayout_HostLayoutRules*)(&hkStructureLayout_HostLayoutRules))->unk01;
-    hkOArchive_ctor((char*)writer2, (char*)blob->unk28, diffByte);
+    unsigned int* hdr = (unsigned int*)hkPlatformObjectWriter_getLayout((char*)&blob->platformWriter);
+    char diffByte = (unsigned char)(*hdr >> 8) != ((Struct_140c760c0_hkStructureLayout_HostLayoutRules*)(&hkStructureLayout_HostLayoutRules))->isLittleEndian;
+    hkOArchive_ctor((char*)writer2, (char*)blob->streamWriter, diffByte);
 
     long long c8Idx1 = packWriter->contentsPtrPWIndex;
     hkOArchive_write32((long long)writer2, blob->pairs[c8Idx1].unk00);
@@ -349,11 +349,11 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
     hkOArchive_write32((long long)writer2, blob->pairs[c8Idx2].unk04);
 
     long long ccIdx = packWriter->contentsClassPWIndex;
-    char* targetObj = ((Struct_140c760c0_data_el*)packWriter->pendingWrites.data)[ccIdx].unk00;
+    char* targetObj = ((Struct_140c760c0_data_el*)packWriter->pendingWrites.data)[ccIdx].address;
     hkOArchive_write32((long long)writer2, 0);
 
     unsigned long long key = hkClass_getName(targetObj);
-    void* mapped = hkCachedHashMap_getWithDefault(&blob->unk50, (void*)key, (void*)-1ll);
+    void* mapped = hkCachedHashMap_getWithDefault(&blob->stringOffsetMap, (void*)key, (void*)-1ll);
     hkOArchive_write32((long long)writer2, (int)(intptr_t)mapped);
 
     hkOArchive_dtor_b78d0(writer2);

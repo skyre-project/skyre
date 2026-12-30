@@ -320,7 +320,7 @@ namespace {
 // Struct_140631740_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140631740_entries {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140631740_entries) == 0x18, "Struct_140631740_entries layout");
 }
@@ -328,7 +328,7 @@ namespace {
 // Struct_140631740_member: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140631740_member {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char elements[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140631740_member) == 0x10, "Struct_140631740_member layout");
 }
@@ -336,7 +336,7 @@ namespace {
 // Struct_140631740_slots: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140631740_slots {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140631740_slots) == 0x10, "Struct_140631740_slots layout");
 }
@@ -344,18 +344,18 @@ namespace {
 // Struct_140631740_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140631740_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    unsigned char hashMap[0x4];           // 08  src: GUESS (low)
+    int slotCapacity;                          // 0C  src: GUESS (medium)
+    int slotFreeCount;                          // 10  src: GUESS (medium)
+    int slotLastFree;                          // 14  src: GUESS (low)
     unsigned char _pad_18[0x10];
     void* slots;                        // 28  src: GUESS (low)
-    unsigned char unk30[0x8];           // 30
-    unsigned char unk38[0x30];          // 38
-    unsigned char unk68[0x4];           // 68
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
+    unsigned char cellArrayMap[0x8];           // 30  src: GUESS (medium)
+    unsigned char elements[0x30];          // 38  src: GUESS (low)
+    unsigned char entryMap[0x4];           // 68  src: GUESS (low)
+    int entryCapacity;                          // 6C  src: GUESS (medium)
+    int entryFreeCount;                          // 70  src: GUESS (medium)
+    int entryLastFree;                          // 74  src: GUESS (low)
     unsigned char _pad_78[0x10];
     void* entries;  // 88  src: GUESS (low)
 };
@@ -652,57 +652,57 @@ long long BGSSaveLoadReferencesMap::Reset() {
         Struct_140631740_slots* slots = (Struct_140631740_slots*)self->slots;  // src: GUESS (medium)
         int slotCount;  // src: GUESS (medium)
         if (slots) {
-            slotCount = self->unk0C;
+            slotCount = self->slotCapacity;
             if (slotCount) {
                 do {
                     --slotCount;
-                    if (slots->unk08) {
+                    if (slots->next) {
                         BSTScatterTable_NoOpFunctor(slots, ((Struct_140631740_slots_2*)slots)->unk04);
-                        slots->unk08 = 0;
+                        slots->next = 0;
                     }
                     ++slots;
                 } while (slotCount);
-                slotCount = self->unk0C;
+                slotCount = self->slotCapacity;
             }
         } else {
-            self->unk0C = 0;
+            self->slotCapacity = 0;
             slotCount = 0;
         }
-        self->unk10 = slotCount;
-        self->unk14 = slotCount;
-        BGSCellNumericIDArrayMap_Clear(&self->unk30);
+        self->slotFreeCount = slotCount;
+        self->slotLastFree = slotCount;
+        BGSCellNumericIDArrayMap_Clear(&self->cellArrayMap);
 
         Struct_140631740_entries* entries = (Struct_140631740_entries*)self->entries;  // src: GUESS (medium)
         int entryCount;  // src: GUESS (medium)
         if (entries) {
-            entryCount = self->unk6C;
+            entryCount = self->entryCapacity;
             if (entryCount) {
-                unsigned long long* cursor = &entries->unk10;  // src: GUESS (medium)
+                unsigned long long* cursor = &entries->next;  // src: GUESS (medium)
                 do {
                     --entryCount;
                     if (*cursor) {
                         Struct_140631740_member* member = (Struct_140631740_member*)RECORD_OF(HashTableSlot, next, cursor)->value;  // src: GUESS (medium)
                         if (member) {
                             BGSCellNumericIDArrayMap_Clear(member);
-                            ElementArray_Clear(&member->unk08);
+                            ElementArray_Clear(&member->elements);
                             ((void (*)(void*, unsigned long long))operator_delete_sized)(member, 0x30);
                         }
                         *cursor = 0;
                     }
                     cursor += 3;
                 } while (entryCount);
-                entryCount = self->unk6C;
+                entryCount = self->entryCapacity;
             }
         } else {
-            self->unk6C = 0;
+            self->entryCapacity = 0;
             entryCount = 0;
         }
-        self->unk70 = entryCount;
-        self->unk74 = entryCount;
-        sub_140632550(&self->unk68);
-        BGSCellNumericIDArrayMap_Clear(&self->unk30);
-        ElementArray_Clear(&self->unk38);
-        return BSTHashMap_dtor_93b10(&self->unk08);
+        self->entryFreeCount = entryCount;
+        self->entryLastFree = entryCount;
+        sub_140632550(&self->entryMap);
+        BGSCellNumericIDArrayMap_Clear(&self->cellArrayMap);
+        ElementArray_Clear(&self->elements);
+        return BSTHashMap_dtor_93b10(&self->hashMap);
     } catch (...) {
         throw;
     }

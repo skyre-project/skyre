@@ -24,7 +24,7 @@ namespace {
 // Struct_1415e9520_p80: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e9520_p80 {
     unsigned char _pad_0[0x70];
-    Struct_1415e9520_c* unk70;  // 70
+    Struct_1415e9520_c* content;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e9520_p80) == 0x78, "Struct_1415e9520_p80 layout");
 }
@@ -33,10 +33,10 @@ namespace {
 // Struct_1415e9520_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e9520_c {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    unsigned int right;                 // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e9520_c) == 0x1C, "Struct_1415e9520_c layout");
 }
@@ -49,16 +49,16 @@ namespace {
 struct Struct_1415e9520_img68 {
     void* unk00;  // 00
     unsigned char _pad_8[0x51];
-    char unk59;  // 59
+    char isSliced;  // 59  src: GUESS (low)
     unsigned char _pad_5A[0x12];
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-    unsigned int unk78;                 // 78
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
-    unsigned int unk88;                 // 88
+    unsigned int leftBorder;                 // 6C  src: GUESS (low)
+    unsigned int leftBorderRatio;                 // 70  src: GUESS (low)
+    unsigned int topBorder;                 // 74  src: GUESS (low)
+    unsigned int topBorderRatio;                 // 78  src: GUESS (low)
+    unsigned int rightBorder;                 // 7C  src: GUESS (low)
+    unsigned int rightBorderRatio;                 // 80  src: GUESS (low)
+    unsigned int bottomBorder;                 // 84  src: GUESS (low)
+    unsigned int bottomBorderRatio;                 // 88  src: GUESS (low)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_1415e9520_img68) == 0x90, "Struct_1415e9520_img68 layout");
@@ -69,34 +69,34 @@ namespace {
 struct Struct_1415e9520_self {
     Struct_1415e9520_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
+    float left;                        // 0C  src: GUESS (low) (field of DescriptionBox)
     float topEdge;                        // 10  src: GUESS (low)
     float rightEdge;                        // 14  src: GUESS (low)
     float bottomEdge;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
     int slotIndex;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x2C];
-    void* unk58;                        // 58
+    void* bodyText;                        // 58  src: GUESS (medium)
     void* topImage;                        // 60  src: GUESS (low)
     void* backgroundImage;                        // 68  src: GUESS (low)
-    void* unk70;                        // 70
-    void* unk78;                        // 78
+    void* topFrame;                        // 70  src: GUESS (medium)
+    void* bottomFrame;                        // 78  src: GUESS (medium)
     void* firstButton;                        // 80  src: GUESS (low)
     unsigned char _pad_88[0x8];
     void* secondButton;  // 90  src: GUESS (low)
     unsigned char _pad_98[0x8];
-    void* unkA0;                        // A0
-    unsigned int unkA8;                 // A8
-    unsigned int unkAC;                 // AC
+    void* tagField;                        // A0  src: GUESS (medium)
+    unsigned int scrollOffset;                 // A8  src: GUESS (medium)
+    unsigned int previousScrollOffset;                 // AC  src: GUESS (medium)
     unsigned int unkB0;                 // B0
-    unsigned char unkB4[0x8];           // B4
+    unsigned char scrollEasing[0x8];           // B4  src: GUESS (low)
     unsigned char unkBC[0x8];           // BC
     unsigned char unkC4[0x8];           // C4
     unsigned char _pad_CC[0x4];
-    unsigned int unkD0;                 // D0
-    unsigned int unkD4;                 // D4
-    unsigned int unkD8;                 // D8
-    unsigned char unkDC[0x4];           // DC
+    unsigned int fadeAlpha;                 // D0  src: GUESS (medium)
+    unsigned int previousFadeAlpha;                 // D4  src: GUESS (medium)
+    unsigned int targetFadeAlpha;                 // D8  src: GUESS (low)
+    unsigned char fadeEasing[0x4];           // DC  src: GUESS (low)
     unsigned char _pad_E0[0x4];
     unsigned char unkE4[0x8];  // E4
 };
@@ -245,11 +245,11 @@ __forceinline void set_img_tex(void* img, void* tex, float def_size) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (high) */, void* parent /* src: GUESS (low) */, int slotIndex /* src: GUESS (low) */, const uint32_t* rect /* src: GUESS (medium) */) {
     (void)parent;
-    uint32_t oldD0 = self->unkD0;  // src: GUESS (medium) saved old value of 0xD0
-    self->unkD0 = 0x3f19999a;
-    self->unkD4 = oldD0;
-    self->unkD8 = 0x3f19999a;
-    *(uint64_t*)&self->unkDC = 3;
+    uint32_t oldD0 = self->fadeAlpha;  // src: GUESS (medium) saved old value of 0xD0
+    self->fadeAlpha = 0x3f19999a;
+    self->previousFadeAlpha = oldD0;
+    self->targetFadeAlpha = 0x3f19999a;
+    *(uint64_t*)&self->fadeEasing = 3;
     (*(uint64_t*)&self->unkE4) = 0;
 
     (*(void (**)(char*))(self->unk00)->unk48)((char*)self);
@@ -257,31 +257,31 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
     uint32_t rect3 = rect[3];  // src: GUESS (low) rect components, read in reverse order
     uint32_t rect2 = rect[2];  // src: GUESS (low) rect components, read in reverse order
     uint32_t rect1 = rect[1];  // src: GUESS (low) rect components, read in reverse order
-    *(uint32_t*)&self->unk0C = rect[0];
+    *(uint32_t*)&self->left = rect[0];
     *(uint32_t*)&self->topEdge = rect1;
     *(uint32_t*)&self->rightEdge = rect2;
     *(uint32_t*)&self->bottomEdge = rect3;
     self->slotIndex = slotIndex;
 
-    uint32_t oldA8 = self->unkA8;  // src: GUESS (medium) saved old value of 0xA8
-    self->unkA8 = 0;
-    self->unkAC = oldA8;
+    uint32_t oldA8 = self->scrollOffset;  // src: GUESS (medium) saved old value of 0xA8
+    self->scrollOffset = 0;
+    self->previousScrollOffset = oldA8;
     self->unkB0 = 0;
-    (*(uint64_t*)&self->unkB4) = 3;
+    (*(uint64_t*)&self->scrollEasing) = 3;
     (*(uint64_t*)&self->unkBC) = 0;
     (*(uint64_t*)&self->unkC4) = 0x437a0000ULL;
 
     float bottomEdge = self->bottomEdge;
     float rightEdge = self->rightEdge;
     float topEdge = self->topEdge;
-    float f0c = self->unk0C;
+    float f0c = self->left;
     float f_w = f0c + ((rightEdge - f0c) - kFloat_100);  // src: GUESS (low) width from rect edges
 
     self->topImage = new UIImage3(((char*)self));
-    self->unkA0 = new TagFieldObj(((char*)self));
-    self->unk58 = new Obj98(((char*)self), f0c, topEdge, f_w, bottomEdge);
-    self->unk78 = new UIImage3(((char*)self));
-    self->unk70 = new UIImage3(((char*)self));
+    self->tagField = new TagFieldObj(((char*)self));
+    self->bodyText = new Obj98(((char*)self), f0c, topEdge, f_w, bottomEdge);
+    self->bottomFrame = new UIImage3(((char*)self));
+    self->topFrame = new UIImage3(((char*)self));
     self->backgroundImage = new UIImage3(((char*)self));
     self->secondButton = new ObjA8(((char*)self));
     self->firstButton = new ObjA8(((char*)self));
@@ -291,29 +291,29 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
     set_img_tex(self->backgroundImage, tex9, def_sz);
 
     Struct_1415e9520_img68* img68 = (Struct_1415e9520_img68*)self->backgroundImage;
-    img68->unk59 = 1;
+    img68->isSliced = 1;
     img68 = (Struct_1415e9520_img68*)self->backgroundImage;
-    img68->unk6C = 0x42c80000;
-    img68->unk74 = 0x42c80000;
-    img68->unk7C = 0x42c80000;
-    img68->unk84 = 0x42c80000;
+    img68->leftBorder = 0x42c80000;
+    img68->topBorder = 0x42c80000;
+    img68->rightBorder = 0x42c80000;
+    img68->bottomBorder = 0x42c80000;
     img68 = (Struct_1415e9520_img68*)self->backgroundImage;
-    img68->unk70 = 0x3eb33333;
-    img68->unk78 = 0x3eb33333;
-    img68->unk80 = 0x3eb33333;
-    img68->unk88 = 0x3eb33333;
+    img68->leftBorderRatio = 0x3eb33333;
+    img68->topBorderRatio = 0x3eb33333;
+    img68->rightBorderRatio = 0x3eb33333;
+    img68->bottomBorderRatio = 0x3eb33333;
 
-    set_img_tex(self->unk70, find_tex(10), def_sz);
-    set_img_tex(self->unk78, find_tex(10), def_sz);
+    set_img_tex(self->topFrame, find_tex(10), def_sz);
+    set_img_tex(self->bottomFrame, find_tex(10), def_sz);
     set_img_tex(self->topImage, find_tex(8), def_sz);
 
     {
-        __m128 r = _mm_sub_ps(_mm_loadu_ps(&self->unk0C), kVec4_Neg10_Neg10_10_10);
+        __m128 r = _mm_sub_ps(_mm_loadu_ps(&self->left), kVec4_Neg10_Neg10_10_10);
         void* topImage = self->topImage;
         (*(void (**)(void*, __m128*))(*(char**)topImage + 0x40))(topImage, &r);
     }
     {
-        __m128 r = _mm_loadu_ps(&self->unk0C);
+        __m128 r = _mm_loadu_ps(&self->left);
         void* backgroundImage = self->backgroundImage;
         (*(void (**)(void*, __m128*))(*(char**)backgroundImage + 0x40))(backgroundImage, &r);
     }
@@ -329,11 +329,11 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
     {
         Struct_1415e9520_p80* firstButton = (Struct_1415e9520_p80*)self->firstButton;
         __m128 r = kVec4_0_0_140_50;
-        Struct_1415e9520_c* c = firstButton->unk70;
+        Struct_1415e9520_c* c = firstButton->content;
         if (*(void***)c == vtbl_141b59880) {
-            *(uint64_t*)&c->unk0C = 0;
-            c->unk14 = 0x430c0000;
-            c->unk18 = 0x42480000;
+            *(uint64_t*)&c->left = 0;
+            c->right = 0x430c0000;
+            c->bottom = 0x42480000;
         } else {
             (*(void (**)(char*, __m128*))(*(char**)c + 0x40))((char*)c, &r);
         }
@@ -358,11 +358,11 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
     {
         __m128 r = kVec4_0_50_140_0;
         Struct_1415e9520_p80* secondButton = (Struct_1415e9520_p80*)self->secondButton;
-        Struct_1415e9520_c* c = secondButton->unk70;
+        Struct_1415e9520_c* c = secondButton->content;
         if (*(void***)c == vtbl_141b59880) {
-            c->unk0C = 0;
-            c->unk10 = 0x42480000;
-            *(uint64_t*)&c->unk14 = 0x430c0000ULL;
+            c->left = 0;
+            c->top = 0x42480000;
+            *(uint64_t*)&c->right = 0x430c0000ULL;
         } else {
             (*(void (**)(char*, __m128*))(*(char**)c + 0x40))((char*)c, &r);
         }

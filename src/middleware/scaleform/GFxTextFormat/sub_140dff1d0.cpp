@@ -13,7 +13,7 @@ namespace {
 // Struct_140dff1d0_xfffffffffffffffcULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dff1d0_xfffffffffffffffcULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140dff1d0_xfffffffffffffffcULL_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dff1d0_xfffffffffffffffcULL_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140dff1d0_secondFmt_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dff1d0_secondFmt_2 {
     unsigned char _pad_0[0x3B];
-    unsigned char unk3B;  // 3B
+    unsigned char colorAlpha;  // 3B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dff1d0_secondFmt_2) == 0x3C, "Struct_140dff1d0_secondFmt_2 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140dff1d0_p28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dff1d0_p28 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dff1d0_p28) == 0xC, "Struct_140dff1d0_p28 layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140dff1d0_secondHandleRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dff1d0_secondHandleRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dff1d0_secondHandleRef) == 0xC, "Struct_140dff1d0_secondHandleRef layout");
 }
@@ -213,8 +213,8 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
         }
     }
     if ((firstFlags & 0x400) != 0 && (secondFmt->unk42 & 0x400) != 0) {
-        unsigned char alphaByte = ((Struct_140dff1d0_secondFmt_2*)secondFmt)->unk3B;  // src: GUESS (medium)
-        if (((Struct_140dff1d0_secondFmt_2*)firstFmt)->unk3B == alphaByte) {
+        unsigned char alphaByte = ((Struct_140dff1d0_secondFmt_2*)secondFmt)->colorAlpha;  // src: GUESS (medium)
+        if (((Struct_140dff1d0_secondFmt_2*)firstFmt)->colorAlpha == alphaByte) {
             L.d38 = (colorDword & 0xffffff) | ((unsigned)alphaByte << 0x18);
             outFlags |= 0x400;
             L.w42 = outFlags;
@@ -261,7 +261,7 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
         if (GFxTextFormat_GetImageDesc_fef80(firstFmt) == secondHandle) {
             Struct_140dff1d0_secondHandleRef* secondHandleRef = (Struct_140dff1d0_secondHandleRef*)GFxTextFormat_GetImageDesc_fef80(secondFmt);  // src: GUESS (medium)
             if (secondHandleRef)
-                ++secondHandleRef->unk08;
+                ++secondHandleRef->refCount;
             if (L.p28)
                 GRefCountNTSImpl_Release((void*)L.p28);
             L.p28 = (long long)secondHandleRef;
@@ -273,7 +273,7 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
     GStringDH_CopyConstructHelper((unsigned long long*)&outFmt->Url_pData, &L.o2a, (void*)L.o1b);  // src: GUESS (low)
     long long p28Copy = L.p28;  // src: GUESS (low)
     if (p28Copy)
-        ++((Struct_140dff1d0_p28*)L.p28)->unk08;
+        ++((Struct_140dff1d0_p28*)L.p28)->refCount;
     int* p30Copy = L.p30;  // src: GUESS (low)
     *(long long*)&outFmt->pImageDesc = L.p28;
     if (p30Copy)
@@ -288,9 +288,9 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
         GFxFontHandle_Release(L.p30);
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dff1d0_xfffffffffffffffcULL*)(L.o2a & 0xfffffffffffffffcULL))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dff1d0_xfffffffffffffffcULL*)(L.o2a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
         freeBlock(L.o2a);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dff1d0_xfffffffffffffffcULL_b*)(L.o1a & 0xfffffffffffffffcULL))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dff1d0_xfffffffffffffffcULL_b*)(L.o1a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
         freeBlock(L.o1a);
     return (char*)outFmt;  // src: GUESS (low)
 }

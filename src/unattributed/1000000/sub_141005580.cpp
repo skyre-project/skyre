@@ -20,9 +20,9 @@ struct Struct_141005580_dst {
     long long unk20;                    // 20
     unsigned short unk28;               // 28
     unsigned short unk2A;               // 2A
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
+    unsigned int pointX;                 // 2C  src: GUESS (low)
+    unsigned int pointY;                 // 30  src: GUESS (low)
+    unsigned int pointZ;                 // 34  src: GUESS (low)
     float unk38;                        // 38
     unsigned char _pad_3C[0x4];
 };
@@ -38,9 +38,9 @@ struct Struct_141005580_src {
     long long unk18;                    // 18
     long long unk20;                    // 20
     unsigned int unk28;                 // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
+    float pointX;                        // 2C  src: GUESS (low)
+    float pointY;                        // 30  src: GUESS (low)
+    float pointZ;                        // 34  src: GUESS (low)
     float unk38;                        // 38
     unsigned char _pad_3C[0x4];
 };
@@ -68,9 +68,9 @@ extern "C" long long sub_141005580(Struct_141005580_src* srcp /* src: GUESS (med
     dst->unk08 = qword08;
     dst->unk10 = qword10;
     float float38 = src->unk38;  // src: GUESS (low)
-    dst->unk2C = *(unsigned int*)&src->unk2C;
-    dst->unk30 = *(unsigned int*)&src->unk30;
-    dst->unk34 = *(unsigned int*)&src->unk34;
+    dst->pointX = *(unsigned int*)&src->pointX;
+    dst->pointY = *(unsigned int*)&src->pointY;
+    dst->pointZ = *(unsigned int*)&src->pointZ;
     dst->unk38 = float38;
     // Clear the source and restore its default values.
     src->unk00 = 0;
@@ -79,9 +79,9 @@ extern "C" long long sub_141005580(Struct_141005580_src* srcp /* src: GUESS (med
     src->unk10 = 0;
     src->unk20 = 0;
     src->unk28 = 0;
-    src->unk2C = NiPoint3_ZERO;
-    src->unk30 = g_HighProcessData_ctor_float;
-    src->unk34 = g_HighProcessData_ctor_float_2;
+    src->pointX = NiPoint3_ZERO;
+    src->pointY = g_HighProcessData_ctor_float;
+    src->pointZ = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&src->unk38 = 0;
     return 0;
 }

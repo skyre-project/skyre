@@ -19,7 +19,7 @@ namespace {
 // Struct_1408514f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408514f0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char targetingTable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408514f0_obj) == 0x10, "Struct_1408514f0_obj layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1408514f0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408514f0_arr {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408514f0_arr) == 0x18, "Struct_1408514f0_arr layout");
 }
@@ -40,9 +40,9 @@ namespace {
 // Struct_1408514f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408514f0_owner {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    unsigned int freeCount;                 // 10  src: GUESS (medium)
+    unsigned int freeIndex;                 // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     void* ent;  // 28  src: GUESS (low)
 };
@@ -60,8 +60,8 @@ struct Struct_1408514f0_self {
     unsigned char _pad_14[0xC];
     void* localActorTargetingMap;       // 20  // src: FO4_PDB (confidence: medium) (CombatManager::pLocalActorTargetingMap)
     void* threatMap;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* entryTable;                        // 30  src: GUESS (low)
+    void* combatSlots;                        // 38  src: GUESS (medium)
     void* unk40;                        // 40
 };
 static_assert(sizeof(Struct_1408514f0_self) == 0x48, "Struct_1408514f0_self layout");
@@ -131,9 +131,9 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
             if (remaining) {
                 do {
                     --remaining;
-                    if (arr->unk10) {
+                    if (arr->next) {
                         rel_pp(arr, ((Struct_1408514f0_arr_2*)arr)->unk08);
-                        arr->unk10 = 0;
+                        arr->next = 0;
                     }
                     ++arr;
                 } while (remaining);
@@ -157,7 +157,7 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
     rel(self->unk40, 1);
 
     // release owned sub-objects
-    clib::BSTScatterTable* sub = (clib::BSTScatterTable*)self->unk30;  // src: GUESS (medium) [retyped sub -> clib::BSTScatterTable: GUESS (confidence: medium), read off the code]
+    clib::BSTScatterTable* sub = (clib::BSTScatterTable*)self->entryTable;  // src: GUESS (medium) [retyped sub -> clib::BSTScatterTable: GUESS (confidence: medium), read off the code]
     if (sub) {
         MemoryManager_ClearEntryTable(sub);
         rel(sub, 0x38);
@@ -167,7 +167,7 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
         sub_1408641a0(sub);
         rel(sub, 0x40);
     }
-    sub = (clib::BSTScatterTable*)self->unk38;
+    sub = (clib::BSTScatterTable*)self->combatSlots;
     if (sub) {
         CombatSlotArray_ClearSlots(sub);
         rel(sub, 0x38);
@@ -177,30 +177,30 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
     Struct_1408514f0_owner* owner = (Struct_1408514f0_owner*)self->localActorTargetingMap;  // src: GUESS (medium)
     Struct_1408514f0_arr* ent = (Struct_1408514f0_arr*)owner->ent;  // src: GUESS (medium)
     if (ent) {
-        unsigned count2 = owner->unk0C;  // src: GUESS (medium)
+        unsigned count2 = owner->capacity;  // src: GUESS (medium)
         if (count2) {
             do {
                 --count2;
-                if (ent->unk10) {
+                if (ent->next) {
                     int key = *(int*)ent;  // src: GUESS (low)
                     rel_ip(&key, ((Struct_1408514f0_arr_2*)ent)->unk08);
-                    ent->unk10 = 0;
+                    ent->next = 0;
                 }
                 ++ent;
             } while (count2);
-            count2 = owner->unk0C;
+            count2 = owner->capacity;
         }
-        owner->unk10 = count2;
-        owner->unk14 = count2;
+        owner->freeCount = count2;
+        owner->freeIndex = count2;
     } else {
-        owner->unk0C = 0;
-        owner->unk10 = 0;
-        owner->unk14 = 0;
+        owner->capacity = 0;
+        owner->freeCount = 0;
+        owner->freeIndex = 0;
     }
 
     Struct_1408514f0_obj* obj = (Struct_1408514f0_obj*)self->localActorTargetingMap;  // src: GUESS (medium)
     if (obj) {
-        BSTScatterTable_dtor(&obj->unk08);
+        BSTScatterTable_dtor(&obj->targetingTable);
         rel(obj, 0x30);
     }
 }

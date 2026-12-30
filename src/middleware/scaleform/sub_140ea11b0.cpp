@@ -23,7 +23,7 @@ namespace {
 // Struct_140ea11b0_pathRecord_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ea11b0_pathRecord_b {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* vertexPages;  // 20  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140ea11b0_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea11b0_unk18 {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
 }
 
@@ -39,24 +39,24 @@ namespace {
 // Struct_140ea11b0_pathRecord: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140ea11b0_pathRecord {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int vertexCount;                 // 08  src: GUESS (medium)
+    unsigned int startVertex;                 // 0C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ea11b0_firstVertexPage_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ea11b0_firstVertexPage_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ea11b0_vertexPage_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ea11b0_vertexPage_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
@@ -73,7 +73,7 @@ namespace {
 // Struct_140ea11b0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea11b0_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -89,7 +89,7 @@ namespace {
 // Struct_140ea11b0_x10: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ea11b0_x10 {
     unsigned char _pad_0[0x40];
-    unsigned short unk40;  // 40
+    unsigned short textureFlags;  // 40  src: GUESS (medium)
 };
 }
 
@@ -106,15 +106,15 @@ namespace {
 // Struct_140ea11b0_x578: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ea11b0_x578 {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;                 // 1C
-    unsigned long long unk20;           // 20
+    unsigned int pitch;                 // 1C  src: GUESS (medium)
+    unsigned long long pixels;           // 20  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ea11b0_unk38_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea11b0_unk38_el {
-    unsigned char unk00[0x1C];  // 00
+    unsigned char glyphRecord[0x1C];  // 00  src: GUESS (medium)
 };
 }
 
@@ -122,12 +122,12 @@ namespace {
 // Struct_140ea11b0_glyphRecord: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140ea11b0_glyphRecord {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
+    int slotTop;                          // 04  src: GUESS (medium)
+    int rectLeft;                          // 08  src: GUESS (medium)
+    int rectTop;                          // 0C  src: GUESS (medium)
+    int rectRight;                          // 10  src: GUESS (medium)
+    int rectBottom;                          // 14  src: GUESS (medium)
+    int textureIndex;                          // 18  src: GUESS (medium)
 };
 }
 
@@ -135,7 +135,7 @@ namespace {
 // Struct_140ea11b0_slotBand: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea11b0_slotBand {
     unsigned char _pad_0[0x40];
-    unsigned short unk40;  // 40
+    unsigned short textureFlags;  // 40  src: GUESS (medium)
 };
 }
 
@@ -143,11 +143,11 @@ namespace {
 // Struct_140ea11b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea11b0_a1 {
     unsigned char _pad_0[0x598];
-    unsigned char unk598[0x18];         // 598  src: SHAPE (embedded object: address only)
-    unsigned char unk5B0[0x70];         // 5B0  src: SHAPE (embedded object: address only)
-    unsigned char unk620[0x468];        // 620  src: SHAPE (embedded object: address only)
-    unsigned char unkA88[0xE8];         // A88  src: SHAPE (embedded object: address only)
-    unsigned char unkB70[0x8];          // B70  src: SHAPE (embedded object: address only)
+    unsigned char blurSums[0x18];         // 598  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char shape[0x70];         // 5B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rasterizer[0x468];        // 620  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char slotQueue[0xE8];         // A88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char glyphTable[0x8];          // B70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea11b0_a1) == 0xB78, "Struct_140ea11b0_a1 layout");
 }
@@ -156,10 +156,10 @@ namespace {
 // Struct_140ea11b0_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea11b0_v20 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* font;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x30];
-    short unk50;                        // 50
-    short unk52;                        // 52
+    short lowerCaseTop;                        // 50  src: GUESS (medium)
+    short upperCaseTop;                        // 52  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea11b0_v20) == 0x58, "Struct_140ea11b0_v20 layout");
 }
@@ -168,7 +168,7 @@ namespace {
 // Struct_140ea11b0_v131: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea11b0_v131 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* glyphNode;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea11b0_v131) == 0x18, "Struct_140ea11b0_v131 layout");
 }
@@ -192,12 +192,12 @@ namespace {
 // Struct_140ea11b0_v141: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea11b0_v141 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long pixels;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    int unk30;                          // 30
-    int unk34;                          // 34
+    unsigned int width;                 // 28  src: GUESS (medium)
+    unsigned int height;                 // 2C  src: GUESS (medium)
+    int originX;                          // 30  src: GUESS (low)
+    int originY;                          // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ea11b0_v141) == 0x38, "Struct_140ea11b0_v141 layout");
 }
@@ -205,16 +205,16 @@ static_assert(sizeof(Struct_140ea11b0_v141) == 0x38, "Struct_140ea11b0_v141 layo
 namespace {
 // Struct_140ea11b0_v73: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea11b0_v73 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    unsigned long long font;           // 00  src: GUESS (medium)
+    unsigned long long keySettings;           // 08  src: GUESS (low)
+    void* slot;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     unsigned short slotLeft;               // 28  src: GUESS (low)
-    unsigned short unk2A;               // 2A
-    unsigned short unk2C;               // 2C
-    unsigned short unk2E;               // 2E
-    short unk30;                        // 30
-    short unk32;                        // 32
+    unsigned short slotTop;               // 2A  src: GUESS (medium)
+    unsigned short slotWidth;               // 2C  src: GUESS (medium)
+    unsigned short slotHeight;               // 2E  src: GUESS (medium)
+    short originX;                        // 30  src: GUESS (low)
+    short originY;                        // 32  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140ea11b0_v73) == 0x38, "Struct_140ea11b0_v73 layout");
@@ -293,13 +293,13 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
         if (blurY) blurRows = 1;
     }
     unsigned long long dimW = blurColumns, dimH = blurRows;
-    char* unk620 = (char*)((Struct_140ea11b0_a1*)self)->unk620;
-    sub_140e857b0((char*)((Struct_140ea11b0_a1*)self)->unk620);
+    char* unk620 = (char*)((Struct_140ea11b0_a1*)self)->rasterizer;
+    sub_140e857b0((char*)((Struct_140ea11b0_a1*)self)->rasterizer);
     if (!imageState) {
         float scaleY, scaleX;
         bool haveRaster = false;
         if (savedShape->unk39) {
-            ((void (*)(void*, void*, float))VT(savedShape, 0x30))(savedShape, ((Struct_140ea11b0_a1*)self)->unk5B0, 10.0f);  // retail +5f0 movss xmm2, [10.0]
+            ((void (*)(void*, void*, float))VT(savedShape, 0x30))(savedShape, ((Struct_140ea11b0_a1*)self)->shape, 10.0f);  // retail +5f0 movss xmm2, [10.0]
             scaleY = (float)(unsigned int)subpixelSize / (float)(unsigned int)(0x140 * savedShape->unk39);
             scaleX = (float)(unsigned int)shiftedBits * scaleY;
         } else {
@@ -308,7 +308,7 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
             unsigned lowerTop = 0;
             if ((*(unsigned char*)&glyphParam->FlagsEx & 0x1E) == 0 && (*(unsigned char*)&glyphParam->Flags & 3) == 3 && (unsigned)subpixelSize > 0x60) {
                 char* v20 = *(char**)glyphParam;
-                if ((*(unsigned*)&((Struct_140ea11b0_unk18*)((char*)((GFxFontResource*)v20)->pFont))->unk1C & 0x2010) != 0) {
+                if ((*(unsigned*)&((Struct_140ea11b0_unk18*)((char*)((GFxFontResource*)v20)->pFont))->fontFlags & 0x2010) != 0) {
                     short lowerCaseTop = *(short*)&((GFxFontResource*)v20)->LowerCaseTop;
                     GFxLog* savedLog = log;
                     if (!lowerCaseTop) {
@@ -318,20 +318,20 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
                     }
                     unsigned short checkedLowerTop = 0;
                     if (lowerCaseTop > 0) checkedLowerTop = lowerCaseTop;
-                    short upperCaseTop = ((Struct_140ea11b0_v20*)v20)->unk52;
+                    short upperCaseTop = ((Struct_140ea11b0_v20*)v20)->upperCaseTop;
                     lowerTop = checkedLowerTop;
                     if (!upperCaseTop) {
                         GFxFontResource_calcLowerUpperTop(v20, (char*)savedLog);
-                        upperCaseTop = ((Struct_140ea11b0_v20*)v20)->unk52;
+                        upperCaseTop = ((Struct_140ea11b0_v20*)v20)->upperCaseTop;
                     }
-                    unk620 = (char*)((Struct_140ea11b0_a1*)self)->unk620;
+                    unk620 = (char*)((Struct_140ea11b0_a1*)self)->rasterizer;
                     unsigned short checkedUpperTop = 0;
                     if (upperCaseTop > 0) checkedUpperTop = upperCaseTop;
                     upperTop = checkedUpperTop;
                     if (lowerTop) imageState = (char*)(unsigned long long)(checkedUpperTop != 0);
                 }
             }
-            ((void (*)(void*, void*, float))VT(savedShape, 0x30))(savedShape, ((Struct_140ea11b0_a1*)self)->unk5B0, (1536.0f / (float)self->unk0C) * 0.5f);  // retail +20c .. +226
+            ((void (*)(void*, void*, float))VT(savedShape, 0x30))(savedShape, ((Struct_140ea11b0_a1*)self)->shape, (1536.0f / (float)self->unk0C) * 0.5f);  // retail +20c .. +226
             if ((char)(unsigned long long)imageState) {
                 sub_140eaae80((char*)&self->unk9C0);
                 int unk9C0 = 4 * curSubpixelSize;
@@ -342,17 +342,17 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
                 if (self->unk5D8) {
                     do {
                         char* pathRecord = ((char**)self->unk5F0)[((unsigned long long)index >> 6)] + 0x20 * (index & 0x3F);
-                        if (*(unsigned*)&((Struct_140ea11b0_pathRecord*)pathRecord)->unk08 > 2u) {
-                            unsigned long long firstVertex = *(unsigned*)&((Struct_140ea11b0_pathRecord*)pathRecord)->unk0C;
-                            char* firstVertexPage = ((char**)(((Struct_140ea11b0_pathRecord_b*)(PTR(pathRecord, 0)))->unk20))[(firstVertex >> 8)];
+                        if (*(unsigned*)&((Struct_140ea11b0_pathRecord*)pathRecord)->vertexCount > 2u) {
+                            unsigned long long firstVertex = *(unsigned*)&((Struct_140ea11b0_pathRecord*)pathRecord)->startVertex;
+                            char* firstVertexPage = ((char**)(((Struct_140ea11b0_pathRecord_b*)(PTR(pathRecord, 0)))->vertexPages))[(firstVertex >> 8)];
                             GFxGlyphFitter_MoveTo((unsigned long long*)&self->unk9C0,
-                                                  (short)(int)(float)(product * ((Struct_140ea11b0_firstVertexPage_el*)firstVertexPage)[(unsigned char)firstVertex].unk00),
-                                                  -(short)(int)(float)(product * ((Struct_140ea11b0_firstVertexPage_el*)firstVertexPage)[(unsigned char)firstVertex].unk04));
-                            for (unsigned i = 1; i < *(unsigned*)&((Struct_140ea11b0_pathRecord*)pathRecord)->unk08; ++i) {
-                                char* vertexPage = ((char**)(((Struct_140ea11b0_pathRecord_b*)(PTR(pathRecord, 0)))->unk20))[((unsigned long long)(i + *(unsigned*)&((Struct_140ea11b0_pathRecord*)pathRecord)->unk0C) >> 8)];
+                                                  (short)(int)(float)(product * ((Struct_140ea11b0_firstVertexPage_el*)firstVertexPage)[(unsigned char)firstVertex].x),
+                                                  -(short)(int)(float)(product * ((Struct_140ea11b0_firstVertexPage_el*)firstVertexPage)[(unsigned char)firstVertex].y));
+                            for (unsigned i = 1; i < *(unsigned*)&((Struct_140ea11b0_pathRecord*)pathRecord)->vertexCount; ++i) {
+                                char* vertexPage = ((char**)(((Struct_140ea11b0_pathRecord_b*)(PTR(pathRecord, 0)))->vertexPages))[((unsigned long long)(i + *(unsigned*)&((Struct_140ea11b0_pathRecord*)pathRecord)->startVertex) >> 8)];
                                 GFxGlyphFitter_LineTo((unsigned long long*)&self->unk9C0,
-                                                      (short)(int)(float)(product * ((Struct_140ea11b0_vertexPage_el*)vertexPage)[(unsigned char)(i + *(unsigned char*)&((Struct_140ea11b0_pathRecord*)pathRecord)->unk0C)].unk00),
-                                                      -(short)(int)(float)(product * ((Struct_140ea11b0_vertexPage_el*)vertexPage)[(unsigned char)(i + *(unsigned char*)&((Struct_140ea11b0_pathRecord*)pathRecord)->unk0C)].unk04));
+                                                      (short)(int)(float)(product * ((Struct_140ea11b0_vertexPage_el*)vertexPage)[(unsigned char)(i + *(unsigned char*)&((Struct_140ea11b0_pathRecord*)pathRecord)->startVertex)].x),
+                                                      -(short)(int)(float)(product * ((Struct_140ea11b0_vertexPage_el*)vertexPage)[(unsigned char)(i + *(unsigned char*)&((Struct_140ea11b0_pathRecord*)pathRecord)->startVertex)].y));
                             }
                         }
                         ++index;
@@ -383,7 +383,7 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
                             int unkA70 = (short)self->unkA70;
                             int firstFittedX = (short)pk - unkA70;
                             if (firstFittedX >= 0 && firstFittedX < (int)self->unkA48) curPk = unkA70 + S16(*(char**)&self->unkA40, 2LL * firstFittedX);
-                            GRasterizer_MoveTo(((Struct_140ea11b0_a1*)self)->unk620, (float)((float)curPk * quotient) * (float)savedHorizontalScale, (float)(-(int)fittedY) * quotient);
+                            GRasterizer_MoveTo(((Struct_140ea11b0_a1*)self)->rasterizer, (float)((float)curPk * quotient) * (float)savedHorizontalScale, (float)(-(int)fittedY) * quotient);
                             for (unsigned j = 1; j < U32(contourBlock, 8 * contourOffset + 4); ++j) {
                                 int minimumY = (short)self->unkA72;
                                 int pk2 = ((int*)(*ARRAY_ELEMENT(char*, self->unkA00, ((unsigned long long)(j + U32(contourBlock, 8 * contourOffset)) >> 6))))[(((unsigned char)j + U8(contourBlock, 8 * contourOffset)) & 0x3F)];
@@ -397,9 +397,9 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
                                 int minimumX = (short)self->unkA70;
                                 int fittedIndexX = (short)pk2 - minimumX;
                                 if (fittedIndexX >= 0 && fittedIndexX < (int)self->unkA48) curPk2 = minimumX + S16(*(char**)&self->unkA40, 2LL * fittedIndexX);
-                                GRasterizer_LineTo(((Struct_140ea11b0_a1*)self)->unk620, (float)((float)curPk2 * quotient) * (float)savedHorizontalScale, (float)(-(int)nextFittedY) * quotient);
+                                GRasterizer_LineTo(((Struct_140ea11b0_a1*)self)->rasterizer, (float)((float)curPk2 * quotient) * (float)savedHorizontalScale, (float)(-(int)nextFittedY) * quotient);
                             }
-                            GRasterizer_ClosePolygon((char*)((Struct_140ea11b0_a1*)self)->unk620);
+                            GRasterizer_ClosePolygon((char*)((Struct_140ea11b0_a1*)self)->rasterizer);
                         }
                         contourIndex = ++innerIndex;
                     } while ((unsigned long long)innerIndex < self->unk9C8);
@@ -410,7 +410,7 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
                 scaleX = (float)(unsigned int)(curSubpixelSize * savedHorizontalScale) * 0.000061035156f;
             }
         }
-        if (!haveRaster) GRasterizer_AddShapeScaled(unk620, (char*)((Struct_140ea11b0_a1*)self)->unk5B0, scaleX, scaleY, 0.0f, 0.0f, 0xFFFFFFFF);
+        if (!haveRaster) GRasterizer_AddShapeScaled(unk620, (char*)((Struct_140ea11b0_a1*)self)->shape, scaleX, scaleY, 0.0f, 0.0f, 0xFFFFFFFF);
     }
 
     // LABEL_63
@@ -428,14 +428,14 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
     bool haveBox = true;
     int unk6A8 = 0, unk6AC = 0;
     if (glyphImage) {
-        int unk30 = glyphImage->unk30;
-        int unk34 = glyphImage->unk34;
-        unk6A8 = (int)glyphImage->unk28 - unk30 - 1;
+        int unk30 = glyphImage->originX;
+        int unk34 = glyphImage->originY;
+        unk6A8 = (int)glyphImage->width - unk30 - 1;
         glyphLeft = -(unk30 + paddingX);
         glyphTop = -(unk34 + paddingY);
-        unk6AC = (int)glyphImage->unk2C - unk34 - 1;
+        unk6AC = (int)glyphImage->height - unk34 - 1;
     } else {
-        if (!GRasterizer_SortCells((char*)((Struct_140ea11b0_a1*)self)->unk620)) {
+        if (!GRasterizer_SortCells((char*)((Struct_140ea11b0_a1*)self)->rasterizer)) {
             haveBox = false;
         } else {
             glyphLeft = self->unk6A0 - paddingX;
@@ -452,7 +452,7 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
         savedGlyphLeft = glyphLeft;
     }
     int glyphWidth = glyphRight - glyphLeft;
-    unsigned* unkA88 = (unsigned*)((Struct_140ea11b0_a1*)self)->unkA88;
+    unsigned* unkA88 = (unsigned*)((Struct_140ea11b0_a1*)self)->slotQueue;
     unsigned bitmapWidth = glyphWidth + 1;
     unsigned unk0C = self->unk0C;
     unsigned bitmapHeight = glyphBottom - glyphTop + 1;
@@ -471,29 +471,29 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
             curUnk0C = unk0C;
         }
         if (unk14 < curUnk0C) *unkA88 = unk14;
-        Struct_140ea11b0_v131* freeSlot = (Struct_140ea11b0_v131*)GFxGlyphSlotQueue_findSpaceInSlots((char*)((Struct_140ea11b0_a1*)self)->unkA88, unk14, unk0C);
+        Struct_140ea11b0_v131* freeSlot = (Struct_140ea11b0_v131*)GFxGlyphSlotQueue_findSpaceInSlots((char*)((Struct_140ea11b0_a1*)self)->slotQueue, unk14, unk0C);
         result = (Struct_140ea11b0_v73*)freeSlot;
         long long entrySource[2];
-        if (freeSlot || (freeSlot = (Struct_140ea11b0_v131*)GFxGlyphSlotQueue_allocateNewSlot((char*)((Struct_140ea11b0_a1*)self)->unkA88, unk14, unk0C), (result = (Struct_140ea11b0_v73*)freeSlot) != 0) ||
-            (entrySource[0] = GFxGlyphSlotQueue_extrudeOldSlot((char*)((Struct_140ea11b0_a1*)self)->unkA88, unk14, unk0C), result = (Struct_140ea11b0_v73*)entrySource[0], (freeSlot = (Struct_140ea11b0_v131*)entrySource[0]) != 0)) {
+        if (freeSlot || (freeSlot = (Struct_140ea11b0_v131*)GFxGlyphSlotQueue_allocateNewSlot((char*)((Struct_140ea11b0_a1*)self)->slotQueue, unk14, unk0C), (result = (Struct_140ea11b0_v73*)freeSlot) != 0) ||
+            (entrySource[0] = GFxGlyphSlotQueue_extrudeOldSlot((char*)((Struct_140ea11b0_a1*)self)->slotQueue, unk14, unk0C), result = (Struct_140ea11b0_v73*)entrySource[0], (freeSlot = (Struct_140ea11b0_v131*)entrySource[0]) != 0)) {
             ((unsigned long long*)result)[0] = ((unsigned long long*)glyphParam)[0];
             ((unsigned long long*)result)[1] = ((unsigned long long*)glyphParam)[1];
             ((Struct_140e9e430_unk18*)freeSlot)->unk30 = 0;
             ((Struct_140e9e430_unk18*)freeSlot)->unk32 = 0;
-            Struct_140e9f0e0* unk10 = (Struct_140e9f0e0*)freeSlot->unk10;
-            ((Struct_140ea11b0_unk00*)unk10->unk00)->unk08 = (unsigned long long)unk10->unk08;
+            Struct_140e9f0e0* unk10 = (Struct_140e9f0e0*)freeSlot->glyphNode;
+            ((Struct_140ea11b0_unk00*)unk10->unk00)->next = (unsigned long long)unk10->unk08;
             *(unsigned long long*)unk10->unk08 = (unsigned long long)unk10->unk00;
             unsigned long long unkAD0 = (unsigned long long)self->unkAD0;
             *(unsigned long long*)&unk10->unk08 = (unsigned long long)&self->unkAD0;
             *(unsigned long long*)&unk10->unk00 = unkAD0;
             ((Struct_140ea0760_unkAD0*)self->unkAD0)->unk08 = (unsigned long long)unk10;
             self->unkAD0 = unk10;
-            if (!GFxGlyphRasterCache_GlyphTable_Get((long long*)((Struct_140ea11b0_a1*)self)->unkB70, (long long*)glyphParam)) {
+            if (!GFxGlyphRasterCache_GlyphTable_Get((long long*)((Struct_140ea11b0_a1*)self)->glyphTable, (long long*)glyphParam)) {
                 unsigned long long shadowOffsetByte = *(unsigned char*)&glyphParam->FlagsEx;
                 unsigned long long combinedOffset = *(unsigned char*)&glyphParam->BlurStrength ^ shadowOffsetByte;
                 entrySource[0] = (long long)glyphParam;
                 entrySource[1] = (long long)&freeSlot;
-                GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(((Struct_140ea11b0_a1*)self)->unkB70, ((Struct_140ea11b0_a1*)self)->unkB70, entrySource,
+                GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(((Struct_140ea11b0_a1*)self)->glyphTable, ((Struct_140ea11b0_a1*)self)->glyphTable, entrySource,
                                                                       *(unsigned long long*)glyphParam ^ *(unsigned char*)&glyphParam->BlurX ^ *(unsigned char*)&glyphParam->Flags ^ (*(unsigned long long*)glyphParam >> 6) ^
                                                                           (2LL * *(unsigned char*)&glyphParam->BlurY) ^ *(unsigned short*)&glyphParam->GlyphIndex ^ *(unsigned char*)&glyphParam->FontSize ^ combinedOffset);
             }
@@ -506,7 +506,7 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
         if (unkB88) ((void (*)(void*, void*, unsigned, unsigned))VT(unkB88, 0x18))(unkB88, glyphParam, unk14, unk0C);
         return nullptr;
     }
-    if (!GFxGlyphRasterCache_initTextureIfRequired((unsigned int*)self, ren, ((Struct_140ea11b0_x10*)(*(char**)&result->unk10))->unk40 & 0x3FFF)) return nullptr;
+    if (!GFxGlyphRasterCache_initTextureIfRequired((unsigned int*)self, ren, ((Struct_140ea11b0_x10*)(*(char**)&result->slot))->textureFlags & 0x3FFF)) return nullptr;
     unsigned unk568 = self->unk568;
     unsigned a5lo = unk568;
     unsigned roundedSize = unk14 + unk568;
@@ -552,8 +552,8 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
         if (unk0C > self->unk570) self->unk570 = unk0C;
     }
     int savedRowOffset = unk56C;
-    result->unk30 = (short)(*(short*)&result->slotLeft - savedGlyphLeft);
-    result->unk32 = (short)(*(short*)&result->unk2A - savedGlyphTop);
+    result->originX = (short)(*(short*)&result->slotLeft - savedGlyphLeft);
+    result->originY = (short)(*(short*)&result->slotTop - savedGlyphTop);
     long long columnOffset = unk568;
     unsigned clearedRow = 0;
     do {
@@ -562,16 +562,16 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
     } while (clearedRow < unk0C);
 
     if (glyphImage) {
-        if (glyphImage->unk2C) {
+        if (glyphImage->height) {
             long long copyColumn = savedPaddingX;
             int copyRow = unk56C + savedPaddingY;
             unsigned index = 0;
             Struct_140ea11b0_v141* sourceImage = glyphImage;
             do {
                 memcpy((void*)(copyColumn + columnOffset + (long long)img->unk20 + img->unk1C * ((unsigned)copyRow + index)),
-                       (const void*)(sourceImage->unk10 + index * sourceImage->unk28), sourceImage->unk28);
+                       (const void*)(sourceImage->pixels + index * sourceImage->width), sourceImage->width);
                 ++index;
-            } while (index < sourceImage->unk2C);
+            } while (index < sourceImage->height);
             unk0C = savedUnk0C;
             unk14 = savedUnk14;
             unk56C = savedRowOffset;
@@ -579,13 +579,13 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
     } else if (outline) {
         float v87 = 1.0f;
         if (*(unsigned char*)&glyphParam->BlurX || *(unsigned char*)&glyphParam->BlurY) v87 = 0.40000001f;
-        if (v87 != self->unk624) GRasterizer_SetGamma((char*)((Struct_140ea11b0_a1*)self)->unk620, v87);
+        if (v87 != self->unk624) GRasterizer_SetGamma((char*)((Struct_140ea11b0_a1*)self)->rasterizer, v87);
         if (unk14 < 5 || (unsigned)savedHorizontalScale < 3) {
             unsigned scanline = 0;
             if (self->unk680) {
                 long long sweepColumn = savedPaddingX;
                 do {
-                    GRasterizer_SweepScanline((char*)((Struct_140ea11b0_a1*)self)->unk620, scanline,
+                    GRasterizer_SweepScanline((char*)((Struct_140ea11b0_a1*)self)->rasterizer, scanline,
                                               (char*)(columnOffset + sweepColumn + (long long)img->unk20 +
                                                       img->unk1C * ((unsigned)unk56C + (unsigned)savedPaddingY + scanline)),
                                               1u);
@@ -600,7 +600,7 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
                 unsigned lowerTop = unk56C + savedPaddingY;
                 do {
                     memset((void*)(columnOffset + (long long)img->unk20 + (unsigned)(unk56C * img->unk1C)), 0, unk14);
-                    GRasterizer_SweepScanline((char*)((Struct_140ea11b0_a1*)self)->unk620, scanline,
+                    GRasterizer_SweepScanline((char*)((Struct_140ea11b0_a1*)self)->rasterizer, scanline,
                                               (char*)(savedPaddingX + columnOffset + (long long)img->unk20 + (unsigned)(unk56C * img->unk1C)), 1u);
                     unsigned unk1C = img->unk1C;
                     unsigned char* cursor = (unsigned char*)((long long)img->unk20 + columnOffset + unk1C * (scanline + lowerTop));
@@ -635,7 +635,7 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
                 image = 0;
             }
             do {
-                memcpy((void*)(((Struct_140ea11b0_x578*)(*(char**)&self->unk578))->unk20 + (unsigned)((unsigned)image * *(unsigned*)&((Struct_140ea11b0_x578*)(*(char**)&self->unk578))->unk1C)),
+                memcpy((void*)(((Struct_140ea11b0_x578*)(*(char**)&self->unk578))->pixels + (unsigned)((unsigned)image * *(unsigned*)&((Struct_140ea11b0_x578*)(*(char**)&self->unk578))->pitch)),
                        (const void*)(columnOffset + (long long)img->unk20 + (unsigned)(img->unk1C * ((unsigned)image + (unsigned)unk56C))),
                        unk14);
                 image = (unsigned)image + 1;
@@ -659,13 +659,13 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
                 b.x = a5lo;
                 b.h = unk0C;
                 float product = (float)blurAmountY * 0.0625f;
-                sub_140e9c300(&b, (float)blurAmountX * 0.0625f, ((Struct_140ea11b0_a1*)self)->unk598, &self->unk580);
+                sub_140e9c300(&b, (float)blurAmountX * 0.0625f, ((Struct_140ea11b0_a1*)self)->blurSums, &self->unk580);
                 b.x = a5lo;
                 b.surf = (long long)img;
                 b.y = unk56C;
                 b.w = unk14;
                 b.h = unk0C;
-                sub_140e9cad0(&b, product, ((Struct_140ea11b0_a1*)self)->unk598, &self->unk580);
+                sub_140e9cad0(&b, product, ((Struct_140ea11b0_a1*)self)->blurSums, &self->unk580);
                 bias = 8;
             }
         } else {
@@ -683,9 +683,9 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
 
     // LABEL_147
     unsigned long long unk20 = self->unk20;
-    unsigned textureIndex = ((Struct_140ea11b0_x10*)(*(char**)&result->unk10))->unk40 & 0x3FFF;
+    unsigned textureIndex = ((Struct_140ea11b0_x10*)(*(char**)&result->slot))->textureFlags & 0x3FFF;
     int slotLeft = result->slotLeft;
-    int slotTop = result->unk2A;
+    int slotTop = result->slotTop;
     unsigned long long chunk = unk20 >> 6;
     if (chunk >= self->unk28) {
         GArrayPagedBase_allocatePage_9fe10(&self->unk20, unk20 >> 6);
@@ -694,28 +694,28 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
     char* glyphRecord = (char*)&((Struct_140ea11b0_unk38_el*)(*(char**)(self->unk38 + 8 * chunk)))[(unk20 & 0x3F)];
     int recordOffsetX = a5lo;
     I32(glyphRecord, 0) = slotLeft;
-    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->unk04 = slotTop;
-    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->unk10 = unk14 + recordOffsetX;
-    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->unk14 = unk0C + unk56C;
-    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->unk08 = recordOffsetX;
-    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->unk0C = unk56C;
-    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->unk18 = textureIndex;
+    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->slotTop = slotTop;
+    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->rectRight = unk14 + recordOffsetX;
+    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->rectBottom = unk0C + unk56C;
+    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->rectLeft = recordOffsetX;
+    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->rectTop = unk56C;
+    ((Struct_140ea11b0_glyphRecord*)glyphRecord)->textureIndex = textureIndex;
     ++self->unk20;
     ++*(unsigned*)((char*)self + 8 * (5 * (unsigned long long)textureIndex + 0xF));
     char* eventHandler = (char*)self->unkB88;
     if (eventHandler) {
-        int rectTop = result->unk2A;
-        int rectRight = result->slotLeft + result->unk2C;
+        int rectTop = result->slotTop;
+        int rectRight = result->slotLeft + result->slotWidth;
         int unk1C = img->unk1C;
         float rect[4];
         long long updatedPixels = columnOffset + (long long)img->unk20 + (unsigned)(unk56C * unk1C);
         rect[0] = (float)(int)result->slotLeft;
         rect[1] = rectTop;
         rect[2] = rectRight;
-        rect[3] = rectTop + result->unk2E;
-        char* slotBand = *(char**)&result->unk10;
+        rect[3] = rectTop + result->slotHeight;
+        char* slotBand = *(char**)&result->slot;
         ((void (*)(void*, void*, void*, unsigned, long long, unsigned, unsigned, int))VT(eventHandler, 0x10))(
-            eventHandler, result, rect, ((Struct_140ea11b0_slotBand*)slotBand)->unk40 & 0x3FFF, updatedPixels, unk14, unk0C, unk1C);
+            eventHandler, result, rect, ((Struct_140ea11b0_slotBand*)slotBand)->textureFlags & 0x3FFF, updatedPixels, unk14, unk0C, unk1C);
     }
     return (GFxGlyphNode*)result;
 }

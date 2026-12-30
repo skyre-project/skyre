@@ -19,16 +19,16 @@ namespace {
 // Struct_140e654c0_self: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140e654c0_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int hasComplexFill;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    unsigned long long unk20;  // 20
+    unsigned long long indexCount;  // 20  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e654c0_i_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e654c0_i_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char triangle[0xC];  // 00  src: GUESS (medium)
 };
 }
 
@@ -45,11 +45,11 @@ namespace {
 // Struct_140e654c0_a1: the part of an object this function uses; src: SHAPE (a view, the class is GFxCachedStroke, field names from there)
 struct Struct_140e654c0_a1 {
     unsigned char _pad_0[0x54];
-    unsigned char unk54;  // +54
-    unsigned char unk55[0x1];           // 55  src: SHAPE (embedded object: address only)
+    unsigned char isEdgeAaDisabled;  // +54  src: GUESS (medium)
+    unsigned char hasEdgeAa[0x1];           // 55  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char AllowCxformAddAlpha[0x1];           // 56  src: SHAPE (embedded object: address only)
-    unsigned char unk57[0x1];           // 57  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char isHairline[0x1];           // 57  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isScalable[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e654c0_a1) == 0x60, "Struct_140e654c0_a1 layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140e654c0_vDesc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e654c0_vDesc {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int vertexSize;                 // 04  src: GUESS (medium)
     void* vWriter;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e654c0_vDesc) == 0x10, "Struct_140e654c0_vDesc layout");
@@ -67,11 +67,11 @@ static_assert(sizeof(Struct_140e654c0_vDesc) == 0x10, "Struct_140e654c0_vDesc la
 namespace {
 // Struct_140e654c0_v112: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e654c0_v112 {
-    unsigned short unk00;  // 00
+    unsigned short indexA;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x2];
-    unsigned short unk04;  // 04
+    unsigned short indexB;  // 04  src: GUESS (medium)
     unsigned char _pad_6[0x2];
-    unsigned short unk08;  // 08
+    unsigned short indexC;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e654c0_v112) == 0xA, "Struct_140e654c0_v112 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140e654c0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e654c0_v9 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* renderGen;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e654c0_v9) == 0x28, "Struct_140e654c0_v9 layout");
 }
@@ -89,7 +89,7 @@ namespace {
 // Struct_140e654c0_v132: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e654c0_v132 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int triangleCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140e654c0_v132) == 0x20, "Struct_140e654c0_v132 layout");
@@ -108,47 +108,47 @@ namespace {
 // Struct_140e654c0_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e654c0_v16 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned char compoundShape[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long shapeVertexCount;           // 18  src: GUESS (medium)
+    unsigned long long vertexPageCount;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* vertexPages;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x20];
-    Struct_140e654c0_v16_unk58* unk58;  // 58
+    Struct_140e654c0_v16_unk58* currentPath;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x20];
-    unsigned char unk80[0x70];          // 80  src: SHAPE (embedded object: address only)
-    float unkF0;                        // F0
-    float unkF4;                        // F4
-    int unkF8;                          // F8
-    int unkFC;                          // FC
-    int unk100;                         // 100
-    unsigned int unk104;                // 104
+    unsigned char strokeShape[0x70];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float strokeWidthLeft;                        // F0  src: GUESS (medium)
+    float strokeWidthRight;                        // F4  src: GUESS (medium)
+    int strokeLineJoin;                          // F8  src: GUESS (medium)
+    int strokeStartCap;                          // FC  src: GUESS (medium)
+    int strokeEndCap;                         // 100  src: GUESS (medium)
+    unsigned int strokeMiterLimit;                // 104  src: GUESS (medium)
     unsigned long long unk108;          // 108
     unsigned char _pad_110[0x18];
     unsigned char unk128;  // 128
     unsigned char _pad_129[0x7];
-    unsigned int unk130;                // 130
+    unsigned int fillRule;                // 130  src: GUESS (low)
     unsigned char unk134;               // 134
-    unsigned char unk135;               // 135
+    unsigned char optimizeTriangles;               // 135  src: GUESS (low)
     unsigned char unk136;               // 136
     unsigned char unk137;               // 137
     unsigned char _pad_138[0x1D8];
-    unsigned int unk310;  // 310
+    unsigned int meshVertexCount;  // 310  src: GUESS (medium)
     unsigned char _pad_314[0x14];
-    void* unk328;  // 328
+    void* meshVertexPages;  // 328  src: GUESS (medium)
     unsigned char _pad_330[0x78];
-    unsigned int unk3A8;  // 3A8
+    unsigned int monotoneCount;  // 3A8  src: GUESS (medium)
     unsigned char _pad_3AC[0xEC];
-    int unk498;                         // 498
-    int unk49C;                         // 49C
-    int unk4A0;                         // 4A0
-    unsigned int unk4A4;                // 4A4
+    int aaLineJoin;                         // 498  src: GUESS (medium)
+    int aaStartCap;                         // 49C  src: GUESS (medium)
+    int aaEndCap;                         // 4A0  src: GUESS (medium)
+    unsigned int aaMiterLimit;                // 4A4  src: GUESS (medium)
     unsigned char _pad_4A8[0x8];
-    float unk4B0;                       // 4B0
-    float unk4B4;                       // 4B4
-    float unk4B8;                       // 4B8
-    float unk4BC;                       // 4BC
-    float unk4C0;                       // 4C0
+    float aaWidthLeft;                       // 4B0  src: GUESS (medium)
+    float aaWidthRight;                       // 4B4  src: GUESS (medium)
+    float aaFeatherLeft;                       // 4B8  src: GUESS (medium)
+    float aaFeatherRight;                       // 4BC  src: GUESS (medium)
+    float aaCurveTolerance;                       // 4C0  src: GUESS (medium)
     unsigned char _pad_4C4[0x4];
     unsigned long long unk4C8;  // 4C8
     unsigned char _pad_4D0[0x18];
@@ -156,13 +156,13 @@ struct Struct_140e654c0_v16 {
     unsigned char _pad_4E9[0x7];
     unsigned int vertexCount;  // 4F0  src: GUESS (low)
     unsigned char _pad_4F4[0x14];
-    void* unk508;                       // 508
-    unsigned long long unk510;          // 510
+    void* aaVertexPages;                       // 508  src: GUESS (medium)
+    unsigned long long aaTriangleCount;          // 510  src: GUESS (medium)
     unsigned char _pad_518[0x10];
-    void* unk528;  // 528
+    void* aaTrianglePages;  // 528  src: GUESS (medium)
     unsigned char _pad_530[0x10];
-    unsigned char unk540[0x130];        // 540  src: SHAPE (embedded object: address only)
-    unsigned int unk670;                // 670
+    unsigned char edgeAntiAliaser[0x130];        // 540  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int shapeCount;                // 670  src: GUESS (low)
     unsigned char _pad_674[0x4];
 };
 static_assert(sizeof(Struct_140e654c0_v16) == 0x678, "Struct_140e654c0_v16 layout");
@@ -176,8 +176,8 @@ struct Struct_140e654c0_v40 {
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    void* unk30;                        // 30
+    unsigned char indices[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* cacheHandle;                        // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
 };
 static_assert(sizeof(Struct_140e654c0_v40) == 0x40, "Struct_140e654c0_v40 layout");
@@ -191,10 +191,10 @@ struct Struct_140e654c0_v51 {
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long indices;           // 18  src: GUESS (medium)
+    unsigned long long indexCount;           // 20  src: GUESS (medium)
+    unsigned long long indexCapacity;           // 28  src: GUESS (low)
+    unsigned long long cacheHandle;           // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
 };
 static_assert(sizeof(Struct_140e654c0_v51) == 0x40, "Struct_140e654c0_v51 layout");
@@ -204,8 +204,8 @@ namespace {
 // Struct_140e654c0_v93: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e654c0_v93 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int vertexSize;                 // 04  src: GUESS (medium)
+    void* vertexWriter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e654c0_v93) == 0x10, "Struct_140e654c0_v93 layout");
 }
@@ -319,7 +319,7 @@ extern "C" char sub_140e654c0(
     GFxLineStyle* lineStyle = style;
     float widthRatio = 1.0f;
     float horizontalWidthScale = 1.0f;
-    Struct_140e654c0_v16* unk20 = (Struct_140e654c0_v16*)unkA8->unk20;
+    Struct_140e654c0_v16* unk20 = (Struct_140e654c0_v16*)unkA8->renderGen;
     float verticalWidthScale = 1.0f;
     uint16_t styleWidth = style->Width;
     char* complexFill = (char*)style->pComplexFill;
@@ -438,10 +438,10 @@ extern "C" char sub_140e654c0(
         uint32_t statId = 2;
         Struct_140e654c0_v51* newStrokeData = (Struct_140e654c0_v51*)(char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (unsigned int*)self, 0x40, &statId);
         if (newStrokeData) {
-            newStrokeData->unk18 = 0;
-            newStrokeData->unk20 = 0;
-            newStrokeData->unk28 = 0;
-            newStrokeData->unk30 = 0;
+            newStrokeData->indices = 0;
+            newStrokeData->indexCount = 0;
+            newStrokeData->indexCapacity = 0;
+            newStrokeData->cacheHandle = 0;
             newStrokeData->unk38 = 0;
             newStrokeData->unk00 = 0;
             *(uint64_t*)((Struct_140e654c0_v51_2*)newStrokeData)->unk04 = 0xFFFFFFFFFFFFFFFFULL;
@@ -455,11 +455,11 @@ extern "C" char sub_140e654c0(
             return 0;
         }
     } else {
-        char ch = *((char*)self->unk57);
+        char ch = *((char*)self->isHairline);
         bool rebuild = false;
-        if (isScalable != *((char*)self->unk58) ||
+        if (isScalable != *((char*)self->isScalable) ||
             (ch != 0 && (char)usesHairline != ch) ||
-            wantsEdgeAA != *((char*)self->unk55) ||
+            wantsEdgeAA != *((char*)self->hasEdgeAa) ||
             (cxformAddAlpha && !*((char*)self->AllowCxformAddAlpha)) ||
             adjustedWidth <= (*((float*)self + 0x14) - 2.0f) ||
             (*((float*)self + 0x14) + 2.0f) <= adjustedWidth) {
@@ -490,13 +490,13 @@ extern "C" char sub_140e654c0(
         *((uint64_t*)self + 0x11) = 0;
         *((uint64_t*)self + 0x12) = 0;
         Struct_140e654c0_v40* strokeData = (Struct_140e654c0_v40*)*((char**)self + 9);
-        void* unk30 = strokeData->unk30;
+        void* unk30 = strokeData->cacheHandle;
         if (unk30) {
-            (*(void(__fastcall**)(void*, char*, uint32_t))(*(uintptr_t*)unk30 + 0xE8))(unk30, (char*)&strokeData->unk30, 2);
+            (*(void(__fastcall**)(void*, char*, uint32_t))(*(uintptr_t*)unk30 + 0xE8))(unk30, (char*)&strokeData->cacheHandle, 2);
         }
-        strokeData->unk30 = 0;
+        strokeData->cacheHandle = 0;
         strokeData->unk38 = 0;
-        GArrayData_Resize_681c0(&strokeData->unk18, 0);
+        GArrayData_Resize_681c0(&strokeData->indices, 0);
         strokeData->unk00 = 0;
         *(uint64_t*)((Struct_140e654c0_v51_2*)strokeData)->unk04 = 0xFFFFFFFFFFFFFFFFULL;
         strokeData->unk0C = 0xFFFFFFFF;
@@ -510,7 +510,7 @@ extern "C" char sub_140e654c0(
         GFxMatrix2D_SetIdentity((unsigned long long*)&mat1);
         GFxMatrix2D_SetIdentity((unsigned long long*)&mat2);
 
-        bool usesEdgeAA = (*(uint8_t*)&unk68->unk24 & 0x10) != 0 && (unk68->unk2C & 0x100) != 0 && !self->unk54;
+        bool usesEdgeAA = (*(uint8_t*)&unk68->unk24 & 0x10) != 0 && (unk68->unk2C & 0x100) != 0 && !self->isEdgeAaDisabled;
         bool savedEdgeAA = usesEdgeAA;
         if (lineStyle->pComplexFill) {
             if ((unk68->unk2C & 0x200) == 0) {
@@ -534,7 +534,7 @@ extern "C" char sub_140e654c0(
             GMatrix2D_SetInverse(&mat2, &mat1);
         }
 
-        char* unk10 = (char*)&unk20->unk10;
+        char* unk10 = (char*)&unk20->compoundShape;
         GCompoundShape_ctor(unk10);
         uint32_t offset = 0;
         if (*((uint64_t*)self + 7)) {
@@ -551,21 +551,21 @@ extern "C" char sub_140e654c0(
                             ptIn.x = pts[offset];
                             ptIn.y = pts[offset + 1];
                             GMatrix2D_Transform(&mat1, &ptOut, &ptIn);
-                            uint64_t unk18 = unk20->unk18;
+                            uint64_t unk18 = unk20->shapeVertexCount;
                             float transformedX = ptOut.x;
                             float transformedY = ptOut.y;
                             uint64_t shiftedBits = unk18 >> 8;
-                            if (shiftedBits >= unk20->unk20) {
-                                GArrayPagedBase_allocatePage_2bf20(&unk20->unk18, shiftedBits);
-                                unk18 = unk20->unk18;
+                            if (shiftedBits >= unk20->vertexPageCount) {
+                                GArrayPagedBase_allocatePage_2bf20(&unk20->shapeVertexCount, shiftedBits);
+                                unk18 = unk20->shapeVertexCount;
                             }
                             offset += 2;
                             uint64_t vertexOffset = (uint8_t)unk18;
-                            float* page = ((float**)unk20->unk30)[shiftedBits];
+                            float* page = ((float**)unk20->vertexPages)[shiftedBits];
                             page[vertexOffset * 2] = transformedX;
                             page[vertexOffset * 2 + 1] = transformedY;
-                            ++unk20->unk18;
-                            ++unk20->unk58->unk08;
+                            ++unk20->shapeVertexCount;
+                            ++unk20->currentPath->unk08;
                             --remaining;
                         } while (remaining);
                     }
@@ -575,19 +575,19 @@ extern "C" char sub_140e654c0(
                         int16_t* pts = *((int16_t**)self + 1);
                         float pointX = pts[offset];
                         float pointY = pts[offset + 1];
-                        uint64_t unk18 = unk20->unk18;
+                        uint64_t unk18 = unk20->shapeVertexCount;
                         uint64_t shiftedBits = unk18 >> 8;
-                        if (shiftedBits >= unk20->unk20) {
-                            GArrayPagedBase_allocatePage_2bf20(&unk20->unk18, shiftedBits);
-                            unk18 = unk20->unk18;
+                        if (shiftedBits >= unk20->vertexPageCount) {
+                            GArrayPagedBase_allocatePage_2bf20(&unk20->shapeVertexCount, shiftedBits);
+                            unk18 = unk20->shapeVertexCount;
                         }
                         offset += 2;
                         uint64_t secondVertexOffset = (uint8_t)unk18;
-                        float* page = ((float**)unk20->unk30)[shiftedBits];
+                        float* page = ((float**)unk20->vertexPages)[shiftedBits];
                         page[secondVertexOffset * 2] = pointX;
                         page[secondVertexOffset * 2 + 1] = pointY;
-                        ++unk20->unk18;
-                        ++unk20->unk58->unk08;
+                        ++unk20->shapeVertexCount;
+                        ++unk20->currentPath->unk08;
                         --remaining;
                     } while (remaining);
                 }
@@ -605,7 +605,7 @@ extern "C" char sub_140e654c0(
             int unk4A0 = 2;
             unk20->unk4E8 = 0;
             *(uint64_t*)&unk20->vertexCount = 0;
-            unk20->unk510 = 0;
+            unk20->aaTriangleCount = 0;
 
             uint16_t flags18 = (lineStyle->StyleFlags);
             int unk49C;
@@ -616,7 +616,7 @@ extern "C" char sub_140e654c0(
             } else {
                 unk49C = 2;
             }
-            unk20->unk49C = unk49C;
+            unk20->aaStartCap = unk49C;
 
             uint16_t endCap = (flags18 >> 2) & 0xC0;
             if (endCap == 0x40) {
@@ -624,7 +624,7 @@ extern "C" char sub_140e654c0(
             } else if (endCap == 0x80) {
                 unk4A0 = 1;
             }
-            unk20->unk4A0 = unk4A0;
+            unk20->aaEndCap = unk4A0;
 
             uint16_t joinBits = flags18 & 0x30;
             int unk498;
@@ -633,12 +633,12 @@ extern "C" char sub_140e654c0(
             } else {
                 unk498 = (joinBits == 0x20) ? 0 : 3;
             }
-            unk20->unk498 = unk498;
+            unk20->aaLineJoin = unk498;
 
             if ((*(uint8_t*)&(lineStyle->StyleFlags) & 0x30) == 0x20) {
-                unk20->unk4A4 = (lineStyle->MiterSize);
+                unk20->aaMiterLimit = (lineStyle->MiterSize);
             }
-            unk20->unk4C0 = scaleMultiplier * errorTolerance;
+            unk20->aaCurveTolerance = scaleMultiplier * errorTolerance;
 
             float v80, solidWidth;
             if (usesEdgeAA) {
@@ -653,13 +653,13 @@ extern "C" char sub_140e654c0(
                 solidWidth = adjustedWidth * scaleMultiplier;
             }
             float unk4B4 = solidWidth * 0.5f;
-            unk20->unk4BC = v80;
-            unk20->unk4B8 = v80;
-            unk20->unk4B4 = unk4B4;
-            unk20->unk4B0 = unk4B4;
+            unk20->aaFeatherRight = v80;
+            unk20->aaFeatherLeft = v80;
+            unk20->aaWidthRight = unk4B4;
+            unk20->aaWidthLeft = unk4B4;
 
-            GStrokerAA_Tessellate(&unk20->unk498, unk10, *(unsigned int*)self);
-            ++unk20->unk670;
+            GStrokerAA_Tessellate(&unk20->aaLineJoin, unk10, *(unsigned int*)self);
+            ++unk20->shapeCount;
 
             unsigned int* v83 = (unsigned int*)self + 0x1A;
             if (usesEdgeAA) {
@@ -683,7 +683,7 @@ extern "C" char sub_140e654c0(
                 Struct_140e67a50* meshData = (Struct_140e67a50*)*((uint64_t**)self + 9);
                 *(unsigned long long*)&meshData->unk00 = 1;
                 meshData->unk08 = 0xFFFFFFFFFFFFFFFFULL;
-                *(uint32_t*)&((Struct_140e654c0_self*)(*((char**)self + 9)))->unk10 = (lineStyle->pComplexFill != nullptr) ? 1 : 0;
+                *(uint32_t*)&((Struct_140e654c0_self*)(*((char**)self + 9)))->hasComplexFill = (lineStyle->pComplexFill != nullptr) ? 1 : 0;
 
                 uint32_t vertexCount = unk20->vertexCount;
                 if (vertexCount <= 0xFFFE) {
@@ -692,7 +692,7 @@ extern "C" char sub_140e654c0(
                     if (isScalable) {
                         if (unk4F0) {
                             do {
-                                uint32_t* page = ((uint32_t**)unk20->unk508)[index >> 8];
+                                uint32_t* page = ((uint32_t**)unk20->aaVertexPages)[index >> 8];
                                 size_t idx3 = (size_t)(uint8_t)index * 3;
                                 Point2F ptIn, ptOut;
                                 ptIn.x = *(float*)&page[idx3];
@@ -706,8 +706,8 @@ extern "C" char sub_140e654c0(
                                 }
                                 Struct_140e654c0_v93* vertexStorage = (Struct_140e654c0_v93*)*((char**)self + 0xF);
                                 uint32_t vertexIndex = page[idx3 + 2];
-                                Struct_140e67a50* unk08 = (Struct_140e67a50*)vertexStorage->unk08;
-                                uintptr_t pageTable = *((uintptr_t*)self + 0xE) + (uintptr_t)(index * vertexStorage->unk04);
+                                Struct_140e67a50* unk08 = (Struct_140e67a50*)vertexStorage->vertexWriter;
+                                uintptr_t pageTable = *((uintptr_t*)self + 0xE) + (uintptr_t)(index * vertexStorage->vertexSize);
                                 uint32_t colArg = (vertexIndex == 0xFFFFFFFFU) ? colNoAlpha : swappedCol;
                                 (*(SetVertexFn*)((uintptr_t)unk08->unk00 + 8))(unk08, pageTable, ptOut.x, ptOut.y, colArg);
                                 uint32_t facArg = (vertexIndex == 0xFFFFFFFFU) ? maskColorB : maskColorA;
@@ -717,14 +717,14 @@ extern "C" char sub_140e654c0(
                         }
                     } else if (unk4F0) {
                         do {
-                            uint32_t* page = ((uint32_t**)unk20->unk508)[index >> 8];
+                            uint32_t* page = ((uint32_t**)unk20->aaVertexPages)[index >> 8];
                             size_t idx3 = (size_t)(uint8_t)index * 3;
                             uint32_t vertexColor = page[idx3 + 2];
                             float vx = *(float*)&page[idx3];
                             float vy = *(float*)&page[idx3 + 1];
                             Struct_140e654c0_v93* colorStorage = (Struct_140e654c0_v93*)*((char**)self + 0xF);
-                            Struct_140e67a50* unk08 = (Struct_140e67a50*)colorStorage->unk08;
-                            uintptr_t vertexAddress = *((uintptr_t*)self + 0xE) + (uintptr_t)(index * colorStorage->unk04);
+                            Struct_140e67a50* unk08 = (Struct_140e67a50*)colorStorage->vertexWriter;
+                            uintptr_t vertexAddress = *((uintptr_t*)self + 0xE) + (uintptr_t)(index * colorStorage->vertexSize);
                             uint32_t colArg = (vertexColor == 0xFFFFFFFFU) ? colNoAlpha : swappedCol;
                             (*(SetVertexFn*)((uintptr_t)unk08->unk00 + 8))(unk08, vertexAddress, vx, vy, colArg);
                             uint32_t facArg = (vertexColor == 0xFFFFFFFFU) ? maskColorB : maskColorA;
@@ -732,7 +732,7 @@ extern "C" char sub_140e654c0(
                             ++index;
                         } while (index < unk20->vertexCount);
                     }
-                    *((char*)self->unk55) = 1;
+                    *((char*)self->hasEdgeAa) = 1;
                     index = 0;
                 }
             } else {
@@ -744,7 +744,7 @@ extern "C" char sub_140e654c0(
                 if (isScalable) {
                     if (unk4F0) {
                         do {
-                            float* page = ((float**)unk20->unk508)[vertexCursor >> 8];
+                            float* page = ((float**)unk20->aaVertexPages)[vertexCursor >> 8];
                             size_t idx3 = (size_t)(uint8_t)vertexCursor * 3;
                             Point2F ptIn, ptOut;
                             ptIn.x = page[idx3];
@@ -758,20 +758,20 @@ extern "C" char sub_140e654c0(
                             }
                             Struct_140e654c0_vDesc* vDesc = (Struct_140e654c0_vDesc*)*((char**)self + 0xF);
                             void* vWriter = vDesc->vWriter;
-                            uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(vertexCursor * vDesc->unk04);
+                            uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(vertexCursor * vDesc->vertexSize);
                             (*(SetVertexFn*)(*(uintptr_t*)vWriter + 8))(vWriter, dst, ptOut.x, ptOut.y, 0);
                             ++vertexCursor;
                         } while (vertexCursor < unk20->vertexCount);
                     }
                 } else if (unk4F0) {
                     do {
-                        float* page = ((float**)unk20->unk508)[vertexCursor >> 8];
+                        float* page = ((float**)unk20->aaVertexPages)[vertexCursor >> 8];
                         size_t idx3 = (size_t)(uint8_t)vertexCursor * 3;
                         float vx = page[idx3];
                         float vy = page[idx3 + 1];
                         Struct_140e654c0_vDesc* vDesc = (Struct_140e654c0_vDesc*)*((char**)self + 0xF);
                         void* vWriter = vDesc->vWriter;
-                        uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(vertexCursor * vDesc->unk04);
+                        uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(vertexCursor * vDesc->vertexSize);
                         (*(SetVertexFn*)(*(uintptr_t*)vWriter + 8))(vWriter, dst, vx, vy, 0);
                         ++vertexCursor;
                     } while (vertexCursor < unk20->vertexCount);
@@ -779,12 +779,12 @@ extern "C" char sub_140e654c0(
             }
 
             if (*v83) {
-                for (uint32_t i = 0; i < *(uint32_t*)&unk20->unk510; ++i) {
+                for (uint32_t i = 0; i < *(uint32_t*)&unk20->aaTriangleCount; ++i) {
                     uint16_t** v111 = (uint16_t**)(*((char**)self + 9) + 0x18);
-                    Struct_140e654c0_v112* triangleRecord = (Struct_140e654c0_v112*)&((Struct_140e654c0_i_el*)(((char**)unk20->unk528)[i >> 8]))[(size_t)(uint8_t)i];
-                    uint16_t idx0 = triangleRecord->unk00;
-                    uint16_t idx1 = triangleRecord->unk04;
-                    uint16_t idx2 = triangleRecord->unk08;
+                    Struct_140e654c0_v112* triangleRecord = (Struct_140e654c0_v112*)&((Struct_140e654c0_i_el*)(((char**)unk20->aaTrianglePages)[i >> 8]))[(size_t)(uint8_t)i];
+                    uint16_t idx0 = triangleRecord->indexA;
+                    uint16_t idx1 = triangleRecord->indexB;
+                    uint16_t idx2 = triangleRecord->indexC;
                     PushIndex(v111, idx0);
                     PushIndex(v111, idx1);
                     PushIndex(v111, idx2);
@@ -792,13 +792,13 @@ extern "C" char sub_140e654c0(
             }
             Struct_140e654c0_v132* unk70 = (Struct_140e654c0_v132*)(void*)context->pRenderStats;
             if (unk70) {
-                unk70->unk18 += (uint32_t)(*(uint64_t*)&((Struct_140e654c0_self*)(*((char**)self + 9)))->unk20 / 3ULL);
+                unk70->triangleCount += (uint32_t)(*(uint64_t*)&((Struct_140e654c0_self*)(*((char**)self + 9)))->indexCount / 3ULL);
             }
         } else {
-            sub_140e8cdc0((char*)&unk20->unk130);
+            sub_140e8cdc0((char*)&unk20->fillRule);
             unk20->unk108 = 0;
             unk20->unk128 = 0;
-            GCompoundShape_ctor((char*)&unk20->unk80);
+            GCompoundShape_ctor((char*)&unk20->strokeShape);
 
             float v133 = (scaleMultiplier * -10.0f) / context->PixelScale;
             if (!isScalable) {
@@ -818,7 +818,7 @@ extern "C" char sub_140e654c0(
             } else {
                 unkF8 = (joinBits == 0x20) ? 0 : 3;
             }
-            unk20->unkF8 = unkF8;
+            unk20->strokeLineJoin = unkF8;
 
             int unk100 = 2;
             int unkFC;
@@ -829,7 +829,7 @@ extern "C" char sub_140e654c0(
             } else {
                 unkFC = 2;
             }
-            unk20->unkFC = unkFC;
+            unk20->strokeStartCap = unkFC;
 
             uint16_t endCap = (flags18 >> 2) & 0xC0;
             if (endCap == 0x40) {
@@ -838,36 +838,36 @@ extern "C" char sub_140e654c0(
                 unk100 = 1;
             }
             float unkF0 = product * 0.5f;
-            unk20->unk100 = unk100;
-            unk20->unkF0 = unkF0;
+            unk20->strokeEndCap = unk100;
+            unk20->strokeWidthLeft = unkF0;
             if (unkF0 < 0.0f) {
                 unkF0 = -unkF0;
             }
-            unk20->unkF4 = unkF0;
+            unk20->strokeWidthRight = unkF0;
             if ((*(uint8_t*)&(lineStyle->StyleFlags) & 0x30) == 0x20) {
-                unk20->unk104 = (lineStyle->MiterSize);
+                unk20->strokeMiterLimit = (lineStyle->MiterSize);
             }
 
-            GCompoundShape_SetCurveTolerance(&unk20->unk80, scaleMultiplier * errorTolerance);
-            TessellateCompoundShapePaths(&unk20->unkF0, &unk20->unk10, *(unsigned int*)self, &unk20->unk80, 1);
+            GCompoundShape_SetCurveTolerance(&unk20->strokeShape, scaleMultiplier * errorTolerance);
+            TessellateCompoundShapePaths(&unk20->strokeWidthLeft, &unk20->compoundShape, *(unsigned int*)self, &unk20->strokeShape, 1);
 
-            unk20->unk130 = 0;
+            unk20->fillRule = 0;
             uint8_t flag20 = ((unk68->unk24 >> 5) & 1);
             unk20->unk134 = 1;
-            unk20->unk135 = flag20;
+            unk20->optimizeTriangles = flag20;
             unk20->unk136 = flag20;
             unk20->unk137 = flag20;
-            GTessellator_AddShape((char*)&unk20->unk130, (char*)&unk20->unk80, 1);
-            ++unk20->unk670;
+            GTessellator_AddShape((char*)&unk20->fillRule, (char*)&unk20->strokeShape, 1);
+            ++unk20->shapeCount;
 
-            if (unk20->unk310) {
+            if (unk20->meshVertexCount) {
                 void* cachedMeshHolder = *((void**)self + 0x11);
                 if (cachedMeshHolder) {
                     (*(void(__fastcall**)(void*, unsigned int*, uint32_t))(*(uintptr_t*)cachedMeshHolder + 0xE8))(cachedMeshHolder, (unsigned int*)self + 0x22, 1);
                 }
                 *((uint64_t*)self + 0x11) = 0;
                 *((uint64_t*)self + 0x12) = 0;
-                *((char*)self->unk55) = 0;
+                *((char*)self->hasEdgeAa) = 0;
 
                 if (savedEdgeAA) {
                     ArrayTri arrTri = {nullptr, 0, 0};
@@ -882,52 +882,52 @@ extern "C" char sub_140e654c0(
                         GFxFillStyle_dtor(&st);
                     }
                     sub_140e98110(
-                        (char*)&unk20->unk540,
-                        (char*)&unk20->unk130,
+                        (char*)&unk20->edgeAntiAliaser,
+                        (char*)&unk20->fillRule,
                         arrTri.data,
                         (void*)arrTri.size,
                         v133,
                         0,
                         (lineStyle->pComplexFill != nullptr) ? 0xFFFFFFU : 0U);
-                    if (sub_140e98100((char*)&unk20->unk540) <= 0xFFFE) {
+                    if (sub_140e98100((char*)&unk20->edgeAntiAliaser) <= 0xFFFE) {
                         *((char*)self->AllowCxformAddAlpha) = curCxformAddAlpha;
                         int fmt = (curCxformAddAlpha || lineStyle->pComplexFill != nullptr) ? 4 : 3;
                         GFxVertexArray_SetFormat((char*)((unsigned int*)self + 0x1A), fmt);
                         char wasGenerated;
                         if (isScalable) {
-                            wasGenerated = GFxEdgeAAGenerator_GenerateSolidMesh((char*)&unk20->unk540, (unsigned int*)self + 0x1A, *((char**)self + 9), &mat2);
+                            wasGenerated = GFxEdgeAAGenerator_GenerateSolidMesh((char*)&unk20->edgeAntiAliaser, (unsigned int*)self + 0x1A, *((char**)self + 9), &mat2);
                         } else {
-                            wasGenerated = sub_140e96cd0((char*)&unk20->unk540, (unsigned int*)self + 0x1A, *((char**)self + 9), 1.0f);
+                            wasGenerated = sub_140e96cd0((char*)&unk20->edgeAntiAliaser, (unsigned int*)self + 0x1A, *((char**)self + 9), 1.0f);
                         }
                         Struct_140e654c0_v132* unk70 = (Struct_140e654c0_v132*)(void*)context->pRenderStats;
                         if (unk70) {
-                            unk70->unk18 += (uint32_t)(*(uint64_t*)&((Struct_140e654c0_self*)(*((char**)self + 9)))->unk20 / 3ULL);
+                            unk70->triangleCount += (uint32_t)(*(uint64_t*)&((Struct_140e654c0_self*)(*((char**)self + 9)))->indexCount / 3ULL);
                         }
                         if (wasGenerated) {
-                            *((char*)self->unk55) = 1;
+                            *((char*)self->hasEdgeAa) = 1;
                             if (lineStyle->pComplexFill) {
                                 Struct_140e67a50* solidMeshData = (Struct_140e67a50*)*((uint64_t**)self + 9);
                                 *(unsigned long long*)&solidMeshData->unk00 = 1;
                                 solidMeshData->unk08 = 0xFFFFFFFFFFFFFFFFULL;
-                                *(uint32_t*)&((Struct_140e654c0_self*)(*((char**)self + 9)))->unk10 = 1;
+                                *(uint32_t*)&((Struct_140e654c0_self*)(*((char**)self + 9)))->hasComplexFill = 1;
                             }
                         }
                     }
                     GArray_GFxFillStyle_dtor_25000(&arrTri);
-                    if (*((char*)self->unk55)) {
+                    if (*((char*)self->hasEdgeAa)) {
                         goto LABEL_248;
                     }
                 }
 
                 GFxVertexArray_SetFormat((char*)((unsigned int*)self + 0x1A), 1);
-                GFxVertexArray_Resize((unsigned int*)self + 0x1A, unk20->unk310);
+                GFxVertexArray_Resize((unsigned int*)self + 0x1A, unk20->meshVertexCount);
                 uint32_t transformedVertex = 0;
-                uint32_t unk310 = unk20->unk310;
+                uint32_t unk310 = unk20->meshVertexCount;
                 if (isScalable) {
                     if (unk310) {
                         do {
                             size_t vertexPageOffset = transformedVertex & 0x3FF;
-                            float* page = ((float**)unk20->unk328)[transformedVertex >> 10];
+                            float* page = ((float**)unk20->meshVertexPages)[transformedVertex >> 10];
                             Point2F ptIn, ptOut;
                             ptIn.x = page[vertexPageOffset * 2];
                             ptIn.y = page[vertexPageOffset * 2 + 1];
@@ -940,40 +940,40 @@ extern "C" char sub_140e654c0(
                             }
                             Struct_140e654c0_vDesc* vDesc = (Struct_140e654c0_vDesc*)*((char**)self + 0xF);
                             void* vWriter = vDesc->vWriter;
-                            uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(transformedVertex * vDesc->unk04);
+                            uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(transformedVertex * vDesc->vertexSize);
                             (*(SetVertexFn*)(*(uintptr_t*)vWriter + 8))(vWriter, dst, ptOut.x, ptOut.y, 0);
                             ++transformedVertex;
-                        } while (transformedVertex < unk20->unk310);
+                        } while (transformedVertex < unk20->meshVertexCount);
                     }
                 } else if (unk310) {
                     do {
                         size_t vertexPageOffset = transformedVertex & 0x3FF;
-                        float* page = ((float**)unk20->unk328)[transformedVertex >> 10];
+                        float* page = ((float**)unk20->meshVertexPages)[transformedVertex >> 10];
                         float vx = page[vertexPageOffset * 2];
                         float vy = page[vertexPageOffset * 2 + 1];
                         Struct_140e654c0_vDesc* vDesc = (Struct_140e654c0_vDesc*)*((char**)self + 0xF);
                         void* vWriter = vDesc->vWriter;
-                        uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(transformedVertex * vDesc->unk04);
+                        uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(transformedVertex * vDesc->vertexSize);
                         (*(SetVertexFn*)(*(uintptr_t*)vWriter + 8))(vWriter, dst, vx, vy, 0);
                         ++transformedVertex;
-                    } while (transformedVertex < unk20->unk310);
+                    } while (transformedVertex < unk20->meshVertexCount);
                 }
 
-                for (uint32_t j = 0; j < unk20->unk3A8; ++j) {
-                    GTessellator_TriangulateMonotone((char*)&unk20->unk130, j);
-                    GFxMesh_AddTriangles(*((char**)self + 9), 0, (char*)&unk20->unk130);
+                for (uint32_t j = 0; j < unk20->monotoneCount; ++j) {
+                    GTessellator_TriangulateMonotone((char*)&unk20->fillRule, j);
+                    GFxMesh_AddTriangles(*((char**)self + 9), 0, (char*)&unk20->fillRule);
                 }
                 Struct_140e654c0_v132* displayStatistics = (Struct_140e654c0_v132*)(void*)context->pRenderStats;
                 if (displayStatistics) {
-                    displayStatistics->unk18 += (uint32_t)(*(uint64_t*)&((Struct_140e654c0_self*)(*((char**)self + 9)))->unk20 / 3ULL);
+                    displayStatistics->triangleCount += (uint32_t)(*(uint64_t*)&((Struct_140e654c0_self*)(*((char**)self + 9)))->indexCount / 3ULL);
                 }
             }
         }
     }
 
 LABEL_248:
-    *((char*)self->unk57) = savedHairline;
-    *((char*)self->unk58) = isScalable;
+    *((char*)self->isHairline) = savedHairline;
+    *((char*)self->isScalable) = isScalable;
     *((char*)self->AllowCxformAddAlpha) = curCxformAddAlpha;
     *((float*)self + 0x14) = adjustedWidth;
     *((float*)self + 0x17) = xScale;
@@ -989,7 +989,7 @@ LABEL_250:
         StyleObj st2;
         GFxFillStyle_ctor_037f0((char*)&st2);
         char* pfills = nullptr;
-        char useEdgeAA = *((char*)self->unk55);
+        char useEdgeAA = *((char*)self->hasEdgeAa);
         unsigned int fillsSize = 0;
         if (lineStyle->pComplexFill) {
             pfills = (char*)lineStyle->pComplexFill;

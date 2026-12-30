@@ -7,34 +7,34 @@ namespace {
 // Struct_1411af780_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411af780_self {
     unsigned char _pad_0[0x154];
-    char unk154;  // 154
+    char transformFlags;  // 154  src: GUESS (medium)
     unsigned char _pad_155[0x13];
-    unsigned long long unk168;          // 168
-    unsigned int unk170;                // 170
+    unsigned long long streamNextOut;          // 168  src: GUESS (medium)
+    unsigned int streamAvailOut;                // 170  src: GUESS (medium)
     unsigned char _pad_174[0x3C];
-    unsigned long long unk1B0;          // 1B0
-    unsigned int unk1B8;                // 1B8
+    unsigned long long outputBuffer;          // 1B0  src: GUESS (medium)
+    unsigned int outputBufferSize;                // 1B8  src: GUESS (medium)
     unsigned char _pad_1BC[0x18];
-    unsigned int unk1D4;                // 1D4
-    unsigned int unk1D8;                // 1D8
-    unsigned int unk1DC;                // 1DC
-    unsigned int unk1E0;                // 1E0
-    unsigned int unk1E4;                // 1E4
+    unsigned int width;                // 1D4  src: GUESS (medium)
+    unsigned int height;                // 1D8  src: GUESS (medium)
+    unsigned int rowCount;                // 1DC  src: GUESS (medium)
+    unsigned int usedWidth;                // 1E0  src: GUESS (low)
+    unsigned int rowBytes;                // 1E4  src: GUESS (low)
     unsigned char _pad_1E8[0x10];
-    void* unk1F8;                       // 1F8
-    void* unk200;                       // 200
-    void* unk208;                       // 208
-    void* unk210;                       // 210
-    void* unk218;                       // 218
-    void* unk220;                       // 220
+    void* previousRow;                       // 1F8  src: GUESS (medium)
+    void* rowBuffer;                       // 200  src: GUESS (medium)
+    void* subFilterRow;                       // 208  src: GUESS (low)
+    void* upFilterRow;                       // 210  src: GUESS (low)
+    void* averageFilterRow;                       // 218  src: GUESS (low)
+    void* paethFilterRow;                       // 220  src: GUESS (low)
     unsigned char _pad_228[0x2B];
-    char unk253;  // 253
+    char isInterlaced;  // 253  src: GUESS (medium)
     unsigned char _pad_254[0x1];
-    char unk255;  // 255
+    char filterFlags;  // 255  src: GUESS (medium)
     unsigned char _pad_256[0x2];
-    char unk258;  // 258
+    char bitDepth;  // 258  src: GUESS (medium)
     unsigned char _pad_259[0x2];
-    char unk25B;  // 25B
+    char channels;  // 25B  src: GUESS (medium)
     unsigned char _pad_25C[0x4];
 };
 static_assert(sizeof(Struct_1411af780_self) == 0x260, "Struct_1411af780_self layout");
@@ -49,51 +49,51 @@ extern "C" unsigned int DAT_141ab8180;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1411af780(Struct_1411af780_self* self) {
-    int v = (int)(unsigned char)self->unk25B * (int)(unsigned char)self->unk258;
+    int v = (int)(unsigned char)self->channels * (int)(unsigned char)self->bitDepth;
     unsigned rowBytes;
     if (v < 8)
-        rowBytes = (self->unk1D4 * (unsigned)v + 7) >> 3;
+        rowBytes = (self->width * (unsigned)v + 7) >> 3;
     else
-        rowBytes = ((unsigned)v >> 3) * self->unk1D4;
+        rowBytes = ((unsigned)v >> 3) * self->width;
     unsigned size = rowBytes + 1;
     char* p = (char*)png_malloc((char*)self, size);
-    self->unk200 = p;
+    self->rowBuffer = p;
     *p = 0;
-    if (self->unk255 & 0x10) {
-        p = (char*)png_malloc((char*)self, self->unk1E4 + 1);
-        self->unk208 = p;
+    if (self->filterFlags & 0x10) {
+        p = (char*)png_malloc((char*)self, self->rowBytes + 1);
+        self->subFilterRow = p;
         *p = 1;
     }
-    if (self->unk255 & 0xe0) {
+    if (self->filterFlags & 0xe0) {
         void* m = png_malloc((char*)self, size);
-        self->unk1F8 = m;
+        self->previousRow = m;
         crt_memset(m, 0, size);
-        if (self->unk255 & 0x20) {
-            p = (char*)png_malloc((char*)self, self->unk1E4 + 1);
-            self->unk210 = p;
+        if (self->filterFlags & 0x20) {
+            p = (char*)png_malloc((char*)self, self->rowBytes + 1);
+            self->upFilterRow = p;
             *p = 2;
         }
-        if (self->unk255 & 0x40) {
-            p = (char*)png_malloc((char*)self, self->unk1E4 + 1);
-            self->unk218 = p;
+        if (self->filterFlags & 0x40) {
+            p = (char*)png_malloc((char*)self, self->rowBytes + 1);
+            self->averageFilterRow = p;
             *p = 3;
         }
-        if (self->unk255 & 0x80) {
-            p = (char*)png_malloc((char*)self, self->unk1E4 + 1);
-            self->unk220 = p;
+        if (self->filterFlags & 0x80) {
+            p = (char*)png_malloc((char*)self, self->rowBytes + 1);
+            self->paethFilterRow = p;
             *p = 4;
         }
     }
-    unsigned a = self->unk1D8;
-    if (self->unk253 == 0 || (self->unk154 & 2)) {
-        self->unk1DC = a;
-        self->unk1E0 = self->unk1D4;
+    unsigned a = self->height;
+    if (self->isInterlaced == 0 || (self->transformFlags & 2)) {
+        self->rowCount = a;
+        self->usedWidth = self->width;
     } else {
-        self->unk1DC = (a - kInt32_0_copy3 - 1 + kInt32_8_copy2) / kInt32_8_copy2;
-        unsigned b = self->unk1D4;
-        self->unk1E0 = (b - kInt32_0_copy2 - 1 + kInt32_8) / kInt32_8;
+        self->rowCount = (a - kInt32_0_copy3 - 1 + kInt32_8_copy2) / kInt32_8_copy2;
+        unsigned b = self->width;
+        self->usedWidth = (b - kInt32_0_copy2 - 1 + kInt32_8) / kInt32_8;
     }
-    self->unk170 = self->unk1B8;
-    self->unk168 = self->unk1B0;
-    return self->unk1B0;
+    self->streamAvailOut = self->outputBufferSize;
+    self->streamNextOut = self->outputBuffer;
+    return self->outputBuffer;
 }

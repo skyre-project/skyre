@@ -12,7 +12,7 @@ struct Struct_14144fca0_d {
     unsigned char unk18[0x30];          // 18  src: SHAPE (embedded object: address only)
     long long unk48;                    // 48
     long long unk50;                    // 50
-    unsigned char unk58;                // 58
+    unsigned char hasOptional;                // 58  src: GUESS (low)
     unsigned char _pad_59[0x7];
 };
 static_assert(sizeof(Struct_14144fca0_d) == 0x60, "Struct_14144fca0_d layout");
@@ -30,7 +30,7 @@ struct Struct_14144fca0_s {
     unsigned char unk18[0x30];          // 18  src: SHAPE (embedded object: address only)
     long long unk48;                    // 48
     long long unk50;                    // 50
-    unsigned char unk58;                // 58
+    unsigned char hasOptional;                // 58  src: GUESS (low)
     unsigned char _pad_59[0x7];
 };
 static_assert(sizeof(Struct_14144fca0_s) == 0x60, "Struct_14144fca0_s layout");
@@ -46,10 +46,10 @@ extern "C" void* sub_14144fca0(void* self, Struct_14144fca0_s* s) {
     d->unk14 = s->unk14;
     FixedString_FixedString_Move_4aca0(&d->unk18, &s->unk18);
     d->unk48 = s->unk48;
-    d->unk58 = s->unk58;
-    if (s->unk58) {
+    d->hasOptional = s->hasOptional;
+    if (s->hasOptional) {
         d->unk50 = s->unk50;
-        s->unk58 = 0;
+        s->hasOptional = 0;
     }
     return self;
 }

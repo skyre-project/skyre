@@ -278,7 +278,7 @@ struct Struct_140eef050_dst {
     double unk160;                      // 160
     unsigned int unk168;                // 168
     unsigned int unk16C;                // 16C
-    unsigned int unk170;                // 170
+    unsigned int maxFarNearRatio;                // 170  src: GUESS (medium)
     unsigned char unk174[0x10];         // 174  src: SHAPE (embedded object: address only)
     unsigned int unk184;                // 184
 };
@@ -725,8 +725,8 @@ unsigned int NiCamera::CopyMembers_140eef050(void* dst__p, NiCloningProcess* ctx
     dst->unk184 = src->unk184;
     dst->unk16C = src->unk16C;
     // 0x170 is maxFarNearRatio; copied as raw 32-bit bits and returned.
-    unsigned int result /* src: GUESS (medium) */ = src->unk170;
-    dst->unk170 = result;
+    unsigned int result /* src: GUESS (medium) */ = src->maxFarNearRatio;
+    dst->maxFarNearRatio = result;
     return result;
 }
 

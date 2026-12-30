@@ -9,12 +9,12 @@
 namespace {
 // Struct_140df1160_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df1160_q {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* prev;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (low)
+    int pageUsed;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     long long unk18;                    // 18
-    void* unk20;                        // 20
+    void* owner;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df1160_q) == 0x28, "Struct_140df1160_q layout");
 }
@@ -23,33 +23,33 @@ namespace {
 // Struct_140df1160_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df1160_s {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    long long unk30;                    // 30
+    void* pHeap;                        // 10  src: GUESS (low) (field of GFxMeshCache)
+    void* MemLimit;                        // 18  src: GUESS (low) (field of GFxMeshCache)
+    void* LimHandler;                        // 20  src: GUESS (low) (field of GFxMeshCache)
+    void* LimHandler_CachePtr;                        // 28  src: GUESS (low) (field of GFxMeshCache)
+    long long NumMeshes;                    // 30  src: GUESS (low) (field of GFxMeshCache)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
     long long unk40;                    // 40
     long long unk48;                    // 48
     long long unk50;                    // 50
     long long unk58;                    // 58
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char FrameQueue[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMeshCache)
+    unsigned char CacheQueue[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMeshCache)
     unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
     long long unk88;                    // 88
     long long unk90;                    // 90
     long long unk98;                    // 98
     long long unkA0;                    // A0
     unsigned char unkA8[0x10];          // A8  src: SHAPE (embedded object: address only)
-    unsigned char unkB8[0x28];          // B8  src: SHAPE (embedded object: address only)
-    int unkE0;                          // E0
-    int unkE4;                          // E4
-    unsigned short unkE8;               // E8
+    unsigned char cacheLock[0x28];          // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int NumLockedFrames;                          // E0  src: GUESS (low) (field of GFxMeshCache)
+    int LockedFrame;                          // E4  src: GUESS (low) (field of GFxMeshCache)
+    unsigned short CacheMorph;               // E8  src: GUESS (low) (field of GFxMeshCache)
     unsigned char _pad_EA[0x2];
-    int unkEC;                          // EC
-    long long unkF0;                    // F0
+    int MeshThrashing;                          // EC  src: GUESS (low) (field of GFxMeshCache)
+    long long pSafetyBag;                    // F0  src: GUESS (low) (field of GFxMeshCache)
 };
 static_assert(sizeof(Struct_140df1160_s) == 0xF8, "Struct_140df1160_s layout");
 }
@@ -106,61 +106,61 @@ extern "C" void* sub_140df1160(GFxMeshCacheManager* cacheManager /* src: GUESS (
     if (s) {
         void* m = p->pHeap;
         *(void* volatile*)&s->unk00 = (void*)GRefCountImplCore_vftable;
-        s->unk08 = 1;
+        s->refCount = 1;
         s->unk00 = GFxMeshCache_vftable;
-        s->unk10 = m;
-        *(long long*)&s->unk18 = 0x800000;
-        s->unk20 = DAT_141a3bc88;
-        s->unk28 = 0;
-        s->unk30 = 0;
+        s->pHeap = m;
+        *(long long*)&s->MemLimit = 0x800000;
+        s->LimHandler = DAT_141a3bc88;
+        s->LimHandler_CachePtr = 0;
+        s->NumMeshes = 0;
         s->unk40 = 0;
         s->unk48 = 0;
         s->unk50 = 0;
         s->unk58 = 0;
 
         Struct_140df1160_q* q = (Struct_140df1160_q*)&s->unk38;
-        q->unk00 = 0;
-        q->unk08 = 0;
-        q->unk10 = 0x7F;
+        q->prev = 0;
+        q->next = 0;
+        q->pageUsed = 0x7F;
         q->unk18 = 0;
-        q->unk20 = q;
+        q->owner = q;
 
-        q = (Struct_140df1160_q*)&s->unk60;
-        q->unk00 = q;
-        q->unk08 = q;
+        q = (Struct_140df1160_q*)&s->FrameQueue;
+        q->prev = q;
+        q->next = q;
 
-        q = (Struct_140df1160_q*)&s->unk70;
-        q->unk00 = q;
-        q->unk08 = q;
+        q = (Struct_140df1160_q*)&s->CacheQueue;
+        q->prev = q;
+        q->next = q;
 
         q = (Struct_140df1160_q*)&s->unk80;
         s->unk88 = 0;
         s->unk90 = 0;
         s->unk98 = 0;
         s->unkA0 = 0;
-        q->unk00 = 0;
-        q->unk08 = 0;
-        q->unk10 = 0x7F;
+        q->prev = 0;
+        q->next = 0;
+        q->pageUsed = 0x7F;
         q->unk18 = 0;
-        q->unk20 = q;
+        q->owner = q;
 
         q = (Struct_140df1160_q*)&s->unkA8;
-        q->unk00 = q;
-        q->unk08 = q;
+        q->prev = q;
+        q->next = q;
 
-        GLock_ctor(&s->unkB8, 0);
+        GLock_ctor(&s->cacheLock, 0);
 
-        void* m2 = s->unk10;
-        s->unkE0 = 1;
-        s->unkE4 = 1;
-        s->unkE8 = 1;
-        s->unkEC = 0;
-        s->unkF0 = 0;
-        s->unk28 = s;
-        (*(void (**)(void*, void*))(*(char**)m2 + 0x28))(m2, &s->unk20);
+        void* m2 = s->pHeap;
+        s->NumLockedFrames = 1;
+        s->LockedFrame = 1;
+        s->CacheMorph = 1;
+        s->MeshThrashing = 0;
+        s->pSafetyBag = 0;
+        s->LimHandler_CachePtr = s;
+        (*(void (**)(void*, void*))(*(char**)m2 + 0x28))(m2, &s->LimHandler);
 
-        void* m3 = s->unk10;
-        void* m4 = s->unk18;
+        void* m3 = s->pHeap;
+        void* m4 = s->MemLimit;
         (*(void (**)(void*, void*))(*(char**)m3 + 0x30))(m3, m4);
 
         p->pMeshCache = (GFxMeshCache*)s;

@@ -42,7 +42,7 @@ namespace {
 // Struct_14043f640_cam: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14043f640_cam {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0
+    unsigned char position[0x8];  // A0  src: GUESS (medium)
 };
 }
 namespace {
@@ -349,7 +349,7 @@ namespace {
 // Struct_14043f640_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043f640_node_2 {
     unsigned char _pad_0[0xA0];
-    float unkA0;  // A0
+    float position;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043f640_node_2) == 0xA4, "Struct_14043f640_node_2 layout");
 }
@@ -357,7 +357,7 @@ namespace {
 // Struct_14043f640_p40_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043f640_p40_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char branchParams[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043f640_p40_2) == 0x90, "Struct_14043f640_p40_2 layout");
 }
@@ -365,13 +365,13 @@ namespace {
 // Struct_14043f640_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043f640_node {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;                 // F4
-    char* unkF8;                        // F8
+    unsigned int flags;                 // F4  src: GUESS (medium)
+    char* ownerRef;                        // F8  src: GUESS (low)
     unsigned char _pad_100[0x58];
-    float unk158;                       // 158
-    float unk15C;                       // 15C
+    float distanceSquared;                       // 158  src: GUESS (medium)
+    float windStrength;                       // 15C  src: GUESS (low)
     unsigned char _pad_160[0x4];
-    float unk164;  // 164
+    float windTime;  // 164  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043f640_node) == 0x168, "Struct_14043f640_node layout");
 }
@@ -379,7 +379,7 @@ namespace {
 // Struct_14043f640_pF8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043f640_pF8 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043f640_pF8) == 0x48, "Struct_14043f640_pF8 layout");
 }
@@ -387,9 +387,9 @@ namespace {
 // Struct_14043f640_cfg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043f640_cfg {
     unsigned char _pad_0[0x78];
-    float unk78;  // 78
+    float windFrequency;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
-    float unk80;  // 80
+    float maxDistanceSquared;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043f640_cfg) == 0x84, "Struct_14043f640_cfg layout");
 }
@@ -397,9 +397,9 @@ namespace {
 // Struct_14043f640_p40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043f640_p40 {
     unsigned char _pad_0[0xB0];
-    float unkB0;  // B0
+    float windScale;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
-    char* unkB8;  // B8
+    char* branchData;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043f640_p40) == 0xC0, "Struct_14043f640_p40 layout");
 }
@@ -407,9 +407,9 @@ namespace {
 // Struct_14043f640_pB8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043f640_pB8 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* particles;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* matrixTable;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043f640_pB8) == 0x28, "Struct_14043f640_pB8 layout");
 }
@@ -996,7 +996,7 @@ void BSTreeManager::UpdateTreeAnimations(float dt /* src: GUESS (medium) */) {
     {
         SpinLockGuard guard1((volatile unsigned long*)&((Struct_14043e460*)this)->lockOwningThread);
         Struct_14043f640_cfg* cfg /* src: GUESS (medium) */ = (Struct_14043f640_cfg*)BSTSingletonSDMBase_QInstancePtr_pinstanceS;
-        __m128 camPos /* src: GUESS (medium) */ = _mm_loadu_ps((const float*)&((Struct_14043f640_cam*)culler.cam)->unkA0[0]);
+        __m128 camPos /* src: GUESS (medium) */ = _mm_loadu_ps((const float*)&((Struct_14043f640_cam*)culler.cam)->position[0]);
         unsigned int i /* src: GUESS (high) */ = 0;
         if (((Struct_14043e460*)this)->unk60 > 0) {
             do {
@@ -1005,20 +1005,20 @@ void BSTreeManager::UpdateTreeAnimations(float dt /* src: GUESS (medium) */) {
                 char** arr /* src: GUESS (medium) */ = (char**)((Struct_14043e460*)this)->unk50;
                 Struct_14043f640_node* node /* src: GUESS (medium) */ = (Struct_14043f640_node*)arr[i];
                 if (node) {
-                    Struct_14043f640_pF8* pF8 /* src: GUESS (low) */ = (Struct_14043f640_pF8*)node->unkF8;
-                    Struct_14043f640_p40* treeInfo /* src: GUESS (low) */ = (Struct_14043f640_p40*)(pF8 ? pF8->unk40 : 0);
-                    if (treeInfo && ((node->unkF4 >> 26) & 1) != 0) {
-                        node->unk164 = dt + node->unk164;
-                        __m128 d /* src: GUESS (low) */ = _mm_sub_ps(_mm_loadu_ps(&((Struct_14043f640_node_2*)node)->unkA0), camPos);
+                    Struct_14043f640_pF8* pF8 /* src: GUESS (low) */ = (Struct_14043f640_pF8*)node->ownerRef;
+                    Struct_14043f640_p40* treeInfo /* src: GUESS (low) */ = (Struct_14043f640_p40*)(pF8 ? pF8->baseObject : 0);
+                    if (treeInfo && ((node->flags >> 26) & 1) != 0) {
+                        node->windTime = dt + node->windTime;
+                        __m128 d /* src: GUESS (low) */ = _mm_sub_ps(_mm_loadu_ps(&((Struct_14043f640_node_2*)node)->position), camPos);
                         __m128 distSquared /* src: GUESS (low) */ = _mm_mul_ps(d, d);
                         __m128 swappedPairs /* src: GUESS (low) */ = _mm_shuffle_ps(distSquared, distSquared, 0x99);
                         __m128 sum1 /* src: GUESS (low) */ = _mm_add_ss(distSquared, swappedPairs);
                         __m128 swappedLanes /* src: GUESS (low) */ = _mm_shuffle_ps(swappedPairs, swappedPairs, 0x55);
                         __m128 sum2 /* src: GUESS (low) */ = _mm_add_ss(sum1, swappedLanes);
-                        _mm_store_ss(&node->unk158, sum2);
-                        if (cfg->unk80 > node->unk158) {
-                            float f /* src: GUESS (low) */ = GetWindNoise(cfg->unk78 * node->unk164, 3);
-                            node->unk15C = f * treeInfo->unkB0;
+                        _mm_store_ss(&node->distanceSquared, sum2);
+                        if (cfg->maxDistanceSquared > node->distanceSquared) {
+                            float f /* src: GUESS (low) */ = GetWindNoise(cfg->windFrequency * node->windTime, 3);
+                            node->windStrength = f * treeInfo->windScale;
                         }
                         ++((Struct_14043e460*)this)->unk6C;
                     }
@@ -1039,17 +1039,17 @@ void BSTreeManager::UpdateTreeAnimations(float dt /* src: GUESS (medium) */) {
                 char** arr /* src: GUESS (medium) */ = (char**)((Struct_14043e460*)this)->unk38;
                 Struct_14043f640_node* node /* src: GUESS (medium) */ = (Struct_14043f640_node*)arr[j];
                 if (node) {
-                    Struct_14043f640_pF8* pF8 /* src: GUESS (low) */ = (Struct_14043f640_pF8*)node->unkF8;
-                    Struct_14043f640_p40* treeInfo /* src: GUESS (low) */ = (Struct_14043f640_p40*)(pF8 ? pF8->unk40 : 0);
+                    Struct_14043f640_pF8* pF8 /* src: GUESS (low) */ = (Struct_14043f640_pF8*)node->ownerRef;
+                    Struct_14043f640_p40* treeInfo /* src: GUESS (low) */ = (Struct_14043f640_p40*)(pF8 ? pF8->baseObject : 0);
                     if (treeInfo) {
-                        Struct_14043f640_pB8* pB8 /* src: GUESS (low) */ = (Struct_14043f640_pB8*)treeInfo->unkB8;
+                        Struct_14043f640_pB8* pB8 /* src: GUESS (low) */ = (Struct_14043f640_pB8*)treeInfo->branchData;
                         if (pB8) {
-                            node->unk164 = dt + node->unk164;
-                            UpdateBranchAnimations_Impl(node, ((Struct_14043f640_p40_2*)treeInfo)->unk88, pB8->unk08, pB8->unk20, cfg->unk78);
-                            float f /* src: GUESS (low) */ = GetWindNoise(cfg->unk78 * node->unk164, 3);
-                            node->unk15C = f * treeInfo->unkB0;
+                            node->windTime = dt + node->windTime;
+                            UpdateBranchAnimations_Impl(node, ((Struct_14043f640_p40_2*)treeInfo)->branchParams, pB8->particles, pB8->matrixTable, cfg->windFrequency);
+                            float f /* src: GUESS (low) */ = GetWindNoise(cfg->windFrequency * node->windTime, 3);
+                            node->windStrength = f * treeInfo->windScale;
                             long long tmp /* src: GUESS (low) */ = 0;
-                            node->unkF4 |= 0x10u;
+                            node->flags |= 0x10u;
                             ((NiAVObject*)node)->UpdateSelectedDownwardPass(&tmp, 0);
                             ++((Struct_14043e460*)this)->unk68;
                         }

@@ -28,7 +28,7 @@ namespace {
 // Struct_140d989c0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d989c0_v24 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char registration[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d989c0_v24) == 0x10, "Struct_140d989c0_v24 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140d989c0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d989c0_unk08 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d989c0_unk08) == 0x18, "Struct_140d989c0_unk08 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140d989c0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d989c0_p {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d989c0_p) == 0x14, "Struct_140d989c0_p layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140d989c0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d989c0_key {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d989c0_key) == 0x18, "Struct_140d989c0_key layout");
 }
@@ -73,9 +73,9 @@ namespace {
 // Struct_140d989c0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d989c0_v16 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entryValues[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d989c0_v16) == 0x20, "Struct_140d989c0_v16 layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_140d989c0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d989c0_v23 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d989c0_v23) == 0x18, "Struct_140d989c0_v23 layout");
 }
@@ -93,9 +93,9 @@ namespace {
 // Struct_140d989c0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140d989c0_a2 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0xB8];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk118[0x3E8];        // 118  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x10];         // 500  src: SHAPE (embedded object: address only)
+    unsigned char textFieldName[0xB8];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char styleSheetName[0x3E8];        // 118  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char prototypes[0x10];         // 500  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     Struct_140d989c0_v16* BuiltinClassesRegistry;       // 510
     unsigned char _pad_518[0x8];
     void* pHeap;  // 520
@@ -109,7 +109,7 @@ namespace {
 // Struct_140d989c0_kk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d989c0_kk {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d989c0_kk) == 0x18, "Struct_140d989c0_kk layout");
 }
@@ -118,7 +118,7 @@ namespace {
 // Struct_140d989c0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d989c0_v10 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d989c0_v10) == 0x14, "Struct_140d989c0_v10 layout");
 }
@@ -127,7 +127,7 @@ namespace {
 // Struct_140d989c0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d989c0_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d989c0_v11) == 0x14, "Struct_140d989c0_v11 layout");
 }
@@ -136,7 +136,7 @@ namespace {
 // Struct_140d989c0_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d989c0_v26 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d989c0_v26) == 0x14, "Struct_140d989c0_v26 layout");
 }
@@ -144,7 +144,7 @@ static_assert(sizeof(Struct_140d989c0_v26) == 0x14, "Struct_140d989c0_v26 layout
 namespace {
 // Struct_140d989c0_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d989c0_v22 {
-    long long unk00;                    // 00
+    long long nextInChain;                    // 00  src: GUESS (medium)
     long long entryNode;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d989c0_v22) == 0x10, "Struct_140d989c0_v22 layout");
@@ -211,7 +211,7 @@ extern "C" GASFunctionRef* sub_140d989c0(GASFunctionRef* constructor, Struct_140
         char* prototype = GASGlobalContext_GetPrototype((char*)object, 1);
         textFieldProto = (Struct_140d989c0_v10*)GASTextFieldProto_ctor(protoMemory, &ctx, prototype, (char*)constructor);
         if (textFieldProto)
-            textFieldProto->unk10 = (textFieldProto->unk10 + 1) & 0x8fffffffu;
+            textFieldProto->refCount = (textFieldProto->refCount + 1) & 0x8fffffffu;
     } else {
         textFieldProto = 0;
     }
@@ -222,13 +222,13 @@ extern "C" GASFunctionRef* sub_140d989c0(GASFunctionRef* constructor, Struct_140
     pair1.b = &savedTextFieldProto;
     unsigned char* kb = (unsigned char*)&nameKey;
     unsigned long long h = ((((unsigned long long)kb[3] * 0x1003f + kb[2]) * 0x1003f + kb[1]) * 0x1003f) + 0xb8908ffcb768f005ull + kb[0];
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->unk500, (char*)&object->unk500, &pair1, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->prototypes, (char*)&object->prototypes, &pair1, h);
     {
         Struct_140d989c0_v11* releasedProto = (Struct_140d989c0_v11*)savedTextFieldProto;
         if (releasedProto) {
-            unsigned unk10 = releasedProto->unk10;
+            unsigned unk10 = releasedProto->refCount;
             if (unk10 & 0x3ffffff) {
-                releasedProto->unk10 = unk10 - 1;
+                releasedProto->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal(releasedProto);
             }
         }
@@ -241,34 +241,34 @@ extern "C" GASFunctionRef* sub_140d989c0(GASFunctionRef* constructor, Struct_140
         char tmp_room[0x20];
     };  // stackobj: retail rsp0-0x58 next 0x20 room 0x20; sub_140d0baa0 touches 0x19 through it
     void* value = GASValue_ctor_0baa0(&tmp, constructor);
-    (((MemberFn)unk20->unk50))(&unk550->objectInterfaceVtable, &ctx, &object->unk60, value, &flag);
+    (((MemberFn)unk20->unk50))(&unk550->objectInterfaceVtable, &ctx, &object->textFieldName, value, &flag);
     GASValue_dtor(&tmp);
     Struct_140d989c0_v16* unk510 = object->BuiltinClassesRegistry;
-    void** unk118 = (void**)&object->unk118;
+    void** unk118 = (void**)&object->styleSheetName;
     GASCFunctionObject* function = (GASCFunctionObject*)constructor->Function;
     Struct_140d989c0_v24* foundEntry = 0;
     if (unk510) {
-        unsigned long long unk08 = unk510->unk08;
+        unsigned long long unk08 = unk510->sizeMask;
         Struct_140d989c0_key* key = (Struct_140d989c0_key*)*unk118;
-        unsigned long long slotIndex = (unsigned long long)key->unk14 & unk08;
+        unsigned long long slotIndex = (unsigned long long)key->hashValue & unk08;
         long long unk00 = slotIndex;
-        Struct_140d989c0_v22* entry = (Struct_140d989c0_v22*)&((Struct_140d989c0_unk10_el*)(&unk510->unk10))[slotIndex];
-        if (entry->unk00 != -2 && ((unsigned long long)((Struct_140d989c0_unk08*)entry->entryNode)->unk14 & unk08) == slotIndex) {
+        Struct_140d989c0_v22* entry = (Struct_140d989c0_v22*)&((Struct_140d989c0_unk10_el*)(&unk510->entries))[slotIndex];
+        if (entry->nextInChain != -2 && ((unsigned long long)((Struct_140d989c0_unk08*)entry->entryNode)->hashValue & unk08) == slotIndex) {
             for (;;) {
                 Struct_140d989c0_v23* entryNode = (Struct_140d989c0_v23*)entry->entryNode;
-                if (((unsigned long long)entryNode->unk14 & unk08) == slotIndex && (char*)entryNode == (char*)key)
+                if (((unsigned long long)entryNode->hashValue & unk08) == slotIndex && (char*)entryNode == (char*)key)
                     break;
-                unk00 = entry->unk00;
+                unk00 = entry->nextInChain;
                 if (unk00 == -1)
                     goto notfound;
-                entry = (Struct_140d989c0_v22*)&((Struct_140d989c0_unk10_el*)(&unk510->unk10))[unk00];
+                entry = (Struct_140d989c0_v22*)&((Struct_140d989c0_unk10_el*)(&unk510->entries))[unk00];
             }
             if (unk00 >= 0)
-                foundEntry = (Struct_140d989c0_v24*)&((Struct_140d989c0_unk18_el*)(&unk510->unk18))[unk00];
+                foundEntry = (Struct_140d989c0_v24*)&((Struct_140d989c0_unk18_el*)(&unk510->entryValues))[unk00];
         }
     }
 notfound:
-    char* foundValue = foundEntry ? (char*)&foundEntry->unk08 : 0;
+    char* foundValue = foundEntry ? (char*)&foundEntry->registration : 0;
     if (!foundValue) {
         FnBox box;
         box.ref = 0;
@@ -277,12 +277,12 @@ notfound:
         pair2.a = unk118;
         pair2.b = &box;
         Struct_140d989c0_kk* kk = (Struct_140d989c0_kk*)*unk118;
-        GHashSetBase_GHashNode_GASString_GPtr_GASObject_Add((char*)&object->BuiltinClassesRegistry, (char*)&object->BuiltinClassesRegistry, &pair2, kk->unk14);
+        GHashSetBase_GHashNode_GASString_GPtr_GASObject_Add((char*)&object->BuiltinClassesRegistry, (char*)&object->BuiltinClassesRegistry, &pair2, kk->hashValue);
         Struct_140d989c0_v26* reference = box.ref;
         if (reference) {
-            unsigned unk10 = reference->unk10;
+            unsigned unk10 = reference->refCount;
             if (unk10 & 0x3ffffff) {
-                reference->unk10 = unk10 - 1;
+                reference->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal(reference);
             }
         }
@@ -292,14 +292,14 @@ notfound:
         functionValue.p = *unk118;
         flag = 0;
         functionValue.type = 0xb;
-        ++((Struct_140d989c0_p*)functionValue.p)->unk10;
+        ++((Struct_140d989c0_p*)functionValue.p)->refCount;
         (*(MemberFn*)((Struct_140d989c0_unk20*)function->objectInterfaceVtable)->unk50)(&function->objectInterfaceVtable, &ctx, unk118, &functionValue, &flag);
         GASValue_dtor(&functionValue);
     }
     if (textFieldProto) {
-        unsigned unk10 = textFieldProto->unk10;
+        unsigned unk10 = textFieldProto->refCount;
         if (unk10 & 0x3ffffff) {
-            textFieldProto->unk10 = unk10 - 1;
+            textFieldProto->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal(textFieldProto);
         }
     }

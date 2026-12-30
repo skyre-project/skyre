@@ -19,7 +19,7 @@ namespace {
 // Struct_140816a00_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140816a00_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140816a00_refObj) == 0x10, "Struct_140816a00_refObj layout");
 }
@@ -46,7 +46,7 @@ struct Struct_140816a00_dst {
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x18];          // 38
+    unsigned char entries[0x18];          // 38  src: GUESS (medium)
     void* unk50;                        // 50
 };
 static_assert(sizeof(Struct_140816a00_dst) == 0x58, "Struct_140816a00_dst layout");
@@ -71,7 +71,7 @@ struct Struct_140816a00_src {
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    void* unk38;  // 38
+    void* entries;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
     unsigned int count;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
@@ -113,7 +113,7 @@ extern "C" char* sub_140816a00(Struct_140816a00_dst* dst /* src: GUESS (medium) 
     dst->unk28 = src->unk28;
     dst->unk2C = src->unk2C;
     dst->unk30 = src->unk30;
-    clib::BSTArray<void>* embedded = (clib::BSTArray<void>*)&dst->unk38;  // src: GUESS (low) inner object at +0x38
+    clib::BSTArray<void>* embedded = (clib::BSTArray<void>*)&dst->entries;  // src: GUESS (low) inner object at +0x38
     BSTArrayHeapAllocator_ctor(embedded);
     BSTArrayBase_ctor(&embedded->size);
     {
@@ -124,7 +124,7 @@ extern "C" char* sub_140816a00(Struct_140816a00_dst* dst /* src: GUESS (medium) 
         functor.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
         unsigned count = src->count;  // src: GUESS (medium) element count
         if (count) {
-            unsigned* srcEntry = (unsigned int*)src->unk38;  // src: GUESS (medium) first 12-byte element
+            unsigned* srcEntry = (unsigned int*)src->entries;  // src: GUESS (medium) first 12-byte element
             unsigned* srcEnd = srcEntry + 3 * count;  // src: GUESS (medium) one past last element
             while (srcEntry != srcEnd) {
                 functor.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -145,7 +145,7 @@ extern "C" char* sub_140816a00(Struct_140816a00_dst* dst /* src: GUESS (medium) 
     dst->unk50 = src->unk50;
     Opaque_140816a00_refObj* refObj = (Opaque_140816a00_refObj*)src->unk50;  // src: GUESS (medium) refcounted pointer at +0x50
     if (refObj)
-        _InterlockedIncrement((volatile long*)((Struct_140816a00_refObj*)refObj)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_140816a00_refObj*)refObj)->refCount);
     dst->unk50 = refObj;
     return (char*)dst;  // src: GUESS (low)
 }

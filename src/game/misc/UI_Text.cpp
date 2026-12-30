@@ -58,25 +58,25 @@ struct Struct_1415f44e0_self {
     char unk0A;                         // 0A
     unsigned char _pad_B[0x1];
     unsigned int width;                 // 0C  src: GUESS (low)
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float top;                        // 10  src: GUESS (low) (field of UI_Text)
+    float right;                        // 14  src: GUESS (low) (field of UI_Text)
+    float bottom;                        // 18  src: GUESS (low) (field of UI_Text)
     unsigned char _pad_1C[0x4];
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;           // 30
-    unsigned char unk38[0x8];           // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    unsigned long long parent;           // 30  src: GUESS (medium)
+    unsigned char childrenBegin[0x8];           // 38  src: GUESS (low) (field of UI_Text)
+    void* childrenEnd;                        // 40  src: GUESS (low) (field of UI_Text)
+    void* childrenCapacityEnd;                        // 48  src: GUESS (low) (field of UI_Text)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
-    unsigned char unk58[0x20];          // 58
+    unsigned char text[0x20];          // 58  src: GUESS (medium)
     unsigned char unk78[0x20];          // 78
-    unsigned char unk98[0x38];          // 98
+    unsigned char textFormat[0x38];          // 98  src: GUESS (medium)
     unsigned int unkD0;                 // D0
     unsigned char _pad_D4[0x4];
-    void* unkD8;                        // D8
+    void* debugText;                        // D8  src: GUESS (low) (field of UI_Text)
     char unkE0;                         // E0
     unsigned char _pad_E1[0x7];
 };
@@ -246,38 +246,38 @@ void* UI_Text::sub_1415f44e0(UI_Text* src /* src: GUESS (high) */) {
     if (clearFn == sub_1415f4cd0) {
         // Inlined UI_Text::Clear defaults
         self->unk20 = 0;
-        self->unk30 = 0;
+        self->parent = 0;
         self->unk50 = 0x10;
         self->unk28 = 0;
         *(unsigned long long*)&self->width = 0;
-        self->unk14 = 1.0f;
-        self->unk18 = 1.0f;
-        if (self->unkD8) GRefCountNTSImpl_Release(self->unkD8);
-        self->unkD8 = 0;
+        self->right = 1.0f;
+        self->bottom = 1.0f;
+        if (self->debugText) GRefCountNTSImpl_Release(self->debugText);
+        self->debugText = 0;
         self->visible = 1;
-        std_string_assign_0d1b0(&self->unk58, str_141b58020, 0);
+        std_string_assign_0d1b0(&self->text, str_141b58020, 0);
     } else {
         clearFn(self);
     }
-    if (self->unkD8) GRefCountNTSImpl_Release(self->unkD8);
-    self->unkD8 = 0;
-    StrAssign((char*)&self->unk58, (char*)&(*(unsigned char(*)[32])(&src->unk58)));
+    if (self->debugText) GRefCountNTSImpl_Release(self->debugText);
+    self->debugText = 0;
+    StrAssign((char*)&self->text, (char*)&(*(unsigned char(*)[32])(&src->unk58)));
     StrAssign((char*)&self->unk78, (char*)&(*(unsigned char(*)[32])(&src->unk78)));
     self->unkE0 = src->unkE0;
-    UI_TextFormat_ctor(&self->unk98, &(*(unsigned char(*)[56])(&src->unk98)));
+    UI_TextFormat_ctor(&self->textFormat, &(*(unsigned char(*)[56])(&src->unk98)));
     self->unkD0 = src->unkD0;
     self->unk20 = src->unk20;
     self->unk50 = src->unk50;
-    self->unk30 = (unsigned long long)src->button3;
+    self->parent = (unsigned long long)src->button3;
     self->enabled = src->enabled;
     unsigned width = *(unsigned int*)&src->left;  // src: GUESS (low) -- copied scalar at +0xc
     __m128 vz = _mm_load_ss(&src->bottom);  // src: GUESS (low) -- float at +0x18
     __m128 vy = _mm_load_ss(&src->right);  // src: GUESS (low) -- float at +0x14
     __m128 vx = _mm_load_ss(&src->top);  // src: GUESS (low) -- float at +0x10
     self->width = width;
-    _mm_store_ss(&self->unk10, vx);
-    _mm_store_ss(&self->unk14, vy);
-    _mm_store_ss(&self->unk18, vz);
+    _mm_store_ss(&self->top, vx);
+    _mm_store_ss(&self->right, vy);
+    _mm_store_ss(&self->bottom, vz);
     self->unk0A = src->unk0A;
     self->unk28 = src->unk28;
     self->visible = src->visible;
@@ -286,11 +286,11 @@ void* UI_Text::sub_1415f44e0(UI_Text* src /* src: GUESS (high) */) {
     if ((((long long)src->childrenEnd - (long long)begin) >> 3) != 0) {
         do {
             u64* elem = (u64*)(begin + idx * 8);  // src: GUESS (medium) -- current element slot
-            if (self->unk48 == self->unk40) {
-                std_vector_void_Reallocate_insert_2cb60(&self->unk38, self->unk40, elem);  // full: slow path
+            if (self->childrenCapacityEnd == self->childrenEnd) {
+                std_vector_void_Reallocate_insert_2cb60(&self->childrenBegin, self->childrenEnd, elem);  // full: slow path
             } else {
-                *(unsigned long long*)self->unk40 = *elem;
-                *(long long*)&self->unk40 += 8;
+                *(unsigned long long*)self->childrenEnd = *elem;
+                *(long long*)&self->childrenEnd += 8;
             }
             begin = (char*)src->childrenBegin;
             ++idx;

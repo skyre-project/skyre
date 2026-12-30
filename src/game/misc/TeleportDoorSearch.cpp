@@ -45,7 +45,7 @@ namespace {
 // Struct_1404e4cf0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e4cf0_this {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char nodeMap[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e4cf0_this) == 0x50, "Struct_1404e4cf0_this layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_1404e4cf0_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e4cf0_node_2 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int positionY;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e4cf0_node_2) == 0x30, "Struct_1404e4cf0_node_2 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1404e4cf0_allocState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e4cf0_allocState {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e4cf0_allocState) == 0x10, "Struct_1404e4cf0_allocState layout");
 }
@@ -141,14 +141,14 @@ namespace {
 // Struct_1404e4cf0_door: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e4cf0_door {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    unsigned int formFlags;                 // 10  src: GUESS (medium)
+    int formID;                          // 14  src: GUESS (medium)
     unsigned char _pad_18[0x28];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xC];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e4cf0_door) == 0x60, "Struct_1404e4cf0_door layout");
 }
@@ -158,18 +158,18 @@ namespace {
 struct Struct_1404e4cf0_node {
     float totalCost;                        // 00  src: GUESS (low)
     unsigned int unk04;                 // 04
-    char unk08;                         // 08
+    char isWorldSpace;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* worldSpace;                        // 10  src: GUESS (medium)
+    void* cell;                        // 18  src: GUESS (medium)
     void* door;                        // 20  src: GUESS (low)
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
+    unsigned long long positionX;           // 28  src: GUESS (low)
+    unsigned int positionZ;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    unsigned long long unk38;           // 38
+    unsigned long long spaceKey;           // 38  src: GUESS (medium)
     unsigned long long unk40;           // 40
     void* prev;                        // 48  src: GUESS (low)
-    Struct_1404e4cf0_next* unk50;       // 50
+    Struct_1404e4cf0_next* next;       // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e4cf0_node) == 0x58, "Struct_1404e4cf0_node layout");
 }
@@ -579,7 +579,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
         if (this->spaceDoors.size > 0) {
             do {
                 Struct_1404e4cf0_door* door = (Struct_1404e4cf0_door*)((char**)*arr)[idx];
-                if ((door->unk10 >> 11) & 1) {
+                if ((door->formFlags >> 11) & 1) {
                     continue;
                 }
 
@@ -604,7 +604,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                 }
 
                 {
-                    TempPathingDoor tempDoor(door->unk14);
+                    TempPathingDoor tempDoor(door->formID);
                     DoorPtr doorPtr(&tempDoor);
 
                     float costPenalty = 0.0f;
@@ -621,13 +621,13 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         }
                     }
 
-                    if (TESObjectDOOR_TestFlagsBit3((char*)door->unk40) && this->doorLockDisposition != 3) {
+                    if (TESObjectDOOR_TestFlagsBit3((char*)door->baseForm) && this->doorLockDisposition != 3) {
                         costPenalty = fMinimalUsePathingCost_Pathfinding;
                     }
 
-                    float dx = door->unk54;
-                    float dy = door->unk58;
-                    float dz = door->unk5C;
+                    float dx = door->positionX;
+                    float dy = door->positionY;
+                    float dz = door->positionZ;
                     float vx, vy, vz;
                     if (ctx->unk40) {
                         vz = ctx->unk30 - dz;
@@ -667,14 +667,14 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                                     if (node->totalCost > totalCost) {
                                         u64* prev = (u64*)node->prev;
                                         if (prev) {
-                                            *prev = (u64)node->unk50;
+                                            *prev = (u64)node->next;
                                         }
-                                        Struct_1404e4cf0_next* next = node->unk50;
+                                        Struct_1404e4cf0_next* next = node->next;
                                         if (next) {
                                             next->prev = (u64)node->prev;
                                         }
                                         node->prev = 0;
-                                        node->unk50 = 0;
+                                        node->next = 0;
                                         node->totalCost = totalCost;
                                         status = 1;
                                     } else {
@@ -689,28 +689,28 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
 
                     node = (Struct_1404e4cf0_node*)sub_1404e69c0((Struct_14021fd70*)&this->nodeHeap);
                     node->unk04 = 0;
-                    node->unk28 = 0;
-                    node->unk30 = 0;
+                    node->positionX = 0;
+                    node->positionZ = 0;
                     node->unk40 = 0;
                     node->prev = 0;
-                    node->unk50 = 0;
+                    node->next = 0;
                     nodeLocal = (u64)node;
-                    node->unk38 = key;
+                    node->spaceKey = key;
                     node->totalCost = totalCost;
                     char dummyOut;
-                    call_4e5650((char*)((Struct_1404e4cf0_this*)this)->unk48, &keyLocal, &nodeLocal, &dummyOut);
+                    call_4e5650((char*)((Struct_1404e4cf0_this*)this)->nodeMap, &keyLocal, &nodeLocal, &dummyOut);
                     status = 0;
 
                 found_label:
                     if (status == 0) {
                         if (DoorTeleportData_GetTeleportWorldSpace((unsigned*)call_301090(door))) {
-                            node->unk08 = 1;
-                            node->unk18 = 0;
-                            node->unk10 = DoorTeleportData_GetTeleportWorldSpace((unsigned*)call_301090(door));
+                            node->isWorldSpace = 1;
+                            node->cell = 0;
+                            node->worldSpace = DoorTeleportData_GetTeleportWorldSpace((unsigned*)call_301090(door));
                         } else {
-                            node->unk08 = 0;
-                            node->unk10 = 0;
-                            node->unk18 = DoorTeleportData_GetTeleportCell((int*)call_301090(door));
+                            node->isWorldSpace = 0;
+                            node->worldSpace = 0;
+                            node->cell = DoorTeleportData_GetTeleportCell((int*)call_301090(door));
                         }
                         node->unk04 = 0x3F800000;
                     } else if (status != 1) {
@@ -719,9 +719,9 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
 
                     node->door = door;
                     unsigned int* pos = (unsigned int*)DoorTeleportData_GetTeleportPosition(call_301090(door));
-                    *(unsigned int*)&node->unk28 = pos[0];
-                    ((Struct_1404e4cf0_node_2*)node)->unk2C = pos[1];
-                    node->unk30 = pos[2];
+                    *(unsigned int*)&node->positionX = pos[0];
+                    ((Struct_1404e4cf0_node_2*)node)->positionY = pos[1];
+                    node->positionZ = pos[2];
 
                     unsigned int allocIdx;
                     {
@@ -732,7 +732,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                     if (allocIdx != 0xFFFFFFFF) {
                         char** dataPtr = (char**)(allocState + 2);
                         if (*(int*)allocState >= 0) {
-                            dataPtr = (char**)((Struct_1404e4cf0_allocState*)allocState)->unk08;
+                            dataPtr = (char**)((Struct_1404e4cf0_allocState*)allocState)->entries;
                         }
                         dataPtr[allocIdx] = (char*)node;
                     }

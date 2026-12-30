@@ -8,17 +8,17 @@ namespace {
 // Struct_140c612a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c612a0_p {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long sizeAndRefCount;           // 08  src: GUESS (low)
+    unsigned long long innerImpl;           // 10  src: GUESS (low)
     int fixedSize;                          // 18  src: GUESS (low)
-    unsigned int unk1C;                 // 1C
-    int unk20;                          // 20
-    unsigned int unk24;                 // 24
-    int unk28;                          // 28
+    unsigned int capacityAndFlags;                 // 1C  src: GUESS (medium)
+    int source;                          // 20  src: GUESS (medium)
+    unsigned int secondCapacity;                 // 24  src: GUESS (low)
+    int elementSize;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     int unk30;                          // 30
-    unsigned int unk34;                 // 34
-    char* unk38;                        // 38
+    unsigned int thirdCapacity;                 // 34  src: GUESS (low)
+    char* sourceAddress;                        // 38  src: GUESS (low)
     char unk40;                         // 40
     unsigned char _pad_41[0x7];
 };
@@ -29,7 +29,7 @@ namespace {
 // Struct_140c612a0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c612a0_inner {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c612a0_inner) == 0x10, "Struct_140c612a0_inner layout");
 }
@@ -62,13 +62,13 @@ extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type 
     if ((type & 0x20) != 0) {
         Struct_140c612a0_inner* inner = (Struct_140c612a0_inner*)sub_140c612a0(source, type & ~0x20, classDict, 0, 0);
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);
-        p->unk08 = 0xFFFF;
+        p->sizeAndRefCount = 0xFFFF;
         *(void**)p = vtbl_141a17c98;
-        *(char**)&p->unk10 = (char*)inner;
+        *(char**)&p->innerImpl = (char*)inner;
         p->fixedSize = fixedSize;
-        *(uint64_t*)&p->unk20 = 0;
+        *(uint64_t*)&p->source = 0;
         if (inner) {
-            ++inner->unk0C;
+            ++inner->refCount;
         }
         return (char*)p;
     }
@@ -76,89 +76,89 @@ extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type 
     switch (type & 0xF) {
     case 1: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);
-        p->unk08 = 0xFFFF;
-        p->unk10 = 0;
+        p->sizeAndRefCount = 0xFFFF;
+        p->innerImpl = 0;
         p->fixedSize = 0;
-        p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = source;
+        p->capacityAndFlags = 0x80000000u;
+        *(char**)&p->source = source;
         *(void**)p = vtbl_141a17a38;
         return (char*)p;
     }
     case 2: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x48);
-        p->unk08 = 0xFFFF;
+        p->sizeAndRefCount = 0xFFFF;
         *(void**)p = vtbl_141a17750;
-        *(int*)&p->unk10 = 0;
+        *(int*)&p->innerImpl = 0;
         *(uint64_t*)&p->fixedSize = 0;
-        p->unk20 = 0;
-        p->unk24 = 0x80000000u;
-        *(uint64_t*)&p->unk28 = 0;
+        p->source = 0;
+        p->secondCapacity = 0x80000000u;
+        *(uint64_t*)&p->elementSize = 0;
         p->unk30 = 0;
-        p->unk34 = 0x80000000u;
-        p->unk38 = source;
+        p->thirdCapacity = 0x80000000u;
+        p->sourceAddress = source;
         p->unk40 = 0;
         return (char*)p;
     }
     case 3: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);
-        p->unk08 = 0xFFFF;
-        p->unk10 = 0;
+        p->sizeAndRefCount = 0xFFFF;
+        p->innerImpl = 0;
         p->fixedSize = 0;
-        p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = source;
+        p->capacityAndFlags = 0x80000000u;
+        *(char**)&p->source = source;
         *(void**)p = vtbl_141a17ef8;
         return (char*)p;
     }
     case 4: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x30);
-        p->unk08 = 0xFFFF;
+        p->sizeAndRefCount = 0xFFFF;
         *(void**)p = vtbl_141a18028;
-        p->unk10 = 0;
+        p->innerImpl = 0;
         p->fixedSize = 0;
-        p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = source;
-        p->unk28 = 4;
+        p->capacityAndFlags = 0x80000000u;
+        *(char**)&p->source = source;
+        p->elementSize = 4;
         return (char*)p;
     }
     case 6: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x30);
-        p->unk08 = 0xFFFF;
+        p->sizeAndRefCount = 0xFFFF;
         *(void**)p = vtbl_141a18028;
-        p->unk10 = 0;
+        p->innerImpl = 0;
         p->fixedSize = 0;
-        p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = source;
-        p->unk28 = 12;
+        p->capacityAndFlags = 0x80000000u;
+        *(char**)&p->source = source;
+        p->elementSize = 12;
         return (char*)p;
     }
     case 7: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x30);
-        p->unk08 = 0xFFFF;
+        p->sizeAndRefCount = 0xFFFF;
         *(void**)p = vtbl_141a18028;
-        p->unk10 = 0;
+        p->innerImpl = 0;
         p->fixedSize = 0;
-        p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = source;
-        p->unk28 = 16;
+        p->capacityAndFlags = 0x80000000u;
+        *(char**)&p->source = source;
+        p->elementSize = 16;
         return (char*)p;
     }
     case 8: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x30);
-        *(uint16_t*)&p->unk08 = 0x30;
+        *(uint16_t*)&p->sizeAndRefCount = 0x30;
         return PointerArrayImplementation_ctor((char*)p, source, classDict);
     }
     case 9: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x38);
-        *(uint16_t*)&p->unk08 = 0x38;
+        *(uint16_t*)&p->sizeAndRefCount = 0x38;
         return StructArrayImplementation_ctor((char*)p, source, classDict, numFields);
     }
     case 10: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);
-        p->unk08 = 0xFFFF;
-        p->unk10 = 0;
+        p->sizeAndRefCount = 0xFFFF;
+        p->innerImpl = 0;
         p->fixedSize = 0;
-        p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = source;
+        p->capacityAndFlags = 0x80000000u;
+        *(char**)&p->source = source;
         *(void**)p = vtbl_141a184e8;
         return (char*)p;
     }

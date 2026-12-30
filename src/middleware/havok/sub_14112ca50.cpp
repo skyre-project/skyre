@@ -29,19 +29,19 @@ namespace {
 // Struct_14112ca50_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14112ca50_n {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char isTerminal;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x1F];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int firstTerminalId;                 // 28  src: GUESS (low)
+    unsigned int endTerminalId;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0xC];
     char unk3C;  // 3C
     unsigned char _pad_3D[0x7];
-    int unk44;  // 44
+    int chunkId;  // 44  src: GUESS (medium)
     unsigned char _pad_48[0x20];
-    Struct_14112ca50_n_unk68* unk68;  // 68
+    Struct_14112ca50_n_unk68* terminal;  // 68  src: GUESS (medium)
     unsigned char _pad_70[0x10];
-    void* unk80;                        // 80
-    void* unk88;                        // 88
+    void* firstChild;                        // 80  src: GUESS (medium)
+    void* secondChild;                        // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112ca50_n) == 0x90, "Struct_14112ca50_n layout");
 }
@@ -50,9 +50,9 @@ namespace {
 // Struct_14112ca50_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14112ca50_v9 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* terminals;                        // 08  src: GUESS (medium)
     int index;                          // 10  src: GUESS (low)
-    unsigned int unk14;                 // 14
+    unsigned int terminalsCapacity;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112ca50_v9) == 0x18, "Struct_14112ca50_v9 layout");
 }
@@ -65,38 +65,38 @@ extern "C" unsigned sub_14112ca50(hkpMoppDefaultAssembler* self /* src: GUESS (m
     Struct_14112ca50_n* n = (Struct_14112ca50_n*)node;
     unsigned unk28 = startCode, result = startCode, chunkIndex = chunkId, copy = chunkId;
     n->unk3C = 0;
-    int k = n->unk44;
+    int k = n->chunkId;
     if (k >= 0) {
         unk28 = 0;
         copy = (unsigned)k;
         chunkIndex = (unsigned)k;
     }
     if (((Struct_14112ca50_a1_unk28*)self->unk28)->unk28)
-        n->unk28 = unk28;
-    if (n->unk08) {
+        n->firstTerminalId = unk28;
+    if (n->isTerminal) {
         if (!((Struct_14112ca50_a1_unk28*)self->unk28)->unk28)
             goto L12;
-        n->unk68->unk10 = *(unsigned int*)n->unk68;
+        n->terminal->unk10 = *(unsigned int*)n->terminal;
         Struct_14112ca50_v9* terminalsArray = (Struct_14112ca50_v9*)(char*)(Struct_14112ca50_a1_unk28*)self->unk28;
-        if (terminalsArray->index == (int)(terminalsArray->unk14 & 0x3FFFFFFF))
-            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&terminalsArray->unk08, 8);
+        if (terminalsArray->index == (int)(terminalsArray->terminalsCapacity & 0x3FFFFFFF))
+            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&terminalsArray->terminals, 8);
         long long idx = terminalsArray->index;
-        unsigned* newTerminal = (unsigned*)((char*)&((unsigned long long*)terminalsArray->unk08)[idx]);
+        unsigned* newTerminal = (unsigned*)((char*)&((unsigned long long*)terminalsArray->terminals)[idx]);
         terminalsArray->index = (int)idx + 1;
         newTerminal[1] = unk28 | (copy << 8);
-        newTerminal[0] = *(unsigned int*)n->unk68;
-        *(unsigned int*)n->unk68 = unk28++;
+        newTerminal[0] = *(unsigned int*)n->terminal;
+        *(unsigned int*)n->terminal = unk28++;
     } else {
-        unsigned nextTerminalId = sub_14112ca50(self, (hkpMoppTreeNode*)(n->unk88), chunkIndex, unk28);
-        unk28 = sub_14112ca50(self, (hkpMoppTreeNode*)(n->unk80), chunkIndex, nextTerminalId);
+        unsigned nextTerminalId = sub_14112ca50(self, (hkpMoppTreeNode*)(n->secondChild), chunkIndex, unk28);
+        unk28 = sub_14112ca50(self, (hkpMoppTreeNode*)(n->firstChild), chunkIndex, nextTerminalId);
     }
     result = startCode;
 L12:
     if (((Struct_14112ca50_a1_unk28*)self->unk28)->unk28) {
-        n->unk28 = 0;
-        n->unk2C = unk28;
+        n->firstTerminalId = 0;
+        n->endTerminalId = unk28;
     }
-    if (n->unk44 < 0)
+    if (n->chunkId < 0)
         return unk28;
     return result;
 }

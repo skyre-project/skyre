@@ -20,8 +20,8 @@ namespace {
 // Struct_14109cec0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109cec0_v18 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char pivotA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pivotB[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109cec0_v18) == 0x48, "Struct_14109cec0_v18 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14109cec0_constraintData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109cec0_constraintData {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* pivotData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -52,7 +52,7 @@ namespace {
 // Struct_14109cec0_v66: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109cec0_v66 {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* ownerWorld;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109cec0_v66) == 0x438, "Struct_14109cec0_v66 layout");
 }
@@ -89,16 +89,16 @@ namespace {
 // Struct_14109cec0_params: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109cec0_params {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* constraintInfos;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int constraintCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* constraintTypes;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
     float scaleFactor;                        // 48  src: GUESS (low)
     unsigned int unk4C;                 // 4C
     unsigned int unk50;                 // 50
-    float unk54;                        // 54
+    float radius;                        // 54  src: GUESS (low)
     unsigned int unk58;                 // 58
     unsigned char _pad_5C[0x4];
 };
@@ -318,15 +318,15 @@ done_rtti:
     void** allocObj = (void**)MMAlloc(0x28);  // src: GUESS (medium)
     void** shapeObj = allocObj;  // src: GUESS (low)
     if (shapeObj) {
-        Struct_14109cec0_v18* pivotBlock = (Struct_14109cec0_v18*)((Struct_14109cec0_constraintData*)constraintData)->unk10;
+        Struct_14109cec0_v18* pivotBlock = (Struct_14109cec0_v18*)((Struct_14109cec0_constraintData*)constraintData)->pivotData;
         void* pivotA = &kVec4_Zero_copy2;
-        void* pivotB = &pivotBlock->unk40;
+        void* pivotB = &pivotBlock->pivotB;
         if (pivotBlock) {
-            pivotA = &pivotBlock->unk30;
+            pivotA = &pivotBlock->pivotA;
         } else {
             pivotB = &kVec4_Zero_copy2;
         }
-        float scaledRadius = scale * params->unk54;
+        float scaledRadius = scale * params->radius;
         bhkRefObject_ctor(shapeObj);  // src: GUESS (low)
         shapeObj[3] = nullptr;
         *shapeObj = vtbl_141826ec8;
@@ -372,7 +372,7 @@ done_rtti:
 
     uint32_t elemIdx = 0;  // src: GUESS (medium)
     uint32_t loopIdx = 0;  // src: GUESS (medium)
-    for (uint32_t prevIdx = 0; loopIdx < params->unk28; prevIdx = loopIdx) {
+    for (uint32_t prevIdx = 0; loopIdx < params->constraintCount; prevIdx = loopIdx) {
         size_t idx = loopIdx;
         char* element = shape->array28[idx];
         if (element) {
@@ -386,7 +386,7 @@ done_rtti:
                 pairLow = (char*)0x18;
                 pairHigh = (char*)0x20;
             }
-            HavokConstraintCinfoRecord* cinfoRecord = (HavokConstraintCinfoRecord*)((uint64_t**)(params->unk18))[idx];
+            HavokConstraintCinfoRecord* cinfoRecord = (HavokConstraintCinfoRecord*)((uint64_t**)(params->constraintInfos))[idx];
             cinfoRecord->unk18 = *(uint64_t*)pairLow;
             cinfoRecord->unk20 = *(uint64_t*)pairHigh;
 
@@ -407,7 +407,7 @@ done_rtti:
             tmp.f68 = 0x3F800000;
 
             Opaque_14109cec0_v33* constraintInfo = (Opaque_14109cec0_v33*)cinfoRecord->constraintData;
-            int constraintType = ((int*)(params->unk30))[idx];
+            int constraintType = ((int*)(params->constraintTypes))[idx];
             float absA3 = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(scale), kMask_AllA));
             float thresh = kFloat_0p0001;
             float one = kFloat_1_copy10;
@@ -569,7 +569,7 @@ done_rtti:
     }
 
     hkpWorld* world = ((bhkRigidBody*)shape)->GetWorld1();
-    Opaque_14109cec0_v67* worldLink = (Opaque_14109cec0_v67*)(world ? ((Struct_14109cec0_v66*)world)->unk430 : nullptr);
+    Opaque_14109cec0_v67* worldLink = (Opaque_14109cec0_v67*)(world ? ((Struct_14109cec0_v66*)world)->ownerWorld : nullptr);
 
     uint32_t constraintCount = arr76.size;
     if (constraintCount) {

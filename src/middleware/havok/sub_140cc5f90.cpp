@@ -13,8 +13,8 @@ namespace {
 // Struct_140cc5f90_unk80: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc5f90_unk80 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char secondPoint[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char thirdPoint[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc5f90_unk80) == 0x28, "Struct_140cc5f90_unk80 layout");
 }
@@ -23,8 +23,8 @@ namespace {
 // Struct_140cc5f90_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc5f90_a4 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    float unk20;                        // 20
+    unsigned char position[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float distance;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc5f90_a4) == 0x24, "Struct_140cc5f90_a4 layout");
 }
@@ -33,13 +33,13 @@ namespace {
 // Struct_140cc5f90_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc5f90_a3 {
     unsigned char _pad_0[0x10];
-    Struct_140cc5f90_unk80* unk10;  // 10
+    Struct_140cc5f90_unk80* vertexA;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    Struct_140cc5f90_unk80* unk30;  // 30
+    Struct_140cc5f90_unk80* vertexB;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    Struct_140cc5f90_unk80* unk50;  // 50
+    Struct_140cc5f90_unk80* vertexC;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x18];
-    float unk70;  // 70
+    float planeDistance;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140cc5f90_a3) == 0x78, "Struct_140cc5f90_a3 layout");
@@ -56,35 +56,35 @@ extern "C" __m128* sub_140cc5f90(Struct_140cc5310* object /* src: GUESS (low) */
     float f[3];
     int i;
     for (i = 0; i < 0xA; ++i) {
-        *(__m128*)object->unk80 = *(__m128*)face->unk10;
-        *(__m128*)((Struct_140cc5f90_unk80*)object->unk80)->unk10 = *(__m128*)face->unk30;
-        *(__m128*)((Struct_140cc5f90_unk80*)object->unk80)->unk20 = *(__m128*)face->unk50;
+        *(__m128*)object->unk80 = *(__m128*)face->vertexA;
+        *(__m128*)((Struct_140cc5f90_unk80*)object->unk80)->secondPoint = *(__m128*)face->vertexB;
+        *(__m128*)((Struct_140cc5f90_unk80*)object->unk80)->thirdPoint = *(__m128*)face->vertexC;
         hkpTriangleUtil_CalcBarycentricCoordinates(kVec4_Zero_copy2, object->unk80,
-                                                   ((Struct_140cc5f90_unk80*)object->unk80)->unk10, ((Struct_140cc5f90_unk80*)object->unk80)->unk20, &f[0]);
+                                                   ((Struct_140cc5f90_unk80*)object->unk80)->secondPoint, ((Struct_140cc5f90_unk80*)object->unk80)->thirdPoint, &f[0]);
         if (f[0] >= 0.0f && f[1] >= 0.0f && f[2] >= 0.0f)
             break;
         face = (Struct_140cc5f90_a3*)sub_140cc8300(polytope, face);
     }
-    Struct_140cc5f90_unk80* r9 = face->unk10;
-    *(__m128*)object->unk70 = *(__m128*)r9->unk10;
-    *(__m128*)object->unk78 = *(__m128*)r9->unk20;
-    Struct_140cc5f90_unk80* r10 = face->unk30;
-    *(__m128*)((Struct_140cc5f90_unk80*)object->unk70)->unk10 = *(__m128*)r10->unk10;
-    *(__m128*)((Struct_140cc5f90_unk80*)object->unk78)->unk10 = *(__m128*)r10->unk20;
-    Struct_140cc5f90_unk80* r11 = face->unk50;
-    *(__m128*)((Struct_140cc5f90_unk80*)object->unk70)->unk20 = *(__m128*)r11->unk10;
-    *(__m128*)((Struct_140cc5f90_unk80*)object->unk78)->unk20 = *(__m128*)r11->unk20;
+    Struct_140cc5f90_unk80* r9 = face->vertexA;
+    *(__m128*)object->unk70 = *(__m128*)r9->secondPoint;
+    *(__m128*)object->unk78 = *(__m128*)r9->thirdPoint;
+    Struct_140cc5f90_unk80* r10 = face->vertexB;
+    *(__m128*)((Struct_140cc5f90_unk80*)object->unk70)->secondPoint = *(__m128*)r10->secondPoint;
+    *(__m128*)((Struct_140cc5f90_unk80*)object->unk78)->secondPoint = *(__m128*)r10->thirdPoint;
+    Struct_140cc5f90_unk80* r11 = face->vertexC;
+    *(__m128*)((Struct_140cc5f90_unk80*)object->unk70)->thirdPoint = *(__m128*)r11->secondPoint;
+    *(__m128*)((Struct_140cc5f90_unk80*)object->unk78)->thirdPoint = *(__m128*)r11->thirdPoint;
     __m128* result = (__m128*)object->unk70;
     __m128 weightY = _mm_set_ss(f[1]);
     __m128 weightX = _mm_set_ss(f[0]);
     __m128 weightZ = _mm_set_ss(f[2]);
     object->unk88 = 3;
-    (*(__m128*)&contactOut->unk10) = _mm_add_ps(
+    (*(__m128*)&contactOut->position) = _mm_add_ps(
         _mm_add_ps(
             _mm_mul_ps(_mm_shuffle_ps(weightY, weightY, 0), result[1]),
             _mm_mul_ps(_mm_shuffle_ps(weightX, weightX, 0), result[0])),
         _mm_mul_ps(_mm_shuffle_ps(weightZ, weightZ, 0), result[2]));
-    contactOut->unk20 = -face->unk70;
+    contactOut->distance = -face->planeDistance;
     *(__m128*)contactOut = _mm_xor_ps(*(__m128*)face, *(__m128*)kMask_AllS);
     return result;
 }

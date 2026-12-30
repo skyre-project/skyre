@@ -9,8 +9,8 @@ struct Opaque_140e355a0_ctx;
 namespace {
 // Struct_140e36170_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e36170_args {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long args;           // 00  src: GUESS (medium)
+    unsigned long long argCount;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e36170_args) == 0x10, "Struct_140e36170_args layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140e36170_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e36170_obj {
     unsigned char _pad_0[0x62];
-    unsigned short unk62;  // 62
+    unsigned short formatFlags;  // 62  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140e36170_obj) == 0x68, "Struct_140e36170_obj layout");
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_140e36170_obj) == 0x68, "Struct_140e36170_obj layout
 namespace {
 // Struct_140e36170_objList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e36170_objList {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long items;                    // 00  src: GUESS (medium)
+    long long count;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e36170_objList) == 0x10, "Struct_140e36170_objList layout");
 }
@@ -55,10 +55,10 @@ extern "C" __int16 sub_140e36170(Opaque_140e355a0_ctx* unusedArg /* src: GUESS (
     unsigned long long remain;  // src: GUESS (low) (chars left to compare)
     Struct_140e36170_obj* obj;  // src: GUESS (medium) (object; flags at +0x62)
 
-    entry = (int*)args->unk00;
+    entry = (int*)args->args;
     i = 0;
     slot = 0;
-    if (entry[0] != 2 || (slot = 1, args->unk08 >= 2)) {
+    if (entry[0] != 2 || (slot = 1, args->argCount >= 2)) {
         slot *= 3;
         kind = entry[2 * slot];
         if (!kind || (kind == 1 && *(unsigned long long*)&entry[2 * slot + 4] > 2)) {
@@ -153,38 +153,38 @@ extern "C" __int16 sub_140e36170(Opaque_140e355a0_ctx* unusedArg /* src: GUESS (
                         L73:
                             diff = chCmp - (int)slot;
                         L74:
-                            if (!diff && objList->unk08) {
+                            if (!diff && objList->count) {
                                 do {
-                                    obj = (Struct_140e36170_obj*)((char**)objList->unk00)[i];
+                                    obj = (Struct_140e36170_obj*)((char**)objList->items)[i];
                                     i++;
-                                    obj->unk62 =
-                                        (obj->unk62 & 0xFDFF) | 0x401;
-                                } while (i < (unsigned long long)objList->unk08);
+                                    obj->formatFlags =
+                                        (obj->formatFlags & 0xFDFF) | 0x401;
+                                } while (i < (unsigned long long)objList->count);
                             }
                         }
-                    } else if (objList->unk08) {
+                    } else if (objList->count) {
                         do {
-                            obj = (Struct_140e36170_obj*)((char**)objList->unk00)[i];
+                            obj = (Struct_140e36170_obj*)((char**)objList->items)[i];
                             i++;
-                            obj->unk62 =
-                                (obj->unk62 & 0xFBFF) | 0x201;
-                        } while (i < (unsigned long long)objList->unk08);
+                            obj->formatFlags =
+                                (obj->formatFlags & 0xFBFF) | 0x201;
+                        } while (i < (unsigned long long)objList->count);
                     }
-                } else if (objList->unk08) {
+                } else if (objList->count) {
                     do {
-                        slot = objList->unk00;
-                        obj = (Struct_140e36170_obj*)((char**)objList->unk00)[i];
+                        slot = objList->items;
+                        obj = (Struct_140e36170_obj*)((char**)objList->items)[i];
                         i++;
-                        obj->unk62 |= 0x601;
-                    } while (i < (unsigned long long)objList->unk08);
+                        obj->formatFlags |= 0x601;
+                    } while (i < (unsigned long long)objList->count);
                 }
-            } else if (objList->unk08) {
+            } else if (objList->count) {
                 do {
-                    obj = (Struct_140e36170_obj*)((char**)objList->unk00)[i];
+                    obj = (Struct_140e36170_obj*)((char**)objList->items)[i];
                     i++;
-                    obj->unk62 =
-                        (obj->unk62 & 0xF9FF) | 1;
-                } while (i < (unsigned long long)objList->unk08);
+                    obj->formatFlags =
+                        (obj->formatFlags & 0xF9FF) | 1;
+                } while (i < (unsigned long long)objList->count);
             }
         }
     }

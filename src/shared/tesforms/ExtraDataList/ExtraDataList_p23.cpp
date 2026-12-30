@@ -17,7 +17,7 @@
 namespace {
 // Struct_14015d650_unk10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14015d650_unk10_el {
-    unsigned char unk00[0x4];  // 00
+    unsigned char handle[0x4];  // 00  src: GUESS (low)
 };
 }
 
@@ -37,8 +37,8 @@ namespace {
 // Struct_14015d650_missingRefIDs: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14015d650_missingRefIDs {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int enableParentId;                 // 20  src: GUESS (medium)
+    unsigned int attachRefId;                 // 24  src: GUESS (medium)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_14015d650_14015d650: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14015d650_14015d650 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* occlusionShape;  // 10  src: GUESS (low)
 };
 }
 
@@ -72,11 +72,11 @@ namespace {
 // Struct_14015d650_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14015d650_e {
     unsigned char _pad_0[0x10];
-    int unk10;  // +10
+    int capacity;  // +10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14015d650_e) == 0x30, "Struct_14015d650_e layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_14015d650_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14015d650_n {
     unsigned char _pad_0[0x8];
-    char* unk08;  // +08
+    char* next;  // +08  src: GUESS (medium)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     long long unk18;                    // 18
     int unk20;                          // 20
@@ -97,7 +97,7 @@ namespace {
 // Struct_14015d650_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14015d650_obj {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14015d650_obj) == 0x78, "Struct_14015d650_obj layout");
 }
@@ -106,7 +106,7 @@ namespace {
 // Struct_14015d650_link: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14015d650_link {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14015d650_link) == 0x78, "Struct_14015d650_link layout");
 }
@@ -241,7 +241,7 @@ void ExtraDataList::InitItem(TESForm* ref) {
     TESFile* ctx = (TESFile*)TESForm_GetFile(ref, 0xffffffff);
 
     while (n != 0) {
-        char* next = *(char**)&n->unk08;
+        char* next = *(char**)&n->next;
         unsigned type = ((unsigned int (*)(void*))(*(const BSExtraData_vtbl**)n)->GetType)(n);
         bool removeIt = false;  // LAB_14015d7bd / d796: drop this entry
         switch (type) {
@@ -330,7 +330,7 @@ void ExtraDataList::InitItem(TESForm* ref) {
             *(int*)&n->unk10[4] = h;
             if (r == 0) {
                 char* miss = (char*)this->GetOrCreateMissingIDExtra();
-                *(unsigned*)&((Struct_14015d650_missingRefIDs*)miss)->unk20 = raw;
+                *(unsigned*)&((Struct_14015d650_missingRefIDs*)miss)->enableParentId = raw;
                 *(int*)&n->unk10[4] = BSUntypedPointerHandle_16_10_hNull;
             } else {
                 char* q = (char*)DYNCAST((char*)ref, TESObjectREFR_TypeDescriptor);
@@ -372,17 +372,17 @@ void ExtraDataList::InitItem(TESForm* ref) {
         }
         case 0x50: {
             Struct_14015d650_e* e = (Struct_14015d650_e*)n;
-            unsigned long long cnt = *(unsigned*)&e->unk28[0];
+            unsigned long long cnt = *(unsigned*)&e->entryCount[0];
             long long* p = 0;
-            if (*(unsigned*)&e->unk28[0] != 0) {
-                p = &e->unk18;
-                if (*(int*)&e->unk10 >= 0) p = *(long long**)&e->unk18;
+            if (*(unsigned*)&e->entryCount[0] != 0) {
+                p = &e->entries;
+                if (*(int*)&e->capacity >= 0) p = *(long long**)&e->entries;
             }
             for (;;) {
                 long long* end = 0;
                 if ((int)cnt != 0) {
-                    long long* base = &e->unk18;
-                    if (*(int*)&e->unk10 >= 0) base = *(long long**)&e->unk18;
+                    long long* base = &e->entries;
+                    if (*(int*)&e->capacity >= 0) base = *(long long**)&e->entries;
                     end = base + cnt * 2;
                 }
                 if (p == end) break;
@@ -417,28 +417,28 @@ void ExtraDataList::InitItem(TESForm* ref) {
                     p[0] = keyv;
                     *(long long*)&((Struct_14015d650_p*)p)->unk08 = refv;
                     p += 2;
-                    cnt = *(unsigned*)&e->unk28[0];
+                    cnt = *(unsigned*)&e->entryCount[0];
                 } else {
-                    long long* base = &e->unk18;
-                    if (*(int*)&e->unk10 >= 0) base = *(long long**)&e->unk18;
+                    long long* base = &e->entries;
+                    if (*(int*)&e->capacity >= 0) base = *(long long**)&e->entries;
                     unsigned long long idx = (unsigned long long)((char*)p - (char*)base) >> 4;
-                    unsigned tail = *(int*)&e->unk28[0] - (int)idx != 1;
-                    long long* data = &e->unk18;
-                    if (*(int*)&e->unk10 >= 0) data = *(long long**)&e->unk18;
-                    BSTArrayBase_MoveItems(&e->unk28, data, idx & 0xffffffff, *(int*)&e->unk28[0] - tail, tail, 0x10);
-                    unsigned nc = *(int*)&e->unk28[0] - 1;
+                    unsigned tail = *(int*)&e->entryCount[0] - (int)idx != 1;
+                    long long* data = &e->entries;
+                    if (*(int*)&e->capacity >= 0) data = *(long long**)&e->entries;
+                    BSTArrayBase_MoveItems(&e->entryCount, data, idx & 0xffffffff, *(int*)&e->entryCount[0] - tail, tail, 0x10);
+                    unsigned nc = *(int*)&e->entryCount[0] - 1;
                     cnt = nc;
-                    *(unsigned*)&e->unk28[0] = nc;
+                    *(unsigned*)&e->entryCount[0] = nc;
                     if (nc == 0) {
                         p = 0;
                     } else {
-                        long long* arrayBase = &e->unk18;
-                        if (*(int*)&e->unk10 >= 0) arrayBase = *(long long**)&e->unk18;
+                        long long* arrayBase = &e->entries;
+                        if (*(int*)&e->capacity >= 0) arrayBase = *(long long**)&e->entries;
                         p = arrayBase + (idx & 0xffffffff) * 2;
                     }
                 }
             }
-            if (*(int*)&e->unk28[0] == 0) {
+            if (*(int*)&e->entryCount[0] == 0) {
                 BaseExtraList_RemoveExtraByType(this, 0x50);
             } else {
                 char* x = (char*)BaseExtraList_GetExtraByType(this, 0x50);
@@ -451,7 +451,7 @@ void ExtraDataList::InitItem(TESForm* ref) {
                         if (obj != 0) {
                             char tmp[4];
                             void* w = TESObjectREFR_GetHandle_f60c0(ref, tmp);
-                            BaseExtraList_AddChildPair(&obj->unk70, w, q[0]);
+                            BaseExtraList_AddChildPair(&obj->extraList, w, q[0]);
                         }
                     }
                 }
@@ -606,9 +606,9 @@ void ExtraDataList::InitItem(TESForm* ref) {
                         *(int*)(*(char**)&n->unk10[0] + off) != 0) {
                         Struct_14015d650_link* link = 0;
                         BSPointerHandleManagerInterface_GetSmartPointer((char*)&((Struct_14015d650_unk10_el*)(*(char**)&n->unk10[0]))[(long long)i], (long long*)&link);
-                        BSExtraData* y = (BSExtraData*)BaseExtraList_GetExtraByType(link->unk70, 0x6d);
+                        BSExtraData* y = (BSExtraData*)BaseExtraList_GetExtraByType(link->extraList, 0x6d);
                         Opaque_14015d650_v* v = 0;
-                        if (y != 0) v = (Opaque_14015d650_v*)*(void**)&((Struct_14015d650_14015d650*)y)->unk10;
+                        if (y != 0) v = (Opaque_14015d650_v*)*(void**)&((Struct_14015d650_14015d650*)y)->occlusionShape;
                         FLD<void*>(o, k) = v;
                         if (link != 0)
                             DropRefObj((char*)link);
@@ -658,7 +658,7 @@ void ExtraDataList::InitItem(TESForm* ref) {
                 Struct_14015d650_link* link = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer(pi, (long long*)&link);
                 int idv = rh;
-                ExtraDataList_AddRoomLinkedPortalRef(link->unk70, &idv);
+                ExtraDataList_AddRoomLinkedPortalRef(link->extraList, &idv);
                 if (link != 0) DropRefObj((char*)link);
                 pi = *(int**)&n->unk10[0];
             }
@@ -666,7 +666,7 @@ void ExtraDataList::InitItem(TESForm* ref) {
                 Struct_14015d650_link* link = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer(pi + 1, (long long*)&link);
                 int idv = rh;
-                ExtraDataList_AddRoomLinkedPortalRef(link->unk70, &idv);
+                ExtraDataList_AddRoomLinkedPortalRef(link->extraList, &idv);
                 if (link != 0) DropRefObj((char*)link);
             }
             break;
@@ -800,7 +800,7 @@ void ExtraDataList::InitItem(TESForm* ref) {
             }
             if (uv == 0) {
                 char* miss = (char*)this->GetOrCreateMissingIDExtra();
-                *(unsigned*)&((Struct_14015d650_missingRefIDs*)miss)->unk24 = id;
+                *(unsigned*)&((Struct_14015d650_missingRefIDs*)miss)->attachRefId = id;
                 *(int*)&n->unk10[0] = BSUntypedPointerHandle_16_10_hNull;
             } else {
                 char tmp[4];
@@ -810,7 +810,7 @@ void ExtraDataList::InitItem(TESForm* ref) {
                     if (x != 0) {
                         char tmp2[4];
                         void* w = TESObjectREFR_GetHandle_f60c0(x, tmp2);
-                        ExtraDataList_AddAttachRefChild(uv->unk70, w);
+                        ExtraDataList_AddAttachRefChild(uv->extraList, w);
                         TESForm_SetInGameFormFlags(x, 4, 1);
                         TESForm_SetInGameFormFlags(uv, 4, 1);
                     }

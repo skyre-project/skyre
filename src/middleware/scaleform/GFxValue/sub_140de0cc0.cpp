@@ -35,7 +35,7 @@ namespace {
 // Struct_140de0cc0_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de0cc0_obj_2 {
     unsigned char _pad_0[0x8B];
-    unsigned char unk8B;  // 8B
+    unsigned char colorAlpha;  // 8B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de0cc0_obj_2) == 0x8C, "Struct_140de0cc0_obj_2 layout");
 }
@@ -43,25 +43,25 @@ static_assert(sizeof(Struct_140de0cc0_obj_2) == 0x8C, "Struct_140de0cc0_obj_2 la
 namespace {
 // Struct_140de0cc0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de0cc0_obj {
-    void* unk00;  // 00
+    void* __vftable;  // 00  src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
-    unsigned char unk68;  // 68
+    unsigned char Filter_Flags;  // 68  src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_69[0x1];
-    unsigned short unk6A;               // 6A
-    unsigned short unk6C;               // 6C
+    unsigned short angle;               // 6A  src: GUESS (low)
+    unsigned short distance;               // 6C  src: GUESS (low)
     unsigned char _pad_6E[0x2];
-    unsigned int unk70;                 // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
-    unsigned int unk7C;                 // 7C
+    unsigned int Filter_Blur_Mode;                 // 70  src: GUESS (low) (field of GASBitmapFilterObject)
+    float Filter_Blur_BlurX;                        // 74  src: GUESS (low) (field of GASBitmapFilterObject)
+    float Filter_Blur_BlurY;                        // 78  src: GUESS (low) (field of GASBitmapFilterObject)
+    unsigned int quality;                 // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
     unsigned int col;  // 88  src: GUESS (low)
     unsigned char _pad_8C[0x4];
-    float unk90;  // 90
+    float Filter_Blur_Strength;  // 90  src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_140de0cc0_obj) == 0x98, "Struct_140de0cc0_obj layout");
@@ -128,7 +128,7 @@ extern "C" void sub_140de0cc0(GASFnCall* fnCall /* src: GUESS (low) */) {
         char* raw = (char*)fnCall->ThisPtr;
         obj = (Struct_140de0cc0_obj*)(raw ? (raw - 0x20) : nullptr);
         if (obj)
-            obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
+            obj->refCount = (obj->refCount + 1) & 0x8FFFFFFFu;
     } else {
         GASEnvironment* env = fnCall->Env;
         GMemoryHeap* heap = (GMemoryHeap*)((void*)env->StringContext_pContext->pHeap);
@@ -136,8 +136,8 @@ extern "C" void sub_140de0cc0(GASFnCall* fnCall /* src: GUESS (low) */) {
         obj = (Struct_140de0cc0_obj*)mem;
         if (mem) {
             GASBitmapFilterObject_ctor(mem, (char*)fnCall->Env, 2, 2);
-            obj->unk00 = vtbl_141a3a248;
-            obj->unk20 = vtbl_141a3a290;
+            obj->__vftable = vtbl_141a3a248;
+            obj->objectInterface = vtbl_141a3a290;
         } else {
             obj = nullptr;
         }
@@ -145,63 +145,63 @@ extern "C" void sub_140de0cc0(GASFnCall* fnCall /* src: GUESS (low) */) {
 
     GASValue_SetAsObject((char*)fnCall->Result, (char*)obj);
 
-    obj->unk6C = 0;
+    obj->distance = 0;
     UpdatePolar((char*)obj);
 
-    obj->unk6A = 0;
+    obj->angle = 0;
     UpdatePolar((char*)obj);
 
     obj->col = 0xFF0000u;
-    obj->unk70 &= 0xFFFFFAFFu;
-    obj->unk68 &= 0x9Fu;
-    ((Struct_140de0cc0_obj_2*)obj)->unk8B = 0xFFu;
-    *(uint32_t*)&obj->unk74 = 0x40C00000u;
-    *(uint32_t*)&obj->unk78 = 0x40C00000u;
-    *(uint32_t*)&obj->unk90 = 0x40000000u;
+    obj->Filter_Blur_Mode &= 0xFFFFFAFFu;
+    obj->Filter_Flags &= 0x9Fu;
+    ((Struct_140de0cc0_obj_2*)obj)->colorAlpha = 0xFFu;
+    *(uint32_t*)&obj->Filter_Blur_BlurX = 0x40C00000u;
+    *(uint32_t*)&obj->Filter_Blur_BlurY = 0x40C00000u;
+    *(uint32_t*)&obj->Filter_Blur_Strength = 0x40000000u;
 
     if (fnCall->NArgs > 0) {
         char* colorArg = GASFnCall_Arg((char*)fnCall, 0);
         uint32_t col = GASValue_ToUInt32(colorArg, (char*)fnCall->Env);
-        uint8_t savedAlpha = ((Struct_140de0cc0_obj_2*)obj)->unk8B;
+        uint8_t savedAlpha = ((Struct_140de0cc0_obj_2*)obj)->colorAlpha;
         obj->col = col;
-        ((Struct_140de0cc0_obj_2*)obj)->unk8B = savedAlpha;
+        ((Struct_140de0cc0_obj_2*)obj)->colorAlpha = savedAlpha;
 
         if (fnCall->NArgs > 1) {
             Val* alphaArg = (Val*)GASFnCall_Arg((char*)fnCall, 1);
             float alpha = GASValue_ToNumber(alphaArg, (char*)fnCall->Env);
-            ((Struct_140de0cc0_obj_2*)obj)->unk8B = (uint8_t)(int)(alpha * 255.0f);
+            ((Struct_140de0cc0_obj_2*)obj)->colorAlpha = (uint8_t)(int)(alpha * 255.0f);
 
             if (fnCall->NArgs > 2) {
                 Val* blurXArg = (Val*)GASFnCall_Arg((char*)fnCall, 2);
-                obj->unk74 = GASValue_ToNumber(blurXArg, (char*)fnCall->Env);
+                obj->Filter_Blur_BlurX = GASValue_ToNumber(blurXArg, (char*)fnCall->Env);
 
                 if (fnCall->NArgs > 3) {
                     Val* blurYArg = (Val*)GASFnCall_Arg((char*)fnCall, 3);
-                    obj->unk78 = GASValue_ToNumber(blurYArg, (char*)fnCall->Env);
+                    obj->Filter_Blur_BlurY = GASValue_ToNumber(blurYArg, (char*)fnCall->Env);
 
                     if (fnCall->NArgs > 4) {
                         Val* strengthArg = (Val*)GASFnCall_Arg((char*)fnCall, 4);
-                        obj->unk90 = GASValue_ToNumber(strengthArg, (char*)fnCall->Env);
+                        obj->Filter_Blur_Strength = GASValue_ToNumber(strengthArg, (char*)fnCall->Env);
 
                         if (fnCall->NArgs > 5) {
                             Val* qualityArg = (Val*)GASFnCall_Arg((char*)fnCall, 5);
-                            obj->unk7C = (uint32_t)(int64_t)GASValue_ToNumber(qualityArg, (char*)fnCall->Env);
+                            obj->quality = (uint32_t)(int64_t)GASValue_ToNumber(qualityArg, (char*)fnCall->Env);
 
                             if (fnCall->NArgs > 6) {
                                 char* innerArg = GASFnCall_Arg((char*)fnCall, 6);
                                 bool inner = GASValue_ToBool(innerArg, (long long)fnCall->Env);
-                                uint32_t f70 = obj->unk70;
+                                uint32_t f70 = obj->Filter_Blur_Mode;
                                 if (inner)
                                     f70 |= 0x200u;
                                 else
                                     f70 &= ~0x200u;
-                                obj->unk70 = f70;
+                                obj->Filter_Blur_Mode = f70;
 
                                 if (fnCall->NArgs > 7) {
                                     char* knockoutArg = GASFnCall_Arg((char*)fnCall, 7);
                                     bool ko = GASValue_ToBool(knockoutArg, (long long)fnCall->Env);
-                                    uint8_t f68 = obj->unk68;
-                                    uint32_t f70_2 = obj->unk70;
+                                    uint8_t f68 = obj->Filter_Flags;
+                                    uint32_t f70_2 = obj->Filter_Blur_Mode;
                                     if (ko) {
                                         f68 |= 0x20u;
                                         f70_2 |= 0x100u;
@@ -209,8 +209,8 @@ extern "C" void sub_140de0cc0(GASFnCall* fnCall /* src: GUESS (low) */) {
                                         f68 &= 0xDFu;
                                         f70_2 &= ~0x100u;
                                     }
-                                    obj->unk70 = f70_2;
-                                    obj->unk68 = f68;
+                                    obj->Filter_Blur_Mode = f70_2;
+                                    obj->Filter_Flags = f68;
                                 }
                             }
                         }
@@ -234,9 +234,9 @@ extern "C" void sub_140de0cc0(GASFnCall* fnCall /* src: GUESS (low) */) {
     InitMemberProp((char*)obj, psc, "inner", 5, val, flags, strObj);
     InitMemberProp((char*)obj, psc, "quality", 7, val, flags, strObj);
 
-    uint32_t rc = obj->unk10;
+    uint32_t rc = obj->refCount;
     if ((rc & 0x3FFFFFFu) != 0) {
-        obj->unk10 = rc - 1;
+        obj->refCount = rc - 1;
         GRefCountBaseGC_323_ReleaseInternal((char*)obj);
     }
 }

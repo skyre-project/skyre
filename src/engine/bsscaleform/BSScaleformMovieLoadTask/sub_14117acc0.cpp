@@ -16,7 +16,7 @@ namespace {
 // Struct_14117acc0_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14117acc0_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117acc0_unk00) == 0x10, "Struct_14117acc0_unk00 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_14117acc0_probeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117acc0_probeBucket {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long chainNext;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117acc0_probeBucket) == 0x18, "Struct_14117acc0_probeBucket layout");
 }
@@ -48,7 +48,7 @@ struct Struct_14117acc0_bucket {
     unsigned long long probeIndex;           // 10  src: GUESS (low)
     unsigned long long bucketIndex;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long callback;           // 28  src: GUESS (low)
     unsigned long long unk30;           // 30
 };
 static_assert(sizeof(Struct_14117acc0_bucket) == 0x38, "Struct_14117acc0_bucket layout");
@@ -68,7 +68,7 @@ extern "C" unsigned long long sub_14117acc0(Struct_14117acc0* table /* src: GUES
     Struct_14117acc0_bucket* bucket;  // src: GUESS (medium) slot at bucketIndex
     Struct_14117acc0_unk00* entries;  // src: GUESS (medium) table storage base
     sub_14117b390(table, growArg);
-    bucketIndex = ((Struct_14117acc0_unk00*)table->unk00)->unk08 & hash;
+    bucketIndex = ((Struct_14117acc0_unk00*)table->unk00)->sizeMask & hash;
     ++*(unsigned long long*)table->unk00;
     entries = (Struct_14117acc0_unk00*)(char*)table->unk00;
     bucket = (Struct_14117acc0_bucket*)((Struct_14117acc0_slot*)entries + bucketIndex);
@@ -78,7 +78,7 @@ extern "C" unsigned long long sub_14117acc0(Struct_14117acc0* table /* src: GUES
         if (value->unk08) {
             RefCountImpl_AddRef((void*)value->unk08);
         }
-        bucket->unk28 = value->unk08;
+        bucket->callback = value->unk08;
         result = (((Struct_14117acc0_value*)value)->unk10);
         bucket->unk30 = result;
     } else {
@@ -87,19 +87,19 @@ extern "C" unsigned long long sub_14117acc0(Struct_14117acc0* table /* src: GUES
         unsigned long long chainIdx;  // src: GUESS (low) chain walk index
         probeIndex = bucketIndex;
         do {
-            probeIndex = entries->unk08 & (probeIndex + 1);
+            probeIndex = entries->sizeMask & (probeIndex + 1);
             probeBucket = (Struct_14117acc0_probeBucket*)((Struct_14117acc0_slot*)entries + probeIndex);
-        } while (probeBucket->unk10 != 0xFFFFFFFFFFFFFFFEull);
+        } while (probeBucket->chainNext != 0xFFFFFFFFFFFFFFFEull);
         if (bucket->bucketIndex == bucketIndex) {
-            CallbackEntry_ctor(&probeBucket->unk10, &bucket->probeIndex);
+            CallbackEntry_ctor(&probeBucket->chainNext, &bucket->probeIndex);
             GString_assign_fd1f0((unsigned long long*)bucket + 4, value);
             if (value->unk08) {
                 RefCountImpl_AddRef((void*)value->unk08);
             }
-            if (bucket->unk28) {
-                RefCountImpl_Release((void*)bucket->unk28);
+            if (bucket->callback) {
+                RefCountImpl_Release((void*)bucket->callback);
             }
-            bucket->unk28 = value->unk08;
+            bucket->callback = value->unk08;
             result = (((Struct_14117acc0_value*)value)->unk10);
             bucket->unk30 = result;
             bucket->probeIndex = probeIndex;
@@ -110,16 +110,16 @@ extern "C" unsigned long long sub_14117acc0(Struct_14117acc0* table /* src: GUES
                 link = &((u64*)entries)[5 * chainIdx + 2];
                 chainIdx = *link;
             }
-            CallbackEntry_ctor(&probeBucket->unk10, &bucket->probeIndex);
+            CallbackEntry_ctor(&probeBucket->chainNext, &bucket->probeIndex);
             *link = probeIndex;
             GString_assign_fd1f0((unsigned long long*)bucket + 4, value);
             if (value->unk08) {
                 RefCountImpl_AddRef((void*)value->unk08);
             }
-            if (bucket->unk28) {
-                RefCountImpl_Release((void*)bucket->unk28);
+            if (bucket->callback) {
+                RefCountImpl_Release((void*)bucket->callback);
             }
-            bucket->unk28 = value->unk08;
+            bucket->callback = value->unk08;
             result = (((Struct_14117acc0_value*)value)->unk10);
             bucket->unk30 = result;
             bucket->probeIndex = 0xFFFFFFFFFFFFFFFFull;

@@ -19,7 +19,7 @@ namespace {
 // Struct_1404d3320_entries1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404d3320_entries1 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short entryIndex;  // 08  src: GUESS (low)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_1404d3320_entries2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404d3320_entries2 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short entryIndex;  // 08  src: GUESS (low)
 };
 }
 
@@ -53,9 +53,9 @@ namespace {
 // Struct_1404d3320_arr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d3320_arr1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d3320_arr1) == 0x20, "Struct_1404d3320_arr1 layout");
 }
@@ -70,10 +70,10 @@ namespace {
 // Struct_1404d3320_arr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d3320_arr2 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404d3320_arr2) == 0x20, "Struct_1404d3320_arr2 layout");
@@ -83,10 +83,10 @@ namespace {
 // Struct_1404d3320_dstArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d3320_dstArr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d3320_dstArr) == 0x20, "Struct_1404d3320_dstArr layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_1404d3320_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d3320_src {
     unsigned long long unk00;           // 00
-    unsigned short unk08;               // 08
+    unsigned short entryIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -115,9 +115,9 @@ static_assert(sizeof(Struct_1404d3320_scrapTables_unk10) == 0x10, "Struct_1404d3
 namespace {
 // Struct_1404d3320_scrapTables: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d3320_scrapTables {
-    void* unk00;                                // 00
-    void* unk08;                                // 08
-    Struct_1404d3320_scrapTables_unk10* unk10;  // 10
+    void* obstacles;                                // 00  src: GUESS (low)
+    void* portalSwaps;                                // 08  src: GUESS (medium)
+    Struct_1404d3320_scrapTables_unk10* taskMap;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d3320_scrapTables) == 0x18, "Struct_1404d3320_scrapTables layout");
 }
@@ -126,11 +126,11 @@ namespace {
 // Struct_1404d3320_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d3320_elem {
     unsigned long long unk00;           // 00
-    unsigned short unk08;               // 08
+    unsigned short entryIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* ownerTable;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d3320_elem) == 0x20, "Struct_1404d3320_elem layout");
 }
@@ -192,9 +192,9 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
         Opaque_1404d3320_table1* table1 = (Opaque_1404d3320_table1*)firstHolder.p;  // src: GUESS (medium)
         if (table1) {
             unsigned count1 = taskData->unk80;
-            Struct_1404d3320_arr1* arr1 = (Struct_1404d3320_arr1*)scrapTables->unk00;
-            unsigned* sizePtr1 = (unsigned*)&arr1->unk18;
-            unsigned cap1 = arr1->unk10;
+            Struct_1404d3320_arr1* arr1 = (Struct_1404d3320_arr1*)scrapTables->obstacles;
+            unsigned* sizePtr1 = (unsigned*)&arr1->count;
+            unsigned cap1 = arr1->capacity;
             unsigned req1 = *sizePtr1 + count1;
             if (req1 > cap1) {
                 BSTArrayAllocatorFunctorImage func1 = {vtbl_1417efb40, (char*)arr1};
@@ -205,9 +205,9 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
                 uintptr_t off = 0;
                 for (unsigned i = 0; i < count1; ++i, off += 0x18) {
                     char* entries1 = (char*)taskData->unk70;  // src: GUESS (medium)
-                    unsigned short idx = ((Struct_1404d3320_entries1*)((char*)entries1 + off))->unk08;
+                    unsigned short idx = ((Struct_1404d3320_entries1*)((char*)entries1 + off))->entryIndex;
                     if (IsEntryValid((Struct_1404d3320_IsEntryValid_tableObj*)table1, idx)) {
-                        sub_1404d1540((char*)scrapTables->unk00, (char*)&((Struct_ObstacleTaskData_unk70_el*)entries1)[(uintptr_t)i], (char*)&firstHolder.p);
+                        sub_1404d1540((char*)scrapTables->obstacles, (char*)&((Struct_ObstacleTaskData_unk70_el*)entries1)[(uintptr_t)i], (char*)&firstHolder.p);
                         table1 = (Opaque_1404d3320_table1*)firstHolder.p;
                     }
                 }
@@ -217,9 +217,9 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
         Opaque_1404d3320_table2* table2 = (Opaque_1404d3320_table2*)secondHolder.p;  // src: GUESS (medium)
         if (table2) {
             unsigned count2 = taskData->portalSwaps.size;
-            Struct_1404d3320_arr2* arr2 = (Struct_1404d3320_arr2*)scrapTables->unk08;
-            unsigned* sizePtr2 = &arr2->unk18;
-            unsigned cap2 = arr2->unk10;
+            Struct_1404d3320_arr2* arr2 = (Struct_1404d3320_arr2*)scrapTables->portalSwaps;
+            unsigned* sizePtr2 = &arr2->count;
+            unsigned cap2 = arr2->capacity;
             unsigned req2 = *sizePtr2 + count2;
             if (req2 > cap2) {
                 BSTArrayAllocatorFunctorImage func2 = {vtbl_1417efb40, (char*)arr2};
@@ -231,22 +231,22 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
                 u64 rem = count2;
                 do {
                     char* entries2 = *(char**)&taskData->portalSwaps;  // src: GUESS (medium)
-                    unsigned short idx = ((Struct_1404d3320_entries2*)((char*)entries2 + off))->unk08;
+                    unsigned short idx = ((Struct_1404d3320_entries2*)((char*)entries2 + off))->entryIndex;
                     if (IsEntryValid((Struct_1404d3320_IsEntryValid_tableObj*)table2, idx)) {
                         Struct_1404d3320_src* src = (Struct_1404d3320_src*)(entries2 + off);  // src: GUESS (medium)
-                        Struct_1404d3320_dstArr* dstArr = (Struct_1404d3320_dstArr*)scrapTables->unk08;  // src: GUESS (medium)
+                        Struct_1404d3320_dstArr* dstArr = (Struct_1404d3320_dstArr*)scrapTables->portalSwaps;  // src: GUESS (medium)
                         IAllocatorFunctor func3;
                         func3.vtbl = vtbl_1417efb40;
                         func3.alloc = dstArr;
-                        unsigned slot = BSTArrayBase_AddUninitialized(&dstArr->unk18, &func3, dstArr->unk10, 0x20);
+                        unsigned slot = BSTArrayBase_AddUninitialized(&dstArr->count, &func3, dstArr->capacity, 0x20);
                         func3.vtbl = vtbl_1417e1408;
                         if (slot != 0xFFFFFFFFu) {
-                            Struct_1404d3320_elem* elem = &((Struct_1404d3320_elem*)dstArr->unk08)[(uintptr_t)slot];
+                            Struct_1404d3320_elem* elem = &((Struct_1404d3320_elem*)dstArr->entries)[(uintptr_t)slot];
                             elem->unk00 = src->unk00;
-                            elem->unk08 = src->unk08;
+                            elem->entryIndex = src->entryIndex;
                             elem->unk10 = src->unk10;
                             RefObj* cur2 = secondHolder.p;
-                            elem->unk18 = cur2;
+                            elem->ownerTable = cur2;
                             RefObj* chk2 = secondHolder.p;
                             if (chk2) {
                                 _InterlockedIncrement(&chk2->refCount);
@@ -260,7 +260,7 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
         }
 
         key = *(unsigned int*)taskData->info;
-        BSTHashMap_Insert_d2310((char*)&scrapTables->unk10->unk08, &key, &((char*)taskData), &ctx);
+        BSTHashMap_Insert_d2310((char*)&scrapTables->taskMap->unk08, &key, &((char*)taskData), &ctx);
     }
     return 1;
 }

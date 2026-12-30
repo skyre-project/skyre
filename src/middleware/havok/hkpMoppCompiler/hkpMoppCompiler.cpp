@@ -58,10 +58,10 @@ namespace {
 // Struct_1411176b0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411176b0_elem {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int codeSize;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     char* subArr;                        // 20  src: GUESS (low)
-    int unk28;                          // 28
+    int relocationCount;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411176b0_elem) == 0x30, "Struct_1411176b0_elem layout");
@@ -78,7 +78,7 @@ struct Struct_1411176b0_elemCur {
     unsigned char _pad_0[0x10];
     int elemBase;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* codeData;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411176b0_elemCur) == 0x20, "Struct_1411176b0_elemCur layout");
 }
@@ -96,14 +96,14 @@ namespace {
 // Struct_1411176b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411176b0_a1 {
     void* tree;                        // 00  src: GUESS (low)
-    Struct_1411176b0_a1_unk08* unk08;   // 08
-    unsigned char unk10[0x4];           // 10
-    int unk14;                          // 14
+    Struct_1411176b0_a1_unk08* chunkInfo;   // 08  src: GUESS (medium)
+    unsigned char splitterParams[0x4];           // 10  src: GUESS (low)
+    int extraCount;                          // 14  src: GUESS (low)
     unsigned char _pad_18[0xC];
-    char unk24;  // 24
+    char useFixedBufferSize;  // 24  src: GUESS (low)
     unsigned char _pad_25[0x3];
-    unsigned char unk28[0x18];          // 28
-    unsigned char unk40[0x1];           // 40 only its address is used: extent unknown
+    unsigned char costSetup[0x18];          // 28  src: GUESS (medium)
+    unsigned char assemblerParams[0x1];           // 40 only its address is used: extent unknown  src: GUESS (low)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_1411176b0_a1) == 0x48, "Struct_1411176b0_a1 layout");
@@ -113,8 +113,8 @@ namespace {
 struct Struct_1411176b0_ciCur {
     unsigned int size;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x14];
-    void* unk18;                        // 18
-    int unk20;                          // 20
+    void* chunks;                        // 18  src: GUESS (medium)
+    int chunkCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* unk28;  // 28
 };
@@ -200,19 +200,19 @@ unsigned int hkpMoppCompiler::calculateRequiredBufferSize(void* arg /* src: GUES
 hkpMoppCode* hkpMoppCompiler::compile(void* source /* src: GUESS (low) */, char* buffer /* src: GUESS (low) */, int bufferSize /* src: GUESS (low) */) {
     SKD_FN(1411176b0);
     Struct_1411176b0_a1* self = (Struct_1411176b0_a1*)this;
-    int count = self->unk14 + (*(int (**)(void*))(*(char**)source + 0x20))(source);
+    int count = self->extraCount + (*(int (**)(void*))(*(char**)source + 0x20))(source);
 
     char codeGen[48];
     hkpMoppCodeGenerator_ctor(codeGen, 12 * count);
 
     void* costFunc[5];
-    hkpMoppCostFunction_ctor((char*)costFunc, (char*)&self->unk28);
+    hkpMoppCostFunction_ctor((char*)costFunc, (char*)&self->costSetup);
 
     Assembler assembler;
-    hkpMoppDefaultAssembler_ctor(&assembler, &self->unk40, codeGen, source);
+    hkpMoppDefaultAssembler_ctor(&assembler, &self->assemblerParams, codeGen, source);
 
     char* vtableA2 = *(char**)source;
-    assembler.chunkInfo = self->unk08;
+    assembler.chunkInfo = self->chunkInfo;
     unsigned int chunkCount = (*(unsigned int (**)(Assembler*))(assembler.vftable)->unk18)(&assembler);
     Opaque_1411176b0_arg2* chunkData = (Opaque_1411176b0_arg2*)(*(void* (**)(Assembler*))(assembler.vftable)->unk20)(&assembler);
     (*(void (**)(void*, void*, unsigned int))(vtableA2 + 0x18))(source, chunkData, chunkCount);
@@ -227,7 +227,7 @@ hkpMoppCode* hkpMoppCompiler::compile(void* source /* src: GUESS (low) */, char*
     }
 
     s64 origCount = count;
-    if (self->unk24 != 0)
+    if (self->useFixedBufferSize != 0)
         count = 0x1000;
 
     BufferTriplet triplet;
@@ -240,7 +240,7 @@ hkpMoppCode* hkpMoppCompiler::compile(void* source /* src: GUESS (low) */, char*
 
     void* splitter[22];
     hkpMoppDefaultSplitter_ctor(splitter);
-    Opaque_1411176b0_tree* tree = (Opaque_1411176b0_tree*)hkpMoppDefaultSplitter_buildTree(splitter, source, costFunc, &assembler, &self->unk10, (void**)&triplet);
+    Opaque_1411176b0_tree* tree = (Opaque_1411176b0_tree*)hkpMoppDefaultSplitter_buildTree(splitter, source, costFunc, &assembler, &self->splitterParams, (void**)&triplet);
     hkBaseObject_dtor_29550(splitter);
 
     if (buf != buffer) {
@@ -250,7 +250,7 @@ hkpMoppCode* hkpMoppCompiler::compile(void* source /* src: GUESS (low) */, char*
 
     hkpMoppCode* result;
     if (tree) {
-        Struct_1411176b0_ciCur* ci = (Struct_1411176b0_ciCur*)self->unk08;
+        Struct_1411176b0_ciCur* ci = (Struct_1411176b0_ciCur*)self->chunkInfo;
         self->tree = tree;
         hkpMoppCode* moppCode;
         if (ci) {
@@ -259,62 +259,62 @@ hkpMoppCode* hkpMoppCompiler::compile(void* source /* src: GUESS (low) */, char*
             offsets.size = 0;
             offsets.data = nullptr;
 
-            int numChunksPlus1 = ci->unk20 + 1;
+            int numChunksPlus1 = ci->chunkCount + 1;
             if (numChunksPlus1 > 0) {
                 hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &offsets, numChunksPlus1, 4);
             }
             offsets.size = numChunksPlus1;
             *(int*)offsets.data = 0;
 
-            Struct_1411176b0_ciCur* ci2 = (Struct_1411176b0_ciCur*)self->unk08;
-            if (ci2->unk20 > 0) {
+            Struct_1411176b0_ciCur* ci2 = (Struct_1411176b0_ciCur*)self->chunkInfo;
+            if (ci2->chunkCount > 0) {
                 int i = 0;
                 intptr_t idx = 0;
                 intptr_t byteOff = 0;
                 do {
-                    Struct_1411176b0_ciCur* ciCur = (Struct_1411176b0_ciCur*)self->unk08;
+                    Struct_1411176b0_ciCur* ciCur = (Struct_1411176b0_ciCur*)self->chunkInfo;
                     unsigned int sz;
                     if (ciCur->unk28 != nullptr) {
                         sz = ciCur->size;
                     } else {
-                        char* arr = (char*)ciCur->unk18;
+                        char* arr = (char*)ciCur->chunks;
                         Struct_1411176b0_elem* elem = (Struct_1411176b0_elem*)*(char**)(arr + byteOff);
-                        sz = (elem->unk14 + 0xF) & 0xFFFFFFF0u;
+                        sz = (elem->codeSize + 0xF) & 0xFFFFFFF0u;
                     }
                     ++i;
                     byteOff += 0x10;
                     int* data = (int*)offsets.data;
                     data[idx + 1] = data[idx] + sz;
                     ++idx;
-                } while (i < self->unk08->unk20);
+                } while (i < self->chunkInfo->unk20);
             }
 
-            Struct_1411176b0_ciCur* ci3 = (Struct_1411176b0_ciCur*)self->unk08;
+            Struct_1411176b0_ciCur* ci3 = (Struct_1411176b0_ciCur*)self->chunkInfo;
             int i = 0;
-            if (ci3->unk20 > 0) {
+            if (ci3->chunkCount > 0) {
                 intptr_t byteOff = 0;
                 do {
-                    char* arr = self->unk08->unk18;
+                    char* arr = self->chunkInfo->unk18;
                     Struct_1411176b0_elem* elem = (Struct_1411176b0_elem*)*(char**)(arr + byteOff);
                     int j = 0;
-                    if (elem->unk28 > 0) {
+                    if (elem->relocationCount > 0) {
                         intptr_t jOff = 0;
                         do {
                             Struct_1411176b0_elemCur* elemCur = (Struct_1411176b0_elemCur*)*(char**)(arr + byteOff);
                             char* subArr = elem->subArr;
                             intptr_t elemBase = elemCur->elemBase;
                             intptr_t subOffset = *(int*)(subArr + jOff);
-                            Opaque_1411176b0_ptr* ptr = (Opaque_1411176b0_ptr*)((char*)elemCur->unk18 + (elemBase - subOffset));
+                            Opaque_1411176b0_ptr* ptr = (Opaque_1411176b0_ptr*)((char*)elemCur->codeData + (elemBase - subOffset));
                             int idx = sub_141117b80((char*)ptr);
                             unsigned int val = ((unsigned int*)offsets.data)[idx];
                             WriteBigEndianUInt32((char*)ptr, val);
                             ++j;
                             jOff += 8;
-                        } while (j < elem->unk28);
+                        } while (j < elem->relocationCount);
                     }
                     ++i;
                     byteOff += 0x10;
-                } while (i < self->unk08->unk20);
+                } while (i < self->chunkInfo->unk20);
             }
 
             int totalSize = ((int*)offsets.data)[offsets.size - 1];
@@ -348,22 +348,22 @@ hkpMoppCode* hkpMoppCompiler::compile(void* source /* src: GUESS (low) */, char*
             }
             codeArr->size = totalSize;
 
-            if (self->unk08->unk20 > 0) {
+            if (self->chunkInfo->unk20 > 0) {
                 intptr_t byteOff = 0;
                 intptr_t idxOff = 0;
                 int k = 0;
                 do {
                     char* copyDst = (char*)codeArr->data + *(int*)((char*)offsets.data + idxOff);
-                    char* elem = *(char**)(self->unk08->unk18 + byteOff);
+                    char* elem = *(char**)(self->chunkInfo->unk18 + byteOff);
                     hkpMoppCode* subCode = (hkpMoppCode*)hkpMoppDefaultCodeGenerator_CreateMoppCode(elem);
                     hkString_memCpy(copyDst, (char*)subCode->data.data, (char*)(uintptr_t)((unsigned int)subCode->data.size));
                     ((PolymorphicObject*)((char*)subCode))->DeletingDtor(1);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
-                    RefObj* ro = *(RefObj**)(self->unk08->unk18 + byteOff);
+                    RefObj* ro = *(RefObj**)(self->chunkInfo->unk18 + byteOff);
                     hkReferencedObject_RemoveReference(ro);
                     idxOff += 4;
                     ++k;
                     byteOff += 0x10;
-                } while (k < self->unk08->unk20);
+                } while (k < self->chunkInfo->unk20);
             }
 
             int capFlags = offsets.capAndFlags;

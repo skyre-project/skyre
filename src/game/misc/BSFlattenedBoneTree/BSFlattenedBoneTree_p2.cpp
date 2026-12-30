@@ -30,7 +30,7 @@ namespace {
 // Struct_140ef4f50_entries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ef4f50_entries {
     unsigned char _pad_0[0x70];
-    char* unk70;  // 70
+    char* linkedNode;  // 70  src: GUESS (medium)
 };
 }
 
@@ -104,14 +104,14 @@ namespace {
 // Struct_140ef4f50_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef4f50_entry {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x10];          // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk44[0x10];          // 44  src: SHAPE (embedded object: address only)
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
+    unsigned char worldRotation[0x10];          // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char worldRotationMiddle[0x10];          // 44  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int worldRotationLast;                 // 54  src: GUESS (medium)
+    unsigned int worldX;                 // 58  src: GUESS (low)
+    unsigned int worldY;                 // 5C  src: GUESS (low)
+    unsigned int worldZ;                 // 60  src: GUESS (low)
     float scale;                        // 64  src: GUESS (low)
-    unsigned short unk68;               // 68
+    unsigned short parentIndex;               // 68  src: GUESS (medium)
     unsigned char _pad_6A[0x6];
 };
 static_assert(sizeof(Struct_140ef4f50_entry) == 0x70, "Struct_140ef4f50_entry layout");
@@ -239,12 +239,12 @@ static_assert(sizeof(Struct_140ef4e10_source) == 0x30, "Struct_140ef4e10_source 
 namespace {
 // Struct_140ef4f50_computed: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef4f50_computed {
-    unsigned char unk00[0x10];          // 00
-    unsigned char unk10[0x10];          // 10
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned char rotation[0x10];          // 00  src: GUESS (medium)
+    unsigned char rotationMiddle[0x10];          // 10  src: GUESS (medium)
+    unsigned int rotationLast;                 // 20  src: GUESS (medium)
+    unsigned int x;                 // 24  src: GUESS (medium)
+    unsigned int y;                 // 28  src: GUESS (medium)
+    unsigned int z;                 // 2C  src: GUESS (medium)
     float scale;                        // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
@@ -254,12 +254,12 @@ namespace {
 // Struct_140ef4f50_linkedNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef4f50_linkedNode {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x10];          // 7C
-    unsigned char unk8C[0x10];          // 8C
-    unsigned int unk9C;                 // 9C
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
+    unsigned char worldRotation[0x10];          // 7C  src: GUESS (medium)
+    unsigned char worldRotationMiddle[0x10];          // 8C  src: GUESS (medium)
+    unsigned int worldRotationLast;                 // 9C  src: GUESS (medium)
+    unsigned int worldX;                 // A0  src: GUESS (low)
+    unsigned int worldY;                 // A4  src: GUESS (low)
+    unsigned int worldZ;                 // A8  src: GUESS (low)
     float scale;                        // AC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef4f50_linkedNode) == 0xB0, "Struct_140ef4f50_linkedNode layout");
@@ -588,20 +588,20 @@ unsigned long long BSFlattenedBoneTree::UpdateBoneArray() {
         long long i = 0;  // src: GUESS (medium) byte offset of current entry
         do {
             char* entries = (char*)this->boneEntries;  // src: GUESS (medium) bone entry array base
-            Struct_140ef4f50_linkedNode* linkedNode = (Struct_140ef4f50_linkedNode*)((Struct_140ef4f50_entries*)((char*)entries + i))->unk70;  // src: GUESS (medium) linked node transform source
+            Struct_140ef4f50_linkedNode* linkedNode = (Struct_140ef4f50_linkedNode*)((Struct_140ef4f50_entries*)((char*)entries + i))->linkedNode;  // src: GUESS (medium) linked node transform source
             Struct_140ef4f50_entry* entry = (Struct_140ef4f50_entry*)(entries + i);  // src: GUESS (high) current bone entry
             float scale;  // src: GUESS (medium) entry scale copied to +0x64
             if (linkedNode) {
-                _mm_storeu_si128((__m128i*)&entry->unk34, _mm_loadu_si128((__m128i*)&linkedNode->unk7C));
-                _mm_storeu_si128((__m128i*)&entry->unk44, _mm_loadu_si128((__m128i*)&linkedNode->unk8C));
-                entry->unk54 = linkedNode->unk9C;
-                entry->unk58 = linkedNode->unkA0;
-                entry->unk5C = linkedNode->unkA4;
-                result = linkedNode->unkA8;
-                entry->unk60 = (unsigned int)result;
+                _mm_storeu_si128((__m128i*)&entry->worldRotation, _mm_loadu_si128((__m128i*)&linkedNode->worldRotation));
+                _mm_storeu_si128((__m128i*)&entry->worldRotationMiddle, _mm_loadu_si128((__m128i*)&linkedNode->worldRotationMiddle));
+                entry->worldRotationLast = linkedNode->worldRotationLast;
+                entry->worldX = linkedNode->worldX;
+                entry->worldY = linkedNode->worldY;
+                result = linkedNode->worldZ;
+                entry->worldZ = (unsigned int)result;
                 scale = linkedNode->scale;
             } else {
-                short parent = entry->unk68;  // src: GUESS (medium) parent entry index, <0 = root
+                short parent = entry->parentIndex;  // src: GUESS (medium) parent entry index, <0 = root
                 char* parentXform;  // src: GUESS (medium) parent transform source (root = this->world)
                 if (parent < 0)
                     parentXform = (char*)&this->world;
@@ -609,13 +609,13 @@ unsigned long long BSFlattenedBoneTree::UpdateBoneArray() {
                     parentXform = (char*)&((Struct_BSFlattenedBoneTree_boneEntries_el*)entries)[(long long)parent].unk34;
                 float buf[18];  // src: GUESS (medium) 0x48-byte scratch output of sub_1403059a0
                 Struct_140ef4f50_computed* computed = (Struct_140ef4f50_computed*)NiTransform_times((float*)parentXform, buf, (float*)entry);  // src: GUESS (medium) computed transform
-                _mm_storeu_si128((__m128i*)&entry->unk34, _mm_loadu_si128((__m128i*)&computed->unk00));
-                _mm_storeu_si128((__m128i*)&entry->unk44, _mm_loadu_si128((__m128i*)&computed->unk10));
-                entry->unk54 = computed->unk20;
-                entry->unk58 = computed->unk24;
-                entry->unk5C = computed->unk28;
-                result = computed->unk2C;
-                entry->unk60 = (unsigned int)result;
+                _mm_storeu_si128((__m128i*)&entry->worldRotation, _mm_loadu_si128((__m128i*)&computed->rotation));
+                _mm_storeu_si128((__m128i*)&entry->worldRotationMiddle, _mm_loadu_si128((__m128i*)&computed->rotationMiddle));
+                entry->worldRotationLast = computed->rotationLast;
+                entry->worldX = computed->x;
+                entry->worldY = computed->y;
+                result = computed->z;
+                entry->worldZ = (unsigned int)result;
                 scale = computed->scale;
             }
             i += 0x80;

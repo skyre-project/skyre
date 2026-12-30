@@ -11,21 +11,21 @@ namespace {
 // Struct_14109fab0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109fab0_data {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float frameAxisXOfA;  // 30  src: GUESS (low)
     unsigned char _pad_34[0xC];
-    float unk40;  // 40
+    float frameAxisYOfA;  // 40  src: GUESS (low)
     unsigned char _pad_44[0xC];
-    float unk50;  // 50
+    float frameAxisZOfA;  // 50  src: GUESS (low)
     unsigned char _pad_54[0xC];
-    float unk60;  // 60
+    float pivotA;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0xC];
-    float unk70;  // 70
+    float frameAxisXOfB;  // 70  src: GUESS (low)
     unsigned char _pad_74[0xC];
-    float unk80;  // 80
+    float frameAxisYOfB;  // 80  src: GUESS (low)
     unsigned char _pad_84[0xC];
-    float unk90;  // 90
+    float frameAxisZOfB;  // 90  src: GUESS (low)
     unsigned char _pad_94[0xC];
-    float unkA0;  // A0
+    float pivotB;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109fab0_data) == 0xA4, "Struct_14109fab0_data layout");
 }
@@ -34,21 +34,21 @@ namespace {
 // Struct_14109fab0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109fab0_src {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float frameAxisXOfA;  // 30  src: GUESS (low)
     unsigned char _pad_34[0xC];
-    float unk40;  // 40
+    float frameAxisYOfA;  // 40  src: GUESS (low)
     unsigned char _pad_44[0xC];
-    float unk50;  // 50
+    float frameAxisZOfA;  // 50  src: GUESS (low)
     unsigned char _pad_54[0xC];
-    float unk60;  // 60
+    float pivotA;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0xC];
-    float unk70;  // 70
+    float frameAxisXOfB;  // 70  src: GUESS (low)
     unsigned char _pad_74[0xC];
-    float unk80;  // 80
+    float frameAxisYOfB;  // 80  src: GUESS (low)
     unsigned char _pad_84[0xC];
-    float unk90;  // 90
+    float frameAxisZOfB;  // 90  src: GUESS (low)
     unsigned char _pad_94[0xC];
-    float unkA0;  // A0
+    float pivotB;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109fab0_src) == 0xA4, "Struct_14109fab0_src layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_14109fab0_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109fab0_mem {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memorySize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109fab0_mem) == 0xA, "Struct_14109fab0_mem layout");
 }
@@ -91,24 +91,24 @@ extern "C" void sub_14109fab0(hkHingeConstraintCinfo* self, Struct_14109fab0_dat
     if (!data) {
         void** router = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
         Struct_14109fab0_mem* mem = (Struct_14109fab0_mem*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0xe0);
-        mem->unk08 = 0xe0;
+        mem->memorySize = 0xe0;
         data = (Struct_14109fab0_data*)hkpHingeConstraintData_ctor((char*)mem);
     }
-    _mm_storeu_ps(&data->unk30, _mm_loadu_ps(&src->unk30));
-    _mm_storeu_ps(&data->unk40, _mm_loadu_ps(&src->unk40));
-    _mm_storeu_ps(&data->unk50, _mm_loadu_ps(&src->unk50));
-    _mm_storeu_ps(&data->unk60, _mm_loadu_ps(&src->unk60));
-    _mm_storeu_ps(&data->unk70, _mm_loadu_ps(&src->unk70));
-    _mm_storeu_ps(&data->unk80, _mm_loadu_ps(&src->unk80));
-    _mm_storeu_ps(&data->unk90, _mm_loadu_ps(&src->unk90));
-    __m128 pivotB = _mm_loadu_ps(&src->unkA0);
-    _mm_storeu_ps(&data->unkA0, pivotB);
+    _mm_storeu_ps(&data->frameAxisXOfA, _mm_loadu_ps(&src->frameAxisXOfA));
+    _mm_storeu_ps(&data->frameAxisYOfA, _mm_loadu_ps(&src->frameAxisYOfA));
+    _mm_storeu_ps(&data->frameAxisZOfA, _mm_loadu_ps(&src->frameAxisZOfA));
+    _mm_storeu_ps(&data->pivotA, _mm_loadu_ps(&src->pivotA));
+    _mm_storeu_ps(&data->frameAxisXOfB, _mm_loadu_ps(&src->frameAxisXOfB));
+    _mm_storeu_ps(&data->frameAxisYOfB, _mm_loadu_ps(&src->frameAxisYOfB));
+    _mm_storeu_ps(&data->frameAxisZOfB, _mm_loadu_ps(&src->frameAxisZOfB));
+    __m128 pivotB = _mm_loadu_ps(&src->pivotB);
+    _mm_storeu_ps(&data->pivotB, pivotB);
     float scale = cloneOpts->scale;
     if (scale != 1.0f && data) {
         __m128 s = _mm_set_ss(scale);
         s = _mm_shuffle_ps(s, s, 0x00);
-        _mm_storeu_ps(&data->unk60, _mm_mul_ps(s, _mm_loadu_ps(&data->unk60)));
-        _mm_storeu_ps(&data->unkA0, _mm_mul_ps(pivotB, s));
+        _mm_storeu_ps(&data->pivotA, _mm_mul_ps(s, _mm_loadu_ps(&data->pivotA)));
+        _mm_storeu_ps(&data->pivotB, _mm_mul_ps(pivotB, s));
     }
     hkConstraintCinfo_CloneData(self, data, cloneOpts);
 }

@@ -27,12 +27,12 @@ namespace {
 // Struct_140e8f500_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e8f500_a1 {
     unsigned char _pad_0[0x238];
-    unsigned long long unk238;  // 238
+    unsigned long long trapezoidCount;  // 238  src: GUESS (low)
     unsigned char _pad_240[0x10];
-    void* unk250;                       // 250
-    unsigned long long unk258;          // 258
+    void* trapezoidPages;                       // 250  src: GUESS (low)
+    unsigned long long vertexIndexCount;          // 258  src: GUESS (low)
     unsigned char _pad_260[0x10];
-    unsigned char unk270[0x28];         // 270  src: SHAPE (embedded object: address only)
+    unsigned char chainNodes[0x28];         // 270  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int count;                // 298  src: GUESS (low)
     unsigned char _pad_29C[0x14];
     unsigned char unk2B0[0x8];  // 2B0  src: SHAPE (embedded object: address only)
@@ -44,7 +44,7 @@ namespace {
 // Struct_140e8f500_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e8f500_p {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int style;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8f500_p) == 0x18, "Struct_140e8f500_p layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140e8f500_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8f500_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* monotone;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8f500_a2) == 0x10, "Struct_140e8f500_a2 layout");
 }
@@ -61,9 +61,9 @@ static_assert(sizeof(Struct_140e8f500_a2) == 0x10, "Struct_140e8f500_a2 layout")
 namespace {
 // Struct_140e8f500_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8f500_ent {
-    unsigned int unk00;  // 00
+    unsigned int vertex;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8f500_ent) == 0x10, "Struct_140e8f500_ent layout");
 }
@@ -71,12 +71,12 @@ static_assert(sizeof(Struct_140e8f500_ent) == 0x10, "Struct_140e8f500_ent layout
 namespace {
 // Struct_140e8f500_v30: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8f500_v30 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    void* headNode;                        // 00  src: GUESS (medium)
+    unsigned int lastIndex;                 // 08  src: GUESS (medium)
+    unsigned int prevIndex;                 // 0C  src: GUESS (medium)
+    unsigned int secondPrevIndex;                 // 10  src: GUESS (medium)
     unsigned int style;                 // 14  src: GUESS (low)
-    void* unk18;                        // 18
+    void* pendingTrapezoid;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e8f500_v30) == 0x20, "Struct_140e8f500_v30 layout");
 }
@@ -85,11 +85,11 @@ namespace {
 // Struct_140e8f500_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8f500_v8 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int style;                 // 04  src: GUESS (medium)
     unsigned int currentVertex;                 // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    unsigned int lastVertex;                 // 0C  src: GUESS (medium)
+    unsigned int middleStart;                 // 10  src: GUESS (medium)
+    int middleCount;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8f500_v8) == 0x18, "Struct_140e8f500_v8 layout");
 }
@@ -133,15 +133,15 @@ inline void Link(char* a1, char* node, unsigned v) {
 
 extern "C" long long sub_140e8f500(Struct_140e8f500_a1* self, GTessellator__ScanChainType* chain /* src: GUESS (medium) */, unsigned int targetVertex /* src: GUESS (medium) */) {
     Struct_140e8f500_v30* n0 = (Struct_140e8f500_v30*)(void*)chain->monotone;
-    Struct_140e8f500_v8* unk18 = (Struct_140e8f500_v8*)n0->unk18;
+    Struct_140e8f500_v8* unk18 = (Struct_140e8f500_v8*)n0->pendingTrapezoid;
     unsigned int style = n0->style;
-    n0->unk18 = 0;
+    n0->pendingTrapezoid = 0;
     unsigned int currentVertex = unk18->currentVertex;
-    int unk14 = unk18->unk14;
-    unsigned int unk0C = unk18->unk0C;
-    unsigned int unk10 = unk18->unk10;
+    int unk14 = unk18->middleCount;
+    unsigned int unk0C = unk18->lastVertex;
+    unsigned int unk10 = unk18->middleStart;
     unsigned int nextVertex = *(unsigned int*)KeyAt((char*)self, unk10);
-    unsigned int unk04 = unk18->unk04;
+    unsigned int unk04 = unk18->style;
     char isFirst = 1;
     Struct_140e8f500_a2* monotone = 0;
     Elem e;
@@ -158,37 +158,37 @@ extern "C" long long sub_140e8f500(Struct_140e8f500_a1* self, GTessellator__Scan
                 e.b = 0;
                 e.p = 0;
                 bool skip = false;
-                if (node->unk00) {
-                    ent = (Struct_140e8f500_ent*)ElemAt((char*)self, node->unk08);
-                    if (ent->unk00 == nextVertex) {
+                if (node->headNode) {
+                    ent = (Struct_140e8f500_ent*)ElemAt((char*)self, node->lastIndex);
+                    if (ent->vertex == nextVertex) {
                         skip = true;
                     } else {
                         np = PushElem((char*)self, e);
-                        ent->unk08 = np;
-                        node->unk10 = node->unk0C;
-                        node->unk0C = node->unk08;
+                        ent->next = np;
+                        node->secondPrevIndex = node->prevIndex;
+                        node->prevIndex = node->lastIndex;
                         cnt = self->count;
                     }
                 } else {
                     np = PushElem((char*)self, e);
-                    node->unk00 = np;
-                    *(long long*)&node->unk0C = -1;
+                    node->headNode = np;
+                    *(long long*)&node->prevIndex = -1;
                     cnt = self->count;
                 }
-                if (!skip) node->unk08 = cnt - 1;
+                if (!skip) node->lastIndex = cnt - 1;
                 node = (Struct_140e8f500_v30*)(void*)chain->monotone;
                 if (targetVertex != 0xFFFFFFFFu) {
                     Link((char*)self, (char*)node, targetVertex | 0x40000000u);
                     Link((char*)self, (char*)node, targetVertex & 0xBFFFFFFFu);
                 }
             } else {
-                if (unk04 != style || !monotone->unk08) {
+                if (unk04 != style || !monotone->monotone) {
                     np = GTessellator_startMonotone_92f80((char*)self, style);
-                    monotone->unk08 = np;
+                    monotone->monotone = np;
                     if (currentVertex != 0xFFFFFFFFu) Link((char*)self, np, currentVertex | 0x40000000u);
                     if (nextVertex != 0xFFFFFFFFu) Link((char*)self, np, nextVertex & 0xBFFFFFFFu);
                 }
-                Struct_140e8f500_v30* unk08 = (Struct_140e8f500_v30*)monotone->unk08;
+                Struct_140e8f500_v30* unk08 = (Struct_140e8f500_v30*)monotone->monotone;
                 if (unk14) {
                     if (targetVertex != 0xFFFFFFFFu) {
                         Link((char*)self, (char*)unk08, targetVertex | 0x40000000u);
@@ -199,20 +199,20 @@ extern "C" long long sub_140e8f500(Struct_140e8f500_a1* self, GTessellator__Scan
                     e.a = targetVertex | 0x40000000u;
                     e.b = 0;
                     e.p = 0;
-                    if (!unk08->unk00) {
+                    if (!unk08->headNode) {
                         np = PushElem((char*)self, e);
-                        unk08->unk00 = np;
-                        *(long long*)&unk08->unk0C = -1;
-                        unk08->unk08 = self->count - 1;
+                        unk08->headNode = np;
+                        *(long long*)&unk08->prevIndex = -1;
+                        unk08->lastIndex = self->count - 1;
                         break;
                     }
-                    ent = (Struct_140e8f500_ent*)ElemAt((char*)self, unk08->unk08);
-                    if (ent->unk00 != (targetVertex | 0x40000000u)) {
+                    ent = (Struct_140e8f500_ent*)ElemAt((char*)self, unk08->lastIndex);
+                    if (ent->vertex != (targetVertex | 0x40000000u)) {
                         np = PushElem((char*)self, e);
-                        ent->unk08 = np;
-                        unk08->unk10 = unk08->unk0C;
-                        unk08->unk0C = unk08->unk08;
-                        unk08->unk08 = self->count - 1;
+                        ent->next = np;
+                        unk08->secondPrevIndex = unk08->prevIndex;
+                        unk08->prevIndex = unk08->lastIndex;
+                        unk08->lastIndex = self->count - 1;
                     }
                 }
             }
@@ -227,19 +227,19 @@ extern "C" long long sub_140e8f500(Struct_140e8f500_a1* self, GTessellator__Scan
             nextVertex = *(unsigned int*)KeyAt((char*)self, nxt);
         else
             nextVertex = unk0C;
-        Struct_140e8f500_p* p = (Struct_140e8f500_p*)monotone->unk08;
-        unk04 = p ? p->unk14 : 0;
+        Struct_140e8f500_p* p = (Struct_140e8f500_p*)monotone->monotone;
+        unk04 = p ? p->style : 0;
     }
 
-    unsigned long long n = self->unk238;
-    char* result = ((char**)self->unk250)[(n - 1) >> 4] + 0x1c * ((n - 1) & 0xF);
+    unsigned long long n = self->trapezoidCount;
+    char* result = ((char**)self->trapezoidPages)[(n - 1) >> 4] + 0x1c * ((n - 1) & 0xF);
     if ((char*)unk18 == result) {
-        unsigned long long k = unk18->unk10;
-        if (k < self->unk258) self->unk258 = k;
-        unsigned long long r = self->unk238;
+        unsigned long long k = unk18->middleStart;
+        if (k < self->vertexIndexCount) self->vertexIndexCount = k;
+        unsigned long long r = self->trapezoidCount;
         if (r) {
             --r;
-            self->unk238 = r;
+            self->trapezoidCount = r;
         }
         return r;
     }

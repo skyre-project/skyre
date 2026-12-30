@@ -18,7 +18,7 @@ namespace {
 // Struct_140d86680_old: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d86680_old {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
 };
 }
 
@@ -26,9 +26,9 @@ namespace {
 // Struct_140d86680_t: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d86680_t {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;  // 20
+    unsigned long long key;  // 20  src: GUESS (medium)
 };
 }
 
@@ -37,9 +37,9 @@ namespace {
 struct Struct_140d86680_e {
     unsigned char _pad_0[0x10];
     unsigned long long link;           // 10  src: GUESS (medium)
-    unsigned long long unk18;           // 18
+    unsigned long long homeIndex;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long storedValue;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d86680_e) == 0x30, "Struct_140d86680_e layout");
 }
@@ -47,8 +47,8 @@ static_assert(sizeof(Struct_140d86680_e) == 0x30, "Struct_140d86680_e layout");
 namespace {
 // Struct_140d86680_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d86680_slot {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long storedValue;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d86680_slot) == 0x10, "Struct_140d86680_slot layout");
 }
@@ -103,9 +103,9 @@ extern "C" long long sub_140d86680(unsigned long long* tableRef /* src: GUESS (m
             unsigned long long left = ((unsigned long long*)*tableRef)[1] + 1;
             do {
                 char* old = (char*)*tableRef;
-                if (((Struct_140d86680_old*)((char*)old + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+                if (((Struct_140d86680_old*)((char*)old + off))->nextInChain != 0xFFFFFFFFFFFFFFFEULL) {
                     Struct_140d86680_slot* slot = (Struct_140d86680_slot*)(old + off + 0x20);
-                    GString__DataDesc* sp = (GString__DataDesc*)(slot->unk00 & ~3ULL);
+                    GString__DataDesc* sp = (GString__DataDesc*)(slot->key & ~3ULL);
                     unsigned long long h = GString_BernsteinHashFunctionCIS(&sp->Data[0], *(unsigned long long*)sp & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
                     BSTHashMap_CheckAndGrow_857b0((unsigned long long**)&newTable, heapOwner);
                     unsigned long long b = newTable->unk08 & h;
@@ -116,38 +116,38 @@ extern "C" long long sub_140d86680(unsigned long long* tableRef /* src: GUESS (m
                     if (link == 0xFFFFFFFFFFFFFFFEULL) {
                         e->link = 0xFFFFFFFFFFFFFFFFULL;
                         GStringLH_CopyConstructHelper((unsigned long long*)e + 4, (unsigned long long*)slot);
-                        e->unk28 = slot->unk08;
+                        e->storedValue = slot->storedValue;
                     } else {
                         unsigned long long f = b;
                         do {
                             f = base->unk08 & (f + 1);
                         } while (E((unsigned long long*)base, f)[2] != 0xFFFFFFFFFFFFFFFEULL);
                         Struct_140d86680_e* fe = (Struct_140d86680_e*)E((unsigned long long*)base, f);
-                        if (e->unk18 == b) {
+                        if (e->homeIndex == b) {
                             fe->link = link;
-                            fe->unk18 = e->unk18;
+                            fe->homeIndex = e->homeIndex;
                             GStringLH_CopyConstructHelper((unsigned long long*)fe + 4, (unsigned long long*)e + 4);
-                            fe->unk28 = e->unk28;
+                            fe->storedValue = e->storedValue;
                             GString_assign_fd1f0((unsigned long long*)e + 4, (unsigned long long*)slot);
-                            e->unk28 = slot->unk08;
+                            e->storedValue = slot->storedValue;
                             e->link = f;
                         } else {
-                            unsigned long long* pl = &E((unsigned long long*)base, e->unk18)[2];
+                            unsigned long long* pl = &E((unsigned long long*)base, e->homeIndex)[2];
                             while (*pl != b)
                                 pl = &E((unsigned long long*)base, *pl)[2];
                             fe->link = link;
-                            fe->unk18 = e->unk18;
+                            fe->homeIndex = e->homeIndex;
                             GStringLH_CopyConstructHelper((unsigned long long*)fe + 4, (unsigned long long*)e + 4);
-                            fe->unk28 = e->unk28;
+                            fe->storedValue = e->storedValue;
                             *pl = f;
                             GString_assign_fd1f0((unsigned long long*)e + 4, (unsigned long long*)slot);
-                            e->unk28 = slot->unk08;
+                            e->storedValue = slot->storedValue;
                             e->link = 0xFFFFFFFFFFFFFFFFULL;
                         }
                     }
-                    e->unk18 = b;
-                    releaseKey(slot->unk00);
-                    ((Struct_140d86680_old*)((char*)old + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                    e->homeIndex = b;
+                    releaseKey(slot->key);
+                    ((Struct_140d86680_old*)((char*)old + off))->nextInChain = 0xFFFFFFFFFFFFFFFEULL;
                 }
                 off += 0x20;
                 --left;
@@ -165,9 +165,9 @@ extern "C" long long sub_140d86680(unsigned long long* tableRef /* src: GUESS (m
         unsigned long long left = ((unsigned long long*)result)[1] + 1;
         do {
             char* t = (char*)*tableRef;
-            if (((Struct_140d86680_t*)((char*)t + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
-                releaseKey(((Struct_140d86680_t*)((char*)t + off))->unk20);
-                ((Struct_140d86680_t*)((char*)t + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+            if (((Struct_140d86680_t*)((char*)t + off))->nextInChain != 0xFFFFFFFFFFFFFFFEULL) {
+                releaseKey(((Struct_140d86680_t*)((char*)t + off))->key);
+                ((Struct_140d86680_t*)((char*)t + off))->nextInChain = 0xFFFFFFFFFFFFFFFEULL;
             }
             off += 0x20;
             --left;

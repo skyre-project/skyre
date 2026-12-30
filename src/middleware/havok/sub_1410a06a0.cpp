@@ -8,7 +8,7 @@
 namespace {
 // Struct_1410a06a0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a06a0_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char hit[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x58];
 };
 static_assert(sizeof(Struct_1410a06a0_unk00_el) == 0x60, "Struct_1410a06a0_unk00_el layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_1410a06a0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a06a0_result {
     unsigned char _pad_0[0x18];
-    Struct_1410a06a0_result* unk18;  // 18
+    Struct_1410a06a0_result* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a06a0_result) == 0x20, "Struct_1410a06a0_result layout");
 }
@@ -56,8 +56,8 @@ static_assert(sizeof(Struct_1410a06a0_v3_unk00) == 0x68, "Struct_1410a06a0_v3_un
 namespace {
 // Struct_1410a06a0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410a06a0_v3 {
-    Struct_1410a06a0_v3_unk00* unk00;   // 00
-    int unk08;                          // 08
+    Struct_1410a06a0_v3_unk00* entries;   // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1410a06a0_v3) == 0x10, "Struct_1410a06a0_v3 layout");
@@ -67,13 +67,13 @@ namespace {
 // Struct_1410a06a0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410a06a0_v6 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int hitFraction;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    int unk20;  // 20
+    int shapeKeys;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x1C];
     int unk40;  // 40
     unsigned char _pad_44[0xC];
-    long long unk50;  // 50
+    long long rootBody;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a06a0_v6) == 0x58, "Struct_1410a06a0_v6 layout");
 }
@@ -86,7 +86,7 @@ struct Struct_1410a06a0_v8 {
     int unk14;                          // 14
     int unk18;                          // 18
     int unk1C;                          // 1C
-    unsigned char unk20[0x30];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeKeys[0x30];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* body;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a06a0_v8) == 0x58, "Struct_1410a06a0_v8 layout");
@@ -101,29 +101,29 @@ extern "C" void* sub_1410a06a0(hkpAllRayHitCollector* self, hkpCdBody* body, Str
     Struct_1410a06a0_v3* hits = (Struct_1410a06a0_v3*)&self->hits;
     if (self->hits.size == (self->hits.capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, hits, 0x60);
-    Struct_1410a06a0_v6* unk00 = (Struct_1410a06a0_v6*)((char*)((Struct_1410a06a0_unk00_el*)hits->unk00)[hits->unk08].unk00);
+    Struct_1410a06a0_v6* unk00 = (Struct_1410a06a0_v6*)((char*)((Struct_1410a06a0_unk00_el*)hits->entries)[hits->count].hit);
     if (unk00) {
-        unk00->unk10 = 0x3F800000;
+        unk00->hitFraction = 0x3F800000;
         unk00->unk40 = 0;
         *(long long*)((Struct_1410a06a0_v6_2*)unk00)->unk14 = -1LL;
-        unk00->unk20 = -1;
-        unk00->unk50 = 0;
+        unk00->shapeKeys = -1;
+        unk00->rootBody = 0;
     }
-    long long unk08 = hits->unk08;
-    hits->unk08 = (int)(unk08 + 1);
-    Struct_1410a06a0_v8* hitRec = (Struct_1410a06a0_v8*)((char*)((Struct_1410a06a0_unk00_el*)hits->unk00)[unk08].unk00);
+    long long unk08 = hits->count;
+    hits->count = (int)(unk08 + 1);
+    Struct_1410a06a0_v8* hitRec = (Struct_1410a06a0_v8*)((char*)((Struct_1410a06a0_unk00_el*)hits->entries)[unk08].hit);
     *(__m128i*)hitRec = *(__m128i*)hitInfo;
     hitRec->unk10 = hitInfo->unk10;
     hitRec->unk14 = hitInfo->unk14;
     hitRec->unk18 = hitInfo->unk18;
     hitRec->unk1C = hitInfo->unk1C;
-    hkpRayHitCollector_shapeKeysFromCdBody((char*)&hitRec->unk20, 8, body);
+    hkpRayHitCollector_shapeKeysFromCdBody((char*)&hitRec->shapeKeys, 8, body);
     Struct_1410a06a0_result* result = (Struct_1410a06a0_result*)body->parent;
     if (result) {
         char* unk50;
         do {
             unk50 = (char*)result;
-            result = result->unk18;
+            result = result->parent;
         } while (result);
         hitRec->body = unk50;
     } else {

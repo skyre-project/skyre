@@ -9,7 +9,7 @@ namespace {
 // Struct_14124b240_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14124b240_node {
     unsigned char _pad_0[0x800];
-    unsigned long long unk800;  // 800
+    unsigned long long next;  // 800  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b240_node) == 0x808, "Struct_14124b240_node layout");
 }
@@ -27,13 +27,13 @@ namespace {
 // Struct_14124b240_nodeList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14124b240_nodeList {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long headBlock;           // 08  src: GUESS (medium)
     unsigned long long headSlot;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long reservedBlock;           // 18  src: GUESS (low)
+    unsigned long long pendingHead;           // 20  src: GUESS (medium)
     unsigned long long unk28;           // 28
     unsigned long long nextNode;           // 30  src: GUESS (low)
-    int unk38;                          // 38
+    int count;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14124b240_nodeList) == 0x40, "Struct_14124b240_nodeList layout");
@@ -44,13 +44,13 @@ namespace {
 struct Struct_14124b240_self {
     void* pooledHead;                        // 00  src: GUESS (low)
     void* nodeList;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* firstEntries;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int firstEntryCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* secondEntries;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    int unk38;  // 38
+    int secondEntryCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xC];
     void* ownerRef;  // 48  src: GUESS (low)
 };
@@ -75,14 +75,14 @@ extern "C" void sub_14124b240(Struct_14124b240_self* self_ /* src: GUESS (high) 
     }
     Struct_14124b240_nodeList* nodeList = (Struct_14124b240_nodeList*)self->nodeList;  // src: GUESS (medium) node-list container at +0x8
     if (nodeList) {
-        unsigned long long* headSlot = &nodeList->unk08;  // src: GUESS (medium) sentinel slot of the list
+        unsigned long long* headSlot = &nodeList->headBlock;  // src: GUESS (medium) sentinel slot of the list
         unsigned long long cur;  // src: GUESS (low) node being freed in the counted loop
         unsigned long long node;  // src: GUESS (low) node to free in the drain loop
         unsigned long long nextLink;  // src: GUESS (low) link stored in cur's +0x800 slot
         unsigned long long nextNode;  // src: GUESS (low) link stored in node's +0x800 slot
         Struct_14124b240_nextPending* pending;  // src: GUESS (low) head of the pending-free chain
         unsigned long long nextPending;  // src: GUESS (low) link stored in pending's +0x800 slot
-        if (nodeList->unk38) {
+        if (nodeList->count) {
             do {
                 nodeList->nextNode += 8;
                 cur = *headSlot;
@@ -91,29 +91,29 @@ extern "C" void sub_14124b240(Struct_14124b240_self* self_ /* src: GUESS (high) 
                     node = cur;
                 } else {
                     node = *(unsigned long long*)nextLink;
-                    if (cur == nodeList->unk18) {
+                    if (cur == nodeList->reservedBlock) {
                         nodeList->unk28 = 0;
                         nodeList->nextNode = 0;
                         nodeList->headSlot = (unsigned long long)headSlot;
-                        nodeList->unk18 = 0;
+                        nodeList->reservedBlock = 0;
                     } else {
                         nodeList->nextNode = node;
                     }
                     DeallocateFromScrapHeap(nodeList, (void*)cur);
                     *headSlot = node;
                 }
-            } while ((nodeList->unk38)-- != 1);
+            } while ((nodeList->count)-- != 1);
         } else {
             node = *headSlot;
         }
         if (node) {
             do {
-                nextNode = ((Struct_14124b240_node*)node)->unk800;
-                if (node == nodeList->unk18) {
+                nextNode = ((Struct_14124b240_node*)node)->next;
+                if (node == nodeList->reservedBlock) {
                     nodeList->unk28 = 0;
                     nodeList->nextNode = 0;
                     nodeList->headSlot = (unsigned long long)headSlot;
-                    nodeList->unk18 = 0;
+                    nodeList->reservedBlock = 0;
                 } else {
                     nodeList->nextNode = nextNode;
                 }
@@ -123,15 +123,15 @@ extern "C" void sub_14124b240(Struct_14124b240_self* self_ /* src: GUESS (high) 
             } while (nextNode);
         }
         nodeList->headSlot = (unsigned long long)headSlot;
-        nodeList->unk18 = 0;
+        nodeList->reservedBlock = 0;
         nodeList->unk28 = 0;
         nodeList->nextNode = 0;
-        if (nodeList->unk20) {
+        if (nodeList->pendingHead) {
             do {
-                pending = (Struct_14124b240_nextPending*)nodeList->unk20;
+                pending = (Struct_14124b240_nextPending*)nodeList->pendingHead;
                 nextPending = pending->nextPending;
                 DeallocateFromScrapHeap(nodeList, pending);
-                nodeList->unk20 = nextPending;
+                nodeList->pendingHead = nextPending;
             } while (nextPending);
         }
         ScrapHeapAllocator_Dtor(nodeList);
@@ -141,16 +141,16 @@ extern "C" void sub_14124b240(Struct_14124b240_self* self_ /* src: GUESS (high) 
     if (ownerRef && _InterlockedExchangeAdd((volatile long*)&ownerRef->_refCount, -1) == 1) {
         ownerRef->DeleteThis();
     }
-    if (self->unk28) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk28);  // BSTArrayBase::FreeBuffer
-        self->unk38 = 0;
+    if (self->secondEntries) {
+        BSTArrayHeapAllocator_Deallocate(&self->secondEntries);  // BSTArrayBase::FreeBuffer
+        self->secondEntryCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk38);
-    BSTArrayHeapAllocator_dtor(&self->unk28);
-    if (self->unk10) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk10);  // BSTArrayBase::FreeBuffer
-        self->unk20 = 0;
+    BSTArrayBase_dtor_e0ca0(&self->secondEntryCount);
+    BSTArrayHeapAllocator_dtor(&self->secondEntries);
+    if (self->firstEntries) {
+        BSTArrayHeapAllocator_Deallocate(&self->firstEntries);  // BSTArrayBase::FreeBuffer
+        self->firstEntryCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk20);
-    BSTArrayHeapAllocator_dtor(&self->unk10);
+    BSTArrayBase_dtor_e0ca0(&self->firstEntryCount);
+    BSTArrayHeapAllocator_dtor(&self->firstEntries);
 }

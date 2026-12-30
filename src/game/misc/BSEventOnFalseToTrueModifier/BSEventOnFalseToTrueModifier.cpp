@@ -153,28 +153,28 @@ namespace {
 struct Struct_140bb7d70_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    unsigned long long unk30;  // 30
+    unsigned long long userData;  // 30  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
     unsigned char _pad_38[0x10];
-    unsigned char unk48;  // 48
+    unsigned char enable;  // 48  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
     unsigned char _pad_49[0x7];
-    unsigned char unk50;                // 50
-    unsigned char unk51;                // 51
+    unsigned char isFirstEventEnabled;                // 50  src: GUESS (medium)
+    unsigned char firstVariableToTest;                // 51  src: GUESS (medium)
     unsigned char _pad_52[0x6];
-    unsigned int unk58;  // 58
+    unsigned int firstEventId;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    void* unk60;                        // 60
-    unsigned char unk68;                // 68
-    unsigned char unk69;                // 69
+    void* firstEventPayload;                        // 60  src: GUESS (medium)
+    unsigned char isSecondEventEnabled;                // 68  src: GUESS (medium)
+    unsigned char secondVariableToTest;                // 69  src: GUESS (medium)
     unsigned char _pad_6A[0x6];
-    unsigned int unk70;  // 70
+    unsigned int secondEventId;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
-    void* unk78;                        // 78
-    unsigned char unk80;                // 80
-    unsigned char unk81;                // 81
+    void* secondEventPayload;                        // 78  src: GUESS (medium)
+    unsigned char isThirdEventEnabled;                // 80  src: GUESS (medium)
+    unsigned char thirdVariableToTest;                // 81  src: GUESS (medium)
     unsigned char _pad_82[0x6];
-    unsigned int unk88;  // 88
+    unsigned int thirdEventId;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
-    void* unk90;                        // 90
+    void* thirdEventPayload;                        // 90  src: GUESS (medium)
     unsigned short unk98;               // 98
     unsigned char unk9A;                // 9A
     unsigned char _pad_9B[0x5];
@@ -286,46 +286,46 @@ void* BSEventOnFalseToTrueModifier::Construct_140bb7d70(BSEventOnFalseToTrueModi
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)arToCopy);
     // vtable pointers are set to the base, then the derived type
     self->unk00 = hkbModifier_vftable;
-    self->unk48 = (*(unsigned char*)&arToCopy->enable);
+    self->enable = (*(unsigned char*)&arToCopy->enable);
     self->unk00 = BSEventOnFalseToTrueModifier_vftable;
-    self->unk50 = arToCopy->enableEvent1;
-    self->unk51 = arToCopy->variableToTest1;
-    self->unk58 = arToCopy->eventToSend1Id;
+    self->isFirstEventEnabled = arToCopy->enableEvent1;
+    self->firstVariableToTest = arToCopy->variableToTest1;
+    self->firstEventId = arToCopy->eventToSend1Id;
     // refcounted ptr at 0x60: take a ref on the source, release the old one
-    self->unk60 = 0;
+    self->firstEventPayload = 0;
     srcRef60 = (Opaque_140bb7d70_oldRef60*)arToCopy->eventToSend1Payload;
     if (srcRef60)
         hkReferencedObject_AddReference((hkReferencedObject*)arToCopy->eventToSend1Payload);
-    oldRef60 = (Opaque_140bb7d70_oldRef60*)self->unk60;
+    oldRef60 = (Opaque_140bb7d70_oldRef60*)self->firstEventPayload;
     if (oldRef60)
         hkReferencedObject_RemoveReference((hkReferencedObject*)oldRef60);
-    self->unk60 = srcRef60;
-    self->unk68 = arToCopy->enableEvent2;
-    self->unk69 = arToCopy->variableToTest2;
-    self->unk70 = arToCopy->eventToSend2Id;
+    self->firstEventPayload = srcRef60;
+    self->isSecondEventEnabled = arToCopy->enableEvent2;
+    self->secondVariableToTest = arToCopy->variableToTest2;
+    self->secondEventId = arToCopy->eventToSend2Id;
     // refcounted ptr at 0x78: same add-ref / release pattern
-    self->unk78 = 0;
+    self->secondEventPayload = 0;
     srcRef78 = (Opaque_140bb7d70_oldRef78*)arToCopy->eventToSend2Payload;
     if (srcRef78)
         hkReferencedObject_AddReference((hkReferencedObject*)arToCopy->eventToSend2Payload);
-    oldRef78 = (Opaque_140bb7d70_oldRef78*)self->unk78;
+    oldRef78 = (Opaque_140bb7d70_oldRef78*)self->secondEventPayload;
     if (oldRef78)
         hkReferencedObject_RemoveReference((hkReferencedObject*)oldRef78);
-    self->unk78 = srcRef78;
-    self->unk80 = arToCopy->enableEvent3;
-    self->unk81 = arToCopy->variableToTest3;
-    self->unk88 = arToCopy->eventToSend3Id;
+    self->secondEventPayload = srcRef78;
+    self->isThirdEventEnabled = arToCopy->enableEvent3;
+    self->thirdVariableToTest = arToCopy->variableToTest3;
+    self->thirdEventId = arToCopy->eventToSend3Id;
     // refcounted ptr at 0x90: same add-ref / release pattern
-    self->unk90 = 0;
+    self->thirdEventPayload = 0;
     srcRef90 = (Opaque_140bb7d70_oldRef90*)arToCopy->eventToSend3Payload;
     if (srcRef90)
         hkReferencedObject_AddReference((hkReferencedObject*)srcRef90);
-    oldRef90 = (Opaque_140bb7d70_oldRef90*)self->unk90;
+    oldRef90 = (Opaque_140bb7d70_oldRef90*)self->thirdEventPayload;
     if (oldRef90)
         hkReferencedObject_RemoveReference((hkReferencedObject*)oldRef90);
-    self->unk90 = srcRef90;
+    self->thirdEventPayload = srcRef90;
     // set bit 1 of the 64-bit flags at 0x30, then reset the trailing fields
-    self->unk30 |= 2ULL;
+    self->userData |= 2ULL;
     self->unk98 = 0;
     self->unk9A = 0;
     return self;

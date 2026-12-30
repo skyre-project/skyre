@@ -18,14 +18,14 @@ struct Opaque_141020b60_buf;
 namespace {
 // Struct_141020b60_desc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141020b60_desc {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long width;           // 00  src: GUESS (medium)
+    unsigned long long height;           // 08  src: GUESS (medium)
+    unsigned long long depth;           // 10  src: GUESS (medium)
     unsigned long long elemCount;           // 18  src: GUESS (low)
     unsigned long long outSize;           // 20  src: GUESS (low)
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int miscFlags;                 // 28  src: GUESS (medium)
+    unsigned int format;                 // 2C  src: GUESS (medium)
+    unsigned int dimension;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141020b60_desc) == 0x38, "Struct_141020b60_desc layout");
@@ -116,54 +116,54 @@ int DirectX__ScratchImage::Initialize(void* req__p) {
     Opaque_141020b60_buf* buf;  // src: GUESS (low)
     unsigned long long aux;  // src: GUESS (low)
 
-    if ((unsigned int)(req->unk2C - 1) > 0x62)
+    if ((unsigned int)(req->format - 1) > 0x62)
         return 0x80070057;
     outSize = desc->outSize;
-    shapeKind = req->unk30 - 2;
+    shapeKind = req->dimension - 2;
     if (shapeKind) {
         unsigned int shapeIdx = shapeKind - 1;  // src: GUESS (low)
         unsigned char ok;  // src: GUESS (medium)
         if (shapeIdx) {
             if (shapeIdx != 1)
                 return 0x80070032;
-            if (!desc->unk00)
+            if (!desc->width)
                 return 0x80070057;
-            if (!desc->unk08)
+            if (!desc->height)
                 return 0x80070057;
-            if (!desc->unk10 || desc->elemCount != 1)
+            if (!desc->depth || desc->elemCount != 1)
                 return 0x80070057;
-            ok = DirectX_CalculateMipLevels3D(desc->unk00, desc->unk08, desc->unk10, &outSize);
+            ok = DirectX_CalculateMipLevels3D(desc->width, desc->height, desc->depth, &outSize);
         } else {
-            if (!desc->unk00)
+            if (!desc->width)
                 return 0x80070057;
-            if (!desc->unk08)
+            if (!desc->height)
                 return 0x80070057;
-            if (desc->unk10 != 1)
+            if (desc->depth != 1)
                 return 0x80070057;
             {
                 unsigned long long elemCount = desc->elemCount;  // src: GUESS (low)
                 if (!elemCount)
                     return 0x80070057;
-                if ((req->unk28 & 4) != 0 && elemCount != 6 * (elemCount / 6))
+                if ((req->miscFlags & 4) != 0 && elemCount != 6 * (elemCount / 6))
                     return 0x80070057;
             }
-            ok = DirectX_CalculateMipLevels2D(desc->unk00, desc->unk08, &outSize);
+            ok = DirectX_CalculateMipLevels2D(desc->width, desc->height, &outSize);
         }
         if (!ok)
             return 0x80070057;
-    } else if (!desc->unk00 || desc->unk08 != 1 || desc->unk10 != 1 || !desc->elemCount || !DirectX_CalculateMipLevels2D(desc->unk00, 1, &outSize)) {
+    } else if (!desc->width || desc->height != 1 || desc->depth != 1 || !desc->elemCount || !DirectX_CalculateMipLevels2D(desc->width, 1, &outSize)) {
         return 0x80070057;
     }
 
     DirectX_ScratchImage_Release((MemoryManager*)pool);
-    pool->unk10 = desc->unk00;
-    pool->unk18 = desc->unk08;
-    pool->unk20 = desc->unk10;
+    pool->unk10 = desc->width;
+    pool->unk18 = desc->height;
+    pool->unk20 = desc->depth;
     pool->unk28 = desc->elemCount;
     pool->unk30 = outSize;
-    pool->unk38 = req->unk28 & 4;
-    pool->unk3C = req->unk2C;
-    pool->unk40 = req->unk30;
+    pool->unk38 = req->miscFlags & 4;
+    pool->unk3C = req->format;
+    pool->unk40 = req->dimension;
 
     DirectX_DetermineImageArray(&pool->unk10, 0, &outCount, &outAux);
     count = outCount;

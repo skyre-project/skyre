@@ -24,9 +24,9 @@ namespace {
 // Struct_140ae7b20_trigBase: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ae7b20_trigBase {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int eventId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* payload;  // 10  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140ae7b20_mapObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae7b20_mapObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae7b20_mapObj) == 0x28, "Struct_140ae7b20_mapObj layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140ae7b20_r0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae7b20_r0 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae7b20_r0) == 0x60, "Struct_140ae7b20_r0 layout");
 }
@@ -54,8 +54,8 @@ namespace {
 // Struct_140ae7b20_s1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae7b20_s1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x50];          // 38  src: SHAPE (embedded object: address only)
-    char* unk88;                        // 88
+    unsigned char name[0x50];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* graphData;                        // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae7b20_s1) == 0x90, "Struct_140ae7b20_s1 layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140ae7b20_DAT_1420bce00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae7b20_DAT_1420bce00 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufferFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae7b20_DAT_1420bce00) == 0x28, "Struct_140ae7b20_DAT_1420bce00 layout");
 }
@@ -73,10 +73,10 @@ namespace {
 // Struct_140ae7b20_bundle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae7b20_bundle {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* bindings;                        // 10  src: GUESS (medium)
+    int bindingCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
-    char* unk38;  // 38
+    char* bindingSet;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae7b20_bundle) == 0x40, "Struct_140ae7b20_bundle layout");
 }
@@ -84,10 +84,10 @@ static_assert(sizeof(Struct_140ae7b20_bundle) == 0x40, "Struct_140ae7b20_bundle 
 namespace {
 // Struct_140ae7b20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae7b20_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae7b20_cur) == 0x18, "Struct_140ae7b20_cur layout");
 }
@@ -95,10 +95,10 @@ static_assert(sizeof(Struct_140ae7b20_cur) == 0x18, "Struct_140ae7b20_cur layout
 namespace {
 // Struct_140ae7b20_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae7b20_curEnd {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae7b20_curEnd) == 0x18, "Struct_140ae7b20_curEnd layout");
 }
@@ -109,7 +109,7 @@ struct Struct_140ae7b20_info {
     unsigned char _pad_0[0x10];
     void* binding;                        // 10  src: GUESS (low)
     void* trigBase;                        // 18  src: GUESS (low)
-    int unk20;                          // 20
+    int triggerCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140ae7b20_info) == 0x28, "Struct_140ae7b20_info layout");
@@ -119,9 +119,9 @@ namespace {
 // Struct_140ae7b20_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae7b20_tlsEnd {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae7b20_tlsEnd) == 0x20, "Struct_140ae7b20_tlsEnd layout");
 }
@@ -182,11 +182,11 @@ extern "C" char DAT_1419c09c0[];
 extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbContext* context /* name src: FO4_PDB */) {
     hkbClipGenerator* const self_ = self;
     Struct_140ae7b20_tlsEnd* tlsTimer = (Struct_140ae7b20_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ae7b20_cur* cur = (Struct_140ae7b20_cur*)tlsTimer->unk08;
-    if ((char*)cur < (char*)tlsTimer->unk18) {
-        cur->unk00 = "TthkbClipGenerator::activate";
-        cur->unk08 = __rdtsc();
-        tlsTimer->unk08 = &cur->unk10;
+    Struct_140ae7b20_cur* cur = (Struct_140ae7b20_cur*)tlsTimer->writeCursor;
+    if ((char*)cur < (char*)tlsTimer->bufferEnd) {
+        cur->timerName = "TthkbClipGenerator::activate";
+        cur->timestamp = __rdtsc();
+        tlsTimer->writeCursor = &cur->nextRecord;
     }
 
     if (self_->userData == 0 && IAnimationClipLoaderSingleton_pInstance != nullptr) {
@@ -220,15 +220,15 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
             if (!bundle) {
                 bundle = (Struct_140ae7b20_bundle*)root->setup;
                 if (bundle) {
-                    bundle = (Struct_140ae7b20_bundle*)bundle->unk38;
+                    bundle = (Struct_140ae7b20_bundle*)bundle->bindingSet;
                 }
             }
 
             int idx = *(int16_t*)&self_->animationBindingIndex;
             Struct_140ae7b20_info* info = nullptr;
             hkaAnimationBinding* binding = nullptr;
-            if (idx < bundle->unk18) {
-                char** arr = (char**)bundle->unk10;
+            if (idx < bundle->bindingCount) {
+                char** arr = (char**)bundle->bindings;
                 info = (Struct_140ae7b20_info*)arr[(int16_t)idx];
                 if (info) {
                     binding = (hkaAnimationBinding*)info->binding;
@@ -255,7 +255,7 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
             }
 
             if ((self_->flags & 0x10) == 0) {
-                int numTriggers = info ? info->unk20 : 0;
+                int numTriggers = info ? info->triggerCount : 0;
                 if (numTriggers > 0) {
                     hkbClipTriggerArray* newTrig;
                     if (self_->triggers != nullptr) {
@@ -301,14 +301,14 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
                             char* trigBase = (char*)info->trigBase;
                             float t = *(float*)(trigBase + offset) - self_->cropStartAmountLocalTime;
                             if (t >= 0.0f && t <= dur) {
-                                int64_t evId = ((Struct_140ae7b20_trigBase*)((char*)trigBase + offset))->unk08;
-                                void* payload = ((Struct_140ae7b20_trigBase*)((char*)trigBase + offset))->unk10;
+                                int64_t evId = ((Struct_140ae7b20_trigBase*)((char*)trigBase + offset))->eventId;
+                                void* payload = ((Struct_140ae7b20_trigBase*)((char*)trigBase + offset))->payload;
                                 Struct_140ae7b20_mapObj* mapObj = (Struct_140ae7b20_mapObj*)*(char**)&context->behavior->eventIDMap.unk00;
                                 int mappedId;
                                 if (!mapObj || (int)evId < 0) {
                                     mappedId = evId;
                                 } else {
-                                    mappedId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&mapObj->unk20, (int)evId + 1, 0xFFFFFFFFFFFFFFFFULL);
+                                    mappedId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&mapObj->idMap, (int)evId + 1, 0xFFFFFFFFFFFFFFFFULL);
                                 }
 
                                 if (mappedId == -1) {
@@ -319,11 +319,11 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
                                     sb.m_storage[0] = 0;
 
                                     Struct_140ae7b20_r0* r0 = (Struct_140ae7b20_r0*)context->character;
-                                    Struct_140ae7b20_s1* s1 = (Struct_140ae7b20_s1*)r0->unk58;
+                                    Struct_140ae7b20_s1* s1 = (Struct_140ae7b20_s1*)r0->behaviorGraph;
                                     hkbBehaviorGraphStringData* evNames = nullptr;
                                     int numEv = 0;
                                     if (s1) {
-                                        hkbBehaviorGraphData* s2 = (hkbBehaviorGraphData*)s1->unk88;
+                                        hkbBehaviorGraphData* s2 = (hkbBehaviorGraphData*)s1->graphData;
                                         if (s2) {
                                             evNames = (hkbBehaviorGraphStringData*)(char*)s2->stringData;
                                             if (evNames) {
@@ -355,7 +355,7 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
                                     int capFlags = sb.m_capacityAndFlags;
                                     sb.m_size = 0;
                                     if (capFlags >= 0) {
-                                        (*(void (**)(void**, char*, int))((Struct_140ae7b20_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+                                        (*(void (**)(void**, char*, int))((Struct_140ae7b20_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->bufferFree)(
                                             (void**)(&hkContainerTempAllocator_s_alloc), sb.m_data, capFlags & 0x3FFFFFFF);
                                     }
                                 } else {
@@ -383,10 +383,10 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
             sb.m_storage[0] = 0;
 
             Struct_140ae7b20_r0* r0 = (Struct_140ae7b20_r0*)context->character;
-            Struct_140ae7b20_s1* s1 = (Struct_140ae7b20_s1*)r0->unk58;
+            Struct_140ae7b20_s1* s1 = (Struct_140ae7b20_s1*)r0->behaviorGraph;
             const char* charName = "null";
             if (s1) {
-                charName = (const char*)(*(uintptr_t*)s1->unk38 & ~1ULL);
+                charName = (const char*)(*(uintptr_t*)s1->name & ~1ULL);
             }
 
             hkStringBuf_printf(
@@ -398,7 +398,7 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
             int capFlags = sb.m_capacityAndFlags;
             sb.m_size = 0;
             if (capFlags >= 0) {
-                (*(void (**)(void**, char*, int))((Struct_140ae7b20_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+                (*(void (**)(void**, char*, int))((Struct_140ae7b20_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->bufferFree)(
                     (void**)(&hkContainerTempAllocator_s_alloc), sb.m_data, capFlags & 0x3FFFFFFF);
             }
         }
@@ -429,12 +429,12 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
     }
 
     Struct_140ae7b20_tlsEnd* tlsEnd = (Struct_140ae7b20_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ae7b20_curEnd* curEnd = (Struct_140ae7b20_curEnd*)tlsEnd->unk08;
-    if ((char*)curEnd < (char*)tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
+    Struct_140ae7b20_curEnd* curEnd = (Struct_140ae7b20_curEnd*)tlsEnd->writeCursor;
+    if ((char*)curEnd < (char*)tlsEnd->bufferEnd) {
+        curEnd->timerName = str_Et;
         uint64_t tsc = __rdtsc();
         curEnd->tsc = tsc;
-        tlsEnd->unk08 = &curEnd->unk10;
+        tlsEnd->writeCursor = &curEnd->nextRecord;
         return (void*)tsc;
     }
     return tlsEnd;

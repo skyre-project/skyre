@@ -29,7 +29,7 @@ namespace {
 // Struct_140f8ccf0_rawBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8ccf0_rawBlock {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char links[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8ccf0_rawBlock) == 0x10, "Struct_140f8ccf0_rawBlock layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140f8ccf0_unk18_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8ccf0_unk18_el {
     unsigned char unk00[0x40];          // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8ccf0_unk18_el) == 0x48, "Struct_140f8ccf0_unk18_el layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140f8ccf0_links: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8ccf0_links {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8ccf0_links) == 0x48, "Struct_140f8ccf0_links layout");
 }
@@ -128,7 +128,7 @@ unsigned long long BSTreadTransfInterpolator::CopyMembers(BSTreadTransfInterpola
     char* newData;  // this: GUESS (medium)
     if (rawBlock) {
         rawBlock->count = count;
-        newData = (char*)&rawBlock->unk08;
+        newData = (char*)&rawBlock->links;
         EHVectorConstructorIterator(newData, 0x48, count, BSTreadTransfInterpolator_LinkInfo_ctor, BSFixedString_Release_AtOffset_0x40);
     } else {
         newData = 0;
@@ -136,8 +136,8 @@ unsigned long long BSTreadTransfInterpolator::CopyMembers(BSTreadTransfInterpola
     dst->links = newData;
     if (this->numLinks) {
         do {
-            BSFixedString_assign_b11e0(((Struct_140f8ccf0_unk18_el*)dst->links)[i].unk40,
-                                       (char*)((Struct_140f8ccf0_links*)this->links)->unk40 + 0x48ull * i);
+            BSFixedString_assign_b11e0(((Struct_140f8ccf0_unk18_el*)dst->links)[i].name,
+                                       (char*)((Struct_140f8ccf0_links*)this->links)->name + 0x48ull * i);
             {
                 Struct_140f8ccf0_d* s = (Struct_140f8ccf0_d*)((Struct_140f8ccf0_links_el*)this->links)[i].unk00;
                 Struct_140f8ccf0_d* d = (Struct_140f8ccf0_d*)((Struct_140f8ccf0_unk18_el*)dst->links)[i].unk00;

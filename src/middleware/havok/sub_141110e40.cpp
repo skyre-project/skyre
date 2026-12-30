@@ -10,9 +10,9 @@ namespace {
 // Struct_141110e40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141110e40_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    char* edges;                        // 08  src: GUESS (medium)
+    int edgeCount;                          // 10  src: GUESS (medium)
+    int edgesCapacity;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141110e40_a1) == 0x18, "Struct_141110e40_a1 layout");
 }
@@ -39,16 +39,16 @@ namespace {
 // Struct_141110e40_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141110e40_p {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
-    void* unk18;                        // 18
+    long long triangles;                    // 08  src: GUESS (medium)
+    int triangleCount;                          // 10  src: GUESS (medium)
+    int trianglesCapacity;                          // 14  src: GUESS (medium)
+    void* triangleIndices;                        // 18  src: GUESS (medium)
     int index;                          // 20  src: GUESS (low)
-    int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    char unk30;                         // 30
-    char unk31;                         // 31
+    int indicesCapacity;                          // 24  src: GUESS (medium)
+    int primaryCount;                          // 28  src: GUESS (medium)
+    int secondaryCount;                          // 2C  src: GUESS (medium)
+    char isNonManifold;                         // 30  src: GUESS (low)
+    char hasWindingConflict;                         // 31  src: GUESS (low)
     unsigned char _pad_32[0x6];
 };
 static_assert(sizeof(Struct_141110e40_p) == 0x38, "Struct_141110e40_p layout");
@@ -91,31 +91,31 @@ extern "C" long long sub_141110e40(Struct_141110e40_a1* node /* src: GUESS (medi
     if (p) {
         Struct_141110e40_d* result;
         if (isPrimary)
-            ++p->unk28;
+            ++p->primaryCount;
         else
-            ++p->unk2C;
-        if (p->unk28 > 1 || p->unk2C > 1)
-            p->unk31 = 1;
-        if (p->index == (p->unk24 & 0x3fffffff))
-            Grow(&p->unk18, 4);
+            ++p->secondaryCount;
+        if (p->primaryCount > 1 || p->secondaryCount > 1)
+            p->hasWindingConflict = 1;
+        if (p->index == (p->indicesCapacity & 0x3fffffff))
+            Grow(&p->triangleIndices, 4);
         {
             int idx = p->index;
-            ((int*)p->unk18)[idx] = triangleIndex;
+            ((int*)p->triangleIndices)[idx] = triangleIndex;
             ++p->index;
         }
-        if (p->unk10 == (p->unk14 & 0x3fffffff))
-            Grow(&p->unk08, 0x18);
-        result = (Struct_141110e40_d*)p->unk08;
+        if (p->triangleCount == (p->trianglesCapacity & 0x3fffffff))
+            Grow(&p->triangles, 0x18);
+        result = (Struct_141110e40_d*)p->triangles;
         {
-            Struct_141110e40_d* d = &result[p->unk10];
+            Struct_141110e40_d* d = &result[p->triangleCount];
             if (d) {
                 _mm_storeu_si128((__m128i*)d, _mm_loadu_si128((__m128i*)triangle));
                 d->unk10 = triangle->unk10;
             }
         }
-        ++p->unk10;
+        ++p->triangleCount;
         if (p->index > 2)
-            p->unk30 = 1;
+            p->isNonManifold = 1;
         return (long long)result;
     }
 
@@ -124,14 +124,14 @@ extern "C" long long sub_141110e40(Struct_141110e40_a1* node /* src: GUESS (medi
         ++t.n21;
     else
         ++t.n22;
-    if (node->unk10 == (node->unk14 & 0x3fffffff))
-        Grow(&node->unk08, 0x38);
+    if (node->edgeCount == (node->edgesCapacity & 0x3fffffff))
+        Grow(&node->edges, 0x38);
     {
-        char* c = node->unk08 + 0x38LL * node->unk10;
+        char* c = node->edges + 0x38LL * node->edgeCount;
         if (c)
             hkGeometryUtils_Node_Edge_ctor_10b30(c, &t);
     }
-    ++node->unk10;
+    ++node->edgeCount;
     t.cnt2 = 0;
     if (t.cap2 >= 0)
         FreeMem(t.arr2, 4u * (unsigned int)(t.cap2 & 0x3fffffff));

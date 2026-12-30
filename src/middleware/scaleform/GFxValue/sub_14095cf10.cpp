@@ -6,17 +6,17 @@ namespace {
 // Struct_14095cf10_fr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095cf10_fr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* argInterface;                        // 08  src: GUESS (medium)
+    int argType;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    char* unk18;                        // 18
-    void* unk20;                        // 20
-    unsigned char unk28[0x18];  // +28
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    char* argHandle;                        // 18  src: GUESS (medium)
+    void* responseVtable;                        // 20  src: GUESS (medium)
+    unsigned char args[0x18];  // +28  src: GUESS (low)
+    void* slotInterface;                        // 40  src: GUESS (medium)
+    int slotType;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    void* unk50;                        // 50
-    int unk58;                          // 58
+    void* slotHandle;                        // 50  src: GUESS (medium)
+    int argCount;                          // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_14095cf10_fr) == 0x60, "Struct_14095cf10_fr layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_14095cf10_DAT_143258220: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095cf10_DAT_143258220 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* uiMovie;  // 10  src: GUESS (low) (field of MainMenu)
 };
 static_assert(sizeof(Struct_14095cf10_DAT_143258220) == 0x18, "Struct_14095cf10_DAT_143258220 layout");
 }
@@ -55,27 +55,27 @@ struct ArrGuard {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14095cf10() {
     char fr[0x60];
-    ArrGuard g((char*)&((Struct_14095cf10_fr*)fr)->unk28[0]);
-    ((Struct_14095cf10_fr*)fr)->unk20 = FxResponseArgs_1_vftable;
-    ((Struct_14095cf10_fr*)fr)->unk08 = 0;
-    ((Struct_14095cf10_fr*)fr)->unk10 = 4;
-    ((Struct_14095cf10_fr*)fr)->unk18 = sConfirmContinue;
-    ((Struct_14095cf10_fr*)fr)->unk58 = 2;
-    if (((unsigned)((Struct_14095cf10_fr*)fr)->unk48 >> 6) & 1) {
-        int* payloadRef = (int*)((Struct_14095cf10_fr*)fr)->unk50;
-        GFxValue_ObjectInterface_ObjectRelease(((Struct_14095cf10_fr*)fr)->unk40, (char*)&((Struct_14095cf10_fr*)fr)->unk40, payloadRef);
-        ((Struct_14095cf10_fr*)fr)->unk40 = 0;
+    ArrGuard g((char*)&((Struct_14095cf10_fr*)fr)->args[0]);
+    ((Struct_14095cf10_fr*)fr)->responseVtable = FxResponseArgs_1_vftable;
+    ((Struct_14095cf10_fr*)fr)->argInterface = 0;
+    ((Struct_14095cf10_fr*)fr)->argType = 4;
+    ((Struct_14095cf10_fr*)fr)->argHandle = sConfirmContinue;
+    ((Struct_14095cf10_fr*)fr)->argCount = 2;
+    if (((unsigned)((Struct_14095cf10_fr*)fr)->slotType >> 6) & 1) {
+        int* payloadRef = (int*)((Struct_14095cf10_fr*)fr)->slotHandle;
+        GFxValue_ObjectInterface_ObjectRelease(((Struct_14095cf10_fr*)fr)->slotInterface, (char*)&((Struct_14095cf10_fr*)fr)->slotInterface, payloadRef);
+        ((Struct_14095cf10_fr*)fr)->slotInterface = 0;
     }
-    ((Struct_14095cf10_fr*)fr)->unk48 = ((Struct_14095cf10_fr*)fr)->unk10;
-    ((Struct_14095cf10_fr*)fr)->unk50 = ((Struct_14095cf10_fr*)fr)->unk18;
-    if (((unsigned)((Struct_14095cf10_fr*)fr)->unk10 >> 6) & 1) {
-        ((Struct_14095cf10_fr*)fr)->unk40 = ((Struct_14095cf10_fr*)fr)->unk08;
-        GFxValue_ObjectInterface_ObjectAddRef(((Struct_14095cf10_fr*)fr)->unk08, (char*)&((Struct_14095cf10_fr*)fr)->unk40, (int*)((Struct_14095cf10_fr*)fr)->unk18);  // r8 = value data [rbp+0Fh]
+    ((Struct_14095cf10_fr*)fr)->slotType = ((Struct_14095cf10_fr*)fr)->argType;
+    ((Struct_14095cf10_fr*)fr)->slotHandle = ((Struct_14095cf10_fr*)fr)->argHandle;
+    if (((unsigned)((Struct_14095cf10_fr*)fr)->argType >> 6) & 1) {
+        ((Struct_14095cf10_fr*)fr)->slotInterface = ((Struct_14095cf10_fr*)fr)->argInterface;
+        GFxValue_ObjectInterface_ObjectAddRef(((Struct_14095cf10_fr*)fr)->argInterface, (char*)&((Struct_14095cf10_fr*)fr)->slotInterface, (int*)((Struct_14095cf10_fr*)fr)->argHandle);  // r8 = value data [rbp+0Fh]
     }
-    if (((unsigned)((Struct_14095cf10_fr*)fr)->unk10 >> 6) & 1) {
-        GFxValue_ObjectInterface_ObjectRelease(((Struct_14095cf10_fr*)fr)->unk08, (char*)&((Struct_14095cf10_fr*)fr)->unk08, (int*)((Struct_14095cf10_fr*)fr)->unk18);
+    if (((unsigned)((Struct_14095cf10_fr*)fr)->argType >> 6) & 1) {
+        GFxValue_ObjectInterface_ObjectRelease(((Struct_14095cf10_fr*)fr)->argInterface, (char*)&((Struct_14095cf10_fr*)fr)->argInterface, (int*)((Struct_14095cf10_fr*)fr)->argHandle);
     }
     void* unusedTag;
     // DAT_143258220 holds the pointer: one load, then +0x10 (retail: mov rax,[DAT_143258220]; mov rcx,[rax+0x10])
-    FxValue_AssignAndInvokeCall(((Struct_14095cf10_DAT_143258220*)pMainMenu_G)->unk10, str_ConfirmContinue, (Provider*)&((Struct_14095cf10_fr*)fr)->unk20, unusedTag);
+    FxValue_AssignAndInvokeCall(((Struct_14095cf10_DAT_143258220*)pMainMenu_G)->uiMovie, str_ConfirmContinue, (Provider*)&((Struct_14095cf10_fr*)fr)->responseVtable, unusedTag);
 }

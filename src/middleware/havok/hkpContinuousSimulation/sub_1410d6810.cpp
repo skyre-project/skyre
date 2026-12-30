@@ -12,8 +12,8 @@
 namespace {
 // Struct_1410d6810_unk00_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410d6810_unk00_el {
-    unsigned char unk00[0x8];           // 00
-    char* unk08;                        // 08
+    unsigned char key[0x8];           // 00  src: GUESS (low)
+    char* entity;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -21,8 +21,8 @@ namespace {
 // Struct_1410d6810_typeOff: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410d6810_typeOff {
     unsigned char _pad_0[0x2760];
-    unsigned int unk2760;               // 2760
-    unsigned char unk2764;              // 2764
+    unsigned int createPredictiveAgents;               // 2760  src: GUESS (medium)
+    unsigned char useSimpleToi;              // 2764  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_1410d6810_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d6810_data {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long island;  // 08  src: GUESS (medium)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_1410d6810_typeOff_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d6810_typeOff_b {
     unsigned char _pad_0[0x2760];
-    unsigned int unk2760;  // 2760
+    unsigned int createPredictiveAgents;  // 2760  src: GUESS (medium)
 };
 }
 
@@ -47,10 +47,10 @@ namespace {
 struct Struct_1410d6810_entry {
     unsigned char _pad_0[0x8];
     long long agent;                    // 08  src: GUESS (low)
-    signed char unk10;                  // 10
+    signed char collisionQualityIndex;                  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long collidableA;           // 18  src: GUESS (medium)
+    unsigned long long collidableB;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d6810_entry) == 0x28, "Struct_1410d6810_entry layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_1410d6810_b0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d6810_b0 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d6810_b0) == 0x21, "Struct_1410d6810_b0 layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_1410d6810_b1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d6810_b1 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d6810_b1) == 0x21, "Struct_1410d6810_b1 layout");
 }
@@ -85,10 +85,10 @@ static_assert(sizeof(Struct_1410d6810_b1) == 0x21, "Struct_1410d6810_b1 layout")
 namespace {
 // Struct_1410d6810_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d6810_cur {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d6810_cur) == 0x18, "Struct_1410d6810_cur layout");
 }
@@ -96,10 +96,10 @@ static_assert(sizeof(Struct_1410d6810_cur) == 0x18, "Struct_1410d6810_cur layout
 namespace {
 // Struct_1410d6810_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d6810_cur2 {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d6810_cur2) == 0x18, "Struct_1410d6810_cur2 layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_1410d6810_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d6810_other {
     unsigned char _pad_0[0x130];
-    unsigned long long unk130;  // 130
+    unsigned long long island;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d6810_other) == 0x138, "Struct_1410d6810_other layout");
 }
@@ -128,9 +128,9 @@ static_assert(sizeof(Struct_1410d6810_a2) == 0x78, "Struct_1410d6810_a2 layout")
 namespace {
 // Struct_1410d6810_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d6810_a3 {
-    void* unk00;  // 00
+    void* slots;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int hashModulus;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d6810_a3) == 0x10, "Struct_1410d6810_a3 layout");
 }
@@ -139,10 +139,10 @@ namespace {
 // Struct_1410d6810_island: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d6810_island {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x110];         // 20  src: SHAPE (embedded object: address only)
-    unsigned long long unk130;          // 130
+    unsigned char collidable[0x110];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long island;          // 130  src: GUESS (medium)
     unsigned char _pad_138[0x28];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x6B];
     float unk1CC;  // 1CC
 };
@@ -152,7 +152,7 @@ static_assert(sizeof(Struct_1410d6810_island) == 0x1D0, "Struct_1410d6810_island
 namespace {
 // Struct_1410d6810_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d6810_list {
-    unsigned long long unk00;           // 00
+    unsigned long long entries;           // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -162,8 +162,8 @@ static_assert(sizeof(Struct_1410d6810_list) == 0x10, "Struct_1410d6810_list layo
 namespace {
 // Struct_1410d6810_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d6810_slot {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entry;           // 00  src: GUESS (medium)
+    unsigned long long island;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d6810_slot) == 0x10, "Struct_1410d6810_slot layout");
 }
@@ -172,9 +172,9 @@ namespace {
 // Struct_1410d6810_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d6810_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d6810_tls) == 0x20, "Struct_1410d6810_tls layout");
 }
@@ -183,9 +183,9 @@ namespace {
 // Struct_1410d6810_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d6810_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d6810_tls2) == 0x20, "Struct_1410d6810_tls2 layout");
 }
@@ -238,17 +238,17 @@ extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* a1, __int64
 
 extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, Struct_1410d6810_a3* map /* src: GUESS (medium) */) {
     Struct_1410d6810_tls* tls = (Struct_1410d6810_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d6810_cur* cur = (Struct_1410d6810_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = "TtRecollide PSI";
+    Struct_1410d6810_cur* cur = (Struct_1410d6810_cur*)tls->writeCursor;
+    if ((uint64_t)cur < tls->bufferEnd) {
+        cur->timerName = "TtRecollide PSI";
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->writeCursor = (uint64_t)&cur->nextRecord;
     }
 
     int idx = 0;
     ++*(uint32_t*)&sim->world->criticalOperationsLockCount;
-    int64_t hashMod = map->unk0C;
+    int64_t hashMod = map->hashModulus;
 
     Map visited;
     visited.m_elem = 0;
@@ -261,7 +261,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
     todo.capacityAndFlags = 0x80000000;
 
     if ((int32_t)hashMod >= 0) {
-        uint64_t* p = (uint64_t*)map->unk00;
+        uint64_t* p = (uint64_t*)map->slots;
         for (int64_t i = 0; i <= hashMod; ++i) {
             if (*p != 0xFFFFFFFFFFFFFFFFULL)
                 break;
@@ -273,28 +273,28 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
     int curIdx = idx;
     if (idx <= (int32_t)hashMod) {
         do {
-            Struct_1410d6810_island* island = (Struct_1410d6810_island*)((Struct_1410d6810_unk00_el*)map->unk00)[curIdx].unk08;
-            Struct_1410d6810_list* list = (Struct_1410d6810_list*)hkpLinkedCollidable_GetCollisionEntriesAddress_03970((char*)&island->unk20);
+            Struct_1410d6810_island* island = (Struct_1410d6810_island*)((Struct_1410d6810_unk00_el*)map->slots)[curIdx].entity;
+            Struct_1410d6810_list* list = (Struct_1410d6810_list*)hkpLinkedCollidable_GetCollisionEntriesAddress_03970((char*)&island->collidable);
             int64_t count = list->count;
             if (count > 0) {
                 int64_t offset = 0;
                 do {
-                    Struct_1410d6810_entry* entry = (Struct_1410d6810_entry*)*(uint64_t*)(offset + list->unk00);
+                    Struct_1410d6810_entry* entry = (Struct_1410d6810_entry*)*(uint64_t*)(offset + list->entries);
                     if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&visited, (uint64_t)entry, 0)) {
-                        int64_t typeOff = (int64_t)entry->unk10 << 6;
+                        int64_t typeOff = (int64_t)entry->collisionQualityIndex << 6;
                         Struct_1410d6810_world* world = (Struct_1410d6810_world*)sim->world;
                         bool zeroTime = (island->unk1CC == 0.0f);
                         uint64_t filter = world->filter;
-                        if (*(uint32_t*)&((Struct_1410d6810_typeOff*)((char*)typeOff + filter))->unk2760 == 0 ||
-                            (*(uint8_t*)&((Struct_1410d6810_typeOff*)((char*)typeOff + filter))->unk2764 != 0 && zeroTime)) {
-                            uint64_t val = island->unk130;
-                            if (island->unk160 == 5) {
-                                Struct_1410d6810_b0* b0 = (Struct_1410d6810_b0*)entry->unk20;
-                                Struct_1410d6810_b1* b1 = (Struct_1410d6810_b1*)entry->unk18;
-                                uint64_t i0 = (uint64_t)b0 + (int8_t)b0->unk20;
-                                uint64_t i1 = (uint64_t)b1 + (int8_t)b1->unk20;
+                        if (*(uint32_t*)&((Struct_1410d6810_typeOff*)((char*)typeOff + filter))->createPredictiveAgents == 0 ||
+                            (*(uint8_t*)&((Struct_1410d6810_typeOff*)((char*)typeOff + filter))->useSimpleToi != 0 && zeroTime)) {
+                            uint64_t val = island->island;
+                            if (island->motionType == 5) {
+                                Struct_1410d6810_b0* b0 = (Struct_1410d6810_b0*)entry->collidableB;
+                                Struct_1410d6810_b1* b1 = (Struct_1410d6810_b1*)entry->collidableA;
+                                uint64_t i0 = (uint64_t)b0 + (int8_t)b0->ownerOffset;
+                                uint64_t i1 = (uint64_t)b1 + (int8_t)b1->ownerOffset;
                                 Struct_1410d6810_other* other = (Struct_1410d6810_other*)((i0 ^ i1) ^ (uint64_t)island);
-                                val = other->unk130;
+                                val = other->island;
                             }
                             hkMapBase_insert_a6a60(&visited, hkContainerHeapAllocator_s_alloc, (uint64_t)entry, 1);
                             int sz = todo.size;
@@ -304,8 +304,8 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
                             }
                             Struct_1410d6810_slot* slot = (Struct_1410d6810_slot*)&todo.data[2 * (int64_t)sz];
                             todo.size = sz + 1;
-                            slot->unk08 = val;
-                            slot->unk00 = (uint64_t)entry;
+                            slot->island = val;
+                            slot->entry = (uint64_t)entry;
                         }
                     }
                     offset += 0x10;
@@ -313,11 +313,11 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
                 } while (count);
             }
             hkReferencedObject_RemoveReference((RefObj*)island);
-            int64_t mod = map->unk0C;
+            int64_t mod = map->hashModulus;
             int nextIdx = curIdx + 1;
             if (nextIdx <= (int32_t)mod) {
                 int64_t j = nextIdx;
-                uint64_t* p = (uint64_t*)&((Struct_1410d6810_unk00_el*)map->unk00)[nextIdx];
+                uint64_t* p = (uint64_t*)&((Struct_1410d6810_unk00_el*)map->slots)[nextIdx];
                 do {
                     if (*p != 0xFFFFFFFFFFFFFFFFULL)
                         break;
@@ -338,15 +338,15 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
         do {
             Struct_1410d6810_entry* entry = (Struct_1410d6810_entry*)*(uint64_t*)((char*)todo.data + off);
             CdBodyPairBuffer buf;
-            buf.unk08 = *(uint64_t*)&((Struct_1410d6810_data*)((char*)todo.data + off))->unk08;
+            buf.unk08 = *(uint64_t*)&((Struct_1410d6810_data*)((char*)todo.data + off))->island;
             uint64_t base = (unsigned long long)input->dispatcher;
             buf.cur = buf.storage;
             buf.unk3050 = 0;
             buf.unk3030 = 0x7F7FFFEE;
             *(unsigned long long*)&input->collisionQualityInfo = base + 0x2790;
             buf.unk3090 = 0;
-            int64_t typeOff = (int64_t)entry->unk10 << 6;
-            input->createPredictiveAgents = *(uint32_t*)&((Struct_1410d6810_typeOff_b*)((char*)typeOff + base))->unk2760;
+            int64_t typeOff = (int64_t)entry->collisionQualityIndex << 6;
+            input->createPredictiveAgents = *(uint32_t*)&((Struct_1410d6810_typeOff_b*)((char*)typeOff + base))->createPredictiveAgents;
             hkAgentNnMachine_ProcessAgent((__m128*)entry, (__int64)input, (__int64)&buf, entry->agent);
             if (hkOutOfMemoryState == 1)
                 break;
@@ -354,8 +354,8 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
                 uint64_t agent = entry->agent;
                 (*(void(__fastcall**)(uint64_t, uint64_t, uint64_t, __int64, CdBodyPairBuffer*))(*(uint64_t*)agent + 0x30))(
                     agent,
-                    entry->unk18,
-                    entry->unk20,
+                    entry->collidableA,
+                    entry->collidableB,
                     (__int64)input,
                     &buf);
             }
@@ -373,12 +373,12 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
     }
 
     Struct_1410d6810_tls2* tls2 = (Struct_1410d6810_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d6810_cur2* cur2 = (Struct_1410d6810_cur2*)tls2->unk08;
-    if ((uint64_t)cur2 < tls2->unk18) {
-        cur2->unk00 = str_Et;
+    Struct_1410d6810_cur2* cur2 = (Struct_1410d6810_cur2*)tls2->writeCursor;
+    if ((uint64_t)cur2 < tls2->bufferEnd) {
+        cur2->timerName = str_Et;
         uint64_t tsc = __rdtsc();
         cur2->tsc = tsc;
-        tls2->unk08 = (uint64_t)&cur2->unk10;
+        tls2->writeCursor = (uint64_t)&cur2->nextRecord;
     }
 
     int cap = todo.capacityAndFlags;

@@ -18,8 +18,8 @@ namespace {
 // Struct_140e29810_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e29810_unk38 {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    void* unk38;                        // 38
+    char* pathAllocator;                        // 30  src: GUESS (medium)
+    void* heap;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e29810_unk38) == 0x40, "Struct_140e29810_unk38 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140e29810_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e29810_ctx {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e29810_ctx) == 0x50, "Struct_140e29810_ctx layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140e29810_buf_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e29810_buf_2 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char packedSize[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e29810_buf_2) == 0x8, "Struct_140e29810_buf_2 layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140e29810_strm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e29810_strm {
     unsigned char _pad_0[0x29];
-    unsigned char unk29;  // 29
+    unsigned char unusedBits;  // 29  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e29810_strm) == 0x2A, "Struct_140e29810_strm layout");
 }
@@ -65,9 +65,9 @@ namespace {
 // Struct_140e29810_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e29810_e {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short lineWidth;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x12];
-    float unk1C;  // 1C
+    float miterLimit;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e29810_e) == 0x20, "Struct_140e29810_e layout");
 }
@@ -75,7 +75,7 @@ static_assert(sizeof(Struct_140e29810_e) == 0x20, "Struct_140e29810_e layout");
 namespace {
 // Struct_140e29810_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e29810_buf {
-    unsigned int unk00;                 // 00
+    unsigned int recordHeader;                 // 00  src: GUESS (low)
     unsigned short unk04;               // 04
     unsigned char _pad_6[0x2];
 };
@@ -85,8 +85,8 @@ static_assert(sizeof(Struct_140e29810_buf) == 0x8, "Struct_140e29810_buf layout"
 namespace {
 // Struct_140e29810_fills: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e29810_fills {
-    char* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    char* styles;                        // 00  src: GUESS (medium)
+    unsigned long long styleCount;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e29810_fills) == 0x10, "Struct_140e29810_fills layout");
 }
@@ -97,12 +97,12 @@ struct Struct_140e29810_parent {
     unsigned char _pad_0[0x10];
     void* file;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x11];
-    unsigned char unk29;  // 29
+    unsigned char unusedBits;  // 29  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
-    unsigned long long unk30;  // 30
+    unsigned long long fileName;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x14];
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
+    unsigned int bufferPos;                 // 4C  src: GUESS (medium)
+    unsigned int bufferDataSize;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140e29810_parent) == 0x58, "Struct_140e29810_parent layout");
@@ -112,8 +112,8 @@ namespace {
 // Struct_140e29810_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e29810_self {
     Struct_140e29810_unk00* unk00;      // 00
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk38;                // 38
+    unsigned char bounds[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char shapeFlags;                // 38  src: GUESS (medium)
     unsigned char _pad_39[0x7];
     void* buffer;  // 40  src: GUESS (low)
 };
@@ -146,28 +146,28 @@ inline double sc(int v, float s) { return (float)v * s; }
 
 extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx, int tag, int len, char withStyles, Struct_140e29810_fills* fills, Struct_140e279d0* lines,
                               char* heap) {
-    if (!heap) heap = ((Struct_140e29810_unk38*)ctx->unk38)->unk30;
+    if (!heap) heap = ((Struct_140e29810_unk38*)ctx->unk38)->pathAllocator;
     Struct_140e29810_parent* parent = (Struct_140e29810_parent*)ctx->unk3E8;
-    if (!parent) parent = (Struct_140e29810_parent*)((Struct_140e29810_ctx*)ctx)->unk48;
+    if (!parent) parent = (Struct_140e29810_parent*)((Struct_140e29810_ctx*)ctx)->stream;
 
     int consumed = 0;
     if (withStyles) {
         int start = tell((char*)parent);
-        self->unk38 |= 0x10;
-        GFxStream_ReadRect((char*)parent, (float*)&self->unk08);
+        self->shapeFlags |= 0x10;
+        GFxStream_ReadRect((char*)parent, (float*)&self->bounds);
         if (((unsigned)(tag - 0x4b) & ~8u) != 0) {
-            (*(void (**)(char*, void*))(self->unk00)->unk10)((char*)self, &self->unk08);
+            (*(void (**)(char*, void*))(self->unk00)->unk10)((char*)self, &self->bounds);
         } else {  // DefineShape4 / DefineFont3 style: an edge-bounds RECT and a flags byte follow
             alignas(16) float r[4] = {0, 0, 0, 0};
             GFxStream_ReadRect((char*)parent, r);
             (*(void (**)(char*, void*))(self->unk00)->unk10)((char*)self, r);
-            unsigned p = parent->unk4C;
-            parent->unk29 = 0;
-            if ((int)(parent->unk50 - p) < 1) {
+            unsigned p = parent->bufferPos;
+            parent->unusedBits = 0;
+            if ((int)(parent->bufferDataSize - p) < 1) {
                 GFxStream_PopulateBuffer1((char*)parent);
-                p = parent->unk4C;
+                p = parent->bufferPos;
             }
-            parent->unk4C = p + 1;
+            parent->bufferPos = p + 1;
         }
         GFx_ReadFillStyles((char*)fills, ctx, tag);
         GFx_ReadLineStyles(lines, ctx, tag);
@@ -179,7 +179,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
     unsigned char hdr = tag > 2 ? 4 : 0;
     unsigned total = shapeLen + 1;
     if (withStyles) {
-        if (fills && fills->unk08) {
+        if (fills && fills->styleCount) {
             hdr |= 1;
             total += 2;
         }
@@ -196,9 +196,9 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
     hdr |= (unsigned char)(((lenBytes - 1) & 3) << 3);
     Struct_140e29810_buf* buf = (Struct_140e29810_buf*)GFxPathAllocator_AllocMemoryBlock(heap, total, total);
     ((unsigned char*)buf)[0] = hdr;
-    char* data = (char*)((Struct_140e29810_buf_2*)buf)->unk01 + lenBytes;
+    char* data = (char*)((Struct_140e29810_buf_2*)buf)->packedSize + lenBytes;
     if (hdr & 1) {
-        unsigned long long c = fills->unk08;
+        unsigned long long c = fills->styleCount;
         data[0] = c;
         data[1] = (c >> 8) & 0x7f;
         data += 2;
@@ -209,20 +209,20 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
         data[1] = (c >> 8) & 0x7f;
         data += 2;
     }
-    parent->unk29 = 0;
+    parent->unusedBits = 0;
     GFxStream_ReadToBuffer((char*)parent, data, shapeLen);
 
     float scale = 1.0f;
     if (tag == 0x4b) {
         scale = 0.05f;
-        self->unk38 |= 2;
+        self->shapeFlags |= 2;
     }
     void* file = parent->file;
-    void* heap38 = ((Struct_140e29810_unk38*)ctx->unk38)->unk38;
+    void* heap38 = ((Struct_140e29810_unk38*)ctx->unk38)->heap;
     void* handle = GFxStream_GetPLog((char*)parent);
     alignas(16) char strm[0x270];  // nested GFx stream over the copied records (one stack object)
     GFxStream_ctor_77e70(strm, data, shapeLen, heap38, handle, file);
-    ((Struct_140e29810_strm*)strm)->unk29 = 0;
+    ((Struct_140e29810_strm*)strm)->unusedBits = 0;
     ctx->unk3E8 = strm;
 
     int fillBits = GFxStream_ReadUInt(strm, 4);
@@ -291,7 +291,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
                     ++paths;
                 }
                 edges = 0;
-                fillBase = fills ? (int)fills->unk08 : 0;
+                fillBase = fills ? (int)fills->styleCount : 0;
                 lineBase = lines ? (int)lines->unk08 : 0;
                 int fEnd = GFx_ReadFillStyles((char*)fills, ctx, tag);
                 int fPos = tell(strm);
@@ -396,37 +396,37 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
         for (unsigned i = 0, sh = 0; i < cb; ++i, sh += 8) *q++ = paths >> sh;
         if (total > newTotal) GFxPathAllocator_ReallocLastBlock(heap, (long long)buf, total, newTotal);
         ((unsigned char*)buf)[0] |= bits;
-        unsigned char* h = ((Struct_140e29810_buf_2*)buf)->unk01;
+        unsigned char* h = ((Struct_140e29810_buf_2*)buf)->packedSize;
         for (unsigned i = 0, sh = 0; i < lenBytes; ++i, sh += 8) *h++ = newTotal >> sh;
     } else {
         GFxLogBase_GFxStream_LogWarning(strm, (long long)"Error: Corrupted shape detected in file %s\n",
-                                        (parent->unk30 & ~3ull) + 0xc);
-        buf->unk00 = 0;
+                                        (parent->fileName & ~3ull) + 0xc);
+        buf->recordHeader = 0;
         buf->unk04 = 0;
         if (total > 6) GFxPathAllocator_ReallocLastBlock(heap, (long long)buf, total, 6);
     }
 
     self->buffer = buf;
     ctx->unk3E8 = nullptr;
-    unsigned char fl = self->unk38 & 0xfe;
-    self->unk38 = fl;
+    unsigned char fl = self->shapeFlags & 0xfe;
+    self->shapeFlags = fl;
     if (fills) {
-        unsigned long long n = fills->unk08;
-        const char* e = fills->unk00;
+        unsigned long long n = fills->styleCount;
+        const char* e = fills->styles;
         for (unsigned long long i = 0; i < n; ++i, e += 0x38) {
             if (*e) {
-                self->unk38 = fl | 1;
+                self->shapeFlags = fl | 1;
                 break;
             }
         }
     }
-    if (self->unk38 & 0x40) {  // track the widest line style
+    if (self->shapeFlags & 0x40) {  // track the widest line style
         float mw = 1.0f;
         if (lines) {
             unsigned long long n = lines->unk08;
             const Struct_140e29810_e* e = (Struct_140e29810_e*)lines->unk00;
             for (unsigned long long i = 0; i < n; ++i, ++e) {
-                float v = (e->unk1C * 0.1f) * (float)e->unk08;
+                float v = (e->miterLimit * 0.1f) * (float)e->lineWidth;
                 mw = mw > v ? mw : v;
             }
         }

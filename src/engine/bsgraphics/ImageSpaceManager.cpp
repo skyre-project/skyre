@@ -751,7 +751,7 @@ namespace {
 // Struct_1414ed370_embedded: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ed370_embedded {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* elements;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ed370_embedded) == 0x10, "Struct_1414ed370_embedded layout");
 }
@@ -762,8 +762,8 @@ struct Struct_1414ed370_base {
     void* unk08;                        // 08
     void* unk10;                        // 10
     void* unk18;                        // 18
-    unsigned char unk20[0x10];          // 20
-    unsigned int unk30;                 // 30
+    unsigned char effects[0x10];          // 20  src: GUESS (medium)
+    unsigned int effectCapacity;                 // 30  src: GUESS (low)
     unsigned int unk34;                 // 34
     unsigned char unk38;                // 38
     unsigned char _pad_39[0x7];
@@ -785,7 +785,7 @@ struct Struct_1414ed370_base {
     void* unkB0;                        // B0
     void* unkB8;                        // B8
     void* unkC0;                        // C0
-    unsigned char unkC8[0x148];         // C8
+    unsigned char baseData[0x148];         // C8  src: GUESS (medium)
     unsigned short unk210;              // 210
     unsigned char _pad_212[0x6];
     void* unk218;  // 218
@@ -1392,11 +1392,11 @@ void* ImageSpaceManager::Construct_1414ed370() {
         base->unk10 = 0;
         base->unk18 = 0;
         // embedded array object at +0x20, vtable swapped after its slots are set up
-        Struct_1414ed370_embedded* embedded = (Struct_1414ed370_embedded*)&base->unk20;  // src: GUESS (medium)
+        Struct_1414ed370_embedded* embedded = (Struct_1414ed370_embedded*)&base->effects;  // src: GUESS (medium)
         embedded->unk00 = vtbl_141b32938;
-        base->unk30 = 0x9F;
+        base->effectCapacity = 0x9F;
         base->unk34 = 0x10000;
-        embedded->unk08 = crt_NiMalloc(0x4F8);
+        embedded->elements = crt_NiMalloc(0x4F8);
         embedded->unk00 = vtbl_141b32948;
         base->unk38 = 0;
         base->unk40 = 0xFFFFFFFFu;
@@ -1414,7 +1414,7 @@ void* ImageSpaceManager::Construct_1414ed370() {
         base->unkB0 = 0;
         base->unkB8 = 0;
         base->unkC0 = 0;
-        ImageSpaceBaseData_ctor(&base->unkC8);
+        ImageSpaceBaseData_ctor(&base->baseData);
         base->unk210 = 1;
         base->unk218 = 0;
         ImageSpaceManager_Initialize(self);  // src: GUESS (low)

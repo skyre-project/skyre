@@ -6,13 +6,13 @@ namespace {
 // Struct_140c9d0a0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9d0a0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int shapeKey;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* motion;                        // 10  src: GUESS (medium)
+    void* parent;                        // 18  src: GUESS (medium)
+    unsigned char secondShape[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* secondMotion;                        // 30  src: GUESS (medium)
+    void* secondParent;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9d0a0_a2) == 0x40, "Struct_140c9d0a0_a2 layout");
 }
@@ -49,11 +49,11 @@ static_assert(sizeof(Struct_140c9d0a0_a1_unk08) == 0x18, "Struct_140c9d0a0_a1_un
 namespace {
 // Struct_140c9d0a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c9d0a0_a1 {
-    Struct_140c9d0a0_a1_unk00* unk00;   // 00
-    Struct_140c9d0a0_a1_unk08* unk08;   // 08
+    Struct_140c9d0a0_a1_unk00* bodyA;   // 00  src: GUESS (medium)
+    Struct_140c9d0a0_a1_unk08* bodyB;   // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    Struct_140c9d0a0_a1_unk18* unk18;   // 18
-    void* unk20;                        // 20
+    Struct_140c9d0a0_a1_unk18* input;   // 18  src: GUESS (medium)
+    void* contactManager;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c9d0a0_a1) == 0x28, "Struct_140c9d0a0_a1 layout");
 }
@@ -62,12 +62,12 @@ namespace {
 // Struct_140c9d0a0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c9d0a0_a3 {
     void* outXf;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* bodyB;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* input;                        // 18  src: GUESS (medium)
+    void* contactManager;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char relativeTransform[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9d0a0_a3) == 0x38, "Struct_140c9d0a0_a3 layout");
 }
@@ -78,23 +78,23 @@ extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A,
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c9d0a0(Struct_140c9d0a0_a1* input /* src: GUESS (medium) */, __m128* outXf /* src: GUESS (medium) */, Struct_140c9d0a0_a3* bodiesOut /* src: GUESS (medium) */) {
     __m128* transform = outXf + 4;
-    hkSweptTransformUtil_lerp2((char*)(input->unk00->unk10) + 0x40,
-                               input->unk18->unk60, transform);
-    hkSweptTransformUtil_lerp2((char*)(input->unk08->unk10) + 0x40,
-                               input->unk18->unk60, outXf + 8);
+    hkSweptTransformUtil_lerp2((char*)(input->bodyA->unk10) + 0x40,
+                               input->input->unk60, transform);
+    hkSweptTransformUtil_lerp2((char*)(input->bodyB->unk10) + 0x40,
+                               input->input->unk60, outXf + 8);
     bodiesOut->outXf = outXf;
-    bodiesOut->unk08 = outXf + 2;
-    bodiesOut->unk20 = input->unk20;
-    bodiesOut->unk18 = input->unk18;
-    unsigned unk08 = input->unk00->unk08;
-    *(void**)outXf = *(void**)input->unk00;
-    ((Struct_140c9d0a0_a2*)outXf)->unk08 = unk08;
-    ((Struct_140c9d0a0_a2*)outXf)->unk18 = input->unk00;
-    ((Struct_140c9d0a0_a2*)outXf)->unk10 = transform;
-    void* r9 = ((Struct_140c9d0a0_a2*)outXf)->unk20;
+    bodiesOut->bodyB = outXf + 2;
+    bodiesOut->contactManager = input->contactManager;
+    bodiesOut->input = input->input;
+    unsigned unk08 = input->bodyA->unk08;
+    *(void**)outXf = *(void**)input->bodyA;
+    ((Struct_140c9d0a0_a2*)outXf)->shapeKey = unk08;
+    ((Struct_140c9d0a0_a2*)outXf)->parent = input->bodyA;
+    ((Struct_140c9d0a0_a2*)outXf)->motion = transform;
+    void* r9 = ((Struct_140c9d0a0_a2*)outXf)->secondShape;
     if (r9) {
-        ((Struct_140c9d0a0_a2*)outXf)->unk38 = input->unk08;
-        ((Struct_140c9d0a0_a2*)outXf)->unk30 = outXf + 8;
+        ((Struct_140c9d0a0_a2*)outXf)->secondParent = input->bodyB;
+        ((Struct_140c9d0a0_a2*)outXf)->secondMotion = outXf + 8;
     }
-    hkTransform_setMulInverseMul_a4460((__m128*)&bodiesOut->unk30, transform, outXf + 8);
+    hkTransform_setMulInverseMul_a4460((__m128*)&bodiesOut->relativeTransform, transform, outXf + 8);
 }

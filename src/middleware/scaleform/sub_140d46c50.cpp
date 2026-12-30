@@ -6,7 +6,7 @@ namespace {
 // Struct_140d46c50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d46c50_a1 {
     unsigned char _pad_0[0x2510];
-    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+    unsigned char ActionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMovieRoot)
 };
 static_assert(sizeof(Struct_140d46c50_a1) == 0x2518, "Struct_140d46c50_a1 layout");
 }
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_140d46c50_unk00) == 0x2B8, "Struct_140d46c50_unk00 l
 namespace {
 // Struct_140d46c50_v2_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d46c50_v2_el {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* head;                        // 00  src: GUESS (medium)
+    char* insertPoint;                        // 08  src: GUESS (low)
+    char* tail;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d46c50_v2_el) == 0x18, "Struct_140d46c50_v2_el layout");
 }
@@ -40,7 +40,7 @@ namespace {
 struct Struct_140d46c50_v12 {
     Struct_140d46c50_unk00* unk00;  // 00
     unsigned char _pad_8[0x8E];
-    char unk96;  // 96
+    char characterFlags;  // 96  src: GUESS (low)
     unsigned char _pad_97[0x1];
 };
 static_assert(sizeof(Struct_140d46c50_v12) == 0x98, "Struct_140d46c50_v12 layout");
@@ -49,16 +49,16 @@ static_assert(sizeof(Struct_140d46c50_v12) == 0x98, "Struct_140d46c50_v12 layout
 namespace {
 // Struct_140d46c50_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d46c50_v9 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* next;                        // 00  src: GUESS (medium)
+    int actionType;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    long long unk18;                    // 18
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    long long unk48;                    // 48
-    unsigned char unk50[0x18];          // 50  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    void* target;                        // 10  src: GUESS (medium)
+    long long actionBuffer;                    // 18  src: GUESS (medium)
+    unsigned char eventId[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char function[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long cFunction;                    // 48  src: GUESS (low)
+    unsigned char params[0x18];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int sessionId;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140d46c50_v9) == 0x70, "Struct_140d46c50_v9 layout");
@@ -78,7 +78,7 @@ extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medi
     char* nextEntry;
     Struct_140d46c50_v12* unk10;
 
-    unk2510 = (GFxMovieRoot__ActionQueueType*)&self->unk2510;
+    unk2510 = (GFxMovieRoot__ActionQueueType*)&self->ActionQueue;
     index = 0;
     searchPriority = 0;
     pendingFree = 0;
@@ -94,11 +94,11 @@ extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medi
         if (index < 6) {
             for (;;) {
                 previousEntry = 0;
-                unk00 = (Struct_140d46c50_v9*)((Struct_140d46c50_v2_el*)unk2510)[(long long)index].unk00;
+                unk00 = (Struct_140d46c50_v9*)((Struct_140d46c50_v2_el*)unk2510)[(long long)index].head;
                 if (unk00) {
-                    while (unk00->unk68 != targetId) {
+                    while (unk00->sessionId != targetId) {
                         previousEntry = (char*)unk00;
-                        unk00 = (Struct_140d46c50_v9*)unk00->unk00;
+                        unk00 = (Struct_140d46c50_v9*)unk00->next;
                         if (!unk00)
                             break;
                     }
@@ -108,21 +108,21 @@ extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medi
                 if (++index >= 6)
                     goto LABEL_22;
             }
-            nextEntry = (char*)unk00->unk00;
+            nextEntry = (char*)unk00->next;
             if (previousEntry)
                 *(char**)previousEntry = nextEntry;
             else
-                ((Struct_140d46c50_v2_el*)unk2510)[(long long)index].unk00 = nextEntry;
-            if (!unk00->unk00)
-                ((Struct_140d46c50_v2_el*)unk2510)[(long long)index].unk10 = previousEntry;
+                ((Struct_140d46c50_v2_el*)unk2510)[(long long)index].head = nextEntry;
+            if (!unk00->next)
+                ((Struct_140d46c50_v2_el*)unk2510)[(long long)index].tail = previousEntry;
             result = (char*)(3LL * index);
-            if ((char*)unk00 == ((Struct_140d46c50_v2_el*)unk2510)[(long long)index].unk08) {
-                result = (char*)unk00->unk00;
+            if ((char*)unk00 == ((Struct_140d46c50_v2_el*)unk2510)[(long long)index].insertPoint) {
+                result = (char*)unk00->next;
                 if (!result)
                     result = previousEntry;
-                ((Struct_140d46c50_v2_el*)unk2510)[(long long)index].unk08 = result;
+                ((Struct_140d46c50_v2_el*)unk2510)[(long long)index].insertPoint = result;
             }
-            unk00->unk00 = 0;
+            unk00->next = 0;
         }
     LABEL_22:
         if (pendingFree)
@@ -130,20 +130,20 @@ extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medi
         pendingFree = (char*)unk00;
         if (!unk00)
             return (long long)result;
-        unk10 = (Struct_140d46c50_v12*)unk00->unk10;
-        if (unk10 && !(unk10->unk96 & 0x10)) {
-            switch (unk00->unk08) {
+        unk10 = (Struct_140d46c50_v12*)unk00->target;
+        if (unk10 && !(unk10->characterFlags & 0x10)) {
+            switch (unk00->actionType) {
             case 1:
-                (*(void (**)(void*, long long))(unk10->unk00)->unk298)(unk10, unk00->unk18);
+                (*(void (**)(void*, long long))(unk10->unk00)->unk298)(unk10, unk00->actionBuffer);
                 break;
             case 2:
-                (*(void (**)(void*, void*))(unk10->unk00)->unk2A0)(unk10, &unk00->unk20);
+                (*(void (**)(void*, void*))(unk10->unk00)->unk2A0)(unk10, &unk00->eventId);
                 break;
             case 3:
-                (*(void (**)(void*, void*, void*))(unk10->unk00)->unk2A8)(unk10, &unk00->unk30, &unk00->unk50);
+                (*(void (**)(void*, void*, void*))(unk10->unk00)->unk2A8)(unk10, &unk00->function, &unk00->params);
                 break;
             case 4:
-                (*(void (**)(void*, long long, void*))(unk10->unk00)->unk2B0)(unk10, unk00->unk48, &unk00->unk50);
+                (*(void (**)(void*, long long, void*))(unk10->unk00)->unk2B0)(unk10, unk00->cFunction, &unk00->params);
                 break;
             default:
                 break;

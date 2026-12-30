@@ -9,7 +9,7 @@ namespace {
 // Struct_1410a58c0_v11: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a58c0_v11 {
     unsigned char _pad_0[0x3];
-    unsigned char unk03;  // 03
+    unsigned char size;  // 03  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a58c0_v11) == 0x4, "Struct_1410a58c0_v11 layout");
 }
@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_1410a58c0_v11) == 0x4, "Struct_1410a58c0_v11 layout"
 namespace {
 // Struct_1410a58c0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a58c0_v7 {
-    unsigned short unk00;  // 00
+    unsigned short lastSectorBytes;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
-    char* unk08;                        // 08
-    int unk10;                          // 10
+    char* sectors;                        // 08  src: GUESS (medium)
+    int sectorCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410a58c0_v7) == 0x18, "Struct_1410a58c0_v7 layout");
@@ -39,9 +39,9 @@ namespace {
 // Struct_1410a58c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410a58c0_a1 {
     unsigned char _pad_0[0x10];
-    Struct_1410a58c0_a1_unk10* unk10;   // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    Struct_1410a58c0_a1_unk10* world;   // 10  src: GUESS (medium)
+    int updateMode;                          // 18  src: GUESS (low)
+    int skipContactSearch;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a58c0_a1) == 0x20, "Struct_1410a58c0_a1 layout");
 }
@@ -84,9 +84,9 @@ struct Blob {
 }
 
 extern "C" void sub_1410a58c0(Struct_1410a58c0_a1* self, hkpSimulationIsland* island) {
-    int unk18 = self->unk18;
+    int unk18 = self->updateMode;
     if (unk18 != 2) {
-        Struct_1410a58c0_r8* r8 = (Struct_1410a58c0_r8*)self->unk10->unkC8;
+        Struct_1410a58c0_r8* r8 = (Struct_1410a58c0_r8*)self->world->unkC8;
         Blob v;
         v.q0 = r8->unk00;
         v.i8 = r8->unk08;
@@ -106,28 +106,28 @@ extern "C" void sub_1410a58c0(Struct_1410a58c0_a1* self, hkpSimulationIsland* is
             do {
                 Struct_1410a58c0_v7* agentTrack = (Struct_1410a58c0_v7*)agentTracks[index];
                 int innerIndex = 0;
-                int unk10 = agentTrack->unk10;
+                int unk10 = agentTrack->sectorCount;
                 if (unk10 > 0) {
                     long long sectorOffset = 0;
                     do {
                         sectorOffset += 8;
                         ++innerIndex;
-                        unsigned long long sum = *(unsigned long long*)(agentTrack->unk08 + sectorOffset - 8);
+                        unsigned long long sum = *(unsigned long long*)(agentTrack->sectors + sectorOffset - 8);
                         unsigned long long sectorEnd;
                         if (innerIndex == unk10)
-                            sectorEnd = sum + agentTrack->unk00;
+                            sectorEnd = sum + agentTrack->lastSectorBytes;
                         else
                             sectorEnd = sum + 0x3C0;
-                        for (; sum < sectorEnd; sum += ((Struct_1410a58c0_v11*)sum)->unk03)
+                        for (; sum < sectorEnd; sum += ((Struct_1410a58c0_v11*)sum)->size)
                             hkAgentNnMachine_UpdateShapeCollectionFilter((unsigned char*)sum, (long long*)&v, island);
-                        unk10 = agentTrack->unk10;
+                        unk10 = agentTrack->sectorCount;
                     } while (innerIndex < unk10);
                 }
                 ++index;
             } while (index < 2);
         }
-        if (!self->unk1C)
-            hkpWorld_findInitialContactPoints((char*)self->unk10, island->entities.unk00,
+        if (!self->skipContactSearch)
+            hkpWorld_findInitialContactPoints((char*)self->world, island->entities.unk00,
                                               (void*)(uintptr_t)(unsigned int)island->entities.unk08);
     }
 }

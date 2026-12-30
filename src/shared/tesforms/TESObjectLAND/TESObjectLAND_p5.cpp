@@ -17,7 +17,7 @@ namespace {
 // Struct_1402b4f70_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b4f70_this_h {
     unsigned char _pad_0[0x3AD4];
-    unsigned char unk3AD4[0x8];  // 3AD4
+    unsigned char vertexNormals[0x8];  // 3AD4  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_1402b4f70_this_hh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b4f70_this_hh {
     unsigned char _pad_0[0x1230];
-    unsigned char unk1230[0x8];  // 1230
+    unsigned char textureWeights[0x8];  // 1230  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_1402b4f70_this_hhh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b4f70_this_hhh {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char vertexHeights[0x8];  // 20  src: GUESS (medium)
 };
 }
 
@@ -41,8 +41,8 @@ namespace {
 // Struct_1402b4f70_this_hhhh: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402b4f70_this_hhhh {
     unsigned char _pad_0[0x4890];
-    unsigned char unk4890[0x20];        // 4890
-    unsigned char unk48B0[0x8];         // 48B0
+    unsigned char baseTextures[0x20];        // 4890  src: GUESS (low)
+    unsigned char quadTextures[0x8];         // 48B0  src: GUESS (medium)
 };
 }
 
@@ -50,49 +50,49 @@ namespace {
 // Struct_1402b4f70_this_hhhhh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b4f70_this_hhhhh {
     unsigned char _pad_0[0x48B0];
-    unsigned char unk48B0[0x8];  // 48B0
+    unsigned char quadTextures[0x8];  // 48B0  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1402b4f70_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b4f70_this_el {
-    unsigned char unk00[0x363];  // 00
+    unsigned char blockNormals[0x363];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1402b4f70_this_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b4f70_this_el_b {
-    unsigned char unk00[0x6C6];  // 00
+    unsigned char blockWeights[0x6C6];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1402b4f70_wsrc_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b4f70_wsrc_el {
-    unsigned char unk00[0x6];  // 00
+    unsigned char vertexWeights[0x6];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1402b4f70_vb_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402b4f70_vb_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char vertex[0x28];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1402b4f70_nrm_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b4f70_nrm_el {
-    unsigned char unk00[0x3];  // 00
+    unsigned char normal[0x3];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1402b4f70_this_el_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b4f70_this_el_c {
-    unsigned char unk00[0x30];  // 00
+    unsigned char blockTextures[0x30];  // 00  src: GUESS (low)
 };
 }
 
@@ -100,18 +100,18 @@ namespace {
 // Struct_1402b4f70_v_v: the fields this code uses; src: SHAPE (18 accesses, class not known)
 struct Struct_1402b4f70_v_v {
     unsigned char _pad_0[0x14];
-    unsigned char unk14;                // 14
-    unsigned char unk15;                // 15
-    unsigned char unk16;                // 16
+    unsigned char normalX;                // 14  src: GUESS (medium)
+    unsigned char normalY;                // 15  src: GUESS (medium)
+    unsigned char normalZ;                // 16  src: GUESS (medium)
     unsigned char unk17;                // 17
-    unsigned char unk18;                // 18
-    unsigned char unk19;                // 19
-    unsigned char unk1A;                // 1A
-    unsigned char unk1B;                // 1B
-    unsigned char unk1C;                // 1C
-    unsigned char unk1D;                // 1D
-    unsigned char unk1E;                // 1E
-    unsigned char unk1F;                // 1F
+    unsigned char tangentX;                // 18  src: GUESS (medium)
+    unsigned char tangentY;                // 19  src: GUESS (medium)
+    unsigned char tangentZ;                // 1A  src: GUESS (medium)
+    unsigned char bitangentZ;                // 1B  src: GUESS (medium)
+    unsigned char colorRed;                // 1C  src: GUESS (medium)
+    unsigned char colorGreen;                // 1D  src: GUESS (medium)
+    unsigned char colorBlue;                // 1E  src: GUESS (medium)
+    unsigned char colorAlpha;                // 1F  src: GUESS (medium)
     unsigned char unk20;                // 20
     unsigned char unk21;                // 21
     unsigned char unk22;                // 22
@@ -125,21 +125,21 @@ static_assert(sizeof(Struct_1402b4f70_v_v) == 0x26, "Struct_1402b4f70_v_v layout
 namespace {
 // Struct_1402b4f70_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402b4f70_v {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
-    unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
+    float bitangentX;                        // 0C  src: GUESS (medium)
+    unsigned short texCoordU;               // 10  src: GUESS (medium)
+    unsigned short texCoordV;               // 12  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b4f70_v) == 0x14, "Struct_1402b4f70_v layout");
 }
 namespace {
 // Struct_1402b4f70_nb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b4f70_nb {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char x;                // 00  src: GUESS (medium)
+    unsigned char y;                // 01  src: GUESS (medium)
+    unsigned char z;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_1402b4f70_nb) == 0x8, "Struct_1402b4f70_nb layout");
@@ -284,8 +284,8 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
     unsigned long long idx = block;
     float ox = ((float*)g_TESObjectLAND_LoadedLandData_vector)[idx];
     float oy = ((float*)g_TESObjectLAND_LoadedLandData_InitSDM_vector)[idx];
-    const signed char* nrm = (const signed char*)&((Struct_1402b4f70_this_el*)((Struct_1402b4f70_this_h*)this)->unk3AD4)[idx];
-    const unsigned char* wsrc = (const unsigned char*)&((Struct_1402b4f70_this_el_b*)((Struct_1402b4f70_this_hh*)this)->unk1230)[idx];
+    const signed char* nrm = (const signed char*)&((Struct_1402b4f70_this_el*)((Struct_1402b4f70_this_h*)this)->vertexNormals)[idx];
+    const unsigned char* wsrc = (const unsigned char*)&((Struct_1402b4f70_this_el_b*)((Struct_1402b4f70_this_hh*)this)->textureWeights)[idx];
     const float kInv127 = 1.0f / 127.0f;
     const float kEps = 0.000001f;
 
@@ -295,7 +295,7 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
         float px = (float)(long long)(unsigned long long)(r << 7) + ox;
         P[i][0] = px;
         P[i][1] = (float)(long long)(unsigned long long)(q << 7) + oy;
-        *(unsigned*)&P[i][2] = ((unsigned*)((Struct_1402b4f70_this_hhh*)this)->unk20)[(unsigned)(block * 0x121 + i)];
+        *(unsigned*)&P[i][2] = ((unsigned*)((Struct_1402b4f70_this_hhh*)this)->vertexHeights)[(unsigned)(block * 0x121 + i)];
         unsigned* uvsrc = *(unsigned**)pDefTextureBLOCK;
         UV[i][0] = uvsrc[2 * i];
         UV[i][1] = uvsrc[2 * i + 1];
@@ -329,22 +329,22 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
         W[7][i] = 0;
 
         Struct_1402b4f70_v* v = (Struct_1402b4f70_v*)&((Struct_1402b4f70_vb_el*)vb)[i];
-        v->unk00 = px;
-        v->unk04 = P[i][1];
-        v->unk08 = *(unsigned*)&P[i][2];
+        v->x = px;
+        v->y = P[i][1];
+        v->z = *(unsigned*)&P[i][2];
         uvsrc = *(unsigned**)pDefTextureBLOCK;
-        v->unk10 = floatToHalf(*(float*)&uvsrc[2 * i]);
+        v->texCoordU = floatToHalf(*(float*)&uvsrc[2 * i]);
         uvsrc = *(unsigned**)pDefTextureBLOCK;
-        v->unk12 = floatToHalf(*(float*)&uvsrc[2 * i + 1]);
+        v->texCoordV = floatToHalf(*(float*)&uvsrc[2 * i + 1]);
         const Struct_1402b4f70_nb* nb = (Struct_1402b4f70_nb*)ARRAY_ELEMENT(Struct_1402b4f70_nrm_el, nrm, i);
-        ((Struct_1402b4f70_v_v*)v)->unk14 = (const unsigned char)nb->unk00 + 0x80;
-        ((Struct_1402b4f70_v_v*)v)->unk15 = (const unsigned char)nb->unk01 + 0x80;
-        ((Struct_1402b4f70_v_v*)v)->unk16 = (const unsigned char)nb->unk02 + 0x80;
+        ((Struct_1402b4f70_v_v*)v)->normalX = (const unsigned char)nb->x + 0x80;
+        ((Struct_1402b4f70_v_v*)v)->normalY = (const unsigned char)nb->y + 0x80;
+        ((Struct_1402b4f70_v_v*)v)->normalZ = (const unsigned char)nb->z + 0x80;
         const unsigned char* cb = (const unsigned char*)nb - 0xd8c;
-        ((Struct_1402b4f70_v_v*)v)->unk1C = cb[0];
-        ((Struct_1402b4f70_v_v*)v)->unk1D = cb[1];
-        ((Struct_1402b4f70_v_v*)v)->unk1E = cb[2];
-        ((Struct_1402b4f70_v_v*)v)->unk1F = 0xff;
+        ((Struct_1402b4f70_v_v*)v)->colorRed = cb[0];
+        ((Struct_1402b4f70_v_v*)v)->colorGreen = cb[1];
+        ((Struct_1402b4f70_v_v*)v)->colorBlue = cb[2];
+        ((Struct_1402b4f70_v_v*)v)->colorAlpha = 0xff;
     }
 
     // fill missing texture layers: load them, or shift the weight rows down
@@ -352,7 +352,7 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
         unsigned short cnt = 6;
         unsigned short si = 0;
         do {
-            if (((void**)((Struct_1402b4f70_this_hhhh*)this)->unk48B0)[(si + idx * 6)] == 0) {
+            if (((void**)((Struct_1402b4f70_this_hhhh*)this)->quadTextures)[(si + idx * 6)] == 0) {
                 do {
                     if (si >= cnt)
                         break;
@@ -365,14 +365,14 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
                         }
                         W[5][c] = 0;
                     }
-                } while (((void**)((Struct_1402b4f70_this_hhhh*)this)->unk48B0)[(si + idx * 6)] == 0);
+                } while (((void**)((Struct_1402b4f70_this_hhhh*)this)->quadTextures)[(si + idx * 6)] == 0);
             }
             ++si;
         } while (si < cnt);
     }
 
-    TESLandTexture* layer = (TESLandTexture*)((void**)((Struct_1402b4f70_this_hhhh*)this)->unk4890)[idx];
-    memcpy_s(desc, 0x30, (char*)&((Struct_1402b4f70_this_el_c*)((Struct_1402b4f70_this_hhhhh*)this)->unk48B0)[idx], 0x30);
+    TESLandTexture* layer = (TESLandTexture*)((void**)((Struct_1402b4f70_this_hhhh*)this)->baseTextures)[idx];
+    memcpy_s(desc, 0x30, (char*)&((Struct_1402b4f70_this_el_c*)((Struct_1402b4f70_this_hhhhh*)this)->quadTextures)[idx], 0x30);
     TESObjectLAND_MergeMatchingTextures(layer, desc, &W[0][0]);
 
     // tangent accumulation over the shared triangle list
@@ -445,12 +445,12 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
             crossZ = 0.0f;
         }
         unsigned char* v = (unsigned char*)&((unsigned char(*)[0x28])vb)[i];
-        ((Struct_1402b4f70_v*)v)->unk0C = (bx + 1.0f) * 0.5f;
+        ((Struct_1402b4f70_v*)v)->bitangentX = (bx + 1.0f) * 0.5f;
         v[0x17] = (unsigned char)(int)((by + 1.0f) * 127.5f);
-        ((Struct_1402b4f70_v_v*)v)->unk1B = (unsigned char)(int)((bz + 1.0f) * 127.5f);
-        ((Struct_1402b4f70_v_v*)v)->unk18 = (unsigned char)(int)((crossX + 1.0f) * 127.5f);
-        ((Struct_1402b4f70_v_v*)v)->unk19 = (unsigned char)(int)((crossY + 1.0f) * 127.5f);
-        ((Struct_1402b4f70_v_v*)v)->unk1A = (unsigned char)(int)((crossZ + 1.0f) * 127.5f);
+        ((Struct_1402b4f70_v_v*)v)->bitangentZ = (unsigned char)(int)((bz + 1.0f) * 127.5f);
+        ((Struct_1402b4f70_v_v*)v)->tangentX = (unsigned char)(int)((crossX + 1.0f) * 127.5f);
+        ((Struct_1402b4f70_v_v*)v)->tangentY = (unsigned char)(int)((crossY + 1.0f) * 127.5f);
+        ((Struct_1402b4f70_v_v*)v)->tangentZ = (unsigned char)(int)((crossZ + 1.0f) * 127.5f);
         ((Struct_1402b4f70_v_v*)v)->unk20 = W[0][i];
         ((Struct_1402b4f70_v_v*)v)->unk21 = W[1][i];
         ((Struct_1402b4f70_v_v*)v)->unk22 = W[2][i];

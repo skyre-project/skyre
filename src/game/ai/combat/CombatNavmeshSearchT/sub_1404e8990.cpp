@@ -70,11 +70,11 @@ static_assert(sizeof(Struct_1404e8990_hitList) == 0x40, "Struct_1404e8990_hitLis
 namespace {
 // Struct_1404e8990_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e8990_p {
-    long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    long long navmesh;                    // 00  src: GUESS (medium)
+    unsigned short triangle;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int positionY;                 // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -128,10 +128,10 @@ extern "C" void sub_1404e8990(NavMeshSearchClosePoint* self, NavMeshSearchNode* 
         hitFunctor[0] = vtbl_1417e1408;
         if (slot != 0xffffffff) {
             Struct_1404e8990_p* p = (Struct_1404e8990_p*)&((Struct_NavmeshPathResult_unk08_el*)hitArray->nodes.data)[(unsigned long long)slot];
-            p->unk00 = hitList->unk08;
-            p->unk08 = hitList->unk10;
+            p->navmesh = hitList->unk08;
+            p->triangle = hitList->unk10;
             p->unk10 = hitList->unk18;
-            p->unk14 = hitList->unk1C;
+            p->positionY = hitList->unk1C;
             p->unk18 = hitList->unk20;
         }
         contactFunctor[0] = vtbl_1417efb40;

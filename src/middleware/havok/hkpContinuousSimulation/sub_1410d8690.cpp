@@ -11,7 +11,7 @@ namespace {
 // Struct_1410d8690_p_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d8690_p_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char entities[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_1410d8690_x_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d8690_x_2 {
     unsigned char _pad_0[0x1CC];
-    float unk1CC;  // 1CC
+    float invDeltaTime;  // 1CC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d8690_x_2) == 0x1D0, "Struct_1410d8690_x_2 layout");
 }
@@ -28,11 +28,11 @@ namespace {
 // Struct_1410d8690_x: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d8690_x {
     unsigned char _pad_0[0xF8];
-    unsigned int unkF8;  // F8
+    unsigned int solverOffset;  // F8  src: GUESS (medium)
     unsigned char _pad_FC[0xB4];
-    unsigned char unk1B0[0x10];         // 1B0  src: SHAPE (embedded object: address only)
-    unsigned char unk1C0[0x40];         // 1C0  src: SHAPE (embedded object: address only)
-    unsigned char unk200[0x8];          // 200  src: SHAPE (embedded object: address only)
+    unsigned char startCenterOfMass[0x10];         // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char endCenterOfMass[0x40];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char deltaAngle[0x8];          // 200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d8690_x) == 0x208, "Struct_1410d8690_x layout");
 }
@@ -41,8 +41,8 @@ namespace {
 // Struct_1410d8690_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d8690_r {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char linearVelocity[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocity[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d8690_r) == 0x28, "Struct_1410d8690_r layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_1410d8690_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d8690_unk00 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float velocityScale;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d8690_unk00) == 0xC, "Struct_1410d8690_unk00 layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_1410d8690_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d8690_p {
     unsigned char _pad_0[0x8];
-    Struct_1410d8690_first* unk08;  // 08
+    Struct_1410d8690_first* firstEntity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d8690_p) == 0x10, "Struct_1410d8690_p layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_1410d8690_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d8690_first {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short storageIndex;  // FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d8690_first) == 0xFE, "Struct_1410d8690_first layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_1410d8690_v41: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d8690_v41 {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short storageIndex;  // FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d8690_v41) == 0xFE, "Struct_1410d8690_v41 layout");
 }
@@ -164,16 +164,16 @@ extern "C" void sub_1410d8690(Struct_140b89660* sim /* src: GUESS (medium) */, O
         __m128* out = (__m128*)base;
         for (int i = 0; i < agentsIn->size; ++i) {
             Struct_1410d8690_x* x = (Struct_1410d8690_x*)agentsIn->data[i];
-            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)sim->unk18 + x->unkF8);
-            out[0] = *(__m128*)r->unk10;
-            out[1] = *(__m128*)r->unk20;
+            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)sim->unk18 + x->solverOffset);
+            out[0] = *(__m128*)r->linearVelocity;
+            out[1] = *(__m128*)r->angularVelocity;
             out += 2;
-            __m128 v = _mm_sub_ps(*(__m128*)x->unk1C0, *(__m128*)x->unk1B0);
-            *(__m128*)r->unk10 = v;
-            __m128 s = _mm_shuffle_ps(_mm_load_ss(&((Struct_1410d8690_x_2*)x)->unk1CC), _mm_load_ss(&((Struct_1410d8690_x_2*)x)->unk1CC), 0);
+            __m128 v = _mm_sub_ps(*(__m128*)x->endCenterOfMass, *(__m128*)x->startCenterOfMass);
+            *(__m128*)r->linearVelocity = v;
+            __m128 s = _mm_shuffle_ps(_mm_load_ss(&((Struct_1410d8690_x_2*)x)->invDeltaTime), _mm_load_ss(&((Struct_1410d8690_x_2*)x)->invDeltaTime), 0);
             v = _mm_mul_ps(v, s);
-            *(__m128*)r->unk10 = v;
-            *(__m128*)r->unk20 = _mm_mul_ps(*(__m128*)x->unk200, s);
+            *(__m128*)r->linearVelocity = v;
+            *(__m128*)r->angularVelocity = _mm_mul_ps(*(__m128*)x->deltaAngle, s);
         }
     }
 
@@ -184,17 +184,17 @@ extern "C" void sub_1410d8690(Struct_140b89660* sim /* src: GUESS (medium) */, O
             Ent* e = (Ent*)((char*)a3data + off);
             if (minLevel <= e->a->unk38) {
                 Struct_1410d8690_p* p = (e->a)->unk60;
-                Struct_1410d8690_first* first = p->unk08;
-                int idx = (*(unsigned char*)(first->unkFC + *(char**)flagBase) == 0x10);
-                Struct_1410d8690_v41* partnerNode = (Struct_1410d8690_v41*)((char**)((Struct_1410d8690_p_h*)p)->unk08)[idx];
+                Struct_1410d8690_first* first = p->firstEntity;
+                int idx = (*(unsigned char*)(first->storageIndex + *(char**)flagBase) == 0x10);
+                Struct_1410d8690_v41* partnerNode = (Struct_1410d8690_v41*)((char**)((Struct_1410d8690_p_h*)p)->entities)[idx];
                 bool doSwap = true;
-                if ((*(unsigned char*)(partnerNode->unkFC + *(char**)flagBase) & 4) == 0) {
+                if ((*(unsigned char*)(partnerNode->storageIndex + *(char**)flagBase) & 4) == 0) {
                     __declspec(align(16)) char velocities[0x100 * 4];
                     int cnt = hkSolveGetToiViolatingConstraintVelocity(sim->unk08, e->b, sim->unk18, 0x100, velocities);
-                    if (sub_1410d8a10(((Struct_1410d8690_unk00*)sim->unk00)->unk08, e, velocities, cnt, solveCtx) == -1) {
+                    if (sub_1410d8a10(((Struct_1410d8690_unk00*)sim->unk00)->velocityScale, e, velocities, cnt, solveCtx) == -1) {
                         doSwap = false;
                     } else {
-                        *(unsigned char*)(partnerNode->unkFC + *(char**)flagBase) |= 4;
+                        *(unsigned char*)(partnerNode->storageIndex + *(char**)flagBase) |= 4;
                         if (violated->size == (int)(violated->capFlags & 0x3fffffff))
                             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, violated, 8);
                         violated->data[violated->size] = (char*)partnerNode;
@@ -224,9 +224,9 @@ extern "C" void sub_1410d8690(Struct_140b89660* sim /* src: GUESS (medium) */, O
         __m128* in = (__m128*)base;
         for (int i = 0; i < agentsIn->size; ++i) {
             Struct_1410d8690_x* x = (Struct_1410d8690_x*)agentsIn->data[i];
-            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)sim->unk18 + x->unkF8);
-            *(__m128*)r->unk10 = in[0];
-            *(__m128*)r->unk20 = in[1];
+            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)sim->unk18 + x->solverOffset);
+            *(__m128*)r->linearVelocity = in[0];
+            *(__m128*)r->angularVelocity = in[1];
             in += 2;
         }
     }

@@ -18,7 +18,7 @@ namespace {
 // field names: those of GZLibFile at the same offsets
 struct Struct_1411959a0_self {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* pImpl;  // 10
 };
@@ -29,23 +29,23 @@ namespace {
 // Struct_1411959a0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411959a0_v5 {
     void* psourceFile;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* inflateStream;                        // 08  src: GUESS (medium)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x14];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* allocFunc;                        // 38  src: GUESS (medium)
+    void* freeFunc;                        // 40  src: GUESS (medium)
+    void* allocContext;                        // 48  src: GUESS (medium)
     void* unk50;                        // 50
     int unk58;                          // 58
     unsigned char _pad_5C[0x4];
-    int unk60;                          // 60
+    int startPosition;                          // 60  src: GUESS (low)
     int unk64;                          // 64
     unsigned char unk68;                // 68
     unsigned char _pad_69[0x3];
-    int unk6C;                          // 6C
+    int hasError;                          // 6C  src: GUESS (medium)
     int unk70;                          // 70
     unsigned char _pad_74[0x4];
 };
@@ -68,7 +68,7 @@ extern "C" void* sub_1411959a0(Struct_1411959a0_self* a1, void* psourceFile) {
     Struct_1411959a0_self* self = a1;
     self->unk00 = GRefCountImplCore_vftable;
     self->unk00 = Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember;
-    self->unk08 = 1;
+    self->refCount = 1;
     self->pImpl = 0;
     if (psourceFile && (*(unsigned char (**)(void*))(*(char**)psourceFile + 0x10))(psourceFile)) {
         int statId = 2;
@@ -82,20 +82,20 @@ extern "C" void* sub_1411959a0(Struct_1411959a0_self* a1, void* psourceFile) {
             object->psourceFile = psourceFile;
             int unk60 = (*(int (**)(void*))(*(char**)psourceFile + 0x20))(psourceFile);
             object->unk64 = 0;
-            object->unk60 = unk60;
+            object->startPosition = unk60;
             object->unk68 = 0;
-            object->unk6C = 0;
-            object->unk38 = (void*)sub_141196490;
-            object->unk40 = (void*)sub_1411964b0;
-            object->unk48 = object;
-            object->unk08 = 0;
+            object->hasError = 0;
+            object->allocFunc = (void*)sub_141196490;
+            object->freeFunc = (void*)sub_1411964b0;
+            object->allocContext = object;
+            object->inflateStream = 0;
             object->unk10 = 0;
             object->unk18 = 0;
             object->unk20 = 0;
             object->unk50 = 0;
             object->unk58 = 0;
-            if (zlib_inflateInit((ZStream*)&object->unk08, "1.2.3", 0x58)) {
-                object->unk6C = 1;
+            if (zlib_inflateInit((ZStream*)&object->inflateStream, "1.2.3", 0x58)) {
+                object->hasError = 1;
             } else {
                 *(void**)((Struct_1411959a0_v5_2*)object)->unk74 = 0;
                 object->unk70 = 0;

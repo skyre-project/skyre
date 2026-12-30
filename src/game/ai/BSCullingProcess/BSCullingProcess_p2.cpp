@@ -20,11 +20,11 @@ namespace {
 // Struct_140fee050_unk100: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 22 accesses, class not known)
 struct Struct_140fee050_unk100 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long tailLink;                    // 08  src: GUESS (medium)
+    long long tailChunk;                    // 10  src: GUESS (medium)
+    long long freeChunks;                    // 18  src: GUESS (medium)
+    long long writeCursor;                    // 20  src: GUESS (medium)
+    long long readCursor;                    // 28  src: GUESS (medium)
 };
 }
 
@@ -154,20 +154,20 @@ void BSCullingProcess::Reset() {
         __int64* bucket = ((__int64**)*(__int64*)&this->alphaGroups.data)[groupIndex];  // src: GUESS (medium) per-bucket free list header
         if (*((int*)bucket + 0xC)) {
             do {
-                ((Struct_140fee050_unk100*)bucket)->unk28 += 8;
+                ((Struct_140fee050_unk100*)bucket)->readCursor += 8;
                 s64* limit = (s64*)(*bucket + 0x100);  // src: GUESS (low) node link at +0x100
-                if ((unsigned __int64)((Struct_140fee050_unk100*)bucket)->unk28 >= (unsigned __int64)limit) {
+                if ((unsigned __int64)((Struct_140fee050_unk100*)bucket)->readCursor >= (unsigned __int64)limit) {
                     __int64 nextNode = *limit;  // src: GUESS (low) next free node
-                    if (*bucket == ((Struct_140fee050_unk100*)bucket)->unk10) {
-                        ((Struct_140fee050_unk100*)bucket)->unk20 = 0;
-                        ((Struct_140fee050_unk100*)bucket)->unk28 = 0;
-                        ((Struct_140fee050_unk100*)bucket)->unk08 = (__int64)bucket;
-                        ((Struct_140fee050_unk100*)bucket)->unk10 = 0;
+                    if (*bucket == ((Struct_140fee050_unk100*)bucket)->tailChunk) {
+                        ((Struct_140fee050_unk100*)bucket)->writeCursor = 0;
+                        ((Struct_140fee050_unk100*)bucket)->readCursor = 0;
+                        ((Struct_140fee050_unk100*)bucket)->tailLink = (__int64)bucket;
+                        ((Struct_140fee050_unk100*)bucket)->tailChunk = 0;
                     } else {
-                        ((Struct_140fee050_unk100*)bucket)->unk28 = nextNode;
+                        ((Struct_140fee050_unk100*)bucket)->readCursor = nextNode;
                     }
-                    *limit = ((Struct_140fee050_unk100*)bucket)->unk18;
-                    ((Struct_140fee050_unk100*)bucket)->unk18 = *bucket;
+                    *limit = ((Struct_140fee050_unk100*)bucket)->freeChunks;
+                    ((Struct_140fee050_unk100*)bucket)->freeChunks = *bucket;
                     *bucket = nextNode;
                 }
             } while ((*((int*)bucket + 0xC))-- != 1);
@@ -178,24 +178,24 @@ void BSCullingProcess::Reset() {
             __int64 nextLink;  // src: GUESS (medium) next node in list
             do {
                 nextLink = node->nextLink;
-                if ((__int64)node == ((Struct_140fee050_unk100*)bucket)->unk10) {
-                    ((Struct_140fee050_unk100*)bucket)->unk20 = 0;
-                    ((Struct_140fee050_unk100*)bucket)->unk28 = 0;
-                    ((Struct_140fee050_unk100*)bucket)->unk08 = (__int64)bucket;
-                    ((Struct_140fee050_unk100*)bucket)->unk10 = 0;
+                if ((__int64)node == ((Struct_140fee050_unk100*)bucket)->tailChunk) {
+                    ((Struct_140fee050_unk100*)bucket)->writeCursor = 0;
+                    ((Struct_140fee050_unk100*)bucket)->readCursor = 0;
+                    ((Struct_140fee050_unk100*)bucket)->tailLink = (__int64)bucket;
+                    ((Struct_140fee050_unk100*)bucket)->tailChunk = 0;
                 } else {
-                    ((Struct_140fee050_unk100*)bucket)->unk28 = nextLink;
+                    ((Struct_140fee050_unk100*)bucket)->readCursor = nextLink;
                 }
-                node->nextLink = ((Struct_140fee050_unk100*)bucket)->unk18;
-                ((Struct_140fee050_unk100*)bucket)->unk18 = *bucket;
+                node->nextLink = ((Struct_140fee050_unk100*)bucket)->freeChunks;
+                ((Struct_140fee050_unk100*)bucket)->freeChunks = *bucket;
                 *bucket = nextLink;
                 node = (Struct_140fee050_nextLink*)nextLink;
             } while (nextLink);
         }
-        ((Struct_140fee050_unk100*)bucket)->unk08 = (__int64)bucket;
-        ((Struct_140fee050_unk100*)bucket)->unk10 = 0;
-        ((Struct_140fee050_unk100*)bucket)->unk20 = 0;
-        ((Struct_140fee050_unk100*)bucket)->unk28 = 0;
+        ((Struct_140fee050_unk100*)bucket)->tailLink = (__int64)bucket;
+        ((Struct_140fee050_unk100*)bucket)->tailChunk = 0;
+        ((Struct_140fee050_unk100*)bucket)->writeCursor = 0;
+        ((Struct_140fee050_unk100*)bucket)->readCursor = 0;
     }
     this->alphaGroupIndex = -1;
 }

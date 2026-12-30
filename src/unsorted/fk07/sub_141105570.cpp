@@ -29,9 +29,9 @@ struct Struct_141105570_ch {
     unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
     unsigned char unkD0[0x10];          // D0  src: SHAPE (embedded object: address only)
     unsigned char unkE0[0x10];          // E0  src: SHAPE (embedded object: address only)
-    char* unkF0;                        // F0
+    char* transforms;                        // F0  src: GUESS (low)
     int count;                          // F8  src: GUESS (low)
-    int unkFC;                          // FC
+    int transformCapacity;                          // FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141105570_ch) == 0x100, "Struct_141105570_ch layout");
 }
@@ -43,11 +43,11 @@ namespace {
 // Struct_141105570_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141105570_a1 {
     unsigned char _pad_0[0x20];
-    Struct_141105570_slot* unk20;       // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    Struct_141105570_slot* characterStates;       // 20  src: GUESS (medium)
+    int characterStateCount;                          // 28  src: GUESS (medium)
+    int characterStateCapacity;                          // 2C  src: GUESS (medium)
+    void* listeners;                        // 30  src: GUESS (medium)
+    int listenerCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141105570_a1) == 0x40, "Struct_141105570_a1 layout");
@@ -57,7 +57,7 @@ namespace {
 // Struct_141105570_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141105570_raw {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_141105570_raw) == 0x10, "Struct_141105570_raw layout");
@@ -66,7 +66,7 @@ static_assert(sizeof(Struct_141105570_raw) == 0x10, "Struct_141105570_raw layout
 namespace {
 // Struct_141105570_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141105570_slot {
-    void* unk00;  // 00
+    void* characterState;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141105570_slot) == 0x8, "Struct_141105570_slot layout");
 }
@@ -98,7 +98,7 @@ extern "C" void sub_141105570(Struct_141105570_a1* clientList /* src: GUESS (low
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mem = tls->heap;
         Struct_141105570_raw* raw = (Struct_141105570_raw*)mem->blockAlloc(0x110);
-        raw->unk08 = 0x110;
+        raw->memSize = 0x110;
         Struct_141105570_ch* ch = (Struct_141105570_ch*)hkbClientCharacterState_ctor_04170((char*)raw, (long long)charSource->unk10);
 
         hkStringPtr_assign_a7820(&((Struct_141105570_ch_2*)ch)->unk78, (unsigned long long*)&charSource->unk18);
@@ -111,36 +111,36 @@ extern "C" void sub_141105570(Struct_141105570_a1* clientList /* src: GUESS (low
         *(__m128*)ch->unkE0 = *(__m128*)&charSource->unk60;
 
         int count = charSource->unk78;
-        int cap = ch->unkFC & 0x3FFFFFFF;
+        int cap = ch->transformCapacity & 0x3FFFFFFF;
         if (cap < count) {
             int want = count;
             if (count < cap * 2)
                 want = cap * 2;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, (ArrData*)&ch->unkF0, want, 0x30);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, (ArrData*)&ch->transforms, want, 0x30);
         }
         ch->count = count;
         hkString_memCpy(
-            ch->unkF0,
+            ch->transforms,
             (char*)charSource->unk70,
             (char*)(uintptr_t)(unsigned int)(charSource->unk78 * 0x30));
 
         hkReferencedObject_AddReference((hkReferencedObject*)ch);
-        if (clientList->unk28 == (clientList->unk2C & 0x3FFFFFFF))
-            hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (ArrData*)&clientList->unk20, 8);
+        if (clientList->characterStateCount == (clientList->characterStateCapacity & 0x3FFFFFFF))
+            hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (ArrData*)&clientList->characterStates, 8);
 
-        Struct_141105570_slot* slot = &clientList->unk20[clientList->unk28];
+        Struct_141105570_slot* slot = &clientList->characterStates[clientList->characterStateCount];
         if (slot) {
             hkReferencedObject_AddReference((hkReferencedObject*)ch);
-            slot->unk00 = ch;
+            slot->characterState = ch;
         }
-        ++clientList->unk28;
+        ++clientList->characterStateCount;
         hkReferencedObject_RemoveReference((RefObj*)ch);
 
         int i = 0;
-        if (clientList->unk38 > 0) {
+        if (clientList->listenerCount > 0) {
             intptr_t off = 0;
             do {
-                void* listener = *(void**)((char*)clientList->unk30 + off);
+                void* listener = *(void**)((char*)clientList->listeners + off);
                 (*(void (**)(void*, char*, uint64_t, uint64_t))(*(void***)listener + 1))(
                     listener,
                     (char*)clientList,
@@ -148,7 +148,7 @@ extern "C" void sub_141105570(Struct_141105570_a1* clientList /* src: GUESS (low
                     (unsigned long long)charSource->unk18 & ~1ULL);
                 ++i;
                 off += 8;
-            } while (i < clientList->unk38);
+            } while (i < clientList->listenerCount);
         }
         hkReferencedObject_RemoveReference((RefObj*)ch);
     } else {

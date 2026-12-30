@@ -18,14 +18,14 @@ namespace {
 // Struct_140e247d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e247d0_a1 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int leftWidth;                 // 10  src: GUESS (low)
+    unsigned int rightWidth;                 // 14  src: GUESS (low)
+    unsigned int lineJoin;                 // 18  src: GUESS (medium)
+    unsigned int startCap;                 // 1C  src: GUESS (medium)
+    unsigned int endCap;                 // 20  src: GUESS (medium)
+    unsigned int miterLimit;                 // 24  src: GUESS (medium)
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
     unsigned long long unk38;           // 38
@@ -33,11 +33,11 @@ struct Struct_140e247d0_a1 {
     unsigned char unk48;                // 48
     unsigned char _pad_49[0x7];
     unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
+    unsigned int curveTolerance;                 // 54  src: GUESS (low)
     unsigned char _pad_58[0x48];
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
+    unsigned int minY;                 // A0  src: GUESS (low)
+    unsigned int maxY;                 // A4  src: GUESS (low)
+    unsigned int gamma;                 // A8  src: GUESS (low)
     unsigned char _pad_AC[0x8];
     unsigned int unkB4;                 // B4
     unsigned char unkB8;                // B8
@@ -61,27 +61,27 @@ extern "C" char vtbl_141a3e890[];
 extern "C" char* sub_140e247d0(Struct_140e247d0_a1* styleState /* src: GUESS (medium) */) {
     styleState->unk00 = vtbl_1418ef390;
     styleState->unk00 = vtbl_141a3e890;
-    styleState->unk08 = 1;
-    styleState->unk10 = 0x3F800000;
-    styleState->unk14 = 0x3F800000;
-    styleState->unk18 = 3;
-    styleState->unk1C = 2;
-    styleState->unk20 = 2;
-    styleState->unk24 = 0x40800000;
+    styleState->refCount = 1;
+    styleState->leftWidth = 0x3F800000;
+    styleState->rightWidth = 0x3F800000;
+    styleState->lineJoin = 3;
+    styleState->startCap = 2;
+    styleState->endCap = 2;
+    styleState->miterLimit = 0x40800000;
     styleState->unk28 = 0;
     styleState->unk30 = 0;
     styleState->unk38 = 0;
     styleState->unk40 = 0;
     styleState->unk48 = 0;
     styleState->unk50 = 0x3F800000;
-    styleState->unk54 = 0x3D800000;
+    styleState->curveTolerance = 0x3D800000;
     for (int off = 0x58; off <= 0x98; off += 8)
         *(unsigned long long*)((char*)styleState + off) = 0;
     styleState->unkB4 = 0;
     styleState->unkB8 = 0;
-    styleState->unkA0 = 0x7FFFFFFF;
-    styleState->unkA4 = 0x80000001;
-    styleState->unkA8 = 0x3F800000;
+    styleState->minY = 0x7FFFFFFF;
+    styleState->maxY = 0x80000001;
+    styleState->gamma = 0x3F800000;
     *(unsigned long long*)((Struct_140e247d0_a1_2*)styleState)->unkAC = 0x3F800000;
     styleState->unkC0 = 0x3F800000;
     styleState->unkC4 = 0x3D800000;

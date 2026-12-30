@@ -90,8 +90,8 @@ namespace {
 // Struct_140ece070_DAT_14331b680: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140ece070_DAT_14331b680 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0xC];           // 04
-    unsigned char unk10[0xC];           // 10
+    unsigned char lock[0xC];           // 04  src: GUESS (medium)
+    unsigned char entryTable[0xC];           // 10  src: GUESS (low)
     unsigned char unk1C[0x8];           // 1C
     unsigned int unk24;                 // 24
     void* unk28;                        // 28
@@ -106,9 +106,9 @@ struct Struct_140ece070_DAT_14331c330 {
     unsigned char _pad_0[0x8];
     signed char unk08;  // 08
     unsigned char _pad_9[0xB];
-    unsigned char unk14[0xC];           // 14
-    unsigned char unk20[0x10];          // 20
-    unsigned long long unk30;           // 30
+    unsigned char lock[0xC];           // 14  src: GUESS (medium)
+    unsigned char locationList[0x10];          // 20  src: GUESS (low)
+    unsigned long long freeHead;           // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ece070_DAT_14331c330) == 0x38, "Struct_140ece070_DAT_14331c330 layout");
 }
@@ -118,8 +118,8 @@ struct Struct_140ece070_dn {
     void* unk00;                        // 00
     char unk08;                         // 08
     unsigned char _pad_9[0xF];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long firstNullStream;           // 18  src: GUESS (medium)
+    unsigned long long secondNullStream;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ece070_dn) == 0x28, "Struct_140ece070_dn layout");
 }
@@ -129,9 +129,9 @@ struct Struct_140ece070_tree {
     void* unk00;                        // 00
     char unk08;                         // 08
     unsigned char _pad_9[0xF];
-    unsigned char unk18[0x10];          // 18
-    unsigned char unk28[0x8];           // 28
-    void* unk30;                        // 30
+    unsigned char entries[0x10];          // 18  src: GUESS (low)
+    unsigned char entryCount[0x8];           // 28  src: GUESS (low)
+    void* globalLocations;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ece070_tree) == 0x38, "Struct_140ece070_tree layout");
 }
@@ -261,17 +261,17 @@ char BSResource::Initialize(unsigned char rootFlag /* src: GUESS (low) */) {
     BSResource_InitEntryDB();
     if (!g_pBSResource_Location_7) {
         *(void**)(g_BSResource_GlobalLocations) = vtbl_141a44c08;
-        *(unsigned long long*)&((Struct_140ece070_DAT_14331c330*)g_BSResource_GlobalLocations)->unk14[0] = 0;
+        *(unsigned long long*)&((Struct_140ece070_DAT_14331c330*)g_BSResource_GlobalLocations)->lock[0] = 0;
         _ReadWriteBarrier();
-        *(__m128i*)&((Struct_140ece070_DAT_14331c330*)g_BSResource_GlobalLocations)->unk20[0] = _mm_setzero_si128();
-        ((Struct_140ece070_DAT_14331c330*)g_BSResource_GlobalLocations)->unk30 = 0;
+        *(__m128i*)&((Struct_140ece070_DAT_14331c330*)g_BSResource_GlobalLocations)->locationList[0] = _mm_setzero_si128();
+        ((Struct_140ece070_DAT_14331c330*)g_BSResource_GlobalLocations)->freeHead = 0;
         ((Struct_140ece070_DAT_14331c330*)g_BSResource_GlobalLocations)->unk08 = 1;
         g_pBSResource_Location_7 = g_BSResource_GlobalLocations;
     }
     if (!BSTSingletonSDMBase_QInstancePtr_pinstanceS_3) {
         BSTSingletonSDMBase_QInstancePtr_pinstanceS_3 = g_BSResource_Initialize_data_2;
-        BSReadWriteLock_ctor(((Struct_140ece070_DAT_14331b680*)g_BSResource_Initialize_data_2)->unk04);
-        memset(((Struct_140ece070_DAT_14331b680*)g_BSResource_Initialize_data_2)->unk10, 0, 0xc28);
+        BSReadWriteLock_ctor(((Struct_140ece070_DAT_14331b680*)g_BSResource_Initialize_data_2)->lock);
+        memset(((Struct_140ece070_DAT_14331b680*)g_BSResource_Initialize_data_2)->entryTable, 0, 0xc28);
         _ReadWriteBarrier();
         *(unsigned long long*)&((Struct_140ece070_DAT_14331b680*)g_BSResource_Initialize_data_2)->unk1C[0] = 0;
         ((Struct_140ece070_DAT_14331b680*)g_BSResource_Initialize_data_2)->unk24 = 0;
@@ -287,23 +287,23 @@ char BSResource::Initialize(unsigned char rootFlag /* src: GUESS (low) */) {
         tree->unk08 = 0;
         g_pBSResource_Location_6 = tree;
         tree->unk00 = vtbl_141a44cd8;
-        BSTArrayHeapAllocator_ctor(&tree->unk18);
-        BSTArrayBase_ctor(&tree->unk28);
-        tree->unk30 = 0;
+        BSTArrayHeapAllocator_ctor(&tree->entries);
+        BSTArrayBase_ctor(&tree->entryCount);
+        tree->globalLocations = 0;
         g_pBSResource_Location_6 = tree;
     }
-    tree->unk30 = g_pBSResource_Location_7;
+    tree->globalLocations = g_pBSResource_Location_7;
     if (!g_pBSResource_Location_5) {
         Struct_140ece070_dn* dn = (Struct_140ece070_dn*)g_BSResource_DevNull;  // src: GUESS (medium) -- DevNull location
         dn->unk08 = 0;
         g_pBSResource_Location_5 = dn;
         dn->unk00 = vtbl_141a44da8;
-        dn->unk18 = 0;
-        dn->unk20 = 0;
+        dn->firstNullStream = 0;
+        dn->secondNullStream = 0;
         NullStream* firstNullStream = new NullStream(0);  // src: GUESS (medium) -- kind 0 stream
-        BSTSmartPointer_BSResource_Stream_assign_ca460(&dn->unk18, firstNullStream);
+        BSTSmartPointer_BSResource_Stream_assign_ca460(&dn->firstNullStream, firstNullStream);
         NullStream* secondNullStream = new NullStream(1);  // src: GUESS (medium) -- kind 1 stream
-        BSTSmartPointer_BSResource_Stream_assign_ca460(&dn->unk20, secondNullStream);
+        BSTSmartPointer_BSResource_Stream_assign_ca460(&dn->secondNullStream, secondNullStream);
         g_pBSResource_Location_5 = dn;
     }
     if (!g_BSResource_pPolymorphicObject) g_BSResource_pPolymorphicObject = BSResource_EventSources_ctor((BSResource___A0xac99f91c__EventSources*)g_BSResource_ArchiveRegistry);

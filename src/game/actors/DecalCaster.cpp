@@ -86,21 +86,21 @@ namespace {
 // Struct_14105e320_hk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105e320_hk {
     unsigned char _pad_0[0xB0];
-    unsigned long long unkB0;  // B0
+    unsigned long long name;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105e320_hk) == 0xB8, "Struct_14105e320_hk layout");
 }
 namespace {
 // Struct_14105e320_ci: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105e320_ci {
-    unsigned int unk00;  // 00
+    unsigned int filterInfo;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long shape;           // 08  src: GUESS (medium)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned long long properties;           // 18  src: GUESS (medium)
+    unsigned int propertyCount;                 // 20  src: GUESS (medium)
+    unsigned int propertyCapacity;                 // 24  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     unsigned int unk30;                 // 30
     unsigned char unk34[0x8];           // 34  src: SHAPE (embedded object: address only)
@@ -118,7 +118,7 @@ namespace {
 // Struct_14105e320_unk220: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105e320_unk220 {
     unsigned char _pad_0[0x10];
-    Struct_14105e320_hk* unk10;  // 10
+    Struct_14105e320_hk* havokObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105e320_unk220) == 0x18, "Struct_14105e320_unk220 layout");
 }
@@ -289,12 +289,12 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
     SKD_FN(14105e320);
     DecalCaster* self /* src: GUESS (medium) */ = this;
     char ci[0x70];  // src: GUESS (high) -- phantom construction info (offsets as retail)
-    ((Struct_14105e320_ci*)ci)->unk00 = ((unsigned)layer << 16) | 0x2b;
-    ((Struct_14105e320_ci*)ci)->unk08 = 0;
+    ((Struct_14105e320_ci*)ci)->filterInfo = ((unsigned)layer << 16) | 0x2b;
+    ((Struct_14105e320_ci*)ci)->shape = 0;
     ((Struct_14105e320_ci*)ci)->unk10 = 2;
-    ((Struct_14105e320_ci*)ci)->unk18 = 0;
-    ((Struct_14105e320_ci*)ci)->unk20 = 0;
-    ((Struct_14105e320_ci*)ci)->unk24 = 0x80000000u;
+    ((Struct_14105e320_ci*)ci)->properties = 0;
+    ((Struct_14105e320_ci*)ci)->propertyCount = 0;
+    ((Struct_14105e320_ci*)ci)->propertyCapacity = 0x80000000u;
     ((Struct_14105e320_ci*)ci)->unk30 = 0x3f800000u;
     *(unsigned long long*)((Struct_14105e320_ci*)ci)->unk34 = 0;
     *(unsigned long long*)((Struct_14105e320_ci*)ci)->unk3C = 0;
@@ -326,7 +326,7 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
         init.radius = radius * 0.0142875f;
         shape->Init((char*)&init);
     }
-    ((Struct_14105e320_ci*)ci)->unk08 = (unsigned long long)shape->referencedObject;
+    ((Struct_14105e320_ci*)ci)->shape = (unsigned long long)shape->referencedObject;
     core1_tlsAllocTag = 0x34;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkSimpleShapePhantom* ph = (bhkSimpleShapePhantom*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) -- phantom object
@@ -349,15 +349,15 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
         if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
             old->DeleteThis();
     }
-    Struct_14105e320_hk* hk = ((Struct_14105e320_unk220*)self->phantom)->unk10;  // src: GUESS (medium) -- Havok object of the phantom
-    if (hk) hkStringPtr_ctor_a77f0(&hk->unkB0, (unsigned long long)"DecalCaster", 0);
+    Struct_14105e320_hk* hk = ((Struct_14105e320_unk220*)self->phantom)->havokObject;  // src: GUESS (medium) -- Havok object of the phantom
+    if (hk) hkStringPtr_ctor_a77f0(&hk->name, (unsigned long long)"DecalCaster", 0);
     core1_tlsAllocTag = savedTag;
     bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2b, 0xFFFFD478BFE3F637ull);
-    ((Struct_14105e320_ci*)ci)->unk20 = 0;
-    int cap = ((Struct_14105e320_ci*)ci)->unk24;  // src: GUESS (medium) -- capacity field of the cinfo block
+    ((Struct_14105e320_ci*)ci)->propertyCount = 0;
+    int cap = ((Struct_14105e320_ci*)ci)->propertyCapacity;  // src: GUESS (medium) -- capacity field of the cinfo block
     if (cap >= 0) {
         unsigned bytes = ((unsigned)cap & 0x3fffffffu) * 8;  // src: GUESS (medium) -- byte size from capacity
-        ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, (void*)((Struct_14105e320_ci*)ci)->unk18, bytes);
+        ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, (void*)((Struct_14105e320_ci*)ci)->properties, bytes);
     }
 }
 

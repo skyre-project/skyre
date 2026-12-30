@@ -21,7 +21,7 @@ namespace {
 // Struct_1402355e0_ammo: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402355e0_ammo {
     unsigned char _pad_0[0x118];
-    signed char unk118;  // 118
+    signed char ammoFlags;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402355e0_ammo) == 0x119, "Struct_1402355e0_ammo layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1402355e0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402355e0_d {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int countDelta;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402355e0_d) == 0x14, "Struct_1402355e0_d layout");
 }
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1402355e0_d) == 0x14, "Struct_1402355e0_d layout");
 namespace {
 // Struct_1402355e0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402355e0_src {
-    void* unk00;  // 00
+    void* head;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402355e0_src) == 0x8, "Struct_1402355e0_src layout");
 }
@@ -55,9 +55,9 @@ static_assert(sizeof(Struct_1402355e0_src) == 0x8, "Struct_1402355e0_src layout"
 namespace {
 // Struct_1402355e0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402355e0_e {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* item;                        // 00  src: GUESS (medium)
+    void* extraLists;                        // 08  src: GUESS (medium)
+    int countDelta;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402355e0_e) == 0x18, "Struct_1402355e0_e layout");
@@ -66,9 +66,9 @@ static_assert(sizeof(Struct_1402355e0_e) == 0x18, "Struct_1402355e0_e layout");
 namespace {
 // Struct_1402355e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402355e0_entry {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* item;                        // 00  src: GUESS (medium)
+    void* extraLists;                        // 08  src: GUESS (medium)
+    unsigned int countDelta;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402355e0_entry) == 0x18, "Struct_1402355e0_entry layout");
@@ -120,7 +120,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                 if (item) {
                     TESBoundObject* ammo = (TESBoundObject*)AsAmmo(item->object);
                     if (ammo) {
-                        bool bit = (((Struct_1402355e0_ammo*)ammo)->unk118 & 4) != 0;
+                        bool bit = (((Struct_1402355e0_ammo*)ammo)->ammoFlags & 4) != 0;
                         unsigned char t = weapon->weaponData.animationType;
                         if (bit ? t == 7 : t == 9) {
                             bool eval = true;
@@ -140,7 +140,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                                     Struct_1402355e0_d* d = (Struct_1402355e0_d*)*(char**)node;
                                     if (d) {
                                         int ec = item->count;
-                                        int sum = (unsigned)d->unk10 + (unsigned)ec;
+                                        int sum = (unsigned)d->countDelta + (unsigned)ec;
                                         if (!(sum > 0) && !(ec < 0))
                                             eval = false;
                                     }
@@ -165,9 +165,9 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
             Struct_1402355e0_e* e = (Struct_1402355e0_e*)*(char**)node;
             if (!e)
                 continue;
-            candidate = (Struct_1402355e0_ammo*)AsAmmo(e->unk00);
+            candidate = (Struct_1402355e0_ammo*)AsAmmo(e->item);
             if (candidate) {
-                InventoryChanges* x = (InventoryChanges*)e->unk08;
+                InventoryChanges* x = (InventoryChanges*)e->extraLists;
                 bool found = false;
                 while (x && x->entryList) {
                     unsigned char r = ExtraDataList_HasLeveledItem((char*)x->entryList);
@@ -177,15 +177,15 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                         break;
                     }
                 }
-                if (found && e->unk10 < 0) {
+                if (found && e->countDelta < 0) {
                     candidate = (Struct_1402355e0_ammo*)lastCandidate;
                     continue;
                 }
-                if (e->unk10 != 0) {
+                if (e->countDelta != 0) {
                     TESObjectREFR* ownerRef = inventory->owner;
                     InventoryChanges* ownerContainer = (InventoryChanges*)(ownerRef ? ownerRef->GetContainer() : nullptr);
                     if (!TESContainer_HasItem(ownerContainer, (long long)candidate)) {
-                        bool bit = (candidate->unk118 & 4) != 0;
+                        bool bit = (candidate->ammoFlags & 4) != 0;
                         unsigned char t = weapon->weaponData.animationType;
                         if (bit ? t == 7 : t == 9) {
                             float f = TESActorBase_GetDesirability(actor, (TESBoundObject*)candidate);
@@ -234,17 +234,17 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
             }
         }
         if (entry) {
-            outEntry->unk00 = entry->unk00;
-            Struct_1402355e0_src* srcHead = (Struct_1402355e0_src*)entry->unk08;
-            if (srcHead && srcHead->unk00) {
+            outEntry->unk00 = entry->item;
+            Struct_1402355e0_src* srcHead = (Struct_1402355e0_src*)entry->extraLists;
+            if (srcHead && srcHead->head) {
                 InventoryChanges* dst = (InventoryChanges*)AllocN(0x10);
                 if (dst) {
                     dst->entryList = nullptr;
                     dst->owner = nullptr;
                 }
                 outEntry->unk08 = dst;
-                Struct_1402355e0_src* src = (Struct_1402355e0_src*)entry->unk08;
-                Struct_140230bf0* first = (Struct_140230bf0*)src->unk00;
+                Struct_1402355e0_src* src = (Struct_1402355e0_src*)entry->extraLists;
+                Struct_140230bf0* first = (Struct_140230bf0*)src->head;
                 if (first) {
                     if (dst->entryList) {
                         InventoryChanges* nn = (InventoryChanges*)AllocN(0x10);
@@ -254,11 +254,11 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                         }
                         nn->owner = dst->owner;
                         *(void**)&dst->owner = nn;
-                        first = (Struct_140230bf0*)src->unk00;
+                        first = (Struct_140230bf0*)src->head;
                     }
                     *(void**)&dst->entryList = first;
                 }
-                outEntry->unk10 = entry->unk10;
+                outEntry->unk10 = entry->countDelta;
             }
         } else if (bestAmmo) {
             outEntry->unk00 = bestAmmo;

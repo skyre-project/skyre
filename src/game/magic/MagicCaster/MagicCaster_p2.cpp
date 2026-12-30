@@ -25,7 +25,7 @@ namespace {
 // Struct_1405caca0_xd0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405caca0_xd0 {
     unsigned char _pad_0[0xD8];
-    float unkD8;  // D8
+    float verticalOffsetScale;  // D8  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_1405caca0_e: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1405caca0_e {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405caca0_e) == 0x18, "Struct_1405caca0_e layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_1405caca0_DAT_142076020_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405caca0_DAT_142076020_el {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int effectKind;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];         // 14
 };
 static_assert(sizeof(Struct_1405caca0_DAT_142076020_el) == 0x18, "Struct_1405caca0_DAT_142076020_el layout");
@@ -59,7 +59,7 @@ namespace {
 // Struct_1405caca0_DAT_1420aac80: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1405caca0_DAT_1420aac80 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405caca0_DAT_1420aac80) == 0xC, "Struct_1405caca0_DAT_1420aac80 layout");
 }
@@ -77,12 +77,12 @@ namespace {
 // Struct_1405caca0_ctxActor: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1405caca0_ctxActor {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x40];
-    unsigned char unkA0[0x20];          // A0
-    unsigned char unkC0[0x8];           // C0
+    unsigned char magicTarget[0x20];          // A0  src: GUESS (medium)
+    unsigned char reachSource[0x8];           // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405caca0_ctxActor) == 0xC8, "Struct_1405caca0_ctxActor layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_1405caca0_sp: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405caca0_sp {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilter;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405caca0_sp) == 0x30, "Struct_1405caca0_sp layout");
 }
@@ -118,7 +118,7 @@ namespace {
 // Struct_1405caca0_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405caca0_h {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405caca0_h) == 0xC, "Struct_1405caca0_h layout");
 }
@@ -128,7 +128,7 @@ namespace {
 struct Struct_1405caca0_spec {
     unsigned char _pad_0[0x44];
     unsigned char unk44[0x3C];          // 44  src: SHAPE (embedded object: address only)
-    char* unk80;                        // 80
+    char* hitCollidable;                        // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405caca0_spec) == 0x88, "Struct_1405caca0_spec layout");
 }
@@ -137,7 +137,7 @@ namespace {
 // Struct_1405caca0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405caca0_ref {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1405caca0_ref) == 0x1B, "Struct_1405caca0_ref layout");
 }
@@ -281,7 +281,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
     *(long long*)((Struct_1405caca0_spec*)spec)->unk44 = -1;
     ((Struct_1405caca0_spec_v*)spec)->unk70 = 0;
     ((Struct_1405caca0_spec_v*)spec)->unk50 = 0xffffffffu;
-    ((Struct_1405caca0_spec*)spec)->unk80 = 0;
+    ((Struct_1405caca0_spec*)spec)->hitCollidable = 0;
     memcpy(((Struct_1405caca0_spec_v*)spec)->unk90, kVec4_Zero_copy2, 16);
     memset(((Struct_1405caca0_spec_v*)spec)->unkA0, 0, 0x20);
     spec[0xc0] = 0;
@@ -358,7 +358,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                         b = false;
                     }
                     ::MagicCaster_FindPickTarget((char*)self, b, f, pos, (char**)&cell, spec);
-                    if (spec[0xc0] || !((Struct_1405caca0_spec*)spec)->unk80) {
+                    if (spec[0xc0] || !((Struct_1405caca0_spec*)spec)->hitCollidable) {
                         ok = false;
                         goto cleanup;
                     }
@@ -366,9 +366,9 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                     item = ctx.item28;
                 }
                 ok = true;
-                if (ca && item && ((*(unsigned*)&((EffectSetting*)(((Struct_1405caca0_e*)item)->unk10))->data.flags >> 3) & 1)) {
+                if (ca && item && ((*(unsigned*)&((EffectSetting*)(((Struct_1405caca0_e*)item)->baseEffect))->data.flags >> 3) & 1)) {
                     unsigned char wide = ctx.b48;  // r14b
-                    float maxDist = wide ? ((Struct_1405caca0_DAT_1420aac80*)Setting_fMagicTargetLocationExtraLargeActorRadius_Gameplay)->unk08 : ((Struct_1405caca0_DAT_1420aac80*)Setting_fMagicTargetLocationNormalActorRadius_Gameplay)->unk08;
+                    float maxDist = wide ? ((Struct_1405caca0_DAT_1420aac80*)Setting_fMagicTargetLocationExtraLargeActorRadius_Gameplay)->settingValue : ((Struct_1405caca0_DAT_1420aac80*)Setting_fMagicTargetLocationNormalActorRadius_Gameplay)->settingValue;
                     float pt[3];  // rbp-0x10
                     pt[0] = pos[0];
                     pt[1] = pos[1];
@@ -377,7 +377,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                     Pathing_MakePathingLocation_d7300(Pathing_pInstance, out360, pos, (char*)cell);
                     Struct_1405caca0_h* h = (Struct_1405caca0_h*)*BSPathingLocation_GetCell(out360);  // rbp-0x70
                     if (h)
-                        _InterlockedIncrement((volatile long*)&h->unk08);
+                        _InterlockedIncrement((volatile long*)&h->refCount);
                     struct {
                         char* vtbl;
                         float a, b;
@@ -400,12 +400,12 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                             float r;
                             float maxR;
                         } col;
-                        col.p[0] = ((Struct_1405caca0_ctxActor*)ctxActor)->unk54;
-                        col.p[1] = ((Struct_1405caca0_ctxActor*)ctxActor)->unk58;
-                        col.p[2] = ((Struct_1405caca0_ctxActor*)ctxActor)->unk5C;
+                        col.p[0] = ((Struct_1405caca0_ctxActor*)ctxActor)->positionX;
+                        col.p[1] = ((Struct_1405caca0_ctxActor*)ctxActor)->positionY;
+                        col.p[2] = ((Struct_1405caca0_ctxActor*)ctxActor)->positionZ;
                         col.arr = &avoidNodes;
                         col.actor = ctxActor;
-                        col.r = ((FnF)(*(const ReachSource_vtbl**)((char*)((Struct_1405caca0_ctxActor*)ctxActor)->unkC0))->GetReach)((char*)((Struct_1405caca0_ctxActor*)ctxActor)->unkC0);  // class: GUESS (confidence: low) (placeholder: class not known)
+                        col.r = ((FnF)(*(const ReachSource_vtbl**)((char*)((Struct_1405caca0_ctxActor*)ctxActor)->reachSource))->GetReach)((char*)((Struct_1405caca0_ctxActor*)ctxActor)->reachSource);  // class: GUESS (confidence: low) (placeholder: class not known)
                         col.maxR = 512.0f;
                         ProcessLists* list = ProcessLists_pInstance;
                         char more = 1;
@@ -445,7 +445,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                         ok = wide ? false : true;
                     }
                     filter.vtbl = vtbl_141868408;
-                    if (h && _InterlockedExchangeAdd((volatile long*)&h->unk08, -1) == 1)
+                    if (h && _InterlockedExchangeAdd((volatile long*)&h->refCount, -1) == 1)
                         ((PolymorphicObject*)h)->DeletingDtor(1);
                     BSPathingLocation_dtor_b6ab0(out360);
                 }
@@ -512,20 +512,20 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
             Struct_1405caca0_ref* ref = 0;  // rbp-0x30
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hid, (char**)&ref);
             if (ctxActor || ref) {
-                char* refActor = (ref && ref->unk1A == 0x3e) ? (char*)ref : 0;
+                char* refActor = (ref && ref->formType == 0x3e) ? (char*)ref : 0;
                 target = refActor ? refActor : ctxActor;
                 char* src = ctxActor ? (char*)caster : (char*)ref;
                 char* it = ctx.item38;
-                if (it && *(char**)&((EffectSetting*)(((Struct_1405caca0_e*)it)->unk10))->data.explosion && src) {
+                if (it && *(char**)&((EffectSetting*)(((Struct_1405caca0_e*)it)->baseEffect))->data.explosion && src) {
                     cell = (TESObjectCELL*)(((TESObjectREFR*)src)->parentCell);
                     pos[0] = ((TESObjectREFR*)src)->data.location.x;
                     pos[1] = ((TESObjectREFR*)src)->data.location.y;
                     pos[2] = ((TESObjectREFR*)src)->data.location.z;
                     char* who = ctxActor;
                     if (!who)
-                        who = (ref->unk1A == 0x3e) ? (char*)ref : 0;
+                        who = (ref->formType == 0x3e) ? (char*)ref : 0;
                     if (who) {
-                        float k = *(float*)&((Struct_1405caca0_xd0*)(*(char**)&((EffectSetting*)(((Struct_1405caca0_e*)it)->unk10))->data.explosion))->unkD8;
+                        float k = *(float*)&((Struct_1405caca0_xd0*)(*(char**)&((EffectSetting*)(((Struct_1405caca0_e*)it)->baseEffect))->data.explosion))->verticalOffsetScale;
                         float s = Actor_GetHeight(who);
                         pos[2] = pos[2] + s * k;
                     }
@@ -539,14 +539,14 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
         {
             char* it = ctx.item38;
             if (it) {
-                char* es = ((Struct_1405caca0_e*)it)->unk10;
+                char* es = ((Struct_1405caca0_e*)it)->baseEffect;
                 if (!es || ((EffectSetting*)es)->data.delivery != 2) {
                     if (!EffectSetting_DoesExplosionHandleMagicFindTargets(es)) {
                         float area = ctx.f40;
                         unsigned char fl = spell->IgnoreLOS();
                         if (_mm_cvtss_f32(_mm_and_ps(_mm_set_ss(area), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff)))) >
                             0.0001f) {
-                            area = area * ((Struct_1405caca0_DAT_1420aac80*)Setting_fMagicUnitsPerFoot)->unk08;
+                            area = area * ((Struct_1405caca0_DAT_1420aac80*)Setting_fMagicUnitsPerFoot)->settingValue;
                             char* who = (char*)self->GetCasterAsActor();
                             struct {  // rbp+0x200
                                 char* vtbl;
@@ -617,7 +617,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                     ap.a6 = a6;
                     ap.isSelf = isSelf;
                     ap.z5f = 0;
-                    float scale = ((Struct_1405caca0_DAT_1420aac80*)Setting_fMagicUnitsPerFoot)->unk08;
+                    float scale = ((Struct_1405caca0_DAT_1420aac80*)Setting_fMagicUnitsPerFoot)->settingValue;
                     float r = (float)EffectItem_GetArea(effect) * scale;
                     ap.r2 = r * r;
                     ap.who = (char*)self->GetCasterAsActor();
@@ -636,15 +636,15 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                     }
                     *outCount = cnt;
                 } else if (target) {
-                    char* tActor = (((Struct_1405caca0_ref*)target)->unk1A == 0x3e) ? target : 0;  // rbp+0x258
+                    char* tActor = (((Struct_1405caca0_ref*)target)->formType == 0x3e) ? target : 0;  // rbp+0x258
                     if (tActor)
                         _InterlockedIncrement((volatile long*)&((TESObjectREFR*)tActor)->_refCount);
                     if (mt) {
                         bool go;
                         unsigned char sf = isSelf;
                         if (sf) {
-                            long long arch = *(int*)&((EffectSetting*)(((Struct_1405caca0_e*)effect)->unk10))->data.archetype;
-                            unsigned kind = ((Struct_1405caca0_DAT_142076020_el*)g_pszValueModifier)[arch].unk10;
+                            long long arch = *(int*)&((EffectSetting*)(((Struct_1405caca0_e*)effect)->baseEffect))->data.archetype;
+                            unsigned kind = ((Struct_1405caca0_DAT_142076020_el*)g_pszValueModifier)[arch].effectKind;
                             if (ctxActor == tActor)
                                 go = (kind == 0x2b);
                             else
@@ -732,7 +732,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                 scrap.size = 0;
             }
             if (spell->GetSpellType() == 7 && ctxActor)
-                MagicTarget_CheckAddiction((char*)((Struct_1405caca0_ctxActor*)ctxActor)->unkA0, (char*)spell);
+                MagicTarget_CheckAddiction((char*)((Struct_1405caca0_ctxActor*)ctxActor)->magicTarget, (char*)spell);
         }
 
         // L_e89: cast each collected effect item
@@ -758,18 +758,18 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                     ok = false;
                     break;
                 }
-                char* es = e->unk10;
+                char* es = e->baseEffect;
                 if (((EffectSetting*)es)->data.delivery == 4 && ((EffectSetting*)es)->data.projectileBase) {
                     if (spec[0xc0]) {
                         ok = false;
                         break;
                     }
-                    char* sp = ((Struct_1405caca0_spec*)spec)->unk80;
+                    char* sp = ((Struct_1405caca0_spec*)spec)->hitCollidable;
                     if (!sp) {
                         ok = false;
                         break;
                     }
-                    unsigned t = ((Struct_1405caca0_sp*)sp)->unk2C & 0x7f;
+                    unsigned t = ((Struct_1405caca0_sp*)sp)->collisionFilter & 0x7f;
                     if (t != 1 && t != 0xd && t != 0x11) {
                         ok = false;
                         break;

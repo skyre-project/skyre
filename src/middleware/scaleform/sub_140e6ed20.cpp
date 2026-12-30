@@ -48,7 +48,7 @@ namespace {
 // Struct_140e6ed20_unk00_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e6ed20_unk00_b {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
 };
 }
 
@@ -56,7 +56,7 @@ namespace {
 // Struct_140e6ed20_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e6ed20_unk68 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* renderer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6ed20_unk68) == 0x20, "Struct_140e6ed20_unk68 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140e6ed20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e6ed20_unk00 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6ed20_unk00) == 0x10, "Struct_140e6ed20_unk00 layout");
 }
@@ -73,12 +73,12 @@ static_assert(sizeof(Struct_140e6ed20_unk00) == 0x10, "Struct_140e6ed20_unk00 la
 namespace {
 // Struct_140e6ed20_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e6ed20_a3 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 00  src: GUESS (medium)
+    long long prev;                    // 08  src: GUESS (medium)
+    long long batchData;                    // 10  src: GUESS (medium)
     long long cache;                    // 18  src: GUESS (low)
     unsigned char _pad_20[0xFC0];
-    long long unkFE0;  // FE0
+    long long nextPage;  // FE0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6ed20_a3) == 0xFE8, "Struct_140e6ed20_a3 layout");
 }
@@ -124,26 +124,26 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
                                     GFxTextFieldParam* fieldParam /* src: GUESS (medium) */, int numGlyphs /* src: GUESS (low) */) {
     EnterCriticalSection(&cache->unkEB0);
     if (!a2) a2 = (GMemoryHeap*)(int64_t)cache->pHeap;
-    GFxFontCacheManagerImpl_setRenderer((char*)cache, ((Struct_140e6ed20_unk68*)(void*)displayCtx->pRenderConfig)->unk18);
+    GFxFontCacheManagerImpl_setRenderer((char*)cache, ((Struct_140e6ed20_unk68*)(void*)displayCtx->pRenderConfig)->renderer);
     bool fresh = false;
     if (!pkg) {
         fresh = true;
     } else if ((long long*)pkg->cache != (long long*)cache) {
-        Struct_140e6f050* old = (Struct_140e6f050*)pkg->unk10;
+        Struct_140e6f050* old = (Struct_140e6f050*)pkg->batchData;
         if (old) GFxBatchPackageData_delete(old, 1);
         fresh = true;
     }
     if (fresh) {
         pkg = (Struct_140e6ed20_a3*)cache->unk70;
         if (pkg) {
-            cache->unk70 = pkg->unk00;
+            cache->unk70 = pkg->next;
         } else {
             unsigned int used = cache->unk68;
             if (used >= 0x7F) {
                 unsigned int flags = 0xC2;
                 typedef long long* (*PageAlloc)(void* self, long long heap, long long size, unsigned int* f);
                 pkg = (Struct_140e6ed20_a3*)((PageAlloc)(*(void***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, cache->unk78, 0xFE8, &flags);
-                pkg->unkFE0 = 0;
+                pkg->nextPage = 0;
                 Struct_140e708c0* tail = (Struct_140e708c0*)cache->unk60;
                 if (tail)
                     tail->unkFE0 = (long long)pkg;
@@ -157,14 +157,14 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
             }
         }
         pkg->cache = (long long)cache;
-        pkg->unk10 = (long long)NewPayload((char*)a2);
+        pkg->batchData = (long long)NewPayload((char*)a2);
         Struct_140e708c0* head = (Struct_140e708c0*)((long long*)cache + 0x10);
-        pkg->unk00 = head->unk00;
-        pkg->unk08 = (long long)head;
+        pkg->next = head->unk00;
+        pkg->prev = (long long)head;
         ((long long*)head->unk00)[1] = (long long)pkg;
         head->unk00 = (long long)pkg;
     } else {
-        Struct_140e6ed20* payload = (Struct_140e6ed20*)pkg->unk10;
+        Struct_140e6ed20* payload = (Struct_140e6ed20*)pkg->batchData;
         if (payload) {
             if (numGlyphs) {
                 void* oldChild = payload->unk38;
@@ -173,9 +173,9 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
                 payload->unk40 = 0;
                 if (payload->unk00) {
                     long long off = 0;
-                    long long cnt = ((Struct_140e6ed20_unk00*)payload->unk00)->unk08 + 1;
+                    long long cnt = ((Struct_140e6ed20_unk00*)payload->unk00)->sizeMask + 1;
                     do {
-                        if (((Struct_140e6ed20_unk00_b*)((char*)payload->unk00 + off))->unk10 != 0xFFFFFFFFFFFFFFFEull)
+                        if (((Struct_140e6ed20_unk00_b*)((char*)payload->unk00 + off))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
                             *(unsigned long long*)((char*)payload->unk00 + off + 0x10) = 0xFFFFFFFFFFFFFFFEull;
                         off += 0x40;
                         --cnt;
@@ -188,11 +188,11 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
                 *(unsigned short*)&payload->unk70 = 0;
             }
         } else {
-            pkg->unk10 = (long long)NewPayload((char*)a2);
+            pkg->batchData = (long long)NewPayload((char*)a2);
         }
     }
-    GFxFontCacheManagerImpl_fillBatchPackage(cache, (char*)pkg->unk10, (long long)linesIt, displayCtx, offset, (long long)geom, (long long)fieldParam, numGlyphs);
-    GFxGlyphRasterCache_UpdateTextures((unsigned int*)((long long*)cache + 0x12), ((Struct_140e6ed20_unk68*)(void*)displayCtx->pRenderConfig)->unk18);
+    GFxFontCacheManagerImpl_fillBatchPackage(cache, (char*)pkg->batchData, (long long)linesIt, displayCtx, offset, (long long)geom, (long long)fieldParam, numGlyphs);
+    GFxGlyphRasterCache_UpdateTextures((unsigned int*)((long long*)cache + 0x12), ((Struct_140e6ed20_unk68*)(void*)displayCtx->pRenderConfig)->renderer);
     LeaveCriticalSection(&cache->unkEB0);
     return (long long*)pkg;
 }

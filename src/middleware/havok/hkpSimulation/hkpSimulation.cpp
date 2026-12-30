@@ -15,7 +15,7 @@ struct Struct_140b6e1b0_cur {
     unsigned char _pad_0[0x8];
     unsigned int tsc;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* sectionName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6e1b0_cur) == 0x18, "Struct_140b6e1b0_cur layout");
 }
@@ -102,8 +102,8 @@ namespace {
 // Struct_140b6e1b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b6e1b0_a2 {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float deltaTime;                        // 08  src: GUESS (medium)
+    float invDeltaTime;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6e1b0_a2) == 0x10, "Struct_140b6e1b0_a2 layout");
 }
@@ -111,9 +111,9 @@ namespace {
 // Struct_140b6e1b0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b6e1b0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6e1b0_tls) == 0x20, "Struct_140b6e1b0_tls layout");
 }
@@ -175,27 +175,27 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
     SKD_FN(140b6e1b0);
     Struct_140b6e1b0_a2* stepInfoIn = (Struct_140b6e1b0_a2*)stepInfoIn__p;
     Struct_140b6e1b0_tls* tls = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b6e1b0_cur* cur = (Struct_140b6e1b0_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
+    Struct_140b6e1b0_cur* cur = (Struct_140b6e1b0_cur*)tls->writeCursor;
+    if ((uint64_t)cur < tls->bufferEnd) {
         *(char**)cur = str_LtIntegrate;
-        cur->unk10 = str_StInit;
+        cur->sectionName = str_StInit;
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)cur + 0x18;
+        tls->writeCursor = (uint64_t)cur + 0x18;
     }
 
     *(__m128*)&this->world->dynamicsStepInfo.stepInfo.startTime = *(__m128*)stepInfoIn;
 
     hkpSolverInfo* solverInfo = &this->world->dynamicsStepInfo.solverInfo;
-    float f1 = solverInfo->invNumSteps * stepInfoIn->unk08;
+    float f1 = solverInfo->invNumSteps * stepInfoIn->deltaTime;
     float f0 = solverInfo->numSteps;
     solverInfo->deltaTime = f1;
-    solverInfo->invDeltaTime = f0 * stepInfoIn->unk0C;
+    solverInfo->invDeltaTime = f0 * stepInfoIn->invDeltaTime;
 
     __m128 deltaVec = _mm_set_ss(f1);
     (*(__m128*)&(*(unsigned char(*)[16])(&solverInfo->globalAccelerationPerSubStep))) = _mm_mul_ps(_mm_shuffle_ps(deltaVec, deltaVec, 0), *(__m128*)&this->world->gravity);
 
-    __m128 timestep = _mm_set_ss(stepInfoIn->unk08);
+    __m128 timestep = _mm_set_ss(stepInfoIn->deltaTime);
     *(__m128*)&(*(unsigned char(*)[236])(&solverInfo->globalAccelerationPerStep)) = _mm_mul_ps(_mm_shuffle_ps(timestep, timestep, 0), *(__m128*)&this->world->gravity);
 
     EmptyFunction_1ab50();
@@ -215,12 +215,12 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
     --(*(uint32_t*)&this->world->criticalOperationsLockCountForPhantoms);
 
     Struct_140b6e1b0_tls* monitorStream = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b6e1b0_v14* unk08 = (Struct_140b6e1b0_v14*)monitorStream->unk08;
-    if ((uint64_t)unk08 < monitorStream->unk18) {
+    Struct_140b6e1b0_v14* unk08 = (Struct_140b6e1b0_v14*)monitorStream->writeCursor;
+    if ((uint64_t)unk08 < monitorStream->bufferEnd) {
         *(char**)unk08 = str_StActions;
         uint64_t timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        monitorStream->unk08 = (uint64_t)unk08 + 0x10;
+        monitorStream->writeCursor = (uint64_t)unk08 + 0x10;
     }
 
     hkpSimulation_applyActions(this);
@@ -261,19 +261,19 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
     constraintQueryIn.f20 = simWorld->dynamicsStepInfo.solverInfo.tauDivDamp * simWorld->dynamicsStepInfo.solverInfo.invDeltaTime;
     constraintQueryIn.f24 = simWorld->dynamicsStepInfo.solverInfo.damping;
     float frictionRate = simWorld->dynamicsStepInfo.solverInfo.frictionTauDivDamp * simWorld->dynamicsStepInfo.solverInfo.invDeltaTime;
-    constraintQueryIn.f0c = stepInfoIn->unk08;
+    constraintQueryIn.f0c = stepInfoIn->deltaTime;
     constraintQueryIn.f28 = frictionRate;
-    constraintQueryIn.f10 = stepInfoIn->unk0C;
+    constraintQueryIn.f10 = stepInfoIn->invDeltaTime;
     __m128 v3e8 = _mm_set_ss(simWorld->dynamicsStepInfo.solverInfo.maxConstraintViolationSqrd);
     constraintQueryIn.v60 = _mm_shuffle_ps(v3e8, v3e8, 0);
 
     Struct_140b6e1b0_tls* v23 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b6e1b0_v24* integrateTrace = (Struct_140b6e1b0_v24*)v23->unk08;
-    if ((uint64_t)integrateTrace < v23->unk18) {
+    Struct_140b6e1b0_v24* integrateTrace = (Struct_140b6e1b0_v24*)v23->writeCursor;
+    if ((uint64_t)integrateTrace < v23->bufferEnd) {
         *(char**)integrateTrace = str_StIntegrate;
         uint64_t integrateCycles = __rdtsc();
         integrateTrace->integrateCycles = integrateCycles;
-        v23->unk08 = (uint64_t)integrateTrace + 0x10;
+        v23->writeCursor = (uint64_t)integrateTrace + 0x10;
     }
 
     hkpWorld* islandWorld = this->world;
@@ -284,12 +284,12 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
         int solveResult;
         if ((unsigned int)island->constraintInfo.sizeOfSchemas == 0) {
             Struct_140b6e1b0_tls* v31 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b6e1b0_v32* singleTrace = (Struct_140b6e1b0_v32*)v31->unk08;
-            if ((uint64_t)singleTrace < v31->unk18) {
+            Struct_140b6e1b0_v32* singleTrace = (Struct_140b6e1b0_v32*)v31->writeCursor;
+            if ((uint64_t)singleTrace < v31->bufferEnd) {
                 *(char**)singleTrace = str_TtSingleObj;
                 uint64_t singleCycles = __rdtsc();
                 singleTrace->singleCycles = singleCycles;
-                v31->unk08 = (uint64_t)singleTrace + 0x10;
+                v31->writeCursor = (uint64_t)singleTrace + 0x10;
             }
             solveResult = hkRigidMotionUtilStep_838a0(
                 &stepWorld->dynamicsStepInfo.solverInfo,
@@ -303,12 +303,12 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
                 (char**)island->entities.unk00,
                 island->entities.unk08);
             Struct_140b6e1b0_tls* v35 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b6e1b0_v36* singleEndTrace = (Struct_140b6e1b0_v36*)v35->unk08;
-            if ((uint64_t)singleEndTrace < v35->unk18) {
+            Struct_140b6e1b0_v36* singleEndTrace = (Struct_140b6e1b0_v36*)v35->writeCursor;
+            if ((uint64_t)singleEndTrace < v35->bufferEnd) {
                 *(char**)singleEndTrace = str_Et;
                 uint64_t singleEndCycles = __rdtsc();
                 singleEndTrace->singleEndCycles = singleEndCycles;
-                v35->unk08 = (uint64_t)singleEndTrace + 0x10;
+                v35->writeCursor = (uint64_t)singleEndTrace + 0x10;
             }
         } else {
             solveResult = hkpConstraintSolverSetup_solve(
@@ -330,12 +330,12 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
 
         if ((this->world->islandPostIntegrateListeners.size)) {
             Struct_140b6e1b0_tls* v40 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b6e1b0_v41* islandPostTrace = (Struct_140b6e1b0_v41*)v40->unk08;
-            if ((uint64_t)islandPostTrace < v40->unk18) {
+            Struct_140b6e1b0_v41* islandPostTrace = (Struct_140b6e1b0_v41*)v40->writeCursor;
+            if ((uint64_t)islandPostTrace < v40->bufferEnd) {
                 *(char**)islandPostTrace = str_StIslandPostIntegrateCb;
                 uint64_t islandPostCycles = __rdtsc();
                 islandPostTrace->islandPostCycles = islandPostCycles;
-                v40->unk08 = (uint64_t)islandPostTrace + 0x10;
+                v40->writeCursor = (uint64_t)islandPostTrace + 0x10;
             }
             hkpWorldCallbackUtil_fireIslandPostIntegrateCallback(this->world, island, stepInfoIn);
         }
@@ -351,31 +351,31 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
 
     if ((this->world->worldPostIntegrateListeners.size)) {
         Struct_140b6e1b0_tls* v44 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b6e1b0_v45* worldPostTrace = (Struct_140b6e1b0_v45*)v44->unk08;
-        if ((uint64_t)worldPostTrace < v44->unk18) {
+        Struct_140b6e1b0_v45* worldPostTrace = (Struct_140b6e1b0_v45*)v44->writeCursor;
+        if ((uint64_t)worldPostTrace < v44->bufferEnd) {
             *(char**)worldPostTrace = str_TtWorldPostIntegrateCb;
             uint64_t worldPostCycles = __rdtsc();
             worldPostTrace->worldPostCycles = worldPostCycles;
-            v44->unk08 = (uint64_t)worldPostTrace + 0x10;
+            v44->writeCursor = (uint64_t)worldPostTrace + 0x10;
         }
         hkpWorldCallbackUtil_firePostIntegrateCallback(this->world, stepInfoIn);
         Struct_140b6e1b0_tls* v47 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b6e1b0_v48* worldPostEndTrace = (Struct_140b6e1b0_v48*)v47->unk08;
-        if ((uint64_t)worldPostEndTrace < v47->unk18) {
+        Struct_140b6e1b0_v48* worldPostEndTrace = (Struct_140b6e1b0_v48*)v47->writeCursor;
+        if ((uint64_t)worldPostEndTrace < v47->bufferEnd) {
             *(char**)worldPostEndTrace = str_Et;
             uint64_t worldPostEndCycles = __rdtsc();
             worldPostEndTrace->worldPostEndCycles = worldPostEndCycles;
-            v47->unk08 = (uint64_t)worldPostEndTrace + 0x10;
+            v47->writeCursor = (uint64_t)worldPostEndTrace + 0x10;
         }
     }
 
     Struct_140b6e1b0_tls* v50 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b6e1b0_v51* ltTrace = (Struct_140b6e1b0_v51*)v50->unk08;
-    if ((uint64_t)ltTrace < v50->unk18) {
+    Struct_140b6e1b0_v51* ltTrace = (Struct_140b6e1b0_v51*)v50->writeCursor;
+    if ((uint64_t)ltTrace < v50->bufferEnd) {
         *(char**)ltTrace = str_lt;
         uint64_t ltCycles = __rdtsc();
         ltTrace->ltCycles = ltCycles;
-        v50->unk08 = (uint64_t)ltTrace + 0x10;
+        v50->writeCursor = (uint64_t)ltTrace + 0x10;
     }
 
     return 0;

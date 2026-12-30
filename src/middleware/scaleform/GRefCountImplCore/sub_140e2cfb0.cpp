@@ -18,7 +18,7 @@ namespace {
 // Struct_140e2cfb0_foundSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2cfb0_foundSlot {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int mappedIndex;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2cfb0_foundSlot) == 0x1C, "Struct_140e2cfb0_foundSlot layout");
 }
@@ -36,8 +36,8 @@ namespace {
 // Struct_140e2cfb0_unk218_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e2cfb0_unk218_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char hashNode[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nodeEntry[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_28[0x8];
 };
 static_assert(sizeof(Struct_140e2cfb0_unk218_el) == 0x30, "Struct_140e2cfb0_unk218_el layout");
@@ -47,11 +47,11 @@ namespace {
 // Struct_140e2cfb0_elem: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140e2cfb0_elem {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int textureId;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
+    unsigned long long image;           // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     unsigned char _pad_30[0x8];
@@ -82,7 +82,7 @@ namespace {
 // Struct_140e2cfb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2cfb0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (medium)
     unsigned long long outCapacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2cfb0_a2) == 0x18, "Struct_140e2cfb0_a2 layout");
@@ -92,7 +92,7 @@ namespace {
 // Struct_140e2cfb0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2cfb0_a3 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* font;                        // 18  src: GUESS (medium)
     void* glyphData;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2cfb0_a3) == 0x28, "Struct_140e2cfb0_a3 layout");
@@ -101,9 +101,9 @@ static_assert(sizeof(Struct_140e2cfb0_a3) == 0x28, "Struct_140e2cfb0_a3 layout")
 namespace {
 // Struct_140e2cfb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2cfb0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nextInChain;           // 00  src: GUESS (medium)
+    unsigned long long homeIndex;           // 08  src: GUESS (medium)
+    unsigned long long fontSource;           // 10  src: GUESS (medium)
     void* nodeGlyph;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2cfb0_node) == 0x20, "Struct_140e2cfb0_node layout");
@@ -113,13 +113,13 @@ namespace {
 // Struct_140e2cfb0_outElem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2cfb0_outElem {
     unsigned long long fontSource;           // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int glyphIndex;                 // 08  src: GUESS (medium)
     unsigned int mappedIndex;                 // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    unsigned int textureIndex;                 // 10  src: GUESS (low)
+    float boundsLeft;                        // 14  src: GUESS (medium)
+    float boundsTop;                        // 18  src: GUESS (medium)
+    float boundsRight;                        // 1C  src: GUESS (medium)
+    float boundsBottom;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140e2cfb0_outElem) == 0x28, "Struct_140e2cfb0_outElem layout");
@@ -129,15 +129,15 @@ namespace {
 // Struct_140e2cfb0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2cfb0_v6 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int RefCount;                 // 08  src: GUESS (low) (field of GFxTextureGlyphData)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int nominalGlyphSize;                 // 10  src: GUESS (medium)
+    unsigned int glyphPadding;                 // 14  src: GUESS (medium)
+    unsigned int textureWidth;                 // 18  src: GUESS (medium)
+    unsigned int textureHeight;                 // 1C  src: GUESS (medium)
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char TextureGlyphs[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxTextureGlyphData)
     unsigned long long unk40;           // 40
     unsigned char unk48;                // 48
     unsigned char _pad_49[0x7];
@@ -173,7 +173,7 @@ struct PairArg {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) */, Struct_140e2cfb0_a2* buffer /* src: GUESS (medium) */, Struct_140e2cfb0_a3* fontSource /* src: GUESS (low) */) {
-    void* obj18 = fontSource->unk18;
+    void* obj18 = fontSource->font;
     uint32_t initCount = (*(uint32_t(__fastcall**)(void*))(*(char**)obj18 + 0x70))(obj18);
     if (!initCount)
         return;
@@ -181,18 +181,18 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
     void* heap = glyphCache->heap;
     Struct_140e2cfb0_v6* glyphData = (Struct_140e2cfb0_v6*)(*(char*(__fastcall**)(void*, uint64_t, uint64_t))(*(char**)heap + 0x50))(heap, 0x50, 0);
     if (glyphData) {
-        void* obj18_2 = fontSource->unk18;
+        void* obj18_2 = fontSource->font;
         uint32_t count = (*(uint32_t(__fastcall**)(void*))(*(char**)obj18_2 + 0x70))(obj18_2);
         uint64_t newSize = count;
-        Struct_140e0ee10* arr = (Struct_140e0ee10*)&glyphData->unk28;
+        Struct_140e0ee10* arr = (Struct_140e0ee10*)&glyphData->TextureGlyphs;
 
         glyphData->unk00 = vtbl_1418ef390;
-        glyphData->unk08 = 1;
+        glyphData->RefCount = 1;
         glyphData->unk00 = vtbl_141a3ccb8;
-        glyphData->unk10 = 0x30;
-        glyphData->unk14 = 3;
-        glyphData->unk18 = 0x400;
-        glyphData->unk1C = 0x400;
+        glyphData->nominalGlyphSize = 0x30;
+        glyphData->glyphPadding = 3;
+        glyphData->textureWidth = 0x400;
+        glyphData->textureHeight = 0x400;
         arr->unk00 = 0;
         arr->unk08 = 0;
         arr->unk10 = 0;
@@ -226,10 +226,10 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
             if (rem) {
                 do {
                     *(void**)elem = vtbl_1418ef390;
-                    elem->unk08 = 1;
+                    elem->refCount = 1;
                     *(void**)elem = vtbl_141a3cca8;
-                    elem->unk10 = 0;
-                    elem->unk18 = 0;
+                    elem->textureId = 0;
+                    elem->image = 0;
                     elem->unk20 = 0;
                     elem->unk28 = 0;
                     ++elem;
@@ -244,9 +244,9 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
         glyphData = nullptr;
     }
 
-    uint32_t rc = glyphData->unk08 + 1;
-    _mm_storeu_ps((float*)&glyphData->unk10, _mm_loadu_ps((const float*)&glyphCache->nominalGlyphSize));
-    glyphData->unk08 = rc;
+    uint32_t rc = glyphData->RefCount + 1;
+    _mm_storeu_ps((float*)&glyphData->nominalGlyphSize, _mm_loadu_ps((const float*)&glyphCache->nominalGlyphSize));
+    glyphData->RefCount = rc;
 
     void* oldObj = fontSource->glyphData;
     if (oldObj)
@@ -254,7 +254,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
     fontSource->glyphData = glyphData;
 
     float scale = (float)((int32_t)glyphCache->nominalGlyphSize) / DAT_141a3ebd4;
-    void* obj18_3 = fontSource->unk18;
+    void* obj18_3 = fontSource->font;
     uint32_t total = (*(uint32_t(__fastcall**)(void*))(*(char**)obj18_3 + 0x70))(obj18_3);
 
     for (uint32_t i = 0; i < total; ++i) {
@@ -262,7 +262,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
         if (*((uint32_t*)entry + 4) != 0 || entry[3] != nullptr)
             continue;
 
-        void* obj18_loop = fontSource->unk18;
+        void* obj18_loop = fontSource->font;
         Struct_140e0ee10* glyph = (Struct_140e0ee10*)(*(void*(__fastcall**)(void*, uint32_t, uint32_t))(*(char**)obj18_loop + 0x30))(obj18_loop, i, 0);
         if (!glyph)
             continue;
@@ -296,31 +296,31 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
                     uint64_t idx = (((uint64_t)fontSource >> 6) ^ (uint64_t)h ^ (uint64_t)fontSource) & table->unk08;
                     int64_t cur = idx;
                     Struct_140e2cfb0_node* node = (Struct_140e2cfb0_node*)&((Struct_GlyphTextureCache_unk218_el*)table)[idx].unk10[0];
-                    if ((int64_t)node->unk00 != -2 && node->unk08 == idx) {
+                    if ((int64_t)node->nextInChain != -2 && node->homeIndex == idx) {
                         while (true) {
-                            if (node->unk08 == idx && node->unk10 == key.a3) {
+                            if (node->homeIndex == idx && node->fontSource == key.a3) {
                                 void* nodeGlyph = node->nodeGlyph;
                                 if ((*(bool(__fastcall**)(void*, void*))(*(char**)nodeGlyph + 0x40))(nodeGlyph, key.glyph)) {
                                     if (cur >= 0) {
-                                        foundSlot = (Struct_140e2cfb0_foundSlot*)((Struct_140e2cfb0_unk218_el*)glyphCache->unk218)[cur].unk20;
+                                        foundSlot = (Struct_140e2cfb0_foundSlot*)((Struct_140e2cfb0_unk218_el*)glyphCache->unk218)[cur].nodeEntry;
                                     }
                                     break;
                                 }
                             }
-                            cur = node->unk00;
+                            cur = node->nextInChain;
                             if (cur == -1)
                                 break;
-                            node = (Struct_140e2cfb0_node*)((Struct_140e2cfb0_unk218_el*)glyphCache->unk218)[cur].unk10;
+                            node = (Struct_140e2cfb0_node*)((Struct_140e2cfb0_unk218_el*)glyphCache->unk218)[cur].hashNode;
                         }
                     }
                 }
 
-                uint32_t* valPtr = foundSlot ? (uint32_t*)&foundSlot->unk18 : nullptr;
+                uint32_t* valPtr = foundSlot ? (uint32_t*)&foundSlot->mappedIndex : nullptr;
                 uint32_t mappedIdx;
                 if (valPtr) {
                     mappedIdx = *valPtr;
                 } else {
-                    uint32_t curOutLen = *(uint32_t*)&buffer->unk08;
+                    uint32_t curOutLen = *(uint32_t*)&buffer->count;
                     PairArg pair;
                     pair.key = &key;
                     pair.val = &curOutLen;
@@ -329,7 +329,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
                     mappedIdx = 0xFFFFFFFF;
                 }
 
-                uint64_t outSize = buffer->unk08;
+                uint64_t outSize = buffer->count;
                 uint64_t outCap = buffer->outCapacity;
                 uint64_t nextSize = outSize + 1;
                 if (nextSize < outSize) {
@@ -342,16 +342,16 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
                     }
                 }
 
-                buffer->unk08 = nextSize;
+                buffer->count = nextSize;
                 Struct_140e2cfb0_outElem* outElem = (Struct_140e2cfb0_outElem*)(*(char**)buffer + nextSize * 0x30 - 0x30);
                 outElem->fontSource = (uint64_t)fontSource;
-                outElem->unk08 = i;
+                outElem->glyphIndex = i;
                 outElem->mappedIndex = mappedIdx;
-                outElem->unk10 = 0xFFFFFFFF;
-                outElem->unk14 = x1;
-                outElem->unk18 = y1;
-                outElem->unk1C = x2;
-                outElem->unk20 = y2;
+                outElem->textureIndex = 0xFFFFFFFF;
+                outElem->boundsLeft = x1;
+                outElem->boundsTop = y1;
+                outElem->boundsRight = x2;
+                outElem->boundsBottom = y2;
                 *(uint64_t*)((Struct_140e2cfb0_outElem_2*)outElem)->unk24 = 0;
             }
         }

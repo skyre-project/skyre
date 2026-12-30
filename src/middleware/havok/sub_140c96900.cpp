@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_140c96900_v12_2) == 0x8, "Struct_140c96900_v12_2 lay
 namespace {
 // Struct_140c96900_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c96900_v10 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c96900_v10) == 0x18, "Struct_140c96900_v10 layout");
 }
@@ -50,10 +50,10 @@ static_assert(sizeof(Struct_140c96900_v12) == 0x44, "Struct_140c96900_v12 layout
 namespace {
 // Struct_140c96900_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c96900_v17 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c96900_v17) == 0x18, "Struct_140c96900_v17 layout");
 }
@@ -64,7 +64,7 @@ struct Struct_140c96900_Value {
     unsigned char _pad_0[0x8];
     unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c96900_Value) == 0x20, "Struct_140c96900_Value layout");
 }
@@ -83,11 +83,11 @@ struct V16 {
 extern "C" bool* sub_140c96900(long long gskCtx /* src: GUESS (low) */, bool* out /* src: GUESS (medium) */, hkpShapeRayCastInput* shapeRayCastInput, hkpShapeRayCastOutput* shapeRayCastOutput, V16* flagIn /* src: GUESS (low) */) {
     Struct_140c96900_Value* Value = (Struct_140c96900_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c96900_v10* unk08 = (Struct_140c96900_v10*)Value->timerCommand;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_TtGJKRayCast;
+    if ((unsigned long long)unk08 < Value->end) {
+        unk08->name = str_TtGJKRayCast;
         unsigned long long t = __rdtsc();
-        unk08->unk08 = t;
-        Value->timerCommand = (unsigned long long)&unk08->unk10;
+        unk08->timestamp = t;
+        Value->timerCommand = (unsigned long long)&unk08->next;
     }
     Struct_140c96900_v12* copy = (Struct_140c96900_v12*)flagIn;
     // (fix 2026-10-27 split-local: retail unitCol|v24|v25 @rsp+0x40..0x6f as ONE object; sub_140c96ab0 reads all three)
@@ -114,11 +114,11 @@ extern "C" bool* sub_140c96900(long long gskCtx /* src: GUESS (low) */, bool* ou
     hkpGsk_linearCast(gskCtx, &flagIn, (long long)shapeRayCastInput, 0, &unitCol, (long long)shapeRayCastOutput, &recA);
     Value = (Struct_140c96900_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c96900_v17* timerCommand = (Struct_140c96900_v17*)Value->timerCommand;
-    if ((unsigned long long)timerCommand < Value->unk18) {
-        timerCommand->unk00 = str_Et;
+    if ((unsigned long long)timerCommand < Value->end) {
+        timerCommand->name = str_Et;
         unsigned long long t = __rdtsc();
-        timerCommand->unk08 = t;
-        Value->timerCommand = (unsigned long long)&timerCommand->unk10;
+        timerCommand->timestamp = t;
+        Value->timerCommand = (unsigned long long)&timerCommand->next;
     }
     if (!*(unsigned char*)&flagIn || *(float*)&recB.w[0] == 0.0f) {
         *out = 0;

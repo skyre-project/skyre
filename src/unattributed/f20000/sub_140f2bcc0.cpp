@@ -6,7 +6,7 @@ namespace {
 // Struct_140f2bcc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f2bcc0_self {
     unsigned char _pad_0[0x128];
-    float unk128;  // 128
+    float radius;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x14];
     float unk140;                       // 140
     float unk144;                       // 144
@@ -23,13 +23,13 @@ struct Struct_140f2bcc0_self {
     float secondInterval;                       // 170  src: GUESS (low)
     float thirdInterval;                       // 174  src: GUESS (low)
     unsigned char _pad_178[0xA0];
-    unsigned int unk218;                // 218
-    unsigned char unk21C[0xC];          // 21C  src: SHAPE (embedded object: address only)
-    unsigned char unk228[0xC];          // 228  src: SHAPE (embedded object: address only)
-    unsigned char unk234[0xC];          // 234  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0xC];          // 240  src: SHAPE (embedded object: address only)
-    float unk24C;                       // 24C
-    float unk250;                       // 250
+    unsigned int contactFeature;                // 218  src: GUESS (medium)
+    unsigned char intervalA[0xC];          // 21C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char intervalB[0xC];          // 228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char orderA[0xC];          // 234  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char orderB[0xC];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float sweepTime;                       // 24C  src: GUESS (medium)
+    float hitTime;                       // 250  src: GUESS (medium)
     unsigned char _pad_254[0x4];
 };
 static_assert(sizeof(Struct_140f2bcc0_self) == 0x258, "Struct_140f2bcc0_self layout");
@@ -49,7 +49,7 @@ extern "C" bool sub_140f2bcc0(Struct_140f2bcc0_self* self /* src: GUESS (medium)
     float firstInterval = self->unk144 - self->unk140;  // src: GUESS (medium)
     float secondInterval = self->unk164 - self->unk158;  // src: GUESS (low)
     float thirdInterval = self->unk168 - self->unk15C;  // src: GUESS (low)
-    float neg_r = -self->unk128;  // src: GUESS (medium)
+    float neg_r = -self->radius;  // src: GUESS (medium)
     float firstPlusSecond = firstInterval + secondInterval;  // src: GUESS (medium)
     float axisDot = self->unk150 - self->unk14C;  // src: GUESS (medium) sweep velocity along the axis
     float firstPlusThird = firstInterval + thirdInterval;  // src: GUESS (medium)
@@ -126,28 +126,28 @@ extern "C" bool sub_140f2bcc0(Struct_140f2bcc0_self* self /* src: GUESS (medium)
 
     if (s.x > 0.0f) {
         // Reject if the interval is already separated by the sweep over the time window.
-        if (axisDot * self->unk24C + s.x > 0.0f)
+        if (axisDot * self->sweepTime + s.x > 0.0f)
             return false;
         float t = (-1.0f / axisDot) * s.x;  // src: GUESS (medium) time of impact
-        if (t > self->unk250) {
-            self->unk250 = t;
-            self->unk218 = 0x2000;
-            (*(Vec3f*)&self->unk21C) = offsetVec;
-            (*(Vec3i*)&self->unk234) = indexVec;
-            (*(Vec3f*)&self->unk228) = s;
-            (*(Vec3i*)&self->unk240) = idx;
+        if (t > self->hitTime) {
+            self->hitTime = t;
+            self->contactFeature = 0x2000;
+            (*(Vec3f*)&self->intervalA) = offsetVec;
+            (*(Vec3i*)&self->orderA) = indexVec;
+            (*(Vec3f*)&self->intervalB) = s;
+            (*(Vec3i*)&self->orderB) = idx;
         }
     } else if (s.z < neg_r) {
-        if (axisDot * self->unk24C + s.z < neg_r)
+        if (axisDot * self->sweepTime + s.z < neg_r)
             return false;
         float t = (neg_r - s.z) / axisDot;  // src: GUESS (medium) time of impact
-        if (t > self->unk250) {
-            self->unk250 = t;
-            self->unk218 = 0x2000;
-            (*(Vec3f*)&self->unk21C) = offsetVec;
-            (*(Vec3i*)&self->unk234) = indexVec;
-            (*(Vec3f*)&self->unk228) = s;
-            (*(Vec3i*)&self->unk240) = idx;
+        if (t > self->hitTime) {
+            self->hitTime = t;
+            self->contactFeature = 0x2000;
+            (*(Vec3f*)&self->intervalA) = offsetVec;
+            (*(Vec3i*)&self->orderA) = indexVec;
+            (*(Vec3f*)&self->intervalB) = s;
+            (*(Vec3i*)&self->orderB) = idx;
         }
     }
 

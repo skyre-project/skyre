@@ -14,7 +14,7 @@ namespace {
 // Struct_140de2560_unkF0: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140de2560_unkF0 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140de2560_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de2560_v24 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int RefCount;  // 10  src: GUESS (low) (field of GASStringNode)
 };
 static_assert(sizeof(Struct_140de2560_v24) == 0x14, "Struct_140de2560_v24 layout");
 }
@@ -39,19 +39,19 @@ static_assert(sizeof(Struct_140de2560_v24) == 0x14, "Struct_140de2560_v24 layout
 namespace {
 // Struct_140de2560_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de2560_v4 {
-    void* unk00;  // 00
+    void* __vftable;  // 00  src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x4C];
-    float unk74;                        // 74
-    float unk78;                        // 78
-    int unk7C;                          // 7C
+    float Filter_Blur_BlurX;                        // 74  src: GUESS (low) (field of GASBitmapFilterObject)
+    float Filter_Blur_BlurY;                        // 78  src: GUESS (low) (field of GASBitmapFilterObject)
+    int quality;                          // 7C  src: GUESS (medium)
     unsigned char _pad_80[0xB];
-    unsigned char unk8B;  // 8B
+    unsigned char colorAlpha;  // 8B  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
-    unsigned int unk90;  // 90
+    unsigned int Filter_Blur_Strength;  // 90  src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_140de2560_v4) == 0x98, "Struct_140de2560_v4 layout");
@@ -77,35 +77,35 @@ extern "C" char sub_140de2560(GASFnCall* fnCall) {
         char* filterInterface = (char*)fnCall->ThisPtr;
         object = (Struct_140de2560_v4*)(filterInterface - 0x20);
         if (!filterInterface) object = 0;
-        if (object) object->unk10 = (object->unk10 + 1) & 0x8fffffff;
+        if (object) object->refCount = (object->refCount + 1) & 0x8fffffff;
     } else {
         GMemoryHeap* contextHeap = (GMemoryHeap*)(*(char**)&fnCall->Env->StringContext_pContext->pHeap);
         char* allocMem = (char*)contextHeap->vtbl->Alloc_A(contextHeap, 0x108, 0);
         object = (Struct_140de2560_v4*)allocMem;
         if (allocMem) {
             GASBitmapFilterObject_ctor(allocMem, (char*)fnCall->Env, 1, 1);
-            object->unk00 = GASBlurFilterObject_vftable;
-            object->unk20 = GASBlurFilterObject_vftable_GASObjectInterface;
+            object->__vftable = GASBlurFilterObject_vftable;
+            object->objectInterface = GASBlurFilterObject_vftable_GASObjectInterface;
         } else {
             object = 0;
         }
     }
     GASValue_SetAsObject((char*)fnCall->Result, (char*)object);
-    object->unk8B = 0xff;
-    *(unsigned int*)&object->unk74 = 0x40800000;
-    *(unsigned int*)&object->unk78 = 0x40800000;
-    object->unk90 = 0x3f800000;
+    object->colorAlpha = 0xff;
+    *(unsigned int*)&object->Filter_Blur_BlurX = 0x40800000;
+    *(unsigned int*)&object->Filter_Blur_BlurY = 0x40800000;
+    object->Filter_Blur_Strength = 0x3f800000;
     if (fnCall->NArgs > 0) {
         char* argValue = GASFnCall_Arg((char*)fnCall, 0);
         float unk74 = GASValue_ToNumber((Val*)argValue, (char*)fnCall->Env);
-        object->unk74 = unk74;
+        object->Filter_Blur_BlurX = unk74;
         if (fnCall->NArgs > 1) {
             char* blurXArgument = GASFnCall_Arg((char*)fnCall, 1);
             float unk78 = GASValue_ToNumber((Val*)blurXArgument, (char*)fnCall->Env);
-            object->unk78 = unk78;
+            object->Filter_Blur_BlurY = unk78;
             if (fnCall->NArgs > 2) {
                 char* qualityArgument = GASFnCall_Arg((char*)fnCall, 2);
-                object->unk7C = (int)(long long)GASValue_ToNumber((Val*)qualityArgument, (char*)fnCall->Env);
+                object->quality = (int)(long long)GASValue_ToNumber((Val*)qualityArgument, (char*)fnCall->Env);
             }
         }
     }
@@ -117,31 +117,31 @@ extern "C" char sub_140de2560(GASFnCall* fnCall) {
 
     storage[0] = 0xa;
     propertyFlags = 0;
-    constStringNode = (Struct_140de2560_v24*)GASStringManager_CreateConstStringNode(((Struct_140de2560_unkF0*)(*(char**)unkF0))->unk4F8, "blurX", 5, 0);
-    ++constStringNode->unk10;
-    (*(void (**)(char*, char*, char**, char*, char*))((Struct_140de2560_unk20*)object->unk20)->unk50)((char*)&object->unk20, unkF0, (char**)&constStringNode, storage, &propertyFlags);
-    if (--constStringNode->unk10 == 0) GASStringNode_ReleaseNode((Obj*)constStringNode);
+    constStringNode = (Struct_140de2560_v24*)GASStringManager_CreateConstStringNode(((Struct_140de2560_unkF0*)(*(char**)unkF0))->stringManager, "blurX", 5, 0);
+    ++constStringNode->RefCount;
+    (*(void (**)(char*, char*, char**, char*, char*))((Struct_140de2560_unk20*)object->objectInterface)->unk50)((char*)&object->objectInterface, unkF0, (char**)&constStringNode, storage, &propertyFlags);
+    if (--constStringNode->RefCount == 0) GASStringNode_ReleaseNode((Obj*)constStringNode);
     GASValue_dtor(storage);
 
     storage[0] = 0xa;
     propertyFlags = 0;
-    constStringNode = (Struct_140de2560_v24*)GASStringManager_CreateConstStringNode(((Struct_140de2560_unkF0*)(*(char**)unkF0))->unk4F8, "blurY", 5, 0);
-    ++constStringNode->unk10;
-    (*(void (**)(char*, char*, char**, char*, char*))((Struct_140de2560_unk20*)object->unk20)->unk50)((char*)&object->unk20, unkF0, (char**)&constStringNode, storage, &propertyFlags);
-    if (--constStringNode->unk10 == 0) GASStringNode_ReleaseNode((Obj*)constStringNode);
+    constStringNode = (Struct_140de2560_v24*)GASStringManager_CreateConstStringNode(((Struct_140de2560_unkF0*)(*(char**)unkF0))->stringManager, "blurY", 5, 0);
+    ++constStringNode->RefCount;
+    (*(void (**)(char*, char*, char**, char*, char*))((Struct_140de2560_unk20*)object->objectInterface)->unk50)((char*)&object->objectInterface, unkF0, (char**)&constStringNode, storage, &propertyFlags);
+    if (--constStringNode->RefCount == 0) GASStringNode_ReleaseNode((Obj*)constStringNode);
     GASValue_dtor(storage);
 
     storage[0] = 0xa;
     propertyFlags = 0;
-    constStringNode = (Struct_140de2560_v24*)GASStringManager_CreateConstStringNode(((Struct_140de2560_unkF0*)(*(char**)unkF0))->unk4F8, "quality", 7, 0);
-    ++constStringNode->unk10;
-    (*(void (**)(char*, char*, char**, char*, char*))((Struct_140de2560_unk20*)object->unk20)->unk50)((char*)&object->unk20, unkF0, (char**)&constStringNode, storage, &propertyFlags);
-    if (--constStringNode->unk10 == 0) GASStringNode_ReleaseNode((Obj*)constStringNode);
+    constStringNode = (Struct_140de2560_v24*)GASStringManager_CreateConstStringNode(((Struct_140de2560_unkF0*)(*(char**)unkF0))->stringManager, "quality", 7, 0);
+    ++constStringNode->RefCount;
+    (*(void (**)(char*, char*, char**, char*, char*))((Struct_140de2560_unk20*)object->objectInterface)->unk50)((char*)&object->objectInterface, unkF0, (char**)&constStringNode, storage, &propertyFlags);
+    if (--constStringNode->RefCount == 0) GASStringNode_ReleaseNode((Obj*)constStringNode);
     GASValue_dtor(storage);
 
-    int unk10 = object->unk10;
+    int unk10 = object->refCount;
     if ((unk10 & 0x3ffffff) != 0) {
-        object->unk10 = unk10 - 1;
+        object->refCount = unk10 - 1;
         GRefCountBaseGC_323_ReleaseInternal((char*)object);
     }
     return unk10;

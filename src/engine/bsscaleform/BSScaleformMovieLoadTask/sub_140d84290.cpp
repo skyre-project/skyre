@@ -14,16 +14,16 @@ namespace {
 // Struct_140d84290_cur: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140d84290_cur {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long chainNext;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;  // 20
+    unsigned long long key;  // 20  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d84290_newTable: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d84290_newTable {
-    unsigned long long unk00;  // 00
+    unsigned long long chainNext;  // 00  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140d84290_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d84290_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84290_unk00) == 0x10, "Struct_140d84290_unk00 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140d84290_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d84290_ptr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84290_ptr) == 0x10, "Struct_140d84290_ptr layout");
 }
@@ -65,12 +65,12 @@ extern "C" void sub_140d84290(Struct_140cfe3d0* tableRef /* src: GUESS (medium) 
             unsigned long long offset = 0;  // src: GUESS (medium)
             do {
                 unsigned long long* cur = (unsigned long long*)tableRef->unk00;  // src: GUESS (medium)
-                if (((Struct_140d84290_cur*)((char*)cur + offset))->unk10 != ~1ULL) {
-                    Struct_140d84290_ptr* ptr = (Struct_140d84290_ptr*)(((Struct_140d84290_cur*)((char*)cur + offset))->unk20 & ~3ULL);  // src: GUESS (medium)
-                    if (_InterlockedExchangeAdd((volatile long*)ptr->unk08, -1) == 1) {
+                if (((Struct_140d84290_cur*)((char*)cur + offset))->chainNext != ~1ULL) {
+                    Struct_140d84290_ptr* ptr = (Struct_140d84290_ptr*)(((Struct_140d84290_cur*)((char*)cur + offset))->key & ~3ULL);  // src: GUESS (medium)
+                    if (_InterlockedExchangeAdd((volatile long*)ptr->refCount, -1) == 1) {
                         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ptr);
                     }
-                    ((Struct_140d84290_cur*)((char*)cur + offset))->unk10 = ~1ULL;
+                    ((Struct_140d84290_cur*)((char*)cur + offset))->chainNext = ~1ULL;
                 }
                 offset += 0x18;
                 --count;
@@ -100,18 +100,18 @@ extern "C" void sub_140d84290(Struct_140cfe3d0* tableRef /* src: GUESS (medium) 
         unsigned long long off = 0;  // src: GUESS (medium)
         do {
             off += 0x18;
-            ((Struct_140d84290_newTable*)((char*)newTable + off))[-1].unk00 = ~1ULL;
+            ((Struct_140d84290_newTable*)((char*)newTable + off))[-1].chainNext = ~1ULL;
             --capacity;
         } while (capacity);
     }
 
     if (tableRef->unk00) {
         // rehash every live entry from the old table into newTable
-        unsigned long long count = ((Struct_140d84290_unk00*)tableRef->unk00)->unk08 + 1;  // src: GUESS (medium)
+        unsigned long long count = ((Struct_140d84290_unk00*)tableRef->unk00)->sizeMask + 1;  // src: GUESS (medium)
         unsigned long long offset = 0;  // src: GUESS (medium)
         do {
             unsigned long long* cur = (unsigned long long*)tableRef->unk00;  // src: GUESS (medium)
-            if (((Struct_140d84290_cur*)((char*)cur + offset))->unk10 != ~1ULL) {
+            if (((Struct_140d84290_cur*)((char*)cur + offset))->chainNext != ~1ULL) {
                 u64* entry = (u64*)((char*)cur + offset + 0x20);  // src: GUESS (medium)
                 unsigned long long strObj = *entry & ~3ULL;  // src: GUESS (medium)
                 unsigned long long hashValue = GString_BernsteinHashFunctionCIS(  // src: GUESS (medium)
@@ -129,7 +129,7 @@ extern "C" void sub_140d84290(Struct_140cfe3d0* tableRef /* src: GUESS (medium) 
                 } else {
                     // collision: find a free slot and relocate the chain as needed
                     unsigned long long empty = bucket;  // src: GUESS (medium)
-                    u64 mask = ((Struct_140d84290_unk00*)table)->unk08;  // src: GUESS (medium)
+                    u64 mask = ((Struct_140d84290_unk00*)table)->sizeMask;  // src: GUESS (medium)
                     do {
                         empty = (empty + 1) & mask;
                     } while (table[empty * 3 + 2] != ~1ULL);
@@ -159,10 +159,10 @@ extern "C" void sub_140d84290(Struct_140cfe3d0* tableRef /* src: GUESS (medium) 
                 table[bucket * 3 + 3] = bucket;
                 // release the old entry's reference
                 Struct_140d84290_ptr* ptr = (Struct_140d84290_ptr*)(*entry & ~3ULL);  // src: GUESS (medium)
-                if (_InterlockedExchangeAdd((volatile long*)ptr->unk08, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)ptr->refCount, -1) == 1) {
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ptr);
                 }
-                ((Struct_140d84290_cur*)((char*)cur + offset))->unk10 = ~1ULL;
+                ((Struct_140d84290_cur*)((char*)cur + offset))->chainNext = ~1ULL;
             }
             offset += 0x18;
             --count;

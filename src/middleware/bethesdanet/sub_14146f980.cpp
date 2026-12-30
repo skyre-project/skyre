@@ -38,11 +38,11 @@ struct Struct_14146f980_self {
     void* target;                       // 018  // src: GUESS (confidence: medium) (weak pointer value)
     Struct_14146f980_ctrl* ctrl;        // 020  // src: GUESS (confidence: medium) (weak pointer control block)
     uint64_t unk28;                     // 028
-    void* unk30;                        // 030
-    void* unk38;                        // 038
+    void* dataBegin;                        // 030  src: GUESS (medium)
+    void* dataEnd;                        // 038  src: GUESS (medium)
     unsigned char _pad_40[0x8];
     uint64_t size;                     // 048  src: GUESS (medium)
-    unsigned char unk50[0x348];         // 050  inline storage
+    unsigned char inlineData[0x348];         // 050  inline storage  src: GUESS (medium)
     uint64_t requestId;                 // 398  // src: GUESS (confidence: low) (taken from the started request)
     Struct_14146f980_link link;         // 3A0  // src: GUESS (confidence: medium) (moved in from the request result)
 };
@@ -154,7 +154,7 @@ extern "C" void sub_14146f980(Struct_14146f980_self* self /* src: GUESS (high) *
 
         Struct_14146f980_range range;
         range.size = self->size;
-        range.data = self->unk30 == self->unk38 ? (void*)self->unk50 : self->unk30;
+        range.data = self->dataBegin == self->dataEnd ? (void*)self->inlineData : self->dataBegin;
         void* extra = nullptr;
 
         Struct_14146f980_result temp;

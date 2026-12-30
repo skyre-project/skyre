@@ -93,8 +93,8 @@ struct Struct_ShaderReferenceEffect_particleShaders_data_el {
 namespace {
 // Struct_1405e07b0_arr_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1405e07b0_arr_el {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* particleShader;                        // 00  src: GUESS (medium)
+    char* emitter;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -111,9 +111,9 @@ namespace {
 // Struct_1405e07b0_f8_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e07b0_f8_2 {
     unsigned char _pad_0[0x48];
-    float unk48;                        // 48
+    float rotationRowX;                        // 48  src: GUESS (medium)
     unsigned char _pad_4C[0xC];
-    float unk58;                        // 58
+    float rotationRowY;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e07b0_f8_2) == 0x5C, "Struct_1405e07b0_f8_2 layout");
 }
@@ -134,7 +134,7 @@ namespace {
 // Struct_1405e07b0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e07b0_v23 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e07b0_v23) == 0xC, "Struct_1405e07b0_v23 layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_1405e07b0_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e07b0_v29 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e07b0_v29) == 0xC, "Struct_1405e07b0_v29 layout");
 }
@@ -216,7 +216,7 @@ namespace {
 // Struct_1405e07b0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e07b0_r {
     unsigned char _pad_0[0xF4];
-    unsigned char unkF4;                // F4
+    unsigned char flags;                // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e07b0_r) == 0xF5, "Struct_1405e07b0_r layout");
 }
@@ -225,7 +225,7 @@ namespace {
 // Struct_1405e07b0_f8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e07b0_f8 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;                 // 68
+    unsigned int rotationZz;                 // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e07b0_f8) == 0x6C, "Struct_1405e07b0_f8 layout");
 }
@@ -234,7 +234,7 @@ namespace {
 // Struct_1405e07b0_p108: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e07b0_p108 {
     unsigned char _pad_0[0x118];
-    void* unk118;                       // 118
+    void* addonModels;                       // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e07b0_p108) == 0x120, "Struct_1405e07b0_p108 layout");
 }
@@ -243,7 +243,7 @@ namespace {
 // Struct_1405e07b0_addonModels: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e07b0_addonModels {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char modelList[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e07b0_addonModels) == 0x30, "Struct_1405e07b0_addonModels layout");
 }
@@ -261,10 +261,10 @@ namespace {
 // Struct_1405e07b0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e07b0_v18 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x174];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk17C;                // 17C
-    unsigned int unk180;                // 180
-    unsigned int unk184;                // 184
+    unsigned char refCount[0x174];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int windX;                // 17C  src: GUESS (low)
+    unsigned int windY;                // 180  src: GUESS (low)
+    unsigned int windZ;                // 184  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e07b0_v18) == 0x188, "Struct_1405e07b0_v18 layout");
 }
@@ -329,7 +329,7 @@ namespace {
 // Struct_1405e07b0_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e07b0_v28 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88;                // 88
+    unsigned char isWorldSpace;                // 88  src: GUESS (low)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_1405e07b0_v28) == 0x90, "Struct_1405e07b0_v28 layout");
@@ -1733,7 +1733,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
     PlayerCharacter* player = (PlayerCharacter*)(*(char**)&g_pPlayer);
     if ((char*)targetForm == ((char*)player) && ((TESObjectREFR*)player)->Get3D1(0)) {
         Struct_1405e07b0_r* r = (Struct_1405e07b0_r*)(char *)((TESObjectREFR*)g_pPlayer)->Get3D1(false);
-        if ((r->unkF4 & 1) == 0) {
+        if ((r->flags & 1) == 0) {
             self->flags |= 1u;
         } else {
             self->flags &= ~1u;
@@ -1762,9 +1762,9 @@ void ShaderReferenceEffect::StartParticleShaders() {
                 NiObjectNET_SetName((char*)self->lastRootNode, &fs.data);
             }
             Struct_1405e07b0_f8* particleNode = (Struct_1405e07b0_f8*)self->lastRootNode;
-            _mm_storeu_ps(&((Struct_1405e07b0_f8_2*)particleNode)->unk48, _mm_loadu_ps(&NiMatrix3_IDENTITY[0]));
-            _mm_storeu_ps(&((Struct_1405e07b0_f8_2*)particleNode)->unk58, _mm_loadu_ps(&NiMatrix3_IDENTITY[4]));
-            particleNode->unk68 = *(uint32_t*)&NiMatrix3_IDENTITY[8];
+            _mm_storeu_ps(&((Struct_1405e07b0_f8_2*)particleNode)->rotationRowX, _mm_loadu_ps(&NiMatrix3_IDENTITY[0]));
+            _mm_storeu_ps(&((Struct_1405e07b0_f8_2*)particleNode)->rotationRowY, _mm_loadu_ps(&NiMatrix3_IDENTITY[4]));
+            particleNode->rotationZz = *(uint32_t*)&NiMatrix3_IDENTITY[8];
         }
 
         ReferenceEffectController* localSpaceController = self->controller;
@@ -1784,7 +1784,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
                 for (int i = 0; i < totalParticles; i += 0x4E) {
                     Struct_1405e07b0_v18* particleShader = (Struct_1405e07b0_v18*)self->effectData->PrepareParticleShader(self->particleShaderTexture, self->particlePaletteTexture, notV14);
                     if (particleShader) {
-                        _InterlockedIncrement((volatile long*)&particleShader->unk08);
+                        _InterlockedIncrement((volatile long*)&particleShader->refCount);
                     }
                     ReferenceEffectController* windController = self->controller;
                     if (windController) {
@@ -1792,14 +1792,14 @@ void ShaderReferenceEffect::StartParticleShaders() {
                         if (NiPoint3_ZERO != windPoint[0] || g_HighProcessData_ctor_float != windPoint[1] || g_HighProcessData_ctor_float_2 != windPoint[2]) {
                             ReferenceEffectController* windSourceController = self->controller;
                             uint32_t* windPointBits = (uint32_t*)windSourceController->GetWindPoint();
-                            particleShader->unk17C = windPointBits[0];
-                            particleShader->unk180 = windPointBits[1];
-                            particleShader->unk184 = windPointBits[2];
+                            particleShader->windX = windPointBits[0];
+                            particleShader->windY = windPointBits[1];
+                            particleShader->windZ = windPointBits[2];
                         }
                     }
                     char* pendingShader = (char*)particleShader;
                     if (particleShader) {
-                        _InterlockedIncrement((volatile long*)&particleShader->unk08);
+                        _InterlockedIncrement((volatile long*)&particleShader->refCount);
                     }
                     unsigned idx;
                     {
@@ -1809,12 +1809,12 @@ void ShaderReferenceEffect::StartParticleShaders() {
                     if (idx != 0xFFFFFFFF) {
                         Struct_1405e07b0_v23* slotShader = (Struct_1405e07b0_v23*)pendingShader;
                         if (slotShader) {
-                            _InterlockedIncrement((volatile long*)&slotShader->unk08);
+                            _InterlockedIncrement((volatile long*)&slotShader->refCount);
                         }
                         Struct_1405e07b0_cur* slot = &((Struct_1405e07b0_cur*)self->particleShaders.data)[idx];
                         slot->slotShader = slotShader;
                         if (slotShader) {
-                            _InterlockedIncrement((volatile long*)&slotShader->unk08);
+                            _InterlockedIncrement((volatile long*)&slotShader->refCount);
                         }
                         slot->next = nullptr;
                         ReleaseRef((char*)slotShader);
@@ -1829,14 +1829,14 @@ void ShaderReferenceEffect::StartParticleShaders() {
             char* shaderEntries = (char*)self->particleShaders.data;
             Struct_1405e07b0_v28* shaderProperty = (Struct_1405e07b0_v28*)((Struct_ShaderReferenceEffect_particleShaders_data_el*)shaderEntries)[j].unk00;
             if (usesLocalSpace) {
-                shaderProperty->unk88 = 0;
+                shaderProperty->isWorldSpace = 0;
                 shaderEntries = (char*)self->particleShaders.data;
             }
             Struct_1405e07b0_v29* particleBatch = (Struct_1405e07b0_v29*)self->CreateEmitter((BSShaderProperty*)shaderProperty);
             char* oldEmitter = ((Struct_ShaderReferenceEffect_particleShaders_data_el*)shaderEntries)[j].unk08;
             if (oldEmitter != (char*)particleBatch) {
                 if (particleBatch) {
-                    _InterlockedIncrement((volatile long*)&particleBatch->unk08);
+                    _InterlockedIncrement((volatile long*)&particleBatch->refCount);
                 }
                 ((Struct_ShaderReferenceEffect_particleShaders_data_el*)shaderEntries)[j].unk08 = (char*)particleBatch;
                 ReleaseRef(oldEmitter);
@@ -1848,12 +1848,12 @@ void ShaderReferenceEffect::StartParticleShaders() {
         if (count && self->lastRootNode) {
             char** arr = (char**)&self->particleShaders;
             for (unsigned i = 0; i < self->particleShaders.size; ++i) {
-                Opaque_1405e07b0_elem0* elem0 = (Opaque_1405e07b0_elem0*)((Struct_1405e07b0_arr_el*)(*arr))[i].unk00;
+                Opaque_1405e07b0_elem0* elem0 = (Opaque_1405e07b0_elem0*)((Struct_1405e07b0_arr_el*)(*arr))[i].particleShader;
                 if (elem0) {
-                    ((Struct_1405e07b0_arr_el*)(*arr))[i].unk00 = nullptr;
+                    ((Struct_1405e07b0_arr_el*)(*arr))[i].particleShader = nullptr;
                     ReleaseRef((char*)elem0);
                 }
-                TESEffectShader_StopParticleEmitter(self->effectData, (BSParticleShaderCollisionEmitter*)((Struct_1405e07b0_arr_el*)(*arr))[i].unk08);
+                TESEffectShader_StopParticleEmitter(self->effectData, (BSParticleShaderCollisionEmitter*)((Struct_1405e07b0_arr_el*)(*arr))[i].emitter);
             }
             ShaderReferenceEffect_ClearRefPairArray((char*)&self->particleShaders, true);
             char* particleNode = (char*)self->lastRootNode;
@@ -1890,11 +1890,11 @@ void ShaderReferenceEffect::StartParticleShaders() {
 
     if (self->addonObjects.size == 0) {
         Struct_1405e07b0_p108* shaderForm = (Struct_1405e07b0_p108*)self->effectData;
-        if (shaderForm && shaderForm->unk118 && self->particleShaders.size > 0) {
+        if (shaderForm && shaderForm->addonModels && self->particleShaders.size > 0) {
             char* debrisTargets = ((Struct_1405de900_data*)self->particleShaders.data)->unk08;
             if (debrisTargets && ((unsigned int (*)(char *))(*(ParticleShaderTargets_vtbl**)debrisTargets)->GetCount)(debrisTargets)) {  // class: GUESS (confidence: low) (read, not recorded)
                 DebrisTable table;
-                Struct_1405e07b0_cur* cur = (Struct_1405e07b0_cur*)((Struct_1405e07b0_addonModels*)self->effectData->data.addonModels)->unk28;
+                Struct_1405e07b0_cur* cur = (Struct_1405e07b0_cur*)((Struct_1405e07b0_addonModels*)self->effectData->data.addonModels)->modelList;
                 char** handleCursor = (char**)self->modelHandles.data;
                 if (handleCursor) {
                     uint32_t n = self->modelHandles.size;

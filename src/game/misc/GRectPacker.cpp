@@ -6,8 +6,8 @@
 namespace {
 // Struct_140e84800_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e84800_a1 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int width;                 // 00  src: GUESS (medium)
+    unsigned int height;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
@@ -39,8 +39,8 @@ static_assert(sizeof(Struct_140e84800_a1) == 0xB8, "Struct_140e84800_a1 layout")
 void* GRectPacker::Construct_140e84800() {
     SKD_FN(140e84800);
     Struct_140e84800_a1* packer = (Struct_140e84800_a1*)this;
-    packer->unk00 = 0x400;
-    packer->unk04 = 0x400;
+    packer->width = 0x400;
+    packer->height = 0x400;
     packer->unk18 = 0;
     packer->unk20 = 0;
     _ReadWriteBarrier();

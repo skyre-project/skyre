@@ -9,22 +9,22 @@ namespace {
 // one 0x3C0-byte chain link record this function fills from 0x240 on; src: SHAPE (unk<offset>)
 struct alignas(16) Struct_140c54760_link {
     unsigned char _pad_0[0x240];
-    float unk240[3][4];                 // 240  symmetric block from the angular rows
-    __m128 unk270[3];                   // 270  transpose of unk2A0
-    float unk2A0[3][4];                 // 2A0  mixed block
-    float unk2D0[3][4];                 // 2D0  symmetric block from the linear rows
-    float unk300[3][4];                 // 300  coupling to the next link
-    float unk330[3][4];                 // 330
-    float unk360[3][4];                 // 360
-    float unk390[3][4];                 // 390
+    float angularBlock[3][4];                 // 240  symmetric block from the angular rows  src: GUESS (medium)
+    __m128 mixedTranspose[3];                   // 270  transpose of unk2A0  src: GUESS (medium)
+    float mixedBlock[3][4];                 // 2A0  mixed block  src: GUESS (medium)
+    float linearBlock[3][4];                 // 2D0  symmetric block from the linear rows  src: GUESS (medium)
+    float angularCoupling[3][4];                 // 300  coupling to the next link  src: GUESS (medium)
+    float angularLinearCoupling[3][4];                 // 330  src: GUESS (medium)
+    float linearAngularCoupling[3][4];                 // 360  src: GUESS (medium)
+    float linearCoupling[3][4];                 // 390  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c54760_link) == 0x3C0, "Struct_140c54760_link layout");
-static_assert(offsetof(Struct_140c54760_link, unk240) == 0x240, "unk240");
-static_assert(offsetof(Struct_140c54760_link, unk270) == 0x270, "unk270");
-static_assert(offsetof(Struct_140c54760_link, unk2A0) == 0x2A0, "unk2A0");
-static_assert(offsetof(Struct_140c54760_link, unk2D0) == 0x2D0, "unk2D0");
-static_assert(offsetof(Struct_140c54760_link, unk300) == 0x300, "unk300");
-static_assert(offsetof(Struct_140c54760_link, unk390) == 0x390, "unk390");
+static_assert(offsetof(Struct_140c54760_link, angularBlock) == 0x240, "unk240");
+static_assert(offsetof(Struct_140c54760_link, mixedTranspose) == 0x270, "unk270");
+static_assert(offsetof(Struct_140c54760_link, mixedBlock) == 0x2A0, "unk2A0");
+static_assert(offsetof(Struct_140c54760_link, linearBlock) == 0x2D0, "unk2D0");
+static_assert(offsetof(Struct_140c54760_link, angularCoupling) == 0x300, "unk300");
+static_assert(offsetof(Struct_140c54760_link, linearCoupling) == 0x390, "unk390");
 
 // 0x90-byte per-link block of three rows of three vectors; src: SHAPE
 struct Struct_140c54760_rowsA {
@@ -88,18 +88,18 @@ extern "C" void sub_140c54760(int count /* src: GUESS (high) */, const float* pa
                     _mm_add_ps(_mm_mul_ps(_mm_mul_ps(rowA.row[k][2], rowA.row[j][2]), bodyVecB),
                                _mm_mul_ps(_mm_mul_ps(rowA.row[k][1], rowA.row[j][1]), bodyVecA)));
                 const float angular = Sum3(s);
-                link->unk240[k][j] = angular;
-                link->unk240[j][k] = angular;
+                link->angularBlock[k][j] = angular;
+                link->angularBlock[j][k] = angular;
                 const __m128 u = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(b0.row[k][1], b0.row[j][1]), bodyVecB),
                                             _mm_mul_ps(_mm_mul_ps(b0.row[j][0], b0.row[k][0]), bodyVecA));
                 const float linear = Sum3(u);
-                link->unk2D0[k][j] = linear;
-                link->unk2D0[j][k] = linear;
+                link->linearBlock[k][j] = linear;
+                link->linearBlock[j][k] = linear;
             }
-            link->unk240[j][j] = link->unk240[j][j] * params[1];
-            link->unk2D0[j][j] = params[3] * link->unk2D0[j][j];
-            link->unk240[j][j] = link->unk240[j][j] + params[0];
-            link->unk2D0[j][j] = params[2] + link->unk2D0[j][j];
+            link->angularBlock[j][j] = link->angularBlock[j][j] * params[1];
+            link->linearBlock[j][j] = params[3] * link->linearBlock[j][j];
+            link->angularBlock[j][j] = link->angularBlock[j][j] + params[0];
+            link->linearBlock[j][j] = params[2] + link->linearBlock[j][j];
         }
 
         // mixed block
@@ -109,31 +109,31 @@ extern "C" void sub_140c54760(int count /* src: GUESS (high) */, const float* pa
                 const __m128 bodyVecA = BodyVector(bodies, bodyOffsets, i);
                 const __m128 s = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(rowA.row[n][2], b0.row[m][1]), bodyVecB),
                                             _mm_mul_ps(_mm_mul_ps(b0.row[m][0], rowA.row[n][1]), bodyVecA));
-                link->unk2A0[n][m] = Sum3(s);
+                link->mixedBlock[n][m] = Sum3(s);
             }
         }
 
         // its transpose
-        const __m128 x = _mm_load_ps(link->unk2A0[0]);
-        const __m128 y = _mm_load_ps(link->unk2A0[1]);
-        const __m128 z = _mm_load_ps(link->unk2A0[2]);
+        const __m128 x = _mm_load_ps(link->mixedBlock[0]);
+        const __m128 y = _mm_load_ps(link->mixedBlock[1]);
+        const __m128 z = _mm_load_ps(link->mixedBlock[2]);
         const __m128 lo = _mm_unpacklo_ps(x, y);
         const __m128 hi = _mm_unpackhi_ps(x, y);
         const __m128 col0 = _mm_movelh_ps(lo, z);
-        link->unk270[0] = col0;
-        link->unk270[1] = _mm_shuffle_ps(_mm_movehl_ps(col0, lo), z, 0xD4);
-        link->unk270[2] = _mm_shuffle_ps(hi, z, 0xE4);
+        link->mixedTranspose[0] = col0;
+        link->mixedTranspose[1] = _mm_shuffle_ps(_mm_movehl_ps(col0, lo), z, 0xD4);
+        link->mixedTranspose[2] = _mm_shuffle_ps(hi, z, 0xE4);
 
         if (i >= count - 1) {
             const __m128 zero = _mm_setzero_ps();
             for (int r = 0; r < 3; ++r)
-                _mm_store_ps(link->unk300[r], zero);
+                _mm_store_ps(link->angularCoupling[r], zero);
             for (int r = 0; r < 3; ++r)
-                _mm_store_ps(link->unk330[r], zero);
+                _mm_store_ps(link->angularLinearCoupling[r], zero);
             for (int r = 0; r < 3; ++r)
-                _mm_store_ps(link->unk360[r], zero);
+                _mm_store_ps(link->linearAngularCoupling[r], zero);
             for (int r = 0; r < 3; ++r)
-                _mm_store_ps(link->unk390[r], zero);
+                _mm_store_ps(link->linearCoupling[r], zero);
             continue;
         }
 
@@ -144,11 +144,11 @@ extern "C" void sub_140c54760(int count /* src: GUESS (high) */, const float* pa
             for (int n = 0; n < 3; ++n) {
                 const __m128 bodyVecB = BodyVector(bodies, bodyOffsets, i + 1);
                 const __m128 w1 = _mm_shuffle_ps(bodyVecB, bodyVecB, 0xFF);
-                link->unk300[n][m] = Sum3(_mm_sub_ps(_mm_mul_ps(_mm_mul_ps(rowA.row[m][2], nextRowA.row[n][1]), bodyVecB),
+                link->angularCoupling[n][m] = Sum3(_mm_sub_ps(_mm_mul_ps(_mm_mul_ps(rowA.row[m][2], nextRowA.row[n][1]), bodyVecB),
                                                      _mm_mul_ps(_mm_mul_ps(nextRowA.row[n][0], rowA.row[m][0]), w1)));
-                link->unk390[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(b0.row[m][1], b1.row[n][0]), bodyVecB));
-                link->unk330[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(rowA.row[m][2], b1.row[n][0]), bodyVecB));
-                link->unk360[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(b0.row[m][1], nextRowA.row[n][1]), bodyVecB));
+                link->linearCoupling[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(b0.row[m][1], b1.row[n][0]), bodyVecB));
+                link->angularLinearCoupling[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(rowA.row[m][2], b1.row[n][0]), bodyVecB));
+                link->linearAngularCoupling[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(b0.row[m][1], nextRowA.row[n][1]), bodyVecB));
             }
         }
     }

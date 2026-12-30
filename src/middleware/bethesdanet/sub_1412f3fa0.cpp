@@ -19,9 +19,9 @@ struct Struct_1412f3fa0_a2 {
     unsigned char _pad_34[0x4];
     unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
+    unsigned long long itemsBegin;           // 50  src: GUESS (medium)
+    unsigned long long itemsEnd;           // 58  src: GUESS (medium)
+    unsigned long long itemsLimit;           // 60  src: GUESS (medium)
     unsigned long long unk68;           // 68
     long long unk70;                    // 70
 };
@@ -42,9 +42,9 @@ struct Struct_1412f3fa0_a3 {
     unsigned char _pad_30[0x8];
     unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
+    unsigned long long itemsBegin;           // 50  src: GUESS (medium)
+    unsigned long long itemsEnd;           // 58  src: GUESS (medium)
+    unsigned long long itemsLimit;           // 60  src: GUESS (medium)
     unsigned long long unk68;           // 68
     long long unk70;                    // 70
 };
@@ -69,16 +69,16 @@ extern "C" __int64 sub_1412f3fa0(__int64 a1, Struct_1412f3fa0_a2* place /* src: 
     BSString_Set_0d710(&place->unk28, s, 0);
     _mm_storeu_si128((__m128i*)&place->unk38, _mm_loadu_si128((const __m128i*)&source->unk38));
     _mm_store_sd((double*)&place->unk48, _mm_load_sd((const double*)&source->unk48));
-    place->unk50 = 0;
-    place->unk58 = 0;
-    place->unk60 = 0;
+    place->itemsBegin = 0;
+    place->itemsEnd = 0;
+    place->itemsLimit = 0;
     _ReadWriteBarrier();
-    place->unk50 = source->unk50;
-    place->unk58 = source->unk58;
-    place->unk60 = source->unk60;
-    source->unk50 = 0;
-    source->unk58 = 0;
-    source->unk60 = 0;
+    place->itemsBegin = source->itemsBegin;
+    place->itemsEnd = source->itemsEnd;
+    place->itemsLimit = source->itemsLimit;
+    source->itemsBegin = 0;
+    source->itemsEnd = 0;
+    source->itemsLimit = 0;
     place->unk68 = source->unk68;
     __int64 result = source->unk70;
     place->unk70 = result;

@@ -16,11 +16,11 @@ struct Struct_141288480_dst {
     unsigned long long unk28;           // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    unsigned long long unk38;           // 38
-    unsigned int unk40;                 // 40
+    unsigned long long text;           // 38  src: GUESS (medium)
+    unsigned int textLength;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned long long unk48;           // 48
-    unsigned int unk50;                 // 50
+    unsigned long long label;           // 48  src: GUESS (medium)
+    unsigned int labelLength;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_141288480_dst) == 0x58, "Struct_141288480_dst layout");
@@ -38,9 +38,9 @@ struct Struct_141288480_src {
     unsigned long long unk28;           // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    char* unk38;  // 38
+    char* text;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    char* unk48;  // 48
+    char* label;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
 };
 static_assert(sizeof(Struct_141288480_src) == 0x58, "Struct_141288480_src layout");
@@ -80,15 +80,15 @@ extern "C" unsigned long long* sub_141288480(unsigned long long* dest /* src: GU
             dst->unk20 = src->unk20;
             dst->unk28 = src->unk28;
             dst->unk30 = src->unk30;
-            dst->unk38 = 0;
-            dst->unk40 = 0;
-            const char* sourceText = src->unk38 ? (const char*)src->unk38 : str_Empty_19;
+            dst->text = 0;
+            dst->textLength = 0;
+            const char* sourceText = src->text ? (const char*)src->text : str_Empty_19;
             try {
-                BSString_Set_0d710((BSStr*)&dst->unk38, sourceText, 0);
-                dst->unk48 = 0;
-                dst->unk50 = 0;
-                const char* sourceLabel = src->unk48 ? (const char*)src->unk48 : str_Empty_19;
-                BSString_Set_0d710((BSStr*)&dst->unk48, sourceLabel, 0);
+                BSString_Set_0d710((BSStr*)&dst->text, sourceText, 0);
+                dst->label = 0;
+                dst->labelLength = 0;
+                const char* sourceLabel = src->label ? (const char*)src->label : str_Empty_19;
+                BSString_Set_0d710((BSStr*)&dst->label, sourceLabel, 0);
                 ++dst;
                 ++src;
             } catch (...) {

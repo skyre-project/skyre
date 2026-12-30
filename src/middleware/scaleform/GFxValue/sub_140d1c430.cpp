@@ -6,7 +6,7 @@ namespace {
 // Struct_140d1c430_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1c430_p {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -14,7 +14,7 @@ struct Struct_140d1c430_p {
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
     unsigned char unk38[0x20];          // 38  src: SHAPE (embedded object: address only)
-    void* unk58;                        // 58
+    void* subObject;                        // 58  src: GUESS (low)
     unsigned char unk60;                // 60
     unsigned char _pad_61[0x7];
     unsigned int unk68;                 // 68
@@ -32,7 +32,7 @@ namespace {
 struct Struct_140d1c430_sub {
     void* unk00;                        // 00
     unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned int refCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d1c430_sub) == 0x18, "Struct_140d1c430_sub layout");
@@ -45,7 +45,7 @@ extern "C" char vtbl_141a28c80[];
 extern "C" void* sub_140d1c430(Struct_140d1c430_p* self) {
     Struct_140d1c430_p* p = self;
     p->unk00 = vtbl_1418ef390;
-    p->unk08 = 1;
+    p->refCount = 1;
     p->unk10 = 0;
     p->unk18 = 0;
     p->unk20 = 0;
@@ -54,9 +54,9 @@ extern "C" void* sub_140d1c430(Struct_140d1c430_p* self) {
 
     Struct_140d1c430_sub* sub = (Struct_140d1c430_sub*)&p->unk38;
     sub->unk08 = 0;
-    sub->unk10 = 1;
+    sub->refCount = 1;
     sub->unk00 = vtbl_141a28c60;
-    p->unk58 = sub;
+    p->subObject = sub;
 
     p->unk00 = vtbl_141a28c80;
     p->unk60 = 0;

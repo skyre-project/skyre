@@ -10,8 +10,8 @@ namespace {
 // Struct_140bbca40_out_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bbca40_out_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: GUESS (medium)
 };
 }
 namespace {
@@ -28,7 +28,7 @@ namespace {
 // Struct_140bbca40_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbca40_a1_2 {
     unsigned char _pad_0[0x110];
-    float unk110;  // 110
+    float blendWeight;  // 110  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbca40_a1_2) == 0x114, "Struct_140bbca40_a1_2 layout");
 }
@@ -37,17 +37,17 @@ namespace {
 // Struct_140bbca40_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbca40_a1 {
     unsigned char _pad_0[0x6D];
-    signed char unk6D;  // +6D
+    signed char isBlending;  // +6D  src: GUESS (low)
     signed char unk6E;  // +6E
     unsigned char _pad_6F[0x1];
     void* syncInstance;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x8];
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x10];          // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
+    unsigned char startPosition[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char startRotation[0x10];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char startScale[0x10];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char endPosition[0x10];          // B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char endRotation[0x10];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char endScale[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbca40_a1) == 0xD8, "Struct_140bbca40_a1 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140bbca40_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbca40_unk00 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int weight;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbca40_unk00) == 0x1C, "Struct_140bbca40_unk00 layout");
 }
@@ -107,22 +107,22 @@ extern "C" void sub_140bbca40(Struct_140bbca40_a1* animator /* src: GUESS (low) 
             __m128 blendedPos;
             __m128 blendedRot;
             __m128 blendedScale;
-            if (animator->unk6D) {
+            if (animator->isBlending) {
                 __m128 one = kVec4_1_copy2;
-                __m128 w = _mm_load_ss(&((Struct_140bbca40_a1_2*)animator)->unk110);
+                __m128 w = _mm_load_ss(&((Struct_140bbca40_a1_2*)animator)->blendWeight);
                 w = _mm_shuffle_ps(w, w, 0);
                 __m128 w_shuf = _mm_shuffle_ps(w, w, 0);
                 __m128 inv_w = _mm_sub_ps(kVec4_1_copy3, w);
                 inv_w = _mm_shuffle_ps(inv_w, inv_w, 0);
 
-                __m128 pivotVec = *(__m128*)animator->unkC0;
-                __m128 weightedFirst = _mm_mul_ps(*(__m128*)animator->unkD0, w_shuf);
-                __m128 weightedSecond = _mm_mul_ps(w_shuf, *(__m128*)animator->unkB0);
+                __m128 pivotVec = *(__m128*)animator->endRotation;
+                __m128 weightedFirst = _mm_mul_ps(*(__m128*)animator->endScale, w_shuf);
+                __m128 weightedSecond = _mm_mul_ps(w_shuf, *(__m128*)animator->endPosition);
 
-                blendedScale = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, w_shuf), *(__m128*)animator->unkA0), weightedFirst);
-                blendedPos = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, w_shuf), *(__m128*)animator->unk80), weightedSecond);
+                blendedScale = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, w_shuf), *(__m128*)animator->startScale), weightedFirst);
+                blendedPos = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, w_shuf), *(__m128*)animator->startPosition), weightedSecond);
 
-                __m128 upVector = *(__m128*)animator->unk90;
+                __m128 upVector = *(__m128*)animator->startRotation;
                 __m128 prod = _mm_mul_ps(pivotVec, upVector);
                 __m128 sum1 = _mm_add_ps(_mm_shuffle_ps(prod, prod, 0x4E), prod);
                 __m128 sum2 = _mm_add_ps(_mm_shuffle_ps(sum1, sum1, 0xB1), sum1);
@@ -155,16 +155,16 @@ extern "C" void sub_140bbca40(Struct_140bbca40_a1* animator /* src: GUESS (low) 
                 __m128 inv_len = _mm_andnot_ps(mask, nr);
                 blendedRot = _mm_mul_ps(_mm_shuffle_ps(inv_len, inv_len, 0), combinedVec);
             } else {
-                blendedPos = *(__m128*)animator->unkB0;
-                blendedRot = *(__m128*)animator->unk90;
-                blendedScale = *(__m128*)animator->unkA0;
+                blendedPos = *(__m128*)animator->endPosition;
+                blendedRot = *(__m128*)animator->startRotation;
+                blendedScale = *(__m128*)animator->startScale;
             }
             Struct_140bbca40_out_2* out = (Struct_140bbca40_out_2*)outputBlock->unk00;
             intptr_t off = out->off;
-            *(__m128*)&((Struct_140bbca40_out_b*)((char*)out + off))->unk10[0] = blendedRot;
-            *(__m128*)&((Struct_140bbca40_out_b*)((char*)out + off))->unk20[0] = blendedScale;
+            *(__m128*)&((Struct_140bbca40_out_b*)((char*)out + off))->rotation[0] = blendedRot;
+            *(__m128*)&((Struct_140bbca40_out_b*)((char*)out + off))->scale[0] = blendedScale;
             *(__m128*)((char*)out + off) = blendedPos;
-            ((Struct_140bbca40_unk00*)outputBlock->unk00)->unk18 = 0x3F800000;
+            ((Struct_140bbca40_unk00*)outputBlock->unk00)->weight = 0x3F800000;
             return;
         }
         if (((Struct_140bbca40_a1_b*)animator)->unk12C) {
@@ -175,6 +175,6 @@ extern "C" void sub_140bbca40(Struct_140bbca40_a1* animator /* src: GUESS (low) 
     }
     sub_140bbccc0(animator, poseBuffer, contextData, outputBlock, clipTime);
     if (animator->unk6E && boneRig) {
-        MoveRootIntoWorldFromModel(boneRig, outputBlock, &animator->unkB0);
+        MoveRootIntoWorldFromModel(boneRig, outputBlock, &animator->endPosition);
     }
 }

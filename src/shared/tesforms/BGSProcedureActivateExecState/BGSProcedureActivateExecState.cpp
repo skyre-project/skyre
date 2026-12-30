@@ -59,9 +59,9 @@ namespace {
 // Struct_14045f920_ctx: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14045f920_ctx {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* package;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
-    float unk30;  // 30
+    float frameDelta;  // 30  src: GUESS (medium)
 };
 }
 
@@ -69,7 +69,7 @@ namespace {
 // Struct_14045f920_x20: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14045f920_x20 {
     unsigned char _pad_0[0xBA];
-    unsigned short unkBA;  // BA
+    unsigned short flags;  // BA  src: GUESS (medium)
 };
 }
 
@@ -77,7 +77,7 @@ namespace {
 // Struct_14045f920_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14045f920_slot {
     unsigned char _pad_0[0xBA];
-    unsigned short unkBA;  // BA
+    unsigned short flags;  // BA  src: GUESS (medium)
 };
 }
 
@@ -85,7 +85,7 @@ namespace {
 // Struct_14045f920_n: the fields this code uses; src: SHAPE (10 accesses, class not known)
 struct Struct_14045f920_n {
     unsigned char _pad_0[0x83];
-    signed char unk83;  // 83
+    signed char flags;  // 83  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045f920_n) == 0x84, "Struct_14045f920_n layout");
 }
@@ -96,15 +96,15 @@ namespace {
 // Struct_14045f920_t: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045f920_t {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x14];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xC];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
     char* targetCell;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045f920_t) == 0x68, "Struct_14045f920_t layout");
@@ -134,11 +134,11 @@ namespace {
 // Struct_14045f920_n2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045f920_n2 {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float goalAngle;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x8];
-    float unk54;  // 54
+    float angleTolerance;  // 54  src: GUESS (medium)
     unsigned char _pad_58[0x2B];
-    signed char unk83;  // 83
+    signed char flags;  // 83  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045f920_n2) == 0x84, "Struct_14045f920_n2 layout");
 }
@@ -147,12 +147,12 @@ namespace {
 // Struct_14045f920_t2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045f920_t2 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float rotationZ;                        // 50  src: GUESS (medium)
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
     char* targetCell;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045f920_t2) == 0x68, "Struct_14045f920_t2 layout");
@@ -162,9 +162,9 @@ namespace {
 // Struct_14045f920_tA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045f920_tA {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int actorStateFlags;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x2C];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045f920_tA) == 0x100, "Struct_14045f920_tA layout");
 }
@@ -173,7 +173,7 @@ namespace {
 // Struct_14045f920_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045f920_target {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* parentCell;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045f920_target) == 0x68, "Struct_14045f920_target layout");
 }
@@ -219,10 +219,10 @@ namespace {
 // Struct_14045f920_ex: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045f920_ex {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    unsigned short unk24;               // 24
+    float offsetX;                        // 18  src: GUESS (medium)
+    float offsetY;                        // 1C  src: GUESS (medium)
+    float offsetZ;                        // 20  src: GUESS (medium)
+    unsigned short extraRadius;               // 24  src: GUESS (low)
     unsigned char _pad_26[0x2];
 };
 static_assert(sizeof(Struct_14045f920_ex) == 0x28, "Struct_14045f920_ex layout");
@@ -657,7 +657,7 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
 
     Frame f;
     f.pairA[0] = actor;
-    f.pairA[1] = ((Struct_14045f920_ctx*)(*ctx))->unk08;
+    f.pairA[1] = ((Struct_14045f920_ctx*)(*ctx))->package;
     ((void (*)(char*, unsigned*, void**))((const IAITarget_vtbl*)(vtab(*(char**)&this->activateItem)))->GetObjectA)(  // class: GUESS (confidence: medium) (read, not recorded)
         *(char**)&this->activateItem, &f.hTarget, f.pairA);
     f.target = 0;
@@ -676,10 +676,10 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
     {
         Struct_14045f920_t* t = (Struct_14045f920_t*)f.target;
         if (!t) goto L_15b1;
-        unsigned fl = t->unk10;
+        unsigned fl = t->formFlags;
         if ((fl >> 5) & 1) goto L_15b1;
         if ((fl >> 0xb) & 1) goto L_15b1;
-        if (t->unk40 == *(char**)&this->activateObject) {
+        if (t->baseObject == *(char**)&this->activateObject) {
             if (((unsigned char (*)(char*, bool))((const Actor_vtbl*)(vtab((char*)t)))->IsDead)((char*)t, true)) goto L_15b1;  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
@@ -689,7 +689,7 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(AIProcess_GetOccupiedFurniture((char*)proc, &f.ha0), &f.alt);
     if (kind != 0 && f.alt != 0) {
         f.pairB[0] = actor;
-        f.pairB[1] = ((Struct_14045f920_ctx*)(*ctx))->unk08;
+        f.pairB[1] = ((Struct_14045f920_ctx*)(*ctx))->package;
         if (f.target != f.alt ||
             !((unsigned char (*)(char*, void**, char*))((const IAITarget_vtbl*)(vtab(*(char**)&this->activateItem)))->IsValidTarget_7)(  // class: GUESS (confidence: medium) (read, not recorded)
                 *(char**)&this->activateItem, f.pairB, f.alt)) {
@@ -803,18 +803,18 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                 void* locationCoord = ((void* (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(o)))->GetLocationCoord)(o);  // class: GUESS (confidence: medium) (read, not recorded)
                 actor->BuildRequest((char*)&this->request, locationCoord, parentCell, worldSpace, r, 0);
                 char* n = *(char**)&this->request;
-                ((Struct_14045f920_n*)n)->unk83 = (((Struct_14045f920_n*)n)->unk83 & 0xfd) | 1;
+                ((Struct_14045f920_n*)n)->flags = (((Struct_14045f920_n*)n)->flags & 0xfd) | 1;
                 if (((unsigned char (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetPathingShouldOrientAtEnd)(  // class: GUESS (confidence: medium) (read, not recorded)
                         *(char**)&this->location)) {
                     float ang = gf(fFurnitureMarkerAngleTolerance);
                     Struct_14045f920_n2* requestData = (Struct_14045f920_n2*)*(char**)&this->request;
                     float v = ((float (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetOrientation)(  // class: GUESS (confidence: medium) (read, not recorded)
                         *(char**)&this->location);
-                    requestData->unk83 = (requestData->unk83 & 0xf7) | 4;
-                    requestData->unk48 = v;
-                    requestData->unk54 = ang * kDeg;
+                    requestData->flags = (requestData->flags & 0xf7) | 4;
+                    requestData->goalAngle = v;
+                    requestData->angleTolerance = ang * kDeg;
                 }
-                ((Struct_14045f920_x20*)(*(char**)&this->request))->unkBA &= 0xfffe;
+                ((Struct_14045f920_x20*)(*(char**)&this->request))->flags &= 0xfffe;
                 core1_tlsAllocTag = saved;
                 Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
             }
@@ -833,7 +833,7 @@ L_73e:
     blocked = actor->IsPathing();
     {
         f.pairC[0] = actor;
-        f.pairC[1] = ((Struct_14045f920_ctx*)(*ctx))->unk08;
+        f.pairC[1] = ((Struct_14045f920_ctx*)(*ctx))->package;
         bool same = false;
         if (f.alt &&
             ((unsigned char (*)(char*, void**, char*))((const IAITarget_vtbl*)(vtab(*(char**)&this->activateItem)))->IsValidTarget_7)(  // class: GUESS (confidence: medium) (read, not recorded)
@@ -871,9 +871,9 @@ L_8ab:
         float dist = 0.0f;
         if (here) {
             Struct_14045f920_t* t = (Struct_14045f920_t*)f.target;
-            float dz = here[2] - t->unk5C;
-            float dy = here[1] - t->unk58;
-            float dx = here[0] - t->unk54;
+            float dz = here[2] - t->positionZ;
+            float dy = here[1] - t->positionY;
+            float dx = here[0] - t->positionX;
             dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
         }
         if (!fE8) {
@@ -885,7 +885,7 @@ L_8ab:
     }
     if (TESObjectREFR_IsFurniture_ffa40(f.target)) {
         Struct_14045f920_t* t = (Struct_14045f920_t*)f.target;
-        if (t && (t->unk28 & 0x3ff) == 0)
+        if (t && (t->refCount & 0x3ff) == 0)
             f.hRel = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
         else
             CreateRefHandle(&f.hRel, (char*)t);
@@ -939,13 +939,13 @@ L_8ab:
                 Struct_14045f920_n2* requestData = (Struct_14045f920_n2*)*(char**)&this->request;
                 float v = ((float (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetOrientation)(  // class: GUESS (confidence: medium) (read, not recorded)
                     *(char**)&this->location);
-                requestData->unk83 = (requestData->unk83 & 0xf7) | 4;
-                requestData->unk48 = v;
-                requestData->unk54 = ang * kDeg;
+                requestData->flags = (requestData->flags & 0xf7) | 4;
+                requestData->goalAngle = v;
+                requestData->angleTolerance = ang * kDeg;
             }
-            ((Struct_14045f920_x20*)(*(char**)&this->request))->unkBA &= 0xfffe;
+            ((Struct_14045f920_x20*)(*(char**)&this->request))->flags &= 0xfffe;
             char* n = *(char**)&this->request;
-            ((Struct_14045f920_n*)n)->unk83 = (((Struct_14045f920_n*)n)->unk83 & 0xfd) | 1;
+            ((Struct_14045f920_n*)n)->flags = (((Struct_14045f920_n*)n)->flags & 0xfd) | 1;
             Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
             core1_tlsAllocTag = saved;
         }
@@ -955,7 +955,7 @@ L_8ab:
         char* t = f.target;
         Struct_14045f920_tA* tA = 0;
         if (t) tA = (Struct_14045f920_tA*)((((TESObjectREFR*)t)->formType == 0x3e) ? t : 0);
-        if (tA && (tA->unkC8 & 0x3c000) == 0xc000) {
+        if (tA && (tA->actorStateFlags & 0x3c000) == 0xc000) {
             if (proc->GetCurrentFurnitureMarkerID_1407253c0() != 0xffffffffu) {
                 unsigned saved = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x4e;
@@ -963,19 +963,19 @@ L_8ab:
                 char* req = mem ? PathingRequest_ctor_e3260(mem) : 0;
                 BSTSmartPointer_assign_sub((char*)&this->request, req);
                 float requestRadius = gf(fAIMarkerDestinationRadius);
-                char* targetCell = ((Struct_14045f920_target*)f.target)->unk60;
+                char* targetCell = ((Struct_14045f920_target*)f.target)->parentCell;
                 char* loc = TESObjectREFR_GetWorldSpace(f.target);
                 float* pointOrigin = AIProcess_GetFurnitureEntryPosition((char*)proc);
                 actor->BuildRequest((char*)&this->request, pointOrigin, (TESObjectCELL*)targetCell, (TESForm*)loc, requestRadius, 0);
                 char* n = *(char**)&this->request;
-                ((Struct_14045f920_n*)n)->unk83 = (((Struct_14045f920_n*)n)->unk83 & 0xfd) | 1;
+                ((Struct_14045f920_n*)n)->flags = (((Struct_14045f920_n*)n)->flags & 0xfd) | 1;
                 float ang = gf(fFurnitureMarkerAngleTolerance);
                 Struct_14045f920_n2* requestData = (Struct_14045f920_n2*)*(char**)&this->request;
                 float v = AIProcess_GetFurnitureEntryAngle((char*)proc);
-                requestData->unk83 = (requestData->unk83 & 0xf7) | 4;
-                requestData->unk48 = v;
-                requestData->unk54 = ang * kDeg;
-                ((Struct_14045f920_x20*)(*(char**)&this->request))->unkBA &= 0xfffe;
+                requestData->flags = (requestData->flags & 0xf7) | 4;
+                requestData->goalAngle = v;
+                requestData->angleTolerance = ang * kDeg;
+                ((Struct_14045f920_x20*)(*(char**)&this->request))->flags &= 0xfffe;
                 core1_tlsAllocTag = saved;
                 bool ok = Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
                 core1_tlsAllocTag = saved;
@@ -986,7 +986,7 @@ L_8ab:
                 Struct_14045f920_t2* targetData = (Struct_14045f920_t2*)f.target;
                 char* targetCell = targetData->targetCell;
                 char* loc = TESObjectREFR_GetWorldSpace((char*)targetData);
-                if (!Actor_SetPathfindingGoal_a57e0((char*)actor, &targetData->unk54, targetCell, loc, speed, 0)) goto L_13e3;
+                if (!Actor_SetPathfindingGoal_a57e0((char*)actor, &targetData->positionX, targetCell, loc, speed, 0)) goto L_13e3;
                 Actor_GetCurrentPathingRequest(actor, (char*)&this->request);
                 goto L_100f;
             }
@@ -997,23 +997,23 @@ L_8ab:
         if (g3d) ex = (Struct_14045f920_ex*)NiObjectNET_GetExtraData(g3d, g_strINT);
         if (ex) {
             float* m = TESObjectREFR_GetOrientation(f.target, f.xf);
-            float y = ex->unk1C;
-            float x = ex->unk18;
-            float z = ex->unk20;
+            float y = ex->offsetY;
+            float x = ex->offsetX;
+            float z = ex->offsetZ;
             float rz = x * m[6] + y * m[7] + z * m[8];
             float ry = x * m[3] + y * m[4] + z * m[5];
             float rx = y * m[1] + x * m[0] + z * m[2];
             f.pos[0] = rx;
             f.pos[1] = ry;
             f.pos[2] = rz;
-            float extraRadius = (float)(int)ex->unk24 * gf(kFloat_0p001);
+            float extraRadius = (float)(int)ex->extraRadius * gf(kFloat_0p001);
             Struct_14045f920_t2* targetData = (Struct_14045f920_t2*)f.target;
-            extraRadius += targetData->unk50;
-            rx += targetData->unk54;
+            extraRadius += targetData->rotationZ;
+            rx += targetData->positionX;
             f.pos[0] = rx;
-            ry += targetData->unk58;
+            ry += targetData->positionY;
             f.pos[1] = ry;
-            rz += targetData->unk5C;
+            rz += targetData->positionZ;
             f.pos[2] = rz;
             char* targetCell = targetData->targetCell;
             float angleTolerance = gf(fIdleMarkerAngleTolerance) * kDeg;
@@ -1033,11 +1033,11 @@ L_8ab:
             Struct_14045f920_t2* targetData = (Struct_14045f920_t2*)f.target;
             char* targetCell = targetData->targetCell;
             char* loc = TESObjectREFR_GetWorldSpace((char*)targetData);
-            actor->BuildRequest(slot, &targetData->unk54, (TESObjectCELL*)targetCell, (TESForm*)loc, speed, 0);
+            actor->BuildRequest(slot, &targetData->positionX, (TESObjectCELL*)targetCell, (TESForm*)loc, speed, 0);
             BSPathingGoal_SetPointToFace(*(char**)slot + 0x48, &((TESObjectREFR*)f.target)->data.location, gf(fDefaultAngleTolerance) * kDeg);
             char* n = *(char**)slot;
-            ((Struct_14045f920_n*)n)->unk83 = (((Struct_14045f920_n*)n)->unk83 & 0xfd) | 1;
-            ((Struct_14045f920_slot*)(*(char**)slot))->unkBA &= 0xfffe;
+            ((Struct_14045f920_n*)n)->flags = (((Struct_14045f920_n*)n)->flags & 0xfd) | 1;
+            ((Struct_14045f920_slot*)(*(char**)slot))->flags &= 0xfffe;
             core1_tlsAllocTag = saved;
             bool ok = Actor_SetPathfindingGoal_a56b0(actor, slot);
             core1_tlsAllocTag = saved;
@@ -1076,7 +1076,7 @@ L_10df: {
     if (t && t == *(char**)g_pPlayer) {
         if (fD8) goto L_1388;
         Struct_14045f920_tA* tA = (Struct_14045f920_tA*)((((TESObjectREFR*)t)->formType == 0x3e) ? t : 0);
-        if (!AIProcess_CanForceGreet(tA->unkF8, actor)) goto L_13e3;
+        if (!AIProcess_CanForceGreet(tA->currentProcess, actor)) goto L_13e3;
     } else {
         if (fD8) goto L_1388;
     }
@@ -1094,7 +1094,7 @@ L_10df: {
             this->activateAnim = 1;
             AIProcess_SetActionHeadtrackTarget((char*)proc, f.target);
             Struct_14045f920_t2* targetData = (Struct_14045f920_t2*)f.target;
-            bool r = AIProcess_FindSpecialIdletoPlay((char*)proc, (char*)actor, 0x37, targetData->unk40, (char*)targetData);
+            bool r = AIProcess_FindSpecialIdletoPlay((char*)proc, (char*)actor, 0x37, targetData->baseObject, (char*)targetData);
             *(unsigned*)&this->activateAnimTimer = 0x3f800000;
             if (r) goto L_13e3;
         }
@@ -1102,7 +1102,7 @@ L_10df: {
     {
         float timer = this->activateAnimTimer;
         if (timer > 0.0f) {
-            this->activateAnimTimer = timer - ((Struct_14045f920_ctx*)(*ctx))->unk30;
+            this->activateAnimTimer = timer - ((Struct_14045f920_ctx*)(*ctx))->frameDelta;
             goto L_1585;
         }
     }
@@ -1148,7 +1148,7 @@ L_1291:
         }
         if (tA) {
             if (Actor_IsTryingToEnterFurniture((char*)tA)) {
-                AIProcess_ProcessGetUpOneHour(tA->unkF8, (char*)tA);
+                AIProcess_ProcessGetUpOneHour(tA->currentProcess, (char*)tA);
                 goto L_13e3;
             }
         }
@@ -1169,7 +1169,7 @@ L_1388:
     } else if (!this->activateAnim) {
         this->activateAnim = 1;
         Struct_14045f920_t2* targetData = (Struct_14045f920_t2*)f.target;
-        AIProcess_FindSpecialIdletoPlay((char*)proc, (char*)actor, 0x37, targetData->unk40, (char*)targetData);
+        AIProcess_FindSpecialIdletoPlay((char*)proc, (char*)actor, 0x37, targetData->baseObject, (char*)targetData);
         AIProcess_SetActionHeadtrackTarget((char*)proc, f.target);
         goto L_13e3;
     } else {
@@ -1200,16 +1200,16 @@ L_1388:
         void* locationCoord = ((void* (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(o)))->GetLocationCoord)(o);  // class: GUESS (confidence: medium) (read, not recorded)
         actor->BuildRequest((char*)&this->request, locationCoord, (TESObjectCELL*)parentCell, (TESForm*)worldSpace, sp, 0);
         char* n = *(char**)&this->request;
-        ((Struct_14045f920_n*)n)->unk83 = (((Struct_14045f920_n*)n)->unk83 & 0xfd) | 1;
+        ((Struct_14045f920_n*)n)->flags = (((Struct_14045f920_n*)n)->flags & 0xfd) | 1;
         if (((unsigned char (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetPathingShouldOrientAtEnd)(*(char**)&this->location)) {  // class: GUESS (confidence: medium) (read, not recorded)
             float ang = gf(fDefaultAngleTolerance);
             Struct_14045f920_n2* requestData = (Struct_14045f920_n2*)*(char**)&this->request;
             float v = ((float (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetOrientation)(*(char**)&this->location);  // class: GUESS (confidence: medium) (read, not recorded)
-            requestData->unk83 = (requestData->unk83 & 0xf7) | 4;
-            requestData->unk54 = ang * kDeg;
-            requestData->unk48 = v;
+            requestData->flags = (requestData->flags & 0xf7) | 4;
+            requestData->angleTolerance = ang * kDeg;
+            requestData->goalAngle = v;
         }
-        ((Struct_14045f920_x20*)(*(char**)&this->request))->unkBA |= 1;
+        ((Struct_14045f920_x20*)(*(char**)&this->request))->flags |= 1;
         Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
         goto L_1585;
     }

@@ -33,7 +33,7 @@ namespace {
 // Struct_140238940_chain: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
 struct Struct_140238940_chain {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char next[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -58,7 +58,7 @@ namespace {
 // Struct_140238940_unk88: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140238940_unk88 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int numContainerObjects;  // 10  src: GUESS (low) (field of TESContainer)
 };
 }
 
@@ -66,7 +66,7 @@ namespace {
 // Struct_140238940_v22: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140238940_v22 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char next[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -74,7 +74,7 @@ namespace {
 // Struct_140238940_x_5: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_140238940_x_5 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char next[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -82,7 +82,7 @@ namespace {
 // Struct_140238940_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140238940_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char next[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -90,7 +90,7 @@ namespace {
 // Struct_140238940_it: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140238940_it {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char next[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -98,7 +98,7 @@ namespace {
 // Struct_140238940_a1_2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140238940_a1_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char next[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -106,7 +106,7 @@ namespace {
 // Struct_140238940_x: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140238940_x {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char next[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -114,7 +114,7 @@ namespace {
 // Struct_140238940_x_2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140238940_x_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char next[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -122,7 +122,7 @@ namespace {
 // Struct_140238940_x_3: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140238940_x_3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char next[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -130,7 +130,7 @@ namespace {
 // Struct_140238940_x_4: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140238940_x_4 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char next[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -138,7 +138,7 @@ namespace {
 // Struct_140238940_v54: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140238940_v54 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char next[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -190,7 +190,7 @@ namespace {
 // Struct_140238940_gnode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140238940_gnode {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char baseForm[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140238940_gnode) == 0x10, "Struct_140238940_gnode layout");
 }
@@ -199,7 +199,7 @@ namespace {
 // Struct_140238940_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140238940_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140238940_form) == 0x1B, "Struct_140238940_form layout");
 }
@@ -596,7 +596,7 @@ static inline void chainInsert(ll* chain, ll v) {
             *(ll*)&((Struct_14022da70_newRec_n*)n)->unk08[0] = 0;
             ins = n;
         }
-        *(ll*)&((Struct_140238940_chain*)ins)->unk08[0] = *(ll*)&((Struct_chainInsert_a1*)chain)->unk08[0];
+        *(ll*)&((Struct_140238940_chain*)ins)->next[0] = *(ll*)&((Struct_chainInsert_a1*)chain)->unk08[0];
         *(ll*)&((Struct_chainInsert_a1*)chain)->unk08[0] = (ll)ins;
     }
     *chain = v;
@@ -1704,7 +1704,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
 
     int reserveCount = 0;
     if (chg->owner != nullptr) {
-        if (TESObjectREFR_GetContainer(chg->owner) != nullptr) reserveCount = ((Struct_140238940_unk88*)(TESObjectREFR_GetContainer(chg->owner)))->unk10;
+        if (TESObjectREFR_GetContainer(chg->owner) != nullptr) reserveCount = ((Struct_140238940_unk88*)(TESObjectREFR_GetContainer(chg->owner)))->numContainerObjects;
     }
 
     ScrapArr arr;
@@ -1733,8 +1733,8 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
         do {
             if (found) goto done;
             ll gnode = ((ll*)arr.data)[groupIndex];
-            ll form = *(ll*)((Struct_140238940_gnode*)gnode)->unk08;
-            ll grp = (((Struct_140238940_form*)form)->unk1A == 0x35) ? form : 0;
+            ll form = *(ll*)((Struct_140238940_gnode*)gnode)->baseForm;
+            ll grp = (((Struct_140238940_form*)form)->formType == 0x35) ? form : 0;
             if (!grp) {
                 // find form in the flat list
                 ll* match = 0;
@@ -1746,7 +1746,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                         if (*flatCursor && *(ll*)*flatCursor == form)
                             keepSearching = 0;
                         else
-                            flatCursor = (ll*)*(ll*)&((Struct_140238940_v22*)flatCursor)->unk08[0];
+                            flatCursor = (ll*)*(ll*)&((Struct_140238940_v22*)flatCursor)->next[0];
                         if (!flatCursor) {
                             nullhit = true;
                             break;
@@ -1774,7 +1774,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                         if (match) {
                             if (cmp >= 0) {
                                 int acc = 0;
-                                for (ll* p = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists; p; p = (ll*)*(ll*)&((Struct_140238940_x_5*)p)->unk08[0]) {
+                                for (ll* p = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists; p; p = (ll*)*(ll*)&((Struct_140238940_x_5*)p)->next[0]) {
                                     ll e = *p;
                                     if (!e) break;
                                     if (!((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(e, 1)) acc += ((short (*)(long long))ExtraDataList_GetCount_648f0)(e);
@@ -1786,7 +1786,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                         } else {
                             ((Struct_14022da70_newRec_n*)nr)->unk10 = cmp < 0 ? -cmp : cmp;
                         }
-                        *nr = *(ll*)((Struct_140238940_gnode*)gnode)->unk08;
+                        *nr = *(ll*)((Struct_140238940_gnode*)gnode)->baseForm;
                         if (match && (((InventoryEntryData*)match)->GetFavoriteExtraList() || ItemChange_GetItemOwnership(match) != (ll)chg->owner)) {
                             ll* ownershipList = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists;
                             if (ownershipList && BSSimpleList_CountItems(ownershipList)) {
@@ -1797,7 +1797,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                                 if (ownershipList) {
                                     while (*ownershipList) {
                                         BSSimpleList_AddHead(*(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0], ownershipList, 0, 0);
-                                        ownershipList = (ll*)*(ll*)&((Struct_140238940_a1*)ownershipList)->unk08[0];
+                                        ownershipList = (ll*)*(ll*)&((Struct_140238940_a1*)ownershipList)->next[0];
                                         if (!ownershipList) break;
                                     }
                                 }
@@ -1825,7 +1825,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                                             }
                                             ++runIdx;
                                         }
-                                        it = (ll*)*(ll*)&((Struct_140238940_it*)it)->unk08[0];
+                                        it = (ll*)*(ll*)&((Struct_140238940_it*)it)->next[0];
                                         if (!it) break;
                                     }
                                 }
@@ -1836,7 +1836,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                                     done138 = true;
                                 else {
                                     int n = 0;
-                                    for (ll* p = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists; p; p = (ll*)*(ll*)&((Struct_140238940_x_5*)p)->unk08[0]) {
+                                    for (ll* p = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists; p; p = (ll*)*(ll*)&((Struct_140238940_x_5*)p)->next[0]) {
                                         ll e = *p;
                                         if (!e) break;
                                         if (!((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(e, 1)) n += ((short (*)(long long))ExtraDataList_GetCount_648f0)(e);
@@ -1857,14 +1857,14 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                                             ll* nr = newRec();
                                             found = nr;
                                             int ii = 0;
-                                            for (ll* p = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists; p; p = (ll*)*(ll*)&((Struct_140238940_x_5*)p)->unk08[0]) {
+                                            for (ll* p = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists; p; p = (ll*)*(ll*)&((Struct_140238940_x_5*)p)->next[0]) {
                                                 ll e = *p;
                                                 if (!e) break;
                                                 if (!((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(e, 1)) ii += ((short (*)(long long))ExtraDataList_GetCount_648f0)(e);
                                             }
                                             ((Struct_14022da70_newRec_n*)nr)->unk10 = cmp + ((Struct_14022da70_newRec_n*)match)->unk10 - ii;
-                                            *nr = *(ll*)((Struct_140238940_gnode*)gnode)->unk08;
-                                            for (ll* jj = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists; jj; jj = (ll*)*(ll*)&((Struct_140238940_a1_2*)jj)->unk08[0]) {
+                                            *nr = *(ll*)((Struct_140238940_gnode*)gnode)->baseForm;
+                                            for (ll* jj = (ll*)*(ll*)&((InventoryEntryData*)match)->extraLists; jj; jj = (ll*)*(ll*)&((Struct_140238940_a1_2*)jj)->next[0]) {
                                                 if (!*jj) break;
                                                 if (((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(*jj, 1)) {
                                                     ll* pairHead = (ll*)*(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0];
@@ -1908,7 +1908,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                             !TESObjectREFR_GetContainer(chg->owner) || !TESContainer_HasItem(ctxOf((ll*)chg), *flatEntry);
                 if (proc) {
                     int nonStackTotal = 0;
-                    for (ll* i = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists; i; i = (ll*)*(ll*)&((Struct_140238940_x*)i)->unk08[0]) {
+                    for (ll* i = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists; i; i = (ll*)*(ll*)&((Struct_140238940_x*)i)->next[0]) {
                         ll e = *i;
                         if (!e) break;
                         if (!((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(e, 1) && ((short (*)(long long))ExtraDataList_GetCount_648f0)(e) > 0) nonStackTotal += ((short (*)(long long))ExtraDataList_GetCount_648f0)(e);
@@ -1917,7 +1917,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                     bool next = false;
                     if (extraHead && *extraHead) {
                         if (targetIdx < runIdx + (int)InventoryEntryData_NormalizeAndCountNonStackableExtraLists(flatEntry)) {
-                            for (ll* j = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists; j; j = (ll*)*(ll*)&((Struct_140238940_x_2*)j)->unk08[0]) {
+                            for (ll* j = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists; j; j = (ll*)*(ll*)&((Struct_140238940_x_2*)j)->next[0]) {
                                 ll e = *j;
                                 if (!e || found) break;
                                 char z = ((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(e, 1);
@@ -1943,21 +1943,21 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                             if (runIdx == targetIdx && ((Struct_14022da70_newRec_n*)flatEntry)->unk10 - nonStackTotal > 0) {
                                 found = mmRec(*flatEntry, 0);
                                 ((Struct_14022da70_newRec_n*)found)->unk10 = ((Struct_14022da70_newRec_n*)flatEntry)->unk10 - nonStackTotal;
-                                for (ll* k = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists; k; k = (ll*)*(ll*)&((Struct_140238940_x_3*)k)->unk08[0]) {
+                                for (ll* k = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists; k; k = (ll*)*(ll*)&((Struct_140238940_x_3*)k)->next[0]) {
                                     ll extraPiece = *k;
                                     if (!extraPiece) break;
                                     if (((char (*)(long long, int))ExtraDataList_IsInventoryStackable)(extraPiece, 1)) {
                                         ll* chainTail = (ll*)*(ll*)&((Struct_14022da70_newRec_n*)found)->unk08[0];  // src: GUESS (low)
                                         if (extraPiece) {
-                                            for (ll* m = (ll*)*(ll*)&((Struct_140238940_chain*)chainTail)->unk08[0]; m; m = (ll*)*(ll*)&((Struct_140238940_x_4*)m)->unk08[0]) chainTail = m;
+                                            for (ll* m = (ll*)*(ll*)&((Struct_140238940_chain*)chainTail)->next[0]; m; m = (ll*)*(ll*)&((Struct_140238940_x_4*)m)->next[0]) chainTail = m;
                                             if (*chainTail) {
                                                 ll* n = mmPair();
                                                 if (n) {
                                                     *n = extraPiece;
                                                     n[1] = 0;
-                                                    *(ll*)&((Struct_140238940_chain*)chainTail)->unk08[0] = (ll)n;
+                                                    *(ll*)&((Struct_140238940_chain*)chainTail)->next[0] = (ll)n;
                                                 } else
-                                                    *(ll*)&((Struct_140238940_chain*)chainTail)->unk08[0] = 0;
+                                                    *(ll*)&((Struct_140238940_chain*)chainTail)->next[0] = 0;
                                             } else {
                                                 *chainTail = extraPiece;
                                             }
@@ -1973,7 +1973,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                     }
                 }
             }
-            flatNode = (ll*)*(ll*)&((Struct_140238940_v54*)flatNode)->unk08[0];
+            flatNode = (ll*)*(ll*)&((Struct_140238940_v54*)flatNode)->next[0];
         }
     }
 

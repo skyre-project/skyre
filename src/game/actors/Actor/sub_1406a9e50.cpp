@@ -61,11 +61,11 @@ namespace {
 // Struct_1406a9e50_killer_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1406a9e50_killer_b {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0xD0];
-    unsigned int unkE8;  // E8
+    unsigned int lifeFlags;  // E8  src: GUESS (low)
     unsigned char _pad_EC[0x118];
-    unsigned int unk204;  // 204
+    unsigned int combatFlags;  // 204  src: GUESS (low)
 };
 }
 
@@ -73,7 +73,7 @@ namespace {
 // Struct_1406a9e50_pCombatManager: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406a9e50_pCombatManager {
     unsigned char _pad_0[0x5C];
-    unsigned int unk5C;  // 5C
+    unsigned int combatCount;  // 5C  src: GUESS (medium)
 };
 }
 
@@ -81,7 +81,7 @@ namespace {
 // Struct_1406a9e50_killerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a9e50_killerRef {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_killerRef) == 0x2C, "Struct_1406a9e50_killerRef layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_1406a9e50_vb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a9e50_vb {
     unsigned char _pad_0[0xD8];
-    unsigned char unkD8[0x8];  // D8  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_vb) == 0xE0, "Struct_1406a9e50_vb layout");
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_1406a9e50_victimRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a9e50_victimRef {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_victimRef) == 0x2C, "Struct_1406a9e50_victimRef layout");
 }
@@ -117,11 +117,11 @@ namespace {
 // Struct_1406a9e50_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a9e50_ref {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x98];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_ref) == 0x100, "Struct_1406a9e50_ref layout");
 }
@@ -141,7 +141,7 @@ namespace {
 // Struct_1406a9e50_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a9e50_b {
     unsigned char _pad_0[0x58];
-    int unk58;  // 58
+    int actionStage;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a9e50_b) == 0x5C, "Struct_1406a9e50_b layout");
 }
@@ -150,7 +150,7 @@ namespace {
 // Struct_1406a9e50_DAT_1420a9ab0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a9e50_DAT_1420a9ab0 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_DAT_1420a9ab0) == 0xC, "Struct_1406a9e50_DAT_1420a9ab0 layout");
 }
@@ -159,9 +159,9 @@ namespace {
 // Struct_1406a9e50_killer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a9e50_killer {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xB0];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_killer) == 0x100, "Struct_1406a9e50_killer layout");
 }
@@ -170,9 +170,9 @@ namespace {
 // Struct_1406a9e50_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a9e50_b_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* animation;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x48];
-    int unk58;  // 58
+    int actionStage;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1406a9e50_b_2) == 0x60, "Struct_1406a9e50_b_2 layout");
@@ -184,7 +184,7 @@ namespace {
 // Struct_1406a9e50_DAT_1420a8fe8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a9e50_DAT_1420a8fe8 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_DAT_1420a8fe8) == 0xC, "Struct_1406a9e50_DAT_1420a8fe8 layout");
 }
@@ -193,7 +193,7 @@ namespace {
 // Struct_1406a9e50_loc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a9e50_loc {
     unsigned char _pad_0[0xEC];
-    unsigned char unkEC;  // EC
+    unsigned char isCleared;  // EC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a9e50_loc) == 0xED, "Struct_1406a9e50_loc layout");
 }
@@ -202,9 +202,9 @@ namespace {
 // Struct_1406a9e50_lists: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a9e50_lists {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* combatGroups;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x2];
-    unsigned short unk12;  // 12
+    unsigned short groupCount;  // 12  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406a9e50_lists) == 0x18, "Struct_1406a9e50_lists layout");
@@ -230,7 +230,7 @@ namespace {
 // Struct_1406a9e50_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a9e50_actor {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_actor) == 0x100, "Struct_1406a9e50_actor layout");
 }
@@ -239,12 +239,12 @@ namespace {
 // Struct_1406a9e50_graphPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a9e50_graphPtr {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int graphsCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4C];
-    unsigned int unkA0;  // A0
+    unsigned int lock;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_1406a9e50_graphPtr) == 0xA8, "Struct_1406a9e50_graphPtr layout");
@@ -254,9 +254,9 @@ namespace {
 // Struct_1406a9e50_hl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a9e50_hl {
     unsigned char _pad_0[0x20];
-    Struct_1406a9e50_unk20_el* unk20;  // 20
+    Struct_1406a9e50_unk20_el* members;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int memberCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1406a9e50_hl) == 0x38, "Struct_1406a9e50_hl layout");
@@ -266,9 +266,9 @@ namespace {
 // Struct_1406a9e50_g2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a9e50_g2 {
     unsigned char _pad_0[0x310];
-    void* unk310;  // 310
+    void* fallbackAction;  // 310  src: GUESS (medium)
     unsigned char _pad_318[0x906];
-    char unkC1E;  // C1E
+    char hasFallbackAction;  // C1E  src: GUESS (medium)
     unsigned char _pad_C1F[0x1];
 };
 static_assert(sizeof(Struct_1406a9e50_g2) == 0xC20, "Struct_1406a9e50_g2 layout");
@@ -278,13 +278,13 @@ namespace {
 // Struct_1406a9e50_gm: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a9e50_gm {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int graphsCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned long unkA0;  // A0
+    unsigned long lock;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_gm) == 0xA8, "Struct_1406a9e50_gm layout");
 }
@@ -567,7 +567,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
     self->CalculateEssentialProtected();
     self->boolFlags &= ~0x4000u;
     self->actorState2.weaponState &= ~0x2000u;
-    if (killer && (((Struct_1406a9e50_killer_b*)killer)->unkE8 & 0x4000000) && (killer != (char*)self || self->CanKillMe((Actor*)killer)))
+    if (killer && (((Struct_1406a9e50_killer_b*)killer)->lifeFlags & 0x4000000) && (killer != (char*)self || self->CanKillMe((Actor*)killer)))
         killer = (char*)g_pPlayer;
     self->SetCommandState(0);
 
@@ -603,16 +603,16 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
     refHandle(&selfHandle, (char*)self);
     {
         Struct_1406a9e50_lists* lists = (Struct_1406a9e50_lists*)*(char**)pCombatManager;
-        for (unsigned i = 0; i < lists->unk12; ++i) {
-            Struct_1406a9e50_hl* hl = (Struct_1406a9e50_hl*)*(char**)&((char**)lists->unk08)[i];
+        for (unsigned i = 0; i < lists->groupCount; ++i) {
+            Struct_1406a9e50_hl* hl = (Struct_1406a9e50_hl*)*(char**)&((char**)lists->combatGroups)[i];
             if (!hl) continue;
-            for (unsigned j = 0; j < hl->unk30; ++j) {
-                unsigned h = hl->unk20[j].unk00;
+            for (unsigned j = 0; j < hl->memberCount; ++j) {
+                unsigned h = hl->members[j].unk00;
                 Struct_1406a9e50_actor* actor = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, (char**)&actor);
-                if (actor && (char*)actor != *(char**)TESObjectREFR_pPlayerRefr && actor->unkF8) {
+                if (actor && (char*)actor != *(char**)TESObjectREFR_pPlayerRefr && actor->currentProcess) {
                     unsigned sh = selfHandle;
-                    AIProcess_AddActorToDeadBodyArray((char*)actor->unkF8, &sh);
+                    AIProcess_AddActorToDeadBodyArray((char*)actor->currentProcess, &sh);
                 }
                 releaseRef((char*)actor);
             }
@@ -644,10 +644,10 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             Struct_1406a9e50_ref* ref = nullptr;
             if (RefrInteraction_GetActor(pkg, (char**)&ref)) {
                 float pos[3];
-                pos[0] = ref->unk54;
-                pos[1] = ref->unk58;
-                pos[2] = ref->unk5C;
-                AIProcess_KnockExplosion(ref->unkF8, (char*)ref, pos, 0.0f);
+                pos[0] = ref->posX;
+                pos[1] = ref->posY;
+                pos[2] = ref->posZ;
+                AIProcess_KnockExplosion(ref->currentProcess, (char*)ref, pos, 0.0f);
             }
             if (RefrInteraction_IsInteractionTarget_8c670(pkg, (char*)self))
                 targetHandle = ((RefrInteraction*)pkg)->targetRefr;
@@ -670,7 +670,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         char* action = ((BGSDefaultObjectManager*)g)->objectInit[95] ? (char*)((BGSDefaultObjectManager*)g)->objects[95] : nullptr;
         actionCtor(act, (char*)self, action, target);
         *(char**)act.b = vtbl_1418058f8;
-        ((Struct_1406a9e50_b*)act.b)->unk58 = 1;
+        ((Struct_1406a9e50_b*)act.b)->actionStage = 1;
         TESActionData_Process(act.b);
     }
     BSPhysicsHitHandler_Remove(*(char**)g_BGSAnimationSystemUtils_InitSDM_ptr, (char*)self);
@@ -734,7 +734,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         {
             char* avOwner = (char*)&static_cast<ActorValueOwner&>(*self);
             float base = ((FloatIntFn)((const ActorValueOwner_vtbl*)(vt(avOwner)))->GetBaseActorValue)(avOwner, 0x18);  // class: GUESS (confidence: medium) (read, not recorded)
-            float v = ((Struct_1406a9e50_DAT_1420a9ab0*)Setting_fEssentialHealthPercentReGain)->unk08 * base;
+            float v = ((Struct_1406a9e50_DAT_1420a9ab0*)Setting_fEssentialHealthPercentReGain)->settingValue * base;
             float cur = ((FloatIntFn)((const ActorValueOwner_vtbl*)(vt(avOwner)))->GetActorValue)(avOwner, 0x18);  // class: GUESS (confidence: medium) (read, not recorded)
             v -= cur;
             ((void (*)(char*, int, int, float))(*(const ActorValueOwner_vtbl**)avOwner)->ModActorValue)(avOwner, 2, 0x18, v);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -777,7 +777,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
                 } else {
                     int rel = self->CalculateFactionFightReaction(killer, true);
                     if (aggression == 0)
-                        murder = !(rel == 1 && (((Struct_1406a9e50_killer_b*)killer)->unk204 & 0x8000));
+                        murder = !(rel == 1 && (((Struct_1406a9e50_killer_b*)killer)->combatFlags & 0x8000));
                     else if (aggression == 1)
                         murder = rel != 1;
                     else if (aggression == 2)
@@ -808,9 +808,9 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         ProcessLists_RemoveMoveToEntry((char*)ProcessLists_pInstance, &h);
     }
     if (AI((char*)self)) AIProcess_SetGreetingFlag(AI((char*)self), nullptr);
-    if (killer && ((Struct_1406a9e50_killer*)killer)->unkF8) {
+    if (killer && ((Struct_1406a9e50_killer*)killer)->currentProcess) {
         unsigned tmp;
-        unsigned* ph = AIProcess_GetCommandingActor(((Struct_1406a9e50_killer*)killer)->unkF8, &tmp);
+        unsigned* ph = AIProcess_GetCommandingActor(((Struct_1406a9e50_killer*)killer)->currentProcess, &tmp);
         char* commander = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(ph, &commander);
         if (commander) killer = commander;
@@ -868,19 +868,19 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             char* action = ((BGSDefaultObjectManager*)g)->objectInit[95] ? (char*)((BGSDefaultObjectManager*)g)->objects[95] : nullptr;
             ActionData a;
             actionCtor(a, (char*)self, action, tgt);
-            ((Struct_1406a9e50_b_2*)a.b)->unk58 = 0;
+            ((Struct_1406a9e50_b_2*)a.b)->actionStage = 0;
             *(char**)a.b = vtbl_1418058f8;
             if (TESActionData_Process(a.b)) {
                 deathActionRan = 1;
-                deathTime = AnimationSystemUtils_GetAnimationMaxDuration(((Struct_1406a9e50_b_2*)a.b)->unk08);
+                deathTime = AnimationSystemUtils_GetAnimationMaxDuration(((Struct_1406a9e50_b_2*)a.b)->animation);
             } else {
                 Struct_1406a9e50_g2* defaultObjects = (Struct_1406a9e50_g2*)BGSDefaultObjectManager_func();
-                Opaque_1406a9e50_action2* action2 = (Opaque_1406a9e50_action2*)(defaultObjects->unkC1E ? (char*)defaultObjects->unk310 : nullptr);
+                Opaque_1406a9e50_action2* action2 = (Opaque_1406a9e50_action2*)(defaultObjects->hasFallbackAction ? (char*)defaultObjects->fallbackAction : nullptr);
                 ActionData b;
                 actionCtor(b, (char*)self, (char*)action2, tgt);
-                ((Struct_1406a9e50_b_2*)b.b)->unk58 = 0;
+                ((Struct_1406a9e50_b_2*)b.b)->actionStage = 0;
                 *(char**)b.b = vtbl_1418058f8;
-                if (TESActionData_Process(b.b)) deathTime = AnimationSystemUtils_GetAnimationMaxDuration(((Struct_1406a9e50_b_2*)b.b)->unk08);
+                if (TESActionData_Process(b.b)) deathTime = AnimationSystemUtils_GetAnimationMaxDuration(((Struct_1406a9e50_b_2*)b.b)->animation);
                 actionDtor(b);
             }
             actionDtor(a);
@@ -895,7 +895,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             if ((char*)self == *(char**)TESObjectREFR_pPlayerRefr || !*(int*)Main_iSceneIsComplex) {
                 AIProcess_QueueDeathDialogue(AI((char*)self), (char*)self);
             } else {
-                float r = ((Struct_1406a9e50_DAT_1420a9ab0*)Setting_fDeathSoundMaxDistance)->unk08;
+                float r = ((Struct_1406a9e50_DAT_1420a9ab0*)Setting_fDeathSoundMaxDistance)->settingValue;
                 float d = TESObjectREFR_GetDistanceSqFromReference((char*)self, (char*)g_pPlayer, false, false);
                 if (!(d > r * r)) AIProcess_QueueDeathDialogue(AI((char*)self), (char*)self);
             }
@@ -913,10 +913,10 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         HighProcessData* src = (HighProcessData*)ScriptEventSourceHolder_GetSingleton();
         NiPtrPair evt;
         evt.a = (char*)victimRef;
-        if (victimRef) _InterlockedIncrement((volatile long*)&victimRef->unk28);
+        if (victimRef) _InterlockedIncrement((volatile long*)&victimRef->refCount);
         evt.a = (char*)victimRef;
         evt.b = (char*)killerRef;
-        if (killerRef) _InterlockedIncrement((volatile long*)&killerRef->unk28);
+        if (killerRef) _InterlockedIncrement((volatile long*)&killerRef->refCount);
         evt.b = (char*)killerRef;
         evt.flag = 0;
         sub_1406bfdb0((char*)&src->faceGenGeomHandle, &evt);
@@ -942,9 +942,9 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
                 AIProcess* ai = (AIProcess*)AI((char*)self);
                 unsigned tmp;
                 if (root3D && ai && !ai->processLevel && *AIProcess_GetCommandingActor((char*)ai, &tmp) == 0 &&
-                    ((Struct_1406a9e50_pCombatManager*)(*(char**)pCombatManager))->unk5C <= *(unsigned*)iMaxHiPerfCombatCount_Combat) {
+                    ((Struct_1406a9e50_pCombatManager*)(*(char**)pCombatManager))->combatCount <= *(unsigned*)iMaxHiPerfCombatCount_Combat) {
                     unsigned rnd = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffffu);
-                    if (rnd % 100 < ((Struct_1406a9e50_DAT_1420a8fe8*)Setting_iDeathDropWeaponChance)->unk08) knock = true;
+                    if (rnd % 100 < ((Struct_1406a9e50_DAT_1420a8fe8*)Setting_iDeathDropWeaponChance)->settingValue) knock = true;
                 }
             }
             if (knock) Actor_DropAddOnObjects((char*)self);
@@ -993,7 +993,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         if (TESObjectREFR_GetLocationRefType((char*)self)) {
             BGSLocation_SetRefMetaDataFlag(self->formID, 0, true);
             Struct_1406a9e50_loc* loc = (Struct_1406a9e50_loc*)*(char**)&self->editorLocation;
-            if (loc && !loc->unkEC) {
+            if (loc && !loc->isCleared) {
                 Struct_1406a9e50_g* g = (Struct_1406a9e50_g*)BGSDefaultObjectManager_func();
                 char* cur = ((BGSDefaultObjectManager*)g)->objectInit[34] ? (char*)((BGSDefaultObjectManager*)g)->objects[34] : nullptr;
                 if (TESObjectREFR_GetLocationRefType((char*)self) == cur) BGSLocation_CheckLocationCleared((char*)self->editorLocation, 0, true);
@@ -1027,7 +1027,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             if (ragdollInstant) {
                 delay = 0.0f;
             } else {
-                delay = ((Struct_1406a9e50_DAT_1420a9ab0*)Setting_fDyingTimer)->unk08;
+                delay = ((Struct_1406a9e50_DAT_1420a9ab0*)Setting_fDyingTimer)->settingValue;
                 if (deathTime > delay && !inDeathAnim) delay = deathTime;
             }
             AIProcess_SetHigh_DyingTimer(AI((char*)self), delay);
@@ -1065,10 +1065,10 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
                 unsigned saved = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x3a;
                 unsigned* lock = nullptr;
-                BSAutoLock_BSSpinLock_ctor((void**)&lock, &gm->unkA0);
+                BSAutoLock_BSSpinLock_ctor((void**)&lock, &gm->lock);
                 long long r = 1;
-                for (unsigned i = 0; i < gm->unk50 && (int)r == 1; ++i) {
-                    char* arr = gm->unk40 < 0 ? (char*)&gm->unk48 : (char*)gm->unk48;
+                for (unsigned i = 0; i < gm->graphCount && (int)r == 1; ++i) {
+                    char* arr = gm->graphsCapacity < 0 ? (char*)&gm->graphs : (char*)gm->graphs;
                     r = RagdollSystemUtils_AddRagdollToWorldFunctor_operator((char*)&flag, (char*)&((void**)arr)[i]);
                 }
                 spinRelease(lock);
@@ -1084,7 +1084,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             sub_1406b8080((char*)holder, &w);
             if (!ragdollInstant) {
                 self->boolFlags |= 0x20000000u;
-                ((Struct_1406a9e50_b*)act.b)->unk58 = 2;
+                ((Struct_1406a9e50_b*)act.b)->actionStage = 2;
                 if (!TESActionData_Process(act.b)) self->boolFlags &= ~0x20000000u;
                 goto impulse;
             }
@@ -1161,7 +1161,7 @@ story_event:
         char* base = (char*)self->data.objectReference;
         if (!(((TESActorBase*)base)->actorData.actorBaseFlags & 0x100000)) {
             unsigned rank = 0;
-            if (killer) rank = *(unsigned*)&((unsigned*)BGSRelationship_iNumericValueForRelationShip)[(int)BGSRelationship_GetRelationshipLevel_a4e00(base, ((Struct_1406a9e50_killer*)killer)->unk40)];
+            if (killer) rank = *(unsigned*)&((unsigned*)BGSRelationship_iNumericValueForRelationShip)[(int)BGSRelationship_GetRelationshipLevel_a4e00(base, ((Struct_1406a9e50_killer*)killer)->baseForm)];
             char* loc = TESObjectREFR_GetCurrentLocation((char*)self);
             alignas(16) char evtBuf[0x90];
             BGSKillActorEvent_ctor(evtBuf, (char*)self, killer, loc, 0, rank);
@@ -1173,12 +1173,12 @@ story_event:
 log_and_scripts:
     if (Setting_bTrackAllDeaths_General[8]) {
         if (killer) {
-            Opaque_1406a9e50_kb* kb = (Opaque_1406a9e50_kb*)(((Struct_1406a9e50_killer*)killer)->unk40 + 0xd8);
+            Opaque_1406a9e50_kb* kb = (Opaque_1406a9e50_kb*)(((Struct_1406a9e50_killer*)killer)->baseForm + 0xd8);
             Struct_1406a9e50_vb* vb = (Struct_1406a9e50_vb*)*(char**)&self->data.objectReference;
-            unsigned kid = ((Struct_1406a9e50_killer_b*)killer)->unk14;
+            unsigned kid = ((Struct_1406a9e50_killer_b*)killer)->formID;
             unsigned vid = self->formID;
             char* kname = ((PtrFn)((const TESFullName_vtbl*)(vt((char*)kb)))->GetFullName)((char*)kb);  // class: GUESS (confidence: medium) (read, not recorded)
-            char* vfull = (char*)&vb->unkD8;
+            char* vfull = (char*)&vb->fullName;
             char* vname = ((PtrFn)((const TESFullName_vtbl*)(vt(vfull)))->GetFullName)(vfull);  // class: GUESS (confidence: medium) (read, not recorded)
             DebugPrint_Stripped_26b90("'%s' (%08X) was killed by '%s' (%08X).", vname, vid, kname, kid);
         } else {

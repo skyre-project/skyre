@@ -22,7 +22,7 @@
 namespace {
 // Struct_1408bf010_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bf010_unk28_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char vertexIndices[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1408bf010_unk28_el) == 0x10, "Struct_1408bf010_unk28_el layout");
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1408bf010_unk28_el) == 0x10, "Struct_1408bf010_unk28
 namespace {
 // Struct_1408bf010_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bf010_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char blockedEdge[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1408bf010_data_el) == 0x18, "Struct_1408bf010_data_el layout");
@@ -53,7 +53,7 @@ namespace {
 // Struct_1408bf010_pathNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bf010_pathNode {
     unsigned char _pad_0[0x48];
-    Struct_1408bf010_prevRef* unk48;  // 48
+    Struct_1408bf010_prevRef* parent;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bf010_pathNode) == 0x50, "Struct_1408bf010_pathNode layout");
 }
@@ -62,9 +62,9 @@ namespace {
 // Struct_1408bf010_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bf010_entry {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short triangle;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edge;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bf010_entry) == 0x14, "Struct_1408bf010_entry layout");
 }
@@ -73,12 +73,12 @@ namespace {
 // Struct_1408bf010_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bf010_this {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x1B0];         // 48  src: SHAPE (embedded object: address only)
-    float unk1F8;                       // 1F8
+    unsigned char nodeMap[0x1B0];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float goalX;                       // 1F8  src: GUESS (medium)
     unsigned char _pad_1FC[0x4];
-    float unk200;  // 200
+    float goalZ;  // 200  src: GUESS (medium)
     unsigned char _pad_204[0x1C];
-    unsigned char unk220[0x8];  // 220  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 220  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bf010_this) == 0x228, "Struct_1408bf010_this layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_1408bf010_outList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bf010_outList {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bf010_outList) == 0x10, "Struct_1408bf010_outList layout");
 }
@@ -110,9 +110,9 @@ struct Struct_1408bf010_edgeRef {
     void* mesh;                        // 00  src: GUESS (medium)
     unsigned short tri;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float positionX;                        // 10  src: GUESS (medium)
+    float positionY;                        // 14  src: GUESS (medium)
+    float positionZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408bf010_edgeRef) == 0x20, "Struct_1408bf010_edgeRef layout");
@@ -158,23 +158,23 @@ namespace {
 // Struct_1408bf010_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bf010_node {
     float totalCost;                        // 00  src: GUESS (low)
-    float unk04;                        // 04
+    float heuristic;                        // 04  src: GUESS (medium)
     void* mesh;                        // 08  src: GUESS (medium)
     unsigned short tri;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float positionX;                        // 18  src: GUESS (medium)
+    float positionY;                        // 1C  src: GUESS (medium)
+    float positionZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
-    unsigned short unk30;               // 30
+    void* fromNavmesh;                        // 28  src: GUESS (medium)
+    unsigned short fromTriangle;               // 30  src: GUESS (medium)
     unsigned char _pad_32[0x6];
-    unsigned int unk38;  // 38
+    unsigned int fromEdge;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    unsigned long long key;           // 40  src: GUESS (medium)
+    unsigned long long parent;           // 48  src: GUESS (medium)
+    void* prevLink;                        // 50  src: GUESS (medium)
+    void* nextLink;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bf010_node) == 0x60, "Struct_1408bf010_node layout");
 }
@@ -325,8 +325,8 @@ extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
 namespace {
 // Struct_1404e9880_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404e9880_unk10_el {
-    unsigned char unk00[0x10];          // 00
-    long long unk10;                    // 10
+    unsigned char entry[0x10];          // 00  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 struct NavSearchNodePage;
@@ -334,14 +334,14 @@ namespace {
 // Struct_1404e9880_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e9880_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long navmesh;           // 08  src: GUESS (medium)
     unsigned short flags;               // 10  src: GUESS (low)
     unsigned char _pad_12[0x2E];
-    long long unk40;  // 40
+    long long key;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    float unk50;                        // 50
+    float prevLink;                        // 50  src: GUESS (medium)
     float unk54;                        // 54
-    float unk58;                        // 58
+    float nextLink;                        // 58  src: GUESS (medium)
     float unk5C;                        // 5C
 };
 static_assert(sizeof(Struct_1404e9880_node) == 0x60, "Struct_1404e9880_node layout");
@@ -350,15 +350,15 @@ namespace {
 // Struct_1404e9880_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e9880_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char nodeMap[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e9880_self) == 0x50, "Struct_1404e9880_self layout");
 }
 namespace {
 // Struct_1404e9880_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e9880_cur {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long node;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e9880_cur) == 0x18, "Struct_1404e9880_cur layout");
@@ -417,7 +417,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
     Struct_1408bf010_edgeRef* edgeRef = (Struct_1408bf010_edgeRef*)(pathNode + 8);  // src: GUESS (medium)
     ScrapArrayGuard scrap;
 
-    Struct_1408bf010_prevRef* prevRef = ((Struct_1408bf010_pathNode*)pathNode)->unk48;  // src: GUESS (medium)
+    Struct_1408bf010_prevRef* prevRef = ((Struct_1408bf010_pathNode*)pathNode)->parent;  // src: GUESS (medium)
     uint32_t prevTri;  // src: GUESS (medium)
     void* prevMesh;  // src: GUESS (medium)
     if (prevRef) {
@@ -445,7 +445,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
             CombatNavmeshSearchT* nbrMesh = (CombatNavmeshSearchT*)nbr.mesh;  // src: GUESS (medium)
             uint16_t nbrTri = nbr.tri;  // src: GUESS (medium)
             if (prevMesh != nbrMesh || (uint16_t)prevTri != nbrTri) {
-                uint16_t* triIdx = (uint16_t*)((Struct_1408bf010_unk28_el*)nbrMesh->unk28)[nbrTri].unk00;  // src: GUESS (medium)
+                uint16_t* triIdx = (uint16_t*)((Struct_1408bf010_unk28_el*)nbrMesh->unk28)[nbrTri].vertexIndices;  // src: GUESS (medium)
                 float* verts = (float*)nbrMesh->unk10;  // src: GUESS (medium)
                 size_t firstVertex = 3ULL * triIdx[0];  // src: GUESS (low)
                 size_t secondVertex = 3ULL * triIdx[1];  // src: GUESS (low)
@@ -473,8 +473,8 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
                             do {
                                 if (foundIdx != 0xFFFFFFFF)
                                     goto skip_candidate;
-                                Struct_1408bf010_entry* entry = (Struct_1408bf010_entry*)((Struct_1408bf010_data_el*)closedSet->data)[j].unk00;  // src: GUESS (medium)
-                                bool match = (*(void**)entry == e_mesh && entry->unk08 == e_tri && entry->unk10 == e_edge);
+                                Struct_1408bf010_entry* entry = (Struct_1408bf010_entry*)((Struct_1408bf010_data_el*)closedSet->data)[j].blockedEdge;  // src: GUESS (medium)
+                                bool match = (*(void**)entry == e_mesh && entry->triangle == e_tri && entry->edge == e_edge);
                                 foundIdx = match ? j : 0xFFFFFFFF;
                                 ++j;
                             } while (j < setCount);
@@ -483,7 +483,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
                         }
                     }
 
-                    if (CombatPathingSearchPolicyStandard_CanCrossEdge((char*)((Struct_1408bf010_this*)this)->unk220, (char*)&edge, (char*)&nbr)) {
+                    if (CombatPathingSearchPolicyStandard_CanCrossEdge((char*)((Struct_1408bf010_this*)this)->searchPolicy, (char*)&edge, (char*)&nbr)) {
                         V3_1411df7f0 pts[2] = {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}};
                         BSNavmesh_GetEdgeVertices_df7f0((char*)nbr.mesh, nbr.tri, nbr.unk, &pts[0], &pts[1]);
 
@@ -494,9 +494,9 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
                         float lenSq = vx * vx + vy * vy + vz * vz;
                         lenSq = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(lenSq), _mm_set_ss(kFloat_0p0001)));
 
-                        float wx = edgeRef->unk10 - pts[0].x;
-                        float wy = edgeRef->unk14 - pts[0].y;
-                        float wz = edgeRef->unk18 - pts[0].z;
+                        float wx = edgeRef->positionX - pts[0].x;
+                        float wy = edgeRef->positionY - pts[0].y;
+                        float wz = edgeRef->positionZ - pts[0].z;
 
                         float t = (wx * vx + vy * wy + vz * wz) / lenSq;
                         t = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(t), _mm_set_ss(c_zero)));
@@ -542,7 +542,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
 
     uint32_t idx = 0;  // src: GUESS (medium)
     if (scrap.size > 0) {
-        CombatNavmeshSearchParams* ctxField = (CombatNavmeshSearchParams*)((Struct_1408bf010_this*)this)->unk220;  // src: GUESS (medium)
+        CombatNavmeshSearchParams* ctxField = (CombatNavmeshSearchParams*)((Struct_1408bf010_this*)this)->searchPolicy;  // src: GUESS (medium)
         float* pathData = (float*)pathNode;  // src: GUESS (medium)
         do {
             NodeCand* cand = (NodeCand*)(scrap.data)[idx].unk00;  // src: GUESS (medium)
@@ -568,14 +568,14 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
                             if (entry[0] == key) {
                                 node = (Struct_1408bf010_node*)entry[1];
                                 if (node->totalCost > totalCost) {
-                                    uint64_t* prev = (uint64_t*)node->unk50;  // src: GUESS (low)
+                                    uint64_t* prev = (uint64_t*)node->prevLink;  // src: GUESS (low)
                                     if (prev)
-                                        *prev = (uint64_t)node->unk58;
-                                    NavSearchNodePage* next = (NavSearchNodePage*)node->unk58;  // src: GUESS (low)
+                                        *prev = (uint64_t)node->nextLink;
+                                    NavSearchNodePage* next = (NavSearchNodePage*)node->nextLink;  // src: GUESS (low)
                                     if (next)
-                                        next->prevLink = (uint64_t)node->unk50;
-                                    node->unk50 = 0;
-                                    node->unk58 = 0;
+                                        next->prevLink = (uint64_t)node->prevLink;
+                                    node->prevLink = 0;
+                                    node->nextLink = 0;
                                     node->totalCost = totalCost;
                                     state = 1;
                                 } else {
@@ -591,16 +591,16 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
                 }
 
                 node = (Struct_1408bf010_node*)PagePool_Allocate((char*)&this->nodeHeap);
-                *(uint32_t*)&node->unk04 = 0;
-                *(uint64_t*)&node->unk18 = 0;
-                *(uint32_t*)&node->unk20 = 0;
-                node->unk48 = 0;
-                node->unk50 = 0;
-                node->unk58 = 0;
+                *(uint32_t*)&node->heuristic = 0;
+                *(uint64_t*)&node->positionX = 0;
+                *(uint32_t*)&node->positionZ = 0;
+                node->parent = 0;
+                node->prevLink = 0;
+                node->nextLink = 0;
                 Struct_1408bf010_node* nodeLocal = node;  // src: GUESS (low)
-                node->unk40 = key;
+                node->key = key;
                 node->totalCost = totalCost;
-                BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1408bf010_this*)this)->unk48, (long long*)&keyLocal, (long long*)&nodeLocal);
+                BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1408bf010_this*)this)->nodeMap, (long long*)&keyLocal, (long long*)&nodeLocal);
                 state = 0;
 
             found_in_table:
@@ -609,30 +609,30 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
                     node->mesh = cand->mesh;
                     node->tri = cand->tri;
                     float nx = cand->x;  // src: GUESS (medium)
-                    node->unk18 = nx;
+                    node->positionX = nx;
                     float ny = cand->y;  // src: GUESS (medium)
-                    node->unk1C = ny;
+                    node->positionY = ny;
                     float nz = cand->z;  // src: GUESS (medium)
-                    node->unk20 = nz;
+                    node->positionZ = nz;
 
-                    float gx = nx - ((Struct_1408bf010_this*)this)->unk1F8;  // src: GUESS (low)
+                    float gx = nx - ((Struct_1408bf010_this*)this)->goalX;  // src: GUESS (low)
                     float gy = ny - this->unk1FC;  // src: GUESS (low)
-                    float gz = nz - ((Struct_1408bf010_this*)this)->unk200;  // src: GUESS (low)
-                    node->unk04 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(gx * gx + gy * gy + gz * gz)));
+                    float gz = nz - ((Struct_1408bf010_this*)this)->goalZ;  // src: GUESS (low)
+                    node->heuristic = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(gx * gx + gy * gy + gz * gz)));
 
-                    node->unk28 = cand->edgeInfo.mesh;
-                    node->unk30 = cand->edgeInfo.tri;
-                    node->unk38 = cand->edgeInfo.edge;
+                    node->fromNavmesh = cand->edgeInfo.mesh;
+                    node->fromTriangle = cand->edgeInfo.tri;
+                    node->fromEdge = cand->edgeInfo.edge;
 
                     SmallAllocFunctor fn(outList);
                     allocIdx = BSTArrayBase_AddUninitialized(outList + 8, &fn, *outList & 0x7FFFFFFF, 8);
                 } else if (state == 1) {
-                    node->unk28 = cand->edgeInfo.mesh;
-                    node->unk30 = cand->edgeInfo.tri;
-                    node->unk38 = cand->edgeInfo.edge;
-                    node->unk18 = cand->x;
-                    node->unk1C = cand->y;
-                    node->unk20 = cand->z;
+                    node->fromNavmesh = cand->edgeInfo.mesh;
+                    node->fromTriangle = cand->edgeInfo.tri;
+                    node->fromEdge = cand->edgeInfo.edge;
+                    node->positionX = cand->x;
+                    node->positionY = cand->y;
+                    node->positionZ = cand->z;
 
                     SmallAllocFunctor fn(outList);
                     allocIdx = BSTArrayBase_AddUninitialized(outList + 8, &fn, *outList & 0x7FFFFFFF, 8);
@@ -643,14 +643,14 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
                 if (allocIdx != 0xFFFFFFFF) {
                     char** arrData = (char**)(outList + 2);  // src: GUESS (medium)
                     if ((int32_t)*outList >= 0)
-                        arrData = (char**)((Struct_1408bf010_outList*)outList)->unk08;
+                        arrData = (char**)((Struct_1408bf010_outList*)outList)->entries;
                     arrData[allocIdx] = (char*)node;
                 }
             next_iter:
                 pathData = (float*)pathNode;
             }
             ++idx;
-            ctxField = (CombatNavmeshSearchParams*)((Struct_1408bf010_this*)this)->unk220;
+            ctxField = (CombatNavmeshSearchParams*)((Struct_1408bf010_this*)this)->searchPolicy;
         } while (idx < scrap.size);
     }
 
@@ -665,7 +665,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
     Struct_1408bf010_edgeRef* curPos = (Struct_1408bf010_edgeRef*)(curNode + 8);  // src: GUESS (medium) (node position at +8)
     ScrapArrayGuard scrap;
 
-    Struct_1408bf010_prevRef* curTri = ((Struct_1408bf010_pathNode*)curNode)->unk48;  // src: GUESS (medium) (triangle record of current node)
+    Struct_1408bf010_prevRef* curTri = ((Struct_1408bf010_pathNode*)curNode)->parent;  // src: GUESS (medium) (triangle record of current node)
     uint32_t prevTri;
     void* curMesh;  // src: GUESS (low)
     if (curTri) {
@@ -693,7 +693,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
             CombatNavmeshSearchT* nbrMesh = (CombatNavmeshSearchT*)nbr.mesh;  // src: GUESS (low)
             uint16_t nbrTri = nbr.tri;  // src: GUESS (low)
             if (curMesh != nbrMesh || (uint16_t)prevTri != nbrTri) {
-                uint16_t* nbrTriVerts = (uint16_t*)((Struct_1408bf010_unk28_el*)nbrMesh->unk28)[nbrTri].unk00;  // src: GUESS (medium) (triangle vertex indices)
+                uint16_t* nbrTriVerts = (uint16_t*)((Struct_1408bf010_unk28_el*)nbrMesh->unk28)[nbrTri].vertexIndices;  // src: GUESS (medium) (triangle vertex indices)
                 float* verts = (float*)nbrMesh->unk10;  // src: GUESS (medium) (vertex positions)
                 size_t firstVertex = 3ULL * nbrTriVerts[0];
                 size_t secondVertex = 3ULL * nbrTriVerts[1];
@@ -731,7 +731,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
                         }
                     }
 
-                    if (CombatPathingSearchPolicyStandard_CanCrossEdge((char*)((Struct_1408bf010_this*)this)->unk220, (char*)&edge, (char*)&nbr)) {
+                    if (CombatPathingSearchPolicyStandard_CanCrossEdge((char*)((Struct_1408bf010_this*)this)->searchPolicy, (char*)&edge, (char*)&nbr)) {
                         V3_1411df7f0 pts[2] = {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}};
                         BSNavmesh_GetEdgeVertices_df7f0((char*)nbr.mesh, nbr.tri, nbr.unk, &pts[0], &pts[1]);
 
@@ -742,9 +742,9 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
                         float lenSq = vx * vx + vy * vy + vz * vz;
                         lenSq = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(lenSq), _mm_set_ss(kFloat_0p0001)));
 
-                        float wx = curPos->unk10 - pts[0].x;
-                        float wy = curPos->unk14 - pts[0].y;
-                        float wz = curPos->unk18 - pts[0].z;
+                        float wx = curPos->positionX - pts[0].x;
+                        float wy = curPos->positionY - pts[0].y;
+                        float wz = curPos->positionZ - pts[0].z;
 
                         float t = (wx * vx + vy * wy + vz * wz) / lenSq;
                         t = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(t), _mm_set_ss(c_zero)));
@@ -790,7 +790,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
 
     uint32_t idx = 0;
     if (scrap.size > 0) {
-        CombatNavmeshSearchParams* costContext = (CombatNavmeshSearchParams*)((Struct_1408bf010_this*)this)->unk220;
+        CombatNavmeshSearchParams* costContext = (CombatNavmeshSearchParams*)((Struct_1408bf010_this*)this)->searchPolicy;
         float* pathData = (float*)curNode;
         do {
             NodeCand* candidate = (NodeCand*)(scrap.data)[idx].unk00;
@@ -816,14 +816,14 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
                             if (entry->unk00 == key) {
                                 node = entry->unk08;
                                 if (node->totalCost > totalCost) {
-                                    uint64_t* prev = (uint64_t*)node->unk50;
+                                    uint64_t* prev = (uint64_t*)node->prevLink;
                                     if (prev)
-                                        *prev = (uint64_t)node->unk58;
-                                    NavSearchNodePage* next = (NavSearchNodePage*)node->unk58;
+                                        *prev = (uint64_t)node->nextLink;
+                                    NavSearchNodePage* next = (NavSearchNodePage*)node->nextLink;
                                     if (next)
-                                        next->prevLink = (uint64_t)node->unk50;
-                                    node->unk50 = 0;
-                                    node->unk58 = 0;
+                                        next->prevLink = (uint64_t)node->prevLink;
+                                    node->prevLink = 0;
+                                    node->nextLink = 0;
                                     node->totalCost = totalCost;
                                     state = 1;
                                 } else {
@@ -839,16 +839,16 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
                 }
 
                 node = (Struct_1408bf010_node*)PagePool_Allocate((char*)&this->nodeHeap);
-                *(uint32_t*)&node->unk04 = 0;
-                *(uint64_t*)&node->unk18 = 0;
-                *(uint32_t*)&node->unk20 = 0;
-                node->unk48 = 0;
-                node->unk50 = 0;
-                node->unk58 = 0;
+                *(uint32_t*)&node->heuristic = 0;
+                *(uint64_t*)&node->positionX = 0;
+                *(uint32_t*)&node->positionZ = 0;
+                node->parent = 0;
+                node->prevLink = 0;
+                node->nextLink = 0;
                 Struct_1408bf010_node* nodeLocal = node;
-                node->unk40 = key;
+                node->key = key;
                 node->totalCost = totalCost;
-                BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1408bf010_this*)this)->unk48, (long long*)&keyLocal, (long long*)&nodeLocal);
+                BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1408bf010_this*)this)->nodeMap, (long long*)&keyLocal, (long long*)&nodeLocal);
                 state = 0;
 
             found_in_table:
@@ -857,30 +857,30 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
                     node->mesh = candidate->mesh;
                     node->tri = candidate->tri;
                     float nx = candidate->x;
-                    node->unk18 = nx;
+                    node->positionX = nx;
                     float ny = candidate->y;
-                    node->unk1C = ny;
+                    node->positionY = ny;
                     float nz = candidate->z;
-                    node->unk20 = nz;
+                    node->positionZ = nz;
 
-                    float gx = nx - ((Struct_1408bf010_this*)this)->unk1F8;
+                    float gx = nx - ((Struct_1408bf010_this*)this)->goalX;
                     float gy = ny - this->unk1FC;
-                    float gz = nz - ((Struct_1408bf010_this*)this)->unk200;
-                    node->unk04 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(gx * gx + gy * gy + gz * gz)));
+                    float gz = nz - ((Struct_1408bf010_this*)this)->goalZ;
+                    node->heuristic = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(gx * gx + gy * gy + gz * gz)));
 
-                    node->unk28 = candidate->edgeInfo.mesh;
-                    node->unk30 = candidate->edgeInfo.tri;
-                    node->unk38 = candidate->edgeInfo.edge;
+                    node->fromNavmesh = candidate->edgeInfo.mesh;
+                    node->fromTriangle = candidate->edgeInfo.tri;
+                    node->fromEdge = candidate->edgeInfo.edge;
 
                     SmallAllocFunctor fn(openList);
                     allocIdx = BSTArrayBase_AddUninitialized(openList + 8, &fn, *openList & 0x7FFFFFFF, 8);
                 } else if (state == 1) {
-                    node->unk28 = candidate->edgeInfo.mesh;
-                    node->unk30 = candidate->edgeInfo.tri;
-                    node->unk38 = candidate->edgeInfo.edge;
-                    node->unk18 = candidate->x;
-                    node->unk1C = candidate->y;
-                    node->unk20 = candidate->z;
+                    node->fromNavmesh = candidate->edgeInfo.mesh;
+                    node->fromTriangle = candidate->edgeInfo.tri;
+                    node->fromEdge = candidate->edgeInfo.edge;
+                    node->positionX = candidate->x;
+                    node->positionY = candidate->y;
+                    node->positionZ = candidate->z;
 
                     SmallAllocFunctor fn(openList);
                     allocIdx = BSTArrayBase_AddUninitialized(openList + 8, &fn, *openList & 0x7FFFFFFF, 8);
@@ -891,14 +891,14 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
                 if (allocIdx != 0xFFFFFFFF) {
                     char** arrData = (char**)(openList + 2);
                     if ((int32_t)*openList >= 0)
-                        arrData = (char**)((Struct_1408bf010_outList*)openList)->unk08;
+                        arrData = (char**)((Struct_1408bf010_outList*)openList)->entries;
                     arrData[allocIdx] = (char*)node;
                 }
             next_iter:
                 pathData = (float*)curNode;
             }
             ++idx;
-            costContext = (CombatNavmeshSearchParams*)((Struct_1408bf010_this*)this)->unk220;
+            costContext = (CombatNavmeshSearchParams*)((Struct_1408bf010_this*)this)->searchPolicy;
         } while (idx < scrap.size);
     }
 
@@ -1029,19 +1029,19 @@ float* CombatNavmeshSearchT::UpdateOrAddNode(long long key, CombatNavSearchSourc
     if (bucketTable != 0) {
         unsigned long long bucketIdx = (self->nodeMapCapacity - 1U) & hash[0];  // src: GUESS (medium) (mask = count - 1)
         Struct_1404e9880_cur* cur = (Struct_1404e9880_cur*)&((Struct_1404e9880_unk10_el*)bucketTable)[bucketIdx];  // src: GUESS (medium) (bucket entry cursor)
-        if (((Struct_1404e9880_unk10_el*)bucketTable)[bucketIdx].unk10 != 0) {
+        if (((Struct_1404e9880_unk10_el*)bucketTable)[bucketIdx].next != 0) {
             do {
-                if (cur->unk00 == key) {
-                    node = (Struct_1404e9880_node*)cur->unk08;
+                if (cur->key == key) {
+                    node = (Struct_1404e9880_node*)cur->node;
                     if (prio < *(float*)node) {
                         // unlink node from its current list before relinking
-                        if (*(unsigned long long**)&node->unk50 != 0)
-                            **(unsigned long long**)&node->unk50 = *(unsigned long long*)&node->unk58;
-                        if (*(long long*)&node->unk58 != 0)
-                            *(unsigned long long*)(*(long long*)&node->unk58 + 0x50) = *(unsigned long long*)&node->unk50;
-                        node->unk50 = 0.0f;
+                        if (*(unsigned long long**)&node->prevLink != 0)
+                            **(unsigned long long**)&node->prevLink = *(unsigned long long*)&node->nextLink;
+                        if (*(long long*)&node->nextLink != 0)
+                            *(unsigned long long*)(*(long long*)&node->nextLink + 0x50) = *(unsigned long long*)&node->prevLink;
+                        node->prevLink = 0.0f;
                         node->unk54 = 0.0f;
-                        node->unk58 = 0.0f;
+                        node->nextLink = 0.0f;
                         node->unk5C = 0.0f;
                         status = 1;
                         *(float*)node = prio;
@@ -1064,21 +1064,21 @@ float* CombatNavmeshSearchT::UpdateOrAddNode(long long key, CombatNavSearchSourc
         node = (Struct_1404e9880_node*)((NavSearchNodePage * (*)(void* pool)) PagePool_Allocate)(&self->nodeHeap);
         status = 0;
         ((float*)&((NavSearchNodePage*)node)->costs)[1] = 0.0f;
-        node->unk08 = srcKey;
+        node->navmesh = srcKey;
         node->flags = srcFlags;
         ((NavSearchNodePage*)node)->pos.x = srcA;
         ((NavSearchNodePage*)node)->pos.y = srcB;
         ((NavSearchNodePage*)node)->pos.z = srcC;
         *(float*)&((NavSearchNodePage*)node)->unk48 = 0.0f;
         ((float*)&((NavSearchNodePage*)node)->unk48)[1] = 0.0f;
-        node->unk50 = 0.0f;
+        node->prevLink = 0.0f;
         node->unk54 = 0.0f;
-        node->unk58 = 0.0f;
+        node->nextLink = 0.0f;
         node->unk5C = 0.0f;
-        node->unk40 = key;
+        node->key = key;
         ((float*)node)[0] = prio;
         float* nodeRef = (float*)node;  // src: GUESS (medium) (address passed to map insert)
-        ((bool (*)(void* map, void* key, void* val, void* out))BSTScatterTable_InsertOrAssign_e8cf0)(((Struct_1404e9880_self*)self)->unk48, keyArr, &nodeRef, 0);
+        ((bool (*)(void* map, void* key, void* val, void* out))BSTScatterTable_InsertOrAssign_e8cf0)(((Struct_1404e9880_self*)self)->nodeMap, keyArr, &nodeRef, 0);
     }
     if (status == 0) {
         ((float*)&((NavSearchNodePage*)node)->costs)[1] = extra;

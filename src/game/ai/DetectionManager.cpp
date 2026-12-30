@@ -19,7 +19,7 @@ namespace {
 // Struct_1407c5b90_tmp: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407c5b90_tmp {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short collisionGroup;  // 02  src: GUESS (low)
 };
 }
 namespace {
@@ -32,20 +32,20 @@ struct Opaque_1407c5b90_node;
 namespace {
 // Struct_1407c5b90_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407c5b90_rec {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    unsigned int unk1C;                 // 1C
+    float fromX;                        // 00  src: GUESS (medium)
+    float fromY;                        // 04  src: GUESS (medium)
+    float fromZ;                        // 08  src: GUESS (medium)
+    unsigned int fromW;                 // 0C  src: GUESS (medium)
+    float toX;                        // 10  src: GUESS (medium)
+    float toY;                        // 14  src: GUESS (medium)
+    float toZ;                        // 18  src: GUESS (medium)
+    unsigned int toW;                 // 1C  src: GUESS (medium)
     unsigned char unk20;                // 20
     unsigned char _pad_21[0x3];
     unsigned int filt;  // 24  src: GUESS (low)
     unsigned char _pad_28[0x18];
-    float unk40;                        // 40
-    unsigned char unk44[0x8];           // 44
+    float hitFraction;                        // 40  src: GUESS (medium)
+    unsigned char shapeKeys[0x8];           // 44  src: GUESS (low)
     unsigned char _pad_4C[0x4];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x1C];
@@ -55,7 +55,7 @@ struct Struct_1407c5b90_rec {
     unsigned char _pad_88[0x8];
     unsigned char unk90[0x10];          // 90
     unsigned char unkA0[0x8];           // A0
-    void* unkA8;                        // A8
+    void* hitCollector;                        // A8  src: GUESS (medium)
     unsigned char unkB0[0x10];          // B0
     unsigned char unkC0;                // C0
     unsigned char _pad_C1[0x7];
@@ -243,10 +243,10 @@ bool DetectionManager::CheckLightVisibility(BSLight* bsLight /* src: GUESS (medi
     alignas(16) char frame[0xd0 + 0xc0];  // src: GUESS (medium) ray record + filter object
     Struct_1407c5b90_rec* rec = (Struct_1407c5b90_rec*)frame;  // src: GUESS (medium)
     unsigned tmp[4];  // src: GUESS (low)
-    unsigned filt = (unsigned)(((Struct_1407c5b90_tmp*)(((Actor*)refActor)->GetCollisionFilter(tmp)))->unk02 << 16) | 0x29;  // src: GUESS (low) collision filter word
+    unsigned filt = (unsigned)(((Struct_1407c5b90_tmp*)(((Actor*)refActor)->GetCollisionFilter(tmp)))->collisionGroup << 16) | 0x29;  // src: GUESS (low) collision filter word
     rec->unk20 = 0;
-    rec->unk40 = kFloat_1_copy10;
-    (*(unsigned long long*)&rec->unk44) = 0xFFFFFFFFFFFFFFFFull;
+    rec->hitFraction = kFloat_1_copy10;
+    (*(unsigned long long*)&rec->shapeKeys) = 0xFFFFFFFFFFFFFFFFull;
     rec->unk70 = 0;
     rec->unk50 = 0xFFFFFFFFu;
     rec->unk80 = 0;
@@ -256,16 +256,16 @@ bool DetectionManager::CheckLightVisibility(BSLight* bsLight /* src: GUESS (medi
     rec->unkC0 = 0;
     rec->filt = filt;
     float k = kFloat_0p0142875;  // src: GUESS (medium) game units -> metres scale
-    rec->unk00 = cx * k;
-    rec->unk04 = cy * k;
-    rec->unk08 = cz * k;
-    rec->unk0C = 0;
-    rec->unk10 = point[0] * k;
-    rec->unk14 = point[1] * k;
-    rec->unk18 = point[2] * k;
-    rec->unk1C = 0;
+    rec->fromX = cx * k;
+    rec->fromY = cy * k;
+    rec->fromZ = cz * k;
+    rec->fromW = 0;
+    rec->toX = point[0] * k;
+    rec->toY = point[1] * k;
+    rec->toZ = point[2] * k;
+    rec->toW = 0;
     SpecificItemCollector_ctor((SpecificItemCollector*)(frame + 0xd0), 0x29, (Actor*)refActor);
-    rec->unkA8 = frame + 0xd0;
+    rec->hitCollector = frame + 0xd0;
     (*(__m128*)&rec->unkB0) = _mm_setzero_ps();
 
     void* hit = g_tes->Pick(rec);  // src: GUESS (medium) cast result

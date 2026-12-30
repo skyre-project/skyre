@@ -23,7 +23,7 @@ namespace {
 // Struct_1408835e0_newProc: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408835e0_newProc {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_1408835e0_subObj_v: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408835e0_subObj_v {
     unsigned char _pad_0[0x83];
-    signed char unk83;  // 83
+    signed char flags;  // 83  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408835e0_subObj_v) == 0x84, "Struct_1408835e0_subObj_v layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_1408835e0_subObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408835e0_subObj {
     unsigned char _pad_0[0xBA];
-    unsigned short unkBA;  // BA
+    unsigned short flags;  // BA  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408835e0_subObj) == 0xBC, "Struct_1408835e0_subObj layout");
 }
@@ -66,11 +66,11 @@ namespace {
 // Struct_1408835e0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408835e0_newObj {
     void* unk00;                        // 00
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatPath)
     void* unk38;                        // 38
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
+    float targetX;                        // 40  src: GUESS (medium)
+    float targetY;                        // 44  src: GUESS (medium)
+    float targetZ;                        // 48  src: GUESS (medium)
     float midDist;                        // 4C  src: GUESS (low)
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
 };
@@ -80,7 +80,7 @@ namespace {
 // Struct_1408835e0_actorMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408835e0_actorMgr {
     unsigned char _pad_0[0x158];
-    Struct_1408835e0_unk158* unk158;  // 158
+    Struct_1408835e0_unk158* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408835e0_actorMgr) == 0x160, "Struct_1408835e0_actorMgr layout");
 }
@@ -93,7 +93,7 @@ struct Struct_1408835e0_combatState {
     unsigned int handleA;                 // 28  src: GUESS (low)
     unsigned int handleB;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int isActorCached;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* actorA;                        // D0  src: GUESS (low)
     void* actorB;                        // D8  src: GUESS (low)
@@ -190,11 +190,11 @@ void CombatBehaviorSurround::Enter() {
     s64* procSlot /* src: GUESS (medium) */ = (s64*)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_1408835e0_actorMgr* actorMgr = (Struct_1408835e0_actorMgr*)tlsBase->unk6A0;  // src: GUESS (low)
-    Struct_1408835e0_combatState* combatState = (actorMgr->unk158)->unk20;  // src: GUESS (low)
+    Struct_1408835e0_combatState* combatState = (actorMgr->behaviorContext)->unk20;  // src: GUESS (low)
 
     Actor* actorA;  // src: GUESS (low) [retyped actorA -> Actor: GUESS (confidence: medium), read off the code]
     unsigned int handleA;  // src: GUESS (low)
-    if (combatState->unkC8) {
+    if (combatState->isActorCached) {
         actorA = (Actor*)combatState->actorA;
         handleA = 0;
     } else {
@@ -214,10 +214,10 @@ void CombatBehaviorSurround::Enter() {
     }
     guardA.copy = (char*)actorA;
 
-    Struct_1408835e0_combatState* combatState2 = (actorMgr->unk158)->unk20;  // src: GUESS (low)
+    Struct_1408835e0_combatState* combatState2 = (actorMgr->behaviorContext)->unk20;  // src: GUESS (low)
     Actor* actorB;  // src: GUESS (low)
     unsigned int handleB;  // src: GUESS (low)
-    if (combatState2->unkC8) {
+    if (combatState2->isActorCached) {
         actorB = (Actor*)combatState2->actorB;
         handleB = 0;
     } else {
@@ -237,7 +237,7 @@ void CombatBehaviorSurround::Enter() {
     }
     guardB.copy = (char*)actorB;
 
-    CombatController* combatCtx = (CombatController*)(actorMgr->unk158)->unk20;  // src: GUESS (low)
+    CombatController* combatCtx = (CombatController*)(actorMgr->behaviorContext)->unk20;  // src: GUESS (low)
     float baseDist = ((CombatInventory*)combatCtx->inventory)->optimalMinRange;  // src: GUESS (medium)
     float distOut = 0.0f;  // src: GUESS (medium)
     float unusedOut = 0.0f;  // src: GUESS (low)
@@ -257,7 +257,7 @@ void CombatBehaviorSurround::Enter() {
             long long oldProc = *procSlot;  // src: GUESS (medium)
             if (oldProc != newProc) {
                 if (newProc) {
-                    _InterlockedIncrement((volatile long*)&((Struct_1408835e0_newProc*)newProc)->unk08[0]);
+                    _InterlockedIncrement((volatile long*)&((Struct_1408835e0_newProc*)newProc)->refCount[0]);
                 }
                 *procSlot = newProc;
                 if (oldProc && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)oldProc)->_refCount, -1) == 1) {
@@ -265,7 +265,7 @@ void CombatBehaviorSurround::Enter() {
                 }
             }
             char* subObj = ((char* (*)(long long))(*(const CombatPath_vtbl**)(*procSlot))->GetRequest)(*procSlot);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
-            ((Struct_1408835e0_subObj_v*)subObj)->unk83 = (((Struct_1408835e0_subObj_v*)subObj)->unk83 & 0xFE) | 2;
+            ((Struct_1408835e0_subObj_v*)subObj)->flags = (((Struct_1408835e0_subObj_v*)subObj)->flags & 0xFE) | 2;
         } else {
             if (curDistSq >= minDist * minDist) {
                 goto done;
@@ -294,9 +294,9 @@ void CombatBehaviorSurround::Enter() {
                 tmpRef.tail = tailVec;
                 CombatPath_ctor(newObj, actorA);
                 newObj->unk38 = nullptr;
-                newObj->unk40 = px;
-                newObj->unk44 = py;
-                newObj->unk48 = pz;
+                newObj->targetX = px;
+                newObj->targetY = py;
+                newObj->targetZ = pz;
                 newObj->midDist = midDist;
                 _mm_storeu_ps((float*)&newObj->unk50, tailVec);
                 newObj->unk00 = vtbl_14195b450;
@@ -308,7 +308,7 @@ void CombatBehaviorSurround::Enter() {
             long long oldProc2 = *procSlot;  // src: GUESS (medium)
             if (oldProc2 != (long long)newObj) {
                 if (newObj) {
-                    _InterlockedIncrement((volatile long*)&newObj->unk08);
+                    _InterlockedIncrement((volatile long*)&newObj->_refCount);
                 }
                 *procSlot = (long long)newObj;
                 if (oldProc2 && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)oldProc2)->_refCount, -1) == 1) {
@@ -317,7 +317,7 @@ void CombatBehaviorSurround::Enter() {
             }
         }
         Struct_1408835e0_subObj* subObj = (Struct_1408835e0_subObj*)((char* (*)(long long))(*(const CombatPath_vtbl**)(*procSlot))->GetRequest)(*procSlot);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
-        subObj->unkBA |= 1u;
+        subObj->flags |= 1u;
         CombatPath_Start(procSlot ? (long long*)(*procSlot) : nullptr);
     }
 

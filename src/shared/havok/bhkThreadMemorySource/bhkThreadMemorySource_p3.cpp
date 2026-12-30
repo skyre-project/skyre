@@ -112,7 +112,7 @@ namespace {
 // Struct_1410e3910_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e3910_unk00 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -145,7 +145,7 @@ static_assert(sizeof(Struct_1410e3450_cursor) == 0x8, "Struct_1410e3450_cursor l
 namespace {
 // Struct_1410e4350_page_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e4350_page_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char descriptor[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_1410e4350_page_el) == 0x20, "Struct_1410e4350_page_el layout");
@@ -518,10 +518,10 @@ struct Struct_1410e3910_pageDesc;
 namespace {
 // Struct_1410e3910_pageDesc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e3910_pageDesc {
-    Struct_1410e3910_pageDesc* unk00;   // 00
-    Struct_1410e3910_pageDesc* unk08;   // 08
-    Struct_1410e3910_block* unk10;      // 10
-    unsigned short unk18;               // 18
+    Struct_1410e3910_pageDesc* prev;   // 00  src: GUESS (medium)
+    Struct_1410e3910_pageDesc* next;   // 08  src: GUESS (medium)
+    Struct_1410e3910_block* freeList;      // 10  src: GUESS (medium)
+    unsigned short capacity;               // 18  src: GUESS (medium)
     unsigned short pageFreeCount;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -530,11 +530,11 @@ static_assert(sizeof(Struct_1410e3910_pageDesc) == 0x20, "Struct_1410e3910_pageD
 namespace {
 // Struct_1410e3910_sizeClass: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e3910_sizeClass {
-    Struct_1410e3910_pageDesc* unk00;   // 00
-    Struct_1410e3910_pageDesc* unk08;   // 08
+    Struct_1410e3910_pageDesc* head;   // 00  src: GUESS (medium)
+    Struct_1410e3910_pageDesc* current;   // 08  src: GUESS (low)
     int freeCount;                          // 10  src: GUESS (low)
-    int unk14;                          // 14
-    int unk18;                          // 18
+    int usedCount;                          // 14  src: GUESS (medium)
+    int totalBytes;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410e3910_sizeClass) == 0x20, "Struct_1410e3910_sizeClass layout");
@@ -1361,7 +1361,7 @@ char* bhkThreadMemorySource::AllocBlockPage(unsigned long long* outAddr /* src: 
     } else {
         *outAddr = (u64)page + ((u64)page->unk1FFFFA << 0xd);
         unsigned short slotIndex = page->unk1FFFFA;  // src: GUESS (medium) -- next never-used slot index
-        slot = (char*)((Struct_1410e4350_page_el*)page)[((u64)slotIndex + 0xff00)].unk00;
+        slot = (char*)((Struct_1410e4350_page_el*)page)[((u64)slotIndex + 0xff00)].descriptor;
         page->unk1FFFFA = slotIndex + 1;
     }
     if (--page->unk1FFFF8 != 0) {
@@ -1502,41 +1502,41 @@ void bhkThreadMemorySource::BaseRowBlockFree(void* sizeClass__p, void** block /*
     Struct_1410e3910_sizeClass* sizeClass /* src: GUESS (high) */ = (Struct_1410e3910_sizeClass*)sizeClass__p;
     char* largePage = this->allocBase + (((unsigned long long)block - (unsigned long long)this->allocBase) & ~0x1fffffULL);  // src: GUESS (medium)
     Struct_1410e3910_pageDesc* pageDesc = &((Struct_1410e3910_pageDesc*)largePage)[((((char*)block - largePage) >> 0xd) + 0xff00)];  // src: GUESS (medium)
-    *block = pageDesc->unk10;
+    *block = pageDesc->freeList;
     ++pageDesc->pageFreeCount;
-    *(void***)&pageDesc->unk10 = block;
+    *(void***)&pageDesc->freeList = block;
     sizeClass->freeCount += 1;
-    --sizeClass->unk14;
+    --sizeClass->usedCount;
     int newFreeCount = sizeClass->freeCount;  // src: GUESS (medium)
     unsigned short pageFreeCount = pageDesc->pageFreeCount;  // src: GUESS (low)
-    unsigned short pageCapacity = pageDesc->unk18;  // src: GUESS (low)
+    unsigned short pageCapacity = pageDesc->capacity;  // src: GUESS (low)
     if (pageFreeCount == pageCapacity && newFreeCount - (int)pageCapacity > 0) {
         // Fully free page beyond the spare budget goes back to the large-page source.
         unlinkPage((char**)sizeClass, (Struct_1410e3910_unlinkPage_pg*)pageDesc);
-        unsigned short releasedSlots = pageDesc->unk18;  // src: GUESS (low)
-        pageDesc->unk08 = 0;
-        pageDesc->unk00 = 0;
+        unsigned short releasedSlots = pageDesc->capacity;  // src: GUESS (low)
+        pageDesc->next = 0;
+        pageDesc->prev = 0;
         sizeClass->freeCount -= releasedSlots;
-        sizeClass->unk18 -= 0x2000;
+        sizeClass->totalBytes -= 0x2000;
         this->FreeBlockPage((char*)pageDesc, largePage);
         return;
     }
     if (pageFreeCount == 1) {
         // Page just regained its first free slot: move it to the ring head.
         unlinkPage((char**)sizeClass, (Struct_1410e3910_unlinkPage_pg*)pageDesc);
-        pageDesc->unk08 = 0;
-        pageDesc->unk00 = 0;
-        if (sizeClass->unk00) {
-            pageDesc->unk08 = sizeClass->unk00;
-            *(char**)&pageDesc->unk00 = *(char**)sizeClass->unk00;
-            ((Struct_1410e3910_unk00*)(*(char**)sizeClass->unk00))->unk08 = (char*)pageDesc;
-            *(char**)sizeClass->unk00 = (char*)pageDesc;
+        pageDesc->next = 0;
+        pageDesc->prev = 0;
+        if (sizeClass->head) {
+            pageDesc->next = sizeClass->head;
+            *(char**)&pageDesc->prev = *(char**)sizeClass->head;
+            ((Struct_1410e3910_unk00*)(*(char**)sizeClass->head))->next = (char*)pageDesc;
+            *(char**)sizeClass->head = (char*)pageDesc;
         } else {
-            pageDesc->unk00 = pageDesc;
-            pageDesc->unk08 = pageDesc;
+            pageDesc->prev = pageDesc;
+            pageDesc->next = pageDesc;
         }
-        sizeClass->unk00 = pageDesc;
-        if (!sizeClass->unk08)
-            sizeClass->unk08 = pageDesc;
+        sizeClass->head = pageDesc;
+        if (!sizeClass->current)
+            sizeClass->current = pageDesc;
     }
 }

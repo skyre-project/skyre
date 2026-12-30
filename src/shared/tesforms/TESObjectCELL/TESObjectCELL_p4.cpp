@@ -63,7 +63,7 @@ namespace {
 // Struct_1402d77d0_unk128: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402d77d0_unk128 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* shape;  // 18  src: GUESS (medium)
 };
 }
 
@@ -71,9 +71,9 @@ namespace {
 // Struct_1402d77d0_local_118: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1402d77d0_local_118 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int extentX;                 // 0C  src: GUESS (low)
+    unsigned int extentY;                 // 10  src: GUESS (low)
+    unsigned int extentZ;                 // 14  src: GUESS (low)
 };
 }
 
@@ -99,7 +99,7 @@ namespace {
 // Struct_1402d77d0_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d77d0_b_2 {
     unsigned char _pad_0[0xEC];
-    unsigned int unkEC;  // EC
+    unsigned int flags;  // EC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d77d0_b_2) == 0xF0, "Struct_1402d77d0_b_2 layout");
 }
@@ -117,33 +117,33 @@ namespace {
 // Struct_1402d77d0_lVar11: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d77d0_lVar11 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int primitiveType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    unsigned int positionX;                 // 10  src: GUESS (low)
+    int positionY;                          // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x28];
     unsigned char unk44;  // 44
     unsigned char _pad_45[0x1B];
-    long long unk60;  // 60
+    long long parentCell;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8C];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x8];
-    int unk100;  // 100
+    int waterHandle;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x4];
-    long long unk108;  // 108
+    long long waterHandleList;  // 108  src: GUESS (low)
     unsigned char _pad_110[0x8];
-    void* unk118;                       // 118
+    void* linkedRoom;                       // 118  src: GUESS (low)
     unsigned char unk120[0x4];          // 120  src: SHAPE (embedded object: address only)
-    short unk124;                       // 124
+    short childCount;                       // 124  src: GUESS (low)
     unsigned char _pad_126[0x2];
-    long long unk128;                   // 128
-    unsigned int unk130;                // 130
+    long long multiBound;                   // 128  src: GUESS (low)
+    unsigned int fadeAmount;                // 130  src: GUESS (medium)
     unsigned char _pad_134[0x1C];
-    short unk150;  // 150
+    short waterHeight;  // 150  src: GUESS (medium)
     unsigned char _pad_152[0x1];
-    unsigned char unk153;               // 153
-    char unk154;                        // 154
+    unsigned char fadeFlags;               // 153  src: GUESS (low)
+    char usesStippleFade;                        // 154  src: GUESS (medium)
     unsigned char _pad_155[0x3];
 };
 static_assert(sizeof(Struct_1402d77d0_lVar11) == 0x158, "Struct_1402d77d0_lVar11 layout");
@@ -153,10 +153,10 @@ namespace {
 // Struct_1402d77d0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d77d0_dst {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
-    unsigned int unk18;                 // 18
-    unsigned char unk1C[0x8];           // 1C  src: SHAPE (embedded object: address only)
+    unsigned int positionX;                 // 10  src: GUESS (low)
+    int positionY;                          // 14  src: GUESS (low)
+    unsigned int positionZ;                 // 18  src: GUESS (low)
+    unsigned char rotation[0x8];           // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
     unsigned char unk2C[0x8];           // 2C  src: SHAPE (embedded object: address only)
     unsigned char unk34[0x8];           // 34  src: SHAPE (embedded object: address only)
@@ -164,9 +164,9 @@ struct Struct_1402d77d0_dst {
     unsigned char _pad_40[0x4];
     unsigned char unk44;  // 44
     unsigned char _pad_45[0x3];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
+    unsigned int extentX;                 // 48  src: GUESS (low)
+    unsigned int extentY;                 // 4C  src: GUESS (low)
+    unsigned int extentZ;                 // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d77d0_dst) == 0x54, "Struct_1402d77d0_dst layout");
 }
@@ -186,7 +186,7 @@ namespace {
 // Struct_1402d77d0_nn: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d77d0_nn {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d77d0_nn) == 0x10, "Struct_1402d77d0_nn layout");
 }
@@ -195,7 +195,7 @@ namespace {
 // Struct_1402d77d0_bf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d77d0_bf {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d77d0_bf) == 0x14, "Struct_1402d77d0_bf layout");
 }
@@ -204,7 +204,7 @@ namespace {
 // Struct_1402d77d0_DAT_143223e18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d77d0_DAT_143223e18 {
     unsigned char _pad_0[0x340];
-    unsigned int unk340;  // 340
+    unsigned int flags;  // 340  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d77d0_DAT_143223e18) == 0x344, "Struct_1402d77d0_DAT_143223e18 layout");
 }
@@ -213,7 +213,7 @@ namespace {
 // Struct_1402d77d0_DAT_1432303b8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d77d0_DAT_1432303b8 {
     unsigned char _pad_0[0x148];
-    long long unk148;  // 148
+    long long worldSpace;  // 148  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d77d0_DAT_1432303b8) == 0x150, "Struct_1402d77d0_DAT_1432303b8 layout");
 }
@@ -662,7 +662,7 @@ static_assert(sizeof(Struct_1402d77d0_lVar11_a_e1C) == 0x4, "Struct_1402d77d0_lV
 // Struct_1402d77d0_lVar11_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1402d77d0_lVar11_a {
     unsigned char _pad_0[0x1C];
-    Struct_1402d77d0_lVar11_a_e1C unk1C[1];  // 1C
+    Struct_1402d77d0_lVar11_a_e1C rotation[1];  // 1C  src: GUESS (medium)
 };
 }
 
@@ -691,7 +691,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
             float f = TESObjectCELL_GetExteriorWaterHeight((long long)this);
             short waterHeight = (short)(int)f;
             if ((int)f < -0x8000) waterHeight = 0x8000;
-            ((Struct_1402d77d0_lVar11*)lVar11)->unk150 = waterHeight;
+            ((Struct_1402d77d0_lVar11*)lVar11)->waterHeight = waterHeight;
         }
     }
 
@@ -715,9 +715,9 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
         if (!skip) {
             lVar11 = (long long)placedRef->Get3D2();
             if (act == 0)
-                ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 = ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 | 1;
+                ((Struct_1402d77d0_lVar11*)lVar11)->flags = ((Struct_1402d77d0_lVar11*)lVar11)->flags | 1;
             else
-                ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 = ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 & 0xfffffffe;
+                ((Struct_1402d77d0_lVar11*)lVar11)->flags = ((Struct_1402d77d0_lVar11*)lVar11)->flags & 0xfffffffe;
         }
     }
 
@@ -734,8 +734,8 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
         if ((char)placedRef->formType == '>') baseObject = (long long*)placedRef;
         if (baseObject != 0) {
             lVar11 = TESObjectCELL_Get3D(this);
-            if (lVar11 != 0 && ((Struct_1402d77d0_lVar11*)lVar11)->unk124 != 0)
-                attachPoint = (NiNode*)*(long long*)((Struct_1402d77d0_lVar11*)lVar11)->unk118;
+            if (lVar11 != 0 && ((Struct_1402d77d0_lVar11*)lVar11)->childCount != 0)
+                attachPoint = (NiNode*)*(long long*)((Struct_1402d77d0_lVar11*)lVar11)->linkedRoom;
             goto afterDispatch;
         }
         baseObject = (long long*)placedRef->data.objectReference;
@@ -770,7 +770,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                 }
                 if ((placedRef->formFlags >> 0xe & 1) == 0) {
                     lVar11 = ExtraDataList_GetRoom((long long*)&placedRef->extraList);
-                    Struct_1402d77d0_dn* dn = (Struct_1402d77d0_dn*)*(long long**)&((Struct_1402d77d0_unk128*)(((Struct_1402d77d0_lVar11*)lVar11)->unk128))->unk18;
+                    Struct_1402d77d0_dn* dn = (Struct_1402d77d0_dn*)*(long long**)&((Struct_1402d77d0_unk128*)(((Struct_1402d77d0_lVar11*)lVar11)->multiBound))->shape;
                     ((BSMultiBoundShape*)dn)->SetCenter((void*)&placedRef->data.location.x);
                     BSPortalGraph* rr = (BSPortalGraph*)TESObjectCELL_GetPortalGraph((long long)this);
                     rr->AddUniqueRefCounted((BSMultiBoundRoom*)lVar11);
@@ -786,12 +786,12 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                 lVar11 = ((long long (*)(long long*))(*(const BGSPrimitivePlane_vtbl**)shapeSource)->MakePortal)(shapeSource);
                 if (lVar11 != 0) {
                     char orientation[40];
-                    ((Struct_1402d77d0_lVar11*)lVar11)->unk10 = *(unsigned int*)&placedRef->data.location.x;
-                    ((Struct_1402d77d0_lVar11*)lVar11)->unk14 = *(long long*)&placedRef->data.location.y;
+                    ((Struct_1402d77d0_lVar11*)lVar11)->positionX = *(unsigned int*)&placedRef->data.location.x;
+                    ((Struct_1402d77d0_lVar11*)lVar11)->positionY = *(long long*)&placedRef->data.location.y;
                     ((Struct_1402d77d0_lVar11*)lVar11)->unk18 = *(unsigned int*)&placedRef->data.location.z;
                     ((Struct_1402d77d0_lVar11*)lVar11)->unk44 = 1;
                     int* m = (int*)placedRef->GetOrientation((Struct_1402da3d0*)orientation);
-                    for (int z = 0; z < 9; ++z) *(unsigned*)ARRAY_ELEMENT(Struct_1402d77d0_lVar11_a_e1C, ((Struct_1402d77d0_lVar11_a*)lVar11)->unk1C, z)->unk00 = m[z];
+                    for (int z = 0; z < 9; ++z) *(unsigned*)ARRAY_ELEMENT(Struct_1402d77d0_lVar11_a_e1C, ((Struct_1402d77d0_lVar11_a*)lVar11)->rotation, z)->unk00 = m[z];
                     ExtraDataList_SetPortal((long long*)&placedRef->extraList, lVar11);
                     long long a = (long long)MemoryManager_Allocate_0b9f0(0x148);
                     long long* pn = a ? (long long*)BSPortalSharedNode_ctor(a, lVar11) : 0;
@@ -838,7 +838,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                                     targetRoom->portalList.tail = node;
                                     targetRoom->portalList.numItems = (int)targetRoom->portalList.numItems + 1;
                                     if (i == 0)
-                                        ((Struct_1402d77d0_lVar11*)lVar11)->unk118 = targetRoom;
+                                        ((Struct_1402d77d0_lVar11*)lVar11)->linkedRoom = targetRoom;
                                     else
                                         *(long long*)((Struct_1402d77d0_lVar11*)lVar11)->unk120 = (long long)targetRoom;
                                 }
@@ -855,26 +855,26 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
             lVar11 = ExtraDataList_GetOcclusionShape((long long*)&placedRef->extraList);
             if (lVar11 == 0) {
                 lVar11 = ExtraDataList_GetPrimitive((long long*)&placedRef->extraList);
-                if (((Struct_1402d77d0_lVar11*)lVar11)->unk08 == 3) {
+                if (((Struct_1402d77d0_lVar11*)lVar11)->primitiveType == 3) {
                     long long* shapeSource = (long long*)ExtraDataList_GetPrimitive((long long*)&placedRef->extraList);
                     Struct_1402d77d0_dst* dst = (Struct_1402d77d0_dst*)(((long long (*)(void*))(*(const BGSPrimitivePlane_vtbl**)shapeSource)->MakeOcclusionPlane)(shapeSource));
                     ExtraDataList_SetOcclusionShape((long long*)&placedRef->extraList, (long long)dst);
                     char planeOrientation[40];
                     long long* m = (long long*)placedRef->GetOrientation((Struct_1402da3d0*)planeOrientation);
-                    *(long long*)dst->unk1C = m[0];
+                    *(long long*)dst->rotation = m[0];
                     *(long long*)dst->unk24 = m[1];
                     *(long long*)dst->unk2C = m[2];
                     *(long long*)dst->unk34 = m[3];
                     dst->unk3C = ((Struct_1402d77d0_m*)m)->unk20;
                     dst->unk44 = 1;
-                    dst->unk10 = *(unsigned int*)&placedRef->data.location.x;
-                    dst->unk14 = *(long long*)&placedRef->data.location.y;
-                    dst->unk18 = *(unsigned int*)&placedRef->data.location.z;
-                    dst->unk48 = ((Struct_1402d77d0_local_118*)shapeSource)->unk0C;
-                    dst->unk4C = ((Struct_1402d77d0_local_118*)shapeSource)->unk14;
+                    dst->positionX = *(unsigned int*)&placedRef->data.location.x;
+                    dst->positionY = *(long long*)&placedRef->data.location.y;
+                    dst->positionZ = *(unsigned int*)&placedRef->data.location.z;
+                    dst->extentX = ((Struct_1402d77d0_local_118*)shapeSource)->extentX;
+                    dst->extentY = ((Struct_1402d77d0_local_118*)shapeSource)->extentZ;
                 } else {
                     lVar11 = ExtraDataList_GetPrimitive((long long*)&placedRef->extraList);
-                    if (((Struct_1402d77d0_lVar11*)lVar11)->unk08 == 1) {
+                    if (((Struct_1402d77d0_lVar11*)lVar11)->primitiveType == 1) {
                         long long* shapeSource = (long long*)ExtraDataList_GetPrimitive((long long*)&placedRef->extraList);
                         int key[3];
                         key[0] = *(long long*)&placedRef->data.angle.x;
@@ -884,18 +884,18 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                         ExtraDataList_SetOcclusionShape((long long*)&placedRef->extraList, (long long)dst);
                         char shapeOrientation[40];
                         long long* m = (long long*)placedRef->GetOrientation((Struct_1402da3d0*)shapeOrientation);
-                        *(long long*)dst->unk1C = m[0];
+                        *(long long*)dst->rotation = m[0];
                         *(long long*)dst->unk24 = m[1];
                         *(long long*)dst->unk2C = m[2];
                         *(long long*)dst->unk34 = m[3];
                         dst->unk3C = ((Struct_1402d77d0_m*)m)->unk20;
                         dst->unk44 = 1;
-                        dst->unk10 = *(unsigned int*)&placedRef->data.location.x;
-                        dst->unk14 = *(long long*)&placedRef->data.location.y;
-                        dst->unk18 = *(unsigned int*)&placedRef->data.location.z;
-                        dst->unk48 = ((Struct_1402d77d0_local_118*)shapeSource)->unk0C;
-                        dst->unk4C = (int)*(long long*)&((Struct_1402d77d0_local_118*)shapeSource)->unk10;
-                        dst->unk50 = ((Struct_1402d77d0_local_118*)shapeSource)->unk14;
+                        dst->positionX = *(unsigned int*)&placedRef->data.location.x;
+                        dst->positionY = *(long long*)&placedRef->data.location.y;
+                        dst->positionZ = *(unsigned int*)&placedRef->data.location.z;
+                        dst->extentX = ((Struct_1402d77d0_local_118*)shapeSource)->extentX;
+                        dst->extentY = (int)*(long long*)&((Struct_1402d77d0_local_118*)shapeSource)->extentY;
+                        dst->extentZ = ((Struct_1402d77d0_local_118*)shapeSource)->extentZ;
                     }
                 }
             }
@@ -911,7 +911,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                     if (lVar11 != 0 && (attachPoint = (NiNode*)this->NiNode_GetChildAt(4)) != 0) goto afterDispatch;
                     if (lVar11 == 0) {
                         TESBoundObject* b = placedRef->data.objectReference;
-                        if (b == 0 || (char)b->formType != '\x1f' || (((((Struct_1402d77d0_b_2*)b)->unkEC)) & 0x1c8) == 0) {
+                        if (b == 0 || (char)b->formType != '\x1f' || (((((Struct_1402d77d0_b_2*)b)->flags)) & 0x1c8) == 0) {
                             long long u = (long long)placedRef->Get3D2();
                             lVar11 = NiObjectNET_GetExtraData(u, BSXFlags_TagS);
                             if (lVar11 != 0 && (*(unsigned char*)&((Struct_1402d77d0_lVar11*)lVar11)->unk18 & 1) != 0 && TESObjectREFR_HasAnimationLoaded((long long*)placedRef) != 0) {
@@ -928,7 +928,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                     }
                     if (bUseMultibounds_General != 0 && (lVar11 = ExtraDataList_GetMultiBoundRef((long long*)&placedRef->extraList)) != 0) {
                         long long a = (long long)((TESObjectREFR*)lVar11)->GetWorldSpace(), b2 = (long long)placedRef->GetWorldSpace();
-                        if (a == b2 && (((TESObjectREFR*)lVar11)->GetInterior() == 0 || ((Struct_1402d77d0_lVar11*)lVar11)->unk60 == (long long)placedRef->parentCell)) {
+                        if (a == b2 && (((TESObjectREFR*)lVar11)->GetInterior() == 0 || ((Struct_1402d77d0_lVar11*)lVar11)->parentCell == (long long)placedRef->parentCell)) {
                             char masterRoomBuf[4];
                             long long u = ExtraDataList_GetMasterRoom(lVar11 + 0x70, masterRoomBuf);
                             long long roomLink = 0;
@@ -998,17 +998,17 @@ afterDispatch:
         core1_tlsAllocTag = 0x6a;
         lVar11 = (long long)this->loadedData;
         if (lVar11 != 0 && waterHandle != 0) {
-            if (((Struct_1402d77d0_lVar11*)lVar11)->unk100 != 0) {
+            if (((Struct_1402d77d0_lVar11*)lVar11)->waterHandle != 0) {
                 if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 Struct_1402d77d0_nn* nn = (Struct_1402d77d0_nn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
                 if (nn != 0) {
-                    ((unsigned*)nn)[0] = ((Struct_1402d77d0_lVar11*)lVar11)->unk100;
-                    nn->unk08 = 0;
+                    ((unsigned*)nn)[0] = ((Struct_1402d77d0_lVar11*)lVar11)->waterHandle;
+                    nn->next = 0;
                 }
-                nn->unk08 = ((Struct_1402d77d0_lVar11*)lVar11)->unk108;
-                *(unsigned**)&((Struct_1402d77d0_lVar11*)lVar11)->unk108 = (unsigned*)nn;
+                nn->next = ((Struct_1402d77d0_lVar11*)lVar11)->waterHandleList;
+                *(unsigned**)&((Struct_1402d77d0_lVar11*)lVar11)->waterHandleList = (unsigned*)nn;
             }
-            ((Struct_1402d77d0_lVar11*)lVar11)->unk100 = waterHandle;
+            ((Struct_1402d77d0_lVar11*)lVar11)->waterHandle = waterHandle;
         }
         core1_tlsAllocTag = s;
         if (TES_IsCellLoaded(g_tes, this, 1) != 0) placedRef->AddWaterRefToWaterSystem();
@@ -1021,8 +1021,8 @@ afterDispatch:
             long long* shapeSource = (long long*)(long long)((TESObjectREFR*)g_pPlayer)->Get3D1(false);
             lVar11 = (long long)((NiObject*)shapeSource)->AsFadeNode();
             if (lVar11 != 0) {
-                ((Struct_1402d77d0_lVar11*)lVar11)->unk130 = 0x3f800000;
-                ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 = ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 | 0x4000;
+                ((Struct_1402d77d0_lVar11*)lVar11)->fadeAmount = 0x3f800000;
+                ((Struct_1402d77d0_lVar11*)lVar11)->flags = ((Struct_1402d77d0_lVar11*)lVar11)->flags | 0x4000;
             }
             long long u2 = ((long long (*)(long long, int))(*(const TESObjectREFR_vtbl**)g_pPlayer)->Get3D1)((long long)g_pPlayer, 1);
             ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)attachPoint)->AttachChild)((long long*)attachPoint, u2, 1);
@@ -1037,28 +1037,28 @@ afterDispatch:
                 lVar11 = (long long)((NiObject*)e)->AsFadeNode();
                 if (lVar11 != 0) {
                     if (placedRef->GetFullLODRef() != 0) {
-                        ((Struct_1402d77d0_lVar11*)lVar11)->unk153 = (((Struct_1402d77d0_lVar11*)lVar11)->unk153 & 0xfa) | 10;
+                        ((Struct_1402d77d0_lVar11*)lVar11)->fadeFlags = (((Struct_1402d77d0_lVar11*)lVar11)->fadeFlags & 0xfa) | 10;
                     }
                     unsigned isSkyCell = this->formFlags >> 0xd;
                     float fv = (isSkyCell & 1) ? fSkyCellRefProcessDistanceMult : (float)uGridsToLoad_General;
                     ConfigureFadeNodeRange(lVar11, fv, isSkyCell & 1);
-                    bool usesStipple = (bEnableStippleFade_Display != 0 && ((Struct_1402d77d0_lVar11*)lVar11)->unk154 != 0);
+                    bool usesStipple = (bEnableStippleFade_Display != 0 && ((Struct_1402d77d0_lVar11*)lVar11)->usesStippleFade != 0);
                     Struct_1402d77d0_bf* bf = (Struct_1402d77d0_bf*)placedRef->data.objectReference;
-                    if ((((bf->unk10 >> 6 & 1) == 0 && ((Struct_TESNPC_faceNPC*)bf)->unk1A != '&') || usesStipple) &&
+                    if ((((bf->formFlags >> 6 & 1) == 0 && ((Struct_TESNPC_faceNPC*)bf)->unk1A != '&') || usesStipple) &&
                         // retail +0xdb9: rcx = base object ([rsi+0x40]) -- TESObjectSTAT's slot 0xd0 (sub_140264510) reads
                         // [rcx+0x10]; called with no argument it got rcx = the usesStipple byte register
                         ((TESForm*)bf)->IsHeadingMarker() == 0) {
                         if (TESObjectREFR_GetVisibleDistant((long long*)placedRef) != 0)
-                            ((Struct_1402d77d0_lVar11*)lVar11)->unk153 = (((Struct_1402d77d0_lVar11*)lVar11)->unk153 & 0xf6) | 6;
+                            ((Struct_1402d77d0_lVar11*)lVar11)->fadeFlags = (((Struct_1402d77d0_lVar11*)lVar11)->fadeFlags & 0xf6) | 6;
                     } else {
-                        ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 = ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 | 0x8000;
-                        ((Struct_1402d77d0_lVar11*)lVar11)->unk130 = 0x3f800000;
+                        ((Struct_1402d77d0_lVar11*)lVar11)->flags = ((Struct_1402d77d0_lVar11*)lVar11)->flags | 0x8000;
+                        ((Struct_1402d77d0_lVar11*)lVar11)->fadeAmount = 0x3f800000;
                     }
-                    if (TES_bLoadingMenuOpen != 0 || (((Struct_1402d77d0_DAT_143223e18*)pSaveLoadGame)->unk340 >> 1 & 1) != 0) {
-                        long long lVar12b = (((Struct_1402d77d0_DAT_1432303b8*)g_tes)->unk148 == 0) ? 0 : TESWorldSpace_GetSkyCell((void*)((Struct_1402d77d0_DAT_1432303b8*)g_tes)->unk148);  // retail 0x1402d85ea: rcx = [DAT_1432303b8]+0x148
-                        if (((long long)this) != lVar12b || (*(unsigned char*)&((Struct_1402d77d0_lVar11*)lVar11)->unkF4 & 1) == 0) {
-                            ((Struct_1402d77d0_lVar11*)lVar11)->unk130 = 0x3f800000;
-                            ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 = ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 | 0x4000;
+                    if (TES_bLoadingMenuOpen != 0 || (((Struct_1402d77d0_DAT_143223e18*)pSaveLoadGame)->flags >> 1 & 1) != 0) {
+                        long long lVar12b = (((Struct_1402d77d0_DAT_1432303b8*)g_tes)->worldSpace == 0) ? 0 : TESWorldSpace_GetSkyCell((void*)((Struct_1402d77d0_DAT_1432303b8*)g_tes)->worldSpace);  // retail 0x1402d85ea: rcx = [DAT_1432303b8]+0x148
+                        if (((long long)this) != lVar12b || (*(unsigned char*)&((Struct_1402d77d0_lVar11*)lVar11)->flags & 1) == 0) {
+                            ((Struct_1402d77d0_lVar11*)lVar11)->fadeAmount = 0x3f800000;
+                            ((Struct_1402d77d0_lVar11*)lVar11)->flags = ((Struct_1402d77d0_lVar11*)lVar11)->flags | 0x4000;
                             goto afterShadow;
                         }
                     }

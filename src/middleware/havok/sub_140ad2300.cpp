@@ -29,7 +29,7 @@ namespace {
 // Struct_140ad2300_unk00_c: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad2300_unk00_c {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (medium)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_140ad2300_unk00_b: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140ad2300_unk00_b {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_140ad2300_x50_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad2300_x50_b {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* characterData;  // 40  src: GUESS (medium)
 };
 }
 
@@ -61,7 +61,7 @@ namespace {
 // Struct_140ad2300_a3_c: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140ad2300_a3_c {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 }
 
@@ -101,7 +101,7 @@ struct Struct_140ad2300_unk00 {
     unsigned char _pad_0[0x38];
     void* unk38;  // 38
     unsigned char _pad_40[0x10];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (medium)
 };
 }
 
@@ -109,15 +109,15 @@ namespace {
 // Struct_140ad2300_a3: the fields this code uses; src: SHAPE (15 accesses, class not known)
 struct Struct_140ad2300_a3 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x1C];
-    short unk32;  // 32
+    short poseBoneCount;  // 32  src: GUESS (medium)
     unsigned char _pad_34[0x90];
-    short unkC4;  // C4
+    short gainsOffset;  // C4  src: GUESS (medium)
     unsigned char _pad_C6[0x2];
-    float unkC8;  // C8
+    float footIkWeight;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0xC];
     float unkD8;  // D8
 };
@@ -127,9 +127,9 @@ namespace {
 // Struct_140ad2300_x50: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140ad2300_x50 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* animationSkeleton;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x18];
-    char* unk40;  // 40
+    char* characterData;  // 40  src: GUESS (medium)
 };
 }
 
@@ -137,7 +137,7 @@ namespace {
 // Struct_140ad2300_out: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad2300_out {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float scale;  // 20  src: GUESS (medium)
 };
 }
 
@@ -159,7 +159,7 @@ namespace {
 // Struct_140ad2300_x40: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad2300_x40 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char modelUpAxis[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -167,7 +167,7 @@ namespace {
 // Struct_140ad2300_a3_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140ad2300_a3_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char rotation[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -175,8 +175,8 @@ namespace {
 // Struct_140ad2300_o_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad2300_o_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: GUESS (medium)
 };
 }
 
@@ -191,7 +191,7 @@ namespace {
 // Struct_140ad2300_o_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad2300_o_c {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char scale[0x8];  // 20  src: GUESS (medium)
 };
 }
 
@@ -199,7 +199,7 @@ namespace {
 // Struct_140ad2300_ank: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad2300_ank {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char scale[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad2300_ank) == 0x28, "Struct_140ad2300_ank layout");
 }
@@ -211,7 +211,7 @@ namespace {
 // Struct_140ad2300_unk10_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad2300_unk10_el {
     unsigned char unk00[0x20];          // 00  src: SHAPE (embedded object: address only)
-    Struct_140ad2300_solver* unk20;     // 20
+    Struct_140ad2300_solver* solver;     // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
 };
 static_assert(sizeof(Struct_140ad2300_unk10_el) == 0x30, "Struct_140ad2300_unk10_el layout");
@@ -221,7 +221,7 @@ namespace {
 // Struct_140ad2300_unk10_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad2300_unk10_el_2 {
     unsigned char unk00[0x50];          // 00  src: SHAPE (embedded object: address only)
-    short unk50;                        // 50
+    short ankleBone;                        // 50  src: GUESS (medium)
     unsigned char _pad_52[0xE];
 };
 static_assert(sizeof(Struct_140ad2300_unk10_el_2) == 0x60, "Struct_140ad2300_unk10_el_2 layout");
@@ -240,8 +240,8 @@ namespace {
 // Struct_140ad2300_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad2300_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char bodyOffset[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char alignmentRotation[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad2300_self) == 0x38, "Struct_140ad2300_self layout");
 }
@@ -250,8 +250,8 @@ namespace {
 // Struct_140ad2300_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad2300_e {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* solver;                        // 20  src: GUESS (medium)
+    int verticalError;                          // 28  src: GUESS (medium)
     short unk2C;                        // 2C
     unsigned char _pad_2E[0x2];
 };
@@ -262,7 +262,7 @@ namespace {
 // Struct_140ad2300_solver: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad2300_solver {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x20];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char upAxis[0x20];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float unk60;                        // 60
     unsigned char _pad_64[0x8];
     float unk6C;                        // 6C
@@ -275,12 +275,12 @@ namespace {
 // Struct_140ad2300_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad2300_o {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x1C];
     short count;                        // 32  src: GUESS (low)
-    short unk34;                        // 34
+    short poseOffset;                        // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140ad2300_o) == 0x38, "Struct_140ad2300_o layout");
@@ -290,7 +290,7 @@ namespace {
 // Struct_140ad2300_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad2300_unk20 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char upAxis[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad2300_unk20) == 0x58, "Struct_140ad2300_unk20 layout");
 }
@@ -299,7 +299,7 @@ namespace {
 // Struct_140ad2300_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad2300_ref {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad2300_ref) == 0x18, "Struct_140ad2300_ref layout");
 }
@@ -308,11 +308,11 @@ namespace {
 // Struct_140ad2300_leg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad2300_leg {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float plantedAnkleHeight;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x14];
-    float unk48;  // 48
+    float maxAnkleAngleDegrees;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    short unk50;  // 50
+    short ankleBone;  // 50  src: GUESS (medium)
     unsigned char _pad_52[0x2];
 };
 static_assert(sizeof(Struct_140ad2300_leg) == 0x54, "Struct_140ad2300_leg layout");
@@ -322,7 +322,7 @@ namespace {
 // Struct_140ad2300_setup: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad2300_setup {
     unsigned char _pad_0[0x40];
-    Struct_140ad2300_unk40* unk40;  // 40
+    Struct_140ad2300_unk40* characterData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad2300_setup) == 0x48, "Struct_140ad2300_setup layout");
 }
@@ -336,7 +336,7 @@ struct Struct_140ad2300_st {
     void* solver;                        // 20  src: GUESS (low)
     float err;                        // 28  src: GUESS (medium)
     unsigned char hit;                // 2C  src: GUESS (medium)
-    unsigned char unk2D;                // 2D
+    unsigned char isFootPlanted;                // 2D  src: GUESS (medium)
     unsigned char _pad_2E[0x2];
 };
 static_assert(sizeof(Struct_140ad2300_st) == 0x30, "Struct_140ad2300_st layout");
@@ -599,23 +599,23 @@ __forceinline QsT* LocalBone(Pose* p, long long i) {
 }  // namespace
 
 extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHolder* modifier /* src: GUESS (medium) */, char** output /* src: GUESS (medium) */) {
-    Struct_140ad2300_setup* setup = (Struct_140ad2300_setup*)((Struct_140ad2300_unk00_b*)modifier->character)->unk50;
-    Struct_140ad2300* legs = (Struct_140ad2300*)(setup->unk40)->unk88;  // v7
+    Struct_140ad2300_setup* setup = (Struct_140ad2300_setup*)((Struct_140ad2300_unk00_b*)modifier->character)->setup;
+    Struct_140ad2300* legs = (Struct_140ad2300*)(setup->characterData)->unk88;  // v7
     if (self->unk4A)
         return;
-    if (((Struct_140ad2300_a3*)(*output))->unk04 <= 0xb || !legs)
+    if (((Struct_140ad2300_a3*)(*output))->trackCount <= 0xb || !legs)
         return;
 
     Profile("TtFootIkController");
-    int poseBones = ((Struct_140ad2300_a3*)(*output))->unk04 <= 2 ? 0 : ((Struct_140ad2300_a3*)(*output))->unk32;  // v332
+    int poseBones = ((Struct_140ad2300_a3*)(*output))->trackCount <= 2 ? 0 : ((Struct_140ad2300_a3*)(*output))->poseBoneCount;  // v332
     long long nLegs = legs->unk18;  // v11
     if (!nLegs || !poseBones)
         return;
 
     void* holder;  // v343
     hkStringPtr_ctor_a76c0(&holder);
-    if (hkbFootIkDriverInfo_isValid(legs, ((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)modifier->character)->unk50))->unk20, &holder)) {
-        if (((Struct_140ad2300_a3*)(*output))->unk04 > 0xb && !(0.0f >= ((Struct_140ad2300_a3*)(*output))->unkC8)) {
+    if (hkbFootIkDriverInfo_isValid(legs, ((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)modifier->character)->setup))->animationSkeleton, &holder)) {
+        if (((Struct_140ad2300_a3*)(*output))->trackCount > 0xb && !(0.0f >= ((Struct_140ad2300_a3*)(*output))->footIkWeight)) {
             void* ray = 0;
             char* rc = *(char**)BSIFootIkRaycastInterfaceDB_pInstanceS;
             if (rc)
@@ -628,12 +628,12 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                 }
             }
 
-            float weight = ((Struct_140ad2300_a3*)(*output))->unkC8;
+            float weight = ((Struct_140ad2300_a3*)(*output))->footIkWeight;
             alignas(16) float g[12];
             *(__m128*)(g + 0) = L4(kGains0);
             *(__m128*)(g + 8) = L4(kGains2);
             *(__m128*)(g + 4) = L4(kGains1);
-            hkString_memCpy(g, *output + ((Struct_140ad2300_a3*)(*output))->unkC4, 0x30);
+            hkString_memCpy(g, *output + ((Struct_140ad2300_a3*)(*output))->gainsOffset, 0x30);
             g[8] = ScaleGainForTimestep(g[8], self->unk4C);
             g[11] = ScaleGainForTimestep(g[11], self->unk4C);
             g[3] = ScaleGainForTimestep(g[3], self->unk4C);
@@ -644,7 +644,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             g[9] = ScaleGainForTimestep(g[9], self->unk4C);
             g[0] = ScaleGainForTimestep(g[0], self->unk4C);
             g[6] = ScaleGainForTimestep(g[6], self->unk4C);
-            *(__m128*)((Struct_140ad2300_self*)self)->unk30 = L4(kIdentQ);
+            *(__m128*)((Struct_140ad2300_self*)self)->alignmentRotation = L4(kIdentQ);
 
             unsigned char onOffTrans = 0;  // v369
             if (!(weight - self->unk44 < 0.0f) && weight != 0.0f)
@@ -653,13 +653,13 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
 
             Struct_140ad4560* out = (Struct_140ad4560*)*output;
             long long rootOff = (short)out->unk14;
-            float rootScale = ((Struct_140ad2300_out*)((char*)out + rootOff))->unk20;  // v338 / v20
+            float rootScale = ((Struct_140ad2300_out*)((char*)out + rootOff))->scale;  // v338 / v20
             float invScale;  // v333
             if (rootScale == 0.0f)
                 invScale = 0.0f;
             else
                 invScale = 1.0f / rootScale;
-            *(__m128*)&((Struct_140ad2300_out*)((char*)out + rootOff))->unk20 = L4(kOne);
+            *(__m128*)&((Struct_140ad2300_out*)((char*)out + rootOff))->scale = L4(kOne);
             out = (Struct_140ad4560*)*output;
             {
                 int cnt = out->unk04 <= 2 ? 0 : (short)out->unk32;
@@ -672,7 +672,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             }
 
             unsigned char keepLocal = self->unk48;  // v24 (bl)
-            Struct_140bb8930* skel = (Struct_140bb8930*)((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)modifier->character)->unk50))->unk20;  // v335
+            Struct_140bb8930* skel = (Struct_140bb8930*)((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)modifier->character)->setup))->animationSkeleton;  // v335
             if (!keepLocal) {
                 int cap = self->unk1C & 0x3fffffff;
                 if (cap < (int)nLegs) {
@@ -686,8 +686,8 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                     do {
                         if (e) {
                             *(__m128*)e = L4(kZero4);
-                            e->unk20 = 0;
-                            e->unk28 = 0;
+                            e->solver = 0;
+                            e->verticalError = 0;
                             e->unk2C = 0;
                         }
                         ++e;
@@ -725,15 +725,15 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             __m128 upMem;  // v334 (address taken)
             __m128 hScale;
             if (legs->unk41) {
-                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)modifier->character)->unk50))->unk40))->unk30[0];
-                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*output) + ((Struct_140ad2300_a3_c*)(*output))->unk14))->unk10[0];
+                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)modifier->character)->setup))->characterData))->modelUpAxis[0];
+                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*output) + ((Struct_140ad2300_a3_c*)(*output))->worldFromModelOffset))->rotation[0];
                 up = Rot(rq, axis);
             } else {
                 up = *hkbContext_getWorldUpWS((char**)modifier);
             }
             upMem = up;
             {
-                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*output) + ((Struct_140ad2300_a3_c*)(*output))->unk14))->unk10[0];
+                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*output) + ((Struct_140ad2300_a3_c*)(*output))->worldFromModelOffset))->rotation[0];
                 __m128 v = InvRot(rq, up);
                 hScale = _mm_shuffle_ps(_mm_set_ss(legs->unk2C), _mm_set_ss(legs->unk2C), 0);
                 __m128* b0 = hkaPose_accessBoneLocalSpace(&pose, 0);
@@ -741,26 +741,26 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             }
             long long nL = nLegs;  // v341 / v57
             for (long long k = 0; k < nLegs; ++k) {
-                Struct_140ad2300_solver* solver = ((Struct_140ad2300_unk10_el*)self->unk10)[k].unk20;
+                Struct_140ad2300_solver* solver = ((Struct_140ad2300_unk10_el*)self->unk10)[k].solver;
                 solver->unk6C = legs->unk2C + solver->unk6C;
                 solver->unk70 = solver->unk70 + legs->unk2C;
                 solver->unk60 = solver->unk60 + legs->unk2C;
             }
 
             if (g[6] > 0.0f &&
-                (!((Struct_140ad2300_unk00*)modifier->character)->unk38 || ((Struct_140ad2300_a3*)(*output))->unk04 < 0xd || 0.0f >= ((Struct_140ad2300_a3*)(*output))->unkD8)) {
+                (!((Struct_140ad2300_unk00*)modifier->character)->unk38 || ((Struct_140ad2300_a3*)(*output))->trackCount < 0xd || 0.0f >= ((Struct_140ad2300_a3*)(*output))->unkD8)) {
                 __m128 off = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(self->unk40),
                                                        _mm_set_ss(self->unk40), 0),
                                         up);
-                *(__m128*)((Struct_140ad2300_self*)self)->unk20 = off;
-                __m128* rt = (__m128*)(*output + ((Struct_140ad2300_a3*)(*output))->unk14);
+                *(__m128*)((Struct_140ad2300_self*)self)->bodyOffset = off;
+                __m128* rt = (__m128*)(*output + ((Struct_140ad2300_a3*)(*output))->worldFromModelOffset);
                 *rt = _mm_add_ps(*rt, off);
             }
             if ((int)nLegs > 1 && self->unk49)
                 hkbFootIkDriver_alignWorldFromModelUpWithGroundNormal((char*)self, (char**)modifier, &upMem, output, g);
             if (legs->unk41) {
-                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)modifier->character)->unk50))->unk40))->unk30[0];
-                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*output) + ((Struct_140ad2300_a3_c*)(*output))->unk14))->unk10[0];
+                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)modifier->character)->setup))->characterData))->modelUpAxis[0];
+                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*output) + ((Struct_140ad2300_a3_c*)(*output))->worldFromModelOffset))->rotation[0];
                 up = Rot(rq, axis);
                 upMem = up;
             }
@@ -769,9 +769,9 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             int ankBytes;  // v339
             Struct_140ad2300_ank* ank = (Struct_140ad2300_ank*)LifoAlloc(0x30 * (int)nLegs, &ankBytes);  // v337
             if ((int)nLegs > 0) {
-                __m128* dst = (__m128*)&ank->unk20;
+                __m128* dst = (__m128*)&ank->scale;
                 for (long long k = 0; k < nL; ++k) {
-                    short b = ((Struct_140ad2300_unk10_el_2*)legs->unk10)[k].unk50;
+                    short b = ((Struct_140ad2300_unk10_el_2*)legs->unk10)[k].ankleBone;
                     QsT* m = ModelBone(&pose, b);
                     dst[-2] = m->t;
                     dst[-1] = m->q;
@@ -787,10 +787,10 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             in.raycast = ray;
             {
                 Struct_140ad2300_o* o = (Struct_140ad2300_o*)*output;
-                long long ro = o->unk14;
+                long long ro = o->worldFromModelOffset;
                 in.world[0] = *(__m128*)((char*)o + ro);
-                in.world[1] = *(__m128*)&((Struct_140ad2300_o_b*)((char*)o + ro))->unk10[0];
-                in.world[2] = *(__m128*)&((Struct_140ad2300_o_b*)((char*)o + ro))->unk20[0];
+                in.world[1] = *(__m128*)&((Struct_140ad2300_o_b*)((char*)o + ro))->rotation[0];
+                in.world[2] = *(__m128*)&((Struct_140ad2300_o_b*)((char*)o + ro))->scale[0];
             }
             in.onOffTrans = onOffTrans;
             in.g10 = g[10];
@@ -812,7 +812,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                 in.ankle[1] = src[1];
                 in.ankle[2] = src[2];
                 Struct_140ad2300_solver* solver = (Struct_140ad2300_solver*)st->solver;
-                *(__m128*)solver->unk40 = up;
+                *(__m128*)solver->upAxis = up;
                 sub_140acb120((char**)modifier);
                 alignas(16) FootOut fo;
                 hkaFootPlacementIkSolver_doFootPlacement((char*)st->solver, &in, &fo, &pose);
@@ -823,24 +823,24 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                 if (fo.hit)
                     st->err = hOff + fo.err;
                 {
-                    float d = Dot3(_mm_mul_ps(*(__m128*)((Struct_140ad2300_unk20*)st->solver)->unk50, in.ankle[0]));
-                    st->unk2D = d < leg->unk30;
+                    float d = Dot3(_mm_mul_ps(*(__m128*)((Struct_140ad2300_unk20*)st->solver)->upAxis, in.ankle[0]));
+                    st->isFootPlanted = d < leg->plantedAnkleHeight;
                 }
                 if (g[8] > 0.0f) {
-                    QsT* m = ModelBone(&pose, leg->unk50);
+                    QsT* m = ModelBone(&pose, leg->ankleBone);
                     __m128* v = (__m128*)st;
                     *v = m->t;
-                    hkVector4_setTransformedPos_a7390(v, (__m128*)(*output + ((Struct_140ad2300_a3*)(*output))->unk14), v);
+                    hkVector4_setTransformedPos_a7390(v, (__m128*)(*output + ((Struct_140ad2300_a3*)(*output))->worldFromModelOffset), v);
                     __m128 p = *v;
                     p = _mm_sub_ps(p, _mm_mul_ps(Dot3Splat(_mm_mul_ps(up, *v)), up));
                     *v = p;
-                    __m128 rd = Dot3Splat(_mm_mul_ps(*(__m128*)(*output + ((Struct_140ad2300_a3*)(*output))->unk14), up));
+                    __m128 rd = Dot3Splat(_mm_mul_ps(*(__m128*)(*output + ((Struct_140ad2300_a3*)(*output))->worldFromModelOffset), up));
                     float h = _mm_cvtss_f32(rd) + st->err;
                     *v = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(h), _mm_set_ss(h), 0), up), p);
                     self->unk49 = 1;
                 }
                 if (keepLocal) {
-                    long long b = leg->unk50;
+                    long long b = leg->ankleBone;
                     if (pose.flags[b] & 1)
                         SyncLocal(&pose, b, true);
                     QsT* l = &((QsT*)pose.local)[b];
@@ -848,14 +848,14 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                     hkQuaternion_setSlerp(&nq, (__m128*)leg, &l->q, g[11]);
                     __m128 diff = _mm_and_ps(_mm_sub_ps(nq, *(__m128*)leg), L4(kAbs));
                     if ((_mm_movemask_ps(_mm_cmple_ps(diff, L4(kTol))) & 7) != 7)
-                        SetLocalPropagate(&pose, leg->unk50, l->t, nq, l->s);
+                        SetLocalPropagate(&pose, leg->ankleBone, l->t, nq, l->s);
                 }
                 {
-                    long long b = leg->unk50;
+                    long long b = leg->ankleBone;
                     Struct_140ad2300_ref* ref = (Struct_140ad2300_ref*)&((Struct_140ad2300_unk38_el*)skel->unk38)[b];
                     QsT* l = LocalBone(&pose, b);
-                    float lim = leg->unk48 * degToRad;
-                    hkQuaternion_setInverseMul(&upMem, (__m128*)&ref->unk10, &l->q);
+                    float lim = leg->maxAnkleAngleDegrees * degToRad;
+                    hkQuaternion_setInverseMul(&upMem, (__m128*)&ref->rotation, &l->q);
                     if (Quaternion_GetRotationAngle(&upMem) > lim) {
                         __m128 sq = _mm_mul_ps(upMem, upMem);
                         float len = _mm_cvtss_f32(_mm_sqrt_ss(Dot3Splat(sq)));
@@ -863,19 +863,19 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                             alignas(16) __m128 axis;
                             hkVector4_normalizeWithLength3_Safe(&upMem, &axis);
                             hkQuaternion_setAxisAngle(&upMem, &axis, lim);
-                            __m128 nq = QMul(*(__m128*)&ref->unk10, upMem);
-                            SetLocalPropagate(&pose, leg->unk50, l->t, nq, l->s);
+                            __m128 nq = QMul(*(__m128*)&ref->rotation, upMem);
+                            SetLocalPropagate(&pose, leg->ankleBone, l->t, nq, l->s);
                         }
                     }
                 }
                 {
-                    QsT* l = LocalBone(&pose, leg->unk50);
+                    QsT* l = LocalBone(&pose, leg->ankleBone);
                     *(__m128*)leg = l->q;
                 }
             }
 
             for (long long k = 0; k < nL; ++k) {
-                Struct_140ad2300_solver* solver = ((Struct_140ad2300_unk10_el*)self->unk10)[k].unk20;
+                Struct_140ad2300_solver* solver = ((Struct_140ad2300_unk10_el*)self->unk10)[k].solver;
                 solver->unk6C = solver->unk6C - hOff;
                 solver->unk70 = solver->unk70 - hOff;
                 solver->unk60 = solver->unk60 - hOff;
@@ -884,22 +884,22 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             {
                 char** lp = hkaPose_getSyncedPoseLocalSpace(&pose);
                 Struct_140ad2300_o* o = (Struct_140ad2300_o*)*output;
-                hkString_memCpy((char*)o + o->unk34, *lp, 0x30 * poseBones);
+                hkString_memCpy((char*)o + o->poseOffset, *lp, 0x30 * poseBones);
             }
             hkbGeneratorOutput_setAllPoseBonesValid(output);
             {
                 Struct_140ad2300_o* o = (Struct_140ad2300_o*)*output;
                 int cnt = 0;
-                if (o->unk04 > 2)
+                if (o->trackCount > 2)
                     cnt = o->count;
-                hkaSampleAndCombineUtils_scaleTranslations(invScale, (char*)o + o->unk34, cnt);
+                hkaSampleAndCombineUtils_scaleTranslations(invScale, (char*)o + o->poseOffset, cnt);
                 o = (Struct_140ad2300_o*)*output;
-                if (o->unk04 > 2 && o->count > 0) {
-                    __m128* s0 = (__m128*)((char*)o + o->unk34 + 0x20);
+                if (o->trackCount > 2 && o->count > 0) {
+                    __m128* s0 = (__m128*)((char*)o + o->poseOffset + 0x20);
                     *s0 = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(invScale), _mm_set_ss(invScale), 0), *s0);
                 }
                 o = (Struct_140ad2300_o*)*output;
-                *(__m128*)&((Struct_140ad2300_o_c*)((char*)o + o->unk14))->unk20[0] =
+                *(__m128*)&((Struct_140ad2300_o_c*)((char*)o + o->worldFromModelOffset))->scale[0] =
                     _mm_shuffle_ps(_mm_set_ss(rootScale), _mm_set_ss(rootScale), 0);
             }
             LifoFree((char*)ank, ankBytes);

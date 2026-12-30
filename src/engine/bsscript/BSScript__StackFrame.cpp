@@ -243,7 +243,7 @@ namespace {
 // Struct_14149d500_st: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149d500_st {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int pagesCapacity;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     char* pages;  // 20  src: GUESS (low)
 };
@@ -260,14 +260,14 @@ static_assert(sizeof(Struct_14149d500_stackRef_unk00) == 0x84, "Struct_14149d500
 namespace {
 // Struct_14149d500_stackRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149d500_stackRef {
-    Struct_14149d500_stackRef_unk00* unk00;  // 00
+    Struct_14149d500_stackRef_unk00* stack;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149d500_stackRef) == 0x8, "Struct_14149d500_stackRef layout");
 }
 namespace {
 // Struct_14149d500_resumeFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149d500_resumeFlag {
-    unsigned char unk00;  // 00
+    unsigned char shouldResume;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14149d500_resumeFlag) == 0x8, "Struct_14149d500_resumeFlag layout");
@@ -944,7 +944,7 @@ unsigned char BSScript__StackFrame::LoadFrame(BSMemStorage* reader /* src: GUESS
                     0x400,
                     "Function type is out of range. Stack frame %u in stack %u will not be resumed",
                     frameIndex,
-                    stackRef->unk00->unk80);
+                    stackRef->stack->unk80);
                 ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 1);
                 goto after_type;
             }
@@ -1080,7 +1080,7 @@ after_type:
                             "Object %s is flagged as invalid. Stack frame %u in stack %u will not be resumed",
                             sobjTypeName,
                             frameIndex,
-                            stackRef->unk00->unk80);
+                            stackRef->stack->unk80);
                         ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 1);
                     }
                 }
@@ -1125,7 +1125,7 @@ after_type:
                     sstateName,
                     sfuncName,
                     frameIndex,
-                    stackRef->unk00->unk80);
+                    stackRef->stack->unk80);
                 ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 2);
                 frame->instructionsValid = 0;
                 Opaque_14149d500_zero* zero = nullptr;
@@ -1140,7 +1140,7 @@ after_type:
                     sstateName,
                     sfuncName,
                     frameIndex,
-                    stackRef->unk00->unk80);
+                    stackRef->stack->unk80);
                 ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 1);
                 volatile long* chosen = psaveGameFunction;
                 volatile long* old = *slotFn;
@@ -1163,7 +1163,7 @@ after_type:
             sstateName,
             sfuncName,
             frameIndex,
-            stackRef->unk00->unk80);
+            stackRef->stack->unk80);
         ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 1);
         volatile long* chosen = psaveGameFunction;
         volatile long* old = *slotFn;
@@ -1237,7 +1237,7 @@ after_type:
                 unsigned int off = 0;
                 ((__int64 (*)(char* a1, unsigned __int64 a2, int a3, unsigned int* a4, unsigned int* a5))BSScript_Stack_CalculateVariablePosition)((char*)st, (unsigned long long)frame, i, &ph, &off);
                 char* pages = (char*)&st->pages;
-                if (st->unk18 >= 0)
+                if (st->pagesCapacity >= 0)
                     pages = st->pages;
                 char* page = *(char**)(pages + 0x10ULL * ph);
                 ((void (*)(unsigned long long* dst, unsigned long long* src))BSScript_Variable_Assign)((unsigned long long*)(page + off + 4), (unsigned long long*)&v);
@@ -1264,7 +1264,7 @@ after_type:
                 unsigned int off = 0;
                 ((__int64 (*)(char* a1, unsigned __int64 a2, int a3, unsigned int* a4, unsigned int* a5))BSScript_Stack_CalculateVariablePosition)((char*)st, (unsigned long long)frame, idx, &ph, &off);
                 char* pages = (char*)&st->pages;
-                if (st->unk18 >= 0)
+                if (st->pagesCapacity >= 0)
                     pages = st->pages;
                 char* page = *(char**)(pages + 0x10ULL * ph);
                 u64* dstVar = (u64*)(page + off + 4);
@@ -1279,7 +1279,7 @@ after_type:
                         "Variable %u in stack frame %u in stack %u loaded from save doesn't match compiled type - this function will be prevented from running",
                         idx,
                         frameIndex,
-                        stackRef->unk00->unk80);
+                        stackRef->stack->unk80);
                     ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 1);
                 }
             }
@@ -1298,7 +1298,7 @@ check_read_ok:
             0x400,
             "Failed to read stack frame %u in stack %u from save",
             frameIndex,
-            stackRef->unk00->unk80);
+            stackRef->stack->unk80);
         ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 2);
     }
 
@@ -1318,14 +1318,14 @@ check_read_ok:
         ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 1);
     }
 
-    if (resumeFlag->unk00 && typesValid && varsMatch && frame->instructionsValid) {
-        resumeFlag->unk00 = 1;
+    if (resumeFlag->shouldResume && typesValid && varsMatch && frame->instructionsValid) {
+        resumeFlag->shouldResume = 1;
         if (frameOk) {
             BSScript__ISavePatcherInterface* unk = (BSScript__ISavePatcherInterface*)logger->GetSavePatcherInterface();
             unk->PatchStackFrame(frame, logger);
         }
     } else {
-        resumeFlag->unk00 = 0;
+        resumeFlag->shouldResume = 0;
     }
 
     BSScript_Variable_Cleanup(&readVar);

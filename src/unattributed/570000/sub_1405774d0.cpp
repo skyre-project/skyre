@@ -7,7 +7,7 @@ namespace {
 // Struct_1405774d0_ctrlBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405774d0_ctrlBlock {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405774d0_ctrlBlock) == 0xC, "Struct_1405774d0_ctrlBlock layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1405774d0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405774d0_owner {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* functorImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405774d0_owner) == 0x40, "Struct_1405774d0_owner layout");
 }
@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_1405774d0_owner) == 0x40, "Struct_1405774d0_owner la
 namespace {
 // Struct_1405774d0_refPair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405774d0_refPair {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* sharedTarget;                        // 00  src: GUESS (medium)
+    void* controlBlock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405774d0_refPair) == 0x10, "Struct_1405774d0_refPair layout");
 }
@@ -36,18 +36,18 @@ static_assert(sizeof(Struct_1405774d0_refPair) == 0x10, "Struct_1405774d0_refPai
 namespace {
 // Struct_1405774d0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405774d0_record {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* editorId;                        // 10  src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* sharedTarget;                        // 20  src: GUESS (medium)
+    void* controlBlock;                        // 28  src: GUESS (medium)
     int flags;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x38];          // 38
-    void* unk70;                        // 70
+    unsigned char functorStorage[0x38];          // 38  src: GUESS (medium)
+    void* functorImpl;                        // 70  src: GUESS (medium)
     void* unk78;                        // 78
 };
 static_assert(sizeof(Struct_1405774d0_record) == 0x80, "Struct_1405774d0_record layout");
@@ -57,28 +57,28 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 
 extern "C" char* sub_1405774d0(Struct_1405774d0_record* record /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, const char* editorId /* src: GUESS (low) */, Struct_1405774d0_refPair* refPair /* src: GUESS (low) */, int flags /* src: GUESS (low) */, Struct_1405774d0_owner* owner /* src: GUESS (low) */, Opaque_1405774d0_tail* tail /* src: GUESS (low) */) {
-    record->unk00 = 0;
+    record->name = 0;
     record->unk08 = 0;
     BSString_Set_0d710(record, name, 0);  // src: GUESS (low)
-    record->unk10 = 0;
+    record->editorId = 0;
     record->unk18 = 0;
-    BSString_Set_0d710(&record->unk10, editorId, 0);  // src: GUESS (low)
-    record->unk20 = 0;
-    record->unk28 = 0;
+    BSString_Set_0d710(&record->editorId, editorId, 0);  // src: GUESS (low)
+    record->sharedTarget = 0;
+    record->controlBlock = 0;
     // Take a reference on the control block before copying the pair into the record.
-    Struct_1405774d0_ctrlBlock* ctrlBlock = (Struct_1405774d0_ctrlBlock*)refPair->unk08;  // src: GUESS (medium)
+    Struct_1405774d0_ctrlBlock* ctrlBlock = (Struct_1405774d0_ctrlBlock*)refPair->controlBlock;  // src: GUESS (medium)
     if (ctrlBlock)
-        _InterlockedIncrement((volatile long*)&ctrlBlock->unk08);
-    record->unk20 = refPair->unk00;
-    record->unk28 = refPair->unk08;
+        _InterlockedIncrement((volatile long*)&ctrlBlock->refCount);
+    record->sharedTarget = refPair->sharedTarget;
+    record->controlBlock = refPair->controlBlock;
     record->flags = flags;
-    record->unk70 = 0;
-    char* functor = (char*)owner->unk38;  // src: GUESS (low)
+    record->functorImpl = 0;
+    char* functor = (char*)owner->functorImpl;  // src: GUESS (low)
     if (functor)
-        record->unk70 = (*(void* (**)(void*, void*))(*(char**)functor))(functor, &record->unk38);
+        record->functorImpl = (*(void* (**)(void*, void*))(*(char**)functor))(functor, &record->functorStorage);
     record->unk78 = tail;
     // Drop the reference taken on the old pair; destroy the block when the last refs go.
-    volatile long* oldCtrl = (volatile long*)refPair->unk08;  // src: GUESS (medium)
+    volatile long* oldCtrl = (volatile long*)refPair->controlBlock;  // src: GUESS (medium)
     if (oldCtrl) {
         if (_InterlockedExchangeAdd(oldCtrl + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(char**)oldCtrl))(oldCtrl);
@@ -86,10 +86,10 @@ extern "C" char* sub_1405774d0(Struct_1405774d0_record* record /* src: GUESS (me
                 (*(void (**)(volatile long*))(*(char**)oldCtrl + 8))(oldCtrl);
         }
     }
-    char* handler = (char*)owner->unk38;  // src: GUESS (low)
+    char* handler = (char*)owner->functorImpl;  // src: GUESS (low)
     if (handler) {
         (*(void (**)(void*, bool))(*(char**)handler + 0x20))(handler, handler != (char*)owner);
-        owner->unk38 = 0;
+        owner->functorImpl = 0;
     }
     return (char*)record;  // src: GUESS (low)
 }

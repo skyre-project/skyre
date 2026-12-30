@@ -7,9 +7,9 @@ namespace {
 // Struct_140db2eb0_stringContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140db2eb0_stringContext {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* emptyString;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x298];
-    char* unk2B0;  // 2B0
+    char* initialString;  // 2B0  src: GUESS (low)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140db2eb0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db2eb0_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2eb0_v11) == 0x14, "Struct_140db2eb0_v11 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140db2eb0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db2eb0_v13 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2eb0_v13) == 0x14, "Struct_140db2eb0_v13 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140db2eb0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db2eb0_v14 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2eb0_v14) == 0x14, "Struct_140db2eb0_v14 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140db2eb0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db2eb0_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db2eb0_v8) == 0x14, "Struct_140db2eb0_v8 layout");
 }
@@ -69,7 +69,7 @@ struct Struct_140db2eb0_a1 {
     void* pProto;  // 30
     unsigned char _pad_38[0x30];
     void* emptyNode;                        // 68  src: GUESS (low)
-    void* unk70;                        // 70
+    void* membersVtable;                        // 70  src: GUESS (low)
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
     unsigned char unk88;                // 88
@@ -87,7 +87,7 @@ namespace {
 // Struct_140db2eb0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db2eb0_a3 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140db2eb0_a3) == 0x18, "Struct_140db2eb0_a3 layout");
@@ -116,9 +116,9 @@ extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /
     GASObject_ctor_10ff0((Obj*)self, stringContext);
     self->__vftable = GASStringObject_vftable;
     self->objectInterfaceVtable = GASStringObject_vftable_GASObjectInterface;
-    Struct_140db2eb0_v8* unk68 = (Struct_140db2eb0_v8*)((Struct_140db2eb0_stringContext*)(*stringContext))->unk10;
+    Struct_140db2eb0_v8* unk68 = (Struct_140db2eb0_v8*)((Struct_140db2eb0_stringContext*)(*stringContext))->emptyString;
     self->emptyNode = unk68;
-    ++unk68->unk10;
+    ++unk68->refCount;
     if (!self->pProto) {
         Struct_140db2eb0_v9* unk20 = (Struct_140db2eb0_v9*)self->objectInterfaceVtable;
         char* constructorName = (char*)*stringContext + 0x280;
@@ -128,12 +128,12 @@ extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /
         GASValue_dtor((char*)buffer);
     }
     if (pprototype)
-        pprototype->unk10 = ((unsigned int)pprototype->unk10 + 1) & 0x8FFFFFFF;
+        pprototype->refCount = ((unsigned int)pprototype->refCount + 1) & 0x8FFFFFFF;
     Struct_140db2eb0_v11* unk30 = (Struct_140db2eb0_v11*)self->pProto;
     if (unk30) {
-        int unk10 = unk30->unk10;
+        int unk10 = unk30->refCount;
         if (unk10 & 0x3FFFFFF) {
-            unk30->unk10 = unk10 - 1;
+            unk30->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
         }
     }
@@ -147,18 +147,18 @@ extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /
     self->unkA8 = 0;
     self->__vftable = GASPrototype_GASStringObject_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASStringObject_GASEnvironment_vftable_20;
-    self->unk70 = GASPrototype_GASStringObject_GASEnvironment_vftable_70;
-    GASObject_SetConstMemberRaw((char*)&self->unk70, (char*)self, (long long**)stringContext, constructor);
+    self->membersVtable = GASPrototype_GASStringObject_GASEnvironment_vftable_70;
+    GASObject_SetConstMemberRaw((char*)&self->membersVtable, (char*)self, (long long**)stringContext, constructor);
     self->__vftable = DAT_141a334f8;
     self->objectInterfaceVtable = DAT_141a33540;
-    self->unk70 = DAT_141a335e8;
-    Struct_140db2eb0_v13* emptyNode = (Struct_140db2eb0_v13*)((Struct_140db2eb0_stringContext*)(*stringContext))->unk2B0;
-    ++emptyNode->unk10;
+    self->membersVtable = DAT_141a335e8;
+    Struct_140db2eb0_v13* emptyNode = (Struct_140db2eb0_v13*)((Struct_140db2eb0_stringContext*)(*stringContext))->initialString;
+    ++emptyNode->refCount;
     Struct_140db2eb0_v14* previousNode = (Struct_140db2eb0_v14*)self->emptyNode;
-    if ((previousNode->unk10)-- == 1)
+    if ((previousNode->refCount)-- == 1)
         GASStringNode_ReleaseNode((Obj*)previousNode);
     self->emptyNode = emptyNode;
     flags = 1;
-    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk70, (long long)self, (long long*)stringContext, (long long*)DAT_141a33190, (unsigned long long)&flags);
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->membersVtable, (long long)self, (long long*)stringContext, (long long*)DAT_141a33190, (unsigned long long)&flags);
     return (char*)self;
 }

@@ -21,7 +21,7 @@ namespace {
 // Struct_1408c0740_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c0740_srcRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c0740_srcRef) == 0xC, "Struct_1408c0740_srcRef layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_1408c0740_newReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c0740_newReq {
     void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk118;                       // 118
     unsigned short unk120;              // 120
     unsigned char _pad_122[0x6];
@@ -283,7 +283,7 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::CloneCombatPathi
         newReq->ref = src->ref;
         srcRef = src->ref;
         if (srcRef)
-            _InterlockedIncrement((volatile long*)&srcRef->unk08);
+            _InterlockedIncrement((volatile long*)&srcRef->refCount);
         newReq->ref = srcRef;
         newReq->unk140 = src->unk140;
         newReq->unk144 = src->unk144;
@@ -296,7 +296,7 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::CloneCombatPathi
     if ((char*)newReq == oldReq)
         return this->request;
     if (newReq)
-        _InterlockedIncrement((volatile long*)&newReq->unk08);
+        _InterlockedIncrement((volatile long*)&newReq->refCount);
     this->request = newReq;
     if (!oldReq)
         return newReq;  // src: GUESS (low)

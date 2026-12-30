@@ -22,7 +22,7 @@ namespace {
 // Struct_141609850_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141609850_owner {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char callbacks[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141609850_owner) == 0x80, "Struct_141609850_owner layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_141609850_funcSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141609850_funcSlot {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141609850_funcSlot) == 0x40, "Struct_141609850_funcSlot layout");
 }
@@ -41,7 +41,7 @@ namespace {
 struct Struct_141609850_childVec {
     unsigned char _pad_0[0x8];
     long long childPos;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141609850_childVec) == 0x18, "Struct_141609850_childVec layout");
 }
@@ -51,14 +51,14 @@ namespace {
 struct Struct_141609850_widget {
     Struct_141609850_unk00* unk00;  // 00
     unsigned char _pad_8[0x90];
-    int unk98;                          // 98
-    int unk9C;                          // 9C
-    int unkA0;                          // A0
+    int textColor;                          // 98  src: GUESS (medium)
+    int horizontalAlign;                          // 9C  src: GUESS (low)
+    int verticalAlign;                          // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
-    float unkA8;  // A8
+    float fontSize;  // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x2C];
     void* prev;                        // D8  src: GUESS (low)
-    char unkE0;                         // E0
+    char isUpperCase;                         // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_141609850_widget) == 0xE8, "Struct_141609850_widget layout");
@@ -162,33 +162,33 @@ extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
     UI_Text2_SetText_08c20(widget, label);
 
     // Each block resets the cached widget pointer at +0xD8 when a field changes.
-    if (widget->unkA8 != 75.0f) {
+    if (widget->fontSize != 75.0f) {
         void* prev /* src: GUESS (high) */ = widget->prev;
         if (prev)
             GRefCountNTSImpl_Release(prev);
         widget->prev = nullptr;
-        widget->unkA8 = 75.0f;
+        widget->fontSize = 75.0f;
     }
-    if (widget->unkE0 != 0) {
+    if (widget->isUpperCase != 0) {
         void* prev /* src: GUESS (high) */ = widget->prev;
         if (prev)
             GRefCountNTSImpl_Release(prev);
         widget->prev = nullptr;
-        widget->unkE0 = 0;
+        widget->isUpperCase = 0;
     }
-    if (widget->unk9C != 2) {
+    if (widget->horizontalAlign != 2) {
         void* prev /* src: GUESS (high) */ = widget->prev;
         if (prev)
             GRefCountNTSImpl_Release(prev);
         widget->prev = nullptr;
-        widget->unk9C = 2;
+        widget->horizontalAlign = 2;
     }
-    if (widget->unkA0 != 1) {
+    if (widget->verticalAlign != 1) {
         void* prev /* src: GUESS (high) */ = widget->prev;
         if (prev)
             GRefCountNTSImpl_Release(prev);
         widget->prev = nullptr;
-        widget->unkA0 = 1;
+        widget->verticalAlign = 1;
     }
 
     owner->unk70 = (UI_Text2*)widget;
@@ -197,7 +197,7 @@ extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
 
     Struct_141609850_childVec* childVec /* src: GUESS (medium) */ = (Struct_141609850_childVec*)&owner->unk38;
     long long* childPos /* src: GUESS (medium) */ = (long long*)childVec->childPos;
-    if ((long long*)childVec->unk10 == childPos) {
+    if ((long long*)childVec->capacityEnd == childPos) {
         std_vector_void_Reallocate_insert_2cb60((long long*)childVec, childPos, &widgetSlot);
     } else {
         *childPos = (long long)widget;
@@ -218,16 +218,16 @@ extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
     if (owner->unk68)
         SetColorFromPackedARGB(owner, owner->unk9C);
 
-    Vec* funcVec /* src: GUESS (medium) */ = (Vec*)((Struct_141609850_owner*)owner)->unk78;
+    Vec* funcVec /* src: GUESS (medium) */ = (Vec*)((Struct_141609850_owner*)owner)->callbacks;
     Struct_141609850_funcSlot* funcSlot /* src: GUESS (medium) */ = (Struct_141609850_funcSlot*)funcVec->last;
     if (funcVec->end == (char*)funcSlot) {
         std_vector_function_Emplace_reallocate(funcVec, (char*)funcSlot, &callback);
     } else {
         widgetSlot = (long long)funcSlot;
-        funcSlot->unk38 = nullptr;
+        funcSlot->impl = nullptr;
         FuncBase* impl = callback.impl;  // src: GUESS (high)
         if (impl) {
-            funcSlot->unk38 = impl->Clone(funcSlot);
+            funcSlot->impl = impl->Clone(funcSlot);
         }
         funcVec->last += 0x40;
     }

@@ -14,9 +14,9 @@ struct Struct_14013e620_d {
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long itemsBegin;           // 28  src: GUESS (medium)
+    unsigned long long itemsEnd;           // 30  src: GUESS (medium)
+    unsigned long long itemsCapacity;           // 38  src: GUESS (medium)
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x7];
     unsigned long long unk48;           // 48
@@ -43,15 +43,15 @@ extern "C" char* sub_14013e620(char* begin /* src: GUESS (medium) */, char* srcE
             d->unk1C = s->unk1C;
             d->unk20 = s->unk20;
             d->unk24 = s->unk24;
-            d->unk28 = 0;
-            d->unk30 = 0;
-            d->unk38 = 0;
-            d->unk28 = s->unk28;
-            d->unk30 = s->unk30;
-            d->unk38 = s->unk38;
-            s->unk28 = 0;
-            s->unk30 = 0;
-            s->unk38 = 0;
+            d->itemsBegin = 0;
+            d->itemsEnd = 0;
+            d->itemsCapacity = 0;
+            d->itemsBegin = s->itemsBegin;
+            d->itemsEnd = s->itemsEnd;
+            d->itemsCapacity = s->itemsCapacity;
+            s->itemsBegin = 0;
+            s->itemsEnd = 0;
+            s->itemsCapacity = 0;
             d->unk40 = s->unk40;
             d->unk48 = s->unk48;
             d->unk50 = s->unk50;

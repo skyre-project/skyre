@@ -21,7 +21,7 @@ struct Struct_14106bc00_lhs {
     float unk34;                        // 34
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
-    void* unk40;                        // 40
+    void* items;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
     unsigned int count;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
@@ -46,8 +46,8 @@ extern "C" char sub_14106bc00(Struct_14106bc00_lhs* lhs /* src: GUESS (medium) *
         do {
             if (differed)
                 return 1;
-            lhsValue = *(unsigned short*)((char*)lhs->unk40 + 2 * index);
-            rhsValue = *(unsigned short*)((char*)rhs->unk40 + 2 * index);
+            lhsValue = *(unsigned short*)((char*)lhs->items + 2 * index);
+            rhsValue = *(unsigned short*)((char*)rhs->items + 2 * index);
             differed = lhsValue != rhsValue;
             index = index + 1;
         } while (index < count);

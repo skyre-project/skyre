@@ -16,7 +16,7 @@ namespace {
 struct Struct_140d5cf00_self {
     Struct_140d5cf00_unk00* unk00;  // 00
     unsigned char _pad_8[0x54];
-    int unk5C;  // 5C
+    int key;  // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d5cf00_self) == 0x60, "Struct_140d5cf00_self layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_140d5cf00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5cf00_entry {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int stamp;                          // 10  src: GUESS (low)
+    int key;                          // 14  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -36,8 +36,8 @@ struct Struct_140d5cf00_entry {
     void* unk48;                        // 48
     void* unk50;                        // 50
     void* unk58;                        // 58
-    unsigned char unk60;                // 60
-    unsigned char unk61;                // 61
+    unsigned char mode;                // 60  src: GUESS (low)
+    unsigned char boolFlags;                // 61  src: GUESS (medium)
     unsigned char _pad_62[0x6];
 };
 static_assert(sizeof(Struct_140d5cf00_entry) == 0x68, "Struct_140d5cf00_entry layout");
@@ -48,7 +48,7 @@ extern "C" void* sub_140d5cf00(Struct_140d5cf00_self* self, Struct_140d5b7b0* co
     (*(void (**)(void*, const char*))(self->unk00)->unk38)(self, "\n");
     long long remaining = container->unk30;  // src: GUESS (medium) element count
     long long lo = 0;  // src: GUESS (high) binary-search base index
-    int key = self->unk5C;  // src: GUESS (high) key read from self+0x5c
+    int key = self->key;  // src: GUESS (high) key read from self+0x5c
     char* sorted = 0;  // src: GUESS (medium) pointer array at container+0x28
     Struct_140d5cf00_entry* entry = 0;  // src: GUESS (medium) matched element
     if (remaining <= 0) goto L_else;
@@ -62,7 +62,7 @@ extern "C" void* sub_140d5cf00(Struct_140d5cf00_self* self, Struct_140d5b7b0* co
             remaining >>= 1;
         }
     } while (remaining > 0);
-    if (lo && (entry = (Struct_140d5cf00_entry*)*(char**)(sorted + lo * 8 - 8), entry->unk14 == key) && entry && (entry->unk61 & 2) == 0) {
+    if (lo && (entry = (Struct_140d5cf00_entry*)*(char**)(sorted + lo * 8 - 8), entry->key == key) && entry && (entry->boolFlags & 2) == 0) {
         entry->unk58 = self;
         entry->unk50 = self;
         entry->unk48 = self;
@@ -85,9 +85,9 @@ extern "C" void* sub_140d5cf00(Struct_140d5cf00_self* self, Struct_140d5b7b0* co
         entry->unk28 = self;
         entry->unk20 = self;
         entry->unk18 = self;
-        entry->unk60 = 0;
+        entry->mode = 0;
     }
-    entry->unk10 = value;
-    entry->unk61 |= 1;
+    entry->stamp = value;
+    entry->boolFlags |= 1;
     return entry;  // src: GUESS (low)
 }

@@ -13,19 +13,19 @@
 namespace {
 // Struct_140a985b0_z: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a985b0_z {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* nextInput;                        // 00  src: GUESS (medium)
+    unsigned int inputAvailable;                 // 08  src: GUESS (medium)
     unsigned char unk0C;                // 0C
     unsigned char unk0D;                // 0D
     unsigned char unk0E;                // 0E
     unsigned char unk0F;                // 0F
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* nextOutput;                        // 10  src: GUESS (medium)
+    unsigned int outputAvailable;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* message;                        // 20  src: GUESS (medium)
+    void* state;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x1C];
-    unsigned int unk4C;  // 4C
+    unsigned int checksum;  // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a985b0_z) == 0x50, "Struct_140a985b0_z layout");
 }
@@ -46,13 +46,13 @@ extern "C" const char* DAT_1419b9588;  // "buffer error"
 #define PUT(c) (DS(unsigned char*, 0x10)[DS(unsigned, 0x28)++] = (unsigned char)(c))
 
 extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
-    if (!z || !z->unk28 || (unsigned)flush > 5) return -2;
-    Struct_140a97980* s = (Struct_140a97980*)z->unk28;
-    if (!z->unk10 || (!z->unk00 && z->unk08 != 0) || (DS(int, 8) == 0x29a && flush != 4)) {
-        *(const char**)&z->unk20 = Pointer_StreamError;
+    if (!z || !z->state || (unsigned)flush > 5) return -2;
+    Struct_140a97980* s = (Struct_140a97980*)z->state;
+    if (!z->nextOutput || (!z->nextInput && z->inputAvailable != 0) || (DS(int, 8) == 0x29a && flush != 4)) {
+        *(const char**)&z->message = Pointer_StreamError;
         return -2;
     }
-    if (z->unk18 == 0) goto buf_error;
+    if (z->outputAvailable == 0) goto buf_error;
     {
         int old_flush = DS(int, 0x40);
         DS(char*, 0) = (char*)z;
@@ -62,7 +62,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
         // write zlib or gzip header when the stream is still in INIT state
         if (DS(int, 8) == 0x2a) {
             if (DS(int, 0x2c) == 2) {
-                z->unk4C = crc32(0, 0, 0);
+                z->checksum = crc32(0, 0, 0);
                 PUT(0x1f);
                 PUT(0x8b);
                 PUT(8);
@@ -92,7 +92,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
                         g = DS(char*, 0x30);
                     }
                     if (F_(int, g, 0x3c) != 0)
-                        z->unk4C = crc32(z->unk4C, DS(void*, 0x10), DS(unsigned, 0x28));
+                        z->checksum = crc32(z->checksum, DS(void*, 0x10), DS(unsigned, 0x28));
                     DS(unsigned, 0x38) = 0;
                     DS(int, 8) = 0x45;
                 }
@@ -125,7 +125,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
                     PUT(ZS(unsigned short, 0x4c) >> 8);
                     PUT(ZS(unsigned short, 0x4c));
                 }
-                z->unk4C = adler32(0, 0, 0);
+                z->checksum = adler32(0, 0, 0);
             }
         }
 
@@ -140,7 +140,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
                     do {
                         if (cur == DS(unsigned, 0x18)) {
                             if (F_(int, g, 0x3c) != 0 && beg < cur)
-                                z->unk4C = crc32(z->unk4C, DS(char*, 0x10) + beg, cur - beg);
+                                z->checksum = crc32(z->checksum, DS(char*, 0x10) + beg, cur - beg);
                             zlib_flush_pending(z);
                             beg = DS(unsigned, 0x28);
                             cur = beg;
@@ -156,7 +156,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
                 }
                 g = DS(char*, 0x30);
                 if (F_(int, g, 0x3c) != 0 && beg < cur) {
-                    z->unk4C = crc32(z->unk4C, DS(char*, 0x10) + beg, cur - beg);
+                    z->checksum = crc32(z->checksum, DS(char*, 0x10) + beg, cur - beg);
                     g = DS(char*, 0x30);
                 }
                 if (DS(unsigned, 0x38) != F_(unsigned, g, 0x18)) {
@@ -178,7 +178,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
                 for (;;) {
                     if (cur == DS(unsigned, 0x18)) {
                         if (F_(int, DS(char*, 0x30), 0x3c) != 0 && beg < cur)
-                            z->unk4C = crc32(z->unk4C, DS(char*, 0x10) + beg, cur - beg);
+                            z->checksum = crc32(z->checksum, DS(char*, 0x10) + beg, cur - beg);
                         zlib_flush_pending(z);
                         cur = DS(unsigned, 0x28);
                         beg = cur;
@@ -199,7 +199,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
                     }
                 }
                 if (F_(int, DS(char*, 0x30), 0x3c) != 0 && beg < cur)
-                    z->unk4C = crc32(z->unk4C, DS(char*, 0x10) + beg, cur - beg);
+                    z->checksum = crc32(z->checksum, DS(char*, 0x10) + beg, cur - beg);
                 if (full) {
                     st = DS(int, 8);
                     goto have_st2;
@@ -219,7 +219,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
                 for (;;) {
                     if (cur == DS(unsigned, 0x18)) {
                         if (F_(int, DS(char*, 0x30), 0x3c) != 0 && beg < cur)
-                            z->unk4C = crc32(z->unk4C, DS(char*, 0x10) + beg, cur - beg);
+                            z->checksum = crc32(z->checksum, DS(char*, 0x10) + beg, cur - beg);
                         zlib_flush_pending(z);
                         cur = DS(unsigned, 0x28);
                         beg = cur;
@@ -240,7 +240,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
                     }
                 }
                 if (F_(int, DS(char*, 0x30), 0x3c) != 0 && beg < cur)
-                    z->unk4C = crc32(z->unk4C, DS(char*, 0x10) + beg, cur - beg);
+                    z->checksum = crc32(z->checksum, DS(char*, 0x10) + beg, cur - beg);
                 if (full)
                     st = DS(int, 8);
                 else {
@@ -265,7 +265,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
                 if (n < p + 2) goto after_hdr;
                 PUT(ZS(unsigned char, 0x4c));
                 PUT(ZS(unsigned char, 0x4d));
-                z->unk4C = crc32(0, 0, 0);
+                z->checksum = crc32(0, 0, 0);
             }
             DS(int, 8) = 0x71;
         }
@@ -273,20 +273,20 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
         // flush pending output; detect no-progress repeat calls
         if (DS(unsigned, 0x28) != 0) {
             zlib_flush_pending(z);
-            if (z->unk18 == 0) {
+            if (z->outputAvailable == 0) {
                 DS(int, 0x40) = -1;
                 return 0;
             }
-        } else if (z->unk08 == 0) {
+        } else if (z->inputAvailable == 0) {
             lf = 0;
             unsigned lg = 0;
             if (old_flush > 4) lf = 9;
             if (flush > 4) lg = 9;
             if ((int)(flush * 2 - lg) <= (int)(old_flush * 2 - lf) && flush != 4) goto buf_error;
         }
-        if (DS(int, 8) == 0x29a && z->unk08 != 0) goto buf_error;
+        if (DS(int, 8) == 0x29a && z->inputAvailable != 0) goto buf_error;
         // run the configured block compressor (strategy 2 = huffman-only, 3 = RLE, else level table)
-        if (z->unk08 != 0 || DS(int, 0x9c) != 0 || (flush != 0 && DS(int, 8) != 0x29a)) {
+        if (z->inputAvailable != 0 || DS(int, 0x9c) != 0 || (flush != 0 && DS(int, 8) != 0x29a)) {
             int bs;
             if (DS(int, 0xb0) == 2)
                 bs = deflate_huff(s, flush);
@@ -296,7 +296,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
                 bs = ((int (*)(void*, int))FunctionPointer_deflate_stored[(long long)DS(int, 0xac) * 2])(s, flush);
             if ((unsigned)(bs - 2) < 2) DS(int, 8) = 0x29a;
             if (((unsigned)bs & 0xfffffffd) == 0) {
-                if (z->unk18 != 0) return 0;
+                if (z->outputAvailable != 0) return 0;
                 DS(int, 0x40) = -1;
                 return 0;
             }
@@ -316,7 +316,7 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
                     }
                 }
                 zlib_flush_pending(z);
-                if (z->unk18 == 0) {
+                if (z->outputAvailable == 0) {
                     DS(int, 0x40) = -1;
                     return 0;
                 }
@@ -345,6 +345,6 @@ extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
         return DS(unsigned, 0x28) == 0;
     }
 buf_error:
-    *(const char**)&z->unk20 = Pointer_BufferError;
+    *(const char**)&z->message = Pointer_BufferError;
     return -5;
 }

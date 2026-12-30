@@ -7,11 +7,11 @@
 namespace {
 // Struct_14019db90_entry: a record only this function uses (one 0x18-byte bucket: 16 bytes of key+payload, then the chain link); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14019db90_entry {
-    unsigned unk00;                     // 00  key
+    unsigned key;                     // 00  key  src: GUESS (medium)
     unsigned unk04;                     // 04
     unsigned unk08;                     // 08
     unsigned unk0C;                     // 0C
-    Struct_14019db90_entry* unk10;      // 10  next in chain (0 = bucket empty)
+    Struct_14019db90_entry* next;      // 10  next in chain (0 = bucket empty)  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019db90_entry) == 0x18, "Struct_14019db90_entry layout");
 }
@@ -30,7 +30,7 @@ extern "C" void sub_14019db90(clib::BSTScatterTableBody* self /* src: GUESS (med
     if (tbl != 0 && ni != 0) {
         Struct_14019db90_entry* z = tbl;  // src: GUESS (low) zeroing cursor
         do {
-            z->unk10 = 0;
+            z->next = 0;
             ++z;
             unsigned m = (int)n - 1;
             n = m;
@@ -40,21 +40,21 @@ extern "C" void sub_14019db90(clib::BSTScatterTableBody* self /* src: GUESS (med
     if (src != 0) {
         while (oldCount != 0) {
             oldCount--;
-            if (cur->unk10 != 0) {
+            if (cur->next != 0) {
                 unsigned keyHash;  // src: GUESS (medium) hash of entry key
-                BSCRC32_CRC_4Bytes(&keyHash, cur->unk00);
+                BSCRC32_CRC_4Bytes(&keyHash, cur->key);
                 tbl = (Struct_14019db90_entry*)self->entries;
                 if (tbl != 0) {
                     unsigned bucketMask = self->capacity - 1;  // src: GUESS (medium) bucket count mask
                     u64 ix = bucketMask & keyHash;  // src: GUESS (medium) home bucket index
                     Struct_14019db90_entry* slot = tbl + ix;  // src: GUESS (medium) target slot
-                    if (tbl[ix].unk10 == 0) {
+                    if (tbl[ix].next == 0) {
                         unsigned val1 = cur->unk04, val2 = cur->unk08, val3 = cur->unk0C;  // src: GUESS (low) entry payload words
-                        slot->unk00 = cur->unk00;
+                        slot->key = cur->key;
                         slot->unk04 = val1;
                         slot->unk08 = val2;
                         slot->unk0C = val3;
-                        slot->unk10 = (Struct_14019db90_entry*)self->sentinel;
+                        slot->next = (Struct_14019db90_entry*)self->sentinel;
                         *(int*)&self->free -= 1;
                     } else {
                         Struct_14019db90_entry* freeSlot = 0;  // src: GUESS (medium) free slot for displaced entry
@@ -65,47 +65,47 @@ extern "C" void sub_14019db90(clib::BSTScatterTableBody* self /* src: GUESS (med
                                 idx = (idx - 1) & bucketMask;
                                 self->good = idx;
                                 freeSlot = tbl + (u64)idx;
-                                if (tbl[(u64)idx].unk10 != 0) freeSlot = prev;
+                                if (tbl[(u64)idx].next != 0) freeSlot = prev;
                                 prev = freeSlot;
                             } while (freeSlot == 0);
                             *(int*)&self->free -= 1;
                         }
                         unsigned keyHash2;  // src: GUESS (medium) hash of displaced entry key
-                        BSCRC32_CRC_4Bytes(&keyHash2, slot->unk00);
+                        BSCRC32_CRC_4Bytes(&keyHash2, slot->key);
                         Struct_14019db90_entry* home = tbl + (u64)((self->capacity - 1U) & keyHash2);  // src: GUESS (medium) home bucket of displaced entry
                         if (slot == home) {
                             if (freeSlot == 0) {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                ((Struct_14019db90_entry*)0)->unk10 = slot->unk10;
-                                slot->unk10 = 0;
+                                ((Struct_14019db90_entry*)0)->next = slot->next;
+                                slot->next = 0;
                             } else {
                                 unsigned val1 = cur->unk04, val2 = cur->unk08, val3 = cur->unk0C;  // src: GUESS (low) entry payload words
-                                freeSlot->unk00 = cur->unk00;
+                                freeSlot->key = cur->key;
                                 freeSlot->unk04 = val1;
                                 freeSlot->unk08 = val2;
                                 freeSlot->unk0C = val3;
-                                freeSlot->unk10 = slot->unk10;
-                                slot->unk10 = freeSlot;
+                                freeSlot->next = slot->next;
+                                slot->next = freeSlot;
                             }
                         } else {
-                            for (Struct_14019db90_entry* q = home->unk10; q != slot; q = q->unk10) home = q;  // src: GUESS (low) chain walk cursor
+                            for (Struct_14019db90_entry* q = home->next; q != slot; q = q->next) home = q;  // src: GUESS (low) chain walk cursor
                             if (freeSlot == 0) {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             } else {
                                 u64 t = *(u64*)&slot->unk08;  // src: GUESS (low) temp swap value
-                                *(u64*)&freeSlot->unk00 = *(u64*)&slot->unk00;
+                                *(u64*)&freeSlot->key = *(u64*)&slot->key;
                                 *(u64*)&freeSlot->unk08 = t;
-                                freeSlot->unk10 = slot->unk10;
+                                freeSlot->next = slot->next;
                             }
-                            home->unk10 = freeSlot;
+                            home->next = freeSlot;
                             unsigned val1 = cur->unk04, val2 = cur->unk08, val3 = cur->unk0C;  // src: GUESS (low) entry payload words
-                            slot->unk00 = cur->unk00;
+                            slot->key = cur->key;
                             slot->unk04 = val1;
                             slot->unk08 = val2;
                             slot->unk0C = val3;
-                            slot->unk10 = (Struct_14019db90_entry*)self->sentinel;
+                            slot->next = (Struct_14019db90_entry*)self->sentinel;
                         }
                     }
                 }

@@ -17,7 +17,7 @@ namespace {
 // Struct_1404c5d80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c5d80_ref {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char refObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5d80_ref) == 0x28, "Struct_1404c5d80_ref layout");
 }
@@ -26,7 +26,7 @@ namespace {
 struct Struct_1404c5d80_it {
     unsigned char _pad_0[0x8];
     char* info;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5d80_it) == 0x18, "Struct_1404c5d80_it layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1404c5d80_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5d80_unk38 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int cellCoords;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5d80_unk38) == 0x18, "Struct_1404c5d80_unk38 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1404c5d80_nav: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5d80_nav {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char bsNavmesh[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5d80_nav) == 0x30, "Struct_1404c5d80_nav layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_1404c5d80_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5d80_data {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char portals[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404c5d80_data) == 0x8, "Struct_1404c5d80_data layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_1404c5d80_nav1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c5d80_nav1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5d80_nav1) == 0x14, "Struct_1404c5d80_nav1 layout");
 }
@@ -69,9 +69,9 @@ struct Opaque_1404c5d80_val;
 namespace {
 // Struct_1404c5d80_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c5d80_e {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* navmeshInfo;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5d80_e) == 0x18, "Struct_1404c5d80_e layout");
@@ -185,7 +185,7 @@ void NavMeshInfoMap::CheckMap() {
         bool hit = false;
         it = (Struct_1404c5d80_it*)ents;
         while (!((char*)it >= end)) {
-            if (it->unk10)
+            if (it->next)
                 hit = true;
             else
                 ++it;
@@ -203,7 +203,7 @@ void NavMeshInfoMap::CheckMap() {
             info = (Struct_1404c5d80*)it->info;
         do
             ++it;
-        while ((char*)it < end && !it->unk10);
+        while ((char*)it < end && !it->next);
         if (!PathingCell_GetParentSpace((char*)info->unk38)) {
             Push(&dead, info);
             continue;
@@ -226,7 +226,7 @@ void NavMeshInfoMap::CheckMap() {
                 NiRelease((char*)nav1, 0x30);
             continue;
         }
-        if ((nav1->unk10 >> 5) & 1)
+        if ((nav1->formFlags >> 5) & 1)
             Push(&dead, info);
         for (unsigned short b = 0; b < info->unk22;) {
             char* ids = (char*)info->adjacentMeshesA;
@@ -240,7 +240,7 @@ void NavMeshInfoMap::CheckMap() {
         ScrapArr near;
         Init(&near, 0x40);
         if (PathingCell_GetWorldSpace((char*)info->unk38)) {
-            unsigned c = ((Struct_1404c5d80_unk38*)info->unk38)->unk14;
+            unsigned c = ((Struct_1404c5d80_unk38*)info->unk38)->cellCoords;
             int cy = (short)(c >> 16);
             int cx = (short)c;
             for (int y = cy - 1; y <= cy + 1; ++y) {
@@ -284,7 +284,7 @@ void NavMeshInfoMap::CheckMap() {
                     if (miss)
                         break;
                     Opaque_1404c5d80_form* form = (Opaque_1404c5d80_form*)LookupForm(LinkedId((char*)info, b));
-                    if (!form || !BSNavmesh_HasPortalTriangles((char*)((Struct_1404c5d80_nav*)nav)->unk28, form))
+                    if (!form || !BSNavmesh_HasPortalTriangles((char*)((Struct_1404c5d80_nav*)nav)->bsNavmesh, form))
                         miss = true;
                 }
                 dirty = miss;
@@ -293,11 +293,11 @@ void NavMeshInfoMap::CheckMap() {
             for (unsigned k = 0; k < nd; ++k) {
                 unsigned short ki = k;
                 long long ro = (long long)ki * 12;
-                if (!sub_1411ebc10((char*)((Struct_1404c5d80_data*)nav->extraEdgeInfo.data)->unk04 + ro))
+                if (!sub_1411ebc10((char*)((Struct_1404c5d80_data*)nav->extraEdgeInfo.data)->portals + ro))
                     continue;
                 unsigned* tgt = (unsigned*)LookupForm(*(unsigned*)((char*)nav->extraEdgeInfo.data + ro + 4));
                 if (!tgt) {
-                    BSNavmesh_DeleteExtraEdgeInfo((char*)((Struct_1404c5d80_nav*)nav)->unk28, ki);
+                    BSNavmesh_DeleteExtraEdgeInfo((char*)((Struct_1404c5d80_nav*)nav)->bsNavmesh, ki);
                     nd = nav->extraEdgeInfo.size;
                     k = 0;
                     continue;
@@ -356,7 +356,7 @@ void NavMeshInfoMap::CheckMap() {
                         for (unsigned short t = 0; t < nav->doorPortals.size; ++t) {
                             if (ok)
                                 break;
-                            char** slot = (char**)sub_1411e01e0((char*)((Struct_1404c5d80_nav*)nav)->unk28, t);
+                            char** slot = (char**)sub_1411e01e0((char*)((Struct_1404c5d80_nav*)nav)->bsNavmesh, t);
                             if (!slot || !*slot) {
                                 ok = false;
                             } else {
@@ -380,7 +380,7 @@ void NavMeshInfoMap::CheckMap() {
                     }
                 }
                 if (ref) {
-                    NiRefObject* s = (NiRefObject*)&ref->unk20;
+                    NiRefObject* s = (NiRefObject*)&ref->refObject;
                     if (((_InterlockedExchangeAdd((volatile long*)&s->_refCount, -1) - 1) & 0x3FF) == 0)
                         s->DeleteThis();
                 }
@@ -388,7 +388,7 @@ void NavMeshInfoMap::CheckMap() {
                     NiRelease((char*)door, 8);
             }
             for (unsigned short t = 0; t < nav->doorPortals.size; ++t) {
-                char** slot = (char**)sub_1411e01e0((char*)((Struct_1404c5d80_nav*)nav)->unk28, t);
+                char** slot = (char**)sub_1411e01e0((char*)((Struct_1404c5d80_nav*)nav)->bsNavmesh, t);
                 if (!slot || !*slot)
                     continue;
                 bool ok = false;
@@ -440,8 +440,8 @@ void NavMeshInfoMap::CheckMap() {
             Struct_1404c5d80_e* e = (Struct_1404c5d80_e*)(ents2 + (unsigned long long)((this->infoMap.capacity - 1) & hash) * 0x18);
             if (e->next) {
                 for (;;) {
-                    if (e->unk00 == key) {
-                        Opaque_1404c5d80_val* val = (Opaque_1404c5d80_val*)e->unk08;
+                    if (e->key == key) {
+                        Opaque_1404c5d80_val* val = (Opaque_1404c5d80_val*)e->navmeshInfo;
                         u64 out = 0;
                         BSTHashMap_Pop_c8110(&this->infoMap, &key, &out);
                         if (this->ckNavMeshInfoMap.capacity != this->ckNavMeshInfoMap.free)

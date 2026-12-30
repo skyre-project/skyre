@@ -36,7 +36,7 @@ namespace {
 // Struct_140277e20_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140277e20_unk40 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 }
 
@@ -103,7 +103,7 @@ namespace {
 // Struct_140277e20_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140277e20_ref {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140277e20_ref) == 0x48, "Struct_140277e20_ref layout");
 }
@@ -121,7 +121,7 @@ namespace {
 // Struct_140277e20_v21: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140277e20_v21 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int flags;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140277e20_v21) == 0x1C, "Struct_140277e20_v21 layout");
 }
@@ -130,11 +130,11 @@ namespace {
 // Struct_140277e20_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140277e20_owner {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x4D];
     float destructionFraction;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
-    char* unk70;  // 70
+    char* destructibleData;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140277e20_owner) == 0x78, "Struct_140277e20_owner layout");
 }
@@ -143,8 +143,8 @@ namespace {
 // Struct_140277e20_v76: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140277e20_v76 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x1C];          // 0C  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
+    unsigned char refCount[0x1C];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* modelNode;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140277e20_v76) == 0x30, "Struct_140277e20_v76 layout");
 }
@@ -153,7 +153,7 @@ namespace {
 // Struct_140277e20_v74: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140277e20_v74 {
     unsigned char _pad_0[0x78];
-    float unk78;  // 78
+    float scale;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140277e20_v74) == 0x7C, "Struct_140277e20_v74 layout");
 }
@@ -162,7 +162,7 @@ namespace {
 // Struct_140277e20_v77: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140277e20_v77 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* modelNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140277e20_v77) == 0x30, "Struct_140277e20_v77 layout");
 }
@@ -173,7 +173,7 @@ struct Opaque_140277e20_v81;
 namespace {
 // Struct_140277e20_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140277e20_v15 {
-    Struct_140277e20_unk00* unk00;  // 00
+    Struct_140277e20_unk00* child;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140277e20_v15) == 0x8, "Struct_140277e20_v15 layout");
 }
@@ -196,8 +196,8 @@ struct Struct_140277e20_node;
 namespace {
 // Struct_140277e20_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140277e20_e {
-    void* unk00;                        // 00
-    Struct_140277e20_node* unk08;       // 08
+    void* key;                        // 00  src: GUESS (medium)
+    Struct_140277e20_node* node;       // 08  src: GUESS (medium)
     Struct_140277e20_e* next;          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140277e20_e) == 0x18, "Struct_140277e20_e layout");
@@ -211,15 +211,15 @@ struct Struct_140277e20_node {
     void* unk30;                        // 30
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0xC];
-    unsigned char unk48[0x10];          // 48
+    unsigned char rotation[0x10];          // 48  src: GUESS (medium)
     unsigned char unk58[0x10];          // 58
     unsigned int unk68;                 // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
     float absScale;                        // 78  src: GUESS (low)
     unsigned char _pad_7C[0x78];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140277e20_node) == 0xF8, "Struct_140277e20_node layout");
 }
@@ -374,13 +374,13 @@ namespace {
 // Struct_140275cd0_loaded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140275cd0_loaded {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char nodeQueue[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* headSlot;                        // 38  src: GUESS (low)
-    void* unk40;                        // 40
-    char* unk48;                        // 48
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-    int unk60;                          // 60
+    void* lastBlock;                        // 40  src: GUESS (medium)
+    char* freeBlocks;                        // 48  src: GUESS (medium)
+    void* writeCursor;                        // 50  src: GUESS (low)
+    void* readCursor;                        // 58  src: GUESS (medium)
+    int pendingCount;                          // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140275cd0_loaded) == 0x68, "Struct_140275cd0_loaded layout");
@@ -571,9 +571,9 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char isSh
         ref = 0;
     baseNode = (NiAVObject*)this->LoadGraphics((TESObjectREFR*)ref);
 
-    if (!(bLoadMarkers_Display || !ref || !((Struct_140277e20_ref*)ref)->unk40 ||
-          !((TESBoundObject*)((Struct_140277e20_ref*)ref)->unk40)->IsMarker() ||
-          ((Struct_140277e20_unk40*)(((Struct_140277e20_ref*)ref)->unk40))->unk1A == 0x1f))
+    if (!(bLoadMarkers_Display || !ref || !((Struct_140277e20_ref*)ref)->baseObject ||
+          !((TESBoundObject*)((Struct_140277e20_ref*)ref)->baseObject)->IsMarker() ||
+          ((Struct_140277e20_unk40*)(((Struct_140277e20_ref*)ref)->baseObject))->formType == 0x1f))
         goto done;
 
     if (!baseNode)
@@ -592,9 +592,9 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char isSh
             if (!rootNode || !rootNode->children.freeIdx)
                 goto L39;
             Struct_140277e20_v15* firstChild = (Struct_140277e20_v15*)rootNode->children.data;
-            if (!firstChild->unk00)
+            if (!firstChild->child)
                 goto L39;
-            BSDismemberSkinInstance* skinInstance = (BSDismemberSkinInstance*)(firstChild->unk00)->unk18;
+            BSDismemberSkinInstance* skinInstance = (BSDismemberSkinInstance*)(firstChild->child)->unk18;
             if (!skinInstance)
                 goto L39;
             NiControllerManager* controllerManager = (NiControllerManager*)NiDynamicCast(NiControllerManager_ms_RTTI, skinInstance);
@@ -608,8 +608,8 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char isSh
                 Struct_140277e20_e* e = &((Struct_140277e20_e*)tbl)[idx];
                 if (e->next) {
                     for (;;) {
-                        if ((char*)e->unk00 == (char*)unequipName) {
-                            node = e->unk08;
+                        if ((char*)e->key == (char*)unequipName) {
+                            node = e->node;
                             break;
                         }
                         e = e->next;
@@ -639,7 +639,7 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char isSh
         }
     L39: {
         NiExtraData* bsxFlags = baseNode->GetExtraData((long long*)BSXFlags_TagS);
-        if ((!bsxFlags || !(((Struct_140277e20_v21*)bsxFlags)->unk18 & 0x10)) &&
+        if ((!bsxFlags || !(((Struct_140277e20_v21*)bsxFlags)->flags & 0x10)) &&
             !sub_1401edbc0(this, ref) && !FindEmittanceProperty_03bf0(baseNode)) {
             if (!ref || ((TESObjectREFR*)ref)->GetScale() == baseNode->local.scale) {
                 node = (Struct_140277e20_node*)baseNode;
@@ -683,9 +683,9 @@ L18:
     }
 
     {
-        Struct_140277e20_owner* owner = (Struct_140277e20_owner*)(ref ? ((Struct_140277e20_ref*)ref)->unk40 : 0);
-        if (owner && owner->unk1A == 0x22) {
-            BSMaterialObject* dd = (BSMaterialObject*)owner->unk70;
+        Struct_140277e20_owner* owner = (Struct_140277e20_owner*)(ref ? ((Struct_140277e20_ref*)ref)->baseObject : 0);
+        if (owner && owner->formType == 0x22) {
+            BSMaterialObject* dd = (BSMaterialObject*)owner->destructibleData;
             hasDD = dd != 0;
             BSMaterialObject* b = (BSMaterialObject*)(dd ? (char*)&dd->properties.capacity : 0);
             if (b)
@@ -753,7 +753,7 @@ L18:
                 if (BSModelDB_GetCached(pathBuffer, (void**)&cachedModel)) {
                     ((PolymorphicObject*)node)->DeletingDtor(1);
                     ctxInit((Struct_14019ce40_ctxInit_c*)c2, refScale);
-                    node = (Struct_140277e20_node*)NiObject_Clone_dc920(cachedModel->unk28, c2);
+                    node = (Struct_140277e20_node*)NiObject_Clone_dc920(cachedModel->modelNode, c2);
                     node->absScale = absScale;
                     if (isDestroyed)
                         applyDestruct((char*)node, (char*)blk, destructionFraction);
@@ -771,14 +771,14 @@ L18:
                 node = (Struct_140277e20_node*)NiObject_Clone_dc920(node, c3);
                 if (ref) {
                     cachedRef = cachedModel;
-                    _InterlockedIncrement((volatile long*)cachedModel->unk0C);
+                    _InterlockedIncrement((volatile long*)cachedModel->refCount);
                     TESObjectREFR_SetModelHandle(ref, &cachedRef);
                     NiPointer_Release_9adc0(&cachedRef);
                 }
                 ctxTerm(c3);
             } else {
-                assignRef(scaledModel, (char*)cachedModel->unk28);
-                if (((Struct_140277e20_v74*)scaledModel)->unk78 == refScale) {
+                assignRef(scaledModel, (char*)cachedModel->modelNode);
+                if (((Struct_140277e20_v74*)scaledModel)->scale == refScale) {
                     baseNode = ((NiAVObject * (*)(void*, char*, char))(*(TESBoundObject_vtbl**)this)->Clone3D)(this, ref, useShared);
                     releaseRef(scaledModel);
                     NiPointer_Release_9adc0((void**)&cachedModel);
@@ -796,8 +796,8 @@ L18:
         scaledHandle = 0;
         scaledHolder = 0;
         if (BSModelDB_GetCached(scaledPath, &scaledHandle)) {
-            assignRef(scaledHolder, ((Struct_140277e20_v77*)scaledHandle)->unk28);
-            if (((Struct_140277e20_v74*)scaledHolder)->unk78 == refScale) {
+            assignRef(scaledHolder, ((Struct_140277e20_v77*)scaledHandle)->modelNode);
+            if (((Struct_140277e20_v74*)scaledHolder)->scale == refScale) {
                 baseNode = ((NiAVObject * (*)(void*, char*, char))(*(TESBoundObject_vtbl**)this)->Clone3D)(this, ref, useShared);
                 releaseRef(scaledHolder);
                 NiPointer_Release_9adc0(&scaledHandle);
@@ -842,13 +842,13 @@ L142:
             BSFlattenedBoneTree_ConvertNodeTree(nd);
     }
     node->absScale = one;
-    node->unkF4 &= ~1u;
-    __movsb((unsigned char*)&node->unk48, (const unsigned char*)NiMatrix3_IDENTITY, 16);
+    node->flags &= ~1u;
+    __movsb((unsigned char*)&node->rotation, (const unsigned char*)NiMatrix3_IDENTITY, 16);
     __movsb((unsigned char*)&node->unk58, (const unsigned char*)g_Sun_Update_float, 16);
     node->unk68 = g_Sun_Update_float_2;
-    node->unk6C = NiPoint3_ZERO[0];
-    node->unk70 = NiPoint3_ZERO[1];
-    node->unk74 = NiPoint3_ZERO[2];
+    node->translateX = NiPoint3_ZERO[0];
+    node->translateY = NiPoint3_ZERO[1];
+    node->translateZ = NiPoint3_ZERO[2];
     if (node->unk30) {
         node->unk30 = 0;
         node->unk38 = 0xFFFFFFFFu;
@@ -950,26 +950,26 @@ void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS
     if (loaded == nullptr) {
         return;
     }
-    Struct_14021eab0* headSlot = (Struct_14021eab0*)&loaded->unk30;  // src: GUESS (low) (address of the list head field)
+    Struct_14021eab0* headSlot = (Struct_14021eab0*)&loaded->nodeQueue;  // src: GUESS (low) (address of the list head field)
     Struct_140218000* cur;  // src: GUESS (medium) (current node in the walk)
-    if (loaded->unk60 == 0) {
+    if (loaded->pendingCount == 0) {
         cur = headSlot->unk00;
     } else {
-        int* pendingCount = &loaded->unk60;  // src: GUESS (medium) (pending ring count)
+        int* pendingCount = &loaded->pendingCount;  // src: GUESS (medium) (pending ring count)
         do {
-            ((void (*)(void* p))NiPointer_Release_9adc0)(loaded->unk58);
+            ((void (*)(void* p))NiPointer_Release_9adc0)(loaded->readCursor);
             cur = headSlot->unk00;
-            *(long long*)&loaded->unk58 = (long long)loaded->unk58 + 8;
-            if ((unsigned long long)&cur->unk80 <= (unsigned long long)loaded->unk58) {
+            *(long long*)&loaded->readCursor = (long long)loaded->readCursor + 8;
+            if ((unsigned long long)&cur->unk80 <= (unsigned long long)loaded->readCursor) {
                 Struct_140218000* next = cur->unk80;  // src: GUESS (medium) (+0x80 link)
                 char* cursor = (char*)next;  // src: GUESS (low) (new ring cursor)
-                if ((char*)cur == (char*)loaded->unk40) {
-                    loaded->unk50 = nullptr;
+                if ((char*)cur == (char*)loaded->lastBlock) {
+                    loaded->writeCursor = nullptr;
                     loaded->headSlot = headSlot;
-                    loaded->unk40 = nullptr;
+                    loaded->lastBlock = nullptr;
                     cursor = nullptr;
                 }
-                loaded->unk58 = cursor;
+                loaded->readCursor = cursor;
                 Free_e3eb0((void**)headSlot, cur);
                 headSlot->unk00 = next;
                 cur = next;
@@ -980,27 +980,27 @@ void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS
     while (cur != nullptr) {
         char* next = (char*)cur->unk80;  // src: GUESS (medium) (+0x80 link)
         char* cursor = next;  // src: GUESS (low) (new ring cursor)
-        if ((char*)cur == (char*)loaded->unk40) {
-            loaded->unk50 = nullptr;
+        if ((char*)cur == (char*)loaded->lastBlock) {
+            loaded->writeCursor = nullptr;
             loaded->headSlot = headSlot;
-            loaded->unk40 = nullptr;
+            loaded->lastBlock = nullptr;
             cursor = nullptr;
         }
-        loaded->unk58 = cursor;
+        loaded->readCursor = cursor;
         Free_e3eb0((void**)headSlot, headSlot->unk00);
         *(void**)&headSlot->unk00 = next;
         cur = (Struct_140218000*)next;
     }
-    char* chain = loaded->unk48;  // src: GUESS (medium) (remaining chain to free)
-    loaded->unk40 = nullptr;
-    loaded->unk50 = nullptr;
-    loaded->unk58 = nullptr;
+    char* chain = loaded->freeBlocks;  // src: GUESS (medium) (remaining chain to free)
+    loaded->lastBlock = nullptr;
+    loaded->writeCursor = nullptr;
+    loaded->readCursor = nullptr;
     loaded->headSlot = headSlot;
     while (chain != nullptr) {
-        Struct_140218000* freeNode = (Struct_140218000*)loaded->unk48;  // src: GUESS (medium) (head of remaining chain)
+        Struct_140218000* freeNode = (Struct_140218000*)loaded->freeBlocks;  // src: GUESS (medium) (head of remaining chain)
         Struct_140218000* freeNext = freeNode->unk80;  // src: GUESS (medium) (+0x80 link)
         Free_e3eb0((void**)headSlot, freeNode);
-        loaded->unk48 = (char*)freeNext;
+        loaded->freeBlocks = (char*)freeNext;
         chain = (char*)freeNext;
     }
 }

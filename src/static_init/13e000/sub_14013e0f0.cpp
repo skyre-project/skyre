@@ -6,7 +6,7 @@ namespace {
 // Struct_14013e0f0_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14013e0f0_out_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14013e0f0_out_2) == 0x30, "Struct_14013e0f0_out_2 layout");
 }
@@ -47,7 +47,7 @@ struct Struct_14013e0f0_s {
     float unk1C;                        // 1C
     float unk20;                        // 20
     int unk24;                          // 24
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char items[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x7];
     unsigned long long unk48;           // 48
@@ -80,7 +80,7 @@ extern "C" char* sub_14013e0f0(char* first, char* last, Struct_14013e0f0_out* ou
             out->unk1C = s->unk1C;
             out->unk20 = s->unk20;
             out->unk24 = s->unk24;
-            std_vector_T8_ctor((Vec8*)((Struct_14013e0f0_out_2*)out)->unk28, (Vec8*)&s->unk28);
+            std_vector_T8_ctor((Vec8*)((Struct_14013e0f0_out_2*)out)->items, (Vec8*)&s->items);
             out->unk40 = s->unk40;
             out->unk48 = s->unk48;
             out->unk50 = s->unk50;

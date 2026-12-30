@@ -9,14 +9,14 @@
 namespace {
 // Struct_140e5e100_arr1_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e5e100_arr1_el {
-    void* unk00;  // 00
+    void* movieStats;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e5e100_arr4_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e5e100_arr4_el {
-    char* unk00;  // 00
+    char* fontRecord;  // 00  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140e5e100_mem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e5e100_mem {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -49,10 +49,10 @@ struct Struct_140e5e100_elem {
     unsigned char _pad_0[0x10];
     unsigned int fontIndex;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fontName[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int glyphCount;                 // 28  src: GUESS (low)
-    unsigned char unk2C;                // 2C
+    unsigned char isEmbedded;                // 2C  src: GUESS (medium)
     unsigned char _pad_2D[0x3];
     unsigned int firstStatistic;                 // 30  src: GUESS (low)
     unsigned int secondStatistic;                 // 34  src: GUESS (low)
@@ -67,63 +67,63 @@ namespace {
 // Struct_140e5e100_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5e100_a1 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-    unsigned int unk78;                 // 78
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
-    unsigned int unk88;                 // 88
-    unsigned int unk8C;                 // 8C
-    unsigned int unk90;                 // 90
-    unsigned int unk94;                 // 94
-    unsigned int unk98;                 // 98
-    unsigned int unk9C;                 // 9C
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
-    unsigned int unkAC;                 // AC
-    long long unkB0;                    // B0
-    unsigned long long unkB8;           // B8
+    unsigned long long TimeStamp;           // 10  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int FramesPerSecond;                 // 18  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int AdvanceTime;                 // 1C  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int ActionTime;                 // 20  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int TimelineTime;                 // 24  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int InputTime;                 // 28  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int MouseTime;                 // 2C  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int GetVariableTime;                 // 30  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int SetVariableTime;                 // 34  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int InvokeTime;                 // 38  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int DisplayTime;                 // 3C  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int TesselationTime;                 // 40  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int GradientGenTime;                 // 44  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int UserTime;                 // 48  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int LineCount;                 // 4C  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int MaskCount;                 // 50  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int FilterCount;                 // 54  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int MeshCount;                 // 58  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int TriangleCount;                 // 5C  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int DrawPrimitiveCount;                 // 60  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int StrokeCount;                 // 64  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int GradientFillCount;                 // 68  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int MeshThrashing;                 // 6C  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int RasterizedGlyphCount;                 // 70  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int FontTextureCount;                 // 74  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int NumFontCacheTextureUpdates;                 // 78  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int FontThrashing;                 // 7C  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int FontFill;                 // 80  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int FontFail;                 // 84  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int FontMisses;                 // 88  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int FontTotalArea;                 // 8C  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int FontUsedArea;                 // 90  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int TotalMemory;                 // 94  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int ImageMemory;                 // 98  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int MovieDataMemory;                 // 9C  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int MovieViewMemory;                 // A0  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int MeshCacheMemory;                 // A4  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int FontCacheMemory;                 // A8  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned int VideoMemory;                 // AC  src: GUESS (low) (field of GFxAmpProfileFrame)
+    long long SoundMemory;                    // B0  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned long long MovieStats;           // B8  src: GUESS (low) (field of GFxAmpProfileFrame)
     unsigned char _pad_C0[0x8];
-    void* unkC8;                        // C8
-    void* unkD0;                        // D0
-    unsigned char unkD8[0x8];           // D8  src: SHAPE (embedded object: address only)
-    unsigned long long unkE0;           // E0
-    unsigned long long unkE8;           // E8
-    unsigned char unkF0[0x8];           // F0  src: SHAPE (embedded object: address only)
-    unsigned long long unkF8;           // F8
-    unsigned long long unk100;          // 100
-    void* unk108;                       // 108
-    void* unk110;                       // 110
-    void* unk118;                       // 118
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
-    unsigned long long unk128;          // 128
+    void* functionStats;                        // C8  src: GUESS (medium)
+    void* DisplayStats;                        // D0  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned char DisplayFunctionStats[0x8];           // D8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned long long SwdHandles;           // E0  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned long long swdHandleCapacity;           // E8  src: GUESS (medium)
+    unsigned char fileHandles[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long FileHandles;           // F8  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned long long fileHandleCapacity;          // 100  src: GUESS (medium)
+    void* memoryItems;                       // 108  src: GUESS (low)
+    void* MemoryByStatId;                       // 110  src: GUESS (low) (field of GFxAmpProfileFrame)
+    void* Images;                       // 118  src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned char Fonts[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxAmpProfileFrame)
+    unsigned long long ImageList;          // 128  src: GUESS (low) (field of GFxAmpProfileFrame)
     unsigned char _pad_130[0x8];
-    void* unk138;  // 138
+    void* memFragReport;  // 138  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5e100_a1) == 0x140, "Struct_140e5e100_a1 layout");
 }
@@ -168,23 +168,23 @@ extern "C" void BSTArray_Resize_5fcf0(char* self, void* a2, unsigned long long n
 extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GUESS (medium) */, unsigned int version /* src: GUESS (medium) */) {
     uint64_t unk10;
     ReadVal(text, unk10);
-    self->unk10 = unk10;
+    self->TimeStamp = unk10;
 
     uint32_t unk18;
     ReadVal(text, unk18);
-    self->unk18 = unk18;
+    self->FramesPerSecond = unk18;
 
     uint32_t unk1C;
     ReadVal(text, unk1C);
-    self->unk1C = unk1C;
+    self->AdvanceTime = unk1C;
 
     uint32_t unk24;
     ReadVal(text, unk24);
-    self->unk24 = unk24;
+    self->TimelineTime = unk24;
 
     uint32_t unk20;
     ReadVal(text, unk20);
-    self->unk20 = unk20;
+    self->ActionTime = unk20;
 
     if (version < 0x15) {
         uint32_t functionStat;
@@ -193,151 +193,151 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
 
     uint32_t unk28;
     ReadVal(text, unk28);
-    self->unk28 = unk28;
+    self->InputTime = unk28;
 
     uint32_t unk2C;
     ReadVal(text, unk2C);
-    self->unk2C = unk2C;
+    self->MouseTime = unk2C;
 
     uint32_t unk30;
     ReadVal(text, unk30);
-    self->unk30 = unk30;
+    self->GetVariableTime = unk30;
 
     uint32_t unk34;
     ReadVal(text, unk34);
-    self->unk34 = unk34;
+    self->SetVariableTime = unk34;
 
     uint32_t unk38;
     ReadVal(text, unk38);
-    self->unk38 = unk38;
+    self->InvokeTime = unk38;
 
     uint32_t unk3C;
     ReadVal(text, unk3C);
-    self->unk3C = unk3C;
+    self->DisplayTime = unk3C;
 
     uint32_t unk40;
     ReadVal(text, unk40);
-    self->unk40 = unk40;
+    self->TesselationTime = unk40;
 
     uint32_t unk44;
     ReadVal(text, unk44);
-    self->unk44 = unk44;
+    self->GradientGenTime = unk44;
 
     uint32_t unk48;
     ReadVal(text, unk48);
-    self->unk48 = unk48;
+    self->UserTime = unk48;
 
     uint32_t unk4C;
     ReadVal(text, unk4C);
-    self->unk4C = unk4C;
+    self->LineCount = unk4C;
 
     uint32_t unk50;
     ReadVal(text, unk50);
-    self->unk50 = unk50;
+    self->MaskCount = unk50;
 
     uint32_t unk54;
     ReadVal(text, unk54);
-    self->unk54 = unk54;
+    self->FilterCount = unk54;
 
     if (version >= 0x10) {
         uint32_t unk58;
         ReadVal(text, unk58);
-        self->unk58 = unk58;
+        self->MeshCount = unk58;
     }
 
     uint32_t unk5C;
     ReadVal(text, unk5C);
-    self->unk5C = unk5C;
+    self->TriangleCount = unk5C;
 
     uint32_t unk60;
     ReadVal(text, unk60);
-    self->unk60 = unk60;
+    self->DrawPrimitiveCount = unk60;
 
     uint32_t unk64;
     ReadVal(text, unk64);
-    self->unk64 = unk64;
+    self->StrokeCount = unk64;
 
     uint32_t unk68;
     ReadVal(text, unk68);
-    self->unk68 = unk68;
+    self->GradientFillCount = unk68;
 
     uint32_t unk6C;
     ReadVal(text, unk6C);
-    self->unk6C = unk6C;
+    self->MeshThrashing = unk6C;
 
     uint32_t unk70;
     ReadVal(text, unk70);
-    self->unk70 = unk70;
+    self->RasterizedGlyphCount = unk70;
 
     uint32_t unk74;
     ReadVal(text, unk74);
-    self->unk74 = unk74;
+    self->FontTextureCount = unk74;
 
     uint32_t unk78;
     ReadVal(text, unk78);
-    self->unk78 = unk78;
+    self->NumFontCacheTextureUpdates = unk78;
 
     if (version >= 0xE) {
         uint32_t unk7C;
         ReadVal(text, unk7C);
-        self->unk7C = unk7C;
+        self->FontThrashing = unk7C;
 
         uint32_t unk80;
         ReadVal(text, unk80);
-        self->unk80 = unk80;
+        self->FontFill = unk80;
 
         uint32_t unk84;
         ReadVal(text, unk84);
-        self->unk84 = unk84;
+        self->FontFail = unk84;
 
         if (version >= 0x18) {
             uint32_t unk88;
             ReadVal(text, unk88);
-            self->unk88 = unk88;
+            self->FontMisses = unk88;
         }
     }
 
     uint32_t unk8C;
     ReadVal(text, unk8C);
-    self->unk8C = unk8C;
+    self->FontTotalArea = unk8C;
 
     uint32_t unk90;
     ReadVal(text, unk90);
-    self->unk90 = unk90;
+    self->FontUsedArea = unk90;
 
     uint32_t unk94;
     ReadVal(text, unk94);
-    self->unk94 = unk94;
+    self->TotalMemory = unk94;
 
     uint32_t unk98;
     ReadVal(text, unk98);
-    self->unk98 = unk98;
+    self->ImageMemory = unk98;
 
     uint32_t unk9C;
     ReadVal(text, unk9C);
-    self->unk9C = unk9C;
+    self->MovieDataMemory = unk9C;
 
     uint32_t unkA0;
     ReadVal(text, unkA0);
-    self->unkA0 = unkA0;
+    self->MovieViewMemory = unkA0;
 
     uint32_t unkA4;
     ReadVal(text, unkA4);
-    self->unkA4 = unkA4;
+    self->MeshCacheMemory = unkA4;
 
     uint32_t unkA8;
     ReadVal(text, unkA8);
-    self->unkA8 = unkA8;
+    self->FontCacheMemory = unkA8;
 
     uint32_t unkAC;
     ReadVal(text, unkAC);
-    self->unkAC = unkAC;
+    self->VideoMemory = unkAC;
 
     uint32_t statCount;
     ReadVal(text, statCount);
     uint64_t newSize1 = statCount;
-    __int64* arr1 = &self->unkB0;
-    uint64_t oldSize1 = self->unkB8;
+    __int64* arr1 = &self->SoundMemory;
+    uint64_t oldSize1 = self->MovieStats;
     BSTArrayBase_Resize_5fc50(arr1, (__int64)arr1, newSize1);
     if (newSize1 > oldSize1) {
         uint64_t diff = newSize1 - oldSize1;
@@ -346,7 +346,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
         }
     }
 
-    for (uint64_t i = 0; i < self->unkB8; ++i) {
+    for (uint64_t i = 0; i < self->MovieStats; ++i) {
         int tag = 2;
         void* heap = GMemory_pGlobalHeap;
         void* mem = ((GMemoryHeap*)heap)->vtbl->AllocAutoHeap_E((GMemoryHeap*)heap, (char*)self, 0x78, &tag);
@@ -356,22 +356,22 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
             RefCountImpl_Release(*slot);
         }
         *slot = (RefObj*)obj;
-        GFxMovieStats_Read(((Struct_140e5e100_arr1_el*)(*arr1))[i].unk00, text, version);
+        GFxMovieStats_Read(((Struct_140e5e100_arr1_el*)(*arr1))[i].movieStats, text, version);
     }
 
     if (version >= 0xF) {
-        GFxAmpMovieSourceLineStats_Read(self->unkC8, text, version);
+        GFxAmpMovieSourceLineStats_Read(self->functionStats, text, version);
     }
     if (version >= 0x19) {
-        GFxAmpMovieFunctionTreeStats_Read(self->unkD0, text, version);
+        GFxAmpMovieFunctionTreeStats_Read(self->DisplayStats, text, version);
     }
 
     uint32_t swdHandleCount;
     ReadVal(text, swdHandleCount);
     uint64_t newSize2 = swdHandleCount;
-    void** arr2 = (void**)&self->unkD8;
-    uint64_t cap2 = self->unkE8;
-    if (newSize2 >= self->unkE0) {
+    void** arr2 = (void**)&self->DisplayFunctionStats;
+    uint64_t cap2 = self->swdHandleCapacity;
+    if (newSize2 >= self->SwdHandles) {
         if (newSize2 >= cap2) {
             GArrayDataBase_Reserve_5f480(arr2, arr2, newSize2 + (newSize2 >> 2));
         }
@@ -380,9 +380,9 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
             GArrayDataBase_Reserve_5f480(arr2, arr2, newSize2);
         }
     }
-    self->unkE0 = newSize2;
+    self->SwdHandles = newSize2;
 
-    for (uint64_t j = 0; j < self->unkE0; ++j) {
+    for (uint64_t j = 0; j < self->SwdHandles; ++j) {
         uint32_t fileHandleCount;
         ReadVal(text, fileHandleCount);
         *((uint32_t*)(*arr2) + j) = fileHandleCount;
@@ -392,9 +392,9 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
         uint32_t functionStat;
         ReadVal(text, functionStat);
         uint64_t newSize3 = functionStat;
-        void** arr3 = (void**)&self->unkF0;
-        uint64_t cap3 = self->unk100;
-        if (newSize3 >= self->unkF8) {
+        void** arr3 = (void**)&self->fileHandles;
+        uint64_t cap3 = self->fileHandleCapacity;
+        if (newSize3 >= self->FileHandles) {
             if (newSize3 >= cap3) {
                 GArrayDataBase_Reserve_8_eb4f0(arr3, arr3, newSize3 + (newSize3 >> 2));
             }
@@ -403,16 +403,16 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
                 GArrayDataBase_Reserve_8_eb4f0(arr3, arr3, newSize3);
             }
         }
-        self->unkF8 = newSize3;
+        self->FileHandles = newSize3;
 
-        for (uint64_t k = 0; k < self->unkF8; ++k) {
+        for (uint64_t k = 0; k < self->FileHandles; ++k) {
             uint64_t handleValue;
             ReadVal(text, handleValue);
             *((uint64_t*)(*arr3) + k) = handleValue;
         }
     }
 
-    Node_Load(self->unk108, text, version);
+    Node_Load(self->memoryItems, text, version);
 
     if (version <= 0x12) {
         int tag = 2;
@@ -420,7 +420,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
         Struct_140e5e100_mem* mem = (Struct_140e5e100_mem*)((GMemoryHeap*)heap)->vtbl->AllocAutoHeap_E((GMemoryHeap*)heap, (char*)self, 0x48, &tag);
         if (mem) {
             *(void**)mem = vtbl_1418ef390;
-            mem->unk08 = 1;
+            mem->refCount = 1;
             *(void**)mem = vtbl_141a3fa38;
             GStringLH_ctor_fd1b0(&mem->unk10);
             mem->unk18 = 0;
@@ -440,18 +440,18 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
     }
 
     if (version >= 3) {
-        Node_Load(self->unk110, text, version);
+        Node_Load(self->MemoryByStatId, text, version);
     }
     if (version >= 7) {
-        Node_Load(self->unk118, text, version);
+        Node_Load(self->Images, text, version);
     }
 
     if (version >= 0x11) {
         uint32_t imageCount;
         ReadVal(text, imageCount);
         uint64_t newSize4 = imageCount;
-        char* arr4 = (char*)&self->unk120;
-        uint64_t oldSize4 = self->unk128;
+        char* arr4 = (char*)&self->Fonts;
+        uint64_t oldSize4 = self->ImageList;
         BSTArray_Resize_5fcf0(arr4, arr4, newSize4);
         if (newSize4 > oldSize4) {
             uint64_t diff = newSize4 - oldSize4;
@@ -461,7 +461,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
         }
 
         uint32_t idx = 0;
-        if (self->unk128) {
+        if (self->ImageList) {
             uint64_t offsetIdx = 0;
             do {
                 int tag = 2;
@@ -469,7 +469,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
                 Struct_140e5e100_mem* mem = (Struct_140e5e100_mem*)((GMemoryHeap*)heap)->vtbl->AllocAutoHeap_E((GMemoryHeap*)heap, (char*)self, 0x48, &tag);
                 if (mem) {
                     *(void**)mem = vtbl_1418ef390;
-                    mem->unk08 = 1;
+                    mem->refCount = 1;
                     *(void**)mem = vtbl_141a3fab0;
                     mem->unk10 = 0;
                     GStringLH_ctor_fd1b0(&mem->unk18);
@@ -489,7 +489,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
                 }
                 *slot = (RefObj*)mem;
 
-                Struct_140e5e100_elem* elem = (Struct_140e5e100_elem*)((Struct_140e5e100_arr4_el*)(*(uint64_t*)arr4))[offsetIdx].unk00;
+                Struct_140e5e100_elem* elem = (Struct_140e5e100_elem*)((Struct_140e5e100_arr4_el*)(*(uint64_t*)arr4))[offsetIdx].fontRecord;
                 uint32_t fontIndex;
                 ReadVal(text, fontIndex);
                 elem->fontIndex = fontIndex;
@@ -501,7 +501,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
                     do {
                         int8_t nameChar;
                         ReadVal(text, nameChar);
-                        GString_AppendChar((unsigned long long*)&elem->unk18, (unsigned int)(int)nameChar);
+                        GString_AppendChar((unsigned long long*)&elem->name, (unsigned int)(int)nameChar);
                         --cnt;
                     } while (cnt);
                 }
@@ -513,7 +513,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
                     do {
                         int8_t character;
                         ReadVal(text, character);
-                        GString_AppendChar((unsigned long long*)&elem->unk20, (unsigned int)(int)character);
+                        GString_AppendChar((unsigned long long*)&elem->fontName, (unsigned int)(int)character);
                         --cnt;
                     } while (cnt);
                 }
@@ -524,7 +524,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
 
                 uint8_t wasEmbedded;
                 ReadVal(text, wasEmbedded);
-                elem->unk2C = (wasEmbedded != 0);
+                elem->isEmbedded = (wasEmbedded != 0);
 
                 uint32_t firstStatistic;
                 ReadVal(text, firstStatistic);
@@ -547,11 +547,11 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
                 elem->fifthStatistic = fifthStatistic;
 
                 offsetIdx = ++idx;
-            } while ((uint64_t)idx < self->unk128);
+            } while ((uint64_t)idx < self->ImageList);
         }
     }
 
     if (version < 8) {
-        sub_140e5d1d0(self->unk138, text, version);
+        sub_140e5d1d0(self->memFragReport, text, version);
     }
 }

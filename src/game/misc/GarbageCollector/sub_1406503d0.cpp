@@ -10,11 +10,11 @@ namespace {
 struct Struct_1406503d0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x18];          // 08
-    void* unk20;                        // 20
+    void* forms;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int formCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    void* unk38;  // 38
+    void* handles;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
     unsigned int count;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
@@ -23,7 +23,7 @@ struct Struct_1406503d0_self {
     unsigned char unk80[0x18];          // 80
     unsigned char unk98[0x18];          // 98
     unsigned char unkB0[0x18];          // B0
-    unsigned char unkC8[0x1];           // C8 only its address is used: extent unknown
+    unsigned char navMeshes[0x1];           // C8 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406503d0_self) == 0xD0, "Struct_1406503d0_self layout");
 }
@@ -45,7 +45,7 @@ extern "C" void BSTArray_Clear_50110(void* p);  // 140650110
 extern "C" void sub_1406503d0(Struct_1406503d0_self* self /* src: GUESS (medium) */) {
     unsigned count = self->count;  // src: GUESS (medium)
     if (count) {
-        int* entry = (int*)self->unk38;  // src: GUESS (medium)
+        int* entry = (int*)self->handles;  // src: GUESS (medium)
         int* entryEnd = entry + count;  // src: GUESS (medium)
         if (entry != entryEnd) {
             do {
@@ -55,9 +55,9 @@ extern "C" void sub_1406503d0(Struct_1406503d0_self* self /* src: GUESS (medium)
             } while (entry != entryEnd);
         }
     }
-    unsigned count2 = self->unk30;  // src: GUESS (medium)
+    unsigned count2 = self->formCount;  // src: GUESS (medium)
     if (count2) {
-        char** item = (char**)self->unk20;  // src: GUESS (medium)
+        char** item = (char**)self->forms;  // src: GUESS (medium)
         char** itemEnd = item + count2;  // src: GUESS (medium)
         if (item != itemEnd) {
             do {
@@ -65,12 +65,12 @@ extern "C" void sub_1406503d0(Struct_1406503d0_self* self /* src: GUESS (medium)
                 ++item;
             } while (item != itemEnd);
         }
-        count2 = self->unk30;
+        count2 = self->formCount;
     }
     char** begin = 0;  // src: GUESS (medium)
     char** end = 0;  // src: GUESS (medium)
     if (count2) {
-        begin = (char**)self->unk20;
+        begin = (char**)self->forms;
         end = begin + count2;
     }
     // release each non-null element of the +0x20 array
@@ -78,27 +78,27 @@ extern "C" void sub_1406503d0(Struct_1406503d0_self* self /* src: GUESS (medium)
         char* obj = *begin;  // src: GUESS (medium)
         if (obj) ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
-    if (self->unk20) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk20);
-        self->unk30 = 0;
+    if (self->forms) {
+        BSTArrayHeapAllocator_Deallocate(&self->forms);
+        self->formCount = 0;
     }
-    BSTArray_NiPointer_NavMesh_dtor(&self->unkC8);
+    BSTArray_NiPointer_NavMesh_dtor(&self->navMeshes);
     GarbageCollector_ClearRefCountedArray(&self->unkB0);
     BSTSmartPointerArray_dtor_50300(&self->unk98);
     BSTArray_dtor_038f0(&self->unk80);
     GarbageCollector_ReleaseRefCountedEntries(&self->unk68);
     BSTSmartPointerArray_dtor_22980(&self->unk50);
-    if (self->unk38) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk38);
+    if (self->handles) {
+        BSTArrayHeapAllocator_Deallocate(&self->handles);
         self->count = 0;
     }
     BSTArrayBase_dtor_e0ca0(&self->count);
-    BSTArrayHeapAllocator_dtor(&self->unk38);
-    if (self->unk20) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk20);
-        self->unk30 = 0;
+    BSTArrayHeapAllocator_dtor(&self->handles);
+    if (self->forms) {
+        BSTArrayHeapAllocator_Deallocate(&self->forms);
+        self->formCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk30);
-    BSTArrayHeapAllocator_dtor(&self->unk20);
+    BSTArrayBase_dtor_e0ca0(&self->formCount);
+    BSTArrayHeapAllocator_dtor(&self->forms);
     BSTArray_Clear_50110(&self->unk08);
 }

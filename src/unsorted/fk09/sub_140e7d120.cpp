@@ -7,9 +7,9 @@ namespace {
 // Struct_140e7d120_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e7d120_p {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* owner;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -47,10 +47,10 @@ extern "C" char vtbl_141a405e8[];
 extern "C" void* sub_140e7d120(void* self, Opaque_140e7d120_a2* owner /* src: GUESS (low) */) {
     Struct_140e7d120_p* p = (Struct_140e7d120_p*)self;
     p->unk00 = vtbl_1418ef390;
-    p->unk08 = 1;
+    p->refCount = 1;
     _ReadWriteBarrier();
     p->unk00 = vtbl_141a405e8;
-    p->unk10 = owner;
+    p->owner = owner;
     p->unk18 = owner;
     p->unk20 = 0;
     p->unk28 = 0;

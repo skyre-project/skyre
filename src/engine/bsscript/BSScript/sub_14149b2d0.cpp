@@ -28,7 +28,7 @@ namespace {
 // Struct_14149b2d0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149b2d0_candidate {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149b2d0_candidate) == 0x18, "Struct_14149b2d0_candidate layout");
 }
@@ -61,10 +61,10 @@ struct Opaque_14149b2d0_unused;
 namespace {
 // Struct_14149b2d0_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149b2d0_freeNode {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
     unsigned int unk0C;                 // 0C
-    Struct_14149b2d0_freeNode* unk10;   // 10
+    Struct_14149b2d0_freeNode* next;   // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149b2d0_freeNode) == 0x18, "Struct_14149b2d0_freeNode layout");
 }
@@ -82,10 +82,10 @@ static_assert(sizeof(Struct_14149b2d0_val) == 0x10, "Struct_14149b2d0_val layout
 namespace {
 // Struct_14149b2d0_homeBucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149b2d0_homeBucket {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned char unk04[0x8];           // 04
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149b2d0_homeBucket) == 0x18, "Struct_14149b2d0_homeBucket layout");
 }
@@ -106,15 +106,15 @@ extern "C" bool sub_14149b2d0(clib::BSTScatterTableBody* table /* src: GUESS (me
     }
     unsigned bucketMask = table->capacity - 1;  // src: GUESS (high) capacity - 1
     Struct_14149b2d0_homeBucket* homeBucket = (Struct_14149b2d0_homeBucket*)&((Struct_Holder_cap_el*)buckets)[(unsigned long long)(keyHashWide & bucketMask)];  // src: GUESS (high)
-    if (homeBucket->unk10) {
+    if (homeBucket->next) {
         Struct_14149b2d0_freeNode* node = (Struct_14149b2d0_freeNode*)homeBucket;  // src: GUESS (medium) chain walk for existing key
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 *(unsigned long long*)((Struct_14149b2d0_node*)node)->unk04 = val->unk00;
                 node->unk0C = val->unk08;
                 return true;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)table->sentinel);
         unsigned freeCount = table->free;  // src: GUESS (high) free node count
         Struct_14149b2d0_freeNode* freeNode = 0;  // src: GUESS (medium) free slot found by scan
@@ -125,20 +125,20 @@ extern "C" bool sub_14149b2d0(clib::BSTScatterTableBody* table /* src: GUESS (me
             freeCursor = bucketMask & (freeCursor - 1);
             table->good = freeCursor;
             candidate = (Struct_14149b2d0_candidate*)&((Struct_Holder_cap_el*)buckets)[(unsigned long long)freeCursor];
-            if (candidate->unk10) candidate = (Struct_14149b2d0_candidate*)freeNode;
+            if (candidate->next) candidate = (Struct_14149b2d0_candidate*)freeNode;
             freeNode = (Struct_14149b2d0_freeNode*)candidate;
         } while (!candidate);
         table->free = freeCount - 1;
         unsigned occupantHash;  // src: GUESS (medium) hash of occupant key
-        BSCRC32_CRC_4Bytes(&occupantHash, homeBucket->unk00);
+        BSCRC32_CRC_4Bytes(&occupantHash, homeBucket->key);
         Struct_14149b2d0_occupantHead* occupantHead = (Struct_14149b2d0_occupantHead*)&((Struct_Holder_cap_el*)buckets)[(unsigned long long)((table->capacity - 1) & occupantHash)];  // src: GUESS (medium) head of occupant's chain
         if ((char*)homeBucket == (char*)occupantHead) {
-            char* nextNode = (char*)homeBucket->unk10;  // src: GUESS (medium) saved chain link
-            freeNode->unk00 = *key;
+            char* nextNode = (char*)homeBucket->next;  // src: GUESS (medium) saved chain link
+            freeNode->key = *key;
             *(unsigned long long*)((Struct_14149b2d0_node*)freeNode)->unk04 = val->unk00;
             freeNode->unk0C = val->unk08;
-            *(char**)&freeNode->unk10 = nextNode;
-            homeBucket->unk10 = freeNode;
+            *(char**)&freeNode->next = nextNode;
+            homeBucket->next = freeNode;
         } else {
             Struct_14149b2d0_walk* walk = (Struct_14149b2d0_walk*)occupantHead->freeNode;  // src: GUESS (medium) walk to predecessor of home
             while ((char*)walk != (char*)homeBucket) {
@@ -146,20 +146,20 @@ extern "C" bool sub_14149b2d0(clib::BSTScatterTableBody* table /* src: GUESS (me
                 walk = (Struct_14149b2d0_walk*)walk->next;
             }
             *(__m128i*)freeNode = *(__m128i*)homeBucket;  // move occupant out to free node
-            *(unsigned long long*)&freeNode->unk10 = (unsigned long long)homeBucket->unk10;
+            *(unsigned long long*)&freeNode->next = (unsigned long long)homeBucket->next;
             occupantHead->freeNode = (char*)freeNode;
             char* endSentinel = (char*)table->sentinel;  // src: GUESS (high) end sentinel
-            homeBucket->unk00 = *key;
+            homeBucket->key = *key;
             (*(unsigned long long*)&homeBucket->unk04) = val->unk00;
             homeBucket->unk0C = val->unk08;
-            homeBucket->unk10 = endSentinel;
+            homeBucket->next = endSentinel;
         }
     } else {
         char* endSentinel = (char*)table->sentinel;  // src: GUESS (high) end sentinel
-        homeBucket->unk00 = *key;
+        homeBucket->key = *key;
         (*(unsigned long long*)&homeBucket->unk04) = val->unk00;
         homeBucket->unk0C = val->unk08;
-        homeBucket->unk10 = endSentinel;
+        homeBucket->next = endSentinel;
         --table->free;
     }
     return true;

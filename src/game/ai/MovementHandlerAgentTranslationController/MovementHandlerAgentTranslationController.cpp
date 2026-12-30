@@ -17,7 +17,7 @@
 namespace {
 // Struct_141221370_handler_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141221370_handler_b {
-    char* unk00;  // 00
+    char* movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -25,8 +25,8 @@ namespace {
 // Struct_141221370_handler_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141221370_handler_2 {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    int unk20;                          // 20
+    char* controller;                        // 18  src: GUESS (medium)
+    int mode;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141221370_handler_2) == 0x28, "Struct_141221370_handler_2 layout");
@@ -48,10 +48,10 @@ static_assert(sizeof(Struct_141221370_handler) == 0x28, "Struct_141221370_handle
 namespace {
 // Struct_141221370_outPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141221370_outPtr {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float rotationX;                        // 00  src: GUESS (medium)
+    float rotationY;                        // 04  src: GUESS (medium)
+    float rotationZ;                        // 08  src: GUESS (medium)
+    float speed;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141221370_outPtr) == 0x10, "Struct_141221370_outPtr layout");
 }
@@ -60,22 +60,22 @@ namespace {
 // Struct_141221370_params: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141221370_params {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
-    float unk4C;                        // 4C
+    float desiredAngleX;                        // 40  src: GUESS (medium)
+    float desiredAngleY;                        // 44  src: GUESS (medium)
+    float desiredAngleZ;                        // 48  src: GUESS (medium)
+    float desiredSpeed;                        // 4C  src: GUESS (medium)
     unsigned char _pad_50[0xC];
-    unsigned char unk5C;  // 5C
+    unsigned char hasDistanceLimit;  // 5C  src: GUESS (low)
     unsigned char _pad_5D[0x3];
     float limitA;                        // 60  src: GUESS (low)
     float limitB;                        // 64  src: GUESS (low)
-    unsigned char unk68;                // 68
+    unsigned char canFullyStop;                // 68  src: GUESS (low)
     unsigned char _pad_69[0x3];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float deltaTime;                        // 6C  src: GUESS (medium)
+    float acceleration;                        // 70  src: GUESS (medium)
+    float deceleration;                        // 74  src: GUESS (medium)
     unsigned char _pad_78[0x4];
-    float unk7C;  // 7C
+    float rotationRate;  // 7C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141221370_params) == 0x80, "Struct_141221370_params layout");
 }
@@ -174,8 +174,8 @@ void MovementHandlerAgentTranslationController::ReleaseController() {
 char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_141221370* paramsOut /* src: GUESS (high) */) {
     SKD_FN(141221370);
     MovementHandlerAgentTranslationController* handler /* src: GUESS (high) */ = this;
-    IMovementState* agent = (IMovementState*)((Struct_141221370_handler_b*)handler)[-1].unk00;  // src: GUESS (medium)
-    if ((((Struct_141221370_handler_2*)handler)->unk20) == 1)
+    IMovementState* agent = (IMovementState*)((Struct_141221370_handler_b*)handler)[-1].movementState;  // src: GUESS (medium)
+    if ((((Struct_141221370_handler_2*)handler)->mode) == 1)
         ::IMovementState_CanStrafe(agent);
 
     float agentPos[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (low)
@@ -185,7 +185,7 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
     float curSpeed;  // src: GUESS (medium)
     {
         bool viaIface = false;  // src: GUESS (medium)
-        char* ifaceOwner = (((Struct_141221370_handler_2*)handler)->unk18);  // src: GUESS (medium)
+        char* ifaceOwner = (((Struct_141221370_handler_2*)handler)->controller);  // src: GUESS (medium)
         if (ifaceOwner) {
             char* ifaceObj = ((char* (*)(char*, void*))(*(const MovementControllerAI_vtbl**)ifaceOwner)->GetInterface_3)(ifaceOwner, IMovementQueryDeltas_TypeString);  // src: GUESS (medium)
             if (ifaceObj) {
@@ -207,22 +207,22 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
     agentPos[0] = 0.0f;
     Struct_141221370_params* params = (Struct_141221370_params*)paramsOut->unk00;  // src: GUESS (high)
     float desired[4];  // src: GUESS (medium)
-    desired[0] = params->unk40;
-    desired[1] = params->unk44 - agentPos[1];
-    desired[2] = params->unk48 - agentPos[2];
-    desired[3] = params->unk4C;
+    desired[0] = params->desiredAngleX;
+    desired[1] = params->desiredAngleY - agentPos[1];
+    desired[2] = params->desiredAngleZ - agentPos[2];
+    desired[3] = params->desiredSpeed;
 
-    if (params->unk5C) {
+    if (params->hasDistanceLimit) {
         float limitA = params->limitA;  // src: GUESS (low)
         if (!(limitA > 0.0f)) {
             desired[3] = 0.0f;
         } else {
             float limitB = params->limitB;  // src: GUESS (low)
-            if (!params->unk68)
+            if (!params->canFullyStop)
                 limitB = (limitB > 5.0f) ? limitB : 5.0f;
             int outInt = 0;  // src: GUESS (low)
             float outFloat = desired[3];  // src: GUESS (low)
-            MovementUtils_ComputeSpeedForDistanceAndTargetSpeed(params->unk70, params->unk74, desired[3], limitB, limitA, (float*)&outInt, &outFloat);
+            MovementUtils_ComputeSpeedForDistanceAndTargetSpeed(params->acceleration, params->deceleration, desired[3], limitB, limitA, (float*)&outInt, &outFloat);
             float vCur = desired[3];  // src: GUESS (low)
             if (vCur > limitB) {
                 if (vCur > outFloat)
@@ -250,7 +250,7 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
     if (((unsigned char (*)(char*, int*))(*(IMovementState_vtbl**)(agent))->DoGetCurrentMaxSpeeds)((char*)agent, queryBuf))
         targetSpeed = sub_14120ea80(dirT, desiredSpeed, (long long)queryBuf);
 
-    int mode = (((Struct_141221370_handler_2*)handler)->unk20);  // src: GUESS (high)
+    int mode = (((Struct_141221370_handler_2*)handler)->mode);  // src: GUESS (high)
     if (mode == 0) {
         desired[3] = targetSpeed;
         float altVec[4] = {ifaceVec[0], ifaceVec[1], ifaceVec[2], curSpeed};  // src: GUESS (low)
@@ -294,11 +294,11 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
         outVec[1] = desired[1];
         outVec[2] = desired[2];
         outVec[3] = desired[3];
-        MovementUtils_DampenMovementVector_0fa60((long long)altVec, (long long)desired, params->unk70, params->unk74, params->unk7C,
-                                                 params->unk6C, (long long)outVec);
+        MovementUtils_DampenMovementVector_0fa60((long long)altVec, (long long)desired, params->acceleration, params->deceleration, params->rotationRate,
+                                                 params->deltaTime, (long long)outVec);
         {
             float* outRaw = (float*)paramsOut->unk08;  // src: GUESS (medium)
-            float k = params->unk6C;  // src: GUESS (low)
+            float k = params->deltaTime;  // src: GUESS (low)
             float newZ = outVec[2] - k * outRaw[6];  // src: GUESS (low)
             float newY = outVec[1] - k * outRaw[5];  // src: GUESS (low)
             outVec[0] = outVec[0] - k * outRaw[4];
@@ -307,7 +307,7 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
         }
         bool outFast = outVec[3] >= 5.0f;  // src: GUESS (medium)
         IMovementMessageInterface* postTarget = 0;  // src: GUESS (medium)
-        char* ifaceOwner2 = (((Struct_141221370_handler_2*)handler)->unk18);  // src: GUESS (medium)
+        char* ifaceOwner2 = (((Struct_141221370_handler_2*)handler)->controller);  // src: GUESS (medium)
         if (ifaceOwner2)
             postTarget = (IMovementMessageInterface*)((char* (*)(char*, void*))(*(const MovementControllerAI_vtbl**)ifaceOwner2)->GetInterface_3)(ifaceOwner2, IMovementMessageInterface_TypeString);
         if (postFlag) {
@@ -339,13 +339,13 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
     } else if ((unsigned)(mode - 1) <= 1) {
         if (((unsigned char (*)(char*))(*(IMovementState_vtbl**)(agent))->DoGetUseVelocityObstacles)((char*)agent))
             targetSpeed = desired[3];
-        float speedClamp = (params->unk6C * params->unk70) + curSpeed;  // src: GUESS (low)
+        float speedClamp = (params->deltaTime * params->acceleration) + curSpeed;  // src: GUESS (low)
         if (!(targetSpeed > speedClamp)) {
-            float lowerBound = curSpeed - (params->unk6C * params->unk74);  // src: GUESS (low)
+            float lowerBound = curSpeed - (params->deltaTime * params->deceleration);  // src: GUESS (low)
             speedClamp = (lowerBound > targetSpeed) ? lowerBound : targetSpeed;
         }
         float headingRef = 0.0f;  // src: GUESS (low)
-        if ((((Struct_141221370_handler_2*)handler)->unk20) == 1) {
+        if ((((Struct_141221370_handler_2*)handler)->mode) == 1) {
             float thresholdScale = fBackPedalAngle_Pathfinding;  // src: GUESS (low)
             float yawRaw = desired[2];  // src: GUESS (low)
             if (yawRaw > 3.1415927f) {
@@ -356,18 +356,18 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
             if (fabsf(yawRaw) > thresholdScale * 0.017453292f)
                 headingRef = 3.1415927f;
         }
-        outVec[0] = params->unk40;
+        outVec[0] = params->desiredAngleX;
         outVec[1] = 0.0f;
         outVec[2] = headingRef;
         outVec[3] = speedClamp;
     }
 
     Struct_141221370_outPtr* outPtr = (Struct_141221370_outPtr*)paramsOut->unk08;  // src: GUESS (high)
-    outPtr->unk0C = outVec[3];
+    outPtr->speed = outVec[3];
     outPtr = (Struct_141221370_outPtr*)paramsOut->unk08;
-    outPtr->unk00 = outVec[0];
-    outPtr->unk04 = outVec[1];
-    outPtr->unk08 = outVec[2];
+    outPtr->rotationX = outVec[0];
+    outPtr->rotationY = outVec[1];
+    outPtr->rotationZ = outVec[2];
     return (char*)outPtr;  // src: GUESS (low)
 }
 

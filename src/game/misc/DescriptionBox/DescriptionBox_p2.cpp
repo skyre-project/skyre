@@ -14,7 +14,7 @@ namespace {
 // Struct_1415eaa20_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415eaa20_parent {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char tags[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415eaa20_parent) == 0x60, "Struct_1415eaa20_parent layout");
 }
@@ -23,9 +23,9 @@ namespace {
 // Struct_1415eaa20_line: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415eaa20_line {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float top;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    float unk10;  // 10
+    float bottom;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1415eaa20_line) == 0x18, "Struct_1415eaa20_line layout");
@@ -34,8 +34,8 @@ namespace {
 // Struct_1415eaa20_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415eaa20_vec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* itemsEnd;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415eaa20_vec) == 0x18, "Struct_1415eaa20_vec layout");
 }
@@ -44,11 +44,11 @@ namespace {
 struct Struct_1415eaa20_tf {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* childrenBegin;                        // 38  src: GUESS (low) (field of TagField)
+    void* childrenEnd;                        // 40  src: GUESS (low) (field of TagField)
     unsigned char _pad_48[0x10];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* tagsBegin;                        // 58  src: GUESS (medium)
+    void* tagsEnd;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415eaa20_tf) == 0x68, "Struct_1415eaa20_tf layout");
 }
@@ -205,7 +205,7 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
         float total = 0.0f;
         for (long long k = (F_(char*, md, 0x60) - F_(char*, md, 0x58)) / 0x58, i = 0; k; --k, ++i) {
             Struct_1415eaa20_line* line = (Struct_1415eaa20_line*)(F_(char*, md, 0x58) + i * 0x58);
-            total += (line->unk10 - line->unk08) + 40.0f;
+            total += (line->bottom - line->top) + 40.0f;
         }
         this->unkCC = total;
         Rect rc;
@@ -257,26 +257,26 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
         }
         Struct_1415eaa20_tf* tf = (Struct_1415eaa20_tf*)this->unkA0;
         if (Is(tf, vtbl_141b59a38)) {
-            for (u64 i = 0; i < (u64)(((char**)tf->unk60 - (char**)tf->unk58)); ++i) {
-                char* child = ((char**)tf->unk58)[i];
+            for (u64 i = 0; i < (u64)(((char**)tf->tagsEnd - (char**)tf->tagsBegin)); ++i) {
+                char* child = ((char**)tf->tagsBegin)[i];
                 if (Is(tf, vtbl_141b59a38)) {
-                    char** e = (char**)tf->unk40;
-                    char** it = (char**)tf->unk38;
+                    char** e = (char**)tf->childrenEnd;
+                    char** it = (char**)tf->childrenBegin;
                     if (it != e) {
                         for (; it != e; ++it)
                             if (*it == child) break;
                         if (it != e) {
                             crt_memmove(it, it + 1, (char*)e - (char*)(it + 1));
-                            *(char***)&tf->unk40 -= 1;
+                            *(char***)&tf->childrenEnd -= 1;
                             VF(child, 0x48, void(char*, int))(child, 0);
                         }
                     }
                 } else {
                     VF(tf, 0x68, void(char*, char*))((char*)tf, child);
                 }
-                if (char* o = ((char**)tf->unk58)[i]) VF(o, 0, void(char*, int))(o, 1);
+                if (char* o = ((char**)tf->tagsBegin)[i]) VF(o, 0, void(char*, int))(o, 1);
             }
-            tf->unk60 = tf->unk58;
+            tf->tagsEnd = tf->tagsBegin;
         } else {
             VF(tf, 8, void(char*))((char*)tf);
         }
@@ -317,12 +317,12 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
                 font->unkA8 = 60.0f;
             }
             tag->SetText(txt);
-            Struct_1415eaa20_vec* vec = (Struct_1415eaa20_vec*)((Struct_1415eaa20_parent*)parent)->unk58;
-            if ((char*)vec->unk10 != (char*)vec->unk08) {
-                *(char**)vec->unk08 = (char*)tag;
-                *(char**)&vec->unk08 += 8;
+            Struct_1415eaa20_vec* vec = (Struct_1415eaa20_vec*)((Struct_1415eaa20_parent*)parent)->tags;
+            if ((char*)vec->capacityEnd != (char*)vec->itemsEnd) {
+                *(char**)vec->itemsEnd = (char*)tag;
+                *(char**)&vec->itemsEnd += 8;
             } else {
-                std_vector_EmplaceReallocate_391c0(vec, vec->unk08, &held);
+                std_vector_EmplaceReallocate_391c0(vec, vec->itemsEnd, &held);
             }
         }
         {

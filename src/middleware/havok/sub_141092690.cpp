@@ -19,20 +19,20 @@ namespace {
 // Struct_141092690_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141092690_dst {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x12];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char frameAxisXOfA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisYOfA[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisZOfA[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pivotA[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char frameAxisXOfB[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisYOfB[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisZOfB[0x10];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pivotB[0x12];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkB2;                // B2
     unsigned char _pad_B3[0x19];
     float unkCC;  // CC
     unsigned char _pad_D0[0x10];
-    float unkE0;                        // E0
-    float unkE4;                        // E4
+    float firstLinearLimit;                        // E0  src: GUESS (low)
+    float secondLinearLimit;                        // E4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141092690_dst) == 0xE8, "Struct_141092690_dst layout");
 }
@@ -41,22 +41,22 @@ namespace {
 // Struct_141092690_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141092690_src {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x12];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char frameAxisXOfA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisYOfA[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisZOfA[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pivotA[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char frameAxisXOfB[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisYOfB[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char frameAxisZOfB[0x10];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pivotB[0x12];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkB2;                // B2
     unsigned char _pad_B3[0xD];
     void* shape;  // C0  src: GUESS (low)
     unsigned char _pad_C8[0x4];
     float unkCC;  // CC
     unsigned char _pad_D0[0x10];
-    float unkE0;                        // E0
-    float unkE4;                        // E4
+    float firstLinearLimit;                        // E0  src: GUESS (low)
+    float secondLinearLimit;                        // E4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141092690_src) == 0xE8, "Struct_141092690_src layout");
 }
@@ -120,26 +120,26 @@ extern "C" void sub_141092690(hkPrismaticConstraintCinfo* cinfoIn /* src: GUESS 
         dst = (Struct_141092690_dst*)(new HkAllocObj());
     }
 
-    *(__m128*)dst->unk30 = *(__m128*)src->unk30;
-    *(__m128*)dst->unk40 = *(__m128*)src->unk40;
-    *(__m128*)dst->unk50 = *(__m128*)src->unk50;
-    *(__m128*)dst->unk60 = *(__m128*)src->unk60;
-    *(__m128*)dst->unk70 = *(__m128*)src->unk70;
-    *(__m128*)dst->unk80 = *(__m128*)src->unk80;
-    *(__m128*)dst->unk90 = *(__m128*)src->unk90;
-    *(__m128*)dst->unkA0 = *(__m128*)src->unkA0;
-    dst->unkE4 = src->unkE4;
-    dst->unkE0 = src->unkE0;
+    *(__m128*)dst->frameAxisXOfA = *(__m128*)src->frameAxisXOfA;
+    *(__m128*)dst->frameAxisYOfA = *(__m128*)src->frameAxisYOfA;
+    *(__m128*)dst->frameAxisZOfA = *(__m128*)src->frameAxisZOfA;
+    *(__m128*)dst->pivotA = *(__m128*)src->pivotA;
+    *(__m128*)dst->frameAxisXOfB = *(__m128*)src->frameAxisXOfB;
+    *(__m128*)dst->frameAxisYOfB = *(__m128*)src->frameAxisYOfB;
+    *(__m128*)dst->frameAxisZOfB = *(__m128*)src->frameAxisZOfB;
+    *(__m128*)dst->pivotB = *(__m128*)src->pivotB;
+    dst->secondLinearLimit = src->secondLinearLimit;
+    dst->firstLinearLimit = src->firstLinearLimit;
     dst->unkCC = src->unkCC;
 
     float scale = cloneOpts->scale;
     if (scale != kFloat_1_copy10) {
         __m128 vScale = _mm_set_ss(scale);
         __m128 vShuf = _mm_shuffle_ps(vScale, vScale, 0);
-        *(__m128*)dst->unk60 = _mm_mul_ps(vShuf, *(__m128*)dst->unk60);
-        *(__m128*)dst->unkA0 = _mm_mul_ps(vShuf, *(__m128*)dst->unkA0);
-        dst->unkE0 = scale * dst->unkE0;
-        dst->unkE4 = scale * dst->unkE4;
+        *(__m128*)dst->pivotA = _mm_mul_ps(vShuf, *(__m128*)dst->pivotA);
+        *(__m128*)dst->pivotB = _mm_mul_ps(vShuf, *(__m128*)dst->pivotB);
+        dst->firstLinearLimit = scale * dst->firstLinearLimit;
+        dst->secondLinearLimit = scale * dst->secondLinearLimit;
     }
 
     void* shape = src->shape;

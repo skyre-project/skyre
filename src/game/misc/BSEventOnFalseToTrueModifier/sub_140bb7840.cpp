@@ -6,36 +6,36 @@ namespace {
 // Struct_140bb7840_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb7840_self {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int memSizeAndFlags;                          // 08  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long variableBindingSet;                    // 10  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
+    long long cachedBindables;                    // 18  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
     int unk20;                          // 20
     int unk24;                          // 24
-    unsigned char unk28;                // 28
+    unsigned char areBindablesCached;                // 28  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
     unsigned char _pad_29[0x7];
-    long long unk30;                    // 30
-    unsigned char unk38[0x8];           // 38
-    unsigned short unk40;               // 40
-    unsigned char unk42;                // 42
+    long long userData;                    // 30  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
+    unsigned char name[0x8];           // 38  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
+    unsigned short id;               // 40  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
+    unsigned char cloneState;                // 42  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
     unsigned char _pad_43[0x5];
-    unsigned char unk48;  // 48
+    unsigned char enable;  // 48  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
     unsigned char _pad_49[0x7];
-    unsigned short unk50;  // 50
+    unsigned short isFirstEventEnabled;  // 50  src: GUESS (low)
     unsigned char _pad_52[0x6];
-    int unk58;  // 58
+    int firstEventId;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    long long unk60;                    // 60
-    unsigned short unk68;               // 68
+    long long firstEventPayload;                    // 60  src: GUESS (medium)
+    unsigned short isSecondEventEnabled;               // 68  src: GUESS (low)
     unsigned char _pad_6A[0x6];
-    int unk70;  // 70
+    int secondEventId;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
-    long long unk78;                    // 78
-    unsigned short unk80;               // 80
+    long long secondEventPayload;                    // 78  src: GUESS (medium)
+    unsigned short isThirdEventEnabled;               // 80  src: GUESS (low)
     unsigned char _pad_82[0x6];
-    int unk88;  // 88
+    int thirdEventId;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
-    long long unk90;                    // 90
+    long long thirdEventPayload;                    // 90  src: GUESS (medium)
     unsigned short unk98;               // 98
     unsigned char unk9A;                // 9A
     unsigned char _pad_9B[0x5];
@@ -48,31 +48,31 @@ extern "C" char DAT_141a04380[];
 
 extern "C" __int64 sub_140bb7840(__int64 thisPtr /* src: GUESS (medium) */) {
     Struct_140bb7840_self* self = (Struct_140bb7840_self*)thisPtr;  // src: GUESS (low)
-    self->unk08 = 0x1ffff;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->memSizeAndFlags = 0x1ffff;
+    self->variableBindingSet = 0;
+    self->cachedBindables = 0;
     self->unk20 = 0;
     self->unk24 = 0x80000000;
-    self->unk28 = 0;
+    self->areBindablesCached = 0;
     // base-class vtable is installed first; it is overwritten by the derived vtable below
     self->unk00 = hkbNode_vftable;
-    self->unk30 = 0;
-    hkStringPtr_ctor_a76c0(&self->unk38);
-    self->unk40 = 0xFFFF;
-    self->unk42 = 0;
-    self->unk48 = 1;
+    self->userData = 0;
+    hkStringPtr_ctor_a76c0(&self->name);
+    self->id = 0xFFFF;
+    self->cloneState = 0;
+    self->enable = 1;
     self->unk00 = BSEventOnFalseToTrueModifier_vftable;
-    self->unk50 = 0;
-    self->unk58 = -1;
-    self->unk60 = 0;
-    self->unk68 = 0;
-    self->unk70 = -1;
-    self->unk78 = 0;
-    self->unk80 = 0;
-    self->unk88 = -1;
-    self->unk90 = 0;
+    self->isFirstEventEnabled = 0;
+    self->firstEventId = -1;
+    self->firstEventPayload = 0;
+    self->isSecondEventEnabled = 0;
+    self->secondEventId = -1;
+    self->secondEventPayload = 0;
+    self->isThirdEventEnabled = 0;
+    self->thirdEventId = -1;
+    self->thirdEventPayload = 0;
     // set bit 1 in the qword at +0x30 (flag word)
-    *(unsigned long long*)&self->unk30 |= 2ULL;
+    *(unsigned long long*)&self->userData |= 2ULL;
     self->unk98 = 0;
     self->unk9A = 0;
     return thisPtr;  // src: GUESS (low)

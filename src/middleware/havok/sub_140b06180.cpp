@@ -9,9 +9,9 @@ namespace {
 // Struct_140b06180_context: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b06180_context {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* world;  // 38  src: GUESS (low) (field of hkbContext)
     unsigned char _pad_40[0x48];
-    void* unk88;  // 88
+    void* worldFromModel;  // 88  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140b06180_pOut_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b06180_pOut_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char rotation[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -28,9 +28,9 @@ namespace {
 struct Struct_140b06180_self {
     unsigned char _pad_0[0x50];
     unsigned int subV;                 // 50  src: GUESS (low)
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    unsigned int velocityY;                 // 54  src: GUESS (low)
+    unsigned int velocityZ;                 // 58  src: GUESS (low)
+    unsigned int velocityW;                 // 5C  src: GUESS (medium)
     unsigned int controlData_verticalGain;                 // 60
     unsigned int controlData_horizontalCatchUpGain;                 // 64
     unsigned int controlData_maxVerticalSeparation;                 // 68
@@ -57,10 +57,10 @@ struct Struct_140b06180_pOut {
     unsigned char _pad_0[0x14];
     short off;  // 14  src: GUESS (low)
     unsigned char _pad_16[0xBC];
-    short unkD2;                        // D2
-    short unkD4;                        // D4
+    short characterControlCount;                        // D2  src: GUESS (low)
+    short characterControlOffset;                        // D4  src: GUESS (low)
     unsigned char _pad_D6[0x2];
-    unsigned int unkD8;  // D8
+    unsigned int characterControlWeight;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b06180_pOut) == 0xDC, "Struct_140b06180_pOut layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140b06180_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b06180_ctx {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* world;  // 38  src: GUESS (low) (field of hkbContext)
 };
 static_assert(sizeof(Struct_140b06180_ctx) == 0x40, "Struct_140b06180_ctx layout");
 }
@@ -77,10 +77,10 @@ static_assert(sizeof(Struct_140b06180_ctx) == 0x40, "Struct_140b06180_ctx layout
 namespace {
 // Struct_140b06180_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b06180_cur {
-    char* unk00;                        // 00
+    char* name;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b06180_cur) == 0x18, "Struct_140b06180_cur layout");
 }
@@ -88,10 +88,10 @@ static_assert(sizeof(Struct_140b06180_cur) == 0x18, "Struct_140b06180_cur layout
 namespace {
 // Struct_140b06180_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b06180_curEnd {
-    char* unk00;                        // 00
+    char* name;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b06180_curEnd) == 0x18, "Struct_140b06180_curEnd layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140b06180_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b06180_out {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b06180_out) == 0x8, "Struct_140b06180_out layout");
 }
@@ -109,9 +109,9 @@ namespace {
 // Struct_140b06180_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b06180_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b06180_tls) == 0x20, "Struct_140b06180_tls layout");
 }
@@ -120,9 +120,9 @@ namespace {
 // Struct_140b06180_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b06180_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b06180_tlsEnd) == 0x20, "Struct_140b06180_tlsEnd layout");
 }
@@ -177,22 +177,22 @@ __forceinline __m128 RotateInvDir(__m128 q, __m128 v) {
 
 extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* name src: FO4_PDB */, void** inOut /* name src: FO4_PDB */) {
     Struct_140b06180_tls* tls = (Struct_140b06180_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b06180_cur* cur = (Struct_140b06180_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TtCharacterControllerModifier;
+    Struct_140b06180_cur* cur = (Struct_140b06180_cur*)tls->current;
+    if ((uint64_t)cur < tls->end) {
+        cur->name = str_TtCharacterControllerModifier;
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->current = (uint64_t)&cur->next;
     }
 
     Struct_140b06180_ctx* ctx = (Struct_140b06180_ctx*)*context;
-    if (ctx->unk38 != nullptr) {
+    if (ctx->world != nullptr) {
         Struct_140b06180_out* out = (Struct_140b06180_out*)*inOut;
-        if (out->unk04 > 12) {
+        if (out->trackCount > 12) {
             __m128 zero = _mm_setzero_ps();
             *(__m128*)&self->subV = zero;
             if (self->timestep > 0.0f) {
-                void* cc = ((Struct_140b06180_context*)(*context))->unk38;
+                void* cc = ((Struct_140b06180_context*)(*context))->world;
                 self->isTouchingGround = (*(uint8_t(__fastcall**)(void*))(*(uintptr_t*)cc + 0x40))(cc);
                 __m128* velPtr = (*(__m128 * (__fastcall**)(void*))(*(uintptr_t*)cc + 0x38))(cc);
 
@@ -207,7 +207,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                             __m128 v = *(__m128*)self->initialVelocity;
                             Struct_140b06180_pOut* pOut = (Struct_140b06180_pOut*)*inOut;
                             intptr_t off = pOut->off;
-                            __m128 q = *(__m128*)&((Struct_140b06180_pOut_b*)((char*)pOut + off))->unk10[0];
+                            __m128 q = *(__m128*)&((Struct_140b06180_pOut_b*)((char*)pOut + off))->rotation[0];
                             imp = RotateDir(q, v);
                         } else {
                             imp = *(__m128*)self->initialVelocity;
@@ -221,7 +221,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                 } else {
                     Struct_140b06180_pOut* pOut = (Struct_140b06180_pOut*)*inOut;
                     intptr_t off = pOut->off;
-                    __m128* pTrans = *(__m128**)&((Struct_140b06180_context*)(*context))->unk88;
+                    __m128* pTrans = *(__m128**)&((Struct_140b06180_context*)(*context))->worldFromModel;
                     __m128 q0 = pTrans[1];
                     __m128 v0 = pTrans[0];
 
@@ -230,7 +230,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                     __m128 v1 = *(__m128*)((char*)pOut + off);
                     __m128 rot1 = RotateInvDir(q0_inv, v1);
 
-                    __m128 q1 = *(__m128*)&((Struct_140b06180_pOut_b*)((char*)pOut + off))->unk10[0];
+                    __m128 q1 = *(__m128*)&((Struct_140b06180_pOut_b*)((char*)pOut + off))->rotation[0];
                     __m128 diff = _mm_add_ps(rot1, _mm_xor_ps(rot0, kMask_AllS));
                     __m128 rot2 = RotateInvDir(q1, diff);
 
@@ -275,27 +275,27 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
             }
 
             Struct_140b06180_pOut* pOut = (Struct_140b06180_pOut*)*inOut;
-            uint32_t* dst = (uint32_t*)((char*)pOut + pOut->unkD4);
-            if (pOut->unkD2 > 0) {
+            uint32_t* dst = (uint32_t*)((char*)pOut + pOut->characterControlOffset);
+            if (pOut->characterControlCount > 0) {
                 dst[0] = self->subV;
-                dst[1] = self->unk54;
-                dst[2] = self->unk58;
-                dst[3] = self->unk5C;
+                dst[1] = self->velocityY;
+                dst[2] = self->velocityZ;
+                dst[3] = self->velocityW;
                 dst[4] = self->controlData_verticalGain;
                 dst[5] = self->controlData_horizontalCatchUpGain;
                 dst[6] = self->controlData_maxVerticalSeparation;
                 dst[7] = self->controlData_maxHorizontalSeparation;
-                pOut->unkD8 = 0x3F800000;
+                pOut->characterControlWeight = 0x3F800000;
             }
         }
     }
 
     Struct_140b06180_tlsEnd* tlsEnd = (Struct_140b06180_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b06180_curEnd* curEnd = (Struct_140b06180_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
+    Struct_140b06180_curEnd* curEnd = (Struct_140b06180_curEnd*)tlsEnd->current;
+    if ((uint64_t)curEnd < tlsEnd->end) {
+        curEnd->name = str_Et;
         uint64_t tsc = __rdtsc();
         curEnd->tsc = tsc;
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+        tlsEnd->current = (uint64_t)&curEnd->next;
     }
 }

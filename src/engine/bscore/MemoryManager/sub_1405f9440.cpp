@@ -13,7 +13,7 @@ namespace {
 // Struct_1405f9440_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f9440_list {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9440_list) == 0x50, "Struct_1405f9440_list layout");
 }
@@ -22,21 +22,21 @@ namespace {
 // Struct_1405f9440_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9440_obj {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    int requestId;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* name;                        // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int requestKind;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     int unk30;                          // 30
     int unk34;                          // 34
     void* unk38;                        // 38
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x1];  // 48 only its address is used: extent unknown
+    unsigned char modList[0x1];  // 48 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9440_obj) == 0x50, "Struct_1405f9440_obj layout");
 }
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_1405f9440_obj) == 0x50, "Struct_1405f9440_obj layout
 namespace {
 // Struct_1405f9440_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9440_record {
-    int unk00;  // 00
+    int requestId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
@@ -99,24 +99,24 @@ extern "C" void sub_1405f9440(Struct_1405f9440_list* list /* src: GUESS (medium)
     PairRef pair;  // src: GUESS (low)
     char* savedFirst;  // src: GUESS (low)
     if (req) {
-        req->unk08 = 1;
-        req->unk0C = 1;
+        req->useCount = 1;
+        req->weakCount = 1;
         req->unk00 = std_Ref_count_obj_BNETRequester_ModListRequestResponse_vftable;
-        pair.a = &req->unk10;
-        req->unk10 = record->unk00;
-        req->unk18 = 0;
+        pair.a = &req->requestId;
+        req->requestId = record->requestId;
+        req->name = 0;
         req->unk20 = 0;
-        BSString_Set_0d710(&req->unk18, name, 0);
-        obj->unk28 = kind;
+        BSString_Set_0d710(&req->name, name, 0);
+        obj->requestKind = kind;
         obj->unk38 = 0;
         obj->unk40 = 0;
-        BSTArray_ModListRecord_ctor(&obj->unk48, srcLink);
+        BSTArray_ModListRecord_ctor(&obj->modList, srcLink);
     } else {
         obj = 0;
     }
     guard.obj = (char*)obj;
-    firstRef = (char*)&obj->unk10;
-    savedFirst = (char*)&obj->unk10;
+    firstRef = (char*)&obj->requestId;
+    savedFirst = (char*)&obj->requestId;
     obj->unk30 = record->unk18;
     obj->unk34 = record->unk1C;
     if (record->defaultName)
@@ -125,10 +125,10 @@ extern "C" void sub_1405f9440(Struct_1405f9440_list* list /* src: GUESS (medium)
     pair.a = 0;
     pair.b = 0;
     if (obj) {
-        _InterlockedIncrement((volatile long*)&obj->unk08);
+        _InterlockedIncrement((volatile long*)&obj->useCount);
         firstRef = savedFirst;
     }
     pair.a = firstRef;
     pair.b = obj;
-    BNETRequester_QueueResponse(&list->unk48, &pair);
+    BNETRequester_QueueResponse(&list->responseQueue, &pair);
 }

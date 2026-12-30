@@ -10,9 +10,9 @@ namespace {
 // Struct_14115c1f0_tree: the AABB tree object; src: SHAPE (unk<offset>, known prefix only)
 struct Struct_14115c1f0_tree {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10  // src: GUESS (confidence: medium) (root/nodes handed to the query)
+    void* root;  // 10  // src: GUESS (confidence: medium) (root/nodes handed to the query); name src: GUESS (medium)
 };
-static_assert(offsetof(Struct_14115c1f0_tree, unk10) == 0x10, "Struct_14115c1f0_tree layout");
+static_assert(offsetof(Struct_14115c1f0_tree, root) == 0x10, "Struct_14115c1f0_tree layout");
 
 // Struct_14115c1f0_bundleRay: one ray of the bundle command; src: SHAPE (stride 0x30)
 struct Struct_14115c1f0_bundleRay {
@@ -28,22 +28,22 @@ static_assert(sizeof(Struct_14115c1f0_bundleRay) == 0x30, "Struct_14115c1f0_bund
 // Struct_14115c1f0_bundle: the ray bundle command; src: SHAPE (unk<offset>)
 struct Struct_14115c1f0_bundle {
     Struct_14115c1f0_bundleRay rays[4];  // 00
-    int32_t unkC0;                       // C0  index into DAT_1420d2f18
+    int32_t rayCount;                       // C0  index into DAT_1420d2f18  src: GUESS (medium)
     uint8_t unkC4;                       // C4
     unsigned char _pad_C5[0x3];
-    uint64_t unkC8[4];  // C8  one per ray
+    uint64_t hitResults[4];  // C8  one per ray  src: GUESS (medium)
     unsigned char _pad_E8[0x8];
-    uint32_t unkF0[4];  // F0  // src: GUESS (confidence: low) (per-ray result read back after the cast)
+    uint32_t hitCounts[4];  // F0  // src: GUESS (confidence: low) (per-ray result read back after the cast); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14115c1f0_bundle) == 0x100, "Struct_14115c1f0_bundle layout");
-static_assert(offsetof(Struct_14115c1f0_bundle, unkC0) == 0xC0, "Struct_14115c1f0_bundle unkC0");
-static_assert(offsetof(Struct_14115c1f0_bundle, unkC8) == 0xC8, "Struct_14115c1f0_bundle unkC8");
-static_assert(offsetof(Struct_14115c1f0_bundle, unkF0) == 0xF0, "Struct_14115c1f0_bundle unkF0");
+static_assert(offsetof(Struct_14115c1f0_bundle, rayCount) == 0xC0, "Struct_14115c1f0_bundle unkC0");
+static_assert(offsetof(Struct_14115c1f0_bundle, hitResults) == 0xC8, "Struct_14115c1f0_bundle unkC8");
+static_assert(offsetof(Struct_14115c1f0_bundle, hitCounts) == 0xF0, "Struct_14115c1f0_bundle unkF0");
 
 // Struct_14115c1f0_rayBundle: what sub_1411387a0 builds from the four from/to pairs; src: SHAPE
 struct alignas(16) Struct_14115c1f0_rayBundle {
-    __m128 unk00[6];                    // 00
-    uint32_t unk60;                     // 60
+    __m128 rayComponents[6];                    // 00  src: GUESS (low)
+    uint32_t activeRayMask;                     // 60  src: GUESS (medium)
     unsigned char _pad_64[0xC];
 };
 static_assert(sizeof(Struct_14115c1f0_rayBundle) == 0x70, "Struct_14115c1f0_rayBundle layout");
@@ -56,12 +56,12 @@ struct alignas(16) Struct_14115c1f0_ray {
     unsigned char _pad_21[0x3];
     uint32_t unk24;  // 24
     unsigned char _pad_28[0x8];
-    uint64_t unk30;  // 30
+    uint64_t hitResult;  // 30  src: GUESS (medium)
     union {
         uint64_t unk38;  // 38  set as one qword
         struct {
             uint32_t unk38Lo;           // 38
-            uint32_t unk3C;             // 3C  // src: GUESS (confidence: low) (result copied to the command)
+            uint32_t hitCount;             // 3C  // src: GUESS (confidence: low) (result copied to the command); name src: GUESS (low)
         };
     };
     union {
@@ -84,13 +84,13 @@ struct Struct_14115c1f0_collector {
     void* vtblAabbTree;                 // 10  hkAabbTreeQueryUtils<hkAabbTreeAabb,ushort>::Collector
     void* vtblAabbTree16;               // 18  hkAabbTreeQueryUtils<hkAabbTreeAabb16,ushort>::Collector
     void* filter;                       // 20  // src: GUESS (confidence: medium) (the caller's filter argument)
-    float unk28;                        // 28  // src: GUESS (confidence: low) (starts at 1.0, an early-out fraction)
+    float earlyOutHitFraction;                        // 28  // src: GUESS (confidence: low) (starts at 1.0, an early-out fraction); name src: GUESS (medium)
     uint8_t unk2C;                      // 2C
     unsigned char _pad_2D[0x3];
-    Struct_14115c1f0_ray* unk30;        // 30
-    Struct_14115c1f0_ray* unk38;        // 38
-    uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
+    Struct_14115c1f0_ray* originalInput;        // 30  src: GUESS (low)
+    Struct_14115c1f0_ray* input;        // 38  src: GUESS (low)
+    uint64_t hitResults;                     // 40  src: GUESS (low)
+    uint64_t nextHitResult;                     // 48  src: GUESS (low)
     unsigned char _pad_50[0x20];
     uint32_t unk70;  // 70
     unsigned char _pad_74[0x4];
@@ -145,7 +145,7 @@ extern "C" void sub_14115c1f0(Struct_14115c1f0_tree* tree /* src: GUESS (high) *
         c.unk70 = 0;
         c.unk78 = 0;
         c.unk80 = 0;
-        c.unk28 = 1.0f;
+        c.earlyOutHitFraction = 1.0f;
         c.unk2C = 0;
     }
 
@@ -159,23 +159,23 @@ extern "C" void sub_14115c1f0(Struct_14115c1f0_tree* tree /* src: GUESS (high) *
         ray.to = bundle->rays[i].to;
         ray.unk20 = bundle->rays[i].unk20;
         ray.unk24 = bundle->rays[i].unk24;
-        ray.unk30 = bundle->unkC8[i];
+        ray.hitResult = bundle->hitResults[i];
         ray.unk38 = 1;
         ray.unk41 = flag;
-        c.unk40 = bundle->unkC8[i];
-        c.unk48 = bundle->unkC8[i];
-        c.unk38 = &ray;
-        c.unk30 = &ray;
+        c.hitResults = bundle->hitResults[i];
+        c.nextHitResult = bundle->hitResults[i];
+        c.input = &ray;
+        c.originalInput = &ray;
         c.filter = filter;
         collectorPtrs[i] = &c.vtblAabbTree16;
         localFractions[i] = ((const float*)fractions)[i];
     }
 
-    rayBundle.unk60 = kActiveRayMaskByCount[bundle->unkC0];
-    sub_14113ac50(tree, tree->unk10, 0, &rayBundle, collectorPtrs, localFractions);
+    rayBundle.activeRayMask = kActiveRayMaskByCount[bundle->rayCount];
+    sub_14113ac50(tree, tree->root, 0, &rayBundle, collectorPtrs, localFractions);
 
     for (int i = 0; i < 4; ++i)
-        bundle->unkF0[i] = rays[i].unk3C;
+        bundle->hitCounts[i] = rays[i].hitCount;
     _mm_store_ps((float*)fractions, _mm_load_ps(localFractions));
 
     // the collectors' destructors, last one first

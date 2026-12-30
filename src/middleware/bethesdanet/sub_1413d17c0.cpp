@@ -19,7 +19,7 @@ namespace {
 // Struct_1413d17c0_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d17c0_ptr {
     unsigned char _pad_0[0x878];
-    long long unk878;  // 878
+    long long resultCode;  // 878  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d17c0_ptr) == 0x880, "Struct_1413d17c0_ptr layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_1413d17c0_s_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d17c0_s_dst {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    char unk10;                         // 10
+    unsigned long long length;           // 08  src: GUESS (low)
+    char chars;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1413d17c0_s_dst) == 0x18, "Struct_1413d17c0_s_dst layout");
@@ -55,7 +55,7 @@ struct Struct_1413d17c0_v8 {
     unsigned long long unk7E0;          // 7E0
     unsigned char unk7E8[0x48];         // 7E8  src: SHAPE (embedded object: address only)
     unsigned char unk830[0x480];        // 830  src: SHAPE (embedded object: address only)
-    char unkCB0;                        // CB0
+    char hasResult;                        // CB0  src: GUESS (low)
     unsigned char _pad_CB1[0x7];
 };
 static_assert(sizeof(Struct_1413d17c0_v8) == 0xCB8, "Struct_1413d17c0_v8 layout");
@@ -174,7 +174,7 @@ extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (me
                 (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, out, err_code);
             } else {
                 Struct_1413d17c0_ptr* ptr = (Struct_1413d17c0_ptr*)client->unk23028;
-                ptr->unk878 = status;
+                ptr->resultCode = status;
                 Struct_1413d17c0_v8* consumeResult = (Struct_1413d17c0_v8*)client->unk23028;
                 consumeResult->unk80 = data.f0;
                 assign_d10c0((char*)&consumeResult->unk88, data.f8);
@@ -186,8 +186,8 @@ extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (me
                 FixedString_assign_d0f00((char*)&consumeResult->unk678, data.f5F8);
                 consumeResult->unk6C0 = data.f640;
                 Struct_1413d17c0_s_dst* s_dst = (Struct_1413d17c0_s_dst*)&consumeResult->unk6C8;
-                s_dst->unk08 = 0;
-                s_dst->unk10 = 0;
+                s_dst->length = 0;
+                s_dst->chars = 0;
                 FixedString_Append_faf40((char*)s_dst, data.f658, data.f650);
                 data.f650 = 0;
                 data.f658[0] = 0;
@@ -195,7 +195,7 @@ extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (me
                 consumeResult->unk7E0 = *(uint64_t*)&data.f760;
                 FixedString_assign_d0f00((char*)&consumeResult->unk7E8, (char*)&data.f760 + 8);
                 bnet_FixedString_assign_4b6e0((char*)&consumeResult->unk830, (char*)&data.f7B0);
-                consumeResult->unkCB0 = 1;
+                consumeResult->hasResult = 1;
                 uint64_t v9 = (uint64_t)client->unk23028;
                 client->unk23028 = 0;
                 out[0] = v9;

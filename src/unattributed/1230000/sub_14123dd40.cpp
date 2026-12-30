@@ -3,7 +3,7 @@ namespace {
 // Struct_14123dd40_free: the fields this code uses; src: SHAPE (class not known)
 struct Struct_14123dd40_free {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long lastChunk;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned long long unk20;  // 20
 };
@@ -82,7 +82,7 @@ extern "C" void sub_14123dd40(long long* pool /* src: GUESS (medium) */) {
                 ((Struct_14123dd40_free*)pool)->unk20 = 0;
                 *(long long*)&((Struct_14021eab0*)pool)->unk28 = 0;
                 *(long long*)&((Struct_14021eab0*)pool)->unk08 = (long long)pool;
-                ((Struct_14123dd40_free*)pool)->unk10 = 0;
+                ((Struct_14123dd40_free*)pool)->lastChunk = 0;
             } else {
                 *(long long*)&((Struct_14021eab0*)pool)->unk28 = nextChunk;
             }

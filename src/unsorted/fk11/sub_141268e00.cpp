@@ -42,11 +42,11 @@ struct Opaque_141268e00_v34;
 namespace {
 // Struct_141268e00_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141268e00_v2 {
-    void* unk00;  // 00
+    void* contentIdText;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x30];          // 20
+    unsigned char inlineContentIdText[0x30];          // 20  src: GUESS (low)
     unsigned long long unk50;           // 50
     unsigned int unk58;                 // 58
     unsigned char _pad_5C[0x17C];
@@ -76,9 +76,9 @@ struct Struct_141268e00_v2 {
     void* unk670;  // 670
     unsigned char _pad_678[0x8];
     unsigned char unk680[0x118];        // 680
-    long long unk798;                   // 798
-    unsigned long long unk7A0;          // 7A0
-    unsigned char unk7A8;               // 7A8
+    long long createdTime;                   // 798  src: GUESS (low)
+    unsigned long long updatedTime;          // 7A0  src: GUESS (low)
+    unsigned char hasUpdatedTime;               // 7A8  src: GUESS (low)
     unsigned char _pad_7A9[0x17];
     unsigned char unk7C0;               // 7C0
     unsigned char unk7C1;               // 7C1
@@ -91,31 +91,31 @@ struct Struct_141268e00_v2 {
     unsigned char unk7C8;               // 7C8
     unsigned char unk7C9;               // 7C9
     unsigned char _pad_7CA[0x6];
-    void* unk7D0;                       // 7D0
+    void* paths;                       // 7D0  src: GUESS (low)
     void* unk7D8;                       // 7D8
     unsigned char _pad_7E0[0x8];
-    unsigned long long unk7E8;          // 7E8
-    uint64_t unk7F0;                    // 7F0
+    unsigned long long pathCount;          // 7E8  src: GUESS (medium)
+    uint64_t inlinePaths;                    // 7F0  src: GUESS (medium)
     unsigned char _pad_7F8[0x3B8];
-    void* unkBB0;                       // BB0
+    void* entries;                       // BB0  src: GUESS (low)
     void* unkBB8;                       // BB8
     unsigned char _pad_BC0[0x8];
-    unsigned long long unkBC8;          // BC8
-    unsigned char unkBD0[0x180];        // BD0
-    void* unkD50;                       // D50
+    unsigned long long entryCount;          // BC8  src: GUESS (medium)
+    unsigned char inlineEntries[0x180];        // BD0  src: GUESS (medium)
+    void* categories;                       // D50  src: GUESS (medium)
     void* unkD58;                       // D58
     unsigned char _pad_D60[0x8];
-    unsigned long long unkD68;          // D68
-    uint64_t unkD70;                    // D70
+    unsigned long long categoryCount;          // D68  src: GUESS (medium)
+    uint64_t inlineCategories;                    // D70  src: GUESS (medium)
     unsigned char _pad_D78[0x40];
     unsigned char unkDB8[0x5B0];        // DB8
     long long unk1368;                  // 1368
     unsigned char _pad_1370[0xA0];
-    void* unk1410;                      // 1410
+    void* platforms;                      // 1410  src: GUESS (medium)
     void* unk1418;                      // 1418
     unsigned char _pad_1420[0x8];
-    unsigned long long unk1428;         // 1428
-    uint64_t unk1430;                   // 1430
+    unsigned long long platformCount;         // 1428  src: GUESS (medium)
+    uint64_t inlinePlatforms;                   // 1430  src: GUESS (medium)
     unsigned char _pad_1438[0x42D0];
     unsigned long long unk5708;  // 5708
     unsigned char _pad_5710[0x10];
@@ -133,11 +133,11 @@ struct Struct_141268e00_v3 {
     unsigned char unk28[0x10];          // 28
     unsigned char unk38[0x10];          // 38
     unsigned char unk48[0x30];          // 48
-    unsigned char unk78[0x20];          // 78
+    unsigned char timeText[0x20];          // 78  src: GUESS (medium)
     unsigned char unk98[0x28];          // 98
     unsigned long long unkC0;           // C0
     unsigned long long unkC8;           // C8
-    int unkD0;                          // D0
+    int contentId;                          // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x2D];
     unsigned char unk101;  // 101
     unsigned char _pad_102[0x3];
@@ -159,33 +159,33 @@ struct Struct_141268e00_v3 {
     unsigned long long unk158;          // 158
     unsigned long long unk160;          // 160
     unsigned char _pad_168[0x18];
-    unsigned long long unk180;          // 180
-    unsigned long long unk188;          // 188
+    unsigned long long createdSeconds;          // 180  src: GUESS (low)
+    unsigned long long updatedSeconds;          // 188  src: GUESS (low)
     unsigned char unk190[0x38];         // 190
-    unsigned char unk1C8[0x8];          // 1C8
-    unsigned int unk1D0;                // 1D0
+    unsigned char categories[0x8];          // 1C8  src: GUESS (medium)
+    unsigned int categoryCapacity;                // 1D0  src: GUESS (medium)
     unsigned char _pad_1D4[0x4];
     unsigned int count;  // 1D8  src: GUESS (low)
     unsigned char _pad_1DC[0x4];
-    Struct_141268e00_unk1E0_el* unk1E0;  // 1E0
-    unsigned int unk1E8;                 // 1E8
+    Struct_141268e00_unk1E0_el* entries;  // 1E0  src: GUESS (low)
+    unsigned int entryCapacity;                 // 1E8  src: GUESS (medium)
     unsigned char _pad_1EC[0x4];
-    unsigned unk1F0;  // 1F0
+    unsigned entryCount;  // 1F0  src: GUESS (medium)
     unsigned char _pad_1F4[0x4];
-    Struct_141268e00_unk1F8_el* unk1F8;  // 1F8
-    unsigned int unk200;                 // 200
+    Struct_141268e00_unk1F8_el* paths;  // 1F8  src: GUESS (low)
+    unsigned int pathCapacity;                 // 200  src: GUESS (medium)
     unsigned char _pad_204[0x4];
-    unsigned unk208;  // 208
+    unsigned pathCount;  // 208  src: GUESS (medium)
     unsigned char _pad_20C[0x4C];
-    unsigned char unk258;  // 258
+    unsigned char hasDownload;  // 258  src: GUESS (low)
     unsigned char _pad_259[0x7];
     void* text;                       // 260  src: GUESS (low)
-    unsigned short unk268;              // 268
-    unsigned short unk26A;              // 26A
+    unsigned short textLength;              // 268  src: GUESS (medium)
+    unsigned short textCapacity;              // 26A  src: GUESS (medium)
     unsigned char _pad_26C[0x4];
-    void* unk270;                       // 270
-    unsigned short unk278;              // 278
-    unsigned short unk27A;              // 27A
+    void* idText;                       // 270  src: GUESS (medium)
+    unsigned short idLength;              // 278  src: GUESS (medium)
+    unsigned short idCapacity;              // 27A  src: GUESS (medium)
     unsigned char _pad_27C[0x4];
     unsigned char unk280;  // 280
     unsigned char _pad_281[0x7];
@@ -295,25 +295,25 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
 
     info->unkC0 = copy->unk658;
 
-    const char* s_0 = (const char*)copy->unk00;
+    const char* s_0 = (const char*)copy->contentIdText;
     if ((const char*)copy->unk10 == s_0)
-        s_0 = (char*)&copy->unk20;
+        s_0 = (char*)&copy->inlineContentIdText;
 
     TempPathBuf contentIdStorage;
     unsigned int* contentId = BSPlatform_ContentId_ctor_5b430(contentIdStorage.data, s_0);
-    BSPlatform_ContentId_assign(&info->unkD0, (int*)contentId);
+    BSPlatform_ContentId_assign(&info->contentId, (int*)contentId);
     BSPlatform_ContentId_dtor((char*)contentIdStorage.data);
 
     info->unkC8 = copy->unk50;
     info->unk160 = copy->unk5708;
     info->unk101 = copy->unk7C3;
 
-    long long unk798 = copy->unk798;
-    FormatTime_b4880(&unk798, (char*)&info->unk78);
+    long long unk798 = copy->createdTime;
+    FormatTime_b4880(&unk798, (char*)&info->timeText);
 
-    info->unk180 = (int64_t)copy->unk798 / 10000000LL;
-    int64_t ticks = copy->unk7A8 ? (int64_t)copy->unk7A0 : 0;
-    info->unk188 = ticks / 10000000LL;
+    info->createdSeconds = (int64_t)copy->createdTime / 10000000LL;
+    int64_t ticks = copy->hasUpdatedTime ? (int64_t)copy->updatedTime : 0;
+    info->updatedSeconds = ticks / 10000000LL;
 
     info->unk106 = copy->unk7C9;
     info->unk107 = copy->unk7C8;
@@ -328,19 +328,19 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
     info->unk111 = copy->unk7C7;
     info->unk112 = copy->unk7C0;
 
-    char* unkBB0 = (char*)copy->unkBB0;
+    char* unkBB0 = (char*)copy->entries;
     if (unkBB0 == (char*)copy->unkBB8)
-        unkBB0 = (char*)&copy->unkBD0;
-    char* elementsEnd = unkBB0 + 0x60ULL * copy->unkBC8;
+        unkBB0 = (char*)&copy->inlineEntries;
+    char* elementsEnd = unkBB0 + 0x60ULL * copy->entryCount;
     if (unkBB0 != elementsEnd) {
         do {
             IAllocatorFunctor fn;
             fn.vtbl = vtbl_1417e16e8;
-            fn.array = &info->unk1E0;
-            unsigned idx = BSTArrayBase_AddUninitialized(&info->unk1F0, &fn, info->unk1E8, 0x10u);
+            fn.array = &info->entries;
+            unsigned idx = BSTArrayBase_AddUninitialized(&info->entryCount, &fn, info->entryCapacity, 0x10u);
             fn.vtbl = vtbl_1417e1408;
             if (idx != 0xFFFFFFFFu) {
-                BSStr* elem = (BSStr*)(info->unk1E0)[idx].unk00;
+                BSStr* elem = (BSStr*)(info->entries)[idx].unk00;
                 elem->data = nullptr;
                 *(uint32_t*)&elem->len = 0;
                 BSString_Set_0d710(elem, unkBB0 + 0x10, 0);
@@ -351,12 +351,12 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
         copy = source;
     }
 
-    uint64_t* unkD50 = (uint64_t*)copy->unkD50;
+    uint64_t* unkD50 = (uint64_t*)copy->categories;
     if (unkD50 == (uint64_t*)copy->unkD58)
-        unkD50 = &copy->unkD70;
-    uint64_t* categoriesEnd = unkD50 + copy->unkD68;
+        unkD50 = &copy->inlineCategories;
+    uint64_t* categoriesEnd = unkD50 + copy->categoryCount;
     if (unkD50 != categoriesEnd) {
-        int** unk1C8 = (int**)&info->unk1C8;
+        int** unk1C8 = (int**)&info->categories;
         do {
             int categoryFlag = BSPlatform_GetPlatformFlag(*unkD50);
             uint32_t count = info->count;
@@ -366,8 +366,8 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                 if (cur == end) {
                     IAllocatorFunctor fn;
                     fn.vtbl = vtbl_1417e16e8;
-                    fn.array = &info->unk1C8;
-                    unsigned idx = BSTArrayBase_AddUninitialized(&info->count, &fn, info->unk1D0, 4u);
+                    fn.array = &info->categories;
+                    unsigned idx = BSTArrayBase_AddUninitialized(&info->count, &fn, info->categoryCapacity, 4u);
                     fn.vtbl = vtbl_1417e1408;
                     if (idx != 0xFFFFFFFFu)
                         (*unk1C8)[idx] = categoryFlag;
@@ -383,12 +383,12 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
         copy = source;
     }
 
-    uint64_t* unk7D0 = (uint64_t*)copy->unk7D0;
+    uint64_t* unk7D0 = (uint64_t*)copy->paths;
     if (unk7D0 == (uint64_t*)copy->unk7D8)
-        unk7D0 = &copy->unk7F0;
-    uint64_t* pathsEnd = unk7D0 + 9ULL * copy->unk7E8;
+        unk7D0 = &copy->inlinePaths;
+    uint64_t* pathsEnd = unk7D0 + 9ULL * copy->pathCount;
     if (unk7D0 != pathsEnd) {
-        TempPath* unkD0 = (TempPath*)&info->unkD0;
+        TempPath* unkD0 = (TempPath*)&info->contentId;
         do {
             TempPath argTmp;
             argTmp.a = unkD0->a;
@@ -412,11 +412,11 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
 
             IAllocatorFunctor fn;
             fn.vtbl = vtbl_1417e16e8;
-            fn.array = &info->unk1F8;
-            unsigned idx = BSTArrayBase_AddUninitialized(&info->unk208, &fn, info->unk200, 0x28u);
+            fn.array = &info->paths;
+            unsigned idx = BSTArrayBase_AddUninitialized(&info->pathCount, &fn, info->pathCapacity, 0x28u);
             fn.vtbl = vtbl_1417e1408;
             if (idx != 0xFFFFFFFFu) {
-                TempPath* dst = (TempPath*)(info->unk1F8)[idx].unk00;
+                TempPath* dst = (TempPath*)(info->paths)[idx].unk00;
                 dst->a = builtPath.a;
                 dst->b = builtPath.b;
                 dst->s1.data = nullptr;
@@ -428,7 +428,7 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                 *(uint32_t*)&dst->s2.len = 0;
                 const char* builtSecondText = builtPath.s2.data ? builtPath.s2.data : str_Empty_19;
                 BSString_Set_0d710(&dst->s2, builtSecondText, 0);
-                unkD0 = (TempPath*)&info->unkD0;
+                unkD0 = (TempPath*)&info->contentId;
             }
             BSPlatform_ContentId_dtor((char*)&builtPath);
             unk7D0 += 9;
@@ -450,10 +450,10 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
 
     sub_14125d3a0((char*)info, copy->unk1368);
 
-    uint64_t unk1428 = copy->unk1428;
-    uint64_t* unk1410 = (uint64_t*)copy->unk1410;
+    uint64_t unk1428 = copy->platformCount;
+    uint64_t* unk1410 = (uint64_t*)copy->platforms;
     if (unk1410 == (uint64_t*)copy->unk1418)
-        unk1410 = &copy->unk1430;
+        unk1410 = &copy->inlinePlatforms;
     info->unk105 = 0;
     uint64_t* entriesEnd = unk1410 + 0x100ULL * unk1428;
     uint8_t ret_val = (uint8_t)(uintptr_t)entriesEnd;
@@ -466,9 +466,9 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                 ret_val = *((uint8_t*)unk1410 + 0x720);
                 info->unk105 = ret_val;
                 if (unk1410[3] != 0) {
-                    *(uint16_t*)&info->unk258 = 0;
+                    *(uint16_t*)&info->hasDownload = 0;
                     BSString_Set_0d710((BSStr*)&info->text, str_Empty_19, 0);
-                    BSString_Set_0d710((BSStr*)&info->unk270, str_Empty_19, 0);
+                    BSString_Set_0d710((BSStr*)&info->idText, str_Empty_19, 0);
                     info->unk280 = 0;
                     info->unk288 = 0;
                     info->unk290 = 0;
@@ -488,7 +488,7 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                     }
                     uint32_t bufferSize = curLen + 1;
                     char* unk260 = (char*)info->text;
-                    uint16_t unk26A = info->unk26A;
+                    uint16_t unk26A = info->textCapacity;
                     char* destText = unk260;
                     if (bufferSize > unk26A) {
                         if (MemoryManager_Instance_uiinitFence != 2)
@@ -497,7 +497,7 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                         info->text = v50;
                         uint32_t allocatedSize = v50 ? bufferSize : 0;
                         unk26A = (allocatedSize <= 0xFFFFu) ? (uint16_t)allocatedSize : 0xFFFFu;
-                        info->unk26A = unk26A;
+                        info->textCapacity = unk26A;
                         if (unk26A < bufferSize)
                             bufferSize = unk26A;
                         destText = (char*)info->text;
@@ -519,17 +519,17 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                                     crt_memcpy_s_74d70(destText, unk26A, sourceText, copyCount);
                                 }
                                 ((char*)info->text)[copyCount] = 0;
-                                info->unk268 = (copyCount <= 0xFFFFu) ? (uint16_t)copyCount : 0xFFFFu;
+                                info->textLength = (copyCount <= 0xFFFFu) ? (uint16_t)copyCount : 0xFFFFu;
                             } else {
-                                info->unk268 = 0;
+                                info->textLength = 0;
                             }
                         } else {
                             if (bufferSize != 0) {
                                 *destText = 0;
-                                info->unk268 = 0;
+                                info->textLength = 0;
                             } else {
                                 info->text = 0;
-                                *(uint32_t*)&info->unk268 = 0;
+                                *(uint32_t*)&info->textLength = 0;
                             }
                         }
                         if (unk260 != (char*)info->text && unk260) {
@@ -551,20 +551,20 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                         idLen = len;
                     }
                     uint32_t idSize = idLen + 1;
-                    char* unk270 = (char*)info->unk270;
-                    uint16_t unk27A = info->unk27A;
+                    char* unk270 = (char*)info->idText;
+                    uint16_t unk27A = info->idCapacity;
                     char* idDest = unk270;
                     if (idSize > unk27A) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         void* idAllocated = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, idSize, 0, false);
-                        info->unk270 = idAllocated;
+                        info->idText = idAllocated;
                         uint32_t idAllocatedSize = idAllocated ? idSize : 0;
                         unk27A = (idAllocatedSize <= 0xFFFFu) ? (uint16_t)idAllocatedSize : 0xFFFFu;
-                        info->unk27A = unk27A;
+                        info->idCapacity = unk27A;
                         if (unk27A < idSize)
                             idSize = unk27A;
-                        idDest = (char*)info->unk270;
+                        idDest = (char*)info->idText;
                     }
                     uint32_t idCopyCount = (idSize > idLen) ? idLen : (idSize - 1);
                     if (idDest) {
@@ -582,21 +582,21 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                                 } else if (idDest != idText) {
                                     crt_memcpy_s_74d70(idDest, unk27A, idText, idCopyCount);
                                 }
-                                ((char*)info->unk270)[idCopyCount] = 0;
-                                info->unk278 = (idCopyCount <= 0xFFFFu) ? (uint16_t)idCopyCount : 0xFFFFu;
+                                ((char*)info->idText)[idCopyCount] = 0;
+                                info->idLength = (idCopyCount <= 0xFFFFu) ? (uint16_t)idCopyCount : 0xFFFFu;
                             } else {
-                                info->unk278 = 0;
+                                info->idLength = 0;
                             }
                         } else {
                             if (idSize != 0) {
                                 *idDest = 0;
-                                info->unk278 = 0;
+                                info->idLength = 0;
                             } else {
-                                info->unk270 = 0;
-                                *(uint32_t*)&info->unk278 = 0;
+                                info->idText = 0;
+                                *(uint32_t*)&info->idLength = 0;
                             }
                         }
-                        if (unk270 != (char*)info->unk270 && unk270) {
+                        if (unk270 != (char*)info->idText && unk270) {
                             if (MemoryManager_Instance_uiinitFence != 2)
                                 MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                             MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, unk270, false);
@@ -609,14 +609,14 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                         entryCursor = (Struct_141268e00_v37*)(unk1410 + 4);
                     char* entryEnd = (char*)entryCursor + 0x380ULL * unk1410[3];
                     if ((char*)entryCursor == entryEnd) {
-                        ret_val = info->unk258;
+                        ret_val = info->hasDownload;
                     } else {
                         do {
                             info->unk280 = entryCursor->unk18;
                             info->unk290 = entryCursor->unk00;
                             info->unk298 = entryCursor->unk10;
                             info->unk2A0 = entryCursor->unk08;
-                            info->unk258 = 1;
+                            info->hasDownload = 1;
                             ++entryCursor;
                         } while ((char*)entryCursor != entryEnd);
                         ret_val = 1;

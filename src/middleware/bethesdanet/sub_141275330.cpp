@@ -20,7 +20,7 @@ struct Struct_141275330_a1 {
     unsigned char timeText[0x10];          // 78  src: SHAPE (embedded object: address only)
     unsigned char downloadFilePath[0x18];          // 88  src: SHAPE (embedded object: address only)
     unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x28];          // B0  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x28];          // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unkD8;                    // D8
     int unkE0;                          // E0
     short unkE4;                        // E4
@@ -28,24 +28,24 @@ struct Struct_141275330_a1 {
     int unkE8;                          // E8
     int unkEC;                          // EC
     unsigned char _pad_F0[0x10];
-    long long unk100;                   // 100
-    void* unk108;                       // 108
-    long long unk110;                   // 110
-    void* unk118;                       // 118
-    unsigned char unk120[0x18];         // 120  src: SHAPE (embedded object: address only)
-    char* unk138;                       // 138
+    long long firstShared;                   // 100  src: GUESS (low)
+    void* firstControl;                       // 108  src: GUESS (medium)
+    long long secondShared;                   // 110  src: GUESS (low)
+    void* secondControl;                       // 118  src: GUESS (medium)
+    unsigned char refEntries[0x18];         // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* firstContentList;                       // 138  src: GUESS (medium)
     unsigned char _pad_140[0x8];
-    unsigned int unk148;  // 148
+    unsigned int firstContentCount;  // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x4];
-    char* unk150;  // 150
+    char* secondContentList;  // 150  src: GUESS (medium)
     unsigned char _pad_158[0x8];
-    unsigned int unk160;  // 160
+    unsigned int secondContentCount;  // 160  src: GUESS (medium)
     unsigned char _pad_164[0x4];
-    long long unk168;  // 168
+    long long thirdList;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x8];
-    unsigned int unk178;  // 178
+    unsigned int thirdCount;  // 178  src: GUESS (low)
     unsigned char _pad_17C[0x4];
-    unsigned char unk180[0x8];  // 180  src: SHAPE (embedded object: address only)
+    unsigned char textList[0x8];  // 180  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141275330_a1) == 0x188, "Struct_141275330_a1 layout");
 }
@@ -53,9 +53,9 @@ static_assert(sizeof(Struct_141275330_a1) == 0x188, "Struct_141275330_a1 layout"
 namespace {
 // Struct_141275330_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141275330_arr {
-    char* unk00;  // 00
+    char* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141275330_arr) == 0x18, "Struct_141275330_arr layout");
@@ -99,25 +99,25 @@ extern "C" void sub_141275330(Struct_141275330_a1* self /* src: GUESS (medium) *
     BSString_Set_0d710(&self->timeText, str_Empty_19, 0);
     sub_140ce80e0(&self->downloadFilePath);
     BSString_Set_0d710(&self->unkA0, str_Empty_19, 0);
-    BSPlatform_ContentId_Clear(&self->unkB0);
+    BSPlatform_ContentId_Clear(&self->contentId);
     self->unkD8 = 0;
     self->unkE8 = 0;
     self->unkE0 = 0;
     self->unkE4 = 0;
     self->unkEC = 1;
-    self->unk100 = 0;
-    CtrlBlock* c1 = (CtrlBlock*)self->unk108;
-    self->unk108 = 0;
+    self->firstShared = 0;
+    CtrlBlock* c1 = (CtrlBlock*)self->firstControl;
+    self->firstControl = 0;
     releaseCtrl(c1);
-    self->unk110 = 0;
-    CtrlBlock* c2 = (CtrlBlock*)self->unk118;
-    self->unk118 = 0;
+    self->secondShared = 0;
+    CtrlBlock* c2 = (CtrlBlock*)self->secondControl;
+    self->secondControl = 0;
     releaseCtrl(c2);
-    BSTArray_ReleaseRefEntries(&self->unk120, 1);
+    BSTArray_ReleaseRefEntries(&self->refEntries, 1);
 
-    char* e = self->unk138;
+    char* e = self->firstContentList;
     if (e) {
-        unsigned n = self->unk148;
+        unsigned n = self->firstContentCount;
         if (n) {
             unsigned long long k = n;
             do {
@@ -127,12 +127,12 @@ extern "C" void sub_141275330(Struct_141275330_a1* self /* src: GUESS (medium) *
                 --k;
             } while (k);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->unk138);
-        self->unk148 = 0;
+        BSTArrayHeapAllocator_Deallocate(&self->firstContentList);
+        self->firstContentCount = 0;
     }
-    e = self->unk150;
+    e = self->secondContentList;
     if (e) {
-        unsigned n = self->unk160;
+        unsigned n = self->secondContentCount;
         if (n) {
             unsigned long long k = n;
             do {
@@ -142,17 +142,17 @@ extern "C" void sub_141275330(Struct_141275330_a1* self /* src: GUESS (medium) *
                 --k;
             } while (k);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->unk150);
-        self->unk160 = 0;
+        BSTArrayHeapAllocator_Deallocate(&self->secondContentList);
+        self->secondContentCount = 0;
     }
-    if (self->unk168) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk168);
-        self->unk178 = 0;
+    if (self->thirdList) {
+        BSTArrayHeapAllocator_Deallocate(&self->thirdList);
+        self->thirdCount = 0;
     }
-    Struct_141275330_arr* arr = (Struct_141275330_arr*)&self->unk180;
-    e = arr->unk00;
+    Struct_141275330_arr* arr = (Struct_141275330_arr*)&self->textList;
+    e = arr->entries;
     if (e) {
-        unsigned n = arr->unk10;
+        unsigned n = arr->count;
         if (n) {
             unsigned long long k = n;
             do {
@@ -162,6 +162,6 @@ extern "C" void sub_141275330(Struct_141275330_a1* self /* src: GUESS (medium) *
             } while (k);
         }
         BSTArrayHeapAllocator_Deallocate(arr);
-        arr->unk10 = 0;
+        arr->count = 0;
     }
 }

@@ -29,7 +29,7 @@ namespace {
 // Struct_140dddd70_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dddd70_a1 {
     unsigned char _pad_0[0x10];
-    char unk10;  // 10
+    char refFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dddd70_a1) == 0x11, "Struct_140dddd70_a1 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140dddd70_v7_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dddd70_v7_2 {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char quality[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dddd70_v7_2) == 0x80, "Struct_140dddd70_v7_2 layout");
 }
@@ -47,8 +47,8 @@ namespace {
 // Struct_140dddd70_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dddd70_a2 {
     unsigned char _pad_0[0x280];
-    unsigned char unk280[0x280];        // 280  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x8];          // 500  src: SHAPE (embedded object: address only)
+    unsigned char constructorName[0x280];        // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char Prototypes[0x8];          // 500  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASGlobalContext)
 };
 static_assert(sizeof(Struct_140dddd70_a2) == 0x508, "Struct_140dddd70_a2 layout");
 }
@@ -80,16 +80,16 @@ struct Struct_140dddd70_v7 {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x38];
-    int unk70;                          // 70
-    int unk74;                          // 74
-    int unk78;                          // 78
+    int modeFlags;                          // 70  src: GUESS (low)
+    int blurX;                          // 74  src: GUESS (low)
+    int blurY;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x8];
-    int unk84;  // 84
+    int offsetY;  // 84  src: GUESS (low)
     unsigned char _pad_88[0x8];
-    int unk90;                          // 90
-    unsigned char unk94[0x4];           // 94  src: SHAPE (embedded object: address only)
+    int strength;                          // 90  src: GUESS (medium)
+    unsigned char colorTransform[0x4];           // 94  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_98[0x70];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dddd70_v7) == 0x110, "Struct_140dddd70_v7 layout");
 }
@@ -148,7 +148,7 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
     } else {
         ctorObject = 0;
     }
-    (((Struct_140dddd70_a1*)src)->unk10) = 0;
+    (((Struct_140dddd70_a1*)src)->refFlags) = 0;
     (*(void**)src) = ctorObject;
     src->pRCC = 0;
     void* alloc2 = environment->unk520;
@@ -158,13 +158,13 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
         GASObject_ctor_10ff0(protoObject, &ctx);
         protoObject->__vftable = GASBitmapFilterObject_vftable;
         protoObject->objectInterfaceVtable = GASBitmapFilterObject_vftable_GASObjectInterface;
-        protoObject->unk70 = 0;
-        protoObject->unk74 = 0x40a00000;
-        protoObject->unk78 = 0x40a00000;
-        *(long long*)((Struct_140dddd70_v7_2*)protoObject)->unk7C = 1;
-        protoObject->unk84 = 0;
-        protoObject->unk90 = 0x3f800000;
-        GRenderer_Cxform_ctor(&protoObject->unk94);
+        protoObject->modeFlags = 0;
+        protoObject->blurX = 0x40a00000;
+        protoObject->blurY = 0x40a00000;
+        *(long long*)((Struct_140dddd70_v7_2*)protoObject)->quality = 1;
+        protoObject->offsetY = 0;
+        protoObject->strength = 0x3f800000;
+        GRenderer_Cxform_ctor(&protoObject->colorTransform);
         if (!protoObject->pProto) {
             alignas(8) unsigned char tmpA_ff[0x20];  // frame_fix: retail frame object v21 (tmpA), class 20
             typedef char tmpA_ff_t[8];
@@ -173,14 +173,14 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
             tmpB = 3;
             tmpA[0] = 0xa;
             void* sub = &protoObject->objectInterfaceVtable;
-            (*(CallFn*)(*(char**)sub + 0x50))(sub, &ctx, ((Struct_140dddd70_a2*)environment)->unk280, tmpA, &tmpB);
+            (*(CallFn*)(*(char**)sub + 0x50))(sub, &ctx, ((Struct_140dddd70_a2*)environment)->constructorName, tmpA, &tmpB);
             GASValue_dtor(tmpA);
         }
         if (prototype)
             addRef(prototype);
         releaseRef((char*)protoObject->pProto);
         protoObject->pProto = prototype;
-        Struct_140dddd70_s* s = (Struct_140dddd70_s*)&protoObject->unk108;
+        Struct_140dddd70_s* s = (Struct_140dddd70_s*)&protoObject->prototypeBase;
         s->unk18 = 0;
         s->unk08 = 0;
         s->unk10 = 0;
@@ -206,7 +206,7 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
     keyv_ff_t& keyv = *reinterpret_cast<keyv_ff_t*>(keyv_ff + 0x0);
     keyv[0] = &keyId;
     keyv[1] = &filterObject;
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(((Struct_140dddd70_a2*)environment)->unk500, ((Struct_140dddd70_a2*)environment)->unk500, keyv, hashInt(&keyId));
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(((Struct_140dddd70_a2*)environment)->Prototypes, ((Struct_140dddd70_a2*)environment)->Prototypes, keyv, hashInt(&keyId));
     releaseRef(filterObject);
     Struct_140ddf870* cb = (Struct_140ddf870*)environment->unk548;
     Struct_140de1380* registrarVtbl = cb->unk20;

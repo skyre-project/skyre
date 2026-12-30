@@ -17,20 +17,20 @@ static_assert(sizeof(Struct_1413dc590_rdi) == 0x18, "Struct_1413dc590_rdi layout
 namespace {
 // Struct_1413dc590_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413dc590_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* jobVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC0];
-    void* unkE0;                        // E0
-    unsigned int unkE8;                 // E8
+    void* jobQueueVtbl;                        // E0  src: GUESS (medium)
+    unsigned int jobCount;                 // E8  src: GUESS (low)
     unsigned char _pad_EC[0x4];
-    unsigned char unkF0[0x30];          // F0  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char jobQueues[0x30];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char asyncOperation[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk128;          // 128
     unsigned char _pad_130[0x8];
-    char* unk138;                       // 138
+    char* sharedMutex;                       // 138  src: GUESS (medium)
     unsigned long long unk140;          // 140
-    void* unk148;                       // 148
+    void* thirdVtbl;                       // 148  src: GUESS (low)
     unsigned long long unk150;          // 150
     unsigned long long unk158;          // 158
     unsigned short unk160;              // 160
@@ -42,7 +42,7 @@ struct Struct_1413dc590_self {
     void* unk188;                       // 188
     unsigned long long unk190;          // 190
     unsigned long long unk198;          // 198
-    unsigned char unk1A0[0x60];         // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char timings[0x60];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk200;               // 200
     unsigned char _pad_201[0x7];
 };
@@ -52,10 +52,10 @@ static_assert(sizeof(Struct_1413dc590_self) == 0x208, "Struct_1413dc590_self lay
 namespace {
 // Struct_1413dc590_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413dc590_v10 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413dc590_v10) == 0x18, "Struct_1413dc590_v10 layout");
 }
@@ -83,27 +83,27 @@ extern "C" char DAT_141b0c788[];
 
 extern "C" void* sub_1413dc590(Struct_1413dc590_self* self, unsigned long long* source /* src: GUESS (medium) */, void* a3, void* a4, unsigned long long* a5) {
     bnet_TaskList_ctor(self);
-    self->unk00 = bnet_Composite_NonThreadSafe_vftable;
-    self->unk18 = bnet_Composite_NonThreadSafe_vftable_for_IJobCollection;
-    self->unkE0 = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
-    self->unkE8 = 0;
-    EHVectorConstructorIterator(&self->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
-    self->unk00 = DAT_141afbfb0;
-    self->unk18 = DAT_141afc000;
-    Struct_1413dc590_rdi* rdi = (Struct_1413dc590_rdi*)&self->unk120;
+    self->vtbl = bnet_Composite_NonThreadSafe_vftable;
+    self->jobVtbl = bnet_Composite_NonThreadSafe_vftable_for_IJobCollection;
+    self->jobQueueVtbl = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
+    self->jobCount = 0;
+    EHVectorConstructorIterator(&self->jobQueues, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
+    self->vtbl = DAT_141afbfb0;
+    self->jobVtbl = DAT_141afc000;
+    Struct_1413dc590_rdi* rdi = (Struct_1413dc590_rdi*)&self->asyncOperation;
     bnet_AsyncOperation_ctor(rdi);
     rdi->vtbl = bnet_impl_Observable_AsyncOperation_vftable;
     rdi->proxy = 0;
     Struct_1413dc590_v10* unk138 = (Struct_1413dc590_v10*)g_bnet_ModDetails_dtor_pItem(0x38);
-    unk138->unk08 = 1;
-    unk138->unk00 = bnet_impl_SharedMutex_vftable;
-    bnet_CriticalSection_ctor(&unk138->unk10);
-    self->unk138 = (char*)unk138;
+    unk138->refCount = 1;
+    unk138->vtbl = bnet_impl_SharedMutex_vftable;
+    bnet_CriticalSection_ctor(&unk138->lock);
+    self->sharedMutex = (char*)unk138;
     self->unk140 = 0;
-    self->unk00 = DAT_141b0c6d8;
-    self->unk18 = DAT_141b0c750;
+    self->vtbl = DAT_141b0c6d8;
+    self->jobVtbl = DAT_141b0c750;
     rdi->vtbl = DAT_141b0c760;
-    self->unk148 = DAT_141b0c788;
+    self->thirdVtbl = DAT_141b0c788;
     self->unk150 = 0;
     self->unk158 = 0;
     self->unk160 = 0;
@@ -115,7 +115,7 @@ extern "C" void* sub_1413dc590(Struct_1413dc590_self* self, unsigned long long* 
     self->unk188 = a4;
     self->unk190 = 0;
     self->unk198 = *a5;
-    bnet_HttpTimings_ctor(&self->unk1A0);
+    bnet_HttpTimings_ctor(&self->timings);
     self->unk200 = 0;
     {
         char* obj = self->unk168;

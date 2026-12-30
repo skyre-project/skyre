@@ -59,7 +59,7 @@ namespace {
 // Struct_14060d740_job: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14060d740_job {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char eventHandle[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_14060d740_job) == 0x18, "Struct_14060d740_job layout");
@@ -68,7 +68,7 @@ namespace {
 // Struct_14060d740_oldJob: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14060d740_oldJob {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char eventHandle[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060d740_oldJob) == 0x10, "Struct_14060d740_oldJob layout");
 }
@@ -140,14 +140,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("ActorCombat");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorCombatBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorCombatBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr_2;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr_2 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -159,14 +159,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("DynamicPreRender");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x200, 0, uiDynamicPreRenderBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x200, 0, uiDynamicPreRenderBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_data_8;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_data_8 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -180,14 +180,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("DynamicActorUpdate");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr_3;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr_3 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -197,14 +197,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("DynamicActorMovement");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr_4;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr_4 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -214,14 +214,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("DynamicActorAnim");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr_5;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr_5 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -231,14 +231,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("DynamicCellNode");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x400, 0, uiDynamicCellNodeBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x400, 0, uiDynamicCellNodeBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr_6;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr_6 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -248,14 +248,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("PathRequests");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr_11;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr_11 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -265,14 +265,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("UpdateMorphing");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr_12;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr_12 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -282,14 +282,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("TESAnimations");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x400, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x400, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr_7;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr_7 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -299,14 +299,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("RagdollsPostphysics");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr_8;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr_8 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -316,14 +316,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("UpdateNonRenderSafeAI");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x80, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr_9;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr_9 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -333,14 +333,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("UpdateParticles");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x400, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x400, 0, uiDynamicActorAnimBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr_10;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr_10 = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             operator_delete_sized(oldJob, 0x18);
         }
@@ -350,14 +350,14 @@ long long MainLoop::SetupJobs() {
         jobHolder = (long long)job;
         if (job) {
             FS jobName("DynamicPostRender");  // src: GUESS (medium) (job name string)
-            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x1000, 8, uiDynamicPostRenderBatch_JobList, 0, (long long)&job->unk08, 0);
-            *(HANDLE*)job->unk08 = CreateEventA(0, 0, 0, 0);
+            CreateTaskGroup(job, &jobName, 0x87, jobFlags, 0x1000, 8, uiDynamicPostRenderBatch_JobList, 0, (long long)&job->eventHandle, 0);
+            *(HANDLE*)job->eventHandle = CreateEventA(0, 0, 0, 0);
             job->unk10 = 0;
         }
         Struct_14060d740_oldJob* oldJob = (Struct_14060d740_oldJob*)g_MainLoop_SetupJobs_ptr;  // src: GUESS (medium) (previous job object in this global)
         g_MainLoop_SetupJobs_ptr = (char*)job;
         if (oldJob) {
-            CloseHandle(*(HANDLE*)oldJob->unk08);
+            CloseHandle(*(HANDLE*)oldJob->eventHandle);
             BSFile_Release(oldJob);
             result = operator_delete_sized(oldJob, 0x18);
         }

@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140ba91a0_item_unk00) == 0x1C, "Struct_140ba91a0_ite
 namespace {
 // Struct_140ba91a0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba91a0_item {
-    Struct_140ba91a0_item_unk00* unk00;  // 00
+    Struct_140ba91a0_item_unk00* shape;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba91a0_item) == 0x8, "Struct_140ba91a0_item layout");
 }
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140ba91a0_inputState) == 0x18, "Struct_140ba91a0_inp
 namespace {
 // Struct_140ba91a0_cfg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba91a0_cfg {
-    unsigned long long unk00;           // 00
+    unsigned long long dispatcher;           // 00  src: GUESS (medium)
     int unk08;                          // 08
     int unk0C;                          // 0C
     float unk10;                        // 10
@@ -89,9 +89,9 @@ struct Struct_140ba91a0_owner {
     unsigned char _pad_8[0x8];
     Struct_140ba91a0_owner_unk10* unk10;  // 10
     unsigned char _pad_18[0x8];
-    Struct_140ba91a0_owner_unk20* unk20;  // 20
+    Struct_140ba91a0_owner_unk20* collidable;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x178];
-    void* unk1A0;                       // 1A0
+    void* overlaps;                       // 1A0  src: GUESS (low)
     int entryCount;                         // 1A8  src: GUESS (low)
     unsigned char _pad_1AC[0x4];
 };
@@ -129,7 +129,7 @@ extern "C" void sub_140ba91a0(hkpCharacterProxy* self /* src: GUESS (medium) */,
     ctx.f70 = kFloat_1p192093em7;
 
     Struct_140ba91a0_cfg* cfg = (Struct_140ba91a0_cfg*)owner->unk10->unkC8;  // src: GUESS (low)
-    ctx.f00 = cfg->unk00;
+    ctx.f00 = cfg->dispatcher;
     ctx.f08 = cfg->unk08;
     ctx.f0c = cfg->unk0C;
     ctx.f10 = cfg->unk10;
@@ -161,27 +161,27 @@ extern "C" void sub_140ba91a0(hkpCharacterProxy* self /* src: GUESS (medium) */,
     int32_t entryCount = owner->entryCount;  // src: GUESS (medium)
     if (dispatchMode == 1) {
         for (ptrdiff_t i = entryCount - 1; i >= 0; --i) {  // src: GUESS (medium)
-            char** arr = (char**)owner->unk1A0;  // src: GUESS (medium)
+            char** arr = (char**)owner->overlaps;  // src: GUESS (medium)
             Struct_140ba91a0_item* item = (Struct_140ba91a0_item*)arr[i];  // src: GUESS (medium)
-            int64_t idx1 = owner->unk20->unk18;  // src: GUESS (low)
-            int64_t idx2 = item->unk00->unk18;  // src: GUESS (low)
+            int64_t idx1 = owner->collidable->unk18;  // src: GUESS (low)
+            int64_t idx2 = item->shape->unk18;  // src: GUESS (low)
             uint64_t base = ctx.f00;  // src: GUESS (low)
             uint8_t tag = *(uint8_t*)(base + (idx1 << 5) + idx2 + 0x2B0);  // src: GUESS (low)
             typedef void (*Fn)(char*, char*, StackCtx*, void*, void*);
             Fn fn = *(Fn*)(base + ((uint64_t)tag + 0x45) * 0x28);  // src: GUESS (low)
-            fn((char*)&owner->unk20, (char*)item, &ctx, extraA, extraB);
+            fn((char*)&owner->collidable, (char*)item, &ctx, extraA, extraB);
         }
     } else {
         s64 i = entryCount - 1;  // src: GUESS (medium)
         if (i >= 0) {
             ptrdiff_t off = i << 4;  // src: GUESS (low)
             do {
-                char* arr = (char*)owner->unk1A0;  // src: GUESS (medium)
+                char* arr = (char*)owner->overlaps;  // src: GUESS (medium)
                 u64* obj = (u64*)*(char**)(arr + off);  // src: GUESS (medium)
                 Opaque_140ba91a0_arg3* entryExtra = (Opaque_140ba91a0_arg3*)*(void**)(arr + off + 8);  // src: GUESS (low)
                 typedef void (*VFn)(char*, char*, void*, StackCtx*, void*, void*);
                 VFn fn = *(VFn*)(*obj + 0x28);  // src: GUESS (low)
-                fn((char*)obj, (char*)&owner->unk20, entryExtra, &ctx, extraA, extraB);
+                fn((char*)obj, (char*)&owner->collidable, entryExtra, &ctx, extraA, extraB);
                 --i;
                 off -= 0x10;
             } while (i >= 0);

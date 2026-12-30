@@ -14,18 +14,18 @@ struct Struct_14152be10_dst {
     unsigned char _pad_0[0x18];
     char* camera;  // 18
     unsigned char _pad_20[0x8C];
-    unsigned int unkAC;                 // AC
-    unsigned int unkB0;                 // B0
-    unsigned int unkB4;                 // B4
-    unsigned int unkB8;                 // B8
-    unsigned int unkBC;                 // BC
-    unsigned int unkC0;                 // C0
-    unsigned int unkC4;                 // C4
-    unsigned int unkC8;                 // C8
-    unsigned int unkCC;                 // CC
-    unsigned int unkD0;                 // D0
-    unsigned int unkD4;                 // D4
-    unsigned int unkD8;                 // D8
+    unsigned int customCullPlanes;                 // AC  src: GUESS (low) (field of BSParabolicCullingProcess)
+    unsigned int firstPlaneY;                 // B0  src: GUESS (low)
+    unsigned int firstPlaneZ;                 // B4  src: GUESS (low)
+    unsigned int firstPlaneDistance;                 // B8  src: GUESS (low)
+    unsigned int secondPlaneX;                 // BC  src: GUESS (low)
+    unsigned int secondPlaneY;                 // C0  src: GUESS (low)
+    unsigned int secondPlaneZ;                 // C4  src: GUESS (low)
+    unsigned int secondPlaneDistance;                 // C8  src: GUESS (low)
+    unsigned int thirdPlaneX;                 // CC  src: GUESS (low)
+    unsigned int thirdPlaneY;                 // D0  src: GUESS (low)
+    unsigned int thirdPlaneZ;                 // D4  src: GUESS (low)
+    unsigned int thirdPlaneDistance;                 // D8  src: GUESS (low)
     unsigned int unkDC;                 // DC
     unsigned int unkE0;                 // E0
     unsigned int unkE4;                 // E4
@@ -38,7 +38,7 @@ struct Struct_14152be10_dst {
     unsigned int unk100;                // 100
     unsigned int unk104;                // 104
     unsigned int unk108;                // 108
-    unsigned int unk10C;                // 10C
+    unsigned int activePlaneMask;                // 10C  src: GUESS (low)
     unsigned int unk110;                // 110
     unsigned int unk114;                // 114
     unsigned int unk118;                // 118
@@ -47,7 +47,7 @@ struct Struct_14152be10_dst {
     unsigned char ignorePreprocess;               // 11E
     unsigned char doCustomCullPlanes;               // 11F
     unsigned char _pad_120[0x1];
-    unsigned char unk121;  // 121
+    unsigned char isShadowPass;  // 121  src: GUESS (low) (field of BSParabolicCullingProcess)
     unsigned char _pad_122[0x3006E];
     void* unk30190;                     // 30190
     unsigned int unk30198;              // 30198
@@ -63,19 +63,19 @@ struct Opaque_14152be10_frustum;
 namespace {
 // Struct_14152be10_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14152be10_src {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* accumulator;                        // 00  src: GUESS (medium)
+    void* backHemisphereAccumulator;                        // 08  src: GUESS (medium)
     void* camera;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     void* frustum;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
-    long long unk30;                    // 30
+    long long cullingProcess;                    // 30  src: GUESS (low)
     void* customPlanes;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x10];
     unsigned int unk50;                 // 50
-    float unk54;                        // 54
+    float radius;                        // 54  src: GUESS (medium)
     unsigned char _pad_58[0x4];
-    char unk5C;                         // 5C
+    char isParabolic;                         // 5C  src: GUESS (medium)
     char unk5D;                         // 5D
     char ignorePreprocess;                         // 5E  src: GUESS (medium)
     char doCustomCullPlanes;                         // 5F  src: GUESS (medium)
@@ -94,13 +94,13 @@ extern "C" void BSParabolicCullingProcess_SetBackHemisphereAccumulator(BSParabol
 extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, Struct_14152be10_src* src /* src: GUESS (medium) */, Struct_14152be10_dst* dst /* src: GUESS (medium) */) {
     // mode 0: copy the state record into dst; mode 1: return the field at src+0x30; otherwise return dst
     if (mode == 0) {
-        if (src->unk5C) {
-            sub_141586c90((BSParabolicCullingProcess*)dst, (NiCamera*)src->camera, src->unk54, 0);
-            BSParabolicCullingProcess_SetBackHemisphereAccumulator((BSParabolicCullingProcess*)dst, src->unk08);
+        if (src->isParabolic) {
+            sub_141586c90((BSParabolicCullingProcess*)dst, (NiCamera*)src->camera, src->radius, 0);
+            BSParabolicCullingProcess_SetBackHemisphereAccumulator((BSParabolicCullingProcess*)dst, src->backHemisphereAccumulator);
         } else {
             dst->camera = (char*)src->camera;
         }
-        *(char**)&((NiAccumulator*)src->unk00)->camera = (char*)src->camera;
+        *(char**)&((NiAccumulator*)src->accumulator)->camera = (char*)src->camera;
         dst->ignorePreprocess = src->ignorePreprocess;
         dst->unk30198 = src->unk50;
         dst->unk301A0 = src->unk18;
@@ -111,18 +111,18 @@ extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, S
         if (src->doCustomCullPlanes) {
             // copy 28 dwords of custom cull planes into dst+0xac..0x118
             unsigned int* customPlanes = (unsigned int*)src->customPlanes;  // src: GUESS (low)
-            dst->unkAC = customPlanes[0];
-            dst->unkB0 = customPlanes[1];
-            dst->unkB4 = customPlanes[2];
-            dst->unkB8 = customPlanes[3];
-            dst->unkBC = customPlanes[4];
-            dst->unkC0 = customPlanes[5];
-            dst->unkC4 = customPlanes[6];
-            dst->unkC8 = customPlanes[7];
-            dst->unkCC = customPlanes[8];
-            dst->unkD0 = customPlanes[9];
-            dst->unkD4 = customPlanes[10];
-            dst->unkD8 = customPlanes[11];
+            dst->customCullPlanes = customPlanes[0];
+            dst->firstPlaneY = customPlanes[1];
+            dst->firstPlaneZ = customPlanes[2];
+            dst->firstPlaneDistance = customPlanes[3];
+            dst->secondPlaneX = customPlanes[4];
+            dst->secondPlaneY = customPlanes[5];
+            dst->secondPlaneZ = customPlanes[6];
+            dst->secondPlaneDistance = customPlanes[7];
+            dst->thirdPlaneX = customPlanes[8];
+            dst->thirdPlaneY = customPlanes[9];
+            dst->thirdPlaneZ = customPlanes[10];
+            dst->thirdPlaneDistance = customPlanes[11];
             dst->unkDC = customPlanes[12];
             dst->unkE0 = customPlanes[13];
             dst->unkE4 = customPlanes[14];
@@ -135,7 +135,7 @@ extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, S
             dst->unk100 = customPlanes[21];
             dst->unk104 = customPlanes[22];
             dst->unk108 = customPlanes[23];
-            dst->unk10C = customPlanes[24];
+            dst->activePlaneMask = customPlanes[24];
             dst->unk110 = customPlanes[25];
             dst->unk114 = customPlanes[26];
             dst->unk118 = customPlanes[27];
@@ -143,10 +143,10 @@ extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, S
         Opaque_14152be10_frustum* frustum = (Opaque_14152be10_frustum*)src->frustum;  // src: GUESS (high)
         if (frustum)
             NiCullingProcess_SetFrustum((NiCullingProcess*)dst, frustum);
-        dst->unk121 = src->unk5D;
+        dst->isShadowPass = src->unk5D;
         return (NiCullingProcess*)dst;
     }
     if (mode != 1)
         return (NiCullingProcess*)dst;
-    return (NiCullingProcess*)(src->unk30);
+    return (NiCullingProcess*)(src->cullingProcess);
 }

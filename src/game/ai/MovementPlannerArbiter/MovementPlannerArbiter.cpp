@@ -29,21 +29,21 @@
 namespace {
 // Struct_141225d60_d_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141225d60_d_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char headingChoice[0xC];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_141225d60_a0_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_141225d60_a0_el {
-    unsigned char unk00[0x1C];  // 00
+    unsigned char sphere[0x1C];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_141225d60_a0_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141225d60_a0_el_2 {
-    unsigned char unk00[0xA8];  // 00
+    unsigned char polygon[0xA8];  // 00  src: GUESS (low)
 };
 }
 
@@ -70,20 +70,20 @@ namespace {
 // Struct_141225d60_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141225d60_a2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* spheres;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int sphereCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
-    char* unk28;  // 28
+    char* polygons;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int polygonCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
-    float unk4C;                        // 4C
+    float directionX;                        // 40  src: GUESS (low)
+    float directionY;                        // 44  src: GUESS (low)
+    float heading;                        // 48  src: GUESS (medium)
+    float speed;                        // 4C  src: GUESS (medium)
     unsigned char _pad_50[0x24];
-    float unk74;  // 74
+    float deceleration;  // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141225d60_a2) == 0x78, "Struct_141225d60_a2 layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_141225d60_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141225d60_el {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char shouldCheckPolygons;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141225d60_el) == 0x9, "Struct_141225d60_el layout");
 }
@@ -450,13 +450,13 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* avoidState /* s
     P[2] = 0.0f;
     IMovementState* ctx = this->movementState;
     ((void (*)(void*, float*))(*(IMovementState_vtbl**)ctx)->DoGetLocation)(ctx, P);
-    float savedDirX = ((Struct_141225d60_a2*)avoidState)->unk40;
-    float savedDirY = ((Struct_141225d60_a2*)avoidState)->unk44;
-    float savedHeading = ((Struct_141225d60_a2*)avoidState)->unk48;
-    float savedSpeed = ((Struct_141225d60_a2*)avoidState)->unk4C;
+    float savedDirX = ((Struct_141225d60_a2*)avoidState)->directionX;
+    float savedDirY = ((Struct_141225d60_a2*)avoidState)->directionY;
+    float savedHeading = ((Struct_141225d60_a2*)avoidState)->heading;
+    float savedSpeed = ((Struct_141225d60_a2*)avoidState)->speed;
     float Q = 0.0f;
     float stopDist = 0.0f;
-    float stopSpeed = ((Struct_141225d60_a2*)avoidState)->unk74;
+    float stopSpeed = ((Struct_141225d60_a2*)avoidState)->deceleration;
     if (stopSpeed > 0.0f)
         MovementUtils_ComputeTimeAndDistanceToStop(savedSpeed, stopSpeed, &Q, &stopDist);
     {
@@ -497,10 +497,10 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* avoidState /* s
             ((long long*)forward)[0] = 0;
             forward[2] = 0.0f;
             ((IMovementState*)this->movementState)->GetDirectionVector((long long)forward, 0);
-            for (unsigned i = 0; i < ((Struct_141225d60_a2*)avoidState)->unk18; ++i) {
+            for (unsigned i = 0; i < ((Struct_141225d60_a2*)avoidState)->sphereCount; ++i) {
                 if (dil)
                     break;
-                float* e = (float*)&((Struct_141225d60_a0_el*)(((Struct_141225d60_a2*)avoidState)->unk08))[i];
+                float* e = (float*)&((Struct_141225d60_a0_el*)(((Struct_141225d60_a2*)avoidState)->spheres))[i];
                 if (!(R >= e[3])) {
                     float hitTime = kFltMax;
                     float lim = kFltMax;
@@ -526,17 +526,17 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* avoidState /* s
     if (!dil) {
         char clear = 1;
         float bestTime = kFltMax;
-        unsigned cnt = ((Struct_141225d60_a2*)avoidState)->unk18;
+        unsigned cnt = ((Struct_141225d60_a2*)avoidState)->sphereCount;
         if (cnt == 0) {
             this->stateTimeSinceLastUnblockedTranslation = 0;
             return;
         }
-        for (unsigned k = 0; k < ((Struct_141225d60_a2*)avoidState)->unk18; ++k) {
+        for (unsigned k = 0; k < ((Struct_141225d60_a2*)avoidState)->sphereCount; ++k) {
             if (!(bestTime > 0.0f))
                 break;
             float hitTime = kFltMax;
             float lim = kFltMax;
-            float* e = (float*)&((Struct_141225d60_a0_el*)(((Struct_141225d60_a2*)avoidState)->unk08))[k];
+            float* e = (float*)&((Struct_141225d60_a0_el*)(((Struct_141225d60_a2*)avoidState)->spheres))[k];
             if (!VelocityObstacle_ObstacleMovingSphere_CheckVelocity(e, P, D, &hitTime, &lim)) {
                 if (hitTime > 0.0f) {
                     if (hitTime < bestTime) {
@@ -586,7 +586,7 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* avoidState /* s
                 Struct_141225d60_el* el = (Struct_141225d60_el*)&((Struct_141225d60_d_el*)d)[idx];
                 ((float*)el)[0] = angles[n];
                 ((float*)el)[1] = savedSpeed;
-                el->unk08 = 1;
+                el->shouldCheckPolygons = 1;
             }
         }
         if (slowSpeed > IMovementState_GetMinSpeed(this->movementState))
@@ -596,9 +596,9 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* avoidState /* s
                 break;
             char* d = ((int)arr.cap >= 0) ? arr.heap : arr.inl;
             float* e = (float*)&((Struct_141225d60_d_el*)d)[j];
-            *(long long*)&((Struct_141225d60_a2*)avoidState)->unk40 = 0;
-            ((Struct_141225d60_a2*)avoidState)->unk48 = e[0];
-            ((Struct_141225d60_a2*)avoidState)->unk4C = e[1];
+            *(long long*)&((Struct_141225d60_a2*)avoidState)->directionX = 0;
+            ((Struct_141225d60_a2*)avoidState)->heading = e[0];
+            ((Struct_141225d60_a2*)avoidState)->speed = e[1];
             float Qv = Q;
             __m128 r = sincosf_a8050(e[0]);
             float T[4];
@@ -609,19 +609,19 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* avoidState /* s
             unsigned char sphereClear = MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(avoidState, P, T, 1, &lim2);
             bool goto77 = false;
             float polyTime = 0.0f;
-            if (((Struct_141225d60_el*)e)->unk08 == 0) {
+            if (((Struct_141225d60_el*)e)->shouldCheckPolygons == 0) {
                 goto77 = true;
             } else {
                 bool dil2 = true;
                 polyTime = kFltMax;
-                if (((Struct_141225d60_a2*)avoidState)->unk38 == 0) {
+                if (((Struct_141225d60_a2*)avoidState)->polygonCount == 0) {
                     goto77 = true;
                 } else {
                     unsigned polyIndex = 0;
                     do {
                         float hitTime = kFltMax;
                         float polyLimit = kFltMax;
-                        if (!VelocityObstacle_ObstaclePolygon_CheckVelocity((char*)&((Struct_141225d60_a0_el_2*)(((Struct_141225d60_a2*)avoidState)->unk28))[polyIndex], P, T, &hitTime, &polyLimit)) {
+                        if (!VelocityObstacle_ObstaclePolygon_CheckVelocity((char*)&((Struct_141225d60_a0_el_2*)(((Struct_141225d60_a2*)avoidState)->polygons))[polyIndex], P, T, &hitTime, &polyLimit)) {
                             float mn = (polyTime < Qv) ? polyTime : Qv;
                             if (!(hitTime >= mn)) {
                                 dil2 = false;
@@ -629,7 +629,7 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* avoidState /* s
                             }
                         }
                         ++polyIndex;
-                    } while (polyIndex < ((Struct_141225d60_a2*)avoidState)->unk38);
+                    } while (polyIndex < ((Struct_141225d60_a2*)avoidState)->polygonCount);
                     if (dil2)
                         goto77 = true;
                 }
@@ -653,10 +653,10 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* avoidState /* s
         this->stateTimeSinceLastUnblockedTranslation = 0;
         return;
     }
-    ((Struct_141225d60_a2*)avoidState)->unk40 = savedDirX;
-    ((Struct_141225d60_a2*)avoidState)->unk44 = savedDirY;
-    ((Struct_141225d60_a2*)avoidState)->unk48 = savedHeading;
-    *(unsigned*)&((Struct_141225d60_a2*)avoidState)->unk4C = 0;
+    ((Struct_141225d60_a2*)avoidState)->directionX = savedDirX;
+    ((Struct_141225d60_a2*)avoidState)->directionY = savedDirY;
+    ((Struct_141225d60_a2*)avoidState)->heading = savedHeading;
+    *(unsigned*)&((Struct_141225d60_a2*)avoidState)->speed = 0;
     this->stateTimeSinceLastUnblockedTranslation = *(float*)appTimer_2 + this->stateTimeSinceLastUnblockedTranslation;
 }
 

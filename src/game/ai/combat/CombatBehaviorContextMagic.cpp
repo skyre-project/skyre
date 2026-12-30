@@ -53,9 +53,9 @@ namespace {
 // Struct_1408b3f80_combat: the fields this code uses; src: SHAPE (17 accesses, class not known)
 struct Struct_1408b3f80_combat {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long magicItem;                    // 08  src: GUESS (medium)
+    long long combatCaster;                    // 10  src: GUESS (medium)
+    long long aimController;                    // 18  src: GUESS (medium)
 };
 }
 
@@ -63,7 +63,7 @@ namespace {
 // Struct_1408b3f80_unk158_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408b3f80_unk158_b {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long combatController;  // 20  src: GUESS (medium)
 };
 }
 
@@ -71,9 +71,9 @@ namespace {
 // Struct_1408b3f80_combat_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408b3f80_combat_b {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long magicCaster;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x88];
-    float unkA0;  // A0
+    float aimVariance;  // A0  src: GUESS (low) (field of CombatProjectileAimController)
 };
 }
 
@@ -112,7 +112,7 @@ namespace {
 // Struct_1408b3f80_actorVtbl_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b3f80_actorVtbl_2 {
     unsigned char _pad_0[0x2E0];
-    void* unk2E0;  // 2E0
+    void* getMagicCaster;  // 2E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b3f80_actorVtbl_2) == 0x2E8, "Struct_1408b3f80_actorVtbl_2 layout");
 }
@@ -120,7 +120,7 @@ namespace {
 // Struct_1408b3f80_boot_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b3f80_boot_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b3f80_boot_tls6a0) == 0x160, "Struct_1408b3f80_boot_tls6a0 layout");
 }
@@ -136,7 +136,7 @@ namespace {
 // Struct_1408b3f80_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b3f80_tls {
     unsigned char _pad_0[0x158];
-    Struct_1408b3f80_unk158* unk158;  // 158
+    Struct_1408b3f80_unk158* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b3f80_tls) == 0x160, "Struct_1408b3f80_tls layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_1408b3f80_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b3f80_state {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;  // 3C
+    unsigned int ownerID;  // 3C  src: GUESS (low) (field of CombatProjectileAimController)
 };
 static_assert(sizeof(Struct_1408b3f80_state) == 0x40, "Struct_1408b3f80_state layout");
 }
@@ -744,10 +744,10 @@ long long* CombatBehaviorContextMagic::Construct_1408b3f80(CombatInventoryItemMa
     SKD_FN(1408b3f80);
     long long* combat /* src: GUESS (medium) */ = (long long*)this;
     long long stateRef = 0;  // src: GUESS (low)
-    ((Struct_1408b3f80_combat*)combat)->unk10 = 0;
-    ((Struct_1408b3f80_combat*)combat)->unk18 = 0;
+    ((Struct_1408b3f80_combat*)combat)->combatCaster = 0;
+    ((Struct_1408b3f80_combat*)combat)->aimController = 0;
     Struct_1408b3f80_tls* tls = (Struct_1408b3f80_tls*)boot_tls6a0;  // src: GUESS (medium) thread-local base
-    Struct_1408742a0* ctx = (Struct_1408742a0*)(tls->unk158)->unk20;  // src: GUESS (medium) process-list context
+    Struct_1408742a0* ctx = (Struct_1408742a0*)(tls->behaviorContext)->unk20;  // src: GUESS (medium) process-list context
     struct {
         int h;
         long long p;
@@ -769,13 +769,13 @@ long long* CombatBehaviorContextMagic::Construct_1408b3f80(CombatInventoryItemMa
     Struct_1408b3f80_actorVtbl_2* actorVtbl = (Struct_1408b3f80_actorVtbl_2*)*(void**)actor;  // src: GUESS (medium)
     unsigned handedness = MagicSystem_GetMagicCastingSource((long long)(srcObj->itemSlot).unk00);  // src: GUESS (medium) (BGSEquipSlot::GetHandedness)
     combat[0] = ((long long (*)(long long, unsigned int))((const Actor_vtbl*)actorVtbl)->GetMagicCaster)(actor, handedness);  // class: RECORDED (receiver seen in the original game)
-    ((Struct_1408b3f80_combat*)combat)->unk08 = CallSlot<long long>(&CombatInventoryItemMagicT_vtbl::GetMagic, srcObj);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((Struct_1408b3f80_combat*)combat)->magicItem = CallSlot<long long>(&CombatInventoryItemMagicT_vtbl::GetMagic, srcObj);  // class: GUESS (confidence: medium) (read, not recorded)
     long long refData = CallSlot<long long>(&CombatInventoryItemMagicT_vtbl::CreateCaster, srcObj);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-    assignRef(&((Struct_1408b3f80_combat*)combat)->unk10, refData);
-    int mode = CallSlot<int>(&MagicItem_vtbl::GetDelivery, (void*)((Struct_1408b3f80_combat*)combat)->unk08);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+    assignRef(&((Struct_1408b3f80_combat*)combat)->combatCaster, refData);
+    int mode = CallSlot<int>(&MagicItem_vtbl::GetDelivery, (void*)((Struct_1408b3f80_combat*)combat)->magicItem);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
     BGSProjectile* ctxObj;  // src: GUESS (low)
     if (mode == 2) {
-        ctxObj = (BGSProjectile*)*(long long*)&((EffectSetting*)(MagicItem_GetAVEffect(((Struct_1408b3f80_combat*)combat)->unk08)))->data.projectileBase;  // src: GUESS (low)
+        ctxObj = (BGSProjectile*)*(long long*)&((EffectSetting*)(MagicItem_GetAVEffect(((Struct_1408b3f80_combat*)combat)->magicItem)))->data.projectileBase;  // src: GUESS (low)
     } else if (mode == 3) {
         ctxObj = 0;
     } else {
@@ -787,29 +787,29 @@ long long* CombatBehaviorContextMagic::Construct_1408b3f80(CombatInventoryItemMa
     if (stateObj) {
         // retail +0x17f: rcx = thread (TLS +0x6A0); rdx = [rcx+0x158]; rdi = [rdx+0x20] = the combat controller
         // (2026-11-17: one dereference too many here -> a garbage controller -> c0000005 in sub_140562800 <- sub_140809ee0)
-        long long controller = ((Struct_1408b3f80_unk158_b*)(((Struct_1408b3f80_boot_tls6a0*)boot_tls6a0)->unk158))->unk20;  // src: GUESS (medium)
+        long long controller = ((Struct_1408b3f80_unk158_b*)(((Struct_1408b3f80_boot_tls6a0*)boot_tls6a0)->behaviorContext))->combatController;  // src: GUESS (medium)
         long long handle = combat[0];  // src: GUESS (medium) actor handle value
         float f = CallSlot<float>(&CombatInventoryItemMagicT_vtbl::GetMaxRange, srcObj);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
         long long handleInfo = CallSlot<long long>(&MagicCaster_vtbl::GetMagicNode, (void*)handle);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-        stateRef = (long long)stateObj->Construct((void*)controller, ctxObj, (SpellItem*)((Struct_1408b3f80_combat*)combat)->unk08, (void*)handleInfo, f, 4);  // src: GUESS (low)
+        stateRef = (long long)stateObj->Construct((void*)controller, ctxObj, (SpellItem*)((Struct_1408b3f80_combat*)combat)->magicItem, (void*)handleInfo, f, 4);  // src: GUESS (low)
     }
-    assignRef(&((Struct_1408b3f80_combat*)combat)->unk18, stateRef);
-    ((Struct_1408b3f80_combat_b*)((Struct_1408b3f80_combat*)combat)->unk18)->unk10 = combat[0];
-    Struct_1408b3f80_state* state = (Struct_1408b3f80_state*)((Struct_1408b3f80_combat*)combat)->unk18;  // src: GUESS (medium) ref-counted state object
+    assignRef(&((Struct_1408b3f80_combat*)combat)->aimController, stateRef);
+    ((Struct_1408b3f80_combat_b*)((Struct_1408b3f80_combat*)combat)->aimController)->magicCaster = combat[0];
+    Struct_1408b3f80_state* state = (Struct_1408b3f80_state*)((Struct_1408b3f80_combat*)combat)->aimController;  // src: GUESS (medium) ref-counted state object
     if (CallSlot<unsigned>(&CombatInventoryItemMagicT_vtbl::GetCategory, srcObj))  // class: GUESS (confidence: medium) (read, not recorded)
-        state->unk3C &= ~4u;
+        state->ownerID &= ~4u;
     else
-        state->unk3C |= 4u;
-    Struct_1408b3f80_state* state2 = (Struct_1408b3f80_state*)((Struct_1408b3f80_combat*)combat)->unk18;  // src: GUESS (low) same state object, reloaded
-    if (CallSlot<unsigned>(&MagicItem_vtbl::GetCastingType, (void*)((Struct_1408b3f80_combat*)combat)->unk08) == 2)  // class: GUESS (confidence: medium) (read, not recorded)
-        state2->unk3C |= 0x400u;
+        state->ownerID |= 4u;
+    Struct_1408b3f80_state* state2 = (Struct_1408b3f80_state*)((Struct_1408b3f80_combat*)combat)->aimController;  // src: GUESS (low) same state object, reloaded
+    if (CallSlot<unsigned>(&MagicItem_vtbl::GetCastingType, (void*)((Struct_1408b3f80_combat*)combat)->magicItem) == 2)  // class: GUESS (confidence: medium) (read, not recorded)
+        state2->ownerID |= 0x400u;
     else
-        state2->unk3C &= ~0x400u;
-    float scale = (CallSlot<unsigned>(&MagicItem_vtbl::GetCastingType, (void*)((Struct_1408b3f80_combat*)combat)->unk08) == 2) ? fCombatMagicConcentrationAimVariance : fCombatMagicImmediateAimVariance;  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-    ((Struct_1408b3f80_combat_b*)((Struct_1408b3f80_combat*)combat)->unk18)->unkA0 = scale;
+        state2->ownerID &= ~0x400u;
+    float scale = (CallSlot<unsigned>(&MagicItem_vtbl::GetCastingType, (void*)((Struct_1408b3f80_combat*)combat)->magicItem) == 2) ? fCombatMagicConcentrationAimVariance : fCombatMagicImmediateAimVariance;  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+    ((Struct_1408b3f80_combat_b*)((Struct_1408b3f80_combat*)combat)->aimController)->aimVariance = scale;
     // retail +0x271: rdx = a1[3] (loaded for the +0xa0 store, still live): the callee (e.g. sub_140837b70) takes it
-    CallSlot<void>(&CombatMagicCaster_vtbl::SetupAimController, (void*)((Struct_1408b3f80_combat*)combat)->unk10, (void*)((Struct_1408b3f80_combat*)combat)->unk18);  // class: GUESS (confidence: medium) (read, not recorded)
-    CallSlot<void>(&CombatProjectileAimController_vtbl::Update, (void*)((Struct_1408b3f80_combat*)combat)->unk18);  // class: GUESS (confidence: medium) (read, not recorded)
+    CallSlot<void>(&CombatMagicCaster_vtbl::SetupAimController, (void*)((Struct_1408b3f80_combat*)combat)->combatCaster, (void*)((Struct_1408b3f80_combat*)combat)->aimController);  // class: GUESS (confidence: medium) (read, not recorded)
+    CallSlot<void>(&CombatProjectileAimController_vtbl::Update, (void*)((Struct_1408b3f80_combat*)combat)->aimController);  // class: GUESS (confidence: medium) (read, not recorded)
     return combat;  // src: GUESS (low)
 }
 

@@ -8,7 +8,7 @@ namespace {
 // Struct_141393710_ctl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141393710_ctl {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char useCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141393710_ctl) == 0x10, "Struct_141393710_ctl layout");
 }
@@ -16,12 +16,12 @@ static_assert(sizeof(Struct_141393710_ctl) == 0x10, "Struct_141393710_ctl layout
 namespace {
 // Struct_141393710_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141393710_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* sharedTarget;                        // 00  src: GUESS (medium)
+    void* sharedControl;                        // 08  src: GUESS (medium)
+    void* weakOwner;                        // 10  src: GUESS (medium)
+    void* weakOwnerControl;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    char* unk28;  // 28
+    char* pendingTask;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141393710_a1) == 0x30, "Struct_141393710_a1 layout");
 }
@@ -31,8 +31,8 @@ namespace {
 struct Struct_141393710_a2 {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
-    unsigned char unk18;                // 18
+    long long errorCode;                    // 10  src: GUESS (medium)
+    unsigned char message;                // 18  src: GUESS (low)
     unsigned char _pad_19[0x21F];
     long long unk238;  // 238
 };
@@ -45,8 +45,8 @@ struct Struct_141393710_t {
     unsigned char _pad_0[0x78];
     long long unk78;  // 78
     unsigned char _pad_80[0x8];
-    long long unk88;                    // 88
-    unsigned char unk90;                // 90
+    long long errorCode;                    // 88  src: GUESS (medium)
+    unsigned char message;                // 90  src: GUESS (low)
     unsigned char _pad_91[0x21F];
     long long unk2B0;  // 2B0
 };
@@ -59,7 +59,7 @@ struct Struct_141393710_v6 {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x28];
-    unsigned char unk48;                // 48
+    unsigned char isDispatched;                // 48  src: GUESS (low)
     char unk49;                         // 49
     unsigned char _pad_4A[0x6];
 };
@@ -70,7 +70,7 @@ namespace {
 // Struct_141393710_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141393710_v7 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141393710_v7) == 0xC, "Struct_141393710_v7 layout");
 }
@@ -101,58 +101,58 @@ struct CtrlRef {
 // Ref-counted request dispatch: resolves/acquires an object from a1 and forwards a2 into a1[5].
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141393710(Struct_141393710_a1* self /* src: GUESS (medium) */, Struct_141393710_a2* object /* src: GUESS (low) */) {
-    if (object->unk10 == 0) {
+    if (object->errorCode == 0) {
         CtrlRef ctrlRef;
         ctrlRef.obj = 0;
         ctrlRef.ctrl = 0;
         {
-            volatile Struct_141393710_ctl* ctl = (Struct_141393710_ctl*)self->unk18;
+            volatile Struct_141393710_ctl* ctl = (Struct_141393710_ctl*)self->weakOwnerControl;
             long useCount;
             bool got = false;
-            if (ctl && (useCount = *(volatile long*)ctl->unk08) != 0) {
-                while (useCount != _InterlockedCompareExchange((volatile long*)ctl->unk08, useCount + 1, useCount)) {
-                    useCount = *(volatile long*)ctl->unk08;
+            if (ctl && (useCount = *(volatile long*)ctl->useCount) != 0) {
+                while (useCount != _InterlockedCompareExchange((volatile long*)ctl->useCount, useCount + 1, useCount)) {
+                    useCount = *(volatile long*)ctl->useCount;
                     if (!useCount) goto fail;
                 }
                 got = true;
             }
         fail:
             if (got) {
-                ctrlRef.obj = self->unk10;
-                ctrlRef.ctrl = (volatile long*)self->unk18;
+                ctrlRef.obj = self->weakOwner;
+                ctrlRef.ctrl = (volatile long*)self->weakOwnerControl;
             }
         }
         Struct_141393710_v6* owner = (Struct_141393710_v6*)ctrlRef.obj;
         if (owner) {
-            if (!owner->unk49 || owner->unk48) {
+            if (!owner->unk49 || owner->isDispatched) {
                 bnet_Connection_Touch(owner);
                 sub_141398960(self, &ctrlRef, owner);
                 sub_141398790(self, &ctrlRef, owner);
-                owner->unk48 = 1;
+                owner->isDispatched = 1;
                 struct {
                     void* a;
                     void* b;
                 } copy;
                 copy.a = 0;
                 copy.b = 0;
-                Struct_141393710_v7* unk08 = (Struct_141393710_v7*)self->unk08;
+                Struct_141393710_v7* unk08 = (Struct_141393710_v7*)self->sharedControl;
                 if (unk08) {
-                    _InterlockedIncrement((volatile long*)&unk08->unk08);
-                    unk08 = (Struct_141393710_v7*)self->unk08;
+                    _InterlockedIncrement((volatile long*)&unk08->useCount);
+                    unk08 = (Struct_141393710_v7*)self->sharedControl;
                 }
-                copy.a = self->unk00;
+                copy.a = self->sharedTarget;
                 copy.b = unk08;
                 std_shared_ptr_dtor_08d70(owner->unk18, &copy);
             }
         } else {
-            object->unk10 = 0x2000000000013LL;
+            object->errorCode = 0x2000000000013LL;
         }
     }
-    Struct_141393710_t* t = (Struct_141393710_t*)self->unk28;
+    Struct_141393710_t* t = (Struct_141393710_t*)self->pendingTask;
     t->unk78 = object->unk00;
-    t->unk88 = object->unk10;
-    FixedString_FixedString_Copy_91af0(&t->unk90, &object->unk18);
+    t->errorCode = object->errorCode;
+    FixedString_FixedString_Copy_91af0(&t->message, &object->message);
     t->unk2B0 = object->unk238;
-    char* obj = self->unk28;
+    char* obj = self->pendingTask;
     return (*(long long (**)(void*))(*(char**)obj + 8))(obj);
 }

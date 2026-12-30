@@ -10,7 +10,7 @@ namespace {
 // Struct_140b13c20_context: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b13c20_context {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140b13c20_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b13c20_x50 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* animationSkeleton;  // 20  src: GUESS (low) (field of hkbCharacterSetup)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_140b13c20_skeleton: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b13c20_skeleton {
     unsigned char _pad_0[0x60];
-    int unk60;  // 60
+    int floatSlotCount;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b13c20_skeleton) == 0x64, "Struct_140b13c20_skeleton layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140b13c20_r12_1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b13c20_r12_1 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b13c20_r12_1) == 0x16, "Struct_140b13c20_r12_1 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140b13c20_r12_2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b13c20_r12_2 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b13c20_r12_2) == 0x16, "Struct_140b13c20_r12_2 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140b13c20_r12_3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b13c20_r12_3 {
     unsigned char _pad_0[0x34];
-    short unk34;  // 34
+    short poseOffset;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b13c20_r12_3) == 0x36, "Struct_140b13c20_r12_3 layout");
 }
@@ -70,10 +70,10 @@ static_assert(sizeof(Struct_140b13c20_r12_3) == 0x36, "Struct_140b13c20_r12_3 la
 namespace {
 // Struct_140b13c20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b13c20_cur {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b13c20_cur) == 0x18, "Struct_140b13c20_cur layout");
 }
@@ -81,10 +81,10 @@ static_assert(sizeof(Struct_140b13c20_cur) == 0x18, "Struct_140b13c20_cur layout
 namespace {
 // Struct_140b13c20_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b13c20_cur2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b13c20_cur2) == 0x18, "Struct_140b13c20_cur2 layout");
 }
@@ -102,12 +102,12 @@ namespace {
 // Struct_140b13c20_r12_0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b13c20_r12_0 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x1C];
     short numBones;                        // 32  src: GUESS (low)
-    short unk34;                        // 34
+    short poseOffset;                        // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140b13c20_r12_0) == 0x38, "Struct_140b13c20_r12_0 layout");
@@ -117,9 +117,9 @@ namespace {
 // Struct_140b13c20_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b13c20_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b13c20_tls) == 0x20, "Struct_140b13c20_tls layout");
 }
@@ -128,9 +128,9 @@ namespace {
 // Struct_140b13c20_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b13c20_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b13c20_tls2) == 0x20, "Struct_140b13c20_tls2 layout");
 }
@@ -201,16 +201,16 @@ extern "C" unsigned char* hkaLookAtIkSolver_solve(void* outFlag, void* setup, vo
 
 extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium) */, char** context /* name src: FO4_PDB */, long long* inOut /* name src: FO4_PDB */) {
     Struct_140b13c20_tls* tls = (Struct_140b13c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b13c20_cur* cur = (Struct_140b13c20_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TtLookAtModifier;
+    Struct_140b13c20_cur* cur = (Struct_140b13c20_cur*)tls->current;
+    if ((uint64_t)cur < tls->end) {
+        cur->name = str_TtLookAtModifier;
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->current = (uint64_t)&cur->next;
     }
 
     Struct_140b13c20_r12_0* r12_0 = (Struct_140b13c20_r12_0*)*inOut;
-    if (r12_0->unk04 <= 2)
+    if (r12_0->trackCount <= 2)
         return;
 
     int numBones = r12_0->numBones;
@@ -232,7 +232,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium)
         return;
 
     bool isOn = *(unsigned char*)&modifier->isOn != 0;
-    Struct_140b13c20_skel* skel = (Struct_140b13c20_skel*)((Struct_140b13c20_x50*)(((Struct_140b13c20_context*)(*context))->unk50))->unk20;
+    Struct_140b13c20_skel* skel = (Struct_140b13c20_skel*)((Struct_140b13c20_x50*)(((Struct_140b13c20_context*)(*context))->setup))->animationSkeleton;
 
     PoseObj pose;
     pose.skeleton = skel;
@@ -286,7 +286,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium)
     }
     pose.boneFlags.size = skelBones;
 
-    int numFloats = ((Struct_140b13c20_skeleton*)pose.skeleton)->unk60;
+    int numFloats = ((Struct_140b13c20_skeleton*)pose.skeleton)->floatSlotCount;
     int alignedFloats = (numFloats + 3) & ~3;
     if ((int)(pose.floatSlotValues.capAndFlags & 0x3FFFFFFF) < alignedFloats)
         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &pose.floatSlotValues, alignedFloats, 4);
@@ -366,7 +366,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium)
 
     if (isOn) {
         Struct_140b13c20_r12_1* r12_1 = (Struct_140b13c20_r12_1*)*inOut;
-        hkQuaternion_RotatePointAboutAxis(&targetWS, (V4*)((char*)r12_1 + r12_1->unk14), &targetPos);
+        hkQuaternion_RotatePointAboutAxis(&targetWS, (V4*)((char*)r12_1 + r12_1->worldFromModelOffset), &targetPos);
         __m128 diffPos = _mm_sub_ps(targetWS.v, headXf->vec[0]);
         __m128 dProd = _mm_mul_ps(diffPos, _mm_add_ps(rotSenseHalf, rotSenseHalf));
         __m128 dSum = _mm_add_ss(_mm_shuffle_ps(dProd, dProd, 0xAA), _mm_add_ss(_mm_shuffle_ps(dProd, dProd, 0x55), dProd));
@@ -429,7 +429,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium)
         setup.upWS = _mm_mul_ps(rotUp, _mm_shuffle_ps(uScale, uScale, 0));
 
         Struct_140b13c20_r12_2* r12_2 = (Struct_140b13c20_r12_2*)*inOut;
-        hkQuaternion_RotatePointAboutAxis(&targetWS, (V4*)((char*)r12_2 + r12_2->unk14), (V4*)&modifier->lookAtLastTargetWS);
+        hkQuaternion_RotatePointAboutAxis(&targetWS, (V4*)((char*)r12_2 + r12_2->worldFromModelOffset), (V4*)&modifier->lookAtLastTargetWS);
 
         __m128 limAxis = (*(__m128*)&modifier->neckRightLS.x);
         __m128 lProd = _mm_mul_ps(neckRot, limAxis);
@@ -460,17 +460,17 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium)
 
         void** syncedOut = (void**)hkaPose_getSyncedPoseLocalSpace(&pose);
         Struct_140b13c20_r12_3* r12_3 = (Struct_140b13c20_r12_3*)*inOut;
-        hkString_memCpy((char*)r12_3 + r12_3->unk34, (char*)*syncedOut, (char*)(uintptr_t)(numBones * 0x30));
+        hkString_memCpy((char*)r12_3 + r12_3->poseOffset, (char*)*syncedOut, (char*)(uintptr_t)(numBones * 0x30));
         hkbGeneratorOutput_setAllPoseBonesValid((char**)inOut);
     }
 
     Struct_140b13c20_tls2* tls2 = (Struct_140b13c20_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b13c20_cur2* cur2 = (Struct_140b13c20_cur2*)tls2->unk08;
-    if ((uint64_t)cur2 < tls2->unk18) {
-        cur2->unk00 = str_Et;
+    Struct_140b13c20_cur2* cur2 = (Struct_140b13c20_cur2*)tls2->current;
+    if ((uint64_t)cur2 < tls2->end) {
+        cur2->name = str_Et;
         uint64_t tsc2 = __rdtsc();
-        cur2->unk08 = tsc2;
-        tls2->unk08 = (uint64_t)&cur2->unk10;
+        cur2->timestamp = tsc2;
+        tls2->current = (uint64_t)&cur2->next;
     }
 
     hkaPose_dtor((char*)&pose);

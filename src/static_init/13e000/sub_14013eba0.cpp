@@ -4,7 +4,7 @@ namespace {
 // Struct_14013eba0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14013eba0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* end;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14013eba0_a1) == 0x10, "Struct_14013eba0_a1 layout");
 }
@@ -22,7 +22,7 @@ struct Struct_14013eba0_a2 {
     float unk1C;                        // 1C
     float unk20;                        // 20
     unsigned int unk24;                 // 24
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char items[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x7];
     unsigned long long unk48;           // 48
@@ -45,7 +45,7 @@ struct Struct_14013eba0_b {
     float unk1C;                        // 1C
     float unk20;                        // 20
     unsigned int unk24;                 // 24
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char items[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x7];
     unsigned long long unk48;           // 48
@@ -58,7 +58,7 @@ struct Vec8;
 extern "C" Vec8* std_vector_T8_ctor(Vec8* self, Vec8* src);  // 14013edd0
 
 extern "C" long long sub_14013eba0(Struct_14013eba0_a1* object /* src: GUESS (low) */, Struct_14013eba0_a2* source /* src: GUESS (medium) */) {
-    Struct_14013eba0_b* b = (Struct_14013eba0_b*)object->unk08;
+    Struct_14013eba0_b* b = (Struct_14013eba0_b*)object->end;
     b->unk00 = source->unk00;
     b->unk08 = source->unk08;
     b->unk0C = source->unk0C;
@@ -69,11 +69,11 @@ extern "C" long long sub_14013eba0(Struct_14013eba0_a1* object /* src: GUESS (lo
     b->unk20 = source->unk20;
     b->unk14 = source->unk14;
     b->unk24 = source->unk24;
-    std_vector_T8_ctor((Vec8*)&b->unk28, (Vec8*)&source->unk28);
+    std_vector_T8_ctor((Vec8*)&b->items, (Vec8*)&source->items);
     b->unk40 = source->unk40;
     b->unk48 = source->unk48;
     unsigned int r = source->unk50;
     b->unk50 = r;
-    object->unk08 += 0x58;
+    object->end += 0x58;
     return (long long)r;
 }

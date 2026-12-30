@@ -34,9 +34,9 @@ namespace {
 // Struct_14116f630_logger: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116f630_logger {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int stateType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
 };
@@ -47,9 +47,9 @@ namespace {
 // Struct_14116f630_tr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116f630_tr {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int stateType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     int unk18;  // 18
     unsigned char _pad_1C[0x18];
@@ -65,9 +65,9 @@ namespace {
 // Struct_14116f630_z: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116f630_z {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int stateType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14116f630_z) == 0x18, "Struct_14116f630_z layout");
@@ -204,8 +204,8 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* manager /* src: GUE
         Struct_14116f630_z* z = (Struct_14116f630_z*)mmAlloc(0x18);
         if (z) {
             z->unk00 = GRefCountImplCore_vftable;
-            z->unk08 = 1;
-            z->unk10 = 0x1e;
+            z->refCount = 1;
+            z->stateType = 0x1e;
             z->unk00 = GFxZlibSupport_vftable;
         } else {
             z = 0;
@@ -246,8 +246,8 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* manager /* src: GUE
     Struct_14116f630_logger* logger = (Struct_14116f630_logger*)mmAlloc(0x20);
     if (logger) {
         logger->unk00 = GRefCountImplCore_vftable;
-        logger->unk08 = 1;
-        logger->unk10 = 4;
+        logger->refCount = 1;
+        logger->stateType = 4;
         logger->unk00 = DejaGFxLogger_vftable;
         logger->unk18 = DejaGFxLogger_vftable_18;
     } else {
@@ -278,8 +278,8 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* manager /* src: GUE
         for (int off = 8; off <= 0x48; off += 8)
             *(u64*)((char*)tr + off) = 0;
         tr->unk00 = GRefCountImplCore_vftable;
-        tr->unk08 = 1;
-        tr->unk10 = 3;
+        tr->refCount = 1;
+        tr->stateType = 3;
         tr->unk18 = 0;
         tr->unk00 = BSScaleformTranslator_vftable;
         *(u64*)((Struct_14116f630_tr_2*)tr)->unk2C = 0;

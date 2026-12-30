@@ -10,7 +10,7 @@ namespace {
 // Struct_1411a5700_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411a5700_unk00 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a5700_unk00) == 0x10, "Struct_1411a5700_unk00 layout");
 }
@@ -18,17 +18,17 @@ static_assert(sizeof(Struct_1411a5700_unk00) == 0x10, "Struct_1411a5700_unk00 la
 namespace {
 // Struct_1411a5700_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a5700_a1 {
-    void* unk00;  // 00
+    void* sysAllocator;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* segmentOffset;                        // 10  src: GUESS (low)
+    void* chunkCount;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x28];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    void* unk58;                        // 58
+    unsigned char freeList[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* freeListLast;                        // 58  src: GUESS (low)
     unsigned char _pad_60[0x28];
-    void* unk88;                        // 88
-    void* unk90;                        // 90
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    void* segmentTree;                        // 88  src: GUESS (medium)
+    void* footprint;                        // 90  src: GUESS (low)
+    unsigned char liteAllocator[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* rootNode;                        // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a5700_a1) == 0xA8, "Struct_1411a5700_a1 layout");
@@ -37,11 +37,11 @@ static_assert(sizeof(Struct_1411a5700_a1) == 0xA8, "Struct_1411a5700_a1 layout")
 namespace {
 // Struct_1411a5700_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a5700_v2 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long prev;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
+    long long useCount;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x38];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char chunkNodes[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a5700_v2) == 0x58, "Struct_1411a5700_v2 layout");
 }
@@ -51,15 +51,15 @@ extern "C" void GHeapAllocLite_ReleaseSegment(void* list, Struct_1411a4f30* node
 extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low) */, Struct_1411a4f30* node) {
     Struct_1411a5700_v2* unk18 = (Struct_1411a5700_v2*)node->unk18;
     unsigned char result = 1;
-    if ((__int64*)((char*)object->unk10 + (__int64)unk18) != (long long*)node->unk20) {
-        GRadixTree_GHeapTreeSeg_GHeapGranulator_SegTreeAccessor_Remove(&object->unk88, node);
-        Struct_1411a4f30* unk58 = (Struct_1411a4f30*)object->unk58;
-        node->unk08 = &object->unk48;
+    if ((__int64*)((char*)object->segmentOffset + (__int64)unk18) != (long long*)node->unk20) {
+        GRadixTree_GHeapTreeSeg_GHeapGranulator_SegTreeAccessor_Remove(&object->segmentTree, node);
+        Struct_1411a4f30* unk58 = (Struct_1411a4f30*)object->freeListLast;
+        node->unk08 = &object->freeList;
         node->unk10 = unk58;
         unk58->unk08 = node;
-        object->unk58 = node;
-        --unk18->unk10;
-        __int64* unk10 = (long long*)object->unk10;
+        object->freeListLast = node;
+        --unk18->useCount;
+        __int64* unk10 = (long long*)object->segmentOffset;
         if ((__int64*)((char*)unk10 + (long long)node->unk18) != (long long*)node->unk20)
             unk10 = 0;
         __int64* unkA0;
@@ -68,25 +68,25 @@ extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low)
         else
             unkA0 = 0;
         __int64 freedBytes = (__int64)unkA0 + (long long)node->unk28 + (__int64)unk10;
-        GHeapAllocLite_ReleaseSegment(&object->unk98, node);
-        object->unk90 = (char*)object->unk90 - freedBytes;
-        __int64* alignedStart = (long long*)object->unk10;
+        GHeapAllocLite_ReleaseSegment(&object->liteAllocator, node);
+        object->footprint = (char*)object->footprint - freedBytes;
+        __int64* alignedStart = (long long*)object->segmentOffset;
         __int64* unk20 = (long long*)node->unk20;
         if ((__int64*)((char*)alignedStart + (long long)node->unk18) != unk20)
             alignedStart = 0;
-        result = (*(unsigned char (**)(void*, __int64, __int64, __int64))(*(char**)(object->unk00) + 0x28))(
-            object->unk00,
+        result = (*(unsigned char (**)(void*, __int64, __int64, __int64))(*(char**)(object->sysAllocator) + 0x28))(
+            object->sysAllocator,
             (char*)unk20 - (char*)alignedStart - node->unk3C,
             freedBytes,
             1LL << node->unk38);
     }
-    if (unk18->unk10 != 1)
+    if (unk18->useCount != 1)
         return result;
-    Struct_1411a4f30* seg = (Struct_1411a4f30*)object->unk88;
+    Struct_1411a4f30* seg = (Struct_1411a4f30*)object->segmentTree;
     unsigned __int64 addressBits = 0;
-    __int64 i = (__int64)object->unk10 + (__int64)unk18;
+    __int64 i = (__int64)object->segmentOffset + (__int64)unk18;
     while (seg) {
-        if ((long long)seg->unk20 == (__int64)object->unk10 + (__int64)unk18)
+        if ((long long)seg->unk20 == (__int64)object->segmentOffset + (__int64)unk18)
             break;
         addressBits = i;
         i *= 2;
@@ -94,14 +94,14 @@ extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low)
     }
     if (seg->unk30)
         return result;
-    GRadixTree_GHeapTreeSeg_GHeapGranulator_SegTreeAccessor_Remove(&object->unk88, seg);
-    seg->unk10 = object->unk58;
+    GRadixTree_GHeapTreeSeg_GHeapGranulator_SegTreeAccessor_Remove(&object->segmentTree, seg);
+    seg->unk10 = object->freeListLast;
     unsigned __int64 index = 0;
-    seg->unk08 = &object->unk48;
-    ((__int64**)object->unk58)[1] = (__int64*)seg;
-    object->unk58 = seg;
-    if (object->unk18) {
-        __int64** unk50 = (__int64**)&unk18->unk50;
+    seg->unk08 = &object->freeList;
+    ((__int64**)object->freeListLast)[1] = (__int64*)seg;
+    object->freeListLast = seg;
+    if (object->chunkCount) {
+        __int64** unk50 = (__int64**)&unk18->chunkNodes;
         do {
             __int64* previousNode = unk50[-1];
             ++index;
@@ -109,11 +109,11 @@ extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low)
             unk50 += 8;
             previousNode[2] = (__int64)nextNode;
             ((__int64**)unk50[-8])[1] = unk50[-9];  // retail +0x186: mov rax,[rdx-0x48] = +8 of the node just left (was [-7] = its +0x18: stale links to the released page stayed in the +0x48 list)
-        } while (index < (unsigned __int64)object->unk18);
+        } while (index < (unsigned __int64)object->chunkCount);
     }
-    ((Struct_1411a5700_unk00*)unk18->unk00)->unk08 = unk18->unk08;
-    *(__int64*)unk18->unk08 = unk18->unk00;
-    __int64* segmentStart = (long long*)object->unk10;
+    ((Struct_1411a5700_unk00*)unk18->prev)->next = unk18->next;
+    *(__int64*)unk18->next = unk18->prev;
+    __int64* segmentStart = (long long*)object->segmentOffset;
     if ((__int64*)((char*)segmentStart + (long long)seg->unk18) != (__int64*)seg->unk20)
         segmentStart = 0;
     __int64* rootNode;
@@ -122,14 +122,14 @@ extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low)
     else
         rootNode = 0;
     __int64 mergedEnd = (__int64)rootNode + (long long)seg->unk28 + (__int64)segmentStart;
-    GHeapAllocLite_ReleaseSegment(&object->unk98, seg);
-    object->unk90 = (char*)object->unk90 - mergedEnd;
-    __int64* mergedAlignedStart = (long long*)object->unk10;
+    GHeapAllocLite_ReleaseSegment(&object->liteAllocator, seg);
+    object->footprint = (char*)object->footprint - mergedEnd;
+    __int64* mergedAlignedStart = (long long*)object->segmentOffset;
     __int64* segmentAddress = (__int64*)seg->unk20;
     if ((__int64*)((char*)mergedAlignedStart + (long long)seg->unk18) != segmentAddress)
         mergedAlignedStart = 0;
-    return (*(long long (**)(void*, __int64, __int64, __int64))(*(char**)(object->unk00) + 0x28))(
-        object->unk00,
+    return (*(long long (**)(void*, __int64, __int64, __int64))(*(char**)(object->sysAllocator) + 0x28))(
+        object->sysAllocator,
         (char*)segmentAddress - (char*)mergedAlignedStart - seg->unk3C,
         mergedEnd,
         1LL << seg->unk38);

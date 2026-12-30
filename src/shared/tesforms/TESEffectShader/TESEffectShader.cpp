@@ -295,24 +295,24 @@ namespace {
 // Struct_14026c270_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14026c270_state {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10
-    unsigned char unk18[0x8];           // 18
-    unsigned char unk20[0xC];           // 20
-    float unk2C;                        // 2C
+    unsigned char primaryTexture[0x8];           // 10  src: GUESS (medium)
+    unsigned char fallbackTexture[0x8];           // 18  src: GUESS (medium)
+    unsigned char auxTexture[0xC];           // 20  src: GUESS (medium)
+    float fillColor;                        // 2C  src: GUESS (medium)
     unsigned char _pad_30[0xC];
-    float unk3C;  // 3C
+    float edgeColor;  // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x10];
-    float unk50;                        // 50
+    float fillAlpha;                        // 50  src: GUESS (medium)
     float secondaryFloat;                        // 54  src: GUESS (low)
     unsigned long long unk58;           // 58
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    float unk6C;                        // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
-    int unk78;                          // 78
-    unsigned char unk7C;                // 7C
+    unsigned int fillTextureScaleU;                 // 60  src: GUESS (medium)
+    unsigned int fillTextureScaleV;                 // 64  src: GUESS (medium)
+    unsigned int edgeFalloff;                 // 68  src: GUESS (medium)
+    float boundDiameter;                        // 6C  src: GUESS (medium)
+    int srcBlendMode;                          // 70  src: GUESS (medium)
+    int destBlendMode;                          // 74  src: GUESS (medium)
+    int zTestFunction;                          // 78  src: GUESS (medium)
+    unsigned char holesStartValue;                // 7C  src: GUESS (medium)
     unsigned char unk7D;                // 7D
     unsigned char unk7E;                // 7E
     unsigned char unk7F;                // 7F
@@ -1025,9 +1025,9 @@ void TESEffectShader::ResetEffectShaderData(void* state__p, NiAVObject* root /* 
     uint32_t colorPacked2 = *(uint32_t*)&this->data.edgeEffectColor.red;  // src: GUESS (medium)
 
     if (primaryTex) {
-        SetRefNonNull((RefObj_14026c270**)(&state->unk10), primaryTex);
+        SetRefNonNull((RefObj_14026c270**)(&state->primaryTexture), primaryTex);
     } else {
-        SetRef((RefObj_14026c270**)(&state->unk10), (RefObj_14026c270*)g_pNiSourceTexture_11);
+        SetRef((RefObj_14026c270**)(&state->primaryTexture), (RefObj_14026c270*)g_pNiSourceTexture_11);
     }
 
     // fall back to the default texture when flag bits 1-2 are set and none was supplied
@@ -1038,11 +1038,11 @@ void TESEffectShader::ResetEffectShaderData(void* state__p, NiAVObject* root /* 
         }
     }
     if (resolvedTex) {
-        SetRefNonNull((RefObj_14026c270**)(&state->unk18), resolvedTex);
+        SetRefNonNull((RefObj_14026c270**)(&state->fallbackTexture), resolvedTex);
     }
 
     if (auxTex) {
-        SetRefNonNull((RefObj_14026c270**)(&state->unk20), auxTex);
+        SetRefNonNull((RefObj_14026c270**)(&state->auxTexture), auxTex);
     }
 
     const float colorScale = 0.0039215689f;  // src: GUESS (high) byte-to-float factor 1/255
@@ -1053,7 +1053,7 @@ void TESEffectShader::ResetEffectShaderData(void* state__p, NiAVObject* root /* 
     float colorG1 = (float)(uint8_t)(colorPacked1 >> 8) * colorScale;  // src: GUESS (medium)
     float colorB1 = (float)(uint8_t)(colorPacked1 >> 16) * colorScale;  // src: GUESS (medium)
     packedVec = PackVec4(packedVec, colorR1, colorG1, colorB1);
-    _mm_storeu_ps(&state->unk2C, packedVec);
+    _mm_storeu_ps(&state->fillColor, packedVec);
 
     packedVec.m128_i32[3] = 0;
     float rawR2 = (float)(uint8_t)(colorPacked2);  // src: GUESS (medium)
@@ -1063,13 +1063,13 @@ void TESEffectShader::ResetEffectShaderData(void* state__p, NiAVObject* root /* 
     float colorG2 = rawG2 * colorScale;  // src: GUESS (medium)
     float colorB2 = rawB2 * colorScale;  // src: GUESS (medium)
     packedVec = PackVec4(packedVec, colorR2, colorG2, colorB2);
-    _mm_storeu_ps(&state->unk3C, packedVec);
+    _mm_storeu_ps(&state->edgeColor, packedVec);
 
     // float at 0x50 comes from descriptor 0x74 only when the 0x34/0x38 pair is zero
     if (this->data.fillTextureEffectAlphaFadeInTime == 0.0f && this->data.fillTextureEffectFullAlphaTime == 0.0f) {
-        state->unk50 = this->data.fillTextureEffectFullAlphaRatio;
+        state->fillAlpha = this->data.fillTextureEffectFullAlphaRatio;
     } else {
-        state->unk50 = 0.0f;
+        state->fillAlpha = 0.0f;
     }
 
     float secondaryFloat = 0.0f;  // src: GUESS (low)
@@ -1079,21 +1079,21 @@ void TESEffectShader::ResetEffectShaderData(void* state__p, NiAVObject* root /* 
     state->secondaryFloat = secondaryFloat;
 
     state->unk58 = 0;
-    state->unk60 = *(uint32_t*)&this->data.fillTextureEffectTextureScaleU;
-    state->unk64 = *(uint32_t*)&this->data.fillTextureEffectTextureScaleV;
-    state->unk68 = *(uint32_t*)&this->data.edgeEffectFallOff;
+    state->fillTextureScaleU = *(uint32_t*)&this->data.fillTextureEffectTextureScaleU;
+    state->fillTextureScaleV = *(uint32_t*)&this->data.fillTextureEffectTextureScaleV;
+    state->edgeFalloff = *(uint32_t*)&this->data.edgeEffectFallOff;
 
     if (root) {
         // doubled bound radius of the root object
         float doubledRadius = root->worldBound.radius;  // src: GUESS (medium)
-        state->unk6C = doubledRadius + doubledRadius;
+        state->boundDiameter = doubledRadius + doubledRadius;
     }
 
     packedVec.m128_i32[3] = 0;
-    state->unk70 = ((int*)g_TESEffectShader_SetupParticleShader_data)[*(int*)&this->data.membraneShaderSourceBlendMode];
-    state->unk74 = ((int*)g_TESEffectShader_SetupParticleShader_data)[*(int*)&this->data.membraneShaderDestBlendMode];
-    state->unk78 = ((int*)g_TESEffectShader_SetupParticleShader_data_2)[*(int*)&this->data.membraneShaderZTestFunction];
-    state->unk7C = (uint8_t)(int64_t)this->data.holesStartVal;
+    state->srcBlendMode = ((int*)g_TESEffectShader_SetupParticleShader_data)[*(int*)&this->data.membraneShaderSourceBlendMode];
+    state->destBlendMode = ((int*)g_TESEffectShader_SetupParticleShader_data)[*(int*)&this->data.membraneShaderDestBlendMode];
+    state->zTestFunction = ((int*)g_TESEffectShader_SetupParticleShader_data_2)[*(int*)&this->data.membraneShaderZTestFunction];
+    state->holesStartValue = (uint8_t)(int64_t)this->data.holesStartVal;
     // individual flag bits of the descriptor word at 0x1B0
     state->unk7D = (this->data.flags >> 1) & 1;
     state->unk7E = (this->data.flags >> 2) & 1;
@@ -1111,7 +1111,7 @@ void TESEffectShader::ResetEffectShaderData(void* state__p, NiAVObject* root /* 
     } else {
         packedVec = PackVec4(packedVec, colorR2, colorG2, colorB2);
     }
-    _mm_storeu_ps(&state->unk3C, packedVec);
+    _mm_storeu_ps(&state->edgeColor, packedVec);
 }
 
 // sub_14026c750  name: TESEffectShader::StopEffectShader  // src: LE_MAP (?StopEffectShader@TESEffectShader@@QAEXPAVNiAVObject@@PAVBSEffectShaderData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

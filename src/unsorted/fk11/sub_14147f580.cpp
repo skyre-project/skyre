@@ -47,10 +47,10 @@ struct Struct_14147f580_mem {
     unsigned char _pad_12[0x6];
     unsigned short unk18;  // 18
     unsigned char _pad_1A[0x6];
-    unsigned long long unk20;           // 20
+    unsigned long long totalSize;           // 20  src: GUESS (low)
     void* lockedState;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned char unk38[0x8];           // 38
+    unsigned char lock[0x8];           // 38  src: GUESS (medium)
     void* unk40;                        // 40
     unsigned long long count;           // 48  src: GUESS (low)
     unsigned char _pad_50[0x18];
@@ -250,10 +250,10 @@ extern "C" void* sub_14147f580(
     mem->unk10 = 0;
     mem->unk00 = vtbl_141b20a08;
     mem->unk18 = 0;
-    mem->unk20 = *sizePtr;
+    mem->totalSize = *sizePtr;
 
     new ((char*)&mem->lockedState) Sub28(&fn_ctx);
-    void* lock_ptr = new ((char*)&mem->unk38) Sub38();
+    void* lock_ptr = new ((char*)&mem->lock) Sub38();
 
     mem->unk00 = vtbl_141b20a48;
     new ((char*)&mem->unk40) Sub40();

@@ -11,7 +11,7 @@ namespace {
 // Struct_1415ca000_btn_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ca000_btn_2 {
     unsigned char _pad_0[0x78];
-    char* unk78;  // 78
+    char* callbacks;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ca000_btn_2) == 0x80, "Struct_1415ca000_btn_2 layout");
 }
@@ -20,9 +20,9 @@ namespace {
 // Struct_1415ca000_btn: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ca000_btn {
     unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
+    unsigned char isEnabled;  // 09  src: GUESS (medium)
     unsigned char _pad_A[0x8A];
-    unsigned int unk94;  // 94
+    unsigned int textColor;  // 94  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ca000_btn) == 0x98, "Struct_1415ca000_btn layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_1415ca000_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ca000_sub {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;  // 98
+    unsigned int color;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x3C];
-    void* unkD8;  // D8
+    void* gradient;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ca000_sub) == 0xE0, "Struct_1415ca000_sub layout");
 }
@@ -51,9 +51,9 @@ namespace {
 // Struct_1415ca000_btn2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ca000_btn2 {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* label;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x28];
-    unsigned int unk98;  // 98
+    unsigned int fillColor;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_1415ca000_btn2) == 0xA0, "Struct_1415ca000_btn2 layout");
@@ -63,7 +63,7 @@ namespace {
 // Struct_1415ca000_p70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ca000_p70 {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;  // A0
+    unsigned int tintRed;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_1415ca000_p70) == 0xA8, "Struct_1415ca000_p70 layout");
@@ -75,7 +75,7 @@ struct Struct_1415ca000_b_sub {
     unsigned char _pad_0[0x98];
     unsigned int col;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x3C];
-    void* unkD8;  // D8
+    void* gradient;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ca000_b_sub) == 0xE0, "Struct_1415ca000_b_sub layout");
 }
@@ -94,17 +94,17 @@ namespace {
 // Struct_1415ca000_b_second: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415ca000_b_second {
     unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
+    unsigned char isEnabled;  // 09  src: GUESS (medium)
     unsigned char _pad_A[0x57];
-    unsigned char unk61;  // 61
+    unsigned char isDirty;  // 61  src: GUESS (low)
     unsigned char _pad_62[0x2];
-    unsigned int unk64;                      // 64
-    void* unk68;                             // 68
+    unsigned int state;                      // 64  src: GUESS (medium)
+    void* label;                             // 68  src: GUESS (low)
     Struct_1415ca000_b_second_unk70* highlightStyle;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x1C];
     unsigned int col;                 // 94  src: GUESS (low)
-    unsigned int unk98;                 // 98
-    unsigned int unk9C;                 // 9C
+    unsigned int fillColor;                 // 98  src: GUESS (low)
+    unsigned int highlightColor;                 // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ca000_b_second) == 0xA0, "Struct_1415ca000_b_second layout");
 }
@@ -113,21 +113,21 @@ namespace {
 // Struct_1415ca000_item2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415ca000_item2 {
     unsigned char _pad_0[0xB0];
-    unsigned int unkB0;  // B0
+    unsigned int sizeBytes;  // B0  src: GUESS (medium)
     unsigned char _pad_B4[0x18];
-    unsigned int unkCC;  // CC
+    unsigned int price;  // CC  src: GUESS (medium)
     unsigned char _pad_D0[0x9];
-    unsigned char unkD9;  // D9
+    unsigned char isBookmarked;  // D9  src: GUESS (medium)
     unsigned char _pad_DA[0x1];
-    unsigned char unkDB;  // DB
+    unsigned char isPurchased;  // DB  src: GUESS (low)
     unsigned char _pad_DC[0x1];
-    unsigned char unkDD;                // DD
-    unsigned char unkDE;                // DE
-    unsigned char unkDF;                // DF
+    unsigned char hasUpdate;                // DD  src: GUESS (medium)
+    unsigned char isInstalled;                // DE  src: GUESS (medium)
+    unsigned char isDownloading;                // DF  src: GUESS (medium)
     unsigned char _pad_E0[0x1];
-    unsigned char unkE1;  // E1
+    unsigned char isEnabled;  // E1  src: GUESS (medium)
     unsigned char _pad_E2[0x6];
-    unsigned char unkE8;  // E8
+    unsigned char isBundle;  // E8  src: GUESS (medium)
     unsigned char _pad_E9[0x7];
 };
 static_assert(sizeof(Struct_1415ca000_item2) == 0xF0, "Struct_1415ca000_item2 layout");
@@ -227,8 +227,8 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
     for (int i = 0; i < count; ++i) {
         char** arr = (char**)pageState->entryList;
         Struct_1415ca000_btn* btn = (Struct_1415ca000_btn*)arr[i];
-        ClearOwnedElementVector(&((Struct_1415ca000_btn_2*)btn)->unk78);
-        btn->unk09 = 1;
+        ClearOwnedElementVector(&((Struct_1415ca000_btn_2*)btn)->callbacks);
+        btn->isEnabled = 1;
     }
 
     Struct_1415ca000_arr* arr0 = (Struct_1415ca000_arr*)pageState->entryList;
@@ -238,16 +238,16 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
         arr0 = (Struct_1415ca000_arr*)pageState->entryList;
     }
     Struct_1415ca000_b_second* b1_2 = (Struct_1415ca000_b_second*)arr0->primaryButton;
-    if (b1_2->unk98 != 0x89FFFFFF) {
-        b1_2->unk98 = 0x89FFFFFF;
-        Struct_1415ca000_sub* sub = (Struct_1415ca000_sub*)b1_2->unk68;
-        if (sub && sub->unk98 != 0x89FFFFFF) {
-            RefCountObj* rc = (RefCountObj*)sub->unkD8;
+    if (b1_2->fillColor != 0x89FFFFFF) {
+        b1_2->fillColor = 0x89FFFFFF;
+        Struct_1415ca000_sub* sub = (Struct_1415ca000_sub*)b1_2->label;
+        if (sub && sub->color != 0x89FFFFFF) {
+            RefCountObj* rc = (RefCountObj*)sub->gradient;
             if (rc) {
                 GRefCountNTSImpl_Release(rc);
             }
-            sub->unkD8 = nullptr;
-            sub->unk98 = 0x89FFFFFF;
+            sub->gradient = nullptr;
+            sub->color = 0x89FFFFFF;
         }
     }
 
@@ -268,13 +268,13 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
     firstSlot.f.obj = pageState;
     firstSlot.f.vtbl = vtbl;
     const char* str1;
-    if (item->unkE8 != 0) {
+    if (item->isBundle != 0) {
         ctx.slot = &firstSlot;
         firstSlot.f.fn = (void*)&sub_1415c5690;
         firstSlot.f.self = &firstSlot;
         str1 = "ViewIncludedCreations";
     } else {
-        bool zf = (item->unkD9 == 0);
+        bool zf = (item->isBookmarked == 0);
         ctx.slot = &firstSlot;
         if (!zf) {
             firstSlot.f.fn = (void*)&sub_1415c6c30;
@@ -290,7 +290,7 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
     UI_detailsPage_AddActionButton(&ctx.page, loc1, (char*)&firstSlot);
 
     Struct_1415ca000_item2* item2 = (Struct_1415ca000_item2*)pageState->owner;
-    if (item2->unkDB == 0 && (item2->unkCC != 0 || item2->unkE8 != 0)) {
+    if (item2->isPurchased == 0 && (item2->price != 0 || item2->isBundle != 0)) {
         ctx.slot = &firstSlot;
         firstSlot.f.vtbl = vtbl;
         firstSlot.f.fn = (void*)&I_detailsPage_HandleBuyRequest;
@@ -298,9 +298,9 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
         firstSlot.f.self = &firstSlot;
         const char* loc = (const char*)StringInternMap_GetOrInsert("Purchase");
         UI_detailsPage_AddActionButton(&ctx.page, loc, (char*)&firstSlot);
-    } else if (item2->unkDE != 0) {
+    } else if (item2->isInstalled != 0) {
         pageState->unk92 = 0;
-        if (item2->unkDD != 0) {
+        if (item2->hasUpdate != 0) {
             ctx.slot = &firstSlot;
             firstSlot.f.vtbl = vtbl;
             firstSlot.f.fn = (void*)&I_detailsPage_ShowCreationsSurePrompt;
@@ -330,27 +330,27 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
         _mm_storeu_si128((__m128i*)&downloadText.s.size, init_sc);
         downloadText.s.u.buf[0] = 0;
 
-        if (item2->unkDF != 0) {
+        if (item2->isDownloading != 0) {
             pageState->unk92 = 1;
             char** btns = (char**)pageState->entryList;
             uint32_t idx = pageState->buttonCount;
             Struct_1415ca000_btn* btn = (Struct_1415ca000_btn*)btns[idx];
-            if (btn->unk94 != 0xFF000000) {
-                btn->unk94 = 0xFF000000;
+            if (btn->textColor != 0xFF000000) {
+                btn->textColor = 0xFF000000;
                 btns = (char**)pageState->entryList;
                 idx = pageState->buttonCount;
             }
             Struct_1415ca000_btn2* btn2 = (Struct_1415ca000_btn2*)btns[idx];
-            if (btn2->unk98 != 0xFF000000) {
-                btn2->unk98 = 0xFF000000;
-                Struct_1415ca000_sub* sub = (Struct_1415ca000_sub*)btn2->unk68;
-                if (sub && sub->unk98 != 0xFF000000) {
-                    RefCountObj* rc = (RefCountObj*)sub->unkD8;
+            if (btn2->fillColor != 0xFF000000) {
+                btn2->fillColor = 0xFF000000;
+                Struct_1415ca000_sub* sub = (Struct_1415ca000_sub*)btn2->label;
+                if (sub && sub->color != 0xFF000000) {
+                    RefCountObj* rc = (RefCountObj*)sub->gradient;
                     if (rc) {
                         GRefCountNTSImpl_Release(rc);
                     }
-                    sub->unkD8 = nullptr;
-                    sub->unk98 = 0xFF000000;
+                    sub->gradient = nullptr;
+                    sub->color = 0xFF000000;
                 }
             }
             const char* loc = (const char*)StringInternMap_GetOrInsert("Downloading");
@@ -359,7 +359,7 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
             (*(void (**)(void*, uint64_t))(*(char**)btn3 + 0x30))(btn3, 0);
         } else {
             pageState->unk92 = 0;
-            uint32_t raw_bytes = item2->unkB0;
+            uint32_t raw_bytes = item2->sizeBytes;
             float f_bytes = (float)(int64_t)raw_bytes;
             float kb = f_bytes * kFloat_0p0009765625;
             float mb = f_bytes * kFloat_9p536743em7;
@@ -396,10 +396,10 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
 
     if (pageState->unk90 == 0) {
         Struct_1415ca000_item2* item3 = (Struct_1415ca000_item2*)pageState->owner;
-        if (item3->unkDE != 0) {
+        if (item3->isInstalled != 0) {
             secondSlot.f.vtbl = vtbl;
             secondSlot.f.obj = pageState;
-            bool zf = (item3->unkE1 == 0);
+            bool zf = (item3->isEnabled == 0);
             ctx.slot = &secondSlot;
             const char* mod_str;
             if (!zf) {
@@ -432,7 +432,7 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
     }
 
     Struct_1415ca000_item2* item4 = (Struct_1415ca000_item2*)pageState->owner;
-    if (item4->unkDF != 0) {
+    if (item4->isDownloading != 0) {
         pageState->unkD0 = 1;
         pageState->unk20A = 1;
     } else if (pageState->unk20A == 0) {
@@ -440,37 +440,37 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
     }
 
     Struct_1415ca000_b_second* b_second = (Struct_1415ca000_b_second*)((char**)pageState->entryList)[1];
-    Struct_1415ca000_b_sub* b_sub = (Struct_1415ca000_b_sub*)b_second->unk68;
-    if (b_second->unk09 != 0) {
-        b_second->unk61 = 1;
-        b_second->unk64 = 1;
+    Struct_1415ca000_b_sub* b_sub = (Struct_1415ca000_b_sub*)b_second->label;
+    if (b_second->isEnabled != 0) {
+        b_second->isDirty = 1;
+        b_second->state = 1;
         if (b_sub) {
             uint32_t col = b_second->col;
             if (b_sub->col != col) {
-                RefCountObj* rc = (RefCountObj*)b_sub->unkD8;
+                RefCountObj* rc = (RefCountObj*)b_sub->gradient;
                 if (rc) {
                     GRefCountNTSImpl_Release(rc);
                 }
-                b_sub->unkD8 = 0;
+                b_sub->gradient = 0;
                 b_sub->col = col;
             }
         }
         if (b_second->highlightStyle != nullptr) {
-            UI_Button3_SetFromRgba(b_second, b_second->unk9C);
+            UI_Button3_SetFromRgba(b_second, b_second->highlightColor);
         }
     } else {
-        b_second->unk64 = 2;
+        b_second->state = 2;
         if (b_sub && b_sub->col != 0x61A0A0A0) {
-            RefCountObj* rc = (RefCountObj*)b_sub->unkD8;
+            RefCountObj* rc = (RefCountObj*)b_sub->gradient;
             if (rc) {
                 GRefCountNTSImpl_Release(rc);
             }
-            b_sub->unkD8 = 0;
+            b_sub->gradient = 0;
             b_sub->col = 0x61A0A0A0;
         }
         Struct_1415ca000_p70* highlightStyle = (Struct_1415ca000_p70*)b_second->highlightStyle;
         if (highlightStyle) {
-            highlightStyle->unkA0 = 0x3DCCCCCD;
+            highlightStyle->tintRed = 0x3DCCCCCD;
             b_second->highlightStyle->unkA4 = 0x3DCCCCCD;
             b_second->highlightStyle->unkA8 = 0x3DCCCCCD;
         }

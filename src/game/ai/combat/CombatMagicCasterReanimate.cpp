@@ -148,11 +148,11 @@ namespace {
 // Struct_14084b8c0_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14084b8c0_slots {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* _refCount;                        // 08  src: GUESS (low) (field of CombatMagicCasterReanimate)
+    void* inventoryItem;                        // 10  src: GUESS (low) (field of CombatMagicCasterReanimate)
+    void* magicItem;                        // 18  src: GUESS (low) (field of CombatMagicCasterReanimate)
+    void* aimController;                        // 20  src: GUESS (low) (field of CombatMagicCasterReanimate)
+    void* reanimateTarget;                        // 28  src: GUESS (low) (field of CombatMagicCasterReanimate)
 };
 static_assert(sizeof(Struct_14084b8c0_slots) == 0x30, "Struct_14084b8c0_slots layout");
 }
@@ -470,35 +470,35 @@ void** CombatMagicCasterReanimate::Construct_14084b8c0() {
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
     slots->unk00 = AutoRegisterCombatObject_CombatMagicCasterReanimate_vftable;
     typeKey = CombatInventoryItemMagicT_GetObjectType_4dfc0();
-    slots->unk08 = AutoRegisterFactory_int_CombatObject_256_vftable_5;
-    valuePtr = &slots->unk08;
+    slots->_refCount = AutoRegisterFactory_int_CombatObject_256_vftable_5;
+    valuePtr = &slots->_refCount;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
-    slots->unk08 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable;
+    slots->_refCount = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable;
     typeKey = CombatInventoryItemMagicT_GetObjectType_4f910();
-    slots->unk10 = AutoRegisterFactory_int_CombatObject_256_vftable_6;
-    valuePtr = &slots->unk10;
+    slots->inventoryItem = AutoRegisterFactory_int_CombatObject_256_vftable_6;
+    valuePtr = &slots->inventoryItem;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
-    slots->unk10 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_2;
+    slots->inventoryItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_2;
     typeKey = CombatInventoryItemMagicT_GetObjectType_50180();
-    slots->unk18 = AutoRegisterFactory_int_CombatObject_256_vftable_7;
-    valuePtr = &slots->unk18;
+    slots->magicItem = AutoRegisterFactory_int_CombatObject_256_vftable_7;
+    valuePtr = &slots->magicItem;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
-    slots->unk18 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_2;
+    slots->magicItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_2;
     typeKey = CombatInventoryItemMagicT_GetObjectType_4e830();
-    slots->unk20 = AutoRegisterFactory_int_CombatObject_256_vftable_8;
-    valuePtr = &slots->unk20;
+    slots->aimController = AutoRegisterFactory_int_CombatObject_256_vftable_8;
+    valuePtr = &slots->aimController;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
-    slots->unk20 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_2;
+    slots->aimController = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_2;
     typeKey = CombatInventoryItemMagicT_GetObjectType_4f0a0();
-    slots->unk28 = AutoRegisterFactory_int_CombatObject_256_vftable_9;
-    valuePtr = &slots->unk28;
+    slots->reanimateTarget = AutoRegisterFactory_int_CombatObject_256_vftable_9;
+    valuePtr = &slots->reanimateTarget;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
     // Final pass: overwrite the slot array with the secondary data table entries.
     slots->unk00 = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable;
-    slots->unk08 = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject;
-    slots->unk10 = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_2;
-    slots->unk18 = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_3;
-    slots->unk20 = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_4;
-    slots->unk28 = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_5;
+    slots->_refCount = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject;
+    slots->inventoryItem = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_2;
+    slots->magicItem = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_3;
+    slots->aimController = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_4;
+    slots->reanimateTarget = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_5;
     return (void**)slots;  // src: GUESS (low)
 }

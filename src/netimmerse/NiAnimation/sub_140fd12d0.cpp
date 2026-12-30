@@ -29,7 +29,7 @@ namespace {
 // Struct_140fd12d0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd12d0_found {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* key;                        // 08  src: GUESS (medium)
     Struct_140fd12d0_found* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd12d0_found) == 0x18, "Struct_140fd12d0_found layout");
@@ -76,7 +76,7 @@ namespace {
 // Struct_140fd12d0_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd12d0_info {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -88,8 +88,8 @@ namespace {
 // Struct_140fd12d0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd12d0_cur {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* key;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd12d0_cur) == 0x18, "Struct_140fd12d0_cur layout");
 }
@@ -98,8 +98,8 @@ namespace {
 // Struct_140fd12d0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd12d0_table {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int capacity;                          // 0C  src: GUESS (medium)
+    int freeCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     Struct_140fd12d0_cur* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
@@ -130,42 +130,42 @@ extern "C" void sub_140fd12d0(Struct_140fd12d0_self* self /* src: GUESS (medium)
             buckets = (char*)table->buckets;
             if ((flags & 0x80u) == 0) {
                 if (buckets) {
-                    Struct_140fd12d0_cur* cur = (Struct_140fd12d0_cur*)(buckets + 0x18LL * (hash & (unsigned)(table->unk0C - 1)));  // src: GUESS (medium)
-                    if (cur->unk10) {
+                    Struct_140fd12d0_cur* cur = (Struct_140fd12d0_cur*)(buckets + 0x18LL * (hash & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
+                    if (cur->next) {
                         Struct_140fd12d0_cur* prev = 0;  // src: GUESS (medium)
-                        while ((char*)cur->unk08 != key) {
+                        while ((char*)cur->key != key) {
                             prev = cur;
-                            cur = (Struct_140fd12d0_cur*)cur->unk10;
+                            cur = (Struct_140fd12d0_cur*)cur->next;
                             if ((char*)cur == (char*)table->sentinel)
                                 goto LABEL_24;
                         }
                         {
-                            Struct_140fd12d0_cur* next = (Struct_140fd12d0_cur*)cur->unk10;  // src: GUESS (medium)
+                            Struct_140fd12d0_cur* next = (Struct_140fd12d0_cur*)cur->next;  // src: GUESS (medium)
                             Struct_140fd12d0_cur* sentinel = table->sentinel;  // src: GUESS (medium)
                             if (next == sentinel) {
                                 if (prev)
-                                    prev->unk10 = sentinel;
-                                cur->unk10 = 0;
+                                    prev->next = sentinel;
+                                cur->next = 0;
                             } else {
-                                cur->unk10 = 0;
+                                cur->next = 0;
                                 if (next) {
                                     _mm_storeu_si128((__m128i*)cur, _mm_loadu_si128((const __m128i*)next));
-                                    cur->unk10 = next->unk10;
+                                    cur->next = next->next;
                                 } else {
                                     cur->unk00 = 0;
-                                    cur->unk08 = 0;
-                                    cur->unk10 = 0;
+                                    cur->key = 0;
+                                    cur->next = 0;
                                     *_errno() = 0x16;
                                     _invalid_parameter_noinfo();
                                 }
-                                next->unk10 = 0;
+                                next->next = 0;
                             }
-                            ++table->unk10;
+                            ++table->freeCount;
                         }
                     }
                 }
-            } else if (buckets && (found = (Struct_140fd12d0_found*)(buckets + 0x18LL * (hash & (unsigned)(table->unk0C - 1))), *(char**)&found->next)) {  // src: GUESS (medium)
-                while ((char*)found->unk08 != key) {
+            } else if (buckets && (found = (Struct_140fd12d0_found*)(buckets + 0x18LL * (hash & (unsigned)(table->capacity - 1))), *(char**)&found->next)) {  // src: GUESS (medium)
+                while ((char*)found->key != key) {
                     found = found->next;
                     if ((char*)found == (char*)table->sentinel)
                         goto LABEL_8;
@@ -203,7 +203,7 @@ extern "C" void sub_140fd12d0(Struct_140fd12d0_self* self /* src: GUESS (medium)
                             do {
                                 offset -= 8;
                                 --count;
-                                Struct_140fd12d0_node* child = *(Struct_140fd12d0_node**)(offset + (char*)info->unk118);  // src: GUESS (medium) [retyped child -> Struct_140fd12d0_node: GUESS (confidence: low), read off the code]
+                                Struct_140fd12d0_node* child = *(Struct_140fd12d0_node**)(offset + (char*)info->children);  // src: GUESS (medium) [retyped child -> Struct_140fd12d0_node: GUESS (confidence: low), read off the code]
                                 if (child && ((flags & 3) == 0 || (*(void* (**)(void*))(*(char**)child + 0x18))(child)))
                                     sub_140fd12d0(self, child, flags);
                             } while (count);

@@ -10,9 +10,9 @@ namespace {
 // Struct_14113c2a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14113c2a0_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* root;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113c2a0_a1) == 0x28, "Struct_14113c2a0_a1 layout");
 }
@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_14113c2a0_a1) == 0x28, "Struct_14113c2a0_a1 layout")
 namespace {
 // Struct_14113c2a0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14113c2a0_a4 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* hits;                        // 00  src: GUESS (medium)
+    int hitCount;                          // 08  src: GUESS (medium)
+    int hitsCapacity;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113c2a0_a4) == 0x10, "Struct_14113c2a0_a4 layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_14113c2a0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14113c2a0_v6 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int childOrUserData;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;                 // 18
+    unsigned int parentAndLeafFlag;                 // 18  src: GUESS (low)
     int link;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14113c2a0_v6) == 0x20, "Struct_14113c2a0_v6 layout");
@@ -47,7 +47,7 @@ __forceinline unsigned short node_w(char* n, int i) { return ((unsigned short*)n
 }
 
 extern "C" int sub_14113c2a0(Struct_14113c2a0_a1* self /* src: GUESS (medium) */, unsigned short* aabb /* src: GUESS (medium) */, char* callbackObject /* src: GUESS (medium) */, Struct_14113c2a0_a4* object /* src: GUESS (low) */, unsigned long long** hitsOut /* src: GUESS (medium) */, int maxHits /* src: GUESS (medium) */) {
-    Struct_14113c2a0_v6* unk10 = (Struct_14113c2a0_v6*)self->unk10;
+    Struct_14113c2a0_v6* unk10 = (Struct_14113c2a0_v6*)self->root;
     if (!unk10)
         return 0;
     int index = 0;
@@ -55,12 +55,12 @@ extern "C" int sub_14113c2a0(Struct_14113c2a0_a1* self /* src: GUESS (medium) */
         for (;;) {
             for (;;) {
                 int link = unk10->link;
-                char* next = link == 0x7fffffff ? 0 : hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->unk20, link);
+                char* next = link == 0x7fffffff ? 0 : hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->nodeManager, link);
                 bool x = node_w((char*)unk10, 3) <= aabb[0] && aabb[3] <= node_w((char*)unk10, 0);
                 bool y = node_w((char*)unk10, 4) <= aabb[1] && aabb[4] <= node_w((char*)unk10, 1);
                 bool z = node_w((char*)unk10, 5) <= aabb[2] && aabb[5] <= node_w((char*)unk10, 2);
                 if (x && y && z) {
-                    if (unk10->unk18 & 0x80000000u) {
+                    if (unk10->parentAndLeafFlag & 0x80000000u) {
                         if ((*(float (**)(char*, char*))(*(char**)callbackObject + 8))(callbackObject, (char*)unk10) == 0.0f)
                             return index;
                         ++index;
@@ -75,20 +75,20 @@ extern "C" int sub_14113c2a0(Struct_14113c2a0_a1* self /* src: GUESS (medium) */
                 if (!unk10)
                     return index;
             }
-            unk10 = (Struct_14113c2a0_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->unk20, unk10->unk10);
+            unk10 = (Struct_14113c2a0_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->nodeManager, unk10->childOrUserData);
         }
     }
     if (hitsOut) {
         for (;;) {
             for (;;) {
                 int link = unk10->link;
-                char* next = link == 0x7fffffff ? 0 : hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->unk20, link);
+                char* next = link == 0x7fffffff ? 0 : hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->nodeManager, link);
                 bool x = node_w((char*)unk10, 3) <= aabb[0] && aabb[3] <= node_w((char*)unk10, 0);
                 bool y = node_w((char*)unk10, 4) <= aabb[1] && aabb[4] <= node_w((char*)unk10, 1);
                 bool z = node_w((char*)unk10, 5) <= aabb[2] && aabb[5] <= node_w((char*)unk10, 2);
                 if (x && y && z) {
-                    if (unk10->unk18 & 0x80000000u) {
-                        *(*hitsOut)++ = *(unsigned long long*)&unk10->unk10;
+                    if (unk10->parentAndLeafFlag & 0x80000000u) {
+                        *(*hitsOut)++ = *(unsigned long long*)&unk10->childOrUserData;
                         if (index >= maxHits)
                             return index;
                         ++index;
@@ -103,25 +103,25 @@ extern "C" int sub_14113c2a0(Struct_14113c2a0_a1* self /* src: GUESS (medium) */
                 if (!unk10)
                     return index;
             }
-            unk10 = (Struct_14113c2a0_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->unk20, unk10->unk10);
+            unk10 = (Struct_14113c2a0_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->nodeManager, unk10->childOrUserData);
         }
     }
     if (object) {
         for (;;) {
             for (;;) {
                 int link = unk10->link;
-                char* next = link == 0x7fffffff ? 0 : hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->unk20, link);
+                char* next = link == 0x7fffffff ? 0 : hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->nodeManager, link);
                 bool x = node_w((char*)unk10, 3) <= aabb[0] && aabb[3] <= node_w((char*)unk10, 0);
                 bool y = node_w((char*)unk10, 4) <= aabb[1] && aabb[4] <= node_w((char*)unk10, 1);
                 bool z = node_w((char*)unk10, 5) <= aabb[2] && aabb[5] <= node_w((char*)unk10, 2);
                 if (x && y && z) {
-                    if (unk10->unk18 & 0x80000000u) {
-                        unsigned long long leaf = *(unsigned long long*)&unk10->unk10;
-                        if (object->unk08 == (object->unk0C & 0x3fffffff))
+                    if (unk10->parentAndLeafFlag & 0x80000000u) {
+                        unsigned long long leaf = *(unsigned long long*)&unk10->childOrUserData;
+                        if (object->hitCount == (object->hitsCapacity & 0x3fffffff))
                             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, object, 8);
-                        int n = object->unk08;
-                        ((unsigned long long*)object->unk00)[n] = leaf;
-                        object->unk08 = n + 1;
+                        int n = object->hitCount;
+                        ((unsigned long long*)object->hits)[n] = leaf;
+                        object->hitCount = n + 1;
                         ++index;
                         unk10 = (Struct_14113c2a0_v6*)next;
                         if (!unk10)
@@ -134,7 +134,7 @@ extern "C" int sub_14113c2a0(Struct_14113c2a0_a1* self /* src: GUESS (medium) */
                 if (!unk10)
                     return index;
             }
-            unk10 = (Struct_14113c2a0_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->unk20, unk10->unk10);
+            unk10 = (Struct_14113c2a0_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->nodeManager, unk10->childOrUserData);
         }
     }
     return index;

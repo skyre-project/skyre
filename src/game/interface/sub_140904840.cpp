@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140904840_unk00) == 0x170, "Struct_140904840_unk00 l
 namespace {
 // Struct_140904840_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140904840_ctx {
-    Struct_140904840_unk00* unk00;      // 00
+    Struct_140904840_unk00* merchant;      // 00  src: GUESS (medium)
     char unk08;                         // 08
     char unk09;                         // 09
     char unk0A;                         // 0A
@@ -57,9 +57,9 @@ extern "C" char sub_140904840(Struct_140904840_ctx* ctx /* src: GUESS (medium) *
         return 0;
     if (((ItemChange*)container)->IsQuestObject())
         return 0;
-    if (!Actor_CalculateSellsBuysObject((Actor*)ctx->unk00, entry, ctx->unk08 == 0, 0, 1, ctx->unk0A))
+    if (!Actor_CalculateSellsBuysObject((Actor*)ctx->merchant, entry, ctx->unk08 == 0, 0, 1, ctx->unk0A))
         return 0;
-    Struct_140904840_owner* owner = (Struct_140904840_owner*)ctx->unk00->unk168;  // src: GUESS (medium)
+    Struct_140904840_owner* owner = (Struct_140904840_owner*)ctx->merchant->unk168;  // src: GUESS (medium)
     if (!owner || owner->unkB0 || ctx->unk09)
         return 1;
     Struct_140228200* node = (Struct_140228200*)container->extraLists;  // src: GUESS (medium)

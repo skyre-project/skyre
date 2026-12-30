@@ -25,14 +25,14 @@ struct Struct_141005640_unk40_el {
 namespace {
 // Struct_141006000_pos_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141006000_pos_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char position[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141006000_uv_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141006000_uv_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char texCoord[0x8];  // 00  src: GUESS (medium)
 };
 }
 
@@ -110,27 +110,27 @@ struct GridData {
 namespace {
 // Struct_141006000_arParams: the fields this code uses; src: SHAPE (11 accesses, class not known)
 struct Struct_141006000_arParams {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    unsigned char unk18;                // 18
-    unsigned char unk19;                // 19
-    unsigned char unk1A;                // 1A
-    unsigned char unk1B;                // 1B
+    float length;                        // 00  src: GUESS (medium)
+    float lengthVariation;                        // 04  src: GUESS (medium)
+    float width;                        // 08  src: GUESS (medium)
+    float widthFalloff;                        // 0C  src: GUESS (medium)
+    float displacement;                        // 10  src: GUESS (medium)
+    float collapseScale;                        // 14  src: GUESS (medium)
+    unsigned char isMainBoltFading;                // 18  src: GUESS (medium)
+    unsigned char isBranchFading;                // 19  src: GUESS (medium)
+    unsigned char isCollapsing;                // 1A  src: GUESS (medium)
+    unsigned char isRegenerating;                // 1B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141006000_arParams) == 0x1C, "Struct_141006000_arParams layout");
 }
 namespace {
 // Struct_141006000_e: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_141006000_e {
-    int unk00;                          // 00
-    unsigned short unk04;               // 04
-    unsigned char unk06;                // 06
+    int parentIndex;                          // 00  src: GUESS (medium)
+    unsigned short firstVertex;               // 04  src: GUESS (medium)
+    unsigned char subdivisionShift;                // 06  src: GUESS (medium)
     unsigned char _pad_7[0x3];
-    unsigned short unk0A;  // 0A
+    unsigned short generation;  // 0A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141006000_e) == 0xC, "Struct_141006000_e layout");
 }
@@ -139,7 +139,7 @@ namespace {
 struct Struct_141006000_pe {
     unsigned char _pad_0[0x4];
     unsigned short pbase;               // 04  src: GUESS (low)
-    unsigned short unk06;               // 06
+    unsigned short subdivisionShift;               // 06  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141006000_pe) == 0x8, "Struct_141006000_pe layout");
 }
@@ -380,7 +380,7 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
 
     char* pos;  // src: GUESS (high)
     char* uv;  // src: GUESS (medium)
-    if (arParams->unk1B != 0 && (pos = ((char*)arInstance->unk08)) != 0 && ((void*)arInstance->unk18) != 0 &&
+    if (arParams->isRegenerating != 0 && (pos = ((char*)arInstance->unk08)) != 0 && ((void*)arInstance->unk18) != 0 &&
         (uv = ((char*)arInstance->unk10)) != 0) {
         char* col = ((char*)arInstance->unk20);  // src: GUESS (medium)
         char* e = 0;  // branch entry cursor // src: GUESS (medium)
@@ -393,20 +393,20 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
             char* end = cnt ? (char*)&((Struct_141005640_unk40_el*)arInstance->unk40)[(unsigned long long)cnt] : 0;  // src: GUESS (medium)
             if (e == end)
                 break;
-            unsigned long long base = ((Struct_141006000_e*)e)->unk04;  // src: GUESS (medium)
+            unsigned long long base = ((Struct_141006000_e*)e)->firstVertex;  // src: GUESS (medium)
             float* vp = (float*)&((Struct_141006000_pos_el*)pos)[base];  // src: GUESS (medium)
             float* tp = (float*)&((Struct_141006000_uv_el*)uv)[base];  // src: GUESS (medium)
             float* cp = (float*)&((Struct_141005640_unk20_el*)col)[base];  // src: GUESS (medium)
-            float gen = (float)(int)((Struct_141006000_e*)e)->unk0A;  // src: GUESS (medium)
-            unsigned short n = 1u << (((Struct_141006000_e*)e)->unk06 & 31);  // src: GUESS (medium)
+            float gen = (float)(int)((Struct_141006000_e*)e)->generation;  // src: GUESS (medium)
+            unsigned short n = 1u << (((Struct_141006000_e*)e)->subdivisionShift & 31);  // src: GUESS (medium)
             unsigned rnd = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xFFFFFFFFu);  // src: GUESS (medium)
             float halfPow = crt_powf(half, gen);  // src: GUESS (low)
             float quarterPow = crt_powf(kFloat_0p25, gen);  // src: GUESS (low)
             unsigned segmentCount = n;  // src: GUESS (medium)
             float inv = one / (float)(int)segmentCount;  // src: GUESS (medium)
-            float len = quarterPow * (((float)rnd * kFloat_4p656613em10 - one) * arParams->unk04) + halfPow * arParams->unk00;  // src: GUESS (medium)
+            float len = quarterPow * (((float)rnd * kFloat_4p656613em10 - one) * arParams->lengthVariation) + halfPow * arParams->length;  // src: GUESS (medium)
             float step = inv * len;  // src: GUESS (medium)
-            float w = crt_powf(arParams->unk0C, gen) * arParams->unk08 * half;  // src: GUESS (medium)
+            float w = crt_powf(arParams->widthFalloff, gen) * arParams->width * half;  // src: GUESS (medium)
 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -421,15 +421,15 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
                     line[2 * i + 1] = g_PlayerControls_Ctor_float;
                 } while ((unsigned)k < ringCount);
             }
-            float amp = halfPow * arParams->unk10;  // src: GUESS (medium)
+            float amp = halfPow * arParams->displacement;  // src: GUESS (medium)
             BSProceduralGeometry_Lightning_OffsetHelper(line, 0, n, amp);
 
-            int parent = ((Struct_141006000_e*)e)->unk00;  // src: GUESS (medium)
+            int parent = ((Struct_141006000_e*)e)->parentIndex;  // src: GUESS (medium)
             float cx = NiPoint3_ZERO, cy = g_HighProcessData_ctor_float, cz = g_HighProcessData_ctor_float_2;  // centre line point // src: GUESS (medium)
             if (parent >= 0) {
                 Struct_141006000_pe* pe = (Struct_141006000_pe*)&((Struct_141005640_unk40_el*)arInstance->unk40)[(unsigned long long)(unsigned)parent];  // src: GUESS (medium)
                 unsigned long long pbase = pe->pbase;  // src: GUESS (medium)
-                unsigned range = 1u << ((pe->unk06 - 1) & 31);  // src: GUESS (medium)
+                unsigned range = 1u << ((pe->subdivisionShift - 1) & 31);  // src: GUESS (medium)
                 unsigned randomSegment = BSRandom_UnsignedInt(GetSharedRandomGenerator(), range) << 2;  // src: GUESS (medium)
                 float* b = (float*)&((Struct_141006000_pos_el*)pos)[((unsigned long long)(randomSegment + 1) + pbase)];  // src: GUESS (medium)
                 float* a = (float*)&((Struct_141006000_pos_el*)pos)[((unsigned long long)randomSegment + pbase)];  // src: GUESS (medium)
@@ -482,11 +482,11 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
             __m128 c = _mm_loadu_ps((float*)kVec4_1);  // src: GUESS (medium)
             float cs[4];  // retail [rsp+0x20] (the slot that held vp) // src: GUESS (medium)
             _mm_storeu_ps(cs, c);
-            parent = ((Struct_141006000_e*)e)->unk00;
+            parent = ((Struct_141006000_e*)e)->parentIndex;
             bool fade;  // src: GUESS (medium)
-            if (arParams->unk18 != 0 && parent == -1)
+            if (arParams->isMainBoltFading != 0 && parent == -1)
                 fade = true;
-            else if (arParams->unk19 != 0 && parent >= 0)
+            else if (arParams->isBranchFading != 0 && parent >= 0)
                 fade = true;
             else
                 fade = false;
@@ -508,7 +508,7 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
                         _mm_storeu_ps(q + 8, c);
                         _mm_storeu_ps(q + 12, c);
                     } while (k < n);
-                    parent = ((Struct_141006000_e*)e)->unk00;
+                    parent = ((Struct_141006000_e*)e)->parentIndex;
                 }
             }
             cs[3] = 0.0f;
@@ -541,7 +541,7 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
         by = bound[1];
         bz = bound[2];
         br = bound[3];
-    } else if (arParams->unk1A == 0) {
+    } else if (arParams->isCollapsing == 0) {
         br = bound[3];
     } else {
         unsigned short cnt = arInstance->unk28 >> 2;  // src: GUESS (medium)
@@ -550,7 +550,7 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
         unsigned short i = 0;  // src: GUESS (medium)
         if (i < cnt) {
             do {
-                float s = arParams->unk14;  // src: GUESS (medium)
+                float s = arParams->collapseScale;  // src: GUESS (medium)
                 float* v = p + (unsigned long long)i * 12;  // src: GUESS (medium)
                 ++i;
                 float mz = (v[5] + v[2]) * half;  // src: GUESS (medium)
@@ -574,7 +574,7 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
                 v[11] = backZ;
             } while (i < cnt);
         }
-        br = arInstance->unk38 * arParams->unk14;
+        br = arInstance->unk38 * arParams->collapseScale;
         bx = arInstance->unk2C;
         by = arInstance->unk30;
         bz = arInstance->unk34;

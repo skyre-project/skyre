@@ -14,7 +14,7 @@ struct Struct_140b0f5d0_a1 {
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
     int unk60;                          // 60
     unsigned char _pad_64[0x4];
-    void* unk68;                        // 68
+    void* reference;                        // 68  src: GUESS (low)
     int unk70;                          // 70
     int unk74;                          // 74
     int unk78;                          // 78
@@ -45,7 +45,7 @@ struct Struct_140b0f5d0_a2 {
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
     int unk60;                          // 60
     unsigned char _pad_64[0x4];
-    void* unk68;                        // 68
+    void* reference;                        // 68  src: GUESS (low)
     int unk70;                          // 70
     int unk74;                          // 74
     int unk78;                          // 78
@@ -79,14 +79,14 @@ extern "C" char* sub_140b0f5d0(Struct_140b0f5d0_a1* self /* src: GUESS (medium) 
     (*(__m128*)&self->unk40) = *(__m128*)&object->unk40;
     (*(__m128*)&self->unk50) = *(__m128*)&object->unk50;
     self->unk60 = object->unk60;
-    self->unk68 = 0;
-    unk68 = (char*)object->unk68;
+    self->reference = 0;
+    unk68 = (char*)object->reference;
     if (unk68)
         hkReferencedObject_AddReference(unk68);
-    refObj = (RefObj*)self->unk68;
+    refObj = (RefObj*)self->reference;
     if (refObj)
         hkReferencedObject_RemoveReference(refObj);
-    self->unk68 = unk68;
+    self->reference = unk68;
     self->unk70 = object->unk70;
     self->unk74 = object->unk74;
     self->unk78 = object->unk78;

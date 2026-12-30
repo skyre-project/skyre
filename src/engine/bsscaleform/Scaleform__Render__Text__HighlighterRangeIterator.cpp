@@ -10,13 +10,13 @@ struct Struct_140e77200_range {
     unsigned __int64 unk00;             // 00
     unsigned __int64 unk08;             // 08
     unsigned __int64 unk10;             // 10
-    unsigned __int64 unk18;             // 18
-    unsigned __int64 unk20;             // 20
+    unsigned __int64 startPos;             // 18  src: GUESS (medium)
+    unsigned __int64 length;             // 20  src: GUESS (medium)
     int unk28;                          // 28
     int unk2C;                          // 2C
     int unk30;                          // 30
     int unk34;                          // 34
-    char* unk38;                        // 38
+    char* styleFlags;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e77200_range) == 0x40, "Struct_140e77200_range layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140e77200_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e77200_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140e77200_recField: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e77200_recField {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char styleFlags[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e77200_recField) == 0x10, "Struct_140e77200_recField layout");
 }
@@ -96,13 +96,13 @@ unsigned __int64 Scaleform__Render__Text__HighlighterRangeIterator::InitCurDesc(
     flagBits = 0;
     do {
         nextPos = 0xFFFFFFFFFFFFFFFFuLL;
-        recCount = ((Struct_140e77200_unk00*)(((Struct_140e75f30*)this)->unk00))->unk08;
+        recCount = ((Struct_140e77200_unk00*)(((Struct_140e75f30*)this)->unk00))->count;
         if (recCount) {
             rec = (unsigned long long*)((Struct_140e75f30*)this)->unk00;
             mask = ((Struct_140e75f30*)this)->unk58;
             recField = (Struct_140e77200_recField*)(rec + 6);
             while (1) {
-                recFlags = *((char*)recField->unk08);
+                recFlags = *((char*)recField->styleFlags);
                 hit = (unsigned __int8)(mask & recFlags);
                 if (hit)
                     break;
@@ -119,15 +119,15 @@ unsigned __int64 Scaleform__Render__Text__HighlighterRangeIterator::InitCurDesc(
                     goto LABEL_35;
                 }
             }
-            spanLen = RECORD_OF(Struct_140e77200_range, unk30, recField)->unk20;
+            spanLen = RECORD_OF(Struct_140e77200_range, unk30, recField)->length;
             pos = ((Struct_140e75f30*)this)->unk08;
-            spanStart = RECORD_OF(Struct_140e77200_range, unk30, recField)->unk18;
+            spanStart = RECORD_OF(Struct_140e77200_range, unk30, recField)->startPos;
             if (spanLen && pos >= spanStart && pos < spanStart + spanLen) {
                 if (!matchTag) {
                     matchTag = RECORD_OF(Struct_140e77200_range, unk30, recField)->unk08;
                     spanRemain = spanStart + spanLen - pos;
                     savedRec0 = *rec;
-                    flagBits = *((char*)recField->unk08);
+                    flagBits = *((char*)recField->styleFlags);
                     curPos = ((Struct_140e75f30*)this)->unk08;
                     savedField = RECORD_OF(Struct_140e77200_range, unk30, recField)->unk10;
                     saved1 = RECORD_OF(Struct_140e77200_range, unk30, recField)->unk28;

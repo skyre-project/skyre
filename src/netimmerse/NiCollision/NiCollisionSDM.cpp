@@ -141,12 +141,12 @@ struct Opaque_140f2d940_arg;
 namespace {
 // Struct_140f25680_table30A: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f25680_table30A {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long sphereTriTest;           // 00  src: GUESS (medium)
+    unsigned long long boxTriTest;           // 08  src: GUESS (medium)
+    unsigned long long capsuleTriTest;           // 10  src: GUESS (medium)
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long unionTriTest;           // 20  src: GUESS (medium)
+    unsigned long long halfSpaceTriTest;           // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f25680_table30A) == 0x30, "Struct_140f25680_table30A layout");
 }
@@ -303,11 +303,11 @@ void NiCollisionSDM::Init() {
         ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk110 = 0;
         ((Struct_NiBoundingVolume_ms_pfnFindFuncTable*)table120B)->unk118 = 0;
         table30A = (Struct_140f25680_table30A*)crt_NiMalloc(0x30);
-        table30A->unk00 = (unsigned long long)NiSphereBV_SphereTriTestIntersect;
-        table30A->unk08 = (unsigned long long)NiBoxBV_BoxTriTestIntersect;
-        table30A->unk10 = (unsigned long long)NiCapsuleBV_CapsuleTriTestIntersect;
-        table30A->unk20 = (unsigned long long)NiUnionBV_UnionTriTestIntersect;
-        table30A->unk28 = (unsigned long long)NiHalfSpaceBV_HalfSpaceTriTestIntersect;
+        table30A->sphereTriTest = (unsigned long long)NiSphereBV_SphereTriTestIntersect;
+        table30A->boxTriTest = (unsigned long long)NiBoxBV_BoxTriTestIntersect;
+        table30A->capsuleTriTest = (unsigned long long)NiCapsuleBV_CapsuleTriTestIntersect;
+        table30A->unionTriTest = (unsigned long long)NiUnionBV_UnionTriTestIntersect;
+        table30A->halfSpaceTriTest = (unsigned long long)NiHalfSpaceBV_HalfSpaceTriTestIntersect;
         table30A->unk18 = 0;
         table30B = (unsigned long long*)crt_NiMalloc(0x30);
         table30B[0] = 0;

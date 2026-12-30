@@ -7,21 +7,21 @@
 namespace {
 // Struct_141012060_DAT_143330188: the fields this code uses; src: SHAPE (30 accesses, class not known)
 struct Struct_141012060_DAT_143330188 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0x4];           // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int adapterIndex;                 // 00  src: GUESS (medium)
+    unsigned int targetRefreshNumerator;                 // 04  src: GUESS (medium)
+    unsigned int targetRefreshDenominator;                 // 08  src: GUESS (medium)
+    unsigned char refreshNumerator[0x4];           // 0C  src: GUESS (medium)
+    unsigned int refreshDenominator;                 // 10  src: GUESS (medium)
+    unsigned int scaling;                 // 14  src: GUESS (medium)
+    unsigned int scanlineOrdering;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    signed char unk20;  // 20
+    signed char isFullscreen;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x17];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* device;                        // 38  src: GUESS (medium)
+    void* deviceContext;                        // 40  src: GUESS (medium)
+    void* outputWindow;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0x10];
-    void* unk60;  // 60
+    void* swapChain;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141012060_DAT_143330188) == 0x68, "Struct_141012060_DAT_143330188 layout");
 }
@@ -109,9 +109,9 @@ void Renderer::CreateDeviceAndSwapChain() {
 
     CreateDXGIFactory_b9472(Table_Renderer_CreateDeviceAndSwapChain, &factory);
     adapter = 0;
-    ((Fn_EnumAt)(*(const IDXGIFactory_vtbl**)factory)->EnumAdapters)(factory, ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk00, &adapter);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((Fn_EnumAt)(*(const IDXGIFactory_vtbl**)factory)->EnumAdapters)(factory, ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->adapterIndex, &adapter);  // class: GUESS (confidence: medium) (read, not recorded)
     ((Fn_EnumAt)(*(const IDXGIAdapter_vtbl**)adapter)->EnumOutputs)(adapter, 0, &g_BSGraphics_Renderer_Shutdown_pIDXGIOutput_vtbl);  // class: GUESS (confidence: medium) (read, not recorded)
-    if (((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk20) {
+    if (((Struct_141012060_DAT_143330188*)BSGraphics_pData)->isFullscreen) {
         ((Fn_GetModes)(*(const IDXGIOutput_vtbl**)g_BSGraphics_Renderer_Shutdown_pIDXGIOutput_vtbl)->GetDisplayModeList)((Unk*)g_BSGraphics_Renderer_Shutdown_pIDXGIOutput_vtbl, 0x1C, 1, &count, 0);  // class: GUESS (confidence: medium) (read, not recorded)
         if (count > 1000) count = 1000;
         ((Fn_GetModes)(*(const IDXGIOutput_vtbl**)g_BSGraphics_Renderer_Shutdown_pIDXGIOutput_vtbl)->GetDisplayModeList)((Unk*)g_BSGraphics_Renderer_Shutdown_pIDXGIOutput_vtbl, 0x1C, 1, &count, modes);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -119,51 +119,51 @@ void Renderer::CreateDeviceAndSwapChain() {
         for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high) (loop index over modes)
             ModeDesc* m = &modes[i];  // src: GUESS (high) (current mode entry)
             if (m->width == g_BSGraphics_Renderer_Init_07b70_int_35 && m->height == g_BSGraphics_Renderer_Init_07b70_int_36) {
-                if (m->scaling) ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk14 = 2;
+                if (m->scaling) ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->scaling = 2;
                 if (!found) {
                     found = true;
-                    *(unsigned long long*)&((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk0C[0] = *(unsigned long long*)&m->refreshNum;
+                    *(unsigned long long*)&((Struct_141012060_DAT_143330188*)BSGraphics_pData)->refreshNumerator[0] = *(unsigned long long*)&m->refreshNum;
                 } else {
                     unsigned num = m->refreshNum;  // src: GUESS (medium) (candidate refresh numerator)
                     unsigned den = m->refreshDen;  // src: GUESS (medium) (candidate refresh denominator)
-                    float target = (float)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk04 / (float)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk08;  // src: GUESS (medium) (requested refresh ratio)
+                    float target = (float)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->targetRefreshNumerator / (float)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->targetRefreshDenominator;  // src: GUESS (medium) (requested refresh ratio)
                     float diff = fabsf(target - (float)num / (float)den);  // src: GUESS (medium) (error of candidate)
-                    float best = fabsf(target - (float)*(unsigned*)&((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk0C[0] / (float)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk10);  // src: GUESS (medium) (error of current best)
+                    float best = fabsf(target - (float)*(unsigned*)&((Struct_141012060_DAT_143330188*)BSGraphics_pData)->refreshNumerator[0] / (float)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->refreshDenominator);  // src: GUESS (medium) (error of current best)
                     if (diff >= best) continue;
-                    *(unsigned*)&((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk0C[0] = num;
-                    ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk10 = den;
+                    *(unsigned*)&((Struct_141012060_DAT_143330188*)BSGraphics_pData)->refreshNumerator[0] = num;
+                    ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->refreshDenominator = den;
                 }
             }
         }
-        if (!found) ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk20 = 0;
+        if (!found) ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->isFullscreen = 0;
     } else {
-        *(unsigned*)&((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk0C[0] = 0;
-        ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk10 = 1;
+        *(unsigned*)&((Struct_141012060_DAT_143330188*)BSGraphics_pData)->refreshNumerator[0] = 0;
+        ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->refreshDenominator = 1;
     }
 
     SwapChainDesc desc = {};  // src: GUESS (high) (DXGI_SWAP_CHAIN_DESC passed to device creation)
     desc.width = g_BSGraphics_Renderer_Init_07b70_int_35;
     desc.height = g_BSGraphics_Renderer_Init_07b70_int_36;
     desc.format = 0x1C;
-    desc.refresh = *(unsigned long long*)&((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk0C[0];
-    desc.scaling = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk14;
-    desc.scanlineOrdering = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk18;
+    desc.refresh = *(unsigned long long*)&((Struct_141012060_DAT_143330188*)BSGraphics_pData)->refreshNumerator[0];
+    desc.scaling = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->scaling;
+    desc.scanlineOrdering = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->scanlineOrdering;
     desc.bufferUsage = 0x30;
-    desc.outputWindow = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk48;
+    desc.outputWindow = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->outputWindow;
     desc.sampleCount = 1;
     desc.sampleQuality = 0;
     desc.bufferCount = 2;
-    desc.windowed = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk20 == 0;
+    desc.windowed = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->isFullscreen == 0;
     desc.swapEffect = 0;
     desc.flags = 2;
     unsigned createFlags = 0;  // src: GUESS (high) (D3D11_CREATE_DEVICE_DEBUG when debug layer on)
     if (bUseDeviceDebug_Display) createFlags = 2;
     featureLevel = 0x9100;
-    D3D11CreateDeviceAndSwapChain_b9412(adapter, 0, 0, createFlags, 0, 0, 7, &desc, &((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk60, &((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk38,
-                                        &featureLevel, &((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk40);
-    if (((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk20) ((Fn_Ptr)(*(const IDXGISwapChain_vtbl**)((Unk*)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk60))->ResizeTarget)((Unk*)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk60, &desc);  // class: GUESS (confidence: medium) (read, not recorded)
+    D3D11CreateDeviceAndSwapChain_b9412(adapter, 0, 0, createFlags, 0, 0, 7, &desc, &((Struct_141012060_DAT_143330188*)BSGraphics_pData)->swapChain, &((Struct_141012060_DAT_143330188*)BSGraphics_pData)->device,
+                                        &featureLevel, &((Struct_141012060_DAT_143330188*)BSGraphics_pData)->deviceContext);
+    if (((Struct_141012060_DAT_143330188*)BSGraphics_pData)->isFullscreen) ((Fn_Ptr)(*(const IDXGISwapChain_vtbl**)((Unk*)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->swapChain))->ResizeTarget)((Unk*)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->swapChain, &desc);  // class: GUESS (confidence: medium) (read, not recorded)
     if (bUseDeviceDebug_Display && bBreakOnValidationError_Display) {
-        ((Fn_QI)(*(const IUnknown_vtbl**)((Unk*)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk38))->QueryInterface)((Unk*)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk38, Table_Renderer_CreateDeviceAndSwapChain_2, &infoQueue);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((Fn_QI)(*(const IUnknown_vtbl**)((Unk*)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->device))->QueryInterface)((Unk*)((Struct_141012060_DAT_143330188*)BSGraphics_pData)->device, Table_Renderer_CreateDeviceAndSwapChain_2, &infoQueue);  // class: GUESS (confidence: medium) (read, not recorded)
         if (infoQueue) {
             ((Fn_Break)(*(const ID3D11InfoQueue_vtbl**)infoQueue)->SetBreakOnSeverity)(infoQueue, 1, 1);  // class: GUESS (confidence: medium) (read, not recorded)
             ((Fn_Break)(*(const ID3D11InfoQueue_vtbl**)infoQueue)->SetBreakOnSeverity)(infoQueue, 0, 1);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -177,10 +177,10 @@ void Renderer::CreateDeviceAndSwapChain() {
             ((Fn_Release)(*(const IUnknown_vtbl**)infoQueue)->Release)(infoQueue);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
-    BSGraphics_pCurrentRenderWindow = &((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk48;
-    BSGraphics_pDevice = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk38;
-    BSGraphics_pContext = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk40;
-    ((Fn_Assoc)(*(const IDXGIFactory_vtbl**)factory)->MakeWindowAssociation)(factory, ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->unk48, 3);  // class: GUESS (confidence: medium) (read, not recorded)
+    BSGraphics_pCurrentRenderWindow = &((Struct_141012060_DAT_143330188*)BSGraphics_pData)->outputWindow;
+    BSGraphics_pDevice = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->device;
+    BSGraphics_pContext = ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->deviceContext;
+    ((Fn_Assoc)(*(const IDXGIFactory_vtbl**)factory)->MakeWindowAssociation)(factory, ((Struct_141012060_DAT_143330188*)BSGraphics_pData)->outputWindow, 3);  // class: GUESS (confidence: medium) (read, not recorded)
     ((Fn_Release)(*(const IUnknown_vtbl**)adapter)->Release)(adapter);  // class: GUESS (confidence: medium) (read, not recorded)
     ((Fn_Release)(*(const IUnknown_vtbl**)factory)->Release)(factory);  // class: GUESS (confidence: medium) (read, not recorded)
 }

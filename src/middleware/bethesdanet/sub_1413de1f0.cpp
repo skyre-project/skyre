@@ -8,9 +8,9 @@ namespace {
 // Struct_1413de1f0_it_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413de1f0_it_2 {
     unsigned char _pad_0[0x20];
-    unsigned short unk20;  // 20
+    unsigned short inlineKey;  // 20  src: GUESS (medium)
     unsigned char _pad_22[0x7E];
-    unsigned short unkA0;  // A0
+    unsigned short inlineValue;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413de1f0_it_2) == 0xA2, "Struct_1413de1f0_it_2 layout");
 }
@@ -19,13 +19,13 @@ namespace {
 // Struct_1413de1f0_it: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1413de1f0_it {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    char* keyEnd;                        // 10  src: GUESS (medium)
+    unsigned long long keyLength;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x60];
     void* vPtr;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x8];
-    char* unk90;                        // 90
-    unsigned long long unk98;           // 98
+    char* valueEnd;                        // 90  src: GUESS (medium)
+    unsigned long long valueLength;           // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x1FA0];
 };
 static_assert(sizeof(Struct_1413de1f0_it) == 0x2040, "Struct_1413de1f0_it layout");
@@ -35,13 +35,13 @@ namespace {
 // Struct_1413de1f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413de1f0_a1 {
     unsigned char _pad_0[0x3B0];
-    int unk3B0;  // 3B0
+    int method;  // 3B0  src: GUESS (medium)
     unsigned char _pad_3B4[0xFC4];
-    char* unk1378;                      // 1378
-    char* unk1380;                      // 1380
+    char* headersBegin;                      // 1378  src: GUESS (medium)
+    char* headersEnd;                      // 1380  src: GUESS (medium)
     unsigned char _pad_1388[0x8];
-    unsigned long long unk1390;         // 1390
-    unsigned char unk1398[0x20400];     // 1398  src: SHAPE (embedded object: address only)
+    unsigned long long headerCount;         // 1390  src: GUESS (medium)
+    unsigned char inlineHeaders[0x20400];     // 1398  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk21798;             // 21798
     unsigned char _pad_21799[0x7];
     unsigned long long unk217A0;        // 217A0
@@ -58,7 +58,7 @@ namespace {
 struct Struct_1413de1f0_a2 {
     unsigned char _pad_0[0x8];
     void* hConnect;                        // 08  src: GUESS (low)
-    unsigned char unk10;                // 10
+    unsigned char isSecure;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1413de1f0_a2) == 0x18, "Struct_1413de1f0_a2 layout");
@@ -165,9 +165,9 @@ extern "C" long long sub_1413de1f0(
     void* callback /* src: GUESS (medium) */,
     unsigned char flags /* src: GUESS (medium) */,
     void** requestHandle /* src: GUESS (medium) */) {
-    const wchar_t* verb = g_HttpMethodNames[self->unk3B0];
+    const wchar_t* verb = g_HttpMethodNames[self->method];
     void* hConnect = connection->hConnect;
-    unsigned long dwFlags = ((unsigned long)flags << 8) | (connection->unk10 != 0 ? 0x800000u : 0u);
+    unsigned long dwFlags = ((unsigned long)flags << 8) | (connection->isSecure != 0 ? 0x800000u : 0u);
     const wchar_t* objName = (*(const wchar_t* (**)(char*))(*(unsigned long long*)self + 0x70))((char*)self);
 
     void* hReq = WinHttpOpenRequest(hConnect, verb, objName, nullptr, nullptr, nullptr, dwFlags);
@@ -181,7 +181,7 @@ extern "C" long long sub_1413de1f0(
         return err;
     }
 
-    if (connection->unk10 && !self->unk21F98) {
+    if (connection->isSecure && !self->unk21F98) {
         char* librarySettings = (char*)bnet_GetLibrarySettings();
         if (sub_1412fe130(librarySettings)) {
             long long certErr = 0;
@@ -237,13 +237,13 @@ extern "C" long long sub_1413de1f0(
     HeaderFixedWString hdrStr;
     unsigned short* curData = nullptr;
 
-    char* begin = self->unk1378;
+    char* begin = self->headersBegin;
     char* end;
-    if (begin == self->unk1380) {
-        begin = (char*)&self->unk1398;
-        end = (char*)&self->unk1398 + (self->unk1390 * 0x2040ull);
+    if (begin == self->headersEnd) {
+        begin = (char*)&self->inlineHeaders;
+        end = (char*)&self->inlineHeaders + (self->headerCount * 0x2040ull);
     } else {
-        end = begin + (self->unk1390 * 0x2040ull);
+        end = begin + (self->headerCount * 0x2040ull);
     }
 
     for (Struct_1413de1f0_it* it = (Struct_1413de1f0_it*)begin; (char*)it != end;) {
@@ -252,10 +252,10 @@ extern "C" long long sub_1413de1f0(
         hdrStr.end1 = curData;
 
         const unsigned short* kPtr = *(const unsigned short**)it;
-        if ((((const char*)it->unk10 - (const char*)kPtr) >> 1) == 0) {
-            kPtr = &((Struct_1413de1f0_it_2*)it)->unk20;
+        if ((((const char*)it->keyEnd - (const char*)kPtr) >> 1) == 0) {
+            kPtr = &((Struct_1413de1f0_it_2*)it)->inlineKey;
         }
-        FixedString_Append_dde60((long long*)&hdrStr, kPtr, it->unk18);
+        FixedString_Append_dde60((long long*)&hdrStr, kPtr, it->keyLength);
 
         const wchar_t* sep = DAT_1420d6248;
         if (sep) {
@@ -277,10 +277,10 @@ extern "C" long long sub_1413de1f0(
         }
 
         const unsigned short* vPtr = (const unsigned short*)it->vPtr;
-        if ((((const char*)it->unk90 - (const char*)vPtr) >> 1) == 0) {
-            vPtr = &((Struct_1413de1f0_it_2*)it)->unkA0;
+        if ((((const char*)it->valueEnd - (const char*)vPtr) >> 1) == 0) {
+            vPtr = &((Struct_1413de1f0_it_2*)it)->inlineValue;
         }
-        FixedString_Append_dde60((long long*)&hdrStr, vPtr, it->unk98);
+        FixedString_Append_dde60((long long*)&hdrStr, vPtr, it->valueLength);
 
         const wchar_t* hPtr = (const wchar_t*)hdrStr.buf;
         if (((char*)hdrStr.cap - (char*)hdrStr.data) >> 1) {

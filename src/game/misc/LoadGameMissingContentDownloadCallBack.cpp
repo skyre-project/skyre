@@ -14,9 +14,9 @@ namespace {
 // Struct_14062cf00_callbackObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062cf00_callbackObj_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char missingContent[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inactiveContent[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char unrecognizedContent[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062cf00_callbackObj_2) == 0x58, "Struct_14062cf00_callbackObj_2 layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14062cf00_callbackObj_2) == 0x58, "Struct_14062cf00_
 namespace {
 // Struct_14062cf00_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062cf00_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14062cf00_data_el) == 0x10, "Struct_14062cf00_data_el layout");
@@ -34,7 +34,7 @@ namespace {
 // Struct_14062cf00_callbackObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062cf00_callbackObj {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     unsigned int unk18;                 // 18
@@ -301,7 +301,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
             unsigned idx1 = BSTArrayBase_AddUninitialized(&btn_arr.size, &func, btn_arr.cap, 0x10);
             func.vtbl = vtbl_1417e1408;
             if (idx1 != 0xFFFFFFFF) {
-                BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx1].unk00;
+                BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx1].text;
                 elem->data = nullptr;
                 elem->len_cap = 0;
                 BSString_Set_0d710(elem, yesLabel, 0);
@@ -315,7 +315,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
             unsigned idx2 = BSTArrayBase_AddUninitialized(&btn_arr.size, &func, btn_arr.cap, 0x10);
             func.vtbl = vtbl_1417e1408;
             if (idx2 != 0xFFFFFFFF) {
-                BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx2].unk00;
+                BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx2].text;
                 elem->data = nullptr;
                 elem->len_cap = 0;
                 BSString_Set_0d710(elem, noLabel, 0);
@@ -328,26 +328,26 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
         Struct_14062cf00_callbackObj* callbackObj = (Struct_14062cf00_callbackObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium) heap callback object
         if (callbackObj) {
             uint32_t savedUnk18 = this->unk18;  // src: GUESS (medium) copied from callback field
-            callbackObj->unk08 = 0;
+            callbackObj->refCount = 0;
             *(void**)callbackObj = vtbl_14190b080;
             void* savedUnk10 = this->unk10;  // src: GUESS (medium) moved out of callback field
             this->unk10 = nullptr;
             callbackObj->unk10 = savedUnk10;
             callbackObj->unk18 = savedUnk18;
-            ConstructMissingContentLists(((Struct_14062cf00_callbackObj_2*)callbackObj)->unk20);
-            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->missingContent, ((Struct_14062cf00_callbackObj_2*)callbackObj)->unk20);
-            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->inactiveContent, ((Struct_14062cf00_callbackObj_2*)callbackObj)->unk38);
-            BSTArray_BSFixedString_assign((BSTArr*)&this->unrecognizedContent, (BSTArr*)((Struct_14062cf00_callbackObj_2*)callbackObj)->unk50);
+            ConstructMissingContentLists(((Struct_14062cf00_callbackObj_2*)callbackObj)->missingContent);
+            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->missingContent, ((Struct_14062cf00_callbackObj_2*)callbackObj)->missingContent);
+            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->inactiveContent, ((Struct_14062cf00_callbackObj_2*)callbackObj)->inactiveContent);
+            BSTArray_BSFixedString_assign((BSTArr*)&this->unrecognizedContent, (BSTArr*)((Struct_14062cf00_callbackObj_2*)callbackObj)->unrecognizedContent);
         } else {
             callbackObj = nullptr;
         }
         if (callbackObj) {
-            _InterlockedIncrement((volatile long*)&callbackObj->unk08);
+            _InterlockedIncrement((volatile long*)&callbackObj->refCount);
         }
         char* msgCallbackRef = (char*)callbackObj;  // src: GUESS (medium) callback ref passed to MessageBoxMenu::Create
         if (callbackObj) {
-            _InterlockedIncrement((volatile long*)&callbackObj->unk08);
-            if (_InterlockedExchangeAdd((volatile long*)&callbackObj->unk08, -1) == 1) {
+            _InterlockedIncrement((volatile long*)&callbackObj->refCount);
+            if (_InterlockedExchangeAdd((volatile long*)&callbackObj->refCount, -1) == 1) {
                 ((PolymorphicObject*)callbackObj)->DeletingDtor(1);
             }
         }
@@ -397,7 +397,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
             unsigned idx1 = BSTArrayBase_AddUninitialized(&btn_arr.size, &func, btn_arr.cap, 0x10);
             func.vtbl = vtbl_1417e1408;
             if (idx1 != 0xFFFFFFFF) {
-                BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx1].unk00;
+                BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx1].text;
                 elem->data = nullptr;
                 elem->len_cap = 0;
                 BSString_Set_0d710(elem, yesLabel, 0);
@@ -411,7 +411,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
             unsigned idx2 = BSTArrayBase_AddUninitialized(&btn_arr.size, &func, btn_arr.cap, 0x10);
             func.vtbl = vtbl_1417e1408;
             if (idx2 != 0xFFFFFFFF) {
-                BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx2].unk00;
+                BSStr* elem = (BSStr*)((Struct_14062cf00_data_el*)btn_arr.data)[idx2].text;
                 elem->data = nullptr;
                 elem->len_cap = 0;
                 BSString_Set_0d710(elem, noLabel, 0);
@@ -424,20 +424,20 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
         Struct_14062cf00_callbackObj* callbackObj = (Struct_14062cf00_callbackObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) heap callback object
         if (callbackObj) {
             uint32_t savedUnk18 = this->unk18;  // src: GUESS (medium) copied from callback field
-            callbackObj->unk08 = 0;
+            callbackObj->refCount = 0;
             *(void**)callbackObj = vtbl_14190b068;
             void* savedUnk10 = this->unk10;  // src: GUESS (medium) moved out of callback field
             this->unk10 = nullptr;
             callbackObj->unk10 = savedUnk10;
             callbackObj->unk18 = savedUnk18;
-            _InterlockedIncrement((volatile long*)&callbackObj->unk08);
+            _InterlockedIncrement((volatile long*)&callbackObj->refCount);
         } else {
             callbackObj = nullptr;
         }
         char* msgCallbackRef = (char*)callbackObj;  // src: GUESS (medium) callback ref passed to MessageBoxMenu::Create
         if (callbackObj) {
-            _InterlockedIncrement((volatile long*)&callbackObj->unk08);
-            if (_InterlockedExchangeAdd((volatile long*)&callbackObj->unk08, -1) == 1) {
+            _InterlockedIncrement((volatile long*)&callbackObj->refCount);
+            if (_InterlockedExchangeAdd((volatile long*)&callbackObj->refCount, -1) == 1) {
                 ((PolymorphicObject*)callbackObj)->DeletingDtor(1);
             }
         }

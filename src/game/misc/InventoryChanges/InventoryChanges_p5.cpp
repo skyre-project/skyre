@@ -55,7 +55,7 @@ namespace {
 // Struct_140231280_rec29: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140231280_rec29 {
     unsigned char _pad_0[0x19D];
-    signed char unk19D;  // 19D
+    signed char animationType;  // 19D  src: GUESS (medium)
 };
 }
 
@@ -63,7 +63,7 @@ namespace {
 // Struct_140231280_g_pPlayer_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140231280_g_pPlayer_h {
     unsigned char _pad_0[0x740];
-    unsigned char unk740[0x8];  // 740
+    unsigned char queuedWeaponAttachs[0x8];  // 740  src: GUESS (low) (field of PlayerCharacter)
 };
 }
 
@@ -144,9 +144,9 @@ namespace {
 // Struct_140231280_baseForm: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140231280_baseForm {
     unsigned char _pad_0[0x118];
-    signed char unk118;  // 118
+    signed char weaponFlags;  // 118  src: GUESS (low)
     unsigned char _pad_119[0x84];
-    unsigned char unk19D;  // 19D
+    unsigned char animationType;  // 19D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140231280_baseForm) == 0x19E, "Struct_140231280_baseForm layout");
 }
@@ -155,7 +155,7 @@ namespace {
 // Struct_140231280_object: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140231280_object {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140231280_object) == 0x1B, "Struct_140231280_object layout");
 }
@@ -513,8 +513,8 @@ struct Opaque_140231280_cand;
 namespace {
 // Struct_140231280_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140231280_it {
-    void* unk00;                        // 00
-    Struct_140231280_it* unk08;         // 08
+    void* entry;                        // 00  src: GUESS (medium)
+    Struct_140231280_it* next;         // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140231280_it) == 0x10, "Struct_140231280_it layout");
 }
@@ -525,8 +525,8 @@ struct Opaque_1401c9150_arg;
 namespace {
 // Struct_140231280_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140231280_n {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* entry;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140231280_n) == 0x10, "Struct_140231280_n layout");
 }
@@ -2073,17 +2073,17 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
         entry = (InventoryEntryData*)(m ? (void**)InventoryEntryData_ctor(m, baseForm, 0) : 0);
         Struct_140231280_n* tailNode = (Struct_140231280_n*)this->entryList;  // src: GUESS (medium)
         if (entry) {
-            for (Struct_140231280_it* it = (Struct_140231280_it*)tailNode->unk08; it; it = it->unk08) tailNode = (Struct_140231280_n*)it;
-            if (tailNode->unk00) {
+            for (Struct_140231280_it* it = (Struct_140231280_it*)tailNode->next; it; it = it->next) tailNode = (Struct_140231280_n*)it;
+            if (tailNode->entry) {
                 Struct_140231280_n* n = (Struct_140231280_n*)mmAlloc_140231280(0x10);
                 if (n) {
-                    n->unk00 = entry;
-                    n->unk08 = 0;
-                    tailNode->unk08 = n;
+                    n->entry = entry;
+                    n->next = 0;
+                    tailNode->next = n;
                 } else
-                    tailNode->unk08 = 0;  // src: GUESS (low)
+                    tailNode->next = 0;  // src: GUESS (low)
             } else {
-                tailNode->unk00 = entry;
+                tailNode->entry = entry;
             }
         }
         gotoNewList = true;
@@ -2091,7 +2091,7 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
 
     if (gotoSecondHalf) {
         // entry already has a slot record: mirror the whole entry list into the actor ammo slot
-        if (checkFlag && ((Struct_140231280_object*)entry->object)->unk1A == 0x29) {
+        if (checkFlag && ((Struct_140231280_object*)entry->object)->formType == 0x29) {
             InventoryEntryData* ammoSlot = AIProcess_GetCurrentWeapon(actor->currentProcess, equipIndex);  // src: GUESS (medium)
             if (ammoSlot) {
                 clearList((void**)ammoSlot->extraLists);
@@ -2256,7 +2256,7 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
                         rec29 = 0;
                     }
                 }
-                if ((void*)actor == TESObjectREFR_pPlayerRefr && ((((Struct_140231280_baseForm*)baseForm)->unk19D - 7) & 0xfd) == 0)
+                if ((void*)actor == TESObjectREFR_pPlayerRefr && ((((Struct_140231280_baseForm*)baseForm)->animationType - 7) & 0xfd) == 0)
                     PlayerCharacter_AutoAmmo(g_pPlayer);
                 if (rec29 && !ModelLoader_IsReferenceQueued(ModelLoader_pInstance, actor)) {
                     if ((void*)actor != ((char*)g_pPlayer)) {
@@ -2268,7 +2268,7 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
                             TaskQueueInterface_QueueAttachWeapon(TaskQueueInterface_pInstance, actor, rec29[0], equipIndex, checkFlag ^ 1);
                         }
                     } else {
-                        ((void**)((Struct_140231280_g_pPlayer_h*)g_pPlayer)->unk740)[(equipIndex + 2LL * ((Struct_140231280_rec29*)rec29[0])->unk19D)] = rec29[0];
+                        ((void**)((Struct_140231280_g_pPlayer_h*)g_pPlayer)->queuedWeaponAttachs)[(equipIndex + 2LL * ((Struct_140231280_rec29*)rec29[0])->animationType)] = rec29[0];
                     }
                 }
             }
@@ -2289,7 +2289,7 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
                 rec2A->countDelta = count;
                 if (AIProcess_SetCurrentAmmo(actor->currentProcess, rec2A)) {
                     TESObjectWEAP* equippedWeap = actor->GetCurrentWeapon(0);  // src: GUESS (medium)
-                    if (equippedWeap && (char)equippedWeap->weaponData.animationType == 9 && (((Struct_140231280_baseForm*)baseForm)->unk118 & 4) == 0) {
+                    if (equippedWeap && (char)equippedWeap->weaponData.animationType == 9 && (((Struct_140231280_baseForm*)baseForm)->weaponFlags & 4) == 0) {
                         __declspec(align(8)) char actBuf[0x60];  // src: GUESS (low)
                         BGSKeyword* ctorArg = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x70);  // src: GUESS (low)
                         ActionInput_ctor(actBuf, 2, actor, ctorArg, 0);

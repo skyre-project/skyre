@@ -5,7 +5,7 @@
 namespace {
 // Struct_14063bcf0_DAT_143230100: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063bcf0_DAT_143230100 {
-    void* unk00;  // 00
+    void* instance;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;                        // 10
     void* unk18;                        // 18
@@ -63,8 +63,8 @@ extern "C" char unk_1420B56D4[];
 extern "C" void sub_14063bcf0() {
     try {
         ResortPendingEntries_On();
-        if (((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk00 == 0) {
-            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk00 = (char*)&((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk10;  // &DAT_143230110
+        if (((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->instance == 0) {
+            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->instance = (char*)&((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk10;  // &DAT_143230110
             ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk10 = AppResourceCaching_Manager_vftable;
             ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk18 = AppResourceCaching_Manager_vftable_BSTEventSink;
             ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk20 = AppResourceCaching_Manager_vftable_BSTEventSink_2;
@@ -96,7 +96,7 @@ extern "C" void sub_14063bcf0() {
             *(long long*)((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk134 = 0;
             ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk13C = 0;
             ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk13E = 0;
-            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk00 = (char*)&((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk10;  // &DAT_143230110
+            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->instance = (char*)&((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk10;  // &DAT_143230110
         }
     } catch (...) {
         throw;

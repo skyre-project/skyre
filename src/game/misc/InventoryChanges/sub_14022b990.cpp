@@ -20,7 +20,7 @@ namespace {
 // Struct_14022b990_second: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
 struct Struct_14022b990_second {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_14022b990_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14022b990_actor {
     unsigned char _pad_0[0x200];
-    unsigned int unk200;  // 200
+    unsigned int equippedWeight;  // 200  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14022b990_actor) == 0x204, "Struct_14022b990_actor layout");
 }
@@ -43,7 +43,7 @@ struct Opaque_14022b990_a4;
 namespace {
 // Struct_14022b990_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022b990_e {
-    void* unk00;  // 00
+    void* object;  // 00  src: GUESS (low) (field of InventoryEntryData)
 };
 static_assert(sizeof(Struct_14022b990_e) == 0x8, "Struct_14022b990_e layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_14022b990_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022b990_i {
     unsigned char _pad_0[0x8];
-    Struct_14022b990_i* unk08;  // 08
+    Struct_14022b990_i* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022b990_i) == 0x10, "Struct_14022b990_i layout");
 }
@@ -70,8 +70,8 @@ namespace {
 // Struct_14022b990_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14022b990_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* extraLists;                        // 08  src: GUESS (low) (field of InventoryEntryData)
+    int countDelta;                          // 10  src: GUESS (low) (field of InventoryEntryData)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14022b990_entry) == 0x18, "Struct_14022b990_entry layout");
@@ -200,7 +200,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
         if (n) {
             while (go) {
                 Struct_14022b990_e* e = (Struct_14022b990_e*)n[0];
-                if (e && *(void**)e->unk00 == want)
+                if (e && *(void**)e->object == want)
                     go = 0;
                 else
                     n = (void**)*(void**)&((InventoryEntryData*)n)->extraLists;
@@ -249,18 +249,18 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
         void** lst;
         if (TESObjectREFR_GetRefPersists(ref)) {
             ExtraDataList_SetReferenceHandle(extraList, ref->GetHandle((unsigned*)&keepFlag));
-            lst = (void**)entry->unk08;
+            lst = (void**)entry->extraLists;
             if (!lst) {
                 lst = newHeadPool();
-                entry->unk08 = lst;
+                entry->extraLists = lst;
             }
             if (extraList) pushFront(lst, extraList);
         } else if (extraList) {
             if (*(void**)&((ExtraDataList*)extraList)->_extraData.data) {
-                lst = (void**)entry->unk08;
+                lst = (void**)entry->extraLists;
                 if (!lst) {
                     lst = newHeadGen();
-                    entry->unk08 = lst;
+                    entry->extraLists = lst;
                 }
                 pushFront(lst, extraList);
             } else {
@@ -272,7 +272,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
         {
             Struct_14022b990_tail* tail = (Struct_14022b990_tail*)self->entryList;
             if (entry) {
-                for (Struct_14022b990_i* i = (Struct_14022b990_i*)tail->next; i; i = i->unk08) tail = (Struct_14022b990_tail*)i;
+                for (Struct_14022b990_i* i = (Struct_14022b990_i*)tail->next; i; i = i->next) tail = (Struct_14022b990_tail*)i;
                 if (tail->list) {
                     void** n = (void**)mmAlloc(0x10);
                     if (n) {
@@ -291,11 +291,11 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
 
     // ---- entry exists ----
     {
-        int prevCount = entry->unk10;
+        int prevCount = entry->countDelta;
         oldCount = prevCount;
-        entry->unk10 = prevCount + count;
+        entry->countDelta = prevCount + count;
         if (!TESObjectREFR_GetRefPersists(ref)) {
-            Struct_14022b990_tail* dupScan = (Struct_14022b990_tail*)entry->unk08;
+            Struct_14022b990_tail* dupScan = (Struct_14022b990_tail*)entry->extraLists;
             char canMerge = 1;
             bool dropNew = false;
             if (dupScan) {
@@ -316,7 +316,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                         ExtraDataList_SetCount(candidateList, w);
                     }
                     if (!candidateList->unk08) {
-                        void** head = (void**)entry->unk08;
+                        void** head = (void**)entry->extraLists;
                         void** second = (void**)*(void**)&((InventoryEntryData*)head)->extraLists;
                         if (second || head[0]) {
                             void** cur = head;
@@ -336,9 +336,9 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                                     *(void**)&((InventoryEntryData*)cur)->extraLists = 0;
                                     ExtraDataList_dtor_c6f30(cur, 1);
                                 } else if (second) {
-                                    *(void**)&((InventoryEntryData*)head)->extraLists = ((Struct_14022b990_second*)second)->unk08;
+                                    *(void**)&((InventoryEntryData*)head)->extraLists = ((Struct_14022b990_second*)second)->next;
                                     head[0] = second[0];
-                                    ((Struct_14022b990_second*)second)->unk08 = 0;
+                                    ((Struct_14022b990_second*)second)->next = 0;
                                     ExtraDataList_dtor_c6f30(second, 1);
                                 } else {
                                     head[0] = 0;
@@ -372,10 +372,10 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                 goto L101;
             }
             {
-                void** lst = (void**)entry->unk08;
+                void** lst = (void**)entry->extraLists;
                 if (!lst) {
                     lst = newHeadGen();
-                    entry->unk08 = lst;
+                    entry->extraLists = lst;
                 }
                 if (extraList) pushFront(lst, extraList);
             }
@@ -383,17 +383,17 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
             ExtraDataList_SetReferenceHandle(extraList, ref->GetHandle((unsigned*)&keepFlag));
             if (count > 1)
                 ExtraDataList_SetCount(extraList, count);
-            void** lst = (void**)entry->unk08;
+            void** lst = (void**)entry->extraLists;
             if (!lst) {
                 lst = newHeadPool();
-                entry->unk08 = lst;
+                entry->extraLists = lst;
             }
             if (extraList) pushFront(lst, extraList);
         }
     }
 L101: {
-    void** lst = (void**)entry->unk08;
-    if (lst && !*(void**)&((InventoryEntryData*)lst)->extraLists && !lst[0] && !entry->unk10) {
+    void** lst = (void**)entry->extraLists;
+    if (lst && !*(void**)&((InventoryEntryData*)lst)->extraLists && !lst[0] && !entry->countDelta) {
         if (actorOwner) {
             ChangeRec r;
             r.a = actorOwner;
@@ -420,9 +420,9 @@ L101: {
             if (found) {
                 if (cur == head) {
                     if (second) {
-                        *(void**)&((InventoryEntryData*)head)->extraLists = ((Struct_14022b990_second*)second)->unk08;
+                        *(void**)&((InventoryEntryData*)head)->extraLists = ((Struct_14022b990_second*)second)->next;
                         head[0] = second[0];
-                        ((Struct_14022b990_second*)second)->unk08 = 0;
+                        ((Struct_14022b990_second*)second)->next = 0;
                         InventoryChanges_EntryList_dtor(second, 1);
                     } else {
                         head[0] = 0;
@@ -458,7 +458,7 @@ L170:
         TESObjectREFR* o = self->owner;
         if (o) {
             if ((char)o->formType == 0x3e) actor = (Struct_14022b990_actor*)o;
-            if (actor) actor->unk200 = 0xbf800000;
+            if (actor) actor->equippedWeight = 0xbf800000;
         }
     }
     if (!self->isInitializingLeveledItems) {
@@ -467,7 +467,7 @@ L170:
             ChangeRec r;
             r.a = changeSource;
             r.b = entry;
-            r.c = entry->unk10;
+            r.c = entry->countDelta;
             r.d = oldCount;
             BSTEventSource_T_SendEvent_411a0(Inventory_GetEventSource(), &r);
         }

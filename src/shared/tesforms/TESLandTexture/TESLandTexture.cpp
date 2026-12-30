@@ -28,7 +28,7 @@ namespace {
 // Struct_1402b6cc0_a0: the fields this code uses; src: SHAPE (17 accesses, class not known)
 struct Struct_1402b6cc0_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -36,8 +36,8 @@ namespace {
 // Struct_1402b6cc0_textureSetForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b6cc0_textureSetForm {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x16];          // 1A  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x16];          // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bsTextureSet[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402b6cc0_textureSetForm) == 0x38, "Struct_1402b6cc0_textureSetForm layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1402b6cc0_textureSet: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402b6cc0_textureSet {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char bsTextureSet[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402b6cc0_textureSet) == 0x38, "Struct_1402b6cc0_textureSet layout");
 }
@@ -206,7 +206,7 @@ __int64 TESLandTexture::InitItemImpl_1402b6cc0() {
                 __int64* detachedNode;  // src: GUESS (low)
                 TESFile* ctxFile;  // src: GUESS (low) (context from sub_1401e5ae0)
                 TESForm* resolvedForm;  // src: GUESS (medium) (form found by key; type byte at +0x1A)
-                if (!((Struct_1402b6cc0_a0*)linkNode)->unk08 && !*linkNode)
+                if (!((Struct_1402b6cc0_a0*)linkNode)->next && !*linkNode)
                     break;
                 formKey = *(unsigned*)linkNode;
                 ctxFile = TESForm_GetFile(this, -1);
@@ -215,47 +215,47 @@ __int64 TESLandTexture::InitItemImpl_1402b6cc0() {
                 if (resolvedForm && (char)resolvedForm->formType == 0x25) {
                     *linkNode = (__int64)resolvedForm;
                     prevLinkNode = linkNode;
-                    linkNode = (__int64*)((Struct_1402b6cc0_a0*)linkNode)->unk08;
+                    linkNode = (__int64*)((Struct_1402b6cc0_a0*)linkNode)->next;
                 } else if (prevLinkNode) {
                     if (formKey) {
-                        childNode = (__int64*)((Struct_1402b6cc0_a0*)prevLinkNode)->unk08;
+                        childNode = (__int64*)((Struct_1402b6cc0_a0*)prevLinkNode)->next;
                         if (childNode || *prevLinkNode) {
                             walkNode = prevLinkNode;
                             trailNode = prevLinkNode;
                             while (*walkNode != (__int64)formKey) {
                                 trailNode = walkNode;
-                                walkNode = (__int64*)((Struct_1402b6cc0_a0*)walkNode)->unk08;
+                                walkNode = (__int64*)((Struct_1402b6cc0_a0*)walkNode)->next;
                                 if (!walkNode) {
-                                    linkNode = (__int64*)((Struct_1402b6cc0_a0*)prevLinkNode)->unk08;
+                                    linkNode = (__int64*)((Struct_1402b6cc0_a0*)prevLinkNode)->next;
                                     goto LABEL_26;
                                 }
                             }
                             if (walkNode == prevLinkNode) {
                                 if (childNode) {
-                                    ((Struct_1402b6cc0_a0*)prevLinkNode)->unk08 = ((Struct_1402b6cc0_a0*)childNode)->unk08;
+                                    ((Struct_1402b6cc0_a0*)prevLinkNode)->next = ((Struct_1402b6cc0_a0*)childNode)->next;
                                     *prevLinkNode = *childNode;
-                                    ((Struct_1402b6cc0_a0*)childNode)->unk08 = 0;
+                                    ((Struct_1402b6cc0_a0*)childNode)->next = 0;
                                     ClearSinglyLinkedList_b74e0((u64*)childNode, 0, 0);
                                     ((void (*)(void* p, size_t size))operator_delete_sized)(childNode, 0x10);
                                 } else {
                                     *prevLinkNode = 0;
                                 }
-                                linkNode = (__int64*)((Struct_1402b6cc0_a0*)prevLinkNode)->unk08;
+                                linkNode = (__int64*)((Struct_1402b6cc0_a0*)prevLinkNode)->next;
                                 continue;
                             }
-                            ((Struct_1402b6cc0_a0*)trailNode)->unk08 = ((Struct_1402b6cc0_a0*)walkNode)->unk08;
-                            ((Struct_1402b6cc0_a0*)walkNode)->unk08 = 0;
+                            ((Struct_1402b6cc0_a0*)trailNode)->next = ((Struct_1402b6cc0_a0*)walkNode)->next;
+                            ((Struct_1402b6cc0_a0*)walkNode)->next = 0;
                             ClearSinglyLinkedList_b74e0((u64*)walkNode, 0, 0);
                             ((void (*)(void* p, size_t size))operator_delete_sized)(walkNode, 0x10);
                         }
                     }
-                    linkNode = (__int64*)((Struct_1402b6cc0_a0*)prevLinkNode)->unk08;
+                    linkNode = (__int64*)((Struct_1402b6cc0_a0*)prevLinkNode)->next;
                 } else {
-                    detachedNode = (__int64*)((Struct_1402b6cc0_a0*)linkNode)->unk08;
+                    detachedNode = (__int64*)((Struct_1402b6cc0_a0*)linkNode)->next;
                     if (detachedNode) {
-                        ((Struct_1402b6cc0_a0*)linkNode)->unk08 = ((Struct_1402b6cc0_a0*)detachedNode)->unk08;
+                        ((Struct_1402b6cc0_a0*)linkNode)->next = ((Struct_1402b6cc0_a0*)detachedNode)->next;
                         *linkNode = *detachedNode;
-                        ((Struct_1402b6cc0_a0*)detachedNode)->unk08 = 0;
+                        ((Struct_1402b6cc0_a0*)detachedNode)->next = 0;
                         ClearSinglyLinkedList_b74e0((u64*)detachedNode, 0, 0);
                         ((void (*)(void* p, size_t size))operator_delete_sized)(detachedNode, 0x10);
                     } else {
@@ -270,13 +270,13 @@ __int64 TESLandTexture::InitItemImpl_1402b6cc0() {
             formKey = (long long)this->textureSet;
             TESForm_AddCompileIndex(&formKey, (long long)TESForm_GetFile(this, -1));
             textureSetForm = (Struct_1402b6cc0_textureSetForm*)TESForm_GetFormByNumericID(formKey);
-            if (textureSetForm && *(char*)&textureSetForm->unk1A == 7) {
+            if (textureSetForm && *(char*)&textureSetForm->formType == 7) {
                 BSTextureSet* o;  // src: GUESS (low) (texture set sub-object at +0x30) [retyped o -> BSTextureSet: GUESS (confidence: medium), read off the code]
                 BSTextureSet* secondTextureSet;  // src: GUESS (low) (texture set sub-object at +0x30, re-read)
                 *(__int64*)&this->textureSet = (__int64)textureSetForm;
-                o = (BSTextureSet*)&textureSetForm->unk30;
+                o = (BSTextureSet*)&textureSetForm->bsTextureSet;
                 ((void (*)(void*, int))(*(const BSTextureSet_vtbl**)o)->GetTexturePath)(o, 0);
-                secondTextureSet = (BSTextureSet*)((Struct_1402b6cc0_textureSet*)this->textureSet)->unk30;
+                secondTextureSet = (BSTextureSet*)((Struct_1402b6cc0_textureSet*)this->textureSet)->bsTextureSet;
                 ((void (*)(void*, int))(*(BSTextureSet_vtbl**)secondTextureSet)->GetTexturePath)(secondTextureSet, 1);
                 this->textureSet->flags |= 1;
             } else {

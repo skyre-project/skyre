@@ -30,7 +30,7 @@ struct alignas(8) Struct_141452890_part120 {
 
 // Struct_141452890_record: src: SHAPE
 struct Struct_141452890_record {
-    Struct_141452890_part720 unk0000;   // 0000  (a FixedVector of 0x380-byte items, sub_1414531e0)
+    Struct_141452890_part720 items;   // 0000  (a FixedVector of 0x380-byte items, sub_1414531e0)  src: GUESS (low)
     unsigned long long unk0720;         // 0720
     bnet::FixedString<80> unk0728;      // 0728
     unsigned long long unk0798;         // 0798
@@ -96,7 +96,7 @@ __forceinline void MoveList(ItemList* self, ItemList* other) {
 }  // namespace
 
 extern "C" Struct_141452890_record* sub_141452890(Struct_141452890_record* self /* src: GUESS (high) */, Struct_141452890_record* other /* src: GUESS (high) */) {
-    SmallVector_ctor(&self->unk0000, &other->unk0000);
+    SmallVector_ctor(&self->items, &other->items);
     self->unk0720 = other->unk0720;
     FixedString_ctor_52650(&self->unk0728, &other->unk0728);
     self->unk0798 = other->unk0798;

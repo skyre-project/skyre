@@ -46,7 +46,7 @@ namespace {
 // Struct_140707c70_p_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140707c70_p_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -54,7 +54,7 @@ namespace {
 // Struct_140707c70_unkF8: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140707c70_unkF8 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -62,7 +62,7 @@ namespace {
 // Struct_140707c70_req_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140707c70_req_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140707c70_req_2) == 0x10, "Struct_140707c70_req_2 layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140707c70_cp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140707c70_cp {
     unsigned char _pad_0[0x1E0];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char context[0x8];  // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140707c70_cp) == 0x1E8, "Struct_140707c70_cp layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140707c70_cp2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140707c70_cp2 {
     unsigned char _pad_0[0x1E0];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char context[0x8];  // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140707c70_cp2) == 0x1E8, "Struct_140707c70_cp2 layout");
 }
@@ -89,7 +89,7 @@ namespace {
 // Struct_140707c70_doorObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140707c70_doorObj {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int refCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140707c70_doorObj) == 0x34, "Struct_140707c70_doorObj layout");
 }
@@ -98,7 +98,7 @@ namespace {
 // Struct_140707c70_pkg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140707c70_pkg {
     unsigned char _pad_0[0x22];
-    unsigned char unk22;  // 22
+    unsigned char boolFlags;  // 22  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140707c70_pkg) == 0x23, "Struct_140707c70_pkg layout");
 }
@@ -107,7 +107,7 @@ namespace {
 // Struct_140707c70_subObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140707c70_subObj {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int boolFlags;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140707c70_subObj) == 0x28, "Struct_140707c70_subObj layout");
 }
@@ -116,7 +116,7 @@ namespace {
 // Struct_140707c70_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140707c70_p {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int boolBits;  // E8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140707c70_p) == 0xEC, "Struct_140707c70_p layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_140707c70_req: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140707c70_req {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* movementParameters;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140707c70_req) == 0x100, "Struct_140707c70_req layout");
 }
@@ -134,7 +134,7 @@ namespace {
 // Struct_140707c70_mp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140707c70_mp {
     unsigned char _pad_0[0x290];
-    float unk290;  // 290
+    float pursueTimer;  // 290  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140707c70_mp) == 0x294, "Struct_140707c70_mp layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_140707c70_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140707c70_p_2 {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140707c70_p_2) == 0x68, "Struct_140707c70_p_2 layout");
 }
@@ -152,7 +152,7 @@ namespace {
 // Struct_140707c70_p_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140707c70_p_3 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140707c70_p_3) == 0x1B, "Struct_140707c70_p_3 layout");
 }
@@ -161,7 +161,7 @@ namespace {
 // Struct_140707c70_tesSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140707c70_tesSub {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char navMeshMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140707c70_tesSub) == 0x28, "Struct_140707c70_tesSub layout");
 }
@@ -185,12 +185,12 @@ struct PlayerCharacter;
 namespace {
 // Struct_140707c70_wp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140707c70_wp {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    unsigned int unk0C;                 // 0C
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
+    unsigned int navMeshId;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned char unk20;  // 20
+    unsigned char isInWater;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140707c70_wp) == 0x28, "Struct_140707c70_wp layout");
@@ -344,7 +344,7 @@ struct Point3 {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Actor* subject /* src: GUESS (medium) */, bool useFallback /* src: GUESS (medium) */, int forcedMode /* src: GUESS (medium) */, bool preferRun /* src: GUESS (medium) */) {
     TESPackage* pkg = aiRunner->GetPackageThatIsRunning();
-    if (pkg && (((Struct_140707c70_pkg*)pkg)->unk22 & 1) != 0) {
+    if (pkg && (((Struct_140707c70_pkg*)pkg)->boolFlags & 1) != 0) {
         return;
     }
 
@@ -452,7 +452,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
     bool flag51 = false;
     if (TESPackage_GetIsCreated((char*)pkg)) {
         Struct_140707c70_subObj* subObj = (Struct_140707c70_subObj*)((aiRunner->currentPackage.package != nullptr) ? (char*)&aiRunner->currentPackage : nullptr);
-        if (subObj && (subObj->unk24 & 0x201) == 0x201) {
+        if (subObj && (subObj->boolFlags & 0x201) == 0x201) {
             TESObjectCELL* actorCell = subject->parentCell;
             if (actorCell && actorCell->IsActorCellOwner(subject)) {
                 HighProcessData* highProc = aiRunner->high;
@@ -534,7 +534,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
         float midDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(mdx * mdx + mdy * mdy + mdz * mdz)));
 
         if (gTargetActor.p) {
-            if (hasFlag400 || ((((Struct_140707c70_p*)gTargetActor.p)->unkE8 >> 18) & 1) != 0) {
+            if (hasFlag400 || ((((Struct_140707c70_p*)gTargetActor.p)->boolBits >> 18) & 1) != 0) {
                 targetPos.z += Actor_GetHeight((void**)gTargetActor.p);
                 float maxZ = TESObjectREFR_GetRelevantWaterHeight(gTargetActor.p);
                 if (targetPos.z >= maxZ) {
@@ -556,11 +556,11 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                 PathDataGuard leaderPath(Pathing_pInstance, gTargetActor.p);
                 if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)leaderPath.data) || BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)leaderPath.data)) {
                     int mode = 0;
-                    if (hasFlag400 || ((((Struct_140707c70_p*)gTargetActor.p)->unkE8 >> 18) & 1) != 0) {
+                    if (hasFlag400 || ((((Struct_140707c70_p*)gTargetActor.p)->boolBits >> 18) & 1) != 0) {
                         mode = 2;
                     } else {
                         Struct_140707c70_cp* cp = (Struct_140707c70_cp*)Actor_GetCharController(gTargetActor.p);
-                        if (cp && hkpCharacterContext_getState((char*)&cp->unk1E0) == 0) {
+                        if (cp && hkpCharacterContext_getState((char*)&cp->context) == 0) {
                             mode = 1;
                         }
                     }
@@ -583,7 +583,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                         } else if (mode == 1) {
                             if (Actor_GetCharController((char*)subject)) {
                                 Struct_140707c70_cp2* charCtrl = (Struct_140707c70_cp2*)Actor_GetCharController((char*)subject);
-                                if (hkpCharacterContext_getState((char*)&charCtrl->unk1E0) == 0) {
+                                if (hkpCharacterContext_getState((char*)&charCtrl->context) == 0) {
                                     doCheck = true;
                                 }
                             }
@@ -610,14 +610,14 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                     if (Actor_IsPathingComplete(subject)) {
                         Rc30Guard gDoor;
                         Struct_140707c70_tesSub* tesSub = (Struct_140707c70_tesSub*)TES_GetNavMeshInfoMap(g_tes);
-                        Struct_140707c70_found* found = (Struct_140707c70_found*)((char* (*)(void*, unsigned int))(*(const TESContainer_vtbl**)&tesSub->unk20)->ClearDataComponent)(&tesSub->unk20, wp->unk0C);  // class: GUESS (confidence: medium) (read, not recorded)
+                        Struct_140707c70_found* found = (Struct_140707c70_found*)((char* (*)(void*, unsigned int))(*(const TESContainer_vtbl**)&tesSub->navMeshMap)->ClearDataComponent)(&tesSub->navMeshMap, wp->navMeshId);  // class: GUESS (confidence: medium) (read, not recorded)
                         float threshZ = kFloat_100;
                         bool sameCell = true;
                         if (found) {
                             uintptr_t linkPtr = found->linkPtr;
                             Struct_140707c70_doorObj* doorObj = (Struct_140707c70_doorObj*)(linkPtr ? (char*)(linkPtr - 0x28) : nullptr);
                             if (doorObj) {
-                                _InterlockedIncrement((volatile long*)&doorObj->unk30);
+                                _InterlockedIncrement((volatile long*)&doorObj->refCount);
                                 gDoor.p = (char*)doorObj;
                                 TESObjectCELL* actorCell = subject->parentCell;
                                 if (NavMesh_GetParentCell((char*)doorObj) != actorCell) {
@@ -625,9 +625,9 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                                 }
                             }
                         }
-                        float wdx = subject->data.location.x - wp->unk00;
-                        float wdy = subject->data.location.y - wp->unk04;
-                        float wdz = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(subject->data.location.z - wp->unk08), kMask_AllA));
+                        float wdx = subject->data.location.x - wp->x;
+                        float wdy = subject->data.location.y - wp->y;
+                        float wdz = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(subject->data.location.z - wp->z), kMask_AllA));
                         if (!sameCell || (wdx * wdx + wdy * wdy) >= kFloat_10000 || wdz >= threshZ) {
                             void* raw = MemoryManager_Allocate_0b9f0(0x100);
                             char* req = raw ? (char*)PathingRequest_ctor_e3260((void**)raw) : nullptr;
@@ -638,13 +638,13 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                             if (preferRun) {
                                 Rc8Guard gMp;
                                 subject->MakeMovementParametersRun((Opaque_1406a6750_outParams__p*)&gMp.p);
-                                char* oldMp = ((Struct_140707c70_req*)req)->unkF8;
+                                char* oldMp = ((Struct_140707c70_req*)req)->movementParameters;
                                 if (gMp.p != oldMp) {
                                     if (gMp.p) {
-                                        _InterlockedIncrement((volatile long*)&((Struct_140707c70_p_b*)gMp.p)->unk08[0]);
+                                        _InterlockedIncrement((volatile long*)&((Struct_140707c70_p_b*)gMp.p)->refCount[0]);
                                     }
-                                    ((Struct_140707c70_req*)req)->unkF8 = gMp.p;
-                                    if (oldMp && _InterlockedExchangeAdd((volatile long*)&((Struct_140707c70_unkF8*)oldMp)->unk08[0], -1) == 1) {
+                                    ((Struct_140707c70_req*)req)->movementParameters = gMp.p;
+                                    if (oldMp && _InterlockedExchangeAdd((volatile long*)&((Struct_140707c70_unkF8*)oldMp)->refCount[0], -1) == 1) {
                                         ((PolymorphicObject*)oldMp)->DeletingDtor(1);
                                     }
                                 }
@@ -673,15 +673,15 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                                 }
                                 Actor_SetPathfindingGoal_a56b0((char*)subject, &gArg2.p);
                             }
-                            targetPos.x = wp->unk00;
-                            targetPos.y = wp->unk04;
-                            targetPos.z = wp->unk08;
+                            targetPos.x = wp->x;
+                            targetPos.y = wp->y;
+                            targetPos.z = wp->z;
                         } else {
                             subject->StopMoving(baseRadius, nullptr, nullptr);
                             if (!Actor_DoesFly((char*)subject)) {
                                 bhkCharacterController* ctrlRef = (bhkCharacterController*)AIProcess_GetCharController(aiRunner);
                                 if (ctrlRef) {
-                                    ctrlRef->context.unk20 = (wp->unk20 != 0) ? 2 : 0;
+                                    ctrlRef->context.unk20 = (wp->isInWater != 0) ? 2 : 0;
                                 }
                             }
                             ExtraFollowerSwimBreadcrumbs_RemoveFirstCrumb(navObj);
@@ -712,7 +712,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                         float maxD = fAIPursueDistanceLineOfSight;
                         if (distSq > (maxD * maxD) && !subject->RequestLOS((Actor*)gTargetActor.p, 3)) {
                             Struct_140707c70_mp* mp = (Struct_140707c70_mp*)aiRunner->middleHigh;
-                            mp->unk290 += appTimer_2;
+                            mp->pursueTimer += appTimer_2;
                             if ((*(float*)&aiRunner->middleHigh->pursueTimer) >= kFloat_30) {
                                 aiRunner->AddToProcedureIndexRunning(subject, 3);
                                 aiRunner->middleHigh->pursueTimer = 0;
@@ -727,7 +727,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                     Struct_140707c70_req* req = (Struct_140707c70_req*)(raw ? (char*)PathingRequest_ctor_e3260((void**)raw) : nullptr);
                     Rc8Guard gReq(((char*)req));
                     if (req) {
-                        _InterlockedIncrement((volatile long*)((Struct_140707c70_req_2*)req)->unk08);
+                        _InterlockedIncrement((volatile long*)((Struct_140707c70_req_2*)req)->refCount);
                     }
                     Rc8Guard gMp;
                     if (preferRun) {
@@ -737,26 +737,26 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                     {
                         Rc8Guard gArg(((char*)req));
                         if (req) {
-                            _InterlockedIncrement((volatile long*)((Struct_140707c70_req_2*)req)->unk08);
+                            _InterlockedIncrement((volatile long*)((Struct_140707c70_req_2*)req)->refCount);
                         }
-                        TESObjectCELL* c = (TESObjectCELL*)(((Struct_140707c70_p_2*)gTarget.p)->unk60);
+                        TESObjectCELL* c = (TESObjectCELL*)(((Struct_140707c70_p_2*)gTarget.p)->parentCell);
                         TESForm* w = (TESForm*)TESObjectREFR_GetWorldSpace((void**)gTarget.p);
                         subject->BuildRequest(&gArg.p, &targetPos, c, w, rMin, nullptr);
                     }
-                    char* oldMp = req->unkF8;
+                    char* oldMp = req->movementParameters;
                     if (gMp.p != oldMp) {
                         if (gMp.p) {
-                            _InterlockedIncrement((volatile long*)&((Struct_140707c70_p_b*)gMp.p)->unk08[0]);
+                            _InterlockedIncrement((volatile long*)&((Struct_140707c70_p_b*)gMp.p)->refCount[0]);
                         }
-                        req->unkF8 = gMp.p;
-                        if (oldMp && _InterlockedExchangeAdd((volatile long*)&((Struct_140707c70_unkF8*)oldMp)->unk08[0], -1) == 1) {
+                        req->movementParameters = gMp.p;
+                        if (oldMp && _InterlockedExchangeAdd((volatile long*)&((Struct_140707c70_unkF8*)oldMp)->refCount[0], -1) == 1) {
                             ((PolymorphicObject*)oldMp)->DeletingDtor(1);
                         }
                     }
                     {
                         Rc8Guard gArg2(((char*)req));
                         if (req) {
-                            _InterlockedIncrement((volatile long*)((Struct_140707c70_req_2*)req)->unk08);
+                            _InterlockedIncrement((volatile long*)((Struct_140707c70_req_2*)req)->refCount);
                         }
                         Actor_SetPathfindingGoal_a56b0((char*)subject, &gArg2.p);
                     }
@@ -780,7 +780,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                 bool use41 = false;
                 if (TESPackage_GetIsCreated((char*)pkg)) {
                     Struct_140707c70_subObj* subObj = (Struct_140707c70_subObj*)((aiRunner->currentPackage.package != nullptr) ? (char*)&aiRunner->currentPackage : nullptr);
-                    if (subObj && (subObj->unk24 & 0x201) == 0x201) {
+                    if (subObj && (subObj->boolFlags & 0x201) == 0x201) {
                         char* actorCell = (char*)subject->parentCell;
                         if (actorCell && TESObjectCELL_IsActorCellOwner(actorCell, (char*)subject)) {
                             use41 = true;
@@ -804,7 +804,7 @@ AFTER_PATHING: {
     Opaque_140707c70_pH* pH = (Opaque_140707c70_pH*)Actor_GetCurrentPackageTarget((char*)subject, hBuf);
     RefGuard gCurTarget;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)pH, &gCurTarget.p);
-    if (gCurTarget.p && ((Struct_140707c70_p_3*)gCurTarget.p)->unk1A == 0x3e) {
+    if (gCurTarget.p && ((Struct_140707c70_p_3*)gCurTarget.p)->formType == 0x3e) {
         curTargetActor = (TESObjectREFR*)gCurTarget.p;
     }
     unsigned short wFlags = ActorState_DoGetMoveMode((char*)&static_cast<ActorState&>(*subject));

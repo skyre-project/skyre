@@ -15,7 +15,7 @@ namespace {
 // Struct_140df2810_log: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df2810_log {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char log[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df2810_log) == 0x20, "Struct_140df2810_log layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140df2810_tex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df2810_tex {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df2810_tex) == 0xC, "Struct_140df2810_tex layout");
 }
@@ -43,12 +43,12 @@ static_assert(sizeof(Struct_140df2810_a2_unk18) == 0x28, "Struct_140df2810_a2_un
 namespace {
 // Struct_140df2810_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df2810_a2 {
-    int unk00;                          // 00
+    int sourceType;                          // 00  src: GUESS (medium)
     int unk04;                          // 04
     unsigned char _pad_8[0x10];
-    Struct_140df2810_a2_unk18* unk18;   // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    Struct_140df2810_a2_unk18* imageSource;   // 18  src: GUESS (low)
+    void* fileOpener;                        // 20  src: GUESS (medium)
+    void* renderConfig;                        // 28  src: GUESS (low)
     void* log;                        // 30  src: GUESS (low)
     void* jpgState;                        // 38  src: GUESS (low)
     void* pngState;                        // 40  src: GUESS (low)
@@ -63,8 +63,8 @@ namespace {
 // Struct_140df2810_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df2810_info {
     unsigned char _pad_0[0x28];
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
+    unsigned short targetWidth;               // 28  src: GUESS (medium)
+    unsigned short targetHeight;               // 2A  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140df2810_info) == 0x30, "Struct_140df2810_info layout");
@@ -74,7 +74,7 @@ namespace {
 // Struct_140df2810_res: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df2810_res {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* renderer;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC];
     unsigned int flags;  // 2C  src: GUESS (low)
 };
@@ -104,10 +104,10 @@ extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* loadR
     if (loadRequest->heap)
         heap = loadRequest->heap;
     unsigned w, h;
-    int kind = loadRequest->unk00;
+    int kind = loadRequest->sourceType;
 
     if (kind == 1) {
-        img = (unsigned int*)loadRequest->unk18;
+        img = (unsigned int*)loadRequest->imageSource;
         if (img)
             ++img[2];
         w = img[5];
@@ -121,9 +121,9 @@ extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* loadR
         goto done;
     }
     {
-        void* file = (*(void* (**)(void*, const char*, int, int))(*(char**)loadRequest->unk20 + 8))(
-            loadRequest->unk20,
-            ((GString__DataDesc*)(loadRequest->unk18->unk20 & ~3ULL))->Data, 0x21, 0x1b6);
+        void* file = (*(void* (**)(void*, const char*, int, int))(*(char**)loadRequest->fileOpener + 8))(
+            loadRequest->fileOpener,
+            ((GString__DataDesc*)(loadRequest->imageSource->unk20 & ~3ULL))->Data, 0x21, 0x1b6);
         if (!file)
             goto done;
         void* arg = loadRequest->heap;
@@ -131,14 +131,14 @@ extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* loadR
         void* pngState = loadRequest->pngState;
         void* jpgState = loadRequest->jpgState;
         int sub = loadRequest->unk04;
-        int fmt = loadRequest->unk18->unk10;
+        int fmt = loadRequest->imageSource->unk10;
         const char* name = (*(const char* (**)(void*))(*(char**)file + 8))(file);
         void* loaded;
         switch (fmt) {
         case 0xa:
             if (!jpgState) {
                 if (log)
-                    GFxLogBase_GFxLog_LogMessage(&log->unk18, "Unable to load JPEG at URL \"%s\" - libjpeg not included\n", name);
+                    GFxLogBase_GFxLog_LogMessage(&log->log, "Unable to load JPEG at URL \"%s\" - libjpeg not included\n", name);
                 goto afterLoad;
             }
             loaded = (*(void* (**)(void*, void*, void*))(*(char**)jpgState + 0x10))(jpgState, file, arg);
@@ -146,7 +146,7 @@ extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* loadR
         case 0xb:
             if (!pngState) {
                 if (log)
-                    GFxLogBase_GFxLog_LogMessage(&log->unk18, "Unable to load PNG at URL \"%s\" - GFxPNGState not set\n", name);
+                    GFxLogBase_GFxLog_LogMessage(&log->log, "Unable to load PNG at URL \"%s\" - GFxPNGState not set\n", name);
                 goto afterLoad;
             }
             loaded = (*(void* (**)(void*, void*, void*))(*(char**)pngState + 8))(pngState, file, arg);
@@ -159,7 +159,7 @@ extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* loadR
             break;
         default:
             if (log) {
-                GFxLogBase_GFxLog_LogMessage(&log->unk18, "Default image loader failed to load '%s'", name);
+                GFxLogBase_GFxLog_LogMessage(&log->log, "Default image loader failed to load '%s'", name);
                 RefCountImpl_Release(file);
                 goto done;
             }
@@ -172,11 +172,11 @@ extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* loadR
             goto done;
         }
         {
-            Struct_140df2810_info* info = (Struct_140df2810_info*)loadRequest->unk18;
-            w = info->unk28;
+            Struct_140df2810_info* info = (Struct_140df2810_info*)loadRequest->imageSource;
+            w = info->targetWidth;
             if (!w)
                 w = img[5];
-            h = info->unk2A;
+            h = info->targetHeight;
             if (!h)
                 h = img[6];
         }
@@ -192,10 +192,10 @@ create:
         goto done;
     }
     {
-        Struct_140df2810_res* res = (Struct_140df2810_res*)loadRequest->unk28;
+        Struct_140df2810_res* res = (Struct_140df2810_res*)loadRequest->renderConfig;
         if (!res)
             goto done;
-        char* src = (char*)res->unk18;
+        char* src = (char*)res->renderer;
         if (!src)
             goto done;
         unsigned flags = res->flags;
@@ -216,7 +216,7 @@ create:
                     result = GImageInfo_ctor(mem, tex, w, h);
             }
         }
-        if (tex && _InterlockedExchangeAdd((volatile long*)&tex->unk08, -1) == 1)
+        if (tex && _InterlockedExchangeAdd((volatile long*)&tex->refCount, -1) == 1)
             (**(void (***)(void*, int))tex)(tex, 1);
     }
 done:

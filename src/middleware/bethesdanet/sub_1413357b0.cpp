@@ -33,17 +33,17 @@ struct Struct_1413357b0_params {
     Struct_1413357b0_base base;         // 000
     Struct_1413357b0_optional unk358;   // 358
     unsigned char _pad_35A[6];
-    Words unk360;                       // 360
-    Words unk3A0;                       // 3A0
+    Words firstList;                       // 360  src: GUESS (medium)
+    Words secondList;                       // 3A0  src: GUESS (medium)
     Struct_1413357b0_part3E0 unk3E0;    // 3E0
-    Struct_1413357b0_part448 unk448;    // 448
-    Texts unk498;                       // 498  // src: GUESS (low)
-    Struct_1413357b0_part638 unk638;    // 638
+    Struct_1413357b0_part448 optionalText;    // 448  src: GUESS (medium)
+    Texts textList;                       // 498  // src: GUESS (low); name src: GUESS (medium)
+    Struct_1413357b0_part638 fixedItems;    // 638  src: GUESS (low)
     Struct_1413357b0_optional unk678;   // 678
     unsigned char _pad_67A[6];
 };
-static_assert(offsetof(Struct_1413357b0_params, unk360) == 0x360 && offsetof(Struct_1413357b0_params, unk3E0) == 0x3E0 &&
-                  offsetof(Struct_1413357b0_params, unk498) == 0x498 && offsetof(Struct_1413357b0_params, unk638) == 0x638 &&
+static_assert(offsetof(Struct_1413357b0_params, firstList) == 0x360 && offsetof(Struct_1413357b0_params, unk3E0) == 0x3E0 &&
+                  offsetof(Struct_1413357b0_params, textList) == 0x498 && offsetof(Struct_1413357b0_params, fixedItems) == 0x638 &&
                   sizeof(Struct_1413357b0_params) == 0x680,
               "Struct_1413357b0_params layout");
 }  // namespace
@@ -84,18 +84,18 @@ __forceinline void Assign(Words* self, const Words* other) {
 extern "C" Struct_1413357b0_params* sub_1413357b0(Struct_1413357b0_params* self /* src: GUESS (high) */, const Struct_1413357b0_params* other /* src: GUESS (high) */) {
     bnet_Mods_SearchParams_SearchParams_Copy(&self->base, &other->base);
     CopyOptional(&self->unk358, &other->unk358);
-    std_vector_ctor_34ff0(&self->unk360, &other->unk360);
-    self->unk360.size = 0;
-    bnet_FixedVector_assign_37000(&self->unk360, &other->unk360);
-    std_vector_vector_Copy_35350(&self->unk3A0, &other->unk3A0);
-    self->unk3A0.size = 0;
-    Assign(&self->unk3A0, &other->unk3A0);
+    std_vector_ctor_34ff0(&self->firstList, &other->firstList);
+    self->firstList.size = 0;
+    bnet_FixedVector_assign_37000(&self->firstList, &other->firstList);
+    std_vector_vector_Copy_35350(&self->secondList, &other->secondList);
+    self->secondList.size = 0;
+    Assign(&self->secondList, &other->secondList);
     bnet_Optional_Optional_Copy60(&self->unk3E0, &other->unk3E0);
-    bnet_Optional_FixedString_Optional_Copy(&self->unk448, &other->unk448);
-    std_vector_0x60_vector_Copy(&self->unk498, &other->unk498);
-    self->unk498.size = 0;
-    bnet_FixedVector_assign_6f200(&self->unk498, &other->unk498);
-    bnet_FixedVector_ctor_34e60(&self->unk638, &other->unk638);
+    bnet_Optional_FixedString_Optional_Copy(&self->optionalText, &other->optionalText);
+    std_vector_0x60_vector_Copy(&self->textList, &other->textList);
+    self->textList.size = 0;
+    bnet_FixedVector_assign_6f200(&self->textList, &other->textList);
+    bnet_FixedVector_ctor_34e60(&self->fixedItems, &other->fixedItems);
     CopyOptional(&self->unk678, &other->unk678);
     return self;
 }

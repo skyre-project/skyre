@@ -38,13 +38,13 @@ namespace {
 // Struct_140709310_pk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140709310_pk {
     unsigned char _pad_0[0x104];
-    float unk104;                       // 104
-    unsigned int unk108;                // 108
-    unsigned int unk10C;                // 10C
-    char unk110;                        // 110
-    char unk111;                        // 111
-    char unk112;                        // 112
-    char unk113;                        // 113
+    float fleeTimer;                       // 104  src: GUESS (low) (field of FleePackage)
+    unsigned int teleportDoorHandle;                // 108  src: GUESS (low) (field of FleePackage)
+    unsigned int refFleeToHandle;                // 10C  src: GUESS (low) (field of FleePackage)
+    char evaluatePoint;                        // 110  src: GUESS (low) (field of FleePackage)
+    char combatMode;                        // 111  src: GUESS (low) (field of FleePackage)
+    char fleeSucceeded;                        // 112  src: GUESS (low) (field of FleePackage)
+    char bknowstarget;                        // 113  src: GUESS (low) (field of FleePackage)
 };
 static_assert(sizeof(Struct_140709310_pk) == 0x114, "Struct_140709310_pk layout");
 }
@@ -53,12 +53,12 @@ namespace {
 // Struct_140709310_P: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140709310_P {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
-    float unk40;                        // 40
+    unsigned char pathGoal[0x30];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float goalAngle;                        // 40  src: GUESS (medium)
     unsigned char _pad_44[0x48];
     unsigned char unk8C[0xC];           // 8C  src: SHAPE (embedded object: address only)
     unsigned char unk98[0x22];          // 98  src: SHAPE (embedded object: address only)
-    unsigned short unkBA;               // BA
+    unsigned short requestFlags;               // BA  src: GUESS (medium)
     unsigned char _pad_BC[0x14];
     unsigned char unkD0[0x28];          // D0  src: SHAPE (embedded object: address only)
     unsigned char unkF8[0x8];           // F8  src: SHAPE (embedded object: address only)
@@ -70,11 +70,11 @@ namespace {
 // Struct_140709310_S: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140709310_S {
     unsigned char _pad_0[0x3B];
-    signed char unk3B;  // +3B
+    signed char useGoalAngle;  // +3B  src: GUESS (low)
     unsigned char _pad_3C[0x4];
-    float unk40;  // 40
+    float goalAngle;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x76];
-    unsigned short unkBA;  // BA
+    unsigned short requestFlags;  // BA  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140709310_S) == 0xBC, "Struct_140709310_S layout");
 }
@@ -255,7 +255,7 @@ __forceinline void pathSetMoveCtl(char* P /* src: GUESS (medium) */, char* actor
 
 // allocate the request: 0x100 object when a target handle is set, else a 0x108 object with radius
 __forceinline char* pathAlloc(char* pk /* src: GUESS (medium) */, char** Q /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */) {
-    if (((Struct_140709310_pk*)pk)->unk10C) {
+    if (((Struct_140709310_pk*)pk)->refFleeToHandle) {
         void* m = MemoryManager_Allocate_0b9f0(0x100);
         char* r = m ? (char*)((PathingRequest*)m)->Construct_1404e3260() : 0;  // src: GUESS (medium)
         if (r)
@@ -285,12 +285,12 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
     if (((VfB)vt((char*)actor, SlotOf(Actor, IsInCombat)))((char*)actor))
         ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*actor), 0x400);
     if (actor->IsOverEncumbered()) {
-        (((Struct_140709310_pk*)pk)->unk112) = 0;
-        *(unsigned int*)&(((Struct_140709310_pk*)pk)->unk104) = 0;
+        (((Struct_140709310_pk*)pk)->fleeSucceeded) = 0;
+        *(unsigned int*)&(((Struct_140709310_pk*)pk)->fleeTimer) = 0;
         refRelease((char*)dest);
         return;
     }
-    char locked = (((Struct_140709310_pk*)pk)->unk111);  // src: GUESS (medium)
+    char locked = (((Struct_140709310_pk*)pk)->combatMode);  // src: GUESS (medium)
     if (!locked && pk->packTarg) {
         unsigned firstDestHandle;
         if (*PackageTarget_GetTargReference((char*)pk->packTarg, &firstDestHandle)) {
@@ -314,19 +314,19 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
     else if ((dest->formFlags >> 0x17) & 1)
         ok = false;
     else
-        ok = (((Struct_140709310_pk*)pk)->unk112) == 0;
+        ok = (((Struct_140709310_pk*)pk)->fleeSucceeded) == 0;
     if (!ok) {
         self->AddToProcedureIndexRunning(actor, 1);
         refRelease((char*)dest);
         return;
     }
 
-    unsigned hTgt = (((Struct_140709310_pk*)pk)->unk108);  // rbp-0x48  src: GUESS (medium) -- target handle
+    unsigned hTgt = (((Struct_140709310_pk*)pk)->teleportDoorHandle);  // rbp-0x48  src: GUESS (medium) -- target handle
     Opaque_140709310_tgt* tgt = 0;  // rbp-0x80  src: GUESS (medium) -- target ref
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hTgt, (char**)&tgt);
     TESObjectCELL* cell = actor->parentCell;  // src: GUESS (high) -- actor's parent cell
     actor->GetWorldSpace();
-    float timer = (((Struct_140709310_pk*)pk)->unk104);  // src: GUESS (medium)
+    float timer = (((Struct_140709310_pk*)pk)->fleeTimer);  // src: GUESS (medium)
     unsigned hSelf;  // rbp+0x1c8  src: GUESS (low)
     if (actor->_refCount & 0x3ff)
         CreateRefHandle(&hSelf, actor);
@@ -336,10 +336,10 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
     unsigned* hp = FleePackage_GetClosestAvoidedRef((char*)pk, &hTmp, &hSelf);  // src: GUESS (medium)
     Actor* center = 0;  // rsp+0x70  src: GUESS (medium) -- center ref
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, (char**)&center);
-    unsigned hFol = (((Struct_140709310_pk*)pk)->unk10C);  // rbp-0x44  src: GUESS (medium) -- follow handle
+    unsigned hFol = (((Struct_140709310_pk*)pk)->refFleeToHandle);  // rbp-0x44  src: GUESS (medium) -- follow handle
     TESObjectREFR* fol = 0;  // rsp+0x78  src: GUESS (medium) -- follow ref
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hFol, (char**)&fol);
-    char flag113 = (((Struct_140709310_pk*)pk)->unk113);  // src: GUESS (low)
+    char flag113 = (((Struct_140709310_pk*)pk)->bknowstarget);  // src: GUESS (low)
     char expired = 0;  // src: GUESS (medium) -- re-path timer ran out
     if (!locked && !center) {
         unsigned hd;  // rbp-0x78  src: GUESS (low)
@@ -361,7 +361,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
             if ((pk->packData.packFlags >> 1) & 1)
                 *(unsigned*)&self->high->evaluatePackageTimer = 0;
             actor->StopMoving(1.0f, 0, 0);
-            (((Struct_140709310_pk*)pk)->unk112) = 1;
+            (((Struct_140709310_pk*)pk)->fleeSucceeded) = 1;
             self->SetupSpecialIdle(actor, 0x40, 0, 1, 0, 0);
             HighProcessData* hi = self->high;  // src: GUESS (medium)
             if (!(0.0f < hi->idleChatterTimer) && !PlayerCharacter_IsImportantConversationRunning(PLAYER) && !(PLAYER[0xbe9] & 0x40)) {
@@ -371,8 +371,8 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
             } else {
                 hi->idleChatterTimer = hi->idleChatterTimer - DELTA;
             }
-            float t = DELTA + (((Struct_140709310_pk*)pk)->unk104);  // src: GUESS (medium)
-            (((Struct_140709310_pk*)pk)->unk104) = t;
+            float t = DELTA + (((Struct_140709310_pk*)pk)->fleeTimer);  // src: GUESS (medium)
+            (((Struct_140709310_pk*)pk)->fleeTimer) = t;
             if (t >= 5.0f)
                 self->AddToProcedureIndexRunning(actor, 1);
             goto done;
@@ -388,12 +388,12 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
         Opaque_140709310_Q* Q = 0;  // rsp+0x68  src: GUESS (medium) -- request slot
         P = (Struct_140709310_P*)pathAlloc((char*)pk, (char**)&Q, radius);
         pathInitA((char*)P, (char*)pk, (char*)actor);
-        P->unk40 = ((VfF)vt((char*)actor, SlotOf(Actor, GetHeading)))((char*)actor, 0);
-        P->unk10[43] = 1;
-        P->unkBA |= 1;
+        P->goalAngle = ((VfF)vt((char*)actor, SlotOf(Actor, GetHeading)))((char*)actor, 0);
+        P->pathGoal[43] = 1;
+        P->requestFlags |= 1;
         char* mc;  // rbp-0x28  src: GUESS (medium) -- move controller
         pathSetMoveCtl((char*)P, (char*)actor, &mc);
-        if ((((Struct_140709310_pk*)pk)->unk10C)) {
+        if ((((Struct_140709310_pk*)pk)->refFleeToHandle)) {
             char* tp = (char*)P;  // rbp-0x18  src: GUESS (low)
             niAddRef((char*)P);
             Actor_SetPathfindingGoal_a56b0(actor, &tp);
@@ -422,7 +422,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
             bool repath;  // src: GUESS (medium) -- decision to rebuild the path
             if (dc < nearDist * nearDist && !tgt)
                 repath = true;
-            else if (!(((Struct_140709310_pk*)pk)->unk110))
+            else if (!(((Struct_140709310_pk*)pk)->evaluatePoint))
                 repath = false;
             else if (!flag113 && timer == 0.0f)
                 repath = true;
@@ -457,8 +457,8 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                     *(unsigned int*)&self->essentialDownTimer = 0x41a00000;  // 20.0f
                 }
             }
-            if ((((Struct_140709310_pk*)pk)->unk110)) {
-                unsigned hf = (((Struct_140709310_pk*)pk)->unk10C);  // rbp-0x40  src: GUESS (low)
+            if ((((Struct_140709310_pk*)pk)->evaluatePoint)) {
+                unsigned hf = (((Struct_140709310_pk*)pk)->refFleeToHandle);  // rbp-0x40  src: GUESS (low)
                 char* f = 0;  // rbp-0x10  src: GUESS (low)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hf, &f);
                 if (f == PLAYER)
@@ -471,7 +471,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                     FleePackage_SetTeleportDoor((char*)pk, 0);
                 refRelease(f);
             }
-            unsigned followSlotHandle = (((Struct_140709310_pk*)pk)->unk10C);  // rbp-0x3c  src: GUESS (low)
+            unsigned followSlotHandle = (((Struct_140709310_pk*)pk)->refFleeToHandle);  // rbp-0x3c  src: GUESS (low)
             Opaque_140709310_f2* followRefHolder = 0;  // rbp-0x20  src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&followSlotHandle, (char**)&followRefHolder);
             float val = 0.0f;  // rbp-0x74  src: GUESS (medium) -- swim depth
@@ -483,8 +483,8 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                     ((VfP)(*(const IMovementQueryPathFollowing_vtbl**)r)->GetDistanceToStoppingPoint)(r, &val);  // class: RECORDED (receiver seen in the original game)
             }
             if (!Actor_IsPathingComplete(actor) && (!swim || !(val > 50.0f) || val >= 100.0f)) {
-                (((Struct_140709310_pk*)pk)->unk112) = 0;
-                *(unsigned int*)&(((Struct_140709310_pk*)pk)->unk104) = 0;
+                (((Struct_140709310_pk*)pk)->fleeSucceeded) = 0;
+                *(unsigned int*)&(((Struct_140709310_pk*)pk)->fleeTimer) = 0;
                 refRelease((char*)followRefHolder);
                 goto tail;
             }
@@ -492,13 +492,13 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
             Opaque_140709310_T* T = 0;  // rsp+0x58  src: GUESS (medium) -- request slot
             S = (Struct_140709310_S*)pathAlloc((char*)pk, (char**)&T, radius);
             pathInitA((char*)S, (char*)pk, (char*)actor);
-            S->unk40 = ((VfF)vt((char*)actor, SlotOf(Actor, GetHeading)))((char*)actor, 0);
-            S->unk3B = 1;
-            S->unkBA |= 1;
+            S->goalAngle = ((VfF)vt((char*)actor, SlotOf(Actor, GetHeading)))((char*)actor, 0);
+            S->useGoalAngle = 1;
+            S->requestFlags |= 1;
             char* mc;  // rbp-0x58  src: GUESS (medium) -- move controller
             pathSetMoveCtl((char*)S, (char*)actor, &mc);
             bool fail;  // src: GUESS (medium) -- movement push failed
-            if ((((Struct_140709310_pk*)pk)->unk10C)) {
+            if ((((Struct_140709310_pk*)pk)->refFleeToHandle)) {
                 char* tp = (char*)S;  // rbp-0x8  src: GUESS (low)
                 niAddRef((char*)S);
                 fail = !Actor_SetPathfindingGoal_a56b0(actor, &tp);
@@ -510,8 +510,8 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
             niReleaseN((char*)T);
             niRelease((char*)S);
             if (!fail) {
-                (((Struct_140709310_pk*)pk)->unk112) = 0;
-                *(unsigned int*)&(((Struct_140709310_pk*)pk)->unk104) = 0;
+                (((Struct_140709310_pk*)pk)->fleeSucceeded) = 0;
+                *(unsigned int*)&(((Struct_140709310_pk*)pk)->fleeTimer) = 0;
                 refRelease((char*)followRefHolder);
                 goto tail;
             }
@@ -533,7 +533,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                 goto done;
             }
         }
-        unsigned followRefHandle = (((Struct_140709310_pk*)pk)->unk10C);  // rbp-0x38  src: GUESS (low)
+        unsigned followRefHandle = (((Struct_140709310_pk*)pk)->refFleeToHandle);  // rbp-0x38  src: GUESS (low)
         TESObjectREFR* followRefFinal = 0;  // rbp-0x60  src: GUESS (medium) -- follow ref
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&followRefHandle, (char**)&followRefFinal);
         if (tgt) {
@@ -599,8 +599,8 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                 FleePackage_SetRefFleeTo((char*)pk, 0);
         } else {
             self->SetupSpecialIdle(actor, 0x40, 0, 1, 0, 0);
-            (((Struct_140709310_pk*)pk)->unk112) = 1;
-            (((Struct_140709310_pk*)pk)->unk104) = DELTA + (((Struct_140709310_pk*)pk)->unk104);
+            (((Struct_140709310_pk*)pk)->fleeSucceeded) = 1;
+            (((Struct_140709310_pk*)pk)->fleeTimer) = DELTA + (((Struct_140709310_pk*)pk)->fleeTimer);
         }
         refRelease((char*)followRefFinal);
     }

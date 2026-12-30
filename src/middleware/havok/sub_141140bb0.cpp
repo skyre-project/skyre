@@ -14,7 +14,7 @@ namespace {
 // Struct_141140bb0_fPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141140bb0_fPtr {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char edgeLinks[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -22,9 +22,9 @@ namespace {
 // Struct_141140bb0_newFace: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141140bb0_newFace {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long vertices;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned long long unk28;  // 28
+    unsigned long long edgeLinks;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140bb0_newFace) == 0x30, "Struct_141140bb0_newFace layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_141140bb0_mem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141140bb0_mem {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140bb0_mem) == 0xA, "Struct_141140bb0_mem layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_141140bb0_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141140bb0_n {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140bb0_n) == 0x28, "Struct_141140bb0_n layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_141140bb0_ePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141140bb0_ePtr {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int componentIndex;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140bb0_ePtr) == 0x54, "Struct_141140bb0_ePtr layout");
 }
@@ -79,11 +79,11 @@ namespace {
 struct Struct_141140bb0_objA {
     char* unk00;  // 00
     unsigned char _pad_8[0x10];
-    Struct_141140bb0_n* unk18;  // 18
+    Struct_141140bb0_n* vertices;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    void* unk30;  // 30
+    void* triangles;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char aabbTree[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140bb0_objA) == 0x58, "Struct_141140bb0_objA layout");
 }
@@ -92,9 +92,9 @@ namespace {
 // Struct_141140bb0_objB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141140bb0_objB {
     unsigned char _pad_0[0x18];
-    Struct_141140bb0_n* unk18;  // 18
+    Struct_141140bb0_n* vertices;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x30];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char aabbTree[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140bb0_objB) == 0x58, "Struct_141140bb0_objB layout");
 }
@@ -130,9 +130,9 @@ namespace {
 // Struct_141140bb0_fA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141140bb0_fA {
     unsigned char _pad_0[0x10];
-    Struct_141140bb0_fA_unk10* unk10;   // 10
-    Struct_141140bb0_fA_unk18* unk18;   // 18
-    Struct_141140bb0_fA_unk20* unk20;   // 20
+    Struct_141140bb0_fA_unk10* vertexA;   // 10  src: GUESS (medium)
+    Struct_141140bb0_fA_unk18* vertexB;   // 18  src: GUESS (medium)
+    Struct_141140bb0_fA_unk20* vertexC;   // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140bb0_fA) == 0x28, "Struct_141140bb0_fA layout");
 }
@@ -140,9 +140,9 @@ static_assert(sizeof(Struct_141140bb0_fA) == 0x28, "Struct_141140bb0_fA layout")
 namespace {
 // Struct_141140bb0_face: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141140bb0_face {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
-    unsigned char unk28[0x28];  // +28
+    unsigned char edgeLinks[0x28];  // +28  src: GUESS (medium)
     int compIndex;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
@@ -161,8 +161,8 @@ static_assert(sizeof(Struct_141140bb0_pairBase_unk08) == 0x28, "Struct_141140bb0
 namespace {
 // Struct_141140bb0_pairBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141140bb0_pairBase {
-    Struct_141140bb0_unk00* unk00;           // 00
-    Struct_141140bb0_pairBase_unk08* unk08;  // 08
+    Struct_141140bb0_unk00* leafA;           // 00  src: GUESS (medium)
+    Struct_141140bb0_pairBase_unk08* leafB;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140bb0_pairBase) == 0x10, "Struct_141140bb0_pairBase layout");
 }
@@ -295,20 +295,20 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
         ((Map**)tempArr.data)[idx] = m;
     }
 
-    for (Struct_141140bb0_face* face = (Struct_141140bb0_face*)mesh->unk30; face; face = (Struct_141140bb0_face*)face->unk00) {
+    for (Struct_141140bb0_face* face = (Struct_141140bb0_face*)mesh->unk30; face; face = (Struct_141140bb0_face*)face->next) {
         intptr_t compIdx = face->compIndex;
         if ((int)compIdx != -1) {
             if (!outBase[compIdx]) {
                 void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 Struct_141140bb0_mem* mem = (Struct_141140bb0_mem*)(*(void*(__fastcall**)(void*, intptr_t))(*(char**)tls[11] + 8))(tls[11], 0x120);
-                mem->unk08 = 0x120;
+                mem->allocSize = 0x120;
                 Struct_141140bb0_obj* obj = (Struct_141140bb0_obj*)hkgpMesh_ctor(mem);
                 outBase[compIdx] = (char*)obj;
                 obj->unk40 = mesh->unk40;
             }
             Map* vmap = ((Map**)tempArr.data)[face->compIndex];
             Struct_141140bb0_newFace* newFace = (Struct_141140bb0_newFace*)hkgpAbstractMeshDefinitions_List_allocate_520d0(outBase[compIdx] + 0x28, face);
-            unsigned long long* dstV = &newFace->unk10;
+            unsigned long long* dstV = &newFace->vertices;
             intptr_t diff = (char*)face - (char*)newFace;
             for (intptr_t v = 0; v < 3; ++v) {
                 unsigned long long srcV = *(unsigned long long*)((char*)dstV + diff);
@@ -321,19 +321,19 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                 dstV[3] = 0;
                 ++dstV;
             }
-            unsigned long long* dstE = &newFace->unk28;
+            unsigned long long* dstE = &newFace->edgeLinks;
             for (int e = 0; e < 3; ++e) {
-                unsigned long long rawE = ((unsigned long long*)&face->unk28[0])[e];
+                unsigned long long rawE = ((unsigned long long*)&face->edgeLinks[0])[e];
                 unsigned long long eIdx = rawE & 3;
                 Struct_141140bb0_ePtr* ePtr = (Struct_141140bb0_ePtr*)(rawE & ~3ULL);
-                if (ePtr && ePtr->unk50 == face->compIndex) {
+                if (ePtr && ePtr->componentIndex == face->compIndex) {
                     unsigned long long key = (unsigned long long)ePtr + eIdx;
                     unsigned long long found = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(edgeMap, key, 0);
                     unsigned int fIdx = found & 3;
                     unsigned long long fPtr = found & ~3ULL;
                     if (fPtr) {
-                        ((unsigned long long*)&newFace->unk28)[e] = fPtr + fIdx;
-                        ((unsigned long long*)&((Struct_141140bb0_fPtr*)fPtr)->unk28[0])[(int)fIdx] = (unsigned long long)newFace + (unsigned int)e;
+                        ((unsigned long long*)&newFace->edgeLinks)[e] = fPtr + fIdx;
+                        ((unsigned long long*)&((Struct_141140bb0_fPtr*)fPtr)->edgeLinks[0])[(int)fIdx] = (unsigned long long)newFace + (unsigned int)e;
                         hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey((char*)edgeMap, key);
                     } else {
                         hkMapBase_insert_a6a60(edgeMap, &hkContainerHeapAllocator_s_alloc, (unsigned long long)face + (unsigned int)e, (unsigned long long)newFace + (unsigned int)e);
@@ -382,7 +382,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                     continue;
 
                 QueryCtx qctx;
-                for (Struct_141140bb0_n* n = objA->unk18; n; n = (Struct_141140bb0_n*)*(void**)n) {
+                for (Struct_141140bb0_n* n = objA->vertices; n; n = (Struct_141140bb0_n*)*(void**)n) {
                     qctx.m0 = kVec4_Zero_copy2;
                     qctx.m1 = kVec4_Zero_copy2;
                     qctx.m2 = kVec4_Zero_copy2;
@@ -398,12 +398,12 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                         }
                     }
                     qctx.m50 = hkgpMeshBase_Edge_null_e;
-                    hkgpMesh_locate(objB, n->unk20, &qctx, true);
+                    hkgpMesh_locate(objB, n->position, &qctx, true);
                     if (!qctx.hit)
                         goto next_p;
                 }
 
-                for (Struct_141140bb0_n* n = objB->unk18; n; n = (Struct_141140bb0_n*)*(void**)n) {
+                for (Struct_141140bb0_n* n = objB->vertices; n; n = (Struct_141140bb0_n*)*(void**)n) {
                     qctx.m0 = kVec4_Zero_copy2;
                     qctx.m1 = kVec4_Zero_copy2;
                     qctx.m2 = kVec4_Zero_copy2;
@@ -419,20 +419,20 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                         }
                     }
                     qctx.m50 = hkgpMeshBase_Edge_null_e;
-                    hkgpMesh_locate(objA, n->unk20, &qctx, true);
+                    hkgpMesh_locate(objA, n->position, &qctx, true);
                     if (!qctx.hit)
                         goto next_p;
                 }
 
-                for (Struct_1411437e0* f = (Struct_1411437e0*)objA->unk30; f; f = (Struct_1411437e0*)f->unk00) {
+                for (Struct_1411437e0* f = (Struct_1411437e0*)objA->triangles; f; f = (Struct_1411437e0*)f->unk00) {
                     qctx.f40 = 0x7F7FFFEE;
                     qctx.hit = 0;
                     qctx.f48 = 0;
-                    __m128 pointA = *(__m128*)((Struct_141140bb0_n*)f->unk10)->unk20;
+                    __m128 pointA = *(__m128*)((Struct_141140bb0_n*)f->unk10)->position;
                     edgeMapStorage = pointA;
-                    __m128 pointPair = _mm_add_ps(pointA, *(__m128*)((Struct_141140bb0_n*)f->unk18)->unk20);
+                    __m128 pointPair = _mm_add_ps(pointA, *(__m128*)((Struct_141140bb0_n*)f->unk18)->position);
                     edgeMapStorage = pointPair;
-                    __m128 pointFarC = *(__m128*)((Struct_141140bb0_n*)f->unk20)->unk20;
+                    __m128 pointFarC = *(__m128*)((Struct_141140bb0_n*)f->unk20)->position;
                     edgeMapStorage = _mm_mul_ps(_mm_add_ps(pointFarC, pointPair), kVec4_OneThird);
                     qctx.m0 = kVec4_Zero_copy2;
                     qctx.m1 = kVec4_Zero_copy2;
@@ -458,21 +458,21 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                     PairCollector col;
                     col.vftable = vtbl_141a98dd0;
                     col.arr = &tempArr;
-                    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_queryTreeTree(&objA->unk50, &objB->unk50, &col);
+                    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_queryTreeTree(&objA->aabbTree, &objB->aabbTree, &col);
                     col.vftable = vtbl_141a98db8;
 
                     bool noOverlap = true;
                     for (int pi = 0; pi < tempArr.size; ++pi) {
                         Struct_141140bb0_pairBase* pairBase = &tempArr.data[pi];
-                        Struct_141140bb0_fA* fA = (Struct_141140bb0_fA*)*(void***)&pairBase->unk00->unk20;
-                        Struct_141140bb0_fA* fB = pairBase->unk08->unk20;
-                        qctx.m0 = *(__m128*)((Struct_141140bb0_n*)fA->unk10)->unk20;
-                        qctx.m1 = *(__m128*)((Struct_141140bb0_n*)fA->unk18)->unk20;
-                        qctx.m2 = *(__m128*)((Struct_141140bb0_n*)fA->unk20)->unk20;
+                        Struct_141140bb0_fA* fA = (Struct_141140bb0_fA*)*(void***)&pairBase->leafA->unk20;
+                        Struct_141140bb0_fA* fB = pairBase->leafB->unk20;
+                        qctx.m0 = *(__m128*)((Struct_141140bb0_n*)fA->vertexA)->position;
+                        qctx.m1 = *(__m128*)((Struct_141140bb0_n*)fA->vertexB)->position;
+                        qctx.m2 = *(__m128*)((Struct_141140bb0_n*)fA->vertexC)->position;
                         __m128 triB[3];
-                        triB[0] = *(__m128*)((Struct_141140bb0_n*)fB->unk10)->unk20;
-                        triB[1] = *(__m128*)((Struct_141140bb0_n*)fB->unk18)->unk20;
-                        triB[2] = *(__m128*)((Struct_141140bb0_n*)fB->unk20)->unk20;
+                        triB[0] = *(__m128*)((Struct_141140bb0_n*)fB->vertexA)->position;
+                        triB[1] = *(__m128*)((Struct_141140bb0_n*)fB->vertexB)->position;
+                        triB[2] = *(__m128*)((Struct_141140bb0_n*)fB->vertexC)->position;
                         if (hkGeometryProcessing_checkTrianglesIntersection(&qctx.m0, triB)) {
                             noOverlap = false;
                             break;

@@ -16,7 +16,7 @@ namespace {
 // Struct_140e28460_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e28460_self_2 {
     unsigned char _pad_0[0xBC];
-    char unkBC;  // BC
+    char lineStyle;  // BC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e28460_self_2) == 0xBD, "Struct_140e28460_self_2 layout");
 }
@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_140e28460_self_2) == 0xBD, "Struct_140e28460_self_2 
 namespace {
 // Struct_140e28460_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e28460_out {
-    int unk00;  // 00
+    int commandType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned long long unk10;  // 10
+    unsigned long long rightFill;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e28460_out) == 0x18, "Struct_140e28460_out layout");
 }
@@ -35,19 +35,19 @@ namespace {
 // Struct_140e28460_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e28460_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    int unk38;                          // 38
-    int unk3C;                          // 3C
-    int unk40;                          // 40
-    char unk44;                         // 44
+    unsigned char pathIterator[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int leftFill;                          // 38  src: GUESS (medium)
+    int rightFill;                          // 3C  src: GUESS (medium)
+    int lineStyle;                          // 40  src: GUESS (medium)
+    char record;                         // 44  src: GUESS (medium)
     unsigned char _pad_45[0x53];
-    Struct_140e28460_unk98* unk98;  // 98
+    Struct_140e28460_unk98* edgesIterator;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x8];
-    int unkA8;                          // A8
-    unsigned char unkAC[0x4];           // AC  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x4];           // B0  src: SHAPE (embedded object: address only)
-    int unkB4;                          // B4
-    unsigned long long unkB8;           // B8
+    int commandType;                          // A8  src: GUESS (medium)
+    unsigned char moveX[0x4];           // AC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char moveY[0x4];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int commandLeftFill;                          // B4  src: GUESS (medium)
+    unsigned long long commandRightFill;           // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e28460_self) == 0xC0, "Struct_140e28460_self layout");
 }
@@ -72,58 +72,58 @@ extern "C" bool sub_140e28460(Struct_140e28460_self* shapeIterator /* src: GUESS
     int unkA8, remainingEdges;
     char unk44, edgeState, pathState;
 
-    _mm_storeu_si128((__m128i*)out, _mm_loadu_si128((__m128i*)&self->unkA8));
-    out->unk10 = self->unkB8;
-    unkA8 = self->unkA8;
+    _mm_storeu_si128((__m128i*)out, _mm_loadu_si128((__m128i*)&self->commandType));
+    out->rightFill = self->commandRightFill;
+    unkA8 = self->commandType;
     if (!unkA8)
         goto LABEL_4;
     remainingEdges = unkA8 - 2;
     if (remainingEdges) {
         if (remainingEdges != 1)
-            return out->unk00 != 4;
+            return out->commandType != 4;
     LABEL_4:
-        if (self->unk98->unk34 < 0) {
-            GFxSwfPathData_PathsIterator_EdgesIterator_GetEdge(&self->unk98, &buffer, 0);
+        if (self->edgesIterator->unk34 < 0) {
+            GFxSwfPathData_PathsIterator_EdgesIterator_GetEdge(&self->edgesIterator, &buffer, 0);
             __m128i savedState = _mm_loadu_si128(&buffer.v);
-            ((Struct_140e28460_self_2*)self)->unkBC = buffer.b;
-            self->unkA8 = 3;
-            _mm_storeu_si128((__m128i*)&self->unkAC, savedState);
-            return out->unk00 != 4;
+            ((Struct_140e28460_self_2*)self)->lineStyle = buffer.b;
+            self->commandType = 3;
+            _mm_storeu_si128((__m128i*)&self->moveX, savedState);
+            return out->commandType != 4;
         }
-        self->unkA8 = 2;
-        return out->unk00 != 4;
+        self->commandType = 2;
+        return out->commandType != 4;
     }
-    unk44 = self->unk44;
+    unk44 = self->record;
     if (unk44 == 1) {
-        self->unkA8 = 4;
-        return out->unk00 != 4;
+        self->commandType = 4;
+        return out->commandType != 4;
     } else {
         if (unk44 == 2) {
-            edgeState = self->unk44;
+            edgeState = self->record;
             if (edgeState != 1) {
                 if (edgeState == 2) {
                     do
-                        GFxSwfPathData_PathsIterator_ReadNext(&self->unk10);
-                    while (self->unk44 == 3);
+                        GFxSwfPathData_PathsIterator_ReadNext(&self->pathIterator);
+                    while (self->record == 3);
                 } else {
-                    GFxSwfPathData_PathsIterator_SkipComplex(&self->unk10);
+                    GFxSwfPathData_PathsIterator_SkipComplex(&self->pathIterator);
                 }
             }
         }
-        self->unkA8 = 0;
-        self->unkB4 = self->unk38;
-        *(int*)&self->unkB8 = self->unk3C;
-        *(int*)&((Struct_140e28460_self_2*)self)->unkBC = self->unk40;
-        pathState = self->unk44;
-        *(unsigned long long*)&buffer.v = (unsigned long long)&self->unk10;
+        self->commandType = 0;
+        self->commandLeftFill = self->leftFill;
+        *(int*)&self->commandRightFill = self->rightFill;
+        *(int*)&((Struct_140e28460_self_2*)self)->lineStyle = self->lineStyle;
+        pathState = self->record;
+        *(unsigned long long*)&buffer.v = (unsigned long long)&self->pathIterator;
         ((int*)&buffer.v)[2] = 0;
         if (pathState >= 0 && pathState != 1) {
             do
-                GFxSwfPathData_PathsIterator_ReadNext(&self->unk10);
-            while (self->unk44 == 3);
+                GFxSwfPathData_PathsIterator_ReadNext(&self->pathIterator);
+            while (self->record == 3);
         }
-        _mm_storeu_si128((__m128i*)&self->unk98, buffer.v);
-        GFxSwfPathData_PathsIterator_EdgesIterator_GetMoveXY(&self->unk98, &self->unkAC, &self->unkB0);
-        return out->unk00 != 4;
+        _mm_storeu_si128((__m128i*)&self->edgesIterator, buffer.v);
+        GFxSwfPathData_PathsIterator_EdgesIterator_GetMoveXY(&self->edgesIterator, &self->moveX, &self->moveY);
+        return out->commandType != 4;
     }
 }

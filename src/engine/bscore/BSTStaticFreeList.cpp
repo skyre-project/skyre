@@ -20,11 +20,11 @@ namespace {
 // Struct_1406b8fa0_nodes: the fields this code uses; src: SHAPE (16 accesses, class not known)
 struct Struct_1406b8fa0_nodes {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long firstNext;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x18];
-    unsigned long long unk38;  // 38
+    unsigned long long secondNext;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x18];
-    unsigned long long unk58;  // 58
+    unsigned long long thirdNext;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x18];
     unsigned long long unk78;  // 78
     unsigned char _pad_80[0x18];
@@ -59,13 +59,13 @@ namespace {
 // Struct_1406b8fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8fa0_self {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int lock;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned long long unk18;           // 18
+    unsigned char freeHead[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long nodes;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x1F8];
-    unsigned char unk218[0x8];          // 218  src: SHAPE (embedded object: address only)
-    unsigned char unk220[0x1A0];        // 220  src: SHAPE (embedded object: address only)
+    unsigned char messageMap[0x8];          // 218  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char handlerTable[0x1A0];        // 220  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk3C0[0x8];          // 3C0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406b8fa0_self) == 0x3C8, "Struct_1406b8fa0_self layout");
@@ -107,9 +107,9 @@ struct Struct_1406b8fa0_map {
     unsigned int unk08;                 // 08
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    unsigned char unk20[0x180];         // 20
-    unsigned long long unk1A0;          // 1A0
+    void* sentinel;                        // 18  src: GUESS (low)
+    unsigned char entryStorage[0x180];         // 20  src: GUESS (low)
+    unsigned long long entries;          // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b8fa0_map) == 0x1A8, "Struct_1406b8fa0_map layout");
 }
@@ -243,14 +243,14 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     SKD_FN(1406b8fa0);
     Struct_1406b8fa0_self* self /* src: GUESS (high) */ = (Struct_1406b8fa0_self*)this;
     EhGuard eh;  // src: GUESS (medium) — unwind guard, no visible use
-    volatile long* lock = (volatile long*)&self->unk08;  // src: GUESS (high) — spin lock at +0x8
-    FreeListNode** head = (FreeListNode**)&self->unk10;  // src: GUESS (high) — free list head at +0x10
+    volatile long* lock = (volatile long*)&self->lock;  // src: GUESS (high) — spin lock at +0x8
+    FreeListNode** head = (FreeListNode**)&self->freeHead;  // src: GUESS (high) — free list head at +0x10
 
     *lock = 0;
     *head = nullptr;
     self->unk00 = vtbl_14191c5e0;
 
-    Struct_1406b8fa0_nodes* nodes = (Struct_1406b8fa0_nodes*)&self->unk18;  // src: GUESS (high) — node pool starts at +0x18
+    Struct_1406b8fa0_nodes* nodes = (Struct_1406b8fa0_nodes*)&self->nodes;  // src: GUESS (high) — node pool starts at +0x18
     EHVectorConstructorIterator(nodes, 0x20, 0x10, (void(__cdecl*)(void*))sub_1406b8f90, EmptyFunction_ba8c0);
     *head = (FreeListNode*)nodes;
 
@@ -258,9 +258,9 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     while (_InterlockedCompareExchange(lock, 1, 0) != 0) {
     }
     _mm_mfence();
-    nodes->unk18 = (uint64_t)((uint64_t*)nodes + 0x04);
-    nodes->unk38 = (uint64_t)((uint64_t*)nodes + 0x08);
-    nodes->unk58 = (uint64_t)((uint64_t*)nodes + 0x0C);
+    nodes->firstNext = (uint64_t)((uint64_t*)nodes + 0x04);
+    nodes->secondNext = (uint64_t)((uint64_t*)nodes + 0x08);
+    nodes->thirdNext = (uint64_t)((uint64_t*)nodes + 0x0C);
     nodes->unk78 = (uint64_t)((uint64_t*)nodes + 0x10);
     nodes->unk98 = (uint64_t)((uint64_t*)nodes + 0x14);
     nodes->unkB8 = (uint64_t)((uint64_t*)nodes + 0x18);
@@ -277,13 +277,13 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     _mm_mfence();
     _InterlockedCompareExchange(lock, 0, 1);
 
-    Struct_1406b8fa0_map* map = (Struct_1406b8fa0_map*)&self->unk218;  // src: GUESS (medium) — hash map embedded at +0x218
+    Struct_1406b8fa0_map* map = (Struct_1406b8fa0_map*)&self->messageMap;  // src: GUESS (medium) — hash map embedded at +0x218
     map->unk08 = 0;
-    memset(&map->unk20, 0, 0x180);
+    memset(&map->entryStorage, 0, 0x180);
     (*(uint64_t*)&map->unk0C) = 0;
     map->unk14 = 0;
-    map->unk18 = g_ActorMovementMessageMap_ctor_data;
-    map->unk1A0 = 0;
+    map->sentinel = g_ActorMovementMessageMap_ctor_data;
+    map->entries = 0;
 
     if ((&self->unk3C0) == nullptr) {
         g_pBSTStaticFreeList = nullptr;
@@ -307,7 +307,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (FreeListPop(lock, head, &warpLocNode, warpLocRef)) {
         InitWrapper(warpLocNode, warpLocRef, vtbl_14191c630, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k1b = MovementMessageWarpToLocation_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k1b, &warpLocNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k1b, &warpLocNode);
     }
 
     // 2: MovementMessageActivateDoor
@@ -323,7 +323,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (FreeListPop(lock, head, &activateDoorNode, activateDoorRef)) {
         InitWrapper(activateDoorNode, activateDoorRef, vtbl_14191c648, _mm_loadu_si128((const __m128i*)&hp));
         int k2b = MovementMessageActivateDoor_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k2b, &activateDoorNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k2b, &activateDoorNode);
     }
 
     // 3: MovementMessageBlocked
@@ -339,7 +339,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (FreeListPop(lock, head, &blockedNode, blockedRef)) {
         InitWrapper(blockedNode, blockedRef, vtbl_14191c660, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k3b = MovementMessageBlocked_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k3b, &blockedNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k3b, &blockedNode);
     }
 
     // 4: MovementMessagePlayIdle
@@ -355,7 +355,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (FreeListPop(lock, head, &playIdleNode, playIdleRef)) {
         InitWrapper(playIdleNode, playIdleRef, vtbl_14191c678, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k4b = MovementMessagePlayIdle::GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k4b, &playIdleNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k4b, &playIdleNode);
     }
 
     // 5: MovementMessageActorCollision
@@ -371,7 +371,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (FreeListPop(lock, head, &collisionNode, collisionRef)) {
         InitWrapper(collisionNode, collisionRef, vtbl_14191c690, _mm_loadu_si128((const __m128i*)&hp));
         int k5b = MovementMessageActorCollision_GetType_a6b20();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k5b, &collisionNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k5b, &collisionNode);
     }
 
     // 6: MovementMessageNewPath
@@ -397,7 +397,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
             id6b = MovementMessageNewPath_GetClassType_icrc;
         }
         unsigned int k6b = id6b;  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k6b, &newPathNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k6b, &newPathNode);
     }
 
     // 7: MovementMessagePathComplete
@@ -423,7 +423,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
             id7b = MovementMessagePathComplete_GetClassType_icrc;
         }
         unsigned int k7b = id7b;  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k7b, &pathCompleteNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k7b, &pathCompleteNode);
     }
 
     // 8: MovementMessagePathFailed
@@ -449,7 +449,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
             id8b = MovementMessagePathFailed_GetClassType_icrc;
         }
         unsigned int k8b = id8b;  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k8b, &pathFailedNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k8b, &pathFailedNode);
     }
 
     // 9: MovementMessageFreezeDirection
@@ -465,7 +465,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (FreeListPop(lock, head, &freezeNode, freezeRef)) {
         InitWrapper(freezeNode, freezeRef, vtbl_14191c6f0, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k9b = MovementMessageFreezeDirection_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k9b, &freezeNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k9b, &freezeNode);
     }
 
     // 10: MovementMessageSetStaticPath
@@ -481,7 +481,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (FreeListPop(lock, head, &staticPathNode, staticPathRef)) {
         InitWrapper(staticPathNode, staticPathRef, vtbl_14191c708, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k10b = MovementMessageSetStaticPath_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k10b, &staticPathNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k10b, &staticPathNode);
     }
 
     // 11: MovementMessageMovementTypeChange
@@ -497,7 +497,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (FreeListPop(lock, head, &typeChangeNode, typeChangeRef)) {
         InitWrapper(typeChangeNode, typeChangeRef, vtbl_14191c720, _mm_loadu_si128((const __m128i*)&hp));
         int k11b = MovementMessageMovementTypeChange_GetType_a73f0();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k11b, &typeChangeNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k11b, &typeChangeNode);
     }
 
     // 12: MovementMessageJump
@@ -513,7 +513,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (FreeListPop(lock, head, &jumpNode, jumpRef)) {
         InitWrapper(jumpNode, jumpRef, vtbl_14191c738, _mm_loadu_si128((const __m128i*)&hp));
         int k12b = MovementMessageJump_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k12b, &jumpNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k12b, &jumpNode);
     }
 
     // 13: MovementMessageApproachingDoor
@@ -529,7 +529,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (FreeListPop(lock, head, &approachDoorNode, approachDoorRef)) {
         InitWrapper(approachDoorNode, approachDoorRef, vtbl_14191c750, _mm_loadu_si128((const __m128i*)&hp));
         unsigned int k13b = MovementMessageApproachingDoor_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k13b, &approachDoorNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k13b, &approachDoorNode);
     }
 
     // 14: MovementMessageWarpToMultiple
@@ -545,7 +545,7 @@ BSTStaticFreeList* BSTStaticFreeList::ActorMovementMessageMap() {
     if (FreeListPop(lock, head, &warpMultiNode, warpMultiRef)) {
         InitWrapper(warpMultiNode, warpMultiRef, vtbl_14191c768, _mm_loadu_si128((const __m128i*)&hp));
         int k14b = MovementMessageWarpToMultiple_GetClassType();  // src: GUESS (medium) — message key
-        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->unk220, &k14b, &warpMultiNode);
+        BSTHashMap_unsigned_int_unsigned_long_long_Insert(&self->handlerTable, &k14b, &warpMultiNode);
     }
 
     return (BSTStaticFreeList*)self;

@@ -81,7 +81,7 @@ namespace {
 // Struct_140627de0_cb_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140627de0_cb_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char missingContent[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
 };
@@ -160,7 +160,7 @@ namespace {
 // Struct_140627de0_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140627de0_v8 {
     unsigned char _pad_0[0xBC4];
-    int unkBC4;  // BC4
+    int saveOffset;  // BC4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140627de0_v8) == 0xBC8, "Struct_140627de0_v8 layout");
 }
@@ -169,9 +169,9 @@ namespace {
 // Struct_140627de0_cb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140627de0_cb {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
+    char* saveFile;                        // 10  src: GUESS (medium)
     unsigned int callbackTag;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -182,7 +182,7 @@ namespace {
 // Struct_140627de0_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140627de0_mgr {
     unsigned char _pad_0[0x64];
-    unsigned char unk64[0x4];  // 64  src: SHAPE (embedded object: address only)
+    unsigned char characterId[0x4];  // 64  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140627de0_mgr) == 0x68, "Struct_140627de0_mgr layout");
 }
@@ -2071,7 +2071,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
     int saveOffset = headerFile->auxTrueFilePos;
     if (saveOffset == -1)
         saveOffset = headerFile->trueFilePos;
-    ((Struct_140627de0_v8*)headerFile)->unkBC4 = saveOffset;
+    ((Struct_140627de0_v8*)headerFile)->saveOffset = saveOffset;
     BGSSaveLoadManager_DestroyMembers((char*)&hdr);
 
     if (!sub_14159b720((char*)*saveHandle))
@@ -2092,18 +2092,18 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
     if (!quietLoad && !entry.unk189 && TESDataHandler_CheckModsLoaded((TESDataHandler*)(*(void**)&g_pTESDataHandler), 0)) {
         Struct_140627de0_cb* cb = (Struct_140627de0_cb*)MemoryManager_Allocate_0b9f0(0x20);
         if (cb) {
-            cb->unk08 = 0;
+            cb->refCount = 0;
             *(void**)cb = &vtbl_14190b068;
             char* p = (char*)*saveHandle;
             *saveHandle = nullptr;
-            cb->unk10 = p;
+            cb->saveFile = p;
             cb->callbackTag = callbackTag;
         } else {
             cb = nullptr;
         }
         char* cbHolder = (char*)cb;
         if (cb)
-            _InterlockedIncrement((volatile long*)&cb->unk08);
+            _InterlockedIncrement((volatile long*)&cb->refCount);
 
         long long arr107[3];
         BSTArrayHeapAllocator_ctor((char*)&arr107[0]);
@@ -2135,7 +2135,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                 SaveCharacterID_Assign((char*)&this->displayCharacterID, (char*)pair);
             uint64_t val = (uint64_t)(this->displayCharacterID) | ((uint64_t)(*(uint8_t*)&this->displayCharacterModded & 1) << 32);
             Struct_140627de0_mgr* mgr = (Struct_140627de0_mgr*)BSWin32SaveDataSystemUtility::GetSingleton();
-            *(uint64_t*)mgr->unk64 = val;
+            *(uint64_t*)mgr->characterId = val;
             this->thread = 0;
             this->mustResetBeforeContentChange = 0;
         } else {
@@ -2176,13 +2176,13 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
 
                     Struct_140627de0_cb* cb = (Struct_140627de0_cb*)MemoryManager_Allocate_0b9f0(0x20);
                     if (cb) {
-                        cb->unk08 = 0;
+                        cb->refCount = 0;
                         *(void**)cb = &vtbl_14190b068;
                         char* p = (char*)*saveHandle;
                         *saveHandle = nullptr;
-                        cb->unk10 = p;
+                        cb->saveFile = p;
                         cb->callbackTag = callbackTag;
-                        _InterlockedIncrement((volatile long*)&cb->unk08);
+                        _InterlockedIncrement((volatile long*)&cb->refCount);
                     } else {
                         cb = nullptr;
                     }
@@ -2201,17 +2201,17 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
 
                     Struct_140627de0_cb* cb = (Struct_140627de0_cb*)MemoryManager_Allocate_0b9f0(0x68);
                     if (cb) {
-                        cb->unk08 = 0;
+                        cb->refCount = 0;
                         *(void**)cb = &vtbl_14190b098;
                         char* p = (char*)*saveHandle;
                         *saveHandle = nullptr;
-                        cb->unk10 = p;
+                        cb->saveFile = p;
                         cb->callbackTag = callbackTag;
-                        ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->unk20);
-                        BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->unk20);
+                        ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->missingContent);
+                        BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->missingContent);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a2, ((Struct_140627de0_cb_2*)cb)->unk38);
                         BSTArray_BSFixedString_assign(&lists.a3, (BSTArr*)((Struct_140627de0_cb_2*)cb)->unk50);
-                        _InterlockedIncrement((volatile long*)&cb->unk08);
+                        _InterlockedIncrement((volatile long*)&cb->refCount);
                     } else {
                         cb = nullptr;
                     }
@@ -2229,17 +2229,17 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
 
                     Struct_140627de0_cb* cb = (Struct_140627de0_cb*)MemoryManager_Allocate_0b9f0(0x68);
                     if (cb) {
-                        cb->unk08 = 0;
+                        cb->refCount = 0;
                         *(void**)cb = &vtbl_14190b080;
                         char* p = (char*)*saveHandle;
                         *saveHandle = nullptr;
-                        cb->unk10 = p;
+                        cb->saveFile = p;
                         cb->callbackTag = callbackTag;
-                        ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->unk20);
-                        BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->unk20);
+                        ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->missingContent);
+                        BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->missingContent);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a2, ((Struct_140627de0_cb_2*)cb)->unk38);
                         BSTArray_BSFixedString_assign(&lists.a3, (BSTArr*)((Struct_140627de0_cb_2*)cb)->unk50);
-                        _InterlockedIncrement((volatile long*)&cb->unk08);
+                        _InterlockedIncrement((volatile long*)&cb->refCount);
                     } else {
                         cb = nullptr;
                     }
@@ -2257,17 +2257,17 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
 
                     Struct_140627de0_cb* cb = (Struct_140627de0_cb*)MemoryManager_Allocate_0b9f0(0x68);
                     if (cb) {
-                        cb->unk08 = 0;
+                        cb->refCount = 0;
                         *(void**)cb = &vtbl_14190b0b0;
                         char* p = (char*)*saveHandle;
                         *saveHandle = nullptr;
-                        cb->unk10 = p;
+                        cb->saveFile = p;
                         cb->callbackTag = callbackTag;
-                        ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->unk20);
-                        BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->unk20);
+                        ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->missingContent);
+                        BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->missingContent);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a2, ((Struct_140627de0_cb_2*)cb)->unk38);
                         BSTArray_BSFixedString_assign(&lists.a3, (BSTArr*)((Struct_140627de0_cb_2*)cb)->unk50);
-                        _InterlockedIncrement((volatile long*)&cb->unk08);
+                        _InterlockedIncrement((volatile long*)&cb->refCount);
                     } else {
                         cb = nullptr;
                     }
@@ -2293,13 +2293,13 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
 
                     Struct_140627de0_cb* cb = (Struct_140627de0_cb*)MemoryManager_Allocate_0b9f0(0x20);
                     if (cb) {
-                        cb->unk08 = 0;
+                        cb->refCount = 0;
                         *(void**)cb = &vtbl_14190b068;
                         char* p = (char*)*saveHandle;
                         *saveHandle = nullptr;
-                        cb->unk10 = p;
+                        cb->saveFile = p;
                         cb->callbackTag = callbackTag;
-                        _InterlockedIncrement((volatile long*)&cb->unk08);
+                        _InterlockedIncrement((volatile long*)&cb->refCount);
                     } else {
                         cb = nullptr;
                     }
@@ -2325,7 +2325,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                         SaveCharacterID_Assign((char*)&this->displayCharacterID, (char*)pair);
                     uint64_t val = (uint64_t)(this->displayCharacterID) | ((uint64_t)(*(uint8_t*)&this->displayCharacterModded & 1) << 32);
                     Struct_140627de0_mgr* mgr = (Struct_140627de0_mgr*)BSWin32SaveDataSystemUtility::GetSingleton();
-                    *(uint64_t*)mgr->unk64 = val;
+                    *(uint64_t*)mgr->characterId = val;
                     this->thread = 0;
                     ok = 1;
                 }
@@ -2351,19 +2351,19 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
 
                 Struct_140627de0_cb* cb = (Struct_140627de0_cb*)MemoryManager_Allocate_0b9f0(0x20);
                 if (cb) {
-                    cb->unk08 = 0;
+                    cb->refCount = 0;
                     *(void**)cb = &vtbl_14190b0c8;
                     char* p = (char*)*saveHandle;
                     *saveHandle = nullptr;
-                    cb->unk10 = p;
+                    cb->saveFile = p;
                     cb->callbackTag = callbackTag;
-                    _InterlockedIncrement((volatile long*)&cb->unk08);
+                    _InterlockedIncrement((volatile long*)&cb->refCount);
                 } else {
                     cb = nullptr;
                 }
                 char* cbHolder = (char*)cb;
                 if (cb) {
-                    _InterlockedIncrement((volatile long*)&cb->unk08);
+                    _InterlockedIncrement((volatile long*)&cb->refCount);
                     ReleaseCallback(cb);
                 }
                 MessageBoxMenu_Create_62940((const char**)&outdatedPrompt, &cbHolder, true, 0x19, 0xA, (char*)arr111);

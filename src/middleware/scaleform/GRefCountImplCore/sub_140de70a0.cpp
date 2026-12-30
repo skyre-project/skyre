@@ -8,7 +8,7 @@ namespace {
 // Struct_140de70a0_foundSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140de70a0_foundSlot {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -16,32 +16,32 @@ namespace {
 // Struct_140de70a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de70a0_self {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long FunctionTimingMap;           // 10  src: GUESS (low) (field of GFxAmpViewStats)
+    unsigned long long functionStats;           // 18  src: GUESS (medium)
+    unsigned long long Callstack;           // 20  src: GUESS (low) (field of GFxAmpViewStats)
+    unsigned long long Callstack_Size;           // 28  src: GUESS (low) (field of GFxAmpViewStats)
     unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long FunctionRoots;           // 38  src: GUESS (low) (field of GFxAmpViewStats)
+    unsigned long long FunctionRoots_Size;           // 40  src: GUESS (low) (field of GFxAmpViewStats)
     unsigned long long unk48;           // 48
-    int unk50;                          // 50
+    int NextTreeItemId;                          // 50  src: GUESS (low) (field of GFxAmpViewStats)
     unsigned char _pad_54[0x4];
-    unsigned long long unk58;           // 58
+    unsigned long long InstructionTimingsMap;           // 58  src: GUESS (low) (field of GFxAmpViewStats)
     unsigned long long unk60;           // 60
     unsigned long long unk68;           // 68
-    unsigned char unk70[0x28];          // 70  src: SHAPE (embedded object: address only)
-    int unk98;                          // 98
+    unsigned char ViewLock_cs[0x28];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxAmpViewStats)
+    int ViewHandle;                          // 98  src: GUESS (low) (field of GFxAmpViewStats)
     unsigned char _pad_9C[0x4];
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
-    unsigned long long unkA8;           // A8
-    unsigned long long unkB0;           // B0
-    unsigned long long unkB8;           // B8
-    unsigned char unkC0[0x28];          // C0  src: SHAPE (embedded object: address only)
-    int unkE8;                          // E8
+    unsigned char viewName[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long CurrentFrame;           // A8  src: GUESS (low) (field of GFxAmpViewStats)
+    unsigned long long Width;           // B0  src: GUESS (low) (field of GFxAmpViewStats)
+    unsigned long long FrameRate;           // B8  src: GUESS (low) (field of GFxAmpViewStats)
+    unsigned char RandomGen[0x28];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxAmpViewStats)
+    int SkipSamples;                          // E8  src: GUESS (low) (field of GFxAmpViewStats)
     unsigned char _pad_EC[0x4];
-    unsigned long long unkF0;           // F0
+    unsigned long long LastTimer;           // F0  src: GUESS (low) (field of GFxAmpViewStats)
     unsigned long long unkF8;           // F8
 };
 static_assert(sizeof(Struct_140de70a0_self) == 0x100, "Struct_140de70a0_self layout");
@@ -51,7 +51,7 @@ namespace {
 // Struct_140de70a0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de70a0_v7 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 10  src: GUESS (medium)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
     unsigned long long unk20;           // 20
@@ -90,29 +90,29 @@ extern "C" void* sub_140de70a0(Struct_140de70a0_self* viewStatsTable /* src: GUE
     unsigned long long nextKey;
 
     self->unk00 = GRefCountImplCore_vftable;
-    self->unk08 = 1;
+    self->refCount = 1;
     self->unk00 = DAT_141a3b368;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk28 = 0;
+    self->FunctionTimingMap = 0;
+    self->functionStats = 0;
+    self->Callstack = 0;
+    self->Callstack_Size = 0;
     self->unk30 = 0;
-    self->unk38 = 0;
-    self->unk40 = 0;
+    self->FunctionRoots = 0;
+    self->FunctionRoots_Size = 0;
     self->unk48 = 0;
-    self->unk50 = 0;
-    self->unk58 = 0;
+    self->NextTreeItemId = 0;
+    self->InstructionTimingsMap = 0;
     self->unk60 = 0;
     self->unk68 = 0;
-    GLock_ctor(&self->unk70, 0);
-    self->unk98 = 0;
-    GStringLH_ctor_fd1b0(&self->unkA0);
-    self->unkA8 = 0;
-    self->unkB0 = 0;
-    self->unkB8 = 0;
-    GFxRandom_Generator_ctor(&self->unkC0);
-    self->unkE8 = 0;
-    self->unkF0 = 0;
+    GLock_ctor(&self->ViewLock_cs, 0);
+    self->ViewHandle = 0;
+    GStringLH_ctor_fd1b0(&self->viewName);
+    self->CurrentFrame = 0;
+    self->Width = 0;
+    self->FrameRate = 0;
+    GFxRandom_Generator_ctor(&self->RandomGen);
+    self->SkipSamples = 0;
+    self->LastTimer = 0;
     functionId = 0;
     self->unkF8 = 0;
     nextKey = 0x100000000ULL;
@@ -120,9 +120,9 @@ extern "C" void* sub_140de70a0(Struct_140de70a0_self* viewStatsTable /* src: GUE
         void* nativeFunctionName = GFxAmpViewStats_GetNativeFunctionName(functionId);
         nextKeyValue = nextKey;
         char* str = (char*)nativeFunctionName;
-        sub_140de9ca0(&self->unk18, foundSlot, &nextKeyValue);
+        sub_140de9ca0(&self->functionStats, foundSlot, &nextKeyValue);
         if (!foundSlot[0] || !*(unsigned long long*)foundSlot[0] ||
-            (long long)foundSlot[1] > ((Struct_140de70a0_foundSlot*)(*(unsigned long long*)foundSlot[0]))->unk08) {
+            (long long)foundSlot[1] > ((Struct_140de70a0_foundSlot*)(*(unsigned long long*)foundSlot[0]))->sizeMask) {
             slotNumber = 2;
             unsigned long long* allocCopy =
                 (unsigned long long*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x30, &slotNumber);
@@ -140,23 +140,23 @@ extern "C" void* sub_140de70a0(Struct_140de70a0_self* viewStatsTable /* src: GUE
             } else {
                 copy = 0;
             }
-            BSFixedString_Set(&copy->unk10, str);
+            BSFixedString_Set(&copy->name, str);
             copy->unk18 = 0;
             copy->unk20 = 0;
             copy->unk28 = 0;
             copy->unk2C = 2;
             copyHandle = copy;
-            sub_140deb6d0(&self->unk18, &nextKeyValue, &copyHandle);
+            sub_140deb6d0(&self->functionStats, &nextKeyValue, &copyHandle);
             if (copyHandle)
                 RefCountImpl_Release(copyHandle);
         }
         ++functionId;
         ++nextKey;
     } while (functionId < 0x3F);
-    EnterCriticalSection((LPCRITICAL_SECTION)&self->unk70);
+    EnterCriticalSection((LPCRITICAL_SECTION)&self->ViewLock_cs);
     unsigned int unk98 = g_uiNextAmpViewStatsId;
-    self->unk98 = unk98;
+    self->ViewHandle = unk98;
     g_uiNextAmpViewStatsId = unk98 + 1;
-    LeaveCriticalSection((LPCRITICAL_SECTION)&self->unk70);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&self->ViewLock_cs);
     return viewStatsTable;
 }

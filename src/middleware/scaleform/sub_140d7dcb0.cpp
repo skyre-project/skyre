@@ -30,7 +30,7 @@ namespace {
 // Struct_140d7dcb0_x40_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7dcb0_x40_d {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* loadData;  // 40  src: GUESS (medium)
 };
 }
 
@@ -78,15 +78,15 @@ namespace {
 // Struct_140d7dcb0_x38: the fields this code uses; src: SHAPE (13 accesses, class not known)
 struct Struct_140d7dcb0_x38 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long movieDefImpl;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    unsigned char unk70;  // 70
+    unsigned char isBindingFinished;  // 70  src: GUESS (medium)
     unsigned char _pad_71[0x67];
-    unsigned int unkD8;  // D8
+    unsigned int bindState;  // D8  src: GUESS (medium)
     unsigned char _pad_DC[0xC];
-    unsigned int unkE8;                 // E8
-    unsigned int unkEC;                 // EC
-    unsigned char unkF0;                // F0
+    unsigned int bindingFrame;                 // E8  src: GUESS (medium)
+    unsigned int bytesLoaded;                 // EC  src: GUESS (medium)
+    unsigned char isBindingCanceled;                // F0  src: GUESS (medium)
 };
 }
 
@@ -94,7 +94,7 @@ namespace {
 // Struct_140d7dcb0_x40: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d7dcb0_x40 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* loadData;  // 40  src: GUESS (medium)
 };
 }
 
@@ -102,7 +102,7 @@ namespace {
 // Struct_140d7dcb0_140d7dcb0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7dcb0_140d7dcb0 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -110,7 +110,7 @@ namespace {
 // Struct_140d7dcb0_x10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7dcb0_x10 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* progressHandler;  // 28  src: GUESS (medium)
 };
 }
 
@@ -122,7 +122,7 @@ struct Struct_140d7dcb0_unk28 {
     unsigned char unk12;                // 12
     unsigned char unk13;                // 13
     unsigned char _pad_14[0x4];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 }
 
@@ -130,7 +130,7 @@ namespace {
 // Struct_140d7dcb0_x40_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7dcb0_x40_b {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
+    unsigned int fileLength;  // 50  src: GUESS (medium)
 };
 }
 
@@ -138,7 +138,7 @@ namespace {
 // Struct_140d7dcb0_x40_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7dcb0_x40_c {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int fileLength;  // 50  src: GUESS (medium)
 };
 }
 
@@ -154,7 +154,7 @@ namespace {
 // Struct_140d7dcb0_A_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7dcb0_A_2 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* loadStates;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7dcb0_A_2) == 0x20, "Struct_140d7dcb0_A_2 layout");
 }
@@ -163,7 +163,7 @@ namespace {
 // Struct_140d7dcb0_v32: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7dcb0_v32 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char log[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7dcb0_v32) == 0x20, "Struct_140d7dcb0_v32 layout");
 }
@@ -172,7 +172,7 @@ namespace {
 // Struct_140d7dcb0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7dcb0_v7 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7dcb0_v7) == 0x18, "Struct_140d7dcb0_v7 layout");
 }
@@ -180,7 +180,7 @@ static_assert(sizeof(Struct_140d7dcb0_v7) == 0x18, "Struct_140d7dcb0_v7 layout")
 namespace {
 // Struct_140d7dcb0_unk10_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7dcb0_unk10_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char resource[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140d7dcb0_unk10_el) == 0x10, "Struct_140d7dcb0_unk10_el layout");
@@ -190,7 +190,7 @@ namespace {
 // Struct_140d7dcb0_v110: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7dcb0_v110 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char parentPath[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7dcb0_v110) == 0x78, "Struct_140d7dcb0_v110 layout");
 }
@@ -199,7 +199,7 @@ namespace {
 // Struct_140d7dcb0_v42: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7dcb0_v42 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7dcb0_v42) == 0x10, "Struct_140d7dcb0_v42 layout");
 }
@@ -207,9 +207,9 @@ static_assert(sizeof(Struct_140d7dcb0_v42) == 0x10, "Struct_140d7dcb0_v42 layout
 namespace {
 // Struct_140d7dcb0_v39: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7dcb0_v39 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* creator;                        // 00  src: GUESS (medium)
+    void* creatorData;                        // 08  src: GUESS (medium)
+    int resourceId;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d7dcb0_v39) == 0x18, "Struct_140d7dcb0_v39 layout");
@@ -219,8 +219,8 @@ namespace {
 // Struct_140d7dcb0_v41: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7dcb0_v41 {
     unsigned long long slotIndex;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    unsigned long long hashValue;           // 08  src: GUESS (medium)
+    int resourceId;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d7dcb0_v41) == 0x18, "Struct_140d7dcb0_v41 layout");
@@ -233,10 +233,10 @@ namespace {
 // Struct_140d7dcb0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7dcb0_v5 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int bytesLoaded;                 // 04  src: GUESS (medium)
+    unsigned int fontCount;                 // 08  src: GUESS (medium)
+    unsigned int importCount;                 // 0C  src: GUESS (medium)
+    unsigned int resourceCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* pimport;                        // 18  src: GUESS (low)
     Struct_140d7dcb0_v50* fontList;        // 20  src: GUESS (low)
@@ -249,9 +249,9 @@ namespace {
 // Struct_140d7dcb0_v50: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7dcb0_v50 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int fontId;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    Struct_140d7dcb0_v50* unk18;  // 18
+    Struct_140d7dcb0_v50* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7dcb0_v50) == 0x20, "Struct_140d7dcb0_v50 layout");
 }
@@ -270,9 +270,9 @@ namespace {
 // Struct_140d7dcb0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7dcb0_v6 {
     unsigned char _pad_0[0xD4];
-    unsigned int unkD4;  // D4
+    unsigned int loadState;  // D4  src: GUESS (medium)
     unsigned char _pad_D8[0x10];
-    Struct_140d7dcb0_v6_unkE8* unkE8;  // E8
+    Struct_140d7dcb0_v6_unkE8* updateSync;  // E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7dcb0_v6) == 0xF0, "Struct_140d7dcb0_v6 layout");
 }
@@ -283,7 +283,7 @@ struct Struct_140d7dcb0_v61 {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x10];
-    void* unk38;  // 38
+    void* fontPackParams;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7dcb0_v61) == 0x40, "Struct_140d7dcb0_v61 layout");
 }
@@ -382,34 +382,34 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
     unsigned result = bindData->BindState & 0xf;
     if (result != 1) {
         if (result) return result;
-        GFxMovieBindProcess_SetBindState((char*)A, (*(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkD8 & 0xFFFFFFF0) | 1);
+        GFxMovieBindProcess_SetBindState((char*)A, (*(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->bindState & 0xFFFFFFF0) | 1);
     }
     Struct_140d7dcb0_v5* frameData = (Struct_140d7dcb0_v5*)getV5((char*)A);
     if (!frameData) {
-        Struct_140d7dcb0_v6* dataDefinition = (Struct_140d7dcb0_v6*)(((Struct_140d7dcb0_x40*)(*(char**)&A->pDataDef))->unk40);
-        Struct_140d7dcb0_v7* unkE8 = (Struct_140d7dcb0_v7*)dataDefinition->unkE8;
-        GMutex_Lock((char*)&unkE8->unk10);
+        Struct_140d7dcb0_v6* dataDefinition = (Struct_140d7dcb0_v6*)(((Struct_140d7dcb0_x40*)(*(char**)&A->pDataDef))->loadData);
+        Struct_140d7dcb0_v7* unkE8 = (Struct_140d7dcb0_v7*)dataDefinition->updateSync;
+        GMutex_Lock((char*)&unkE8->lock);
         frameData = (Struct_140d7dcb0_v5*)getV5((char*)A);
         while (!frameData) {
-            if (dataDefinition->unkD4 != 1 || ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkF0) break;
-            GWaitCondition_Wait((char*)&dataDefinition->unkE8->unk38, (char*)&dataDefinition->unkE8->unk10, 0xFFFFFFFF);
+            if (dataDefinition->loadState != 1 || ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->isBindingCanceled) break;
+            GWaitCondition_Wait((char*)&dataDefinition->updateSync->unk38, (char*)&dataDefinition->updateSync->unk10, 0xFFFFFFFF);
             frameData = (Struct_140d7dcb0_v5*)getV5((char*)A);
         }
-        if (dataDefinition->unkD4 == 3) ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkF0 = 1;
-        GMutex_Unlock((char*)&unkE8->unk10);
+        if (dataDefinition->loadState == 3) ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->isBindingCanceled = 1;
+        GMutex_Unlock((char*)&unkE8->lock);
         if (!frameData) return failTail((char*)A, -1);
     }
-    if (((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkF0) return failTail((char*)A, -1);
+    if (((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->isBindingCanceled) return failTail((char*)A, -1);
 
     GFxMovieDefImpl__BindTaskData* reloadedBindData = A->pBindData;
     GFxMovieDefImpl* unk20 = 0;
-    Struct_140d82150* pls = (Struct_140d82150*)(((Struct_140d7dcb0_A_2*)A)->unk18);
+    Struct_140d82150* pls = (Struct_140d82150*)(((Struct_140d7dcb0_A_2*)A)->loadStates);
     *(void**)&A->pFrameBindData = frameData;
     unsigned unk28 = reloadedBindData->LoadFlags;
     if ((unk28 & 0x100000) == 0) {
         Struct_140d82580* pimport = (Struct_140d82580*)(frameData->pimport);
         unsigned index = 0;
-        if (frameData->unk0C) {
+        if (frameData->importCount) {
             for (;;) {
                 char* unk18 = (char*)&pimport->unk18;
                 const char* urlData = (const char*)(pimport->unk18 & ~3ULL);
@@ -438,11 +438,11 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                     char* clone = (char*)GFxLoadStates_CloneForImport((char*)pls);
                     unsigned loadConstants = unk28 | 1;
                     unsigned long long stackEntry[2];
-                    stackEntry[0] = ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unk20;
+                    stackEntry[0] = ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->movieDefImpl;
                     char* loadStack = (char*)A->pLoadStack;
                     stackEntry[1] = 0;
                     if (loadStack) {
-                        for (char* i = *(char**)&((GFxLoaderImpl__LoadStackItem*)loadStack)->pNext; i; i = ((Struct_140d7dcb0_140d7dcb0*)i)->unk08) loadStack = i;
+                        for (char* i = *(char**)&((GFxLoaderImpl__LoadStackItem*)loadStack)->pNext; i; i = ((Struct_140d7dcb0_140d7dcb0*)i)->next) loadStack = i;
                         *(char**)&((GFxLoaderImpl__LoadStackItem*)loadStack)->pNext = (char*)stackEntry;
                     } else {
                         *(void**)&A->pLoadStack = stackEntry;
@@ -454,7 +454,7 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                             LoadKey k;
                             k.kind = 1;
                             GString_ctor_fc640(&k.s1, (unsigned long long*)unk18);
-                            GString_ctor_fc640(&k.s2, (unsigned long long*)((Struct_140d7dcb0_v110*)pls)->unk70);
+                            GString_ctor_fc640(&k.s2, (unsigned long long*)((Struct_140d7dcb0_v110*)pls)->parentPath);
                             GString_Clear(&k.s1);
                             GString_AppendString_fdd30(&k.s1, ((GString__DataDesc*)(pimport->unk18 & ~3ULL))->Data,
                                                        (*(unsigned long long*)(pimport->unk18 & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) - 4);
@@ -468,7 +468,7 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                         LoadKey k;
                         k.kind = 1;
                         GString_ctor_fc640(&k.s1, (unsigned long long*)unk18);
-                        GString_ctor_fc640(&k.s2, (unsigned long long*)((Struct_140d7dcb0_v110*)pls)->unk70);
+                        GString_ctor_fc640(&k.s2, (unsigned long long*)((Struct_140d7dcb0_v110*)pls)->parentPath);
                         movie = GFxLoaderImpl_CreateMovie_LoadState_f4840(clone, (long long)&k, loadConstants, (long long**)A->pLoadStack, 0);
                         releaseStr(k.s2);
                         releaseStr(k.s1);
@@ -494,8 +494,8 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                     if (!movie) {
                         char* h = (char*)A->pImagePacker;
                         if (h) ((void (*)(void*))VT(h, 0x20))(h);
-                        ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unk70 = 1;
-                        GFxMovieBindProcess_SetBindState((char*)A, (*(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkD8 & 0xFFFFFFF0) | 4);
+                        ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->isBindingFinished = 1;
+                        GFxMovieBindProcess_SetBindState((char*)A, (*(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->bindState & 0xFFFFFFF0) | 4);
                         if (clone) RefCountImpl_Release(clone);
                         return 4;
                     }
@@ -504,13 +504,13 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                     if (*(char**)&((GFxMovieDefImpl*)movie)->pBindData == bindDataPtr) {
                         Struct_140d7dcb0_v32* warnSink = (Struct_140d7dcb0_v32*)pls->unk18;
                         if (warnSink) {
-                            GFxLogBase_GFxLog_LogWarning((long long)&warnSink->unk18, "Warning: Self recursive import detected in '%s'\n",
+                            GFxLogBase_GFxLog_LogWarning((long long)&warnSink->log, "Warning: Self recursive import detected in '%s'\n",
                                                          ((GString__DataDesc*)(pimport->unk18 & ~3ULL))->Data);
                             bindDataPtr = (char*)A->pBindData;
                         }
                     }
                     GFxMovieDefImpl_BindTaskData_ResolveImport(bindDataPtr, pimport, (char*)movie, (unsigned long long*)pls, recursive);
-                    Struct_140d82580* progressHandler = (Struct_140d82580*)(((Struct_140d7dcb0_x10*)(*(char**)&pls->unk10))->unk28);
+                    Struct_140d82580* progressHandler = (Struct_140d82580*)(((Struct_140d7dcb0_x10*)(*(char**)&pls->unk10))->progressHandler);
                     if (progressHandler) {
                         char* implAddRef = GFxMovieDefImpl_BindTaskData_GetMovieDefImplAddRef((char*)A->pBindData);
                         if (implAddRef) {
@@ -524,7 +524,7 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                     if (clone) RefCountImpl_Release(clone);
                 }
                 pimport = (Struct_140d82580*)pimport->unk28;
-                bool more = (index + 1) < frameData->unk0C;
+                bool more = (index + 1) < frameData->importCount;
                 ++index;
                 if (!more) {
                     reloadedBindData = A->pBindData;
@@ -540,31 +540,31 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
     unsigned innerIndex = 0;
     Struct_140d7dcb0_v39* fontData = frameData->fontData;
     char* savedBindingBase = bindingBase;
-    while (innerIndex < frameData->unk10) {
-        void* unk00 = fontData->unk00;
+    while (innerIndex < frameData->resourceCount) {
+        void* unk00 = fontData->creator;
         if (unk00) {
             unsigned long long boundResource[2];
             boundResource[1] = (unsigned long long)unk30;
             boundResource[0] = 0;
-            if (((unsigned char (*)(void*, void*, void*, void*, void*))VT(unk00, 0x18))(unk00, fontData->unk08, boundResource, pls, bindingBase)) {
+            if (((unsigned char (*)(void*, void*, void*, void*, void*))VT(unk00, 0x18))(unk00, fontData->creatorData, boundResource, pls, bindingBase)) {
                 if (A->pImagePacker && ((((unsigned long long (*)(void*))VT((void*)boundResource[0], 0x10))((void*)boundResource[0])) & 0xFF00) == 0x100) {
                     Struct_140d7dcb0_v42* packedImages = (Struct_140d7dcb0_v42*)*(char**)A->pTempBindData;
                     bool doReg = false;
                     if (!packedImages) {
                         doReg = true;
                     } else {
-                        unsigned long long naturalIndex = (*(unsigned char*)&fontData->unk10 +
+                        unsigned long long naturalIndex = (*(unsigned char*)&fontData->resourceId +
                                                            0x1003FULL * (((Struct_140d7dcb0_unk28*)fontData)->unk11 +
                                                                          0x1003FULL * (((Struct_140d7dcb0_unk28*)fontData)->unk12 + 0x1003FULL * ((Struct_140d7dcb0_unk28*)fontData)->unk13)) -
                                                            0x476F700348970FFBULL) &
-                                                          packedImages->unk08;
+                                                          packedImages->sizeMask;
                         unsigned long long slotIndex = naturalIndex;
                         unsigned long long wordOffset = naturalIndex + 2 * (naturalIndex + 1);
                         Struct_140d7dcb0_v41* tableEntry = (Struct_140d7dcb0_v41*)(&((unsigned long long*)packedImages)[wordOffset]);
-                        if (tableEntry->slotIndex == 0xFFFFFFFFFFFFFFFEULL || tableEntry->unk08 != naturalIndex) {
+                        if (tableEntry->slotIndex == 0xFFFFFFFFFFFFFFFEULL || tableEntry->hashValue != naturalIndex) {
                             doReg = true;
                         } else {
-                            while (tableEntry->unk08 != naturalIndex || tableEntry->unk10 != fontData->unk10) {
+                            while (tableEntry->hashValue != naturalIndex || tableEntry->resourceId != fontData->resourceId) {
                                 slotIndex = tableEntry->slotIndex;
                                 if (slotIndex == 0xFFFFFFFFFFFFFFFFULL) {
                                     doReg = true;
@@ -583,20 +583,20 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                         }
                     }
                 }
-            } else if (((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkF0) {
+            } else if (((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->isBindingCanceled) {
                 long long r = failTail((char*)A, 3);
                 if (boundResource[0]) GFxResource_Release_07fb0((void**)boundResource[0]);
                 return r;
             }
-            GFxResourceBinding_SetBindData((char*)unk30, fontData->unk10, boundResource);
+            GFxResourceBinding_SetBindData((char*)unk30, fontData->resourceId, boundResource);
             if (boundResource[0]) GFxResource_Release_07fb0((void**)boundResource[0]);
             bindingBase = savedBindingBase;
         }
-        fontData = (Struct_140d7dcb0_v39*)(((Struct_140d7dcb0_unk28*)fontData)->unk18);
+        fontData = (Struct_140d7dcb0_v39*)(((Struct_140d7dcb0_unk28*)fontData)->next);
         ++innerIndex;
     }
 
-    if (frameData->unk08) {
+    if (frameData->fontCount) {
         unsigned index = 0;
         unsigned long long arr[3];
         arr[0] = 0;
@@ -605,13 +605,13 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
         Struct_140d7dcb0_v50* fontList = frameData->fontList;
         do {
             unsigned char frozen = unk30->Frozen;
-            unsigned unk10 = fontList->unk10;
+            unsigned unk10 = fontList->fontId;
             unsigned long long pdata[2];
             pdata[0] = 0;
             pdata[1] = 0;
             unsigned long long heldBinding;
             if (frozen && unk10 < unk30->ResourceCount) {
-                unsigned long long* unk00 = (unsigned long long*)((Struct_140d7dcb0_unk10_el*)unk30->pResources)[unk10].unk00;
+                unsigned long long* unk00 = (unsigned long long*)((Struct_140d7dcb0_unk10_el*)unk30->pResources)[unk10].resource;
                 if (*unk00) {
                     GFxResource_AddRef_077d0((void*)*unk00);
                     if (pdata[0]) GFxResource_Release_07fb0((void**)pdata[0]);
@@ -643,12 +643,12 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                 *(unsigned long long*)(arr[0] + 8 * newFontCount - 8) = heldBinding;
                 if (pdata[0]) GFxResource_Release_07fb0((void**)pdata[0]);
             }
-            fontList = fontList->unk18;
+            fontList = fontList->next;
             ++index;
-        } while (index < frameData->unk08);
+        } while (index < frameData->fontCount);
         if (arr[1]) {
             Struct_140d7dcb0_v61* unk10 = (Struct_140d7dcb0_v61*)pls->unk10;
-            char* unk38 = (char*)unk10->unk38;
+            char* unk38 = (char*)unk10->fontPackParams;
             if (unk38) {
                 char isThreadedLoad = pls->unk78 || pls->unk30;
                 GFx_GenerateFontBitmaps(unk38, arr, unk10->unk20, pls->unk40, pls->unk18, &A->GlyphTextureIdGen, savedBindingBase, isThreadedLoad);
@@ -658,15 +658,15 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
         unk20 = 0;
     }
 
-    *(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkEC = frameData->unk04;
-    if (++*(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkE8 == 1) {
+    *(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->bytesLoaded = frameData->bytesLoaded;
+    if (++*(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->bindingFrame == 1) {
         GFxMovieDefImpl__BindTaskData* bindDataCopy = A->pBindData;
         unsigned stateBits = bindDataCopy->BindState | 0x100;
         if (bindDataCopy) setStateLocked((char*)bindDataCopy, stateBits);
     }
     GFxMovieDefImpl__BindTaskData* bindDataCurrent = A->pBindData;
     if (bindDataCurrent->BindingFrame == ((unsigned (*)(void*))VT(*(char**)&A->pDataDef, 0x50))(A->pDataDef)) {
-        *(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkEC = *(unsigned*)&((Struct_140d7dcb0_x40_b*)(((Struct_140d7dcb0_x40_d*)(*(char**)&A->pDataDef))->unk40))->unk50;
+        *(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->bytesLoaded = *(unsigned*)&((Struct_140d7dcb0_x40_b*)(((Struct_140d7dcb0_x40_d*)(*(char**)&A->pDataDef))->loadData))->fileLength;
         if (A->pImagePacker) {
             GFxMovieDefImpl__BindTaskData* lockedBindData = A->pBindData;
             unsigned long long packerEntry[2];
@@ -682,7 +682,7 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
             packerEntry[0] = (unsigned long long)GFxMovieDef_ResourceVisitor_vftable;
             if (imagePacker) ((void (*)(void*))VT(imagePacker, 0x20))(imagePacker);
         }
-        ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unk70 = 1;
+        ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->isBindingFinished = 1;
         GFxMovieDefImpl__BindTaskData* finalBindData = A->pBindData;
         unsigned finalState = (finalBindData->BindState & 0xFFFFFDF0) | 0x202;
         if (finalBindData) setStateLocked((char*)finalBindData, finalState);
@@ -692,7 +692,7 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
     if (progressListener) {
         GFxMovieDefImpl__BindTaskData* progressBindData = A->pBindData;
         char* unk18 = (char*)(void*)progressBindData->pDataDef;
-        int loadedFrameCount = ((Struct_140d7dcb0_x40_c*)(((Struct_140d80a40_unk18*)unk18)->unk40))->unk50;
+        int loadedFrameCount = ((Struct_140d7dcb0_x40_c*)(((Struct_140d80a40_unk18*)unk18)->unk40))->fileLength;
         int totalFrameCount = ((int (*)(void*))VT(unk18, 0x50))(unk18);
         int unkE8 = progressBindData->BindingFrame;
         unsigned v77lo = progressBindData->BytesLoaded;
@@ -705,5 +705,5 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
         ((void (*)(void*, void*))VT(progressListener, 8))(progressListener, &m);
         releaseStr(m.s);
     }
-    return *(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkD8 & 0xf;
+    return *(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->bindState & 0xf;
 }

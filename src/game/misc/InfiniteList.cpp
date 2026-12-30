@@ -21,12 +21,12 @@ namespace {
 struct Struct_141613290_elem {
     Struct_141613290_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x34];
-    int unk50;  // 50
+    int hitCode;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_141613290_elem) == 0x58, "Struct_141613290_elem layout");
@@ -72,9 +72,9 @@ char InfiniteList::HitTest(float* point /* src: GUESS (medium) */, Struct_141613
         elem = (Struct_141613290_elem*)*(char**)(elems + 8LL * this->unk70);
         elemFn = *(ElemFn*)(elem->unk00)->unk20;
         if ((void*)elemFn == (void*)UI_listEntry_HitTest) {
-            if (pointX <= elem->unk14 && pointX >= elem->unk0C && pointY <= elem->unk18 && pointY >= elem->unk10 && pointX > 20.0f) {
+            if (pointX <= elem->right && pointX >= elem->left && pointY <= elem->bottom && pointY >= elem->top && pointX > 20.0f) {
                 result->unk00 = elem;
-                result->unk14 = elem->unk50;
+                result->unk14 = elem->hitCode;
                 result->unk0C = this->unk70;
                 return 1;
             }
@@ -97,12 +97,12 @@ char InfiniteList::HitTest(float* point /* src: GUESS (medium) */, Struct_141613
         if (++index >= (size_t)(((char*)this->unk60 - elems2) >> 3)) goto fail;
     }
     pointX2 = point[0];
-    if (pointX2 > elem2->unk14) goto next;
-    if (pointX2 < elem2->unk0C) goto next;
+    if (pointX2 > elem2->right) goto next;
+    if (pointX2 < elem2->left) goto next;
     pointY2 = point[1];
-    if (pointY2 > elem2->unk18 || pointY2 < elem2->unk10 || pointX2 <= 20.0f) goto next;
+    if (pointY2 > elem2->bottom || pointY2 < elem2->top || pointX2 <= 20.0f) goto next;
     result->unk00 = elem2;
-    result->unk14 = elem2->unk50;
+    result->unk14 = elem2->hitCode;
 found:
     result->unk0C = index;
     return 1;

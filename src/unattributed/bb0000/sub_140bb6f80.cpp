@@ -14,7 +14,7 @@ struct Struct_140bb6f80_self {
     unsigned char unk28;                // 28
     unsigned char _pad_29[0x7];
     unsigned long long unk30;           // 30
-    unsigned char unk38[0x8];           // 38
+    unsigned char name[0x8];           // 38  src: GUESS (medium)
     unsigned short unk40;               // 40
     unsigned char unk42;                // 42
     unsigned char _pad_43[0x5];
@@ -49,7 +49,7 @@ extern "C" char* sub_140bb6f80(Struct_140bb6f80_self* self /* src: GUESS (medium
     self->unk28 = 0;
     self->unk00 = hkbNode_vftable;
     self->unk30 = 0;
-    hkStringPtr_ctor_a76c0(&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a76c0(&self->name);  // src: GUESS (low)
     self->unk40 = 0xFFFF;
     self->unk42 = 0;
     self->unk48 = 1;

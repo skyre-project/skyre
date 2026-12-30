@@ -8,7 +8,7 @@ namespace {
 // Struct_141189430_unk10: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_141189430_unk10 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -16,9 +16,9 @@ namespace {
 // Struct_141189430_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141189430_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* prev;                        // 10  src: GUESS (medium)
+    void* next;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x18];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
@@ -26,7 +26,7 @@ struct Struct_141189430_node {
     void* firstRes;                        // 50  src: GUESS (low)
     void* secondRes;                        // 58  src: GUESS (low)
     unsigned char _pad_60[0x8];
-    void* unk68;  // 68
+    void* renderer;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141189430_node) == 0x70, "Struct_141189430_node layout");
 }
@@ -56,16 +56,16 @@ struct Struct_141189430_a1 {
     unsigned char _pad_8[0xB8];
     unsigned char unkC0;  // C0
     unsigned char _pad_C1[0x3CF];
-    void* unk490;                       // 490
+    void* device;                       // 490  src: GUESS (medium)
     void* context;                       // 498  src: GUESS (low)
     unsigned char _pad_4A0[0x180];
-    unsigned char unk620[0x8];          // 620  src: SHAPE (embedded object: address only)
-    void* unk628;                       // 628
-    unsigned char unk630[0x8];          // 630  src: SHAPE (embedded object: address only)
-    void* unk638;                       // 638
-    unsigned char unk640[0x120];        // 640  src: SHAPE (embedded object: address only)
-    unsigned char unk760[0x18];         // 760  src: SHAPE (embedded object: address only)
-    unsigned char unk778[0x8];          // 778  src: SHAPE (embedded object: address only)
+    unsigned char textureList[0x8];          // 620  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* firstTexture;                       // 628  src: GUESS (low)
+    unsigned char renderTargetList[0x8];          // 630  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* firstRenderTarget;                       // 638  src: GUESS (low)
+    unsigned char lock[0x120];        // 640  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char resourceArray[0x18];         // 760  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char renderTargets[0x8];          // 778  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141189430_a1) == 0x780, "Struct_141189430_a1 layout");
 }
@@ -79,7 +79,7 @@ extern "C" long long GTexture_CallHandlers_a45a0(void* self, unsigned int event)
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141189430(Struct_141189430_a1* renderer /* src: GUESS (medium) */) {
-    if (renderer->unk490 != nullptr) {
+    if (renderer->device != nullptr) {
         void* ctx = renderer->context;
         unsigned int zero_int = 0;
         void* zero_ptr = nullptr;
@@ -125,48 +125,48 @@ extern "C" void sub_141189430(Struct_141189430_a1* renderer /* src: GUESS (mediu
         (*(void(__fastcall**)(void*, unsigned int, unsigned int, void*))(*(char**)ctx + 0x58))(ctx, 0, 0, nullptr);
     }
 
-    EnterCriticalSection((LPCRITICAL_SECTION)&renderer->unk640);
+    EnterCriticalSection((LPCRITICAL_SECTION)&renderer->lock);
 
-    char* head1 = (char*)&renderer->unk620;
-    for (char* i = (char*)renderer->unk628; i != head1; i = (char*)renderer->unk628) {
+    char* head1 = (char*)&renderer->textureList;
+    for (char* i = (char*)renderer->firstTexture; i != head1; i = (char*)renderer->firstTexture) {
         Struct_141189430_node* node = (Struct_141189430_node*)(i ? (i - 0x10) : nullptr);
-        long rc = *(volatile long*)node->unk08;
-        node->unk68 = nullptr;
+        long rc = *(volatile long*)node->refCount;
+        node->renderer = nullptr;
         if (rc != 0) {
-            while (rc != _InterlockedCompareExchange((volatile long*)&node->unk08, rc + 1, rc)) {
-                rc = *(volatile long*)node->unk08;
+            while (rc != _InterlockedCompareExchange((volatile long*)&node->refCount, rc + 1, rc)) {
+                rc = *(volatile long*)node->refCount;
                 if (rc == 0)
                     goto unlink_1;
             }
             (*(void(__fastcall**)(char*))(*(char**)node + 0x70))((char*)node);
             GTexture_CallHandlers_a45a0(node, 2);
-            if (node->unk18 != nullptr) {
-                ((Struct_141189430_unk10*)node->unk10)->unk08 = node->unk18;
-                *(void**)node->unk18 = node->unk10;
-                node->unk10 = nullptr;
-                node->unk18 = nullptr;
+            if (node->next != nullptr) {
+                ((Struct_141189430_unk10*)node->prev)->next = node->next;
+                *(void**)node->next = node->prev;
+                node->prev = nullptr;
+                node->next = nullptr;
             }
-            if (_InterlockedExchangeAdd((volatile long*)&node->unk08, -1) == 1 && node != nullptr) {
+            if (_InterlockedExchangeAdd((volatile long*)&node->refCount, -1) == 1 && node != nullptr) {
                 (*(void(__fastcall**)(char*, unsigned int))(*(char**)node + 0x0))((char*)node, 1);
             }
         } else {
         unlink_1:
-            if (node->unk18 != nullptr) {
-                ((Struct_141189430_unk10*)node->unk10)->unk08 = node->unk18;
-                *(void**)node->unk18 = node->unk10;
-                node->unk10 = nullptr;
-                node->unk18 = nullptr;
+            if (node->next != nullptr) {
+                ((Struct_141189430_unk10*)node->prev)->next = node->next;
+                *(void**)node->next = node->prev;
+                node->prev = nullptr;
+                node->next = nullptr;
             }
         }
     }
 
-    char* head2 = (char*)&renderer->unk630;
-    for (char* j = (char*)renderer->unk638; j != head2; j = (char*)renderer->unk638) {
+    char* head2 = (char*)&renderer->renderTargetList;
+    for (char* j = (char*)renderer->firstRenderTarget; j != head2; j = (char*)renderer->firstRenderTarget) {
         Struct_141189430_node* node = (Struct_141189430_node*)(j ? (j - 0x10) : nullptr);
-        long rc = *(volatile long*)node->unk08;
+        long rc = *(volatile long*)node->refCount;
         if (rc != 0) {
-            while (rc != _InterlockedCompareExchange((volatile long*)&node->unk08, rc + 1, rc)) {
-                rc = *(volatile long*)node->unk08;
+            while (rc != _InterlockedCompareExchange((volatile long*)&node->refCount, rc + 1, rc)) {
+                rc = *(volatile long*)node->refCount;
                 if (rc == 0)
                     goto unlink_2;
             }
@@ -188,34 +188,34 @@ extern "C" void sub_141189430(Struct_141189430_a1* renderer /* src: GUESS (mediu
             node->secondRes = nullptr;
             node->mgr = nullptr;
             GTexture_CallHandlers((char*)node, 2);
-            if (node->unk18 != nullptr) {
-                ((Struct_141189430_unk10*)node->unk10)->unk08 = node->unk18;
-                *(void**)node->unk18 = node->unk10;
-                node->unk10 = nullptr;
-                node->unk18 = nullptr;
+            if (node->next != nullptr) {
+                ((Struct_141189430_unk10*)node->prev)->next = node->next;
+                *(void**)node->next = node->prev;
+                node->prev = nullptr;
+                node->next = nullptr;
             }
-            if (_InterlockedExchangeAdd((volatile long*)&node->unk08, -1) == 1 && node != nullptr) {
+            if (_InterlockedExchangeAdd((volatile long*)&node->refCount, -1) == 1 && node != nullptr) {
                 (*(void(__fastcall**)(char*, unsigned int))(*(char**)node + 0x0))((char*)node, 1);
             }
         } else {
         unlink_2:
-            if (node->unk18 != nullptr) {
-                ((Struct_141189430_unk10*)node->unk10)->unk08 = node->unk18;
-                *(void**)node->unk18 = node->unk10;
-                node->unk10 = nullptr;
-                node->unk18 = nullptr;
+            if (node->next != nullptr) {
+                ((Struct_141189430_unk10*)node->prev)->next = node->next;
+                *(void**)node->next = node->prev;
+                node->prev = nullptr;
+                node->next = nullptr;
             }
             node->mgr = nullptr;
         }
     }
 
-    LeaveCriticalSection((LPCRITICAL_SECTION)&renderer->unk640);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&renderer->lock);
 
-    GArrayData_GPtr_Resize_8f9e0(&renderer->unk760, (long long)&renderer->unk760, 0);
-    GArrayDataBase_GPtr_GRenderTarget_Resize(&renderer->unk778, &renderer->unk778, 0);
+    GArrayData_GPtr_Resize_8f9e0(&renderer->resourceArray, (long long)&renderer->resourceArray, 0);
+    GArrayDataBase_GPtr_GRenderTarget_Resize(&renderer->renderTargets, &renderer->renderTargets, 0);
 
     bool flag = (renderer->unkC0 == 0);
-    renderer->unk490 = nullptr;
+    renderer->device = nullptr;
     renderer->context = nullptr;
     if (!flag) {
         (*(void(__fastcall**)(char*))((Struct_141189430_unk00*)renderer->unk00)->unk1B0)((char*)renderer);

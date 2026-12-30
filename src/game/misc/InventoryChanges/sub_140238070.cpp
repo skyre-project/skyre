@@ -7,7 +7,7 @@ namespace {
 // Struct_140238070_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140238070_child {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* head;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140238070_child) == 0x10, "Struct_140238070_child layout");
 }
@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_140238070_childHead_unk00) == 0x20, "Struct_14023807
 namespace {
 // Struct_140238070_childHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140238070_childHead {
-    Struct_140238070_childHead_unk00* unk00;  // 00
-    void* unk08;                              // 08
+    Struct_140238070_childHead_unk00* entry;  // 00  src: GUESS (medium)
+    void* next;                              // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140238070_childHead) == 0x10, "Struct_140238070_childHead layout");
 }
@@ -47,39 +47,39 @@ extern "C" void sub_140238070(Struct_140238070_outerHead* outerHead /* src: GUES
         if (outerNode == nullptr) {
             return;
         }
-        Struct_140238070_childHead* outerEntry = (Struct_140238070_childHead*)outerNode->unk00;  // src: GUESS (medium) (entry whose +8 is a child list head)
+        Struct_140238070_childHead* outerEntry = (Struct_140238070_childHead*)outerNode->entry;  // src: GUESS (medium) (entry whose +8 is a child list head)
         if (outerEntry == nullptr) {
             return;
         }
-        if (*(char*)&outerEntry->unk00->unk1A == 0x1a || *(char*)&outerEntry->unk00->unk1A == ')') {
-            Struct_140238070_childHead* childNode = (Struct_140238070_childHead*)outerEntry->unk08;  // src: GUESS (medium) (current child node)
+        if (*(char*)&outerEntry->entry->unk1A == 0x1a || *(char*)&outerEntry->entry->unk1A == ')') {
+            Struct_140238070_childHead* childNode = (Struct_140238070_childHead*)outerEntry->next;  // src: GUESS (medium) (current child node)
             Struct_140238070_childHead* childHead = childNode;  // src: GUESS (medium) (head of the child list being edited)
             while (childNode != nullptr) {
-                Struct_140238070_child* child = (Struct_140238070_child*)childNode->unk00;  // src: GUESS (medium) (candidate child object)
-                if (child == nullptr || child->unk08 != nullptr) {
-                    childNode = (Struct_140238070_childHead*)childNode->unk08;
+                Struct_140238070_child* child = (Struct_140238070_child*)childNode->entry;  // src: GUESS (medium) (candidate child object)
+                if (child == nullptr || child->head != nullptr) {
+                    childNode = (Struct_140238070_childHead*)childNode->next;
                 } else {
-                    childNode = (Struct_140238070_childHead*)childHead->unk08;
+                    childNode = (Struct_140238070_childHead*)childHead->next;
                     void** matchNode = (void**)childHead;  // src: GUESS (low) (node holding the child to unlink)
                     void** prevNode = (void**)childHead;  // src: GUESS (low) (predecessor during the scan)
                     void** scanNode = (void**)childHead;  // src: GUESS (low) (scan cursor)
-                    void** scanNext = (void**)childHead->unk00;  // src: GUESS (low) (next link during the scan)
+                    void** scanNext = (void**)childHead->entry;  // src: GUESS (low) (next link during the scan)
                     if (childNode != nullptr) {
                         goto LAB_scan;
                     }
                     scanNode = (void**)childHead;
-                    scanNext = (void**)childHead->unk00;
+                    scanNext = (void**)childHead->entry;
                     while (matchNode = scanNode, scanNext != nullptr) {
                     LAB_scan:
                         if (*matchNode == child) {
                             if (matchNode == (void**)childHead) {
                                 if (childNode == nullptr) {
-                                    childHead->unk00 = nullptr;
+                                    childHead->entry = nullptr;
                                     break;
                                 }
-                                childHead->unk08 = childNode->unk08;
-                                childHead->unk00 = childNode->unk00;
-                                childNode->unk08 = nullptr;
+                                childHead->next = childNode->next;
+                                childHead->entry = childNode->entry;
+                                childNode->next = nullptr;
                                 matchNode = (void**)childNode;
                             } else {
                                 prevNode[1] = matchNode[1];
@@ -94,11 +94,11 @@ extern "C" void sub_140238070(Struct_140238070_outerHead* outerHead /* src: GUES
                     }
                     ExtraDataList_dtor_57470(child);
                     operator_delete_sized(child, 0x20);
-                    childNode = (Struct_140238070_childHead*)outerEntry->unk08;
+                    childNode = (Struct_140238070_childHead*)outerEntry->next;
                     childHead = childNode;
                 }
             }
         }
-        outerNode = (Struct_140238070_childHead*)outerNode->unk08;
+        outerNode = (Struct_140238070_childHead*)outerNode->next;
     }
 }

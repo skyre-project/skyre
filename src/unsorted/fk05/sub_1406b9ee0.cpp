@@ -87,10 +87,10 @@ struct Struct_1406b9ee0_p {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
+    void* entries;                        // 10  src: GUESS (medium)
+    unsigned int count;                 // 18  src: GUESS (low)
+    unsigned int capacityAndFlags;                 // 1C  src: GUESS (medium)
+    unsigned char inlineEntries[0x1];           // 20 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b9ee0_p) == 0x28, "Struct_1406b9ee0_p layout");
 }
@@ -100,9 +100,9 @@ extern "C" char vtbl_1417fde48[];
 extern "C" void* sub_1406b9ee0(Struct_1406b9ee0_p* self) {
     Struct_1406b9ee0_p* p = self;
     p->unk00 = vtbl_1417fde48;
-    Struct_1406b9ee0_arr* arr = (Struct_1406b9ee0_arr*)&p->unk20;
-    p->unk10 = arr;
-    p->unk1C = 0x80000008;
+    Struct_1406b9ee0_arr* arr = (Struct_1406b9ee0_arr*)&p->inlineEntries;
+    p->entries = arr;
+    p->capacityAndFlags = 0x80000008;
 
     arr->unk10 = 0x3F800000;
     (*(uint64_t*)&arr->unk14) = ~0ULL;
@@ -152,7 +152,7 @@ extern "C" void* sub_1406b9ee0(Struct_1406b9ee0_p* self) {
     arr->unk2C0 = 0xFFFFFFFF;
     arr->unk2F0 = 0;
 
-    p->unk18 = 0;
+    p->count = 0;
     p->unk08 = 0x3F800000;
     return self;
 }

@@ -259,7 +259,7 @@ namespace {
 // Struct_1415f8a10_card: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f8a10_card {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char tags[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f8a10_card) == 0x130, "Struct_1415f8a10_card layout");
 }
@@ -327,12 +327,12 @@ namespace {
 // Struct_1415f8a10_textFmt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f8a10_textFmt {
     unsigned char _pad_0[0xD0];
-    float unkD0;                        // D0
-    float unkD4;                        // D4
-    unsigned int unkD8;                 // D8
-    unsigned char unkDC[0x4];           // DC
+    float fadeAlpha;                        // D0  src: GUESS (medium)
+    float previousAlpha;                        // D4  src: GUESS (medium)
+    unsigned int targetAlpha;                 // D8  src: GUESS (medium)
+    unsigned char fadeEasing[0x4];           // DC  src: GUESS (low)
     unsigned char _pad_E0[0x4];
-    unsigned char unkE4[0x8];  // E4
+    unsigned char fadeElapsed[0x8];  // E4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f8a10_textFmt) == 0xEC, "Struct_1415f8a10_textFmt layout");
 }
@@ -832,12 +832,12 @@ void LoadOrder::RefreshList() {
     SKD_FN(1415f8a10);
     this->unk70 = 0;
     Struct_1415f8a10_textFmt* textFmt = (Struct_1415f8a10_textFmt*)this->unk98;  // src: GUESS (medium) text format block
-    float old = textFmt->unkD0;
-    textFmt->unkD0 = 0.6f;  // 0.6f
-    textFmt->unkD4 = old;
-    textFmt->unkD8 = 0x3f19999a;  // 0.6f
-    *(unsigned long long*)&textFmt->unkDC = 3;
-    (*(unsigned long long*)&textFmt->unkE4) = 0;
+    float old = textFmt->fadeAlpha;
+    textFmt->fadeAlpha = 0.6f;  // 0.6f
+    textFmt->previousAlpha = old;
+    textFmt->targetAlpha = 0x3f19999a;  // 0.6f
+    *(unsigned long long*)&textFmt->fadeEasing = 3;
+    (*(unsigned long long*)&textFmt->fadeElapsed) = 0;
     float layoutHeight = (g_MenuManager_UpdateViewportLayout_float + 1.0f) * 2160.0f;  // src: GUESS (low) layout height
     *(unsigned long long*)&this->left = 0;
     this->right = 3840.0f;
@@ -855,7 +855,7 @@ void LoadOrder::RefreshList() {
     if (cur) {
         Struct_1415f8a10_card* card = (Struct_1415f8a10_card*)cur->card;  // src: GUESS (medium) item card
         if (!cur->unkA8 && card) {
-            std_vector_T32_ctor(&items, &card->unk128);
+            std_vector_T32_ctor(&items, &card->tags);
         } else {
             items.a = nullptr;
             items.b = nullptr;

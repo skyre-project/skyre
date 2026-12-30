@@ -25,8 +25,8 @@ struct Struct_dropRefObject_slot {
 namespace {
 // Struct_1406f72c0_unkA0_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1406f72c0_unkA0_el {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* firstForm;                        // 00  src: GUESS (low)
+    char* secondForm;                        // 08  src: GUESS (low)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_1406f72c0_arr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406f72c0_arr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* knowledge;  // 08  src: GUESS (medium)
 };
 }
 
@@ -42,9 +42,9 @@ namespace {
 // Struct_1406f72c0_unk1B8: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1406f72c0_unk1B8 {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* subGraphHandle;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x18];
-    char* unk80;  // 80
+    char* interactionHandle;  // 80  src: GUESS (low)
 };
 }
 
@@ -52,7 +52,7 @@ namespace {
 // Struct_1406f72c0_unk430: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406f72c0_unk430 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* animEvent;  // 28  src: GUESS (low)
 };
 }
 
@@ -60,42 +60,42 @@ namespace {
 // Struct_1406f72c0_unk230: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406f72c0_unk230 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* animEvent;  // 18  src: GUESS (low)
 };
 }
 namespace {
 // Struct_1406f72c0_MID: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f72c0_MID {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* deadDetectList;  // 88  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_90[0x5C];
-    unsigned int unkEC;  // EC
+    unsigned int bleedoutAttacker;  // EC  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_F0[0x98];
-    char* unk188;  // 188
+    char* itemstoEquipUnequip;  // 188  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_190[0x10];
-    char* unk1A0;  // 1A0
+    char* activeEffects;  // 1A0  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_1A8[0x10];
-    char* unk1B8;  // 1B8
+    char* subGraphHandles;  // 1B8  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_1C0[0x8];
-    unsigned int unk1C8;  // 1C8
+    unsigned int subGraphCount;  // 1C8  src: GUESS (medium)
     unsigned char _pad_1CC[0x1C];
-    unsigned char unk1E8[0x8];  // +1E8
-    char* unk1F0;                       // 1F0
-    unsigned short unk1F8;              // 1F8
+    unsigned char lock[0x8];  // +1E8  src: GUESS (low) (field of MiddleHighProcessData)
+    char* weaponAnimationCallback;                       // 1F0  src: GUESS (low) (field of MiddleHighProcessData)
+    unsigned short requestedLeftHandEquipType;              // 1F8  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_1FA[0xE];
-    unsigned int unk208;  // 208
+    unsigned int occupiedFurniture;  // 208  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_20C[0x4];
-    char* unk210;                       // 210
-    unsigned int unk218;                // 218
+    char* currentIdle;                       // 210  src: GUESS (low) (field of MiddleHighProcessData)
+    unsigned int commandingActor;                // 218  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_21C[0xC];
-    char* unk228;                       // 228
-    char* unk230;                       // 230
+    char* furnitureIdle;                       // 228  src: GUESS (low) (field of MiddleHighProcessData)
+    char* instantInteractionCallback;                       // 230  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_238[0x8];
-    char* unk240;  // 240
+    char* currentPackageSpell;  // 240  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_248[0x20];
-    char* unk268;  // 268
+    char* bothHands;  // 268  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_270[0x10];
-    char* unk280;  // 280
+    char* lastIdlePlayed;  // 280  src: GUESS (low) (field of MiddleHighProcessData)
 };
 static_assert(sizeof(Struct_1406f72c0_MID) == 0x288, "Struct_1406f72c0_MID layout");
 }
@@ -111,9 +111,9 @@ namespace {
 // Struct_1406f72c0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f72c0_d {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0xC];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
+    unsigned char position[0xC];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char timeStamp[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int actorHandle;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f72c0_d) == 0x18, "Struct_1406f72c0_d layout");
 }
@@ -124,16 +124,16 @@ namespace {
 struct Struct_1406f72c0_e {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* topic;                        // 08  src: GUESS (low)
+    void* topicInfo;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f72c0_e) == 0x18, "Struct_1406f72c0_e layout");
 }
 namespace {
 // Struct_1406f72c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f72c0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* location;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f72c0_node) == 0x10, "Struct_1406f72c0_node layout");
 }
@@ -278,9 +278,9 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
     // BSSimpleList<TESForm*> at +0x70 {item, next}.
     unsigned count = 0;
     unsigned pos = buf->StartVariableSizedValue();
-    for (Struct_1406f72c0_node* node = (Struct_1406f72c0_node*)&((AIProcess*)self)->genericLocations.item; node; node = (Struct_1406f72c0_node*)node->unk08) {
-        if (node->unk00) {
-            F((char*)buf, (char*)node->unk00);
+    for (Struct_1406f72c0_node* node = (Struct_1406f72c0_node*)&((AIProcess*)self)->genericLocations.item; node; node = (Struct_1406f72c0_node*)node->next) {
+        if (node->location) {
+            F((char*)buf, (char*)node->location);
             ++count;
         }
     }
@@ -289,8 +289,8 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
     unsigned pairs = ((AIProcess*)self)->equippedForms.size;
     W((char*)buf, &pairs, 4);
     for (unsigned i = 0; i < pairs; ++i) {
-        F((char*)buf, ((Struct_1406f72c0_unkA0_el*)((*(char**)&((AIProcess*)self)->equippedForms.data)))[i].unk00);
-        F((char*)buf, ((Struct_1406f72c0_unkA0_el*)((*(char**)&((AIProcess*)self)->equippedForms.data)))[i].unk08);
+        F((char*)buf, ((Struct_1406f72c0_unkA0_el*)((*(char**)&((AIProcess*)self)->equippedForms.data)))[i].firstForm);
+        F((char*)buf, ((Struct_1406f72c0_unkA0_el*)((*(char**)&((AIProcess*)self)->equippedForms.data)))[i].secondForm);
     }
     F((char*)buf, (*(char**)&((AIProcess*)self)->equippedObjects[0]));
     F((char*)buf, (*(char**)&((AIProcess*)self)->equippedObjects[1]));
@@ -329,37 +329,37 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
     W((char*)buf, MID + 0x31e, 1);
     W((char*)buf, MID + 0x31f, 1);
     W((char*)buf, MID + 0x314, 1);
-    F((char*)buf, ((Struct_1406f72c0_MID*)MID)->unk280);
-    F((char*)buf, ((Struct_1406f72c0_MID*)MID)->unk210);
-    writeRefr((char*)buf, ((Struct_1406f72c0_MID*)MID)->unk218);
-    writeActor((char*)buf, ((Struct_1406f72c0_MID*)MID)->unk208);
-    F((char*)buf, ((Struct_1406f72c0_MID*)MID)->unk228);
+    F((char*)buf, ((Struct_1406f72c0_MID*)MID)->lastIdlePlayed);
+    F((char*)buf, ((Struct_1406f72c0_MID*)MID)->currentIdle);
+    writeRefr((char*)buf, ((Struct_1406f72c0_MID*)MID)->commandingActor);
+    writeActor((char*)buf, ((Struct_1406f72c0_MID*)MID)->occupiedFurniture);
+    F((char*)buf, ((Struct_1406f72c0_MID*)MID)->furnitureIdle);
     W((char*)buf, MID + 0xd4, 0xc);
     W((char*)buf, MID + 0x294, 4);
     W((char*)buf, MID + 0x320, 1);
     W((char*)buf, MID + 0x2c0, 4);
 
     unsigned inventoryCountDelta = 0;  // src: GUESS (confidence: medium)
-    if (((Struct_1406f72c0_MID*)MID)->unk268) inventoryCountDelta = InventoryEntryData_GetCountDelta(((Struct_1406f72c0_MID*)MID)->unk268);
+    if (((Struct_1406f72c0_MID*)MID)->bothHands) inventoryCountDelta = InventoryEntryData_GetCountDelta(((Struct_1406f72c0_MID*)MID)->bothHands);
     W((char*)buf, &inventoryCountDelta, 4);
 
     unsigned nHandles = arraySize((char*)&((MiddleHighProcessData*)(MID))->deadDetectList);
     BGSSaveGameBuffer_SaveVariableSizedValue((char*)buf, nHandles, nullptr, nullptr);
     for (unsigned long long off = 0, n = nHandles; n; off += 4, --n)
-        writeRefr((char*)buf, *(unsigned*)(off + ((Struct_1406f72c0_MID*)MID)->unk88));
+        writeRefr((char*)buf, *(unsigned*)(off + ((Struct_1406f72c0_MID*)MID)->deadDetectList));
 
     ActorPackage_SaveGame(MID + 0x58, (char*)buf);
-    ActiveEffect_SaveActiveEffectList((char*)buf, ((Struct_1406f72c0_MID*)MID)->unk1A0);
-    F((char*)buf, ((Struct_1406f72c0_MID*)MID)->unk240);
+    ActiveEffect_SaveActiveEffectList((char*)buf, ((Struct_1406f72c0_MID*)MID)->activeEffects);
+    F((char*)buf, ((Struct_1406f72c0_MID*)MID)->currentPackageSpell);
     {
         unsigned at = buf->StartVariableSizedValue();
-        unsigned v = MiddleHighUtil_SaveQueuedItems(((Struct_1406f72c0_MID*)MID)->unk188, (char*)buf);
+        unsigned v = MiddleHighUtil_SaveQueuedItems(((Struct_1406f72c0_MID*)MID)->itemstoEquipUnequip, (char*)buf);
         BGSSaveGameBuffer_WriteVariableSizedInt((char*)buf, v, at, nullptr);
     }
     W((char*)buf, MID + 0x2b4, 4);
     W((char*)buf, MID + 0x2b0, 4);
     W((char*)buf, MID + 0x2b8, 4);
-    writeRefr((char*)buf, ((Struct_1406f72c0_MID*)MID)->unkEC);
+    writeRefr((char*)buf, ((Struct_1406f72c0_MID*)MID)->bleedoutAttacker);
     W((char*)buf, MID + 0xf0, 4);
     W((char*)buf, MID + 0x2bc, 4);
     W((char*)buf, MID + 0x325, 1);
@@ -469,9 +469,9 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
         if (hasX3d8) {
             Struct_1406f72c0_d* d = (Struct_1406f72c0_d*)((HighProcessData*)HIGH)->actorsGeneratedDetectionEvent;
             W((char*)buf, d, 4);
-            W((char*)buf, &d->unk04, 0xc);
-            AITimeStamp_SaveGame((char*)&d->unk10, (char*)buf);
-            writeActor((char*)buf, d->unk14);
+            W((char*)buf, &d->position, 0xc);
+            AITimeStamp_SaveGame((char*)&d->timeStamp, (char*)buf);
+            writeActor((char*)buf, d->actorHandle);
         }
 
         {
@@ -490,8 +490,8 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
             Struct_1406f72c0_e* e = (Struct_1406f72c0_e*)*(char**)((*(char**)&((HighProcessData*)HIGH)->queueofGreetings.data) + off);
             W((char*)buf, e, 4);
             W((char*)buf, &e->unk04, 4);
-            F((char*)buf, (char*)e->unk08);
-            F((char*)buf, (char*)e->unk10);
+            F((char*)buf, (char*)e->topic);
+            F((char*)buf, (char*)e->topicInfo);
         }
 
         unsigned knowledgeCount = arraySize((char*)&((HighProcessData*)(HIGH))->knowledgeArray);
@@ -499,7 +499,7 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
         for (unsigned long long off = 0, n = knowledgeCount; n; off += 0x10, --n) {
             char* arr = (*(char**)&((HighProcessData*)HIGH)->knowledgeArray.data);
             BGSSaveGameBuffer_SaveFormID_39a80((char*)buf, *(unsigned*)(arr + off), 0);
-            ActorKnowledge_SaveGame(((Struct_1406f72c0_arr*)((char*)arr + off))->unk08, (char*)buf);
+            ActorKnowledge_SaveGame(((Struct_1406f72c0_arr*)((char*)arr + off))->knowledge, (char*)buf);
         }
 
         W((char*)buf, (*(char**)&((AIProcess*)self)->high), 4);
@@ -528,34 +528,34 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
         if (owner && Actor_ShouldSaveAnimationData((char*)owner)) {
             W((char*)buf, &kTrue, 1);
             SpinGuard guard;
-            BSAutoLock_BSSpinLock_ctor((void**)&guard.lock, (volatile unsigned long*)&((Struct_1406f72c0_MID*)MID)->unk1E8[0]);
-            if (((Struct_1406f72c0_MID*)MID)->unk1F0 && ((Struct_1406f72c0_MID*)MID)->unk1F8 != 0xffff) {
+            BSAutoLock_BSSpinLock_ctor((void**)&guard.lock, (volatile unsigned long*)&((Struct_1406f72c0_MID*)MID)->lock[0]);
+            if (((Struct_1406f72c0_MID*)MID)->weaponAnimationCallback && ((Struct_1406f72c0_MID*)MID)->requestedLeftHandEquipType != 0xffff) {
                 W((char*)buf, &kTrue, 1);
             } else {
                 W((char*)buf, &kFalse, 1);
-                dropRefObject((char**)&((Struct_1406f72c0_MID*)MID)->unk1F0);
+                dropRefObject((char**)&((Struct_1406f72c0_MID*)MID)->weaponAnimationCallback);
             }
             W((char*)buf, HIGH + 0x455, 1);
-            if ((*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor) && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->unk1B8))->unk60) {
+            if ((*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor) && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->subGraphHandles))->subGraphHandle) {
                 W((char*)buf, &kTrue, 1);
-                BGSSaveGameBuffer_SaveString((char*)buf, ((Struct_1406f72c0_unk430*)((*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor)))->unk28, 0);
+                BGSSaveGameBuffer_SaveString((char*)buf, ((Struct_1406f72c0_unk430*)((*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor)))->animEvent, 0);
                 W((char*)buf, (*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor) + 0x48, 4);
             } else {
                 W((char*)buf, &kFalse, 1);
                 dropRefObject((char**)&(*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor));
             }
-            if (((Struct_1406f72c0_MID*)MID)->unk230 && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->unk1B8))->unk80) {
+            if (((Struct_1406f72c0_MID*)MID)->instantInteractionCallback && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->subGraphHandles))->interactionHandle) {
                 W((char*)buf, &kTrue, 1);
-                BGSSaveGameBuffer_SaveString((char*)buf, ((Struct_1406f72c0_unk230*)(((Struct_1406f72c0_MID*)MID)->unk230))->unk18, 0);
+                BGSSaveGameBuffer_SaveString((char*)buf, ((Struct_1406f72c0_unk230*)(((Struct_1406f72c0_MID*)MID)->instantInteractionCallback))->animEvent, 0);
             } else {
                 W((char*)buf, &kFalse, 1);
             }
             LocalArray tmp;
             BSTArrayHeapAllocator_ctor(tmp.alloc);
             BSTArrayBase_ctor(tmp.base);
-            for (unsigned k = 3; k < ((Struct_1406f72c0_MID*)MID)->unk1C8; ++k) {
+            for (unsigned k = 3; k < ((Struct_1406f72c0_MID*)MID)->subGraphCount; ++k) {
                 unsigned long long off = (unsigned long long)k << 5;
-                char* slots = ((Struct_1406f72c0_MID*)MID)->unk1B8;
+                char* slots = ((Struct_1406f72c0_MID*)MID)->subGraphHandles;
                 BGSAnimationSystemUtils_SaveAnimationSet((char*)buf, *(char**)(off + slots), slots + 8 + off, 1);
             }
             W((char*)buf, HIGH + 0x3f8, 2);

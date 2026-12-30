@@ -35,9 +35,9 @@ namespace {
 // Struct_14153e620_RaceSexMenu_spFaceTintTexture_h: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14153e620_RaceSexMenu_spFaceTintTexture_h {
     unsigned char _pad_0[0x1BB0];
-    unsigned char unk1BB0[0x60];        // 1BB0
-    unsigned char unk1C10[0xC0];        // 1C10
-    unsigned char unk1CD0[0xC0];        // 1CD0
+    unsigned char firstHistory[0x60];        // 1BB0  src: GUESS (low)
+    unsigned char secondHistory[0xC0];        // 1C10  src: GUESS (low)
+    unsigned char thirdHistory[0xC0];        // 1CD0  src: GUESS (low)
     unsigned char unk1D90[0x8];         // 1D90
 };
 }
@@ -69,28 +69,28 @@ namespace {
 // Struct_14153e620_x190: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14153e620_x190 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char isEnabled;  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14153e620_RaceSexMenu_spFaceTintTexture_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14153e620_RaceSexMenu_spFaceTintTexture_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char shaderResourceView[0x30];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14153e620_RaceSexMenu_spFaceTintTexture_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14153e620_RaceSexMenu_spFaceTintTexture_el_b {
-    unsigned char unk00[0x30];  // 00
+    unsigned char shaderResourceView[0x30];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14153e620_RaceSexMenu_spFaceTintTexture_el_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14153e620_RaceSexMenu_spFaceTintTexture_el_c {
-    unsigned char unk00[0x30];  // 00
+    unsigned char shaderResourceView[0x30];  // 00  src: GUESS (medium)
 };
 }
 
@@ -110,7 +110,7 @@ struct Struct_BSSkyShaderProperty_unk0A8 {
 namespace {
 // Struct_14153e620_RaceSexMenu_spFaceTintTexture_el_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14153e620_RaceSexMenu_spFaceTintTexture_el_d {
-    unsigned char unk00[0x30];  // 00
+    unsigned char shaderResourceView[0x30];  // 00  src: GUESS (medium)
 };
 }
 
@@ -137,13 +137,13 @@ struct Struct_14153e620_DAT_143335600 {
     unsigned char unkAF0[0x20];  // +AF0
     unsigned char unkB10[0x50];  // +B10
     unsigned char unkB60[0x294];  // +B60
-    unsigned char unkDF4[0x12];  // +DF4
-    unsigned char unkE06;  // E06
+    unsigned char frameIndex[0x12];  // +DF4  src: GUESS (medium)
+    unsigned char isNeoMode;  // E06  src: GUESS (low)
     unsigned char _pad_E07[0xAD];
-    unsigned char unkEB4[0x8];          // EB4
-    unsigned char unkEBC[0x8];          // EBC
+    unsigned char dynamicScale[0x8];          // EB4  src: GUESS (medium)
+    unsigned char baseScale[0x8];          // EBC  src: GUESS (low)
     unsigned char _pad_EC4[0x4];
-    unsigned char unkEC8[0x8];  // EC8
+    unsigned char isScalingDisabled[0x8];  // EC8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14153e620_DAT_143335600) == 0xED0, "Struct_14153e620_DAT_143335600 layout");
 }
@@ -347,7 +347,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
     if (!pass->unk30)
         return startIdx;  // src: GUESS (low)
 
-    ((Struct_14153e620_x190*)(*(char**)&((ImageSpaceManager*)(*(char**)ImageSpaceManager_pInstance))->BSImagespaceShaderISCompositeVolumetricLighting))->unk18 = 1;
+    ((Struct_14153e620_x190*)(*(char**)&((ImageSpaceManager*)(*(char**)ImageSpaceManager_pInstance))->BSImagespaceShaderISCompositeVolumetricLighting))->isEnabled = 1;
     if (I32(g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword) != 0 || I32(g_BSGraphics_Renderer_ApplyState_int) != 3 || I32(g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword + 4) != 0) {
         U64(g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword) = 0;
         U32(g_BSGraphics_Renderer_ApplyState_int) = 3;
@@ -358,7 +358,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, -1, 3, 0);
     BSGraphics_Renderer_ApplyState(BSGraphics_gRenderer, 0);
 
-    uint32_t frame = U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkDF4[0]);  // src: GUESS (medium)
+    uint32_t frame = U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->frameIndex[0]);  // src: GUESS (medium)
     uint32_t cur = frame & 1;  // src: GUESS (medium)
     uint32_t prev = ~frame & 1;  // src: GUESS (medium)
     uint32_t rtA = cur + 0x5c;  // src: GUESS (medium)
@@ -389,11 +389,11 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
         memset(dcb.v, 0, sizeof(dcb.v));
         dcb.count = 4;
         dcb.one = 1;
-        uint32_t useOne = U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEC8[0]);  // src: GUESS (low)
-        float scaleX = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEB4[0]);  // src: GUESS (low)
-        float scaleY = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEB4[4]);  // src: GUESS (low)
-        float baseScaleX = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEBC[0]);  // src: GUESS (low)
-        float baseScaleY = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEBC[4]);  // src: GUESS (low)
+        uint32_t useOne = U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->isScalingDisabled[0]);  // src: GUESS (low)
+        float scaleX = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->dynamicScale[0]);  // src: GUESS (low)
+        float scaleY = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->dynamicScale[4]);  // src: GUESS (low)
+        float baseScaleX = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->baseScale[0]);  // src: GUESS (low)
+        float baseScaleY = F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->baseScale[4]);  // src: GUESS (low)
         dcb.extra[0] = useOne ? 1.0f : scaleX;
         dcb.extra[1] = useOne ? 1.0f : scaleY;
         dcb.extra[2] = useOne ? 1.0f : baseScaleX;
@@ -404,7 +404,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
             off = 0.0f;
             base0 = 1.0f;
         } else {
-            off = ((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkE06 ? F32((char*)&((Setting*)Setting_fDRClampOffsetNeo_Display)->data) : F32(fDRClampOffset_Display);
+            off = ((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->isNeoMode ? F32((char*)&((Setting*)Setting_fDRClampOffsetNeo_Display)->data) : F32(fDRClampOffset_Display);
             base0 = scaleX;
         }
         dcb.extra[4] = base0 - off;
@@ -421,9 +421,9 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
         BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 1);
         BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, &dcb, 0x130);
         long long x = ScaledDim(U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unk9F4[0]),
-                                U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEC8[0]) ? 1.0f : F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEB4[0]));  // src: GUESS (low)
+                                U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->isScalingDisabled[0]) ? 1.0f : F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->dynamicScale[0]));  // src: GUESS (low)
         long long y = ScaledDim(U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unk9F8[0]),
-                                U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEC8[0]) ? 1.0f : F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->unkEB4[4]));  // src: GUESS (low)
+                                U32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->isScalingDisabled[0]) ? 1.0f : F32((char*)&((Struct_14153e620_DAT_143335600*)BSGraphics_gRenderTargetManager)->dynamicScale[4]));  // src: GUESS (low)
         BSImagespaceShader* cs = pass->unk18;  // src: GUESS (medium)
         ((void (*)(char*, uint32_t, long long, uint32_t))(*(BSImagespaceShader_vtbl**)cs)->DispatchComputeShader)(
             (char*)cs, ((uint32_t)x * dcb.count + 0x3ff) >> 10, y, 1);
@@ -440,7 +440,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
         scb.invH = InvH(idx);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, rtA, 3, 1);
         SetPSTexture0(TargetSRV(idx));
-        SetPSTexture1(U64((char*)&((Struct_14153e620_RaceSexMenu_spFaceTintTexture_el*)((Struct_14153e620_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1BB0)[(u64)prev]));
+        SetPSTexture1(U64((char*)&((Struct_14153e620_RaceSexMenu_spFaceTintTexture_el*)((Struct_14153e620_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->firstHistory)[(u64)prev]));
         SetPSTexture2(U64(BSGraphics_gRenderer + 0xbc0));
         BSImagespaceShader_SetDownsampleConstants((char*)pass->unk08, &scb);
         SetSampler0(4, 1);
@@ -472,7 +472,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
     // rtB
     SetTarget(rtB);
     SetPSTexture0(U64(BSGraphics_gRenderer + 0x1b80));
-    SetPSTexture1(U64((char*)&((Struct_14153e620_RaceSexMenu_spFaceTintTexture_el_b*)((Struct_14153e620_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1C10)[(u64)prev]));
+    SetPSTexture1(U64((char*)&((Struct_14153e620_RaceSexMenu_spFaceTintTexture_el_b*)((Struct_14153e620_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->secondHistory)[(u64)prev]));
     SetPSTexture2(U64(BSGraphics_gRenderer + 0xbc0));
     memset(dcb.v, 0, sizeof(dcb.v));
     dcb.one = 1;
@@ -502,7 +502,7 @@ extern "C" int sub_14153e620(Struct_1415401b0* pass /* src: GUESS (medium) */, i
     // rtC
     SetTarget(rtC);
     SetPSTexture0(U64(BSGraphics_gRenderer + 0x1c70));
-    SetPSTexture1(U64((char*)&((Struct_14153e620_RaceSexMenu_spFaceTintTexture_el_c*)((Struct_14153e620_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->unk1CD0)[(u64)prev]));
+    SetPSTexture1(U64((char*)&((Struct_14153e620_RaceSexMenu_spFaceTintTexture_el_c*)((Struct_14153e620_RaceSexMenu_spFaceTintTexture_h*)BSGraphics_gRenderer)->thirdHistory)[(u64)prev]));
     SetPSTexture2(U64(BSGraphics_gRenderer + 0xbc0));
     memset(dcb.v, 0, sizeof(dcb.v));
     dcb.one = 1;

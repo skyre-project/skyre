@@ -16,9 +16,9 @@ namespace {
 // Struct_140d51380_self: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140d51380_self {
     unsigned char _pad_0[0x2648];
-    unsigned char unk2648;  // 2648
+    unsigned char hasTabList;  // 2648  src: GUESS (low)
     unsigned char _pad_2649[0x2F];
-    char* unk2678;                      // 2678
+    char* focusedHandle;                      // 2678  src: GUESS (low)
     unsigned short unk2680;             // 2680
 };
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d51380_ptr10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d51380_ptr10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d51380_ptr10) == 0xC, "Struct_140d51380_ptr10 layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140d51380_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d51380_unk38 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* textAllocator;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d51380_unk38) == 0x30, "Struct_140d51380_unk38 layout");
 }
@@ -69,7 +69,7 @@ struct Struct_140d51380_a1 {
     unsigned char unk9FC[0x30];         // 9FC  src: SHAPE (embedded object: address only)
     unsigned char unkA2C[0x30];         // A2C  src: SHAPE (embedded object: address only)
     unsigned char unkA5C[0x24];         // A5C  src: SHAPE (embedded object: address only)
-    unsigned char unkA80[0x8];          // A80  src: SHAPE (embedded object: address only)
+    unsigned char keyboardStates[0x8];          // A80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d51380_a1) == 0xA88, "Struct_140d51380_a1 layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140d51380_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d51380_unk28 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* refCountCollector;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d51380_unk28) == 0x20, "Struct_140d51380_unk28 layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140d51380_unk140: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d51380_unk140 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateInterface[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d51380_unk140) == 0x18, "Struct_140d51380_unk140 layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_140d51380_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d51380_p {
     unsigned char _pad_0[0xC8];
-    unsigned char unkC8;  // C8
+    unsigned char isCanceled;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d51380_p) == 0xC9, "Struct_140d51380_p layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_140d51380_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d51380_v16 {
     unsigned char _pad_0[0xC0];
-    char* unkC0;  // C0
+    char* nextUnload;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d51380_v16) == 0xC8, "Struct_140d51380_v16 layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_140d51380_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d51380_v35 {
     unsigned char _pad_0[0x10];
-    Struct_140d51380_v36* unk10;  // 10
+    Struct_140d51380_v36* emptyString;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d51380_v35) == 0x18, "Struct_140d51380_v35 layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_140d51380_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d51380_v36 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d51380_v36) == 0x14, "Struct_140d51380_v36 layout");
 }
@@ -153,7 +153,7 @@ namespace {
 // Struct_140d51380_v38: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d51380_v38 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* dataDef;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d51380_v38) == 0x20, "Struct_140d51380_v38 layout");
 }
@@ -164,7 +164,7 @@ struct Struct_140d51380_v7 {
     unsigned char _pad_0[0x8];
     Struct_140d51380_v7* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    Struct_140d51380_p* unk20;  // 20
+    Struct_140d51380_p* loadState;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d51380_v7) == 0x28, "Struct_140d51380_v7 layout");
 }
@@ -173,7 +173,7 @@ namespace {
 // Struct_140d51380_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d51380_v9 {
     unsigned char _pad_0[0x8];
-    Struct_140d51380_v9* unk08;  // 08
+    Struct_140d51380_v9* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d51380_v9) == 0x10, "Struct_140d51380_v9 layout");
 }
@@ -182,9 +182,9 @@ namespace {
 // Struct_140d51380_v32: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d51380_v32 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* refCountCollector;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* textAllocator;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d51380_v32) == 0x30, "Struct_140d51380_v32 layout");
 }
@@ -257,8 +257,8 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
     if (loadQueueMTHead) {
         do {
             ++index;
-            Struct_140d51380_p* p = loadQueueMTHead->unk20;
-            p->unkC8 = 1;
+            Struct_140d51380_p* p = loadQueueMTHead->loadState;
+            p->isCanceled = 1;
             loadQueueMTHead = loadQueueMTHead->next;
         } while (loadQueueMTHead);
 
@@ -267,7 +267,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
             do {
                 Struct_140d51380_v9* reloadedLoadQueueMTHead = (Struct_140d51380_v9*)self->pLoadQueueMTHead;
                 j = 0;
-                for (; reloadedLoadQueueMTHead; reloadedLoadQueueMTHead = reloadedLoadQueueMTHead->unk08) {
+                for (; reloadedLoadQueueMTHead; reloadedLoadQueueMTHead = reloadedLoadQueueMTHead->next) {
                     if ((*(bool (**)(void*))(*(char**)reloadedLoadQueueMTHead + 0x8))(reloadedLoadQueueMTHead))
                         ++j;
                 }
@@ -297,7 +297,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
         }
 
         Struct_140d51380_ptr10* ptr10 = (Struct_140d51380_ptr10*)((uintptr_t)k->unk10 & ~(uintptr_t)3);
-        if (_InterlockedExchangeAdd((volatile long*)&ptr10->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&ptr10->refCount, -1) == 1) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ptr10);
         }
 
@@ -315,8 +315,8 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
     if (object) {
         char* unkC0;
         do {
-            unkC0 = object->unkC0;
-            object->unkC0 = 0;
+            unkC0 = object->nextUnload;
+            object->nextUnload = 0;
             GRefCountNTSImpl_Release(object);
             object = (Struct_140d51380_v16*)unkC0;
         } while (unkC0);
@@ -357,15 +357,15 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
     if (self->FocusGroupsCnt > 0) {
         do {
             size_t playerOffset = (size_t)innerIndex * 0x50;
-            char* groupHandle = ((Struct_140d51380_self*)((char*)self + playerOffset))->unk2678;
+            char* groupHandle = ((Struct_140d51380_self*)((char*)self + playerOffset))->focusedHandle;
             if (groupHandle) {
                 if (--*(int32_t*)groupHandle <= 0) {
                     GFxCharacterHandle_dtor(groupHandle);
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, groupHandle);
                 }
             }
-            *(uint64_t*)&((Struct_140d51380_self*)((char*)self + playerOffset))->unk2678 = 0;
-            if (*(uint8_t*)&((Struct_140d51380_self*)((char*)self + playerOffset))->unk2648 & 1) {
+            *(uint64_t*)&((Struct_140d51380_self*)((char*)self + playerOffset))->focusedHandle = 0;
+            if (*(uint8_t*)&((Struct_140d51380_self*)((char*)self + playerOffset))->hasTabList & 1) {
                 Struct_140d5f1e0* focusGroupArray = (Struct_140d5f1e0*)((char*)self + playerOffset + 0x2650);
                 uint64_t unk08 = focusGroupArray->unk08;
                 if (unk08) {
@@ -390,7 +390,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
                     }
                 }
                 focusGroupArray->unk08 = 0;
-                *(uint8_t*)&((Struct_140d51380_self*)((char*)self + playerOffset))->unk2648 = 0;
+                *(uint8_t*)&((Struct_140d51380_self*)((char*)self + playerOffset))->hasTabList = 0;
             }
             ++innerIndex;
             *(uint16_t*)&((Struct_140d51380_self*)((char*)self + playerOffset))->unk2680 = 0;
@@ -401,12 +401,12 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
     Struct_140d51380* memoryContext = (Struct_140d51380*)(*(void**)&self->MemContext);
     Struct_140d51380_v31* movieHeap = (Struct_140d51380_v31*)(*(void**)&self->pHeap);
     Struct_140d51380_v32* unk38 = (Struct_140d51380_v32*)memoryContext->unk38;
-    if (unk38->unk28) {
-        GFxTextAllocator_PurgeUnreferencedEntries((char*)unk38->unk28, true);
-        GFxTextAllocator_PurgeUnreferenced(((Struct_140d51380_unk38*)memoryContext->unk38)->unk28, true);
+    if (unk38->textAllocator) {
+        GFxTextAllocator_PurgeUnreferencedEntries((char*)unk38->textAllocator, true);
+        GFxTextAllocator_PurgeUnreferenced(((Struct_140d51380_unk38*)memoryContext->unk38)->textAllocator, true);
         unk38 = (Struct_140d51380_v32*)memoryContext->unk38;
     }
-    GASRefCountCollector_ForceEmergencyCollect((char*)unk38->unk18);
+    GASRefCountCollector_ForceEmergencyCollect((char*)unk38->refCountCollector);
     memoryContext->unk48 = (*(void* (**)(void*))(*(char**)movieHeap + 0xA0))(movieHeap);
     (*(void (**)(void*, uint32_t))(*(char**)movieHeap + 0x30))(movieHeap, 0x20000);
     memoryContext->unk50 = movieHeap->unk60;
@@ -429,7 +429,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
     self->unkA64 &= 0xE0u;
 
     GASGlobalContext_PreClean((char*)(*(void**)&self->pGlobalContext), 1);
-    GASRefCountCollector_ForceCollect(((Struct_140d51380_unk28*)(*(void**)&self->MemContext))->unk18);
+    GASRefCountCollector_ForceCollect(((Struct_140d51380_unk28*)(*(void**)&self->MemContext))->refCountCollector);
     GASGlobalContext_Init(self->pGlobalContext, self);
 
     GMemoryHeap* v37_pre = (GMemoryHeap*)self->pHeap;
@@ -441,9 +441,9 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
         stickyTable->unk10 = 0;
         stickyTable->unk18 = 0;
         stickyTable->unk20 = 0;
-        Struct_140d51380_v36* unk10 = stickyMemory->unk10;
+        Struct_140d51380_v36* unk10 = stickyMemory->emptyString;
         stickyTable->unk28 = unk10;
-        ++unk10->unk10;
+        ++unk10->refCount;
         stickyTable->unk30 = 0;
     } else {
         stickyTable = nullptr;
@@ -455,7 +455,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
     if (raw350) {
         Struct_140d51380_v38* levelDefinition = (Struct_140d51380_v38*)*((char**)pdefImpl + 7);
         int id = 0x40000;
-        char* sprite = GFxSprite_ctor(raw350, levelDefinition->unk18, (long long)pdefImpl, self, nullptr, &id, false);
+        char* sprite = GFxSprite_ctor(raw350, levelDefinition->dataDef, (long long)pdefImpl, self, nullptr, &id, false);
         if (sprite) {
             if (self->pUserEventHandler) {
                 for (unsigned int n = 0; n < self->MouseCursorCount; ++n) {
@@ -483,7 +483,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
             GFxSprite_SetLevel(sprite, 0);
             GFxMovieRoot_SetLevelMovie((char*)self, 0, (int*)sprite);
 
-            char* unk10 = (char*)((Struct_140d51380_unk140*)(*(void**)&self->pStateBag))->unk10;
+            char* unk10 = (char*)((Struct_140d51380_unk140*)(*(void**)&self->pStateBag))->stateInterface;
             EventData16 restartEvent;
             restartEvent.ptr = self->pGlobalContext;
             restartEvent.flag = 8;
@@ -509,7 +509,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
 
             ((void (*)(void*, float, uint32_t))(*(const GFxMovieRoot_vtbl**)self)->vf25)(self, 0.0f, 0);
             self->Flags |= 0x400u;
-            GASRefCountCollector_ForceCollect(((Struct_140d51380_unk28*)(*(void**)&self->MemContext))->unk18);
+            GASRefCountCollector_ForceCollect(((Struct_140d51380_unk28*)(*(void**)&self->MemContext))->refCountCollector);
             GRefCountNTSImpl_Release(sprite);
 
             if (imeInterface)

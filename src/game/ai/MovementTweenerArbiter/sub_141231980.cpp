@@ -46,16 +46,16 @@ namespace {
 // Struct_141231980_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141231980_e {
     unsigned char _pad_0[0x4];
-    float unk04;  // +04
-    float unk08;  // +08
-    float unk0C;  // +0C
-    float unk10;  // +10
-    float unk14;  // +14
-    float unk18;  // +18
-    float unk1C;  // +1C
-    float unk20;  // +20
+    float rotXY;  // +04  src: GUESS (medium)
+    float rotXZ;  // +08  src: GUESS (medium)
+    float rotYX;  // +0C  src: GUESS (medium)
+    float rotYY;  // +10  src: GUESS (medium)
+    float rotYZ;  // +14  src: GUESS (medium)
+    float rotZX;  // +18  src: GUESS (medium)
+    float rotZY;  // +1C  src: GUESS (medium)
+    float rotZZ;  // +20  src: GUESS (medium)
     unsigned char _pad_24[0x14];
-    Struct_141231980_ch* unk38;  // 38
+    Struct_141231980_ch* agent;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141231980_e) == 0x40, "Struct_141231980_e layout");
 }
@@ -63,14 +63,14 @@ static_assert(sizeof(Struct_141231980_e) == 0x40, "Struct_141231980_e layout");
 namespace {
 // Struct_141231980_in: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141231980_in {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int pitch;                 // 00  src: GUESS (medium)
+    unsigned int roll;                 // 04  src: GUESS (medium)
     unsigned int yaw;                 // 08  src: GUESS (medium)
     unsigned int length;                 // 0C  src: GUESS (medium)
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    float unk1C;  // +1C
+    unsigned int pitchSpeed;                 // 10  src: GUESS (medium)
+    unsigned int rollSpeed;                 // 14  src: GUESS (medium)
+    unsigned int yawSpeed;                 // 18  src: GUESS (medium)
+    float deltaTime;  // +1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141231980_in) == 0x20, "Struct_141231980_in layout");
 }
@@ -78,13 +78,13 @@ static_assert(sizeof(Struct_141231980_in) == 0x20, "Struct_141231980_in layout")
 namespace {
 // Struct_141231980_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141231980_out {
-    float unk00;                        // 00
-    unsigned int unk04;                 // 04
+    float pitch;                        // 00  src: GUESS (medium)
+    unsigned int roll;                 // 04  src: GUESS (medium)
     float yaw;                        // 08  src: GUESS (low)
     float length;                        // 0C  src: GUESS (low)
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float pitchSpeed;                        // 10  src: GUESS (medium)
+    float rollSpeed;                        // 14  src: GUESS (medium)
+    float yawSpeed;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141231980_out) == 0x20, "Struct_141231980_out layout");
@@ -186,7 +186,7 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
         f.A54 = S2init;
         for (unsigned i = 0; i < self->agentsA.size; ++i) {
             Struct_141231980_e* e = ARRAY_ELEMENT(Struct_141231980_e, (*(void**)&self->agentsA), (unsigned long long)i);
-            Struct_141231980_ch* ch = e->unk38;
+            Struct_141231980_ch* ch = e->agent;
             if (!ch) continue;
             f.X[3] = 1.0f;
             f.X[4] = 0.0f;
@@ -207,8 +207,8 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
             float R0 = *(float*)&self->accumulatedInputTransform[0], R1 = *(float*)&self->accumulatedInputTransform[4], R2 = *(float*)&self->accumulatedInputTransform[8];
             float R3 = *(float*)&self->accumulatedInputTransform[12], R4 = *(float*)&self->accumulatedInputTransform[16], R5 = *(float*)&self->accumulatedInputTransform[20];
             float R6 = *(float*)&self->accumulatedInputTransform[24], R7 = *(float*)&self->accumulatedInputTransform[28], R8 = *(float*)&self->accumulatedInputTransform[32];
-            float E0 = F((char*)e, 0), E1 = *(float*)&e->unk04, E2 = *(float*)&e->unk08, E3 = *(float*)&e->unk0C, E4 = *(float*)&e->unk10, E5 = *(float*)&e->unk14;
-            float E6 = *(float*)&e->unk18, E7 = *(float*)&e->unk1C, E8 = *(float*)&e->unk20;
+            float E0 = F((char*)e, 0), E1 = *(float*)&e->rotXY, E2 = *(float*)&e->rotXZ, E3 = *(float*)&e->rotYX, E4 = *(float*)&e->rotYY, E5 = *(float*)&e->rotYZ;
+            float E6 = *(float*)&e->rotZX, E7 = *(float*)&e->rotZY, E8 = *(float*)&e->rotZZ;
             float P0 = (R0 * E0 + R3 * E1) + R6 * E2;
             float P1 = (R0 * E3 + R3 * E4) + R6 * E5;
             float P2 = (R3 * E7 + R0 * E6) + R6 * E8;
@@ -280,12 +280,12 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
             }
         }
         float* Rm = f.Rm;
-        float inv = 1.0f / *(float*)&in->unk1C;
+        float inv = 1.0f / *(float*)&in->deltaTime;
         self->stateLastFrameSpeedVector.z = W2 * inv;
         self->stateLastFrameSpeedVector.y = W1 * inv;
         self->stateLastFrameSpeedVector.x = W0 * inv;
-        self->stateLastFrameRotationSpeed = zA / *(float*)&in->unk1C;
-        float inv2 = 1.0f / *(float*)&in->unk1C;
+        self->stateLastFrameRotationSpeed = zA / *(float*)&in->deltaTime;
+        float inv2 = 1.0f / *(float*)&in->deltaTime;
         float N0 = ((W1 * Rm[3] + W0 * Rm[0]) + W2 * Rm[6]) * inv2;
         float N1 = ((W1 * Rm[4] + W0 * Rm[1]) + W2 * Rm[7]) * inv2;
         float N2 = ((W1 * Rm[5] + W0 * Rm[2]) + W2 * rotCorner) * inv2;
@@ -294,10 +294,10 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
         float U2 = inv2 * zA;
 
         float Vx, Vy, Vz;
-        if (fabsm(F((char*)in, 0) - gf(NiPoint3_ZERO)) >= tiny || fabsm(*(float*)&in->unk04 - gf(g_HighProcessData_ctor_float)) >= tiny ||
+        if (fabsm(F((char*)in, 0) - gf(NiPoint3_ZERO)) >= tiny || fabsm(*(float*)&in->roll - gf(g_HighProcessData_ctor_float)) >= tiny ||
             fabsm(*(float*)&in->yaw - gf(g_HighProcessData_ctor_float_2)) >= tiny) {
             float* Mx = f.X;
-            MovementUtils_ComputeRotationFromEulerAngles(*(float*)&in->yaw, F((char*)in, 0), *(float*)&in->unk04, Mx);
+            MovementUtils_ComputeRotationFromEulerAngles(*(float*)&in->yaw, F((char*)in, 0), *(float*)&in->roll, Mx);
             const float unitYx = 0.0f, c1c = 1.0f, c20 = 0.0f;  // DAT_1420d4a18 / 1c / 20 (NiPoint3 unit Y)
             float s = *(float*)&in->length;
             Vx = ((Mx[0] * unitYx + Mx[1] * c1c) + Mx[2] * c20) * s;
@@ -321,8 +321,8 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
             f.H[2] = H2;
             float m = (H1 * H1 + H0 * H0) + H2 * H2;
             if (!(m > tiny)) {
-                ((unsigned*)out)[0] = in->unk00;
-                out->unk04 = in->unk04;
+                ((unsigned*)out)[0] = in->pitch;
+                out->roll = in->roll;
                 *(unsigned int*)&out->yaw = in->yaw;
                 *(unsigned int*)&out->length = 0;
             } else {
@@ -347,21 +347,21 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
                     a = pi;
                 }
                 if (h2 > 0.0f) a = -a;
-                out->unk00 = a;
-                out->unk00 = wrapPi(a);
+                out->pitch = a;
+                out->pitch = wrapPi(a);
                 out->length = len;
-                out->unk04 = 0;
+                out->roll = 0;
             }
         }
-        out->unk10 = U0 + *(float*)&in->unk10;
-        out->unk14 = U1 + *(float*)&in->unk14;
-        out->unk18 = U2 + *(float*)&in->unk18;
+        out->pitchSpeed = U0 + *(float*)&in->pitchSpeed;
+        out->rollSpeed = U1 + *(float*)&in->rollSpeed;
+        out->yawSpeed = U2 + *(float*)&in->yawSpeed;
         f.Z[12] = 1.0f;
         {
-            float s = *(float*)&in->unk1C;
-            float rx = s * *(float*)&in->unk10;
-            float ry = s * *(float*)&in->unk14;
-            float rz = s * *(float*)&in->unk18;
+            float s = *(float*)&in->deltaTime;
+            float rx = s * *(float*)&in->pitchSpeed;
+            float ry = s * *(float*)&in->rollSpeed;
+            float rz = s * *(float*)&in->yawSpeed;
             f.Z[9] = Vx * s;
             f.Z[10] = Vy * s;
             f.Z[11] = Vz * s;
@@ -379,11 +379,11 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
         }
     } else {
         *(unsigned int*)&out->length = in->length;
-        ((unsigned*)out)[0] = in->unk00;
-        out->unk04 = in->unk04;
+        ((unsigned*)out)[0] = in->pitch;
+        out->roll = in->roll;
         *(unsigned int*)&out->yaw = in->yaw;
-        *(unsigned int*)&out->unk10 = in->unk10;
-        *(unsigned int*)&out->unk14 = in->unk14;
-        *(unsigned int*)&out->unk18 = in->unk18;
+        *(unsigned int*)&out->pitchSpeed = in->pitchSpeed;
+        *(unsigned int*)&out->rollSpeed = in->rollSpeed;
+        *(unsigned int*)&out->yawSpeed = in->yawSpeed;
     }
 }

@@ -14,7 +14,7 @@ struct Struct_140e7b150_out_2 {
     unsigned char unk09;                // 09
     unsigned char unk0A;                // 0A
     unsigned char unk0B;                // 0B
-    unsigned char unk0C;                // 0C
+    unsigned char isConnected;                // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_140e7b150_out_2) == 0x10, "Struct_140e7b150_out_2 layout");
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140e7b150_out) == 0x20, "Struct_140e7b150_out layout
 namespace {
 // Struct_140e7b150_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e7b150_rec {
-    unsigned char unk00;                // 00
+    unsigned char isActive;                // 00  src: GUESS (low)
     unsigned char unk01;                // 01
     unsigned char _pad_2[0x12A];
     int unk12C;                         // 12C
@@ -44,7 +44,7 @@ struct Struct_140e7b150_rec {
     unsigned char unk134;               // 134
     unsigned char unk135;               // 135
     unsigned char _pad_136[0x12];
-    unsigned long long unk148;  // 148
+    unsigned long long latestReport;  // 148  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e7b150_rec) == 0x150, "Struct_140e7b150_rec layout");
 }
@@ -76,7 +76,7 @@ extern "C" int sub_140e7b150(unsigned int handle /* src: GUESS (medium) */, void
         out->unk08 = 0;
         out->unk10 = 0;
         out->unk18 = 0;
-        if (rec->unk00 && rec->unk148) {
+        if (rec->isActive && rec->latestReport) {
             ((Struct_140e7b150_out_2*)out)->unk00 = (float)rec->unk12C / kFloat_100;
             ((Struct_140e7b150_out_2*)out)->unk04 = rec->unk130;
             ((Struct_140e7b150_out_2*)out)->unk06 = rec->unk132;
@@ -84,11 +84,11 @@ extern "C" int sub_140e7b150(unsigned int handle /* src: GUESS (medium) */, void
             ((Struct_140e7b150_out_2*)out)->unk09 = rec->unk135;
             ((Struct_140e7b150_out_2*)out)->unk0A = 0;
             ((Struct_140e7b150_out_2*)out)->unk0B = rec->unk01;
-            ((Struct_140e7b150_out_2*)out)->unk0C = 1;
+            ((Struct_140e7b150_out_2*)out)->isConnected = 1;
             libpadGiantUnlock();
             return 0;
         } else {
-            ((Struct_140e7b150_out_2*)out)->unk0C = 0;
+            ((Struct_140e7b150_out_2*)out)->isConnected = 0;
             ((Struct_140e7b150_out_2*)out)->unk0B = rec->unk01;
             libpadGiantUnlock();
             return 0;

@@ -20,7 +20,7 @@ namespace {
 // Struct_1408d42a0_unk158_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408d42a0_unk158_b {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* combatController;  // 20  src: GUESS (medium)
 };
 }
 
@@ -28,14 +28,14 @@ namespace {
 // Struct_1408d42a0_newObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408d42a0_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1408d42a0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d42a0_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d42a0_unk158) == 0x28, "Struct_1408d42a0_unk158 layout");
 }
@@ -43,8 +43,8 @@ namespace {
 // Struct_1408d42a0_tlsBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d42a0_tlsBlock {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
-    char* unk158;                       // 158
+    unsigned char contextSlot[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* behaviorContext;                       // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d42a0_tlsBlock) == 0x160, "Struct_1408d42a0_tlsBlock layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1408d42a0_unk_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d42a0_unk_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d42a0_unk_tls6a0) == 0x160, "Struct_1408d42a0_unk_tls6a0 layout");
 }
@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_1408d42a0_slotPtr_unk00) == 0x98, "Struct_1408d42a0_
 namespace {
 // Struct_1408d42a0_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d42a0_slotPtr {
-    Struct_1408d42a0_slotPtr_unk00* unk00;  // 00
+    Struct_1408d42a0_slotPtr_unk00* coverLocation;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d42a0_slotPtr) == 0x8, "Struct_1408d42a0_slotPtr layout");
 }
@@ -79,15 +79,15 @@ namespace {
 // Struct_1408d42a0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d42a0_target {
     unsigned char _pad_0[0x4C];
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
+    float directionX;                        // 4C  src: GUESS (medium)
+    float directionY;                        // 50  src: GUESS (medium)
+    float directionZ;                        // 54  src: GUESS (medium)
     unsigned char _pad_58[0x20];
-    float unk78;                        // 78
-    float unk7C;                        // 7C
-    float unk80;                        // 80
+    float positionX;                        // 78  src: GUESS (medium)
+    float positionY;                        // 7C  src: GUESS (medium)
+    float positionZ;                        // 80  src: GUESS (medium)
     unsigned char _pad_84[0x10];
-    unsigned int unk94;  // 94
+    unsigned int flags;  // 94  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d42a0_target) == 0x98, "Struct_1408d42a0_target layout");
 }
@@ -184,7 +184,7 @@ void CombatBehaviorWaitBehindCover::Enter() {
     SKD_FN(1408d42a0);
     CombatBehaviorWaitBehindCover* outRef /* src: GUESS (low) */ = this;
     Struct_1408d42a0_tlsBlock* tlsBlock = (Struct_1408d42a0_tlsBlock*)unk_tls6a0;  // src: GUESS (medium)
-    Struct_14087fad0* aiState = (Struct_14087fad0*)((Struct_1408d42a0_unk158*)tlsBlock->unk158)->unk20;  // src: GUESS (low)
+    Struct_14087fad0* aiState = (Struct_14087fad0*)((Struct_1408d42a0_unk158*)tlsBlock->behaviorContext)->combatController;  // src: GUESS (low)
     HandlePair hp;  // src: GUESS (medium)
     if (aiState->unkC8) {
         hp.ptr = (char*)aiState->unkD0;
@@ -205,36 +205,36 @@ void CombatBehaviorWaitBehindCover::Enter() {
 
     Struct_1408d42a0_slotPtr* slotPtr;  // src: GUESS (medium)
     {
-        ArraySlice slice = *(ArraySlice*)tlsBlock->unk128;  // src: GUESS (medium)
+        ArraySlice slice = *(ArraySlice*)tlsBlock->contextSlot;  // src: GUESS (medium)
         if (slice.data)
             slotPtr = (Struct_1408d42a0_slotPtr*)(*slice.data + slice.offset);
         else
             slotPtr = nullptr;
     }
 
-    Struct_1408d42a0_target* target = (Struct_1408d42a0_target*)slotPtr->unk00;  // src: GUESS (low)
-    if ((unsigned char)(target->unk94 >> 2) & 1) {
+    Struct_1408d42a0_target* target = (Struct_1408d42a0_target*)slotPtr->coverLocation;  // src: GUESS (low)
+    if ((unsigned char)(target->flags >> 2) & 1) {
         float pos[4];  // src: GUESS (medium)
-        pos[0] = target->unk78;
-        pos[1] = target->unk7C;
-        pos[2] = target->unk80;
+        pos[0] = target->positionX;
+        pos[1] = target->positionY;
+        pos[2] = target->positionZ;
         char* subObj = (char*)&static_cast<ActorState&>(*ptr);  // src: GUESS (low)
         pos[2] += ((IMovementState*)subObj)->DoGetLookingHeight();  // class: GUESS (confidence: medium) (read, not recorded)
 
-        Struct_1408d42a0_target* cur = (Struct_1408d42a0_target*)slotPtr->unk00;  // src: GUESS (medium)
+        Struct_1408d42a0_target* cur = (Struct_1408d42a0_target*)slotPtr->coverLocation;  // src: GUESS (medium)
         float scale = fCombatCoverWaitLookOffsetDistance;  // src: GUESS (low)
-        float dz = scale * cur->unk54;  // src: GUESS (low)
-        float dy = scale * cur->unk50;  // src: GUESS (low)
-        float dx = scale * cur->unk4C;  // src: GUESS (low)
+        float dz = scale * cur->directionZ;  // src: GUESS (low)
+        float dy = scale * cur->directionY;  // src: GUESS (low)
+        float dx = scale * cur->directionX;  // src: GUESS (low)
         pos[0] -= dx;
         pos[1] -= dy;
         pos[2] -= dz;
 
-        char* newObj = (char*)new AllocObj(((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_unk_tls6a0*)unk_tls6a0)->unk158))->unk20, 3);  // src: GUESS (medium)
+        char* newObj = (char*)new AllocObj(((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_unk_tls6a0*)unk_tls6a0)->behaviorContext))->combatController, 3);  // src: GUESS (medium)
         NiRefObject* oldObj = (NiRefObject*)outRef->aimController;  // src: GUESS (medium)
         if (((char*)oldObj) != newObj) {
             if (newObj)
-                _InterlockedIncrement((volatile long*)&((Struct_1408d42a0_newObj*)newObj)->unk08[0]);
+                _InterlockedIncrement((volatile long*)&((Struct_1408d42a0_newObj*)newObj)->refCount[0]);
             outRef->aimController = newObj;
             if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
                 oldObj->DeleteThis();
@@ -242,7 +242,7 @@ void CombatBehaviorWaitBehindCover::Enter() {
 
         CombatAimController_SetAim(outRef->aimController, pos);
 
-        CombatPathT* newRef = CombatPathUtilities_CreatePath_eca50((char*)ptr, &slotPtr->unk00->unk6C, kFloat_Neg1_copy2, 1);  // src: GUESS (medium)
+        CombatPathT* newRef = CombatPathUtilities_CreatePath_eca50((char*)ptr, &slotPtr->coverLocation->unk6C, kFloat_Neg1_copy2, 1);  // src: GUESS (medium)
         NiRefObject* oldRef = (NiRefObject*)outRef->path;  // src: GUESS (medium)
         if (((char*)oldRef) != (char*)newRef) {
             if (newRef)
@@ -258,8 +258,8 @@ void CombatBehaviorWaitBehindCover::Enter() {
     float f = sub_1408f2220(ptr);  // src: GUESS (low)
     outRef->waitTimer.startTime = AITimer_fTimer;
     outRef->waitTimer.targetTime = f;
-    if (*(char*)&slotPtr->unk00->unk94 & 1) {
-        CombatController_ForceStance(*(char**)&((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_unk_tls6a0*)unk_tls6a0)->unk158))->unk20, 1);
+    if (*(char*)&slotPtr->coverLocation->unk94 & 1) {
+        CombatController_ForceStance(*(char**)&((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_unk_tls6a0*)unk_tls6a0)->behaviorContext))->combatController, 1);
     }
 }
 

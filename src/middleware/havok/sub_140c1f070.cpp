@@ -19,8 +19,8 @@ namespace {
 // Struct_140c1f070_p_b: the fields this code uses; src: SHAPE (83 accesses, class not known)
 struct Struct_140c1f070_p_b {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char isEnabled;                // 02  src: GUESS (low)
+    unsigned char axisIndex;                // 03  src: GUESS (low)
     unsigned char unk04;                // 04
     unsigned char unk05;                // 05
     short unk06;                        // 06
@@ -32,14 +32,14 @@ struct Struct_140c1f070_p_b {
     signed char unk0D;                  // 0D
     signed char unk0E;                  // 0E
     signed char unk0F;                  // 0F
-    unsigned short unk10;               // 10
+    unsigned short localRotation;               // 10  src: GUESS (low)
     unsigned short unk12;               // 12
     unsigned char _pad_14[0xC];
     unsigned char unk20[0x10];          // 20
     float unk30;                        // 30
     float unk34;                        // 34
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x8];  // 40
+    unsigned char motors[0x8];  // 40  src: GUESS (low)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_140c1f070_child_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c1f070_child_h {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char contactPoints[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -55,13 +55,13 @@ namespace {
 // Struct_140c1f070_w_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140c1f070_w_b {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
+    unsigned short contactCount;               // 04  src: GUESS (medium)
+    unsigned short contactCapacity;               // 06  src: GUESS (low)
     unsigned char _pad_8[0x2];
-    unsigned char unk0A;  // 0A
+    unsigned char propertyStride;  // 0A  src: GUESS (medium)
     unsigned char _pad_B[0x5];
     unsigned char unk10[0x8];  // +10
-    void* unk18;  // 18
+    void* childAtom;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x2C];
     unsigned char unk4C[0x8];  // 4C
 };
@@ -70,7 +70,7 @@ struct Struct_140c1f070_w_b {
 namespace {
 // Struct_140c1f070_child_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c1f070_child_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char contactPoint[0x20];  // 00  src: GUESS (low)
 };
 }
 
@@ -78,7 +78,7 @@ namespace {
 // Struct_140c1f070_p_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c1f070_p_h {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40
+    unsigned char motors[0x8];  // 40  src: GUESS (medium)
 };
 }
 
@@ -86,9 +86,9 @@ namespace {
 // Struct_140c1f070_a0: the fields this code uses; src: SHAPE (88 accesses, class not known)
 struct Struct_140c1f070_a0 {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
-    unsigned char unk04;                // 04
+    unsigned char isEnabled;                // 02  src: GUESS (low)
+    unsigned char axisIndex;                // 03  src: GUESS (low)
+    unsigned char minLimit;                // 04  src: GUESS (low)
     unsigned char unk05;                // 05
     short unk06;                        // 06
     unsigned char _pad_8[0x1];
@@ -102,7 +102,7 @@ struct Struct_140c1f070_a0 {
     unsigned short unk10;               // 10
     unsigned short unk12;               // 12
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* childAtom;                        // 18  src: GUESS (low)
     unsigned char unk20[0x10];          // 20
     float unk30;                        // 30
     float unk34;                        // 34
@@ -115,7 +115,7 @@ namespace {
 // Struct_140c1f070_rt_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c1f070_rt_b {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float previousAngle;  // 04  src: GUESS (medium)
 };
 }
 
@@ -123,9 +123,9 @@ namespace {
 // Struct_140c1f070_h: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c1f070_h {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
-    void* unk08;                        // 08
+    unsigned short bodyOffsetA;               // 04  src: GUESS (low)
+    unsigned short bodyOffsetB;               // 06  src: GUESS (low)
+    void* runtime;                        // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140c1f070_h) == 0x18, "Struct_140c1f070_h layout");
@@ -137,7 +137,7 @@ struct Struct_140c1f070_p {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* childAtom;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c1f070_p) == 0x20, "Struct_140c1f070_p layout");
 }
@@ -146,7 +146,7 @@ namespace {
 // Struct_140c1f070_rt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c1f070_rt {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float previousAngle;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c1f070_rt) == 0x8, "Struct_140c1f070_rt layout");
 }
@@ -155,7 +155,7 @@ namespace {
 // Struct_140c1f070_w: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c1f070_w {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* childAtom;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c1f070_w) == 0x20, "Struct_140c1f070_w layout");
 }
@@ -481,9 +481,9 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
         Struct_140c1f070_h* h = (Struct_140c1f070_h*)*out;
         *(float*)h = *(float*)h + kEps;
         *(uint16_t*)h = 0x801;
-        h->unk04 = ctx.d88;
-        h->unk06 = ctx.d8c;
-        h->unk08 = ctx.rt;
+        h->bodyOffsetA = ctx.d88;
+        h->bodyOffsetB = ctx.d8c;
+        h->runtime = ctx.rt;
         h->unk10 = ctx.q70;
         *out = (uint8_t*)h + 0x20;
     }
@@ -725,12 +725,12 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
                 __m128 an = AtOff(A, Tb(1 + i));
                 __m128 bb = B[(int)i];
                 axis = A[(int)i];
-                f70 = *(const float*)&((Struct_140c1f070_a0*)p)->unk04;
+                f70 = *(const float*)&((Struct_140c1f070_a0*)p)->minLimit;
                 f74 = *(const float*)&((Struct_140c1f070_p*)p)->unk08;
                 float y = Hsum3(_mm_mul_ps(bn, an));
                 float x = Hsum3(_mm_mul_ps(Cr(bn, bb), an));
                 angle = hkMath_Atan2Approximation(y, x);
-                float ref = *(const float*)&((Struct_140c1f070_rt*)ctx.rt)->unk04 * -1.0f;
+                float ref = *(const float*)&((Struct_140c1f070_rt*)ctx.rt)->previousAngle * -1.0f;
                 if (ref - angle > kPi) {
                     do
                         angle = angle + kTwoPi;
@@ -808,7 +808,7 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
                     float* mem = (float*)(ctx.rt + mo);
                     float m = *mem;
                     float d = angle - m;
-                    float nt = -*(const float*)&((Struct_140c1f070_rt*)ctx.rt)->unk04;
+                    float nt = -*(const float*)&((Struct_140c1f070_rt*)ctx.rt)->previousAngle;
                     float h = m * 0.0500000007f;
                     float e = nt - d;
                     float t = ctx.f0c * 0.5f;
@@ -872,7 +872,7 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
                 float angle = hkMath_Atan2Approximation(y, x);
                 int16_t ro = I16(p, 8);
                 if (ro) {
-                    float ref = ((Struct_140c1f070_rt_b*)((char*)ctx.rt + ro))->unk04 * -1.0f;
+                    float ref = ((Struct_140c1f070_rt_b*)((char*)ctx.rt + ro))->previousAngle * -1.0f;
                     if (ref - angle > kPi) {
                         do
                             angle = angle + kTwoPi;
@@ -905,11 +905,11 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
                 EmitNop(out, 3);
             } else {
                 __m128 M[4];
-                hkMatrix3f_setMulMat3Mat3(M, ctx.trB, (const __m128*)&((Struct_140c1f070_p_b*)p)->unk10);
+                hkMatrix3f_setMulMat3Mat3(M, ctx.trB, (const __m128*)&((Struct_140c1f070_p_b*)p)->localRotation);
                 static const int kI0[3] = {0, 1, 2};
                 static const int kI1[3] = {1, 0, 0};
                 for (int k = 0; k < 3; ++k) {
-                    void* motor = *ARRAY_ELEMENT(void*, ((Struct_140c1f070_p_h*)p)->unk40, k);
+                    void* motor = *ARRAY_ELEMENT(void*, ((Struct_140c1f070_p_h*)p)->motors, k);
                     if (motor) {
                         int i0 = kI0[k];
                         int i1 = kI1[k];
@@ -1233,7 +1233,7 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
             unsigned subSize = U16(p, 0x12);
             const uint8_t* w = p;
             do
-                w = *(const uint8_t**)&((Struct_140c1f070_w_b*)w)->unk18;
+                w = *(const uint8_t**)&((Struct_140c1f070_w_b*)w)->childAtom;
             while (U16(w, 0) >= 0x1a);
             int64_t count = U16(w, 4);
             int stride = U8(w, 0xa);
@@ -1246,7 +1246,7 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
                 dst += stride;
                 src += 8;
             }
-            uint8_t* child = (uint8_t*)((Struct_140c1f070_p*)p)->unk18;
+            uint8_t* child = (uint8_t*)((Struct_140c1f070_p*)p)->childAtom;
             if (U16(child, 0) == 0x19)
                 hkSimpleContactConstraintDataBuildJacobian(child, &sub, 1, out);
             else
@@ -1261,7 +1261,7 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
             unsigned subSize = U16(p, 0x12);
             __m128 sA = V(p, 0x30);
             __m128 sB = V(p, 0x40);
-            uint8_t* child = (uint8_t*)((Struct_140c1f070_p*)p)->unk18;
+            uint8_t* child = (uint8_t*)((Struct_140c1f070_p*)p)->childAtom;
             Body bodyA = *ctx.bodyA;
             Body bodyB = *ctx.bodyB;
             sub.bodyA = &bodyA;
@@ -1285,10 +1285,10 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
             unsigned subSize = U16(p, 0x12);
             Struct_140c1f070_w* w = (Struct_140c1f070_w*)p;
             do
-                w = (Struct_140c1f070_w*)*(uint8_t**)&w->unk18;
+                w = (Struct_140c1f070_w*)*(uint8_t**)&w->childAtom;
             while (U16((uint8_t*)w, 0) >= 0x1a);
             sub_140c251b0((uint8_t*)w + 0x10);
-            uint8_t* child = (uint8_t*)((Struct_140c1f070_p*)p)->unk18;
+            uint8_t* child = (uint8_t*)((Struct_140c1f070_p*)p)->childAtom;
             if (U16(child, 0) == 0x19)
                 hkSimpleContactConstraintDataBuildJacobian(child, &sub, 1, out);
             else
@@ -1301,13 +1301,13 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
             __m128 dv = V(p, 0x30);
             Ctx sub;
             memcpy(&sub, &ctx, sizeof(sub));
-            uint8_t* child = (uint8_t*)((Struct_140c1f070_p*)p)->unk18;
+            uint8_t* child = (uint8_t*)((Struct_140c1f070_p*)p)->childAtom;
             *out -= 0x20;
             Struct_140c1f070_h* h = (Struct_140c1f070_h*)*out;
             Stamp((uint8_t*)h, 1);
-            h->unk04 = ctx.d88;
-            h->unk06 = ctx.d8c;
-            h->unk08 = (char*)&((Struct_140c1f070_child_el*)((Struct_140c1f070_child_h*)child)->unk30)[(uint64_t)U16(child, 6)];
+            h->bodyOffsetA = ctx.d88;
+            h->bodyOffsetB = ctx.d8c;
+            h->runtime = (char*)&((Struct_140c1f070_child_el*)((Struct_140c1f070_child_h*)child)->contactPoints)[(uint64_t)U16(child, 6)];
             h->unk10 = ctx.q70;
             ((uint8_t*)h)[1] = U8(child, 0xa);
             *out = (uint8_t*)h + 0x20;
@@ -1357,7 +1357,7 @@ extern "C" void sub_140c1f070(uint8_t* atoms, int size, const void* ctxIn, uint8
             Ctx sub;
             memcpy(&sub, &ctx, sizeof(sub));
             unsigned subSize = U16(p, 0x12);
-            uint8_t* child = (uint8_t*)((Struct_140c1f070_p*)p)->unk18;
+            uint8_t* child = (uint8_t*)((Struct_140c1f070_p*)p)->childAtom;
             __m128 offA, offB;
             hkVector4_setRotatedDir(&offA, ctx.trA, (const __m128*)(p + 0x30));
             hkVector4_setRotatedDir(&offB, ctx.trB, (const __m128*)(p + 0x40));

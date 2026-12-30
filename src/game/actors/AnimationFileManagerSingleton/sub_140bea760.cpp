@@ -4,7 +4,7 @@ namespace {
 // Struct_140bea760_entry: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140bea760_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long request;  // 08  src: GUESS (medium)
 };
 }
 
@@ -12,7 +12,7 @@ namespace {
 // Struct_140bea760_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bea760_unk00 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long request;  // 08  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140bea760_holeEntry: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140bea760_holeEntry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long request;  // 08  src: GUESS (medium)
 };
 }
 // sub_140bea760: scans the 16-byte-element array at a1 (count +0x10); for each entry whose pointer (+8) is non-null and
@@ -79,7 +79,7 @@ extern "C" unsigned char sub_140bea760(Struct_140bea760_entries* entries /* src:
     do {
         base = entries->unk00;
         offset = 0x10LL * idx;
-        object = ((Struct_140bea760_unk00*)((char*)entries->unk00 + offset))->unk08;
+        object = ((Struct_140bea760_unk00*)((char*)entries->unk00 + offset))->request;
         if (!object || !BSAnimationSetRequest_IsCompleted((char*)object)) {
             endIdx = entries->unk10;
             goto LABEL_27;
@@ -129,14 +129,14 @@ extern "C" unsigned char sub_140bea760(Struct_140bea760_entries* entries /* src:
                         goto LABEL_19;
                     if (!childEntry) {
                         holeEntry[0] = 0;
-                        ((Struct_140bea760_holeEntry*)holeEntry)->unk08 = 0;
+                        ((Struct_140bea760_holeEntry*)holeEntry)->request = 0;
                     LABEL_19:
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();
                         goto LABEL_20;
                     }
                     *(long long*)holeEntry = *(long long*)childEntry;
-                    ((Struct_140bea760_entry*)holeEntry)->unk08 = ((Struct_140bea760_entry*)childEntry)->unk08;
+                    ((Struct_140bea760_entry*)holeEntry)->request = ((Struct_140bea760_entry*)childEntry)->request;
                 }
             }
         LABEL_20:

@@ -9,7 +9,7 @@ namespace {
 // Struct_140de30f0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de30f0_self_2 {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char quality[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de30f0_self_2) == 0x80, "Struct_140de30f0_self_2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140de30f0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de30f0_v10 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140de30f0_v10) == 0x18, "Struct_140de30f0_v10 layout");
@@ -37,7 +37,7 @@ namespace {
 // Struct_140de30f0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de30f0_a3 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140de30f0_a3) == 0x18, "Struct_140de30f0_a3 layout");
@@ -53,15 +53,15 @@ struct Struct_140de30f0_self {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x38];
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-    unsigned int unk78;                 // 78
+    unsigned int Filter_Blur_Mode;                 // 70  src: GUESS (low) (field of GASBitmapFilterObject)
+    unsigned int Filter_Blur_BlurX;                 // 74  src: GUESS (low) (field of GASBitmapFilterObject)
+    unsigned int Filter_Blur_BlurY;                 // 78  src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_7C[0x8];
-    unsigned int unk84;  // 84
+    unsigned int Filter_Blur_Offset_y;  // 84  src: GUESS (low) (field of GASBitmapFilterObject)
     unsigned char _pad_88[0x8];
-    unsigned int unk90;                 // 90
-    unsigned char unk94[0x74];          // 94  src: SHAPE (embedded object: address only)
-    void* unk108;                       // 108
+    unsigned int Filter_Blur_Strength;                 // 90  src: GUESS (low) (field of GASBitmapFilterObject)
+    unsigned char Filter_Blur_cxform[0x74];          // 94  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASBitmapFilterObject)
+    void* prototypeBase;                       // 108  src: GUESS (medium)
     unsigned long long unk110;          // 110
     unsigned long long unk118;          // 118
     unsigned char unk120;               // 120
@@ -100,13 +100,13 @@ extern "C" char* sub_140de30f0(Struct_140de30f0_self* self, long long* stringCon
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
     self->__vftable = GASBitmapFilterObject_vftable;
     self->objectInterfaceVtable = GASBitmapFilterObject_vftable_GASObjectInterface;
-    self->unk70 = 0;
-    self->unk74 = 0x40A00000;
-    self->unk78 = 0x40A00000;
-    *(unsigned long long*)((Struct_140de30f0_self_2*)self)->unk7C = 1;
-    self->unk84 = 0;
-    self->unk90 = 0x3F800000;
-    GRenderer_Cxform_ctor((char*)&self->unk94);
+    self->Filter_Blur_Mode = 0;
+    self->Filter_Blur_BlurX = 0x40A00000;
+    self->Filter_Blur_BlurY = 0x40A00000;
+    *(unsigned long long*)((Struct_140de30f0_self_2*)self)->quality = 1;
+    self->Filter_Blur_Offset_y = 0;
+    self->Filter_Blur_Strength = 0x3F800000;
+    GRenderer_Cxform_ctor((char*)&self->Filter_Blur_cxform);
     if (self->pProto == 0) {
         Struct_140de30f0_v8* unk20 = (Struct_140de30f0_v8*)self->objectInterfaceVtable;
         long long constructorName = *stringContext + 0x280;
@@ -116,12 +116,12 @@ extern "C" char* sub_140de30f0(Struct_140de30f0_self* self, long long* stringCon
         GASValue_dtor(buffer);
     }
     if (prototype)
-        prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
+        prototype->refCount = (prototype->refCount + 1) & 0x8FFFFFFF;
     Struct_140de30f0_v10* unk30 = (Struct_140de30f0_v10*)self->pProto;
     if (unk30) {
-        unsigned unk10 = unk30->unk10;
+        unsigned unk10 = unk30->refCount;
         if ((unk10 & 0x3FFFFFF) != 0) {
-            unk30->unk10 = unk10 - 1;
+            unk30->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
         }
     }
@@ -135,12 +135,12 @@ extern "C" char* sub_140de30f0(Struct_140de30f0_self* self, long long* stringCon
     self->unk140 = 0;
     self->__vftable = GASPrototype_GASBevelFilterObject_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASBevelFilterObject_GASEnvironment_vftable_20;
-    self->unk108 = GASPrototype_GASBevelFilterObject_GASEnvironment_vftable_108;
-    GASObject_SetConstMemberRaw((char*)&self->unk108, (char*)self, (long long**)stringContext, constructor);
+    self->prototypeBase = GASPrototype_GASBevelFilterObject_GASEnvironment_vftable_108;
+    GASObject_SetConstMemberRaw((char*)&self->prototypeBase, (char*)self, (long long**)stringContext, constructor);
     flags = 0;
     self->__vftable = DAT_141a3ac90;
     self->objectInterfaceVtable = DAT_141a3acd8;
-    self->unk108 = DAT_141a3ad80;
-    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk108, (long long)self, stringContext, (long long*)DAT_141a3aa88, (unsigned long long)&flags);
+    self->prototypeBase = DAT_141a3ad80;
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->prototypeBase, (long long)self, stringContext, (long long*)DAT_141a3aa88, (unsigned long long)&flags);
     return (char*)self;
 }

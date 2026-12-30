@@ -9,7 +9,7 @@ namespace {
 // Struct_14098fcc0_pSaveLoadManager: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14098fcc0_pSaveLoadManager {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_14098fcc0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098fcc0_mgr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14098fcc0_mgr) == 0x18, "Struct_14098fcc0_mgr layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_14098fcc0_mgrEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098fcc0_mgrEnd {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14098fcc0_mgrEnd) == 0x18, "Struct_14098fcc0_mgrEnd layout");
@@ -37,7 +37,7 @@ namespace {
 // Struct_14098fcc0_mgrNext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098fcc0_mgrNext {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14098fcc0_mgrNext) == 0x18, "Struct_14098fcc0_mgrNext layout");
@@ -47,16 +47,16 @@ namespace {
 // Struct_14098fcc0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14098fcc0_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    void* listInterface;                        // 30  src: GUESS (medium)
+    unsigned int listType;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    void* unk40;  // 40
+    void* listHandle;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
     unsigned int index;                 // 50  src: GUESS (low)
-    int unk54;                          // 54
-    unsigned long long unk58;           // 58
+    int indexOffset;                          // 54  src: GUESS (medium)
+    unsigned long long lastBatchTime;           // 58  src: GUESS (medium)
     unsigned char _pad_60[0x1];
-    unsigned char unk61;  // 61
+    unsigned char isPopulating;  // 61  src: GUESS (medium)
     unsigned char _pad_62[0x6];
 };
 static_assert(sizeof(Struct_14098fcc0_a1) == 0x68, "Struct_14098fcc0_a1 layout");
@@ -145,29 +145,29 @@ struct FormattedBuf {
 }  // namespace
 
 extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* state /* src: GUESS (medium) */, void** menu /* src: GUESS (medium) */, bool checkPanel /* src: GUESS (medium) */) {
-    if (!state->unk61)
+    if (!state->isPopulating)
         return;
-    if ((state->unk38 & 0x8F) != 7)
+    if ((state->listType & 0x8F) != 7)
         return;
-    if (state->unk58 != 0 &&
-        (uint64_t)GetTickCount() - state->unk58 <= 0x3E8)
+    if (state->lastBatchTime != 0 &&
+        (uint64_t)GetTickCount() - state->lastBatchTime <= 0x3E8)
         return;
 
     Struct_14098fcc0_mgr* mgr = (Struct_14098fcc0_mgr*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
     uint32_t idx = state->index;
-    if (idx < mgr->unk10) {
+    if (idx < mgr->count) {
         do {
             BGSSaveLoadFileEntry* item = nullptr;
-            if (idx < *(uint32_t*)&((Struct_14098fcc0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->unk10) {
-                uint32_t count = *(uint32_t*)&((Struct_14098fcc0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->unk10;
+            if (idx < *(uint32_t*)&((Struct_14098fcc0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->count) {
+                uint32_t count = *(uint32_t*)&((Struct_14098fcc0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->count;
                 char** data = *(char***)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
                 item = (BGSSaveLoadFileEntry*)data[count - idx - 1];
             }
 
             GFxValue elem;
             GFxValue val;
-            if (GFxValue_ObjectInterface_GetElement((void**)state->unk30, state->unk40,
-                                                    (int)state->index + state->unk54, &elem)) {
+            if (GFxValue_ObjectInterface_GetElement((void**)state->listInterface, state->listHandle,
+                                                    (int)state->index + state->indexOffset, &elem)) {
                 if (sub_1406148c0(item)) {
                     val.SetString(sAutosaveAbbrev);
                 } else if (sub_140614880(item)) {
@@ -216,21 +216,21 @@ extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* state /* src: GUESS (medium) 
             ++state->index;
             Struct_14098fcc0_mgrNext* mgrNext = (Struct_14098fcc0_mgrNext*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
             idx = state->index;
-            if (idx >= mgrNext->unk10)
+            if (idx >= mgrNext->count)
                 break;
         } while (true);
     }
 
-    if (*(uint32_t*)&((Struct_14098fcc0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->unk10 == 0) {
+    if (*(uint32_t*)&((Struct_14098fcc0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->count == 0) {
         state->index = 0;
-        state->unk58 = 0;
+        state->lastBatchTime = 0;
     }
 
-    if (state->index == *(uint32_t*)&((Struct_14098fcc0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->unk10) {
-        state->unk61 = 0;
+    if (state->index == *(uint32_t*)&((Struct_14098fcc0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->count) {
+        state->isPopulating = 0;
     }
 
-    if (checkPanel && state->unk58 == 0) {
+    if (checkPanel && state->lastBatchTime == 0) {
         GFxValue panel;
         void* view = *menu;
         (*(void (**)(void*, GFxValue*, const char*))(*(char**)view + 0x88))(
@@ -240,12 +240,12 @@ extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* state /* src: GUESS (medium) 
             panel.GetMember("isSaving", &isSaving);
             if ((uint8_t)(isSaving.Type & 0x8F) == 2 && isSaving.BValue != 0) {
                 ++state->index;
-                ++*(uint32_t*)&state->unk54;
+                ++*(uint32_t*)&state->indexOffset;
             }
         }
     }
 
     Struct_14098fcc0_mgrEnd* mgrEnd = (Struct_14098fcc0_mgrEnd*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
-    SendSaveLoadBatchCompleteEvent(menu, state->unk58 == 0, state->index, mgrEnd->unk10);
-    state->unk58 = GetTickCount();
+    SendSaveLoadBatchCompleteEvent(menu, state->lastBatchTime == 0, state->index, mgrEnd->count);
+    state->lastBatchTime = GetTickCount();
 }

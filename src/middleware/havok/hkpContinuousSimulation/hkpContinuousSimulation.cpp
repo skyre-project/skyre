@@ -15,7 +15,7 @@ namespace {
 // Struct_1410d63d0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d63d0_a2 {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* island;  // 130  src: GUESS (low)
 };
 }
 
@@ -23,8 +23,8 @@ namespace {
 // Struct_1410d63d0_disp: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410d63d0_disp {
     unsigned char _pad_0[0x2760];
-    unsigned int unk2760;               // 2760
-    unsigned char unk2764;              // 2764
+    unsigned int createPredictiveAgents;               // 2760  src: GUESS (medium)
+    unsigned char useSimpleToi;              // 2764  src: GUESS (medium)
 };
 }
 
@@ -32,9 +32,9 @@ namespace {
 // Struct_1410d63d0_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d63d0_a4 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int createPredictiveAgents;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x44];
-    long long unk70;  // 70
+    long long collisionQualityInfo;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d63d0_a4) == 0x78, "Struct_1410d63d0_a4 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1410d63d0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d63d0_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufferFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d63d0_DAT_1420bce08) == 0x28, "Struct_1410d63d0_DAT_1420bce08 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1410d63d0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d63d0_base {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int createPredictiveAgents;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d63d0_base) == 0x14, "Struct_1410d63d0_base layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_1410d63d0_col: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d63d0_col {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d63d0_col) == 0x21, "Struct_1410d63d0_col layout");
 }
@@ -78,10 +78,10 @@ static_assert(sizeof(Struct_1410d63d0_world) == 0x6C, "Struct_1410d63d0_world la
 namespace {
 // Struct_1410d63d0_curTimer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d63d0_curTimer {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d63d0_curTimer) == 0x18, "Struct_1410d63d0_curTimer layout");
 }
@@ -89,10 +89,10 @@ static_assert(sizeof(Struct_1410d63d0_curTimer) == 0x18, "Struct_1410d63d0_curTi
 namespace {
 // Struct_1410d63d0_curTimerEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d63d0_curTimerEnd {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d63d0_curTimerEnd) == 0x18, "Struct_1410d63d0_curTimerEnd layout");
 }
@@ -101,10 +101,10 @@ namespace {
 // Struct_1410d63d0_entity: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d63d0_entity {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0xDC];          // 20  src: SHAPE (embedded object: address only)
-    unsigned short unkFC;               // FC
+    unsigned char collidable[0xDC];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short storageIndex;               // FC  src: GUESS (medium)
     unsigned char _pad_FE[0x3E];
-    unsigned int unk13C;  // 13C
+    unsigned int uid;  // 13C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d63d0_entity) == 0x140, "Struct_1410d63d0_entity layout");
 }
@@ -113,9 +113,9 @@ namespace {
 // Struct_1410d63d0_otherEntity: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d63d0_otherEntity {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short storageIndex;  // FC  src: GUESS (medium)
     unsigned char _pad_FE[0x32];
-    char* unk130;  // 130
+    char* island;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d63d0_otherEntity) == 0x138, "Struct_1410d63d0_otherEntity layout");
 }
@@ -240,7 +240,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
     SKD_FN(1410d63d0);
     Map* table = (Map*)a5__p;
     int64_t count = entityCount;
-    Struct_1410d63d0_world* world = (Struct_1410d63d0_world*)((Struct_1410d63d0_a2*)(*entities))->unk130;
+    Struct_1410d63d0_world* world = (Struct_1410d63d0_world*)((Struct_1410d63d0_a2*)(*entities))->island;
     uint32_t numBytes = world->numBytes;
     char* bitfield;
     if (numBytes) {
@@ -269,41 +269,41 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
     hkpAgentNnEntry* tlsTimer = (hkpAgentNnEntry*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d63d0_curTimer* curTimer = (Struct_1410d63d0_curTimer*)(void*)tlsTimer->contactMgr;
     if ((uint64_t)curTimer < (unsigned long long)(void*)tlsTimer->collidable[0]) {
-        curTimer->unk00 = (void*)str_TtNarrowPhaseTOI;
+        curTimer->timerName = (void*)str_TtNarrowPhaseTOI;
         uint64_t tsc = __rdtsc();
         curTimer->tsc = (uint32_t)tsc;
-        *(unsigned long long*)(void**)&tlsTimer->contactMgr = (uint64_t)&curTimer->unk10;
+        *(unsigned long long*)(void**)&tlsTimer->contactMgr = (uint64_t)&curTimer->nextRecord;
     }
 
     float threshold = kFloat_3p40282e38;
 
     for (int64_t i = 0; i < count; ++i) {
         Struct_1410d63d0_entity* entity = (Struct_1410d63d0_entity*)entities[i];
-        bitfield[entity->unkFC] = 1;
+        bitfield[entity->storageIndex] = 1;
 
         Arr16 arr;
         arr.data = nullptr;
         arr.size = 0;
         arr.capacityAndFlags = 0x80000000u;
-        hkpLinkedCollidable_getCollisionEntriesSorted((char*)&entity->unk20, &arr);
+        hkpLinkedCollidable_getCollisionEntriesSorted((char*)&entity->collidable, &arr);
 
         for (int32_t j = 0; j < arr.size; ++j) {
             AgentEntry* entry = &arr.data[j];
             Struct_1410d63d0_col* col = (Struct_1410d63d0_col*)entry->collidable;
-            Struct_1410d63d0_otherEntity* otherEntity = (Struct_1410d63d0_otherEntity*)((char*)col + (int8_t)col->unk20);
-            if (otherEntity->unk130 == (char*)world &&
-                bitfield[otherEntity->unkFC] != 0) {
+            Struct_1410d63d0_otherEntity* otherEntity = (Struct_1410d63d0_otherEntity*)((char*)col + (int8_t)col->ownerOffset);
+            if (otherEntity->island == (char*)world &&
+                bitfield[otherEntity->storageIndex] != 0) {
                 continue;
             }
 
             hkpAgentNnEntry* agent = (hkpAgentNnEntry*)entry->agentData;
             char* disp = *(char**)&this->world->collisionDispatcher;
             int64_t offset = (int64_t)(int8_t)agent->collisionQualityIndex << 6;
-            if (*(uint32_t*)&((Struct_1410d63d0_disp*)((char*)disp + offset))->unk2760 == 0 ||
-                *(uint8_t*)&((Struct_1410d63d0_disp*)((char*)disp + offset))->unk2764 != 0) {
-                if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, entity->unk13C, 0)) {
+            if (*(uint32_t*)&((Struct_1410d63d0_disp*)((char*)disp + offset))->createPredictiveAgents == 0 ||
+                *(uint8_t*)&((Struct_1410d63d0_disp*)((char*)disp + offset))->useSimpleToi != 0) {
+                if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, entity->uid, 0)) {
                     hkReferencedObject_AddReference((char*)entity);
-                    hkMapBase_insert_a6a60(table, &hkContainerHeapAllocator_s_alloc, entity->unk13C, (uintptr_t)entity);
+                    hkMapBase_insert_a6a60(table, &hkContainerHeapAllocator_s_alloc, entity->uid, (uintptr_t)entity);
                 }
                 continue;
             }
@@ -312,15 +312,15 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
             ctx.ptr0 = ctx.buf;
             ctx.unk30F0 = 0;
             Struct_1410d63d0_base* base = (Struct_1410d63d0_base*)(*(int64_t*)input + 0x2750 + ((int64_t)(int8_t)agent->collisionQualityIndex << 6));
-            *(int64_t*)&((Struct_1410d63d0_a4*)input)->unk70 = (int64_t)base;
-            *(uint32_t*)&((Struct_1410d63d0_a4*)input)->unk28 = base->unk10;
+            *(int64_t*)&((Struct_1410d63d0_a4*)input)->collisionQualityInfo = (int64_t)base;
+            *(uint32_t*)&((Struct_1410d63d0_a4*)input)->createPredictiveAgents = base->createPredictiveAgents;
 
             hkAgentNnMachine_ProcessAgent((__m128*)agent, input, (__int64)&ctx);
 
             if (hkOutOfMemoryState == 1) {
                 arr.size = 0;
                 if ((int32_t)arr.capacityAndFlags >= 0) {
-                    (*(void (**)(void*, void*, uint32_t))((char*)((Struct_1410d63d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20))(
+                    (*(void (**)(void*, void*, uint32_t))((char*)((Struct_1410d63d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree))(
                         &hkContainerHeapAllocator_s_alloc, arr.data, (arr.capacityAndFlags & 0x3FFFFFFFu) << 4);
                 }
                 goto done;
@@ -338,7 +338,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
 
         arr.size = 0;
         if ((int32_t)arr.capacityAndFlags >= 0) {
-            (*(void (**)(void*, void*, uint32_t))((char*)((Struct_1410d63d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20))(
+            (*(void (**)(void*, void*, uint32_t))((char*)((Struct_1410d63d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree))(
                 &hkContainerHeapAllocator_s_alloc, arr.data, (arr.capacityAndFlags & 0x3FFFFFFFu) << 4);
         }
         arr.data = nullptr;
@@ -349,10 +349,10 @@ done:
     hkpAgentNnEntry* tlsTimerEnd = (hkpAgentNnEntry*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d63d0_curTimerEnd* curTimerEnd = (Struct_1410d63d0_curTimerEnd*)(void*)tlsTimerEnd->contactMgr;
     if ((uint64_t)curTimerEnd < (unsigned long long)(void*)tlsTimerEnd->collidable[0]) {
-        curTimerEnd->unk00 = (void*)str_Et;
+        curTimerEnd->timerName = (void*)str_Et;
         uint64_t tsc = __rdtsc();
         curTimerEnd->tsc = (uint32_t)tsc;
-        *(unsigned long long*)(void**)&tlsTimerEnd->contactMgr = (uint64_t)&curTimerEnd->unk10;
+        *(unsigned long long*)(void**)&tlsTimerEnd->contactMgr = (uint64_t)&curTimerEnd->nextRecord;
     }
 
     int32_t alignedRelease = (numBytes + 0x7F) & ~0x7F;
@@ -367,7 +367,7 @@ done:
     }
 
     if (capFlags >= 0) {
-        (*(void (**)(void*, void*, uint32_t))((char*)((Struct_1410d63d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20))(
+        (*(void (**)(void*, void*, uint32_t))((char*)((Struct_1410d63d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree))(
             &hkContainerHeapAllocator_s_alloc, bitfield, (uint32_t)(capFlags & 0x3FFFFFFF));
     }
 }

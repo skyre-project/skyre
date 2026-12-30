@@ -25,10 +25,10 @@ struct Struct_140b81280_unk10 {
 namespace {
 // Struct_140b81280_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b81280_v23 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b81280_v23) == 0x18, "Struct_140b81280_v23 layout");
 }
@@ -36,10 +36,10 @@ static_assert(sizeof(Struct_140b81280_v23) == 0x18, "Struct_140b81280_v23 layout
 namespace {
 // Struct_140b81280_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b81280_v3 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b81280_v3) == 0x18, "Struct_140b81280_v3 layout");
 }
@@ -49,15 +49,15 @@ namespace {
 struct Struct_140b81280_a1 {
     unsigned char _pad_0[0x8];
     int unk08;                          // 08
-    unsigned char unk0C;                // 0C
+    unsigned char isSortingEnabled;                // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
-    void* unk10;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* collisions;                        // 10  src: GUESS (medium)
+    int collisionCount;                          // 18  src: GUESS (medium)
+    int collisionCapacity;                          // 1C  src: GUESS (medium)
+    void* addedCollisions;                        // 20  src: GUESS (medium)
+    int addedCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char removedCollisions[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b81280_a1) == 0x38, "Struct_140b81280_a1 layout");
 }
@@ -68,7 +68,7 @@ struct Struct_140b81280_result {
     unsigned char _pad_0[0x8];
     void* monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b81280_result) == 0x20, "Struct_140b81280_result layout");
 }
@@ -77,9 +77,9 @@ namespace {
 // Struct_140b81280_value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b81280_value {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b81280_value) == 0x20, "Struct_140b81280_value layout");
 }
@@ -103,53 +103,53 @@ extern "C" void hkpEndOfStepCallbackUtil_mergeSortedCollisions(char* a, char* b)
 extern "C" void* sub_140b81280(Struct_140b81280_a1* self) {
     unsigned char less = 0;  // HARMLESS: empty comparator by value (retail reads its never-written rcx home slot [rsp+40h])
     Struct_140b81280_value* value = (Struct_140b81280_value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b81280_v3* unk08 = (Struct_140b81280_v3*)value->unk08;
-    if ((char*)unk08 < (char*)value->unk18) {
-        unk08->unk00 = str_TtEndOfStepCbs;
+    Struct_140b81280_v3* unk08 = (Struct_140b81280_v3*)value->current;
+    if ((char*)unk08 < (char*)value->end) {
+        unk08->name = str_TtEndOfStepCbs;
         unsigned long long t = __rdtsc();
-        unk08->unk08 = t;
-        value->unk08 = &unk08->unk10;
+        unk08->timestamp = t;
+        value->current = &unk08->next;
     }
-    hkpEndOfStepCallbackUtil_cancelAddedAndRemoved((char*)&self->unk30, (char*)&self->unk20, value);
-    sub_140b81660((char*)&self->unk30, (char*)&self->unk10);
-    if (self->unk0C) {
-        int unk28 = self->unk28;
+    hkpEndOfStepCallbackUtil_cancelAddedAndRemoved((char*)&self->removedCollisions, (char*)&self->addedCollisions, value);
+    sub_140b81660((char*)&self->removedCollisions, (char*)&self->collisions);
+    if (self->isSortingEnabled) {
+        int unk28 = self->addedCount;
         if (unk28 > 1)
-            hkAlgorithm_quickSortRecursive_814a0(self->unk20, 0, unk28 - 1, less);
-        hkpEndOfStepCallbackUtil_mergeSortedCollisions((char*)&self->unk20, (char*)&self->unk10);
+            hkAlgorithm_quickSortRecursive_814a0(self->addedCollisions, 0, unk28 - 1, less);
+        hkpEndOfStepCallbackUtil_mergeSortedCollisions((char*)&self->addedCollisions, (char*)&self->collisions);
     } else {
-        int unk28 = self->unk28;
-        long long unk18 = self->unk18;
-        int capacity = self->unk1C & 0x3FFFFFFF;
+        int unk28 = self->addedCount;
+        long long unk18 = self->collisionCount;
+        int capacity = self->collisionCapacity & 0x3FFFFFFF;
         int wantCount = (int)unk18 + unk28;
         if (capacity < (int)unk18 + unk28) {
             int doubledCapacity = 2 * capacity;
             if (wantCount < doubledCapacity)
                 wantCount = doubledCapacity;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk10, wantCount, 0x18);
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->collisions, wantCount, 0x18);
         }
-        char* unk10 = (char*)self->unk10;
-        self->unk18 += unk28;
+        char* unk10 = (char*)self->collisions;
+        self->collisionCount += unk28;
         int index = 0;
         char* cursor = (char*)&((Struct_140b81280_unk10_el*)unk10)[unk18];
-        if (self->unk28 > 0) {
+        if (self->addedCount > 0) {
             long long offset = 0;
             do {
-                char* unk20 = (char*)self->unk20;
+                char* unk20 = (char*)self->addedCollisions;
                 offset += 0x20;
                 ++index;
                 cursor += 0x18;
                 _mm_storeu_si128((__m128i*)(cursor - 0x18), _mm_loadu_si128((const __m128i*)(unk20 + offset - 0x20)));
                 *(long long*)(cursor - 8) = *(long long*)(unk20 + offset - 0x10);
-            } while (index < self->unk28);
+            } while (index < self->addedCount);
         }
-        self->unk28 = 0;
+        self->addedCount = 0;
     }
-    long long remaining = self->unk18;
+    long long remaining = self->collisionCount;
     if (remaining > 0) {
         long long srcOff = 0;
         do {
-            char* unk10 = (char*)self->unk10;
+            char* unk10 = (char*)self->collisions;
             void* mgr = *(void**)(unk10 + srcOff);
             void* constraintData = (*(void* (**)(void*))(*(char**)mgr + 0x80))(mgr);
             if (sub_140b63a80((char*)constraintData)[0x32] & 0xC)
@@ -162,11 +162,11 @@ extern "C" void* sub_140b81280(Struct_140b81280_a1* self) {
     Struct_140b81280_result* result = (Struct_140b81280_result*)TlsGetValue(hkMonitorStream_m_instance);
     void* ret = result;
     Struct_140b81280_v23* monitorEntry = (Struct_140b81280_v23*)result->monitorEntry;
-    if ((char*)monitorEntry < (char*)result->unk18) {
-        monitorEntry->unk00 = str_Et;
+    if ((char*)monitorEntry < (char*)result->end) {
+        monitorEntry->name = str_Et;
         unsigned long long t2 = __rdtsc();
-        monitorEntry->unk08 = t2;
-        result->monitorEntry = &monitorEntry->unk10;
+        monitorEntry->timestamp = t2;
+        result->monitorEntry = &monitorEntry->next;
         ret = (void*)t2;
     }
     return ret;

@@ -13,7 +13,7 @@ namespace {
 // Struct_140ad5030_x50: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140ad5030_x50 {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;  // 40
+    unsigned long long characterData;  // 40  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140ad5030_unk50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad5030_unk50 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* characterData;  // 40  src: GUESS (medium)
 };
 }
 
@@ -29,8 +29,8 @@ namespace {
 // Struct_140ad5030_x40: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140ad5030_x40 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30
-    unsigned char unk40[0x8];           // 40
+    unsigned char modelUpAxis[0x10];          // 30  src: GUESS (medium)
+    unsigned char fallbackNormalAxis[0x8];           // 40  src: GUESS (low)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_140ad5030_v106: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad5030_v106 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char end[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad5030_v106) == 0x88, "Struct_140ad5030_v106 layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140ad5030_v110: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad5030_v110 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char end[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad5030_v110) == 0x88, "Struct_140ad5030_v110 layout");
 }
@@ -56,12 +56,12 @@ namespace {
 // Struct_140ad5030_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad5030_v16 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x4];  // +20
-    unsigned char unk24[0xC];  // +24
-    unsigned int unk30;                 // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
+    unsigned char raycastDistanceUp[0x4];  // +20  src: GUESS (medium)
+    unsigned char raycastDistanceDown[0xC];  // +24  src: GUESS (medium)
+    unsigned int collisionFilterInfo;                 // 30  src: GUESS (medium)
+    float maxSideTiltAngle;                        // 34  src: GUESS (low)
+    float maxForwardTiltAngle;                        // 38  src: GUESS (low)
+    float lateralRayOffset;                        // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad5030_v16) == 0x40, "Struct_140ad5030_v16 layout");
 }
@@ -160,7 +160,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
     __m128 zero = _mm_setzero_ps();
     Struct_140ad5030* character = (Struct_140ad5030*)(*owner);
     int64_t legCounter = numLegs;
-    __m128* footIkInfo = *(__m128**)&((Struct_140ad5030_unk50*)character->unk50)->unk40;
+    __m128* footIkInfo = *(__m128**)&((Struct_140ad5030_unk50*)character->unk50)->characterData;
     __m128 forwardAxis = footIkInfo[5];
     Struct_140ad5030_v16* raycastInfo = (Struct_140ad5030_v16*)footIkInfo[8].m128_u64[1];
 
@@ -200,7 +200,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
         normalValue = planeNormal;
     } else {
         __m128 q = *pelvisRotation;
-        __m128 upLocal = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->unk40))->unk40[0];
+        __m128 upLocal = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->characterData))->fallbackNormalAxis[0];
         normalValue = quat_rotate(upLocal, q);
         planeNormal = normalValue;
     }
@@ -209,7 +209,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
     float slopeCosine = vec3_dot(forwardWorld, alignedUp);
     if (slopeCosine < kFootIkMinSlopeCosine || slopeCosine > kFootIkMaxSlopeCosine) {
         __m128 reloadedRotation = *pelvisRotation;
-        __m128 reloadedUp = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->unk40))->unk30[0];
+        __m128 reloadedUp = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->characterData))->modelUpAxis[0];
         __m128 product = _mm_mul_ps(reloadedRotation, reloadedUp);
         __m128 sum = _mm_add_ss(_mm_shuffle_ps(product, product, 0x55), product);
         __m128 dot = _mm_add_ss(_mm_shuffle_ps(product, product, 0xAA), sum);
@@ -229,24 +229,24 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
         _mm_mul_ps(_mm_shuffle_ps(alignedUp, alignedUp, 0xD2), forwardYzx));
     __m128 sideDir = vec3_norm(sideFromUp, zeroVector, three, half);
     __m128* alignedOwnerBlock = hkbContext_getWorldUpWS(owner);
-    float f3c = raycastInfo->unk3C;
+    float f3c = raycastInfo->lateralRayOffset;
     __m128 lateral = vec3_cross(sideDir, *alignedOwnerBlock);
 
     if (f3c != 0.0f) {
         __m128* r1 = hkbContext_getWorldUpWS(owner);
-        __m128 s20 = _mm_load_ss((float*)&raycastInfo->unk20[0]);
+        __m128 s20 = _mm_load_ss((float*)&raycastInfo->raycastDistanceUp[0]);
         __m128 product = _mm_mul_ps(_mm_shuffle_ps(s20, s20, 0), *r1);
 
         __m128* r2 = hkbContext_getWorldUpWS(owner);
-        __m128 s24 = _mm_xor_ps(_mm_load_ss((float*)&raycastInfo->unk24[0]), kMask_AllS_copy3);
+        __m128 s24 = _mm_xor_ps(_mm_load_ss((float*)&raycastInfo->raycastDistanceDown[0]), kMask_AllS_copy3);
         __m128 downOffset = _mm_mul_ps(_mm_shuffle_ps(s24, s24, 0), *r2);
 
-        __m128 s3c = _mm_load_ss(&raycastInfo->unk3C);
+        __m128 s3c = _mm_load_ss(&raycastInfo->lateralRayOffset);
         __m128 forwardOffset = _mm_mul_ps(_mm_shuffle_ps(s3c, s3c, 0), lateral);
 
         hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         Struct_140ad5030_v106* current = (Struct_140ad5030_v106*)lifo1->stack.cur;
-        uint8_t* next1 = (uint8_t*)&current->unk80;
+        uint8_t* next1 = (uint8_t*)&current->end;
         if (lifo1->stack.slabSize < 0x80 || next1 > (uint8_t*)lifo1->stack.end) {
             current = (Struct_140ad5030_v106*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, 0x80);
         } else {
@@ -255,7 +255,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
 
         hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         Struct_140ad5030_v110* reloadedCurrent = (Struct_140ad5030_v110*)lifo2->stack.cur;
-        uint8_t* next2 = (uint8_t*)&reloadedCurrent->unk80;
+        uint8_t* next2 = (uint8_t*)&reloadedCurrent->end;
         if (lifo2->stack.slabSize < 0x80 || next2 > (uint8_t*)lifo2->stack.end) {
             reloadedCurrent = (Struct_140ad5030_v110*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo2, 0x80);
         } else {
@@ -291,7 +291,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
                 &slopeCosine,
                 &rayStart,
                 &sideAxis,
-                savedRaycastInfo->unk30,
+                savedRaycastInfo->collisionFilterInfo,
                 &pelvisTransform,
                 &hitInfo);
             bool isSet = (*hitRes != 0);
@@ -320,19 +320,19 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
             }
             __m128 toeToHeel = _mm_sub_ps(heelPoint, toePoint);
             __m128 tmp = vec3_norm(toeToHeel, zeroVector, three, half);
-            hkbFootIkDriver_computeAxis(raycastInfo->unk38, &lateral, &tmp);
+            hkbFootIkDriver_computeAxis(raycastInfo->maxForwardTiltAngle, &lateral, &tmp);
             forwardWorld = tmp;
         }
 
         hkMemoryRouter* lifo3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        if (lifo3->stack.slabSize < 0x80 || (uint8_t*)&reloadedCurrent->unk80 != (uint8_t*)lifo3->stack.cur || (uint8_t*)lifo3->stack.firstNonLifoEnd == (uint8_t*)reloadedCurrent) {
+        if (lifo3->stack.slabSize < 0x80 || (uint8_t*)&reloadedCurrent->end != (uint8_t*)lifo3->stack.cur || (uint8_t*)lifo3->stack.firstNonLifoEnd == (uint8_t*)reloadedCurrent) {
             hkLifoAllocator_slowBlockFree((Lifo*)lifo3, reloadedCurrent, 0x80);
         } else {
             lifo3->stack.cur = reloadedCurrent;
         }
 
         hkMemoryRouter* lifo4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        if (lifo4->stack.slabSize < 0x80 || (uint8_t*)&current->unk80 != (uint8_t*)lifo4->stack.cur || (uint8_t*)lifo4->stack.firstNonLifoEnd == (uint8_t*)current) {
+        if (lifo4->stack.slabSize < 0x80 || (uint8_t*)&current->end != (uint8_t*)lifo4->stack.cur || (uint8_t*)lifo4->stack.firstNonLifoEnd == (uint8_t*)current) {
             hkLifoAllocator_slowBlockFree((Lifo*)lifo4, current, 0x80);
         } else {
             lifo4->stack.cur = current;
@@ -353,7 +353,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
         slopeCosine = vec3_dot(slopeDirection, normalValue);
         if (slopeCosine < kFootIkMinSlopeCosine || slopeCosine > kFootIkMaxSlopeCosine) {
             __m128 reloadedRotation = *pelvisRotation;
-            __m128 reloadedUp = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->unk40))->unk30[0];
+            __m128 reloadedUp = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->characterData))->modelUpAxis[0];
             *groundNormalOut = quat_inv_rotate(reloadedUp, reloadedRotation);
             return groundNormalOut;
         }
@@ -361,15 +361,15 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
             _mm_mul_ps(_mm_shuffle_ps(slopeDirection, slopeDirection, 0xD2), _mm_shuffle_ps(normalValue, normalValue, 0xC9)),
             _mm_mul_ps(_mm_shuffle_ps(slopeDirection, slopeDirection, 0xC9), _mm_shuffle_ps(normalValue, normalValue, 0xD2)));
         __m128 tmp = vec3_norm(slopeCross, zeroVector, three, half);
-        hkbFootIkDriver_computeAxis(raycastInfo->unk38, &lateral, &tmp);
+        hkbFootIkDriver_computeAxis(raycastInfo->maxForwardTiltAngle, &lateral, &tmp);
         forwardWorld = tmp;
     }
 
-    hkbFootIkDriver_computeAxis(raycastInfo->unk34, &sideDir, &planeNormal);
+    hkbFootIkDriver_computeAxis(raycastInfo->maxSideTiltAngle, &sideDir, &planeNormal);
     slopeCosine = vec3_dot(forwardWorld, planeNormal);
     if (slopeCosine < kFootIkMinSlopeCosine || slopeCosine > kFootIkMaxSlopeCosine) {
         __m128 reloadedRotation = *pelvisRotation;
-        __m128 upLocalRow = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->unk40))->unk30[0];
+        __m128 upLocalRow = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->characterData))->modelUpAxis[0];
         *groundNormalOut = quat_inv_rotate(upLocalRow, reloadedRotation);
     } else {
         *groundNormalOut = vec3_cross(forwardWorld, planeNormal);

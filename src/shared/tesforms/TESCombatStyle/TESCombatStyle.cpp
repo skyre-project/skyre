@@ -119,7 +119,7 @@ namespace {
 struct Struct_14026a180_actor {
     void* unk00;  // 00
     unsigned char _pad_8[0x94];
-    unsigned char unk9C;  // 9C
+    unsigned char flags;  // 9C  src: GUESS (low) (field of TESCombatStyle)
     unsigned char _pad_9D[0x3];
 };
 static_assert(sizeof(Struct_14026a180_actor) == 0xA0, "Struct_14026a180_actor layout");
@@ -383,7 +383,7 @@ void TESCombatStyle::DisplayDebugText(void* apDebugText__p) {
     }
     ((void (*)(void*, int, int))(((void**)apDebugText->unk00))[0x10 / 8])(apDebugText, 0, 1);
     const char* stanceName = "Flanking";  // src: GUESS (medium)
-    if ((actor->unk9C & 1) != 0) {  // flags bit 0 selects the stance label
+    if ((actor->flags & 1) != 0) {  // flags bit 0 selects the stance label
         stanceName = "Dueling";
     }
     ((void (*)(void*, int, int, const char*, ...))(((void**)apDebugText->unk00))[0x30 / 8])(apDebugText, 2, 1, "Close Range( %s ):", stanceName);

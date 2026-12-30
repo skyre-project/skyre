@@ -23,7 +23,7 @@ namespace {
 // Struct_140e473a0_innerObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e473a0_innerObj {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* heap;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e473a0_innerObj) == 0x38, "Struct_140e473a0_innerObj layout");
 }
@@ -31,17 +31,17 @@ static_assert(sizeof(Struct_140e473a0_innerObj) == 0x38, "Struct_140e473a0_inner
 namespace {
 // Struct_140e473a0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e473a0_obj {
-    void* unk00;                        // 00
+    void* owner;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     void* unk10;                        // 10
     void* unk18;                        // 18
     unsigned char unk20[0x110];         // 20
     void* unk130;                       // 130
-    void* unk138;                       // 138
-    void* unk140;                       // 140
+    void* heap;                       // 138  src: GUESS (medium)
+    void* tailSlot;                       // 140  src: GUESS (low)
     void* unk148;                       // 148
     void* unk150;                       // 150
-    void* unk158;                       // 158
+    void* fontHandle;                       // 158  src: GUESS (medium)
     unsigned char unk160[0x110];        // 160
     unsigned char unk270[0x110];        // 270
     unsigned char unk380[0x348];        // 380
@@ -62,7 +62,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140e473a0(Struct_140e473a0_obj* self, GFxTextDocView* owner /* src: GUESS (medium) */, Opaque_140e473a0_value* value /* src: GUESS (low) */) {
     Struct_140e473a0_obj* obj = self;  // src: GUESS (high) alias of self for byte-offset access
-    obj->unk00 = owner;
+    obj->owner = owner;
     obj->unk08 = 0;
     obj->unk10 = 0;
     obj->unk18 = 0;
@@ -70,22 +70,22 @@ extern "C" void* sub_140e473a0(Struct_140e473a0_obj* self, GFxTextDocView* owner
     Struct_140e473a0_innerObj* innerObj = ((Struct_140e473a0_unk10*)owner->pDocument)->unk10;  // src: GUESS (medium) nested object from owner+0x10
     void* resultPtr;  // src: GUESS (medium) value read from innerObj+0x30 or via singleton vfunc
     if (innerObj) {
-        resultPtr = innerObj->unk30;
+        resultPtr = innerObj->heap;
     } else {
         GMemoryHeap* singleton = GMemory_pGlobalHeap;  // src: GUESS (medium) global manager used when innerObj is null
         // vfunc at +0x78 of the singleton's vtable, called with the owner's +0x10 object
         resultPtr = singleton->vtbl->GetAllocHeap(singleton, owner->pDocument);
     }
     obj->unk130 = 0;
-    obj->unk138 = resultPtr;
-    obj->unk140 = &obj->unk130;
-    obj->unk158 = 0;
+    obj->heap = resultPtr;
+    obj->tailSlot = &obj->unk130;
+    obj->fontHandle = 0;
     obj->unk150 = 0;
     obj->unk148 = 0;
-    int* oldHandle = *(int* volatile*)&obj->unk158;  // src: GUESS (low) previous handle released below
+    int* oldHandle = *(int* volatile*)&obj->fontHandle;  // src: GUESS (low) previous handle released below
     if (oldHandle)
         GFxFontHandle_Release(oldHandle);  // ReleaseCountedObject
-    obj->unk158 = 0;
+    obj->fontHandle = 0;
     Scaleform_Render_Text_GFxLineCursor_ctor(&obj->unk160);  // src: GUESS (low)
     Scaleform_Render_Text_GFxLineCursor_ctor(&obj->unk270);  // src: GUESS (low)
     Scaleform_Render_Text_GFxLineCursor_ctor(&obj->unk380);  // src: GUESS (low)

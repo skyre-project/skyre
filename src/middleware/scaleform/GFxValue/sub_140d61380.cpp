@@ -16,7 +16,7 @@ namespace {
 // Struct_140d61380_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d61380_a3 {
     unsigned char _pad_0[0x280];
-    long long unk280;  // 280
+    long long protoName;  // 280  src: GUESS (medium)
 };
 }
 
@@ -32,9 +32,9 @@ namespace {
 // Struct_140d61380_unkF0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d61380_unkF0_2 {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
     unsigned char _pad_500[0x20];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d61380_unkF0_2) == 0x528, "Struct_140d61380_unkF0_2 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140d61380_r0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d61380_r0 {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d61380_r0) == 0xF8, "Struct_140d61380_r0 layout");
 }
@@ -52,9 +52,9 @@ namespace {
 // Struct_140d61380_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d61380_unkF0 {
     unsigned char _pad_0[0x280];
-    long long unk280;  // 280
+    long long protoName;  // 280  src: GUESS (medium)
     unsigned char _pad_288[0x298];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d61380_unkF0) == 0x528, "Struct_140d61380_unkF0 layout");
 }
@@ -63,10 +63,10 @@ namespace {
 // Struct_140d61380_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d61380_res {
     unsigned char _pad_0[0x38];
-    double unk38;                       // 38
-    double unk40;                       // 40
-    double unk48;                       // 48
-    double unk50;                       // 50
+    double z;                       // 38  src: GUESS (medium)
+    double zScale;                       // 40  src: GUESS (medium)
+    double xRotation;                       // 48  src: GUESS (medium)
+    double yRotation;                       // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d61380_res) == 0x58, "Struct_140d61380_res layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_140d61380_p318_2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d61380_p318_2 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* proto;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d61380_p318_2) == 0x38, "Struct_140d61380_p318_2 layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_140d61380_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d61380_s {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d61380_s) == 0x18, "Struct_140d61380_s layout");
@@ -208,7 +208,7 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
         switch (prop) {
         case 0x23: {
             Struct_140d61380_r0* r0 = (Struct_140d61380_r0*)((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
-            char* heap = ((Struct_140d61380_unkF0_2*)r0->unkF0)->unk520;
+            char* heap = ((Struct_140d61380_unkF0_2*)r0->globalContext)->heap;
             void** mem = (*(void** (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x90, 0);
             char* obj;
             if (mem) {
@@ -225,15 +225,15 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
             if (pcharacter->Level < 0)
                 break;
             Struct_140d61380_r0* r0 = (Struct_140d61380_r0*)((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
-            char* pool = ((Struct_140d61380_unkF0_2*)r0->unkF0)->unk4F8;
+            char* pool = ((Struct_140d61380_unkF0_2*)r0->globalContext)->stringManager;
             Struct_140d61380_s* s = (Struct_140d61380_s*)GASStringManager_CreateConstStringNode(pool, "WIN 8,0,0,0", 0xb, 0);
-            ++s->unk10;
+            ++s->refCount;
             if (resultSlot->T >= 5u)
                 GASValue_DropRefs(resultSlot);
             resultSlot->T = 5;
             resultSlot->unk08 = s;
-            int rc = s->unk10;
-            s->unk10 = rc;
+            int rc = s->refCount;
+            s->refCount = rc;
             if (!rc)
                 GASStringNode_ReleaseNode((Obj*)s);
             return true;
@@ -242,7 +242,7 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
             const float* src = (const float*)(pcharacter->pMatrix3D_1);
             if (!src)
                 src = g_GMatrix3D_MatrixInverse_vector;
-            char* heap = ((Struct_140d61380_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk520;
+            char* heap = ((Struct_140d61380_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->heap;
             char* mem = (*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x98, 0);
             char* arr;
             if (mem) {
@@ -272,25 +272,25 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
         case 0x6c: {
             InitStackBlock(blk);
             Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)resultSlot, res->unk38);
+            GASValue_SetNumber((unsigned char*)resultSlot, res->z);
             return true;
         }
         case 0x6d: {
             InitStackBlock(blk);
             Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)resultSlot, res->unk40);
+            GASValue_SetNumber((unsigned char*)resultSlot, res->zScale);
             return true;
         }
         case 0x6e: {
             InitStackBlock(blk);
             Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)resultSlot, res->unk48);
+            GASValue_SetNumber((unsigned char*)resultSlot, res->xRotation);
             return true;
         }
         case 0x6f: {
             InitStackBlock(blk);
             Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)resultSlot, res->unk50);
+            GASValue_SetNumber((unsigned char*)resultSlot, res->yRotation);
             return true;
         }
         default:
@@ -298,21 +298,21 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
         }
     }
 
-    if ((environment && *memberName == ((Struct_140d61380_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk280) ||
-        (globalScope && *memberName == ((Struct_140d61380_a3*)(*(char**)globalScope))->unk280)) {
+    if ((environment && *memberName == ((Struct_140d61380_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->protoName) ||
+        (globalScope && *memberName == ((Struct_140d61380_a3*)(*(char**)globalScope))->protoName)) {
         GASValue_SetAsObject(resultSlot, (char*)pcharacter->pProto);
         return true;
     }
 
     Struct_140d61380_p318_2* asMovieClipObj = (Struct_140d61380_p318_2*)pcharacter->ASMovieClipObj;
     if (asMovieClipObj) {
-        char* saved = (char*)asMovieClipObj->unk30;
+        char* saved = (char*)asMovieClipObj->proto;
         if (saved) {
             AddRef(saved);
-            saved = (char*)asMovieClipObj->unk30;
+            saved = (char*)asMovieClipObj->proto;
             ReleaseRef(saved);
         }
-        asMovieClipObj->unk30 = nullptr;
+        asMovieClipObj->proto = nullptr;
 
         int ok = 0;
         if (environment && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)pcharacter->ASMovieClipObj->unk20) + 0x20))(
@@ -326,18 +326,18 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
         }
 
         Struct_140d61380_p318_2* p318_2 = (Struct_140d61380_p318_2*)pcharacter->ASMovieClipObj;
-        char* cur = (char*)p318_2->unk30;
+        char* cur = (char*)p318_2->proto;
         if (cur) {
             AddRef(cur);
-            cur = (char*)p318_2->unk30;
+            cur = (char*)p318_2->proto;
         }
         char* to_rel = cur;
         if (saved) {
             AddRef(saved);
-            to_rel = (char*)p318_2->unk30;
+            to_rel = (char*)p318_2->proto;
         }
         ReleaseRef(to_rel);
-        p318_2->unk30 = saved;
+        p318_2->proto = saved;
         ReleaseRef(cur);
 
         if (ok) {

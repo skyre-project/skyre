@@ -13,7 +13,7 @@ namespace {
 // Struct_140e36770_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e36770_entry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char style[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e36770_entry) == 0x20, "Struct_140e36770_entry layout");
 }
@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_140e36770_entry) == 0x20, "Struct_140e36770_entry la
 namespace {
 // Struct_140e36770_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e36770_base {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned long long sizeAndFlags;           // 00  src: GUESS (medium)
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e36770_base) == 0x10, "Struct_140e36770_base layout");
 }
@@ -32,9 +32,9 @@ namespace {
 // Struct_140e36770_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e36770_node {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int isClassStyle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 10  src: GUESS (medium)
     long long hashKey;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e36770_node) == 0x20, "Struct_140e36770_node layout");
@@ -52,7 +52,7 @@ namespace {
 // Struct_140e36770_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e36770_map {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* styleMap;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e36770_map) == 0x10, "Struct_140e36770_map layout");
 }
@@ -71,7 +71,7 @@ namespace {
 struct Struct_140e36770_key {
     unsigned char _pad_0[0x8];
     Struct_140e36770_key_unk08* text;  // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long length;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e36770_key) == 0x18, "Struct_140e36770_key layout");
 }
@@ -89,21 +89,21 @@ static_assert(sizeof(Struct_140e36770_arr) == 0x18, "Struct_140e36770_arr layout
 namespace {
 // Struct_140e36770_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e36770_record {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned char unk40;                // 40
+    unsigned char fontList[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char url[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long imageDesc;           // 28  src: GUESS (low)
+    unsigned long long fontHandle;           // 30  src: GUESS (low)
+    unsigned int color;                 // 38  src: GUESS (medium)
+    unsigned int letterSpacing;                 // 3C  src: GUESS (low)
+    unsigned char styleFlags;                // 40  src: GUESS (low)
     unsigned char _pad_41[0x1];
-    unsigned short unk42;  // 42
+    unsigned short presentMask;  // 42  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned int unk48;  // 48
+    unsigned int paragraphRefCount;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
-    unsigned long long unk50;           // 50
+    unsigned long long tabStops;           // 50  src: GUESS (low)
     unsigned long long unk58;           // 58
     unsigned int unk60;                 // 60
     unsigned char _pad_64[0x4];
@@ -141,7 +141,7 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
     static_assert(sizeof(slf_v28_t1) <= 0x8, "splitlocal_fix: newRecord overruns its retail slot");
     void* callArgs[7];  // src: GUESS (medium)
     GString_ctor_fc9d0(&keyString);
-    long long n = key->unk10;
+    long long n = key->length;
     int flag = 0;
     const char* text;  // src: GUESS (medium)
     if (n && *(unsigned short*)key->text == 0x2E) {
@@ -153,13 +153,13 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
     }
     GString_AppendString_fde30(&keyString, (void*)text, n);
 
-    Struct_140e36770_node* node = (Struct_140e36770_node*)map->unk08;  // src: GUESS (medium)
-    int* flagPtr = &node->unk08;  // src: GUESS (medium)
+    Struct_140e36770_node* node = (Struct_140e36770_node*)map->styleMap;  // src: GUESS (medium)
+    int* flagPtr = &node->isClassStyle;  // src: GUESS (medium)
     *flagPtr = flag;
-    GString_assign_fd1f0(&node->unk10, &keyString);
+    GString_assign_fd1f0(&node->name, &keyString);
     Struct_140e36770_base* base = (Struct_140e36770_base*)(keyString & 0xFFFFFFFFFFFFFFFCULL);
-    node->hashKey = (long long)Scaleform_String_BernsteinHashFunction(&base->unk0C,
-                                                                    base->unk00 & 0x7FFFFFFFFFFFFFFFULL, 0x1505) +
+    node->hashKey = (long long)Scaleform_String_BernsteinHashFunction(&base->chars,
+                                                                    base->sizeAndFlags & 0x7FFFFFFFFFFFFFFFULL, 0x1505) +
                   *flagPtr;
     long long index = GFxTextStyleManager_StringIntHashMap_FindIndex((char*)node, flagPtr);  // src: GUESS (medium)
     Struct_140e36770_entry* entry;  // src: GUESS (medium)
@@ -167,7 +167,7 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
         entry = 0;
     else
         entry = (Struct_140e36770_entry*)(*(char**)node + 8 * (5 * index + 3));
-    void** slot = (void**)&entry->unk18;  // src: GUESS (medium)
+    void** slot = (void**)&entry->style;  // src: GUESS (medium)
     if (!entry)
         slot = 0;
     Struct_140e36770_record* record;  // src: GUESS (medium)
@@ -178,23 +178,23 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
         Struct_140e36770_alloc* alloc = (Struct_140e36770_alloc*)((void* (*)(void*, void*))(*(void***)heap)[15])(heap, node);  // src: GUESS (medium)
         record = (Struct_140e36770_record*)((void* (*)(void*, unsigned int, int))((void**)alloc->unk00)[10])(alloc, 0x68, 0);
         if (record) {
-            record->unk00 = 1;
-            GFxValue_ctor_fcc30(&record->unk08, (GMemoryHeap*)alloc);
-            GFxValue_ctor_fcc30(&record->unk18, (GMemoryHeap*)alloc);
-            record->unk28 = 0;
-            record->unk30 = 0;
-            record->unk38 = 0xFF000000;
-            record->unk3C = 0;
-            record->unk40 = 0;
-            record->unk42 = 0;
-            record->unk48 = 1;
-            record->unk50 = 0;
+            record->refCount = 1;
+            GFxValue_ctor_fcc30(&record->fontList, (GMemoryHeap*)alloc);
+            GFxValue_ctor_fcc30(&record->url, (GMemoryHeap*)alloc);
+            record->imageDesc = 0;
+            record->fontHandle = 0;
+            record->color = 0xFF000000;
+            record->letterSpacing = 0;
+            record->styleFlags = 0;
+            record->presentMask = 0;
+            record->paragraphRefCount = 1;
+            record->tabStops = 0;
             record->unk58 = 0;
             record->unk60 = 0;
         } else {
             record = 0;
         }
-        Struct_140e34760* owner = (Struct_140e34760*)map->unk08;  // src: GUESS (medium)
+        Struct_140e34760* owner = (Struct_140e34760*)map->styleMap;  // src: GUESS (medium)
         newRecord = (unsigned long long)record;
         unsigned long long hashKey = node->hashKey;  // src: GUESS (medium)
         callArgs[0] = flagPtr;
@@ -219,7 +219,7 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
     arr->count = newCount;
     elems[newCount - 1] = (long long)record;
     unsigned int prevRef = _InterlockedExchangeAdd(  // src: GUESS (medium)
-        (volatile long*)&base->unk08, -1);
+        (volatile long*)&base->refCount, -1);
     if (prevRef == 1) {
         void* heap = GMemory_pGlobalHeap;  // src: GUESS (low)
         return ((long long (*)(void*, void*))(*(void***)heap)[12])(heap, base);  // retail 0x140e36 1fc: rdx = base (and rdx,-4)

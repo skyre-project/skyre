@@ -16,7 +16,7 @@ namespace {
 // Struct_1406b8770_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8770_cand {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8770_cand) == 0x18, "Struct_1406b8770_cand layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1406b8770_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8770_walk {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8770_walk) == 0x18, "Struct_1406b8770_walk layout");
 }
@@ -47,10 +47,10 @@ struct Struct_1406b8770_probe;
 namespace {
 // Struct_1406b8770_chainHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8770_chainHead {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    Struct_1406b8770_chainHead* unk10;  // 10
+    unsigned long long mapValue;           // 08  src: GUESS (low)
+    Struct_1406b8770_chainHead* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8770_chainHead) == 0x18, "Struct_1406b8770_chainHead layout");
 }
@@ -58,9 +58,9 @@ static_assert(sizeof(Struct_1406b8770_chainHead) == 0x18, "Struct_1406b8770_chai
 namespace {
 // Struct_1406b8770_probe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8770_probe {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long mapValue;           // 08  src: GUESS (low)
     Struct_1406b8770_probe* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8770_probe) == 0x18, "Struct_1406b8770_probe layout");
@@ -98,11 +98,11 @@ retry:
     }
     mask = self->unk04 - 1;
     home = (Struct_1406b8770_chainHead*)&((Struct_1406b8770_freeSlot_el*)buckets)[(unsigned)(hashVal & mask)];
-    if (home->unk10) {
+    if (home->next) {
         probe = (Struct_1406b8770_probe*)&((Struct_1406b8770_freeSlot_el*)buckets)[(unsigned)(hashVal & (self->unk04 - 1))];
         do {
-            if (probe->unk00 == *key) {
-                probe->unk08 = *value;
+            if (probe->key == *key) {
+                probe->mapValue = *value;
                 return 1;
             }
             probe = probe->next;
@@ -119,36 +119,36 @@ retry:
             freeIdx = mask & (int)(freeIdx - 1);
             self->unk0C = freeIdx;
             cand = (Struct_1406b8770_cand*)&((Struct_1406b8770_freeSlot_el*)buckets)[freeIdx];
-            if (cand->unk10)
+            if (cand->next)
                 cand = (Struct_1406b8770_cand*)freeSlot;
             freeSlot = (Struct_1406b8770_chainHead*)cand;
         } while (!cand);
 
         self->unk08 = freeCount - 1;
-        BSCRC32_CRC_4Bytes(&otherHash, home->unk00);
+        BSCRC32_CRC_4Bytes(&otherHash, home->key);
         homeOfOther = (Struct_1406b8770_homeOfOther*)&((Struct_1406b8770_freeSlot_el*)buckets)[(unsigned)(otherHash & (unsigned)(self->unk04 - 1))];
         if ((char*)home == (char*)homeOfOther) {
-            oldNext = (unsigned long long)home->unk10;
-            freeSlot->unk00 = *key;
-            freeSlot->unk08 = *value;
-            *(unsigned long long*)&freeSlot->unk10 = oldNext;
-            home->unk10 = freeSlot;
+            oldNext = (unsigned long long)home->next;
+            freeSlot->key = *key;
+            freeSlot->mapValue = *value;
+            *(unsigned long long*)&freeSlot->next = oldNext;
+            home->next = freeSlot;
         } else {
-            for (walk = (Struct_1406b8770_walk*)homeOfOther->freeSlot; (char*)walk != (char*)home; walk = (Struct_1406b8770_walk*)walk->unk10)
+            for (walk = (Struct_1406b8770_walk*)homeOfOther->freeSlot; (char*)walk != (char*)home; walk = (Struct_1406b8770_walk*)walk->next)
                 homeOfOther = (Struct_1406b8770_homeOfOther*)walk;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)home));
-            freeSlot->unk10 = home->unk10;
+            freeSlot->next = home->next;
             homeOfOther->freeSlot = (char*)freeSlot;
             chainHead = (char*)self->unk10;
-            home->unk00 = *key;
-            home->unk08 = *value;
-            *(char**)&home->unk10 = chainHead;
+            home->key = *key;
+            home->mapValue = *value;
+            *(char**)&home->next = chainHead;
         }
     } else {
         oldHead = (char*)self->unk10;
-        home->unk00 = *key;
-        home->unk08 = *value;
-        *(char**)&home->unk10 = oldHead;
+        home->key = *key;
+        home->mapValue = *value;
+        *(char**)&home->next = oldHead;
         --*(int*)&self->unk08;
     }
     return 1;

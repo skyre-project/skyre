@@ -17,7 +17,7 @@ namespace {
 // Struct_140b10090_a0: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140b10090_a0 {
     unsigned char _pad_0[0x78];
-    unsigned char unk78;  // 78
+    unsigned char needsPoseMatching;  // 78  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140b10090_inOut: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b10090_inOut {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140b10090_v46_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b10090_v46_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char rotation[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_140b10090_dstBase_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b10090_dstBase_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char rotation[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_140b10090_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b10090_result {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* ragdollDriver;  // 30  src: GUESS (low) (field of hkbCharacter)
 };
 static_assert(sizeof(Struct_140b10090_result) == 0x38, "Struct_140b10090_result layout");
 }
@@ -58,14 +58,14 @@ namespace {
 // Struct_140b10090_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b10090_a1 {
     unsigned char _pad_0[0x60];
-    float unk60;                        // 60
-    float unk64;                        // 64
-    short unk68;                        // 68
-    short unk6A;                        // 6A
-    short unk6C;                        // 6C
+    float duration;                        // 60  src: GUESS (medium)
+    float groundAlignDuration;                        // 64  src: GUESS (medium)
+    short firstMatchBone;                        // 68  src: GUESS (low)
+    short secondMatchBone;                        // 6A  src: GUESS (low)
+    short thirdMatchBone;                        // 6C  src: GUESS (low)
     unsigned char _pad_6E[0x2];
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float elapsedTime;                        // 70  src: GUESS (medium)
+    float timeStep;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b10090_a1) == 0x78, "Struct_140b10090_a1 layout");
 }
@@ -73,9 +73,9 @@ static_assert(sizeof(Struct_140b10090_a1) == 0x78, "Struct_140b10090_a1 layout")
 namespace {
 // Struct_140b10090_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b10090_dst {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotation[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b10090_dst) == 0x28, "Struct_140b10090_dst layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_140b10090_dstBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b10090_dstBase {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b10090_dstBase) == 0x16, "Struct_140b10090_dstBase layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_140b10090_v46: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b10090_v46 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b10090_v46) == 0x16, "Struct_140b10090_v46 layout");
 }
@@ -113,9 +113,9 @@ struct Struct_140b10090_v9 {
     unsigned char _pad_0[0x20];
     unsigned long long partialPose;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* animationToRagdollSkeletonMapper;  // 30  src: GUESS (low) (field of hkbCharacterSetup)
     unsigned char _pad_38[0x8];
-    unsigned long long unk40;  // 40
+    unsigned long long data;  // 40  src: GUESS (low) (field of hkbCharacterSetup)
 };
 static_assert(sizeof(Struct_140b10090_v9) == 0x48, "Struct_140b10090_v9 layout");
 }
@@ -169,7 +169,7 @@ extern "C" __int64 sub_140b10090(__m128* state /* src: GUESS (low) */, hkbContex
     __int64 result = (long long)context->character;
     void** outRef = (void**)inOut;
     void** ctxRef = (void**)context;
-    char* ragdollRef = ((Struct_140b10090_result*)result)->unk30;
+    char* ragdollRef = ((Struct_140b10090_result*)result)->ragdollDriver;
     if (!ragdollRef)
         return result;
 
@@ -179,17 +179,17 @@ extern "C" __int64 sub_140b10090(__m128* state /* src: GUESS (low) */, hkbContex
         return result;
 
     float unit = kFloat_1_copy10;
-    if (((Struct_140b10090_a0*)state)->unk78 != 0) {
+    if (((Struct_140b10090_a0*)state)->needsPoseMatching != 0) {
         hkaSkeleton* v8 = v49_ptr->skeleton;
         Struct_140b10090_v9* charSetup = (Struct_140b10090_v9*)*(uint64_t*)&((hkbCharacter*)(*ctxRef))->setup;
-        int16_t boneA = ((Struct_140b10090_a1*)state)->unk68;
+        int16_t boneA = ((Struct_140b10090_a1*)state)->firstMatchBone;
         int16_t boneLimit = *(int16_t*)&v8->bones.size;
 
         if (boneA >= 0 && boneA < boneLimit) {
-            int16_t idx1 = ((Struct_140b10090_a1*)state)->unk6A;
+            int16_t idx1 = ((Struct_140b10090_a1*)state)->secondMatchBone;
             result = (uint16_t)idx1;
             if (idx1 >= 0 && idx1 < boneLimit) {
-                int16_t boneThird = ((Struct_140b10090_a1*)state)->unk6C;
+                int16_t boneThird = ((Struct_140b10090_a1*)state)->thirdMatchBone;
                 if (boneThird >= 0 && boneThird < boneLimit && boneA != idx1 && idx1 != boneThird && boneThird != boneA) {
                     Struct_140b10090_v13* partialPose = (Struct_140b10090_v13*)charSetup->partialPose;
                     int32_t trackCount = partialPose->trackCount;
@@ -215,7 +215,7 @@ extern "C" __int64 sub_140b10090(__m128* state /* src: GUESS (low) */, hkbContex
                         lifo2->stack.cur = next2;
 
                     hkaSkeletonUtils_transformLocalPoseToModelPose(v8->bones.size, (long long)v8->parentIndices.data, (long long)v8->referencePose.data, (__int64)modelBuf);
-                    hkaSkeletonMapper_mapPose_ecaa0(charSetup->unk30, partialBuf, v8->referencePose.data, modelBuf, 2);
+                    hkaSkeletonMapper_mapPose_ecaa0(charSetup->animationToRagdollSkeletonMapper, partialBuf, v8->referencePose.data, modelBuf, 2);
 
                     int32_t boneSpan = v8->bones.size;
                     hkMemoryRouter* lifo3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -247,17 +247,17 @@ extern "C" __int64 sub_140b10090(__m128* state /* src: GUESS (low) */, hkbContex
 
                     hkaPoseMatchingUtility_ctor(
                         &arr,
-                        ((Struct_140b10090_a1*)state)->unk68,
-                        ((Struct_140b10090_a1*)state)->unk6A,
-                        ((Struct_140b10090_a1*)state)->unk6C,
-                        (char*)(charSetup->unk40) + 0x30);
+                        ((Struct_140b10090_a1*)state)->firstMatchBone,
+                        ((Struct_140b10090_a1*)state)->secondMatchBone,
+                        ((Struct_140b10090_a1*)state)->thirdMatchBone,
+                        (char*)(charSetup->data) + 0x30);
 
                     sub_140bf55d0(&arr, modelBuf, scaledBuf, v56, scratch);
 
-                    Struct_140b10090_dst* dst = (Struct_140b10090_dst*)((char*)(*inOut) + *(int16_t*)&((Struct_140b10090_inOut*)(*inOut))->unk14);
-                    (*(__m128*)&dst->unk00) = scratch[0];
-                    (*(__m128*)&dst->unk10) = scratch[1];
-                    *(__m128*)&dst->unk20 = scratch[2];
+                    Struct_140b10090_dst* dst = (Struct_140b10090_dst*)((char*)(*inOut) + *(int16_t*)&((Struct_140b10090_inOut*)(*inOut))->worldFromModelOffset);
+                    (*(__m128*)&dst->translation) = scratch[0];
+                    (*(__m128*)&dst->rotation) = scratch[1];
+                    *(__m128*)&dst->scale = scratch[2];
 
                     int32_t cap = arr.capAndFlags;
                     arr.size = 0;
@@ -300,7 +300,7 @@ extern "C" __int64 sub_140b10090(__m128* state /* src: GUESS (low) */, hkbContex
                 }
             }
         }
-        ((Struct_140b10090_a0*)state)->unk78 = 0;
+        ((Struct_140b10090_a0*)state)->needsPoseMatching = 0;
         _ReadWriteBarrier();
         if (*((volatile uint8_t*)state + 0x78) != 0)
             return result;
@@ -311,32 +311,32 @@ extern "C" __int64 sub_140b10090(__m128* state /* src: GUESS (low) */, hkbContex
     __m128 v50_vec = state[5];
     __m128 diff = _mm_and_ps(_mm_sub_ps(v50_vec, kVec4_Zero_copy2), kMask_AllA_copy2);
     if ((_mm_movemask_ps(_mm_cmple_ps(diff, kVec4_0p001)) & 0xF) == 0xF ||
-        (heightMax = ((Struct_140b10090_a1*)state)->unk64, heightMax < ((Struct_140b10090_a1*)state)->unk70)) {
-        heightMax = ((Struct_140b10090_a1*)state)->unk60;
+        (heightMax = ((Struct_140b10090_a1*)state)->groundAlignDuration, heightMax < ((Struct_140b10090_a1*)state)->elapsedTime)) {
+        heightMax = ((Struct_140b10090_a1*)state)->duration;
         targetUp = *hkbContext_getWorldUpWS(ctxRef);
     } else {
         targetUp = v50_vec;
     }
 
-    float heightMin = ((Struct_140b10090_a1*)state)->unk70;
+    float heightMin = ((Struct_140b10090_a1*)state)->elapsedTime;
     float stepScale = unit;
     if (heightMax > heightMin)
-        stepScale = ((Struct_140b10090_a1*)state)->unk74 / (heightMax - heightMin);
+        stepScale = ((Struct_140b10090_a1*)state)->timeStep / (heightMax - heightMin);
 
     __m128 step_vec = _mm_min_ss(_mm_set_ss(stepScale), _mm_set_ss(unit));
     float step = _mm_cvtss_f32(step_vec);
 
     Struct_140b10090_v46* ctrlData = (Struct_140b10090_v46*)*outRef;
     __m128 alignAxis = kVec4_0_0_0_1_copy2;
-    __m128 targetAxis = *(__m128*)&((Struct_140b10090_v46_b*)((char*)ctrlData + (int16_t)ctrlData->unk14))->unk10[0];
+    __m128 targetAxis = *(__m128*)&((Struct_140b10090_v46_b*)((char*)ctrlData + (int16_t)ctrlData->worldFromModelOffset))->rotation[0];
     __m128 alignedOut;
     void* dstDir = (char*)(*(uint64_t*)&(unsigned long long)((hkbCharacterSetup*)(*(uint64_t*)(unsigned long long*)&((hkbCharacter*)(*ctxRef))->setup))->data) + 0x30;
 
     hkbUtils_alignLocalAxis(&alignAxis, &targetAxis, &targetUp, dstDir, &alignedOut, step, DAT_1419e4878);
 
     Struct_140b10090_dstBase* dstBase = (Struct_140b10090_dstBase*)*outRef;
-    result = (int16_t)dstBase->unk14;
-    *(__m128*)&((Struct_140b10090_dstBase_b*)((char*)dstBase + result))->unk10[0] = alignedOut;
-    *(int32_t*)&((Struct_140b10090_a1*)state)->unk74 = 0;
+    result = (int16_t)dstBase->worldFromModelOffset;
+    *(__m128*)&((Struct_140b10090_dstBase_b*)((char*)dstBase + result))->rotation[0] = alignedOut;
+    *(int32_t*)&((Struct_140b10090_a1*)state)->timeStep = 0;
     return result;
 }

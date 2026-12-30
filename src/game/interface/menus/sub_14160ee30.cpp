@@ -9,8 +9,8 @@ namespace {
 // Struct_14160ee30_d_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14160ee30_d_2 {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x58];          // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk74[0x4];           // 74  src: SHAPE (embedded object: address only)
+    unsigned char children[0x58];          // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sourceChildren[0x4];           // 74  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160ee30_d_2) == 0x78, "Struct_14160ee30_d_2 layout");
 }
@@ -36,8 +36,8 @@ struct Struct_14160ee30_d {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x8];
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
-    unsigned char unk2C[0x8];           // 2C  src: SHAPE (embedded object: address only)
+    unsigned char childrenEnd[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char childrenCapacityEnd[0x8];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char unk34;                         // 34
     unsigned char _pad_35[0x7];
     unsigned char unk3C[0x8];           // 3C  src: SHAPE (embedded object: address only)
@@ -53,8 +53,8 @@ struct Struct_14160ee30_d {
     unsigned int unk6C;                 // 6C
     unsigned int unk70;                 // 70
     unsigned char _pad_74[0x8];
-    unsigned char unk7C[0x8];           // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk84[0x8];           // 84  src: SHAPE (embedded object: address only)
+    unsigned char sourceChildrenEnd[0x8];           // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sourceCapacityEnd[0x8];           // 84  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char unk8C;                         // 8C
     unsigned char _pad_8D[0x7];
     unsigned char unk94[0x8];           // 94  src: SHAPE (embedded object: address only)
@@ -67,8 +67,8 @@ namespace {
 // Struct_14160ee30_last: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160ee30_last {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    unsigned long long unk70;           // 70
+    unsigned char text[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long textCapacity;           // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160ee30_last) == 0x78, "Struct_14160ee30_last layout");
 }
@@ -111,8 +111,8 @@ extern "C" void sub_14160ee30(UI_MarkdownText* self) {
                         char* vb = *(char**)(off + 0x80 + begin);  // src: GUESS (medium) (child pointer vector begin)
                         char* ve = *(char**)(off + 0x88 + begin);  // src: GUESS (medium) (child pointer vector end)
                         Struct_14160ee30_last* last = (Struct_14160ee30_last*)*(char**)(vb + ((ve - vb) >> 3) * 8 - 8);  // src: GUESS (medium) (last child object)
-                        char* s = (char*)&last->unk58;  // src: GUESS (low) (name field address of last child)
-                        if (last->unk70 > 0xf) s = *(char**)s;  // long string is stored indirectly
+                        char* s = (char*)&last->text;  // src: GUESS (low) (name field address of last child)
+                        if (last->textCapacity > 0xf) s = *(char**)s;  // long string is stored indirectly
                         str = s;
                     } else {
                         if (kind2 != 1) break;
@@ -147,21 +147,21 @@ extern "C" void sub_14160ee30(UI_MarkdownText* self) {
                             d->unk14 = d->unk6C;
                             d->unk08 = d->unk60;
                             d->unk18 = d->unk70;
-                            char** vb = (char**)((Struct_14160ee30_d_2*)d)->unk1C;
-                            char** sourceVec = (char**)((Struct_14160ee30_d_2*)d)->unk74;
+                            char** vb = (char**)((Struct_14160ee30_d_2*)d)->children;
+                            char** sourceVec = (char**)((Struct_14160ee30_d_2*)d)->sourceChildren;
                             if (vb != sourceVec) {
                                 if (*vb != 0) {
-                                    freevec(*vb, *(char**)d->unk2C);
+                                    freevec(*vb, *(char**)d->childrenCapacityEnd);
                                     *vb = 0;
-                                    *(long long*)d->unk24 = 0;
-                                    *(long long*)d->unk2C = 0;
+                                    *(long long*)d->childrenEnd = 0;
+                                    *(long long*)d->childrenCapacityEnd = 0;
                                 }
                                 *vb = *sourceVec;
-                                *(long long*)d->unk24 = *(long long*)d->unk7C;
-                                *(long long*)d->unk2C = *(long long*)d->unk84;
+                                *(long long*)d->childrenEnd = *(long long*)d->sourceChildrenEnd;
+                                *(long long*)d->childrenCapacityEnd = *(long long*)d->sourceCapacityEnd;
                                 *sourceVec = 0;
-                                *(long long*)d->unk7C = 0;
-                                *(long long*)d->unk84 = 0;
+                                *(long long*)d->sourceChildrenEnd = 0;
+                                *(long long*)d->sourceCapacityEnd = 0;
                             }
                             src += 0x58;
                             d->unk34 = d->unk8C;

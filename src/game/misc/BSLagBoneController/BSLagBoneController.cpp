@@ -19,7 +19,7 @@ namespace {
 // Struct_141004350_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141004350_node_2 {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldRotation[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141004350_node_2) == 0x80, "Struct_141004350_node_2 layout");
 }
@@ -37,26 +37,26 @@ namespace {
 // Struct_141004350_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141004350_node {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
-    float unk64;                        // 64
+    float localRotationXx;                        // 48  src: GUESS (medium)
+    float localRotationXy;                        // 4C  src: GUESS (medium)
+    float localRotationXz;                        // 50  src: GUESS (medium)
+    float localRotationYx;                        // 54  src: GUESS (medium)
+    float localRotationYy;                        // 58  src: GUESS (medium)
+    float localRotationYz;                        // 5C  src: GUESS (medium)
+    float localRotationZx;                        // 60  src: GUESS (medium)
+    float localRotationZy;                        // 64  src: GUESS (medium)
     float rotVelocity;                  // 68  // src: FO4_PDB (confidence: medium) (BSLagBoneController::fRotVelocity)
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
+    float localX;                        // 6C  src: GUESS (medium)
+    float localY;                        // 70  src: GUESS (medium)
+    float localZ;                        // 74  src: GUESS (medium)
+    float localScale;                        // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x24];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
-    float unkAC;                        // AC
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
+    float worldScale;                        // AC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141004350_node) == 0xB0, "Struct_141004350_node layout");
 }
@@ -77,10 +77,10 @@ namespace {
 // Struct_141004350_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141004350_parent {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x24];          // 7C  src: SHAPE (embedded object: address only)
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    unsigned char worldRotation[0x24];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
     float scale;                        // AC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141004350_parent) == 0xB0, "Struct_141004350_parent layout");
@@ -307,36 +307,36 @@ void BSLagBoneController::Update(void* arUpdateData /* name src: FO4_PDB */) {
     Struct_141004350_node* node = (Struct_141004350_node*)this->target;
     if (!node)
         return;
-    Struct_141004350_parent* parent = (Struct_141004350_parent*)node->unk30;
+    Struct_141004350_parent* parent = (Struct_141004350_parent*)node->parent;
     if (!parent)
         return;
 
     Xf par;  // parent world transform (+0x7C .. +0xAF); reused for the new local transform
     for (int i = 0; i < 9; ++i)
-        par.rot[i] = ((float*)(&parent->unk7C))[i];
-    par.pos[0] = parent->unkA0;
-    par.pos[1] = parent->unkA4;
-    par.pos[2] = parent->unkA8;
+        par.rot[i] = ((float*)(&parent->worldRotation))[i];
+    par.pos[0] = parent->worldX;
+    par.pos[1] = parent->worldY;
+    par.pos[2] = parent->worldZ;
     par.scale = parent->scale;
 
     Xf loc;  // target local rotation and scale, the controller's rest translation
     for (int i = 0; i < 9; ++i)
-        loc.rot[i] = ((float*)(&node->unk48))[i];
+        loc.rot[i] = ((float*)(&node->localRotationXx))[i];
     loc.pos[0] = this->localPosition.x;
     loc.pos[1] = this->localPosition.y;
     loc.pos[2] = this->localPosition.z;
-    loc.scale = node->unk78;
+    loc.scale = node->localScale;
 
     Xf wld;  // target world transform (+0x7C .. +0xAF)
     for (int i = 0; i < 9; ++i)
-        wld.rot[i] = ((float*)(((Struct_141004350_node_2*)node)->unk7C))[i];
-    float cx = node->unkA0;
-    float cy = node->unkA4;
-    float cz = node->unkA8;
+        wld.rot[i] = ((float*)(((Struct_141004350_node_2*)node)->worldRotation))[i];
+    float cx = node->worldX;
+    float cy = node->worldY;
+    float cz = node->worldZ;
     wld.pos[0] = cx;
     wld.pos[1] = cy;
     wld.pos[2] = cz;
-    wld.scale = node->unkAC;
+    wld.scale = node->worldScale;
 
     Xf tmp;
     NiTransform_times(par.rot, tmp.rot, loc.rot);
@@ -397,9 +397,9 @@ void BSLagBoneController::Update(void* arUpdateData /* name src: FO4_PDB */) {
     NiTransform_times(tmp.rot, par.rot, wld.rot);  // par = new local transform of the target
 
     if (posLag) {
-        node->unk6C = par.pos[0];
-        node->unk74 = par.pos[2];
-        node->unk70 = par.pos[1];
+        node->localX = par.pos[0];
+        node->localZ = par.pos[2];
+        node->localY = par.pos[1];
     }
 
     float rotRate = this->rotVelocity;
@@ -436,14 +436,14 @@ void BSLagBoneController::Update(void* arUpdateData /* name src: FO4_PDB */) {
     float wx = scalarPart * doubleX;
     float wy = scalarPart * doubleY;
 
-    node->unk48 = 1.0f - (zz + yy);
-    node->unk4C = xy - wz;
-    node->unk50 = xz + wy;
-    node->unk54 = xy + wz;
-    node->unk58 = 1.0f - (zz + xx);
-    node->unk5C = yz - wx;
-    node->unk60 = xz - wy;
-    node->unk64 = yz + wx;
+    node->localRotationXx = 1.0f - (zz + yy);
+    node->localRotationXy = xy - wz;
+    node->localRotationXz = xz + wy;
+    node->localRotationYx = xy + wz;
+    node->localRotationYy = 1.0f - (zz + xx);
+    node->localRotationYz = yz - wx;
+    node->localRotationZx = xz - wy;
+    node->localRotationZy = yz + wx;
     node->rotVelocity = 1.0f - (yy + xx);
 }
 

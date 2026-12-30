@@ -35,8 +35,8 @@ namespace {
 // Struct_140859230_elem_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140859230_elem_base {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float centerAngle;                        // 04  src: GUESS (medium)
+    float angleSpan;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -53,16 +53,16 @@ namespace {
 // Struct_140859230_request: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140859230_request {
     unsigned char _pad_0[0x100];
-    unsigned int unk100;                // 100
-    unsigned int unk104;                // 104
+    unsigned int actorHandle;                // 100  src: GUESS (low)
+    unsigned int flags;                // 104  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140859230_arr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140859230_arr_el {
-    unsigned char unk00[0x10];          // 00
-    char* unk10;                        // 10
+    unsigned char angleRange[0x10];          // 00  src: GUESS (medium)
+    char* reservation;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859230_arr_el) == 0x18, "Struct_140859230_arr_el layout");
 }
@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140859230_arr_el) == 0x18, "Struct_140859230_arr_el 
 namespace {
 // Struct_140859230_scrap_arr_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140859230_scrap_arr_data_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char angleRange[0x10];  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859230_scrap_arr_data_el) == 0x10, "Struct_140859230_scrap_arr_data_el layout");
 }
@@ -269,7 +269,7 @@ namespace {
 // Struct_140859230_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140859230_data_el {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859230_data_el) == 0x10, "Struct_140859230_data_el layout");
 }
@@ -277,7 +277,7 @@ namespace {
 // Struct_140859230_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140859230_DAT_143254a78 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* targetReservations;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859230_DAT_143254a78) == 0x40, "Struct_140859230_DAT_143254a78 layout");
 }
@@ -285,7 +285,7 @@ namespace {
 // Struct_140859230_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140859230_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859230_entry) == 0x18, "Struct_140859230_entry layout");
 }
@@ -293,9 +293,9 @@ namespace {
 // Struct_140859230_cand_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140859230_cand_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859230_cand_arr) == 0x18, "Struct_140859230_cand_arr layout");
 }
@@ -307,7 +307,7 @@ namespace {
 // Struct_140859230_found1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140859230_found1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long reservations;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859230_found1) == 0x10, "Struct_140859230_found1 layout");
 }
@@ -326,7 +326,7 @@ namespace {
 // Struct_140859230_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140859230_item {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int actorHandle;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140859230_item) == 0x18, "Struct_140859230_item layout");
@@ -335,20 +335,20 @@ namespace {
 // Struct_140859230_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140859230_dst {
     unsigned char _pad_0[0x14];
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float positionX;                        // 14  src: GUESS (medium)
+    float positionY;                        // 18  src: GUESS (medium)
+    float positionZ;                        // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859230_dst) == 0x20, "Struct_140859230_dst layout");
 }
 namespace {
 // Struct_140859230_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140859230_elem {
-    unsigned int unk00;                 // 00
-    unsigned char unk04[0x10];          // 04  src: SHAPE (embedded object: address only)
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    unsigned int triangleKey;                 // 00  src: GUESS (low)
+    unsigned char angleRange[0x10];          // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float positionX;                        // 14  src: GUESS (medium)
+    float positionY;                        // 18  src: GUESS (medium)
+    float positionZ;                        // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859230_elem) == 0x20, "Struct_140859230_elem layout");
 }
@@ -356,7 +356,7 @@ namespace {
 // Struct_140859230_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140859230_v20 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -1026,7 +1026,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
         ScrapGuard scrap;
         unsigned int maxCount = iCombatTargetLocationCount;
         unsigned int reserveHandle = this->actorHandle;
-        Struct_140859230* poolPtr = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->unk38;
+        Struct_140859230* poolPtr = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->targetReservations;
         unsigned int targetKey = this->targetID;
         bool gathered = false;  // src: GUESS (low)
 
@@ -1038,20 +1038,20 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
             Struct_140859230_found1* found1 = nullptr;
             if (table1) {
                 Struct_140859230_entry* entry = &((Struct_140859230_entry*)table1)[(hash1 & (poolPtr->unk0C - 1))];
-                if (entry->unk10 != 0) {
+                if (entry->next != 0) {
                     char* sentinel = (char*)poolPtr->unk18;
                     do {
                         if (*(unsigned int*)entry == targetKey) {
                             found1 = (Struct_140859230_found1*)entry;
                             break;
                         }
-                        entry = (Struct_140859230_entry*)*(char**)&entry->unk10;
+                        entry = (Struct_140859230_entry*)*(char**)&entry->next;
                     } while ((char*)entry != sentinel);
                 }
             }
             if (found1) {
                 unsigned int tmp6 = reserveHandle;
-                gathered = CombatTargetReservation_FindTargetReservations(found1->unk08, &tmp6, maxCount, &scrap.arr);
+                gathered = CombatTargetReservation_FindTargetReservations(found1->reservations, &tmp6, maxCount, &scrap.arr);
             } else {
                 TempHolder th(targetKey);
                 unsigned int tmp6 = reserveHandle;
@@ -1066,8 +1066,8 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
             AngleRange_Init(arcOut, init_angle, 0.0f);
             AngleRange_Init(spanPair, init_angle, 0.0f);  // src: GUESS (low)
 
-            unsigned int targetId = ((Struct_140859230_request*)actor->request)->unk100;  // src: GUESS (low)
-            Struct_140859230* poolRef = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->unk38;
+            unsigned int targetId = ((Struct_140859230_request*)actor->request)->actorHandle;  // src: GUESS (low)
+            Struct_140859230* poolRef = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->targetReservations;
             unsigned int lookupKey = this->targetID;
             bool foundAngle = false;
             float curAngle = arcOut[0];  // src: GUESS (low)
@@ -1080,14 +1080,14 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                 Struct_140859230_found2* found2 = nullptr;
                 if (table2) {
                     Struct_140859230_entry* entry = &((Struct_140859230_entry*)table2)[(hash2 & (poolRef->unk0C - 1))];
-                    if (entry->unk10 != 0) {
+                    if (entry->next != 0) {
                         char* sentinel = (char*)poolRef->unk18;
                         do {
                             if (*(unsigned int*)entry == lookupKey) {
                                 found2 = (Struct_140859230_found2*)entry;
                                 break;
                             }
-                            entry = (Struct_140859230_entry*)*(char**)&entry->unk10;
+                            entry = (Struct_140859230_entry*)*(char**)&entry->next;
                         } while ((char*)entry != sentinel);
                     }
                 }
@@ -1095,10 +1095,10 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                     Struct_140859230_v20* reservedList = found2->reservedList;
                     if (reservedList) {
                         unsigned int count = reservedList->count;
-                        char* arr = (char*)reservedList->unk08;
+                        char* arr = (char*)reservedList->entries;
                         for (unsigned int idx = 0; idx < count; ++idx) {
-                            Struct_140859230_item* item = (Struct_140859230_item*)((Struct_140859230_arr_el*)arr)[idx].unk10;
-                            if (item && item->unk10 == targetId) {
+                            Struct_140859230_item* item = (Struct_140859230_item*)((Struct_140859230_arr_el*)arr)[idx].reservation;
+                            if (item && item->actorHandle == targetId) {
                                 __m128 val = _mm_loadu_ps((const float*)&((Struct_140859230_arr_el*)arr)[idx]);
                                 curAngle = _mm_cvtss_f32(val);
                                 arcOut[0] = curAngle;
@@ -1119,8 +1119,8 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
             float spanLo;  // src: GUESS (low)
 
             if (foundAngle) {
-                unsigned int reqId = ((Struct_140859230_request*)actor->request)->unk100;
-                Struct_140859230* poolCopy = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->unk38;
+                unsigned int reqId = ((Struct_140859230_request*)actor->request)->actorHandle;
+                Struct_140859230* poolCopy = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->targetReservations;
                 unsigned int lookupKeyAgain = this->targetID;
                 LockGuard lg3((unsigned*)&poolCopy->lock[0]);
                 unsigned hash3;
@@ -1129,14 +1129,14 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                 Struct_140859230_found2* found3 = nullptr;
                 if (table3) {
                     Struct_140859230_entry* entry = &((Struct_140859230_entry*)table3)[(hash3 & (poolCopy->unk0C - 1))];
-                    if (entry->unk10 != 0) {
+                    if (entry->next != 0) {
                         char* sentinel = (char*)poolCopy->unk18;
                         do {
                             if (*(unsigned int*)entry == lookupKeyAgain) {
                                 found3 = (Struct_140859230_found2*)entry;
                                 break;
                             }
-                            entry = (Struct_140859230_entry*)*(char**)&entry->unk10;
+                            entry = (Struct_140859230_entry*)*(char**)&entry->next;
                         } while ((char*)entry != sentinel);
                     }
                 }
@@ -1226,7 +1226,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         hit.z = 0.0f;
                         if (BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)&rg.col, (long long*)&hit)) {
                             BSNavmesh* navMesh = (BSNavmesh*)hit.obj;
-                            uint32_t flags = ((Struct_140859230_data_el*)navMesh->triangles.data)[hit.idx].unk0C;
+                            uint32_t flags = ((Struct_140859230_data_el*)navMesh->triangles.data)[hit.idx].flags;
                             if ((flags >> 9) & 1) {
                                 char* water_sys = (char*)&((Pathing*)Pathing_pInstance)->__vftable_BSPathingCellManager_;
                                 float water_h = ((BSPathingCellManager*)water_sys)->GetWaterHeight((void*)&rg.col);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1285,14 +1285,14 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                             Struct_140859230_cand_arr* cand_arr = (Struct_140859230_cand_arr*)&this->goalLocationArray;
                             {
                                 AllocFunctorGuard afg2(((char*)cand_arr));
-                                unsigned int new_idx = BSTArrayBase_AddUninitialized((unsigned*)&cand_arr->unk10, &afg2.func, cand_arr->unk08, 0x20);
+                                unsigned int new_idx = BSTArrayBase_AddUninitialized((unsigned*)&cand_arr->count, &afg2.func, cand_arr->capacity, 0x20);
                                 if (new_idx != 0xFFFFFFFF) {
                                     Struct_140859230_elem* elem = &((Struct_140859230_elem*)(*(char**)cand_arr))[new_idx];
-                                    elem->unk00 = combined_id;
-                                    AngleRange_Init(&elem->unk04, angle_val, cur_v42);
-                                    elem->unk14 = hx;
-                                    elem->unk18 = hy;
-                                    elem->unk1C = hz;
+                                    elem->triangleKey = combined_id;
+                                    AngleRange_Init(&elem->angleRange, angle_val, cur_v42);
+                                    elem->positionX = hx;
+                                    elem->positionY = hy;
+                                    elem->positionZ = hz;
                                 }
                             }
 
@@ -1339,7 +1339,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                     widthAngle = baseWidth;
                 }
 
-                if (best_idx != 0xFFFFFFFF && ((((Struct_140859230_request*)actor->request)->unk104 >> 1) & 1) == 0) {
+                if (best_idx != 0xFFFFFFFF && ((((Struct_140859230_request*)actor->request)->flags >> 1) & 1) == 0) {
                     BigRayGuard brg(&best_hit);
                     CombatPathBuilder* unk160 = (CombatPathBuilder*)*(char**)&actor->builder;
                     if (CombatNavmeshSearch_HasReachableNavmeshPath(unk160, (long long)(&unk160->startLocation[0]), brg.col.data) && ((bool (*)(CombatTargetLocationSearch* a1, unsigned int a2))CombatTargetLocationSearch_ReserveGoalLocation)(this, best_idx)) {
@@ -1351,7 +1351,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         char* elem_base = (char*)this->goalLocationArray.data;
                         float ang = NiPoint3_GetUnclampedZAngleFromVector(delta);
                         size_t off = 0x20ULL * best_idx;
-                        float ang_diff = ang - ((Struct_140859230_elem_base*)((char*)elem_base + off))->unk04;
+                        float ang_diff = ang - ((Struct_140859230_elem_base*)((char*)elem_base + off))->centerAngle;
                         if (ang_diff != 0.0f) {
                             if (ang_diff < 0.0f) {
                                 if (ang_diff <= kFloat_Neg3p141593)
@@ -1362,7 +1362,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                             }
                         }
                         float abs_ang_diff = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(ang_diff), kMask_AllA));
-                        if (abs_ang_diff < scale * ((Struct_140859230_elem_base*)((char*)elem_base + off))->unk08 * half) {
+                        if (abs_ang_diff < scale * ((Struct_140859230_elem_base*)((char*)elem_base + off))->angleSpan * half) {
                             float len_sq = delta[1] * delta[1] + delta[0] * delta[0] + delta[2] * delta[2];
                             float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len_sq)));
                             float nx, ny, nz;
@@ -1384,9 +1384,9 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                             float py = r * ny + this->targetLocation.y;
                             float pz = r * nz + this->targetLocation.z;
                             Struct_140859230_dst* dst = (Struct_140859230_dst*)((char*)this->goalLocationArray.data + off);
-                            dst->unk14 = px;
-                            dst->unk18 = py;
-                            dst->unk1C = pz;
+                            dst->positionX = px;
+                            dst->positionY = py;
+                            dst->positionZ = pz;
                         }
                     }
                 }

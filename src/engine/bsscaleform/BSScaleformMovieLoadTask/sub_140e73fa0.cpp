@@ -19,7 +19,7 @@ namespace {
 // Struct_140e73fa0_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e73fa0_node_2 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
+    unsigned long long key;           // 20  src: GUESS (medium)
     unsigned long long unk28;           // 28
 };
 static_assert(sizeof(Struct_140e73fa0_node_2) == 0x30, "Struct_140e73fa0_node_2 layout");
@@ -29,7 +29,7 @@ namespace {
 // Struct_140e73fa0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e73fa0_base {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e73fa0_base) == 0x10, "Struct_140e73fa0_base layout");
 }
@@ -37,8 +37,8 @@ static_assert(sizeof(Struct_140e73fa0_base) == 0x10, "Struct_140e73fa0_base layo
 namespace {
 // Struct_140e73fa0_keyValue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e73fa0_keyValue {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long valueSource;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e73fa0_keyValue) == 0x10, "Struct_140e73fa0_keyValue layout");
 }
@@ -48,7 +48,7 @@ namespace {
 struct Struct_140e73fa0_node {
     unsigned char _pad_0[0x10];
     unsigned long long freeSlot;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long homeBucket;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
     unsigned int unk30;                 // 30
     unsigned int unk34;                 // 34
@@ -86,8 +86,8 @@ LABEL_6: {
     if (node->freeSlot == 0xFFFFFFFFFFFFFFFEULL) {
         // empty slot: place node directly
         node->freeSlot = 0xFFFFFFFFFFFFFFFFULL;
-        GStringLH_CopyConstructHelper(&node->_pad_20, (unsigned long long*)keyValue->unk00);  // src: GUESS (confidence: low) (read off the code: member Struct_140e73fa0_node)
-        unsigned int* srcVal = (unsigned int*)keyValue->unk08;  // src: GUESS (medium)
+        GStringLH_CopyConstructHelper(&node->_pad_20, (unsigned long long*)keyValue->key);  // src: GUESS (confidence: low) (read off the code: member Struct_140e73fa0_node)
+        unsigned int* srcVal = (unsigned int*)keyValue->valueSource;  // src: GUESS (medium)
         GString_ctor_fc640((GString*)&((Struct_140e73fa0_node_2*)node)->unk28, srcVal);
         node->unk30 = srcVal[2];
         node->unk34 = srcVal[3];
@@ -98,14 +98,14 @@ LABEL_6: {
         // occupied: probe for a free slot
         unsigned long long freeSlot = bucket;  // src: GUESS (medium)
         do {
-            freeSlot = ((Struct_140e73fa0_base*)base)->unk08 & (freeSlot + 1);
+            freeSlot = ((Struct_140e73fa0_base*)base)->sizeMask & (freeSlot + 1);
         } while (((Struct_140e743f0_unk00_el*)base)[freeSlot].unk10 != 0xFFFFFFFFFFFFFFFEULL);
-        unsigned long long naturalHash = node->unk18;  // src: GUESS (medium)
+        unsigned long long naturalHash = node->homeBucket;  // src: GUESS (medium)
         if (naturalHash == bucket) {
             // occupant belongs to this chain: move it to the free slot
             GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e743f0_unk00_el*)base)[freeSlot].unk10, &node->freeSlot);
-            GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->unk20, (unsigned long long*)keyValue->unk00);
-            unsigned int* srcVal = (unsigned int*)keyValue->unk08;  // src: GUESS (medium)
+            GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->key, (unsigned long long*)keyValue->key);
+            unsigned int* srcVal = (unsigned int*)keyValue->valueSource;  // src: GUESS (medium)
             GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->unk28, srcVal);
             node->unk30 = srcVal[2];
             node->unk3C = srcVal[5];
@@ -120,8 +120,8 @@ LABEL_6: {
                 prevLink = (u64*)&((Struct_140e743f0_unk00_el*)base)[i].unk10;
             GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e743f0_unk00_el*)base)[freeSlot].unk10, &node->freeSlot);
             *prevLink = freeSlot;
-            GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->unk20, (unsigned long long*)keyValue->unk00);
-            unsigned int* srcVal = (unsigned int*)keyValue->unk08;  // src: GUESS (medium)
+            GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->key, (unsigned long long*)keyValue->key);
+            unsigned int* srcVal = (unsigned int*)keyValue->valueSource;  // src: GUESS (medium)
             GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->unk28, srcVal);
             node->unk30 = srcVal[2];
             node->unk3C = srcVal[5];
@@ -131,7 +131,7 @@ LABEL_6: {
             node->freeSlot = 0xFFFFFFFFFFFFFFFFULL;
         }
     }
-    node->unk18 = bucket;
+    node->homeBucket = bucket;
     return result;
 }
 }

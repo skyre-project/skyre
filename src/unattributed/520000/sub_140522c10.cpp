@@ -25,7 +25,7 @@ namespace {
 // Struct_140522c10_objC8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140522c10_objC8 {
     unsigned char _pad_0[0xB8];
-    long long unkB8;  // B8
+    long long waterType;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140522c10_objC8) == 0xC0, "Struct_140522c10_objC8 layout");
 }
@@ -34,10 +34,10 @@ namespace {
 // Struct_140522c10_boundsObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140522c10_boundsObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x24];          // 08  src: SHAPE (embedded object: address only)
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
+    unsigned char refCount[0x24];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float extentX;                        // 2C  src: GUESS (medium)
+    float extentY;                        // 30  src: GUESS (medium)
+    float extentZ;                        // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140522c10_boundsObj) == 0x38, "Struct_140522c10_boundsObj layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140522c10_holder20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140522c10_holder20 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* boundShape;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140522c10_holder20) == 0x20, "Struct_140522c10_holder20 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140522c10_oldBounds: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140522c10_oldBounds {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140522c10_oldBounds) == 0x10, "Struct_140522c10_oldBounds layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140522c10_obj138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140522c10_obj138 {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* multiBound;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140522c10_obj138) == 0x130, "Struct_140522c10_obj138 layout");
 }
@@ -79,7 +79,7 @@ struct Struct_140522c10_waterNode {
     unsigned char _pad_0[0x118];
     void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_140522c10_waterNode) == 0x128, "Struct_140522c10_waterNode layout");
@@ -185,7 +185,7 @@ extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
         return;
 
     unsigned int childIdx = 0;  // src: GUESS (high)
-    if (waterNode->unk124 != 0) {
+    if (waterNode->childCount != 0) {
         __m128 absMask = _mm_load_ss(&kMask_AllA);  // src: GUESS (medium)
         float halfScale = kFloat_0p5_copy3;  // src: GUESS (medium)
         float one = kFloat_Max;  // src: GUESS (medium)
@@ -200,7 +200,7 @@ extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
                 ObjC8* objC8 = new ObjC8();  // src: GUESS (low)
                 TESForm_SetTemporary((char*)objC8);
                 TESObjectCELL* pathRes = g_tes->GetCurrentCell();  // src: GUESS (low)
-                ((Struct_140522c10_objC8*)objC8)->unkB8 = (long long)pathRes->GetWaterType();
+                ((Struct_140522c10_objC8*)objC8)->waterType = (long long)pathRes->GetWaterType();
 
                 Obj40* boundsObj = new Obj40();  // src: GUESS (medium)
 
@@ -254,21 +254,21 @@ extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
 
                 // vfunc 0x168 sets the bounds center; extents are stored at +0x2C..+0x34
                 (*(void (**)(void*, float*))(*(char**)boundsObj + 0x168))(boundsObj, center);
-                ((Struct_140522c10_boundsObj*)boundsObj)->unk2C = extX;
-                ((Struct_140522c10_boundsObj*)boundsObj)->unk30 = extY;
-                ((Struct_140522c10_boundsObj*)boundsObj)->unk34 = extZ;
+                ((Struct_140522c10_boundsObj*)boundsObj)->extentX = extX;
+                ((Struct_140522c10_boundsObj*)boundsObj)->extentY = extY;
+                ((Struct_140522c10_boundsObj*)boundsObj)->extentZ = extZ;
 
                 Obj20* holder20 = new Obj20();  // src: GUESS (low)
-                void* oldBounds = ((Struct_140522c10_holder20*)holder20)->unk18;  // src: GUESS (low)
+                void* oldBounds = ((Struct_140522c10_holder20*)holder20)->boundShape;  // src: GUESS (low)
                 if (oldBounds != boundsObj) {
-                    _InterlockedIncrement((volatile long*)((Struct_140522c10_boundsObj*)boundsObj)->unk08);
-                    ((Struct_140522c10_holder20*)holder20)->unk18 = boundsObj;
-                    if (oldBounds && _InterlockedExchangeAdd((volatile long*)((Struct_140522c10_oldBounds*)oldBounds)->unk08, -1) == 1)
+                    _InterlockedIncrement((volatile long*)((Struct_140522c10_boundsObj*)boundsObj)->refCount);
+                    ((Struct_140522c10_holder20*)holder20)->boundShape = boundsObj;
+                    if (oldBounds && _InterlockedExchangeAdd((volatile long*)((Struct_140522c10_oldBounds*)oldBounds)->refCount, -1) == 1)
                         ((NiRefObject*)oldBounds)->DeleteThis();
                 }
 
                 Obj138* obj138 = new Obj138();  // src: GUESS (low)
-                AssignRef(&((Struct_140522c10_obj138*)obj138)->unk128, holder20);
+                AssignRef(&((Struct_140522c10_obj138*)obj138)->multiBound, holder20);
 
                 ((NiNode*)obj138)->AttachChild(child, true);
                 (*(void (**)(void*, void*, bool))(*(char**)ctx->unk08 + 0x1A8))(ctx->unk08, obj138, true);
@@ -284,7 +284,7 @@ extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
             NiAVObject_Update(child, &updateArg);
             ++childIdx;
             waterNode = (Struct_140522c10_waterNode*)ctx->unk08;
-        } while (childIdx < waterNode->unk124);
+        } while (childIdx < waterNode->childCount);
     }
 
     unsigned long long mgr = TESWaterSystem_GetWaterRoot(TESWaterSystem_pInstance);  // src: GUESS (medium)

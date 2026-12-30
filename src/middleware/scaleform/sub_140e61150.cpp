@@ -12,7 +12,7 @@ namespace {
 // Struct_140e61150_m: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e61150_m {
     unsigned char _pad_0[0xC];
-    signed char unk0C;  // 0C
+    signed char chars;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140e61150_n: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e61150_n {
     unsigned char _pad_0[0xC];
-    signed char unk0C;  // 0C
+    signed char chars;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -28,13 +28,13 @@ namespace {
 // Struct_140e61150_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e61150_a1_2 {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* functionStats;  // C8  src: GUESS (medium)
     unsigned char _pad_D0[0x20];
-    void* unkF0;  // F0
+    void* fileHandles;  // F0  src: GUESS (medium)
     unsigned char _pad_F8[0x10];
-    void* unk108;  // 108
+    void* memoryItems;  // 108  src: GUESS (low)
     unsigned char _pad_110[0x28];
-    void* unk138;  // 138
+    void* memFragReport;  // 138  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e61150_a1_2) == 0x140, "Struct_140e61150_a1_2 layout");
 }
@@ -43,12 +43,12 @@ namespace {
 // Struct_140e61150_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e61150_v17 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int fontIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned int unk28;                 // 28
-    char unk2C;                         // 2C
+    unsigned long long name;           // 18  src: GUESS (medium)
+    unsigned long long fontName;           // 20  src: GUESS (medium)
+    unsigned int glyphCount;                 // 28  src: GUESS (medium)
+    char isEmbedded;                         // 2C  src: GUESS (medium)
     unsigned char _pad_2D[0x3];
     unsigned int unk30;                 // 30
     unsigned int unk34;                 // 34
@@ -341,7 +341,7 @@ extern "C" void sub_140e61150(GFxAmpProfileFrame* self, Stream* text, unsigned i
     }
 
     if (version >= 0xF) {
-        GFxAmpMovieFunctionStats_Write((((Struct_140e61150_a1_2*)self)->unkC8), text, version);
+        GFxAmpMovieFunctionStats_Write((((Struct_140e61150_a1_2*)self)->functionStats), text, version);
     }
 
     if (version >= 0x19) {
@@ -361,12 +361,12 @@ extern "C" void sub_140e61150(GFxAmpProfileFrame* self, Stream* text, unsigned i
         text->Write(&fileHandleCount, 4);
 
         for (uint64_t k = 0; k < ((*(unsigned long long*)&self->FileHandles)); ++k) {
-            uint64_t handleValue = (((uint64_t*)(((Struct_140e61150_a1_2*)self)->unkF0)))[k];
+            uint64_t handleValue = (((uint64_t*)(((Struct_140e61150_a1_2*)self)->fileHandles)))[k];
             text->Write(&handleValue, 8);
         }
     }
 
-    GFxAmpMemItem_Write((((Struct_140e61150_a1_2*)self)->unk108), text, version);
+    GFxAmpMemItem_Write((((Struct_140e61150_a1_2*)self)->memoryItems), text, version);
 
     if (version <= 0x12) {
         int statId = 2;
@@ -394,29 +394,29 @@ extern "C" void sub_140e61150(GFxAmpProfileFrame* self, Stream* text, unsigned i
         for (unsigned int index = 0; (uint64_t)index < ((*(unsigned long long*)&self->ImageList)); ++index) {
             Struct_140e61150_v17* fontRecord = (Struct_140e61150_v17*)((char**)self->Fonts)[index];
 
-            uint32_t unk10 = fontRecord->unk10;
+            uint32_t unk10 = fontRecord->fontIndex;
             text->Write(&unk10, 4);
 
-            uint32_t length = GString_GetLength(&fontRecord->unk18);
+            uint32_t length = GString_GetLength(&fontRecord->name);
             text->Write(&length, 4);
 
-            for (uint64_t m = 0; m < GString_GetLength(&fontRecord->unk18); ++m) {
-                char ch = *(char*)&((Struct_140e61150_m*)((char*)m + (fontRecord->unk18 & ~3ULL)))->unk0C;
+            for (uint64_t m = 0; m < GString_GetLength(&fontRecord->name); ++m) {
+                char ch = *(char*)&((Struct_140e61150_m*)((char*)m + (fontRecord->name & ~3ULL)))->chars;
                 text->Write(&ch, 1);
             }
 
-            uint32_t nameLength = GString_GetLength(&fontRecord->unk20);
+            uint32_t nameLength = GString_GetLength(&fontRecord->fontName);
             text->Write(&nameLength, 4);
 
-            for (uint64_t n = 0; n < GString_GetLength(&fontRecord->unk20); ++n) {
-                char ch = *(char*)&((Struct_140e61150_n*)((char*)n + (fontRecord->unk20 & ~3ULL)))->unk0C;
+            for (uint64_t n = 0; n < GString_GetLength(&fontRecord->fontName); ++n) {
+                char ch = *(char*)&((Struct_140e61150_n*)((char*)n + (fontRecord->fontName & ~3ULL)))->chars;
                 text->Write(&ch, 1);
             }
 
-            uint32_t unk28 = fontRecord->unk28;
+            uint32_t unk28 = fontRecord->glyphCount;
             text->Write(&unk28, 4);
 
-            bool isSet = fontRecord->unk2C != 0;
+            bool isSet = fontRecord->isEmbedded != 0;
             text->Write(&isSet, 1);
 
             uint32_t unk30 = fontRecord->unk30;
@@ -437,6 +437,6 @@ extern "C" void sub_140e61150(GFxAmpProfileFrame* self, Stream* text, unsigned i
     }
 
     if (version < 8) {
-        GFxAmpMemFragReport_Write((((Struct_140e61150_a1_2*)self)->unk138), text, version);
+        GFxAmpMemFragReport_Write((((Struct_140e61150_a1_2*)self)->memFragReport), text, version);
     }
 }

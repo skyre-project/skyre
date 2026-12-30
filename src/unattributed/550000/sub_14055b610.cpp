@@ -47,11 +47,11 @@ struct Struct_14055b610_base {
     unsigned char _pad_0[0x30];
     void* unk30;  // 30
     unsigned char _pad_38[0x8];
-    int unk40;  // 40
+    int mode;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x1C];
-    Struct_14055b610_base_unk60* unk60;  // 60
-    Struct_14055b610_base_unk68* unk68;  // 68
-    unsigned int unk70;                  // 70
+    Struct_14055b610_base_unk60* shownNode;  // 60  src: GUESS (medium)
+    Struct_14055b610_base_unk68* hiddenNode;  // 68  src: GUESS (medium)
+    unsigned int effectHandle;                  // 70  src: GUESS (low)
     float unk74;                         // 74
     float unk78;                         // 78
     unsigned char _pad_7C[0x4];
@@ -60,24 +60,24 @@ static_assert(sizeof(Struct_14055b610_base) == 0x80, "Struct_14055b610_base layo
 }
 
 extern "C" void sub_14055b610(Struct_14055b610_base* base /* src: GUESS (medium) */) {
-    NiRefObject* refAt68 = (NiRefObject*)base->unk68;  // src: GUESS (medium)
+    NiRefObject* refAt68 = (NiRefObject*)base->hiddenNode;  // src: GUESS (medium)
     NiRefObject* cur68 = refAt68;  // src: GUESS (medium)
     if (refAt68) {
         _InterlockedIncrement((volatile long*)&refAt68->_refCount);
-        cur68 = (NiRefObject*)base->unk68;
+        cur68 = (NiRefObject*)base->hiddenNode;
     }
-    volatile long* refAt60 = (volatile long*)base->unk60;  // src: GUESS (medium)
+    volatile long* refAt60 = (volatile long*)base->shownNode;  // src: GUESS (medium)
     if ((volatile long*)cur68 != refAt60) {
         if (refAt60) _InterlockedIncrement(refAt60 + 2);
-        *(volatile long**)&base->unk68 = refAt60;
+        *(volatile long**)&base->hiddenNode = refAt60;
         // Release the old +0x68 reference; destroy it when the count drops to zero.
         if (cur68 && _InterlockedExchangeAdd((volatile long*)&cur68->_refCount, -1) == 1)
             cur68->DeleteThis();
     }
-    NiRefObject* prev60 = (NiRefObject*)base->unk60;  // src: GUESS (medium)
+    NiRefObject* prev60 = (NiRefObject*)base->shownNode;  // src: GUESS (medium)
     if (prev60 != refAt68) {
         if (refAt68) _InterlockedIncrement((volatile long*)&refAt68->_refCount);
-        *(volatile long**)&base->unk60 = (volatile long*)refAt68;
+        *(volatile long**)&base->shownNode = (volatile long*)refAt68;
         // Release the old +0x60 reference; destroy it when the count drops to zero.
         if (prev60 && _InterlockedExchangeAdd((volatile long*)&prev60->_refCount, -1) == 1)
             prev60->DeleteThis();
@@ -85,15 +85,15 @@ extern "C" void sub_14055b610(Struct_14055b610_base* base /* src: GUESS (medium)
     // Drop the extra reference taken on refAt68 at the top.
     if (refAt68 && _InterlockedExchangeAdd((volatile long*)&refAt68->_refCount, -1) == 1)
         refAt68->DeleteThis();
-    base->unk60->unkF4 &= 0xfffffffeu;
-    base->unk68->unkF4 |= 1u;
-    Struct_14055b610_ref60* ref60 = (Struct_14055b610_ref60*)base->unk60;  // src: GUESS (medium)
+    base->shownNode->unkF4 &= 0xfffffffeu;
+    base->hiddenNode->unkF4 |= 1u;
+    Struct_14055b610_ref60* ref60 = (Struct_14055b610_ref60*)base->shownNode;  // src: GUESS (medium)
     if (ref60->unk170)
-        (*(void (**)(void*, unsigned))(ref60->unk00)->unk1E8)(ref60, base->unk70);
-    int mode = base->unk40;  // src: GUESS (low)
+        (*(void (**)(void*, unsigned))(ref60->unk00)->unk1E8)(ref60, base->effectHandle);
+    int mode = base->mode;  // src: GUESS (low)
     if (mode) {
         float scale = base->unk78 * base->unk74;  // src: GUESS (low)
-        int result = (*(int (**)(void*, int, void*, int, float))(*(char**)base->unk60 + 0x1E0))(base->unk60, mode, base->unk30, 8, scale);
-        base->unk70 = result;  // src: GUESS (low)
+        int result = (*(int (**)(void*, int, void*, int, float))(*(char**)base->shownNode + 0x1E0))(base->shownNode, mode, base->unk30, 8, scale);
+        base->effectHandle = result;  // src: GUESS (low)
     }
 }

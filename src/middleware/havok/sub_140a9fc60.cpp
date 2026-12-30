@@ -11,7 +11,7 @@ namespace {
 // Struct_140a9fc60_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140a9fc60_unk00 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long parentIndices;  // 18  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140a9fc60_skel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a9fc60_skel {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a9fc60_skel) == 0x34, "Struct_140a9fc60_skel layout");
 }
@@ -116,10 +116,10 @@ extern "C" __m128* sub_140a9fc60(Struct_140aa0a10* self, int boneIdx, int propag
     Struct_140a9fc60_skel* skel = (Struct_140a9fc60_skel*)self->unk00;
     long long savedBoneIdx = boneIdx;
     if (!propagateOrNot) {
-        long long unk30 = skel->unk30;
+        long long unk30 = skel->boneCount;
         int innerIndex = boneIdx + 1;
         for (long long i = boneIdx + 1; i < unk30; ++i) {
-            if (((short*)(((Struct_140a9fc60_unk00*)self->unk00)->unk18))[i] == boneIdx) {
+            if (((short*)(((Struct_140a9fc60_unk00*)self->unk00)->parentIndices))[i] == boneIdx) {
                 if (*(unsigned char*)&((Struct_140aa0a10_unk28_el*)self->unk28)[i].unk00 & 2)
                     hkaPose_calculateBoneModelSpace(self, innerIndex);
                 *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->unk28)[i].unk00 = 1;
@@ -128,14 +128,14 @@ extern "C" __m128* sub_140a9fc60(Struct_140aa0a10* self, int boneIdx, int propag
             ++innerIndex;
         }
     } else {
-        long long unk30 = skel->unk30;
+        long long unk30 = skel->boneCount;
         *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->unk28)[savedBoneIdx].unk00 |= 4u;
         long long position = boneIdx + 1;
         long long chainIndex = position;
         if (position < unk30) {
             long long boneOffset = 0x30 * (boneIdx + 1);
             do {
-                short par = ((short*)(((Struct_140a9fc60_unk00*)self->unk00)->unk18))[chainIndex];
+                short par = ((short*)(((Struct_140a9fc60_unk00*)self->unk00)->parentIndices))[chainIndex];
                 if (par != -1) {
                     char* flags = (char*)self->unk28;
                     if (*(unsigned char*)&((Struct_140aa0a10_unk28_el*)flags)[par].unk00 & 4) {

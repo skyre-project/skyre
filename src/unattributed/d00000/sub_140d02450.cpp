@@ -6,21 +6,21 @@ namespace {
 // Struct_140d02450_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d02450_out_2 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float upX;                        // 04  src: GUESS (medium)
+    float forwardX;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float rightY;                        // 10  src: GUESS (medium)
+    float upY;                        // 14  src: GUESS (medium)
+    float forwardY;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
+    float rightZ;                        // 20  src: GUESS (medium)
+    float upZ;                        // 24  src: GUESS (medium)
+    float forwardZ;                        // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    int unk3C;                          // 3C
+    float translateX;                        // 30  src: GUESS (medium)
+    float translateY;                        // 34  src: GUESS (medium)
+    float translateZ;                        // 38  src: GUESS (medium)
+    int w;                          // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d02450_out_2) == 0x40, "Struct_140d02450_out_2 layout");
 }
@@ -67,27 +67,27 @@ extern "C" void sub_140d02450(Struct_140d02450_out* out /* src: GUESS (medium) *
     float m01 = (float)(bz * ny) - (float)(by * nz);  // src: GUESS (low)
     float m21 = by * nx;  // src: GUESS (low)
     float m11 = (float)(bx * nz) - (float)(bz * nx);  // src: GUESS (low)
-    ((Struct_140d02450_out_2*)out)->unk10 = by;
+    ((Struct_140d02450_out_2*)out)->rightY = by;
     *(float*)out = bx;
-    ((Struct_140d02450_out_2*)out)->unk20 = bz;
+    ((Struct_140d02450_out_2*)out)->rightZ = bz;
     float tBy = by * segStart[1];  // src: GUESS (low)
     float tBx = bx * segStart[0];  // src: GUESS (low)
     float tBz = bz * segStart[2];  // src: GUESS (low)
-    ((Struct_140d02450_out_2*)out)->unk14 = m11;
-    ((Struct_140d02450_out_2*)out)->unk04 = m01;
+    ((Struct_140d02450_out_2*)out)->upY = m11;
+    ((Struct_140d02450_out_2*)out)->upX = m01;
     float m22 = m21 - (float)(bx * ny);  // src: GUESS (low)
-    ((Struct_140d02450_out_2*)out)->unk30 = -(float)((float)(tBy + tBx) + tBz);
-    ((Struct_140d02450_out_2*)out)->unk24 = m22;
+    ((Struct_140d02450_out_2*)out)->translateX = -(float)((float)(tBy + tBx) + tBz);
+    ((Struct_140d02450_out_2*)out)->upZ = m22;
     float tY1 = m11 * segStart[1];  // src: GUESS (low)
     float tX1 = m01 * segStart[0];  // src: GUESS (low)
     float tZ1 = m22 * segStart[2];  // src: GUESS (low)
-    ((Struct_140d02450_out_2*)out)->unk18 = ny;
-    ((Struct_140d02450_out_2*)out)->unk08 = nx;
-    ((Struct_140d02450_out_2*)out)->unk28 = nz;
-    ((Struct_140d02450_out_2*)out)->unk34 = -(float)((float)(tY1 + tX1) + tZ1);
+    ((Struct_140d02450_out_2*)out)->forwardY = ny;
+    ((Struct_140d02450_out_2*)out)->forwardX = nx;
+    ((Struct_140d02450_out_2*)out)->forwardZ = nz;
+    ((Struct_140d02450_out_2*)out)->translateY = -(float)((float)(tY1 + tX1) + tZ1);
     float tY2 = ny * segStart[1];  // src: GUESS (low)
     float tX2 = nx * segStart[0];  // src: GUESS (low)
     float tZ2 = nz * segStart[2];  // src: GUESS (low)
-    ((Struct_140d02450_out_2*)out)->unk3C = 0x3F800000;
-    ((Struct_140d02450_out_2*)out)->unk38 = -(float)((float)(tY2 + tX2) + tZ2);
+    ((Struct_140d02450_out_2*)out)->w = 0x3F800000;
+    ((Struct_140d02450_out_2*)out)->translateZ = -(float)((float)(tY2 + tX2) + tZ2);
 }

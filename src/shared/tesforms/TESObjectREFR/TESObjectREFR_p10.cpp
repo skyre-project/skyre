@@ -83,7 +83,7 @@ namespace {
 // Struct_1402ec7b0_Get3D2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402ec7b0_Get3D2 {
     unsigned char _pad_0[0x78];
-    unsigned int unk78;  // 78
+    unsigned int scale;  // 78  src: GUESS (medium)
 };
 }
 
@@ -232,13 +232,13 @@ struct Struct_1402ec7b0_aabbCinfo {
     long long unk08;                    // 08
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
-    long long unk18;                    // 18
-    int unk20;                          // 20
-    unsigned int unk24;                 // 24
+    long long entries;                    // 18  src: GUESS (medium)
+    int entryCount;                          // 20  src: GUESS (medium)
+    unsigned int capacity;                 // 24  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30
+    unsigned char aabbMin[0x8];  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x8];  // 40
+    unsigned char aabbMax[0x8];  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ec7b0_aabbCinfo) == 0x48, "Struct_1402ec7b0_aabbCinfo layout");
 }
@@ -246,12 +246,12 @@ namespace {
 // Struct_1402ec7b0_shapeCinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ec7b0_shapeCinfo {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long shape;                    // 08  src: GUESS (medium)
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
-    long long unk18;                    // 18
-    int unk20;                          // 20
-    unsigned int unk24;                 // 24
+    long long entries;                    // 18  src: GUESS (medium)
+    int entryCount;                          // 20  src: GUESS (medium)
+    unsigned int capacity;                 // 24  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     float unk30;                        // 30
     unsigned char unk34[0x8];           // 34  src: SHAPE (embedded object: address only)
@@ -268,7 +268,7 @@ namespace {
 // Struct_1402ec7b0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ec7b0_shape {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* shape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402ec7b0_shape) == 0x18, "Struct_1402ec7b0_shape layout");
 }
@@ -955,7 +955,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
     BSXFlags* helper = nullptr;  // src: GUESS (medium)
     Struct_1402ec7b0_shape* shape = nullptr;  // src: GUESS (medium)
     this->SetScale(1.0f);
-    ((Struct_1402ec7b0_Get3D2*)(this->Get3D2()))->unk78 = 0x3f800000u;
+    ((Struct_1402ec7b0_Get3D2*)(this->Get3D2()))->scale = 0x3f800000u;
     long long zeroRoot = 0;  // src: GUESS (low)
     NiAVObject_Update(this->Get3D2(), &zeroRoot);
 
@@ -1002,16 +1002,16 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
                 float halfZ = primBox->halfExtent.z;  // src: GUESS (medium)
                 if (fabsf(halfZ) > kFloat_1p192093em7) {
                     alignas(16) char aabbCinfo[0x60];  // src: GUESS (medium)
-                    ((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk18 = 0;
-                    ((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk20 = 0;
-                    ((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk24 = 0x80000000u;
+                    ((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->entries = 0;
+                    ((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->entryCount = 0;
+                    ((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->capacity = 0x80000000u;
                     ((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk08 = 0;
                     __m128 maxCorner = _mm_set_ps(0.0f, (halfZ + pos[2]) * kFloat_0p0142875, (halfY + pos[1]) * kFloat_0p0142875,  // src: GUESS (low)
                                                   (halfX + pos[0]) * kFloat_0p0142875);
-                    _mm_store_ps((float*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk40[0], maxCorner);
+                    _mm_store_ps((float*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->aabbMax[0], maxCorner);
                     __m128 minCorner = _mm_set_ps(0.0f, (pos[2] - halfZ) * kFloat_0p0142875, (pos[1] - halfY) * kFloat_0p0142875,  // src: GUESS (low)
                                                   (pos[0] - halfX) * kFloat_0p0142875);
-                    _mm_store_ps((float*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk30[0], minCorner);
+                    _mm_store_ps((float*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->aabbMin[0], minCorner);
                     ((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk10 = 2;
                     *(unsigned*)aabbCinfo = flagsWord;
                     bhkAabbPhantom* aabbPhantom = (bhkAabbPhantom*)MemoryManager_Allocate_0b9f0(0x30);  // src: GUESS (medium)
@@ -1025,7 +1025,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
                         aabbPhantom->unk28 = 0;
                     }
                     BSTSmartPointer_assign_f8720(&this->loadedData->triggerPhantom, aabbPhantom);
-                    FreeArr((int*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk20, (int*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk24, (void*)((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk18);
+                    FreeArr((int*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->entryCount, (int*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->capacity, (void*)((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->entries);
                 }
             }
         }
@@ -1067,11 +1067,11 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
         }
         // simple-shape phantom cinfo (hkArray + identity transform)
         alignas(16) char shapeCinfo[0x70];  // src: GUESS (medium)
-        ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk18 = 0;
-        ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk20 = 0;
-        ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk24 = 0x80000000u;
+        ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->entries = 0;
+        ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->entryCount = 0;
+        ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->capacity = 0x80000000u;
         *(unsigned*)shapeCinfo = 0;
-        ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk08 = 0;
+        ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->shape = 0;
         ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk10 = 2;
         *(long long*)((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk34 = 0;
         *(long long*)((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk3C = 0;
@@ -1081,7 +1081,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
         ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk30 = 1.0f;
         ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk44 = 1.0f;
         _mm_store_ps((float*)&((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk60[0], _mm_setzero_ps());
-        *(void**)&((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk08 = shape->unk10;
+        *(void**)&((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->shape = shape->shape;
         ((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk10 = 2;
         *(unsigned*)shapeCinfo = flagsWord;
         bhkPhantom* shapePhantom = (bhkPhantom*)mmAlloc(0x30);  // src: GUESS (medium)
@@ -1123,7 +1123,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
             if (oldShape && _InterlockedExchangeAdd((volatile long*)&oldShape->_refCount, -1) == 1)
                 oldShape->DeleteThis();
         }
-        FreeArr((int*)&((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk20, (int*)&((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk24, (void*)((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->unk18);
+        FreeArr((int*)&((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->entryCount, (int*)&((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->capacity, (void*)((Struct_1402ec7b0_shapeCinfo*)shapeCinfo)->entries);
     }
 
     {

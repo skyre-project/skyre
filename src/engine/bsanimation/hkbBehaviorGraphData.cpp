@@ -9,7 +9,7 @@ namespace {
 // Struct_140b004c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b004c0_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int memSizeAndFlags;  // 08  src: GUESS (low) (field of hkbBehaviorGraphData)
     unsigned char _pad_C[0xC];
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
@@ -36,7 +36,7 @@ namespace {
 // Struct_140b004c0_valueSet: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b004c0_valueSet {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int memSizeAndFlags;  // 08  src: GUESS (low) (field of hkbVariableValueSet)
     unsigned char _pad_C[0xC];
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
@@ -66,7 +66,7 @@ extern "C" char vtbl_1419c09a8[];
 hkbBehaviorGraphData* hkbBehaviorGraphData::Construct() {
     SKD_FN(140b004c0);
     Struct_140b004c0_self* self /* src: GUESS (medium) */ = (Struct_140b004c0_self*)this;
-    self->unk08 = 0x1ffff;
+    self->memSizeAndFlags = 0x1ffff;
     *(unsigned long long*)self = (unsigned long long)vtbl_1419dd7c8;
     // each hkArray: data pointer, size, then capacity with the 0x80000000 flag (empty, not owned)
     ((unsigned long long*)self)[2] = 0;
@@ -93,7 +93,7 @@ hkbBehaviorGraphData* hkbBehaviorGraphData::Construct() {
     void** allocator = (void**)tlsData->heap;  // src: GUESS (medium)
     // vtable slot 1 (offset 8) is allocate(size); 0x40 bytes for the value set
     Struct_140b004c0_valueSet* valueSet = (Struct_140b004c0_valueSet*)(*(void* (**)(void*, int))((char*)*allocator + 8))(allocator, 0x40);  // src: GUESS (medium)
-    valueSet->unk08 = 0x1ffff;
+    valueSet->memSizeAndFlags = 0x1ffff;
     *(unsigned long long*)valueSet = (unsigned long long)vtbl_1419c09a8;
     ((unsigned long long*)valueSet)[2] = 0;
     valueSet->unk18 = 0;

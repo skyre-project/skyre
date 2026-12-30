@@ -11,7 +11,7 @@ namespace {
 // Struct_140c64920_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c64920_ret {
     unsigned char _pad_0[0x10];
-    short unk10;  // 10
+    short elementSize;  // 10  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140c64920_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c64920_tls {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* heap;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c64920_tls) == 0x60, "Struct_140c64920_tls layout");
 }
@@ -28,15 +28,15 @@ namespace {
 // Struct_140c64920_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c64920_v7 {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long sizeAndRefCount;                    // 08  src: GUESS (low)
+    void* world;                        // 10  src: GUESS (low)
     void* innerArray;                        // 18  src: GUESS (low)
-    int unk20;                          // 20
+    int arraySize;                          // 20  src: GUESS (medium)
     int elemSize;                          // 24  src: GUESS (low)
     unsigned int memberType;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* itemClass;                        // 30  src: GUESS (medium)
+    int arrayType;                          // 38  src: GUESS (low)
     int unk3C;                          // 3C
 };
 static_assert(sizeof(Struct_140c64920_v7) == 0x40, "Struct_140c64920_v7 layout");
@@ -59,23 +59,23 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         if (unk28 == 0x19)
             elemSize = hkClass_getObjectSize((char*)self->unk30);
         else
-            elemSize = ((Struct_140c64920_ret*)(hkClassMember_getClassMemberTypeProperties((char*)(unsigned long long)unk28)))->unk10;
+            elemSize = ((Struct_140c64920_ret*)(hkClassMember_getClassMemberTypeProperties((char*)(unsigned long long)unk28)))->elementSize;
         Struct_140c64920_tls* tls = (Struct_140c64920_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* mm = tls->unk58;
+        char* mm = tls->heap;
         result = (Struct_140c64920_v7*)(char*)((hkMemoryAllocator*)mm)->blockAlloc(0x40);
-        *(unsigned short*)&result->unk08 = 0x40;
+        *(unsigned short*)&result->sizeAndRefCount = 0x40;
         int unk3C = self->unk3C;
         char* unk10 = (char*)self->unk10;
         char* unk30 = (char*)self->unk30;
         unsigned int memberType = self->unk28;
-        result->unk08 = 0xFFFF;
-        result->unk10 = unk10;
-        result->unk20 = unk3C;
+        result->sizeAndRefCount = 0xFFFF;
+        result->world = unk10;
+        result->arraySize = unk3C;
         result->unk00 = hkDataArrayNative_vftable;
         result->innerArray = unk18;
         result->elemSize = elemSize;
         result->memberType = memberType;
-        result->unk30 = unk30;
+        result->itemClass = unk30;
         result->unk3C = 0;
         int dataObjectType = GetDataObjectType(0x16, memberType, unk30, 0);
         if (dataObjectType <= 0x10)
@@ -84,19 +84,19 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
             unk38 = dataObjectType - 0x10;
     } else {
         Struct_140c64920_tls* tls = (Struct_140c64920_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* mm = tls->unk58;
+        char* mm = tls->heap;
         result = (Struct_140c64920_v7*)(char*)((hkMemoryAllocator*)mm)->blockAlloc(0x40);
-        *(unsigned short*)&result->unk08 = 0x40;
+        *(unsigned short*)&result->sizeAndRefCount = 0x40;
         int unk20 = *((int*)unk18 + 2);
         long long innerArray = *(long long*)unk18;
         char* unk10 = (char*)self->unk10;
-        result->unk08 = 0xFFFF;
-        result->unk10 = unk10;
+        result->sizeAndRefCount = 0xFFFF;
+        result->world = unk10;
         *(long long*)&result->innerArray = innerArray;
-        result->unk20 = unk20;
+        result->arraySize = unk20;
         result->unk00 = hkDataArrayNative_vftable;
         *(long long*)&result->elemSize = 0;
-        result->unk30 = 0;
+        result->itemClass = 0;
         result->unk3C = 0;
         int dataObjectType = GetDataObjectType(0x16, 0, 0, 0);
         if (dataObjectType > 0x10)
@@ -104,6 +104,6 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         else
             unk38 = 0x10;
     }
-    result->unk38 = unk38;
+    result->arrayType = unk38;
     return (hkDataArrayImpl*)result;
 }

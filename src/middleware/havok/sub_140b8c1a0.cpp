@@ -22,7 +22,7 @@ namespace {
 // Struct_140b8c1a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8c1a0_a1 {
     unsigned char _pad_0[0x8];
-    Struct_140b8c1a0_a1_unk08* unk08;  // 08
+    Struct_140b8c1a0_a1_unk08* scheme;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8c1a0_a1) == 0x10, "Struct_140b8c1a0_a1 layout");
 }
@@ -58,19 +58,19 @@ namespace {
 // Struct_140b8c1a0_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8c1a0_rbx {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    Struct_140b8c1a0_rbx_unk10* unk10;  // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    Struct_140b8c1a0_rbx_unk20* unk20;  // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int sizeInBytes;                          // 04  src: GUESS (medium)
+    int rowCount;                          // 08  src: GUESS (low)
+    int elementCount;                          // 0C  src: GUESS (low)
+    Struct_140b8c1a0_rbx_unk10* vectors;  // 10  src: GUESS (medium)
+    int vectorCount;                          // 18  src: GUESS (medium)
+    int vectorCapacity;                          // 1C  src: GUESS (medium)
+    Struct_140b8c1a0_rbx_unk20* commands;  // 20  src: GUESS (medium)
+    int commandCount;                          // 28  src: GUESS (medium)
+    int commandCapacity;                          // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x10];
-    Struct_140b8c1a0_rbx_unk40* unk40;  // 40
-    int unk48;                          // 48
-    int unk4C;                          // 4C
+    Struct_140b8c1a0_rbx_unk40* motors;  // 40  src: GUESS (medium)
+    int motorCount;                          // 48  src: GUESS (medium)
+    int motorCapacity;                          // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8c1a0_rbx) == 0x50, "Struct_140b8c1a0_rbx layout");
 }
@@ -82,36 +82,36 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 
 extern "C" unsigned int sub_140b8c1a0(Struct_140b8c1a0_a1* self, unsigned char angularBasisAxisIndex, char* motor) {
-    Struct_140b8c1a0_rbx* rbx = (Struct_140b8c1a0_rbx*)self->unk08;
-    if (rbx->unk28 == (rbx->unk2C & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&rbx->unk20, 4);
-    ((unsigned int*)rbx->unk20)[(rbx->unk28)++] = 0xf;
+    Struct_140b8c1a0_rbx* rbx = (Struct_140b8c1a0_rbx*)self->scheme;
+    if (rbx->commandCount == (rbx->commandCapacity & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&rbx->commands, 4);
+    ((unsigned int*)rbx->commands)[(rbx->commandCount)++] = 0xf;
 
-    rbx = (Struct_140b8c1a0_rbx*)self->unk08;
-    if (rbx->unk28 == (rbx->unk2C & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&rbx->unk20, 4);
-    ((unsigned int*)rbx->unk20)[(rbx->unk28)++] = angularBasisAxisIndex;
+    rbx = (Struct_140b8c1a0_rbx*)self->scheme;
+    if (rbx->commandCount == (rbx->commandCapacity & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&rbx->commands, 4);
+    ((unsigned int*)rbx->commands)[(rbx->commandCount)++] = angularBasisAxisIndex;
 
-    unsigned int unk18 = self->unk08->unk18;
+    unsigned int unk18 = self->scheme->unk18;
     __m128 zero = _mm_setzero_ps();
     __m128 commandVector = _mm_unpacklo_ps(
-        _mm_unpacklo_ps(_mm_cvtepi32_ps(_mm_cvtsi32_si128(self->unk08->unk48)), zero),
+        _mm_unpacklo_ps(_mm_cvtepi32_ps(_mm_cvtsi32_si128(self->scheme->unk48)), zero),
         zero);
     hkReferencedObject_AddReference(motor);
 
-    rbx = (Struct_140b8c1a0_rbx*)self->unk08;
-    if (rbx->unk18 == (rbx->unk1C & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&rbx->unk10, 0x10);
-    ((__m128*)rbx->unk10)[(rbx->unk18)++] = commandVector;
+    rbx = (Struct_140b8c1a0_rbx*)self->scheme;
+    if (rbx->vectorCount == (rbx->vectorCapacity & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&rbx->vectors, 0x10);
+    ((__m128*)rbx->vectors)[(rbx->vectorCount)++] = commandVector;
 
-    rbx = (Struct_140b8c1a0_rbx*)self->unk08;
-    if (rbx->unk48 == (rbx->unk4C & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&rbx->unk40, 8);
-    ((char**)rbx->unk40)[(rbx->unk48)++] = motor;
+    rbx = (Struct_140b8c1a0_rbx*)self->scheme;
+    if (rbx->motorCount == (rbx->motorCapacity & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&rbx->motors, 8);
+    ((char**)rbx->motors)[(rbx->motorCount)++] = motor;
 
-    Struct_140b8c1a0_rbx* p = (Struct_140b8c1a0_rbx*)self->unk08;
-    p->unk04 += 0x50;
-    ++p->unk08;
-    p->unk0C += 3;
+    Struct_140b8c1a0_rbx* p = (Struct_140b8c1a0_rbx*)self->scheme;
+    p->sizeInBytes += 0x50;
+    ++p->rowCount;
+    p->elementCount += 3;
     return unk18;
 }

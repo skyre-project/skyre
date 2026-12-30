@@ -30,7 +30,7 @@ namespace {
 // Struct_140b7f9c0_collidable_shapeKey: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7f9c0_collidable_shapeKey {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_140b7f9c0_k: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b7f9c0_k {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 }
 
@@ -46,8 +46,8 @@ namespace {
 // Struct_140b7f9c0_e: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140b7f9c0_e {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char filterUpdateMode;                // 01  src: GUESS (low)
+    unsigned char shapeFilterMode;                // 02  src: GUESS (low)
     unsigned char _pad_3[0x5];
     char* entity;                        // 08  src: GUESS (low)
     unsigned char unk10;                // 10
@@ -65,7 +65,7 @@ namespace {
 // Struct_140b7f9c0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7f9c0_o {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7f9c0_o) == 0x18, "Struct_140b7f9c0_o layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140b7f9c0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7f9c0_p1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b7f9c0_p1) == 0x18, "Struct_140b7f9c0_p1 layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_140b7f9c0_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7f9c0_v19 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7f9c0_v19) == 0x18, "Struct_140b7f9c0_v19 layout");
 }
@@ -92,9 +92,9 @@ namespace {
 // Struct_140b7f9c0_a1_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140b7f9c0_a1::unk10; class not known)
 struct Struct_140b7f9c0_a1_unk10 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* simulation;  // 10  src: GUESS (low) (field of hkpWorld)
     unsigned char _pad_18[0xF8];
-    int unk110;  // 110
+    int pendingOperationQueueCount;  // 110  src: GUESS (low) (field of hkpWorld)
     unsigned char _pad_114[0x4];
 };
 static_assert(sizeof(Struct_140b7f9c0_a1_unk10) == 0x118, "Struct_140b7f9c0_a1_unk10 layout");
@@ -118,8 +118,8 @@ namespace {
 // Struct_140b7f9c0_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7f9c0_ent {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entityA;                        // 08  src: GUESS (medium)
+    void* entityB;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7f9c0_ent) == 0x18, "Struct_140b7f9c0_ent layout");
 }
@@ -198,7 +198,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) 
     ops.size = 0;
     ops.cap = 0x80000000u;
     sub_140b809d0((char*)&ops, (char*)queue);
-    ++(*(Struct_140b7f9c0_a1_unk10**)&queue->world)->unk110;
+    ++(*(Struct_140b7f9c0_a1_unk10**)&queue->world)->pendingOperationQueueCount;
 
     int n = queue->islandMerges.size;
     if (n) {
@@ -210,8 +210,8 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) 
             Struct_140b7f9c0_ent* ent = (Struct_140b7f9c0_ent*)&((Struct_140b7f9c0_arr_el*)arr)[idx];
             --queue->islandMerges.size;
             char* world = (char*)(Struct_140b7f9c0_a1_unk10*)queue->world;
-            hkpRigidBody* a = (hkpRigidBody*)ent->unk08;
-            hkpRigidBody* b = (hkpRigidBody*)ent->unk10;
+            hkpRigidBody* a = (hkpRigidBody*)ent->entityA;
+            hkpRigidBody* b = (hkpRigidBody*)ent->entityB;
             if ((char*)a->world == world && (char*)b->world == world &&
                 a->motion.type != 5 && b->motion.type != 5 &&
                 (long long)a->simulationIsland != (long long)b->simulationIsland)
@@ -262,9 +262,9 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) 
                 goto free_array;
             case 9:
                 if (!entity->world) {
-                    if (((Struct_140b7f9c0_collidable_shapeKey*)(*(char**)&entity->collidable.shapeKey))->unk10 == world) {
+                    if (((Struct_140b7f9c0_collidable_shapeKey*)(*(char**)&entity->collidable.shapeKey))->world == world) {
                         Struct_140b7f9c0_v19* motionRef = (Struct_140b7f9c0_v19*)entity->collidable.motion;
-                        if (!motionRef || motionRef->unk10 == world)
+                        if (!motionRef || motionRef->world == world)
                             hkpWorld_addConstraint(world, (char*)entity);
                     }
                 }
@@ -283,7 +283,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) 
                 ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->updateShape)(entity, &tmp);
                 bool allSame = true;
                 for (int k = 0; k < tmp.size; ++k) {
-                    if (((Struct_140b7f9c0_k*)(((char**)tmp.data)[k]))->unk10 != (char*)(Struct_140b7f9c0_a1_unk10*)queue->world) {
+                    if (((Struct_140b7f9c0_k*)(((char**)tmp.data)[k]))->world != (char*)(Struct_140b7f9c0_a1_unk10*)queue->world) {
                         allSame = false;
                         break;
                     }
@@ -325,7 +325,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) 
                     hkpWorld_updateCollisionFilterOnEntity(world, entity, e->unk10, e->unk11);
                 break;
             case 0x14:
-                if ((char*)entity->world == world && payload->unk10 == world)
+                if ((char*)entity->world == world && payload->world == world)
                     hkpWorld_reenableCollisionBetweenEntityPair(world, (char*)entity, (char*)payload);
                 hkReferencedObject_RemoveReference(entity);
                 hkReferencedObject_RemoveReference(payload);
@@ -336,7 +336,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) 
                     hkpWorld_updateCollisionFilterOnPhantom(world, entity, e->unk10);
                 break;
             case 0x16:
-                hkpWorld_updateCollisionFilterOnWorld(world, e->unk01, e->unk02);
+                hkpWorld_updateCollisionFilterOnWorld(world, e->filterUpdateMode, e->shapeFilterMode);
                 rel = -1;
                 break;
             case 0x17:
@@ -349,7 +349,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) 
                     char** hi = base + (cnt - 1);
                     for (char** i = hi; i >= base; --i) {
                         Struct_140b7f9c0_o* o = (Struct_140b7f9c0_o*)*i;
-                        if (o->unk10 != (char*)(Struct_140b7f9c0_a1_unk10*)queue->world) {
+                        if (o->world != (char*)(Struct_140b7f9c0_a1_unk10*)queue->world) {
                             *i = *hi;
                             *hi = (char*)o;
                             --hi;
@@ -371,7 +371,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) 
                 break;
             }
             case 0x19:
-                hkpRigidBody_setPosition_4cef0(entity, payload, &payload->unk10);
+                hkpRigidBody_setPosition_4cef0(entity, payload, &payload->world);
                 tlsFree(payload, 0x20);
                 break;
             case 0x1A:
@@ -384,7 +384,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) 
                 vecCall((char*)entity, 0x98, (char*)e);
                 break;
             case 0x1D:
-                hkpRigidBody_applyPointImpulse((char*)entity, (long long)&payload->unk10, (long long)payload);
+                hkpRigidBody_applyPointImpulse((char*)entity, (long long)&payload->world, (long long)payload);
                 tlsFree(payload, 0x20);
                 break;
             case 0x1E:
@@ -423,7 +423,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) 
 
     sub_140b809d0((char*)&ops, (char*)queue);
     queue->pending.size = 0;
-    --(*(Struct_140b7f9c0_a1_unk10**)&queue->world)->unk110;
+    --(*(Struct_140b7f9c0_a1_unk10**)&queue->world)->pendingOperationQueueCount;
     hkReferencedObject_unlockAll();
     if ((int)ops.cap >= 0)
         heapFree(ops.data, (ops.cap & 0x3FFFFFFFu) * 0x28);

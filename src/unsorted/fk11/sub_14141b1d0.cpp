@@ -6,8 +6,8 @@ namespace {
 // Struct_14141b1d0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141b1d0_v13 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingJobs[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14141b1d0_v13) == 0x40, "Struct_14141b1d0_v13 layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_14141b1d0_v10_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14141b1d0_v10_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x40];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char outerLock[0x40];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char innerLock[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14141b1d0_v10_2) == 0x58, "Struct_14141b1d0_v10_2 layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_14141b1d0_s1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141b1d0_s1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char text;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14141b1d0_s1) == 0x18, "Struct_14141b1d0_s1 layout");
@@ -37,8 +37,8 @@ namespace {
 // Struct_14141b1d0_s2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141b1d0_s2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char text;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14141b1d0_s2) == 0x18, "Struct_14141b1d0_s2 layout");
@@ -48,7 +48,7 @@ namespace {
 // Struct_14141b1d0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141b1d0_v10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int activeIndex;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14141b1d0_v10) == 0xC, "Struct_14141b1d0_v10 layout");
 }
@@ -66,8 +66,8 @@ namespace {
 // Struct_14141b1d0_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14141b1d0_vec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14141b1d0_vec) == 0x18, "Struct_14141b1d0_vec layout");
 }
@@ -77,8 +77,8 @@ namespace {
 struct Struct_14141b1d0_a1 {
     unsigned char _pad_0[0x8];
     unsigned long long ownerBlock;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long pendingJob;           // 10  src: GUESS (low)
+    unsigned long long jobDeleter;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14141b1d0_a1) == 0x20, "Struct_14141b1d0_a1 layout");
 }
@@ -93,11 +93,11 @@ struct Struct_14141b1d0_a2 {
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;           // 30
-    unsigned char unk38;                // 38
+    unsigned long long messageLength;           // 30  src: GUESS (low)
+    unsigned char message;                // 38  src: GUESS (low)
     unsigned char _pad_39[0x207];
-    unsigned long long unk240;          // 240
-    unsigned char unk248;               // 248
+    unsigned long long detailLength;          // 240  src: GUESS (low)
+    unsigned char detail;               // 248  src: GUESS (low)
     unsigned char _pad_249[0x1FF];
     unsigned long long unk448;  // 448
 };
@@ -114,8 +114,8 @@ struct Struct_14141b1d0_v4 {
     unsigned long long unk90;           // 90
     unsigned int unk98;                 // 98
     unsigned int unk9C;                 // 9C
-    unsigned char unkA0[0x210];         // A0
-    unsigned char unk2B0[0x210];        // 2B0
+    unsigned char message[0x210];         // A0  src: GUESS (low)
+    unsigned char detail[0x210];        // 2B0  src: GUESS (low)
     unsigned long long unk4C0;          // 4C0
 };
 static_assert(sizeof(Struct_14141b1d0_v4) == 0x4C8, "Struct_14141b1d0_v4 layout");
@@ -149,7 +149,7 @@ extern "C" void sub_14141b1d0(Struct_14141b1d0_a1* a1, Struct_14141b1d0_a2* requ
         EmptyFunction_fcac0(ctx->unk1A70);
     }
 
-    Struct_14141b1d0_v4* target = (Struct_14141b1d0_v4*)a1->unk10;
+    Struct_14141b1d0_v4* target = (Struct_14141b1d0_v4*)a1->pendingJob;
     target->unk78 = request->unk00;
 
     uint64_t oldDel = target->del;
@@ -169,56 +169,56 @@ extern "C" void sub_14141b1d0(Struct_14141b1d0_a1* a1, Struct_14141b1d0_a2* requ
     target->unk98 = request->unk20;
     target->unk9C = request->unk24;
 
-    Struct_14141b1d0_s1* firstText = (Struct_14141b1d0_s1*)&target->unkA0;
-    firstText->unk08 = 0;
-    firstText->unk10 = 0;
-    FixedString_Append_8baf0((char*)firstText, &request->unk38, request->unk30);
-    request->unk30 = 0;
-    request->unk38 = 0;
+    Struct_14141b1d0_s1* firstText = (Struct_14141b1d0_s1*)&target->message;
+    firstText->length = 0;
+    firstText->text = 0;
+    FixedString_Append_8baf0((char*)firstText, &request->message, request->messageLength);
+    request->messageLength = 0;
+    request->message = 0;
 
-    Struct_14141b1d0_s2* secondText = (Struct_14141b1d0_s2*)&target->unk2B0;
-    secondText->unk08 = 0;
-    secondText->unk10 = 0;
-    FixedString_Append_8baf0((char*)secondText, &request->unk248, request->unk240);
-    request->unk240 = 0;
-    request->unk248 = 0;
+    Struct_14141b1d0_s2* secondText = (Struct_14141b1d0_s2*)&target->detail;
+    secondText->length = 0;
+    secondText->text = 0;
+    FixedString_Append_8baf0((char*)secondText, &request->detail, request->detailLength);
+    request->detailLength = 0;
+    request->detail = 0;
 
     target->unk4C0 = request->unk448;
 
     PairGuard pair;
-    uint64_t savedObj = a1->unk10;
+    uint64_t savedObj = a1->pendingJob;
     pair.obj = savedObj;
-    void (*savedDeleter)(uint64_t) = (void (*)(uint64_t))a1->unk18;
+    void (*savedDeleter)(uint64_t) = (void (*)(uint64_t))a1->jobDeleter;
     pair.del = savedDeleter;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
+    a1->pendingJob = 0;
+    a1->jobDeleter = 0;
 
     Struct_14141b1d0_v10* ownerBlock = (Struct_14141b1d0_v10*)a1->ownerBlock;
     if (ownerBlock) {
-        char* lockA = (char*)((Struct_14141b1d0_v10_2*)ownerBlock)->unk10;
+        char* lockA = (char*)((Struct_14141b1d0_v10_2*)ownerBlock)->outerLock;
         bnet_CriticalSection_Lock(lockA);
-        char* lockB = (char*)((Struct_14141b1d0_v10_2*)ownerBlock)->unk50;
+        char* lockB = (char*)((Struct_14141b1d0_v10_2*)ownerBlock)->innerLock;
         bnet_CriticalSection_Lock(lockB);
-        Struct_14141b1d0_v13* v13 = (Struct_14141b1d0_v13*)((char*)ownerBlock + ((int64_t)ownerBlock->unk08 << 6));
-        bnet_CriticalSection_Lock((char*)&v13->unk10);
+        Struct_14141b1d0_v13* v13 = (Struct_14141b1d0_v13*)((char*)ownerBlock + ((int64_t)ownerBlock->activeIndex << 6));
+        bnet_CriticalSection_Lock((char*)&v13->lock);
 
-        Struct_14141b1d0_vec* vec = (Struct_14141b1d0_vec*)&v13->unk38;
-        char* cur = (char*)vec->unk08;
-        if ((char*)vec->unk10 != cur) {
+        Struct_14141b1d0_vec* vec = (Struct_14141b1d0_vec*)&v13->pendingJobs;
+        char* cur = (char*)vec->end;
+        if ((char*)vec->capacityEnd != cur) {
             *(uint64_t*)cur = savedObj;
             *(void (**)(uint64_t))(cur + 0x8) = savedDeleter;
             savedObj = 0;
             pair.obj = 0;
             savedDeleter = nullptr;
             pair.del = nullptr;
-            *(uint64_t*)&vec->unk08 += 0x10;
+            *(uint64_t*)&vec->end += 0x10;
         } else {
             std_vector_Emplace_reallocate_dbc10((__int64*)vec, cur, (unsigned long long*)&pair);
             savedDeleter = pair.del;
             savedObj = pair.obj;
         }
 
-        bnet_CriticalSection_Unlock((char*)&v13->unk10);
+        bnet_CriticalSection_Unlock((char*)&v13->lock);
         bnet_CriticalSection_Unlock(lockB);
         bnet_CriticalSection_Unlock(lockA);
     } else {

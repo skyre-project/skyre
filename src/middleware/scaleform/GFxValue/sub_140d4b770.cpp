@@ -28,7 +28,7 @@ namespace {
 // Struct_140d4b770_x1E: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4b770_x1E {
     unsigned char _pad_0[0x558];
-    unsigned char unk558;  // 558
+    unsigned char gfxExtensions;  // 558  src: GUESS (low)
 };
 }
 
@@ -36,7 +36,7 @@ namespace {
 // Struct_140d4b770_unk40_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d4b770_unk40_b {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int frameCount;  // 50  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_140d4b770_unk40_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4b770_unk40_c {
     unsigned char _pad_0[0xD4];
-    int unkD4;  // D4
+    int loadState;  // D4  src: GUESS (low)
 };
 }
 
@@ -65,9 +65,9 @@ namespace {
 // Struct_140d4b770_r15_38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4b770_r15_38 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* dataDef;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xCC];
-    unsigned int unkEC;  // EC
+    unsigned int bytesLoaded;  // EC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4b770_r15_38) == 0xF0, "Struct_140d4b770_r15_38 layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140d4b770_r15_38_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4b770_r15_38_2 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* dataDef;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4b770_r15_38_2) == 0x20, "Struct_140d4b770_r15_38_2 layout");
 }
@@ -94,7 +94,7 @@ namespace {
 // Struct_140d4b770_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4b770_v20 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4b770_v20) == 0x38, "Struct_140d4b770_v20 layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_140d4b770_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4b770_v30 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4b770_v30) == 0xC, "Struct_140d4b770_v30 layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_140d4b770_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4b770_v5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x14];
     int newCharId;  // 20  src: GUESS (medium)
 };
@@ -125,7 +125,7 @@ namespace {
 // Struct_140d4b770_v52: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4b770_v52 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4b770_v52) == 0xC, "Struct_140d4b770_v52 layout");
 }
@@ -134,7 +134,7 @@ namespace {
 // Struct_140d4b770_v18_unk38: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d4b770_v18::unk38; class not known)
 struct Struct_140d4b770_v18_unk38 {
     unsigned char _pad_0[0xEC];
-    unsigned int unkEC;  // EC
+    unsigned int bytesLoaded;  // EC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4b770_v18_unk38) == 0xF0, "Struct_140d4b770_v18_unk38 layout");
 }
@@ -180,7 +180,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
         if (unk20 != nullptr) {
             Struct_140d4b770_v5* oldCharacter = (Struct_140d4b770_v5*)sub_140d33260(unk20, (char*)self->pMovieRoot);
             if (oldCharacter != nullptr)
-                ++oldCharacter->unk08;
+                ++oldCharacter->refCount;
             char* oldChar = (char*)self->pOldChar;
             if (oldChar != nullptr)
                 GRefCountNTSImpl_Release(oldChar);
@@ -211,14 +211,14 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
 
     long long* environment = (*(long long* (**)(char*))(*(char**)levelRoot + 0xE0))(levelRoot);
     char* listenerObject = (char*)GASValue_ToObject((char*)&self->pQueueEntry->MovieClipLoaderHolder_T, environment);
-    unsigned char ch = ((Struct_140d4b770_x1E*)environment[0x1E])->unk558;
+    unsigned char ch = ((Struct_140d4b770_x1E*)environment[0x1E])->gfxExtensions;
     GFxMovieDefImpl* pdefImpl = self->pPreloadTask->pDefImpl;
 
     if (pdefImpl == nullptr) {
         Struct_140d3db60* reloadedQueueEntry = (Struct_140d3db60*)self->pQueueEntry;
         if (reloadedQueueEntry->unk20 != nullptr) {
             Struct_140d4b770_v20* oldChar = (Struct_140d4b770_v20*)self->pOldChar;
-            char* unk30 = oldChar->unk30;
+            char* unk30 = oldChar->parent;
             if (unk30 == nullptr)
                 return 1;
 
@@ -257,7 +257,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             if (unk18 != 0xFFFFFFFF) {
                 Struct_140d4b770_v30* levelCharacter = (Struct_140d4b770_v30*)GFxMovieRoot_GetLevelMovie((char*)self->pMovieRoot, unk18);
                 if (levelCharacter != nullptr)
-                    ++levelCharacter->unk08;
+                    ++levelCharacter->refCount;
                 char* oldChar = (char*)self->pOldChar;
                 if (oldChar != nullptr)
                     GRefCountNTSImpl_Release(oldChar);
@@ -307,7 +307,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
         if (spriteMem != nullptr) {
             int id = self->NewCharId;
             Struct_140d4b770_r15_38* r15_38 = (Struct_140d4b770_r15_38*)(Struct_140d4b770_v18_unk38*)pdefImpl->pBindData;
-            sprite = GFxSprite_ctor(spriteMem, r15_38->unk18, (long long)pdefImpl, (char*)self->pMovieRoot, parent, &id, true);
+            sprite = GFxSprite_ctor(spriteMem, r15_38->dataDef, (long long)pdefImpl, (char*)self->pMovieRoot, parent, &id, true);
         } else {
             sprite = nullptr;
         }
@@ -350,11 +350,11 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             char* spriteEnvironment = ((char* (*)(char*))sprite->vtbl->vf1C)((char*)sprite);
             (*(void (**)(char*, char*, char*))(*(char**)listenerObject + 0x48))(listenerObject, spriteEnvironment, (char*)self->pOldChar);
             Struct_140d4b770_r15_38* r15_38 = (Struct_140d4b770_r15_38*)(Struct_140d4b770_v18_unk38*)pdefImpl->pBindData;
-            unsigned int r9d = r15_38->unkEC;
+            unsigned int r9d = r15_38->bytesLoaded;
             char* r8 = (char*)self->pOldChar;
             self->BytesLoaded = r9d;
             Struct_140d4b770_r15_38_2* r15_38_2 = (Struct_140d4b770_r15_38_2*)(Struct_140d4b770_v18_unk38*)pdefImpl->pBindData;
-            int frameCount = ((Struct_140d4b770_unk40_b*)((char*)((GFxMovieDataDef*)r15_38_2->unk18)->pData))->unk50;
+            int frameCount = ((Struct_140d4b770_unk40_b*)((char*)((GFxMovieDataDef*)r15_38_2->dataDef)->pData))->frameCount;
             (*(void (**)(char*, char*, char*, unsigned int, int))(*(char**)listenerObject + 0x68))(listenerObject, spriteEnvironment, r8, r9d, frameCount);
         }
         self->CharSwitched = 1;
@@ -366,11 +366,11 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
         char* c40 = (char*)self->pOldChar;
         char* childEnvironment = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)c40)->vf1C)((GFxASCharacter*)c40);
         Struct_140d4b770_r15_38* r15_38 = (Struct_140d4b770_r15_38*)(Struct_140d4b770_v18_unk38*)pdefImpl->pBindData;
-        unsigned int r9d = r15_38->unkEC;
+        unsigned int r9d = r15_38->bytesLoaded;
         char* oldChar = (char*)self->pOldChar;
         self->BytesLoaded = r9d;
         Struct_140d4b770_r15_38_2* r15_38_2 = (Struct_140d4b770_r15_38_2*)(Struct_140d4b770_v18_unk38*)pdefImpl->pBindData;
-        int frameCount = ((Struct_140d4b770_unk40_b*)((char*)((GFxMovieDataDef*)r15_38_2->unk18)->pData))->unk50;
+        int frameCount = ((Struct_140d4b770_unk40_b*)((char*)((GFxMovieDataDef*)r15_38_2->dataDef)->pData))->frameCount;
         (*(void (**)(char*, char*, char*, unsigned int, int))(*(char**)listenerObject + 0x68))(listenerObject, childEnvironment, oldChar, r9d, frameCount);
     }
 
@@ -383,7 +383,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             value = (Struct_140d4b770_v52*)GFxMovieRoot_GetLevelMovie((char*)self->pMovieRoot, level);
 
         if (value != nullptr)
-            ++value->unk08;
+            ++value->refCount;
 
         if (value != nullptr) {
             (*(void (**)(char*, uint64_t))(*(char**)value + 0x290))((char*)value, 0);
@@ -411,7 +411,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             char* errorEnvironment = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)c40)->vf1C)((GFxASCharacter*)c40);
             const char* errorName = "Error";
             Struct_140d4b770_r15_38* r15_38 = (Struct_140d4b770_r15_38*)(Struct_140d4b770_v18_unk38*)pdefImpl->pBindData;
-            if (((Struct_140d4b770_unk40_c*)((char*)((GFxMovieDataDef*)r15_38->unk18)->pData))->unkD4 != 4)
+            if (((Struct_140d4b770_unk40_c*)((char*)((GFxMovieDataDef*)r15_38->dataDef)->pData))->loadState != 4)
                 errorName = "Canceled";
             (*(void (**)(char*, char*, char*, const char*, int))(*(char**)listenerObject + 0x60))(
                 listenerObject, errorEnvironment, (char*)self->pOldChar, errorName, 0);

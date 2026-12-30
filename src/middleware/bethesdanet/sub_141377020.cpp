@@ -10,11 +10,11 @@ namespace {
 struct Struct_141377020_a2 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
+    void* host;                        // 08  src: GUESS (low)
+    unsigned short port;               // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
-    void* unk18;                        // 18
-    unsigned char unk20[0x20420];       // 20  src: SHAPE (embedded object: address only)
+    void* path;                        // 18  src: GUESS (medium)
+    unsigned char headers[0x20420];       // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk20440;        // 20440
     unsigned char unk20448[0x1E0];      // 20448  src: SHAPE (embedded object: address only)
     unsigned long long unk20628;        // 20628
@@ -44,7 +44,7 @@ extern "C" void* sub_141377020(Struct_14134dc00* self, Struct_141377020_a2* obje
     try {
         bool hasLargeHeaders = object->unk20440 != 0 || object->unk20628 != 0 ||
                                object->unk20810 != 0 || object->unk209F8 != 0;
-        bnet_Request_ctor_d3800(self, object->unk08, object->unk10, object->unk18,
+        bnet_Request_ctor_d3800(self, object->host, object->port, object->path,
                                 object->unk00, false, hasLargeHeaders, true);
         self->unk00 = bnet_DownloadRequest_Base_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
@@ -56,7 +56,7 @@ extern "C" void* sub_141377020(Struct_14134dc00* self, Struct_141377020_a2* obje
         void* acceptType = wstr_ApplicationJson;
         bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
         self->unk00 = DAT_141afb898;
-        bnet_Request_AddHeaders(self, &object->unk20);
+        bnet_Request_AddHeaders(self, &object->headers);
         for (char* i = (char*)&object->unk20448; i < (char*)&object->unk20448 + 0x30 * object->unk20440; i += 0x30)
             bnet_Request_AddMaskedField_d4330((long long)self, i + 0x10);
         for (char* j = (char*)&object->unk20630; j < (char*)&object->unk20630 + 0x30 * object->unk20628; j += 0x30)

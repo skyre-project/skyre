@@ -12,7 +12,7 @@ namespace {
 // Struct_140c33280_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c33280_a3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char agentTrack[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c33280_a3) == 0x28, "Struct_140c33280_a3 layout");
@@ -22,9 +22,9 @@ namespace {
 // Struct_140c33280_buf1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c33280_buf1 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int shapeKeys;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x3FF8];
-    unsigned char unk4000[0x8];  // 4000  src: SHAPE (embedded object: address only)
+    unsigned char end[0x8];  // 4000  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c33280_buf1) == 0x4008, "Struct_140c33280_buf1 layout");
 }
@@ -32,11 +32,11 @@ static_assert(sizeof(Struct_140c33280_buf1) == 0x4008, "Struct_140c33280_buf1 la
 namespace {
 // Struct_140c33280_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c33280_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* sectionName;                        // 10  src: GUESS (medium)
+    unsigned char next[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c33280_cur) == 0x20, "Struct_140c33280_cur layout");
 }
@@ -92,10 +92,10 @@ extern "C" char* sub_140c33280(const CollInput* collInput /* src: GUESS (medium)
     MonitorStream* mon = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c33280_cur* cur = (Struct_140c33280_cur*)mon->m_current;
     if ((char*)cur < mon->m_capacityMinus16) {
-        cur->unk00 = "LtProcessCollColl";
-        cur->unk10 = "StInit";
-        cur->unk08 = __rdtsc();
-        mon->m_current = (char*)&cur->unk18;
+        cur->name = "LtProcessCollColl";
+        cur->sectionName = "StInit";
+        cur->timestamp = __rdtsc();
+        mon->m_current = (char*)&cur->next;
     }
 
     // hkfix: f00/f08 point AT the object pointer (mov rax,[r14]; mov rcx,[rax]; mov rax,[rcx]): one deref, not two.
@@ -107,7 +107,7 @@ extern "C" char* sub_140c33280(const CollInput* collInput /* src: GUESS (medium)
 
     hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_140c33280_buf1* buf1 = (Struct_140c33280_buf1*)lifo->stack.cur;
-    char* next1 = (char*)&buf1->unk4000;
+    char* next1 = (char*)&buf1->end;
     if (lifo->stack.slabSize < 0x4000 || next1 > (char*)lifo->stack.end) {
         buf1 = (Struct_140c33280_buf1*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo, 0x4000);
     } else {
@@ -116,26 +116,26 @@ extern "C" char* sub_140c33280(const CollInput* collInput /* src: GUESS (medium)
 
     cur = (Struct_140c33280_cur*)mon->m_current;
     if ((char*)cur < mon->m_capacityMinus16) {
-        cur->unk00 = "Stquery";
-        cur->unk08 = __rdtsc();
-        mon->m_current = (char*)&cur->unk10;
+        cur->name = "Stquery";
+        cur->timestamp = __rdtsc();
+        mon->m_current = (char*)&cur->sectionName;
     }
 
     int64_t count = hkpCollectionCollectionAgent3_process_gatherShapeKeys(collInput, shapes, shapesB, buf1);
     if (count >= 0) {
         cur = (Struct_140c33280_cur*)mon->m_current;
         if ((char*)cur < mon->m_capacityMinus16) {
-            cur->unk00 = "Stprocess";
-            cur->unk08 = __rdtsc();
-            mon->m_current = (char*)&cur->unk10;
+            cur->name = "Stprocess";
+            cur->timestamp = __rdtsc();
+            mon->m_current = (char*)&cur->sectionName;
         }
 
         if (collInput->f10) {
             cur = (Struct_140c33280_cur*)mon->m_current;
             if ((char*)cur < mon->m_capacityMinus16) {
-                cur->unk00 = "Stshrink";
-                cur->unk08 = __rdtsc();
-                mon->m_current = (char*)&cur->unk10;
+                cur->name = "Stshrink";
+                cur->timestamp = __rdtsc();
+                mon->m_current = (char*)&cur->sectionName;
             }
 
             hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -150,7 +150,7 @@ extern "C" char* sub_140c33280(const CollInput* collInput /* src: GUESS (medium)
 
             int64_t idx = 0;
             if ((int)count >= 0) {
-                const int* src = &buf1->unk04;
+                const int* src = &buf1->shapeKeys;
                 do {
                     int val = *src;
                     src += 2;
@@ -181,18 +181,18 @@ extern "C" char* sub_140c33280(const CollInput* collInput /* src: GUESS (medium)
             localInput.f10 = 0;
 
             if ((char*)cur < mon->m_capacityMinus16) {
-                cur->unk00 = "Stprocess";
-                cur->unk08 = __rdtsc();
-                mon->m_current = (char*)&cur->unk10;
+                cur->name = "Stprocess";
+                cur->timestamp = __rdtsc();
+                mon->m_current = (char*)&cur->sectionName;
             }
 
-            hkAgent1nMachine_Process((char*)&agentSlot->unk08, &localInput, shapesB, buf2, outBuf);
+            hkAgent1nMachine_Process((char*)&agentSlot->agentTrack, &localInput, shapesB, buf2, outBuf);
 
             cur = (Struct_140c33280_cur*)mon->m_current;
             if ((char*)cur < mon->m_capacityMinus16) {
-                cur->unk00 = "Stdealloc";
-                cur->unk08 = __rdtsc();
-                mon->m_current = (char*)&cur->unk10;
+                cur->name = "Stdealloc";
+                cur->timestamp = __rdtsc();
+                mon->m_current = (char*)&cur->sectionName;
             }
 
             hkMemoryRouter* lifo3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -203,19 +203,19 @@ extern "C" char* sub_140c33280(const CollInput* collInput /* src: GUESS (medium)
                 lifo3->stack.cur = buf2;
             }
         } else {
-            hkAgent1nMachine_ProcessPairs((char*)&agentSlot->unk08, collInput, shapes, shapesB, buf1, outBuf);
+            hkAgent1nMachine_ProcessPairs((char*)&agentSlot->agentTrack, collInput, shapes, shapesB, buf1, outBuf);
         }
 
         cur = (Struct_140c33280_cur*)mon->m_current;
         if ((char*)cur < mon->m_capacityMinus16) {
-            cur->unk00 = "Stdealloc";
-            cur->unk08 = __rdtsc();
-            mon->m_current = (char*)&cur->unk10;
+            cur->name = "Stdealloc";
+            cur->timestamp = __rdtsc();
+            mon->m_current = (char*)&cur->sectionName;
         }
     }
 
     hkMemoryRouter* lifo4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    if (lifo4->stack.slabSize < 0x4000 || (char*)&buf1->unk4000 != (char*)lifo4->stack.cur || lifo4->stack.firstNonLifoEnd == buf1) {
+    if (lifo4->stack.slabSize < 0x4000 || (char*)&buf1->end != (char*)lifo4->stack.cur || lifo4->stack.firstNonLifoEnd == buf1) {
         hkLifoAllocator_slowBlockFree((Lifo*)lifo4, buf1, 0x4000);
     } else {
         lifo4->stack.cur = buf1;
@@ -223,9 +223,9 @@ extern "C" char* sub_140c33280(const CollInput* collInput /* src: GUESS (medium)
 
     cur = (Struct_140c33280_cur*)mon->m_current;
     if ((char*)cur < mon->m_capacityMinus16) {
-        cur->unk00 = "lt";
-        cur->unk08 = __rdtsc();
-        mon->m_current = (char*)&cur->unk10;
+        cur->name = "lt";
+        cur->timestamp = __rdtsc();
+        mon->m_current = (char*)&cur->sectionName;
     }
 
     return (char*)&agentSlot->unk20;

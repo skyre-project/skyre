@@ -34,10 +34,10 @@ namespace {
 // Struct_140aef940_lVar6: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140aef940_lVar6 {
     unsigned char _pad_0[0x70];
-    int unk70;                          // 70
-    int unk74;                          // 74
+    int childCount;                          // 70  src: GUESS (medium)
+    int firstChildSlot;                          // 74  src: GUESS (medium)
     unsigned char _pad_78[0xC];
-    unsigned char unk84;  // 84
+    unsigned char isPropagated;  // 84  src: GUESS (low)
 };
 }
 
@@ -45,9 +45,9 @@ namespace {
 // Struct_140aef940_unk00_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140aef940_unk00_el {
     unsigned char _pad_0[0x7C];
-    int unk7C;  // 7C
+    int parentIndex;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x4];
-    unsigned char unk84;                // 84
+    unsigned char isPropagated;                // 84  src: GUESS (low)
     unsigned char _pad_85[0xB];         // 85
 };
 }
@@ -80,7 +80,7 @@ static_assert(sizeof(Struct_140aef940_lVar9) == 0x28, "Struct_140aef940_lVar9 la
 namespace {
 // Struct_140aef940_p4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aef940_p4 {
-    long long unk00;                    // 00
+    long long entries;                    // 00  src: GUESS (medium)
     int nodes;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_140aef940_p4) == 0x10, "Struct_140aef940_p4 layout")
 namespace {
 // Struct_140aef940_p9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aef940_p9 {
-    Struct_140aef940_unk00* unk00;  // 00
+    Struct_140aef940_unk00* context;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     long long depth;                    // 10  src: GUESS (low)
     Struct_140aef940_lVar9* unk18;      // 18
@@ -123,28 +123,28 @@ extern "C" void sub_140aef940(hkbStateMachine* key /* src: GUESS (medium) */, hk
                               long long depth /* src: GUESS (low) */, Struct_140aef940_p9* walkCtx /* src: GUESS (low) */) {
     tt_mark(str_TtcollectActiveNodesLeafFirst);
     Struct_140aef940_lVar9* lVar9 = walkCtx->unk18;
-    if (lVar9 == 0) lVar9 = (walkCtx->unk00)->unk80;
+    if (lVar9 == 0) lVar9 = (walkCtx->context)->unk80;
     unsigned long long saved18 = lVar9->unk18;
     bool saved20 = lVar9->unk20 != 0;
     walkCtx->depth = depth;
-    hkbUtils_collectActiveNodesLeafFirstInternal(key, (long long*)walkCtx, walkCtx->unk00->unk58, indexTable, nodeInfos, depth, (long long*)nodeList, table, false);
+    hkbUtils_collectActiveNodesLeafFirstInternal(key, (long long*)walkCtx, walkCtx->context->unk58, indexTable, nodeInfos, depth, (long long*)nodeList, table, false);
     int nodes = nodeList->nodes;
-    *(unsigned char*)(nodeList->unk00 + 0x87 + (long long)(nodes - 1) * 0x90) = 0;
+    *(unsigned char*)(nodeList->entries + 0x87 + (long long)(nodes - 1) * 0x90) = 0;
     if (indexTable != nullptr) {
         int iVar8 = nodes - 2;
         long long lVar9b = iVar8;
         if (iVar8 >= 0) {
             long long lVar6 = lVar9b * 0x90;
             do {
-                long long lVar5 = nodeList->unk00;
-                if (((Struct_140aef940_lVar6*)((char*)lVar6 + lVar5))->unk84 != 0) {
-                    long long lVar7 = ((Struct_140aef940_lVar6*)((char*)lVar6 + lVar5))->unk70;
+                long long lVar5 = nodeList->entries;
+                if (((Struct_140aef940_lVar6*)((char*)lVar6 + lVar5))->isPropagated != 0) {
+                    long long lVar7 = ((Struct_140aef940_lVar6*)((char*)lVar6 + lVar5))->childCount;
                     if (lVar7 > 0) {
-                        long long off = (long long)((Struct_140aef940_lVar6*)((char*)lVar6 + lVar5))->unk74 * 4;
+                        long long off = (long long)((Struct_140aef940_lVar6*)((char*)lVar6 + lVar5))->firstChildSlot * 4;
                         do {
                             long long idx = *(int*)(off + *indexTable);
-                            if (((Struct_140aef940_unk00_el*)nodeList->unk00)[idx].unk7C == iVar8) {
-                                ((Struct_140aef940_unk00_el*)nodeList->unk00)[idx].unk84 = 1;
+                            if (((Struct_140aef940_unk00_el*)nodeList->entries)[idx].parentIndex == iVar8) {
+                                ((Struct_140aef940_unk00_el*)nodeList->entries)[idx].isPropagated = 1;
                             }
                             off += 4;
                             --lVar7;
@@ -158,7 +158,7 @@ extern "C" void sub_140aef940(hkbStateMachine* key /* src: GUESS (medium) */, hk
         }
     }
     lVar9 = walkCtx->unk18;
-    if (lVar9 == 0) lVar9 = (walkCtx->unk00)->unk80;
+    if (lVar9 == 0) lVar9 = (walkCtx->context)->unk80;
     lVar9->unk18 = saved18;
     lVar9->unk20 = saved20;
     walkCtx->depth = 0;

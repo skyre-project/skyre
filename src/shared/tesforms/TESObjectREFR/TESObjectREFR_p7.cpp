@@ -127,7 +127,7 @@ namespace {
 // Struct_1402edbb0_bmem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402edbb0_bmem {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402edbb0_bmem) == 0xC, "Struct_1402edbb0_bmem layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_1402edbb0_shapeHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402edbb0_shapeHolder {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402edbb0_shapeHolder) == 0x28, "Struct_1402edbb0_shapeHolder layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_1402edbb0_planes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402edbb0_planes {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int planeCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402edbb0_planes) == 0x14, "Struct_1402edbb0_planes layout");
 }
@@ -151,27 +151,27 @@ namespace {
 // Struct_1402edbb0_v19: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402edbb0_v19 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402edbb0_v19) == 0x50, "Struct_1402edbb0_v19 layout");
 }
 namespace {
 // Struct_1402edbb0_cinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402edbb0_cinfo {
-    unsigned int unk00;  // 00
+    unsigned int collisionFilter;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* shape;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
-    int unk24;                          // 24
+    void* entries;                        // 18  src: GUESS (medium)
+    unsigned int entryCount;                 // 20  src: GUESS (medium)
+    int capacity;                          // 24  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int bodyFilterInfo;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
     unsigned char _pad_38[0x18];
-    unsigned char unk50[0x8];  // 50
+    unsigned char position[0x8];  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    unsigned char unk60[0x8];  // 60
+    unsigned char rotation[0x8];  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402edbb0_cinfo) == 0x68, "Struct_1402edbb0_cinfo layout");
 }
@@ -179,7 +179,7 @@ namespace {
 // Struct_1402edbb0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402edbb0_item {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int flags;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402edbb0_item) == 0x1C, "Struct_1402edbb0_item layout");
 }
@@ -188,10 +188,10 @@ struct Opaque_1402edbb0_first;
 namespace {
 // Struct_1402edbb0_cellPh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402edbb0_cellPh {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402edbb0_cellPh) == 0x18, "Struct_1402edbb0_cellPh layout");
 }
@@ -199,7 +199,7 @@ namespace {
 // Struct_1402edbb0_hmem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402edbb0_hmem {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1402edbb0_hmem) == 0x10, "Struct_1402edbb0_hmem layout");
@@ -208,7 +208,7 @@ namespace {
 // Struct_1402edbb0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402edbb0_ref {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402edbb0_ref) == 0xF8, "Struct_1402edbb0_ref layout");
 }
@@ -216,7 +216,7 @@ namespace {
 // Struct_1402edbb0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402edbb0_shape {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1402edbb0_shape) == 0x20, "Struct_1402edbb0_shape layout");
@@ -225,9 +225,9 @@ namespace {
 // Struct_1402edbb0_grp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402edbb0_grp {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402edbb0_grp) == 0x128, "Struct_1402edbb0_grp layout");
@@ -236,12 +236,12 @@ namespace {
 // Struct_1402edbb0_phantom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402edbb0_phantom {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned int shapeType;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* collisionManager;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x38];
     void* bmem;  // 60  src: GUESS (low)
 };
@@ -337,10 +337,10 @@ void TESObjectREFR::InitHavokForWaterfall() {
 
     unsigned long long planes[3];  // BSTArray header: data@0, cap@8, count@0x10 (base sub-object)
     BSTArrayHeapAllocator_ctor(planes);
-    BSTArrayBase_ctor(&((Struct_1402edbb0_planes*)planes)->unk10);
+    BSTArrayBase_ctor(&((Struct_1402edbb0_planes*)planes)->planeCount);
     _InterlockedIncrement((volatile long*)&obj3->_refCount);
     BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(obj3, planes);
-    unsigned count = ((Struct_1402edbb0_planes*)planes)->unk10;
+    unsigned count = ((Struct_1402edbb0_planes*)planes)->planeCount;
 
     if (count) {
         u64 zero = 0;
@@ -355,39 +355,39 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     alignas(16) float box[8];
                     bhkRigidBody_GetAabbLocal(src, box);
                     Struct_1402edbb0_shapeHolder* shapeHolder = (Struct_1402edbb0_shapeHolder*)*(char**)&src->referencedObject;
-                    char* shapePtr = shapeHolder ? (char*)&shapeHolder->unk20 : 0;
+                    char* shapePtr = shapeHolder ? (char*)&shapeHolder->shape : 0;
                     Struct_1402edbb0_shape* shape = (Struct_1402edbb0_shape*)(shapePtr ? *(char**)shapePtr : 0);
 
                     alignas(16) __m128 halfExt = _mm_mul_ps(_mm_sub_ps(_mm_load_ps(box + 4), _mm_load_ps(box)),
                                                             _mm_set1_ps(0.5f));
                     Struct_1402edbb0_hmem* hmem = (Struct_1402edbb0_hmem*)HkAlloc(0x40);
-                    hmem->unk08 = 0x40;
+                    hmem->memSize = 0x40;
                     hkpShape* boxShape = (hkpShape*)hkpBoxShape_ctor(hmem, &halfExt, margin);
 
                     unsigned oldTag35 = core1_tlsAllocTag;
                     core1_tlsAllocTag = 0x35;
 
                     Struct_1402edbb0_phantom* phantom = (Struct_1402edbb0_phantom*)HkAlloc(0x68);
-                    phantom->unk08 = 0x1ffff;
+                    phantom->refCount = 0x1ffff;
                     phantom->unk10 = 0;
-                    phantom->unk18 = 0x1e;
+                    phantom->shapeType = 0x1e;
                     phantom->unk00 = hkpPhantomCallbackShape_vftable;
-                    BGSWaterCollisionManager_ctor(&phantom->unk20);
+                    BGSWaterCollisionManager_ctor(&phantom->collisionManager);
                     phantom->unk00 = BGSWaterCollisionManager_bhkWaterfall_vftable;
-                    phantom->unk20 = BGSWaterCollisionManager_bhkWaterfall_vftable_BGSWaterCollisionManager_BGSWaterUpdateI;
+                    phantom->collisionManager = BGSWaterCollisionManager_bhkWaterfall_vftable_BGSWaterCollisionManager_BGSWaterUpdateI;
                     ExtraDataList_SetWaterData(&this->extraList, phantom);
 
                     Struct_1402edbb0_cellPh* cellPh = (Struct_1402edbb0_cellPh*)&this->parentCell->waterfallObjects;
                     unsigned long long fn[2];
                     fn[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     fn[1] = (unsigned long long)cellPh;
-                    unsigned idx = BSTArrayBase_AddUninitialized(&cellPh->unk10, fn, cellPh->unk08, 8);
+                    unsigned idx = BSTArrayBase_AddUninitialized(&cellPh->count, fn, cellPh->capacity, 8);
                     if (idx != 0xFFFFFFFFu)
-                        ((char**)cellPh->unk00)[idx] = (char*)phantom;
+                        ((char**)cellPh->entries)[idx] = (char*)phantom;
 
                     NiObjectNET* node = (NiObjectNET*)(CallSlot<char*>(&NiObjectNET_vtbl::AsNode, obj3));  // class: GUESS (confidence: medium) (read, not recorded)
                     alignas(16) float q[4];
-                    NiQuaternion_FromRotation(q, ((Struct_1402edbb0_v19*)node)->unk48);
+                    NiQuaternion_FromRotation(q, ((Struct_1402edbb0_v19*)node)->rotation);
                     const float scale = 0.0142875f;
                     alignas(16) float posf[4];
                     posf[0] = this->data.location.x * scale;
@@ -396,7 +396,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     posf[3] = 0.0f;
                     __m128 quat = _mm_set_ps(q[0], q[3], q[2], q[1]);  // (x, y, z, w) from (w, x, y, z)
                     __m128 pos = _mm_load_ps(posf);
-                    if (shape->unk18 == 6) {
+                    if (shape->shapeType == 6) {
                         alignas(16) __m128 v;
                         CallSlot<void>(&hkpConvexShape_vtbl::getCentreImpl, shape, &v);  // class: GUESS (confidence: low) (read, not recorded)
                         __m128 w = _mm_shuffle_ps(quat, quat, 0xFF);
@@ -415,19 +415,19 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     }
 
                     Struct_1402edbb0_hmem* rbShape = (Struct_1402edbb0_hmem*)HkAlloc(0x38);
-                    rbShape->unk08 = 0x38;
+                    rbShape->memSize = 0x38;
                     hkpBvShape* bvShape = hkpBvShape_ctor(rbShape, boxShape, phantom);
 
                     alignas(16) char cinfo[0x110];
                     bhkRigidBodyCinfo_ctor(cinfo);
-                    ((Struct_1402edbb0_cinfo*)cinfo)->unk08 = bvShape;
+                    ((Struct_1402edbb0_cinfo*)cinfo)->shape = bvShape;
                     cinfo[0xfc] = 5;
-                    _mm_store_ps((float*)&((Struct_1402edbb0_cinfo*)cinfo)->unk50[0], pos);
-                    _mm_store_ps((float*)&((Struct_1402edbb0_cinfo*)cinfo)->unk60[0], quat);
+                    _mm_store_ps((float*)&((Struct_1402edbb0_cinfo*)cinfo)->position[0], pos);
+                    _mm_store_ps((float*)&((Struct_1402edbb0_cinfo*)cinfo)->rotation[0], quat);
                     bhkSimpleShapePhantom* bodyRef = 0;
                     bhkRigidBody* bodyRaw = 0;
-                    ((Struct_1402edbb0_cinfo*)cinfo)->unk00 = 0x2000b;
-                    ((Struct_1402edbb0_cinfo*)cinfo)->unk30 = 0x2000b;
+                    ((Struct_1402edbb0_cinfo*)cinfo)->collisionFilter = 0x2000b;
+                    ((Struct_1402edbb0_cinfo*)cinfo)->bodyFilterInfo = 0x2000b;
 
                     unsigned oldTag33 = core1_tlsAllocTag;
                     core1_tlsAllocTag = 0x33;
@@ -435,7 +435,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     if (bmem)
                         bmem = (Struct_1402edbb0_bmem*)bhkRigidBody_ctor_f7c40(bmem, cinfo);
                     if (bmem) {
-                        _InterlockedIncrement((volatile long*)&bmem->unk08);
+                        _InterlockedIncrement((volatile long*)&bmem->refCount);
                         bodyRef = (bhkSimpleShapePhantom*)bmem;
                         bodyRaw = (bhkRigidBody*)bmem;
                     }
@@ -470,7 +470,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                         NiObjectNET_AddExtraData_ead40(node, item);
                         core1_tlsAllocTag = oldTag3e;
                     }
-                    item->unk18 |= 2;
+                    item->flags |= 2;
                     this->GetOrCreateHavokLink(bodyRef, rig);
                     if (bodyRef)
                         CallSlot<void>(&bhkSimpleShapePhantom_vtbl::MoveToWorld, bodyRef, world);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -501,11 +501,11 @@ void TESObjectREFR::InitHavokForWaterfall() {
                         blk = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 1, 4 * count);
                         for (unsigned i = 0; i < count; ++i) {
                             Struct_1402edbb0_ref* ref = (Struct_1402edbb0_ref*)(*(char***)planes)[i];
-                            ref->unkF4 |= 1;
+                            ref->flags |= 1;
                             float* p = CallSlot<float*>(&NiAVObject_vtbl::AsTriShape, ref);  // class: GUESS (confidence: medium) (read, not recorded)
                             if (!p) {
                                 Struct_1402edbb0_grp* grp = (Struct_1402edbb0_grp*)CallSlot<char*>(&NiAVObject_vtbl::AsNode, ref);  // class: GUESS (confidence: medium) (read, not recorded)
-                                Opaque_1402edbb0_first* first = (Opaque_1402edbb0_first*)((grp && grp->unk122) ? *(char**)grp->unk118 : 0);
+                                Opaque_1402edbb0_first* first = (Opaque_1402edbb0_first*)((grp && grp->childCount) ? *(char**)grp->children : 0);
                                 if (first)
                                     p = CallSlot<float*>(&NiAVObject_vtbl::AsTriShape, first);  // class: GUESS (confidence: medium) (read, not recorded)
                             }
@@ -550,16 +550,16 @@ void TESObjectREFR::InitHavokForWaterfall() {
                         }
                     }
 
-                    sub_140525000(&phantom->unk20, blk);
+                    sub_140525000(&phantom->collisionManager, blk);
                     if (bodyRef) {
                         if (_InterlockedExchangeAdd((volatile long*)&bodyRef->_refCount, -1) == 1)
                             CallSlot<void>(&bhkRigidBody_vtbl::DeleteThis, bodyRaw);
                     }
-                    ((Struct_1402edbb0_cinfo*)cinfo)->unk20 = 0;
-                    int cap = ((Struct_1402edbb0_cinfo*)cinfo)->unk24;
+                    ((Struct_1402edbb0_cinfo*)cinfo)->entryCount = 0;
+                    int cap = ((Struct_1402edbb0_cinfo*)cinfo)->capacity;
                     if (cap >= 0) {
                         hkContainerHeapAllocator__Allocator* ar = (hkContainerHeapAllocator__Allocator*)hkContainerHeapAllocator_s_alloc;
-                        ar->bufFree(((Struct_1402edbb0_cinfo*)cinfo)->unk18, (unsigned)(cap & 0x3fffffff) * 8);
+                        ar->bufFree(((Struct_1402edbb0_cinfo*)cinfo)->entries, (unsigned)(cap & 0x3fffffff) * 8);
                     }
                     core1_tlsAllocTag = oldTag35;
                 }
@@ -571,8 +571,8 @@ void TESObjectREFR::InitHavokForWaterfall() {
         CallSlot<void>(&NiObjectNET_vtbl::DeleteThis, obj3);
     if (planes[0]) {
         BSTArrayHeapAllocator_Deallocate(planes);
-        ((Struct_1402edbb0_planes*)planes)->unk10 = 0;
+        ((Struct_1402edbb0_planes*)planes)->planeCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&((Struct_1402edbb0_planes*)planes)->unk10);
+    BSTArrayBase_dtor_e0ca0(&((Struct_1402edbb0_planes*)planes)->planeCount);
     BSTArrayHeapAllocator_dtor(planes);
 }

@@ -39,9 +39,9 @@ struct Struct_140b8a530_v13 {
     unsigned char _pad_0[0x10];
     Struct_140b8a530_v13_unk10* unk10;  // 10
     unsigned char _pad_18[0xE0];
-    unsigned int unkF8;  // F8
+    unsigned int accumulatorOffset;  // F8  src: GUESS (medium)
     unsigned char _pad_FC[0x54];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8a530_v13) == 0x158, "Struct_140b8a530_v13 layout");
 }
@@ -63,8 +63,8 @@ extern "C" long long sub_140b8a530(hkpSolverInfo* solverInfo, hkStepInfo* info, 
     long long result = 0;
     for (int i = 0; i < numEntities; ++i) {
         Struct_140b8a530_v13* entityBatch = (Struct_140b8a530_v13*)entities[i];
-        Struct_140b8a530_v14* unk150 = (Struct_140b8a530_v14*)&entityBatch->unk150;
-        Struct_140b8a530_v15* src = (Struct_140b8a530_v15*)(accumulatorsBase + entityBatch->unkF8);
+        Struct_140b8a530_v14* unk150 = (Struct_140b8a530_v14*)&entityBatch->motion;
+        Struct_140b8a530_v15* src = (Struct_140b8a530_v15*)(accumulatorsBase + entityBatch->accumulatorOffset);
         __declspec(align(16)) char buffer[0x80];
         buffer[0] = ((char*)src)[0];
         buffer[1] = ((char*)src)[1];

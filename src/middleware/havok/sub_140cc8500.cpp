@@ -18,13 +18,13 @@ namespace {
 // Struct_140cc8500_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc8500_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int vertexCount;                          // 08  src: GUESS (low)
+    int freeFaceCount;                          // 0C  src: GUESS (medium)
     int next;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x3C];
-    unsigned char unk50[0xD90];         // 50  src: SHAPE (embedded object: address only)
-    unsigned char unkDE0[0x394];        // DE0  src: SHAPE (embedded object: address only)
-    unsigned char unk1174[0x4];         // 1174  src: SHAPE (embedded object: address only)
+    unsigned char vertices[0xD90];         // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char freeFaces[0x394];        // DE0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char firstFaceMark[0x4];         // 1174  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc8500_a1) == 0x1178, "Struct_140cc8500_a1 layout");
 }
@@ -33,8 +33,8 @@ namespace {
 // Struct_140cc8500_g: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc8500_g {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    unsigned char secondEdge[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* secondMate;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc8500_g) == 0x48, "Struct_140cc8500_g layout");
 }
@@ -43,8 +43,8 @@ namespace {
 // Struct_140cc8500_edge: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc8500_edge {
     void* vertA;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 08  src: GUESS (medium)
+    void* mate;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc8500_edge) == 0x18, "Struct_140cc8500_edge layout");
 }
@@ -54,18 +54,18 @@ namespace {
 struct Struct_140cc8500_f {
     unsigned char _pad_0[0x10];
     void* vertB;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* firstNext;                        // 18  src: GUESS (medium)
     void* edge;                        // 20  src: GUESS (low)
-    void* unk28;                        // 28
+    void* firstFace;                        // 28  src: GUESS (medium)
     void* vertA;                        // 30  src: GUESS (low)
-    void* unk38;                        // 38
+    void* secondNext;                        // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    void* unk48;                        // 48
+    void* secondFace;                        // 48  src: GUESS (medium)
     void* added;                        // 50  src: GUESS (low)
-    void* unk58;                        // 58
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    float unk70;                        // 70
+    void* thirdNext;                        // 58  src: GUESS (medium)
+    void* thirdMate;                        // 60  src: GUESS (medium)
+    void* thirdFace;                        // 68  src: GUESS (medium)
+    float planeDistance;                        // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140cc8500_f) == 0x78, "Struct_140cc8500_f layout");
@@ -75,7 +75,7 @@ namespace {
 // Struct_140cc8500_mhalf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc8500_mhalf {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long pendingEdge;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc8500_mhalf) == 0x38, "Struct_140cc8500_mhalf layout");
 }
@@ -101,16 +101,16 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
     int64_t n = count;
     int cnt = count;
     int got = 0;
-    int top = polytope->unk0C - 1;
+    int top = polytope->freeFaceCount - 1;
     if (count != 0) {
         int64_t r10 = top;
-        int64_t* src = (int64_t*)&polytope->unkDE0 + r10;
+        int64_t* src = (int64_t*)&polytope->freeFaces + r10;
         int64_t* dst = buf;
         do {
             if (r10 < 0) break;
             int64_t v = *src;
             ++got;
-            --polytope->unk0C;
+            --polytope->freeFaceCount;
             --r10;
             *dst = v;
             --src;
@@ -137,22 +137,22 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
         while (cur) {
             Struct_140cc8500_f* f = (Struct_140cc8500_f*)buf[i];
             Struct_140cc8500_g* g = (Struct_140cc8500_g*)((nxt >= (int)n) ? (char*)first : (char*)buf[i + 1]);
-            f->unk28 = f;
-            f->unk18 = &f->vertA;
-            f->unk38 = &f->added;
-            f->unk58 = &f->vertB;
-            f->unk48 = f;
-            f->unk68 = f;
+            f->firstFace = f;
+            f->firstNext = &f->vertA;
+            f->secondNext = &f->added;
+            f->thirdNext = &f->vertB;
+            f->secondFace = f;
+            f->thirdFace = f;
             Struct_140cc8500_edge* edge = (Struct_140cc8500_edge*)cur;
             char* vertA = (char*)edge->vertA;
-            char* vertB = *(char**)edge->unk08;
+            char* vertB = *(char**)edge->next;
             f->vertA = vertA;
             f->added = added;
             f->vertB = vertB;
-            edge->unk10 = &f->vertB;
+            edge->mate = &f->vertB;
             f->edge = edge;
-            g->unk40 = (char*)&f->added;
-            f->unk60 = &g->unk30;
+            g->secondMate = (char*)&f->added;
+            f->thirdMate = &g->secondEdge;
             __m128 startPt = *(__m128*)vertA;
             __m128 endPt = *(__m128*)vertB;
             __m128 d = _mm_sub_ps(endPt, startPt);
@@ -172,12 +172,12 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
             __m128 scale = _mm_andnot_ps(mask, _mm_set_ss(t));
             nrm = _mm_mul_ps(nrm, _mm_shuffle_ps(scale, scale, 0));
             __m128 pd = _mm_mul_ps(endPt, nrm);
-            f->unk70 = sum3(pd);
+            f->planeDistance = sum3(pd);
             *(__m128*)f = nrm;
             char* mate = cur->mate;
             Struct_140cc8500_mhalf* mhalf = (Struct_140cc8500_mhalf*)*(char**)mate;
-            cur = (Struct_140cc8500_cur*)mhalf->unk30;
-            mhalf->unk30 = 0;
+            cur = (Struct_140cc8500_cur*)mhalf->pendingEdge;
+            mhalf->pendingEdge = 0;
             if (i >= n) goto cleanup;
         }
         return 2;
@@ -185,7 +185,7 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
 cleanup: {
     int k = 0;
     if (polytope->next > 0) {
-        int* p = (int*)&polytope->unk1174;
+        int* p = (int*)&polytope->firstFaceMark;
         do {
             *p = 0;
             p += 0x20;
@@ -193,13 +193,13 @@ cleanup: {
         } while (k < polytope->next);
     }
     k = 0;
-    if (polytope->unk08 > 0) {
-        int64_t* p = (int64_t*)&polytope->unk50;
+    if (polytope->vertexCount > 0) {
+        int64_t* p = (int64_t*)&polytope->vertices;
         do {
             *p = 0;
             p += 8;
             ++k;
-        } while (k < polytope->unk08);
+        } while (k < polytope->vertexCount);
     }
     if (startEdge != (unsigned long long)cur) result = 2;
 }

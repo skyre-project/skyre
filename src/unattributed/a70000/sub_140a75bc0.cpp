@@ -8,7 +8,7 @@ struct Struct_140a75bc0_dst {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10
     unsigned char unk20[0x10];          // 20
-    unsigned char unk30[0x18];          // 30
+    unsigned char stringList[0x18];          // 30  src: GUESS (low)
     unsigned int unk48;                 // 48
     unsigned int unk4C;                 // 4C
     unsigned char unk50[0x10];          // 50
@@ -39,7 +39,7 @@ struct Struct_140a75bc0_src {
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x18];          // 30
+    unsigned char stringList[0x18];          // 30  src: GUESS (low)
     unsigned int unk48;                 // 48
     unsigned int unk4C;                 // 4C
     void* unk50;                        // 50
@@ -82,7 +82,7 @@ extern "C" void* sub_140a75bc0(Struct_140a75bc0_dst* dst /* src: GUESS (high) */
     char* str20 = str_Empty_19;  // src: GUESS (low)
     if (src->unk20) str20 = (char*)src->unk20;
     BSString_Set_0d710(&dst->unk20, str20, 0);
-    BSTArray_BSFixedString_assign(&src->unk30, &dst->unk30);
+    BSTArray_BSFixedString_assign(&src->stringList, &dst->stringList);
     dst->unk48 = src->unk48;
     char* str50 = str_Empty_19;  // src: GUESS (low)
     dst->unk4C = src->unk4C;

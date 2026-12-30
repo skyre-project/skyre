@@ -50,9 +50,9 @@ namespace {
 // Struct_140b9ffa0_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9ffa0_a4 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int remainingSlots;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    char* unk18;  // 18
+    char* outputs;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9ffa0_a4) == 0x20, "Struct_140b9ffa0_a4 layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140b9ffa0_v8: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140b9ffa0_v8 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long body;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
 };
 static_assert(sizeof(Struct_140b9ffa0_v8) == 0x30, "Struct_140b9ffa0_v8 layout");
@@ -71,8 +71,8 @@ namespace {
 // Struct_140b9ffa0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9ffa0_a2 {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float deltaTime;                        // 08  src: GUESS (medium)
+    float invDeltaTime;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b9ffa0_a2) == 0x10, "Struct_140b9ffa0_a2 layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_140b9ffa0_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9ffa0_a5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int contactCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9ffa0_a5) == 0xC, "Struct_140b9ffa0_a5 layout");
 }
@@ -110,13 +110,13 @@ namespace {
 // Struct_140b9ffa0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b9ffa0_v18 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x10];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk160;               // 160
+    unsigned char motion[0x10];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char motionType;               // 160  src: GUESS (medium)
     unsigned char _pad_161[0x5F];
-    unsigned char unk1C0[0x6C];         // 1C0  src: SHAPE (embedded object: address only)
-    float unk22C;                       // 22C
-    unsigned char unk230[0x10];         // 230  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
+    unsigned char centerOfMass[0x6C];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float inverseMass;                       // 22C  src: GUESS (low)
+    unsigned char linearVelocity[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocity[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9ffa0_v18) == 0x248, "Struct_140b9ffa0_v18 layout");
 }
@@ -125,10 +125,10 @@ namespace {
 // Struct_140b9ffa0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b9ffa0_rec {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0xC];           // 10  src: SHAPE (embedded object: address only)
-    float unk1C;                        // 1C
+    unsigned char normal[0xC];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float distance;                        // 1C  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    char* unk30;  // 30
+    char* collidable;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b9ffa0_rec) == 0x38, "Struct_140b9ffa0_rec layout");
 }
@@ -137,9 +137,9 @@ namespace {
 // Struct_140b9ffa0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b9ffa0_v15 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char broadPhaseType;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b9ffa0_v15) == 0x29, "Struct_140b9ffa0_v15 layout");
 }
@@ -158,7 +158,7 @@ namespace {
 struct Struct_140b9ffa0_tab {
     unsigned char _pad_0[0xB8];
     void* ent;                        // B8  src: GUESS (low)
-    int unkC0;                          // C0
+    int propertyCount;                          // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_140b9ffa0_tab) == 0xC8, "Struct_140b9ffa0_tab layout");
@@ -240,26 +240,26 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
     bool hasTrigger = triggerInfo != 0;
     Struct_140b9ffa0_v8* unk18;
     if (triggerInfo) {
-        unk18 = (Struct_140b9ffa0_v8*)((Struct_140b9ffa0_a4*)triggerInfo)->unk18;
-        if (((Struct_140b9ffa0_a4*)triggerInfo)->unk10 > 0 && unk18->unk20 != 0) {
+        unk18 = (Struct_140b9ffa0_v8*)((Struct_140b9ffa0_a4*)triggerInfo)->outputs;
+        if (((Struct_140b9ffa0_a4*)triggerInfo)->remainingSlots > 0 && unk18->body != 0) {
             do
                 ++unk18;
-            while (unk18->unk20 != 0);
+            while (unk18->body != 0);
         }
     } else {
         unk18 = 0;
     }
     int index = 0;
-    float dt = ((Struct_140b9ffa0_a2*)object)->unk08;
-    if (((Struct_140b9ffa0_a5*)manifold)->unk08 <= 0)
+    float dt = ((Struct_140b9ffa0_a2*)object)->deltaTime;
+    if (((Struct_140b9ffa0_a5*)manifold)->contactCount <= 0)
         return;
-    char* out = (char*)&unk18->unk20;
+    char* out = (char*)&unk18->body;
     long long off = 0;
     do {
         Struct_140b9ffa0_rec* rec = (Struct_140b9ffa0_rec*)(*(char**)manifold + off);
-        Struct_140b9ffa0_v15* unk30 = (Struct_140b9ffa0_v15*)rec->unk30;
-        Struct_140b9ffa0_tab* tab = (Struct_140b9ffa0_tab*)((char*)unk30 + unk30->unk20);
-        long long n = tab->unkC0;
+        Struct_140b9ffa0_v15* unk30 = (Struct_140b9ffa0_v15*)rec->collidable;
+        Struct_140b9ffa0_tab* tab = (Struct_140b9ffa0_tab*)((char*)unk30 + unk30->ownerOffset);
+        long long n = tab->propertyCount;
         if (n > 0) {
             int* ent = (int*)tab->ent;
             long long k = 0;
@@ -273,43 +273,43 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
                 }
             }
         }
-        if ((!hasTrigger || ((Struct_140b9ffa0_a4*)triggerInfo)->unk10) && unk30->unk28 == 1) {
-            Struct_140b9ffa0_v18* body = (Struct_140b9ffa0_v18*)((char*)unk30 + unk30->unk20);
+        if ((!hasTrigger || ((Struct_140b9ffa0_a4*)triggerInfo)->remainingSlots) && unk30->broadPhaseType == 1) {
+            Struct_140b9ffa0_v18* body = (Struct_140b9ffa0_v18*)((char*)unk30 + unk30->ownerOffset);
             if (body) {
-                if ((unsigned char)(body->unk160 - 4) > 1) {
-                    char* unk150 = (char*)&body->unk150;
+                if ((unsigned char)(body->motionType - 4) > 1) {
+                    char* unk150 = (char*)&body->motion;
                     Contact c;
                     c.p = *(const __m128*)rec;
-                    ((float*)&c.p)[3] = rec->unk1C;
-                    __m128 contactNormal = *(const __m128*)&rec->unk10;
+                    ((float*)&c.p)[3] = rec->distance;
+                    __m128 contactNormal = *(const __m128*)&rec->normal;
                     c.n = contactNormal;
                     c.body = (char*)body;
-                    __m128 leverArm = _mm_sub_ps(c.p, *(const __m128*)&body->unk1C0);
-                    __m128 q = *(const __m128*)&body->unk240;
+                    __m128 leverArm = _mm_sub_ps(c.p, *(const __m128*)&body->centerOfMass);
+                    __m128 q = *(const __m128*)&body->angularVelocity;
                     __m128 velocityProduct = _mm_mul_ps(
                         _mm_sub_ps(
                             _mm_add_ps(
                                 _mm_sub_ps(
                                     _mm_mul_ps(_mm_shuffle_ps(q, q, 0xC9), _mm_shuffle_ps(leverArm, leverArm, 0xD2)),
                                     _mm_mul_ps(_mm_shuffle_ps(q, q, 0xD2), _mm_shuffle_ps(leverArm, leverArm, 0xC9))),
-                                (*(const __m128*)&body->unk230)),
+                                (*(const __m128*)&body->linearVelocity)),
                             *(const __m128*)&this->velocity.x),
                         contactNormal);
                     float approachVelocity = dot3(velocityProduct);
                     c.v43 = approachVelocity;
                     float impulse = approachVelocity * *(float*)kFloat_Neg0p9;
                     if (((float*)&c.p)[3] < 0.0f)
-                        impulse = impulse + (((float*)&c.p)[3] * ((Struct_140b9ffa0_a2*)object)->unk0C) * *(float*)kFloat_0p4;
+                        impulse = impulse + (((float*)&c.p)[3] * ((Struct_140b9ffa0_a2*)object)->invDeltaTime) * *(float*)kFloat_0p4;
                     __m128 impulseVector = _mm_setzero_ps();
                     __m128 contactPosition = c.p;
                     __m128 totalImpulse = _mm_setzero_ps();
                     if (impulse >= 0.0f) {
                         c.impulse = 0;
-                        c.v44 = body->unk22C;
+                        c.v44 = body->inverseMass;
                     } else {
                         __m128 columns[3];
                         ((hkpMotion*)unk150)->getInertiaInvWorld((void*)columns);
-                        __m128 armFromCenter = _mm_sub_ps(c.p, *(const __m128*)&body->unk1C0);
+                        __m128 armFromCenter = _mm_sub_ps(c.p, *(const __m128*)&body->centerOfMass);
                         __m128 armCross = _mm_sub_ps(
                             _mm_mul_ps(_mm_shuffle_ps(contactNormal, contactNormal, 0xD2), _mm_shuffle_ps(armFromCenter, armFromCenter, 0xC9)),
                             _mm_mul_ps(_mm_shuffle_ps(contactNormal, contactNormal, 0xC9), _mm_shuffle_ps(armFromCenter, armFromCenter, 0xD2)));
@@ -317,10 +317,10 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
                         hkMatrix3_TransformVector(&inertiaProduct, columns, &armCross);
                         float d = dot3(_mm_mul_ps(inertiaProduct, armCross));
                         c.v44 = d;
-                        float unk22C = body->unk22C;
+                        float unk22C = body->inverseMass;
                         impulse = impulse / (unk22C + d);
                         c.v44 = unk22C + d;
-                        float lim = -(this->characterStrength * ((Struct_140b9ffa0_a2*)object)->unk08);
+                        float lim = -(this->characterStrength * ((Struct_140b9ffa0_a2*)object)->deltaTime);
                         c.impulse = impulse;
                         if (impulse < lim) {
                             impulse = lim;
@@ -331,7 +331,7 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
                     }
                     c.v42 = dt;
                     {
-                        __m128 forceProduct = _mm_mul_ps(_mm_mul_ps(_mm_set1_ps(((Struct_140b9ffa0_a2*)object)->unk08), *stepVelocity), contactNormal);
+                        __m128 forceProduct = _mm_mul_ps(_mm_mul_ps(_mm_set1_ps(((Struct_140b9ffa0_a2*)object)->deltaTime), *stepVelocity), contactNormal);
                         float f = dot3(forceProduct);
                         if (approachVelocity < 0.0f)
                             f = f - approachVelocity;
@@ -349,7 +349,7 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
                         *(__m128*)(out - 0x20) = impOut[0];
                         *(char**)out = (char*)body;
                         out += 0x30;
-                        if ((((Struct_140b9ffa0_a4*)triggerInfo)->unk10)-- != 1)
+                        if ((((Struct_140b9ffa0_a4*)triggerInfo)->remainingSlots)-- != 1)
                             *(long long*)out = 0;
                     } else {
                         hkpEntity_Activate(body);
@@ -361,7 +361,7 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
     next:
         ++index;
         off += 0x40;
-    } while (index < ((Struct_140b9ffa0_a5*)manifold)->unk08);
+    } while (index < ((Struct_140b9ffa0_a5*)manifold)->contactCount);
 }
 
 // sub_140ba04d0  name: hkpCharacterProxy::ExtractSurfaceConstraintInfo  // src: COMMONLIB (vtable slot 0x4: virtual void ExtractSurfaceConstraintInfo(const hkpRootCdPoint& a_hit, hkpSurfaceConstraintInfo& a_surfaceOut, float a_timeTravelled) const)

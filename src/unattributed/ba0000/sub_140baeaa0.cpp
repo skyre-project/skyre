@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_140baeaa0_outFlag) == 0x8, "Struct_140baeaa0_outFlag
 namespace {
 // Struct_140baeaa0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140baeaa0_record {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char kind;                // 00  src: GUESS (medium)
+    unsigned char entryIndex;                // 01  src: GUESS (low)
     unsigned char _pad_2[0x1];
     unsigned char outSize;                // 03  src: GUESS (low)
     unsigned char unk04;                // 04
@@ -69,7 +69,7 @@ extern "C" unsigned __int64 SwapEndian16x4(void* cursor);  // 140baf090
 extern "C" void sub_140baeaa0(void** ctx /* src: GUESS (medium) */, Struct_140baeaa0_record* record /* src: GUESS (medium) */, Struct_140baeaa0_tagData* tagData /* src: GUESS (low) */, bool useAlt /* src: GUESS (medium) */, uint32_t* outSize /* src: GUESS (medium) */, Struct_140baeaa0_outFlag* outFlag /* src: GUESS (medium) */) {
     outFlag->unk00 = 0;
     Struct_140baeaa0_payload* payload;  // src: GUESS (medium)
-    switch (record->unk00) {
+    switch (record->kind) {
     case 0:
     case 1:
         *outSize = 0x10;
@@ -119,7 +119,7 @@ extern "C" void sub_140baeaa0(void** ctx /* src: GUESS (medium) */, Struct_140ba
         return;
     }
 
-    Opaque_140baeaa0_entry* entry = (Opaque_140baeaa0_entry*)*(void**)((char*)(*ctx) + (uint64_t)record->unk01 * 0x90 + 0x1D18);  // src: GUESS (medium)
+    Opaque_140baeaa0_entry* entry = (Opaque_140baeaa0_entry*)*(void**)((char*)(*ctx) + (uint64_t)record->entryIndex * 0x90 + 0x1D18);  // src: GUESS (medium)
     int kind = hkpCollisionDispatcher_GetAgentTypeFromProcessFunc(entry) - 1;  // src: GUESS (medium)
     *outSize = record->outSize;
     switch (kind) {

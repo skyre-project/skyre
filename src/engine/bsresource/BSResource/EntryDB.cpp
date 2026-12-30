@@ -44,7 +44,7 @@ struct Struct_140246130_unk140_el {
 namespace {
 // Struct_14042b4e0_unk130_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14042b4e0_unk130_el {
-    int unk00;                          // 00
+    int lock;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];          // 04
 };
 }
@@ -184,9 +184,9 @@ namespace {
 // Struct_14042b4e0_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042b4e0_base_2 {
     unsigned char _pad_0[0x130];
-    unsigned char unk130[0x8];          // 130  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x8];          // 138  src: SHAPE (embedded object: address only)
-    unsigned char unk140[0x8];          // 140  src: SHAPE (embedded object: address only)
+    unsigned char loadQueues[0x8];          // 130  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of EntryDB)
+    unsigned char slotHeads[0x8];          // 138  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char slotTails[0x8];          // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042b4e0_base_2) == 0x148, "Struct_14042b4e0_base_2 layout");
 }
@@ -248,11 +248,11 @@ namespace {
 struct Struct_14042b4e0_base {
     void* unk00;  // 00
     unsigned char _pad_8[0xC8];
-    unsigned char unkD0[0x120];         // D0  src: SHAPE (embedded object: address only)
-    unsigned int unk1F0;                // 1F0
+    unsigned char jobManager[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int loadQueueCursor;                // 1F0  src: GUESS (low) (field of EntryDB)
     unsigned char _pad_1F4[0x4];
-    unsigned char unk1F8[0x40];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned char unk238[0x8];          // 238  src: SHAPE (embedded object: address only)
+    unsigned char retireQueue[0x40];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char requestPool[0x8];          // 238  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042b4e0_base) == 0x240, "Struct_14042b4e0_base layout");
 }
@@ -328,7 +328,7 @@ static_assert(sizeof(Struct_14051fef0_table) == 0x20, "Struct_14051fef0_table la
 namespace {
 // Struct_14042b4e0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042b4e0_head {
-    void* unk00;  // 00
+    void* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042b4e0_head) == 0x8, "Struct_14042b4e0_head layout");
 }
@@ -411,8 +411,8 @@ namespace {
 struct Struct_14042b4e0_node {
     unsigned char _pad_0[0xC];
     unsigned int flags;                 // 0C  src: GUESS (low)
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* loadRequest;                        // 10  src: GUESS (medium)
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042b4e0_node) == 0x20, "Struct_14042b4e0_node layout");
 }
@@ -841,43 +841,43 @@ EntryDB* EntryDB::DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) 
     EntryDB* self /* src: GUESS (medium) */ = this;
     Struct_14042b4e0_base* base = (Struct_14042b4e0_base*)self;  // src: GUESS (medium)
     base->unk00 = BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_vftable;
-    void** tail = (void**)&base->unkD0;  // src: GUESS (medium)
+    void** tail = (void**)&base->jobManager;  // src: GUESS (medium)
     int slotsLeft = 8;  // src: GUESS (medium)
-    _m_prefetchw(&base->unk1F0);
+    _m_prefetchw(&base->loadQueueCursor);
     do {
         unsigned curSlot, expectedSlot;  // src: GUESS (medium)
         // advance the shared ring cursor (mod 8) with a CAS loop
         do {
-            curSlot = base->unk1F0;
+            curSlot = base->loadQueueCursor;
             expectedSlot = curSlot;
-        } while (expectedSlot != (unsigned)_InterlockedCompareExchange((volatile long*)&base->unk1F0, ((curSlot + 1) & 7), expectedSlot));
+        } while (expectedSlot != (unsigned)_InterlockedCompareExchange((volatile long*)&base->loadQueueCursor, ((curSlot + 1) & 7), expectedSlot));
         unsigned slotIdx = curSlot * 3;  // src: GUESS (medium) -- in qwords: a slot is {lock, head, tail} = 0x18 bytes
         Struct_14042b4e0_node* node = 0;
         for (;;) {
             // per-slot spin lock: 0 = free, 1 = held
-            while (_InterlockedCompareExchange((volatile long*)ARRAY_ELEMENT(Struct_14042b4e0_unk130_el, (((Struct_14042b4e0_base_2*)base)->unk130), slotIdx), 1, 0))
+            while (_InterlockedCompareExchange((volatile long*)ARRAY_ELEMENT(Struct_14042b4e0_unk130_el, (((Struct_14042b4e0_base_2*)base)->loadQueues), slotIdx), 1, 0))
                 Sleep(0);
             _mm_mfence();
-            Struct_14042b4e0_head* head = ARRAY_ELEMENT(Struct_14042b4e0_head, (((Struct_14042b4e0_base_2*)base)->unk138), slotIdx);  // src: GUESS (medium)
+            Struct_14042b4e0_head* head = ARRAY_ELEMENT(Struct_14042b4e0_head, (((Struct_14042b4e0_base_2*)base)->slotHeads), slotIdx);  // src: GUESS (medium)
             char got;  // src: GUESS (medium)
-            if (head->unk00) {
+            if (head->head) {
                 // pop one node from the slot's singly linked list
-                node = (Struct_14042b4e0_node*)head->unk00;
-                head->unk00 = node->unk18;
-                node->unk18 = 0;
+                node = (Struct_14042b4e0_node*)head->head;
+                head->head = node->next;
+                node->next = 0;
                 got = 1;
-                if (!head->unk00)
-                    *ARRAY_ELEMENT(void**, (((Struct_14042b4e0_base_2*)base)->unk140), slotIdx) = (void**)head;
+                if (!head->head)
+                    *ARRAY_ELEMENT(void**, (((Struct_14042b4e0_base_2*)base)->slotTails), slotIdx) = (void**)head;
             } else {
                 got = 0;
             }
-            *(volatile long*)&ARRAY_ELEMENT(Struct_14042b4e0_unk130_el, (((Struct_14042b4e0_base_2*)base)->unk130), slotIdx)->unk00 = 0;
+            *(volatile long*)&ARRAY_ELEMENT(Struct_14042b4e0_unk130_el, (((Struct_14042b4e0_base_2*)base)->loadQueues), slotIdx)->lock = 0;
             _mm_mfence();
             if (!got)
                 break;
-            Opaque_14042b4e0_payload* payload = (Opaque_14042b4e0_payload*)node->unk10;  // src: GUESS (medium)
-            node->unk10 = 0;
-            ModelDatabase_FreeLoadRequest(&base->unk238, payload);
+            Opaque_14042b4e0_payload* payload = (Opaque_14042b4e0_payload*)node->loadRequest;  // src: GUESS (medium)
+            node->loadRequest = 0;
+            ModelDatabase_FreeLoadRequest(&base->requestPool, payload);
             // clear low 27 bits' high nibble state and set 0x50000000 on the node flags
             unsigned oldFlags = node->flags;  // src: GUESS (medium)
             unsigned prevFlags;  // src: GUESS (medium)
@@ -893,7 +893,7 @@ EntryDB* EntryDB::DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) 
     int drainPasses = 2;  // src: GUESS (medium)
     // two drain passes over the retire list
     do {
-        BSResource_RetireQueue_Drain(&base->unk1F8, &tailArg);
+        BSResource_RetireQueue_Drain(&base->retireQueue, &tailArg);
         --drainPasses;
     } while (drainPasses);
     BSResource_EntryDB_BSFaceGenDB_pInstance = 0;

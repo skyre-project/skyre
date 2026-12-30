@@ -16,7 +16,7 @@ namespace {
 // Struct_1407a2bc0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a2bc0_unk00 {
     unsigned char _pad_0[0x6C];
-    float unk6C;  // 6C
+    float deltaTime;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a2bc0_unk00) == 0x70, "Struct_1407a2bc0_unk00 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1407a2bc0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a2bc0_unk08 {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float speed;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a2bc0_unk08) == 0x10, "Struct_1407a2bc0_unk08 layout");
 }
@@ -34,17 +34,17 @@ namespace {
 // Struct_1407a2bc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a2bc0_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int rotationY;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
     float scale;                        // 14  src: GUESS (low)
-    unsigned char unk18[0xC];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
-    unsigned char unk2C[0xC];           // 2C  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0xC];           // 40  src: SHAPE (embedded object: address only)
-    unsigned int unk4C;                 // 4C
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char rotationSpeed[0xC];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationTimeLeft[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int speedTimeLeft;                          // 28  src: GUESS (medium)
+    unsigned char rotationSpeedTimeLeft[0xC];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lock[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char targetRotation[0xC];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int targetSpeed;                 // 4C  src: GUESS (medium)
+    unsigned char targetRotationSpeed[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407a2bc0_self) == 0x58, "Struct_1407a2bc0_self layout");
 }
@@ -53,8 +53,8 @@ namespace {
 // Struct_1407a2bc0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407a2bc0_out {
     unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int rotationY;                 // 04  src: GUESS (low)
+    unsigned int rotationZ;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407a2bc0_out) == 0x10, "Struct_1407a2bc0_out layout");
@@ -242,8 +242,8 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
     SKD_FN(1407a2bc0);
     Struct_1407a2bc0_self* self /* src: GUESS (high) */ = (Struct_1407a2bc0_self*)this;
     // BSReadWriteLock::LockForRead on self+0x38, released by Unlock at scope exit
-    BSReadWriteLock_LockForRead((unsigned*)&self->unk38);
-    Unlock g{(char*)&self->unk38};
+    BSReadWriteLock_LockForRead((unsigned*)&self->lock);
+    Unlock g{(char*)&self->lock};
     float dir[3];  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x38..0x64 {outRecord +0x0, v17 +0x28} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v16[0x8 + 0x30];
@@ -259,23 +259,23 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
     v17 = 0;
     void* owner = *(void**)((char*)self - 8);  // src: GUESS (medium)
     if ((*(bool (**)(void*, void*))(*(char**)owner + 0x40))(owner, outRecord)) {
-        float dt = ((Struct_1407a2bc0_unk00*)io->unk00)->unk6C;  // src: GUESS (medium)
-        RampValueAndDecrementTimer_NiPoint3(&this->_refCount, &self->unk40, &self->unk24, dt);
+        float dt = ((Struct_1407a2bc0_unk00*)io->unk00)->deltaTime;  // src: GUESS (medium)
+        RampValueAndDecrementTimer_NiPoint3(&this->_refCount, &self->targetRotation, &self->rotationTimeLeft, dt);
         float timeLeft = this->unk28;  // src: GUESS (medium)
         if (timeLeft <= dt) {
             if (timeLeft > 0.0f) {
-                *(unsigned int*)&self->scale = self->unk4C;
-                self->unk28 = 0;
+                *(unsigned int*)&self->scale = self->targetSpeed;
+                self->speedTimeLeft = 0;
             }
         } else {
-            self->scale = (*(float*)&self->unk4C - self->scale) * dt / timeLeft + self->scale;
+            self->scale = (*(float*)&self->targetSpeed - self->scale) * dt / timeLeft + self->scale;
             this->unk28 = timeLeft - dt;
         }
-        RampValueAndDecrementTimer_NiPoint3(&self->unk18, &self->unk50, &self->unk2C, dt);
+        RampValueAndDecrementTimer_NiPoint3(&self->rotationSpeed, &self->targetRotationSpeed, &self->rotationSpeedTimeLeft, dt);
         Struct_1407a2bc0_out* out = (Struct_1407a2bc0_out*)io->unk08;  // src: GUESS (medium)
         out->unk00 = this->_refCount;
-        out->unk04 = self->unk0C;
-        out->unk08 = (*(unsigned*)&this->movementState);
+        out->rotationY = self->rotationY;
+        out->rotationZ = (*(unsigned*)&this->movementState);
         dir[0] = NiPoint3_ZERO;
         dir[1] = g_HighProcessData_ctor_float;
         dir[2] = g_HighProcessData_ctor_float_2;
@@ -286,7 +286,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
         dir[1] = dir[1] * scale;
         dir[2] = dir[2] * scale;
         float dot = MovementUtils_DenormalizeRotationSpeed(dir, outRecord);  // src: GUESS (low)
-        ((Struct_1407a2bc0_unk08*)io->unk08)->unk0C = dot;
+        ((Struct_1407a2bc0_unk08*)io->unk08)->speed = dot;
         int i = 0;
         do {
             char* outBase = (char*)io->unk08;  // src: GUESS (low)

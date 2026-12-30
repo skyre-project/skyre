@@ -26,7 +26,7 @@ namespace {
 // Struct_141513290_vtable: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_141513290_vtable {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* portal;  // 10  src: GUESS (medium)
 };
 }
 
@@ -34,9 +34,9 @@ namespace {
 // Struct_141513290_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141513290_data {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* sceneRootNode;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
-    char* unk30;  // 30
+    char* portalRootNode;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141513290_data) == 0x38, "Struct_141513290_data layout");
 }
@@ -57,17 +57,17 @@ namespace {
 // Struct_141513290_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141513290_v17 {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float rotationXX;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    float unk88;                        // 88
-    float unk8C;                        // 8C
+    float rotationYX;                        // 88  src: GUESS (medium)
+    float rotationYY;                        // 8C  src: GUESS (medium)
     unsigned char _pad_90[0x4];
-    float unk94;  // 94
+    float rotationZX;  // 94  src: GUESS (medium)
     unsigned char _pad_98[0x4];
-    unsigned int unk9C;                 // 9C
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    unsigned int rotationZZ;                 // 9C  src: GUESS (medium)
+    float positionX;                        // A0  src: GUESS (medium)
+    float positionY;                        // A4  src: GUESS (medium)
+    float positionZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0xB4];
     float scale;  // 160  src: GUESS (low)
     unsigned char _pad_164[0x4];
@@ -226,9 +226,9 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
         void* lightVisibility = new Alloc2();
         camera = (Struct_141513290_v17*)(new Alloc3());
         uint32_t* positionLight = (uint32_t*)bsLight->light;
-        *(uint32_t*)&camera->unkA0 = *(uint32_t*)&((NiLight*)positionLight)->world.translate.x;
-        *(uint32_t*)&camera->unkA4 = *(uint32_t*)&((NiLight*)positionLight)->world.translate.y;
-        *(uint32_t*)&camera->unkA8 = *(uint32_t*)&((NiLight*)positionLight)->world.translate.z;
+        *(uint32_t*)&camera->positionX = *(uint32_t*)&((NiLight*)positionLight)->world.translate.x;
+        *(uint32_t*)&camera->positionY = *(uint32_t*)&((NiLight*)positionLight)->world.translate.y;
+        *(uint32_t*)&camera->positionZ = *(uint32_t*)&((NiLight*)positionLight)->world.translate.z;
         float f = ((NiLight*)bsLight->light)->radius.x;
         sub_141586c90(parabolicCullingProcess, (char*)camera, f, 1);
         *(void**)&parabolicCullingProcess->portalGraphEntry = lightVisibility;
@@ -236,9 +236,9 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
     } else {
         camera = (Struct_141513290_v17*)parabolicCullingProcess->camera;
         uint32_t* cullLight = (uint32_t*)bsLight->light;
-        *(uint32_t*)&camera->unkA0 = *(uint32_t*)&((NiLight*)cullLight)->world.translate.x;
-        *(uint32_t*)&camera->unkA4 = *(uint32_t*)&((NiLight*)cullLight)->world.translate.y;
-        *(uint32_t*)&camera->unkA8 = *(uint32_t*)&((NiLight*)cullLight)->world.translate.z;
+        *(uint32_t*)&camera->positionX = *(uint32_t*)&((NiLight*)cullLight)->world.translate.x;
+        *(uint32_t*)&camera->positionY = *(uint32_t*)&((NiLight*)cullLight)->world.translate.y;
+        *(uint32_t*)&camera->positionZ = *(uint32_t*)&((NiLight*)cullLight)->world.translate.z;
         if (((char* (*)(char*))(*(BSParabolicCullingProcess_vtbl**)parabolicCullingProcess)->GetRTTI)((char*)parabolicCullingProcess) == BSParabolicCullingProcess_ms_RTTI) {
             float f = ((NiLight*)bsLight->light)->radius.x;
             sub_141586c90(parabolicCullingProcess, (char*)camera, f, 0);
@@ -257,13 +257,13 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
         BSPortalGraph* portalGraph = self_->portalGraph;
         if (portalGraph && portalGraph->rooms.size > 0) {
             uint32_t* portalLight = (uint32_t*)bsLight->light;
-            *(uint32_t*)&camera->unkA0 = *(uint32_t*)&((NiLight*)portalLight)->world.translate.x;
-            *(uint32_t*)&camera->unkA4 = *(uint32_t*)&((NiLight*)portalLight)->world.translate.y;
-            *(uint32_t*)&camera->unkA8 = *(uint32_t*)&((NiLight*)portalLight)->world.translate.z;
+            *(uint32_t*)&camera->positionX = *(uint32_t*)&((NiLight*)portalLight)->world.translate.x;
+            *(uint32_t*)&camera->positionY = *(uint32_t*)&((NiLight*)portalLight)->world.translate.y;
+            *(uint32_t*)&camera->positionZ = *(uint32_t*)&((NiLight*)portalLight)->world.translate.z;
             NiLight* light = bsLight->light;
-            _mm_storeu_ps(&camera->unk7C, _mm_loadu_ps((const float*)&light->world));
-            _mm_storeu_ps(&camera->unk8C, _mm_loadu_ps(&light->world.rotate.entry[1][1]));
-            camera->unk9C = *(uint32_t*)&light->world.rotate.entry[2][2];
+            _mm_storeu_ps(&camera->rotationXX, _mm_loadu_ps((const float*)&light->world));
+            _mm_storeu_ps(&camera->rotationYY, _mm_loadu_ps(&light->world.rotate.entry[1][1]));
+            camera->rotationZZ = *(uint32_t*)&light->world.rotate.entry[2][2];
             parabolicCullingProcess->portalGraphEntry->ResetRoomAccumList();
             parabolicCullingProcess->portalGraphEntry->ClearVisibility();
             if (isFlag) {
@@ -276,9 +276,9 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
                 }
                 float scale = camera->scale;
                 float pos[3];
-                pos[0] = scale * camera->unk7C + camera->unkA0;
-                pos[1] = scale * camera->unk88 + camera->unkA4;
-                pos[2] = scale * camera->unk94 + camera->unkA8;
+                pos[0] = scale * camera->rotationXX + camera->positionX;
+                pos[1] = scale * camera->rotationYX + camera->positionY;
+                pos[2] = scale * camera->rotationZX + camera->positionZ;
                 if (sp.p) {
                     if (((BSMultiBoundNode*)sp.p)->QPointWithin(pos)) {
                         bool b = (unsigned char)bsLight->IsShadowLight() == 0;
@@ -379,7 +379,7 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
                         if (outArray)
                             BSTArray_NiPointer_PushBack_12470((char*)outArray, multiBoundRoom);
                         for (void** vtable = (void**)multiBoundRoom->portalList.head; vtable;) {
-                            BSPortal* portal = (BSPortal*)((Struct_141513290_vtable*)vtable)->unk10;
+                            BSPortal* portal = (BSPortal*)((Struct_141513290_vtable*)vtable)->portal;
                             vtable = static_cast<void**>(*vtable);
                             if (portal) {
                                 ArrPush(reinterpret_cast<Arr*>(&((BSPortalSharedNode*)portal->sharedGeometry)->lights), bsLight);
@@ -413,7 +413,7 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
                         BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), reloadedPortalGraph->unboundNodes.data ? ((long long**)reloadedPortalGraph->unboundNodes.data)[i] : nullptr, parabolicCullingProcess, updateFlag);
                 }
                 if (self_->children.freeIdx > 6u) {
-                    char* unk30 = ((Struct_141513290_data*)self_->children.data)->unk30;
+                    char* unk30 = ((Struct_141513290_data*)self_->children.data)->portalRootNode;
                     if (unk30) {
                         Opaque_141513290_v97* sceneRoot = (Opaque_141513290_v97*)(long long*)((NiObject*)unk30)->AsNode();
                         if (sceneRoot)
@@ -450,13 +450,13 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
             if (scene == (char*)g_pMainShadowSceneNode) {
                 char* unk18;
                 Opaque_141513290_v111* rootNode;
-                if (self_->children.freeIdx > 3u && (unk18 = ((Struct_141513290_data*)self_->children.data)->unk18) != nullptr)
+                if (self_->children.freeIdx > 3u && (unk18 = ((Struct_141513290_data*)self_->children.data)->sceneRootNode) != nullptr)
                     rootNode = (Opaque_141513290_v111*)(long long*)((NiObject*)unk18)->AsNode();
                 else
                     rootNode = nullptr;
                 BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), (long long*)rootNode, nullptr, updateFlag);
                 if (self_->children.freeIdx > 6u) {
-                    char* unk30 = ((Struct_141513290_data*)self_->children.data)->unk30;
+                    char* unk30 = ((Struct_141513290_data*)self_->children.data)->portalRootNode;
                     if (unk30) {
                         Opaque_141513290_v113* portalRoot = (Opaque_141513290_v113*)(long long*)((NiObject*)unk30)->AsNode();
                         if (portalRoot)

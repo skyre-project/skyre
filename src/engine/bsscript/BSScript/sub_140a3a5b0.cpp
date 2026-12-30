@@ -18,7 +18,7 @@ struct Struct_140a3a5b0_removeFn {
     unsigned char _pad_8[0x20];
     void* unk28;  // 28
     unsigned char _pad_30[0x20];
-    void* unk50;  // 50
+    void* callback;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3a5b0_removeFn) == 0x58, "Struct_140a3a5b0_removeFn layout");
 }
@@ -43,9 +43,9 @@ struct Struct_140a3a5b0_applyFn {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
     void* unk28;                            // 28
-    Struct_140a3a5b0_applyFn_unk30* unk30;  // 30
+    Struct_140a3a5b0_applyFn_unk30* paramTypes;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    void* unk50;  // 50
+    void* callback;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3a5b0_applyFn) == 0x58, "Struct_140a3a5b0_applyFn layout");
 }
@@ -93,12 +93,12 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     if (applyFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyFn, "Apply", "ImageSpaceModifier", false, 1);
         applyFn->unk00 = vtbl_1419a5b18;
-        applyFn->unk50 = (void*)Papyrus_ImageSpaceModifier_Apply;
+        applyFn->callback = (void*)Papyrus_ImageSpaceModifier_Apply;
         unsigned savedTagApply = core1_tlsAllocTag;  // src: GUESS (high)
         core1_tlsAllocTag = 0x14;
         applyFn->unk28 = 0;
         SetType(s, 4);
-        applyFn->unk30->unk08 = s.q;
+        applyFn->paramTypes->unk08 = s.q;
         core1_tlsAllocTag = savedTagApply;
     } else {
         applyFn = 0;
@@ -111,12 +111,12 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     if (applyCrossFadeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyCrossFadeFn, "ApplyCrossFade", "ImageSpaceModifier", false, 1);
         applyCrossFadeFn->unk00 = vtbl_1419a5b18;
-        applyCrossFadeFn->unk50 = (void*)Papyrus_ImageSpaceModifier_ApplyCrossFade;
+        applyCrossFadeFn->callback = (void*)Papyrus_ImageSpaceModifier_ApplyCrossFade;
         unsigned savedTagCrossFade = core1_tlsAllocTag;  // src: GUESS (high)
         core1_tlsAllocTag = 0x14;
         applyCrossFadeFn->unk28 = 0;
         SetType(s, 4);
-        applyCrossFadeFn->unk30->unk08 = s.q;
+        applyCrossFadeFn->paramTypes->unk08 = s.q;
         core1_tlsAllocTag = savedTagCrossFade;
     } else {
         applyCrossFadeFn = 0;
@@ -129,7 +129,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     if (popToFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(popToFn, "PopTo", "ImageSpaceModifier", false, 2);
         popToFn->unk00 = vtbl_1419a5bd8;
-        popToFn->unk50 = (void*)Papyrus_ImageSpaceModifier_PopTo;
+        popToFn->callback = (void*)Papyrus_ImageSpaceModifier_PopTo;
         unsigned savedTagPopTo = core1_tlsAllocTag;  // src: GUESS (high)
         core1_tlsAllocTag = 0x14;
         popToFn->unk28 = 0;
@@ -151,9 +151,9 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
             held->Destruct_141491e00();
             operator_delete_sized(held, 0x38);
         }
-        popToFn->unk30->unk08 = r.q;
+        popToFn->paramTypes->unk08 = r.q;
         SetType(s, 4);
-        popToFn->unk30->unk18 = s.q;
+        popToFn->paramTypes->unk18 = s.q;
         core1_tlsAllocTag = savedTagPopTo;
     } else {
         popToFn = 0;
@@ -166,7 +166,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     if (removeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeFn, "Remove", "ImageSpaceModifier", false, 0);
         removeFn->unk00 = vtbl_1419a5c98;
-        removeFn->unk50 = (void*)sub_140a3a580;
+        removeFn->callback = (void*)sub_140a3a580;
         unsigned savedTagRemove = core1_tlsAllocTag;  // src: GUESS (high)
         removeFn->unk28 = 0;
         core1_tlsAllocTag = savedTagRemove;
@@ -181,12 +181,12 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     if (removeCrossFadeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeCrossFadeFn, "RemoveCrossFade", "ImageSpaceModifier", true, 1);
         removeCrossFadeFn->unk00 = vtbl_1419a0c98;
-        removeCrossFadeFn->unk50 = (void*)Papyrus_ImageSpaceModifier_RemoveCrossFade;
+        removeCrossFadeFn->callback = (void*)Papyrus_ImageSpaceModifier_RemoveCrossFade;
         unsigned savedTagRemoveCrossFade = core1_tlsAllocTag;  // src: GUESS (high)
         core1_tlsAllocTag = 0x14;
         removeCrossFadeFn->unk28 = 0;
         SetType(s, 4);
-        removeCrossFadeFn->unk30->unk08 = s.q;
+        removeCrossFadeFn->paramTypes->unk08 = s.q;
         core1_tlsAllocTag = savedTagRemoveCrossFade;
     } else {
         removeCrossFadeFn = 0;

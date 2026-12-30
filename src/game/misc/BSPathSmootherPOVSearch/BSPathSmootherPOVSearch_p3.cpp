@@ -10,23 +10,23 @@ namespace {
 // Struct_141238b90_unk2E8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141238b90_unk2E8 {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int positionX;                          // 04  src: GUESS (low)
+    int positionY;                          // 08  src: GUESS (low)
+    int positionZ;                          // 0C  src: GUESS (low)
+    int radius;                          // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141238b90_unk2E8) == 0x14, "Struct_141238b90_unk2E8 layout");
 }
 namespace {
 // Struct_141238b90_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141238b90_record {
-    int unk00;                          // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    int unk10;                          // 10
+    int kind;                          // 00  src: GUESS (medium)
+    float positionX;                        // 04  src: GUESS (medium)
+    float positionY;                        // 08  src: GUESS (medium)
+    float positionZ;                        // 0C  src: GUESS (medium)
+    int radius;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x1C];
-    int unk30;                          // 30
+    int costMultiplier;                          // 30  src: GUESS (medium)
     unsigned char unk34[0x8];           // 34
     unsigned char _pad_3C[0x4];
     long long unk40;  // 40
@@ -38,13 +38,13 @@ namespace {
 // field names: those of BSPathSmootherPOVSearch at the same offsets
 struct Struct_141238b90_self {
     unsigned char _pad_0[0x1C0];
-    int unk1C0;                         // 1C0
-    int unk1C4;                         // 1C4
-    int unk1C8;                         // 1C8
+    int startTriLocationLocation;                         // 1C0  src: GUESS (low) (field of BSPathSmootherPOVSearch)
+    int startY;                         // 1C4  src: GUESS (low)
+    int startZ;                         // 1C8  src: GUESS (low)
     unsigned char _pad_1CC[0x14];
-    int unk1E0;                         // 1E0
-    int unk1E4;                         // 1E4
-    int unk1E8;                         // 1E8
+    int goalTriLocationLocation;                         // 1E0  src: GUESS (low) (field of BSPathSmootherPOVSearch)
+    int goalY;                         // 1E4  src: GUESS (low)
+    int goalZ;                         // 1E8  src: GUESS (low)
     unsigned char _pad_1EC[0xF4];
     void* startPov;                       // 2E0
     void* goalPov;                       // 2E8
@@ -75,27 +75,27 @@ long long BSPathSmootherPOVSearch::InitializeMotionRecords() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     record = (Struct_141238b90_record*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(0x48, 8);
     if (record) {
-        record->unk00 = -1;
-        record->unk04 = NiPoint3_ZERO;
-        record->unk08 = g_HighProcessData_ctor_float;
-        record->unk0C = g_HighProcessData_ctor_float_2;
-        record->unk10 = 0;
-        record->unk30 = 0x3f800000;
+        record->kind = -1;
+        record->positionX = NiPoint3_ZERO;
+        record->positionY = g_HighProcessData_ctor_float;
+        record->positionZ = g_HighProcessData_ctor_float_2;
+        record->radius = 0;
+        record->costMultiplier = 0x3f800000;
         (*(long long*)&record->unk34) = -1;
         record->unk40 = 0;
     } else {
         record = 0;
     }
     self->startPov = record;
-    record->unk00 = 2;
-    *(int*)&((Struct_141238b90_record*)self->startPov)->unk04 = self->unk1C0;  // src: GUESS (confidence: low) (read off the code: member Struct_141238b90_record)
-    *(int*)&((Struct_141238b90_record*)self->startPov)->unk08 = self->unk1C4;
-    *(int*)&((Struct_141238b90_record*)self->startPov)->unk0C = self->unk1C8;
-    ((Struct_141238b90_record*)self->startPov)->unk10 = 0;
+    record->kind = 2;
+    *(int*)&((Struct_141238b90_record*)self->startPov)->positionX = self->startTriLocationLocation;  // src: GUESS (confidence: low) (read off the code: member Struct_141238b90_record)
+    *(int*)&((Struct_141238b90_record*)self->startPov)->positionY = self->startY;
+    *(int*)&((Struct_141238b90_record*)self->startPov)->positionZ = self->startZ;
+    ((Struct_141238b90_record*)self->startPov)->radius = 0;
     {
         char* obj = (char*)self->tracker;  // src: GUESS (medium)
         if (obj)
-            ((void (*)(void*, char*))(*(const BSPathSmootherObserver_vtbl**)obj)->VisitNode)(obj, (char*)&((Struct_141238b90_record*)self->startPov)->unk04);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, char*))(*(const BSPathSmootherObserver_vtbl**)obj)->VisitNode)(obj, (char*)&((Struct_141238b90_record*)self->startPov)->positionX);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     BSPathSmootherPOVSearch_AddPOVsFromTrianglePath((char*)self);
 
@@ -104,27 +104,27 @@ long long BSPathSmootherPOVSearch::InitializeMotionRecords() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     record = (Struct_141238b90_record*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(0x48, 8);
     if (record) {
-        record->unk00 = -1;
-        record->unk04 = NiPoint3_ZERO;
-        record->unk08 = g_HighProcessData_ctor_float;
-        record->unk0C = g_HighProcessData_ctor_float_2;
-        record->unk10 = 0;
-        record->unk30 = 0x3f800000;
+        record->kind = -1;
+        record->positionX = NiPoint3_ZERO;
+        record->positionY = g_HighProcessData_ctor_float;
+        record->positionZ = g_HighProcessData_ctor_float_2;
+        record->radius = 0;
+        record->costMultiplier = 0x3f800000;
         (*(long long*)&record->unk34) = -1;
         record->unk40 = 0;
     } else {
         record = 0;
     }
     self->goalPov = record;
-    record->unk00 = 3;
-    ((Struct_141238b90_unk2E8*)self->goalPov)->unk04 = self->unk1E0;
-    ((Struct_141238b90_unk2E8*)self->goalPov)->unk08 = self->unk1E4;
-    ((Struct_141238b90_unk2E8*)self->goalPov)->unk0C = self->unk1E8;
-    ((Struct_141238b90_unk2E8*)self->goalPov)->unk10 = 0;
+    record->kind = 3;
+    ((Struct_141238b90_unk2E8*)self->goalPov)->positionX = self->goalTriLocationLocation;
+    ((Struct_141238b90_unk2E8*)self->goalPov)->positionY = self->goalY;
+    ((Struct_141238b90_unk2E8*)self->goalPov)->positionZ = self->goalZ;
+    ((Struct_141238b90_unk2E8*)self->goalPov)->radius = 0;
     {
         char* obj = (char*)self->tracker;  // src: GUESS (medium)
         if (obj)
-            ((void (*)(void*, char*))(*(const BSPathSmootherObserver_vtbl**)obj)->VisitNode)(obj, (char*)&((Struct_141238b90_unk2E8*)self->goalPov)->unk04);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, char*))(*(const BSPathSmootherObserver_vtbl**)obj)->VisitNode)(obj, (char*)&((Struct_141238b90_unk2E8*)self->goalPov)->positionX);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     BSPathSmootherPOVSearch_AddPOVsFromAvoidNodes((char*)self);
     BSPathSmootherPOVSearch_AddPOVsFromStaticAvoidNodes((char*)self);

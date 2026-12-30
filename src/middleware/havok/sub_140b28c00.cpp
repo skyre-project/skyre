@@ -19,8 +19,8 @@ namespace {
 // Struct_140b28c00_elemBase: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b28c00_elemBase {
     unsigned char _pad_0[0x20];
-    short unk20;                        // 20
-    signed char unk22;                  // 22
+    short boneIndex;                        // 20  src: GUESS (medium)
+    signed char isValid;                  // 22  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140b28c00_dstDesc: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b28c00_dstDesc {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int weight;  // 08  src: GUESS (medium)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_140b28c00_srcElem_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b28c00_srcElem_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char boneIndex[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b28c00_srcElem_2) == 0x28, "Struct_140b28c00_srcElem_2 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140b28c00_buf1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b28c00_buf1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char scale[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b28c00_buf1) == 0x28, "Struct_140b28c00_buf1 layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_140b28c00_srcElem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b28c00_srcElem {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b28c00_srcElem) == 0x18, "Struct_140b28c00_srcElem layout");
 }
@@ -91,10 +91,10 @@ namespace {
 // Struct_140b28c00_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b28c00_outObj {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x98];
-    unsigned char unkA0[0x4];           // A0  src: SHAPE (embedded object: address only)
-    short unkA4;                        // A4
+    unsigned char keyframeTrack[0x4];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    short keyframeOffset;                        // A4  src: GUESS (medium)
     unsigned char _pad_A6[0x2];
 };
 static_assert(sizeof(Struct_140b28c00_outObj) == 0xA8, "Struct_140b28c00_outObj layout");
@@ -104,15 +104,15 @@ namespace {
 // Struct_140b28c00_outObj2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b28c00_outObj2 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x88];
     short numWeights;                        // 90  src: GUESS (low)
-    short unk92;                        // 92
-    short unk94;                        // 94
+    short activeWeightCount;                        // 92  src: GUESS (low)
+    short boneWeightOffset;                        // 94  src: GUESS (medium)
     unsigned char _pad_96[0x2];
-    int unk98;  // 98
+    int boneWeightFraction;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x8];
-    short unkA4;  // A4
+    short keyframeOffset;  // A4  src: GUESS (low)
     unsigned char _pad_A6[0x2];
 };
 static_assert(sizeof(Struct_140b28c00_outObj2) == 0xA8, "Struct_140b28c00_outObj2 layout");
@@ -172,9 +172,9 @@ extern "C" void* hkbGeneratorOutputUtils_overlaySparseTrack(short** trackIn, __m
 extern "C" void sub_140b28c00(hkbKeyframeBonesModifier* mod /* name src: FO4_PDB */, char** inOut /* name src: FO4_PDB */) {
     intptr_t idx = 0;
     Struct_140b28c00_outObj* outObj = (Struct_140b28c00_outObj*)*inOut;
-    if (outObj->unk04 > 9) {
-        char* ptrA4 = (char*)outObj + outObj->unkA4;
-        short* ptrA0 = (short*)&outObj->unkA0;
+    if (outObj->trackCount > 9) {
+        char* ptrA4 = (char*)outObj + outObj->keyframeOffset;
+        short* ptrA0 = (short*)&outObj->keyframeTrack;
 
         __m128i dstDesc;
         ((void**)&dstDesc)[0] = ptrA0;
@@ -233,8 +233,8 @@ extern "C" void sub_140b28c00(hkbKeyframeBonesModifier* mod /* name src: FO4_PDB
             intptr_t offset = 0;
             do {
                 char* elemBase = (char*)mod->keyframeInfo.data;
-                if (*(char*)&((Struct_140b28c00_elemBase*)((char*)elemBase + offset))->unk22 != 0) {
-                    short key = ((Struct_140b28c00_elemBase*)((char*)elemBase + offset))->unk20;
+                if (*(char*)&((Struct_140b28c00_elemBase*)((char*)elemBase + offset))->isValid != 0) {
+                    short key = ((Struct_140b28c00_elemBase*)((char*)elemBase + offset))->boneIndex;
                     keysBuf[activeCount++] = key;
                     hkMapBase_insert_a6a60(&map, &hkContainerHeapAllocator_s_alloc, (unsigned long long)(intptr_t)key, (unsigned long long)(intptr_t)curIdx);
                 }
@@ -250,7 +250,7 @@ extern "C" void sub_140b28c00(hkbKeyframeBonesModifier* mod /* name src: FO4_PDB
 
                 int* kPtr = keysBuf;
                 char* bPtr = tailBytes;
-                char* outPtr = (char*)&buf1->unk20;
+                char* outPtr = (char*)&buf1->scale;
                 __m128 fillVec = kVec4_1_1_1_0;
                 intptr_t loopCnt = activeCount;
                 do {
@@ -259,10 +259,10 @@ extern "C" void sub_140b28c00(hkbKeyframeBonesModifier* mod /* name src: FO4_PDB
                     ++kPtr;
                     outPtr += 0x30;
                     Struct_140b28c00_srcElem* srcElem = (Struct_140b28c00_srcElem*)((Struct_140b28c00_data_el*)mod->keyframeInfo.data)[(intptr_t)foundIdx].unk00;
-                    *(__m128*)(outPtr - 0x40) = *(__m128*)srcElem->unk10;
+                    *(__m128*)(outPtr - 0x40) = *(__m128*)srcElem->rotation;
                     *(__m128*)(outPtr - 0x50) = *(__m128*)(srcElem);
                     *(__m128*)(outPtr - 0x30) = fillVec;
-                    *(bPtr - 1) = *((char*)((Struct_140b28c00_srcElem_2*)srcElem)->unk20);
+                    *(bPtr - 1) = *((char*)((Struct_140b28c00_srcElem_2*)srcElem)->boneIndex);
                     --loopCnt;
                 } while (loopCnt != 0);
 
@@ -279,7 +279,7 @@ extern "C" void sub_140b28c00(hkbKeyframeBonesModifier* mod /* name src: FO4_PDB
                 ref.data = (short*)buf1;
 
                 hkbGeneratorOutputUtils_overlaySparseTrack((short**)&ref, &dstDesc);
-                ((Struct_140b28c00_dstDesc*)(((char**)&dstDesc)[0]))->unk08 = 0x3F800000;
+                ((Struct_140b28c00_dstDesc*)(((char**)&dstDesc)[0]))->weight = 0x3F800000;
             }
 
             int size3 = (4 * (int)totalCount + 0x7F) & ~0x7F;
@@ -318,9 +318,9 @@ extern "C" void sub_140b28c00(hkbKeyframeBonesModifier* mod /* name src: FO4_PDB
     }
 
     Struct_140b28c00_outObj2* outObj2 = (Struct_140b28c00_outObj2*)*inOut;
-    if (outObj2->unk04 > 8) {
-        int* weights = (int*)((char*)outObj2 + outObj2->unk94);
-        if (outObj2->unk92 > 0) {
+    if (outObj2->trackCount > 8) {
+        int* weights = (int*)((char*)outObj2 + outObj2->boneWeightOffset);
+        if (outObj2->activeWeightCount > 0) {
             int numWeights = outObj2->numWeights;
             if (numWeights - 1 >= 0) {
                 __stosd((unsigned long*)weights, 0, (unsigned int)numWeights);
@@ -352,7 +352,7 @@ extern "C" void sub_140b28c00(hkbKeyframeBonesModifier* mod /* name src: FO4_PDB
                 if (i0 >= 0 && i0 < numWeights)
                     weights[i0] = 0x3F800000;
             }
-            outObj2->unk98 = 0x3F800000;
+            outObj2->boneWeightFraction = 0x3F800000;
         }
     }
 }

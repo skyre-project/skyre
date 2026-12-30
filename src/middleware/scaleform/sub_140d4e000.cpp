@@ -51,7 +51,7 @@ namespace {
 // Struct_140d4e000_ULL_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4e000_ULL_b {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char chars;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -67,7 +67,7 @@ namespace {
 // Struct_140d4e000_object: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4e000_object {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long characterHandle;  // F0  src: GUESS (low)
 };
 }
 
@@ -75,7 +75,7 @@ namespace {
 // Struct_140d4e000_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4e000_unk18 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* loadData;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4e000_unk18) == 0x48, "Struct_140d4e000_unk18 layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_140d4e000_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4e000_a2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char listener[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4e000_a2) == 0x38, "Struct_140d4e000_a2 layout");
 }
@@ -123,7 +123,7 @@ namespace {
 // Struct_140d4e000_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4e000_v9 {
     unsigned char _pad_0[0x38];
-    Struct_140d4e000_unk38* unk38;  // 38
+    Struct_140d4e000_unk38* bindData;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4e000_v9) == 0x40, "Struct_140d4e000_v9 layout");
 }
@@ -132,17 +132,17 @@ namespace {
 // Struct_140d4e000_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4e000_v7 {
     Struct_140d4e000_unk00* unk00;      // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x14];
-    int unk20;                          // 20
+    int characterId;                          // 20  src: GUESS (medium)
     unsigned int depth;                 // 24  src: GUESS (medium)
     unsigned int createFrame;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x98];
-    long long unkD0;  // D0
+    long long characterHandle;  // D0  src: GUESS (medium)
     unsigned char _pad_D8[0x10];
-    unsigned int unkE8;  // E8
+    unsigned int characterFlags;  // E8  src: GUESS (low)
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_140d4e000_v7) == 0xF0, "Struct_140d4e000_v7 layout");
@@ -259,14 +259,14 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
         object = (Struct_140d4e000_v7*)sub_140d33260((char*)pentry->unk20, (char*)self);
         if (!object)
             goto L128;
-        ++object->unk08;
-        parent = (char*)object->unk30;
+        ++object->refCount;
+        parent = (char*)object->parent;
         if (!parent)
             goto L126;
         {
             void* ownerDefinition = (void*)(*(VfP*)(object->unk00)->unkB8)(object);
             char definitionFlags = (*(VfP*)(*(char**)ownerDefinition + 0x58))(ownerDefinition);
-            unk20 = object->unk20;
+            unk20 = object->characterId;
             isSet = ((definitionFlags >> 4) & 1) != 0;
         }
     } else {
@@ -358,7 +358,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
             unsigned long long idx = 0;
             int byteDifference;
             do {
-                int prefixByte = ((Struct_140d4e000_ULL_b*)((char*)(*shortPrefixPtr & ~3ULL) + idx++))->unk0C;
+                int prefixByte = ((Struct_140d4e000_ULL_b*)((char*)(*shortPrefixPtr & ~3ULL) + idx++))->chars;
                 byteDifference = prefixByte - (unsigned char)lit[idx - 1];
             } while (!byteDifference && idx != 7);
             relStr(shortPrefix);
@@ -413,7 +413,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
             relStr(q2.url);
             if (imageMovieDef) {
             L76:
-                createFlags = *(unsigned*)&((Struct_140d4e000_unk40*)(((Struct_140d4e000_unk18*)imageMovieDef->unk38->unk18)->unk40))->unk50;
+                createFlags = *(unsigned*)&((Struct_140d4e000_unk40*)(((Struct_140d4e000_unk18*)imageMovieDef->bindData->unk18)->loadData))->unk50;
             } else if (plog && !pentry->unk28) {
                 GFxLogBase_GFxLog_LogScriptWarning((void*)(plog + 0x18), "Error loading URL \"%s\"\n", chars(urlStr));
             }
@@ -424,7 +424,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
             char* spriteMemory = (char*)(*(MmAlloc*)(*(char**)heap + 0x50))(heap, 0x350, 0);
             if (spriteMemory) {
                 id = unk20;
-                sprite = GFxSprite_ctor(spriteMemory, imageMovieDef->unk38->unk18, (long long)imageMovieDef, self, parent, &id, true);
+                sprite = GFxSprite_ctor(spriteMemory, imageMovieDef->bindData->unk18, (long long)imageMovieDef, self, parent, &id, true);
             }
         }
     }
@@ -450,12 +450,12 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
                 GFxASCharacter_AddToPlayList((char*)sprite, self);
                 sprite->CreateFrame = object->createFrame;
                 sprite->Depth = object->depth;
-                if (((object->unkE8 >> 0xE) & 1) == 0) {
-                    long long rdx = object->unkD0;
+                if (((object->characterFlags >> 0xE) & 1) == 0) {
+                    long long rdx = object->characterHandle;
                     if (!rdx) {
                         rdx = GFxASCharacter_CreateCharacterHandle((long long*)object);
                         if (!rdx)
-                            rdx = ((Struct_140d4e000_object*)((*(VfD8*)(object->unk00)->unkD8)(object)))->unkF0;
+                            rdx = ((Struct_140d4e000_object*)((*(VfD8*)(object->unk00)->unkD8)(object)))->characterHandle;
                     }
                     (*(VfSet50*)(*(char**)sprite + 0x50))(sprite, (void*)(rdx + 0x10));
                 }
@@ -485,7 +485,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
 
     L104: {
         void* asContext = (*(VfE0*)(*(char**)level0Movie + 0xE0))(level0Movie);
-        void** clipListener = (void**)GASValue_ToObject((char*)((Struct_140d4e000_a2*)pentry)->unk30, (long long*)asContext);
+        void** clipListener = (void**)GASValue_ToObject((char*)((Struct_140d4e000_a2*)pentry)->listener, (long long*)asContext);
         if (loadedSprite) {
             if (clipListener) {
                 (*(VfCb48*)((char*)*clipListener + 0x48))(clipListener, asContext, sprite);

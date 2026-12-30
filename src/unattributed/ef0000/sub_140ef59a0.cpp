@@ -7,7 +7,7 @@
 namespace {
 // Struct_140ef59a0_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ef59a0_unk08_el {
-    short unk00;  // 00
+    short parentIndex;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_140ef59a0_unk08_el) == 0x8, "Struct_140ef59a0_unk08_el layout");
@@ -16,12 +16,12 @@ static_assert(sizeof(Struct_140ef59a0_unk08_el) == 0x8, "Struct_140ef59a0_unk08_
 namespace {
 // Struct_140ef59a0_unk08_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ef59a0_unk08_el_2 {
-    short unk00;  // 00
+    short parentIndex;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x2];
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
+    unsigned short childCount;               // 04  src: GUESS (medium)
+    unsigned short nextSibling;               // 06  src: GUESS (medium)
     unsigned char _pad_8[0x9];
-    unsigned char unk11;  // 11
+    unsigned char hasLinkedChild;  // 11  src: GUESS (medium)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_140ef59a0_unk08_el_2) == 0x18, "Struct_140ef59a0_unk08_el_2 layout");
@@ -31,10 +31,10 @@ namespace {
 // Struct_140ef59a0_tree: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef59a0_tree {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef59a0_tree) == 0x20, "Struct_140ef59a0_tree layout");
 }
@@ -44,10 +44,10 @@ namespace {
 struct Struct_140ef59a0_rec {
     unsigned short parentIndex;               // 00  src: GUESS (low)
     unsigned char unk02[0x4];           // 02
-    unsigned short unk06;               // 06
-    void* unk08;                        // 08
+    unsigned short nextSibling;               // 06  src: GUESS (medium)
+    void* node;                        // 08  src: GUESS (medium)
     unsigned char hasLink;                // 10  src: GUESS (low)
-    unsigned char unk11[0x2];           // 11
+    unsigned char linkFlags[0x2];           // 11  src: GUESS (low)
     unsigned char _pad_13[0x5];
 };
 static_assert(sizeof(Struct_140ef59a0_rec) == 0x18, "Struct_140ef59a0_rec layout");
@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_140ef59a0_unk08_a_e12) == 0x8, "Struct_140ef59a0_unk
 // Struct_140ef59a0_unk08_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140ef59a0_unk08_a {
     unsigned char _pad_0[0x12];
-    Struct_140ef59a0_unk08_a_e12 unk12[1];  // 12
+    Struct_140ef59a0_unk08_a_e12 hasLinkedDescendant[1];  // 12  src: GUESS (low)
 };
 }
 
@@ -92,32 +92,32 @@ extern "C" __int64 sub_140ef59a0(Struct_140ef59a0_tree* tree /* src: GUESS (low)
                     void* recBuf[2];  // src: GUESS (low)
                     recBuf[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     recBuf[1] = tree;
-                    unsigned newIdx = BSTArrayBase_AddUninitialized(&tree->unk18, recBuf, tree->unk10, 0x18);  // src: GUESS (medium)
+                    unsigned newIdx = BSTArrayBase_AddUninitialized(&tree->count, recBuf, tree->capacity, 0x18);  // src: GUESS (medium)
                     recBuf[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     size_t idx = 3ull * newIdx;  // src: GUESS (low)
-                    Struct_140ef59a0_rec* rec = (Struct_140ef59a0_rec*)(&((Struct_140ef59a0_unk08_el*)tree->unk08)[idx].unk00);  // src: GUESS (medium)
+                    Struct_140ef59a0_rec* rec = (Struct_140ef59a0_rec*)(&((Struct_140ef59a0_unk08_el*)tree->entries)[idx].parentIndex);  // src: GUESS (medium)
                     rec->parentIndex = parentIdx;
                     (*(unsigned*)&rec->unk02) = 0xFFFF;
-                    rec->unk06 = 0xFFFF;
-                    rec->unk08 = child;
+                    rec->nextSibling = 0xFFFF;
+                    rec->node = child;
                     rec->hasLink = hasLink;
-                    (*(unsigned short*)&rec->unk11) = 0;
+                    (*(unsigned short*)&rec->linkFlags) = 0;
                     if ((int)parentIdx >= 0)
-                        ++((Struct_140ef59a0_unk08_el_2*)tree->unk08)[parentIdx].unk04;
+                        ++((Struct_140ef59a0_unk08_el_2*)tree->entries)[parentIdx].childCount;
                     if ((int)prevIdx >= 0)
-                        ((Struct_140ef59a0_unk08_el_2*)tree->unk08)[prevIdx].unk06 = newIdx;
+                        ((Struct_140ef59a0_unk08_el_2*)tree->entries)[prevIdx].nextSibling = newIdx;
                     prevIdx = newIdx;
                     result = sub_140ef59a0(tree, newIdx, (NiNode*)child);  // src: GUESS (low)
                     propagate = hasLink;
                 }
                 if (propagate) {
                     if ((int)parentIdx >= 0) {
-                        ((Struct_140ef59a0_unk08_el_2*)tree->unk08)[parentIdx].unk11 = 1;
-                        int walk = ((Struct_140ef59a0_unk08_el_2*)tree->unk08)[parentIdx].unk00;  // src: GUESS (low)
+                        ((Struct_140ef59a0_unk08_el_2*)tree->entries)[parentIdx].hasLinkedChild = 1;
+                        int walk = ((Struct_140ef59a0_unk08_el_2*)tree->entries)[parentIdx].parentIndex;  // src: GUESS (low)
                         while (walk >= 0) {
                             size_t walkOff = 3ull * (unsigned)walk;  // src: GUESS (low)
-                            ((Struct_140ef59a0_unk08_a*)tree->unk08)->unk12[walkOff].unk00 = 1;
-                            walk = ((Struct_140ef59a0_unk08_el*)tree->unk08)[walkOff].unk00;
+                            ((Struct_140ef59a0_unk08_a*)tree->entries)->hasLinkedDescendant[walkOff].unk00 = 1;
+                            walk = ((Struct_140ef59a0_unk08_el*)tree->entries)[walkOff].parentIndex;
                         }
                     }
                 }

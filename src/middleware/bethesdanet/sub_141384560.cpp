@@ -6,16 +6,16 @@
 namespace {
 // Struct_141384560_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141384560_s {
-    char* unk00;  // 00
+    char* textBegin;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x200];         // 20  src: SHAPE (embedded object: address only)
-    char* unk220;                       // 220
+    long long textLimit;                    // 10  src: GUESS (medium)
+    unsigned long long textLength;           // 18  src: GUESS (medium)
+    unsigned char textChars[0x200];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* secondTextBegin;                       // 220  src: GUESS (medium)
     unsigned char _pad_228[0x8];
-    long long unk230;                   // 230
-    unsigned long long unk238;          // 238
-    unsigned char unk240[0x200];        // 240  src: SHAPE (embedded object: address only)
+    long long secondTextLimit;                   // 230  src: GUESS (medium)
+    unsigned long long secondTextLength;          // 238  src: GUESS (medium)
+    unsigned char secondTextChars[0x200];        // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned short unk440;              // 440
     unsigned char unk442;               // 442
     unsigned char _pad_443[0x1];
@@ -27,17 +27,17 @@ static_assert(sizeof(Struct_141384560_s) == 0x448, "Struct_141384560_s layout");
 namespace {
 // Struct_141384560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141384560_self {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned short unk20;               // 20
+    unsigned long long textLength;           // 18  src: GUESS (medium)
+    unsigned short textChars;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x1FE];
-    unsigned long long unk220;          // 220
-    unsigned long long unk228;          // 228
+    unsigned long long secondTextBegin;          // 220  src: GUESS (medium)
+    unsigned long long secondTextEnd;          // 228  src: GUESS (medium)
     unsigned char _pad_230[0x8];
-    unsigned long long unk238;          // 238
-    unsigned short unk240;              // 240
+    unsigned long long secondTextLength;          // 238  src: GUESS (medium)
+    unsigned short secondTextChars;              // 240  src: GUESS (medium)
     unsigned char _pad_242[0x1FE];
     unsigned short unk440;              // 440
     unsigned char unk442;               // 442
@@ -51,20 +51,20 @@ extern "C" void FixedString_Append_84710(void* self, void* p, unsigned long long
 
 extern "C" void* sub_141384560(void* dest /* src: GUESS (medium) */, Struct_141384560_s* s) {
     Struct_141384560_self* self = (Struct_141384560_self*)dest;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk08 = self->unk00;
-    char* p = s->unk00;
-    if (((s->unk10 - (long long)p) >> 1) == 0)
-        p = (char*)&s->unk20;
-    FixedString_Append_84710(self, p, s->unk18);
-    self->unk238 = 0;
-    self->unk240 = 0;
-    self->unk228 = self->unk220;
-    char* q = s->unk220;
-    if (((s->unk230 - (long long)q) >> 1) == 0)
-        q = (char*)&s->unk240;
-    FixedString_Append_84710(&self->unk220, q, s->unk238);
+    self->textLength = 0;
+    self->textChars = 0;
+    self->textEnd = self->textBegin;
+    char* p = s->textBegin;
+    if (((s->textLimit - (long long)p) >> 1) == 0)
+        p = (char*)&s->textChars;
+    FixedString_Append_84710(self, p, s->textLength);
+    self->secondTextLength = 0;
+    self->secondTextChars = 0;
+    self->secondTextEnd = self->secondTextBegin;
+    char* q = s->secondTextBegin;
+    if (((s->secondTextLimit - (long long)q) >> 1) == 0)
+        q = (char*)&s->secondTextChars;
+    FixedString_Append_84710(&self->secondTextBegin, q, s->secondTextLength);
     self->unk440 = s->unk440;
     self->unk442 = s->unk442;
     self->unk444 = s->unk444;

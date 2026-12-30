@@ -18,7 +18,7 @@ namespace {
 // Struct_1415e8ed0_begin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e8ed0_begin {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float top;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e8ed0_begin) == 0xC, "Struct_1415e8ed0_begin layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1415e8ed0_c68_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e8ed0_c68_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char topLeft[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e8ed0_c68_2) == 0x10, "Struct_1415e8ed0_c68_2 layout");
 }
@@ -64,9 +64,9 @@ namespace {
 // Struct_1415e8ed0_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e8ed0_unk68 {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float red;                        // A0  src: GUESS (low)
+    float green;                        // A4  src: GUESS (low)
+    float blue;                        // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e8ed0_unk68) == 0xAC, "Struct_1415e8ed0_unk68 layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_1415e8ed0_c90_70_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e8ed0_c90_70_2 {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char bottomRight[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e8ed0_c90_70_2) == 0x18, "Struct_1415e8ed0_c90_70_2 layout");
 }
@@ -94,7 +94,7 @@ namespace {
 // Struct_1415eb390_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415eb390_unk68 {
     unsigned char _pad_0[0x59];
-    unsigned char unk59;  // 59
+    unsigned char isSliced;  // 59  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415eb390_unk68) == 0x5A, "Struct_1415eb390_unk68 layout");
 }
@@ -106,9 +106,9 @@ namespace {
 // Struct_1415eb390_b80: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415eb390_b80 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isVisible;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x67];
-    Struct_1415eb390_sub70* unk70;  // 70
+    Struct_1415eb390_sub70* content;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415eb390_b80) == 0x78, "Struct_1415eb390_b80 layout");
 }
@@ -117,10 +117,10 @@ namespace {
 // Struct_1415eb390_sub70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415eb390_sub70 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    unsigned int right;                 // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415eb390_sub70) == 0x1C, "Struct_1415eb390_sub70 layout");
 }
@@ -141,13 +141,13 @@ namespace {
 struct Struct_1415e8ed0_c58 {
     Struct_1415e8ed0_unk00_2* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
     float bot;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x3C];
-    Struct_1415e8ed0_begin* unk58;      // 58
-    char* unk60;                        // 60
+    Struct_1415e8ed0_begin* linesBegin;      // 58  src: GUESS (medium)
+    char* linesEnd;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e8ed0_c58) == 0x68, "Struct_1415e8ed0_c58 layout");
 }
@@ -157,10 +157,10 @@ namespace {
 struct Struct_1415e8ed0_c60 {
     Struct_1415e8ed0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415e8ed0_c60) == 0x20, "Struct_1415e8ed0_c60 layout");
@@ -171,8 +171,8 @@ namespace {
 struct Struct_1415e8ed0_c68 {
     Struct_1415e8ed0_unk00* unk00;  // 00
     unsigned char _pad_8[0xC];
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415e8ed0_c68) == 0x20, "Struct_1415e8ed0_c68 layout");
@@ -183,10 +183,10 @@ namespace {
 struct Struct_1415e8ed0_c70 {
     Struct_1415e8ed0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415e8ed0_c70) == 0x20, "Struct_1415e8ed0_c70 layout");
@@ -196,12 +196,12 @@ namespace {
 // Struct_1415e8ed0_c78: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e8ed0_c78 {
     Struct_1415e8ed0_unk00_3* unk00;    // 00
-    bool unk08;                         // 08
+    bool isVisible;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415e8ed0_c78) == 0x20, "Struct_1415e8ed0_c78 layout");
@@ -214,9 +214,9 @@ namespace {
 // Struct_1415e8ed0_c80: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e8ed0_c80 {
     Struct_1415e8ed0_unk00_3* unk00;    // 00
-    bool unk08;                         // 08
+    bool isVisible;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x67];
-    Struct_1415e8ed0_c80_70* unk70;  // 70
+    Struct_1415e8ed0_c80_70* content;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e8ed0_c80) == 0x78, "Struct_1415e8ed0_c80 layout");
 }
@@ -228,9 +228,9 @@ namespace {
 // Struct_1415e8ed0_c90: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e8ed0_c90 {
     Struct_1415e8ed0_unk00_3* unk00;    // 00
-    bool unk08;                         // 08
+    bool isVisible;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x67];
-    Struct_1415e8ed0_c90_70* unk70;  // 70
+    Struct_1415e8ed0_c90_70* content;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e8ed0_c90) == 0x78, "Struct_1415e8ed0_c90 layout");
 }
@@ -240,10 +240,10 @@ namespace {
 struct Struct_1415eb390_c60 {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415eb390_c60) == 0x20, "Struct_1415eb390_c60 layout");
@@ -253,13 +253,13 @@ namespace {
 // Struct_1415eb390_p68_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415eb390_p68_a {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int leftBorder;  // 6C  src: GUESS (low)
     unsigned char _pad_70[0x4];
-    unsigned int unk74;  // 74
+    unsigned int topBorder;  // 74  src: GUESS (low)
     unsigned char _pad_78[0x4];
-    unsigned int unk7C;  // 7C
+    unsigned int rightBorder;  // 7C  src: GUESS (low)
     unsigned char _pad_80[0x4];
-    unsigned int unk84;  // 84
+    unsigned int bottomBorder;  // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415eb390_p68_a) == 0x88, "Struct_1415eb390_p68_a layout");
 }
@@ -268,13 +268,13 @@ namespace {
 // Struct_1415eb390_p68_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415eb390_p68_b {
     unsigned char _pad_0[0x70];
-    unsigned int unk70;  // 70
+    unsigned int leftBorderRatio;  // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
-    unsigned int unk78;  // 78
+    unsigned int topBorderRatio;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
-    unsigned int unk80;  // 80
+    unsigned int rightBorderRatio;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
-    unsigned int unk88;  // 88
+    unsigned int bottomBorderRatio;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415eb390_p68_b) == 0x8C, "Struct_1415eb390_p68_b layout");
 }
@@ -287,8 +287,8 @@ namespace {
 // Struct_1415eb390_tex10_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415eb390_tex10_a {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float width;                        // 08  src: GUESS (medium)
+    float height;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415eb390_tex10_a) == 0x10, "Struct_1415eb390_tex10_a layout");
 }
@@ -298,7 +298,7 @@ namespace {
 struct Struct_1415eb390_btn80_img {
     Struct_1415e8ed0_unk00* unk00;  // 00
     unsigned char _pad_8[0xA8];
-    void* unkB0;  // B0
+    void* texture;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415eb390_btn80_img) == 0xB8, "Struct_1415eb390_btn80_img layout");
 }
@@ -308,8 +308,8 @@ namespace {
 struct Struct_1415e8ed0_c90_70 {
     Struct_1415e8ed0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1415e8ed0_c90_70) == 0x18, "Struct_1415e8ed0_c90_70 layout");
@@ -320,10 +320,10 @@ namespace {
 struct Struct_1415e8ed0_c80_70 {
     Struct_1415e8ed0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    unsigned int right;                 // 14  src: GUESS (medium)
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415e8ed0_c80_70) == 0x20, "Struct_1415e8ed0_c80_70 layout");
@@ -334,10 +334,10 @@ namespace {
 struct Struct_1415eb390_c68 {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415eb390_c68) == 0x20, "Struct_1415eb390_c68 layout");
@@ -593,10 +593,10 @@ void DescriptionBox::Update(float dt) {
     rect.y1 = h_m10;
     // fast path when the child uses the stock vtable; otherwise dispatch virtually
     if (textPanel->unk00 == (void*)vtbl_141b59880) {
-        textPanel->unk14 = w_m10;
-        textPanel->unk18 = h_m10;
-        textPanel->unk0C = 10.0f;
-        textPanel->unk10 = 10.0f;
+        textPanel->right = w_m10;
+        textPanel->bottom = h_m10;
+        textPanel->left = 10.0f;
+        textPanel->top = 10.0f;
     } else {
         (*(void (**)(void*, Rect4*))(textPanel->unk00)->unk40)(textPanel, &rect);
     }
@@ -607,9 +607,9 @@ void DescriptionBox::Update(float dt) {
     rect.x0 = 0.0f;
     rect.y0 = 0.0f;
     if (backPanel->unk00 == (void*)vtbl_141b59880) {
-        backPanel->unk14 = w;
-        backPanel->unk18 = h;
-        *(uint64_t*)((Struct_1415e8ed0_c68_2*)backPanel)->unk0C = 0;
+        backPanel->right = w;
+        backPanel->bottom = h;
+        *(uint64_t*)((Struct_1415e8ed0_c68_2*)backPanel)->topLeft = 0;
     } else {
         (*(void (**)(void*, Rect4*))(backPanel->unk00)->unk40)(backPanel, &rect);
     }
@@ -620,11 +620,11 @@ void DescriptionBox::Update(float dt) {
     float bot = (this->unkCC + 60.0f) - this->unkA8;
     float right = (this->right - this->left) - 55.0f;
 
-    Struct_1415e8ed0_begin* begin = listBox->unk58;
-    char* end = listBox->unk60;
+    Struct_1415e8ed0_begin* begin = listBox->linesBegin;
+    char* end = listBox->linesEnd;
     intptr_t count = (end - (char*)begin) / 0x58;
     if (count != 0) {
-        float* p = &begin->unk08;
+        float* p = &begin->top;
         do {
             float d = p[2] - p[0];
             p += 0x16;
@@ -665,10 +665,10 @@ void DescriptionBox::Update(float dt) {
     rect.x1 = right;
     rect.y1 = bot;
     if (listBox->unk00 == (void*)vtbl_141b5adc8) {
-        listBox->unk10 = top;
-        listBox->unk14 = right;
+        listBox->top = top;
+        listBox->right = right;
         listBox->bot = bot;
-        listBox->unk0C = 45.0f;
+        listBox->left = 45.0f;
         (*(void (**)(void*, float))(listBox->unk00)->unk18)(listBox, kFloat_1em6_copy2);
     } else {
         (*(void (**)(void*, Rect4*))(listBox->unk00)->unk40)(listBox, &rect);
@@ -678,9 +678,9 @@ void DescriptionBox::Update(float dt) {
     (*(void (**)(void*, float))(listBox->unk00)->unk18)(listBox, dt);
 
     float w_m5 = w_m10 + 5.0f;
-    ((Struct_1415e8ed0_unk68*)this->unk68)->unkA0 = Clamp01(this->unkD0);
-    ((Struct_1415e8ed0_unk68*)this->unk68)->unkA8 = Clamp01(this->unkD0);
-    ((Struct_1415e8ed0_unk68*)this->unk68)->unkA4 = Clamp01(this->unkD0);
+    ((Struct_1415e8ed0_unk68*)this->unk68)->red = Clamp01(this->unkD0);
+    ((Struct_1415e8ed0_unk68*)this->unk68)->blue = Clamp01(this->unkD0);
+    ((Struct_1415e8ed0_unk68*)this->unk68)->green = Clamp01(this->unkD0);
 
     rect.x0 = 5.0f;
     rect.y0 = h_m10 - 480.0f;
@@ -688,10 +688,10 @@ void DescriptionBox::Update(float dt) {
     rect.y1 = h_m10;
     Struct_1415e8ed0_c70* topFrame = (Struct_1415e8ed0_c70*)this->unk70;
     if (topFrame->unk00 == (void*)vtbl_141b59880) {
-        topFrame->unk10 = rect.y0;
-        topFrame->unk14 = w_m5;
-        topFrame->unk18 = h_m10;
-        topFrame->unk0C = 5.0f;
+        topFrame->top = rect.y0;
+        topFrame->right = w_m5;
+        topFrame->bottom = h_m10;
+        topFrame->left = 5.0f;
     } else {
         (*(void (**)(void*, Rect4*))(topFrame->unk00)->unk40)(topFrame, &rect);
     }
@@ -702,22 +702,22 @@ void DescriptionBox::Update(float dt) {
     rect.x1 = w_m5;
     rect.y1 = 10.0f;
     if (bottomFrame->unk00 == (void*)vtbl_141b59880) {
-        bottomFrame->unk14 = w_m5;
-        bottomFrame->unk0C = 5.0f;
-        bottomFrame->unk10 = 490.0f;
-        bottomFrame->unk18 = 10.0f;
+        bottomFrame->right = w_m5;
+        bottomFrame->left = 5.0f;
+        bottomFrame->top = 490.0f;
+        bottomFrame->bottom = 10.0f;
     } else {
         (*(void (**)(void*, Rect4*))(bottomFrame->unk00)->unk40)(bottomFrame, &rect);
     }
 
     Struct_1415e8ed0_c80* leftButton = (Struct_1415e8ed0_c80*)this->unk80;
     _mm_storeu_ps(&rect.x0, kVec4_0_5_140_55);
-    Struct_1415e8ed0_c80_70* c80_70 = leftButton->unk70;
+    Struct_1415e8ed0_c80_70* c80_70 = leftButton->content;
     if (c80_70->unk00 == (void*)vtbl_141b59880) {
-        c80_70->unk0C = 0;
-        c80_70->unk10 = 0x40A00000;
-        c80_70->unk14 = 0x430C0000;
-        c80_70->unk18 = 0x425C0000;
+        c80_70->left = 0;
+        c80_70->top = 0x40A00000;
+        c80_70->right = 0x430C0000;
+        c80_70->bottom = 0x425C0000;
     } else {
         (*(void (**)(void*, Rect4*))(c80_70->unk00)->unk40)(c80_70, &rect);
     }
@@ -737,11 +737,11 @@ void DescriptionBox::Update(float dt) {
 
     Struct_1415e8ed0_c90* rightButton = (Struct_1415e8ed0_c90*)this->unk90;
     _mm_storeu_ps(&rect.x0, kVec4_0_50_140_0);
-    Struct_1415e8ed0_c90_70* c90_70 = rightButton->unk70;
+    Struct_1415e8ed0_c90_70* c90_70 = rightButton->content;
     if (c90_70->unk00 == (void*)vtbl_141b59880) {
-        c90_70->unk0C = 0;
-        c90_70->unk10 = 0x42480000;
-        *(uint64_t*)((Struct_1415e8ed0_c90_70_2*)c90_70)->unk14 = 0x430C0000ULL;
+        c90_70->left = 0;
+        c90_70->top = 0x42480000;
+        *(uint64_t*)((Struct_1415e8ed0_c90_70_2*)c90_70)->bottomRight = 0x430C0000ULL;
     } else {
         (*(void (**)(void*, Rect4*))(c90_70->unk00)->unk40)(c90_70, &rect);
     }
@@ -761,7 +761,7 @@ void DescriptionBox::Update(float dt) {
     rightButton = (Struct_1415e8ed0_c90*)this->unk90;
     bool vis90 = this->unkC8 != 0;
     if (rightButton->unk00 == (void*)vtbl_141b59cc8) {
-        rightButton->unk08 = vis90;
+        rightButton->isVisible = vis90;
     } else {
         (*(void (**)(void*, bool))(rightButton->unk00)->unk28)(rightButton, vis90);
     }
@@ -769,7 +769,7 @@ void DescriptionBox::Update(float dt) {
     leftButton = (Struct_1415e8ed0_c80*)this->unk80;
     bool vis80 = this->unkEC;
     if (leftButton->unk00 == (void*)vtbl_141b59cc8) {
-        leftButton->unk08 = vis80;
+        leftButton->isVisible = vis80;
     } else {
         (*(void (**)(void*, bool))(leftButton->unk00)->unk28)(leftButton, vis80);
     }
@@ -777,7 +777,7 @@ void DescriptionBox::Update(float dt) {
     bottomFrame = (Struct_1415e8ed0_c78*)this->unk78;
     bool vis78 = this->unkC8 != 0;
     if (bottomFrame->unk00 == (void*)vtbl_141b59880) {
-        bottomFrame->unk08 = vis78;
+        bottomFrame->isVisible = vis78;
     } else {
         (*(void (**)(void*, bool))(bottomFrame->unk00)->unk28)(bottomFrame, vis78);
     }
@@ -937,25 +937,25 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     float w = defSz;  // src: GUESS (low)
     float h = defSz;  // src: GUESS (low)
     if (tex9) {
-        h = tex9->unk0C;
-        w = tex9->unk08;
+        h = tex9->height;
+        w = tex9->width;
     }
     {
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
         img68->vf8(&r);
     }
-    ((Struct_1415eb390_unk68*)this->unk68)->unk59 = 1;
+    ((Struct_1415eb390_unk68*)this->unk68)->isSliced = 1;
     Struct_1415eb390_p68_a* p68_a = (Struct_1415eb390_p68_a*)this->unk68;
-    p68_a->unk6C = 0x42c80000;
-    p68_a->unk74 = 0x42c80000;
-    p68_a->unk7C = 0x42c80000;
-    p68_a->unk84 = 0x42c80000;
+    p68_a->leftBorder = 0x42c80000;
+    p68_a->topBorder = 0x42c80000;
+    p68_a->rightBorder = 0x42c80000;
+    p68_a->bottomBorder = 0x42c80000;
     _ReadWriteBarrier();
     Struct_1415eb390_p68_b* p68_b = (Struct_1415eb390_p68_b*)this->unk68;
-    p68_b->unk70 = 0x3eb33333;
-    p68_b->unk78 = 0x3eb33333;
-    p68_b->unk80 = 0x3eb33333;
-    p68_b->unk88 = 0x3eb33333;
+    p68_b->leftBorderRatio = 0x3eb33333;
+    p68_b->topBorderRatio = 0x3eb33333;
+    p68_b->rightBorderRatio = 0x3eb33333;
+    p68_b->bottomBorderRatio = 0x3eb33333;
 
     Struct_1415eb390_tex10_a* tex10_a = (Struct_1415eb390_tex10_a*)find_tex(10);  // src: GUESS (medium)
     UI_image* img70 = (UI_image*)this->unk70;
@@ -963,8 +963,8 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     w = defSz;
     h = defSz;
     if (tex10_a) {
-        h = tex10_a->unk0C;
-        w = tex10_a->unk08;
+        h = tex10_a->height;
+        w = tex10_a->width;
     }
     {
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
@@ -977,8 +977,8 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     w = defSz;
     h = defSz;
     if (tex10_b) {
-        h = tex10_b->unk0C;
-        w = tex10_b->unk08;
+        h = tex10_b->height;
+        w = tex10_b->width;
     }
     {
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
@@ -991,8 +991,8 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     w = defSz;
     h = defSz;
     if (tex8) {
-        h = tex8->unk0C;
-        w = tex8->unk08;
+        h = tex8->height;
+        w = tex8->width;
     }
     {
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
@@ -1007,10 +1007,10 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         V4 r = {rx, ry, rz, rw};  // src: GUESS (low)
         Struct_1415eb390_c60* topImage = (Struct_1415eb390_c60*)this->unk60;  // src: GUESS (medium)
         if (topImage->unk00 == vtbl_141b59880) {
-            topImage->unk0C = rx;
-            topImage->unk10 = ry;
-            topImage->unk14 = rz;
-            topImage->unk18 = rw;
+            topImage->left = rx;
+            topImage->top = ry;
+            topImage->right = rz;
+            topImage->bottom = rw;
         } else {
             (*(void (**)(void*, V4*))((Struct_1415e8ed0_unk00*)topImage->unk00)->unk40)(topImage, &r);
         }
@@ -1024,10 +1024,10 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
         V4 r = {rx, ry, rz, rw};  // src: GUESS (low)
         Struct_1415eb390_c68* backgroundImage = (Struct_1415eb390_c68*)this->unk68;  // src: GUESS (medium)
         if (backgroundImage->unk00 == vtbl_141b59880) {
-            backgroundImage->unk0C = rx;
-            backgroundImage->unk10 = ry;
-            backgroundImage->unk14 = rz;
-            backgroundImage->unk18 = rw;
+            backgroundImage->left = rx;
+            backgroundImage->top = ry;
+            backgroundImage->right = rz;
+            backgroundImage->bottom = rw;
         } else {
             (*(void (**)(void*, V4*))((Struct_1415e8ed0_unk00*)backgroundImage->unk00)->unk40)(backgroundImage, &r);
         }
@@ -1036,12 +1036,12 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     UI_Button3_SetText((char*)this->unk80, str_Empty_19);
     Struct_1415eb390_btn80_img* btn80_img = (Struct_1415eb390_btn80_img*)new UIImage3(nullptr);  // src: GUESS (medium)
     Struct_1415eb390_tex10_a* tex28_a = (Struct_1415eb390_tex10_a*)find_tex(0x1c);  // src: GUESS (medium)
-    btn80_img->unkB0 = tex28_a;
+    btn80_img->texture = tex28_a;
     w = defSz;
     h = defSz;
     if (tex28_a) {
-        h = tex28_a->unk0C;
-        w = tex28_a->unk08;
+        h = tex28_a->height;
+        w = tex28_a->width;
     }
     {
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
@@ -1055,11 +1055,11 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     {
         Struct_1415eb390_b80* firstButton = (Struct_1415eb390_b80*)this->unk80;  // src: GUESS (medium)
         __m128 r = kVec4_0_0_140_50;  // src: GUESS (low)
-        Struct_1415eb390_sub70* sub70 = firstButton->unk70;  // src: GUESS (medium)
+        Struct_1415eb390_sub70* sub70 = firstButton->content;  // src: GUESS (medium)
         if (*(void**)sub70 == vtbl_141b59880) {
-            *(uint64_t*)&sub70->unk0C = 0;
-            sub70->unk14 = 0x430c0000;
-            sub70->unk18 = 0x42480000;
+            *(uint64_t*)&sub70->left = 0;
+            sub70->right = 0x430c0000;
+            sub70->bottom = 0x42480000;
         } else {
             (*(void (**)(void*, __m128*))(*(char**)sub70 + 0x40))(sub70, &r);
         }
@@ -1075,7 +1075,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     {
         Struct_1415eb390_b80* firstButton = (Struct_1415eb390_b80*)this->unk80;  // src: GUESS (medium)
         if (*(void**)firstButton == vtbl_141b59cc8) {
-            firstButton->unk08 = 1;
+            firstButton->isVisible = 1;
         } else {
             (*(void (**)(void*, unsigned int))(*(char**)firstButton + 0x28))(firstButton, true);
         }
@@ -1084,12 +1084,12 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     UI_Button3_SetText((char*)this->unk90, str_Empty_19);
     Struct_1415eb390_btn80_img* btn90_img = (Struct_1415eb390_btn80_img*)new UIImage3(nullptr);  // src: GUESS (medium)
     Struct_1415eb390_tex10_a* tex28_b = (Struct_1415eb390_tex10_a*)find_tex(0x1c);  // src: GUESS (medium)
-    btn90_img->unkB0 = tex28_b;
+    btn90_img->texture = tex28_b;
     w = defSz;
     h = defSz;
     if (tex28_b) {
-        h = tex28_b->unk0C;
-        w = tex28_b->unk08;
+        h = tex28_b->height;
+        w = tex28_b->width;
     }
     {
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
@@ -1103,11 +1103,11 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     {
         Struct_1415eb390_b80* secondButton = (Struct_1415eb390_b80*)this->unk90;  // src: GUESS (medium)
         __m128 r = kVec4_0_50_140_0;  // src: GUESS (low)
-        Struct_1415eb390_sub70* sub70 = secondButton->unk70;  // src: GUESS (medium)
+        Struct_1415eb390_sub70* sub70 = secondButton->content;  // src: GUESS (medium)
         if (*(void**)sub70 == vtbl_141b59880) {
-            sub70->unk0C = 0;
-            sub70->unk10 = 0x42480000;
-            *(uint64_t*)&sub70->unk14 = 0x430c0000;
+            sub70->left = 0;
+            sub70->top = 0x42480000;
+            *(uint64_t*)&sub70->right = 0x430c0000;
         } else {
             (*(void (**)(void*, __m128*))(*(char**)sub70 + 0x40))(sub70, &r);
         }
@@ -1123,7 +1123,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     {
         Struct_1415eb390_b80* secondButton = (Struct_1415eb390_b80*)this->unk90;  // src: GUESS (medium)
         if (*(void**)secondButton == vtbl_141b59cc8) {
-            secondButton->unk08 = 0;
+            secondButton->isVisible = 0;
         } else {
             (*(void (**)(void*, unsigned int))(*(char**)secondButton + 0x28))(secondButton, false);
         }

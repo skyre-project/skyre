@@ -8,17 +8,17 @@
 namespace {
 // Struct_140e887f0_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e887f0_a5 {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float solidWidthLeft;                        // 00  src: GUESS (medium)
+    float solidWidthRight;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float totalWidthLeft;                        // 0C  src: GUESS (medium)
+    float totalWidthRight;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x20];
-    bool unk34;                         // 34
-    bool unk35;                         // 35
-    bool unk36;                         // 36
-    bool unk37;                         // 37
-    bool unk38;                         // 38
+    bool hasCapLeft;                         // 34  src: GUESS (low)
+    bool hasCapRight;                         // 35  src: GUESS (low)
+    bool isAaLeft;                         // 36  src: GUESS (medium)
+    bool isAaRight;                         // 37  src: GUESS (medium)
+    bool isTwoSided;                         // 38  src: GUESS (low)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_140e887f0_a5) == 0x40, "Struct_140e887f0_a5 layout");
@@ -31,16 +31,16 @@ extern "C" unsigned int GStrokerAA_addVertex(void* self, float a2, float a3, int
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e887f0(GStrokerAA* self, float* firstVertex /* src: GUESS (medium) */, float* secondVertex /* src: GUESS (medium) */, float length /* src: GUESS (medium) */, Struct_140e887f0_a5* widths /* src: GUESS (medium) */, bool endFlag /* src: GUESS (medium) */) {
-    float startWidth = endFlag ? widths->unk04 : widths->unk00;
+    float startWidth = endFlag ? widths->solidWidthRight : widths->solidWidthLeft;
     float unk00, unk10, unk0C;
     if (endFlag) {
-        unk00 = widths->unk00;
-        unk10 = widths->unk10;
-        unk0C = widths->unk0C;
+        unk00 = widths->solidWidthLeft;
+        unk10 = widths->totalWidthRight;
+        unk0C = widths->totalWidthLeft;
     } else {
-        unk00 = widths->unk04;
-        unk10 = widths->unk0C;
-        unk0C = widths->unk10;
+        unk00 = widths->solidWidthRight;
+        unk10 = widths->totalWidthLeft;
+        unk0C = widths->totalWidthRight;
     }
 
     unsigned int capLeft = 0;
@@ -66,16 +66,16 @@ extern "C" void sub_140e887f0(GStrokerAA* self, float* firstVertex /* src: GUESS
     bool unk37;
     bool unk36;
     if (endFlag) {
-        unk37 = widths->unk37;
-        unk36 = widths->unk36;
+        unk37 = widths->isAaRight;
+        unk36 = widths->isAaLeft;
     } else {
-        unk37 = widths->unk36;
-        unk36 = widths->unk37;
+        unk37 = widths->isAaLeft;
+        unk36 = widths->isAaRight;
     }
 
-    if (widths->unk36 || widths->unk37) {
+    if (widths->isAaLeft || widths->isAaRight) {
         capLeft = GStrokerAA_addVertex(self, (firstVertex[0] - leftX) + capShiftX, (firstVertex[1] - leftY) + capShiftY, -1);
-        if (widths->unk38)
+        if (widths->isTwoSided)
             capRight = GStrokerAA_addVertex(self, (firstVertex[0] + rightX) + capShiftX, (firstVertex[1] + rightY) + capShiftY, -1);
         else
             capRight = capLeft;
@@ -94,18 +94,18 @@ extern "C" void sub_140e887f0(GStrokerAA* self, float* firstVertex /* src: GUESS
     if (!endFlag) {
         unsigned int solidLeftIdx = GStrokerAA_addVertex(self, firstVertex[0] - leftX, firstVertex[1] - leftY, self->StyleLeft);
         self->SolidL = solidLeftIdx;
-        if (widths->unk36)
+        if (widths->isAaLeft)
             solidLeftIdx = GStrokerAA_addVertex(self, firstVertex[0] - totalLeftX, firstVertex[1] - totalLeftY, -1);
         self->TotalL = solidLeftIdx;
 
         unsigned int solidRightIdx;
-        if (widths->unk38)
+        if (widths->isTwoSided)
             solidRightIdx = GStrokerAA_addVertex(self, firstVertex[0] + rightX, firstVertex[1] + rightY, self->StyleRight);
         else
             solidRightIdx = self->SolidL;
         self->SolidR = solidRightIdx;
 
-        if (widths->unk37)
+        if (widths->isAaRight)
             solidRightIdx = GStrokerAA_addVertex(self, firstVertex[0] + totalRightX, firstVertex[1] + totalRightY, -1);
         self->TotalR = solidRightIdx;
     } else {
@@ -118,7 +118,7 @@ extern "C" void sub_140e887f0(GStrokerAA* self, float* firstVertex /* src: GUESS
         self->SolidR = t2;
     }
 
-    if ((widths->unk36 || widths->unk37) && (widths->unk34 || widths->unk35)) {
+    if ((widths->isAaLeft || widths->isAaRight) && (widths->hasCapLeft || widths->hasCapRight)) {
         GStrokerAA_addTriangle((char*)self, capLeft, capRight, self->SolidL);
         GStrokerAA_addTriangle((char*)self, self->SolidL, capRight, self->SolidR);
     }

@@ -18,7 +18,7 @@ namespace {
 // Struct_14019d910_newTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019d910_newTable {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019d910_newTable) == 0x18, "Struct_14019d910_newTable layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14019d910_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14019d910_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019d910_entry) == 0x18, "Struct_14019d910_entry layout");
 }
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_14019d910_entry) == 0x18, "Struct_14019d910_entry la
 namespace {
 // Struct_14019d910_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019d910_freeSlot {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_14019d910_freeSlot) == 0x10, "Struct_14019d910_freeS
 namespace {
 // Struct_14019d910_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019d910_slot {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
@@ -68,7 +68,7 @@ extern "C" void sub_14019d910(clib::BSTScatterTableBody* self) {
     self->good = newCount;
     if (newTable != 0 && newCount != 0) {
         // zero the key/flag word of every new bucket
-        unsigned long long* cursor = &newTable->unk10;  // src: GUESS (medium)
+        unsigned long long* cursor = &newTable->next;  // src: GUESS (medium)
         do {
             *cursor = 0;
             cursor += 3;
@@ -80,7 +80,7 @@ extern "C" void sub_14019d910(clib::BSTScatterTableBody* self) {
     if (oldEntries != 0) {
         while (oldCount != 0) {
             oldCount--;
-            if (((Struct_14019d910_entry*)entry)->unk10 != 0) {
+            if (((Struct_14019d910_entry*)entry)->next != 0) {
                 unsigned hash1;  // src: GUESS (medium)
                 BSCRC32_CRC_4Bytes(&hash1, *entry);
                 newTable = (Struct_14019d910_newTable*)*(char**)&self->entries;
@@ -88,10 +88,10 @@ extern "C" void sub_14019d910(clib::BSTScatterTableBody* self) {
                     unsigned bucketMask = self->capacity - 1;  // src: GUESS (medium)
                     unsigned long long bucketIndex = bucketMask & hash1;  // src: GUESS (medium)
                     Struct_14019d910_slot* slot = (Struct_14019d910_slot*)((Struct_14019d910_newTable_el*)newTable)[bucketIndex].unk00;  // src: GUESS (medium)
-                    if (*(unsigned long long*)((char*)&newTable->unk10 + bucketIndex * 0x18) == 0) {
+                    if (*(unsigned long long*)((char*)&newTable->next + bucketIndex * 0x18) == 0) {
                         // home bucket is free: place the entry directly
                         unsigned w1 = entry[1], w2 = entry[2], w3 = entry[3];  // src: GUESS (low)
-                        slot->unk00 = *entry;
+                        slot->key = *entry;
                         slot->unk04 = w1;
                         slot->unk08 = w2;
                         slot->unk0C = w3;
@@ -107,13 +107,13 @@ extern "C" void sub_14019d910(clib::BSTScatterTableBody* self) {
                                 scanIdx = (scanIdx - 1) & bucketMask;
                                 self->good = scanIdx;
                                 freeSlot = (Struct_14019d910_freeSlot*)((Struct_14019d910_newTable_el*)newTable)[(unsigned long long)scanIdx].unk00;
-                                if (*(unsigned long long*)((char*)&newTable->unk10 + (unsigned long long)scanIdx * 0x18) != 0) freeSlot = (Struct_14019d910_freeSlot*)prevFree;
+                                if (*(unsigned long long*)((char*)&newTable->next + (unsigned long long)scanIdx * 0x18) != 0) freeSlot = (Struct_14019d910_freeSlot*)prevFree;
                                 prevFree = (unsigned long long*)freeSlot;
                             } while (freeSlot == 0);
                             *(int*)&self->free -= 1;
                         }
                         unsigned hash2;  // src: GUESS (medium)
-                        BSCRC32_CRC_4Bytes(&hash2, slot->unk00);
+                        BSCRC32_CRC_4Bytes(&hash2, slot->key);
                         unsigned long long* homeSlot = (unsigned long long*)((Struct_14019d910_newTable_el*)newTable)[(unsigned long long)((self->capacity - 1U) & hash2)].unk00;  // src: GUESS (medium)
                         if ((unsigned long long*)slot == homeSlot) {
                             // occupant belongs in its home bucket: new entry goes to the free slot
@@ -124,7 +124,7 @@ extern "C" void sub_14019d910(clib::BSTScatterTableBody* self) {
                                 ((unsigned long long*)slot)[2] = 0;
                             } else {
                                 unsigned w1 = entry[1], w2 = entry[2], w3 = entry[3];  // src: GUESS (low)
-                                freeSlot->unk00 = *entry;
+                                freeSlot->key = *entry;
                                 freeSlot->unk04 = w1;
                                 freeSlot->unk08 = w2;
                                 freeSlot->unk0C = w3;
@@ -145,7 +145,7 @@ extern "C" void sub_14019d910(clib::BSTScatterTableBody* self) {
                             }
                             homeSlot[2] = (unsigned long long)freeSlot;
                             unsigned w1 = entry[1], w2 = entry[2], w3 = entry[3];  // src: GUESS (low)
-                            slot->unk00 = *entry;
+                            slot->key = *entry;
                             slot->unk04 = w1;
                             slot->unk08 = w2;
                             slot->unk0C = w3;

@@ -10,7 +10,7 @@ namespace {
 // Struct_140df6fd0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df6fd0_unk40 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* heap;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df6fd0_unk40) == 0x40, "Struct_140df6fd0_unk40 layout");
 }
@@ -21,12 +21,12 @@ struct Struct_140df6fd0_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
     void* unk20;                        // 20
-    int unk28;                          // 28
+    int parseFlags;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     long long unk30;                    // 30
-    void* unk38;                        // 38
+    void* loadData;                        // 38  src: GUESS (medium)
     void* pdataDef;                        // 40  src: GUESS (low)
-    unsigned char unk48[0x280];         // 48  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x280];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk2C8;                         // 2C8
     int unk2CC;                         // 2CC
     long long unk2D0;                   // 2D0
@@ -90,8 +90,8 @@ extern "C" void* sub_140df6fd0(GFxLoadProcess* self, GVClass_141a2ddb8* pdataDef
     p->unk00 = vtbl_141a3c310;
     p->unk20 = vtbl_141a3c328;
     p->unk30 = 0;
-    p->unk38 = 0;
-    GFxStream_ctor_77e00(&p->unk48, 0, ((Struct_140df6fd0_unk40*)pdataDef->unk40)->unk38, 0, 0);
+    p->loadData = 0;
+    GFxStream_ctor_77e00(&p->stream, 0, ((Struct_140df6fd0_unk40*)pdataDef->unk40)->heap, 0, 0);
     p->unk2C8 = 0;
     p->unk2CC = -1;
     p->unk2D0 = 0;
@@ -124,14 +124,14 @@ extern "C" void* sub_140df6fd0(GFxLoadProcess* self, GVClass_141a2ddb8* pdataDef
         unk18 = parseControl->ParseFlags;
     else
         unk18 = 0;
-    p->unk28 = unk18;
+    p->parseFlags = unk18;
     void* unk40 = pdataDef->unk40;
     if (unk40)
         RefCountImpl_AddRef(unk40);
-    void* unk38 = p->unk38;
+    void* unk38 = p->loadData;
     if (unk38)
         RefCountImpl_Release(unk38);
-    p->unk38 = pdataDef->unk40;
+    p->loadData = pdataDef->unk40;
     p->pdataDef = pdataDef;
     p->unk398 = 0;
     p->unk338 = 0;

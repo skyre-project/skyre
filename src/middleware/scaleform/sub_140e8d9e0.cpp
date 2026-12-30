@@ -7,7 +7,7 @@
 namespace {
 // Struct_140e8d9e0_index_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e8d9e0_index_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char path[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140e8d9e0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e8d9e0_a1_2 {
     unsigned char _pad_0[0x1AC];
-    unsigned int unk1AC;  // 1AC
+    unsigned int maxStyle;  // 1AC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8d9e0_a1_2) == 0x1B0, "Struct_140e8d9e0_a1_2 layout");
 }
@@ -26,9 +26,9 @@ struct Struct_140e8d9e0_a1 {
     unsigned char _pad_0[0x8];
     unsigned char unk08;  // 08
     unsigned char _pad_9[0x4F];
-    unsigned long long unk58;  // 58
+    unsigned long long vertexCount;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x18];
-    unsigned long long unk78;  // 78
+    unsigned long long pathCount;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x18];
     unsigned long long unk98;  // 98
     unsigned char _pad_A0[0x18];
@@ -36,13 +36,13 @@ struct Struct_140e8d9e0_a1 {
     unsigned char _pad_C0[0x20];
     unsigned long long unkE0;  // E0
     unsigned char _pad_E8[0x8];
-    unsigned long long unkF0;  // F0
+    unsigned long long vertexIndexCount;  // F0  src: GUESS (medium)
     unsigned char _pad_F8[0xB0];
     unsigned long long unk1A8;          // 1A8
-    unsigned int unk1B0;                // 1B0
-    unsigned int unk1B4;                // 1B4
-    unsigned int unk1B8;                // 1B8
-    unsigned int unk1BC;                // 1BC
+    unsigned int minX;                // 1B0  src: GUESS (medium)
+    unsigned int minY;                // 1B4  src: GUESS (medium)
+    unsigned int maxX;                // 1B8  src: GUESS (medium)
+    unsigned int maxY;                // 1BC  src: GUESS (medium)
     unsigned char _pad_1C0[0x20];
     unsigned long long unk1E0;  // 1E0
     unsigned char _pad_1E8[0x90];
@@ -61,13 +61,13 @@ extern "C" __int64 GTessellator_Monotonize(char* self);  // 140e8db10
 
 extern "C" __int64 sub_140e8d9e0(Struct_140e8d9e0_a1* self, Struct_140e64390* shape /* src: GUESS (medium) */, unsigned int addStyle /* src: GUESS (medium) */) {
     unsigned int index = 0;
-    self->unk1B0 = 0x7149F2CA;
-    self->unk58 = 0;
-    self->unk78 = 0;
+    self->minX = 0x7149F2CA;
+    self->vertexCount = 0;
+    self->pathCount = 0;
     self->unk98 = 0;
     self->unkB8 = 0;
     self->unkE0 = 0;
-    self->unkF0 = 0;
+    self->vertexIndexCount = 0;
     self->unk1E0 = 0;
     self->unk278 = 0;
     self->unk298 = 0;
@@ -75,22 +75,22 @@ extern "C" __int64 sub_140e8d9e0(Struct_140e8d9e0_a1* self, Struct_140e64390* sh
     self->unk2D8 = 0;
     self->unk1A8 = 0;
     self->unk08 = 0;
-    self->unk1B4 = 0x7149F2CA;
-    self->unk1B8 = 0xF149F2CA;
-    self->unk1BC = 0xF149F2CA;
+    self->minY = 0x7149F2CA;
+    self->maxX = 0xF149F2CA;
+    self->maxY = 0xF149F2CA;
     for (; index < shape->unk28; ++index) {
         Struct_140e8cd20* path = (Struct_140e8cd20*)&((Struct_140e8d9e0_index_el*)(((char**)shape->unk40)[((unsigned long long)index >> 6)]))[(index & 0x3F)];
         unsigned int leftStyle = addStyle + path->unk10;
         unsigned int rightStyle = addStyle + path->unk14;
         if (leftStyle != rightStyle) {
             sub_140e8e460((char*)self, path, addStyle);
-            unsigned int unk1AC = ((Struct_140e8d9e0_a1_2*)self)->unk1AC;
+            unsigned int unk1AC = ((Struct_140e8d9e0_a1_2*)self)->maxStyle;
             if (leftStyle > unk1AC) {
-                ((Struct_140e8d9e0_a1_2*)self)->unk1AC = leftStyle;
+                ((Struct_140e8d9e0_a1_2*)self)->maxStyle = leftStyle;
                 unk1AC = leftStyle;
             }
             if (rightStyle > unk1AC)
-                ((Struct_140e8d9e0_a1_2*)self)->unk1AC = rightStyle;
+                ((Struct_140e8d9e0_a1_2*)self)->maxStyle = rightStyle;
         }
     }
     return GTessellator_Monotonize((char*)self);

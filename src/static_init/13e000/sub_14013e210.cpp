@@ -14,9 +14,9 @@ struct Struct_14013e210_d {
     float unk1C;                        // 1C
     float unk20;                        // 20
     unsigned int unk24;                 // 24
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* itemsBegin;                        // 28  src: GUESS (medium)
+    void* itemsEnd;                        // 30  src: GUESS (medium)
+    void* itemsCapacity;                        // 38  src: GUESS (medium)
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x7];
     unsigned long long unk48;           // 48
@@ -39,9 +39,9 @@ struct Struct_14013e210_s {
     float unk1C;                        // 1C
     float unk20;                        // 20
     unsigned int unk24;                 // 24
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* itemsBegin;                        // 28  src: GUESS (medium)
+    void* itemsEnd;                        // 30  src: GUESS (medium)
+    void* itemsCapacity;                        // 38  src: GUESS (medium)
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x7];
     unsigned long long unk48;           // 48
@@ -56,9 +56,9 @@ extern "C" void std_vector_Tidy_3b090(long long* self);  // 14013b090
 extern "C" void* sub_14013e210(void* dest /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
     Struct_14013e210_d* d = (Struct_14013e210_d*)dest;
     Struct_14013e210_s* s = (Struct_14013e210_s*)source;
-    char* s28 = (char*)&s->unk28;
+    char* s28 = (char*)&s->itemsBegin;
     d->unk00 = s->unk00;
-    char* d28 = (char*)&d->unk28;
+    char* d28 = (char*)&d->itemsBegin;
     float f2 = s->unk10;
     float f1 = s->unk0C;
     float f0 = s->unk08;
@@ -77,12 +77,12 @@ extern "C" void* sub_14013e210(void* dest /* src: GUESS (medium) */, void* sourc
     d->unk24 = s->unk24;
     if (d28 != s28) {
         std_vector_Tidy_3b090((long long*)d28);
-        d->unk28 = s->unk28;
-        d->unk30 = s->unk30;
-        d->unk38 = s->unk38;
-        s->unk28 = 0;
-        s->unk30 = 0;
-        s->unk38 = 0;
+        d->itemsBegin = s->itemsBegin;
+        d->itemsEnd = s->itemsEnd;
+        d->itemsCapacity = s->itemsCapacity;
+        s->itemsBegin = 0;
+        s->itemsEnd = 0;
+        s->itemsCapacity = 0;
     }
     d->unk40 = s->unk40;
     d->unk48 = s->unk48;

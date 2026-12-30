@@ -7,7 +7,7 @@
 namespace {
 // Struct_140574fa0_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140574fa0_base_el {
-    unsigned int unk00;                 // 00
+    unsigned int eventCode;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x3C];         // 04
 };
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140574fa0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140574fa0_ptr {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int errorCode;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140574fa0_ptr) == 0x1C, "Struct_140574fa0_ptr layout");
 }
@@ -39,28 +39,28 @@ struct Struct_140574fa0_a1 {
     unsigned char _pad_8[0x38];
     void* pendingCallback;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    void* unk50;                        // 50
-    unsigned char unk58;                // 58
+    void* eventHandler;                        // 50  src: GUESS (low) (field of ContentMenu)
+    unsigned char eventHandlerType;                // 58  src: GUESS (low) (field of ContentMenu)
     unsigned char _pad_59[0x7];
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    unsigned int unk70;                 // 70
+    void* menuObject;                        // 60  src: GUESS (medium)
+    void* loginScreen;                        // 68  src: GUESS (low) (field of ContentMenu)
+    unsigned int loginScreenType;                 // 70  src: GUESS (low) (field of ContentMenu)
     unsigned char _pad_74[0x4];
-    void* unk78;  // 78
+    void* spinnerObject;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x30];
-    void* unkB0;  // B0
+    void* eulaPages;  // B0  src: GUESS (low) (field of ContentMenu)
     unsigned char _pad_B8[0x8];
-    unsigned int unkC0;  // C0
+    unsigned int loginStepCount;  // C0  src: GUESS (low)
     unsigned char _pad_C4[0x4];
-    void* unkC8;  // C8
+    void* eulaPageReadFlags;  // C8  src: GUESS (low) (field of ContentMenu)
     unsigned char _pad_D0[0x8];
-    unsigned int unkD8;  // D8
+    unsigned int completedFlagCount;  // D8  src: GUESS (low)
     unsigned char _pad_DC[0x20];
-    char unkFC;  // FC
+    char hasStoredLogin;  // FC  src: GUESS (medium)
     unsigned char _pad_FD[0x2B];
-    void* unk128;  // 128
+    void* userName;  // 128  src: GUESS (low) (field of ContentMenu)
     unsigned char _pad_130[0x8];
-    void* unk138;  // 138
+    void* password;  // 138  src: GUESS (low) (field of ContentMenu)
 };
 static_assert(sizeof(Struct_140574fa0_a1) == 0x140, "Struct_140574fa0_a1 layout");
 }
@@ -118,7 +118,7 @@ extern "C" void sub_140574fa0(Struct_140574fa0_a1* loginMenu /* src: GUESS (low)
     unsigned int err = eventPayload->err;
     if (err != 0) {
         bool ok = IsLoginError(err);
-        unsigned int err2 = ((Struct_140574fa0_ptr*)event.ptr)->unk18;
+        unsigned int err2 = ((Struct_140574fa0_ptr*)event.ptr)->errorCode;
         if (ok) {
             (*(void (**)(char*, unsigned int, unsigned int))loginMenu->unk00)((char*)loginMenu, err2, 0x6D);
         } else {
@@ -128,25 +128,25 @@ extern "C" void sub_140574fa0(Struct_140574fa0_a1* loginMenu /* src: GUESS (low)
         unsigned int eventCode = eventPayload->eventCode;
         bool allFlagsSet = true;
         unsigned int i = 0;
-        if (loginMenu->unkC0 > 0) {
+        if (loginMenu->loginStepCount > 0) {
             do {
-                char* base = (char*)loginMenu->unkB0;
-                if (eventCode == ((Struct_140574fa0_base_el*)base)[(uintptr_t)i].unk00) {
-                    char* flags = (char*)loginMenu->unkC8;
+                char* base = (char*)loginMenu->eulaPages;
+                if (eventCode == ((Struct_140574fa0_base_el*)base)[(uintptr_t)i].eventCode) {
+                    char* flags = (char*)loginMenu->eulaPageReadFlags;
                     flags[i] = 1;
                 }
                 ++i;
-            } while (i < loginMenu->unkC0);
+            } while (i < loginMenu->loginStepCount);
         }
         unsigned int j = 0;
-        if (loginMenu->unkD8 > 0) {
+        if (loginMenu->completedFlagCount > 0) {
             do {
                 if (!allFlagsSet)
                     goto done;
-                char* flags = (char*)loginMenu->unkC8;
+                char* flags = (char*)loginMenu->eulaPageReadFlags;
                 allFlagsSet = flags[j] != 0;
                 ++j;
-            } while (j < loginMenu->unkD8);
+            } while (j < loginMenu->completedFlagCount);
             if (!allFlagsSet)
                 goto done;
         }
@@ -157,13 +157,13 @@ extern "C" void sub_140574fa0(Struct_140574fa0_a1* loginMenu /* src: GUESS (low)
             char tokenBuf[8];
             (*(void (**)(void*, const char**, char*))(*(uintptr_t*)platformUtil + 0x18))(platformUtil, &statusText, tokenBuf);
             if (statusText && *statusText) {
-                if (loginMenu->unkFC) {
+                if (loginMenu->hasStoredLogin) {
                     const char* s1 = str_Empty_19;
                     const char* s2 = str_Empty_19;
-                    if (loginMenu->unk138)
-                        s2 = (const char*)loginMenu->unk138;
-                    if (loginMenu->unk128)
-                        s1 = (const char*)loginMenu->unk128;
+                    if (loginMenu->password)
+                        s2 = (const char*)loginMenu->password;
+                    if (loginMenu->userName)
+                        s1 = (const char*)loginMenu->userName;
                     ContentMenu_LogIn(loginMenu, s1, s2);
                 } else {
                     void* callback[8];
@@ -173,25 +173,25 @@ extern "C" void sub_140574fa0(Struct_140574fa0_a1* loginMenu /* src: GUESS (low)
                     BNetLogin_Start(callback, loginMenu);
                 }
             } else {
-                if ((loginMenu->unk70 & 0x8Fu) >= 2) {
+                if ((loginMenu->loginScreenType & 0x8Fu) >= 2) {
                     GFxVal val("$Waiting for data...");
                     GFxValue_ObjectInterface_Invoke(
-                        (void**)loginMenu->unk68,
-                        (char*)loginMenu->unk78,
+                        (void**)loginMenu->loginScreen,
+                        (char*)loginMenu->spinnerObject,
                         0,
                         "ShowSpinner",
                         (char*)&val,
                         1,
-                        (*(unsigned char*)&loginMenu->unk70 & 0x8F) == 8);
+                        (*(unsigned char*)&loginMenu->loginScreenType & 0x8F) == 8);
                 }
                 GFxValue_ObjectInterface_Invoke(
-                    (void**)loginMenu->unk50,
-                    (char*)loginMenu->unk60,
+                    (void**)loginMenu->eventHandler,
+                    (char*)loginMenu->menuObject,
                     0,
                     "OnLoginSuccess",
                     nullptr,
                     0,
-                    (loginMenu->unk58 & 0x8F) == 8);
+                    (loginMenu->eventHandlerType & 0x8F) == 8);
                 void* pendingCallback = loginMenu->pendingCallback;
                 if (pendingCallback) {
                     int callbackArg = 0;

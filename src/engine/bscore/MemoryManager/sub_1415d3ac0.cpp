@@ -8,15 +8,15 @@ namespace {
 struct Struct_1415d3ac0_dst {
     int unk00;                          // 00
     int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int offsetX;                          // 08  src: GUESS (medium)
+    int offsetY;                          // 0C  src: GUESS (low)
+    int width;                          // 10  src: GUESS (medium)
     int height;                          // 14  src: GUESS (medium)
     int unk18;                          // 18
     int unk1C;                          // 1C
     int unk20;                          // 20
     int unk24;                          // 24
-    float unk28;                        // 28
+    float widthScale;                        // 28  src: GUESS (medium)
     float unk2C;                        // 2C
     int flags;                          // 30  src: GUESS (low)
 };
@@ -28,8 +28,8 @@ namespace {
 struct Struct_1415d3ac0_src {
     int unk00;                          // 00
     int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int offsetX;                          // 08  src: GUESS (medium)
+    int offsetY;                          // 0C  src: GUESS (low)
     int width;                          // 10  src: GUESS (low)
     int height;                          // 14  src: GUESS (low)
     int unk18;                          // 18
@@ -59,10 +59,10 @@ extern "C" long long sub_1415d3ac0(long long ctx /* src: GUESS (low) */, Struct_
     Struct_1415d3ac0_dst* dst = (Struct_1415d3ac0_dst*)g_MenuManager_UpdateViewportLayout_vector_4;  // src: GUESS (medium) shared output block
     dst->unk00 = src->unk00;
     dst->unk04 = src->unk04;
-    dst->unk08 = src->unk08;
-    dst->unk0C = src->unk0C;
+    dst->offsetX = src->offsetX;
+    dst->offsetY = src->offsetY;
     int srcWidth = src->width;  // src: GUESS (low)
-    dst->unk10 = srcWidth;
+    dst->width = srcWidth;
     dst->height = src->height;
     dst->unk18 = src->unk18;
     dst->unk1C = src->unk1C;
@@ -70,21 +70,21 @@ extern "C" long long sub_1415d3ac0(long long ctx /* src: GUESS (low) */, Struct_
     dst->unk24 = src->unk24;
     int srcFlags = src->flags;  // src: GUESS (low)
     dst->flags = srcFlags;
-    dst->unk28 = src->unk28;
+    dst->widthScale = src->unk28;
     dst->unk2C = src->unk2C;
     float srcHeight = src->height;  // src: GUESS (low)
     // aspect >= 2: clamp the width to 16:9 of the height and centre it
     if ((float)((float)src->width / srcHeight) >= 2.0f) {
         float scaledW = srcHeight * 1.7777778f;  // src: GUESS (low) 16:9 width
         int scaledWInt = scaledW;  // src: GUESS (low)
-        dst->unk10 = scaledWInt;
-        dst->unk28 = (float)scaledWInt * 0.00026041668f;
-        dst->unk08 = src->width / 2 - scaledWInt / 2;
+        dst->width = scaledWInt;
+        dst->widthScale = (float)scaledWInt * 0.00026041668f;
+        dst->offsetX = src->width / 2 - scaledWInt / 2;
     } else {
-        dst->unk28 = (float)srcWidth * 0.00026041668f;
+        dst->widthScale = (float)srcWidth * 0.00026041668f;
     }
     _mm_store_ps((float*)g_MenuManager_UpdateViewportLayout_vector, _mm_load_ps((float*)g_MenuManager_UpdateViewportLayout_vector_4));
-    __m128 vec = _mm_load_ps((float*)&dst->unk10);  // src: GUESS (low)
+    __m128 vec = _mm_load_ps((float*)&dst->width);  // src: GUESS (low)
     _mm_store_ps((float*)g_MenuManager_UpdateViewportLayout_vector_3, _mm_load_ps((float*)&dst->unk20));
     *(int*)g_MenuManager_UpdateViewportLayout_int_6 = 0;
     _mm_store_ps((float*)g_MenuManager_UpdateViewportLayout_vector_2, vec);

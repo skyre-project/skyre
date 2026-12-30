@@ -107,14 +107,14 @@ namespace {
 // Struct_140af5a90_p9: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af5a90_p9 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140af5a90_data_el_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140af5a90_data_el_b {
-    unsigned char unk00[0x10];  // 00
+    unsigned char transitionRecord[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -122,7 +122,7 @@ namespace {
 // Struct_140af5a90_w0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af5a90_w0 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* transitions;  // 50  src: GUESS (medium)
 };
 }
 
@@ -130,7 +130,7 @@ namespace {
 // Struct_140af5a90_unk10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af5a90_unk10_el {
     unsigned char _pad_0[0x34];
-    int unk34;                          // 34
+    int toStateId;                          // 34  src: GUESS (medium)
     unsigned char _pad_38[0x10];        // 38
 };
 }
@@ -138,7 +138,7 @@ struct Struct_140af5a90_unk10_el {
 namespace {
 // Struct_140af5a90_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af5a90_data_el {
-    unsigned char unk00[0x6];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char transitionRef[0x6];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af5a90_data_el) == 0x6, "Struct_140af5a90_data_el layout");
 }
@@ -156,10 +156,10 @@ namespace {
 // Struct_140af5a90_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af5a90_slot {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;               // 04
-    short unk06;                        // 06
-    short unk08;                        // 08
-    unsigned short unk0A;               // 0A
+    unsigned short machineIndex;               // 04  src: GUESS (low)
+    short sourceStateIndex;                        // 06  src: GUESS (low)
+    short sourceTransitionIndex;                        // 08  src: GUESS (low)
+    unsigned short sourceMachineIndex;               // 0A  src: GUESS (low)
     int state;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af5a90_slot) == 0x10, "Struct_140af5a90_slot layout");
@@ -169,7 +169,7 @@ namespace {
 // Struct_140af5a90_eA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af5a90_eA {
     unsigned char _pad_0[0x40];
-    short unk40;  // 40
+    short priority;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af5a90_eA) == 0x42, "Struct_140af5a90_eA layout");
 }
@@ -178,7 +178,7 @@ namespace {
 // Struct_140af5a90_graph: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af5a90_graph {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* nodeMaps;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af5a90_graph) == 0xB8, "Struct_140af5a90_graph layout");
 }
@@ -187,7 +187,7 @@ namespace {
 // Struct_140af5a90_lst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af5a90_lst {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* transitions;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af5a90_lst) == 0x18, "Struct_140af5a90_lst layout");
 }
@@ -195,8 +195,8 @@ static_assert(sizeof(Struct_140af5a90_lst) == 0x18, "Struct_140af5a90_lst layout
 namespace {
 // Struct_140af5a90_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af5a90_src {
-    unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
+    unsigned int indexPair;                 // 00  src: GUESS (low)
+    unsigned short machineIndex;               // 04  src: GUESS (low)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_140af5a90_src) == 0x8, "Struct_140af5a90_src layout");
@@ -336,7 +336,7 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behavi
     char* node = 0;
     char* r = (char*)hkbStateMachine_getNestedStateMachineTemplate(self, behaviorGraph, self->sCurrentStateIndexAndEntered >> 1);
     if (r != 0) node = (char*)hkbBehaviorGraph_getNodeClone_ce3b0(behaviorGraph, r);
-    Struct_140af5a90_graph* graph = (Struct_140af5a90_graph*)((Struct_140af5a90_p9*)(*ctxRef))->unk58;
+    Struct_140af5a90_graph* graph = (Struct_140af5a90_graph*)((Struct_140af5a90_p9*)(*ctxRef))->behaviorGraph;
 
     if (eventId != -1 && eventId == self->randomTransitionEventID) {
         Arr6 A;
@@ -369,11 +369,11 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behavi
             initSlot((unsigned short*)&((Struct_140af5a90_data_el_b*)outRecords->data)[(long long)outRecords->size]);
             Struct_140af5a90_slot* slot = (Struct_140af5a90_slot*)&((Struct_140af5a90_data_el_b*)outRecords->data)[(long long)outRecords->size];
             outRecords->size = outRecords->size + 1;
-            Struct_140af5a90_src* src = (Struct_140af5a90_src*)((Struct_140af5a90_data_el*)A.data)[(long long)pick].unk00;
-            *(unsigned*)slot = src->unk00;
-            slot->unk04 = src->unk04;
-            *(unsigned*)&slot->unk06 = src->unk00;
-            slot->unk0A = src->unk04;
+            Struct_140af5a90_src* src = (Struct_140af5a90_src*)((Struct_140af5a90_data_el*)A.data)[(long long)pick].transitionRef;
+            *(unsigned*)slot = src->indexPair;
+            slot->machineIndex = src->machineIndex;
+            *(unsigned*)&slot->sourceStateIndex = src->indexPair;
+            slot->sourceMachineIndex = src->machineIndex;
             Struct_140af5a90_e* e = (Struct_140af5a90_e*)entryOf((char*)self, (char*)graph, (short*)src);
             slot->state = e->state;
             tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -415,7 +415,7 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behavi
         if (okB) {
             Struct_140af5a90_eA* eA = (Struct_140af5a90_eA*)entryOf((char*)self, (char*)graph, A.data);
             Struct_140af5a90_eA* eB = (Struct_140af5a90_eA*)entryOf((char*)self, (char*)graph, B.data);
-            if (eA->unk40 < eB->unk40) rec = B.data;
+            if (eA->priority < eB->priority) rec = B.data;
         }
     } else if (okB) {
         rec = B.data;
@@ -435,20 +435,20 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behavi
             Struct_140af5a90_lst* lst;
             hkbStateMachine* o = self;
             if (w0 == -1) {
-                if (w2 != -1) o = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(graph->unkB0 + 0x50, w2, 0);
+                if (w2 != -1) o = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(graph->nodeMaps + 0x50, w2, 0);
                 lst = (Struct_140af5a90_lst*)o->wildcardTransitions;
             } else {
-                lst = (Struct_140af5a90_lst*)((Struct_140af5a90_w0*)(((char**)((*(clib::hkArray*)&self->states).data))[(long long)w0]))->unk50;
+                lst = (Struct_140af5a90_lst*)((Struct_140af5a90_w0*)(((char**)((*(clib::hkArray*)&self->states).data))[(long long)w0]))->transitions;
             }
-            int state = ((Struct_140af5a90_unk10_el*)lst->unk10)[(long long)w1].unk34;
+            int state = ((Struct_140af5a90_unk10_el*)lst->transitions)[(long long)w1].toStateId;
             if ((unsigned)outRecords->size == (outRecords->cap & 0x3fffffff)) hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, outRecords, 0x10);
             Struct_140af5a90_slot* slot = (Struct_140af5a90_slot*)&((Struct_140af5a90_data_el_b*)outRecords->data)[(long long)outRecords->size];
             if (slot != 0) {
                 *(int*)slot = w01;
-                slot->unk04 = w2;
-                slot->unk06 = w0;
-                slot->unk08 = w1;
-                slot->unk0A = w2;
+                slot->machineIndex = w2;
+                slot->sourceStateIndex = w0;
+                slot->sourceTransitionIndex = w1;
+                slot->sourceMachineIndex = w2;
                 slot->state = state;
             }
             outRecords->size = outRecords->size + 1;
@@ -462,7 +462,7 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behavi
             if (0 < B.size) {
                 Struct_140af5a90_eA* eA = (Struct_140af5a90_eA*)entryOf((char*)self, (char*)graph, A.data);
                 Struct_140af5a90_eA* eB = (Struct_140af5a90_eA*)entryOf((char*)self, (char*)graph, B.data);
-                useA = eB->unk40 <= eA->unk40;
+                useA = eB->priority <= eA->priority;
             }
         }
         if (useA)

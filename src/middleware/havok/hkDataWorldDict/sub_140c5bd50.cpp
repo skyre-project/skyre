@@ -16,8 +16,8 @@ namespace {
 // Struct_140c5bd50_tracker: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5bd50_tracker {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+    unsigned char classMap[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char stringMap[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5bd50_tracker) == 0x80, "Struct_140c5bd50_tracker layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140c5bd50_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5bd50_v11 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5bd50_v11) == 0x10, "Struct_140c5bd50_v11 layout");
 }
@@ -35,8 +35,8 @@ namespace {
 // Struct_140c5bd50_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5bd50_v16 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5bd50_v16) == 0x10, "Struct_140c5bd50_v16 layout");
 }
@@ -46,9 +46,9 @@ namespace {
 struct Struct_140c5bd50_v39 {
     unsigned char _pad_0[0x18];
     unsigned char type;                // 18  src: GUESS (low)
-    unsigned char unk19;                // 19
+    unsigned char subType;                // 19  src: GUESS (low)
     unsigned char _pad_1A[0x2];
-    unsigned short unk1C;  // 1C
+    unsigned short memberFlags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5bd50_v39) == 0x1E, "Struct_140c5bd50_v39 layout");
 }
@@ -58,9 +58,9 @@ static_assert(sizeof(Struct_140c5bd50_v39) == 0x1E, "Struct_140c5bd50_v39 layout
 namespace {
 // Struct_140c5bd50_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5bd50_v13 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5bd50_v13) == 0x10, "Struct_140c5bd50_v13 layout");
 }
@@ -68,11 +68,11 @@ static_assert(sizeof(Struct_140c5bd50_v13) == 0x10, "Struct_140c5bd50_v13 layout
 namespace {
 // Struct_140c5bd50_v37: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5bd50_v37 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* name;                        // 00  src: GUESS (medium)
+    void* className;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    int objectType;                          // 18  src: GUESS (medium)
+    int tupleSize;                          // 1C  src: GUESS (medium)
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_140c5bd50_v37) == 0x28, "Struct_140c5bd50_v37 layout");
@@ -91,12 +91,12 @@ namespace {
 // Struct_140c5bd50_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5bd50_v8 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    Struct_140c5bd50_v8_unk10* unk10;   // 10
+    unsigned int refCount;                 // 0C  src: GUESS (medium)
+    Struct_140c5bd50_v8_unk10* worldDict;   // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     void* parentClass;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x10];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char members[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5bd50_v8) == 0x48, "Struct_140c5bd50_v8 layout");
 }
@@ -146,32 +146,32 @@ extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass 
         char* p = (char*)hkClass_getParent_b16d0((char*)klass);
         void* parentName = (void*)hkClass_getName(p);
         Struct_140c5bd50_v11* parentClass;
-        if (!parentName || (parentClass = (Struct_140c5bd50_v11*)hkCachedHashMap_getWithDefault(((Struct_140c5bd50_tracker*)self->tracker)->unk08, parentName, 0)) == 0) {
+        if (!parentName || (parentClass = (Struct_140c5bd50_v11*)hkCachedHashMap_getWithDefault(((Struct_140c5bd50_tracker*)self->tracker)->classMap, parentName, 0)) == 0) {
             parentClass = (Struct_140c5bd50_v11*)sub_140c5bd50(self, (hkClass*)hkClass_getParent_b16d0((char*)klass));
         }
         if (parentClass)
-            ++parentClass->unk0C;
+            ++parentClass->refCount;
         Struct_140c5bd50_v13* unk28 = (Struct_140c5bd50_v13*)dataClassDict->parentClass;
         if (unk28) {
-            if ((unk28->unk0C)-- == 1)
-                (*(void (**)(void*, int))(unk28->unk00))(unk28, 1);
+            if ((unk28->refCount)-- == 1)
+                (*(void (**)(void*, int))(unk28->vtbl))(unk28, 1);
         }
         dataClassDict->parentClass = parentClass;
     }
-    ++dataClassDict->unk0C;
+    ++dataClassDict->refCount;
     hkDataWorldDict_ObjectTracker_trackClass(self->tracker, dataClassDict);
     int innerIndex = 0;
     if ((int)hkClass_getNumDeclaredMembers((char*)klass) <= 0)
         return (hkDataClassImpl*)dataClassDict;
-    Struct_140c5bd50_v16* unk40 = (Struct_140c5bd50_v16*)&dataClassDict->unk40;
+    Struct_140c5bd50_v16* unk40 = (Struct_140c5bd50_v16*)&dataClassDict->members;
     do {
         Struct_140c5bd50_v39* object = (Struct_140c5bd50_v39*)hkClass_getDeclaredMember((char*)klass, (char*)(unsigned long long)(unsigned int)innerIndex);
         int unk18 = 0;
         hkReferencedObject_AddReference(g_InternedStringRefCounted);
         char* unk08 = g_InternedStringRefCounted;
         char* curObject = (char*)object;
-        if ((object->unk1C & 0x400) == 0) {
-            unsigned int unk19 = object->unk19;
+        if ((object->memberFlags & 0x400) == 0) {
+            unsigned int unk19 = object->subType;
             unsigned int type = object->type;
             unsigned int tupleSize = hkClassMember_getCstyleArraySize((char*)object);
             unsigned long long itemClass = hkClassMember_getClass((char*)object);
@@ -229,7 +229,7 @@ extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass 
         void* pointedName = *(void**)curObject;
         if (pointedName) {
             void* classNameKey = pointedName;
-            char* unk78 = (char*)((Struct_140c5bd50_tracker*)self->tracker)->unk78;
+            char* unk78 = (char*)((Struct_140c5bd50_tracker*)self->tracker)->stringMap;
             unk00 = hkCachedHashMap_getWithDefault(unk78, classNameKey, 0);
             if (!unk00) {
                 unk00 = hkString_strDup_a5e80(pointedName);
@@ -243,20 +243,20 @@ extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass 
         if (unk08)
             hkReferencedObject_AddReference(unk08);
         hkReferencedObject_RemoveReference((RefObj*)g_InternedStringRefCounted);
-        if (unk40->unk08 == (int)(unk40->unk0C & 0x3FFFFFFF))
-            hkArrayUtil_reserveMore((void***)dataClassDict->unk10->unk18, (ArrData*)unk40, 0x28);
-        Struct_140c5bd50_v37* entry = &((Struct_140c5bd50_v37*)(*(char**)unk40))[(long long)unk40->unk08];
+        if (unk40->count == (int)(unk40->capacityFlags & 0x3FFFFFFF))
+            hkArrayUtil_reserveMore((void***)dataClassDict->worldDict->unk18, (ArrData*)unk40, 0x28);
+        Struct_140c5bd50_v37* entry = &((Struct_140c5bd50_v37*)(*(char**)unk40))[(long long)unk40->count];
         if (entry) {
-            entry->unk00 = unk00;
+            entry->name = unk00;
             if (unk08)
                 hkReferencedObject_AddReference(unk08);
-            entry->unk08 = unk08;
-            entry->unk18 = unk18;
-            entry->unk1C = unk1C;
+            entry->className = unk08;
+            entry->objectType = unk18;
+            entry->tupleSize = unk1C;
             entry->unk10 = 0;
             entry->unk20 = 0;
         }
-        ++unk40->unk08;
+        ++unk40->count;
         if (unk08) {
             hkReferencedObject_RemoveReference((RefObj*)unk08);
             hkReferencedObject_RemoveReference((RefObj*)unk08);

@@ -8,10 +8,10 @@
 namespace {
 // Struct_141431d60_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141431d60_v11 {
-    long unk00;  // 00
+    long vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141431d60_v11) == 0x10, "Struct_141431d60_v11 layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_141431d60_v11) == 0x10, "Struct_141431d60_v11 layout
 namespace {
 // Struct_141431d60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141431d60_a2 {
-    void* unk00;                        // 00
+    void* user;                        // 00  src: GUESS (medium)
     void* controlBlock;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141431d60_a2) == 0x10, "Struct_141431d60_a2 layout");
@@ -28,23 +28,23 @@ static_assert(sizeof(Struct_141431d60_a2) == 0x10, "Struct_141431d60_a2 layout")
 namespace {
 // Struct_141431d60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141431d60_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* jobVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC0];
-    void* unkE0;                        // E0
-    int unkE8;                          // E8
+    void* jobQueueVtbl;                        // E0  src: GUESS (medium)
+    int jobCount;                          // E8  src: GUESS (low)
     unsigned char _pad_EC[0x4];
-    unsigned char unkF0[0x30];          // F0  src: SHAPE (embedded object: address only)
-    void* unk120;                       // 120
+    unsigned char jobQueues[0x30];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* asyncOperation;                       // 120  src: GUESS (medium)
     unsigned char _pad_128[0x8];
     void* unk130;                       // 130
-    void* unk138;                       // 138
+    void* operationLock;                       // 138  src: GUESS (low)
     void* unk140;                       // 140
     int unk148;                         // 148
     int stepWeight;                         // 14C  src: GUESS (low)
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk158[0x28];         // 158  src: SHAPE (embedded object: address only)
+    unsigned char sharedMutex[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char userSession[0x28];         // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* listener;                       // 180  src: GUESS (low)
     void* response;                       // 188  src: GUESS (low)
 };
@@ -55,7 +55,7 @@ namespace {
 // Struct_141431d60_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141431d60_v10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141431d60_v10) == 0xC, "Struct_141431d60_v10 layout");
 }
@@ -63,10 +63,10 @@ static_assert(sizeof(Struct_141431d60_v10) == 0xC, "Struct_141431d60_v10 layout"
 namespace {
 // Struct_141431d60_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141431d60_v15 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141431d60_v15) == 0x18, "Struct_141431d60_v15 layout");
 }
@@ -104,47 +104,47 @@ extern "C" void* sub_141431d60(void* steps /* src: GUESS (medium) */, Struct_141
     volatile Struct_141431d60_v11* controlBlock;
 
     bnet_TaskList_ctor(self);
-    self->unk00 = off_141AE8860;
-    self->unk18 = off_141AE88B0;
-    self->unkE0 = off_141AE8830;
-    self->unkE8 = 0;
-    EHVectorConstructorIterator(&self->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
-    self->unk00 = off_141AE88C0;
-    self->unk18 = off_141AE8910;
-    bnet_AsyncOperation_ctor(&self->unk120);
-    self->unk120 = off_141AE8920;
+    self->vtbl = off_141AE8860;
+    self->jobVtbl = off_141AE88B0;
+    self->jobQueueVtbl = off_141AE8830;
+    self->jobCount = 0;
+    EHVectorConstructorIterator(&self->jobQueues, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
+    self->vtbl = off_141AE88C0;
+    self->jobVtbl = off_141AE8910;
+    bnet_AsyncOperation_ctor(&self->asyncOperation);
+    self->asyncOperation = off_141AE8920;
     self->unk130 = 0;
     Struct_141431d60_v15* unk138 = (Struct_141431d60_v15*)g_bnet_ModDetails_dtor_pItem(0x38);
-    unk138->unk08 = 1;
-    unk138->unk00 = off_141AE87C8;
-    bnet_CriticalSection_ctor(&unk138->unk10);
-    self->unk138 = unk138;
+    unk138->refCount = 1;
+    unk138->vtbl = off_141AE87C8;
+    bnet_CriticalSection_ctor(&unk138->lock);
+    self->operationLock = unk138;
     self->unk140 = 0;
-    self->unk00 = off_141B15BD0;
-    self->unk18 = off_141B15C20;
-    self->unk120 = off_141B15C30;
+    self->vtbl = off_141B15BD0;
+    self->jobVtbl = off_141B15C20;
+    self->asyncOperation = off_141B15C30;
     self->unk148 = 0;
     self->stepWeight = stepWeight;
-    bnet_SharedMutex_ctor(&self->unk150);
+    bnet_SharedMutex_ctor(&self->sharedMutex);
 
-    void* session = bnet_User_GetSession_Locked_048b0(object->unk00, v14);
+    void* session = bnet_User_GetSession_Locked_048b0(object->user, v14);
     _mm_storeu_si128((__m128i*)copy, z);
     unk08 = (Struct_141431d60_v10*)object->controlBlock;
     if (unk08) {
-        _InterlockedIncrement((volatile long*)&unk08->unk08);
+        _InterlockedIncrement((volatile long*)&unk08->useCount);
         unk08 = (Struct_141431d60_v10*)object->controlBlock;
     }
-    copy[0] = (unsigned long long)object->unk00;
+    copy[0] = (unsigned long long)object->user;
     copy[1] = (unsigned long long)unk08;
-    sub_141303c30(&self->unk158, copy, session);
+    sub_141303c30(&self->userSession, copy, session);
     self->listener = listener;
     self->response = response;
 
     controlBlock = (Struct_141431d60_v11*)object->controlBlock;
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(*(void**)controlBlock))((void*)controlBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                 (*(void (**)(void*))((char*)(*(void**)controlBlock) + 8))((void*)controlBlock);
         }
     }

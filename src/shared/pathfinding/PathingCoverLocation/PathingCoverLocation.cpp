@@ -70,23 +70,23 @@ namespace {
 // Struct_1404f4940_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404f4940_srcBytes {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08
-    unsigned int unk38;                 // 38
+    unsigned char location[0x30];          // 08  src: GUESS (medium)
+    unsigned int leftVertex;                 // 38  src: GUESS (low) (field of PathingCoverLocation)
     unsigned int unk3C;                 // 3C
     unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
+    unsigned int rightVertex;                 // 44  src: GUESS (low) (field of PathingCoverLocation)
     unsigned int unk48;                 // 48
     unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
+    unsigned int edgeDirection;                 // 50  src: GUESS (low) (field of PathingCoverLocation)
     unsigned int unk54;                 // 54
     unsigned int unk58;                 // 58
-    unsigned char unk5C;                // 5C
-    unsigned char unk5D;                // 5D
-    unsigned char unk5E;                // 5E
-    unsigned char unk5F;                // 5F
-    unsigned char unk60;                // 60
-    unsigned char unk61;                // 61
-    unsigned char unk62;                // 62
+    unsigned char coverHeight;                // 5C  src: GUESS (low) (field of PathingCoverLocation)
+    unsigned char standCover;                // 5D  src: GUESS (low) (field of PathingCoverLocation)
+    unsigned char higherThanCrouch;                // 5E  src: GUESS (low) (field of PathingCoverLocation)
+    unsigned char leftEdgeOpen;                // 5F  src: GUESS (low) (field of PathingCoverLocation)
+    unsigned char rightEdgeOpen;                // 60  src: GUESS (low) (field of PathingCoverLocation)
+    unsigned char edge;                // 61  src: GUESS (low) (field of PathingCoverLocation)
+    unsigned char state;                // 62  src: GUESS (low) (field of PathingCoverLocation)
     unsigned char _pad_63[0x5];
 };
 static_assert(sizeof(Struct_1404f4940_srcBytes) == 0x68, "Struct_1404f4940_srcBytes layout");
@@ -322,24 +322,24 @@ void* PathingCoverLocation::sub_1404f4940(void* aLoc__p) {
     Struct_1404f4940_srcBytes* aLoc /* name src: FO4_PDB */ = (Struct_1404f4940_srcBytes*)aLoc__p;
     Struct_1404f4940_srcBytes* dstBytes = dst;  // src: GUESS (medium)
     Struct_1404f4940_srcBytes* srcBytes = aLoc;  // src: GUESS (medium)
-    BSPathingLocation_assign(&dstBytes->unk08, &srcBytes->unk08);
+    BSPathingLocation_assign(&dstBytes->location, &srcBytes->location);
     // Fields 0x38..0x62 are plain POD values, copied member by member.
-    dstBytes->unk38 = srcBytes->unk38;
+    dstBytes->leftVertex = srcBytes->leftVertex;
     dstBytes->unk3C = srcBytes->unk3C;
     dstBytes->unk40 = srcBytes->unk40;
-    dstBytes->unk44 = srcBytes->unk44;
+    dstBytes->rightVertex = srcBytes->rightVertex;
     dstBytes->unk48 = srcBytes->unk48;
     dstBytes->unk4C = srcBytes->unk4C;
-    dstBytes->unk50 = srcBytes->unk50;
+    dstBytes->edgeDirection = srcBytes->edgeDirection;
     dstBytes->unk54 = srcBytes->unk54;
     dstBytes->unk58 = srcBytes->unk58;
-    dstBytes->unk5C = srcBytes->unk5C;
-    dstBytes->unk5D = srcBytes->unk5D;
-    dstBytes->unk5E = srcBytes->unk5E;
-    dstBytes->unk5F = srcBytes->unk5F;
-    dstBytes->unk60 = srcBytes->unk60;
-    dstBytes->unk61 = srcBytes->unk61;
-    dstBytes->unk62 = srcBytes->unk62;
+    dstBytes->coverHeight = srcBytes->coverHeight;
+    dstBytes->standCover = srcBytes->standCover;
+    dstBytes->higherThanCrouch = srcBytes->higherThanCrouch;
+    dstBytes->leftEdgeOpen = srcBytes->leftEdgeOpen;
+    dstBytes->rightEdgeOpen = srcBytes->rightEdgeOpen;
+    dstBytes->edge = srcBytes->edge;
+    dstBytes->state = srcBytes->state;
     return dst;  // src: GUESS (low)
 }
 

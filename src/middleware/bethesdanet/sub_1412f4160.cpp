@@ -14,7 +14,7 @@ struct Struct_1412f4160_a1 {
     unsigned long long unk28;           // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char firstString[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412f4160_a1) == 0x40, "Struct_1412f4160_a1 layout");
 }
@@ -31,9 +31,9 @@ struct Struct_1412f4160_a2 {
     unsigned long long unk28;           // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    char* unk38;  // 38
+    char* firstString;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    char* unk48;  // 48
+    char* secondString;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412f4160_a2) == 0x50, "Struct_1412f4160_a2 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1412f4160_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f4160_d {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
+    unsigned long long secondString;           // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
 };
@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_1412f4160_d) == 0x38, "Struct_1412f4160_d layout");
 namespace {
 // Struct_1412f4160_s0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f4160_s0 {
-    unsigned long long unk00;           // 00
+    unsigned long long firstString;           // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -71,20 +71,20 @@ extern "C" char* sub_1412f4160(Struct_1412f4160_a1* dest /* src: GUESS (high) */
     dest->unk20 = other->unk20;
     dest->unk28 = other->unk28;
     dest->unk30 = other->unk30;
-    Struct_1412f4160_s0* s0 = (Struct_1412f4160_s0*)&dest->unk38;
-    s0->unk00 = 0;
+    Struct_1412f4160_s0* s0 = (Struct_1412f4160_s0*)&dest->firstString;
+    s0->firstString = 0;
     s0->unk08 = 0;
-    char* src = other->unk38;
+    char* src = other->firstString;
     const char* p = str_Empty_19;
     if (src)
         p = src;
     BSString_Set_0d710((BSStr*)s0, p, 0);
-    d->unk28 = 0;
+    d->secondString = 0;
     d->unk30 = 0;
     const char* q = str_Empty_19;
-    char* t = other->unk48;
+    char* t = other->secondString;
     if (t)
         q = t;
-    BSString_Set_0d710((BSStr*)&d->unk28, q, 0);
+    BSString_Set_0d710((BSStr*)&d->secondString, q, 0);
     return (char*)dest;
 }

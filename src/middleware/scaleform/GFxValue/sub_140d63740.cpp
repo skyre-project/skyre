@@ -15,7 +15,7 @@ namespace {
 // Struct_140d63740_r2_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d63740_r2_b {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupIndex;  // 2B4C  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d63740_r2_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d63740_r2_h {
     unsigned char _pad_0[0x2694];
-    unsigned char unk2694[0x8];  // 2694
+    unsigned char focusRectStates[0x8];  // 2694  src: GUESS (low)
 };
 }
 
@@ -31,14 +31,14 @@ namespace {
 // Struct_140d63740_r2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d63740_r2 {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupIndex;  // 2B4C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d63740_r2_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d63740_r2_el {
-    char* unk00;                        // 00
+    char* focusedHandle;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x48];         // 08
 };
 }
@@ -46,7 +46,7 @@ struct Struct_140d63740_r2_el {
 namespace {
 // Struct_140d63740_r2_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d63740_r2_el_b {
-    unsigned char unk00;                // 00
+    unsigned char isFocusRectShown;                // 00  src: GUESS (low)
     unsigned char _pad_1[0x4F];         // 01
 };
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140d63740_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d63740_root {
     unsigned char _pad_0[0x2510];
-    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63740_root) == 0x2518, "Struct_140d63740_root layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140d63740_root0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d63740_root0 {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63740_root0) == 0xF8, "Struct_140d63740_root0 layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_140d63740_name: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d63740_name {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63740_name) == 0x14, "Struct_140d63740_name layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_140d63740_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d63740_n {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventId[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63740_n) == 0x28, "Struct_140d63740_n layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140d63740_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d63740_owner {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63740_owner) == 0x28, "Struct_140d63740_owner layout");
 }
@@ -118,7 +118,7 @@ namespace {
 // Struct_140d63740_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d63740_v30 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int length;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63740_v30) == 0x1C, "Struct_140d63740_v30 layout");
 }
@@ -126,9 +126,9 @@ static_assert(sizeof(Struct_140d63740_v30) == 0x1C, "Struct_140d63740_v30 layout
 namespace {
 // Struct_140d63740_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d63740_entry {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63740_entry) == 0x10, "Struct_140d63740_entry layout");
 }
@@ -178,15 +178,15 @@ extern "C" char sub_140d63740(GFxSprite* self /* src: GUESS (medium) */, Struct_
     if (!GFxASCharacter_HasEventHandler((char*)self, (unsigned int*)event)) {
         Struct_140d63740_v30* eventName;
         Struct_140d63740_root0* root0 = (Struct_140d63740_root0*)((char* (*)(char*))self->vtbl->vf1C)((char*)self);
-        GASValueProperty_delete_27890(event, (unsigned long long*)&eventName, (char**)&root0->unkF0);
-        if (eventName->unk18 != 0) {
+        GASValueProperty_delete_27890(event, (unsigned long long*)&eventName, (char**)&root0->stringContext);
+        if (eventName->length != 0) {
             unsigned char callBuffer[0x20];
             unsigned char handled = 0;
             Struct_140d63740_owner* owner = (Struct_140d63740_owner*)self->ASMovieClipObj;
             callBuffer[0] = 0;
             if (owner || (owner = (Struct_140d63740_owner*)self->pProto) != 0) {
-                char r = (*(char (**)(char*, char*, unsigned long long*, unsigned char*))(owner->unk20 + 0x58))(
-                    (char*)&owner->unk20, (char*)&self->ASEnvironment_StringContext_pContext, (unsigned long long*)&eventName, callBuffer);
+                char r = (*(char (**)(char*, char*, unsigned long long*, unsigned char*))(owner->objectInterface + 0x58))(
+                    (char*)&owner->objectInterface, (char*)&self->ASEnvironment_StringContext_pContext, (unsigned long long*)&eventName, callBuffer);
                 if (r) handled = 1;
             }
             if (((*(unsigned int*)event - 0x40) & 0xffffffbf) == 0) {
@@ -195,11 +195,11 @@ extern "C" char sub_140d63740(GFxSprite* self /* src: GUESS (medium) */, Struct_
                 } else {
                     unsigned int idx = (unsigned int)(int)event->index;
                     char* r2 = ((char* (*)(char*))self->vtbl->vf15)((char*)self);
-                    unsigned long long slot = (unsigned long long)((Struct_140d63740_r2*)((char*)r2 + idx))->unk2B4C + 0x7b;
+                    unsigned long long slot = (unsigned long long)((Struct_140d63740_r2*)((char*)r2 + idx))->focusGroupIndex + 0x7b;
                     GFxSprite* focus = 0;
-                    Struct_140d63740_entry* entry = (Struct_140d63740_entry*)((Struct_140d63740_r2_el*)r2)[slot].unk00;
+                    Struct_140d63740_entry* entry = (Struct_140d63740_entry*)((Struct_140d63740_r2_el*)r2)[slot].focusedHandle;
                     if (entry) {
-                        char* obj = (char*)entry->unk08;
+                        char* obj = (char*)entry->character;
                         if (obj) {
                             focus = (GFxSprite*)obj;
                             focus->RefCount = focus->RefCount + 1;
@@ -207,36 +207,36 @@ extern "C" char sub_140d63740(GFxSprite* self /* src: GUESS (medium) */, Struct_
                             GRefCountNTSImpl_Release(focus);
                             GRefCountNTSImpl_Release(focus);
                         } else {
-                            int old = (entry->unk00)--;
+                            int old = (entry->refCount)--;
                             if (old == 1) {
                                 GMemoryHeap* h = GMemory_pGlobalHeap;
                                 h->vtbl->Free(h, entry);
                             }
-                            *(void**)&((Struct_140d63740_r2_el*)r2)[slot].unk00 = 0;
+                            *(void**)&((Struct_140d63740_r2_el*)r2)[slot].focusedHandle = 0;
                         }
                     }
                     bool ok = (char*)focus == (char*)self &&
-                              ((Struct_140d63740_r2_el_b*)((Struct_140d63740_r2_h*)r2)->unk2694)[(unsigned long long)((Struct_140d63740_r2_b*)((char*)r2 + idx))->unk2B4C].unk00 != 0;
+                              ((Struct_140d63740_r2_el_b*)((Struct_140d63740_r2_h*)r2)->focusRectStates)[(unsigned long long)((Struct_140d63740_r2_b*)((char*)r2 + idx))->focusGroupIndex].isFocusRectShown != 0;
                     handled &= (unsigned char)ok;
                 }
             }
             GASValue_dtor((char*)callBuffer);
             if (handled) {
                 Struct_140d63740_name* name = (Struct_140d63740_name*)eventName;
-                if (--name->unk10 == 0) GASStringNode_ReleaseNode(name);
+                if (--name->refCount == 0) GASStringNode_ReleaseNode(name);
                 goto queue;
             }
         }
         {
             Struct_140d63740_name* name = (Struct_140d63740_name*)eventName;
-            if (--name->unk10 == 0) GASStringNode_ReleaseNode(name);
+            if (--name->refCount == 0) GASStringNode_ReleaseNode(name);
         }
         return 0;
     }
 
 queue:
     Struct_140d63740_root* root = (Struct_140d63740_root*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
-    Struct_140d5df40* n = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&root->unk2510, 4);
+    Struct_140d5df40* n = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&root->actionQueue, 4);
     if (n) {
         Event16 ev = *(Event16*)event;
         n->unk08 = 2;
@@ -245,7 +245,7 @@ queue:
         n->unk10 = self;
         if (n->unk18) GRefCountNTSImpl_Release(n->unk18);
         n->unk18 = 0;
-        *(Event16*)((Struct_140d63740_n*)n)->unk20 = ev;
+        *(Event16*)((Struct_140d63740_n*)n)->eventId = ev;
     }
     return 1;
 }

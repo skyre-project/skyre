@@ -9,11 +9,11 @@ namespace {
 // Struct_141189b30_owner: the object this method belongs to, as far as this function uses it (unk<offset>); src: SHAPE (class not known)
 struct Struct_141189b30_owner {
     unsigned char _pad_0[0x620];
-    unsigned char unk620[0x20];         // 620  // src: SHAPE (a subobject whose address is passed on)
-    unsigned char unk640[0x28];         // 640  // src: SHAPE (a CRITICAL_SECTION, entered around the allocation)
+    unsigned char textureList[0x20];         // 620  // src: SHAPE (a subobject whose address is passed on); name src: GUESS (low)
+    unsigned char lock[0x28];         // 640  // src: SHAPE (a CRITICAL_SECTION, entered around the allocation); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141189b30_owner) == 0x668, "Struct_141189b30_owner layout");
-static_assert(offsetof(Struct_141189b30_owner, unk640) == 0x640, "Struct_141189b30_owner.unk640");
+static_assert(offsetof(Struct_141189b30_owner, lock) == 0x640, "Struct_141189b30_owner.unk640");
 
 // Struct_141189b30_created: the 0xE0-byte request object this function allocates and initialises; src: SHAPE (class not known)
 struct Struct_141189b30_created {
@@ -26,7 +26,7 @@ struct Struct_141189b30_created {
     unsigned long long unk58;           // 58
     unsigned int unk60;                 // 60
     unsigned int _pad_64;
-    Struct_141189b30_owner* unk68;      // 68  // src: GUESS (high) (the owner that was passed in)
+    Struct_141189b30_owner* renderer;      // 68  // src: GUESS (high) (the owner that was passed in); name src: GUESS (medium)
     unsigned long long unk70;           // 70
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
@@ -44,7 +44,7 @@ struct Struct_141189b30_created {
     unsigned long long unkD8;           // D8
 };
 static_assert(sizeof(Struct_141189b30_created) == 0xE0, "Struct_141189b30_created layout");
-static_assert(offsetof(Struct_141189b30_created, unk68) == 0x68, "Struct_141189b30_created.unk68");
+static_assert(offsetof(Struct_141189b30_created, renderer) == 0x68, "Struct_141189b30_created.unk68");
 static_assert(offsetof(Struct_141189b30_created, unkA8) == 0xA8, "Struct_141189b30_created.unkA8");
 
 typedef void* (*AllocFn)(void* allocator, unsigned int size, unsigned int flags);
@@ -67,14 +67,14 @@ extern "C" char vtbl_141ab76a0;
 
 extern "C" Struct_141189b30_created* sub_141189b30(Struct_141189b30_owner* owner /* src: GUESS (high) */) {
     GRendererD3D1xImpl_ReleaseQueuedResources(owner);
-    DAT_1417c8258(owner->unk640);
+    DAT_1417c8258(owner->lock);
 
     void* allocator = GMemory_pGlobalHeap;
     Struct_141189b30_created* request =
         (Struct_141189b30_created*)((AllocFn)VTable(allocator)[0x50 / 8])(allocator, 0xE0u, 0u);
     if (request) {
-        GRendererNode_LinkIntoList(request, owner->unk620);
-        request->unk68 = owner;
+        GRendererNode_LinkIntoList(request, owner->textureList);
+        request->renderer = owner;
         request->unk70 = 0;
         request->unk78 = 0;
         request->unk38 = 0;
@@ -98,6 +98,6 @@ extern "C" Struct_141189b30_created* sub_141189b30(Struct_141189b30_owner* owner
         request->unkA8 = 0;
     }
 
-    DAT_1417c8250(owner->unk640);
+    DAT_1417c8250(owner->lock);
     return request;
 }

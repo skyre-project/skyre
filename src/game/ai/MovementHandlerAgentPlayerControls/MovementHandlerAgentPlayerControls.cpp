@@ -46,7 +46,7 @@ namespace {
 // Struct_1407a3fd0_unk08_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1407a3fd0_unk08_b {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float heading;  // 08  src: GUESS (medium)
 };
 }
 
@@ -64,10 +64,10 @@ namespace {
 // Struct_1407a3fd0_unk08: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1407a3fd0_unk08 {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float heading;                        // 08  src: GUESS (medium)
+    float speed;                        // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    float unk18;  // 18
+    float rotationSpeedZ;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a3fd0_unk08) == 0x1C, "Struct_1407a3fd0_unk08 layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_1407a3fd0_handler_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3fd0_handler_2 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int lock;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a3fd0_handler_2) == 0x1C, "Struct_1407a3fd0_handler_2 layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_1407a3fd0_sub70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a3fd0_sub70 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int lock;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a3fd0_sub70) == 0x1C, "Struct_1407a3fd0_sub70 layout");
 }
@@ -182,7 +182,7 @@ namespace {
 // Struct_1407a3fd0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3fd0_DAT_143230778 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_1407a3fd0_DAT_143230778) == 0x78, "Struct_1407a3fd0_DAT_143230778 layout");
 }
@@ -191,7 +191,7 @@ namespace {
 // Struct_1407a3fd0_DAT_1420b8168: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3fd0_DAT_1420b8168 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float data;  // 08  src: GUESS (low) (field of Setting)
 };
 static_assert(sizeof(Struct_1407a3fd0_DAT_1420b8168) == 0xC, "Struct_1407a3fd0_DAT_1420b8168 layout");
 }
@@ -202,10 +202,10 @@ struct Struct_1407a3fd0_handler {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int mode;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     char* registerInterface;                        // 28
-    float unk30;                        // 30
+    float dampenTime;                        // 30  src: GUESS (low)
     unsigned char unk34;                // 34
     unsigned char _pad_35[0x3];
 };
@@ -216,7 +216,7 @@ namespace {
 // Struct_1407a3fd0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3fd0_unk00 {
     unsigned char _pad_0[0x6C];
-    float unk6C;  // 6C
+    float deltaTime;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a3fd0_unk00) == 0x70, "Struct_1407a3fd0_unk00 layout");
 }
@@ -227,7 +227,7 @@ struct Struct_1407a3fd0_path_2 {
     unsigned char _pad_0[0x208];
     unsigned int firstIndex;                // 208  src: GUESS (low)
     unsigned int secondIndex;                // 20C  src: GUESS (low)
-    float unk210;                       // 210
+    float bufferedTime;                       // 210  src: GUESS (low)
     unsigned char unk214;               // 214
     unsigned char _pad_215[0x3];
 };
@@ -238,7 +238,7 @@ namespace {
 // Struct_1407a3fd0_DAT_1420b80f0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3fd0_DAT_1420b80f0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char data;  // 08  src: GUESS (low) (field of Setting)
 };
 static_assert(sizeof(Struct_1407a3fd0_DAT_1420b80f0) == 0x9, "Struct_1407a3fd0_DAT_1420b80f0 layout");
 }
@@ -271,9 +271,9 @@ namespace {
 struct Struct_1407a3fd0_path {
     unsigned char _pad_0[0x204];
     unsigned int unk204;                // 204
-    unsigned int unk208;                // 208
-    unsigned int unk20C;                // 20C
-    float unk210;                       // 210
+    unsigned int firstIndex;                // 208  src: GUESS (low)
+    unsigned int secondIndex;                // 20C  src: GUESS (low)
+    float bufferedTime;                       // 210  src: GUESS (low)
     unsigned char unk214;               // 214
     unsigned char _pad_215[0x3];
 };
@@ -555,7 +555,7 @@ long long MovementHandlerAgentPlayerControls::Init(BSPathingStreamSimpleBufferRe
 void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /* src: GUESS (medium) */) {
     SKD_FN(1407a3fd0);
     MovementHandlerAgentPlayerControls* handler /* src: GUESS (medium) */ = this;
-    RdGuard guard((unsigned*)&((Struct_1407a3fd0_handler_2*)handler)->unk18);
+    RdGuard guard((unsigned*)&((Struct_1407a3fd0_handler_2*)handler)->lock);
     IMovementState* obj = (IMovementState*)*(char**)&((Struct_1407a3fd0_handler_b*)handler)[-1].unk00;
 
     float params[11];  // src: GUESS (low)
@@ -581,10 +581,10 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         inX = 0.0f;
 
     if (!((g_pPlayer->boolFlags >> 1) & 1)) {
-        Struct_1407a3fd0_sub70* sub70 = (Struct_1407a3fd0_sub70*)((Struct_1407a3fd0_DAT_143230778*)g_pPlayer)->unk70;  // src: GUESS (low)
+        Struct_1407a3fd0_sub70* sub70 = (Struct_1407a3fd0_sub70*)((Struct_1407a3fd0_DAT_143230778*)g_pPlayer)->extraList;  // src: GUESS (low)
         bool hasInput;  // src: GUESS (low)
         {
-            RdGuard g2((unsigned*)&sub70->unk18);
+            RdGuard g2((unsigned*)&sub70->lock);
             hasInput = BaseExtraList_HasExtra((char*)sub70, 0xa9);
         }
         if (hasInput) {
@@ -592,7 +592,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
             if (!(baseSpeed < 0.0f || baseSpeed > 0.0f))  // ucomiss: equal or unordered
                 skipTurn = false;
             else
-                skipTurn = !((3.1415927f - fabsf(heading)) >= ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fHorseClampAngle_Controls)->unk08 * 0.017453292f);
+                skipTurn = !((3.1415927f - fabsf(heading)) >= ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fHorseClampAngle_Controls)->data * 0.017453292f);
             if (!(inY >= 0.0f)) {
                 inX = 0.0f;
                 inY = -1.0f;
@@ -644,8 +644,8 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         if (!(steerLimit[0] < 3.4028234663852886e+38f || steerLimit[0] > 3.4028234663852886e+38f) && !(steerLimit[1] < 3.4028234663852886e+38f || steerLimit[1] > 3.4028234663852886e+38f) &&
             !(steerLimit[2] < 3.4028234663852886e+38f || steerLimit[2] > 3.4028234663852886e+38f)) {
             limitFallback = 0;
-            steerP0 = ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fFreezeDirectionDefaultAngleThreshold_Controls)->unk08 * 0.017453292f;
-            steerP1 = ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fFreezeDirectionDefaultSpeedThreshold_Controls)->unk08;
+            steerP0 = ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fFreezeDirectionDefaultAngleThreshold_Controls)->data * 0.017453292f;
+            steerP1 = ((Struct_1407a3fd0_DAT_1420b8168*)Setting_fFreezeDirectionDefaultSpeedThreshold_Controls)->data;
         } else {
             limitFallback = 1;
             steerP0 = steerLimit[0];
@@ -660,7 +660,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         float steerIn[3];  // src: GUESS (low)
         steerIn[0] = heading;
         steerIn[1] = speed;
-        steerIn[2] = ((Struct_1407a3fd0_unk00*)io->unk00)->unk6C;
+        steerIn[2] = ((Struct_1407a3fd0_unk00*)io->unk00)->deltaTime;
         SteerOut steerOut;  // src: GUESS (medium)
         steerOut.r0 = 0.0f;
         steerOut.r1 = 0.0f;
@@ -701,7 +701,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
                 char* ifaceB = ((char* (*)(char*, void*))(*(const MovementControllerAI_vtbl**)ownerB)->GetInterface_3)(ownerB, IMovementSelectIdle_TypeString);  // src: GUESS (low)
                 if (ifaceB && !((IMovementSelectIdle*)ifaceB)->IsWaitingForIdle()) {
                     Struct_1407a3fd0_path_2* path = (Struct_1407a3fd0_path_2*)handler->registerInterface;  // src: GUESS (low)
-                    if (path && !(((Struct_1407a3fd0_DAT_1420b8168*)Setting_fControllerBufferDepth_Controls)->unk08 > path->unk210) && path->unk214 == 0) {
+                    if (path && !(((Struct_1407a3fd0_DAT_1420b8168*)Setting_fControllerBufferDepth_Controls)->data > path->bufferedTime) && path->unk214 == 0) {
                         unsigned firstIdx = path->firstIndex;  // src: GUESS (low)
                         if (firstIdx != 0xffffffffu) {
                             unsigned secondIdx = path->secondIndex;  // src: GUESS (low)
@@ -750,7 +750,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         } else {
             if (baseSpeed - speed > fMaxMoveRampDownDelta_Controls)
                 speed = baseSpeed - fMaxMoveRampDownDelta_Controls;
-            if (((Struct_1407a3fd0_DAT_1420b80f0*)Setting_bDampenPlayerControls_Controls)->unk08 && 0.0f < ((Struct_1407a3fd0_handler*)handler)->unk30) {
+            if (((Struct_1407a3fd0_DAT_1420b80f0*)Setting_bDampenPlayerControls_Controls)->data && 0.0f < ((Struct_1407a3fd0_handler*)handler)->dampenTime) {
                 angles[0] = 0.0f;
                 float srcVec[4];  // src: GUESS (low)
                 srcVec[3] = obj->DoGetMovementSpeed();
@@ -762,13 +762,13 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
                 dstVec[1] = 0.0f;
                 dstVec[2] = heading;
                 dstVec[3] = speed;
-                float c = params[5] / ((Struct_1407a3fd0_handler*)handler)->unk30;  // src: GUESS (low)
+                float c = params[5] / ((Struct_1407a3fd0_handler*)handler)->dampenTime;  // src: GUESS (low)
                 float R4[4];  // src: GUESS (low)
                 R4[0] = NiPoint3_ZERO;
                 R4[1] = g_HighProcessData_ctor_float;
                 R4[2] = g_HighProcessData_ctor_float_2;
                 R4[3] = 0.0f;
-                MovementUtils_DampenMovementVector_0f7e0(srcVec, dstVec, c, c, ((Struct_1407a3fd0_unk00*)io->unk00)->unk6C, R4);
+                MovementUtils_DampenMovementVector_0f7e0(srcVec, dstVec, c, c, ((Struct_1407a3fd0_unk00*)io->unk00)->deltaTime, R4);
                 heading = R4[2];
                 speed = R4[3];
             }
@@ -788,15 +788,15 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
     out->unk14 = g_HighProcessData_ctor_float;
     out->unk18 = g_HighProcessData_ctor_float_2;
     out->unk0C = 0;
-    int mode = ((Struct_1407a3fd0_handler*)handler)->unk20;
+    int mode = ((Struct_1407a3fd0_handler*)handler)->mode;
     if (mode == 0) {
         if (!(speed > 5.0f))
             speed = 0.0f;
-        ((Struct_1407a3fd0_unk08*)io->unk08)->unk0C = speed;
+        ((Struct_1407a3fd0_unk08*)io->unk08)->speed = speed;
     }
     if (mode == 0 || mode == 1) {
-        ((Struct_1407a3fd0_unk08_b*)io->unk08)->unk08 = heading;
-        ((Struct_1407a3fd0_unk08*)io->unk08)->unk18 = outScale;
+        ((Struct_1407a3fd0_unk08_b*)io->unk08)->heading = heading;
+        ((Struct_1407a3fd0_unk08*)io->unk08)->rotationSpeedZ = outScale;
     }
 }
 

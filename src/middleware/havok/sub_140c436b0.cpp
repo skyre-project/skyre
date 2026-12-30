@@ -26,7 +26,7 @@ namespace {
 // Struct_140c436b0_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c436b0_i {
     unsigned char _pad_0[0x44];
-    float unk44;  // 44
+    float worldFromModelWeight;  // 44  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_140c436b0_s: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c436b0_s {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* generator;  // 58  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140c436b0_desc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c436b0_desc {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* generator;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c436b0_desc) == 0x38, "Struct_140c436b0_desc layout");
 }
@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140c436b0_desc) == 0x38, "Struct_140c436b0_desc layo
 namespace {
 // Struct_140c436b0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c436b0_e {
-    char* unk00;  // 00
+    char* node;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* next;  // 10  src: GUESS (medium)
 };
@@ -62,16 +62,16 @@ namespace {
 struct Struct_140c436b0_node {
     unsigned char _pad_0[0x48];
     char* ref;                        // 48  src: GUESS (low)
-    char* unk50;                        // 50
+    char* childGenerator;                        // 50  src: GUESS (low)
     void* unk58;                        // 58
-    void* unk60;                        // 60
-    int unk68;                          // 68
+    void* children;                        // 60  src: GUESS (medium)
+    int childCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x14];
     int index;                          // 80  src: GUESS (low)
-    float unk84;                        // 84
+    float timeInTransition;                        // 84  src: GUESS (medium)
     unsigned char _pad_88[0x8];
-    void* unk90;                        // 90
-    int unk98;                          // 98
+    void* states;                        // 90  src: GUESS (medium)
+    int stateCount;                          // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_140c436b0_node) == 0xA0, "Struct_140c436b0_node layout");
@@ -81,7 +81,7 @@ namespace {
 // Struct_140c436b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c436b0_p {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* generator;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c436b0_p) == 0x38, "Struct_140c436b0_p layout");
 }
@@ -90,10 +90,10 @@ namespace {
 // Struct_140c436b0_visited: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c436b0_visited {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char visitedNodes[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int hashCapacity;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* endEntry;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     char* entries;  // 28  src: GUESS (low)
 };
@@ -103,15 +103,15 @@ static_assert(sizeof(Struct_140c436b0_visited) == 0x30, "Struct_140c436b0_visite
 namespace {
 // Struct_140c436b0_flags: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c436b0_flags {
-    float unk00;                        // 00
-    char unk04;                         // 04
-    char unk05;                         // 05
-    char unk06;                         // 06
-    char unk07;                         // 07
-    char unk08;                         // 08
-    char unk09;                         // 09
+    float deltaTime;                        // 00  src: GUESS (medium)
+    char shouldVisitLeaves;                         // 04  src: GUESS (low)
+    char isEventCollectEnabled;                         // 05  src: GUESS (low)
+    char isReferenceFollowed;                         // 06  src: GUESS (low)
+    char includesZeroWeight;                         // 07  src: GUESS (medium)
+    char includesAllChildren;                         // 08  src: GUESS (low)
+    char usesCurrentState;                         // 09  src: GUESS (medium)
     char unk0A;                         // 0A
-    char unk0B;                         // 0B
+    char shouldMarkBlenders;                         // 0B  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c436b0_flags) == 0x10, "Struct_140c436b0_flags layout");
@@ -277,22 +277,22 @@ extern "C" bool sub_140c436b0(hkbContext* ctx, Struct_140c436b0_flags* flags, vo
     char isStateMachine = 0;
     char restore = 0;
     char* savedBehavior = 0;
-    char* table = (char*)&visited->unk08;
+    char* table = (char*)&visited->visitedNodes;
 
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)node);
     bool seen = false;
     char* entries = visited->entries;
     if (entries) {
-        Struct_140c436b0_e* e = &((Struct_140c436b0_e*)entries)[(hash & (unsigned)(visited->unk0C - 1))];
+        Struct_140c436b0_e* e = &((Struct_140c436b0_e*)entries)[(hash & (unsigned)(visited->hashCapacity - 1))];
         if (e->next) {
             for (;;) {
-                if (e->unk00 == (char*)node) {
+                if (e->node == (char*)node) {
                     seen = true;
                     break;
                 }
                 e = (Struct_140c436b0_e*)e->next;
-                if ((char*)e == visited->unk18) break;
+                if ((char*)e == visited->endEntry) break;
             }
         }
     }
@@ -309,7 +309,7 @@ extern "C" bool sub_140c436b0(hkbContext* ctx, Struct_140c436b0_flags* flags, vo
     }
 
     // visited / class-less node: report it and walk its direct children
-    if (weight->flags && flags->unk08 && !((bool (*)(char*))Vf(node, 0xa8))((char*)node)) {
+    if (weight->flags && flags->includesAllChildren && !((bool (*)(char*))Vf(node, 0xa8))((char*)node)) {
         ((NotifyFn)Vf(visitor, 0x20))(visitor, (char*)ctx, (char*)node, weight);
         int n = ChildCount((char*)node, 0);
         if (n > 0) {
@@ -328,30 +328,30 @@ extern "C" bool sub_140c436b0(hkbContext* ctx, Struct_140c436b0_flags* flags, vo
     goto tail;
 
 dispatch:
-    if (flags->unk06 && GetGlobal_dcdf0() == cls) {
+    if (flags->isReferenceFollowed && GetGlobal_dcdf0() == cls) {
         savedBehavior = (char*)ctx->behavior;
         restore = 1;
         *(char**)&ctx->behavior = (char*)node;
         goto generic_child;
     }
     if (GetHkbClipGeneratorClass() == cls) {
-        if (flags->unk04) result = ((VisitTimedFn)Vf(visitor, 0x28))(visitor, (char*)ctx, flags->unk00, (char*)node, weight);
+        if (flags->shouldVisitLeaves) result = ((VisitTimedFn)Vf(visitor, 0x28))(visitor, (char*)ctx, flags->deltaTime, (char*)node, weight);
         return result;
     }
     if (GetGlobal_afd20() == cls) {
-        if (flags->unk04) result = ((VisitFn)Vf(visitor, 0x18))(visitor, (char*)ctx, (char*)node, weight);
+        if (flags->shouldVisitLeaves) result = ((VisitFn)Vf(visitor, 0x18))(visitor, (char*)ctx, (char*)node, weight);
         return result;
     }
     if (GetGlobal_dd660() == cls) {  // blender generator
-        if (weight->flags != 0 && !flags->unk09) {
+        if (weight->flags != 0 && !flags->usesCurrentState) {
             hkbBindable_copyVariablesToMembers((char*)node, ctx, false);
             hkbBlenderGenerator_computeEndInterval((char*)node);
         }
-        for (int i = 0; i < node->unk68; ++i) {
+        for (int i = 0; i < node->childCount; ++i) {
             float w = hkbBlenderGeneratorUtils_getGeneratorWeight((char*)node, i);
-            Struct_140c436b0_desc* desc = (Struct_140c436b0_desc*)((char**)node->unk60)[i];
-            char* child = Lookup((char*)ctx, desc->unk30);
-            if (child && (flags->unk07 || w > 0.0f || (((char*)node)[0x5a] & 8))) {
+            Struct_140c436b0_desc* desc = (Struct_140c436b0_desc*)((char**)node->children)[i];
+            char* child = Lookup((char*)ctx, desc->generator);
+            if (child && (flags->includesZeroWeight || w > 0.0f || (((char*)node)[0x5a] & 8))) {
                 Weight ws = *weight;
                 unsigned short add;
                 if (w == 0.0f && !(((char*)node)[0x5a] & 8))
@@ -360,11 +360,11 @@ dispatch:
                     add = 0;
                 ws.flags |= add;
                 ws.w = ws.w * w;
-                ws.w2 = ws.w2 * (((Struct_140c436b0_i*)(((char**)node->unk60)[i]))->unk44 * w);
+                ws.w2 = ws.w2 * (((Struct_140c436b0_i*)(((char**)node->children)[i]))->worldFromModelWeight * w);
                 if (sub_140c436b0(ctx, flags, visitor, (Struct_140c436b0_node*)child, &ws, visited) || result) result = true;
             }
         }
-        if (flags->unk0B) ((char*)node)[0x9c] = 1;
+        if (flags->shouldMarkBlenders) ((char*)node)[0x9c] = 1;
         return result;
     }
     if (GetGlobal_dfb20() == cls) {  // state machine
@@ -372,14 +372,14 @@ dispatch:
         goto generic_child;
     }
     if (GetGlobal_afd50() == cls) {
-        if (flags->unk04) {
+        if (flags->shouldVisitLeaves) {
             ((NotifyFn)Vf(visitor, 0x10))(visitor, (char*)ctx, (char*)node, weight);
-            if (node->unk50)
-                result = ((VisitTimedFn)Vf(visitor, 0x28))(visitor, (char*)ctx, flags->unk00, node->unk50, weight);
+            if (node->childGenerator)
+                result = ((VisitTimedFn)Vf(visitor, 0x28))(visitor, (char*)ctx, flags->deltaTime, node->childGenerator, weight);
         }
         return result;
     }
-    if (flags->unk05 && GetHkbStateMachineClass() == cls) {
+    if (flags->isEventCollectEnabled && GetHkbStateMachineClass() == cls) {
         ScrapArr arr;
         Functor f;
         f.vtbl = vtbl_1417efb40;
@@ -388,18 +388,18 @@ dispatch:
         f.vtbl = vtbl_1417e1408;
         if (((CollectFn)Vf(visitor, 0x30))(visitor, (char*)ctx, (char*)node, weight, &arr)) {
             int idx;
-            if (weight->flags == 0 || flags->unk09)
+            if (weight->flags == 0 || flags->usesCurrentState)
                 idx = node->index;
             else
                 idx = hkbStateMachine_getStartStateId((char*)node, ctx, 0);
             int s = hkbStateMachine_getStateIndex((char*)node, idx, 0);
             char* target;
-            if (s < 0 || s >= node->unk98)
+            if (s < 0 || s >= node->stateCount)
                 target = 0;
             else
-                target = ((Struct_140c436b0_s*)(((char**)node->unk90)[s]))->unk58;
+                target = ((Struct_140c436b0_s*)(((char**)node->states)[s]))->generator;
             for (unsigned i = 0; i < arr.size; ++i) {
-                if (flags->unk06 && arr.data[i].node) {
+                if (flags->isReferenceFollowed && arr.data[i].node) {
                     char* saved = (char*)ctx->behavior;
                     if (arr.data[i].behavior) *(char**)&ctx->behavior = arr.data[i].behavior;
                     Weight ws = *weight;
@@ -415,21 +415,21 @@ dispatch:
         goto tail_after_scrap;
     }
     if (GetGlobal_afc30() == cls) {
-        char* child = Lookup((char*)ctx, node->unk50);
+        char* child = Lookup((char*)ctx, node->childGenerator);
         if (child) result = sub_140c436b0(ctx, flags, visitor, (Struct_140c436b0_node*)child, weight, visited);
         Weight ws = *weight;
         ws.w2 = 0.0f;
-        for (int i = 0; i < *(int*)&node->unk60; ++i) {
+        for (int i = 0; i < *(int*)&node->children; ++i) {
             Struct_140c436b0_p* p = (Struct_140c436b0_p*)((char**)node->unk58)[i];
             if (p) {
-                char* c = Lookup((char*)ctx, p->unk30);
+                char* c = Lookup((char*)ctx, p->generator);
                 if (c && (sub_140c436b0(ctx, flags, visitor, (Struct_140c436b0_node*)c, &ws, visited) || result)) result = true;
             }
         }
         return result;
     }
     if (weight->flags && (GetGlobal_dda60() == cls || (flags->unk0A && GetGlobal_dd930() == cls))) {
-        int mode = flags->unk08 ? 0 : 2;
+        int mode = flags->includesAllChildren ? 0 : 2;
         int n = ChildCount((char*)node, mode);
         LocalArr arr(n);
         ChildArgs args;
@@ -442,9 +442,9 @@ dispatch:
         }
         return result;
     }
-    if (flags->unk08) {
+    if (flags->includesAllChildren) {
         if (((bool (*)(char*))Vf(node, 0xa8))((char*)node)) {
-            if (flags->unk08 && weight->flags && GetGlobal_dd9f0() == cls) {
+            if (flags->includesAllChildren && weight->flags && GetGlobal_dd9f0() == cls) {
                 char* ref = node->ref;
                 if (ref) result = sub_140c436b0(ctx, flags, visitor, (Struct_140c436b0_node*)ref, weight, visited);
                 goto generic_child;
@@ -477,10 +477,10 @@ tail:
 
 generic_child:
     if (weight->flags) {
-        char* child = (char*)GetActiveChild(ctx, (char*)node, cls, flags->unk09);
+        char* child = (char*)GetActiveChild(ctx, (char*)node, cls, flags->usesCurrentState);
         if (child && (sub_140c436b0(ctx, flags, visitor, (Struct_140c436b0_node*)child, weight, visited) || result)) result = true;
     } else {
-        int mode = flags->unk08 ? 1 : 3;
+        int mode = flags->includesAllChildren ? 1 : 3;
         int n = ChildCount((char*)node, mode);
         LocalArr arr(n);
         ChildArgs args;
@@ -498,12 +498,12 @@ generic_child:
         } else {
             // transition between two states: blend weights by the transition progress
             float one = kFloat_1_copy10;
-            float dur = node->unk84 + *(float*)&node->index;
+            float dur = node->timeInTransition + *(float*)&node->index;
             float t;
             if (dur == 0.0f) {
                 t = 0.0f;
             } else {
-                t = (node->unk84 + flags->unk00) / dur;
+                t = (node->timeInTransition + flags->deltaTime) / dur;
                 t = t > 0.0f ? t : 0.0f;
                 t = t < one ? t : one;
             }

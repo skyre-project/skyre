@@ -16,7 +16,7 @@ namespace {
 // Struct_1404ff050_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ff050_b_2 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char goalLocation[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_b_2) == 0x60, "Struct_1404ff050_b_2 layout");
 }
@@ -24,10 +24,10 @@ static_assert(sizeof(Struct_1404ff050_b_2) == 0x60, "Struct_1404ff050_b_2 layout
 namespace {
 // Struct_1404ff050_sa: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ff050_sa {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char count[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_sa) == 0x80, "Struct_1404ff050_sa layout");
 }
@@ -36,11 +36,11 @@ namespace {
 // Struct_1404ff050_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ff050_target {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x2D];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
+    float angleX;                        // 48  src: GUESS (medium)
+    float angleY;                        // 4C  src: GUESS (medium)
+    float angleZ;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_target) == 0x54, "Struct_1404ff050_target layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_1404ff050_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ff050_actor {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_actor) == 0x100, "Struct_1404ff050_actor layout");
 }
@@ -58,20 +58,20 @@ namespace {
 // Struct_1404ff050_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ff050_b {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float startX;                        // 10  src: GUESS (medium)
+    float startY;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x30];
-    float unk48;  // 48
+    float heading;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x8];
     unsigned int unk54;  // 54
     unsigned char _pad_58[0x40];
     char* unk98;  // 98
     unsigned char _pad_A0[0x8C];
-    float unk12C;                       // 12C
-    float unk130;                       // 130
-    float unk134;                       // 134
+    float destX;                       // 12C  src: GUESS (medium)
+    float destY;                       // 130  src: GUESS (medium)
+    float destZ;                       // 134  src: GUESS (medium)
     int unk138;                         // 138
-    float unk13C;                       // 13C
+    float fitRadius;                       // 13C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_b) == 0x140, "Struct_1404ff050_b layout");
 }
@@ -80,12 +80,12 @@ namespace {
 // Struct_1404ff050_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ff050_s {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float heading;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x8];
     unsigned int unk54;                 // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
+    float goalX;                        // 58  src: GUESS (medium)
+    float goalY;                        // 5C  src: GUESS (medium)
+    float goalZ;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_s) == 0x64, "Struct_1404ff050_s layout");
 }
@@ -94,9 +94,9 @@ namespace {
 // Struct_1404ff050_pa: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ff050_pa {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_pa) == 0x18, "Struct_1404ff050_pa layout");
 }
@@ -114,7 +114,7 @@ struct Opaque_1404ff050_mount;
 namespace {
 // Struct_1404ff050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ff050_self {
-    Struct_1404ff050_b2* unk00;  // 00
+    Struct_1404ff050_b2* request;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_self) == 0x8, "Struct_1404ff050_self layout");
 }
@@ -122,11 +122,11 @@ static_assert(sizeof(Struct_1404ff050_self) == 0x8, "Struct_1404ff050_self layou
 namespace {
 // Struct_1404ff050_hk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ff050_hk {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long unk18;  // 18
+    long refCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_hk) == 0x20, "Struct_1404ff050_hk layout");
 }
@@ -135,23 +135,23 @@ namespace {
 // Struct_1404ff050_b2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ff050_b2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
+    unsigned char startLocation[0x38];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char goal[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float goalX;                        // 58  src: GUESS (medium)
+    float goalY;                        // 5C  src: GUESS (medium)
+    float goalZ;                        // 60  src: GUESS (medium)
     unsigned char _pad_64[0x5C];
-    float unkC0;  // C0
+    float radius;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x3C];
-    unsigned char unk100[0x8];          // 100  src: SHAPE (embedded object: address only)
-    char* unk108;                       // 108
+    unsigned char actorHandle[0x8];          // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* flightAction;                       // 108  src: GUESS (low)
     float unk110;                       // 110
     unsigned char _pad_114[0x18];
-    float unk12C;                       // 12C
-    float unk130;                       // 130
-    float unk134;                       // 134
+    float destX;                       // 12C  src: GUESS (medium)
+    float destY;                       // 130  src: GUESS (medium)
+    float destZ;                       // 134  src: GUESS (medium)
     unsigned char _pad_138[0x4];
-    float unk13C;  // 13C
+    float fitRadius;  // 13C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_b2) == 0x140, "Struct_1404ff050_b2 layout");
 }
@@ -159,10 +159,10 @@ static_assert(sizeof(Struct_1404ff050_b2) == 0x140, "Struct_1404ff050_b2 layout"
 namespace {
 // Struct_1404ff050_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ff050_e {
-    void* unk00;                        // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    void* flightAction;                        // 00  src: GUESS (low)
+    float offsetX;                        // 08  src: GUESS (medium)
+    float offsetY;                        // 0C  src: GUESS (medium)
+    float offsetZ;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x14];
     float unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -295,36 +295,36 @@ __forceinline void PushSmallPoint(char* path, void* loc) {
 extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** path) {
     bool result = false;
     Struct_1404ff050_target* target = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&self->unk00->unk100, (char**)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&self->request->actorHandle, (char**)&target);
     unsigned handle = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
     if (target) {
-        Struct_1404ff050_actor* actor = (Struct_1404ff050_actor*)(target->unk1A == 0x3e ? (char*)target : nullptr);
-        if (actor && actor->unkF8) {
+        Struct_1404ff050_actor* actor = (Struct_1404ff050_actor*)(target->formType == 0x3e ? (char*)target : nullptr);
+        if (actor && actor->currentProcess) {
             unsigned tmp;
-            handle = *AIProcess_GetOccupiedFurniture(actor->unkF8, &tmp);
+            handle = *AIProcess_GetOccupiedFurniture(actor->currentProcess, &tmp);
         }
     }
     Opaque_1404ff050_mount* mount = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer(&handle, (char**)&mount);
     int mode = 3;
     if (target) {
-        Struct_1404ff050_actor* actor = (Struct_1404ff050_actor*)(target->unk1A == 0x3e ? (char*)target : nullptr);
-        if (actor && actor->unkF8) mode = Actor_GetProcessLevel_af250((char*)actor);
+        Struct_1404ff050_actor* actor = (Struct_1404ff050_actor*)(target->formType == 0x3e ? (char*)target : nullptr);
+        if (actor && actor->currentProcess) mode = Actor_GetProcessLevel_af250((char*)actor);
     }
     float rot[3];
     *(unsigned long long*)rot = 0;
     *(unsigned*)(rot + 2) = 0;
     if (target) {
-        char* actor = target->unk1A == 0x3e ? (char*)target : nullptr;
+        char* actor = target->formType == 0x3e ? (char*)target : nullptr;
         if (actor) {
             IMovementState_GetDirectionAngles(actor + 0xc0, rot);
         } else {
-            rot[0] = target->unk48;
-            rot[1] = target->unk4C;
-            rot[2] = target->unk50;
+            rot[0] = target->angleX;
+            rot[1] = target->angleY;
+            rot[2] = target->angleZ;
         }
     }
-    float radius = self->unk00->unkC0;
+    float radius = self->request->radius;
     ScrapArray cands;
     cands.allocator = nullptr;
     cands.data = nullptr;
@@ -339,47 +339,47 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
     }
     PathBuilderFlight_CollectActionInfo(0x57, (char**)&target, &cands, (long long)mount);
     LocInfo dest;
-    BSPathingLocation_ctor_b6600(&dest, &self->unk00->unk58);
+    BSPathingLocation_ctor_b6600(&dest, &self->request->goalX);
     bool go = true;
-    if (Abs(self->unk00->unk13C) > 0.0001f) {
+    if (Abs(self->request->fitRadius) > 0.0001f) {
         alignas(16) char q[0x260];
         NavMeshSearchFitSphere_ctor(q);
-        Struct_1404ff050_b* b = (Struct_1404ff050_b*)self->unk00;
+        Struct_1404ff050_b* b = (Struct_1404ff050_b*)self->request;
         Struct_1404ff050_hk* hk = (Struct_1404ff050_hk*)b->unk98;
         if (hk) {
-            _InterlockedIncrement(&hk->unk18);
-            b = (Struct_1404ff050_b*)self->unk00;
+            _InterlockedIncrement(&hk->refCount);
+            b = (Struct_1404ff050_b*)self->request;
         }
-        bool ok = NavMeshSearchFitSphere_FindClosestLocationForSphere(q, ((Struct_1404ff050_b_2*)b)->unk58, b->unk13C, radius, &dest, hk, false,
+        bool ok = NavMeshSearchFitSphere_FindClosestLocationForSphere(q, ((Struct_1404ff050_b_2*)b)->goalLocation, b->fitRadius, radius, &dest, hk, false,
                                                                       b->unk138 == 3);
         if (ok) {
-            Struct_1404ff050_s* s = (Struct_1404ff050_s*)self->unk00;
+            Struct_1404ff050_s* s = (Struct_1404ff050_s*)self->request;
             if (((char*)s)[0x140]) {
                 float v[3];
-                v[0] = s->unk58 - ((float*)&dest)[0];
-                v[1] = s->unk5C - ((float*)&dest)[1];
-                v[2] = s->unk60 - ((float*)&dest)[2];
+                v[0] = s->goalX - ((float*)&dest)[0];
+                v[1] = s->goalY - ((float*)&dest)[1];
+                v[2] = s->goalZ - ((float*)&dest)[2];
                 float a = MovementUtils_ComputeHeadingFromVector(v);
                 ((char*)s)[0x83] = ((unsigned char)((char*)s)[0x83] & 0xf7) | 4;
-                s->unk48 = a;
+                s->heading = a;
                 s->unk54 = 0;
             }
         }
-        if (hk && _InterlockedExchangeAdd(&hk->unk18, -1) == 1) {
+        if (hk && _InterlockedExchangeAdd(&hk->refCount, -1) == 1) {
             // inlined destructor of the shared array object (refcount +0x18, size 0x20)
             unsigned* sizeField;
-            Opaque_1404ff050_data* data = (Opaque_1404ff050_data*)hk->unk00;
+            Opaque_1404ff050_data* data = (Opaque_1404ff050_data*)hk->entries;
             if (data) {
                 BSTArrayHeapAllocator_Deallocate(hk);
-                sizeField = &hk->unk10;
+                sizeField = &hk->count;
                 *sizeField = 0;
-                data = (Opaque_1404ff050_data*)hk->unk00;
+                data = (Opaque_1404ff050_data*)hk->entries;
             } else {
-                sizeField = &hk->unk10;
+                sizeField = &hk->count;
             }
             if (data) {
                 BSTArrayHeapAllocator_Deallocate(hk);
-                hk->unk10 = 0;
+                hk->count = 0;
             }
             BSTArrayBase_dtor_e0ca0(sizeField);
             BSTArrayHeapAllocator_dtor(hk);
@@ -389,13 +389,13 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
         go = ok;
     }
     if (go) {
-        Struct_1404ff050_b* b = (Struct_1404ff050_b*)self->unk00;
-        b->unk12C = ((float*)&dest)[0];
-        b->unk130 = ((float*)&dest)[1];
-        b->unk134 = ((float*)&dest)[2];
+        Struct_1404ff050_b* b = (Struct_1404ff050_b*)self->request;
+        b->destX = ((float*)&dest)[0];
+        b->destY = ((float*)&dest)[1];
+        b->destZ = ((float*)&dest)[2];
         if (((unsigned char)((char*)b)[0x83] & 0xc) != 4) {
-            float dy = ((float*)&dest)[1] - b->unk14;
-            float dx = ((float*)&dest)[0] - b->unk10;
+            float dy = ((float*)&dest)[1] - b->startY;
+            float dx = ((float*)&dest)[0] - b->startX;
             float len = Sqrt(dx * dx + dy * dy);
             float v[3];
             v[2] = 0.0f;
@@ -408,24 +408,24 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
             }
             float a = MovementUtils_ComputeHeadingFromVector(v);
             ((char*)b)[0x83] = ((unsigned char)((char*)b)[0x83] & 0xf7) | 4;
-            b->unk48 = a;
+            b->heading = a;
             b->unk54 = 0;
         }
         unsigned i = 0;
         while (i < cands.size) {
-            float ang = BSPathingGoal_GetZAngle((char*)&self->unk00->unk48, (char*)&self->unk00->unk58);
+            float ang = BSPathingGoal_GetZAngle((char*)&self->request->goal, (char*)&self->request->goalX);
             __m128 sc = sincosf_a8050(ang);
             float sn = _mm_cvtss_f32(sc);
             float cs = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
             Struct_1404ff050_e* e = (Struct_1404ff050_e*)(cands.data + (unsigned long long)i * 0x30);
-            float ey = e->unk0C, ex = e->unk08, ez = e->unk10;
+            float ey = e->offsetY, ex = e->offsetX, ez = e->offsetZ;
             float y = ey * cs - ex * sn;
             float x = ex * cs + ey * sn;
-            Struct_1404ff050_b2* requestState = self->unk00;
+            Struct_1404ff050_b2* requestState = self->request;
             float to[3];
-            to[0] = requestState->unk12C - x;
-            to[1] = requestState->unk130 - y;
-            to[2] = requestState->unk134 - ez;
+            to[0] = requestState->destX - x;
+            to[1] = requestState->destY - y;
+            to[2] = requestState->destZ - ez;
             bool ok;
             if (i < cands.size - 1) {
                 float len = Sqrt(x * x + y * y + ez * ez);
@@ -445,11 +445,11 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
                 if (az > 0.0001f) d = (radius + radius) / az;
                 char* nip = (char*)requestState;
                 BuilderAddRef((char*)requestState);
-                Struct_1404ff050_b2* c = self->unk00;
+                Struct_1404ff050_b2* c = self->request;
                 float from[3];
-                from[0] = c->unk12C - nx * d;
-                from[1] = c->unk130 - ny * d;
-                from[2] = c->unk134 - nz * d;
+                from[0] = c->destX - nx * d;
+                from[1] = c->destY - ny * d;
+                from[2] = c->destZ - nz * d;
                 ok = PathBuilderFlight_ValidateVector(&nip, to, from, radius);
                 BuilderRelease((char*)requestState);
             } else {
@@ -459,11 +459,11 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
                 if ((unsigned)mode <= 1) {
                     {
                         LocInfo tmp;
-                        char* space = BSPathingLocation_GetCell(&self->unk00->unk10);
+                        char* space = BSPathingLocation_GetCell(&self->request->startLocation);
                         void* loc = BSPathingLocation_ctor_b6810(&tmp, to, space);
-                        Struct_1404ff050_s* s = (Struct_1404ff050_s*)self->unk00;
+                        Struct_1404ff050_s* s = (Struct_1404ff050_s*)self->request;
                         char keep = ((char*)s)[0x83];
-                        BSPathingLocation_assign(&s->unk58, loc);
+                        BSPathingLocation_assign(&s->goalX, loc);
                         ((char*)s)[0x83] = keep;
                         BSPathingLocation_dtor_b6ab0(&tmp);
                     }
@@ -480,7 +480,7 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
                         fn.vtbl = vtbl_1417e1408;
                     }
                     {
-                        char* nb = (char*)self->unk00;
+                        char* nb = (char*)self->request;
                         char* nip = nb;
                         BuilderAddRef(nb);
                         PathBuilderFlight_GetFlightPositions(&nip, &pts, radius, rot);
@@ -491,26 +491,26 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
                         Functor fn;
                         fn.vtbl = vtbl_1417e16e8;
                         fn.array = pa;
-                        BSTArrayBase_SetAllocSize(&pa->unk10, &fn, pa->unk08, pts.size + 3, 0x48);
+                        BSTArrayBase_SetAllocSize(&pa->count, &fn, pa->capacity, pts.size + 3, 0x48);
                         fn.vtbl = vtbl_1417e1408;
                     }
-                    BSTArray_Add_f9830(*path, &self->unk00->unk10, (float*)NiPoint3_ZERO);
+                    BSTArray_Add_f9830(*path, &self->request->startLocation, (float*)NiPoint3_ZERO);
                     for (unsigned j = 0; j < pts.size; ++j) {
                         LocInfo pointLocation;
-                        char* space = BSPathingLocation_GetCell(&self->unk00->unk10);
+                        char* space = BSPathingLocation_GetCell(&self->request->startLocation);
                         void* loc = BSPathingLocation_ctor_b6810(&pointLocation, pts.data + (unsigned long long)j * 0xc, space);
                         PushHeapPoint((char*)*path, loc);
                         BSPathingLocation_dtor_b6ab0(&pointLocation);
                     }
-                    PushHeapPoint((char*)*path, &self->unk00->unk58);
+                    PushHeapPoint((char*)*path, &self->request->goalX);
                     if (pts.data) {
                         BSScrapArrayAllocator_Deallocate(&pts);
                         pts.size = 0;
                     }
                     BSTArrayBase_dtor_e0ca0(&pts.size);
                 }
-                Struct_1404ff050_b2* currentState = self->unk00;
-                if ((to[0] == currentState->unk58 && to[1] == currentState->unk5C && to[2] == currentState->unk60) ||
+                Struct_1404ff050_b2* currentState = self->request;
+                if ((to[0] == currentState->goalX && to[1] == currentState->goalY && to[2] == currentState->goalZ) ||
                     i == cands.size - 1) {
                     if ((unsigned)mode <= 1) {
                         char* nip = (char*)currentState;
@@ -518,18 +518,18 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** pa
                         PathBuilderFlight_PadSolution(&nip, (char**)path, radius);
                         BuilderRelease((char*)currentState);
                     }
-                    self->unk00->unk108 = (char*)e->unk00;
-                    *(float*)((char*)self->unk00 + 0x110) = e->unk28;
+                    self->request->flightAction = (char*)e->flightAction;
+                    *(float*)((char*)self->request + 0x110) = e->unk28;
                     {
                         Struct_1404ff050_sa* sa = (Struct_1404ff050_sa*)((char*)*path + 8);
                         Functor fn;
                         fn.vtbl = vtbl_1418defb8;
                         fn.array = sa;
-                        BSTArrayBase_SetAllocSize(&sa->unk78, &fn, sa->unk00 & 0x7fffffffu, 2, 0x38);
+                        BSTArrayBase_SetAllocSize(&sa->count, &fn, sa->capacity & 0x7fffffffu, 2, 0x38);
                         fn.vtbl = vtbl_1417e1408;
                     }
-                    PushSmallPoint((char*)*path, &self->unk00->unk10);
-                    PushSmallPoint((char*)*path, &self->unk00->unk58);
+                    PushSmallPoint((char*)*path, &self->request->startLocation);
+                    PushSmallPoint((char*)*path, &self->request->goalX);
                     PathBuilderFlight_CalculateTangents((char**)path);
                     result = true;
                 } else {

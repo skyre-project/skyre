@@ -14,7 +14,7 @@ namespace {
 // Struct_140c32100_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c32100_unk18 {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* qualityInfo;  // 70  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140c32100_filter_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c32100_filter_h {
     unsigned char _pad_0[0x220];
-    unsigned char unk220[0x8];  // 220
+    unsigned char shapeTypeFlags[0x8];  // 220  src: GUESS (low)
 };
 }
 
@@ -56,7 +56,7 @@ namespace {
 // Struct_140c32100_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c32100_unk00 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
@@ -64,7 +64,7 @@ namespace {
 // Struct_140c32100_a1_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c32100_a1_b {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80
+    unsigned char linearTimInfo[0x8];  // 80  src: GUESS (medium)
 };
 }
 
@@ -72,14 +72,14 @@ namespace {
 // Struct_140c32100_x70: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c32100_x70 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int isContinuousEnabled;  // 10  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c32100_list2_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c32100_list2_el {
-    unsigned int unk00;                 // 00
+    unsigned int minX;                 // 00  src: GUESS (low)
     unsigned char _pad_4[0x1C];         // 04
 };
 }
@@ -98,8 +98,8 @@ namespace {
 // Struct_140c32100_firstColl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c32100_firstColl {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* transform;                        // 10  src: GUESS (medium)
+    void* parent;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c32100_firstColl) == 0x20, "Struct_140c32100_firstColl layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_140c32100_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c32100_p {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c32100_p) == 0x20, "Struct_140c32100_p layout");
 }
@@ -117,7 +117,7 @@ namespace {
 // Struct_140c32100_pA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c32100_pA {
     unsigned char _pad_0[0xA0];
-    float unkA0;  // A0
+    float objectRadius;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c32100_pA) == 0xA4, "Struct_140c32100_pA layout");
 }
@@ -126,7 +126,7 @@ namespace {
 // Struct_140c32100_pB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c32100_pB {
     unsigned char _pad_0[0xA0];
-    float unkA0;  // A0
+    float objectRadius;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c32100_pB) == 0xA4, "Struct_140c32100_pB layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_140c32100_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c32100_root {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* motion;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c32100_root) == 0x18, "Struct_140c32100_root layout");
 }
@@ -143,9 +143,9 @@ static_assert(sizeof(Struct_140c32100_root) == 0x18, "Struct_140c32100_root layo
 namespace {
 // Struct_140c32100_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c32100_a1 {
-    Struct_140c32100_firstColl* unk00;  // 00
-    Struct_140c32100_firstColl* unk08;  // 08
-    void* unk10;                        // 10
+    Struct_140c32100_firstColl* bodyA;  // 00  src: GUESS (medium)
+    Struct_140c32100_firstColl* bodyB;  // 08  src: GUESS (medium)
+    void* queryBox;                        // 10  src: GUESS (low)
     void* world;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c32100_a1) == 0x20, "Struct_140c32100_a1 layout");
@@ -279,15 +279,15 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
     timerBeginTwo(str_LtCollColl3, str_StInit);
 
     uint8_t* world = (uint8_t*)collPair->world;
-    Struct_140c32100* collA = (Struct_140c32100*)collPair->unk00;
-    Struct_140c32100* collB = (Struct_140c32100*)collPair->unk08;
+    Struct_140c32100* collA = (Struct_140c32100*)collPair->bodyA;
+    Struct_140c32100* collB = (Struct_140c32100*)collPair->bodyB;
     uint8_t* filter = *(uint8_t**)world;
 
-    int idxA = *(int32_t*)&((Struct_140c32100_unk00*)collA->unk00)->unk18;
-    bool flagA = ((((uint32_t*)((Struct_140c32100_filter_h*)filter)->unk220)[(int64_t)idxA] >> 8) & 1) == 0;
+    int idxA = *(int32_t*)&((Struct_140c32100_unk00*)collA->unk00)->shapeType;
+    bool flagA = ((((uint32_t*)((Struct_140c32100_filter_h*)filter)->shapeTypeFlags)[(int64_t)idxA] >> 8) & 1) == 0;
 
-    int idxB = *(int32_t*)&((Struct_140c32100_unk00*)collB->unk00)->unk18;
-    bool flagB = ((((uint32_t*)((Struct_140c32100_filter_h*)filter)->unk220)[(int64_t)idxB] >> 8) & 1) == 0;
+    int idxB = *(int32_t*)&((Struct_140c32100_unk00*)collB->unk00)->shapeType;
+    bool flagB = ((((uint32_t*)((Struct_140c32100_filter_h*)filter)->shapeTypeFlags)[(int64_t)idxB] >> 8) & 1) == 0;
 
     bool dirFlag;
     if (flagA || flagB) {
@@ -298,7 +298,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
         dirFlag = bA;
         if (bA == bB) {
             hkpListShape* sA = (hkpListShape*)sub_140c35480(collA, &buf143);
-            hkpListShape* sB = (hkpListShape*)sub_140c35480((Struct_140c32100*)(collPair->unk08), buf154);
+            hkpListShape* sB = (hkpListShape*)sub_140c35480((Struct_140c32100*)(collPair->bodyB), buf154);
             bool isBvA = (sA != nullptr) && ((int32_t)sA->type == 9);
             bool isBvB = (sB != nullptr) && ((int32_t)sB->type == 9);
             dirFlag = isBvA;
@@ -307,9 +307,9 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
                 int diffB = sB->childInfo.size - (int)sB->numDisabledChildren;
                 dirFlag = (diffA <= diffB);
             } else if (!isBvA && !isBvB) {
-                Struct_140c32100_pA* pA = (Struct_140c32100_pA*)*(uint8_t**)&collPair->unk00->unk10;
-                Struct_140c32100_pB* pB = (Struct_140c32100_pB*)*(uint8_t**)&collPair->unk08->unk10;
-                dirFlag = !(pA->unkA0 > pB->unkA0);
+                Struct_140c32100_pA* pA = (Struct_140c32100_pA*)*(uint8_t**)&collPair->bodyA->transform;
+                Struct_140c32100_pB* pB = (Struct_140c32100_pB*)*(uint8_t**)&collPair->bodyB->transform;
+                dirFlag = !(pA->objectRadius > pB->objectRadius);
             }
             savedA3 = shapeFirst;
         }
@@ -324,7 +324,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
 
     if (flagA && flagB) {
         int n = (*(int(__fastcall**)(void*))(*(uint64_t*)shapes + 8))(shapes);
-        Struct_140c32100* cA = (Struct_140c32100*)collPair->unk00;
+        Struct_140c32100* cA = (Struct_140c32100*)collPair->bodyA;
         int cap = n;
         if (cA->unk18 == nullptr && cA->unk58 != nullptr &&
             cA->unk30 <= cA->unk40) {
@@ -342,9 +342,9 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
         } else {
             lifo->cur = next;
         }
-        count1 = hkAabbUtil_sweepOffsetAabb((Struct_140c32100*)(collPair->unk00), collPair->unk10, shapes, collPair->world, list1, cap, rawBytes);
-        secondColl = (Struct_140c32100*)collPair->unk08;
-        firstColl = collPair->unk00;
+        count1 = hkAabbUtil_sweepOffsetAabb((Struct_140c32100*)(collPair->bodyA), collPair->queryBox, shapes, collPair->world, list1, cap, rawBytes);
+        secondColl = (Struct_140c32100*)collPair->bodyB;
+        firstColl = collPair->bodyA;
         secondShape = shapeFirst;
     } else {
         timerSplit(str_StqueryTree);
@@ -352,16 +352,16 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
         void* queryShape;
         if (dirFlag) {
             hkTransform_setInverse(rot142, (uint8_t*)collPair + 0x30);
-            qCount = hkBvTreeAgent3_calcAabbAndQueryTree(collPair->unk00, collPair->unk08, rot142, (uint8_t*)collPair + 0x80, collPair->world, nullptr, hits, 0x800);
-            secondColl = (Struct_140c32100*)collPair->unk00;
-            firstColl = collPair->unk08;
+            qCount = hkBvTreeAgent3_calcAabbAndQueryTree(collPair->bodyA, collPair->bodyB, rot142, (uint8_t*)collPair + 0x80, collPair->world, nullptr, hits, 0x800);
+            secondColl = (Struct_140c32100*)collPair->bodyA;
+            firstColl = collPair->bodyB;
             queryShape = savedA3;
             secondShape = savedA2;
         } else {
-            vec141 = _mm_xor_ps(*(__m128*)&((Struct_140c32100_a1_b*)collPair)->unk80[0], kMask_SSS0);
-            qCount = hkBvTreeAgent3_calcAabbAndQueryTree(collPair->unk08, collPair->unk00, (uint8_t*)collPair + 0x30, &vec141, collPair->world, nullptr, hits, 0x800);
-            secondColl = (Struct_140c32100*)collPair->unk08;
-            firstColl = collPair->unk00;
+            vec141 = _mm_xor_ps(*(__m128*)&((Struct_140c32100_a1_b*)collPair)->linearTimInfo[0], kMask_SSS0);
+            qCount = hkBvTreeAgent3_calcAabbAndQueryTree(collPair->bodyB, collPair->bodyA, (uint8_t*)collPair + 0x30, &vec141, collPair->world, nullptr, hits, 0x800);
+            secondColl = (Struct_140c32100*)collPair->bodyB;
+            firstColl = collPair->bodyA;
             queryShape = shapes;
             secondShape = savedA3;
         }
@@ -379,13 +379,13 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
 
         timerSplit(str_StConvertHitlist);
 
-        int64_t useCcd = *(int32_t*)&((Struct_140c32100_x70*)(*(uint8_t**)&((Struct_140c32100_unk18*)collPair->world)->unk70))->unk10;
+        int64_t useCcd = *(int32_t*)&((Struct_140c32100_x70*)(*(uint8_t**)&((Struct_140c32100_unk18*)collPair->world)->qualityInfo))->isContinuousEnabled;
         if ((int32_t)useCcd != 0) {
             Struct_140c32100_root* root = (Struct_140c32100_root*)firstColl;
-            for (Struct_140c32100_p* p = (Struct_140c32100_p*)firstColl->unk18; p != nullptr; p = (Struct_140c32100_p*)p->unk18) {
+            for (Struct_140c32100_p* p = (Struct_140c32100_p*)firstColl->parent; p != nullptr; p = (Struct_140c32100_p*)p->parent) {
                 root = (Struct_140c32100_root*)p;
             }
-            hkAabbUtil_initOffsetAabbInput(root->unk10, &buf143);
+            hkAabbUtil_initOffsetAabbInput(root->motion, &buf143);
         }
 
         if (count1 > 0) {
@@ -395,7 +395,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
                 void* childShape = (*(void*(__fastcall**)(void*, uint32_t, void*))(*(uint64_t*)queryShape + 0x28))(queryShape, key, buf154);
                 float tolerance = ((hkpProcessCollisionInput*)collPair->world)->tolerance;
                 (*(void(__fastcall**)(void*, void*, float, AabbPair*))(*(uint64_t*)childShape + 0x38))(
-                    childShape, firstColl->unk10, tolerance, &aabb);
+                    childShape, firstColl->transform, tolerance, &aabb);
 
                 __m128 minv, maxv;
                 if (useCcd) {
@@ -531,17 +531,17 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
     }
 
     for (int64_t i = count1; i < (int64_t)(count1 + 4); ++i) {
-        *(uint32_t*)&((Struct_140c32100_list2_el*)list1)[i].unk00 = 0xFFFFFFFF;
+        *(uint32_t*)&((Struct_140c32100_list2_el*)list1)[i].minX = 0xFFFFFFFF;
     }
     for (int64_t i = count2; i < (int64_t)(count2 + 4); ++i) {
-        *(uint32_t*)&((Struct_140c32100_list2_el*)list2)[i].unk00 = 0xFFFFFFFF;
+        *(uint32_t*)&((Struct_140c32100_list2_el*)list2)[i].minX = 0xFFFFFFFF;
     }
 
     timerSplit(str_St1Axis);
 
     numSkipped = 0;
     int numHits;
-    if ((uint8_t*)firstColl == (uint8_t*)collPair->unk00) {
+    if ((uint8_t*)firstColl == (uint8_t*)collPair->bodyA) {
         numHits = hk1AxisSweep_collideBipartite(list1, count1, list2, count2, pairsOut, 0x7FF, &numSkipped);
     } else {
         numHits = hk1AxisSweep_collideBipartite(list2, count2, list1, count1, pairsOut, 0x7FF, &numSkipped);

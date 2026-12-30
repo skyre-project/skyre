@@ -158,7 +158,7 @@ namespace {
 // Struct_14149edc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149edc0_self {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char topFrame[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char returnValue[0x8];     // 70  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSScript::Stack::kReturnValue)
 };
 static_assert(sizeof(Struct_14149edc0_self) == 0x78, "Struct_14149edc0_self layout");
@@ -167,11 +167,11 @@ namespace {
 // Struct_14149edc0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149edc0_list {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int pagesCapacity;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* pages;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x28];
-    unsigned int unk50;  // 50
+    unsigned int pageCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14149edc0_list) == 0x58, "Struct_14149edc0_list layout");
@@ -179,12 +179,12 @@ static_assert(sizeof(Struct_14149edc0_list) == 0x58, "Struct_14149edc0_list layo
 namespace {
 // Struct_14149edc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149edc0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    unsigned long long ownerStack;           // 00  src: GUESS (medium)
+    unsigned long long previousFrame;           // 08  src: GUESS (medium)
+    void* function;                        // 10  src: GUESS (medium)
+    unsigned long long objectType;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x18];
-    unsigned int unk38;  // 38
+    unsigned int variableCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14149edc0_node) == 0x40, "Struct_14149edc0_node layout");
@@ -436,12 +436,12 @@ namespace {
 // Struct_14149fc70_frame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149fc70_frame {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    unsigned long long previousFrame;           // 08  src: GUESS (medium)
+    void* function;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int instructionPointer;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x14];
-    unsigned int unk38;  // 38
+    unsigned int variableCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14149fc70_frame) == 0x40, "Struct_14149fc70_frame layout");
@@ -451,7 +451,7 @@ namespace {
 struct Struct_14149fc70_frameObj {
     long unk00;  // 00
     unsigned char _pad_4[0x44];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char instructions[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149fc70_frameObj) == 0x50, "Struct_14149fc70_frameObj layout");
 }
@@ -834,48 +834,48 @@ void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterfac
     SKD_FN(14149edc0);
     Struct_14149edc0_self* self /* src: GUESS (medium) */ = (Struct_14149edc0_self*)this;
     BSScript_Variable_PreSave(&self->returnValue, akSaveLoadInterface);
-    Struct_14149edc0_node* node = (Struct_14149edc0_node*)*(uintptr_t*)&self->unk60;  // src: GUESS (medium) list head at +0x60
+    Struct_14149edc0_node* node = (Struct_14149edc0_node*)*(uintptr_t*)&self->topFrame;  // src: GUESS (medium) list head at +0x60
     if (!node)
         return;
 
     uintptr_t entry = (uintptr_t)node;  // src: GUESS (medium) copy of current node, used before advancing
     do {
         Struct_1414aafe0* out = (Struct_1414aafe0*)(((void*** (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface));  // src: GUESS (medium) output buffer from ctx vtbl; class: GUESS (confidence: medium) (read, not recorded)
-        BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)((uintptr_t)node->unk18 + 8));
+        BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)((uintptr_t)node->objectType + 8));
 
-        void* obj10 = node->unk10;  // src: GUESS (medium) child object
+        void* obj10 = node->function;  // src: GUESS (medium) child object
         void* const* typeName = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x10))(obj10);
         BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)typeName);
 
-        obj10 = node->unk10;
+        obj10 = node->function;
         void* const* objectName = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x08))(obj10);
         BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)objectName);
 
-        obj10 = node->unk10;
+        obj10 = node->function;
         if (!(*(uint8_t(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x48))(obj10)) {
-            obj10 = node->unk10;
+            obj10 = node->function;
             void* const* stateName = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x18))(obj10);
             BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)stateName);
         }
 
         {
             LocalObj local;  // src: GUESS (low) scratch object
-            if (BSScript_BuildUnlinkedFunction(&node->unk10, &node->unk18, akVM, &local))
+            if (BSScript_BuildUnlinkedFunction(&node->function, &node->objectType, akVM, &local))
                 BSScript_UnlinkedTypes_Function_AddToStringTable(&local, out);
 
             BSScript_Variable_PreSave((int*)(entry + 0x28), akSaveLoadInterface);
 
-            Struct_14149edc0_list* hdr = (Struct_14149edc0_list*)node->unk00;  // src: GUESS (medium) segmented buffer header
+            Struct_14149edc0_list* hdr = (Struct_14149edc0_list*)node->ownerStack;  // src: GUESS (medium) segmented buffer header
             uint32_t segIdx = 0;  // src: GUESS (low) segment index
             bool found = false;  // src: GUESS (medium) span-containment flag
-            uint32_t segCount = hdr->unk50;  // src: GUESS (medium) segment count
+            uint32_t segCount = hdr->pageCount;  // src: GUESS (medium) segment count
             if (segCount) {
                 do {
                     if (found)
                         break;
-                    uintptr_t spans = (uintptr_t)&hdr->unk20;  // src: GUESS (low) span table base
-                    if (hdr->unk18 >= 0)
-                        spans = (uintptr_t)hdr->unk20;
+                    uintptr_t spans = (uintptr_t)&hdr->pages;  // src: GUESS (low) span table base
+                    if (hdr->pagesCapacity >= 0)
+                        spans = (uintptr_t)hdr->pages;
                     uint32_t* seg = *(uint32_t**)(spans + 0x10ULL * segIdx);  // src: GUESS (low) segment record
                     found = (uintptr_t)node >= (uintptr_t)(seg + 1) && (uintptr_t)node < (uintptr_t)seg + *seg + 4;
                     uint32_t nextIdx = segIdx + 1;  // src: GUESS (low) next segment index
@@ -885,16 +885,16 @@ void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterfac
                 } while (segIdx < segCount);
             }
 
-            for (uint32_t i = 0; i < node->unk38; ++i) {  // src: GUESS (medium) loop over entries at +0x38
-                Struct_14149edc0_list* list = (Struct_14149edc0_list*)node->unk00;  // src: GUESS (medium) segmented buffer
+            for (uint32_t i = 0; i < node->variableCount; ++i) {  // src: GUESS (medium) loop over entries at +0x38
+                Struct_14149edc0_list* list = (Struct_14149edc0_list*)node->ownerStack;  // src: GUESS (medium) segmented buffer
                 uint32_t spanIdx = segIdx;  // src: GUESS (low) span index
-                uint32_t spanCount = list->unk50;  // src: GUESS (medium) span count
+                uint32_t spanCount = list->pageCount;  // src: GUESS (medium) span count
                 if (segIdx >= spanCount)
                     goto find_seg;
                 {
-                    uintptr_t base = (uintptr_t)&list->unk20;  // src: GUESS (low) span table base
-                    if (list->unk18 >= 0)
-                        base = (uintptr_t)list->unk20;
+                    uintptr_t base = (uintptr_t)&list->pages;  // src: GUESS (low) span table base
+                    if (list->pagesCapacity >= 0)
+                        base = (uintptr_t)list->pages;
                     uint32_t* seg = *(uint32_t**)(base + 0x10ULL * segIdx);  // src: GUESS (low) segment record
                     if ((uintptr_t)node < (uintptr_t)(seg + 1) || (uintptr_t)node >= (uintptr_t)seg + *seg + 4) {
                     find_seg:
@@ -904,9 +904,9 @@ void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterfac
                             do {
                                 if (hit)
                                     break;
-                                uintptr_t spans = (uintptr_t)&list->unk20;  // src: GUESS (low) span table base
-                                if (list->unk18 >= 0)
-                                    spans = (uintptr_t)list->unk20;
+                                uintptr_t spans = (uintptr_t)&list->pages;  // src: GUESS (low) span table base
+                                if (list->pagesCapacity >= 0)
+                                    spans = (uintptr_t)list->pages;
                                 uint32_t* seg2 = *(uint32_t**)(spans + 0x10ULL * spanIdx);  // src: GUESS (low) segment record
                                 hit = (uintptr_t)node >= (uintptr_t)(seg2 + 1) && (uintptr_t)node < (uintptr_t)seg2 + *seg2 + 4;
                                 uint32_t nextIdx = spanIdx + 1;  // src: GUESS (low) next span index
@@ -918,8 +918,8 @@ void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterfac
                     }
                 }
 
-                int32_t mode = list->unk18;  // src: GUESS (low) inline/indirect flag
-                uintptr_t* spanTab = (uintptr_t*)&list->unk20;  // src: GUESS (low) span table
+                int32_t mode = list->pagesCapacity;  // src: GUESS (low) inline/indirect flag
+                uintptr_t* spanTab = (uintptr_t*)&list->pages;  // src: GUESS (low) span table
                 uintptr_t spanBase = (uintptr_t)spanTab;  // src: GUESS (low) span base pointer
                 if (mode >= 0)
                     spanBase = *spanTab;
@@ -927,28 +927,28 @@ void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterfac
                 while (true) {
                     uintptr_t* spanSource = spanTab;  // src: GUESS (low) span table alias
                     if (mode >= 0)
-                        spanSource = (uintptr_t*)list->unk20;
+                        spanSource = (uintptr_t*)list->pages;
                     if ((uintptr_t)off + 0x10 <= *(uint32_t*)spanSource[2 * spanIdx])
                         break;
                     uintptr_t* spanStart = spanTab;  // src: GUESS (low) span table alias
                     if (mode >= 0)
-                        spanStart = (uintptr_t*)list->unk20;
+                        spanStart = (uintptr_t*)list->pages;
                     uint32_t startVal = *(uint32_t*)spanStart[2 * spanIdx];  // src: GUESS (low) span start
                     uintptr_t* spanEnd = spanTab;  // src: GUESS (low) span table alias
                     if (mode >= 0)
-                        spanEnd = (uintptr_t*)list->unk20;
+                        spanEnd = (uintptr_t*)list->pages;
                     off += (uint32_t)spanEnd[2 * spanIdx + 1] - startVal;
                     ++spanIdx;
                     if (mode >= 0)
-                        spanTab = (uintptr_t*)&list->unk20;
+                        spanTab = (uintptr_t*)&list->pages;
                 }
                 if (mode >= 0)
-                    spanTab = (uintptr_t*)list->unk20;
+                    spanTab = (uintptr_t*)list->pages;
                 BSScript_Variable_PreSave((int*)(spanTab[2 * spanIdx] + (uintptr_t)off + 4), akSaveLoadInterface);
             }
         }
 
-        entry = node->unk08;  // src: GUESS (medium) next node
+        entry = node->previousFrame;  // src: GUESS (medium) next node
         node = (Struct_14149edc0_node*)entry;
     } while (entry);
 }
@@ -1284,7 +1284,7 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
     int line;  // src: GUESS (medium)
 
     while (frame) {
-        volatile long* nextObj = *(volatile long**)&((Struct_14149fc70_frame*)frame)->unk10;  // src: GUESS (medium)
+        volatile long* nextObj = *(volatile long**)&((Struct_14149fc70_frame*)frame)->function;  // src: GUESS (medium)
         if (nextObj != &frameObj->unk00) {
             volatile long* prevObj = &frameObj->unk00;  // src: GUESS (medium)
             frameObj = (Struct_14149fc70_frameObj*)nextObj;
@@ -1307,12 +1307,12 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
         }
         out->RecordError(Buffer, 0);
 
-        unsigned int ip = ((Struct_14149fc70_frame*)frame)->unk20;  // src: GUESS (medium)
+        unsigned int ip = ((Struct_14149fc70_frame*)frame)->instructionPointer;  // src: GUESS (medium)
         crt_sprintf_s_18990(Buffer, 0x400, "\t\t\tIP: %d", ip);
 
         if (!(*(unsigned char (**)(volatile long*))(*(char**)frameObj + 0x40))(&frameObj->unk00) &&
             !(*(unsigned char (**)(volatile long*))(*(char**)frameObj + 0x50))(&frameObj->unk00)) {
-            int instrIdx = BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset((char*)&frameObj->unk48, ip);  // src: GUESS (medium)
+            int instrIdx = BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset((char*)&frameObj->instructions, ip);  // src: GUESS (medium)
             u64 bufLen = ~0ULL;  // src: GUESS (medium)
             do {
                 ++bufLen;
@@ -1331,7 +1331,7 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
 
         out->RecordError(Buffer, 0);
 
-        unsigned int varCount = ((Struct_14149fc70_frame*)frame)->unk38;  // src: GUESS (medium)
+        unsigned int varCount = ((Struct_14149fc70_frame*)frame)->variableCount;  // src: GUESS (medium)
         unsigned int rangeStart = 0;  // src: GUESS (medium)
         bool rangeHit = false;  // src: GUESS (medium)
         unsigned int rangeCount = self->unk50;  // src: GUESS (medium)
@@ -1439,7 +1439,7 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
         }
 
         frameIdx = ++frameCount;
-        frame = ((Struct_14149fc70_frame*)frame)->unk08;
+        frame = ((Struct_14149fc70_frame*)frame)->previousFrame;
     }
 }
 

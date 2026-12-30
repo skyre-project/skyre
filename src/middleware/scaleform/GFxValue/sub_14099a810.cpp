@@ -9,7 +9,7 @@ namespace {
 // Struct_14099a810_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14099a810_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handleBits;  // 08  src: GUESS (low)
 };
 }
 
@@ -34,9 +34,9 @@ struct Struct_Container_data_el_3 {
 namespace {
 // Struct_14099a810_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099a810_elem {
-    void* unk00;  // 00
+    void* markerData;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14099a810_elem) == 0x18, "Struct_14099a810_elem layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_14099a810_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099a810_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char smartPointer[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14099a810_entry) == 0x10, "Struct_14099a810_entry layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_14099a810_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099a810_result {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char targets[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099a810_result) == 0x18, "Struct_14099a810_result layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_14099a810_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099a810_a1 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int targetCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099a810_a1) == 0x1C, "Struct_14099a810_a1 layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_14099a810_arr0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099a810_arr0 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099a810_arr0) == 0x14, "Struct_14099a810_arr0 layout");
 }
@@ -91,8 +91,8 @@ static_assert(sizeof(Struct_14099a810_arr0) == 0x14, "Struct_14099a810_arr0 layo
 namespace {
 // Struct_14099a810_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14099a810_a2 {
-    Struct_14099a810_arr0* unk00;       // 00
-    void* unk08;                        // 08
+    Struct_14099a810_arr0* activeTargets;       // 00  src: GUESS (low)
+    void* markerList;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
     int map;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -105,9 +105,9 @@ static_assert(sizeof(Struct_14099a810_a2) == 0x30, "Struct_14099a810_a2 layout")
 namespace {
 // Struct_14099a810_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14099a810_v19 {
-    Struct_14099a810_unk00_el* unk00;  // 00
+    Struct_14099a810_unk00_el* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14099a810_v19) == 0x18, "Struct_14099a810_v19 layout");
@@ -155,12 +155,12 @@ struct AllocFunctor {
 extern "C" __int64 sub_14099a810(Struct_14099a810_a1* targetList /* src: GUESS (medium) */, Struct_14099a810_a2* ctx /* src: GUESS (medium) */) {
     Struct_14099a810_result* result = (Struct_14099a810_result*)targetList;
     unsigned int i = 0;
-    if (targetList->unk18 > 0) {
+    if (targetList->targetCount > 0) {
         do {
-            TESQuestTarget* questTarget = (TESQuestTarget*)((char**)(*(uintptr_t*)&result->unk10))[i];
-            Struct_14099a810_arr0* arr0 = ctx->unk00;
+            TESQuestTarget* questTarget = (TESQuestTarget*)((char**)(*(uintptr_t*)&result->targets))[i];
+            Struct_14099a810_arr0* arr0 = ctx->activeTargets;
             unsigned int idx = 0xFFFFFFFF;
-            unsigned int count0 = arr0->unk10;
+            unsigned int count0 = arr0->count;
             unsigned int j = 0;
             if (count0 != 0) {
                 do {
@@ -182,7 +182,7 @@ extern "C" __int64 sub_14099a810(Struct_14099a810_a1* targetList /* src: GUESS (
                     int map = ctx->map;
                     unsigned int tempOut;
                     unsigned int* targetRef = TESQuestTarget_GetTargetRef((char*)questTarget, &tempOut, 1, ctx->unk10);
-                    __int64 destRef = (long long)ctx->unk08;
+                    __int64 destRef = (long long)ctx->markerList;
                     int targetHandle = *targetRef;
                     int visibleHandle;
                     Map_GetVisibleTarget(&visibleHandle, &targetHandle, pathField, map, 1);
@@ -194,15 +194,15 @@ extern "C" __int64 sub_14099a810(Struct_14099a810_a1* targetList /* src: GUESS (
 
                     if ((flags & 0x4000000) != 0 &&
                         (flags & 0x3F00000) == (handle & 0x3F00000) &&
-                        (((Struct_14099a810_unk08*)(*(uintptr_t*)entry->unk08))->unk08 >> 11) == index &&
+                        (((Struct_14099a810_unk08*)(*(uintptr_t*)entry->smartPointer))->handleBits >> 11) == index &&
                         handle != hPlayer &&
                         AreMarkersInSameWorld(pathField)) {
                         targetHandle = handle;
                         unsigned int dstIdx = MapMenu_AddTarget(destRef, &targetHandle, 1, map, str);
                         if (dstIdx != 0xFFFFFFFF) {
-                            *(uintptr_t*)&((Struct_14099a810_unk08_el*)(*(uintptr_t*)ctx->unk08))[dstIdx].unk28 = (uintptr_t)ctx->unk10;
-                            Struct_14099a810_v19* destList = (Struct_14099a810_v19*)ctx->unk08;
-                            unsigned int destId = ((Struct_Container_data_el_3*)destList->unk00)[dstIdx].unk08;
+                            *(uintptr_t*)&((Struct_14099a810_unk08_el*)(*(uintptr_t*)ctx->markerList))[dstIdx].unk28 = (uintptr_t)ctx->unk10;
+                            Struct_14099a810_v19* destList = (Struct_14099a810_v19*)ctx->markerList;
+                            unsigned int destId = ((Struct_Container_data_el_3*)destList->entries)[dstIdx].unk08;
                             ScrapArray* destIds = (ScrapArray*)ctx->ids;
 
                             unsigned int idx2 = 0xFFFFFFFF;
@@ -220,19 +220,19 @@ extern "C" __int64 sub_14099a810(Struct_14099a810_a1* targetList /* src: GUESS (
                             }
 
                             if (idx2 != 0xFFFFFFFF) {
-                                unsigned int rem = destList->unk10 - dstIdx - 1;
+                                unsigned int rem = destList->count - dstIdx - 1;
                                 unsigned int moveCount = 1;
                                 if (rem < 1)
                                     moveCount = rem;
-                                Struct_14099a810_elem* elem = (Struct_14099a810_elem*)(destList->unk00)[dstIdx].unk00;
-                                void** ptr = (void**)elem->unk00;
+                                Struct_14099a810_elem* elem = (Struct_14099a810_elem*)(destList->entries)[dstIdx].unk00;
+                                void** ptr = (void**)elem->markerData;
                                 if (ptr) {
                                     MapMarkerData_dtor(ptr);
                                     operator_delete_sized(ptr, 0x18);
                                 }
-                                BSFixedString_Release(&elem->unk10);
-                                BSTArrayBase_MoveItems(&destList->unk10, (char*)destList->unk00, dstIdx, destList->unk10 - moveCount, moveCount, 0x38);
-                                destList->unk10 -= 1;
+                                BSFixedString_Release(&elem->name);
+                                BSTArrayBase_MoveItems(&destList->count, (char*)destList->entries, dstIdx, destList->count - moveCount, moveCount, 0x38);
+                                destList->count -= 1;
                             } else {
                                 unsigned int newIdx;
                                 {
@@ -249,7 +249,7 @@ extern "C" __int64 sub_14099a810(Struct_14099a810_a1* targetList /* src: GUESS (
             }
             ++i;
             result = (Struct_14099a810_result*)targetList;
-        } while (i < targetList->unk18);
+        } while (i < targetList->targetCount);
     }
     return (__int64)result;
 }

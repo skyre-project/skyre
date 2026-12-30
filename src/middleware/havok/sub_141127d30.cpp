@@ -11,7 +11,7 @@ namespace {
 struct Struct_141127d30_a2_2 {
     unsigned char _pad_0[0x60];
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char bestSplitCost[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141127d30_a2_2) == 0x78, "Struct_141127d30_a2_2 layout");
 }
@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_141127d30_a2_2) == 0x78, "Struct_141127d30_a2_2 layo
 namespace {
 // Struct_141127d30_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141127d30_v14 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141127d30_v14) == 0x18, "Struct_141127d30_v14 layout");
 }
@@ -30,10 +30,10 @@ static_assert(sizeof(Struct_141127d30_v14) == 0x18, "Struct_141127d30_v14 layout
 namespace {
 // Struct_141127d30_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141127d30_v6 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141127d30_v6) == 0x18, "Struct_141127d30_v6 layout");
 }
@@ -51,7 +51,7 @@ struct Struct_141127d30_a2 {
     int unk58;                          // 58
     int unk5C;                          // 5C
     unsigned char _pad_60[0x20];
-    void* unk80;                        // 80
+    void* nodeCount;                        // 80  src: GUESS (medium)
     int unk88;                          // 88
     int unk8C;                          // 8C
 };
@@ -64,7 +64,7 @@ struct Struct_141127d30_tls {
     unsigned char _pad_0[0x8];
     unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141127d30_tls) == 0x20, "Struct_141127d30_tls layout");
 }
@@ -82,14 +82,14 @@ struct Opaque_141127d30_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" unsigned int sub_141127d30(Opaque_141127d30_a1* object /* src: GUESS (low) */, Struct_141127d30_a2* oldJob) {
     Struct_141127d30_tls* tls = (Struct_141127d30_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141127d30_v6* unk08 = (Struct_141127d30_v6*)tls->timerCommand;
-    if ((unsigned long long)unk08 < tls->unk18) {
-        unk08->unk00 = "TtCpuKdTreeBuildFastDistributedSub";
+    if ((unsigned long long)unk08 < tls->streamEnd) {
+        unk08->name = "TtCpuKdTreeBuildFastDistributedSub";
         unsigned long long t = __rdtsc();
-        unk08->unk08 = t;
-        tls->timerCommand = (unsigned long long)&unk08->unk10;
+        unk08->timestamp = t;
+        tls->timerCommand = (unsigned long long)&unk08->nextCommand;
     }
 
-    __m128 bestSplitCost = *(__m128*)((Struct_141127d30_a2_2*)oldJob)->unk70;
+    __m128 bestSplitCost = *(__m128*)((Struct_141127d30_a2_2*)oldJob)->bestSplitCost;
     unsigned long long primitiveStreams[2];
     // splitlocal_fix: retail stack record rsp+0x40..0x58 {v18 +0x0, v19 +0x8, v20 +0xc, v21 +0x10, v22 +0x14} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v18[0x0 + 0x60];  // recneighbour: 0x60 = what sub_14115e4e0 reads through &v18
@@ -139,18 +139,18 @@ extern "C" unsigned int sub_141127d30(Opaque_141127d30_a1* object /* src: GUESS 
     unk8C = oldJob->unk8C;
     unk30 = oldJob->unk30;
     numNodes = 1;
-    *(int*)oldJob->unk80 = BuildKDTreeNode(&treeInput, &unk30, (void*)unk38, &numNodes, &unk8C) + 2;
+    *(int*)oldJob->nodeCount = BuildKDTreeNode(&treeInput, &unk30, (void*)unk38, &numNodes, &unk8C) + 2;
 
     unsigned int result = hkJobQueue_finishJobAndGetNextJob(object, oldJob, oldJob, 0);
     EmptyFunction_5e4d0();
 
     tls = (Struct_141127d30_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141127d30_v14* timerCommand = (Struct_141127d30_v14*)tls->timerCommand;
-    if ((unsigned long long)timerCommand < tls->unk18) {
-        timerCommand->unk00 = str_Et;
+    if ((unsigned long long)timerCommand < tls->streamEnd) {
+        timerCommand->name = str_Et;
         unsigned long long t = __rdtsc();
-        timerCommand->unk08 = t;
-        tls->timerCommand = (unsigned long long)&timerCommand->unk10;
+        timerCommand->timestamp = t;
+        tls->timerCommand = (unsigned long long)&timerCommand->nextCommand;
     }
     return result;
 }

@@ -13,7 +13,7 @@ namespace {
 // Struct_14124b440_tri0_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14124b440_tri0_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_14124b440_tri1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14124b440_tri1_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -36,15 +36,15 @@ struct Struct_14124e3c0_unk50 {
 namespace {
 // Struct_14124b440_unk28_el: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_14124b440_unk28_el {
-    unsigned char unk00[0xC];           // 00
-    unsigned int unk0C;                 // 0C
+    unsigned char indices[0xC];           // 00  src: GUESS (medium)
+    unsigned int flags;                 // 0C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14124b440_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14124b440_a0_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char position[0xC];  // 00  src: GUESS (medium)
 };
 }
 
@@ -52,14 +52,14 @@ namespace {
 // Struct_14124b440_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14124b440_j {
     unsigned char _pad_0[0x6];
-    unsigned char unk06;  // 06
+    unsigned char isInsideBox;  // 06  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14124b440_p48_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14124b440_p48_el {
-    unsigned short unk00;               // 00
+    unsigned short triangleIndex;               // 00  src: GUESS (medium)
     unsigned char _pad_2[0xA];          // 02
 };
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_14124b440_item: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14124b440_item {
     unsigned char _pad_0[0x2];
-    signed char unk02;  // 02
+    signed char isBlocked;  // 02  src: GUESS (low)
 };
 }
 
@@ -76,7 +76,7 @@ namespace {
 // Struct_14124b440_a90: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_a90 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b440_a90) == 0x18, "Struct_14124b440_a90 layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_14124b440_aa8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_aa8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b440_aa8) == 0x18, "Struct_14124b440_aa8 layout");
 }
@@ -94,7 +94,7 @@ namespace {
 // Struct_14124b440_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14124b440_unk30 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* heldRef;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14124b440_unk30) == 0x30, "Struct_14124b440_unk30 layout");
 }
@@ -103,15 +103,15 @@ namespace {
 // Struct_14124b440_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14124b440_unk40 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long vertices;  // 10  src: GUESS (low) (field of BSNavmesh)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int vertexCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;  // 28
+    unsigned long long triangles;  // 28  src: GUESS (low) (field of BSNavmesh)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int triangleCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xAC];
-    unsigned long long unkE8;  // E8
+    unsigned long long triangleToObstacleMap;  // E8  src: GUESS (low) (field of BSNavmesh)
 };
 static_assert(sizeof(Struct_14124b440_unk40) == 0xF0, "Struct_14124b440_unk40 layout");
 }
@@ -120,9 +120,9 @@ namespace {
 // Struct_14124b440_tri: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14124b440_tri {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short linkFirst;               // 06  src: GUESS (medium)
+    unsigned short linkSecond;               // 08  src: GUESS (medium)
+    unsigned short linkThird;               // 0A  src: GUESS (medium)
     unsigned int flags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b440_tri) == 0x10, "Struct_14124b440_tri layout");
@@ -141,7 +141,7 @@ namespace {
 // Struct_14124b440_a30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_a30 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b440_a30) == 0x14, "Struct_14124b440_a30 layout");
 }
@@ -150,7 +150,7 @@ namespace {
 // Struct_14124b440_a48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_a48 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b440_a48) == 0x14, "Struct_14124b440_a48 layout");
 }
@@ -158,9 +158,9 @@ static_assert(sizeof(Struct_14124b440_a48) == 0x14, "Struct_14124b440_a48 layout
 namespace {
 // Struct_14124b440_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_cur {
-    unsigned short unk00;  // 00
+    unsigned short key;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
-    void* unk08;                        // 08
+    void* obstacle;                        // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b440_cur) == 0x18, "Struct_14124b440_cur layout");
@@ -197,7 +197,7 @@ namespace {
 // Struct_14124b440_tri0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_tri0 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b440_tri0) == 0x10, "Struct_14124b440_tri0 layout");
 }
@@ -206,7 +206,7 @@ namespace {
 // Struct_14124b440_tri1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_tri1 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124b440_tri1) == 0x10, "Struct_14124b440_tri1 layout");
 }
@@ -218,8 +218,8 @@ struct Opaque_1411e5ef0_ctxC;
 namespace {
 // Struct_14124b440_arrA8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_arrA8 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14124b440_arrA8) == 0x10, "Struct_14124b440_arrA8 layout");
@@ -229,7 +229,7 @@ namespace {
 // Struct_14124b440_itemA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_itemA {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char isBlocked;  // 02  src: GUESS (low)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_14124b440_itemA) == 0x8, "Struct_14124b440_itemA layout");
@@ -242,7 +242,7 @@ struct Struct_14124b440_itemB {
     unsigned char unk03;                // 03
     unsigned char unk04;                // 04
     unsigned char _pad_5[0x1];
-    unsigned char unk06;  // 06
+    unsigned char isInsideBox;  // 06  src: GUESS (medium)
     unsigned char _pad_7[0x1];
 };
 static_assert(sizeof(Struct_14124b440_itemB) == 0x8, "Struct_14124b440_itemB layout");
@@ -252,8 +252,8 @@ namespace {
 // Struct_14124b440_nav: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14124b440_nav {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // +28
-    unsigned int unk30;  // 30
+    unsigned char triangles[0x8];  // +28  src: GUESS (low) (field of BSNavmesh)
+    unsigned int triangleCapacity;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
     unsigned int want;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
@@ -264,7 +264,7 @@ static_assert(sizeof(Struct_14124b440_nav) == 0x40, "Struct_14124b440_nav layout
 namespace {
 // Struct_14124b440_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14124b440_entry {
-    unsigned short unk00;  // 00
+    unsigned short key;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
     void* foundRef;                        // 08  src: GUESS (low)
     Struct_14124b440_entry* next;      // 10  src: GUESS (medium)
@@ -276,13 +276,13 @@ namespace {
 // Struct_14124b440_pool1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14124b440_pool1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned char headBlock[0x8];  // +08  src: GUESS (medium)
+    unsigned long long headSlot;           // 10  src: GUESS (medium)
+    unsigned long long reservedBlock;           // 18  src: GUESS (low)
     unsigned long long blockEnd;           // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned int unk38;                 // 38
+    unsigned long long readCursor;           // 30  src: GUESS (medium)
+    unsigned int count;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14124b440_pool1) == 0x40, "Struct_14124b440_pool1 layout");
@@ -292,8 +292,8 @@ namespace {
 // Struct_14124b440_map2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14124b440_map2 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    unsigned int freeCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned long long sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
@@ -307,19 +307,19 @@ namespace {
 struct Struct_14124b440_u5 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int applyState;  // 10  src: GUESS (low) (field of BSNavmeshObstacleUndoData)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* navmeshObstacleData;  // 18  src: GUESS (low) (field of BSNavmeshObstacleUndoData)
     unsigned char _pad_20[0x8];
     unsigned int index;                 // 28  src: GUESS (low)
     unsigned int addedCount;                 // 2C  src: GUESS (low)
-    void* unk30;                        // 30
+    void* touchedTriangles;                        // 30  src: GUESS (low) (field of BSNavmeshObstacleUndoData)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int touchedTriangleCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;  // 48
+    void* savedTriangleLinks;  // 48  src: GUESS (low) (field of BSNavmeshObstacleUndoData)
     unsigned char _pad_50[0x8];
-    unsigned int unk58;  // 58
+    unsigned int savedTriangleLinkCount;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_14124b440_u5) == 0x60, "Struct_14124b440_u5 layout");
@@ -422,104 +422,104 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
 
     // pool0: free-list of 0x5000-byte blocks, items of 0x50 bytes
     Struct_14124b440_pool1* pool0 = (Struct_14124b440_pool1*)cutBuilder->unk00;
-    unsigned long long* pHead0 = (unsigned long long*)&pool0->unk08[0];
+    unsigned long long* pHead0 = (unsigned long long*)&pool0->headBlock[0];
     Struct_14124b440_cur0* cur0;
-    if (pool0->unk38) {
+    if (pool0->count) {
         do {
-            volatile long* itemRef = *(volatile long**)&((Struct_14124b440_unk30*)pool0->unk30)->unk28;
+            volatile long* itemRef = *(volatile long**)&((Struct_14124b440_unk30*)pool0->readCursor)->heldRef;
             ReleaseRef(itemRef);
-            pool0->unk30 += 0x50;
+            pool0->readCursor += 0x50;
             uint64_t* blockEnd = (uint64_t*)(*pHead0 + 0x5000);
-            if (pool0->unk30 < (uint64_t)blockEnd) {
+            if (pool0->readCursor < (uint64_t)blockEnd) {
                 cur0 = (Struct_14124b440_cur0*)*pHead0;
             } else {
                 cur0 = (Struct_14124b440_cur0*)*blockEnd;
-                if (*pHead0 == pool0->unk18) {
+                if (*pHead0 == pool0->reservedBlock) {
                     pool0->unk28 = 0;
-                    pool0->unk30 = 0;
-                    pool0->unk10 = (uint64_t)pHead0;
-                    pool0->unk18 = 0;
+                    pool0->readCursor = 0;
+                    pool0->headSlot = (uint64_t)pHead0;
+                    pool0->reservedBlock = 0;
                 } else {
-                    pool0->unk30 = (uint64_t)cur0;
+                    pool0->readCursor = (uint64_t)cur0;
                 }
                 *blockEnd = pool0->blockEnd;
                 pool0->blockEnd = *pHead0;
                 *pHead0 = (uint64_t)cur0;
             }
-        } while (--(pool0->unk38) != 0);
+        } while (--(pool0->count) != 0);
     } else {
         cur0 = (Struct_14124b440_cur0*)*pHead0;
     }
     while (cur0) {
         uint64_t next0 = cur0->blockEnd;
-        if ((uint64_t)cur0 == pool0->unk18) {
+        if ((uint64_t)cur0 == pool0->reservedBlock) {
             pool0->unk28 = 0;
-            pool0->unk30 = 0;
-            pool0->unk10 = (uint64_t)pHead0;
-            pool0->unk18 = 0;
+            pool0->readCursor = 0;
+            pool0->headSlot = (uint64_t)pHead0;
+            pool0->reservedBlock = 0;
         } else {
-            pool0->unk30 = next0;
+            pool0->readCursor = next0;
         }
         cur0->blockEnd = pool0->blockEnd;
         pool0->blockEnd = *pHead0;
         *pHead0 = next0;
         cur0 = (Struct_14124b440_cur0*)next0;
     }
-    pool0->unk10 = (uint64_t)pHead0;
-    pool0->unk18 = 0;
+    pool0->headSlot = (uint64_t)pHead0;
+    pool0->reservedBlock = 0;
     pool0->unk28 = 0;
-    pool0->unk30 = 0;
+    pool0->readCursor = 0;
 
     // pool1: same recycling scheme with 8-byte items in 0x800-byte blocks
     Struct_14124b440_pool1* pool1 = (Struct_14124b440_pool1*)cutBuilder->unk08;
-    unsigned long long* pHead1 = (unsigned long long*)&pool1->unk08[0];
+    unsigned long long* pHead1 = (unsigned long long*)&pool1->headBlock[0];
     Struct_14124b440_cur1* cur1;
-    if (pool1->unk38) {
+    if (pool1->count) {
         do {
-            pool1->unk30 += 8;
+            pool1->readCursor += 8;
             uint64_t* blockEnd = (uint64_t*)(*pHead1 + 0x800);
-            if (pool1->unk30 < (uint64_t)blockEnd) {
+            if (pool1->readCursor < (uint64_t)blockEnd) {
                 cur1 = (Struct_14124b440_cur1*)*pHead1;
             } else {
                 cur1 = (Struct_14124b440_cur1*)*blockEnd;
-                if (*pHead1 == pool1->unk18) {
+                if (*pHead1 == pool1->reservedBlock) {
                     pool1->unk28 = 0;
-                    pool1->unk30 = 0;
-                    pool1->unk10 = (uint64_t)pHead1;
-                    pool1->unk18 = 0;
+                    pool1->readCursor = 0;
+                    pool1->headSlot = (uint64_t)pHead1;
+                    pool1->reservedBlock = 0;
                 } else {
-                    pool1->unk30 = (uint64_t)cur1;
+                    pool1->readCursor = (uint64_t)cur1;
                 }
                 *blockEnd = pool1->blockEnd;
                 pool1->blockEnd = *pHead1;
                 *pHead1 = (uint64_t)cur1;
             }
-        } while (--(pool1->unk38) != 0);
+        } while (--(pool1->count) != 0);
     } else {
         cur1 = (Struct_14124b440_cur1*)*pHead1;
     }
     while (cur1) {
         uint64_t next1 = cur1->blockEnd;
-        if ((uint64_t)cur1 == pool1->unk18) {
+        if ((uint64_t)cur1 == pool1->reservedBlock) {
             pool1->unk28 = 0;
-            pool1->unk30 = 0;
-            pool1->unk10 = (uint64_t)pHead1;
-            pool1->unk18 = 0;
+            pool1->readCursor = 0;
+            pool1->headSlot = (uint64_t)pHead1;
+            pool1->reservedBlock = 0;
         } else {
-            pool1->unk30 = next1;
+            pool1->readCursor = next1;
         }
         cur1->blockEnd = pool1->blockEnd;
         pool1->blockEnd = *pHead1;
         *pHead1 = next1;
         cur1 = (Struct_14124b440_cur1*)next1;
     }
-    pool1->unk10 = (uint64_t)pHead1;
-    pool1->unk18 = 0;
+    pool1->headSlot = (uint64_t)pHead1;
+    pool1->reservedBlock = 0;
     pool1->unk28 = 0;
-    pool1->unk30 = 0;
+    pool1->readCursor = 0;
 
     Struct_14124b440_arrA8* arr5 = (Struct_14124b440_arrA8*)((uint64_t*)cutBuilder + 5);
-    if (arr5->unk00)
+    if (arr5->entries)
         cutBuilder->unk38 = 0;
 
     // Allocate the 0xC0-byte undo record and initialise its two allocator arrays
@@ -535,21 +535,21 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
 
         Struct_14124b440_a30* triangleIndices = (Struct_14124b440_a30*)&undoData->touchedTriangles;
         BSTArrayHeapAllocator_ctor((char*)triangleIndices);
-        BSTArrayBase_ctor((char*)&triangleIndices->unk10);
-        triangleIndices->unk10 = 0;
+        BSTArrayBase_ctor((char*)&triangleIndices->count);
+        triangleIndices->count = 0;
         {
             IAllocatorFunctor triangleAllocator = {vtbl_1417e16e8, (char*)triangleIndices};
-            BSTArrayBase_InitialReserve(&triangleIndices->unk10, (void***)&triangleAllocator, 0x20, 2);
+            BSTArrayBase_InitialReserve(&triangleIndices->count, (void***)&triangleAllocator, 0x20, 2);
             triangleAllocator.vtbl = vtbl_1417e1408;
         }
 
         Struct_14124b440_a48* savedLinks = (Struct_14124b440_a48*)&undoData->savedTriangleLinks;
         BSTArrayHeapAllocator_ctor((char*)savedLinks);
-        BSTArrayBase_ctor((char*)&savedLinks->unk10);
-        savedLinks->unk10 = 0;
+        BSTArrayBase_ctor((char*)&savedLinks->count);
+        savedLinks->count = 0;
         {
             IAllocatorFunctor linkAllocator = {vtbl_1417e16e8, (char*)savedLinks};
-            BSTArrayBase_InitialReserve(&savedLinks->unk10, (void***)&linkAllocator, 0x20, 0xC);
+            BSTArrayBase_InitialReserve(&savedLinks->count, (void***)&linkAllocator, 0x20, 0xC);
             linkAllocator.vtbl = vtbl_1417e1408;
         }
 
@@ -560,11 +560,11 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
 
         Struct_14124b440_a90* replacedEdges = (Struct_14124b440_a90*)&undoData->replacedBorderEdges;
         BSTArrayHeapAllocator_ctor((char*)replacedEdges);
-        BSTArrayBase_ctor((char*)&replacedEdges->unk10);
+        BSTArrayBase_ctor((char*)&replacedEdges->count);
 
         Struct_14124b440_aa8* addedLinks = (Struct_14124b440_aa8*)&undoData->addedDisabledLinks;
         BSTArrayHeapAllocator_ctor((char*)addedLinks);
-        BSTArrayBase_ctor((char*)&addedLinks->unk10);
+        BSTArrayBase_ctor((char*)&addedLinks->count);
 
         undoData->applyState = 0;
     } else {
@@ -577,52 +577,52 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
     sub_1411e6540((void*)cutBuilder->unk40, refSlot, bounds, &undoData->touchedTriangles);
 
     Struct_14124b440_u5* u = (Struct_14124b440_u5*)(*(uint64_t*)&cutBuilder->unk50);
-    uint32_t count40 = u->unk40;
+    uint32_t count40 = u->touchedTriangleCount;
     bool result = (count40 != 0);
     if (!count40)
         goto cleanup;
 
-    u->unk10 = 1;
+    u->applyState = 1;
     {
         // Swap the held reference at undo+0x18 to the new one
         Struct_14124b440_u5* undoRecord = (Struct_14124b440_u5*)(*(uint64_t*)&cutBuilder->unk50);
         volatile long* rNew = *refSlot;
-        volatile long* rOld = (volatile long*)undoRecord->unk18;
+        volatile long* rOld = (volatile long*)undoRecord->navmeshObstacleData;
         if (rOld != rNew) {
             if (rNew)
                 _InterlockedIncrement(rNew + 2);
-            *(volatile long**)&undoRecord->unk18 = rNew;
+            *(volatile long**)&undoRecord->navmeshObstacleData = rNew;
             ReleaseRef(rOld);
         }
     }
 
-    cutBuilder->unk50->originalVertexCount = ((Struct_14124b440_unk40*)cutBuilder->unk40)->unk20;
-    *(uint32_t*)&cutBuilder->unk50->originalTriangleCount = ((Struct_14124b440_unk40*)cutBuilder->unk40)->unk38;
+    cutBuilder->unk50->originalVertexCount = ((Struct_14124b440_unk40*)cutBuilder->unk40)->vertexCount;
+    *(uint32_t*)&cutBuilder->unk50->originalTriangleCount = ((Struct_14124b440_unk40*)cutBuilder->unk40)->triangleCount;
 
     {
         // Max of the 3-bit field at triangle +0xC bits 13..15 over both index lists
         uint32_t maxVal = 0;
         Struct_14124b440_u5* undoIndices = (Struct_14124b440_u5*)(*(uint64_t*)&cutBuilder->unk50);
-        if (undoIndices->unk40) {
-            uint16_t* pIdx = (uint16_t*)undoIndices->unk30;
-            uint64_t tris = ((Struct_14124b440_unk40*)cutBuilder->unk40)->unk28;
-            uint64_t n = undoIndices->unk40;
+        if (undoIndices->touchedTriangleCount) {
+            uint16_t* pIdx = (uint16_t*)undoIndices->touchedTriangles;
+            uint64_t tris = ((Struct_14124b440_unk40*)cutBuilder->unk40)->triangles;
+            uint64_t n = undoIndices->touchedTriangleCount;
             do {
                 uint32_t prev = maxVal;
-                maxVal = (*(uint32_t*)&((Struct_14124b440_unk28_el*)tris)[(*pIdx)].unk0C >> 13) & 7;
+                maxVal = (*(uint32_t*)&((Struct_14124b440_unk28_el*)tris)[(*pIdx)].flags >> 13) & 7;
                 if (prev > maxVal)
                     maxVal = prev;
                 ++pIdx;
                 --n;
             } while (n);
         }
-        if (undoIndices->unk58) {
-            uint16_t* pIdx = (uint16_t*)undoIndices->unk48;
-            uint64_t tris = ((Struct_14124b440_unk40*)cutBuilder->unk40)->unk28;
-            uint64_t n = undoIndices->unk58;
+        if (undoIndices->savedTriangleLinkCount) {
+            uint16_t* pIdx = (uint16_t*)undoIndices->savedTriangleLinks;
+            uint64_t tris = ((Struct_14124b440_unk40*)cutBuilder->unk40)->triangles;
+            uint64_t n = undoIndices->savedTriangleLinkCount;
             do {
                 uint32_t prev = maxVal;
-                maxVal = (*(uint32_t*)&((Struct_14124b440_unk28_el*)tris)[(*pIdx)].unk0C >> 13) & 7;
+                maxVal = (*(uint32_t*)&((Struct_14124b440_unk28_el*)tris)[(*pIdx)].flags >> 13) & 7;
                 if (prev > maxVal)
                     maxVal = prev;
                 pIdx += 6;
@@ -630,13 +630,13 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
             } while (n);
         }
         cutBuilder->unk58 = maxVal;
-        sub_14124cd60(cutBuilder, &undoIndices->unk48);
+        sub_14124cd60(cutBuilder, &undoIndices->savedTriangleLinks);
     }
 
     // Mark every triangle in the cut list with flag 0x20
     for (uint32_t i = 0; i < cutBuilder->unk50->touchedTriangles.size; ++i) {
         uint16_t* pArr = *(uint16_t**)&cutBuilder->unk50->touchedTriangles.data;
-        uint64_t tris = ((Struct_14124b440_unk40*)cutBuilder->unk40)->unk28;
+        uint64_t tris = ((Struct_14124b440_unk40*)cutBuilder->unk40)->triangles;
         Struct_14124b440_tri* tri = (Struct_14124b440_tri*)(tris + ((uint64_t)pArr[i] << 4));
         tri->flags |= 0x20u;
     }
@@ -648,9 +648,9 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
     // Flag edges whose vertex lies within the tolerance band
     for (uint32_t j = 0; j < cutBuilder->unk20; ++j) {
         uint16_t* elem = ((uint16_t**)cutBuilder->unk10)[j];
-        float* vtx = (float*)&((Struct_14124b440_a0_el*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->unk10))[(*elem)];
+        float* vtx = (float*)&((Struct_14124b440_a0_el*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->vertices))[(*elem)];
         if (IsPointInBox(vtx, (float**)&cutBuilder->unk48, fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding, fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding)) {
-            ((Struct_14124b440_j*)(((uint64_t*)cutBuilder->unk10)[j]))->unk06 = 1;
+            ((Struct_14124b440_j*)(((uint64_t*)cutBuilder->unk10)[j]))->isInsideBox = 1;
         }
     }
 
@@ -661,17 +661,17 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         uint32_t total = cutBuilder->unk20;
         for (uint32_t i = 0; i < total; ++i) {
             Struct_14124b440_itemA* itemA = (Struct_14124b440_itemA*)((uint8_t**)cutBuilder->unk10)[i];
-            if (itemA->unk02) {
+            if (itemA->isBlocked) {
                 for (uint32_t j = 0; j < total; ++j) {
                     Struct_14124b440_itemB* itemB = (Struct_14124b440_itemB*)((uint8_t**)cutBuilder->unk10)[j];
-                    if (!itemB->unk06 && (itemB->unk03 || itemB->unk04)) {
+                    if (!itemB->isInsideBox && (itemB->unk03 || itemB->unk04)) {
                         if (BSNavmeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(cutBuilder, (unsigned short*)itemA, (unsigned short*)itemB)) {
                             char* created = BSNavmeshObstacleCutter_CreateEdge((Pool**)cutBuilder, (long long)itemA, (long long)itemB, 0);
                             IAllocatorFunctor fn = {vtbl_1417e16e8, (uint64_t*)arr5};
-                            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)arr5 + 4, &fn, arr5->unk08, 8);
+                            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)arr5 + 4, &fn, arr5->capacity, 8);
                             fn.vtbl = vtbl_1417e1408;
                             if (idx != 0xFFFFFFFFu) {
-                                ((char**)arr5->unk00)[idx] = created;
+                                ((char**)arr5->entries)[idx] = created;
                             }
                         }
                     }
@@ -687,16 +687,16 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         BSTArray_Resize_c0f60((void*)(cutBuilder->unk40 + 0x10), cutBuilder->unk50->originalVertexCount);
         uint32_t want = *(uint32_t*)&cutBuilder->unk50->originalTriangleCount;
         Struct_14124b440_nav* nav = (Struct_14124b440_nav*)cutBuilder->unk40;
-        if (!want || want == nav->want || want <= nav->unk30 ||
-            (nav->unk30
-                 ? sub_140ce0d50((void**)&nav->unk28[0], want, nav->want, 0, 0, 0x10)
-                 : BSTArrayHeapAllocator_Allocate((void**)&nav->unk28[0], want, 0x10))) {
+        if (!want || want == nav->want || want <= nav->triangleCapacity ||
+            (nav->triangleCapacity
+                 ? sub_140ce0d50((void**)&nav->triangles[0], want, nav->want, 0, 0, 0x10)
+                 : BSTArrayHeapAllocator_Allocate((void**)&nav->triangles[0], want, 0x10))) {
             nav->want = want;
         }
         // Clear the cut flag (0x20) on the triangles of the cut list
         for (uint32_t i = 0; i < cutBuilder->unk50->touchedTriangles.size; ++i) {
             uint16_t idx = ((uint16_t*)(*(uint64_t*)&cutBuilder->unk50->touchedTriangles.data))[i];
-            *(uint32_t*)&((Struct_14124b440_unk28_el*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->unk28))[idx].unk0C &= ~0x20u;
+            *(uint32_t*)&((Struct_14124b440_unk28_el*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->triangles))[idx].flags &= ~0x20u;
         }
     } else {
         sub_14124e3c0(cutBuilder);
@@ -704,24 +704,24 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
 
         // Unlink shared edges between the two triangles of each edge record
         for (uint32_t k = 0; k < cutBuilder->unk38; ++k) {
-            uint16_t* edge = ((uint16_t**)arr5->unk00)[k];
+            uint16_t* edge = ((uint16_t**)arr5->entries)[k];
             uint16_t firstTriangle = edge[8];
             if (firstTriangle != 0xFFFF) {
                 uint16_t secondTriangle = edge[9];
                 if (secondTriangle != 0xFFFF) {
                     uint16_t firstEdge = edge[10];
-                    Struct_14124b440_tri0* tri0 = (Struct_14124b440_tri0*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->unk28 + ((uint64_t)firstTriangle << 4));
-                    tri0->unk0C &= ~(1u << firstEdge);
-                    ((uint16_t*)((Struct_14124b440_tri0_h*)tri0)->unk06)[firstEdge] = 0xFFFF;
-                    ((uint16_t*)((Struct_14124b440_tri0_h*)tri0)->unk06)[firstEdge] = secondTriangle;
+                    Struct_14124b440_tri0* tri0 = (Struct_14124b440_tri0*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->triangles + ((uint64_t)firstTriangle << 4));
+                    tri0->flags &= ~(1u << firstEdge);
+                    ((uint16_t*)((Struct_14124b440_tri0_h*)tri0)->edgeLinks)[firstEdge] = 0xFFFF;
+                    ((uint16_t*)((Struct_14124b440_tri0_h*)tri0)->edgeLinks)[firstEdge] = secondTriangle;
 
-                    uint16_t* edge2 = ((uint16_t**)arr5->unk00)[k];
+                    uint16_t* edge2 = ((uint16_t**)arr5->entries)[k];
                     uint16_t t0_2 = edge2[8];
                     uint16_t secondEdge = edge2[11];
-                    Struct_14124b440_tri1* tri1 = (Struct_14124b440_tri1*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->unk28 + ((uint64_t)edge2[9] << 4));
-                    tri1->unk0C &= ~(1u << secondEdge);
-                    ((uint16_t*)((Struct_14124b440_tri1_h*)tri1)->unk06)[secondEdge] = 0xFFFF;
-                    ((uint16_t*)((Struct_14124b440_tri1_h*)tri1)->unk06)[secondEdge] = t0_2;
+                    Struct_14124b440_tri1* tri1 = (Struct_14124b440_tri1*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->triangles + ((uint64_t)edge2[9] << 4));
+                    tri1->flags &= ~(1u << secondEdge);
+                    ((uint16_t*)((Struct_14124b440_tri1_h*)tri1)->edgeLinks)[secondEdge] = 0xFFFF;
+                    ((uint16_t*)((Struct_14124b440_tri1_h*)tri1)->edgeLinks)[secondEdge] = t0_2;
                 }
             }
         }
@@ -730,42 +730,42 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         BSNavmeshObstacleUndoData* undoLinks = cutBuilder->unk50;
         for (uint32_t m = 0; m < undoLinks->savedTriangleLinks.size; ++m, undoLinks = cutBuilder->unk50) {
             uint64_t linkData = (uint64_t)undoLinks->savedTriangleLinks.data;
-            uint64_t tris = ((Struct_14124b440_unk40*)cutBuilder->unk40)->unk28;
-            uint16_t idx = *(uint16_t*)&((Struct_14124b440_p48_el*)linkData)[m].unk00;
+            uint64_t tris = ((Struct_14124b440_unk40*)cutBuilder->unk40)->triangles;
+            uint16_t idx = *(uint16_t*)&((Struct_14124b440_p48_el*)linkData)[m].triangleIndex;
             Struct_14124b440_tri* tri = (Struct_14124b440_tri*)&((Struct_14124b440_unk28_el*)tris)[idx];
             uint32_t flags = tri->flags;
             if (!(flags & 1)) {
-                uint16_t adj0 = tri->unk06;
-                if (adj0 != 0xFFFF && (*(uint32_t*)&((Struct_14124b440_unk28_el*)tris)[adj0].unk0C & 0x20)) {
+                uint16_t adj0 = tri->linkFirst;
+                if (adj0 != 0xFFFF && (*(uint32_t*)&((Struct_14124b440_unk28_el*)tris)[adj0].flags & 0x20)) {
                     flags &= ~1u;
                     tri->flags = flags;
-                    tri->unk06 = 0xFFFF;
+                    tri->linkFirst = 0xFFFF;
                     flags = tri->flags;
                 }
             }
             if (!(flags & 2)) {
-                uint16_t adj1 = tri->unk08;
-                if (adj1 != 0xFFFF && (*(uint32_t*)&((Struct_14124b440_unk28_el*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->unk28))[adj1].unk0C & 0x20)) {
+                uint16_t adj1 = tri->linkSecond;
+                if (adj1 != 0xFFFF && (*(uint32_t*)&((Struct_14124b440_unk28_el*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->triangles))[adj1].flags & 0x20)) {
                     flags &= ~2u;
                     tri->flags = flags;
-                    tri->unk08 = 0xFFFF;
+                    tri->linkSecond = 0xFFFF;
                     flags = tri->flags;
                 }
             }
             if (!(flags & 4)) {
-                uint16_t adj2 = tri->unk0A;
-                if (adj2 != 0xFFFF && (*(uint32_t*)&((Struct_14124b440_unk28_el*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->unk28))[adj2].unk0C & 0x20)) {
+                uint16_t adj2 = tri->linkThird;
+                if (adj2 != 0xFFFF && (*(uint32_t*)&((Struct_14124b440_unk28_el*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->triangles))[adj2].flags & 0x20)) {
                     flags &= ~4u;
                     tri->flags = flags;
-                    tri->unk0A = 0xFFFF;
+                    tri->linkThird = 0xFFFF;
                 }
             }
         }
 
         sub_14124eef0(cutBuilder, context);
 
-        ((Struct_14124e3c0_unk50*)cutBuilder->unk50)->unk24 = ((Struct_14124b440_unk40*)cutBuilder->unk40)->unk20 - cutBuilder->unk50->originalVertexCount;
-        cutBuilder->unk50->addedTriangleCount = ((Struct_14124b440_unk40*)cutBuilder->unk40)->unk38 - *(uint32_t*)&cutBuilder->unk50->originalTriangleCount;
+        ((Struct_14124e3c0_unk50*)cutBuilder->unk50)->unk24 = ((Struct_14124b440_unk40*)cutBuilder->unk40)->vertexCount - cutBuilder->unk50->originalVertexCount;
+        cutBuilder->unk50->addedTriangleCount = ((Struct_14124b440_unk40*)cutBuilder->unk40)->triangleCount - *(uint32_t*)&cutBuilder->unk50->originalTriangleCount;
 
         // Stamp the 3-bit field (bits 13..15) of newly added triangles with a clamped counter
         Struct_14124b440_u5* undoAdded = (Struct_14124b440_u5*)(*(uint64_t*)&cutBuilder->unk50);
@@ -773,14 +773,14 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
             uint16_t val = *(uint16_t*)&cutBuilder->unk58 + 1;
             if (val > 7)
                 val = 7;
-            Struct_14124b440_tri* tri = (Struct_14124b440_tri*)&((Struct_14124b440_unk28_el*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->unk28))[(uint16_t)idx];
+            Struct_14124b440_tri* tri = (Struct_14124b440_tri*)&((Struct_14124b440_unk28_el*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->triangles))[(uint16_t)idx];
             tri->flags = (tri->flags & 0xFFFF1FFFu) | ((uint32_t)val << 13);
         }
 
-        for (uint32_t m = 0; m < undoAdded->unk58; ++m, undoAdded = (Struct_14124b440_u5*)(*(uint64_t*)&cutBuilder->unk50)) {
-            uint64_t linkData = (uint64_t)undoAdded->unk48;
-            uint64_t tris = ((Struct_14124b440_unk40*)cutBuilder->unk40)->unk28;
-            uint16_t idx = *(uint16_t*)&((Struct_14124b440_p48_el*)linkData)[m].unk00;
+        for (uint32_t m = 0; m < undoAdded->savedTriangleLinkCount; ++m, undoAdded = (Struct_14124b440_u5*)(*(uint64_t*)&cutBuilder->unk50)) {
+            uint64_t linkData = (uint64_t)undoAdded->savedTriangleLinks;
+            uint64_t tris = ((Struct_14124b440_unk40*)cutBuilder->unk40)->triangles;
+            uint16_t idx = *(uint16_t*)&((Struct_14124b440_p48_el*)linkData)[m].triangleIndex;
             Struct_14124b440_tri* tri = (Struct_14124b440_tri*)&((Struct_14124b440_unk28_el*)tris)[idx];
             uint32_t flags = tri->flags;
             uint16_t val = ((flags >> 13) & 7) + 1;
@@ -790,18 +790,18 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         }
 
         // Per-key pass over the hash map at nav+0xE8: look up, release, and erase the entry
-        for (uint32_t n = 0; n < undoAdded->unk40; ++n, undoAdded = (Struct_14124b440_u5*)(*(uint64_t*)&cutBuilder->unk50)) {
-            uint16_t key = ((uint16_t*)undoAdded->unk30)[n];
+        for (uint32_t n = 0; n < undoAdded->touchedTriangleCount; ++n, undoAdded = (Struct_14124b440_u5*)(*(uint64_t*)&cutBuilder->unk50)) {
+            uint16_t key = ((uint16_t*)undoAdded->touchedTriangles)[n];
             volatile long* heldRef = nullptr;
-            Struct_14124b440_map2* map = (Struct_14124b440_map2*)((Struct_14124b440_unk40*)cutBuilder->unk40)->unkE8;
+            Struct_14124b440_map2* map = (Struct_14124b440_map2*)((Struct_14124b440_unk40*)cutBuilder->unk40)->triangleToObstacleMap;
             unsigned hash1 = 0;
             BSCRC32_CRC_4Bytes(&hash1, key);
             uint64_t table = map->table;
             if (table) {
-                Struct_14124b440_entry* entry = &((Struct_14124b440_entry*)table)[(hash1 & (map->unk0C - 1))];
+                Struct_14124b440_entry* entry = &((Struct_14124b440_entry*)table)[(hash1 & (map->capacity - 1))];
                 if (entry->next != 0) {
                     while (true) {
-                        if (entry->unk00 == key) {
+                        if (entry->key == key) {
                             volatile long* foundRef = (volatile long*)entry->foundRef;
                             if (foundRef) {
                                 _InterlockedIncrement(foundRef + 2);
@@ -810,15 +810,15 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
                             uint64_t dummyOut1 = 0;
                             BSTScatterTable_Insert_bfd30((void*)&cutBuilder->unk50->savedObstacleMap[0], &key, &heldRef, &dummyOut1);
 
-                            Struct_14124b440_map2* map2 = (Struct_14124b440_map2*)((Struct_14124b440_unk40*)cutBuilder->unk40)->unkE8;
+                            Struct_14124b440_map2* map2 = (Struct_14124b440_map2*)((Struct_14124b440_unk40*)cutBuilder->unk40)->triangleToObstacleMap;
                             unsigned hash2 = 0;
                             BSCRC32_CRC_4Bytes(&hash2, key);
                             uint64_t table2 = map2->table;
                             if (table2) {
-                                Struct_14124b440_cur* cur = &((Struct_14124b440_cur*)table2)[(hash2 & (map2->unk0C - 1))];
+                                Struct_14124b440_cur* cur = &((Struct_14124b440_cur*)table2)[(hash2 & (map2->capacity - 1))];
                                 if (cur->next != 0) {
                                     Struct_14124b440_prev* prev = 0;
-                                    while (cur->unk00 != key) {
+                                    while (cur->key != key) {
                                         prev = (Struct_14124b440_prev*)cur;
                                         cur = (Struct_14124b440_cur*)cur->next;
                                         if ((uint64_t)cur == map2->sentinel)
@@ -830,23 +830,23 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
                                         if (prev)
                                             prev->sentinel = sentinel;
                                         cur->next = 0;
-                                        ReleaseRef((volatile long*)cur->unk08);
+                                        ReleaseRef((volatile long*)cur->obstacle);
                                     } else {
                                         cur->next = 0;
-                                        ReleaseRef((volatile long*)cur->unk08);
+                                        ReleaseRef((volatile long*)cur->obstacle);
                                         if (next) {
                                             *(__m128i*)cur = _mm_loadu_si128((const __m128i*)next);
                                             cur->next = next->next;
                                         } else {
                                             *(uint64_t*)cur = 0;
-                                            cur->unk08 = 0;
+                                            cur->obstacle = 0;
                                             cur->next = 0;
                                             *_errno() = 0x16;
                                             _invalid_parameter_noinfo();
                                         }
                                         next->next = 0;
                                     }
-                                    ++(map2->unk10);
+                                    ++(map2->freeCount);
                                 }
                             }
                             break;
@@ -864,7 +864,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         for (uint32_t idx = undoAdded->index; idx < undoAdded->index + undoAdded->addedCount; ++idx, undoAdded = (Struct_14124b440_u5*)(*(uint64_t*)&cutBuilder->unk50)) {
             uint16_t k = idx;
             uint64_t dummyOut2 = 0;
-            BSTScatterTable_Insert_bfd30((void*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->unkE8 + 8), &k, &cutBuilder->unk48, &dummyOut2);
+            BSTScatterTable_Insert_bfd30((void*)(((Struct_14124b440_unk40*)cutBuilder->unk40)->triangleToObstacleMap + 8), &k, &cutBuilder->unk48, &dummyOut2);
         }
 
         uint32_t addedCount = undoAdded->addedCount;
@@ -878,22 +878,22 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         // Append flagged items to the two index arrays (nav+0xF0 and undo+0xA8)
         for (uint32_t i = 0; i < cutBuilder->unk20; ++i) {
             uint16_t* item = ((uint16_t**)cutBuilder->unk10)[i];
-            if (((Struct_14124b440_item*)item)->unk02) {
+            if (((Struct_14124b440_item*)item)->isBlocked) {
                 Struct_14124b440_arrA8* arrF0 = (Struct_14124b440_arrA8*)(cutBuilder->unk40 + 0xF0);
                 IAllocatorFunctor triangleAllocator = {vtbl_1417e16e8, (void*)arrF0};
-                unsigned idx1 = BSTArrayBase_AddUninitialized((unsigned*)((uint64_t)arrF0 + 0x10), &triangleAllocator, arrF0->unk08, 2);
+                unsigned idx1 = BSTArrayBase_AddUninitialized((unsigned*)((uint64_t)arrF0 + 0x10), &triangleAllocator, arrF0->capacity, 2);
                 triangleAllocator.vtbl = vtbl_1417e1408;
                 if (idx1 != 0xFFFFFFFFu) {
-                    ((uint16_t*)arrF0->unk00)[idx1] = *item;
+                    ((uint16_t*)arrF0->entries)[idx1] = *item;
                 }
 
                 uint16_t* item2 = ((uint16_t**)cutBuilder->unk10)[i];
                 Struct_14124b440_arrA8* arrA8 = (Struct_14124b440_arrA8*)&cutBuilder->unk50->addedDisabledLinks.data;
                 IAllocatorFunctor linkAllocator = {vtbl_1417e16e8, (void*)arrA8};
-                unsigned idx2 = BSTArrayBase_AddUninitialized((unsigned*)((uint64_t)arrA8 + 0x10), &linkAllocator, arrA8->unk08, 2);
+                unsigned idx2 = BSTArrayBase_AddUninitialized((unsigned*)((uint64_t)arrA8 + 0x10), &linkAllocator, arrA8->capacity, 2);
                 linkAllocator.vtbl = vtbl_1417e1408;
                 if (idx2 != 0xFFFFFFFFu) {
-                    ((uint16_t*)arrA8->unk00)[idx2] = *item2;
+                    ((uint16_t*)arrA8->entries)[idx2] = *item2;
                 }
             }
         }

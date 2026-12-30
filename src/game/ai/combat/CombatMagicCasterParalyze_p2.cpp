@@ -55,9 +55,9 @@ namespace {
 // Struct_14084b6c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14084b6c0_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* _refCount;                        // 08  src: GUESS (low) (field of CombatMagicCasterParalyze)
+    void* inventoryItem;                        // 10  src: GUESS (low) (field of CombatMagicCasterParalyze)
+    void* magicItem;                        // 18  src: GUESS (low) (field of CombatMagicCasterParalyze)
     void* unk20;                        // 20
     void* unk28;                        // 28
 };
@@ -215,20 +215,20 @@ void** CombatMagicCasterParalyze::Construct_14084b6c0() {
         reg_factory(&factoryId, &slotAddr, &scratch);
         self->unk00 = AutoRegisterCombatObject_CombatMagicCasterParalyze_vftable;
         factoryId = CombatInventoryItemMagicT_GetObjectType_4df30();
-        self->unk08 = AutoRegisterFactory_int_CombatObject_256_vftable_11;
-        slotAddr = &self->unk08;
+        self->_refCount = AutoRegisterFactory_int_CombatObject_256_vftable_11;
+        slotAddr = &self->_refCount;
         reg_factory(&factoryId, &slotAddr, &scratch);
-        self->unk08 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_2;
+        self->_refCount = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_2;
         factoryId = CombatInventoryItemMagicT_GetObjectType_4f880();
-        self->unk10 = AutoRegisterFactory_int_CombatObject_256_vftable_12;
-        slotAddr = &self->unk10;
+        self->inventoryItem = AutoRegisterFactory_int_CombatObject_256_vftable_12;
+        slotAddr = &self->inventoryItem;
         reg_factory(&factoryId, &slotAddr, &scratch);
-        self->unk10 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_3;
+        self->inventoryItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_3;
         factoryId = CombatInventoryItemMagicT_GetObjectType_500f0();
-        self->unk18 = AutoRegisterFactory_int_CombatObject_256_vftable_13;
-        slotAddr = &self->unk18;
+        self->magicItem = AutoRegisterFactory_int_CombatObject_256_vftable_13;
+        slotAddr = &self->magicItem;
         reg_factory(&factoryId, &slotAddr, &scratch);
-        self->unk18 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_3;
+        self->magicItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_3;
         factoryId = CombatInventoryItemMagicT_GetObjectType_4e7a0();
         self->unk20 = AutoRegisterFactory_int_CombatObject_256_vftable_14;
         slotAddr = &self->unk20;
@@ -239,9 +239,9 @@ void** CombatMagicCasterParalyze::Construct_14084b6c0() {
         slotAddr = &self->unk28;
         reg_factory(&factoryId, &slotAddr, &scratch);
         self->unk00 = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable;
-        self->unk08 = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject;
-        self->unk10 = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_2;
-        self->unk18 = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_3;
+        self->_refCount = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject;
+        self->inventoryItem = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_2;
+        self->magicItem = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_3;
         self->unk20 = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_4;
         self->unk28 = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_5;
     } catch (...) {

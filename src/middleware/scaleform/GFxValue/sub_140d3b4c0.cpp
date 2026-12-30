@@ -8,7 +8,7 @@ namespace {
 // Struct_140d3b4c0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3b4c0_v14 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char colorAdd[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3b4c0_v14) == 0x18, "Struct_140d3b4c0_v14 layout");
 }
@@ -37,19 +37,19 @@ namespace {
 // Struct_140d3b4c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3b4c0_a2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x20];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x4];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x20];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char matrix[0x4];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk3C[0x4];           // 3C  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x4];           // 40  src: SHAPE (embedded object: address only)
     unsigned char unk44[0x4];           // 44  src: SHAPE (embedded object: address only)
     unsigned char unk48[0x4];           // 48  src: SHAPE (embedded object: address only)
     unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
-    int unk50;                          // 50
-    int unk54;                          // 54
+    int ratio;                          // 50  src: GUESS (low)
+    int depth;                          // 54  src: GUESS (medium)
     unsigned char _pad_58[0x4];
-    unsigned short unk5C;               // 5C
-    unsigned char unk5E;                // 5E
-    unsigned char unk5F;                // 5F
+    unsigned short clipDepth;               // 5C  src: GUESS (low)
+    unsigned char blendMode;                // 5E  src: GUESS (low)
+    unsigned char placeFlags;                // 5F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3b4c0_a2) == 0x60, "Struct_140d3b4c0_a2 layout");
 }
@@ -58,22 +58,22 @@ namespace {
 // Struct_140d3b4c0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3b4c0_a3 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x18];
-    int unk24;  // 24
+    int depth;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x4];
-    int unk2C;  // 2C
+    int ratio;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    int unk58;                          // 58
+    unsigned char colorMultiply[0x10];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char colorAdd[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int matrix;                          // 58  src: GUESS (low)
     int unk5C;                          // 5C
     int unk60;                          // 60
     int unk64;                          // 64
     int unk68;                          // 68
     int unk6C;                          // 6C
     unsigned char _pad_70[0x24];
-    unsigned short unk94;  // 94
+    unsigned short clipDepth;  // 94  src: GUESS (low)
     unsigned char _pad_96[0x2];
 };
 static_assert(sizeof(Struct_140d3b4c0_a3) == 0x98, "Struct_140d3b4c0_a3 layout");
@@ -83,7 +83,7 @@ namespace {
 // Struct_140d3b4c0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3b4c0_o {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int depth;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3b4c0_o) == 0x28, "Struct_140d3b4c0_o layout");
 }
@@ -92,18 +92,18 @@ namespace {
 // Struct_140d3b4c0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3b4c0_v11 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x18];
-    int unk24;  // 24
+    int depth;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    unsigned char unk38[0x20];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x4];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x20];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char matrix[0x4];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk5C[0x4];           // 5C  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x4];           // 60  src: SHAPE (embedded object: address only)
     unsigned char unk64[0x4];           // 64  src: SHAPE (embedded object: address only)
     unsigned char unk68[0x4];           // 68  src: SHAPE (embedded object: address only)
     unsigned char unk6C[0x2A];          // 6C  src: SHAPE (embedded object: address only)
-    unsigned short unk96;               // 96
+    unsigned short displayFlags;               // 96  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3b4c0_v11) == 0x98, "Struct_140d3b4c0_v11 layout");
 }
@@ -115,12 +115,12 @@ extern "C" __int64* GArray_GFxFilterDesc_ctor(__int64* buf, char* obj);  // 140d
 extern "C" __int64 sub_140d3b4c0(Struct_140d3a5a0* self, Struct_140d3b4c0_a2* position, Struct_140d3b4c0_a3* ch) {
     unsigned long long unk08 = self->unk08;
     unsigned long long insertIndex = 0;
-    int key = position->unk54;
+    int key = position->depth;
     long long sum = unk08;
     while (sum > 0) {
         long long idx = (sum >> 1) + (long long)insertIndex;
         Struct_140d3b4c0_o* o = (Struct_140d3b4c0_o*)((void**)self->unk00)[idx];
-        if (o->unk24 >= key) {
+        if (o->depth >= key) {
             sum >>= 1;
         } else {
             insertIndex = idx + 1;
@@ -131,32 +131,32 @@ extern "C" __int64 sub_140d3b4c0(Struct_140d3a5a0* self, Struct_140d3b4c0_a2* po
         return GFxDisplayList_AddDisplayObject(self, (char*)position, (char*)ch, 1);
     void** arr = (void**)self->unk00;
     Struct_140d3b4c0_v11* object = (Struct_140d3b4c0_v11*)arr[insertIndex];
-    if (object->unk24 != key)
+    if (object->depth != key)
         return GFxDisplayList_AddDisplayObject(self, (char*)position, (char*)ch, 1);
     if (object)
-        ++object->unk08;
-    ch->unk24 = key;
+        ++object->refCount;
+    ch->depth = key;
     (*(void (**)(void*))((Struct_140d3b4c0_unk00*)ch->unk00)->unkF0)(ch);
-    object->unk96 &= 0xFFBF;
+    object->displayFlags &= 0xFFBF;
     void* old = arr[insertIndex];
     if (old)
         GRefCountNTSImpl_Release(old);
     arr[insertIndex] = ch;
-    Struct_140d3b4c0_v14* unk18 = (Struct_140d3b4c0_v14*)&position->unk18;
-    ++ch->unk08;
-    if ((position->unk5F & 8) == 0)
-        unk18 = (Struct_140d3b4c0_v14*)&object->unk38;
+    Struct_140d3b4c0_v14* unk18 = (Struct_140d3b4c0_v14*)&position->colorTransform;
+    ++ch->refCount;
+    if ((position->placeFlags & 8) == 0)
+        unk18 = (Struct_140d3b4c0_v14*)&object->colorTransform;
     __m128i x0 = _mm_loadu_si128((__m128i*)unk18);
-    __m128i x1 = _mm_loadu_si128((__m128i*)&unk18->unk10);
-    _mm_storeu_si128((__m128i*)&ch->unk38, x0);
-    _mm_storeu_si128((__m128i*)&ch->unk48, x1);
+    __m128i x1 = _mm_loadu_si128((__m128i*)&unk18->colorAdd);
+    _mm_storeu_si128((__m128i*)&ch->colorMultiply, x0);
+    _mm_storeu_si128((__m128i*)&ch->colorAdd, x1);
     (*(void (**)(void*))((Struct_140d3b4c0_unk00*)ch->unk00)->unk08)(ch);
-    unsigned char hasMatrix = position->unk5F & 4;
-    int* unk38 = (int*)&position->unk38;
-    if (!hasMatrix) unk38 = (int*)&object->unk58;
+    unsigned char hasMatrix = position->placeFlags & 4;
+    int* unk38 = (int*)&position->matrix;
+    if (!hasMatrix) unk38 = (int*)&object->matrix;
     int unk58 = *unk38;
     int* unk3C = (int*)&position->unk3C;
-    ch->unk58 = unk58;
+    ch->matrix = unk58;
     if (!hasMatrix) unk3C = (int*)&object->unk5C;
     int unk5C = *unk3C;
     int* unk40 = (int*)&position->unk40;
@@ -176,14 +176,14 @@ extern "C" __int64 sub_140d3b4c0(Struct_140d3a5a0* self, Struct_140d3b4c0_a2* po
     if (!hasMatrix) unk4C = (int*)&object->unk6C;
     ch->unk6C = *unk4C;
     unsigned int unk5E;
-    if ((signed char)position->unk5F >= 0)
+    if ((signed char)position->placeFlags >= 0)
         unk5E = (*(unsigned (**)(void*))(*(char**)object + 0x28))(object);
     else
-        unk5E = position->unk5E;
+        unk5E = position->blendMode;
     (*(void (**)(void*, unsigned int))((Struct_140d3b4c0_unk00*)ch->unk00)->unk48)(ch, unk5E);
     Struct_140d3b4c0_vt3* vt3 = (Struct_140d3b4c0_vt3*)ch->unk00;
-    ch->unk2C = position->unk50;
-    ch->unk94 = position->unk5C;
+    ch->ratio = position->ratio;
+    ch->clipDepth = position->clipDepth;
     __int64 buf[7];
     __int64* handlerCopy = GArray_GFxFilterDesc_ctor(buf, (char*)position);
     (*(void (**)(void*, void*))vt3->unk60)(ch, handlerCopy);

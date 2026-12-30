@@ -23,8 +23,8 @@ namespace {
 // Struct_14103c730_bytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14103c730_bytes {
     unsigned char _pad_0[0x5];
-    char unk05;                         // 05
-    char unk06;                         // 06
+    char modeIndex;                         // 05  src: GUESS (low)
+    char shapeIndex;                         // 06  src: GUESS (low)
     unsigned char _pad_7[0x609];
     double unk610;                      // 610
     int unk618;                         // 618
@@ -80,10 +80,10 @@ extern "C" void sub_14103c730(Opaque_14103b290_self* ctx /* src: GUESS (low) */,
     long long recPtr = start;  // src: GUESS (medium) output cursor, steps by 0x18
     Struct_14103c730_bytes* bytes = src;  // src: GUESS (medium) byte view of the source object
     unsigned char recs[0xC0];  // src: GUESS (medium) up to 16 (double,int) records
-    unsigned long long count = (unsigned char)g_AIProcess_EvaluateAndApplyCandidates_data[20 * (unsigned long long)(unsigned char)bytes->unk05];  // src: GUESS (medium) loop bound
+    unsigned long long count = (unsigned char)g_AIProcess_EvaluateAndApplyCandidates_data[20 * (unsigned long long)(unsigned char)bytes->modeIndex];  // src: GUESS (medium) loop bound
     s64 span = end - start;  // src: GUESS (low) passed as the last argument
     do {
-        long long tableIdx = slotOff + (unsigned char)bytes->unk06;  // src: GUESS (medium) row into bit-table
+        long long tableIdx = slotOff + (unsigned char)bytes->shapeIndex;  // src: GUESS (medium) row into bit-table
         u64 bit0 = TB(0);  // src: GUESS (medium) bitmask row for slot 0
         if (bit0 == i) {
             ((Struct_14103c730_recs*)recs)->unk00 = bytes->unk610;

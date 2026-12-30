@@ -8,12 +8,12 @@ namespace {
 // Struct_1412a7f80_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a7f80_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
-    long long unk80;                    // 80
-    long long unk88;                    // 88
+    long long deleterContext;                    // 80  src: GUESS (low)
+    long long contextDeleter;                    // 88  src: GUESS (low)
     long long unk90;                    // 90
-    unsigned char unk98[0x1950];        // 98  src: SHAPE (embedded object: address only)
+    unsigned char documentStatus[0x1950];        // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk19E8;                  // 19E8
     char unk19F0;                       // 19F0
     unsigned char _pad_19F1[0x7];
@@ -25,13 +25,13 @@ namespace {
 // Struct_1412a7f80_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a7f80_v4 {
     void* unk00;                        // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
-    long long unk80;                    // 80
-    long long unk88;                    // 88
+    long long deleterContext;                    // 80  src: GUESS (low)
+    long long contextDeleter;                    // 88  src: GUESS (low)
     long long unk90;                    // 90
-    unsigned char unk98[0x1950];        // 98  src: SHAPE (embedded object: address only)
+    unsigned char documentStatus[0x1950];        // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk19E8;                  // 19E8
     char unk19F0;                       // 19F0
     unsigned char _pad_19F1[0x7];
@@ -62,16 +62,16 @@ struct DelPair {
 extern "C" long long* sub_1412a7f80(long long* out /* src: GUESS (medium) */, Struct_1412a7f80_a2* object /* src: GUESS (low) */) {
     Struct_1412a7f80_v4* newCallback = (Struct_1412a7f80_v4*)g_bnet_ModDetails_dtor_pItem(0x19F8);
     newCallback->unk00 = vtbl_141ad7d60;
-    long long* dst = (long long*)&newCallback->unk08;
+    long long* dst = (long long*)&newCallback->callable;
     dst[0] = 0;
     dst[1] = 0;
-    long long* src = (long long*)&object->unk08;
+    long long* src = (long long*)&object->callable;
     if (dst != src) {
         void* sourceCallable = (void*)src[0];
         if (sourceCallable && sourceCallable == (void*)(src + 2)) {
             DelPair tmp;
             long long* copiedCallable = (*(long long* (**)(void*, DelPair*, char*, int))(*(char**)sourceCallable + 0x18))(
-                sourceCallable, &tmp, (char*)&newCallback->unk18, 0x60);
+                sourceCallable, &tmp, (char*)&newCallback->callableStorage, 0x60);
             bnet_OwnedPointer_assign_acbf0(dst, copiedCallable);
             if (tmp.fn)
                 tmp.fn(tmp.p);
@@ -90,12 +90,12 @@ extern "C" long long* sub_1412a7f80(long long* out /* src: GUESS (medium) */, St
         }
     }
     newCallback->unk78 = object->unk78;
-    newCallback->unk80 = object->unk80;
-    newCallback->unk88 = object->unk88;
-    object->unk80 = 0;
-    object->unk88 = 0;
+    newCallback->deleterContext = object->deleterContext;
+    newCallback->contextDeleter = object->contextDeleter;
+    object->deleterContext = 0;
+    object->contextDeleter = 0;
     newCallback->unk90 = object->unk90;
-    bnet_DocumentStatus_ctor_abbe0((char*)&newCallback->unk98, (char*)&object->unk98);
+    bnet_DocumentStatus_ctor_abbe0((char*)&newCallback->documentStatus, (char*)&object->documentStatus);
     newCallback->unk19E8 = object->unk19E8;
     newCallback->unk19F0 = object->unk19F0;
     newCallback->unk00 = vtbl_141ad7d80;

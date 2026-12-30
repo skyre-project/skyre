@@ -5,10 +5,10 @@ namespace {
 // Struct_1412f9430_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f9430_d {
     unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned char hasFirstOption;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
     unsigned long long unk10;           // 10
-    unsigned char unk18;                // 18
+    unsigned char hasSecondOption;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
     unsigned int unk20;                 // 20
     unsigned char unk24;                // 24
@@ -16,7 +16,7 @@ struct Struct_1412f9430_d {
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
     unsigned long long count;           // 30  src: GUESS (medium)
-    unsigned long long unk38;           // 38
+    unsigned long long entries;           // 38  src: GUESS (medium)
     unsigned char _pad_40[0xF8];
     unsigned int unk138;  // 138
     unsigned char _pad_13C[0x4];
@@ -24,17 +24,17 @@ struct Struct_1412f9430_d {
     unsigned int unk148;                // 148
     unsigned char _pad_14C[0x4];
     unsigned long long unk150;          // 150
-    unsigned char unk158[0x8];          // 158  src: SHAPE (embedded object: address only)
-    unsigned long long unk160;          // 160
-    unsigned char unk168;               // 168
+    unsigned char firstString[0x8];          // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long firstStringLength;          // 160  src: GUESS (medium)
+    unsigned char firstStringChars;               // 168  src: GUESS (medium)
     unsigned char _pad_169[0xFF];
-    unsigned char unk268[0x8];          // 268  src: SHAPE (embedded object: address only)
-    unsigned long long unk270;          // 270
-    unsigned char unk278;               // 278
+    unsigned char secondString[0x8];          // 268  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long secondStringLength;          // 270  src: GUESS (medium)
+    unsigned char secondStringChars;               // 278  src: GUESS (medium)
     unsigned char _pad_279[0x7FF];
-    unsigned char unkA78[0x8];          // A78  src: SHAPE (embedded object: address only)
-    unsigned long long unkA80;          // A80
-    unsigned char unkA88;               // A88
+    unsigned char thirdString[0x8];          // A78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long thirdStringLength;          // A80  src: GUESS (medium)
+    unsigned char thirdStringChars;               // A88  src: GUESS (medium)
     unsigned char _pad_A89[0x7FF];
     unsigned char unk1288[0x8];         // 1288  src: SHAPE (embedded object: address only)
     unsigned long long unk1290;         // 1290
@@ -60,10 +60,10 @@ namespace {
 // Struct_1412f9430_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f9430_s {
     unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned char hasFirstOption;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
     unsigned long long unk10;           // 10
-    unsigned char unk18;                // 18
+    unsigned char hasSecondOption;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
     unsigned int unk20;                 // 20
     unsigned char unk24;                // 24
@@ -71,7 +71,7 @@ struct Struct_1412f9430_s {
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
     unsigned long long count;           // 30  src: GUESS (low)
-    unsigned long long unk38;           // 38
+    unsigned long long entries;           // 38  src: GUESS (medium)
     unsigned char _pad_40[0xF8];
     unsigned int unk138;  // 138
     unsigned char _pad_13C[0x4];
@@ -80,14 +80,14 @@ struct Struct_1412f9430_s {
     unsigned char _pad_14C[0x4];
     unsigned long long unk150;  // 150
     unsigned char _pad_158[0x8];
-    unsigned long long unk160;          // 160
-    unsigned char unk168;               // 168
+    unsigned long long firstStringLength;          // 160  src: GUESS (medium)
+    unsigned char firstStringChars;               // 168  src: GUESS (medium)
     unsigned char _pad_169[0x107];
-    unsigned long long unk270;          // 270
-    unsigned char unk278;               // 278
+    unsigned long long secondStringLength;          // 270  src: GUESS (medium)
+    unsigned char secondStringChars;               // 278  src: GUESS (medium)
     unsigned char _pad_279[0x807];
-    unsigned long long unkA80;          // A80
-    unsigned char unkA88;               // A88
+    unsigned long long thirdStringLength;          // A80  src: GUESS (medium)
+    unsigned char thirdStringChars;               // A88  src: GUESS (medium)
     unsigned char _pad_A89[0x807];
     unsigned long long unk1290;         // 1290
     unsigned char unk1298;              // 1298
@@ -113,15 +113,15 @@ extern "C" void FixedString_Append_fb380(void* dst, void* src, unsigned long lon
 
 extern "C" void* sub_1412f9430(void* dest /* src: GUESS (high) */, Struct_1412f9430_s* s) {
     Struct_1412f9430_d* d = (Struct_1412f9430_d*)dest;
-    d->unk08 = s->unk08;
-    if (s->unk08) {
+    d->hasFirstOption = s->hasFirstOption;
+    if (s->hasFirstOption) {
         d->unk00 = s->unk00;
-        s->unk08 = 0;
+        s->hasFirstOption = 0;
     }
-    d->unk18 = s->unk18;
-    if (s->unk18) {
+    d->hasSecondOption = s->hasSecondOption;
+    if (s->hasSecondOption) {
         d->unk10 = s->unk10;
-        s->unk18 = 0;
+        s->hasSecondOption = 0;
     }
     d->unk20 = s->unk20;
     d->unk24 = s->unk24;
@@ -131,7 +131,7 @@ extern "C" void* sub_1412f9430(void* dest /* src: GUESS (high) */, Struct_1412f9
     if (cnt) {
         unsigned long long i = 0;
         do {
-            *(unsigned long long*)((char*)&d->unk38 + 8 * i) = *(unsigned long long*)((char*)&s->unk38 + 8 * i);
+            *(unsigned long long*)((char*)&d->entries + 8 * i) = *(unsigned long long*)((char*)&s->entries + 8 * i);
             ++i;
         } while (i < s->count);
     }
@@ -142,23 +142,23 @@ extern "C" void* sub_1412f9430(void* dest /* src: GUESS (high) */, Struct_1412f9
     d->unk148 = s->unk148;
     d->unk150 = s->unk150;
 
-    d->unk160 = 0;
-    d->unk168 = 0;
-    FixedString_Append_faf40(&d->unk158, &s->unk168, s->unk160);
-    s->unk160 = 0;
-    s->unk168 = 0;
+    d->firstStringLength = 0;
+    d->firstStringChars = 0;
+    FixedString_Append_faf40(&d->firstString, &s->firstStringChars, s->firstStringLength);
+    s->firstStringLength = 0;
+    s->firstStringChars = 0;
 
-    d->unk270 = 0;
-    d->unk278 = 0;
-    FixedString_Append_fb380(&d->unk268, &s->unk278, s->unk270);
-    s->unk270 = 0;
-    s->unk278 = 0;
+    d->secondStringLength = 0;
+    d->secondStringChars = 0;
+    FixedString_Append_fb380(&d->secondString, &s->secondStringChars, s->secondStringLength);
+    s->secondStringLength = 0;
+    s->secondStringChars = 0;
 
-    d->unkA80 = 0;
-    d->unkA88 = 0;
-    FixedString_Append_fb380(&d->unkA78, &s->unkA88, s->unkA80);
-    s->unkA80 = 0;
-    s->unkA88 = 0;
+    d->thirdStringLength = 0;
+    d->thirdStringChars = 0;
+    FixedString_Append_fb380(&d->thirdString, &s->thirdStringChars, s->thirdStringLength);
+    s->thirdStringLength = 0;
+    s->thirdStringChars = 0;
 
     d->unk1290 = 0;
     d->unk1298 = 0;

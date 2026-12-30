@@ -14,7 +14,7 @@ namespace {
 // Struct_140be22d0_slot_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be22d0_slot_3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be22d0_slot_3) == 0x18, "Struct_140be22d0_slot_3 layout");
 }
@@ -25,7 +25,7 @@ struct Struct_140be22d0_cur {
     unsigned char _pad_0[0x8];
     int index;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be22d0_cur) == 0x18, "Struct_140be22d0_cur layout");
 }
@@ -34,9 +34,9 @@ namespace {
 // Struct_140be22d0_slot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be22d0_slot_2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int wordValue;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x1F4];
-    char* unk200;  // 200
+    char* next;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be22d0_slot_2) == 0x208, "Struct_140be22d0_slot_2 layout");
 }
@@ -48,9 +48,9 @@ namespace {
 // Struct_140be22d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be22d0_list {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be22d0_list) == 0x28, "Struct_140be22d0_list layout");
 }
@@ -59,9 +59,9 @@ namespace {
 // Struct_140be22d0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be22d0_slot {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int wordValue;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x1F4];
-    void* unk200;  // 200
+    void* next;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be22d0_slot) == 0x208, "Struct_140be22d0_slot layout");
 }
@@ -70,15 +70,15 @@ namespace {
 // Struct_140be22d0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be22d0_table {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* tailSlot;                        // 10  src: GUESS (low)
+    void* lastChunk;                        // 18  src: GUESS (medium)
+    void* freeChunks;                        // 20  src: GUESS (medium)
+    void* writeCursor;                        // 28  src: GUESS (medium)
+    void* headChunk;                        // 30  src: GUESS (medium)
+    int count;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* variableValues;                        // 40  src: GUESS (medium)
+    int maxValue;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140be22d0_table) == 0x50, "Struct_140be22d0_table layout");
@@ -100,18 +100,18 @@ extern "C" long long sub_140be22d0(Struct_140be22d0_list* list /* src: GUESS (me
     char* end = 0;  // src: GUESS (medium)
     char* stop;  // src: GUESS (medium)
     char found = 0;  // src: GUESS (medium)
-    char* base = (char*)list->unk20;  // src: GUESS (medium)
+    char* base = (char*)list->entries;  // src: GUESS (medium)
     if (base) {
-        end = (char*)&((Struct_140be22d0_base_el*)base)[list->unk04];
+        end = (char*)&((Struct_140be22d0_base_el*)base)[list->capacity];
         cur = (Struct_140be22d0_cur*)base;
         do {
             if ((char*)cur >= end) break;
-            if (cur->unk10)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
         } while (!found);
-        stop = (char*)&((Struct_140be22d0_base_el*)base)[list->unk04];
+        stop = (char*)&((Struct_140be22d0_base_el*)base)[list->capacity];
     } else {
         stop = 0;
     }
@@ -131,36 +131,36 @@ extern "C" long long sub_140be22d0(Struct_140be22d0_list* list /* src: GUESS (me
                 Opaque_140be22d0_tmp* tmp = (Opaque_140be22d0_tmp*)BSFixedString_ctor_b0f90(&tmpStr, nameStr + suffixOff);  // src: GUESS (low)
                 BSFixedString_MoveAssign((char*)&keyStr, (char*)tmp);
                 BSFixedString_Release(&tmpStr);
-                int value = ((int*)(((hkbVariableValueSet*)table->unk40)->wordVariableValues.data))[index];  // src: GUESS (medium)
+                int value = ((int*)(((hkbVariableValueSet*)table->variableValues)->wordVariableValues.data))[index];  // src: GUESS (medium)
                 if (value < 0) value = 0;
                 int valueCopy = value;  // src: GUESS (low)
-                if (value > table->unk48) table->unk48 = value;
-                Struct_140be22d0_slot* block = (Struct_140be22d0_slot*)table->unk18;  // src: GUESS (low)
+                if (value > table->maxValue) table->maxValue = value;
+                Struct_140be22d0_slot* block = (Struct_140be22d0_slot*)table->lastChunk;  // src: GUESS (low)
                 Struct_140be22d0_slot_2* slot;  // src: GUESS (low)
-                if (!block || (slot = (Struct_140be22d0_slot_2*)table->unk28, (char*)slot == (char*)&block->unk200)) {
+                if (!block || (slot = (Struct_140be22d0_slot_2*)table->writeCursor, (char*)slot == (char*)&block->next)) {
                     // current node is full: reuse a free 0x208-byte node or allocate a new one
-                    slot = (Struct_140be22d0_slot_2*)table->unk20;
+                    slot = (Struct_140be22d0_slot_2*)table->freeChunks;
                     if (slot)
-                        table->unk20 = slot->unk200;
+                        table->freeChunks = slot->next;
                     else
                         slot = (Struct_140be22d0_slot_2*)((FnAlloc208)AllocateFromScrapHeap)((char*)table, (char*)0x208);
-                    slot->unk200 = 0;
-                    *(char**)(table->unk10) = (char*)slot;
-                    table->unk10 = &slot->unk200;
-                    table->unk18 = slot;
-                    table->unk28 = slot;
-                    if (!table->unk30) table->unk30 = slot;
+                    slot->next = 0;
+                    *(char**)(table->tailSlot) = (char*)slot;
+                    table->tailSlot = &slot->next;
+                    table->lastChunk = slot;
+                    table->writeCursor = slot;
+                    if (!table->headChunk) table->headChunk = slot;
                 }
-                table->unk28 = ((Struct_140be22d0_slot_3*)slot)->unk10;
-                ++table->unk38;
+                table->writeCursor = ((Struct_140be22d0_slot_3*)slot)->nextEntry;
+                ++table->count;
                 BSFixedString_ctor_b1040((void**)slot, (void* const*)&keyStr);
-                slot->unk08 = valueCopy;
+                slot->wordValue = valueCopy;
                 BSFixedString_Release(&keyStr);
             }
         }
         do
             ++cur;
-        while ((char*)cur < end && !cur->unk10);
+        while ((char*)cur < end && !cur->next);
     } while ((char*)cur != stop);
     return 1;
 }

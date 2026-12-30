@@ -67,7 +67,7 @@ struct Struct_1401c3a00_grid {
     unsigned char _pad_0[0x10];
     unsigned int dim;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x18];
-    unsigned char unk2C;  // 2C
+    unsigned char isLandAttached;  // 2C  src: GUESS (low)
     unsigned char _pad_2D[0x3];
 };
 static_assert(sizeof(Struct_1401c3a00_grid) == 0x30, "Struct_1401c3a00_grid layout");
@@ -77,7 +77,7 @@ namespace {
 // Struct_1401c3a00_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401c3a00_cell {
     unsigned char _pad_0[0x44];
-    unsigned char unk44;  // 44
+    unsigned char cellState;  // 44  src: GUESS (medium)
     unsigned char _pad_45[0xAB];
     void* cellRefs;  // F0  src: GUESS (low)
     unsigned char _pad_F8[0x8];
@@ -92,7 +92,7 @@ namespace {
 struct Struct_1401c3a00_form {
     unsigned char _pad_0[0x8];
     void* fileArr;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int formFlags;                 // 10  src: GUESS (medium)
     unsigned int fid;                 // 14  src: GUESS (low)
     unsigned char _pad_18[0x2];
     unsigned char formType;  // 1A  src: GUESS (low)
@@ -102,9 +102,9 @@ struct Struct_1401c3a00_form {
     char* cell;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x28];
     unsigned int tid;                 // 90  src: GUESS (low)
-    unsigned int unk94;                 // 94
+    unsigned int lockCount;                 // 94  src: GUESS (medium)
     unsigned char _pad_98[0x44];
-    unsigned char unkDC;  // DC
+    unsigned char questFlags;  // DC  src: GUESS (medium)
     unsigned char _pad_DD[0x14D];
     unsigned char unk22A;  // 22A
     unsigned char _pad_22B[0x1D];
@@ -137,7 +137,7 @@ struct Struct_1401c3a00_lastForm {
     unsigned char _pad_0[0x60];
     char* cell;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x8];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401c3a00_lastForm) == 0x78, "Struct_1401c3a00_lastForm layout");
 }
@@ -1126,9 +1126,9 @@ namespace {
 // Struct_1403dc700_formRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403dc700_formRecord {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* slots;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
-    unsigned int unk98;  // 98
+    unsigned int slotCount;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_1403dc700_formRecord) == 0xA0, "Struct_1403dc700_formRecord layout");
@@ -1137,10 +1137,10 @@ namespace {
 // Struct_1403dc700_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dc700_item {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;                 // 1C
-    unsigned short unk20;               // 20
+    unsigned int flags;                 // 1C  src: GUESS (medium)
+    unsigned short kind;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
-    unsigned long long unk28;  // 28
+    unsigned long long targetKey;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403dc700_item) == 0x30, "Struct_1403dc700_item layout");
 }
@@ -1164,7 +1164,7 @@ namespace {
 // Struct_1403dc700_tableEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dc700_tableEntry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entries;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned int entryCount;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -1190,8 +1190,8 @@ static_assert(sizeof(Struct_1403dc700_matchRecord_unk00) == 0x20, "Struct_1403dc
 namespace {
 // Struct_1403dc700_matchRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dc700_matchRecord {
-    Struct_1403dc700_matchRecord_unk00* unk00;  // 00
-    Struct_1403dc700_matchRecord_unk08* unk08;  // 08
+    Struct_1403dc700_matchRecord_unk00* result;  // 00  src: GUESS (low)
+    Struct_1403dc700_matchRecord_unk08* item;  // 08  src: GUESS (medium)
     unsigned char matchFlag;                        // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
@@ -1200,8 +1200,8 @@ static_assert(sizeof(Struct_1403dc700_matchRecord) == 0x18, "Struct_1403dc700_ma
 namespace {
 // Struct_1403dc700_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dc700_slot {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long actorBase;           // 00  src: GUESS (low)
+    unsigned int formId;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
 };
@@ -1559,7 +1559,7 @@ void TESDataHandler::HotLoadPlugin(const char* pluginName /* src: GUESS (high) *
                 unsigned int x = 0;
                 for (unsigned int curDim = dim; x < curDim; curDim = grid->dim) {
                     Struct_1401c3a00_cell* cell = (Struct_1401c3a00_cell*)*(char**)GridCellArray_Get((char*)grid, y, x);
-                    if (cell && cell->unk44 == 7) {
+                    if (cell && cell->cellState == 7) {
                         ((TESObjectCELL*)cell)->RemoveObstaclesAndDoors();
                     }
                     ++x;
@@ -1611,8 +1611,8 @@ void TESDataHandler::HotLoadPlugin(const char* pluginName /* src: GUESS (high) *
                     unsigned char formType = form->formType;
                     if (formType == 0x4d) {
                         if ((*(unsigned char*)&((TESQuest*)form)->alreadyRun) &&
-                            (form->unkDC & 1) != 0 &&
-                            (*(signed char*)&form->unkDC >= 0) &&
+                            (form->questFlags & 1) != 0 &&
+                            (*(signed char*)&form->questFlags >= 0) &&
                             ((TESQuest*)form)->promoteTask == nullptr) {
                             ScrapPush<char*>(arrQuests.s, (char*)form);
                         }
@@ -1833,7 +1833,7 @@ found_file:
                         Struct_1401c3a00_cell* cell = (Struct_1401c3a00_cell*)lastForm->cell;
                         if ((*(bool(__fastcall**)(char*))(*(char**)lastForm + 0x150))((char*)lastForm)) {
                             if (cell) {
-                                Opaque_1401c3a00_extraRef* extraRef = (Opaque_1401c3a00_extraRef*)sub_140173d00(&lastForm->unk70);
+                                Opaque_1401c3a00_extraRef* extraRef = (Opaque_1401c3a00_extraRef*)sub_140173d00(&lastForm->extraList);
                                 if (extraRef) {
                                     unsigned int foundIdx = 0xFFFFFFFF;
                                     unsigned int arrCount = cell->arrCount;
@@ -1911,7 +1911,7 @@ found_file:
                     Struct_1401c3a00_fileArr* fileArr = (Struct_1401c3a00_fileArr*)form->fileArr;
                     if (fileArr) {
                         unsigned int count = fileArr->count;
-                        if (TESFileArray_IndexInArray(fileArr, targetFile) != count && (form->unk10 & 8) == 0) {
+                        if (TESFileArray_IndexInArray(fileArr, targetFile) != count && (form->formFlags & 8) == 0) {
                             unsigned int fid = form->fid;
                             unsigned int foundIdx = 0xFFFFFFFF;
                             unsigned int i = 0;
@@ -2031,9 +2031,9 @@ found_file:
                     _mm_lfence();
                     bool locked = false;
                     if (form->tid == tid) {
-                        _InterlockedIncrement((volatile long*)&form->unk94);
+                        _InterlockedIncrement((volatile long*)&form->lockCount);
                         locked = true;
-                    } else if (_InterlockedCompareExchange((volatile long*)&form->unk94, 1, 0) == 0) {
+                    } else if (_InterlockedCompareExchange((volatile long*)&form->lockCount, 1, 0) == 0) {
                         form->tid = tid;
                         _mm_sfence();
                         locked = true;
@@ -2042,12 +2042,12 @@ found_file:
                         (*(void(__fastcall**)(char*, void*, bool))(*(char**)form + 0x360))((char*)form, nullptr, true);
                         _mm_lfence();
                         if (form->tid == GetCurrentThreadId()) {
-                            if (form->unk94 == 1) {
+                            if (form->lockCount == 1) {
                                 form->tid = 0;
                                 _mm_mfence();
-                                _InterlockedCompareExchange((volatile long*)&form->unk94, 0, 1);
+                                _InterlockedCompareExchange((volatile long*)&form->lockCount, 0, 1);
                             } else {
-                                _InterlockedDecrement((volatile long*)&form->unk94);
+                                _InterlockedDecrement((volatile long*)&form->lockCount);
                             }
                         }
                     }
@@ -2102,7 +2102,7 @@ found_file:
                     if (argForm) {
                         ProcessLists_AddActorToTempChangeList(ProcessLists_pInstance, argForm);
                     }
-                    if ((form->unk10 & 0x820) != 0) {
+                    if ((form->formFlags & 0x820) != 0) {
                         if (cell &&
                             TES_IsCellLoaded((long long)g_tes, (TESObjectCELL*)cell, 0) &&
                             (*(void*(__fastcall**)(char*))(*(char**)form + 0x380))((char*)form)) {
@@ -2110,9 +2110,9 @@ found_file:
                             _mm_lfence();
                             bool locked = false;
                             if (form->tid == tid) {
-                                _InterlockedIncrement((volatile long*)&form->unk94);
+                                _InterlockedIncrement((volatile long*)&form->lockCount);
                                 locked = true;
-                            } else if (_InterlockedCompareExchange((volatile long*)&form->unk94, 1, 0) == 0) {
+                            } else if (_InterlockedCompareExchange((volatile long*)&form->lockCount, 1, 0) == 0) {
                                 form->tid = tid;
                                 _mm_sfence();
                                 locked = true;
@@ -2121,12 +2121,12 @@ found_file:
                                 (*(void(__fastcall**)(char*, void*, bool))(*(char**)form + 0x360))((char*)form, nullptr, true);
                                 _mm_lfence();
                                 if (form->tid == GetCurrentThreadId()) {
-                                    if (form->unk94 == 1) {
+                                    if (form->lockCount == 1) {
                                         form->tid = 0;
                                         _mm_mfence();
-                                        _InterlockedCompareExchange((volatile long*)&form->unk94, 0, 1);
+                                        _InterlockedCompareExchange((volatile long*)&form->lockCount, 0, 1);
                                     } else {
-                                        _InterlockedDecrement((volatile long*)&form->unk94);
+                                        _InterlockedDecrement((volatile long*)&form->lockCount);
                                     }
                                 }
                             }
@@ -2136,7 +2136,7 @@ found_file:
                             TES_IsCellLoaded((long long)g_tes, (TESObjectCELL*)cell, 0) &&
                             !(*(void*(__fastcall**)(char*))(*(char**)form + 0x380))((char*)form) &&
                             !ModelLoader_IsReferenceQueued(ModelLoader_pInstance, (char*)form) &&
-                            cell->unk44 == 7) {
+                            cell->cellState == 7) {
                             TESObjectREFR_AttachSound((char*)form, 1);
                             Struct_140195980* mgr = (Struct_140195980*)ModelLoader_pInstance;
                             int queuePriority = g_tes->GetCellPriority((TESObjectCELL*)cell, nullptr);
@@ -2204,7 +2204,7 @@ found_file:
                 unsigned int x = 0;
                 for (unsigned int curDim = dim; x < curDim; curDim = grid->dim) {
                     Struct_1401c3a00_cell* cell = (Struct_1401c3a00_cell*)*(char**)GridCellArray_Get((char*)grid, y, x);
-                    if (cell && cell->unk44 == 7) {
+                    if (cell && cell->cellState == 7) {
                         TESObjectCELL_AddObstaclesAndDoors_c0450((char*)cell);
                     }
                     ++x;
@@ -2216,7 +2216,7 @@ found_file:
         char* ext = (char*)tes2->worldSpace;
         if (ext) {
             Struct_1401c3a00_cell* cell = (Struct_1401c3a00_cell*)TESWorldSpace_GetSkyCell(ext);
-            if (cell && cell->unk44 == 7) {
+            if (cell && cell->cellState == 7) {
                 TESObjectCELL_AddObstaclesAndDoors_c0450((char*)cell);
             }
         }
@@ -2225,7 +2225,7 @@ found_file:
     NavMeshObstacleManager_ForceUpdateAllObstacles(NavMeshObstacleManager_pInstance);
     if (*guard5da.p) {
         Struct_1401c3a00_grid* grid = (Struct_1401c3a00_grid*)*(char**)&g_tes->gridCells;
-        grid->unk2C = 0;
+        grid->isLandAttached = 0;
         GridCellArray_AttachAllLand3D((char*)g_tes->gridCells);
     }
     pIOManager->LoadQueuedPriority(2);
@@ -3186,31 +3186,31 @@ long long TESDataHandler::MatchContainerEntries(unsigned char entryIndex /* src:
     tableEntry = (Struct_1403dc700_tableEntry*)&((Struct_g_TESDataHandler_el*)self)[entryIndex];
     entryCount = tableEntry->entryCount;
     if (entryCount)
-        cursor = (char*)tableEntry->unk10;
+        cursor = (char*)tableEntry->entries;
     else
         cursor = 0;
     for (;;) {
-        endCursor = entryCount ? (char*)&((unsigned long long*)tableEntry->unk10)[(unsigned)entryCount] : 0;
+        endCursor = entryCount ? (char*)&((unsigned long long*)tableEntry->entries)[(unsigned)entryCount] : 0;
         if (cursor == endCursor)
             break;
         formRecord = (Struct_1403dc700_formRecord*)*(char**)cursor;
         matchRecord = (Struct_1403dc700_matchRecord*)matchState->matchRecord;
         itemIndex = 0;
         keepMatching = true;
-        recordItemCount = formRecord->unk98;
+        recordItemCount = formRecord->slotCount;
         if (recordItemCount) {
             byteOffset = 0;
             do {
                 if (!keepMatching)
                     break;
-                item = (Struct_1403dc700_item*)matchRecord->unk08;
-                slot = (Struct_1403dc700_slot*)((char*)formRecord->unk88 + byteOffset);
-                expectedKey = (item->unk20 == 6) ? item->unk28 : 0;
-                if (slot->unk00 == expectedKey) {
+                item = (Struct_1403dc700_item*)matchRecord->item;
+                slot = (Struct_1403dc700_slot*)((char*)formRecord->slots + byteOffset);
+                expectedKey = (item->kind == 6) ? item->targetKey : 0;
+                if (slot->actorBase == expectedKey) {
                     // Only commit the match when the item passes all three checks.
-                    if (((item->unk1C & 0x10) != 0 || !TES_GetDeadCount(g_tes, slot->unk00)) && ((matchRecord->unk08->unk1C & 0x80) != 0 || !BGSLocation_IsRefDisabled(slot->unk08)) && ((matchRecord->unk08->unk1C & 0x200) != 0 || !TESQuest_IsFormReserved(slot->unk08))) {
-                        *(unsigned int*)matchRecord->unk00 = slot->unk08;
-                        matchRecord->unk00->unk18 = slot->unk10;
+                    if (((item->flags & 0x10) != 0 || !TES_GetDeadCount(g_tes, slot->actorBase)) && ((matchRecord->item->unk1C & 0x80) != 0 || !BGSLocation_IsRefDisabled(slot->formId)) && ((matchRecord->item->unk1C & 0x200) != 0 || !TESQuest_IsFormReserved(slot->formId))) {
+                        *(unsigned int*)matchRecord->result = slot->formId;
+                        matchRecord->result->unk18 = slot->unk10;
                     }
                     matchRecord->matchFlag = 1;
                     matchFlag = 1;
@@ -3227,7 +3227,7 @@ long long TESDataHandler::MatchContainerEntries(unsigned char entryIndex /* src:
             matchState->formRecord = formRecord;
             entryCount = tableEntry->entryCount;
             if (entryCount)
-                cursor = (char*)&((unsigned long long*)tableEntry->unk10)[entryCount];
+                cursor = (char*)&((unsigned long long*)tableEntry->entries)[entryCount];
             else
                 cursor = 0;
         } else {

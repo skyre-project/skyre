@@ -23,14 +23,14 @@ namespace {
 // Struct_140b66850_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b66850_a2 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b66850_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b66850_tbl_el {
-    void* unk00;                        // 00
+    void* createFunc;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];         // 08
 };
 }
@@ -38,26 +38,26 @@ struct Struct_140b66850_tbl_el {
 namespace {
 // Struct_140b66850_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b66850_buf {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    float unk10;                        // 10
+    long long dispatcher;                    // 00  src: GUESS (medium)
+    int weldClosestPoints;                          // 08  src: GUESS (medium)
+    int forceAcceptContactPoints;                          // 0C  src: GUESS (medium)
+    float tolerance;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    int unk28;                          // 28
+    long long filter;                    // 18  src: GUESS (medium)
+    long long convexListFilter;                    // 20  src: GUESS (medium)
+    int createPredictiveAgents;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    long long unk70;                    // 70
-    long long unk78;                    // 78
-    long long unk80;                    // 80
-    unsigned char unk88;                // 88
-    unsigned char unk89;                // 89
+    unsigned char bitOffsetLow[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bitOffsetHigh[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bitScale[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char stepInfo[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long collisionQualityInfo;                    // 70  src: GUESS (medium)
+    long long allocatedBuffer;                    // 78  src: GUESS (low)
+    long long dynamicsInfo;                    // 80  src: GUESS (medium)
+    unsigned char enableDeprecatedWelding;                // 88  src: GUESS (medium)
+    unsigned char allowToSkipConfirmedCallbacks;                // 89  src: GUESS (medium)
     unsigned char _pad_8A[0x6];
-    long long unk90;  // 90
+    long long config;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b66850_buf) == 0x98, "Struct_140b66850_buf layout");
 }
@@ -65,8 +65,8 @@ static_assert(sizeof(Struct_140b66850_buf) == 0x98, "Struct_140b66850_buf layout
 namespace {
 // Struct_140b66850_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b66850_v4 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* agent;                        // 00  src: GUESS (medium)
+    void* collidable;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b66850_v4) == 0x10, "Struct_140b66850_v4 layout");
 }
@@ -197,43 +197,43 @@ void hkpCachingShapePhantom::addOverlappingCollidable(void* a2) {
         hkpCollisionDispatcher* tbl = src->dispatcher;
         __declspec(align(16)) char buf[0x98];
 
-        *(__m128*)&((Struct_140b66850_buf*)buf)->unk00 = *(const __m128*)&src->dispatcher;
-        *(__m128*)&((Struct_140b66850_buf*)buf)->unk10 = *(const __m128*)&src->tolerance;
-        *(__m128*)&((Struct_140b66850_buf*)buf)->unk20 = *(const __m128*)&src->convexListFilter;
-        *(__m128*)((Struct_140b66850_buf*)buf)->unk30 = *(const __m128*)&src->aabb32Info.bitOffsetLow.x;
-        *(__m128*)((Struct_140b66850_buf*)buf)->unk40 = *(const __m128*)&src->aabb32Info.bitOffsetHigh.x;
-        *(__m128*)((Struct_140b66850_buf*)buf)->unk50 = *(const __m128*)&src->aabb32Info.bitScale.x;
-        ((Struct_140b66850_buf*)buf)->unk00 = *(long long*)&src->dispatcher;
-        ((Struct_140b66850_buf*)buf)->unk08 = src->weldClosestPoints;
-        ((Struct_140b66850_buf*)buf)->unk0C = src->forceAcceptContactPoints;
-        ((Struct_140b66850_buf*)buf)->unk10 = src->tolerance;
-        ((Struct_140b66850_buf*)buf)->unk18 = *(long long*)&src->filter;
-        ((Struct_140b66850_buf*)buf)->unk20 = *(long long*)&src->convexListFilter;
-        ((Struct_140b66850_buf*)buf)->unk28 = src->createPredictiveAgents;
-        *(__m128*)((Struct_140b66850_buf*)buf)->unk30 = *(const __m128*)&src->aabb32Info.bitOffsetLow.x;
-        *(__m128*)((Struct_140b66850_buf*)buf)->unk40 = *(const __m128*)&src->aabb32Info.bitOffsetHigh.x;
-        *(__m128*)((Struct_140b66850_buf*)buf)->unk50 = *(const __m128*)&src->aabb32Info.bitScale.x;
-        *(__m128*)((Struct_140b66850_buf*)buf)->unk60 = *(const __m128*)&src->stepInfo.startTime;
-        ((Struct_140b66850_buf*)buf)->unk70 = *(long long*)&src->collisionQualityInfo;
-        ((Struct_140b66850_buf*)buf)->unk80 = *(long long*)&src->dynamicsInfo;
-        ((Struct_140b66850_buf*)buf)->unk88 = *(unsigned char*)&src->enableDeprecatedWelding;
-        ((Struct_140b66850_buf*)buf)->unk89 = *(unsigned char*)&src->allowToSkipConfirmedCallbacks;
-        ((Struct_140b66850_buf*)buf)->unk90 = *(long long*)&src->config;
-        ((Struct_140b66850_buf*)buf)->unk78 = 0;
-        ((Struct_140b66850_buf*)buf)->unk70 = (long long)&tbl->collisionQualityInfo[1].keepContact;
-        ((Struct_140b66850_buf*)buf)->unk28 = 0;
+        *(__m128*)&((Struct_140b66850_buf*)buf)->dispatcher = *(const __m128*)&src->dispatcher;
+        *(__m128*)&((Struct_140b66850_buf*)buf)->tolerance = *(const __m128*)&src->tolerance;
+        *(__m128*)&((Struct_140b66850_buf*)buf)->convexListFilter = *(const __m128*)&src->convexListFilter;
+        *(__m128*)((Struct_140b66850_buf*)buf)->bitOffsetLow = *(const __m128*)&src->aabb32Info.bitOffsetLow.x;
+        *(__m128*)((Struct_140b66850_buf*)buf)->bitOffsetHigh = *(const __m128*)&src->aabb32Info.bitOffsetHigh.x;
+        *(__m128*)((Struct_140b66850_buf*)buf)->bitScale = *(const __m128*)&src->aabb32Info.bitScale.x;
+        ((Struct_140b66850_buf*)buf)->dispatcher = *(long long*)&src->dispatcher;
+        ((Struct_140b66850_buf*)buf)->weldClosestPoints = src->weldClosestPoints;
+        ((Struct_140b66850_buf*)buf)->forceAcceptContactPoints = src->forceAcceptContactPoints;
+        ((Struct_140b66850_buf*)buf)->tolerance = src->tolerance;
+        ((Struct_140b66850_buf*)buf)->filter = *(long long*)&src->filter;
+        ((Struct_140b66850_buf*)buf)->convexListFilter = *(long long*)&src->convexListFilter;
+        ((Struct_140b66850_buf*)buf)->createPredictiveAgents = src->createPredictiveAgents;
+        *(__m128*)((Struct_140b66850_buf*)buf)->bitOffsetLow = *(const __m128*)&src->aabb32Info.bitOffsetLow.x;
+        *(__m128*)((Struct_140b66850_buf*)buf)->bitOffsetHigh = *(const __m128*)&src->aabb32Info.bitOffsetHigh.x;
+        *(__m128*)((Struct_140b66850_buf*)buf)->bitScale = *(const __m128*)&src->aabb32Info.bitScale.x;
+        *(__m128*)((Struct_140b66850_buf*)buf)->stepInfo = *(const __m128*)&src->stepInfo.startTime;
+        ((Struct_140b66850_buf*)buf)->collisionQualityInfo = *(long long*)&src->collisionQualityInfo;
+        ((Struct_140b66850_buf*)buf)->dynamicsInfo = *(long long*)&src->dynamicsInfo;
+        ((Struct_140b66850_buf*)buf)->enableDeprecatedWelding = *(unsigned char*)&src->enableDeprecatedWelding;
+        ((Struct_140b66850_buf*)buf)->allowToSkipConfirmedCallbacks = *(unsigned char*)&src->allowToSkipConfirmedCallbacks;
+        ((Struct_140b66850_buf*)buf)->config = *(long long*)&src->config;
+        ((Struct_140b66850_buf*)buf)->allocatedBuffer = 0;
+        ((Struct_140b66850_buf*)buf)->collisionQualityInfo = (long long)&tbl->collisionQualityInfo[1].keepContact;
+        ((Struct_140b66850_buf*)buf)->createPredictiveAgents = 0;
 
         hkpShape* o2 = self->collidable.shape;
         int idx2 = (int)o2->type;
-        int t = ((Struct_140b66850_a2*)(*(char**)a2))->unk18;
+        int t = ((Struct_140b66850_a2*)(*(char**)a2))->shapeType;
         unsigned char tb = *(unsigned char*)((char*)tbl + ((long long)idx2 << 5) + t + 0x2B0);
-        void* fn = ((Struct_140b66850_tbl_el*)&tbl->agent2Func)[(long long)tb].unk00;
+        void* fn = ((Struct_140b66850_tbl_el*)&tbl->agent2Func)[(long long)tb].createFunc;
         void* ret = ((void* (*)(void*, void*, void*, void*))fn)((char*)&self->collidable, a2, buf, (void*)0);
-        record->unk00 = ret;
-        record->unk08 = a2;
+        record->agent = ret;
+        record->collidable = a2;
 
         *(unsigned char*)&self_->orderDirty = 1;
-        long long ctx = ((Struct_140b66850_buf*)buf)->unk78;
+        long long ctx = ((Struct_140b66850_buf*)buf)->allocatedBuffer;
         if (ctx != 0) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* val = tls->heap;

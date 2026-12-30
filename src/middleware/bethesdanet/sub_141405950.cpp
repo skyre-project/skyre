@@ -9,7 +9,7 @@ namespace {
 // Struct_141405950_src_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141405950_src_2 {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char nextElement[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141405950_src_2) == 0xC8, "Struct_141405950_src_2 layout");
 }
@@ -142,7 +142,7 @@ extern "C" char* sub_141405950(Struct_141405950_a1* elements /* src: GUESS (medi
                     ((long long*)elements)[1] += 0xC0;
                 }
                 ++i;
-                src = (Struct_141405950_src*)((Struct_141405950_src_2*)src)->unkC0;
+                src = (Struct_141405950_src*)((Struct_141405950_src_2*)src)->nextElement;
             } while (i < (unsigned long long)((long long*)elements)[3]);
         }
 

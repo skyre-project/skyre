@@ -75,7 +75,7 @@ namespace {
 // Struct_1407e6850_body: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407e6850_body {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
 };
 }
 
@@ -83,7 +83,7 @@ namespace {
 // Struct_1407e6850_hitBody: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407e6850_hitBody {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* shape;  // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -98,7 +98,7 @@ struct Struct_1407e6850_dd_b {
 namespace {
 // Struct_1407e6850_collector_points_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407e6850_collector_points_el {
-    unsigned char unk00[0x40];  // 00
+    unsigned char contactPoint[0x40];  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e6850_collector_points_el) == 0x40, "Struct_1407e6850_collector_points_el layout");
 }
@@ -107,7 +107,7 @@ namespace {
 // Struct_1407e6850_dd_v: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1407e6850_dd_v {
     unsigned char _pad_0[0xAC];
-    unsigned int unkAC;  // AC
+    unsigned int blue;  // AC  src: GUESS (medium)
     unsigned char _pad_B0[0x9];
     unsigned char unkB9[0x4];           // B9
     unsigned char unkBD[0x8];           // BD
@@ -152,45 +152,45 @@ static_assert(sizeof(Struct_1407e3be0_Explosion_1407e3d50_srcRef) == 0x78, "Stru
 namespace {
 // Struct_1407e6850_dd: the fields this code uses; src: SHAPE (53 accesses, class not known)
 struct Struct_1407e6850_dd {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float positionX;                        // 00  src: GUESS (medium)
+    float positionY;                        // 04  src: GUESS (medium)
+    float positionZ;                        // 08  src: GUESS (medium)
+    float normalX;                        // 0C  src: GUESS (medium)
+    float normalY;                        // 10  src: GUESS (medium)
+    float normalZ;                        // 14  src: GUESS (medium)
     float unk18;                        // 18
     float unk1C;                        // 1C
     float unk20;                        // 20
-    unsigned int unk24;                 // 24
-    void* unk28;                        // 28
+    unsigned int ownerHandle;                 // 24  src: GUESS (low)
+    void* geometry;                        // 28  src: GUESS (medium)
     unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long textureSet;           // 38  src: GUESS (medium)
+    unsigned long long secondTextureSet;           // 40  src: GUESS (medium)
     unsigned int unk48;                 // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
-    unsigned char unk58[0x10];          // 58
-    unsigned char unk68[0x10];          // 68
-    unsigned int unk78;                 // 78
+    float width;                        // 4C  src: GUESS (medium)
+    float height;                        // 50  src: GUESS (medium)
+    float depth;                        // 54  src: GUESS (medium)
+    unsigned char rotation[0x10];          // 58  src: GUESS (medium)
+    unsigned char rotationRowB[0x10];          // 68  src: GUESS (low)
+    unsigned int rotationZZ;                 // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
     unsigned long long unk80;           // 80
-    unsigned int unk88;                 // 88
+    unsigned int parallaxScale;                 // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
     unsigned long long unk90;           // 90
-    unsigned int unk98;                 // 98
-    unsigned int unk9C;                 // 9C
+    unsigned int shininess;                 // 98  src: GUESS (medium)
+    unsigned int angleThreshold;                 // 9C  src: GUESS (medium)
     unsigned int unkA0;                 // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
-    unsigned int unkAC;                 // AC
+    float red;                        // A4  src: GUESS (medium)
+    float green;                        // A8  src: GUESS (medium)
+    unsigned int blue;                 // AC  src: GUESS (medium)
     unsigned int unkB0;                 // B0
-    unsigned char unkB4;                // B4
+    unsigned char subTextureIndex;                // B4  src: GUESS (low)
     unsigned char _pad_B5[0x2];
     unsigned char unkB7;                // B7
     unsigned char unkB8;                // B8
     unsigned char unkB9[0x1];           // B9
-    unsigned char unkBA;                // BA
+    unsigned char parallaxPasses;                // BA  src: GUESS (medium)
     unsigned char _pad_BB[0x2];
     unsigned char unkBD[0x2];           // BD
     unsigned char unkBF;                // BF
@@ -202,23 +202,23 @@ static_assert(sizeof(Struct_1407e6850_dd) == 0xC8, "Struct_1407e6850_dd layout")
 namespace {
 // Struct_1407e6850_ray: the fields this code uses; src: SHAPE (14 accesses, class not known)
 struct Struct_1407e6850_ray {
-    unsigned char unk00[0x20];          // 00
+    unsigned char rayFrom[0x20];          // 00  src: GUESS (medium)
     unsigned char unk20;                // 20
     unsigned char _pad_21[0x3];
-    unsigned int unk24;  // 24
+    unsigned int collisionFilterInfo;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x18];
-    unsigned int unk40;                 // 40
-    unsigned char unk44[0xC];           // 44
-    unsigned int unk50;                 // 50
+    unsigned int hitFraction;                 // 40  src: GUESS (medium)
+    unsigned char shapeKeys[0xC];           // 44  src: GUESS (low)
+    unsigned int rootShapeKey;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0x1C];
     unsigned int unk70;  // 70
     unsigned char _pad_74[0xC];
     unsigned long long unk80;  // 80
     unsigned char _pad_88[0x8];
-    unsigned char unk90[0x10];          // 90
+    unsigned char rayDirection[0x10];          // 90  src: GUESS (medium)
     unsigned char unkA0[0x10];          // A0
     unsigned char unkB0[0x8];           // B0
-    void* unkB8;                        // B8
+    void* collector;                        // B8  src: GUESS (medium)
     unsigned char unkC0;                // C0
 };
 static_assert(sizeof(Struct_1407e6850_ray) == 0xC8, "Struct_1407e6850_ray layout");
@@ -283,7 +283,7 @@ namespace {
 // Struct_1407e6850_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e6850_refObj {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e6850_refObj) == 0x30, "Struct_1407e6850_refObj layout");
 }
@@ -292,7 +292,7 @@ namespace {
 // Struct_1407e6850_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e6850_objectReference {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* impactDataSet;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e6850_objectReference) == 0xB8, "Struct_1407e6850_objectReference layout");
 }
@@ -321,7 +321,7 @@ namespace {
 // Struct_1407e6850_hit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e6850_hit {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x30];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeKeys[0x30];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* hitBody;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e6850_hit) == 0x58, "Struct_1407e6850_hit layout");
@@ -331,7 +331,7 @@ namespace {
 // Struct_1407e6850_pt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e6850_pt {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char normal[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* cdBody;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e6850_pt) == 0x38, "Struct_1407e6850_pt layout");
@@ -394,8 +394,8 @@ namespace {
 // Struct_1407e6850_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e6850_rec {
     unsigned char _pad_0[0x10];
-    Struct_1407e6850_cd* unk10;         // 10
-    unsigned int unk18;                 // 18
+    Struct_1407e6850_cd* collidable;         // 10  src: GUESS (medium)
+    unsigned int shapeKey;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1407e6850_rec) == 0x20, "Struct_1407e6850_rec layout");
@@ -406,13 +406,13 @@ static_assert(sizeof(Struct_1407e6850_rec) == 0x20, "Struct_1407e6850_rec layout
 namespace {
 // Struct_1407e6850_cd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e6850_cd {
-    Struct_1407e6850_shape0* unk00;  // 00
+    Struct_1407e6850_shape0* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    unsigned char unk20;  // 20
+    unsigned char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char ownerType;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x3];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e6850_cd) == 0x30, "Struct_1407e6850_cd layout");
 }
@@ -1769,13 +1769,13 @@ void Explosion::ApplyImpactDecals() {
                 break;
             Struct_1407e6850_pt* pt = (Struct_1407e6850_pt*)&((Struct_1407e6850_collector_points_el*)collector.points)[ptIdx];
             __m128 contactPos = _mm_loadu_ps((const float*)pt);
-            __m128 contactNormal = _mm_loadu_ps((const float*)&pt->unk10);
+            __m128 contactNormal = _mm_loadu_ps((const float*)&pt->normal);
             NiAVObject* cdBody = (NiAVObject*)pt->cdBody;
             if (cdBody) {
                 TESObjectREFR* bodyOwner = (TESObjectREFR*)TESHavokUtilities_FindCollidableObject(cdBody);
                 TESForm* refObj = (TESForm*)TESObjectREFR_FindReferenceFor3D(bodyOwner);
                 if (refObj)
-                    _InterlockedIncrement((volatile long*)((Struct_1407e6850_refObj*)refObj)->unk28);
+                    _InterlockedIncrement((volatile long*)((Struct_1407e6850_refObj*)refObj)->refCount);
                 if (!(refObj && refObj->formType == 0x3E)) {
                     float posGame[3];
                     posGame[0] = _mm_cvtss_f32(contactPos) * toGame;
@@ -1792,11 +1792,11 @@ void Explosion::ApplyImpactDecals() {
                     // ray cast input / output record
                     alignas(16) char ray[0xD0];
                     ((Struct_1407e6850_ray*)ray)->unk20 = 0;
-                    ((Struct_1407e6850_ray*)ray)->unk24 = 0;
-                    *(uint32_t*)&((Struct_1407e6850_ray*)ray)->unk40 = 0x3F800000;
-                    *(uint64_t*)&((Struct_1407e6850_ray*)ray)->unk44[0] = ~0ULL;
+                    ((Struct_1407e6850_ray*)ray)->collisionFilterInfo = 0;
+                    *(uint32_t*)&((Struct_1407e6850_ray*)ray)->hitFraction = 0x3F800000;
+                    *(uint64_t*)&((Struct_1407e6850_ray*)ray)->shapeKeys[0] = ~0ULL;
                     ((Struct_1407e6850_ray*)ray)->unk70 = 0;
-                    *(uint32_t*)&((Struct_1407e6850_ray*)ray)->unk50 = 0xFFFFFFFF;
+                    *(uint32_t*)&((Struct_1407e6850_ray*)ray)->rootShapeKey = 0xFFFFFFFF;
                     ((Struct_1407e6850_ray*)ray)->unk80 = 0;
                     _mm_store_ps((float*)((Struct_1407e6850_ray*)ray)->unkA0, _mm_setzero_ps());
                     _mm_store_ps((float*)((Struct_1407e6850_ray*)ray)->unkB0, _mm_setzero_ps());
@@ -1819,13 +1819,13 @@ void Explosion::ApplyImpactDecals() {
                         dy = norm[1] * probe;
                         dx = norm[0] * probe;
                     }
-                    _mm_store_ps((float*)((Struct_1407e6850_ray*)ray)->unk00, _mm_set_ps(0.0f, oz * toHavok, oy * toHavok, ox * toHavok));
-                    _mm_store_ps((float*)((Struct_1407e6850_ray*)ray)->unk90, _mm_set_ps(0.0f, dz * toHavok, dy * toHavok, dx * toHavok));
+                    _mm_store_ps((float*)((Struct_1407e6850_ray*)ray)->rayFrom, _mm_set_ps(0.0f, oz * toHavok, oy * toHavok, ox * toHavok));
+                    _mm_store_ps((float*)((Struct_1407e6850_ray*)ray)->rayDirection, _mm_set_ps(0.0f, dz * toHavok, dy * toHavok, dx * toHavok));
                     {
                         char* body = ((char*)this->phantom->referencedObject);
-                        *(uint32_t*)&((Struct_1407e6850_ray*)ray)->unk24 = body ? ((Struct_1407e6850_body*)body)->unk4C : 0;
+                        *(uint32_t*)&((Struct_1407e6850_ray*)ray)->collisionFilterInfo = body ? ((Struct_1407e6850_body*)body)->collisionFilterInfo : 0;
                     }
-                    *(void**)&((Struct_1407e6850_ray*)ray)->unkB8 = &rayHits;
+                    *(void**)&((Struct_1407e6850_ray*)ray)->collector = &rayHits;
 
                     uint32_t matId = 0;
                     bool hitFound = false;
@@ -1841,12 +1841,12 @@ void Explosion::ApplyImpactDecals() {
                                 break;
                             Struct_1407e6850_hit* hit = (Struct_1407e6850_hit*)(rayHits.hits + hitOff);
                             uint32_t shapeKeys[8];
-                            memcpy(shapeKeys, &hit->unk20, 0x20);
+                            memcpy(shapeKeys, &hit->shapeKeys, 0x20);
                             NiObjectNET* hitBody = (NiObjectNET*)hit->hitBody;
                             TESObjectREFR* hitOwner = (TESObjectREFR*)TESHavokUtilities_FindCollidableObject((NiAVObject*)hitBody);
                             TESForm* hitRef = (TESForm*)TESObjectREFR_FindReferenceFor3D(hitOwner);
                             if (hitRef)
-                                _InterlockedIncrement((volatile long*)((Struct_1407e6850_refObj*)hitRef)->unk28);
+                                _InterlockedIncrement((volatile long*)((Struct_1407e6850_refObj*)hitRef)->refCount);
                             if (((void*)bodyOwner) == (void*)hitOwner) {
                                 hitFound = true;
                                 uint32_t lastKey = 0xFFFFFFFF;
@@ -1858,7 +1858,7 @@ void Explosion::ApplyImpactDecals() {
                                 if ((hitBody->pad2C & 0xFFFF0000) == 0x10000) {
                                     matId = g_tes->GetLandMaterialType(posGame);
                                 } else if (*(char**)hitBody) {
-                                    void* shape = ((Struct_1407e6850_hitBody*)(*(char**)hitBody))->unk10;
+                                    void* shape = ((Struct_1407e6850_hitBody*)(*(char**)hitBody))->shape;
                                     if (shape)
                                         matId = bhkShape_func(shape, lastKey);
                                 }
@@ -1883,7 +1883,7 @@ void Explosion::ApplyImpactDecals() {
                             done = true;
 
                             BGSMaterialType* material = BGSMaterialType::GetMaterialType(matId);
-                            BGSImpactDataSet* impactSet = (BGSImpactDataSet*)((Struct_1407e6850_objectReference*)this->data.objectReference)->unkB0;
+                            BGSImpactDataSet* impactSet = (BGSImpactDataSet*)((Struct_1407e6850_objectReference*)this->data.objectReference)->impactDataSet;
                             BGSImpactData* impact = nullptr;
                             if (impactSet && material)
                                 impact = impactSet->GetImpactData(material);
@@ -1955,13 +1955,13 @@ void Explosion::ApplyImpactDecals() {
                                                 if (b >= numBodies)
                                                     break;
                                                 Struct_1407e6850_rec* rec = (Struct_1407e6850_rec*)(bodies.bodies + bOff);
-                                                Struct_1407e6850_cd* cd = rec->unk10;
+                                                Struct_1407e6850_cd* cd = rec->collidable;
                                                 bool ok = false;
                                                 uint32_t bodyMat = matId;
                                                 if (cd) {
-                                                    uint32_t key = rec->unk18;
+                                                    uint32_t key = rec->shapeKey;
                                                     if (key != 0xFFFFFFFF) {
-                                                        Struct_1407e6850_shape0* shape0 = cd->unk00;
+                                                        Struct_1407e6850_shape0* shape0 = cd->shape;
                                                         if (shape0) {
                                                             char* shape = shape0->shape;
                                                             if (shape) {
@@ -1972,7 +1972,7 @@ void Explosion::ApplyImpactDecals() {
                                                             }
                                                         }
                                                     } else {
-                                                        Struct_1407e6850_shape0* shape0 = cd->unk00;
+                                                        Struct_1407e6850_shape0* shape0 = cd->shape;
                                                         if (shape0) {
                                                             bhkShape* shape = (bhkShape*)shape0->shape;
                                                             if (shape) {
@@ -1983,11 +1983,11 @@ void Explosion::ApplyImpactDecals() {
                                                     }
                                                 }
                                                 if (ok && bodyMat == matId) {
-                                                    uint32_t layer = cd->unk2C >> 16;
+                                                    uint32_t layer = cd->collisionFilterInfo >> 16;
                                                     NiAVObject* geom = nullptr;
                                                     if (layer == 1) {
-                                                        if (cd->unk28 == 1) {
-                                                            hkpWorldObject* owner = (hkpWorldObject*)((char*)cd + (int8_t)cd->unk20);
+                                                        if (cd->ownerType == 1) {
+                                                            hkpWorldObject* owner = (hkpWorldObject*)((char*)cd + (int8_t)cd->ownerOffset);
                                                             if (owner) {
                                                                 Opaque_1407e6850_tmpOut* tmpOut;
                                                                 geom = (NiAVObject*)*hkpWorldObject_GetProperty_47d80(&tmpOut, owner, 1);
@@ -2007,69 +2007,69 @@ void Explosion::ApplyImpactDecals() {
 
                                                         // decal request (0xC4 bytes), defaults first, as retail
                                                         alignas(8) char dd[0xC8];
-                                                        *(void**)&((Struct_1407e6850_dd*)dd)->unk28 = nullptr;
+                                                        *(void**)&((Struct_1407e6850_dd*)dd)->geometry = nullptr;
                                                         *(float*)&((Struct_1407e6850_dd*)dd)->unk18 = NiPoint3_ZERO;
                                                         *(float*)&((Struct_1407e6850_dd*)dd)->unk1C = g_HighProcessData_ctor_float;
                                                         *(float*)&((Struct_1407e6850_dd*)dd)->unk20 = g_HighProcessData_ctor_float_2;
-                                                        *(uint32_t*)&((Struct_1407e6850_dd*)dd)->unk24 = (BSUntypedPointerHandle_16_10_hNull);
+                                                        *(uint32_t*)&((Struct_1407e6850_dd*)dd)->ownerHandle = (BSUntypedPointerHandle_16_10_hNull);
                                                         ((Struct_1407e6850_dd*)dd)->unk30 = 0;
-                                                        ((Struct_1407e6850_dd*)dd)->unk38 = 0;
-                                                        ((Struct_1407e6850_dd*)dd)->unk40 = 0;
+                                                        ((Struct_1407e6850_dd*)dd)->textureSet = 0;
+                                                        ((Struct_1407e6850_dd*)dd)->secondTextureSet = 0;
                                                         *(uint32_t*)&((Struct_1407e6850_dd*)dd)->unk48 = 0xFFFFFFFF;
-                                                        memcpy((char*)((Struct_1407e6850_dd*)dd)->unk58, NiMatrix3_IDENTITY, 16);
-                                                        memcpy((char*)((Struct_1407e6850_dd*)dd)->unk68, g_Sun_Update_float, 16);
-                                                        *(uint32_t*)&((Struct_1407e6850_dd*)dd)->unk78 = g_Sun_Update_float_2;
-                                                        *(uint32_t*)&((Struct_1407e6850_dd*)dd)->unkB4 = 0x10000;
+                                                        memcpy((char*)((Struct_1407e6850_dd*)dd)->rotation, NiMatrix3_IDENTITY, 16);
+                                                        memcpy((char*)((Struct_1407e6850_dd*)dd)->rotationRowB, g_Sun_Update_float, 16);
+                                                        *(uint32_t*)&((Struct_1407e6850_dd*)dd)->rotationZZ = g_Sun_Update_float_2;
+                                                        *(uint32_t*)&((Struct_1407e6850_dd*)dd)->subTextureIndex = 0x10000;
                                                         ((Struct_1407e6850_dd*)dd)->unk80 = 0;
-                                                        ((Struct_1407e6850_dd*)dd)->unk88 = 0;
+                                                        ((Struct_1407e6850_dd*)dd)->parallaxScale = 0;
                                                         *(uint32_t*)((Struct_1407e6850_dd_b*)dd)->unkB9 = 0;
                                                         ((Struct_1407e6850_dd*)dd)->unk90 = 0;
                                                         *(uint8_t*)&((Struct_1407e6850_dd*)dd)->unkB8 = 1;
-                                                        *(uint32_t*)&((Struct_1407e6850_dd*)dd)->unk98 = 0x40800000;
-                                                        *(uint32_t*)&((Struct_1407e6850_dd*)dd)->unk9C = 0x41700000;
+                                                        *(uint32_t*)&((Struct_1407e6850_dd*)dd)->shininess = 0x40800000;
+                                                        *(uint32_t*)&((Struct_1407e6850_dd*)dd)->angleThreshold = 0x41700000;
                                                         *(uint32_t*)&((Struct_1407e6850_dd*)dd)->unkA0 = 0x41800000;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unkA4 = kFloat_1_copy10;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unkA8 = kFloat_1_copy10;
-                                                        *(uint32_t*)&((Struct_1407e6850_dd_v*)dd)->unkAC = 0x3F800000;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->red = kFloat_1_copy10;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->green = kFloat_1_copy10;
+                                                        *(uint32_t*)&((Struct_1407e6850_dd_v*)dd)->blue = 0x3F800000;
                                                         *(uint16_t*)((Struct_1407e6850_dd_b*)dd)->unkBD = 0;
                                                         *(uint32_t*)&((Struct_1407e6850_dd*)dd)->unkB0 = 0;
                                                         *(uint8_t*)&((Struct_1407e6850_dd*)dd)->unkBF = 0;
                                                         *(uint32_t*)&((Struct_1407e6850_dd*)dd)->unkC0 = 0;
 
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk00 = this->closestPoint.x;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk04 = this->closestPoint.y;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk08 = this->closestPoint.z;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk0C = normDst[0];
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk10 = normDst[1];
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk14 = normDst[2];
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk4C = decalSize;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk50 = decalSize;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk54 = impact->dData.data.depth;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->positionX = this->closestPoint.x;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->positionY = this->closestPoint.y;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->positionZ = this->closestPoint.z;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->normalX = normDst[0];
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->normalY = normDst[1];
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->normalZ = normDst[2];
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->width = decalSize;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->height = decalSize;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->depth = impact->dData.data.depth;
                                                         if (geom) {
                                                             _InterlockedIncrement((volatile long*)&geom->_refCount);
-                                                            *(void**)&((Struct_1407e6850_dd*)dd)->unk28 = geom;
+                                                            *(void**)&((Struct_1407e6850_dd*)dd)->geometry = geom;
                                                         }
-                                                        *(void**)&((Struct_1407e6850_dd*)dd)->unk38 = decalTex;
-                                                        *(uint64_t*)&((Struct_1407e6850_dd*)dd)->unk40 = (uint64_t)impact->decalTextureSet2;
-                                                        memcpy((char*)((Struct_1407e6850_dd*)dd)->unk58, rot, 36);
+                                                        *(void**)&((Struct_1407e6850_dd*)dd)->textureSet = decalTex;
+                                                        *(uint64_t*)&((Struct_1407e6850_dd*)dd)->secondTextureSet = (uint64_t)impact->decalTextureSet2;
+                                                        memcpy((char*)((Struct_1407e6850_dd*)dd)->rotation, rot, 36);
                                                         uint8_t impFlags = impact->dData.data.flags;
-                                                        *(uint8_t*)&((Struct_1407e6850_dd*)dd)->unkB4 = (impFlags & 8) ? 0xFF : (uint8_t)randSub;
+                                                        *(uint8_t*)&((Struct_1407e6850_dd*)dd)->subTextureIndex = (impFlags & 8) ? 0xFF : (uint8_t)randSub;
                                                         ((Struct_1407e6850_dd_b*)dd)->unkB9[0] = (impFlags >> 1) & 1;
                                                         *(uint8_t*)&((Struct_1407e6850_dd*)dd)->unkB8 = (impFlags >> 2) & 1;
                                                         *(uint8_t*)&((Struct_1407e6850_dd*)dd)->unkB7 = impFlags & 1;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk88 = impact->dData.data.parallaxScale;
-                                                        *(uint8_t*)&((Struct_1407e6850_dd*)dd)->unkBA = impact->dData.data.parallaxPasses;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk98 = impact->dData.data.shininess;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk9C = impact->data.angleThreshold;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->parallaxScale = impact->dData.data.parallaxScale;
+                                                        *(uint8_t*)&((Struct_1407e6850_dd*)dd)->parallaxPasses = impact->dData.data.parallaxPasses;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->shininess = impact->dData.data.shininess;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->angleThreshold = impact->data.angleThreshold;
                                                         uint32_t rgb = *(uint32_t*)&impact->dData.data.color.red;
                                                         float k = kFloat_0p003921569;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unkAC = (float)(int)((rgb >> 16) & 0xFF) * k;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unkA4 = (float)(int)(rgb & 0xFF) * k;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unkA8 = (float)(int)((rgb >> 8) & 0xFF) * k;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->blue = (float)(int)((rgb >> 16) & 0xFF) * k;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->red = (float)(int)(rgb & 0xFF) * k;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->green = (float)(int)((rgb >> 8) & 0xFF) * k;
 
                                                         TESObjectCELL_AddDecal(decalMgr, dd, 0);
 
-                                                        NiRefObject* held = (NiRefObject*)*(char**)&((Struct_1407e6850_dd*)dd)->unk28;
+                                                        NiRefObject* held = (NiRefObject*)*(char**)&((Struct_1407e6850_dd*)dd)->geometry;
                                                         if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
                                                             held->DeleteThis();
                                                     }

@@ -6,7 +6,7 @@ namespace {
 // Struct_140b8c630_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8c630_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* scheme;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8c630_a1) == 0x10, "Struct_140b8c630_a1 layout");
 }
@@ -15,12 +15,12 @@ namespace {
 // Struct_140b8c630_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8c630_v3 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
-    unsigned int unk2C;                 // 2C
-    void* unk30;                        // 30
-    int unk38;                          // 38
-    unsigned int unk3C;                 // 3C
+    void* commands;                        // 20  src: GUESS (medium)
+    int commandCount;                          // 28  src: GUESS (medium)
+    unsigned int commandCapacity;                 // 2C  src: GUESS (medium)
+    void* modifiers;                        // 30  src: GUESS (medium)
+    int modifierCount;                          // 38  src: GUESS (medium)
+    unsigned int modifierCapacity;                 // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8c630_v3) == 0x40, "Struct_140b8c630_v3 layout");
 }
@@ -30,23 +30,23 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 
 // Appends 0x18, modPtr and a3 to the growable arrays held at a1+8; returns int-array data pointer.
 extern "C" __int64 sub_140b8c630(Struct_140b8c630_a1* self, __int64 modPtr /* src: GUESS (medium) */, int userData) {
-    Struct_140b8c630_v3* unk08 = (Struct_140b8c630_v3*)self->unk08;
-    if ((unsigned int)unk08->unk28 == (unk08->unk2C & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk08->unk20, 4);
-    ((int*)unk08->unk20)[(__int64)(unk08->unk28)] = 0x18;
-    (unk08->unk28)++;
+    Struct_140b8c630_v3* unk08 = (Struct_140b8c630_v3*)self->scheme;
+    if ((unsigned int)unk08->commandCount == (unk08->commandCapacity & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk08->commands, 4);
+    ((int*)unk08->commands)[(__int64)(unk08->commandCount)] = 0x18;
+    (unk08->commandCount)++;
 
-    Struct_140b8c630_v3* modifierScheme = (Struct_140b8c630_v3*)self->unk08;
-    if ((unsigned int)modifierScheme->unk38 == (modifierScheme->unk3C & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&modifierScheme->unk30, 8);
-    ((__int64*)modifierScheme->unk30)[(__int64)(modifierScheme->unk38)] = modPtr;
-    (modifierScheme->unk38)++;
+    Struct_140b8c630_v3* modifierScheme = (Struct_140b8c630_v3*)self->scheme;
+    if ((unsigned int)modifierScheme->modifierCount == (modifierScheme->modifierCapacity & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&modifierScheme->modifiers, 8);
+    ((__int64*)modifierScheme->modifiers)[(__int64)(modifierScheme->modifierCount)] = modPtr;
+    (modifierScheme->modifierCount)++;
 
-    Struct_140b8c630_v3* commandScheme = (Struct_140b8c630_v3*)self->unk08;
-    if ((unsigned int)commandScheme->unk28 == (commandScheme->unk2C & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&commandScheme->unk20, 4);
-    char* result = (char*)commandScheme->unk20;
-    ((int*)result)[(__int64)(commandScheme->unk28)] = userData;
-    (commandScheme->unk28)++;
+    Struct_140b8c630_v3* commandScheme = (Struct_140b8c630_v3*)self->scheme;
+    if ((unsigned int)commandScheme->commandCount == (commandScheme->commandCapacity & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&commandScheme->commands, 4);
+    char* result = (char*)commandScheme->commands;
+    ((int*)result)[(__int64)(commandScheme->commandCount)] = userData;
+    (commandScheme->commandCount)++;
     return (__int64)result;
 }

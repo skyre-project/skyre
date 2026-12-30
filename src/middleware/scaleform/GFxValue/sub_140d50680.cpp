@@ -8,7 +8,7 @@
 namespace {
 // Struct_140d50680_a1_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d50680_a1_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char focusedSlot[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_140d50680_a1_el) == 0x50, "Struct_140d50680_a1_el layout");
@@ -30,7 +30,7 @@ struct Struct_140d50680_a1 {
     Struct_140d50680_unk00* unk00;  // 00
     unsigned char _pad_8[0x2B40];
     unsigned int FocusGroupsCnt;               // 2B48
-    unsigned char unk2B4C;              // 2B4C
+    unsigned char focusGroupIndexes;              // 2B4C  src: GUESS (medium)
     unsigned char unk2B4D;              // 2B4D
     unsigned char unk2B4E;              // 2B4E
     unsigned char unk2B4F;              // 2B4F
@@ -54,9 +54,9 @@ static_assert(sizeof(Struct_140d50680_a1) == 0x2B60, "Struct_140d50680_a1 layout
 namespace {
 // Struct_140d50680_e2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d50680_e2 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d50680_e2) == 0x10, "Struct_140d50680_e2 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140d50680_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d50680_v11 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d50680_v11) == 0x10, "Struct_140d50680_v11 layout");
@@ -85,18 +85,18 @@ inline void HFree(void* p) {
 extern "C" void sub_140d50680(Struct_140d50680_a1* self /* src: GUESS (medium) */, char* matchTarget /* src: GUESS (medium) */) {
     for (unsigned int groupIndex = 0; groupIndex < self->FocusGroupsCnt; ++groupIndex) {
         Struct_140d50680_v11* focusHandle = 0;
-        char** slot = (char**)((Struct_140d50680_a1_el*)self)[(unsigned long long)(groupIndex + 0x7bULL)].unk00;
+        char** slot = (char**)((Struct_140d50680_a1_el*)self)[(unsigned long long)(groupIndex + 0x7bULL)].focusedSlot;
         Struct_140d50680_e2* entry = (Struct_140d50680_e2*)*slot;
         if (entry) {
-            char* obj = (char*)entry->unk08;
+            char* obj = (char*)entry->character;
             if (obj) {
                 focusHandle = (Struct_140d50680_v11*)obj;
-                focusHandle->unk08 = focusHandle->unk08 + 1;
-                focusHandle->unk08 = focusHandle->unk08 + 1;
+                focusHandle->refCount = focusHandle->refCount + 1;
+                focusHandle->refCount = focusHandle->refCount + 1;
                 GRefCountNTSImpl_Release(focusHandle);
                 GRefCountNTSImpl_Release(focusHandle);
             } else {
-                int old = (entry->unk00)--;
+                int old = (entry->refCount)--;
                 if (old == 1) HFree(entry);
                 *slot = 0;
             }
@@ -105,13 +105,13 @@ extern "C" void sub_140d50680(Struct_140d50680_a1* self /* src: GUESS (medium) *
             Struct_140d50680_e2* e2 = (Struct_140d50680_e2*)*slot;
             Struct_140d50680_v11* focusTarget = 0;
             if (e2) {
-                char* obj2 = (char*)e2->unk08;
+                char* obj2 = (char*)e2->character;
                 if (obj2) {
                     focusTarget = (Struct_140d50680_v11*)obj2;
-                    focusTarget->unk08 = focusTarget->unk08 + 1;
-                    focusTarget->unk08 = focusTarget->unk08 + 1;
+                    focusTarget->refCount = focusTarget->refCount + 1;
+                    focusTarget->refCount = focusTarget->refCount + 1;
                     GRefCountNTSImpl_Release(focusTarget);
-                    unsigned int mask = (self->unk2B4C == groupIndex);
+                    unsigned int mask = (self->focusGroupIndexes == groupIndex);
                     if (self->unk2B4D == groupIndex) mask |= 0x2;
                     if (self->unk2B4E == groupIndex) mask |= 0x4;
                     if (self->unk2B4F == groupIndex) mask |= 0x8;
@@ -139,7 +139,7 @@ extern "C" void sub_140d50680(Struct_140d50680_a1* self /* src: GUESS (medium) *
                         } while (cur >= 2);
                     }
                 } else {
-                    int old = (e2->unk00)--;
+                    int old = (e2->refCount)--;
                     if (old == 1) HFree(e2);
                     *slot = 0;
                 }

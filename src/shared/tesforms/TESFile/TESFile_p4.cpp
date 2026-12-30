@@ -465,7 +465,7 @@ extern "C" void OBJ_WEAP_Endian(void* p);  // 14028e6a0
 namespace {
 // Struct_14028dba0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14028dba0_out {
-    long long unk00;                    // 00
+    long long rangedData;                    // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
@@ -2138,7 +2138,7 @@ void TESFile::LoadDNAMData(void* out__p, void* rawIn__p) {
         d_56a4 = g_TESFile_LoadDNAMData_float_5;
     }
 
-    SubData* sub = (SubData*)out->unk00;  // src: GUESS (medium) existing sub-struct
+    SubData* sub = (SubData*)out->rangedData;  // src: GUESS (medium) existing sub-struct
     if (!sub) {
         if (d_56a0 != *(float*)&src->f10 ||
             d_160 != *(float*)&src->f38 ||
@@ -2152,9 +2152,9 @@ void TESFile::LoadDNAMData(void* out__p, void* rawIn__p) {
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                 }
-                out->unk00 = (long long)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x1C, 0, false);
+                out->rangedData = (long long)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x1C, 0, false);
             }
-            sub = (SubData*)out->unk00;
+            sub = (SubData*)out->rangedData;
             if (sub) {
                 goto populate_sub;
             }
@@ -2162,12 +2162,12 @@ void TESFile::LoadDNAMData(void* out__p, void* rawIn__p) {
     } else {
     populate_sub:
         *(uint32_t*)&sub->f00 = src->f10;
-        *(uint32_t*)&((SubData*)out->unk00)->f04 = src->f38;
-        *(uint32_t*)&((SubData*)out->unk00)->f10 = src->f44;
-        *(uint32_t*)&((SubData*)out->unk00)->f08 = src->f3c;
-        *(uint32_t*)&((SubData*)out->unk00)->f0c = src->f40;
-        *(uint32_t*)&((SubData*)out->unk00)->f14 = src->f4c;
-        ((SubData*)out->unk00)->f18 = src->f22;
+        *(uint32_t*)&((SubData*)out->rangedData)->f04 = src->f38;
+        *(uint32_t*)&((SubData*)out->rangedData)->f10 = src->f44;
+        *(uint32_t*)&((SubData*)out->rangedData)->f08 = src->f3c;
+        *(uint32_t*)&((SubData*)out->rangedData)->f0c = src->f40;
+        *(uint32_t*)&((SubData*)out->rangedData)->f14 = src->f4c;
+        ((SubData*)out->rangedData)->f18 = src->f22;
     }
 
     out->unk08 = src->f04;

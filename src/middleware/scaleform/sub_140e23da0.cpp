@@ -47,7 +47,7 @@ struct Struct_pushPt_x58 {
 namespace {
 // Struct_140e23da0_fillStyles_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e23da0_fillStyles_el {
-    unsigned char unk00;                // 00
+    unsigned char fillType;                // 00  src: GUESS (medium)
     unsigned char _pad_1[0x37];         // 01
 };
 }
@@ -55,7 +55,7 @@ struct Struct_140e23da0_fillStyles_el {
 namespace {
 // Struct_140e23da0_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e23da0_tbl_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char path[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -68,7 +68,7 @@ namespace {
 // Struct_140e23da0_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e23da0_b {
     unsigned char _pad_0[0x34];
-    unsigned char unk34;  // 34
+    unsigned char record;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e23da0_b) == 0x35, "Struct_140e23da0_b layout");
 }
@@ -77,17 +77,17 @@ namespace {
 // Struct_140e23da0_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e23da0_b_2 {
     unsigned char _pad_0[0x34];
-    unsigned char unk34;  // 34
+    unsigned char record;  // 34  src: GUESS (medium)
     unsigned char _pad_35[0xB];
-    int unk40;                          // 40
-    int unk44;                          // 44
+    int moveX;                          // 40  src: GUESS (low)
+    int moveY;                          // 44  src: GUESS (low)
     unsigned char _pad_48[0x20];
-    int unk68;                          // 68
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
-    int unk78;                          // 78
-    int unk7C;                          // 7C
+    int curveControlX;                          // 68  src: GUESS (low)
+    int curveControlY;                          // 6C  src: GUESS (low)
+    int curveAnchorX;                          // 70  src: GUESS (low)
+    int curveAnchorY;                          // 74  src: GUESS (low)
+    int lineDeltaX;                          // 78  src: GUESS (low)
+    int lineDeltaY;                          // 7C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e23da0_b_2) == 0x80, "Struct_140e23da0_b_2 layout");
 }
@@ -96,8 +96,8 @@ namespace {
 // Struct_140e23da0_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e23da0_rsi {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
+    unsigned char compoundShape[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int pathCount;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x14];
     char* table;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x20];
@@ -110,11 +110,11 @@ static_assert(sizeof(Struct_140e23da0_rsi) == 0x80, "Struct_140e23da0_rsi layout
 namespace {
 // Struct_140e23da0_v57: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e23da0_v57 {
-    unsigned char unk00;  // 00
+    unsigned char Type;  // 00  src: GUESS (low) (field of GFxFillStyle)
     unsigned char _pad_1[0x1F];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    float unk30;                        // 30
-    float unk34;                        // 34
+    unsigned char ImageMatrix_M_[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxFillStyle)
+    float scaleY;                        // 30  src: GUESS (medium)
+    float translateY;                        // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e23da0_v57) == 0x38, "Struct_140e23da0_v57 layout");
 }
@@ -163,7 +163,7 @@ void pushPt(char* r, float x, float y) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tolerance, GFxDisplayContext* renderInfo, GFxScale9GridInfo* scale9GridInfo, float maxStrokeExtent) {
     Struct_140e23da0_rsi* rsi = (Struct_140e23da0_rsi*)renderInfo->pMeshCacheManager->pRenderGen;
-    char* em = (char*)&rsi->unk10;
+    char* em = (char*)&rsi->compoundShape;
     Iter iter;
     Iter pathsIterator;
     float boundsOut[6];
@@ -189,22 +189,22 @@ extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tol
             if (fillStyleCount == 9) {
                 cnt9 = 0;
                 for (int k = 0; k < 9; ++k)
-                    cnt9 += (((Struct_140e23da0_fillStyles_el*)fillStyles)[k].unk00 >> 6) & 1;
+                    cnt9 += (((Struct_140e23da0_fillStyles_el*)fillStyles)[k].fillType >> 6) & 1;
                 if (cnt9 == 9) {
                     GFxSwfPathData_PathsIterator_ctor(pathsIterator.b, (char*)self);
-                    if (((Struct_140e23da0_b*)pathsIterator.b)->unk34 != 1) {
+                    if (((Struct_140e23da0_b*)pathsIterator.b)->record != 1) {
                         do {
                             GFxSwfPathData_PathsIterator_AddForTessellation(pathsIterator.b, (unsigned long long*)em);
-                            al = ((Struct_140e23da0_b*)pathsIterator.b)->unk34;
+                            al = ((Struct_140e23da0_b*)pathsIterator.b)->record;
                             if (al == 2) {
                                 do {
                                     GFxSwfPathData_PathsIterator_ReadNext(pathsIterator.b);
-                                    al = ((Struct_140e23da0_b*)pathsIterator.b)->unk34;
+                                    al = ((Struct_140e23da0_b*)pathsIterator.b)->record;
                                 } while (al == 3);
                             }
                         } while (al != 1);
                     }
-                    if (rsi->unk38 == 9) {
+                    if (rsi->pathCount == 9) {
                         float pathsArea = 0.0f;
                         unsigned int index = 0;
                         do {
@@ -216,7 +216,7 @@ extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tol
                             GCompoundShape_ExpandPathBounds((char*)ARRAY_ELEMENT(Struct_140e23da0_tbl_el, (*ARRAY_ELEMENT(char*, tbl, (index >> 6))), (index & 0x3f)), &minimumX, &minimumY, &maximumX, &maximumY);
                             ++index;
                             pathsArea = pathsArea + (float)((float)(maximumY - minimumY) * (float)(maximumX - minimumX));
-                        } while (index < rsi->unk38);
+                        } while (index < rsi->pathCount);
                         GCompoundShape_PerceiveBounds(em, &minimumX, &minimumY, &maximumX, &maximumY);
                         float diff = pathsArea - (float)((float)(maximumY - minimumY) * (float)(maximumX - minimumX));
                         float x = fabs(diff);
@@ -259,16 +259,16 @@ extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tol
                                     !(fabs(boundsOut[1]) > 9.999999974752427e-07)) {
                                     GFxMatrix2D_SetIdentity(adjustedBounds);
                                     const float k = 0.0099999998f;
-                                    float* dst = (float*)&object->unk20;
+                                    float* dst = (float*)&object->ImageMatrix_M_;
                                     dst[0] = adjustedBounds[0] * k;
                                     dst[1] = adjustedBounds[1] * k;
                                     dst[2] = adjustedBounds[2] * k;
                                     dst[3] = adjustedBounds[3] * k;
                                     float t1 = adjustedBounds[4] * k;
                                     float t2 = adjustedBounds[5] * k;
-                                    object->unk30 = t1;
-                                    object->unk34 = t2;
-                                    unsigned int ty = object->unk00;
+                                    object->scaleY = t1;
+                                    object->translateY = t2;
+                                    unsigned int ty = object->Type;
                                     if (ty == 0x42)
                                         ty = 0x43;
                                     else if (ty == 0x40)
@@ -288,27 +288,27 @@ extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tol
 
     GCompoundShape_ctor(em);
     GFxSwfPathData_PathsIterator_ctor(iter.b, (char*)self);
-    al = ((Struct_140e23da0_b_2*)iter.b)->unk34;
+    al = ((Struct_140e23da0_b_2*)iter.b)->record;
     if (al == 1)
         goto label71;
 top:
     if (al == 2) {
         GFxShapeBase_AddShapeToMesh((char*)self, meshSet, em, renderInfo, scale9GridInfo);
         GCompoundShape_ctor(em);
-        al = ((Struct_140e23da0_b_2*)iter.b)->unk34;
+        al = ((Struct_140e23da0_b_2*)iter.b)->record;
         if (al == 1)
             goto label71;
         if (al == 2) {
             do {
                 GFxSwfPathData_PathsIterator_ReadNext(iter.b);
-                al = ((Struct_140e23da0_b_2*)iter.b)->unk34;
+                al = ((Struct_140e23da0_b_2*)iter.b)->record;
             } while (al == 3);
             goto loopend;
         }
         if (!((signed char)al < 0)) {
             do {
                 GFxSwfPathData_PathsIterator_ReadNext(iter.b);
-                al = ((Struct_140e23da0_b_2*)iter.b)->unk34;
+                al = ((Struct_140e23da0_b_2*)iter.b)->record;
             } while (al == 3);
         }
         for (;;) {
@@ -317,18 +317,18 @@ top:
             if (!((signed char)al < 0))
                 goto loopend;
             if (al == 0x84) {
-                ((Struct_140e23da0_b_2*)iter.b)->unk40 += ((Struct_140e23da0_b_2*)iter.b)->unk78;
-                ((Struct_140e23da0_b_2*)iter.b)->unk44 += ((Struct_140e23da0_b_2*)iter.b)->unk7C;
+                ((Struct_140e23da0_b_2*)iter.b)->moveX += ((Struct_140e23da0_b_2*)iter.b)->lineDeltaX;
+                ((Struct_140e23da0_b_2*)iter.b)->moveY += ((Struct_140e23da0_b_2*)iter.b)->lineDeltaY;
             } else if (al == 0x85) {
-                ((Struct_140e23da0_b_2*)iter.b)->unk40 += ((Struct_140e23da0_b_2*)iter.b)->unk68 + ((Struct_140e23da0_b_2*)iter.b)->unk70;
-                ((Struct_140e23da0_b_2*)iter.b)->unk44 += ((Struct_140e23da0_b_2*)iter.b)->unk6C + ((Struct_140e23da0_b_2*)iter.b)->unk74;
+                ((Struct_140e23da0_b_2*)iter.b)->moveX += ((Struct_140e23da0_b_2*)iter.b)->curveControlX + ((Struct_140e23da0_b_2*)iter.b)->curveAnchorX;
+                ((Struct_140e23da0_b_2*)iter.b)->moveY += ((Struct_140e23da0_b_2*)iter.b)->curveControlY + ((Struct_140e23da0_b_2*)iter.b)->curveAnchorY;
             }
             GFxSwfPathData_PathsIterator_ReadNext(iter.b);
-            al = ((Struct_140e23da0_b_2*)iter.b)->unk34;
+            al = ((Struct_140e23da0_b_2*)iter.b)->record;
         }
     } else {
         GFxSwfPathData_PathsIterator_AddForTessellation(iter.b, (unsigned long long*)em);
-        al = ((Struct_140e23da0_b_2*)iter.b)->unk34;
+        al = ((Struct_140e23da0_b_2*)iter.b)->record;
     }
 loopend:
     if (al != 1)

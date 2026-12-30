@@ -732,14 +732,14 @@ namespace {
 // Struct_1415ef5b0_loaMenu: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ef5b0_loaMenu {
     unsigned char _pad_0[0x58];
-    char* unk58;                        // 58
+    char* bottomBar;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x38];
     void* unk98;                        // 98
     void* unkA0;                        // A0
     void* unkA8;                        // A8
     unsigned char _pad_B0[0x10];
     void* list;                        // C0  src: GUESS (low)
-    void* unkC8;                        // C8
+    void* listEnd;                        // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ef5b0_loaMenu) == 0xD0, "Struct_1415ef5b0_loaMenu layout");
 }
@@ -748,14 +748,14 @@ namespace {
 struct Struct_1415ef5b0_optMenu {
     void* unk00;                        // 00
     unsigned char _pad_8[0x50];
-    char* unk58;                        // 58
+    char* bottomBar;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x20];
     void* unk80;                        // 80
     void* unk88;                        // 88
     void* unk90;                        // 90
     unsigned char _pad_98[0x10];
     void* list;                        // A8  src: GUESS (low)
-    void* unkB0;                        // B0
+    void* listEnd;                        // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ef5b0_optMenu) == 0xB8, "Struct_1415ef5b0_optMenu layout");
 }
@@ -781,14 +781,14 @@ namespace {
 // Struct_1415ef5b0_splashMenu: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ef5b0_splashMenu {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0xB8];          // B8  src: SHAPE (embedded object: address only)
+    unsigned char splashImage[0xB8];          // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk170[0xB8];         // 170  src: SHAPE (embedded object: address only)
     unsigned char unk228[0xE8];         // 228  src: SHAPE (embedded object: address only)
     unsigned int index;                // 310  src: GUESS (low)
     unsigned char _pad_314[0x4];
-    float unk318;                       // 318
+    float elapsedTime;                       // 318  src: GUESS (medium)
     unsigned char _pad_31C[0x8];
-    unsigned char unk324;               // 324
+    unsigned char isReadyToClose;               // 324  src: GUESS (low)
     unsigned char _pad_325[0x3];
 };
 static_assert(sizeof(Struct_1415ef5b0_splashMenu) == 0x328, "Struct_1415ef5b0_splashMenu layout");
@@ -799,8 +799,8 @@ namespace {
 // Struct_1415ef5b0_texEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ef5b0_texEntry {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float width;                        // 08  src: GUESS (medium)
+    float height;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ef5b0_texEntry) == 0x10, "Struct_1415ef5b0_texEntry layout");
 }
@@ -808,10 +808,10 @@ namespace {
 // Struct_1415ef5b0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415ef5b0_item {
     void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    unsigned char isVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x2F];
-    void* unk38;                        // 38
-    unsigned long long unk40;           // 40
+    void* children;                        // 38  src: GUESS (medium)
+    unsigned long long childrenEnd;           // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ef5b0_item) == 0x48, "Struct_1415ef5b0_item layout");
 }
@@ -1375,14 +1375,14 @@ void UI::RenderMenus_1415ef5b0() {
                 idx %= count;
 
             Struct_1415ef5b0_texEntry* texEntry = (Struct_1415ef5b0_texEntry*)*(char**)(g_MemoryManager_Shutdown_bb9b0_pSlot18[idx] + 0x10); // src: GUESS (low) texture entry
-            Struct_1415ef5b0_splashImg* splashImg = (Struct_1415ef5b0_splashImg*)&splashMenu->unkB8; // src: GUESS (medium) splash image object
+            Struct_1415ef5b0_splashImg* splashImg = (Struct_1415ef5b0_splashImg*)&splashMenu->splashImage; // src: GUESS (medium) splash image object
             splashImg->texEntry = (char*)texEntry;
 
             float w = 50.0f;
             float h = 50.0f;
             if (texEntry) {
-                h = texEntry->unk0C;
-                w = texEntry->unk08;
+                h = texEntry->height;
+                w = texEntry->width;
             }
 
             Rect4 imageRect;
@@ -1399,10 +1399,10 @@ void UI::RenderMenus_1415ef5b0() {
             VCall10(&splashMenu->unk228);
             VCall10(splashMenu);
 
-            float t = splashMenu->unk318;
+            float t = splashMenu->elapsedTime;
             if (!(t > 8.0f))
                 return;
-            if (!splashMenu->unk324 && !(t >= 12.0f))
+            if (!splashMenu->isReadyToClose && !(t >= 12.0f))
                 return;
 
             SplashObj* splash = (SplashObj*)(*(void**)&menuMgr->unk80);
@@ -1465,15 +1465,15 @@ void UI::RenderMenus_1415ef5b0() {
                 VCall10(optMenu->unk90);
                 uint64_t idx = 0;
                 char** list = (char**)optMenu->list;
-                if ((((char**)optMenu->unkB0 - list)) != 0) {
+                if ((((char**)optMenu->listEnd - list)) != 0) {
                     do {
                         RenderButton3(list[idx]);
                         ++idx;
                         list = (char**)optMenu->list;
-                    } while (idx < (uint64_t)((char**)optMenu->unkB0 - list));
+                    } while (idx < (uint64_t)((char**)optMenu->listEnd - list));
                 }
                 VCall10(optMenu->unk88);
-                RenderBottomBar(optMenu->unk58);
+                RenderBottomBar(optMenu->bottomBar);
             } else {
                 fn(optMenu);
             }
@@ -1488,15 +1488,15 @@ void UI::RenderMenus_1415ef5b0() {
                 VCall10(loaMenu->unkA8);
                 uint64_t idx = 0;
                 char** list = (char**)loaMenu->list;
-                if ((((char**)loaMenu->unkC8 - list)) != 0) {
+                if ((((char**)loaMenu->listEnd - list)) != 0) {
                     do {
                         RenderButton3(list[idx]);
                         ++idx;
                         list = (char**)loaMenu->list;
-                    } while (idx < (uint64_t)((char**)loaMenu->unkC8 - list));
+                    } while (idx < (uint64_t)((char**)loaMenu->listEnd - list));
                 }
                 VCall10(loaMenu->unkA0);
-                RenderBottomBar(loaMenu->unk58);
+                RenderBottomBar(loaMenu->bottomBar);
             } else {
                 fn(loaMenu);
             }
@@ -1541,14 +1541,14 @@ void UI::RenderMenus_1415ef5b0() {
         Struct_1415ef5b0_vtbl* vtbl = (Struct_1415ef5b0_vtbl*)item->unk00;
         void (*fn)(void*) = *(void (**)(void*))vtbl->unk10;
         if (fn == &UI_Dialog_Draw) {
-            if (item->unk08) {
+            if (item->isVisible) {
                 size_t k = 0;
-                if ((((int64_t)item->unk40 - (int64_t)item->unk38) >> 3) != 0) {
+                if ((((int64_t)item->childrenEnd - (int64_t)item->children) >> 3) != 0) {
                     do {
-                        void* child = ((void**)item->unk38)[k];
+                        void* child = ((void**)item->children)[k];
                         VCall10(child);
                         ++k;
-                    } while (k < (uint64_t)(((int64_t)item->unk40 - (int64_t)item->unk38) >> 3));
+                    } while (k < (uint64_t)(((int64_t)item->childrenEnd - (int64_t)item->children) >> 3));
                 }
             }
         } else {

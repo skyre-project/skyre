@@ -13,7 +13,7 @@ namespace {
 // Struct_1410dba50_info: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410dba50_info {
     unsigned char _pad_0[0x2C];
-    short unk2C;  // 2C
+    short storageIndex;  // 2C  src: GUESS (low)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_1410dba50_rbx: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1410dba50_rbx {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long jobData;                    // 10  src: GUESS (medium)
     long long sectorHeader;                    // 18  src: GUESS (low)
     unsigned char _pad_20[0x28];
     long long unk48;  // 48
@@ -34,15 +34,15 @@ namespace {
 // Struct_1410dba50_q_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dba50_q_2 {
     unsigned char _pad_0[0x4];
-    short unk04;                        // 04
+    short jobSize;                        // 04  src: GUESS (low)
     short unk06;                        // 06
     unsigned char _pad_8[0x8];
-    short unk10;  // 10
+    short islandIndex;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
-    long long unk18;                    // 18
+    long long island;                    // 18  src: GUESS (medium)
     long long unk20;                    // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long jobData;                    // 28  src: GUESS (medium)
+    long long sectorHeader;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dba50_q_2) == 0x38, "Struct_1410dba50_q_2 layout");
 }
@@ -50,24 +50,24 @@ static_assert(sizeof(Struct_1410dba50_q_2) == 0x38, "Struct_1410dba50_q_2 layout
 namespace {
 // Struct_1410dba50_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dba50_b {
-    short unk00;  // 00
+    short jobSubType;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x2];
-    short unk04;                        // 04
+    short jobSize;                        // 04  src: GUESS (low)
     short unk06;                        // 06
     unsigned char _pad_8[0x8];
-    short unk10;  // 10
+    short islandIndex;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
-    long long unk18;                    // 18
+    long long island;                    // 18  src: GUESS (medium)
     long long unk20;                    // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    short unk38;                        // 38
-    short unk3A;                        // 3A
+    long long jobData;                    // 28  src: GUESS (medium)
+    long long sectorHeader;                    // 30  src: GUESS (medium)
+    short entryOffset;                        // 38  src: GUESS (low)
+    short entryCount;                        // 3A  src: GUESS (medium)
     short maxPerMidphase;                        // 3C  src: GUESS (low)
     unsigned char _pad_3E[0x2];
-    long long unk40;  // 40
+    long long entries;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char stepInfo[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dba50_b) == 0x58, "Struct_1410dba50_b layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_1410dba50_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dba50_v20 {
     unsigned char _pad_0[0x38];
-    short unk38;  // 38
+    short entryOffset;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dba50_v20) == 0x3A, "Struct_1410dba50_v20 layout");
 }
@@ -95,18 +95,18 @@ static_assert(sizeof(Struct_1410dba50_v25) == 0x20, "Struct_1410dba50_v25 layout
 namespace {
 // Struct_1410dba50_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410dba50_q {
-    short unk00;                        // 00
-    char unk02;                         // 02
+    short jobSubType;                        // 00  src: GUESS (medium)
+    char jobType;                         // 02  src: GUESS (low)
     unsigned char _pad_3[0x1];
-    short unk04;                        // 04
+    short jobSize;                        // 04  src: GUESS (low)
     short unk06;                        // 06
     unsigned char _pad_8[0x8];
-    short unk10;  // 10
+    short islandIndex;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
-    long long unk18;                    // 18
+    long long island;                    // 18  src: GUESS (medium)
     long long unk20;                    // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long jobData;                    // 28  src: GUESS (medium)
+    long long sectorHeader;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dba50_q) == 0x38, "Struct_1410dba50_q layout");
 }
@@ -137,30 +137,30 @@ extern "C" int* sub_1410dba50(hkpMultiThreadedSimulation* self, __int64 entries,
         Struct_1410dba50_v20* nextConstraint;
         if (current) {
             __int64 islandIndex = info[4];
-            b->unk00 = 0x12;
+            b->jobSubType = 0x12;
             ((char*)b)[2] = 1;
             b->unk06 = -1;
             __int64 unk40 = entries + 8 * islandIndex;
-            b->unk18 = 0;
+            b->island = 0;
             b->unk20 = 0;
-            b->unk04 = 0x70;
-            b->unk10 = -1;
+            b->jobSize = 0x70;
+            b->islandIndex = -1;
             __m128 stepInfoVec = *(__m128*)&((unsigned char*)&collisionInput->stepInfo.startTime)[0];
             ((char*)b)[0x68] = collisionQualityOverride;
             nextConstraint = (Struct_1410dba50_v20*)b;
-            _mm_storeu_ps((float*)&b->unk50, stepInfoVec);
-            b->unk10 = 0;
-            b->unk38 = 0;
-            b->unk40 = unk40;
-            b->unk3A = unk3A;
+            _mm_storeu_ps((float*)&b->stepInfo, stepInfoVec);
+            b->islandIndex = 0;
+            b->entryOffset = 0;
+            b->entries = unk40;
+            b->entryCount = unk3A;
             b->maxPerMidphase = maxPerMidphase;
             ((char*)b)[0x3E] = 0;
-            b->unk30 = 0;
+            b->sectorHeader = 0;
             ((char*)b)[1] = 1;
         } else {
             nextConstraint = 0;
         }
-        nextConstraint->unk38 = 0;
+        nextConstraint->entryOffset = 0;
         sectorCount = 1;
         numTasks = (unsigned int)((unk3A - 1) / maxPerMidphase + 1);
     }
@@ -176,13 +176,13 @@ extern "C" int* sub_1410dba50(hkpMultiThreadedSimulation* self, __int64 entries,
     sectorHeader->unk18 = 0;
 
     if (sectorCount > 0) {
-        Struct_1410dba50_rbx* rbx = (Struct_1410dba50_rbx*)&b->unk18;
+        Struct_1410dba50_rbx* rbx = (Struct_1410dba50_rbx*)&b->island;
         do {
             bool zf = ((char*)rbx)[-0x18] == 0x13;
             rbx->sectorHeader = (__int64)sectorHeader;
             *(__int64*)rbx = *(__int64*)info;
-            *(short*)((char*)rbx - 8) = ((Struct_1410dba50_info*)(*(__int64*)info))->unk2C;
-            rbx->unk10 = *(__int64*)(long long*)&((hkpWorld*)((void*)self->world))->multithreadedSimulationJobData;
+            *(short*)((char*)rbx - 8) = ((Struct_1410dba50_info*)(*(__int64*)info))->storageIndex;
+            rbx->jobData = *(__int64*)(long long*)&((hkpWorld*)((void*)self->world))->multithreadedSimulationJobData;
             if (zf)
                 rbx->unk48 = 0x10 * (__int64)*(int*)&rbx->unk48;
             hkJobQueue_addJob_f96b0(self->unk128, (char*)rbx - 0x18, 1);
@@ -195,16 +195,16 @@ extern "C" int* sub_1410dba50(hkpMultiThreadedSimulation* self, __int64 entries,
         Struct_1410dba50_q_2* q = (Struct_1410dba50_q_2*)postCollideJobOut;
         *(short*)q = 0x11;
         ((char*)q)[2] = 2;
-        q->unk04 = 0x40;
+        q->jobSize = 0x40;
         q->unk06 = -1;
-        q->unk10 = b->unk10;
-        q->unk18 = b->unk18;
+        q->islandIndex = b->islandIndex;
+        q->island = b->island;
         q->unk20 = b->unk20;
-        q->unk28 = b->unk28;
-        q->unk10 = b->unk10;
-        q->unk30 = b->unk30;
+        q->jobData = b->jobData;
+        q->islandIndex = b->islandIndex;
+        q->sectorHeader = b->sectorHeader;
     }
-    postCollideJobOut->unk18 = b->unk18;
+    postCollideJobOut->island = b->island;
 
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     if (result->stack.slabSize < 0x100 || (__int64)current + 0x100 != (long long)result->stack.cur || (long long)result->stack.firstNonLifoEnd == current)

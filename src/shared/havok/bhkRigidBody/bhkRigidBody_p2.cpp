@@ -83,7 +83,7 @@ namespace {
 // Struct_1410572a0_refTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410572a0_refTarget {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long shape;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410572a0_refTarget) == 0x28, "Struct_1410572a0_refTarget layout");
 }
@@ -154,15 +154,15 @@ struct Struct_1410572a0_stateRecord {
     unsigned char _pad_34[0x4];
     long long unk38;  // 38
     unsigned char _pad_40[0x90];
-    float unkD0;  // D0
+    float mass;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x18];
     float unkEC;                        // EC
     float unkF0;                        // F0
     unsigned char _pad_F4[0x4];
     float unkF8;                        // F8
-    char unkFC;                         // FC
+    char motionType;                         // FC  src: GUESS (medium)
     unsigned char _pad_FD[0x2];
-    char unkFF;  // FF
+    char qualityType;  // FF  src: GUESS (low)
     unsigned char _pad_100[0x2];
     char unk102;  // 102
     unsigned char _pad_103[0x5];
@@ -174,7 +174,7 @@ namespace {
 // Struct_1410572a0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410572a0_target {
     unsigned char _pad_0[0x21A];
-    unsigned char unk21A;  // 21A
+    unsigned char deactivationClass;  // 21A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410572a0_target) == 0x21B, "Struct_1410572a0_target layout");
 }
@@ -234,7 +234,7 @@ namespace {
 // Struct_1410572a0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410572a0_r {
     unsigned char _pad_0[0xCA];
-    unsigned char unkCA;  // CA
+    unsigned char deactivationClass;  // CA  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410572a0_r) == 0xCB, "Struct_1410572a0_r layout");
 }
@@ -523,16 +523,16 @@ long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
     if (!(kFloat_1p99 > ((Struct_1410572a0_stateRecord*)stateRecord)->unkEC))
         *(unsigned*)&((Struct_1410572a0_stateRecord*)stateRecord)->unkEC = 0x3ffd70a4;
     float tolerance = 0.0f;  // src: GUESS (low)
-    if (((Struct_1410572a0_stateRecord*)stateRecord)->unkD0 == 0.0f) {
-        if (((Struct_1410572a0_stateRecord*)stateRecord)->unkFC == 5)
-            ((Struct_1410572a0_stateRecord*)stateRecord)->unkFF = 0;
-    } else if ((unsigned char)(((Struct_1410572a0_stateRecord*)stateRecord)->unkFC - 4) > 1u) {
-        if (((Struct_1410572a0_stateRecord*)stateRecord)->unkFF == (char)0xff)
-            ((Struct_1410572a0_stateRecord*)stateRecord)->unkFF = 4;
+    if (((Struct_1410572a0_stateRecord*)stateRecord)->mass == 0.0f) {
+        if (((Struct_1410572a0_stateRecord*)stateRecord)->motionType == 5)
+            ((Struct_1410572a0_stateRecord*)stateRecord)->qualityType = 0;
+    } else if ((unsigned char)(((Struct_1410572a0_stateRecord*)stateRecord)->motionType - 4) > 1u) {
+        if (((Struct_1410572a0_stateRecord*)stateRecord)->qualityType == (char)0xff)
+            ((Struct_1410572a0_stateRecord*)stateRecord)->qualityType = 4;
     } else {
-        savedMode = ((Struct_1410572a0_stateRecord*)stateRecord)->unkFC;
-        ((Struct_1410572a0_stateRecord*)stateRecord)->unkFC = 1;
-        ((Struct_1410572a0_stateRecord*)stateRecord)->unkFF = 4;
+        savedMode = ((Struct_1410572a0_stateRecord*)stateRecord)->motionType;
+        ((Struct_1410572a0_stateRecord*)stateRecord)->motionType = 1;
+        ((Struct_1410572a0_stateRecord*)stateRecord)->qualityType = 4;
     }
     ((Struct_1410572a0_stateRecord*)stateRecord)->unk102 = 3;
     ((Struct_1410572a0_stateRecord*)stateRecord)->unk30 = *(unsigned*)stateRecord;
@@ -542,17 +542,17 @@ long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
     stateMem->memSizeAndFlags = 0x2d0;
     hkReferencedObject* stateObj = (hkReferencedObject*)hkpRigidBody_ctor(stateMem, (char*)&((Struct_1410572a0_stateRecord*)stateRecord)->unk30);  // src: GUESS (medium)
     if (savedMode != 8) {
-        ((Struct_1410572a0_stateRecord*)stateRecord)->unkFC = savedMode;
+        ((Struct_1410572a0_stateRecord*)stateRecord)->motionType = savedMode;
         hkpRigidBody_setMotionType(stateObj, savedMode, 1, 0);
     }
     this->SetReferencedObject(stateObj);
     hkReferencedObject_RemoveReference(stateObj);
-    char ctrlMode = ((Struct_1410572a0_stateRecord*)stateRecord)->unkFC;  // src: GUESS (medium)
+    char ctrlMode = ((Struct_1410572a0_stateRecord*)stateRecord)->motionType;  // src: GUESS (medium)
     if ((unsigned char)(ctrlMode - 1) <= 2u || ctrlMode == 6) {
         HavokCollidableRecord* ctrl = this->GetCollidable();  // src: GUESS (low)
         if (ctrl) {
             Struct_1410572a0_refTarget* refTarget = (Struct_1410572a0_refTarget*)this->referencedObject;  // src: GUESS (medium)
-            long long* cobjSlot = refTarget ? (long long*)&refTarget->unk20 : (long long*)0;  // src: GUESS (low)
+            long long* cobjSlot = refTarget ? (long long*)&refTarget->shape : (long long*)0;  // src: GUESS (low)
             hkpShape* colObj = 0;  // src: GUESS (low)
             if (cobjSlot)
                 colObj = (hkpShape*)*cobjSlot;
@@ -580,17 +580,17 @@ long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
                 hkReferencedObject* target = this->referencedObject;  // src: GUESS (low)
                 if (target) {
                     Struct_1410572a0_r* r = (Struct_1410572a0_r*)hkpRigidBody_getStoredDynamicMotion(target);
-                    long long cls = r ? r->unkCA : ((Struct_1410572a0_target*)target)->unk21A;  // src: GUESS (low)
+                    long long cls = r ? r->deactivationClass : ((Struct_1410572a0_target*)target)->deactivationClass;  // src: GUESS (low)
                     tolerance = str_Empty_11[cls];
                 }
                 limited = (tolerance * kFloat_69p99125) < g_TES_ctor_float_14;
             }
             if (limited) {
                 ctrl->unk2A = 2;
-                ((Struct_1410572a0_stateRecord*)stateRecord)->unkFF = 2;
-            } else if (((Struct_1410572a0_stateRecord*)stateRecord)->unkFF == 2) {
+                ((Struct_1410572a0_stateRecord*)stateRecord)->qualityType = 2;
+            } else if (((Struct_1410572a0_stateRecord*)stateRecord)->qualityType == 2) {
                 ctrl->unk2A = 4;
-                ((Struct_1410572a0_stateRecord*)stateRecord)->unkFF = 4;
+                ((Struct_1410572a0_stateRecord*)stateRecord)->qualityType = 4;
             }
             if (maxSpan * kFloat_0p5_copy3 < ctrl->unk68)
                 ctrl->unk68 = maxSpan * kFloat_0p3333333;

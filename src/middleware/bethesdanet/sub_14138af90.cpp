@@ -8,8 +8,8 @@ namespace {
 struct Struct_14138af90_b {
     unsigned char _pad_0[0x8];
     long long responseCallable;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callableDeleter;                    // 10  src: GUESS (medium)
+    unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     int unk80;                          // 80
     unsigned char _pad_84[0x4];
@@ -56,7 +56,7 @@ extern "C" __int64* sub_14138af90(__int64* out /* src: GUESS (medium) */, __int6
     int di;
     void* o = (void*)source[1];
     if (o) {
-        responsePair = (__int64*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)o + 0x10))(o, &t12, &b->unk18, 0x60, 0);
+        responsePair = (__int64*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)o + 0x10))(o, &t12, &b->callableStorage, 0x60, 0);
         di = 2;
         responseCallable = *responsePair;
     } else {
@@ -66,7 +66,7 @@ extern "C" __int64* sub_14138af90(__int64* out /* src: GUESS (medium) */, __int6
         responseCallable = 0;
     }
     b->responseCallable = responseCallable;
-    b->unk10 = responsePair[1];
+    b->callableDeleter = responsePair[1];
     responsePair[0] = 0;
     responsePair[1] = 0;
     if (di & 4) {

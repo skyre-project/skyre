@@ -165,9 +165,9 @@ namespace {
 // Struct_14084b2c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14084b2c0_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* _refCount;                        // 08  src: GUESS (low) (field of CombatMagicCaster)
+    void* inventoryItem;                        // 10  src: GUESS (low) (field of CombatMagicCaster)
+    void* magicItem;                        // 18  src: GUESS (low) (field of CombatMagicCaster)
     void* unk20;                        // 20
     void* unk28;                        // 28
 };
@@ -204,9 +204,9 @@ namespace {
 // Struct_14084bec0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14084bec0_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* _refCount;                        // 08  src: GUESS (low) (field of CombatMagicCaster)
+    void* inventoryItem;                        // 10  src: GUESS (low) (field of CombatMagicCaster)
+    void* magicItem;                        // 18  src: GUESS (low) (field of CombatMagicCaster)
     void* unk20;                        // 20
     void* unk28;                        // 28
 };
@@ -512,22 +512,22 @@ void** CombatMagicCaster::Construct_14084b2c0() {
     self->unk00 = AutoRegisterCombatObject_CombatMagicCasterLight_vftable;
 
     key = CombatInventoryItemMagicT_GetObjectType_4de10();
-    self->unk08 = AutoRegisterFactory_int_CombatObject_256_vftable_65;
-    slotPtr = &self->unk08;
+    self->_refCount = AutoRegisterFactory_int_CombatObject_256_vftable_65;
+    slotPtr = &self->_refCount;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotPtr, &extra);
-    self->unk08 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_11;
+    self->_refCount = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_11;
 
     key = CombatInventoryItemMagicT_GetObjectType_4f760();
-    self->unk10 = AutoRegisterFactory_int_CombatObject_256_vftable_66;
-    slotPtr = &self->unk10;
+    self->inventoryItem = AutoRegisterFactory_int_CombatObject_256_vftable_66;
+    slotPtr = &self->inventoryItem;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotPtr, &extra);
-    self->unk10 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_12;
+    self->inventoryItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_12;
 
     key = CombatInventoryItemMagicT_GetObjectType_4ffd0();
-    self->unk18 = AutoRegisterFactory_int_CombatObject_256_vftable_67;
-    slotPtr = &self->unk18;
+    self->magicItem = AutoRegisterFactory_int_CombatObject_256_vftable_67;
+    slotPtr = &self->magicItem;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotPtr, &extra);
-    self->unk18 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_12;
+    self->magicItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_12;
 
     key = CombatInventoryItemMagicT_GetObjectType_4e680();
     self->unk20 = AutoRegisterFactory_int_CombatObject_256_vftable_68;
@@ -541,9 +541,9 @@ void** CombatMagicCaster::Construct_14084b2c0() {
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotPtr, &extra);
 
     self->unk00 = AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable;
-    self->unk08 = AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_AutoRegisterCombatObject;
-    self->unk10 = AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_AutoRegisterCombatObject_2;
-    self->unk18 = AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_AutoRegisterCombatObject_3;
+    self->_refCount = AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_AutoRegisterCombatObject;
+    self->inventoryItem = AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_AutoRegisterCombatObject_2;
+    self->magicItem = AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_AutoRegisterCombatObject_3;
     self->unk20 = AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_AutoRegisterCombatObject_4;
     self->unk28 = AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_AutoRegisterCombatObject_5;
     return (void**)self;
@@ -566,22 +566,22 @@ void** CombatMagicCaster::Construct_14084bec0() {
     self->unk00 = AutoRegisterCombatObject_CombatMagicCasterStagger_vftable;
 
     key = CombatInventoryItemMagicT_GetObjectType_4e170();
-    self->unk08 = AutoRegisterFactory_int_CombatObject_256_vftable_47;
-    slotAddr = (uint64_t)&self->unk08;
+    self->_refCount = AutoRegisterFactory_int_CombatObject_256_vftable_47;
+    slotAddr = (uint64_t)&self->_refCount;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotAddr, &out);
-    self->unk08 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_8;
+    self->_refCount = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_8;
 
     key = CombatInventoryItemMagicT_GetObjectType_4fac0();
-    self->unk10 = AutoRegisterFactory_int_CombatObject_256_vftable_48;
-    slotAddr = (uint64_t)&self->unk10;
+    self->inventoryItem = AutoRegisterFactory_int_CombatObject_256_vftable_48;
+    slotAddr = (uint64_t)&self->inventoryItem;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotAddr, &out);
-    self->unk10 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_9;
+    self->inventoryItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_9;
 
     key = CombatInventoryItemMagicT_GetObjectType_50330();
-    self->unk18 = AutoRegisterFactory_int_CombatObject_256_vftable_49;
-    slotAddr = (uint64_t)&self->unk18;
+    self->magicItem = AutoRegisterFactory_int_CombatObject_256_vftable_49;
+    slotAddr = (uint64_t)&self->magicItem;
     BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &key, &slotAddr, &out);
-    self->unk18 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_9;
+    self->magicItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_9;
 
     key = CombatInventoryItemMagicT_GetObjectType_4e9e0();
     self->unk20 = AutoRegisterFactory_int_CombatObject_256_vftable_50;
@@ -596,9 +596,9 @@ void** CombatMagicCaster::Construct_14084bec0() {
 
     // Final pass installs the second vtable of each pair into the same slots.
     self->unk00 = AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable;
-    self->unk08 = AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_AutoRegisterCombatObject;
-    self->unk10 = AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_AutoRegisterCombatObject_2;
-    self->unk18 = AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_AutoRegisterCombatObject_3;
+    self->_refCount = AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_AutoRegisterCombatObject;
+    self->inventoryItem = AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_AutoRegisterCombatObject_2;
+    self->magicItem = AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_AutoRegisterCombatObject_3;
     self->unk20 = AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_AutoRegisterCombatObject_4;
     self->unk28 = AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_AutoRegisterCombatObject_5;
     return (void**)self;  // src: GUESS (low)

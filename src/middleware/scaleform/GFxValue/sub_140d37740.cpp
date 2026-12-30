@@ -26,7 +26,7 @@ namespace {
 // Struct_140d37740_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d37740_unkF0 {
     unsigned char _pad_0[0x558];
-    unsigned char unk558;  // 558
+    unsigned char gfxExtensions;  // 558  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d37740_unkF0) == 0x559, "Struct_140d37740_unkF0 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140d37740_r0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d37740_r0 {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d37740_r0) == 0xF8, "Struct_140d37740_r0 layout");
 }
@@ -47,16 +47,16 @@ namespace {
 // Struct_140d37740_disp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d37740_disp {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int depth;  // 24  src: GUESS (low)
     unsigned char _pad_28[0x48];
     void* mem;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x1E];
-    unsigned short unk96;  // 96
+    unsigned short displayFlags;  // 96  src: GUESS (low)
     unsigned char _pad_98[0x20];
-    Struct_140d37740_cur* unkB8;        // B8
+    Struct_140d37740_cur* parent;        // B8  src: GUESS (medium)
     void* pPlayListOptHead;                        // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x20];
-    unsigned int unkE8;  // E8
+    unsigned int stateFlags;  // E8  src: GUESS (low)
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_140d37740_disp) == 0xF0, "Struct_140d37740_disp layout");
@@ -77,8 +77,8 @@ namespace {
 // Struct_140d37740_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d37740_unk40 {
     unsigned char _pad_0[0x38];
-    double unk38;                       // 38
-    double unk40;                       // 40
+    double z;                       // 38  src: GUESS (medium)
+    double zScale;                       // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d37740_unk40) == 0x48, "Struct_140d37740_unk40 layout");
 }
@@ -87,9 +87,9 @@ namespace {
 // Struct_140d37740_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d37740_obj {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    char* unk70;                        // 70
+    char* elements;                        // 70  src: GUESS (medium)
     int count;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
@@ -100,7 +100,7 @@ namespace {
 // Struct_140d37740_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d37740_target {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long lowercaseName;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d37740_target) == 0x10, "Struct_140d37740_target layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_140d37740_ext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d37740_ext {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d37740_ext) == 0x28, "Struct_140d37740_ext layout");
 }
@@ -118,8 +118,8 @@ namespace {
 // Struct_140d37740_p40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d37740_p40 {
     unsigned char _pad_0[0x48];
-    double unk48;                       // 48
-    double unk50;                       // 50
+    double xRotation;                       // 48  src: GUESS (medium)
+    double yRotation;                       // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d37740_p40) == 0x58, "Struct_140d37740_p40 layout");
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_140d37740_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d37740_parent {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int stateFlags;  // E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d37740_parent) == 0xEC, "Struct_140d37740_parent layout");
 }
@@ -155,10 +155,10 @@ namespace {
 // Struct_140d37740_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d37740_cur {
     unsigned char _pad_0[0xB8];
-    void* unkB8;                        // B8
+    void* parent;                        // B8  src: GUESS (medium)
     void* disp;                        // C0  src: GUESS (low)
     unsigned char _pad_C8[0x20];
-    unsigned int unkE8;  // E8
+    unsigned int stateFlags;  // E8  src: GUESS (low)
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_140d37740_cur) == 0xF0, "Struct_140d37740_cur layout");
@@ -168,8 +168,8 @@ namespace {
 // Struct_140d37740_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d37740_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int refCount;                 // 10  src: GUESS (medium)
+    unsigned int hashFlags;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d37740_v11) == 0x18, "Struct_140d37740_v11 layout");
 }
@@ -232,12 +232,12 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
             goto LABEL_84;
         GASString_ToLower((long long*)nameStr, (void**)&lowerRaw);
         Struct_140d37740_v11* lowerNode = (Struct_140d37740_v11*)lowerRaw;
-        if ((lowerNode->unk14 & 0x10000000) == 0) {
-            if ((lowerNode->unk10)-- == 1)
+        if ((lowerNode->hashFlags & 0x10000000) == 0) {
+            if ((lowerNode->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)lowerNode);
             goto LABEL_84;
         }
-        if ((lowerNode->unk10)-- == 1)
+        if ((lowerNode->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)lowerNode);
     }
 
@@ -250,7 +250,7 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
         switch (memberId) {
         case 'W': {
             Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->unkF0)->unk558 == 1) {
+            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 bool b = GASValue_ToBool((char*)newValue, env);
                 uint16_t flags = *((uint16_t*)character - 1);
@@ -272,7 +272,7 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
         }
         case 'X': {
             Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->unkF0)->unk558 == 1) {
+            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 bool b = GASValue_ToBool((char*)newValue, env);
                 uint32_t f50 = *(uint32_t*)&character->unk50;
@@ -283,19 +283,19 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
                         cleared = set;
                     *(uint32_t*)&character->unk50 = cleared;
                     GFxMovieRoot* root = (GFxMovieRoot*)(*(char*(__fastcall**)(void*))(*(char**)disp + 0xA8))(disp);
-                    uint8_t boundsFlag = (disp->unkE8 >> 19) & 1;
+                    uint8_t boundsFlag = (disp->stateFlags >> 19) & 1;
                     int res = (*(int(__fastcall**)(void*, uint8_t))(*(char**)disp + 0x248))(disp, boundsFlag);
                     if (res == -1) {
                         GFxASCharacter_RemoveFromOptimizedPlayList(disp, root);
-                    } else if (res == 1 && ((disp->unkE8 >> 19) & 1) == 0 && ((root->Flags >> 19) & 1) == 0) {
-                        uint16_t w96 = disp->unk96;
-                        if (((uint8_t)(w96 >> 4) & 1) == 0 && (w96 & 0x100) == 0 && disp->unk24 >= -1) {
-                            Struct_140d37740_cur* cur = disp->unkB8;
+                    } else if (res == 1 && ((disp->stateFlags >> 19) & 1) == 0 && ((root->Flags >> 19) & 1) == 0) {
+                        uint16_t w96 = disp->displayFlags;
+                        if (((uint8_t)(w96 >> 4) & 1) == 0 && (w96 & 0x100) == 0 && disp->depth >= -1) {
+                            Struct_140d37740_cur* cur = disp->parent;
                             if (cur) {
                                 do {
-                                    if (((cur->unkE8 >> 19) & 1) != 0)
+                                    if (((cur->stateFlags >> 19) & 1) != 0)
                                         break;
-                                    cur = (Struct_140d37740_cur*)cur->unkB8;
+                                    cur = (Struct_140d37740_cur*)cur->parent;
                                 } while (cur);
                                 if (cur) {
                                     disp->pPlayListOptHead = cur->disp;
@@ -308,12 +308,12 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
                                 disp->pPlayListOptHead = root->pPlayListOptHead;
                                 root->pPlayListOptHead = (GFxASCharacter*)disp;
                             }
-                            disp->unkE8 |= 0x80000u;
+                            disp->stateFlags |= 0x80000u;
                             root->Flags |= 0x400u;
                         }
                     }
                     Struct_140d37740_parent* parent = (Struct_140d37740_parent*)*(char**)((char*)character - 0x68);
-                    if (parent && ((parent->unkE8 >> 2) & 1) == 0)
+                    if (parent && ((parent->stateFlags >> 2) & 1) == 0)
                         (*(void(__fastcall**)(void*))(*(char**)disp + 0x258))(disp);
                 }
             }
@@ -321,7 +321,7 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
         }
         case 'Y': {
             Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->unkF0)->unk558 == 1 && newValue->T && (char)newValue->T != 0xA) {
+            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1 && newValue->T && (char)newValue->T != 0xA) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 uint16_t idx = GASValue_ToUInt32((char*)newValue, env);
                 ((Struct_140d37740_a1*)character)->unk56 = idx;
@@ -331,14 +331,14 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
         }
         case 'l': {
             Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->unkF0)->unk558 == 1) {
+            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 double val = GASValue_ToNumber((Val*)newValue, (GASEnvironment*)env);
                 if (newValue->T && (char)newValue->T != 0xA && !Scaleform_GFx_NumberUtil_IsNaN(val)) {
                     if (is_inf_bits(val, &lowerRaw))
                         val = 0.0;
                     GFxASCharacter_EnsureGeomDataCreated(disp);
-                    ((Struct_140d37740_unk40*)character->unk40)->unk38 = val;
+                    ((Struct_140d37740_unk40*)character->unk40)->z = val;
                     GFxValue_UpdateTransform(disp);
                 }
             }
@@ -346,13 +346,13 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
         }
         case 'm': {
             Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->unkF0)->unk558 == 1) {
+            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 double val = GASValue_ToNumber((Val*)newValue, (GASEnvironment*)env);
                 if (newValue->T && (char)newValue->T != 0xA && !Scaleform_GFx_NumberUtil_IsNaN(val)) {
                     if (!is_inf_bits(val, &lowerRaw)) {
                         GFxASCharacter_EnsureGeomDataCreated(disp);
-                        ((Struct_140d37740_unk40*)character->unk40)->unk40 = val;
+                        ((Struct_140d37740_unk40*)character->unk40)->zScale = val;
                         GFxValue_UpdateTransform(disp);
                     }
                 }
@@ -362,7 +362,7 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
         case 'n':
         case 'o': {
             Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->unkF0)->unk558 == 1) {
+            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 double val = GASValue_ToNumber((Val*)newValue, (GASEnvironment*)env);
                 if (newValue->T && (char)newValue->T != 0xA && !Scaleform_GFx_NumberUtil_IsNaN(val)) {
@@ -374,9 +374,9 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
                         rem += 360.0;
                     Struct_140d37740_p40* geomData = (Struct_140d37740_p40*)character->unk40;
                     if (memberId == 'n')
-                        geomData->unk48 = rem;
+                        geomData->xRotation = rem;
                     else
-                        geomData->unk50 = rem;
+                        geomData->yRotation = rem;
                     GFxValue_UpdateTransform(disp);
                 }
             }
@@ -384,15 +384,15 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
         }
         case 'p': {
             Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->unkF0)->unk558 == 1) {
+            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
                 Struct_140d37740_obj* obj = (Struct_140d37740_obj*)GASValue_ToObject((char*)newValue, (long long*)environment);
                 if (obj) {
-                    if ((*(int(__fastcall**)(char*))(obj->unk20 + 0x10))((char*)&obj->unk20) == 7) {
+                    if ((*(int(__fastcall**)(char*))(obj->objectInterface + 0x10))((char*)&obj->objectInterface) == 7) {
                         NiMatrix4_SetIdentity((char*)&mat);
                         intptr_t count = obj->count;
                         if (count > 0) {
                             for (intptr_t i = 0; i < count; ++i) {
-                                char* elem = ((char**)obj->unk70)[i];
+                                char* elem = ((char**)obj->elements)[i];
                                 if (elem && (uint8_t)(*elem - 3) <= 1u) {
                                     float fv = GASValue_ToNumber((Val*)elem, environment);
                                     mat.m[i] = fv;
@@ -439,7 +439,7 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
         }
         case 'q': {
             Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->unkF0)->unk558 == 1) {
+            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 double val = GASValue_ToNumber((Val*)newValue, (GASEnvironment*)env);
                 if (newValue->T && (char)newValue->T != 0xA && !Scaleform_GFx_NumberUtil_IsNaN(val)) {
@@ -464,7 +464,7 @@ LABEL_84:
             s = nameStr->pNode;
         }
         Struct_140d37740_target* target = (Struct_140d37740_target*)((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&environment->StringContext_pContext))->unk280;
-        match = (target->unk08 == (long long)s->pLower);
+        match = (target->lowercaseName == (long long)s->pLower);
     } else {
         long long target = ((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&environment->StringContext_pContext))->unk280;
         match = ((long long)nameStr->pNode == target);
@@ -478,8 +478,8 @@ LABEL_84:
     long long* disp = (long long*)((char*)character - 0x98);
     Struct_140d37740_ext* ext = (Struct_140d37740_ext*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0x208))(disp);
     if (ext) {
-        return (*(char(__fastcall**)(long long, long long, long long*, char*, long long))(ext->unk20 + 0x18))(
-            (long long)&ext->unk20, (long long)environment, (long long*)nameStr, (char*)newValue, (long long)propFlags);
+        return (*(char(__fastcall**)(long long, long long, long long*, char*, long long))(ext->objectInterface + 0x18))(
+            (long long)&ext->objectInterface, (long long)environment, (long long*)nameStr, (char*)newValue, (long long)propFlags);
     }
     return (char)(long long)ext;
 }

@@ -42,7 +42,7 @@ namespace {
 // Struct_1405574f0_VATS_pInstance: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405574f0_VATS_pInstance {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_1405574f0_off: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405574f0_off {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* collidable;  // 30  src: GUESS (medium)
 };
 }
 
@@ -72,7 +72,7 @@ namespace {
 // Struct_1405574f0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405574f0_o {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405574f0_o) == 0x28, "Struct_1405574f0_o layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_1405574f0_o2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405574f0_o2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405574f0_o2) == 0x28, "Struct_1405574f0_o2 layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_1405574f0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405574f0_r {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405574f0_r) == 0x24, "Struct_1405574f0_r layout");
 }
@@ -96,31 +96,31 @@ namespace {
 // Struct_1405574f0_rdx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405574f0_rdx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405574f0_rdx) == 0x2C, "Struct_1405574f0_rdx layout");
 }
 namespace {
 // Struct_1405574f0_hitOut_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405574f0_hitOut_2 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405574f0_hitOut_2) == 0xC, "Struct_1405574f0_hitOut_2 layout");
 }
 namespace {
 // Struct_1405574f0_hitOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405574f0_hitOut {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned int unk28;                 // 28
+    unsigned long long positionXY;           // 00  src: GUESS (medium)
+    unsigned long long positionZW;           // 08  src: GUESS (medium)
+    unsigned long long normalXY;           // 10  src: GUESS (low)
+    unsigned long long normalZW;           // 18  src: GUESS (low)
+    unsigned long long casterCollidable;           // 20  src: GUESS (low)
+    unsigned int casterShapeKey;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;           // 30
-    unsigned int unk38;                 // 38
+    unsigned long long hitCollidable;           // 30  src: GUESS (medium)
+    unsigned int hitShapeKey;                 // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1405574f0_hitOut) == 0x40, "Struct_1405574f0_hitOut layout");
@@ -140,7 +140,7 @@ namespace {
 // Struct_1405574f0_cd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405574f0_cd {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405574f0_cd) == 0x30, "Struct_1405574f0_cd layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_1405574f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405574f0_p {
     unsigned char _pad_0[0x10];
-    Struct_1405574f0_q* unk10;  // 10
+    Struct_1405574f0_q* childShape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405574f0_p) == 0x18, "Struct_1405574f0_p layout");
 }
@@ -156,7 +156,7 @@ namespace {
 // Struct_1405574f0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405574f0_q {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* innerShape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405574f0_q) == 0x18, "Struct_1405574f0_q layout");
 }
@@ -164,22 +164,22 @@ namespace {
 // Struct_1405574f0_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405574f0_ent {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* havokWorld;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405574f0_ent) == 0x438, "Struct_1405574f0_ent layout");
 }
 namespace {
 // Struct_1405574f0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405574f0_src {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned int unk28;                 // 28
+    unsigned long long positionXY;           // 00  src: GUESS (medium)
+    unsigned long long positionZW;           // 08  src: GUESS (medium)
+    unsigned long long normalXY;           // 10  src: GUESS (low)
+    unsigned long long normalZW;           // 18  src: GUESS (low)
+    unsigned long long casterCollidable;           // 20  src: GUESS (low)
+    unsigned int casterShapeKey;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;           // 30
-    unsigned int unk38;                 // 38
+    unsigned long long hitCollidable;           // 30  src: GUESS (medium)
+    unsigned int hitShapeKey;                 // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1405574f0_src) == 0x40, "Struct_1405574f0_src layout");
@@ -337,20 +337,20 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
     Struct_1405573c0* collidableRef /* src: GUESS (medium) */ = (Struct_1405573c0*)this;
     Struct_1405574f0_hitOut* hitOut /* src: GUESS (medium) */ = (Struct_1405574f0_hitOut*)hitOut__p;
     Struct_1405574f0_nearestOut* nearestOut /* src: GUESS (medium) */ = (Struct_1405574f0_nearestOut*)nearestOut__p;
-    int mode = ((Struct_1405574f0_VATS_pInstance*)(*(char**)VATS_pInstance))->unk20;
+    int mode = ((Struct_1405574f0_VATS_pInstance*)(*(char**)VATS_pInstance))->mode;
     bhkRefObject* body = (bhkRefObject*)(collidableRef->unk00);
     if (!body) return false;
 
     float scale = *(float*)kFloat_0p0142875;
     Struct_1405574f0_o* o = (Struct_1405574f0_o*)*(char**)&body->referencedObject;
-    char* t = o ? (char*)&o->unk20 : 0;
+    char* t = o ? (char*)&o->collidable : 0;
     if (t) {
         Struct_1405574f0_p* p = (Struct_1405574f0_p*)*(char**)t;
         if (p) {
-            Struct_1405574f0_q* q = p->unk10;
+            Struct_1405574f0_q* q = p->childShape;
             if (q) {
-                Struct_1405574f0_r* r = (Struct_1405574f0_r*)q->unk10;
-                if (r) r->unk20 = castRadius * scale;
+                Struct_1405574f0_r* r = (Struct_1405574f0_r*)q->innerShape;
+                if (r) r->radius = castRadius * scale;
             }
         }
     }
@@ -381,16 +381,16 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
     if (owner) {
         ent = (Struct_1405574f0_ent*)owner->GetWorld2();
         in.ent = (unsigned long long)ent;
-        if (ent && ent->unk430) bhkWorld_LockForRead((char*)ent->unk430);
+        if (ent && ent->havokWorld) bhkWorld_LockForRead((char*)ent->havokWorld);
     } else {
         ent = 0;
         in.ent = 0;
     }
     Struct_1405574f0_o2* pickObject = (Struct_1405574f0_o2*)*(char**)&((bhkRefObject*)collidableRef->unk00)->referencedObject;
-    char* coll = pickObject ? (char*)&pickObject->unk20 : 0;
+    char* coll = pickObject ? (char*)&pickObject->collidable : 0;
     ahkpWorld* world = (ahkpWorld*)owner->GetWorld1();
     hkpWorld_LinearCast(world, coll, &in, &col, &col);
-    if (ent && ent->unk430) bhkWorld_UnlockForRead((char*)ent->unk430);
+    if (ent && ent->havokWorld) bhkWorld_UnlockForRead((char*)ent->havokWorld);
 
     bool result = col.size > 0;
     if (col.size > 0) {
@@ -415,7 +415,7 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
             if (filterId == 0) {
                 char* rdx = (char*)g_pPlayer;
                 unsigned tmp;
-                if (rdx && (((Struct_1405574f0_rdx*)rdx)->unk28 & 0x3ff) == 0) {
+                if (rdx && (((Struct_1405574f0_rdx*)rdx)->refCount & 0x3ff) == 0) {
                     filterId = *(int*)BSUntypedPointerHandle_16_10_hNull;
                 } else {
                     CreateRefHandle(&tmp, (long long)rdx);
@@ -437,8 +437,8 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
                 result = false;
                 break;
             }
-            Struct_1405574f0_cd* cd = (Struct_1405574f0_cd*)((Struct_1405574f0_off*)((char*)(col.data) + off))->unk30;
-            int type = cd->unk2C & 0x7f;
+            Struct_1405574f0_cd* cd = (Struct_1405574f0_cd*)((Struct_1405574f0_off*)((char*)(col.data) + off))->collidable;
+            int type = cd->collisionFilterInfo & 0x7f;
             BSFadeNode* obj = (BSFadeNode*)bhkUtilFunctions_GetNiAVObject((char*)cd);
             bool process = type == 0x11 || (obj && (*(unsigned char*)&obj->flags & 1) == 0);
             if (!process) {
@@ -477,17 +477,17 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
             }
             // accepted hit: copy it out and finish
             Struct_1405574f0_src* src = &((Struct_1405574f0_src*)col.data)[(long long)idx];
-            hitOut->unk00 = src->unk00;
-            hitOut->unk08 = src->unk08;
-            hitOut->unk10 = src->unk10;
-            hitOut->unk18 = src->unk18;
-            hitOut->unk20 = src->unk20;
-            hitOut->unk28 = src->unk28;
-            hitOut->unk30 = src->unk30;
-            hitOut->unk38 = src->unk38;
-            toPt[0] = ((Struct_1405574f0_hitOut_2*)hitOut)->unk00 * inv;
-            toPt[1] = ((Struct_1405574f0_hitOut_2*)hitOut)->unk04 * inv;
-            toPt[2] = ((Struct_1405574f0_hitOut_2*)hitOut)->unk08 * inv;
+            hitOut->positionXY = src->positionXY;
+            hitOut->positionZW = src->positionZW;
+            hitOut->normalXY = src->normalXY;
+            hitOut->normalZW = src->normalZW;
+            hitOut->casterCollidable = src->casterCollidable;
+            hitOut->casterShapeKey = src->casterShapeKey;
+            hitOut->hitCollidable = src->hitCollidable;
+            hitOut->hitShapeKey = src->hitShapeKey;
+            toPt[0] = ((Struct_1405574f0_hitOut_2*)hitOut)->x * inv;
+            toPt[1] = ((Struct_1405574f0_hitOut_2*)hitOut)->y * inv;
+            toPt[2] = ((Struct_1405574f0_hitOut_2*)hitOut)->z * inv;
             break;
         }
         if (!bestRef) {

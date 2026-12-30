@@ -20,7 +20,7 @@ namespace {
 // Struct_140618970_rec_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140618970_rec_2 {
     unsigned char _pad_0[0x22];
-    unsigned char unk22[0x6];  // 22  src: SHAPE (embedded object: address only)
+    unsigned char formInfo[0x6];  // 22  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140618970_rec_2) == 0x28, "Struct_140618970_rec_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140618970_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140618970_a2 {
     unsigned char _pad_0[0xBB0];
-    char* unkBB0;  // BB0
+    char* fileName;  // BB0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140618970_a2) == 0xBB8, "Struct_140618970_a2 layout");
 }
@@ -38,10 +38,10 @@ namespace {
 // Struct_140618970_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140618970_rec {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long form;           // 10  src: GUESS (medium)
     unsigned int flags;                 // 18  src: GUESS (medium)
-    unsigned int unk1C;                 // 1C
-    unsigned short unk20;               // 20
+    unsigned int currentFlags;                 // 1C  src: GUESS (medium)
+    unsigned short loadFlags;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_140618970_rec) == 0x28, "Struct_140618970_rec layout");
@@ -51,7 +51,7 @@ namespace {
 // Struct_140618970_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140618970_form {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESForm)
     unsigned char _pad_14[0x6];
     unsigned char now;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0x1];
@@ -63,12 +63,12 @@ namespace {
 // Struct_140618970_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140618970_b {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned long long buffer;           // 08  src: GUESS (low) (field of BGSLoadFormBuffer)
+    void* bufferScrapHeap;                        // 10  src: GUESS (low) (field of BGSLoadFormBuffer)
+    unsigned int bufferCapacity;                 // 18  src: GUESS (low) (field of BGSLoadFormBuffer)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x4];           // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk24;                 // 24
+    unsigned char bufferSize[0x4];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSLoadFormBuffer)
+    unsigned int bufferPosition;                 // 24  src: GUESS (low) (field of BGSLoadFormBuffer)
 };
 static_assert(sizeof(Struct_140618970_b) == 0x28, "Struct_140618970_b layout");
 }
@@ -76,10 +76,10 @@ static_assert(sizeof(Struct_140618970_b) == 0x28, "Struct_140618970_b layout");
 namespace {
 // Struct_140618970_recs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140618970_recs {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140618970_recs) == 0x18, "Struct_140618970_recs layout");
@@ -253,7 +253,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
     char name[0x110];  // retail rsp+0x200
     char path[0x150];  // retail rsp+0x310
     {
-        const char* n = ((Struct_140618970_a2*)saveFile)->unkBB0;
+        const char* n = ((Struct_140618970_a2*)saveFile)->fileName;
         if (!n) n = "";
         BGSSaveLoadManager_GetFullFileName(BSWin32SaveDataSystemUtility::GetSingleton(), n, name);
     }
@@ -327,10 +327,10 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
     saveGame->changesMap = saveGame->oldChangesMap;
     saveGame->oldChangesMap = 0;
     Struct_140618970_recs* recs = (Struct_140618970_recs*)&saveGame->loadFormData;  // BSTArray<record*>: data +0, capacity +8, size +0x10
-    if (recs->unk00) recs->unk10 = 0;
+    if (recs->entries) recs->count = 0;
     {
         Functor f(((char*)recs));
-        BSTArrayBase_SetAllocSize(&recs->unk10, &f, recs->unk08, hdr[9], 8);
+        BSTArrayBase_SetAllocSize(&recs->count, &f, recs->capacity, hdr[9], 8);
     }
     saveGame->globalFlags |= 1;
     FormBuf buf;
@@ -339,7 +339,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
         Struct_140618970_rec* rec = (Struct_140618970_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
         if (rec) rec = (Struct_140618970_rec*)BGSLoadFormData_ctor((char*)rec);
         BGSLoadFormData_LoadHeader((char*)rec, saveFile);
-        unsigned type = BGSSaveLoadFormInfo_GetFormType((char*)((Struct_140618970_rec_2*)rec)->unk22);
+        unsigned type = BGSSaveLoadFormInfo_GetFormType((char*)((Struct_140618970_rec_2*)rec)->formInfo);
         unsigned id = *(unsigned*)rec;
         bool skip = false;
         if (!id) {
@@ -359,30 +359,30 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
                 BGSSaveLoadChangesMap_RemoveChanges((char*)newMap, id);
             }
             BGSSaveLoadChangesMap_SetChangeFlags((char*)newMap, id, flags);
-            rec->unk1C = cur.d;
-            *(char**)&rec->unk10 = TESForm_GetFormByNumericID(id);
+            rec->currentFlags = cur.d;
+            *(char**)&rec->form = TESForm_GetFormByNumericID(id);
             unsigned n = BGSSaveLoadGame_CheckInitialData((char*)saveGame, (char*)saveFile, (char*)rec, tables.b);
             BGSLoadFormData_SkipData(rec, saveFile, n);
             Struct_140618970_form* form = (Struct_140618970_form*)BGSLoadFormData_GetForm((char*)rec);
             TESFaction* pform /* name src: FO4_PDB */ = (TESFaction*)form;  // retail rsp+0x38
-            cur.d = rec->unk1C;
+            cur.d = rec->currentFlags;
             bool drop = true;  // remove the id from the current map
             if (form) {
                 if (form->now == type) {
                     memcpy(buf.b + 0x28, rec, 0x28);
-                    ((Struct_140618970_b*)buf.b)->unk24 = 0;
+                    ((Struct_140618970_b*)buf.b)->bufferPosition = 0;
                     ((TESForm*)form)->Revert((BGSLoadFormBuffer*)buf.b);
                     unsigned iunrevertibleChanges /* name src: FO4_PDB */;
                     BGSChangeFlags_GetUnrevertibleChanges(&iunrevertibleChanges, cur.d, flags, type, true);
                     if (iunrevertibleChanges && !BGSSaveLoadGame_HandleUnrevertibleChanges((long long)saveGame, (char**)&pform, iunrevertibleChanges, false)) {
                         BGSConstructFormsInAllFilesMap_AddForm((char*)&saveGame->reconstructFormsMap, (char*)pform, 0);
-                        rec->unk20 |= 8;
+                        rec->loadFlags |= 8;
                     }
                 } else if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, id)) {
-                    form->unk10 &= 0xffdfffff;
+                    form->formFlags &= 0xffdfffff;
                     BGSSaveLoadGame_ClearForm(saveGame, (char*)form);
-                    rec->unk10 = 0;
-                    rec->unk1C = 0;
+                    rec->form = 0;
+                    rec->currentFlags = 0;
                 } else {
                     const char* nowName = TypeName(form->now);
                     const char* savedName = type < 0x8a ? TypeName(type) : "";
@@ -396,10 +396,10 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
             }
             if (drop) BGSSaveLoadChangesMap_RemoveChanges((char*)saveGame->changesMap, id);
         }
-        if (skip) rec->unk20 |= 1;
+        if (skip) rec->loadFlags |= 1;
         Functor f(((char*)recs));
-        unsigned idx = BSTArrayBase_AddUninitialized(&recs->unk10, &f, recs->unk08, 8);
-        if (idx != 0xffffffff) ((char**)recs->unk00)[idx] = (char*)rec;
+        unsigned idx = BSTArrayBase_AddUninitialized(&recs->count, &f, recs->capacity, 8);
+        if (idx != 0xffffffff) ((char**)recs->entries)[idx] = (char*)rec;
     }
     BGSSaveLoadGame_RevertCurrentChanges((char*)saveGame, (char*)newMap, tables.b);
     BGSSaveLoadFormIDMap_ClearMaps(tables.b, 1);
@@ -412,7 +412,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
     for (unsigned k = 0; k < saveGame->loadFormData.size; ++k) {
         Struct_140618970_rec* rec = (Struct_140618970_rec*)((char**)saveGame->loadFormData.data)[k];
         bool freeIt = false;
-        if (*(unsigned char*)&rec->unk20 & 1) {
+        if (*(unsigned char*)&rec->loadFlags & 1) {
             BGSSaveLoadChangesMap_RemoveChanges((char*)saveGame->changesMap, *(unsigned*)rec);
             BGSLoadFormData_LoadHeader((char*)rec, saveFile);
             freeIt = true;
@@ -421,7 +421,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
             Struct_140618970_form* form = (Struct_140618970_form*)BGSLoadFormData_GetForm((char*)rec);
             if (form) {
                 BGSLoadFormData_LoadHeader((char*)rec, saveFile);
-                unsigned t = BGSSaveLoadFormInfo_GetFormType((char*)((Struct_140618970_rec_2*)rec)->unk22);
+                unsigned t = BGSSaveLoadFormInfo_GetFormType((char*)((Struct_140618970_rec_2*)rec)->formInfo);
                 unsigned now = form->now;
                 if (now != t) {
                     const char* nowName = TypeName(now);
@@ -434,14 +434,14 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
                     freeIt = true;
                 } else {
                     memcpy(buf.b + 0x28, rec, 0x28);
-                    ((Struct_140618970_b*)buf.b)->unk24 = 0;
+                    ((Struct_140618970_b*)buf.b)->bufferPosition = 0;
                     BGSLoadFormBuffer_LoadDataFromFile(buf.b, saveFile);
                     sub_140621060(buf.b, (char*)form, rec->flags);
                     if (BGSLoadFormData_GetForm(buf.b + 0x28)) {
-                        form->unk10 |= 0x200000;
+                        form->formFlags |= 0x200000;
                         ((TESForm*)form)->LoadGame((BGSLoadFormBuffer*)buf.b);
                     } else {
-                        rec->unk10 = 0;
+                        rec->form = 0;
                     }
                 }
             } else {
@@ -463,13 +463,13 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
             ((char**)saveGame->loadFormData.data)[k] = 0;
         }
     }
-    if (((Struct_140618970_b*)buf.b)->unk08) {
-        ScrapHeap_Deallocate(((Struct_140618970_b*)buf.b)->unk10, ((Struct_140618970_b*)buf.b)->unk08);
-        ((Struct_140618970_b*)buf.b)->unk08 = 0;
-        ((Struct_140618970_b*)buf.b)->unk10 = nullptr;
-        ((Struct_140618970_b*)buf.b)->unk18 = 0;
+    if (((Struct_140618970_b*)buf.b)->buffer) {
+        ScrapHeap_Deallocate(((Struct_140618970_b*)buf.b)->bufferScrapHeap, ((Struct_140618970_b*)buf.b)->buffer);
+        ((Struct_140618970_b*)buf.b)->buffer = 0;
+        ((Struct_140618970_b*)buf.b)->bufferScrapHeap = nullptr;
+        ((Struct_140618970_b*)buf.b)->bufferCapacity = 0;
     }
-    *(unsigned long long*)((Struct_140618970_b*)buf.b)->unk20 = 0;
+    *(unsigned long long*)((Struct_140618970_b*)buf.b)->bufferSize = 0;
     Seek((char*)saveFile, hdr[10], kInt32_1);
     BGSSaveLoadGlobalData_InitGlobalDataRange(0, 9);
     BGSSaveLoadGlobalData_InitGlobalDataRange(0x64, 0x73);

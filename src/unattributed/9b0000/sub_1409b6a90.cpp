@@ -15,7 +15,7 @@ namespace {
 // Struct_1409b6a90_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6a90_candidate {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b6a90_candidate) == 0x18, "Struct_1409b6a90_candidate layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1409b6a90_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6a90_prevNode {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b6a90_prevNode) == 0x18, "Struct_1409b6a90_prevNode layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1409b6a90_walker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6a90_walker {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b6a90_walker) == 0x18, "Struct_1409b6a90_walker layout");
 }
@@ -41,9 +41,9 @@ static_assert(sizeof(Struct_1409b6a90_walker) == 0x18, "Struct_1409b6a90_walker 
 namespace {
 // Struct_1409b6a90_oldValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6a90_oldValue {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b6a90_oldValue) == 0x18, "Struct_1409b6a90_oldValue layout");
 }
@@ -56,10 +56,10 @@ struct Struct_1409b6a90_node;
 namespace {
 // Struct_1409b6a90_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6a90_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409b6a90_bucket* unk10;     // 10
+    Struct_1409b6a90_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b6a90_bucket) == 0x18, "Struct_1409b6a90_bucket layout");
 }
@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_1409b6a90_bucket) == 0x18, "Struct_1409b6a90_bucket 
 namespace {
 // Struct_1409b6a90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6a90_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
     Struct_1409b6a90_node* next;       // 10  src: GUESS (medium)
@@ -110,19 +110,19 @@ extern "C" char sub_1409b6a90(clib::BSTScatterTableBody* map /* src: GUESS (medi
     }
     bucketMask = map->capacity - 1;
     bucket = (Struct_1409b6a90_bucket*)&((Struct_Holder_cap_el*)buckets)[(bucketHash & (unsigned)bucketMask)];
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = (Struct_1409b6a90_node*)&((Struct_Holder_cap_el*)buckets)[(bucketHash & (unsigned)(map->capacity - 1))];
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 // key exists: swap in the new value, releasing the old one
                 newValue = *value;
                 oldValue = (Struct_1409b6a90_oldValue*)node->unk08;
-                if (*value != &oldValue->unk00) {
+                if (*value != &oldValue->refCount) {
                     if (newValue)
                         _InterlockedIncrement(newValue);
                     *(volatile long**)&node->unk08 = newValue;
-                    if (oldValue && _InterlockedExchangeAdd(&oldValue->unk00, -1) == 1) {
-                        ReleaseEntryArray_b7200((char*)&oldValue->unk10);
+                    if (oldValue && _InterlockedExchangeAdd(&oldValue->refCount, -1) == 1) {
+                        ReleaseEntryArray_b7200((char*)&oldValue->entries);
                         operator_delete_sized((void*)oldValue, 0x38);
                     }
                 }
@@ -140,44 +140,44 @@ extern "C" char sub_1409b6a90(clib::BSTScatterTableBody* map /* src: GUESS (medi
             cursor = (unsigned)bucketMask & (cursor - 1);
             map->good = cursor;
             candidate = (Struct_1409b6a90_candidate*)&((Struct_Holder_cap_el*)buckets)[cursor];
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_1409b6a90_candidate*)freeNode;
             freeNode = (Struct_1409b6a90_bucket*)candidate;
         } while (!candidate);
         map->free = freeCount - 1;
-        BSCRC32_CRC_4Bytes(hashScratch, bucket->unk00);
+        BSCRC32_CRC_4Bytes(hashScratch, bucket->key);
         prevNode = (Struct_1409b6a90_prevNode*)&((Struct_Holder_cap_el*)buckets)[(hashScratch[0] & (unsigned)(map->capacity - 1))];
         if ((char*)bucket == (char*)prevNode) {
             // occupant already belongs in this bucket: link the new node right after the head
-            chainNext = (char*)bucket->unk10;
-            freeNode->unk00 = *key;
+            chainNext = (char*)bucket->next;
+            freeNode->key = *key;
             *(volatile long**)&freeNode->unk08 = *value;
             if (*value)
                 _InterlockedIncrement(*value);
-            *(char**)&freeNode->unk10 = chainNext;
-            bucket->unk10 = freeNode;
+            *(char**)&freeNode->next = chainNext;
+            bucket->next = freeNode;
         } else {
             // occupant belongs elsewhere: move it to the free node and put the new key in the head
-            for (walker = (Struct_1409b6a90_walker*)prevNode->unk10; (char*)walker != (char*)bucket; walker = (Struct_1409b6a90_walker*)walker->unk10)
+            for (walker = (Struct_1409b6a90_walker*)prevNode->next; (char*)walker != (char*)bucket; walker = (Struct_1409b6a90_walker*)walker->next)
                 prevNode = (Struct_1409b6a90_prevNode*)walker;
             *(__m128i*)freeNode = *(__m128i*)bucket;
-            freeNode->unk10 = bucket->unk10;
-            prevNode->unk10 = (char*)freeNode;
+            freeNode->next = bucket->next;
+            prevNode->next = (char*)freeNode;
             sentinel = (char*)map->sentinel;
-            bucket->unk00 = *key;
+            bucket->key = *key;
             *(volatile long**)&bucket->unk08 = *value;
             if (*value)
                 _InterlockedIncrement(*value);
-            *(char**)&bucket->unk10 = sentinel;
+            *(char**)&bucket->next = sentinel;
         }
     } else {
         // empty bucket: the new entry becomes the head
         char* newHeadNext = (char*)map->sentinel;  // src: GUESS (low) sentinel captured for new head
-        bucket->unk00 = *key;
+        bucket->key = *key;
         *(volatile long**)&bucket->unk08 = *value;
         if (*value)
             _InterlockedIncrement(*value);
-        *(char**)&bucket->unk10 = newHeadNext;
+        *(char**)&bucket->next = newHeadNext;
         --*(int*)&map->free;
     }
     return 1;

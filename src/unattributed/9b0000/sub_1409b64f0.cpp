@@ -15,7 +15,7 @@ namespace {
 // Struct_1409b64f0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b64f0_candidate {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b64f0_candidate) == 0x18, "Struct_1409b64f0_candidate layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1409b64f0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b64f0_cur {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b64f0_cur) == 0x18, "Struct_1409b64f0_cur layout");
 }
@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_1409b64f0_prevBucket) == 0x18, "Struct_1409b64f0_pre
 namespace {
 // Struct_1409b64f0_oldVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b64f0_oldVal {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
@@ -57,10 +57,10 @@ struct Struct_1409b64f0_node;
 namespace {
 // Struct_1409b64f0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b64f0_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409b64f0_bucket* unk10;     // 10
+    Struct_1409b64f0_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b64f0_bucket) == 0x18, "Struct_1409b64f0_bucket layout");
 }
@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_1409b64f0_bucket) == 0x18, "Struct_1409b64f0_bucket 
 namespace {
 // Struct_1409b64f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b64f0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
     Struct_1409b64f0_node* next;       // 10  src: GUESS (medium)
@@ -113,18 +113,18 @@ extern "C" char sub_1409b64f0(clib::BSTScatterTableBody* map /* src: GUESS (medi
     }
     mask = map->capacity - 1;
     bucket = (Struct_1409b64f0_bucket*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)mask)];
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = (Struct_1409b64f0_node*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)(map->capacity - 1))];
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 // Same key: swap in the new refcounted value and release the old one.
                 newVal = *valuePtr;
                 oldVal = (Struct_1409b64f0_oldVal*)node->unk08;
-                if (*valuePtr != &oldVal->unk00) {
+                if (*valuePtr != &oldVal->refCount) {
                     if (newVal)
                         _InterlockedIncrement(newVal);
                     *(volatile long**)&node->unk08 = newVal;
-                    if (oldVal && _InterlockedExchangeAdd(&oldVal->unk00, -1) == 1) {
+                    if (oldVal && _InterlockedExchangeAdd(&oldVal->refCount, -1) == 1) {
                         BSFixedString_Release((char*)&oldVal->unk10);
                         BSFixedString_Release((char*)&oldVal->unk08);
                         operator_delete_sized((void*)oldVal, 0x18);
@@ -143,44 +143,44 @@ extern "C" char sub_1409b64f0(clib::BSTScatterTableBody* map /* src: GUESS (medi
             freeIdx = (unsigned)mask & (freeIdx - 1);
             map->good = freeIdx;
             candidate = (Struct_1409b64f0_candidate*)&((Struct_Holder_cap_el*)buckets)[freeIdx];
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_1409b64f0_candidate*)freeSlot;
             freeSlot = (Struct_1409b64f0_bucket*)candidate;
         } while (!candidate);
         map->free = freeCount - 1;
-        BSCRC32_CRC_4Bytes(relocHash, bucket->unk00);
+        BSCRC32_CRC_4Bytes(relocHash, bucket->key);
         prevBucket = (Struct_1409b64f0_prevBucket*)&((Struct_Holder_cap_el*)buckets)[(relocHash[0] & (unsigned)(map->capacity - 1))];
         if ((char*)bucket == (char*)prevBucket) {
             // Occupant belongs in this bucket: chain the new entry in front of it.
-            nextNode = (char*)bucket->unk10;
-            freeSlot->unk00 = *key;
+            nextNode = (char*)bucket->next;
+            freeSlot->key = *key;
             *(volatile long**)&freeSlot->unk08 = *valuePtr;
             if (*valuePtr)
                 _InterlockedIncrement(*valuePtr);
-            *(char**)&freeSlot->unk10 = nextNode;
-            bucket->unk10 = freeSlot;
+            *(char**)&freeSlot->next = nextNode;
+            bucket->next = freeSlot;
         } else {
             // Occupant is foreign: move it to the free slot and put the new entry in its place.
-            for (cur = (Struct_1409b64f0_cur*)prevBucket->freeSlot; (char*)cur != (char*)bucket; cur = (Struct_1409b64f0_cur*)cur->unk10)
+            for (cur = (Struct_1409b64f0_cur*)prevBucket->freeSlot; (char*)cur != (char*)bucket; cur = (Struct_1409b64f0_cur*)cur->next)
                 prevBucket = (Struct_1409b64f0_prevBucket*)cur;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
-            freeSlot->unk10 = bucket->unk10;
+            freeSlot->next = bucket->next;
             prevBucket->freeSlot = (char*)freeSlot;
             head = (char*)map->sentinel;
-            bucket->unk00 = *key;
+            bucket->key = *key;
             *(volatile long**)&bucket->unk08 = *valuePtr;
             if (*valuePtr)
                 _InterlockedIncrement(*valuePtr);
-            *(char**)&bucket->unk10 = head;
+            *(char**)&bucket->next = head;
         }
     } else {
         // Empty bucket: insert directly at the head.
         head = (char*)map->sentinel;
-        bucket->unk00 = *key;
+        bucket->key = *key;
         *(volatile long**)&bucket->unk08 = *valuePtr;
         if (*valuePtr)
             _InterlockedIncrement(*valuePtr);
-        *(char**)&bucket->unk10 = head;
+        *(char**)&bucket->next = head;
         --*(int*)&map->free;
     }
     return 1;

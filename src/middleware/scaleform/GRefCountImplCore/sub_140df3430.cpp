@@ -10,8 +10,8 @@ namespace {
 // Struct_140df3430_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3430_src {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* stateBag;                        // 28  src: GUESS (medium)
+    void* weakResourceLib;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x38];
     unsigned char debugHeap;  // 70  src: GUESS (medium)
     unsigned char _pad_71[0x7];
@@ -23,11 +23,11 @@ namespace {
 // Struct_140df3430_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3430_v10 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int RefCount;                          // 08  src: GUESS (low) (field of GFxLog)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int SType;  // 10  src: GUESS (low) (field of GFxLog)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* __vftable_GFxLogBase;  // 18  src: GUESS (low) (field of GFxLog)
 };
 static_assert(sizeof(Struct_140df3430_v10) == 0x20, "Struct_140df3430_v10 layout");
 }
@@ -37,14 +37,14 @@ namespace {
 // field names: those of GFxStateBagImpl at the same offsets
 struct Struct_140df3430_v7 {
     void* __vftable;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* delegateState;                        // 28  src: GUESS (medium)
     void* unk30;                        // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df3430_v7) == 0x40, "Struct_140df3430_v7 layout");
 }
@@ -82,10 +82,10 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
     self->unk20 = GFxLoaderImpl_vftable_GFxLogBase;
     self->RefCount = 1;
     self->pStateBag = 0;
-    t = src->unk30;
+    t = src->weakResourceLib;
     if (t) {
         RefCountImpl_AddRef(t);
-        t = src->unk30;
+        t = src->weakResourceLib;
     }
     *(void**)&self->pWeakResourceLib = t;
     self->LoadProcesses = &self->LoadProcesses;
@@ -97,19 +97,19 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
     stateBag = (Struct_140df3430_v7*)mm->vtbl->Alloc_A(mm, 0x60, 0);
     if (stateBag) {
         stateBag->__vftable = GRefCountImplCore_vftable;
-        stateBag->unk08 = 1;
+        stateBag->refCount = 1;
         stateBag->__vftable = GFxStateBagImpl_vftable;
         stateBag->unk10 = GFxStateBagImpl_vftable_GFxStateBag;
         stateBag->unk20 = GFxStateBagImpl_vftable_GFxLogBase;
-        stateBag->unk28 = 0;
+        stateBag->delegateState = 0;
         stateBag->unk30 = 0;
-        GLock_ctor(&stateBag->unk38, 0);
+        GLock_ctor(&stateBag->lock, 0);
         {
-            void* unk28 = stateBag->unk28;
+            void* unk28 = stateBag->delegateState;
             if (unk28)
                 RefCountImpl_Release(unk28);
         }
-        stateBag->unk28 = 0;
+        stateBag->delegateState = 0;
     } else {
         stateBag = 0;
     }
@@ -121,8 +121,8 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
     }
     *(void**)&self->pStateBag = stateBag;
     if (stateBag) {
-        if (src->unk28) {
-            GFxStateBagImpl_CopyStatesFrom(stateBag, src->unk28);  // retail rdx = src->+0x28
+        if (src->stateBag) {
+            GFxStateBagImpl_CopyStatesFrom(stateBag, src->stateBag);  // retail rdx = src->+0x28
         } else {
             Struct_140df3430_v10* parseControl;
             Struct_140df3430_v10* parseControlMemory;
@@ -132,10 +132,10 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
             parseControl = parseControlMemory;
             if (parseControlMemory) {
                 parseControlMemory->unk00 = GRefCountImplCore_vftable;
-                parseControlMemory->unk08 = 1;
-                parseControlMemory->unk10 = 4;
+                parseControlMemory->RefCount = 1;
+                parseControlMemory->SType = 4;
                 parseControlMemory->unk00 = GFxLog_vftable;
-                parseControlMemory->unk18 = GFxLog_vftable_18;
+                parseControlMemory->__vftable_GFxLogBase = GFxLog_vftable_18;
             } else {
                 parseControl = 0;
             }

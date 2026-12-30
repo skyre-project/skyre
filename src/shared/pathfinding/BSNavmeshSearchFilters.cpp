@@ -15,7 +15,7 @@ namespace {
 // Struct_1411ff100_tris_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411ff100_tris_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char extraEdgeIndices[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_1411ff100_unk48: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411ff100_unk48 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int triangleFlags;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -39,14 +39,14 @@ namespace {
 // Struct_1411ff100_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411ff100_unk40 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int triangleFlags;  // 0C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1411ff100_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411ff100_arr_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char flagCost[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -61,7 +61,7 @@ struct Struct_BSNavmesh_triangles_data_el_2 {
 namespace {
 // Struct_1411ff100_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411ff100_a0_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char badNode[0x18];  // 00  src: GUESS (low)
 };
 }
 
@@ -91,7 +91,7 @@ static_assert(sizeof(Struct_1411fee00_EntryMatches_e) == 0x14, "Struct_1411fee00
 namespace {
 // Struct_1411ff100_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ff100_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char edgeInfo[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_1411ff100_data_el) == 0xC, "Struct_1411ff100_data_el layout");
@@ -122,19 +122,19 @@ namespace {
 // Struct_1411ff100_arTraversalData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ff100_arTraversalData {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    char* unk18;                        // 18
-    unsigned short unk20;               // 20
+    float positionX;                        // 0C  src: GUESS (medium)
+    float positionY;                        // 10  src: GUESS (medium)
+    float positionZ;                        // 14  src: GUESS (medium)
+    char* sourceNavmesh;                        // 18  src: GUESS (medium)
+    unsigned short sourceTriangleIndex;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
-    unsigned int unk28;  // 28
+    unsigned int edgeIndex;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;           // 30
-    unsigned short unk38;               // 38
+    unsigned long long targetNavmesh;           // 30  src: GUESS (medium)
+    unsigned short targetTriangleIndex;               // 38  src: GUESS (medium)
     unsigned char _pad_3A[0x6];
-    char* unk40;                        // 40
-    char* unk48;                        // 48
+    char* sourceTriangle;                        // 40  src: GUESS (medium)
+    char* targetTriangle;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ff100_arTraversalData) == 0x50, "Struct_1411ff100_arTraversalData layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_1411ff100_unk148: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ff100_unk148 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ff100_unk148) == 0x10, "Struct_1411ff100_unk148 layout");
 }
@@ -162,9 +162,9 @@ namespace {
 // Struct_1411ff100_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ff100_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411ff100_list) == 0x20, "Struct_1411ff100_list layout");
@@ -332,16 +332,16 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
 // locals: src: GUESS (confidence: medium) (named from their use)
 unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name src: FO4_PDB */, float* arfInOutCost /* name src: FO4_PDB */) {
     SKD_FN(1411ff100);
-    unsigned long long owner = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk30;  // src: GUESS (medium)
-    if ((unsigned long long)((Struct_1411ff100_arTraversalData*)arTraversalData)->unk18 != owner) {
+    unsigned long long owner = ((Struct_1411ff100_arTraversalData*)arTraversalData)->targetNavmesh;  // src: GUESS (medium)
+    if ((unsigned long long)((Struct_1411ff100_arTraversalData*)arTraversalData)->sourceNavmesh != owner) {
         unsigned long long key = BSNavmesh_QNavmeshInfo((char*)owner);  // src: GUESS (medium)
         Struct_1411ff100_list* list = (Struct_1411ff100_list*)this->allowedNavmeshInfos;  // src: GUESS (medium)
-        unsigned n = list->unk18;  // src: GUESS (medium)
+        unsigned n = list->count;  // src: GUESS (medium)
         unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (low)
         if (n) {
             while (found == 0xFFFFFFFFu) {
-                if (((unsigned long long*)list->unk08)[i] == key)
+                if (((unsigned long long*)list->entries)[i] == key)
                     found = i;
                 if (++i >= n)
                     break;
@@ -350,8 +350,8 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
         if (found == 0xFFFFFFFFu)
             return 0;
     }
-    unsigned flagsA = ((Struct_1411ff100_unk48*)(((Struct_1411ff100_arTraversalData*)arTraversalData)->unk48))->unk0C;  // src: GUESS (medium)
-    unsigned flagsB = ((Struct_1411ff100_unk40*)(((Struct_1411ff100_arTraversalData*)arTraversalData)->unk40))->unk0C;  // src: GUESS (medium)
+    unsigned flagsA = ((Struct_1411ff100_unk48*)(((Struct_1411ff100_arTraversalData*)arTraversalData)->targetTriangle))->triangleFlags;  // src: GUESS (medium)
+    unsigned flagsB = ((Struct_1411ff100_unk40*)(((Struct_1411ff100_arTraversalData*)arTraversalData)->sourceTriangle))->triangleFlags;  // src: GUESS (medium)
     if (this->triangleFlagsFilterCantHaveFlags & flagsA)
         return 0;
     unsigned need = this->triangleFlagsFilterMustHaveFlags;  // src: GUESS (low)
@@ -370,31 +370,31 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
     float radius2 = this->distFromCenterFilterSqrRadius;  // src: GUESS (medium)
     if (radius2 > 0.0f) {
         float* c = (float*)this->distFromCenterFilterCenter;  // src: GUESS (medium)
-        float dy = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk10 - c[1];  // src: GUESS (low)
-        float dx = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk0C - c[0];  // src: GUESS (low)
-        float dz = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk14 - c[2];  // src: GUESS (low)
+        float dy = ((Struct_1411ff100_arTraversalData*)arTraversalData)->positionY - c[1];  // src: GUESS (low)
+        float dx = ((Struct_1411ff100_arTraversalData*)arTraversalData)->positionX - c[0];  // src: GUESS (low)
+        float dz = ((Struct_1411ff100_arTraversalData*)arTraversalData)->positionZ - c[2];  // src: GUESS (low)
         float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (low)
         if (!(radius2 >= distSq))
             return 0;
     }
-    unsigned edgeIndex = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk28;  // src: GUESS (medium)
+    unsigned edgeIndex = ((Struct_1411ff100_arTraversalData*)arTraversalData)->edgeIndex;  // src: GUESS (medium)
     if (edgeIndex <= 2) {
-        BSNavmesh* mesh = (BSNavmesh*)((Struct_1411ff100_arTraversalData*)arTraversalData)->unk18;  // src: GUESS (medium)
+        BSNavmesh* mesh = (BSNavmesh*)((Struct_1411ff100_arTraversalData*)arTraversalData)->sourceNavmesh;  // src: GUESS (medium)
         char* tris = (char*)mesh->triangles.data;  // src: GUESS (medium)
-        unsigned short tri = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk20;  // src: GUESS (medium)
+        unsigned short tri = ((Struct_1411ff100_arTraversalData*)arTraversalData)->sourceTriangleIndex;  // src: GUESS (medium)
         if ((*(unsigned*)&((Struct_BSNavmesh_triangles_data_el_2*)tris)[tri].unk0C >> edgeIndex) & 1) {
-            unsigned idx = ((unsigned short*)((Struct_1411ff100_tris_h*)tris)->unk06)[(edgeIndex + 8ULL * tri)];  // src: GUESS (low)
+            unsigned idx = ((unsigned short*)((Struct_1411ff100_tris_h*)tris)->extraEdgeIndices)[(edgeIndex + 8ULL * tri)];  // src: GUESS (low)
             if (idx < mesh->extraEdgeInfo.size) {
-                unsigned* rec = (unsigned*)((Struct_1411ff100_data_el*)mesh->extraEdgeInfo.data)[idx].unk00;  // src: GUESS (low)
+                unsigned* rec = (unsigned*)((Struct_1411ff100_data_el*)mesh->extraEdgeInfo.data)[idx].edgeInfo;  // src: GUESS (low)
                 if (rec && (*rec & 0xFFFFFFFDu))
                     return 0;
             }
         }
     }
-    if ((((Struct_1411ff100_unk48*)(((Struct_1411ff100_arTraversalData*)arTraversalData)->unk48))->unk0C >> 12) & 1) {
+    if ((((Struct_1411ff100_unk48*)(((Struct_1411ff100_arTraversalData*)arTraversalData)->targetTriangle))->triangleFlags >> 12) & 1) {
         if (!this->doorFilterCanOpenDoors)
             return 0;
-        if (!BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle((char*)((Struct_1411ff100_arTraversalData*)arTraversalData)->unk30, ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk38,
+        if (!BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle((char*)((Struct_1411ff100_arTraversalData*)arTraversalData)->targetNavmesh, ((Struct_1411ff100_arTraversalData*)arTraversalData)->targetTriangleIndex,
                                                                              (unsigned long long*)&this->doorFilterActorLockData, arfInOutCost))
             return 0;
     }
@@ -402,7 +402,7 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
     Struct_1411ff100_set* set = (Struct_1411ff100_set*)this->badNodeFilterBadNodes;  // src: GUESS (medium)
     unsigned cnt = set->count;  // src: GUESS (medium)
     for (unsigned e = 0; e < cnt; ++e) {  // src: GUESS (low)
-        ents = ((Struct_1411ff100_unk148*)this->badNodeFilterBadNodes)->unk08;
+        ents = ((Struct_1411ff100_unk148*)this->badNodeFilterBadNodes)->entries;
         if (EntryMatches((char*)&((Struct_1411ff100_a0_el*)ents)[e], arTraversalData)) {
             *arfInOutCost = this->badTriangleMultiplier * *arfInOutCost;
             break;
@@ -410,12 +410,12 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
     }
     Struct_1407a9f20* mod = this->avoidNodeFilterAvoidNodes;  // src: GUESS (medium)
     if (mod) {
-        float f = SumAvoidanceShapeWeights((char*)mod, (const float*)&((Struct_1411ff100_arTraversalData*)arTraversalData)->unk0C);  // src: GUESS (low)
+        float f = SumAvoidanceShapeWeights((char*)mod, (const float*)&((Struct_1411ff100_arTraversalData*)arTraversalData)->positionX);  // src: GUESS (low)
         *arfInOutCost = (f + 1.0f) * *arfInOutCost;
     }
-    unsigned vi = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk28;  // src: GUESS (low)
-    unsigned short* vidx = (unsigned short*)((Struct_1411ff100_arTraversalData*)arTraversalData)->unk40;  // src: GUESS (low)
-    float* verts = *(float**)&((BSNavmesh*)(((Struct_1411ff100_arTraversalData*)arTraversalData)->unk18))->vertices.data;  // src: GUESS (medium)
+    unsigned vi = ((Struct_1411ff100_arTraversalData*)arTraversalData)->edgeIndex;  // src: GUESS (low)
+    unsigned short* vidx = (unsigned short*)((Struct_1411ff100_arTraversalData*)arTraversalData)->sourceTriangle;  // src: GUESS (low)
+    float* verts = *(float**)&((BSNavmesh*)(((Struct_1411ff100_arTraversalData*)arTraversalData)->sourceNavmesh))->vertices.data;  // src: GUESS (medium)
     float ax = verts[3 * vidx[vi]];  // src: GUESS (low)
     float ay = verts[3 * vidx[vi] + 1];  // src: GUESS (low)
     int nx = ((int)vi + 1) % 3;  // src: GUESS (low)

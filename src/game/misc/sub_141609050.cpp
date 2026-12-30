@@ -7,9 +7,9 @@ namespace {
 // Struct_141609050_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141609050_unk68 {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
+    unsigned int red;                 // A0  src: GUESS (low)
+    unsigned int green;                 // A4  src: GUESS (low)
+    unsigned int blue;                 // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141609050_unk68) == 0xAC, "Struct_141609050_unk68 layout");
 }
@@ -70,9 +70,9 @@ extern "C" void sub_141609050(Struct_141609050* self /* src: GUESS (high) */, in
         }
         // 0x3DCCCCCD is 0.1f in IEEE-754 single precision
         if (self->unk68) {
-            ((Struct_141609050_unk68*)self->unk68)->unkA0 = 0x3DCCCCCD;
-            ((Struct_141609050_unk68*)self->unk68)->unkA4 = 0x3DCCCCCD;
-            ((Struct_141609050_unk68*)self->unk68)->unkA8 = 0x3DCCCCCD;
+            ((Struct_141609050_unk68*)self->unk68)->red = 0x3DCCCCCD;
+            ((Struct_141609050_unk68*)self->unk68)->green = 0x3DCCCCCD;
+            ((Struct_141609050_unk68*)self->unk68)->blue = 0x3DCCCCCD;
         }
     }
 }

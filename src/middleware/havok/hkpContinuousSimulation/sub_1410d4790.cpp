@@ -26,7 +26,7 @@ namespace {
 // Struct_1410d4790_outPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d4790_outPtr {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* prefetchEntity;  // 20  src: GUESS (low)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_1410d4790_aabbBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d4790_aabbBuf {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int minZ;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d4790_aabbBuf) == 0xC, "Struct_1410d4790_aabbBuf layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1410d4790_d0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d4790_d0 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char pairFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d4790_d0) == 0x18, "Struct_1410d4790_d0 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1410d4790_pf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d4790_pf {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d4790_pf) == 0x28, "Struct_1410d4790_pf layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_1410d4790_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d4790_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufferFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d4790_DAT_1420bce08) == 0x28, "Struct_1410d4790_DAT_1420bce08 layout");
 }
@@ -70,21 +70,21 @@ namespace {
 // Struct_1410d4790_coll: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d4790_coll {
     unsigned char _pad_0[0x44];
-    unsigned char unk44;  // 44
+    unsigned char broadPhaseHandle;  // 44  src: GUESS (medium)
     unsigned char _pad_45[0xB];
-    unsigned int unk50;                 // 50
-    int unk54;                          // 54
-    int unk58;                          // 58
-    unsigned char unk5C;                // 5C
-    unsigned char unk5D;                // 5D
-    unsigned char unk5E;                // 5E
+    unsigned int baseMinX;                 // 50  src: GUESS (medium)
+    int baseMinY;                          // 54  src: GUESS (medium)
+    int baseMinZ;                          // 58  src: GUESS (medium)
+    unsigned char expansionMinX;                // 5C  src: GUESS (medium)
+    unsigned char expansionMinY;                // 5D  src: GUESS (medium)
+    unsigned char expansionMinZ;                // 5E  src: GUESS (medium)
     unsigned char shift;                // 5F  src: GUESS (low)
-    unsigned int unk60;                 // 60
-    int unk64;                          // 64
-    int unk68;                          // 68
-    unsigned char unk6C;                // 6C
-    unsigned char unk6D;                // 6D
-    unsigned char unk6E;                // 6E
+    unsigned int baseMaxX;                 // 60  src: GUESS (medium)
+    int baseMaxY;                          // 64  src: GUESS (medium)
+    int baseMaxZ;                          // 68  src: GUESS (medium)
+    unsigned char expansionMaxX;                // 6C  src: GUESS (medium)
+    unsigned char expansionMaxY;                // 6D  src: GUESS (medium)
+    unsigned char expansionMaxZ;                // 6E  src: GUESS (medium)
     unsigned char _pad_6F[0x1];
 };
 static_assert(sizeof(Struct_1410d4790_coll) == 0x70, "Struct_1410d4790_coll layout");
@@ -237,31 +237,31 @@ extern "C" void sub_1410d4790(void* a1, char** entities /* src: GUESS (medium) *
 
     int rem = (int)count - 1;
     if (rem >= 0) {
-        int* outAabb = &aabbBuf->unk08;
+        int* outAabb = &aabbBuf->minZ;
         ptrdiff_t delta = (char*)entities - ptrBuf;
         char** outPtr = (char**)ptrBuf;
         do {
             Struct_1410d4790_coll* coll = (Struct_1410d4790_coll*)*(char**)((char*)outPtr + delta);
             char* collLocal = (char*)coll;
             if (rem >= 4) {
-                Struct_1410d4790_pf* pf = (Struct_1410d4790_pf*)((Struct_1410d4790_outPtr*)((char*)outPtr + delta))->unk20;
-                _mm_prefetch((char*)&pf->unk20, _MM_HINT_T0);
+                Struct_1410d4790_pf* pf = (Struct_1410d4790_pf*)((Struct_1410d4790_outPtr*)((char*)outPtr + delta))->prefetchEntity;
+                _mm_prefetch((char*)&pf->collidable, _MM_HINT_T0);
             }
-            *outPtr = (char*)&coll->unk44;
-            if (coll->unk50 > coll->unk60) {
+            *outPtr = (char*)&coll->broadPhaseHandle;
+            if (coll->baseMinX > coll->baseMaxX) {
                 hkpEntityAabbUtil_entityBatchRecalcAabb(world->collisionInput, &collLocal, 1);
             }
             unsigned char shift = coll->shift;
             ++outPtr;
-            int minY = coll->unk54 - ((int)coll->unk5D << shift);
-            int minZ = coll->unk58 - ((int)coll->unk5E << shift);
-            int minX = (int)coll->unk50 - ((int)coll->unk5C << shift);
+            int minY = coll->baseMinY - ((int)coll->expansionMinY << shift);
+            int minZ = coll->baseMinZ - ((int)coll->expansionMinZ << shift);
+            int minX = (int)coll->baseMinX - ((int)coll->expansionMinX << shift);
             outAabb[0] = minZ;
             outAabb[-2] = minX;
             outAabb[-1] = minY;
-            int maxY = coll->unk64 + ((int)coll->unk6D << shift);
-            int maxZ = coll->unk68 + ((int)coll->unk6E << shift);
-            int maxX = (int)coll->unk60 + ((int)coll->unk6C << shift);
+            int maxY = coll->baseMaxY + ((int)coll->expansionMaxY << shift);
+            int maxZ = coll->baseMaxZ + ((int)coll->expansionMaxZ << shift);
+            int maxX = (int)coll->baseMaxX + ((int)coll->expansionMaxX << shift);
             outAabb[2] = maxX;
             outAabb[3] = maxY;
             outAabb[4] = maxZ;
@@ -322,7 +322,7 @@ extern "C" void sub_1410d4790(void* a1, char** entities /* src: GUESS (medium) *
         if (ok) {
             mon_push1("StAddAgt", hkMonitorStream_m_instance);
             Struct_1410d4790_d0* d0 = (Struct_1410d4790_d0*)*(char**)&world->collisionFilter;
-            char** cmp = d0 ? (char**)&d0->unk10 : 0;
+            char** cmp = d0 ? (char**)&d0->pairFilter : 0;
             hkpTypedBroadPhaseDispatcher_addPairs((char*)world->broadPhaseDispatcher, added.data, added.size, cmp);
             sub_140b58c00((char*)world);
         } else {
@@ -347,7 +347,7 @@ extern "C" void sub_1410d4790(void* a1, char** entities /* src: GUESS (medium) *
         int capFlags = removed.capacityAndFlags;
         removed.size = 0;
         if (capFlags >= 0) {
-            (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410d4790_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410d4790_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree)(
                 &hkContainerHeapAllocator_s_alloc, removed.data, (capFlags & 0x3FFFFFFF) << 4);
         }
         removed.data = 0;
@@ -369,7 +369,7 @@ extern "C" void sub_1410d4790(void* a1, char** entities /* src: GUESS (medium) *
         int capFlags = added.capacityAndFlags;
         added.size = 0;
         if (capFlags >= 0) {
-            (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410d4790_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410d4790_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree)(
                 &hkContainerHeapAllocator_s_alloc, added.data, (capFlags & 0x3FFFFFFF) << 4);
         }
     }

@@ -21,7 +21,7 @@ namespace {
 // Struct_140500470_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140500470_target_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char refObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140500470_target_2) == 0x28, "Struct_140500470_target_2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140500470_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140500470_h {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140500470_h) == 0x10, "Struct_140500470_h layout");
@@ -40,18 +40,18 @@ namespace {
 // Struct_140500470_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140500470_b {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float startX;                        // 10  src: GUESS (medium)
+    float startY;                        // 14  src: GUESS (medium)
+    float startZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x3C];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
+    float goalX;                        // 58  src: GUESS (medium)
+    float goalY;                        // 5C  src: GUESS (medium)
+    float goalZ;                        // 60  src: GUESS (medium)
     unsigned char _pad_64[0xB0];
     unsigned char hover;  // 114  src: GUESS (low)
     unsigned char _pad_115[0x3];
-    float unk118;                       // 118
-    float unk11C;                       // 11C
+    float minHoverHeight;                       // 118  src: GUESS (low)
+    float maxHoverHeight;                       // 11C  src: GUESS (low)
     unsigned char unk120;               // 120
     unsigned char _pad_121[0x3];
 };
@@ -62,7 +62,7 @@ namespace {
 // Struct_140500470_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140500470_target {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140500470_target) == 0x1B, "Struct_140500470_target layout");
 }
@@ -179,9 +179,9 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
     PointArray* out = (PointArray*)outPoints;
     {
         Struct_140500470_b* b = (Struct_140500470_b*)*builder;
-        float dz = b->unk60 - b->unk18;
-        float dy = b->unk5C - b->unk14;
-        float dx = b->unk58 - b->unk10;
+        float dz = b->goalZ - b->startZ;
+        float dy = b->goalY - b->startY;
+        float dx = b->goalX - b->startX;
         if (!(Sqrt(dx * dx + dy * dy + dz * dz) >= 0.1f)) return;
     }
     float speedMax = 0.0f;
@@ -191,7 +191,7 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
     Struct_140500470_target* target = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)((char*)*builder + 0x100), (char**)&target);
     if (target) {
-        Actor* actor = (Actor*)(target->unk1A == 0x3e ? (char*)target : nullptr);
+        Actor* actor = (Actor*)(target->formType == 0x3e ? (char*)target : nullptr);
         if (actor) {
             float s = Actor_GetCurrentSpeed(actor);
             ActorState* move = &static_cast<ActorState&>(*actor);
@@ -217,9 +217,9 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
     float back[3];  // destination -> start, normalised
     {
         Struct_140500470_b* b = (Struct_140500470_b*)*builder;
-        float bz = b->unk18 - b->unk60;
-        float by = b->unk14 - b->unk5C;
-        float bx = b->unk10 - b->unk58;
+        float bz = b->startZ - b->goalZ;
+        float by = b->startY - b->goalY;
+        float bx = b->startX - b->goalX;
         float len = Sqrt(bx * bx + by * by + bz * bz);
         if (len > 1e-6f) {
             float inv = 1.0f / len;
@@ -237,12 +237,12 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
     float tx, ty, tz;  // toward the destination, normalised
     {
         Struct_140500470_b* b = (Struct_140500470_b*)*builder;
-        cur[0] = b->unk10;
-        cur[1] = b->unk14;
-        cur[2] = b->unk18;
-        float dz = b->unk60 - cur[2];
-        float dy = b->unk5C - cur[1];
-        float dx = b->unk58 - cur[0];
+        cur[0] = b->startX;
+        cur[1] = b->startY;
+        cur[2] = b->startZ;
+        float dz = b->goalZ - cur[2];
+        float dy = b->goalY - cur[1];
+        float dx = b->goalX - cur[0];
         float horizSq = dx * dx + dy * dy;
         horiz = Sqrt(horizSq);
         len = Sqrt(dz * dz + horizSq);
@@ -401,8 +401,8 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
             cur[2] = ground;
             if (hover && !above) {
                 Struct_140500470_b* b = (Struct_140500470_b*)*builder;
-                float hi = b->unk11C;
-                float lo = b->unk118;
+                float hi = b->maxHoverHeight;
+                float lo = b->minHoverHeight;
                 if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
                     crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                     if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
@@ -435,9 +435,9 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
         float prevHoriz = horiz;
         {
             Struct_140500470_b* b = (Struct_140500470_b*)*builder;
-            float dz = b->unk60 - cur[2];
-            float dy = b->unk5C - cur[1];
-            float dx = b->unk58 - cur[0];
+            float dz = b->goalZ - cur[2];
+            float dy = b->goalY - cur[1];
+            float dx = b->goalX - cur[0];
             float horizSq = dx * dx + dy * dy;
             horiz = Sqrt(horizSq);
             len = Sqrt(dz * dz + horizSq);
@@ -473,9 +473,9 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
                 Forward(M, dir);
                 Struct_140500470_b* b = (Struct_140500470_b*)*builder;
                 float P[3];
-                P[0] = dir[0] * step + b->unk10;
-                P[1] = dir[1] * step + b->unk14;
-                P[2] = dir[2] * step + b->unk18;
+                P[0] = dir[0] * step + b->startX;
+                P[1] = dir[1] * step + b->startY;
+                P[2] = dir[2] * step + b->startZ;
                 float g = kNegMax;
                 Probe((char*)b, P, radius, &g);
                 g = g + radius;
@@ -491,12 +491,12 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
                 NiMatrix3_FromEulerAnglesZXY(M, rot[2], rot[0], rot[1]);
                 Forward(M, dir);
                 b = (Struct_140500470_b*)*builder;
-                cur[0] = b->unk10;
-                cur[1] = b->unk14;
-                cur[2] = b->unk18;
-                float dx = b->unk58 - cur[0];
-                float dy = b->unk5C - cur[1];
-                float dz = b->unk60 - cur[2];
+                cur[0] = b->startX;
+                cur[1] = b->startY;
+                cur[2] = b->startZ;
+                float dx = b->goalX - cur[0];
+                float dy = b->goalY - cur[1];
+                float dz = b->goalZ - cur[2];
                 float horizSq = dy * dy + dx * dx;
                 horiz = Sqrt(horizSq);
                 len = Sqrt(dz * dz + horizSq);
@@ -534,8 +534,8 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
     }
     PathBuilderFlight_SmoothPositions((char**)builder, out);
     if (target) {
-        Struct_140500470_h* h = (Struct_140500470_h*)((Struct_140500470_target_2*)target)->unk20;
-        long old = _InterlockedExchangeAdd((volatile long*)&h->unk08, -1);
+        Struct_140500470_h* h = (Struct_140500470_h*)((Struct_140500470_target_2*)target)->refObject;
+        long old = _InterlockedExchangeAdd((volatile long*)&h->refCount, -1);
         if (((old - 1) & 0x3ff) == 0) ((ReleaseFn)(*(const NiRefObject_vtbl**)((char*)h))->DeleteThis)((char*)h);
     }
 }

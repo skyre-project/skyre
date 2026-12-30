@@ -10,56 +10,56 @@ namespace {
 // Struct_140acb3d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acb3d0_a1 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndFlags;                 // 08  src: GUESS (low) (field of hkbBehaviorGraph)
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long variableBindingSet;                    // 10  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long cachedBindables;                    // 18  src: GUESS (low) (field of hkbBehaviorGraph)
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    unsigned char unk28;                // 28
+    unsigned char areBindablesCached;                // 28  src: GUESS (low) (field of hkbBehaviorGraph)
     unsigned char _pad_29[0x7];
-    long long unk30;                    // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned short unk40;               // 40
-    unsigned char unk42;                // 42
+    long long userData;                    // 30  src: GUESS (low) (field of hkbBehaviorGraph)
+    unsigned char name[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkbBehaviorGraph)
+    unsigned short id;               // 40  src: GUESS (low) (field of hkbBehaviorGraph)
+    unsigned char cloneState;                // 42  src: GUESS (low) (field of hkbBehaviorGraph)
     unsigned char _pad_43[0x5];
-    unsigned char unk48;  // 48
+    unsigned char variableMode;  // 48  src: GUESS (low) (field of hkbBehaviorGraph)
     unsigned char _pad_49[0x7];
-    long long unk50;                    // 50
+    long long uniqueIDPool;                    // 50  src: GUESS (low) (field of hkbBehaviorGraph)
     unsigned int unk58;                 // 58
     unsigned int unk5C;                 // 5C
-    long long unk60;                    // 60
-    long long unk68;                    // 68
+    long long idToStateMachineTemplateMap;                    // 60  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long mirroredExternalIDMap;                    // 68  src: GUESS (low) (field of hkbBehaviorGraph)
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
-    void* unk78;                        // 78
+    void* pseudoRandomGenerator;                        // 78  src: GUESS (low) (field of hkbBehaviorGraph)
     void* generator;                        // 80  src: GUESS (low)
     void* bindings;                        // 88  src: GUESS (low)
-    long long unk90;                    // 90
-    long long unk98;                    // 98
-    long long unkA0;                    // A0
-    long long unkA8;                    // A8
-    long long unkB0;                    // B0
-    long long unkB8;                    // B8
-    long long unkC0;                    // C0
-    long long unkC8;                    // C8
-    long long unkD0;                    // D0
-    long long unkD8;                    // D8
-    long long unkE0;                    // E0
-    long long unkE8;                    // E8
-    long long unkF0;                    // F0
-    long long unkF8;                    // F8
-    unsigned int unk100;                // 100
+    long long rootGeneratorClone;                    // 90  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long activeNodes;                    // 98  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long activeNodeTemplateToIndexMap;                    // A0  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long activeNodesChildrenIndices;                    // A8  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long globalTransitionData;                    // B0  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long eventIDMap;                    // B8  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long attributeIDMap;                    // C0  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long variableIDMap;                    // C8  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long characterPropertyIDMap;                    // D0  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long variableValueSet;                    // D8  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long nodeTemplateToCloneMap;                    // E0  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long nodeCloneToTemplateMap;                    // E8  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long stateListenerTemplateToCloneMap;                    // F0  src: GUESS (low) (field of hkbBehaviorGraph)
+    long long nodePartitionInfo;                    // F8  src: GUESS (low) (field of hkbBehaviorGraph)
+    unsigned int numIntermediateOutputs;                // 100  src: GUESS (low) (field of hkbBehaviorGraph)
     unsigned char _pad_104[0x4];
-    long long unk108;                   // 108
+    long long jobs;                   // 108  src: GUESS (low) (field of hkbBehaviorGraph)
     unsigned int unk110;                // 110
     unsigned int unk114;                // 114
-    long long unk118;                   // 118
+    long long allPartitionMemory;                   // 118  src: GUESS (low) (field of hkbBehaviorGraph)
     unsigned int unk120;                // 120
     unsigned int unk124;                // 124
-    unsigned short unk128;              // 128
-    unsigned short unk12A;              // 12A
-    unsigned int unk12C;                // 12C
+    unsigned short numStaticNodes;              // 128  src: GUESS (low) (field of hkbBehaviorGraph)
+    unsigned short nextUniqueID;              // 12A  src: GUESS (low) (field of hkbBehaviorGraph)
+    unsigned int isActive;                // 12C  src: GUESS (low) (field of hkbBehaviorGraph)
 };
 static_assert(sizeof(Struct_140acb3d0_a1) == 0x130, "Struct_140acb3d0_a1 layout");
 }
@@ -79,66 +79,66 @@ extern "C" char DAT_1419c09f0[];
 extern "C" unsigned long DAT_14325a844;
 
 extern "C" char* sub_140acb3d0(Struct_140acb3d0_a1* self /* src: GUESS (medium) */, hkReferencedObject* generator /* src: GUESS (medium) */, hkReferencedObject* bindings /* src: GUESS (medium) */) {
-    self->unk08 = 0x1FFFF;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->memSizeAndFlags = 0x1FFFF;
+    self->variableBindingSet = 0;
+    self->cachedBindables = 0;
     self->unk20 = 0;
     self->unk24 = 0x80000000u;
-    self->unk28 = 0;
+    self->areBindablesCached = 0;
     self->unk00 = hkbNode_vftable;
-    self->unk30 = 0;
-    hkStringPtr_ctor_a76c0((char*)&self->unk38);
-    self->unk40 = 0xFFFF;
-    self->unk42 = 0;
+    self->userData = 0;
+    hkStringPtr_ctor_a76c0((char*)&self->name);
+    self->id = 0xFFFF;
+    self->cloneState = 0;
     self->unk00 = hkbBehaviorGraph_vftable;
-    self->unk48 = 0;
-    self->unk50 = 0;
+    self->variableMode = 0;
+    self->uniqueIDPool = 0;
     self->unk58 = 0;
     self->unk5C = 0x80000000u;
-    self->unk60 = 0;
-    self->unk68 = 0;
+    self->idToStateMachineTemplateMap = 0;
+    self->mirroredExternalIDMap = 0;
     self->unk70 = 0;
     self->unk74 = 0x80000000u;
-    self->unk78 = 0;
+    self->pseudoRandomGenerator = 0;
     if (generator)
         generator->AddReference();
     self->generator = generator;
     if (bindings)
         bindings->AddReference();
     self->bindings = bindings;
-    self->unk90 = 0;
-    self->unk98 = 0;
-    self->unkA0 = 0;
-    self->unkA8 = 0;
-    self->unkB0 = 0;
-    self->unkB8 = 0;
-    self->unkC0 = 0;
-    self->unkC8 = 0;
-    self->unkD0 = 0;
-    self->unkD8 = 0;
-    self->unkE0 = 0;
-    self->unkE8 = 0;
-    self->unkF0 = 0;
-    self->unkF8 = 0;
-    self->unk100 = 0;
-    self->unk108 = 0;
+    self->rootGeneratorClone = 0;
+    self->activeNodes = 0;
+    self->activeNodeTemplateToIndexMap = 0;
+    self->activeNodesChildrenIndices = 0;
+    self->globalTransitionData = 0;
+    self->eventIDMap = 0;
+    self->attributeIDMap = 0;
+    self->variableIDMap = 0;
+    self->characterPropertyIDMap = 0;
+    self->variableValueSet = 0;
+    self->nodeTemplateToCloneMap = 0;
+    self->nodeCloneToTemplateMap = 0;
+    self->stateListenerTemplateToCloneMap = 0;
+    self->nodePartitionInfo = 0;
+    self->numIntermediateOutputs = 0;
+    self->jobs = 0;
     self->unk110 = 0;
     self->unk114 = 0x80000000u;
-    self->unk118 = 0;
+    self->allPartitionMemory = 0;
     self->unk120 = 0;
     self->unk124 = 0x80000000u;
-    self->unk128 = 0xFFFF;
-    self->unk12A = 0xFFFF;
-    self->unk12C = 0;
+    self->numStaticNodes = 0xFFFF;
+    self->nextUniqueID = 0xFFFF;
+    self->isActive = 0;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140acb3d0_r* r = (Struct_140acb3d0_r*)obj->blockAlloc(8u);
     if (r) {
         r->unk00 = 0x529;
         r->unk04 = 0x529;
-        self->unk78 = r;
+        self->pseudoRandomGenerator = r;
     } else {
-        self->unk78 = 0;
+        self->pseudoRandomGenerator = 0;
     }
     return (char*)self;
 }

@@ -24,15 +24,15 @@ struct Struct_14136fa60_job {
     unsigned char _pad_0[0x80];
     void* unk80;                        // 80  // answer pointer
     void (*unk88)(void* answer);        // 88  // its deleter
-    long long unk90;                    // 90
+    long long status;                    // 90  src: GUESS (medium)
     unsigned char _pad_98[0x4C8 - 0x98];
-    unsigned char unk4C8;  // 4C8 // src: GUESS (confidence: medium) (set when the answer is in)
+    unsigned char isDone;  // 4C8 // src: GUESS (confidence: medium) (set when the answer is in); name src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_14136fa60_job) == 0x4D0, "Struct_14136fa60_job layout");
 static_assert(offsetof(Struct_14136fa60_job, unk80) == 0x80, "job unk80");
-static_assert(offsetof(Struct_14136fa60_job, unk90) == 0x90, "job unk90");
-static_assert(offsetof(Struct_14136fa60_job, unk4C8) == 0x4C8, "job unk4C8");
+static_assert(offsetof(Struct_14136fa60_job, status) == 0x90, "job unk90");
+static_assert(offsetof(Struct_14136fa60_job, isDone) == 0x4C8, "job unk4C8");
 
 // the request object; src: SHAPE (unk<offset>)
 struct Struct_14136fa60_self {
@@ -54,12 +54,12 @@ static_assert(sizeof(Struct_14136fa60_result) == 0x10, "Struct_14136fa60_result 
 struct Struct_14136fa60_response {
     unsigned char _pad_0[0xC];
     int unkC;                           // 0C
-    int unk10;                          // 10
+    int errorCode;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1E30 - 0x14];
-    void* unk1E30;  // 1E30
+    void* errorContext;  // 1E30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136fa60_response) == 0x1E38, "Struct_14136fa60_response layout");
-static_assert(offsetof(Struct_14136fa60_response, unk1E30) == 0x1E30, "response unk1E30");
+static_assert(offsetof(Struct_14136fa60_response, errorContext) == 0x1E30, "response unk1E30");
 
 // the release-notes answer, 0x1C8 bytes; src: SHAPE (unk<offset>)
 struct Struct_14136fa60_answer {
@@ -69,14 +69,14 @@ struct Struct_14136fa60_answer {
     void* unk18;                        // 18
     unsigned char unk20;                // 20
     unsigned char unk21[0x27];          // 21
-    void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* secondBegin;                        // 48  src: GUESS (low)
+    void* secondEnd;                        // 50  src: GUESS (low)
     void* unk58;                        // 58
     void* unk60;                        // 60
     unsigned char unk68;                // 68
     unsigned char _pad_69[0x168 - 0x69];
-    void* unk168;                       // 168
-    void* unk170;                       // 170
+    void* thirdBegin;                       // 168  src: GUESS (low)
+    void* thirdEnd;                       // 170  src: GUESS (low)
     void* unk178;                       // 178
     void* unk180;                       // 180
     unsigned char unk188;               // 188
@@ -90,8 +90,8 @@ struct Struct_14136fa60_answer {
 };
 static_assert(sizeof(Struct_14136fa60_answer) == 0x1C8, "Struct_14136fa60_answer layout");
 static_assert(offsetof(Struct_14136fa60_answer, unk21) == 0x21, "answer unk21");
-static_assert(offsetof(Struct_14136fa60_answer, unk48) == 0x48, "answer unk48");
-static_assert(offsetof(Struct_14136fa60_answer, unk168) == 0x168, "answer unk168");
+static_assert(offsetof(Struct_14136fa60_answer, secondBegin) == 0x48, "answer unk48");
+static_assert(offsetof(Struct_14136fa60_answer, thirdBegin) == 0x168, "answer unk168");
 static_assert(offsetof(Struct_14136fa60_answer, unk1A8) == 0x1A8, "answer unk1A8");
 static_assert(offsetof(Struct_14136fa60_answer, unk1C0) == 0x1C0, "answer unk1C0");
 
@@ -142,7 +142,7 @@ extern "C" Struct_14136fa60_result* sub_14136fa60(Struct_14136fa60_self* self /*
     locals.platformResponse = out;  // retail initialises the slot with out
 
     JSONParser_ProcessStringToken_51b60(self, response);
-    const long long status = bnet_Mods_MapError(response->unkC, response->unk10, response->unk1E30);
+    const long long status = bnet_Mods_MapError(response->unkC, response->errorCode, response->errorContext);
     if (bnet_HttpResponse_HasError(response)) {
         self->vtbl->fail(self, out, status);
         return out;
@@ -171,18 +171,18 @@ extern "C" Struct_14136fa60_result* sub_14136fa60(Struct_14136fa60_self* self /*
     answer->unk18 = nullptr;
     answer->unk20 = 0;
     answer->unk8 = answer->unk0;
-    answer->unk48 = nullptr;
-    answer->unk50 = nullptr;
+    answer->secondBegin = nullptr;
+    answer->secondEnd = nullptr;
     answer->unk58 = nullptr;
     answer->unk60 = nullptr;
     answer->unk68 = 0;
-    answer->unk50 = answer->unk48;
-    answer->unk168 = nullptr;
-    answer->unk170 = nullptr;
+    answer->secondEnd = answer->secondBegin;
+    answer->thirdBegin = nullptr;
+    answer->thirdEnd = nullptr;
     answer->unk178 = nullptr;
     answer->unk180 = nullptr;
     answer->unk188 = 0;
-    answer->unk170 = answer->unk168;
+    answer->thirdEnd = answer->thirdBegin;
     answer->unk1A8 = 0;
     answer->unk1B0 = nullptr;
     answer->unk1B8 = nullptr;
@@ -206,8 +206,8 @@ extern "C" Struct_14136fa60_result* sub_14136fa60(Struct_14136fa60_self* self /*
     job->unk80 = answer;
     if (oldDeleter)
         oldDeleter(oldAnswer);
-    job->unk4C8 = 1;
-    self->unk23028->unk90 = 0;
+    job->isDone = 1;
+    self->unk23028->status = 0;
 
     Struct_14136fa60_job* finished = self->unk23028;
     self->unk23028 = nullptr;

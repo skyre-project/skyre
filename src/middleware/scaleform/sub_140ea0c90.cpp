@@ -10,7 +10,7 @@ namespace {
 // Struct_140ea0c90_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea0c90_unk00 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea0c90_unk00) == 0x10, "Struct_140ea0c90_unk00 layout");
 }
@@ -54,15 +54,15 @@ static_assert(sizeof(Struct_140ea0c90_i_unk20) == 0x20, "Struct_140ea0c90_i_unk2
 namespace {
 // Struct_140ea0c90_i: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea0c90_i {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    Struct_140ea0c90_i_unk18* unk18;    // 18
-    Struct_140ea0c90_i_unk20* unk20;    // 20
-    Struct_140ea0c90_i_unk28* unk28;    // 28
-    Struct_140ea0c90_i_unk30* unk30;    // 30
+    void* prev;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
+    void* glyphNode;                        // 10  src: GUESS (medium)
+    Struct_140ea0c90_i_unk18* prevInBand;    // 18  src: GUESS (medium)
+    Struct_140ea0c90_i_unk20* nextInBand;    // 20  src: GUESS (medium)
+    Struct_140ea0c90_i_unk28* prevActive;    // 28  src: GUESS (medium)
+    Struct_140ea0c90_i_unk30* nextActive;    // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    unsigned short unk40;  // 40
+    unsigned short textureFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_140ea0c90_i) == 0x48, "Struct_140ea0c90_i layout");
@@ -73,22 +73,22 @@ extern "C" void GFxGlyphSlotQueue_releaseSlot(void* self, void* node);  // 140ea
 extern "C" void** sub_140ea0c90(GFxGlyphSlotQueue* self, GFxGlyphDynaSlot* from, GFxGlyphDynaSlot* glyphDynaSlot, __int16 newWidth /* src: GUESS (medium) */) {
     Struct_140ea0c90_i* i = (Struct_140ea0c90_i*)from;
     for (;;) {
-        char* unk20 = (char*)i->unk20;
+        char* unk20 = (char*)i->nextInBand;
         GFxGlyphSlotQueue_releaseSlot(self, i);
         if ((char*)i != (char*)from) {
-            char* unk10 = (char*)i->unk10;
+            char* unk10 = (char*)i->glyphNode;
             *(void**)unk10 = self->unkC0;
             self->unkC0 = unk10;
-            ((Struct_140ea0c90_unk00*)i->unk00)->unk08 = i->unk08;
-            *(void**)i->unk08 = i->unk00;
+            ((Struct_140ea0c90_unk00*)i->prev)->next = i->next;
+            *(void**)i->next = i->prev;
             --*(int*)&self->SlotQueueSize;
-            if ((i->unk40 & 0x4000) == 0) {
-                i->unk28->unk30 = i->unk30;
-                i->unk30->unk28 = i->unk28;
+            if ((i->textureFlags & 0x4000) == 0) {
+                i->prevActive->unk30 = i->nextActive;
+                i->nextActive->unk28 = i->prevActive;
             }
-            i->unk18->unk20 = i->unk20;
-            i->unk20->unk18 = i->unk18;
-            i->unk00 = self->unk38;
+            i->prevInBand->unk20 = i->nextInBand;
+            i->nextInBand->unk18 = i->prevInBand;
+            i->prev = self->unk38;
             self->unk38 = (GFxGlyphDynaSlot*)i;
         }
         if ((char*)i == (char*)glyphDynaSlot)
@@ -98,7 +98,7 @@ extern "C" void** sub_140ea0c90(GFxGlyphSlotQueue* self, GFxGlyphDynaSlot* from,
     GFxGlyphNode* root = from->pRoot;
     from->w = newWidth;
     root->Rect_w = newWidth;
-    ((Struct_140ea0c90_unk00*)from->pPrev)->unk08 = from->pNext;
+    ((Struct_140ea0c90_unk00*)from->pPrev)->next = from->pNext;
     *(void**)from->pNext = from->pPrev;
     from->pNext = self->unk50;
     from->pPrev = &self->SlotQueue;

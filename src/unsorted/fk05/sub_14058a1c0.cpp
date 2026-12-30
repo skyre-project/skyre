@@ -22,7 +22,7 @@ namespace {
 // Struct_14058a1c0_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14058a1c0_arr_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058a1c0_arr_2) == 0x14, "Struct_14058a1c0_arr_2 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14058a1c0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058a1c0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058a1c0_arr) == 0xC, "Struct_14058a1c0_arr layout");
 }
@@ -264,7 +264,7 @@ extern "C" void sub_14058a1c0(MarketplaceContent* content /* src: GUESS (medium)
                 unsigned int idx;
                 {
                     IAllocatorFunctor func(((char*)arr));
-                    idx = BSTArrayBase_AddUninitialized(&((Struct_14058a1c0_arr_2*)arr)->unk10, &func, arr->unk08, 0x10);
+                    idx = BSTArrayBase_AddUninitialized(&((Struct_14058a1c0_arr_2*)arr)->count, &func, arr->capacity, 0x10);
                 }
                 uint64_t* dst = (uint64_t*)(*(char**)arr + ((uint64_t)idx << 4));
                 dst[0] = 0;

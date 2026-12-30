@@ -18,7 +18,7 @@ namespace {
 // Struct_140d28220_withStackData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d28220_withStackData {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int blockEnd;  // 08  src: GUESS (low)
 };
 }
 
@@ -26,14 +26,14 @@ namespace {
 // Struct_140d28220_v19: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d28220_v19 {
     unsigned char _pad_0[0x520];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d28220_unk30_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d28220_unk30_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char stackValue[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d28220_unk1F8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d28220_unk1F8 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lowercaseName;  // 08  src: GUESS (medium)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_140d28220_stringContextPtr: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d28220_stringContextPtr {
     unsigned char _pad_0[0x550];
-    char* unk550;  // 550
+    char* globalObject;  // 550  src: GUESS (medium)
 };
 }
 
@@ -57,7 +57,7 @@ namespace {
 // Struct_140d28220_unk210: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d28220_unk210 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lowercaseName;  // 08  src: GUESS (medium)
 };
 }
 
@@ -65,8 +65,8 @@ namespace {
 // Struct_140d28220_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d28220_v11 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x78];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x78];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char characterInterface[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d28220_v11) == 0xA0, "Struct_140d28220_v11 layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_140d28220_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d28220_v28 {
     unsigned char _pad_0[0x230];
-    unsigned long long unk230;  // 230
+    unsigned long long argumentsName;  // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d28220_v28) == 0x238, "Struct_140d28220_v28 layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_140d28220_a: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d28220_a {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d28220_a) == 0x14, "Struct_140d28220_a layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_140d28220_v37: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d28220_v37 {
     unsigned char _pad_0[0x30];
-    Struct_140d28220_v38* unk30;  // 30
+    Struct_140d28220_v38* callInfo;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d28220_v37) == 0x38, "Struct_140d28220_v37 layout");
 }
@@ -117,7 +117,7 @@ namespace {
 // Struct_140d28220_v38: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d28220_v38 {
     unsigned char _pad_0[0x10];
-    Struct_140d28220_v39* unk10;  // 10
+    Struct_140d28220_v39* thisObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d28220_v38) == 0x18, "Struct_140d28220_v38 layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_140d28220_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d28220_v5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int withCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d28220_v5) == 0xC, "Struct_140d28220_v5 layout");
 }
@@ -153,7 +153,7 @@ namespace {
 // Struct_140d28220_v67: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d28220_v67 {
     unsigned char _pad_0[0x208];
-    Struct_140d28220_unk208* unk208;  // 208
+    Struct_140d28220_unk208* globalName;  // 208  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d28220_v67) == 0x210, "Struct_140d28220_v67 layout");
 }
@@ -176,11 +176,11 @@ namespace {
 // Struct_140d28220_v21: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d28220_v21 {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
-    int unk40;                          // 40
-    unsigned int unk44;                 // 44
-    unsigned char unk48[0x20];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    void* argStack;                        // 38  src: GUESS (medium)
+    int argCount;                          // 40  src: GUESS (medium)
+    unsigned int firstArgIndex;                 // 44  src: GUESS (medium)
+    unsigned char calleeRef[0x20];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char callerRef[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d28220_v21) == 0x70, "Struct_140d28220_v21 layout");
 }
@@ -189,11 +189,11 @@ namespace {
 // Struct_140d28220_v25: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d28220_v25 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long stackTop;           // 10  src: GUESS (medium)
+    unsigned long long pageStart;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    unsigned long long unk30;           // 30
-    int unk38;                          // 38
+    unsigned long long pages;           // 30  src: GUESS (medium)
+    int pageCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d28220_v25) == 0x40, "Struct_140d28220_v25 layout");
@@ -205,7 +205,7 @@ struct Struct_140d28220_v39 {
     unsigned char _pad_0[0x10];
     int objectRefCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    unsigned long long unk20;  // 20
+    unsigned long long objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* protoHolder;  // 30  src: GUESS (low)
 };
@@ -216,10 +216,10 @@ namespace {
 // Struct_140d28220_v64: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d28220_v64 {
     unsigned char _pad_0[0x208];
-    void* unk208;                       // 208
-    void* unk210;                       // 210
+    void* globalName;                       // 208  src: GUESS (medium)
+    void* rootName;                       // 210  src: GUESS (medium)
     unsigned char _pad_218[0x338];
-    void* unk550;  // 550
+    void* globalObject;  // 550  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d28220_v64) == 0x558, "Struct_140d28220_v64 layout");
 }
@@ -289,7 +289,7 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
 
     Struct_140d28220_v5* withStack = (Struct_140d28220_v5*)params->pWithStack;
     if (withStack) {
-        int64_t remaining = withStack->unk08 - 1;
+        int64_t remaining = withStack->withCount - 1;
         if (remaining >= 0) {
             int64_t position = remaining << 4;
             int64_t curRemaining;
@@ -298,12 +298,12 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                 char* withStackData = *(char**)params->pWithStack;
                 Struct_140d28220_v11* withObject = (Struct_140d28220_v11*)*(char**)(withStackData + position);
                 char* withTarget;
-                if (*(int32_t*)&((Struct_140d28220_withStackData*)((char*)withStackData + position))->unk08 < 0) {
-                    withTarget = withObject ? (char*)&withObject->unk20 : nullptr;
+                if (*(int32_t*)&((Struct_140d28220_withStackData*)((char*)withStackData + position))->blockEnd < 0) {
+                    withTarget = withObject ? (char*)&withObject->objectInterface : nullptr;
                 } else {
                     if (!withObject)
                         return 0;
-                    withTarget = (char*)&withObject->unk98;
+                    withTarget = (char*)&withObject->characterInterface;
                 }
                 if (!withTarget)
                     return 0;
@@ -340,32 +340,32 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                 if (unk190) {
                     Struct_140d28220_v21* argumentsFrame = (Struct_140d28220_v21*)*(char**)((uint64_t)self->LocalFrames + unk190 * 8 - 8);
                     if (argumentsFrame) {
-                        char* alloc = ((Struct_140d28220_v19*)(*contextRef))->unk520;
+                        char* alloc = ((Struct_140d28220_v19*)(*contextRef))->heap;
                         char* stringContext = (*(char*(__fastcall**)(char*, uint64_t, uint64_t))(*(uint64_t*)alloc + 0x50))(alloc, 0x98, 0);
                         GVClass_141a2c670* object = (GVClass_141a2c670*)(stringContext ? (char*)GASArrayObject_ctor_6aaf0(stringContext, (char*)self) : nullptr);
-                        GASArrayObject_Resize((char*)object, argumentsFrame->unk40);
-                        for (int i = 0; i < argumentsFrame->unk40; ++i) {
-                            Struct_140d28220_v25* unk38 = (Struct_140d28220_v25*)argumentsFrame->unk38;
+                        GASArrayObject_Resize((char*)object, argumentsFrame->argCount);
+                        for (int i = 0; i < argumentsFrame->argCount; ++i) {
+                            Struct_140d28220_v25* unk38 = (Struct_140d28220_v25*)argumentsFrame->argStack;
                             unsigned char* argumentValue = nullptr;
-                            unsigned int mirroredIndex = argumentsFrame->unk44 - i;
-                            unsigned int lim = (unsigned int)(((int64_t)unk38->unk10 - (int64_t)unk38->unk18) >> 5) + (unk38->unk38 << 5) - 0x20;
+                            unsigned int mirroredIndex = argumentsFrame->firstArgIndex - i;
+                            unsigned int lim = (unsigned int)(((int64_t)unk38->stackTop - (int64_t)unk38->pageStart) >> 5) + (unk38->pageCount << 5) - 0x20;
                             if (mirroredIndex <= lim) {
-                                argumentValue = (unsigned char*)&((Struct_140d28220_unk30_el*)(*(unsigned char**)(unk38->unk30 + ((uint64_t)(mirroredIndex >> 5) * 8))))[(uint64_t)(mirroredIndex & 0x1F)];
+                                argumentValue = (unsigned char*)&((Struct_140d28220_unk30_el*)(*(unsigned char**)(unk38->pages + ((uint64_t)(mirroredIndex >> 5) * 8))))[(uint64_t)(mirroredIndex & 0x1F)];
                             }
                             GASArrayObject_SetElement((char*)object, i, argumentValue);
                         }
                         Struct_140d28220_v28* globalContext = (Struct_140d28220_v28*)*contextRef;
                         unsigned char* argumentsValue = GASValue_ctor_0bb00(buffer, (GASObject*)object);
-                        GASLocalFrame_SetLocal(self, &globalContext->unk230, (uint64_t)argumentsValue);
+                        GASLocalFrame_SetLocal(self, &globalContext->argumentsName, (uint64_t)argumentsValue);
                         GASValue_dtor((char*)buffer);
 
                         *(unsigned char*)&ptail = 7;
                         (*(void(__fastcall**)(char*, char**, char*, char*, char**))((uint64_t)object->unk20 + 0x50))(
-                            (char*)&object->unk20, (char**)contextRef, (char*)*contextRef + 0x238, (char*)&argumentsFrame->unk48, &ptail);
+                            (char*)&object->unk20, (char**)contextRef, (char*)*contextRef + 0x238, (char*)&argumentsFrame->calleeRef, &ptail);
 
                         *(unsigned char*)&ptail = 7;
                         (*(void(__fastcall**)(char*, char**, char*, char*, char**))((uint64_t)object->unk20 + 0x50))(
-                            (char*)&object->unk20, (char**)contextRef, (char*)*contextRef + 0x240, (char*)&argumentsFrame->unk68, &ptail);
+                            (char*)&object->unk20, (char**)contextRef, (char*)*contextRef + 0x240, (char*)&argumentsFrame->callerRef, &ptail);
 
                         GASValue_SetAsObject((char*)params->pResult, (char*)object);
                         int unk10 = object->unk10;
@@ -383,9 +383,9 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                     if (unk190) {
                         Struct_140d28220_v37* superFrame = (Struct_140d28220_v37*)*(char**)((uint64_t)self->LocalFrames + unk190 * 8 - 8);
                         if (superFrame) {
-                            Struct_140d28220_v38* unk30 = superFrame->unk30;
+                            Struct_140d28220_v38* unk30 = superFrame->callInfo;
                             if (unk30) {
-                                Struct_140d28220_v39* unk10 = unk30->unk10;
+                                Struct_140d28220_v39* unk10 = unk30->thisObject;
                                 if (unk10) {
                                     int newRefCount = unk10->objectRefCount + 1;
                                     buffer[0] = 0;
@@ -397,9 +397,9 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                                     argRec.f18 = 0;
                                     argRec.f20 = 0;
                                     GASEnvironment_FindAndGetVariableRaw(self, &argRec);
-                                    (*(void(__fastcall**)(char*, Val32*, char**))(unk10->unk20 + 0x70))(
-                                        (char*)&unk10->unk20, &scratchVal, (char**)contextRef);
-                                    char* alloc = ((Struct_140d28220_v19*)(*contextRef))->unk520;
+                                    (*(void(__fastcall**)(char*, Val32*, char**))(unk10->objectInterface + 0x70))(
+                                        (char*)&unk10->objectInterface, &scratchVal, (char**)contextRef);
+                                    char* alloc = ((Struct_140d28220_v19*)(*contextRef))->heap;
                                     GVClass_141a288b0* object = (GVClass_141a288b0*)(*(char*(__fastcall**)(char*, uint64_t, uint64_t))(*(uint64_t*)alloc + 0x50))(alloc, 0x98, 0);
                                     if (object) {
                                         Struct_140d17660* protoHolder = (Struct_140d17660*)unk10->protoHolder;
@@ -414,8 +414,8 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                                         object->unk90 = 0;
                                         *(uint64_t*)&object->unk80 = scratchVal.a;
                                         if (scratchVal.a) {
-                                            ++((Struct_140d28220_a*)scratchVal.a)->unk10;
-                                            ((Struct_140d28220_a*)scratchVal.a)->unk10 &= 0x8FFFFFFF;
+                                            ++((Struct_140d28220_a*)scratchVal.a)->refCount;
+                                            ((Struct_140d28220_a*)scratchVal.a)->refCount &= 0x8FFFFFFF;
                                         }
                                         object->unk88 = 0;
                                         if (scratchVal.b)
@@ -490,7 +490,7 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                 GASString_ResolveLowercase_Impl(nameNode);
                 nameNode = *namePtr;
             }
-            isSet = *(u64*)&((Struct_140d28220_unk1F8*)unkF0->unk1F8)->unk08 == nameNode[1];
+            isSet = *(u64*)&((Struct_140d28220_unk1F8*)unkF0->unk1F8)->lowercaseName == nameNode[1];
         }
         if (isSet) {
             GASValue_SetAsCharacter((unsigned char*)params->pResult, self->Target);
@@ -514,7 +514,7 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
         return 1;
     }
 
-    GASObject* rootHolder = (GASObject*)((Struct_140d28220_stringContextPtr*)(*stringContextPtr))->unk550;
+    GASObject* rootHolder = (GASObject*)((Struct_140d28220_stringContextPtr*)(*stringContextPtr))->globalObject;
     if ((*(unsigned char*)&params->ExcludeFlags & 2) == 0) {
         if ((unsigned int)GASString_GetLength((long long*)(*(void**)params))) {
             u64** secondNamePtr = (u64**)(*(void**)params);
@@ -522,15 +522,15 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
             if (**(char**)nameText == 0x5F) {
                 Struct_140d28220_v64* stringContext = (Struct_140d28220_v64*)(*stringContextPtr);
                 if (self->StringContext_SWFVersion > 6u) {
-                    if ((u64*)stringContext->unk210 == nameText) {
+                    if ((u64*)stringContext->rootName == nameText) {
                     label_root:
                         char* rcx_e8 = (char*)self->Target;
                         long long* charRef = ((long long* (*)(GFxASCharacter*, uint32_t))(*(const GFxASCharacter_vtbl**)rcx_e8)->vf1A)((GFxASCharacter*)rcx_e8, 0);
                         GASValue_SetAsCharacter((unsigned char*)params->pResult, (GFxASCharacter*)charRef);
                         return 1;
                     }
-                    if ((u64*)stringContext->unk208 == nameText) {
-                        GASValue_SetAsObject((char*)params->pResult, (char*)stringContext->unk550);
+                    if ((u64*)stringContext->globalName == nameText) {
+                        GASValue_SetAsObject((char*)params->pResult, (char*)stringContext->globalObject);
                         return 1;
                     }
                 } else {
@@ -538,7 +538,7 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                         GASString_ResolveLowercase_Impl(nameText);
                         nameText = *secondNamePtr;
                     }
-                    if (*(u64*)&((Struct_140d28220_unk210*)stringContext->unk210)->unk08 == nameText[1])
+                    if (*(u64*)&((Struct_140d28220_unk210*)stringContext->rootName)->lowercaseName == nameText[1])
                         goto label_root;
                     u64** lowerNamePtr = (u64**)(*(void**)params);
                     Struct_140d28220_v67* lowerContext = (Struct_140d28220_v67*)*stringContextPtr;
@@ -547,8 +547,8 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                         GASString_ResolveLowercase_Impl(lowerNameNode);
                         lowerNameNode = *lowerNamePtr;
                     }
-                    if (lowerContext->unk208->unk08 == lowerNameNode[1]) {
-                        GASValue_SetAsObject((char*)params->pResult, ((Struct_140d28220_stringContextPtr*)(*stringContextPtr))->unk550);
+                    if (lowerContext->globalName->unk08 == lowerNameNode[1]) {
+                        GASValue_SetAsObject((char*)params->pResult, ((Struct_140d28220_stringContextPtr*)(*stringContextPtr))->globalObject);
                         return 1;
                     }
                 }

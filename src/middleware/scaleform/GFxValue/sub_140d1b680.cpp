@@ -8,8 +8,8 @@
 namespace {
 // Struct_140d1b680_v11_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1b680_v11_el {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    unsigned char entry[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long nextInChain;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_140d1b680_v11_el) == 0x20, "Struct_140d1b680_v11_el layout");
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d1b680_v17: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1b680_v17 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1b680_v17) == 0x14, "Struct_140d1b680_v17 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d1b680_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1b680_unk18 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1b680_unk18) == 0x18, "Struct_140d1b680_unk18 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140d1b680_k: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1b680_k {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1b680_k) == 0x14, "Struct_140d1b680_k layout");
 }
@@ -57,8 +57,8 @@ struct Struct_140d1b680_v12 {
     unsigned char _pad_0[0x10];
     long long freeIndex;                    // 10  src: GUESS (low)
     void* movedNode;                        // 18  src: GUESS (low)
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long memberValue;                    // 20  src: GUESS (low)
+    long long memberObject;                    // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1b680_v12) == 0x30, "Struct_140d1b680_v12 layout");
 }
@@ -76,10 +76,10 @@ namespace {
 // Struct_140d1b680_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1b680_v20 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long nextInChain;                    // 10  src: GUESS (medium)
     long long movedNode;                    // 18  src: GUESS (low)
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long memberValue;                    // 20  src: GUESS (low)
+    long long memberObject;                    // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1b680_v20) == 0x30, "Struct_140d1b680_v20 layout");
 }
@@ -121,63 +121,63 @@ L6:
     slotIndex = (unsigned long long)self->unk00->unk08 & hashValue;
     ++*(long long*)&self->unk00->unk00;
     tableData = self->unk00;
-    occupiedEntry = (Struct_140d1b680_v12*)((Struct_140d1b680_v11_el*)tableData)[slotIndex].unk00;
+    occupiedEntry = (Struct_140d1b680_v12*)((Struct_140d1b680_v11_el*)tableData)[slotIndex].entry;
     unk10 = occupiedEntry->freeIndex;
     if (unk10 == -2) {
         occupiedEntry->freeIndex = -1;
         k = (Struct_140d1b680_k*)**pair;
         occupiedEntry->movedNode = k;
-        ++k->unk10;
+        ++k->refCount;
         newValue = (Struct_140d2f370*)pair[1];
         result = newValue->unk00;
-        occupiedEntry->unk20 = result;
+        occupiedEntry->memberValue = result;
         altNode = newValue->unk08;
         if (altNode) {
-            result = (((Struct_140d1b680_v17*)altNode)->unk10 + 1) & 0x8fffffff;
-            ((Struct_140d1b680_v17*)altNode)->unk10 = result;
+            result = (((Struct_140d1b680_v17*)altNode)->refCount + 1) & 0x8fffffff;
+            ((Struct_140d1b680_v17*)altNode)->refCount = result;
             altNode = newValue->unk08;
         }
-        occupiedEntry->unk28 = altNode;
+        occupiedEntry->memberObject = altNode;
     } else {
         sizeMask = tableData->unk08;
         freeIndex = slotIndex;
         do {
             freeIndex = sizeMask & (freeIndex + 1);
-        } while (((Struct_140d1b680_v11_el*)tableData)[freeIndex].unk10 != -2);
-        freeEntry = (Struct_140d1b680_v20*)((Struct_140d1b680_v11_el*)tableData)[freeIndex].unk00;
-        naturalIndex = (unsigned long long)((Struct_140d1b680_unk18*)occupiedEntry->movedNode)->unk14 & sizeMask;
+        } while (((Struct_140d1b680_v11_el*)tableData)[freeIndex].nextInChain != -2);
+        freeEntry = (Struct_140d1b680_v20*)((Struct_140d1b680_v11_el*)tableData)[freeIndex].entry;
+        naturalIndex = (unsigned long long)((Struct_140d1b680_unk18*)occupiedEntry->movedNode)->hashValue & sizeMask;
         if (naturalIndex == slotIndex) {
-            freeEntry->unk10 = unk10;
+            freeEntry->nextInChain = unk10;
             unk18 = (long long)occupiedEntry->movedNode;
             freeEntry->movedNode = unk18;
-            ++((Struct_140d1b680_v17*)unk18)->unk10;
-            freeEntry->unk20 = occupiedEntry->unk20;
-            movedObject = occupiedEntry->unk28;
+            ++((Struct_140d1b680_v17*)unk18)->refCount;
+            freeEntry->memberValue = occupiedEntry->memberValue;
+            movedObject = occupiedEntry->memberObject;
             if (movedObject) {
-                ((Struct_140d1b680_v17*)movedObject)->unk10 = (((Struct_140d1b680_v17*)movedObject)->unk10 + 1) & 0x8fffffff;
-                movedObject = occupiedEntry->unk28;
+                ((Struct_140d1b680_v17*)movedObject)->refCount = (((Struct_140d1b680_v17*)movedObject)->refCount + 1) & 0x8fffffff;
+                movedObject = occupiedEntry->memberObject;
             }
-            freeEntry->unk28 = movedObject;
+            freeEntry->memberObject = movedObject;
             result = GHashNode_assign_1cd60((long long*)&occupiedEntry->movedNode, pair);
             occupiedEntry->freeIndex = freeIndex;
         } else {
-            chainLink = &((Struct_140d1b680_v11_el*)tableData)[naturalIndex].unk10;
+            chainLink = &((Struct_140d1b680_v11_el*)tableData)[naturalIndex].nextInChain;
             i = *chainLink;
             while (i != (long long)slotIndex) {
-                chainLink = &((Struct_140d1b680_v11_el*)tableData)[i].unk10;
+                chainLink = &((Struct_140d1b680_v11_el*)tableData)[i].nextInChain;
                 i = *chainLink;
             }
-            freeEntry->unk10 = unk10;
+            freeEntry->nextInChain = unk10;
             movedNode = (long long)occupiedEntry->movedNode;
             freeEntry->movedNode = movedNode;
-            ++((Struct_140d1b680_v17*)movedNode)->unk10;
-            freeEntry->unk20 = occupiedEntry->unk20;
-            chainedObject = occupiedEntry->unk28;
+            ++((Struct_140d1b680_v17*)movedNode)->refCount;
+            freeEntry->memberValue = occupiedEntry->memberValue;
+            chainedObject = occupiedEntry->memberObject;
             if (chainedObject) {
-                ((Struct_140d1b680_v17*)chainedObject)->unk10 = (((Struct_140d1b680_v17*)chainedObject)->unk10 + 1) & 0x8fffffff;
-                chainedObject = occupiedEntry->unk28;
+                ((Struct_140d1b680_v17*)chainedObject)->refCount = (((Struct_140d1b680_v17*)chainedObject)->refCount + 1) & 0x8fffffff;
+                chainedObject = occupiedEntry->memberObject;
             }
-            freeEntry->unk28 = chainedObject;
+            freeEntry->memberObject = chainedObject;
             *chainLink = freeIndex;
             result = GHashNode_assign_1cd60((long long*)&occupiedEntry->movedNode, pair);
             occupiedEntry->freeIndex = -1;

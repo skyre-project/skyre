@@ -9,8 +9,8 @@ namespace {
 // Struct_141105da0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141105da0_a1 {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* listeners;                        // 30  src: GUESS (medium)
+    int listenerCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141105da0_a1) == 0x40, "Struct_141105da0_a1 layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_141105da0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141105da0_a2 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* characterId;                        // 10  src: GUESS (medium)
     long long unk18;                    // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
@@ -39,7 +39,7 @@ extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141105da0(Struct_141105da0_a1* client /* src: GUESS (medium) */, Struct_141105da0_a2* request /* src: GUESS (medium) */) {
-    Struct_141105150* charState = (Struct_141105150*)hkbBehaviorClient_getCharacterStateById((char*)client, request->unk10);
+    Struct_141105150* charState = (Struct_141105150*)hkbBehaviorClient_getCharacterStateById((char*)client, request->characterId);
     void** result = 0;
     if (charState) {
         int listenerIndex = 0;
@@ -85,14 +85,14 @@ extern "C" void** sub_141105da0(Struct_141105da0_a1* client /* src: GUESS (mediu
                 n2 -= 1;
             } while (n2 != 0);
         }
-        if (client->unk38 > 0) {
+        if (client->listenerCount > 0) {
             long long off = 0;
             do {
-                char* e = *(char**)(client->unk30 + off);
-                result = (*(void** (**)(char*, char*, void*))(*(char**)e + 0x28))(e, (char*)client, request->unk10);
+                char* e = *(char**)(client->listeners + off);
+                result = (*(void** (**)(char*, char*, void*))(*(char**)e + 0x28))(e, (char*)client, request->characterId);
                 ++listenerIndex;
                 off += 8;
-            } while (listenerIndex < client->unk38);
+            } while (listenerIndex < client->listenerCount);
         }
     } else {
         void* errStream[4];

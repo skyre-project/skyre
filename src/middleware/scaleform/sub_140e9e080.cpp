@@ -7,8 +7,8 @@ namespace {
 // Struct_140e9e080_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxGlyphRasterCache, field names from there)
 struct Struct_140e9e080_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    unsigned char pendingGlyphs[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* updateRects;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x18];
     void* unk60;  // 60
     unsigned char _pad_68[0x20];
@@ -83,9 +83,9 @@ struct Struct_140e9e080_self {
     unsigned char _pad_5A0[0x18];
     unsigned char unk5B8[0x20];         // 5B8  src: SHAPE (embedded object: address only)
     unsigned char unk5D8[0x48];         // 5D8  src: SHAPE (embedded object: address only)
-    unsigned char unk620[0x3A0];        // 620  src: SHAPE (embedded object: address only)
-    unsigned char unk9C0[0xC8];         // 9C0  src: SHAPE (embedded object: address only)
-    unsigned char unkA88[0x8];          // A88  src: SHAPE (embedded object: address only)
+    unsigned char rasterizer[0x3A0];        // 620  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char glyphFitter[0xC8];         // 9C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char slotQueue[0x8];          // A88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9e080_self) == 0xA90, "Struct_140e9e080_self layout");
 }
@@ -102,9 +102,9 @@ extern "C" char DAT_141a3fbf0[];
 
 extern "C" void* sub_140e9e080(Struct_140e9e080_self* self) {
     GFxGlyphRasterCache_releaseAllTextures(self);
-    GFxGlyphSlotQueue_dtor(&self->unkA88);
-    GFxGlyphFitter_dtor(&self->unk9C0);
-    GRasterizer_dtor(&self->unk620);
+    GFxGlyphSlotQueue_dtor(&self->slotQueue);
+    GFxGlyphFitter_dtor(&self->glyphFitter);
+    GRasterizer_dtor(&self->rasterizer);
     GArrayPagedBase_ClearAndRelease_25250(&self->unk5D8);
     GArrayPagedBase_ClearAndRelease_251c0(&self->unk5B8);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk598);
@@ -145,6 +145,6 @@ extern "C" void* sub_140e9e080(Struct_140e9e080_self* self) {
     self->unkB0 = GTexture_ChangeHandler_vftable;
     self->unk88 = GTexture_ChangeHandler_vftable;
     self->unk60 = GTexture_ChangeHandler_vftable;
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk40);
-    return GArrayPagedBase_ClearAndRelease_9def0(&self->unk20);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->updateRects);
+    return GArrayPagedBase_ClearAndRelease_9def0(&self->pendingGlyphs);
 }

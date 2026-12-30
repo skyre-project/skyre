@@ -31,7 +31,7 @@ namespace {
 // Struct_140150e80_i_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140150e80_i_b {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEffect;  // 10  src: GUESS (medium)
 };
 }
 
@@ -39,9 +39,9 @@ namespace {
 // Struct_140150e80_owner_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140150e80_owner_b {
     unsigned char _pad_0[0x108];
-    char* unk108;  // 108
+    char* alternateArt;  // 108  src: GUESS (low)
     unsigned char _pad_110[0x10];
-    char* unk120;  // 120
+    char* artOverride;  // 120  src: GUESS (low)
 };
 }
 
@@ -68,7 +68,7 @@ namespace {
 // Struct_140150e80_x10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140150e80_x10 {
     unsigned char _pad_0[0x6B];
-    unsigned char unk6B;  // 6B
+    unsigned char flags;  // 6B  src: GUESS (medium)
 };
 }
 
@@ -76,7 +76,7 @@ namespace {
 // Struct_140150e80_i: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140150e80_i {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEffect;  // 10  src: GUESS (medium)
 };
 }
 
@@ -84,15 +84,15 @@ namespace {
 // Struct_140150e80_owner: the fields this code uses; src: SHAPE (17 accesses, class not known)
 struct Struct_140150e80_owner {
     unsigned char _pad_0[0xC8];
-    char* unkC8;                        // C8
-    char* unkD0;                        // D0
+    char* projectile;                        // C8  src: GUESS (low)
+    char* explosion;                        // D0  src: GUESS (low)
     unsigned char _pad_D8[0x10];
     char* unkE8;                        // E8
     char* unkF0;                        // F0
     unsigned char _pad_F8[0x10];
-    char* unk108;  // 108
+    char* alternateArt;  // 108  src: GUESS (low)
     unsigned char _pad_110[0x10];
-    char* unk120;  // 120
+    char* artOverride;  // 120  src: GUESS (low)
 };
 }
 
@@ -116,8 +116,8 @@ namespace {
 // Struct_140150e80_blk: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140150e80_blk {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    char* unk38;                        // 38
+    char* projectile;                        // 30  src: GUESS (low)
+    char* explosion;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
     char* unk48;  // 48
 };
@@ -135,11 +135,11 @@ namespace {
 // Struct_140150e80_eff: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140150e80_eff {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int flags;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
-    char* unk70;  // 70
+    char* associatedForm;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x48];
-    int unkC0;  // C0
+    int archetype;  // C0  src: GUESS (medium)
 };
 }
 
@@ -147,9 +147,9 @@ namespace {
 // Struct_140150e80_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140150e80_base {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // +1A
+    signed char formType;  // +1A  src: GUESS (medium)
     unsigned char _pad_1B[0x2D];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140150e80_base) == 0x50, "Struct_140150e80_base layout");
 }
@@ -813,7 +813,7 @@ void MagicItem::ForAllPreloadables(char* visitor /* src: GUESS (medium) */) {
             do {
                 char** arr = *(char***)&this->effects.data;
                 if (arr[i] != 0 && EffectItem_GetArea(arr[i]) > 0 &&
-                    (((Struct_140150e80_x10*)(((Struct_140150e80_i_b*)((*(char***)&this->effects.data)[i]))->unk10))->unk6B & 1) == 0) {
+                    (((Struct_140150e80_x10*)(((Struct_140150e80_i_b*)((*(char***)&this->effects.data)[i]))->baseEffect))->flags & 1) == 0) {
                     hasActive = true;
                     break;
                 }
@@ -827,13 +827,13 @@ void MagicItem::ForAllPreloadables(char* visitor /* src: GUESS (medium) */) {
         if (simple)
             return;
     } else {
-        Opaque_140150e80_sub* sub = (Opaque_140150e80_sub*)((Struct_140150e80_owner*)owner)->unk120;
+        Opaque_140150e80_sub* sub = (Opaque_140150e80_sub*)((Struct_140150e80_owner*)owner)->artOverride;
         Opaque_140150e80_head* head = (Opaque_140150e80_head*)(sub ? ((Struct_140150e80_sub*)sub)->unk20 : ((Struct_140150e80_owner*)owner)->unkF0);
         if (head != 0) {
             char* r = sub ? ((Struct_140150e80_sub*)sub)->unk20 : ((Struct_140150e80_owner*)owner)->unkF0;
             if (BSFixedString_length(r + 0x38) != 0) {
-                Opaque_140150e80_r2* namedForm = (Opaque_140150e80_r2*)(((Struct_140150e80_owner*)owner)->unk120 == 0 ? ((Struct_140150e80_owner*)owner)->unkF0
-                                                                                                               : ((Struct_140150e80_x120*)(((Struct_140150e80_owner_b*)owner)->unk120))->unk20);
+                Opaque_140150e80_r2* namedForm = (Opaque_140150e80_r2*)(((Struct_140150e80_owner*)owner)->artOverride == 0 ? ((Struct_140150e80_owner*)owner)->unkF0
+                                                                                                               : ((Struct_140150e80_x120*)(((Struct_140150e80_owner_b*)owner)->artOverride))->unk20);
                 Visit0(visitor, (char*)static_cast<TESFullName*>((MagicItem*)(char*)namedForm));
             }
         }
@@ -843,22 +843,22 @@ void MagicItem::ForAllPreloadables(char* visitor /* src: GUESS (medium) */) {
             char* r = ((Struct_140150e80_owner*)owner)->unkE8;
             Visit0(visitor, (char*)static_cast<TESFullName*>((MagicItem*)r));
         }
-        if (mode == 2 && ((Struct_140150e80_owner*)owner)->unkC8 != 0)
-            Visit0(visitor, ((Struct_140150e80_owner*)owner)->unkC8 + 0x40);
-        if (hasActive && ((Struct_140150e80_owner*)owner)->unkD0 != 0)
-            Visit0(visitor, ((Struct_140150e80_owner*)owner)->unkD0 + 0x40);
-        char* blk = ((Struct_140150e80_owner*)owner)->unk108;  // src: GUESS (medium) block of model slots
+        if (mode == 2 && ((Struct_140150e80_owner*)owner)->projectile != 0)
+            Visit0(visitor, ((Struct_140150e80_owner*)owner)->projectile + 0x40);
+        if (hasActive && ((Struct_140150e80_owner*)owner)->explosion != 0)
+            Visit0(visitor, ((Struct_140150e80_owner*)owner)->explosion + 0x40);
+        char* blk = ((Struct_140150e80_owner*)owner)->alternateArt;  // src: GUESS (medium) block of model slots
         if (blk != 0) {
-            if (mode == 2 && ((Struct_140150e80_blk*)blk)->unk30 != 0) {
-                Visit0(visitor, ((Struct_140150e80_blk*)blk)->unk30 + 0x40);
-                blk = ((Struct_140150e80_owner*)owner)->unk108;
+            if (mode == 2 && ((Struct_140150e80_blk*)blk)->projectile != 0) {
+                Visit0(visitor, ((Struct_140150e80_blk*)blk)->projectile + 0x40);
+                blk = ((Struct_140150e80_owner*)owner)->alternateArt;
             }
-            if (hasActive && ((Struct_140150e80_blk*)blk)->unk38 != 0) {
-                Visit0(visitor, ((Struct_140150e80_blk*)blk)->unk38 + 0x40);
-                blk = ((Struct_140150e80_owner*)owner)->unk108;
+            if (hasActive && ((Struct_140150e80_blk*)blk)->explosion != 0) {
+                Visit0(visitor, ((Struct_140150e80_blk*)blk)->explosion + 0x40);
+                blk = ((Struct_140150e80_owner*)owner)->alternateArt;
             }
             if (((Struct_140150e80_blk*)blk)->unk48 != 0 && BSFixedString_length(((Struct_140150e80_blk*)blk)->unk48 + 0x38) != 0) {
-                char* r = ((Struct_140150e80_x108*)(((Struct_140150e80_owner_b*)owner)->unk108))->unk48;
+                char* r = ((Struct_140150e80_x108*)(((Struct_140150e80_owner_b*)owner)->alternateArt))->unk48;
                 Visit0(visitor, (char*)static_cast<TESFullName*>((MagicItem*)r));
             }
         }
@@ -868,11 +868,11 @@ void MagicItem::ForAllPreloadables(char* visitor /* src: GUESS (medium) */) {
     if (n != 0) {
         unsigned i = 0;
         do {
-            Opaque_140150e80_eff* eff = (Opaque_140150e80_eff*)((Struct_140150e80_i*)((*(char***)&this->effects.data)[i]))->unk10;  // src: GUESS (medium) effect base record
-            if (FLD<int>(g_EffectItem_GetScript_data, ((Struct_140150e80_eff*)eff)->unkC0 * 0x18) != 0) {
-                Struct_140150e80_base* base = (Struct_140150e80_base*)((Struct_140150e80_eff*)eff)->unk70;
-                if (base != 0 && ((((Struct_140150e80_eff*)eff)->unk68 >> 0x12) & 1) != 0 &&
-                    base->unk1A == ')' && BSFixedString_length(&base->unk48) != 0)
+            Opaque_140150e80_eff* eff = (Opaque_140150e80_eff*)((Struct_140150e80_i*)((*(char***)&this->effects.data)[i]))->baseEffect;  // src: GUESS (medium) effect base record
+            if (FLD<int>(g_EffectItem_GetScript_data, ((Struct_140150e80_eff*)eff)->archetype * 0x18) != 0) {
+                Struct_140150e80_base* base = (Struct_140150e80_base*)((Struct_140150e80_eff*)eff)->associatedForm;
+                if (base != 0 && ((((Struct_140150e80_eff*)eff)->flags >> 0x12) & 1) != 0 &&
+                    base->formType == ')' && BSFixedString_length(&base->model) != 0)
                     Visit1(visitor, base);
             }
             i++;

@@ -30,9 +30,9 @@ namespace {
 // Struct_141185150_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141185150_entry {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long baseAddress;           // 38  src: GUESS (medium)
+    unsigned long long segmentSize;           // 40  src: GUESS (medium)
+    unsigned long long usedUnits;           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141185150_entry) == 0x50, "Struct_141185150_entry layout");
 }
@@ -314,11 +314,11 @@ unsigned int GSysAllocMemoryMap::AllocateAtAddress(unsigned long long addr /* sr
     Struct_141185150_entry* entry = (Struct_141185150_entry*)(&((Struct_141185150_self_el*)self)[slot].unk00);  // src: GUESS (medium)
     ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)self->unk08)->UnmapPages)(self->unk08, addr, aligned_size);
     unsigned long long shift = self->unk18;  // src: GUESS (medium)
-    unsigned long long entry_base = entry->unk38;  // src: GUESS (medium)
+    unsigned long long entry_base = entry->baseAddress;  // src: GUESS (medium)
     long long bit_offset = (long long)(addr - entry_base) >> shift;  // src: GUESS (medium)
     u64 units = aligned_size >> shift;  // src: GUESS (medium)
     unsigned long long first_word = (unsigned long long)bit_offset >> 5;  // src: GUESS (medium)
-    unsigned long long bitmap = entry->unk40 + entry_base - (-self->unk10 & (((unsigned long long)(entry->unk40 + 8ULL * self->unk10 - 1) >> ((unsigned char)shift + 3)) + self->unk10 - 1ULL));  // src: GUESS (low)
+    unsigned long long bitmap = entry->segmentSize + entry_base - (-self->unk10 & (((unsigned long long)(entry->segmentSize + 8ULL * self->unk10 - 1) >> ((unsigned char)shift + 3)) + self->unk10 - 1ULL));  // src: GUESS (low)
     u64 last_bit = (unsigned long long)bit_offset + units - 1;  // src: GUESS (medium)
     unsigned long long first_bit = (unsigned long long)bit_offset & 0x1F;  // src: GUESS (medium)
     unsigned long long last_bit_in_word = last_bit & 0x1F;  // src: GUESS (medium)
@@ -336,18 +336,18 @@ unsigned int GSysAllocMemoryMap::AllocateAtAddress(unsigned long long addr /* sr
         }
         ((unsigned int*)base)[last_word] &= ByteTable_FEFFFFFF[last_bit_in_word];
     }
-    entry->unk48 -= units;
+    entry->usedUnits -= units;
     unsigned long long shift_again = self->unk18;  // src: GUESS (medium)
     self->unk30 -= units << shift_again;
     if (!((Struct_141185150_self_el*)self)[slot + 3].unk00) {
         unsigned long long granule = self->unk10;  // src: GUESS (medium)
-        unsigned long long end_aligned = ((unsigned long long)(entry->unk40 + 8 * granule - 1) >> ((unsigned char)shift_again + 3)) + granule - 1;  // src: GUESS (low)
-        ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)self->unk08)->UnmapPages)(self->unk08, entry->unk40 + entry->unk38 - (end_aligned & -granule), end_aligned & ~(granule - 1));
+        unsigned long long end_aligned = ((unsigned long long)(entry->segmentSize + 8 * granule - 1) >> ((unsigned char)shift_again + 3)) + granule - 1;  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)self->unk08)->UnmapPages)(self->unk08, entry->segmentSize + entry->baseAddress - (end_aligned & -granule), end_aligned & ~(granule - 1));
         ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)self->unk08)->vf2)(
-            self->unk08, entry->unk38, entry->unk40);
+            self->unk08, entry->baseAddress, entry->segmentSize);
         unsigned long long count = self->unk338;  // src: GUESS (low)
         if (slot + 1 < count) {
-            crt_memmove(&entry->unk38, (unsigned long long*)entry + 10, 0x18 * (count - slot) - 0x18);
+            crt_memmove(&entry->baseAddress, (unsigned long long*)entry + 10, 0x18 * (count - slot) - 0x18);
             count = self->unk338;
         }
         self->unk340 = 0xFFFFFFFFFFFFFFFFULL;

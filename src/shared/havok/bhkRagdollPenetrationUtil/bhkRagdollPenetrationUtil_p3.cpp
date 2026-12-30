@@ -19,7 +19,7 @@ namespace {
 // Struct_141060680_body_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141060680_body_2 {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141060680_body_2) == 0x178, "Struct_141060680_body_2 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_141060680_parentBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141060680_parentBody {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141060680_parentBody) == 0x178, "Struct_141060680_parentBody layout");
 }
@@ -37,9 +37,9 @@ namespace {
 // Struct_141060680_pose: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141060680_pose {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float rotation;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    float unk20;  // 20
+    float scale;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141060680_pose) == 0x24, "Struct_141060680_pose layout");
 }
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_141060680_pose) == 0x24, "Struct_141060680_pose layo
 namespace {
 // Struct_141060680_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141060680_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_141060680_data_el) == 0x30, "Struct_141060680_data_el layout");
@@ -56,8 +56,8 @@ static_assert(sizeof(Struct_141060680_data_el) == 0x30, "Struct_141060680_data_e
 namespace {
 // Struct_141060680_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141060680_data_el_2 {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lockTranslation[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141060680_data_el_2) == 0x10, "Struct_141060680_data_el_2 layout");
 }
@@ -66,9 +66,9 @@ namespace {
 // Struct_141060680_nubs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141060680_nubs {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141060680_nubs) == 0x20, "Struct_141060680_nubs layout");
@@ -78,7 +78,7 @@ namespace {
 // Struct_141060680_grow: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141060680_grow {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char lockTranslation;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141060680_grow) == 0x10, "Struct_141060680_grow layout");
@@ -102,7 +102,7 @@ struct Struct_141060680_body {
     unsigned char _pad_0[0x20];
     Struct_141060680_shape* shape;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x88];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141060680_body) == 0xB8, "Struct_141060680_body layout");
 }
@@ -125,11 +125,11 @@ struct Struct_141060680_shape {
     unsigned char _pad_0[0x18];
     int type;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char startVertex[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char endVertex[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141060680_shape) == 0x48, "Struct_141060680_shape layout");
 }
@@ -251,7 +251,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
     skel->localFrames.capacityAndFlags = 0x80000000;
 
     const int numBodies = bodies->numBodies;
-    const int totalBones = numBodies + ((Struct_141060680_nubs*)nubs)->unk18;
+    const int totalBones = numBodies + ((Struct_141060680_nubs*)nubs)->count;
 
     int cap = parentIndices->capAndFlags & 0x3FFFFFFF;
     if (cap < totalBones) {
@@ -297,7 +297,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
         do {
             if (grow) {
                 hkStringPtr_ctor_a76c0((char*)grow);  // hkStringPtr name
-                grow->unk08 = 0;  // lockTranslation
+                grow->lockTranslation = 0;  // lockTranslation
             }
             ++grow;
         } while (--n);
@@ -306,7 +306,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
 
     // hkLocalArray<int> nubParents(nubs->size) on the thread's lifo allocator
     LocalArr nubParents;
-    const int initCap = ((Struct_141060680_nubs*)nubs)->unk18;
+    const int initCap = ((Struct_141060680_nubs*)nubs)->count;
     nubParents.arr.data = nullptr;
     nubParents.arr.size = 0;
     nubParents.arr.capAndFlags = 0x80000000;
@@ -325,7 +325,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
             lifo->cur = next;
             lifoBuf = cur;
         }
-        extraCount = ((Struct_141060680_nubs*)nubs)->unk18;
+        extraCount = ((Struct_141060680_nubs*)nubs)->count;
     } else {
         lifoBuf = nullptr;
         extraCount = 0;
@@ -365,8 +365,8 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
             ((int16_t*)parentIndices->data)[i] = parentIdx;
             Struct_141060680_body* body = (Struct_141060680_body*)((void**)bodies->pBody)[i];
 
-            for (unsigned int m = 0; m < ((Struct_141060680_nubs*)nubs)->unk18; ++m) {
-                Struct_141060680_entry* entry = (Struct_141060680_entry*)*(char**)(((Struct_141060680_nubs*)nubs)->unk08 + 8LL * m);
+            for (unsigned int m = 0; m < ((Struct_141060680_nubs*)nubs)->count; ++m) {
+                Struct_141060680_entry* entry = (Struct_141060680_entry*)*(char**)(((Struct_141060680_nubs*)nubs)->entries + 8LL * m);
                 if ((char*)body == entry->body) {
                     if (nubParents.arr.size == (nubParents.arr.capAndFlags & 0x3FFFFFFF))
                         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &nubParents.arr, 4);
@@ -375,13 +375,13 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 }
             }
 
-            char* bodyXf = (char*)((Struct_141060680_body_2*)body)->unk170;
+            char* bodyXf = (char*)((Struct_141060680_body_2*)body)->transform;
             if (parentIdx < 0) {
-                hkQsTransform_SetFromMatrix((char*)((Struct_141060680_data_el*)refPose->data)[idx].unk00, bodyXf);
+                hkQsTransform_SetFromMatrix((char*)((Struct_141060680_data_el*)refPose->data)[idx].translation, bodyXf);
             } else {
                 Struct_141060680_parentBody* parentBody = (Struct_141060680_parentBody*)((void**)bodies->pBody)[parentIdx];
                 hkQsTransform_SetFromMatrix((char*)&childQs, bodyXf);
-                hkQsTransform_SetFromMatrix((char*)&parentQs, (char*)&parentBody->unk170);
+                hkQsTransform_SetFromMatrix((char*)&parentQs, (char*)&parentBody->transform);
 
                 char* poseBase = (char*)refPose->data;
                 // parent^-1 translation: -(conj(q) * t)
@@ -439,11 +439,11 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 _mm_storeu_ps((float*)(poseBase + poseOffset + 0x20), _mm_mul_ps(childQs.scale, invScale));
             }
 
-            uintptr_t name = *(uintptr_t*)body->unkB0 & ~(uintptr_t)1;
+            uintptr_t name = *(uintptr_t*)body->name & ~(uintptr_t)1;
             unsigned long long* boneEntry;
             unsigned long long str;
             if (name != 0) {
-                boneEntry = (unsigned long long*)((Struct_141060680_data_el_2*)bones->data)[idx].unk00;
+                boneEntry = (unsigned long long*)((Struct_141060680_data_el_2*)bones->data)[idx].name;
                 str = (unsigned long long)hkString_strDup_a5e80((void*)name);
             } else {
                 hkErrStream_ctor((void**)&parentQs, msgBuf, 0x200);
@@ -451,7 +451,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 HavokError* err = (HavokError*)(*(void**)hkSingleton_hkError_s_instance);
                 err->message(1, 0xABBACC14u, msgBuf, "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\bshavok\\bhkragdollpenetrationutil.cpp", 0x323);
                 hkOstream_dtor_aeed0((void**)&parentQs);
-                boneEntry = (unsigned long long*)((Struct_141060680_data_el_2*)bones->data)[idx].unk00;
+                boneEntry = (unsigned long long*)((Struct_141060680_data_el_2*)bones->data)[idx].name;
                 str = 0;
             }
             hkStringPtr_ctor_a77f0(boneEntry, str, 0);
@@ -461,7 +461,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
             poseOffset += 0x30;
             boneOffset += 0x10;
         } while (idx < bodies->numBodies);
-        extraCount = ((Struct_141060680_nubs*)nubs)->unk18;
+        extraCount = ((Struct_141060680_nubs*)nubs)->count;
     }
 
     if (extraCount) {
@@ -469,7 +469,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
         const float three = *(float*)kFloat_3_copy2;
         unsigned int k = 0;
         do {
-            Struct_141060680_entry* entry = (Struct_141060680_entry*)*(char**)(((Struct_141060680_nubs*)nubs)->unk08 + 8LL * k);
+            Struct_141060680_entry* entry = (Struct_141060680_entry*)*(char**)(((Struct_141060680_nubs*)nubs)->entries + 8LL * k);
             Struct_141060680_body* body = (Struct_141060680_body*)entry->body;
             int parentBone = ((int*)nubParents.arr.data)[(int)k];
             Struct_141060680_shape* shape = body->shape;
@@ -478,8 +478,8 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 __m128 nub = zero;
                 int type = shape->type;
                 if (type == 5) {  // capsule: far end of the segment plus the radius
-                    hkQsTransform_SetFromMatrix((char*)&childQs, (char*)((Struct_141060680_body_2*)body)->unk170);
-                    __m128 diff = _mm_sub_ps(_mm_loadu_ps((float*)&shape->unk30), ld((char*)&shape->unk40));
+                    hkQsTransform_SetFromMatrix((char*)&childQs, (char*)((Struct_141060680_body_2*)body)->transform);
+                    __m128 diff = _mm_sub_ps(_mm_loadu_ps((float*)&shape->startVertex), ld((char*)&shape->endVertex));
                     __m128 sq = _mm_mul_ps(diff, diff);
                     __m128 s = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
                     __m128 len2 = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), s);
@@ -491,22 +491,22 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                     __m128 t = _mm_sub_ss(tv, _mm_mul_ss(_mm_mul_ss(len2, r), r));
                     __m128 inv = _mm_andnot_ps(isZero, _mm_mul_ss(_mm_mul_ss(hv, r), t));
                     inv = _mm_shuffle_ps(inv, inv, 0);
-                    __m128 rad = _mm_load_ss(&shape->unk20);
+                    __m128 rad = _mm_load_ss(&shape->radius);
                     rad = _mm_shuffle_ps(rad, rad, 0);
                     nub = _mm_add_ps(diff, _mm_mul_ps(_mm_mul_ps(inv, diff), rad));
                     type = shape->type;
                 }
                 if (type == 4) {
-                    float diameter = shape->unk20 + shape->unk20;
+                    float diameter = shape->radius + shape->radius;
                     nub = _mm_move_ss(nub, _mm_set_ss(diameter));
                 }
                 if (type == 6 || type == 1) {
-                    float diameter = shape->unk20 + shape->unk20;
+                    float diameter = shape->radius + shape->radius;
                     nub = _mm_move_ss(nub, _mm_set_ss(diameter));
                 }
 
                 char* nameBuf = (char*)&parentQs;
-                uintptr_t bodyName = *(uintptr_t*)body->unkB0 & ~(uintptr_t)1;
+                uintptr_t bodyName = *(uintptr_t*)body->name & ~(uintptr_t)1;
                 if (bodyName != 0) {
                     strncpy_s(nameBuf, 0x29u, (const char*)bodyName, 0x28u);
                     nameBuf[0x28] = 0;
@@ -516,20 +516,20 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 strcat_s(nameBuf, 0x2Du, " Nub");
 
                 intptr_t nubIdx = (int)(numBodies + k);
-                unsigned long long* boneEntry = (unsigned long long*)((Struct_141060680_data_el_2*)bones->data)[nubIdx].unk00;
+                unsigned long long* boneEntry = (unsigned long long*)((Struct_141060680_data_el_2*)bones->data)[nubIdx].name;
                 unsigned long long nubStr = (unsigned long long)hkString_strDup_a5e80(nameBuf);
                 hkStringPtr_ctor_a77f0(boneEntry, nubStr, 0);
-                *((char*)((Struct_141060680_data_el_2*)bones->data)[nubIdx].unk08) = 1;
+                *((char*)((Struct_141060680_data_el_2*)bones->data)[nubIdx].lockTranslation) = 1;
                 ((int16_t*)parentIndices->data)[nubIdx] = parentBone;
 
-                Struct_141060680_pose* pose = (Struct_141060680_pose*)((Struct_141060680_data_el*)refPose->data)[nubIdx].unk00;
+                Struct_141060680_pose* pose = (Struct_141060680_pose*)((Struct_141060680_data_el*)refPose->data)[nubIdx].translation;
                 _mm_storeu_ps((float*)pose, zero);
-                _mm_storeu_ps(&pose->unk10, ld(kVec4_0_0_0_1_copy2));
-                _mm_storeu_ps(&pose->unk20, ld(kVec4_1));
-                _mm_storeu_ps((float*)((Struct_141060680_data_el*)refPose->data)[nubIdx].unk00, nub);
+                _mm_storeu_ps(&pose->rotation, ld(kVec4_0_0_0_1_copy2));
+                _mm_storeu_ps(&pose->scale, ld(kVec4_1));
+                _mm_storeu_ps((float*)((Struct_141060680_data_el*)refPose->data)[nubIdx].translation, nub);
             }
             ++k;
-        } while (k < ((Struct_141060680_nubs*)nubs)->unk18);
+        } while (k < ((Struct_141060680_nubs*)nubs)->count);
     }
 
     if (skel->bones.size)

@@ -11,13 +11,13 @@
 namespace {
 // Struct_140d7eca0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7eca0_a3 {
-    int unk00;  // 00
+    int heapFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned long long unk28;           // 28
+    unsigned long long heapLimit;           // 28  src: GUESS (medium)
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned int unk40;                 // 40
+    unsigned int limitMultiplier;                 // 40  src: GUESS (medium)
     unsigned int unk44;                 // 44
     unsigned int unk48;                 // 48
     unsigned char _pad_4C[0x4];
@@ -29,8 +29,8 @@ namespace {
 // Struct_140d7eca0_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7eca0_q {
     unsigned char _pad_0[0x28];
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long heapLimit;                    // 28  src: GUESS (medium)
+    long long heapId;                    // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7eca0_q) == 0x38, "Struct_140d7eca0_q layout");
 }
@@ -39,18 +39,18 @@ namespace {
 // Struct_140d7eca0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7eca0_v9 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* pheap;                        // 10  src: GUESS (low)
     void* refCountCollector;                        // 18  src: GUESS (low)
     void* stringManager;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* limitHandler;                        // 30  src: GUESS (medium)
+    void* owner;                        // 38  src: GUESS (medium)
+    void* userLevelLimit;                        // 40  src: GUESS (medium)
     void* unk48;                        // 48
     void* unk50;                        // 50
-    unsigned int unk58;                 // 58
+    unsigned int limitMultiplier;                 // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_140d7eca0_v9) == 0x60, "Struct_140d7eca0_v9 layout");
@@ -74,9 +74,9 @@ extern "C" char* sub_140d7eca0(GFxMovieDefImpl* self, const char* heapName, Stru
     t[2] = _mm_loadu_si128((__m128i*)&memParams->unk20);
     t[3] = _mm_loadu_si128((__m128i*)&memParams->unk30);
     Struct_140d7eca0_q* q = (Struct_140d7eca0_q*)t;
-    q->unk30 = 3;
-    q->unk28 = 0x20000;
-    ((unsigned*)t)[0] = ((unsigned)debugHeap << 12) | 3u | (unsigned)memParams->unk00;
+    q->heapId = 3;
+    q->heapLimit = 0x20000;
+    ((unsigned*)t)[0] = ((unsigned)debugHeap << 12) | 3u | (unsigned)memParams->heapFlags;
 
     void** pheap = (void**)GMemory_pGlobalHeap->vtbl->CreateHeap(GMemory_pGlobalHeap, heapName, t);
     Struct_140d7eca0_v9* unk38 = (Struct_140d7eca0_v9*)(*(void* (**)(void*, unsigned, void*))((char*)*pheap + 0x50))(pheap, 0x60, 0);
@@ -86,16 +86,16 @@ extern "C" char* sub_140d7eca0(GFxMovieDefImpl* self, const char* heapName, Stru
     if (unk38) {
         unk38->unk00 = GRefCountImplCore_vftable;
         unk38->unk00 = DAT_141a2e140;
-        unk38->unk08 = 1;
+        unk38->refCount = 1;
         unk38->refCountCollector = 0;
         unk38->stringManager = 0;
         unk38->unk28 = 0;
-        unk38->unk30 = DAT_141a2e128;
-        unk38->unk40 = 0;
+        unk38->limitHandler = DAT_141a2e128;
+        unk38->userLevelLimit = 0;
         unk38->unk48 = 0;
         unk38->unk50 = 0;
-        unk38->unk58 = 0x3E800000;
-        unk38->unk38 = unk38;
+        unk38->limitMultiplier = 0x3E800000;
+        unk38->owner = unk38;
     } else {
         result = 0;
     }
@@ -121,9 +121,9 @@ extern "C" char* sub_140d7eca0(GFxMovieDefImpl* self, const char* heapName, Stru
     if (unk20)
         RefCountImpl_Release(unk20);
     result->stringManager = stringManager;
-    *(unsigned long long*)&result->unk40 = memParams->unk28;
-    result->unk58 = memParams->unk40;
-    (*(void (**)(void*, void*))((char*)*pheap + 0x28))(pheap, &result->unk30);
+    *(unsigned long long*)&result->userLevelLimit = memParams->heapLimit;
+    result->limitMultiplier = memParams->limitMultiplier;
+    (*(void (**)(void*, void*))((char*)*pheap + 0x28))(pheap, &result->limitHandler);
     sub_140cf9000((char*)pheap, (unsigned long long)result);
     return (char*)result;
 }

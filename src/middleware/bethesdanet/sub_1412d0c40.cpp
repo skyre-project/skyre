@@ -8,8 +8,8 @@ namespace {
 // Struct_1412d0c40_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d0c40_rsi {
     void* movedCallable;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    void* callableDeleter;                        // 08  src: GUESS (medium)
+    unsigned char callableStorage[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d0c40_rsi) == 0x18, "Struct_1412d0c40_rsi layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1412d0c40_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d0c40_v2 {
     void* unk00;                        // 00
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
     unsigned long long unk88;           // 88
@@ -62,7 +62,7 @@ extern "C" void* sub_1412d0c40(uint64_t* source /* src: GUESS (medium) */) {
     uint32_t state = 0;
     Struct_1412d0c40_v2* dest = (Struct_1412d0c40_v2*)g_bnet_ModDetails_dtor_pItem(0xCE0);
     dest->unk00 = vtbl_141ae1758;
-    Struct_1412d0c40_rsi* rsi = (Struct_1412d0c40_rsi*)&dest->unk08;
+    Struct_1412d0c40_rsi* rsi = (Struct_1412d0c40_rsi*)&dest->callable;
 
     {
         TempPtr v8_pair;
@@ -74,7 +74,7 @@ extern "C" void* sub_1412d0c40(uint64_t* source /* src: GUESS (medium) */) {
         if (callable) {
             typedef void** (*CloneFn)(void*, TempPtr*, char*, uint64_t);
             CloneFn fn = *(CloneFn*)(*(char**)callable + 0x10);
-            movedPair = fn(callable, &v10_pair, (char*)&rsi->unk10, 0x60);
+            movedPair = fn(callable, &v10_pair, (char*)&rsi->callableStorage, 0x60);
             state = 1;
             movedCallable = *movedPair;
         } else {
@@ -85,7 +85,7 @@ extern "C" void* sub_1412d0c40(uint64_t* source /* src: GUESS (medium) */) {
         }
 
         rsi->movedCallable = movedCallable;
-        rsi->unk08 = movedPair[1];
+        rsi->callableDeleter = movedPair[1];
         movedPair[0] = nullptr;
         movedPair[1] = nullptr;
 

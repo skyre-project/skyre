@@ -6,7 +6,7 @@ namespace {
 // Struct_140e175b0_b_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e175b0_b_el {
     unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    long long nextInChain;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
 };
 static_assert(sizeof(Struct_140e175b0_b_el) == 0x28, "Struct_140e175b0_b_el layout");
@@ -16,7 +16,7 @@ namespace {
 // Struct_140e175b0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e175b0_b {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e175b0_b) == 0x10, "Struct_140e175b0_b layout");
 }
@@ -27,11 +27,11 @@ struct Struct_140e175b0_v10 {
     unsigned char _pad_0[0x10];
     long long freeIndex;                    // 10  src: GUESS (low)
     long long bucketIndex;                    // 18  src: GUESS (low)
-    int unk20;                          // 20
+    int key;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     int bindingType;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    long long unk30;  // 30
+    long long bindingResource;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e175b0_v10) == 0x38, "Struct_140e175b0_v10 layout");
 }
@@ -42,7 +42,7 @@ struct Struct_140e175b0_v14 {
     unsigned char _pad_0[0x10];
     long long nextIndex;                    // 10  src: GUESS (low)
     long long bucketIndex;                    // 18  src: GUESS (medium)
-    int unk20;                          // 20
+    int key;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     int bindingType;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -69,37 +69,37 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
     (void)heapAddress;
     GHashSetBase_CheckExpand_19960(object, heapAddress);
     b = (Struct_140e175b0_b*)*object;
-    bucketIndex = b->unk08 & hashValue;
+    bucketIndex = b->sizeMask & hashValue;
     ++*(long long*)*object;
     b = (Struct_140e175b0_b*)*object;
-    nextIndex = ((Struct_140e175b0_b_el*)b)[bucketIndex].unk10;
+    nextIndex = ((Struct_140e175b0_b_el*)b)[bucketIndex].nextInChain;
     unk00 = (Struct_140e175b0_v10*)((Struct_140e175b0_b_el*)b)[bucketIndex].unk00;
     if (nextIndex == (long long)-2) {
         unk00->freeIndex = -1;
-        unk00->unk20 = sourceEntry->unk00;
+        unk00->key = sourceEntry->unk00;
         result = (unsigned int)sourceEntry->unk08;
         unk00->bindingType = result;
         unk10 = (long long)sourceEntry->unk10;
-        unk00->unk30 = unk10;
+        unk00->bindingResource = unk10;
         if (!(int)result && unk10)
             result = GFxResource_AddRef_077d0((void*)unk10);
     } else {
         freeIndex = bucketIndex;
         do
-            freeIndex = b->unk08 & (freeIndex + 1);
-        while (((Struct_140e175b0_b_el*)b)[freeIndex].unk10 != (long long)-2);
+            freeIndex = b->sizeMask & (freeIndex + 1);
+        while (((Struct_140e175b0_b_el*)b)[freeIndex].nextInChain != (long long)-2);
         freeEntry = (Struct_140e175b0_v14*)((Struct_140e175b0_b_el*)b)[freeIndex].unk00;
         if (unk00->bucketIndex == bucketIndex) {
             freeEntry->nextIndex = nextIndex;
             freeEntry->bucketIndex = unk00->bucketIndex;
-            freeEntry->unk20 = unk00->unk20;
+            freeEntry->key = unk00->key;
             unk28 = unk00->bindingType;
             freeEntry->bindingType = unk28;
-            unk30 = unk00->unk30;
+            unk30 = unk00->bindingResource;
             freeEntry->bindingResource = unk30;
             if (!unk28 && unk30)
                 GFxResource_AddRef_077d0((void*)unk30);
-            result = GHashNode_assign_18410(&unk00->unk20, sourceEntry);
+            result = GHashNode_assign_18410(&unk00->key, sourceEntry);
             unk00->freeIndex = freeIndex;
         } else {
             chainLink = (long long*)(&((unsigned long long*)b)[5 * unk00->bucketIndex + 2]);
@@ -107,28 +107,28 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
                 chainLink = (long long*)(&((unsigned long long*)b)[5 * i + 2]);
             freeEntry->nextIndex = nextIndex;
             freeEntry->bucketIndex = unk00->bucketIndex;
-            freeEntry->unk20 = unk00->unk20;
+            freeEntry->key = unk00->key;
             bindingType = unk00->bindingType;
             freeEntry->bindingType = bindingType;
-            bindingResource = unk00->unk30;
+            bindingResource = unk00->bindingResource;
             freeEntry->bindingResource = bindingResource;
             if (!bindingType && bindingResource)
                 GFxResource_AddRef_077d0((void*)bindingResource);
             *chainLink = freeIndex;
-            unk00->unk20 = sourceEntry->unk00;
+            unk00->key = sourceEntry->unk00;
             if (!sourceEntry->unk08) {
                 newResource = (long long)sourceEntry->unk10;
                 if (newResource)
                     GFxResource_AddRef_077d0((void*)newResource);
             }
             if (!unk00->bindingType) {
-                oldResource = unk00->unk30;
+                oldResource = unk00->bindingResource;
                 if (oldResource)
                     GFxResource_Release_07fb0((void**)oldResource);
             }
             unk00->bindingType = sourceEntry->unk08;
             result = (long long)sourceEntry->unk10;
-            unk00->unk30 = result;
+            unk00->bindingResource = result;
             unk00->freeIndex = -1;
         }
     }

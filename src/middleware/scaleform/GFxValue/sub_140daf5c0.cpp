@@ -9,8 +9,8 @@ namespace {
 // Struct_140daf5c0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140daf5c0_ptr {
     unsigned char _pad_0[0x280];
-    unsigned char unk280[0x278];        // 280  src: SHAPE (embedded object: address only)
-    char* unk4F8;                       // 4F8
+    unsigned char protoName[0x278];        // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* stringManager;                       // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daf5c0_ptr) == 0x500, "Struct_140daf5c0_ptr layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_140daf5c0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140daf5c0_a2 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x480];         // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
+    unsigned char pointClassName[0x480];         // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char prototypes[0x20];         // 500  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* pHeap;                       // 520
     char* FlashGeomPackage;                       // 528
 };
@@ -40,7 +40,7 @@ namespace {
 // Struct_140daf5c0_globalObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140daf5c0_globalObj {
     unsigned char _pad_0[0x20];
-    Struct_140daf5c0_globalVtbl* unk20;  // 20
+    Struct_140daf5c0_globalVtbl* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daf5c0_globalObj) == 0x28, "Struct_140daf5c0_globalObj layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140daf5c0_oldProto: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140daf5c0_oldProto {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daf5c0_oldProto) == 0x14, "Struct_140daf5c0_oldProto layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140daf5c0_protoRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140daf5c0_protoRef {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daf5c0_protoRef) == 0x14, "Struct_140daf5c0_protoRef layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140daf5c0_strNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140daf5c0_strNode {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daf5c0_strNode) == 0x14, "Struct_140daf5c0_strNode layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140daf5c0_baseProto: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140daf5c0_baseProto {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140daf5c0_baseProto) == 0x18, "Struct_140daf5c0_baseProto layout");
@@ -94,7 +94,7 @@ struct Struct_140daf5c0_proto {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x30];
-    void* unk68;                        // 68
+    void* membersVtable;                        // 68  src: GUESS (low)
     unsigned long long unk70;           // 70
     unsigned long long unk78;           // 78
     unsigned char unk80;                // 80
@@ -195,19 +195,19 @@ extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* src /* src: GUESS (medi
             GASObject_SetMemberRaw(
                 (long long*)&proto->objectInterfaceVtable,
                 (long long*)&ctx,
-                (long long*)((Struct_140daf5c0_ptr*)ctx.ptr)->unk280,
+                (long long*)((Struct_140daf5c0_ptr*)ctx.ptr)->protoName,
                 (char*)&tmpVal,
                 &propFlags);
             GASValue_dtor((char*)&tmpVal);
         }
         if (baseProto) {
-            baseProto->unk10 = (baseProto->unk10 + 1) & 0x8FFFFFFFu;
+            baseProto->refCount = (baseProto->refCount + 1) & 0x8FFFFFFFu;
         }
         Struct_140daf5c0_oldProto* oldProto = (Struct_140daf5c0_oldProto*)proto->pProto;
         if (oldProto) {
-            uint32_t rc = oldProto->unk10;
+            uint32_t rc = oldProto->refCount;
             if ((rc & 0x3FFFFFFu) != 0) {
-                oldProto->unk10 = rc - 1;
+                oldProto->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)oldProto);
             }
         }
@@ -221,15 +221,15 @@ extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* src /* src: GUESS (medi
         proto->unkA0 = 0;
         proto->__vftable = vtbl_141a328c8;
         proto->objectInterfaceVtable = vtbl_141a32910;
-        proto->unk68 = vtbl_141a329b8;
-        GASObject_SetConstMemberRaw((char*)&proto->unk68, (char*)proto, (long long**)&ctx, src);
+        proto->membersVtable = vtbl_141a329b8;
+        GASObject_SetConstMemberRaw((char*)&proto->membersVtable, (char*)proto, (long long**)&ctx, src);
 
         unsigned char initFlags = 6;
         proto->__vftable = vtbl_141a329c0;
         proto->objectInterfaceVtable = vtbl_141a32a08;
-        proto->unk68 = vtbl_141a32ab0;
+        proto->membersVtable = vtbl_141a32ab0;
         GASPrototypeBase_InitFunctionMembers(
-            (unsigned long long)&proto->unk68,
+            (unsigned long long)&proto->membersVtable,
             (long long)proto,
             (long long*)&ctx,
             (long long*)vtbl_141a326e0,
@@ -239,15 +239,15 @@ extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* src /* src: GUESS (medi
         ValueSlot lenVal;
         lenVal.type = 4;
         *(uint32_t*)&lenVal.val1 = 0;
-        Struct_140daf5c0_strNode* strNode = (Struct_140daf5c0_strNode*)GASStringManager_CreateConstStringNode(((Struct_140daf5c0_ptr*)ctx.ptr)->unk4F8, "length", 6, 0);
-        ++strNode->unk10;
+        Struct_140daf5c0_strNode* strNode = (Struct_140daf5c0_strNode*)GASStringManager_CreateConstStringNode(((Struct_140daf5c0_ptr*)ctx.ptr)->stringManager, "length", 6, 0);
+        ++strNode->refCount;
         GASObject_SetMemberRaw(
             (long long*)&proto->objectInterfaceVtable,
             (long long*)&ctx,
             (long long*)&strNode,
             (char*)&lenVal,
             &lenFlags);
-        if (--strNode->unk10 == 0) {
+        if (--strNode->refCount == 0) {
             GASStringNode_ReleaseNode((Obj*)strNode);
         }
         GASValue_dtor((char*)&lenVal);
@@ -269,26 +269,26 @@ extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* src /* src: GUESS (medi
     h = h * 65599 + kb[1];
     h = h * 65599 + kb[0];
 
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&globalContext->unk500, &globalContext->unk500, (void**)&kv, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&globalContext->prototypes, &globalContext->prototypes, (void**)&kv, h);
 
     if (protoRef) {
-        uint32_t rc = protoRef->unk10;
+        uint32_t rc = protoRef->refCount;
         if ((rc & 0x3FFFFFFu) != 0) {
-            protoRef->unk10 = rc - 1;
+            protoRef->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)protoRef);
         }
     }
 
     Struct_140daf5c0_globalObj* globalObj = (Struct_140daf5c0_globalObj*)globalContext->FlashGeomPackage;
     unsigned char setFlags = 0;
-    Struct_140daf5c0_globalVtbl* globalVtbl = globalObj->unk20;
+    Struct_140daf5c0_globalVtbl* globalVtbl = globalObj->objectInterface;
     ValueSlot fnVal;
     unsigned char* valPtr = GASValue_ctor_0baa0((unsigned char*)&fnVal, src);
     typedef void(__fastcall * SetMemberFn)(char*, void*, char*, unsigned char*, unsigned char*);
     (*(SetMemberFn*)globalVtbl->unk50)(
         globalContext->FlashGeomPackage + 0x20,
         &ctx,
-        (char*)&globalContext->unk80,
+        (char*)&globalContext->pointClassName,
         valPtr,
         &setFlags);
     GASValue_dtor((char*)&fnVal);

@@ -14,8 +14,8 @@ namespace {
 // Struct_140ae8210_arr: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140ae8210_arr {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float weight;                        // 04  src: GUESS (low)
+    float weightRate;                        // 08  src: GUESS (low)
 };
 }
 
@@ -23,9 +23,9 @@ namespace {
 // Struct_140ae8210_p88: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae8210_p88 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float localTime;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x48];
-    float unk5C;  // 5C
+    float playbackSpeed;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae8210_p88) == 0x60, "Struct_140ae8210_p88 layout");
 }
@@ -34,8 +34,8 @@ namespace {
 // Struct_140ae8210_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae8210_a1 {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
+    unsigned char motionRotation[0x10];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char motionScale[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae8210_a1) == 0xD8, "Struct_140ae8210_a1 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140ae8210_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae8210_unk00 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* eventQueue;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae8210_unk00) == 0x88, "Struct_140ae8210_unk00 layout");
 }
@@ -52,10 +52,10 @@ static_assert(sizeof(Struct_140ae8210_unk00) == 0x88, "Struct_140ae8210_unk00 la
 namespace {
 // Struct_140ae8210_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae8210_cur {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae8210_cur) == 0x18, "Struct_140ae8210_cur layout");
 }
@@ -63,10 +63,10 @@ static_assert(sizeof(Struct_140ae8210_cur) == 0x18, "Struct_140ae8210_cur layout
 namespace {
 // Struct_140ae8210_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae8210_cur2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae8210_cur2) == 0x18, "Struct_140ae8210_cur2 layout");
 }
@@ -75,9 +75,9 @@ namespace {
 // Struct_140ae8210_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae8210_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae8210_tls) == 0x20, "Struct_140ae8210_tls layout");
 }
@@ -86,9 +86,9 @@ namespace {
 // Struct_140ae8210_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae8210_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae8210_tls2) == 0x20, "Struct_140ae8210_tls2 layout");
 }
@@ -104,12 +104,12 @@ extern "C" void* hkbClipGenerator_activateInternal(void* clip);  // 140aeb420
 extern "C" void sub_140ae8210(hkbClipGenerator* self /* src: LE_MAP */, Struct_140ae8210* context /* src: GUESS (low) */, float deltaTime /* src: GUESS (low) */) {
     hkbClipGenerator* const self_ = self;
     Struct_140ae8210_tls* tls = (Struct_140ae8210_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ae8210_cur* cur = (Struct_140ae8210_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TthkbClipGeneratorUpdate;
+    Struct_140ae8210_cur* cur = (Struct_140ae8210_cur*)tls->writeCursor;
+    if ((uint64_t)cur < tls->bufferEnd) {
+        cur->timerName = str_TthkbClipGeneratorUpdate;
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->writeCursor = (uint64_t)&cur->nextRecord;
     }
 
     if (self_->userData == 8) {
@@ -152,7 +152,7 @@ extern "C" void sub_140ae8210(hkbClipGenerator* self /* src: LE_MAP */, Struct_1
         float t = endTime;
         Struct_140ae8210_p88* animControl = (Struct_140ae8210_p88*)self_->animationControl;
         self_->localTime = t;
-        animControl->unk10 = t;
+        animControl->localTime = t;
     }
 
     float t0 = beginTime;
@@ -163,14 +163,14 @@ extern "C" void sub_140ae8210(hkbClipGenerator* self /* src: LE_MAP */, Struct_1
     __m128 m1 = motionPose[1];
     *(__m128*)&self->extractedMotion = m0;
     __m128 m2 = motionPose[2];
-    *(__m128*)((Struct_140ae8210_a1*)self)->unkD0 = m2;
-    *(__m128*)((Struct_140ae8210_a1*)self)->unkC0 = m1;
+    *(__m128*)((Struct_140ae8210_a1*)self)->motionScale = m2;
+    *(__m128*)((Struct_140ae8210_a1*)self)->motionRotation = m1;
 
     if (*(char*)&self_->atEnd == 0) {
         *(char*)&self_->atEnd = atEndFlag;
         void* ctx = context->unk18;
         if (!ctx) {
-            ctx = ((Struct_140ae8210_unk00*)context->unk00)->unk80;
+            ctx = ((Struct_140ae8210_unk00*)context->unk00)->eventQueue;
         }
         self_->processCyclicTriggers(t0, endTime, rangeFlags, (long long)ctx, (long long)context);
         if (rangeFlags & 1) {
@@ -183,10 +183,10 @@ extern "C" void sub_140ae8210(hkbClipGenerator* self /* src: LE_MAP */, Struct_1
 
     if ((char)self_->mode != 2) {
         Struct_140ae8210_p88* animControl = (Struct_140ae8210_p88*)self_->animationControl;
-        float delta = deltaTime * animControl->unk5C;
+        float delta = deltaTime * animControl->playbackSpeed;
         void* ctx = context->unk18;
         if (!ctx) {
-            ctx = ((Struct_140ae8210_unk00*)context->unk00)->unk80;
+            ctx = ((Struct_140ae8210_unk00*)context->unk00)->eventQueue;
         }
         float curTime = self_->time;
         self_->processAcyclicTriggers(curTime, curTime + delta, ctx, (char**)context);
@@ -196,8 +196,8 @@ extern "C" void sub_140ae8210(hkbClipGenerator* self /* src: LE_MAP */, Struct_1
             int64_t off = 0;
             do {
                 char* arr = (char*)self_->echos.data;
-                float val = (deltaTime * ((Struct_140ae8210_arr*)((char*)arr + off))->unk08) + ((Struct_140ae8210_arr*)((char*)arr + off))->unk04;
-                ((Struct_140ae8210_arr*)((char*)arr + off))->unk04 = val;
+                float val = (deltaTime * ((Struct_140ae8210_arr*)((char*)arr + off))->weightRate) + ((Struct_140ae8210_arr*)((char*)arr + off))->weight;
+                ((Struct_140ae8210_arr*)((char*)arr + off))->weight = val;
                 if (val <= 0.0f) {
                     --self_->echos.size;
                     int rem = (self_->echos.size - i) << 4;
@@ -223,11 +223,11 @@ done:
     self->previousUserControlledTimeFraction = self->userControlledTimeFraction;
 
     Struct_140ae8210_tls2* tls2 = (Struct_140ae8210_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ae8210_cur2* cur2 = (Struct_140ae8210_cur2*)tls2->unk08;
-    if ((uint64_t)cur2 < tls2->unk18) {
-        cur2->unk00 = str_Et;
+    Struct_140ae8210_cur2* cur2 = (Struct_140ae8210_cur2*)tls2->writeCursor;
+    if ((uint64_t)cur2 < tls2->bufferEnd) {
+        cur2->timerName = str_Et;
         uint64_t tsc2 = __rdtsc();
-        cur2->unk08 = tsc2;
-        tls2->unk08 = (uint64_t)&cur2->unk10;
+        cur2->timestamp = tsc2;
+        tls2->writeCursor = (uint64_t)&cur2->nextRecord;
     }
 }

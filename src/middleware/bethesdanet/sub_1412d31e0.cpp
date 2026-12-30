@@ -6,7 +6,7 @@ namespace {
 // Struct_1412d31e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d31e0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* uploadRequest;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d31e0_a1) == 0x10, "Struct_1412d31e0_a1 layout");
 }
@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_1412d31e0_a1) == 0x10, "Struct_1412d31e0_a1 layout")
 namespace {
 // Struct_1412d31e0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d31e0_v3 {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    void* uploadId;                        // 00  src: GUESS (low)
+    unsigned long long ownedContext;           // 08  src: GUESS (medium)
+    unsigned long long contextDeleter;           // 10  src: GUESS (medium)
+    unsigned long long errorCode;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d31e0_v3) == 0x20, "Struct_1412d31e0_v3 layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_1412d31e0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d31e0_v6 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
+    unsigned char ownedContext[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* uploadId;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412d31e0_v6) == 0x20, "Struct_1412d31e0_v6 layout");
 }
@@ -42,30 +42,30 @@ extern "C" void* sub_1412d31e0(Struct_1412d31e0_a1* self /* src: GUESS (medium) 
         char buf[1112];
         void* result = 0;
         Struct_1412d31e0_v3* callbackParams = (Struct_1412d31e0_v3*)bnet_CallbackParams_ctor_d16e0(buf, other);
-        unsigned int status = BSPlatform_GetBNetResultFromError(callbackParams->unk18);
+        unsigned int status = BSPlatform_GetBNetResultFromError(callbackParams->errorCode);
         if (status) {
-            if (callbackParams->unk18 == 0x10000000000003ULL)
-                bnet_OwnedPointer_assign_d1e60(self->unk08 + 8, &callbackParams->unk08);
-            BSPlatform_OnUploadStarted(callbackParams->unk00, status, self->unk08);
-            void* (*fn)(void*) = (void* (*)(void*))callbackParams->unk10;
+            if (callbackParams->errorCode == 0x10000000000003ULL)
+                bnet_OwnedPointer_assign_d1e60(self->uploadRequest + 8, &callbackParams->ownedContext);
+            BSPlatform_OnUploadStarted(callbackParams->uploadId, status, self->uploadRequest);
+            void* (*fn)(void*) = (void* (*)(void*))callbackParams->contextDeleter;
             if (fn)
-                result = fn((void*)callbackParams->unk08);
-            callbackParams->unk08 = 0;
+                result = fn((void*)callbackParams->ownedContext);
+            callbackParams->ownedContext = 0;
         } else {
-            unsigned long long unk08 = callbackParams->unk08;
-            void (*unk10)(void*) = (void (*)(void*))callbackParams->unk10;
-            callbackParams->unk08 = 0;
-            callbackParams->unk10 = 0;
-            Struct_1412d31e0_v6* object = (Struct_1412d31e0_v6*)self->unk08;
-            object->unk18 = callbackParams->unk00;
-            bnet_OwnedPointer_assign_d1e60(&object->unk08, &unk08);
+            unsigned long long unk08 = callbackParams->ownedContext;
+            void (*unk10)(void*) = (void (*)(void*))callbackParams->contextDeleter;
+            callbackParams->ownedContext = 0;
+            callbackParams->contextDeleter = 0;
+            Struct_1412d31e0_v6* object = (Struct_1412d31e0_v6*)self->uploadRequest;
+            object->uploadId = callbackParams->uploadId;
+            bnet_OwnedPointer_assign_d1e60(&object->ownedContext, &unk08);
             BSPlatform_BSUploadRequest_UploadNextChunk(object);
             if (unk10)
                 unk10((void*)unk08);
-            void* (*fn)(void*) = (void* (*)(void*))callbackParams->unk10;
+            void* (*fn)(void*) = (void* (*)(void*))callbackParams->contextDeleter;
             if (fn)
-                result = fn((void*)callbackParams->unk08);
-            callbackParams->unk08 = 0;
+                result = fn((void*)callbackParams->ownedContext);
+            callbackParams->ownedContext = 0;
         }
         return result;
     } catch (...) {

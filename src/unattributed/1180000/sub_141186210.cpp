@@ -6,12 +6,12 @@
 namespace {
 // Struct_141186210_ctxPtrs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141186210_ctxPtrs {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char unk10[0x4];           // 10
-    unsigned char unk14[0x4];           // 14
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    void* pngStruct;                        // 00  src: GUESS (medium)
+    void* pngInfo;                        // 08  src: GUESS (medium)
+    unsigned char width[0x4];           // 10  src: GUESS (medium)
+    unsigned char height[0x4];           // 14  src: GUESS (medium)
+    int bitDepth;                          // 18  src: GUESS (medium)
+    int colorType;                          // 1C  src: GUESS (medium)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
 };
@@ -35,27 +35,27 @@ extern "C" double DAT_141a9ce48;
 extern "C" long long sub_141186210(Struct_141186210_ctxPtrs* context /* name src: FO4_PDB */) {
     double value;  // src: GUESS (low)
     // setjmp guard (the compiler passes this function's frame, as retail does): a longjmp out of a callee returns 0 here
-    if (setjmp(*(jmp_buf*)context->unk00))
+    if (setjmp(*(jmp_buf*)context->pngStruct))
         return 0;
     Struct_141186210_ctxPtrs* ctxPtrs = context;  // src: GUESS (medium)
     Struct_141186210_ctxPtrs* base = context;  // src: GUESS (medium)
-    png_set_sig_bytes((char*)ctxPtrs->unk00, 8);
-    png_read_info((long long)ctxPtrs->unk00, (unsigned long long)ctxPtrs->unk08);
-    png_get_IHDR((char*)ctxPtrs->unk00, (char*)ctxPtrs->unk08, (char*)&base->unk10, (char*)&base->unk14, (char*)&base->unk18, (char*)&base->unk1C, 0, 0, 0);
-    if (base->unk18 == 0x10)
-        sub_1411a1050((char*)ctxPtrs->unk00);
-    if (base->unk1C == 3)
-        sub_1411a0ef0((char*)ctxPtrs->unk00);
-    if (base->unk18 < 8)
-        sub_1411a0ed0((char*)ctxPtrs->unk00);
-    if (png_get_valid((char*)ctxPtrs->unk00, (char*)ctxPtrs->unk08, (char*)0x10))
-        sub_1411a1070((char*)ctxPtrs->unk00);
-    if (((unsigned int)base->unk1C & 0xFFFFFFFBu) == 0)
-        sub_1411a0ee0((char*)ctxPtrs->unk00);
-    if (sub_1411a1d70((char*)ctxPtrs->unk00, (char*)ctxPtrs->unk08, &value))
-        sub_1411a0e70((char*)ctxPtrs->unk00, kDouble_2p2, value);
-    png_read_update_info((char*)ctxPtrs->unk00, ctxPtrs->unk08);
-    png_get_IHDR((char*)ctxPtrs->unk00, (char*)ctxPtrs->unk08, (char*)&base->unk10, (char*)&base->unk14, (char*)&base->unk18, (char*)&base->unk1C, 0, 0, 0);
-    base->unk20 = sub_1411a2100((char*)ctxPtrs->unk00, (char*)ctxPtrs->unk08);
+    png_set_sig_bytes((char*)ctxPtrs->pngStruct, 8);
+    png_read_info((long long)ctxPtrs->pngStruct, (unsigned long long)ctxPtrs->pngInfo);
+    png_get_IHDR((char*)ctxPtrs->pngStruct, (char*)ctxPtrs->pngInfo, (char*)&base->width, (char*)&base->height, (char*)&base->bitDepth, (char*)&base->colorType, 0, 0, 0);
+    if (base->bitDepth == 0x10)
+        sub_1411a1050((char*)ctxPtrs->pngStruct);
+    if (base->colorType == 3)
+        sub_1411a0ef0((char*)ctxPtrs->pngStruct);
+    if (base->bitDepth < 8)
+        sub_1411a0ed0((char*)ctxPtrs->pngStruct);
+    if (png_get_valid((char*)ctxPtrs->pngStruct, (char*)ctxPtrs->pngInfo, (char*)0x10))
+        sub_1411a1070((char*)ctxPtrs->pngStruct);
+    if (((unsigned int)base->colorType & 0xFFFFFFFBu) == 0)
+        sub_1411a0ee0((char*)ctxPtrs->pngStruct);
+    if (sub_1411a1d70((char*)ctxPtrs->pngStruct, (char*)ctxPtrs->pngInfo, &value))
+        sub_1411a0e70((char*)ctxPtrs->pngStruct, kDouble_2p2, value);
+    png_read_update_info((char*)ctxPtrs->pngStruct, ctxPtrs->pngInfo);
+    png_get_IHDR((char*)ctxPtrs->pngStruct, (char*)ctxPtrs->pngInfo, (char*)&base->width, (char*)&base->height, (char*)&base->bitDepth, (char*)&base->colorType, 0, 0, 0);
+    base->unk20 = sub_1411a2100((char*)ctxPtrs->pngStruct, (char*)ctxPtrs->pngInfo);
     return 1;
 }

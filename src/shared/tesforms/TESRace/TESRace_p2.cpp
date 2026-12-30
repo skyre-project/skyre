@@ -19,7 +19,7 @@
 namespace {
 // Struct_1403e3da0_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403e3da0_this_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char objectName[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -33,7 +33,7 @@ struct Struct_TESRace_skeletonModels_el {
 namespace {
 // Struct_1403e3da0_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403e3da0_arr_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char targetName[0x8];  // 00  src: GUESS (medium)
 };
 }
 
@@ -41,14 +41,14 @@ namespace {
 // Struct_1403e3da0_actorEffects: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403e3da0_actorEffects {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int spellCount;  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1403e3da0_hd_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403e3da0_hd_el {
-    unsigned long long unk00;           // 00
+    unsigned long long presetFlags;           // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -57,13 +57,13 @@ namespace {
 // Struct_1403e3da0_e_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e3da0_e_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char texture[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char presetColors[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char presetColorCount[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char presetValues[0x10];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char presetValueCount[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char presetIndices[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char presetIndexCount[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e3da0_e_2) == 0x68, "Struct_1403e3da0_e_2 layout");
 }
@@ -72,10 +72,10 @@ namespace {
 // Struct_1403e3da0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e3da0_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x48];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char description[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char spellList[0x48];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char attackDataForm[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e3da0_this) == 0x90, "Struct_1403e3da0_this layout");
 }
@@ -84,9 +84,9 @@ namespace {
 // Struct_1403e3da0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e3da0_e {
     unsigned char _pad_0[0x2];
-    char unk02;  // 02
+    char tintType;  // 02  src: GUESS (low)
     unsigned char _pad_3[0x15];
-    unsigned long long unk18;  // 18
+    unsigned long long defaultColor;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e3da0_e) == 0x20, "Struct_1403e3da0_e layout");
 }
@@ -104,7 +104,7 @@ namespace {
 // Struct_1403e3da0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e3da0_arr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e3da0_arr) == 0x14, "Struct_1403e3da0_arr layout");
 }
@@ -113,13 +113,13 @@ namespace {
 // Struct_1403e3da0_tint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e3da0_tint {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char tintType;  // 02  src: GUESS (low)
     unsigned char _pad_3[0xD];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char texturePath[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long defaultColor;           // 18  src: GUESS (low)
+    unsigned char presetColors[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char presetValues[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char presetIndices[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e3da0_tint) == 0x58, "Struct_1403e3da0_tint layout");
 }
@@ -311,7 +311,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 if (!tint) goto nullTint;
                 {
                     unsigned long long v = readU32((char*)apFile);  // src: GUESS (medium)
-                    char* arr = (char*)&tint->unk20;  // src: GUESS (medium)
+                    char* arr = (char*)&tint->presetColors;  // src: GUESS (medium)
                     unsigned idx = arrPush(arr, 8);  // src: GUESS (medium)
                     if (idx != 0xFFFFFFFFu) (*(unsigned long long**)arr)[idx] = v;
                 }
@@ -325,7 +325,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 *(unsigned long long*)&this->morphRace = readU32((char*)apFile);
                 break;
             case 0x43534544:  // 'DESC'
-                ::TESDescription_LoadDescriptionData(this ? (char*)((Struct_1403e3da0_this*)this)->unk30 : 0, apFile);
+                ::TESDescription_LoadDescriptionData(this ? (char*)((Struct_1403e3da0_this*)this)->description : 0, apFile);
                 break;
             case 0x44414D56:  // 'VMAD'
                 this->LoadVMData(apFile);
@@ -360,14 +360,14 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
             }
             case 0x444B5441:  // 'ATKD'
             case 0x524B5441:  // 'ATKR'
-                BGSAttackDataForm_Load((char*)((Struct_1403e3da0_this*)this)->unk88, this, apFile);
+                BGSAttackDataForm_Load((char*)((Struct_1403e3da0_this*)this)->attackDataForm, this, apFile);
                 break;
             case 0x444E424F:  // 'OBND'
                 this->LoadObjectBound(apFile);
                 break;
             case 0x444E4954:  // 'TIND'
                 if (!tint) goto nullTint;
-                tint->unk18 = readU32((char*)apFile);
+                tint->defaultColor = readU32((char*)apFile);
                 break;
             case 0x46434841:  // 'AHCF'
                 sub_1403e6d20(this, 1, readU32((char*)apFile));
@@ -396,15 +396,15 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 Struct_1403e3da0_e* e = (Struct_1403e3da0_e*)MemoryManager_Allocate_0b9f0(0x68);  // src: GUESS (medium)
                 if (e) {
                     *(unsigned short*)e = idx;
-                    e->unk02 = 0;
-                    TESTexture_ctor((char*)((Struct_1403e3da0_e_2*)e)->unk08);
-                    e->unk18 = 0;
-                    BSTArrayHeapAllocator_ctor((char*)((Struct_1403e3da0_e_2*)e)->unk20);
-                    BSTArrayBase_ctor((char*)((Struct_1403e3da0_e_2*)e)->unk30);
-                    BSTArrayHeapAllocator_ctor((char*)((Struct_1403e3da0_e_2*)e)->unk38);
-                    BSTArrayBase_ctor((char*)((Struct_1403e3da0_e_2*)e)->unk48);
-                    BSTArrayHeapAllocator_ctor((char*)((Struct_1403e3da0_e_2*)e)->unk50);
-                    BSTArrayBase_ctor((char*)((Struct_1403e3da0_e_2*)e)->unk60);
+                    e->tintType = 0;
+                    TESTexture_ctor((char*)((Struct_1403e3da0_e_2*)e)->texture);
+                    e->defaultColor = 0;
+                    BSTArrayHeapAllocator_ctor((char*)((Struct_1403e3da0_e_2*)e)->presetColors);
+                    BSTArrayBase_ctor((char*)((Struct_1403e3da0_e_2*)e)->presetColorCount);
+                    BSTArrayHeapAllocator_ctor((char*)((Struct_1403e3da0_e_2*)e)->presetValues);
+                    BSTArrayBase_ctor((char*)((Struct_1403e3da0_e_2*)e)->presetValueCount);
+                    BSTArrayHeapAllocator_ctor((char*)((Struct_1403e3da0_e_2*)e)->presetIndices);
+                    BSTArrayBase_ctor((char*)((Struct_1403e3da0_e_2*)e)->presetIndexCount);
                     tint = (Struct_1403e3da0_tint*)e;
                 } else {
                     tint = 0;
@@ -453,7 +453,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 break;
             }
             case 0x4C4C5546:  // 'FULL'
-                TESFullName_LoadFullNameChunk(this ? (char*)((Struct_1403e3da0_this*)this)->unk20 : 0, apFile);
+                TESFullName_LoadFullNameChunk(this ? (char*)((Struct_1403e3da0_this*)this)->fullName : 0, apFile);
                 break;
             case 0x4D414E41: {  // 'ANAM'
                 char* buf = (char*)_alloca(apFile->actualChunkSize);  // src: GUESS (medium)
@@ -508,7 +508,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 unsigned long long v = readU32((char*)apFile);  // src: GUESS (medium)
                 Struct_1403e3da0_arr* arr = (Struct_1403e3da0_arr*)&this->equipSlots;  // src: GUESS (medium)
                 unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
-                unsigned n = arr->unk10;  // src: GUESS (medium)
+                unsigned n = arr->count;  // src: GUESS (medium)
                 for (unsigned i = 0; i < n && found == 0xFFFFFFFFu; ++i)
                     found = ((*(unsigned long long**)arr)[i] == v) ? i : 0xFFFFFFFFu;
                 if (found == 0xFFFFFFFFu) {
@@ -572,14 +572,14 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 break;
             }
             case 0x4F4C5053:  // 'SPLO'
-                TESSpellList_AddSpell_f1ab0((char*)((Struct_1403e3da0_this*)this)->unk40, readU32((char*)apFile));
+                TESSpellList_AddSpell_f1ab0((char*)((Struct_1403e3da0_this*)this)->spellList, readU32((char*)apFile));
                 break;
             case 0x504E4954: {  // 'TINP'
                 if (!tint) goto nullTint;
                 unsigned short v;  // src: GUESS (medium)
                 apFile->ReadData(&v, 2);
                 if (isBE((char*)apFile)) v = _rotr16(v, 8);
-                tint->unk02 = v;
+                tint->tintType = v;
                 break;
             }
             case 0x5059544D: {  // 'MTYP'
@@ -607,7 +607,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 unsigned short v = 0;  // src: GUESS (medium)
                 apFile->ReadData(&v, 2);
                 if (isBE((char*)apFile)) v = _rotr16(v, 8);
-                char* arr = (char*)&tint->unk50;  // src: GUESS (medium)
+                char* arr = (char*)&tint->presetIndices;  // src: GUESS (medium)
                 unsigned idx = arrPush(arr, 2);  // src: GUESS (medium)
                 if (idx != 0xFFFFFFFFu) (*(unsigned short**)arr)[idx] = v;
                 break;
@@ -635,7 +635,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                         ensureMM();
                         *((void**)this->actorEffects) = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
                         memset(**(void***)((char*)this + offsetof(TESRace, actorEffects)), 0, cnt * 8);
-                        ((Struct_1403e3da0_actorEffects*)(*(char**)((char*)this + offsetof(TESRace, actorEffects))))->unk18 = n;
+                        ((Struct_1403e3da0_actorEffects*)(*(char**)((char*)this + offsetof(TESRace, actorEffects))))->spellCount = n;
                     }
                 }
                 break;
@@ -672,7 +672,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                     TESFile_GetChunkData((char*)apFile, p);
                     unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
                     core1_tlsAllocTag = 0x65;
-                    BSFixedString_write(&tint->unk10, p);
+                    BSFixedString_write(&tint->texturePath, p);
                     core1_tlsAllocTag = oldTag;
                     MemoryManager_AutoScrapBuffer_dtor(&buf);
                 }
@@ -704,7 +704,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                         hd = (char*)m;
                         ((char**)(&this->faceRelatedData[0]))[(long long)sex] = hd;
                     }
-                    ((Struct_1403e3da0_hd_el*)hd)[(unsigned long long)mpai].unk00 = *(unsigned long long*)v;
+                    ((Struct_1403e3da0_hd_el*)hd)[(unsigned long long)mpai].presetFlags = *(unsigned long long*)v;
                 }
                 break;
             }
@@ -735,7 +735,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                     f = *(float*)&u;
                 }
                 if (!(f > 0.0f)) f = 0.0f;
-                char* arr = (char*)&tint->unk38;  // src: GUESS (medium)
+                char* arr = (char*)&tint->presetValues;  // src: GUESS (medium)
                 unsigned idx = arrPush(arr, 4);  // src: GUESS (medium)
                 if (idx != 0xFFFFFFFFu) (*(float**)arr)[idx] = f;
                 break;

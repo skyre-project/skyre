@@ -7,7 +7,7 @@ namespace {
 // Struct_140d7dbe0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7dbe0_v6 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7dbe0_v6) == 0x18, "Struct_140d7dbe0_v6 layout");
 }
@@ -28,11 +28,11 @@ struct Struct_140d7dbe0_a1 {
     unsigned int unk6C;                 // 6C
     unsigned int unk70;                 // 70
     unsigned char _pad_74[0x4];
-    unsigned char unk78[0x5C];          // 78  src: SHAPE (embedded object: address only)
-    int unkD4;                          // D4
-    unsigned int unkD8;                 // D8
+    unsigned char exporterInfo[0x5C];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int loadState;                          // D4  src: GUESS (medium)
+    unsigned int loadingFrame;                 // D8  src: GUESS (medium)
     unsigned char _pad_DC[0xC];
-    GFxLoadUpdateSync* unkE8;  // E8
+    GFxLoadUpdateSync* updateSync;  // E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7dbe0_a1) == 0xF0, "Struct_140d7dbe0_a1 layout");
 }
@@ -50,13 +50,13 @@ struct Struct_140d7dbe0_a2 {
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
-    unsigned int unk28;  // 28
+    unsigned int exportFormat;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    unsigned short unk40;               // 40
+    void* exportPrefix;                        // 30  src: GUESS (medium)
+    void* exportName;                        // 38  src: GUESS (medium)
+    unsigned short exportVersion;               // 40  src: GUESS (low)
     unsigned char _pad_42[0x2];
-    unsigned int unk44;  // 44
+    unsigned int exportFlags;  // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7dbe0_a2) == 0x48, "Struct_140d7dbe0_a2 layout");
 }
@@ -79,19 +79,19 @@ extern "C" void sub_140d7dbe0(Struct_140d7dbe0_a1* self, Struct_140d7dbe0_a2* he
     self->unk68 = header->unk18;
     self->unk6C = header->unk1C;
     self->unk70 = header->unk20;
-    GFxExporterInfoImpl_SetData((char*)&self->unk78,
-                                header->unk40,
-                                header->unk28,
-                                header->unk38,
-                                header->unk30,
-                                header->unk44,
+    GFxExporterInfoImpl_SetData((char*)&self->exporterInfo,
+                                header->exportVersion,
+                                header->exportFormat,
+                                header->exportName,
+                                header->exportPrefix,
+                                header->exportFlags,
                                 nullptr);
-    Struct_140d7dbe0_v6* unkE8 = (Struct_140d7dbe0_v6*)self->unkE8;
-    unsigned int unkD8 = self->unkD8;
-    GMutex_Lock((char*)&unkE8->unk10);
-    char** unk38 = (char**)&self->unkE8->WC;
-    self->unkD8 = unkD8;
-    self->unkD4 = 1;
+    Struct_140d7dbe0_v6* unkE8 = (Struct_140d7dbe0_v6*)self->updateSync;
+    unsigned int unkD8 = self->loadingFrame;
+    GMutex_Lock((char*)&unkE8->lock);
+    char** unk38 = (char**)&self->updateSync->WC;
+    self->loadingFrame = unkD8;
+    self->loadState = 1;
     GWaitConditionImpl_NotifyAll(unk38);
-    GMutex_Unlock((char*)&unkE8->unk10);
+    GMutex_Unlock((char*)&unkE8->lock);
 }

@@ -11,12 +11,12 @@ namespace {
 // Struct_140d84030_entries: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140d84030_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long chainNext;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;           // 20
-    int unk28;                          // 28
+    unsigned long long key;           // 20  src: GUESS (medium)
+    int refTag;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* resource;  // 30  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d84030_ctrl_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d84030_ctrl_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d84030_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d84030_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_140d84030_ctrl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d84030_ctrl {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84030_ctrl) == 0x10, "Struct_140d84030_ctrl layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140d84030_retval: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d84030_retval {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84030_retval) == 0x10, "Struct_140d84030_retval layout");
 }
@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_140d84030_retval) == 0x10, "Struct_140d84030_retval 
 namespace {
 // Struct_140d84030_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d84030_table {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84030_table) == 0x8, "Struct_140d84030_table layout");
 }
@@ -69,10 +69,10 @@ namespace {
 // Struct_140d84030_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d84030_entry {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
-    int unk28;                          // 28
+    unsigned long long key;           // 20  src: GUESS (medium)
+    int refTag;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* resource;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84030_entry) == 0x38, "Struct_140d84030_entry layout");
 }
@@ -89,28 +89,28 @@ extern "C" long long sub_140d84030(Struct_140d84030_table* table /* src: GUESS (
                                    unsigned long long newCount /* src: GUESS (medium) */) {
     // a3 == 0: destroy every live entry, then free the table itself
     if (!newCount) {
-        Struct_140d84030_retval* retval = (Struct_140d84030_retval*)table->unk00;  // src: GUESS (low)
+        Struct_140d84030_retval* retval = (Struct_140d84030_retval*)table->entries;  // src: GUESS (low)
         if (retval) {
             unsigned long long entryOff = 0;  // src: GUESS (high)
-            unsigned long long remaining = retval->unk08 + 1;  // src: GUESS (medium)
+            unsigned long long remaining = retval->sizeMask + 1;  // src: GUESS (medium)
             do {
-                char* entries = (char*)table->unk00;  // src: GUESS (medium)
-                if (((Struct_140d84030_entries*)((char*)entries + entryOff))->unk10 != -2) {
-                    if (((Struct_140d84030_entries*)((char*)entries + entryOff))->unk28 == 0) {
-                        void* owned = ((Struct_140d84030_entries*)((char*)entries + entryOff))->unk30;  // src: GUESS (medium)
+                char* entries = (char*)table->entries;  // src: GUESS (medium)
+                if (((Struct_140d84030_entries*)((char*)entries + entryOff))->chainNext != -2) {
+                    if (((Struct_140d84030_entries*)((char*)entries + entryOff))->refTag == 0) {
+                        void* owned = ((Struct_140d84030_entries*)((char*)entries + entryOff))->resource;  // src: GUESS (medium)
                         if (owned)
                             GFxResource_Release_07fb0(owned);
                     }
-                    unsigned long long ctrl = ((Struct_140d84030_entries*)((char*)entries + entryOff))->unk20 & 0xFFFFFFFFFFFFFFFCULL;  // src: GUESS (medium)
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d84030_ctrl_b*)ctrl)->unk08[0], -1) == 1)
+                    unsigned long long ctrl = ((Struct_140d84030_entries*)((char*)entries + entryOff))->key & 0xFFFFFFFFFFFFFFFCULL;  // src: GUESS (medium)
+                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d84030_ctrl_b*)ctrl)->refCount[0], -1) == 1)
                         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)ctrl);
-                    ((Struct_140d84030_entries*)((char*)entries + entryOff))->unk10 = -2;
+                    ((Struct_140d84030_entries*)((char*)entries + entryOff))->chainNext = -2;
                 }
                 entryOff += 0x28;
                 --remaining;
             } while (remaining);
-            retval = (Struct_140d84030_retval*)((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, table->unk00);
-            table->unk00 = 0;
+            retval = (Struct_140d84030_retval*)((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, table->entries);
+            table->entries = 0;
         }
         return (long long)retval;  // src: GUESS (low)
     }
@@ -140,32 +140,32 @@ extern "C" long long sub_140d84030(Struct_140d84030_table* table /* src: GUESS (
         } while (capacity);
     }
     // rehash live entries from the old table into the new one
-    if (table->unk00) {
+    if (table->entries) {
         unsigned long long entryOff = 0;  // src: GUESS (high)
-        unsigned long long count = ((Struct_140d84030_unk00*)table->unk00)->unk08 + 1;  // src: GUESS (medium)
+        unsigned long long count = ((Struct_140d84030_unk00*)table->entries)->sizeMask + 1;  // src: GUESS (medium)
         do {
-            char* entries = (char*)table->unk00;  // src: GUESS (medium)
-            if (((Struct_140d84030_entries*)((char*)entries + entryOff))->unk10 != -2) {
+            char* entries = (char*)table->entries;  // src: GUESS (medium)
+            if (((Struct_140d84030_entries*)((char*)entries + entryOff))->chainNext != -2) {
                 Struct_140d84030_entry* entry = (Struct_140d84030_entry*)(entries + entryOff);  // src: GUESS (high)
-                Struct_140d84030_ctrl* ctrl = (Struct_140d84030_ctrl*)(entry->unk20 & 0xFFFFFFFFFFFFFFFCULL);  // src: GUESS (medium)
-                unsigned long long hash = GString_BernsteinHashFunctionCIS(ctrl->unk0C,
+                Struct_140d84030_ctrl* ctrl = (Struct_140d84030_ctrl*)(entry->key & 0xFFFFFFFFFFFFFFFCULL);  // src: GUESS (medium)
+                unsigned long long hash = GString_BernsteinHashFunctionCIS(ctrl->chars,
                                                                            *(unsigned long long*)ctrl & 0x7FFFFFFFFFFFFFFFULL, 0x1505);  // src: GUESS (high)
-                Hash_Insert(&newEntries, memCtx, &entry->unk20, hash);  // src: GUESS (low)
-                if (entry->unk28 == 0) {
-                    void* owned = entry->unk30;  // src: GUESS (medium)
+                Hash_Insert(&newEntries, memCtx, &entry->key, hash);  // src: GUESS (low)
+                if (entry->refTag == 0) {
+                    void* owned = entry->resource;  // src: GUESS (medium)
                     if (owned)
                         GFxResource_Release_07fb0(owned);
                 }
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d84030_ctrl_b*)ctrl)->unk08[0], -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d84030_ctrl_b*)ctrl)->refCount[0], -1) == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ctrl);
-                ((Struct_140d84030_entries*)((char*)entries + entryOff))->unk10 = -2;
+                ((Struct_140d84030_entries*)((char*)entries + entryOff))->chainNext = -2;
             }
             entryOff += 0x28;
             --count;
         } while (count);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, table->unk00);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, table->entries);
     }
-    table->unk00 = newEntries;
+    table->entries = newEntries;
     newEntries = nullptr;
     return GHashSetBase_dtor_7be00(&newEntries);  // src: GUESS (low)
 }

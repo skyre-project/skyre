@@ -42,11 +42,11 @@ namespace {
 // Struct_140fee400_bucket: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140fee400_bucket {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* tailLink;                        // 08  src: GUESS (medium)
+    void* tailChunk;                        // 10  src: GUESS (medium)
+    void* freeChunks;                        // 18  src: GUESS (medium)
+    void* writeCursor;                        // 20  src: GUESS (medium)
+    void* readCursor;                        // 28  src: GUESS (medium)
 };
 }
 
@@ -139,9 +139,9 @@ static_assert(sizeof(Struct_140fed6e0_queueCtrl) == 0x10010, "Struct_140fed6e0_q
 namespace {
 // Struct_140fee400_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fee400_entry {
-    void* unk00;                        // 00
+    void* geometry;                        // 00  src: GUESS (low)
     unsigned int index;                 // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
+    unsigned int appendFlags;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fee400_entry) == 0x10, "Struct_140fee400_entry layout");
 }
@@ -159,9 +159,9 @@ static_assert(sizeof(Struct_140fedfc0_rec) == 0x10, "Struct_140fedfc0_rec layout
 namespace {
 // Struct_140fee400_chunk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fee400_chunk {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xF8];
-    void* unk100;  // 100
+    void* next;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fee400_chunk) == 0x108, "Struct_140fee400_chunk layout");
 }
@@ -830,11 +830,11 @@ long long BSCullingProcess::ProcessPendingGeometry() {
             bucket = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38u, 0, false);
             if (bucket) {
                 bucket[0] = 0;
-                ((Struct_140fee400_bucket*)bucket)->unk08 = bucket;
-                ((Struct_140fee400_bucket*)bucket)->unk10 = 0;
-                ((Struct_140fee400_bucket*)bucket)->unk18 = 0;
-                ((Struct_140fee400_bucket*)bucket)->unk20 = 0;
-                ((Struct_140fee400_bucket*)bucket)->unk28 = 0;
+                ((Struct_140fee400_bucket*)bucket)->tailLink = bucket;
+                ((Struct_140fee400_bucket*)bucket)->tailChunk = 0;
+                ((Struct_140fee400_bucket*)bucket)->freeChunks = 0;
+                ((Struct_140fee400_bucket*)bucket)->writeCursor = 0;
+                ((Struct_140fee400_bucket*)bucket)->readCursor = 0;
                 *((unsigned*)bucket + 0xC) = 0;
             } else {
                 bucket = nullptr;
@@ -855,22 +855,22 @@ long long BSCullingProcess::ProcessPendingGeometry() {
         index = entry->index;
         if ((int)index <= -1) {
             ((void (*)(void*, void*, unsigned))(*(const BSCullingProcess_vtbl**)(self))->AppendNonAccum)(
-                this, entryNode->unk00, entryNode->unk0C);
+                this, entryNode->geometry, entryNode->appendFlags);
             BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->unk20150, (s64)entryNode);
         } else {
             group = (Struct_14021fd70*)((char**)self->alphaGroups.data)[index];
             Struct_140fee400_chunk* groupChunk = (Struct_140fee400_chunk*)group->unk10;  // src: GUESS (low)
             void** chunkSlot = &group->unk20;  // src: GUESS (low)
             chunkTail = chunkSlot;
-            if (!groupChunk || (chunk = (Struct_140fee400_chunk*)*chunkSlot, (char*)*chunkSlot == (char*)&groupChunk->unk100)) {
+            if (!groupChunk || (chunk = (Struct_140fee400_chunk*)*chunkSlot, (char*)*chunkSlot == (char*)&groupChunk->next)) {
                 chunk = (Struct_140fee400_chunk*)group->unk18;
                 if (chunk)
-                    group->unk18 = chunk->unk100;
+                    group->unk18 = chunk->next;
                 else
                     chunk = (Struct_140fee400_chunk*)DefaultAllocator_Allocate(group, 0x108);
-                chunk->unk100 = 0;
+                chunk->next = 0;
                 *(void**)group->unk08 = chunk;
-                *(void**)&group->unk08 = &chunk->unk100;
+                *(void**)&group->unk08 = &chunk->next;
                 group->unk10 = chunk;
                 *chunkSlot = chunk;
                 if (!group->unk28)
@@ -878,7 +878,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
             }
             *chunkSlot = (void**)chunk + 1;
             ++group->unk30;
-            chunk->unk00 = entryNode->unk00;
+            chunk->entries = entryNode->geometry;
             BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->unk20150, (s64)entryNode);
         }
     }

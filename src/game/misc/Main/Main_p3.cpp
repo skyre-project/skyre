@@ -351,7 +351,7 @@ struct Struct_140654610_p {
     unsigned char _pad_11EC[0x634];
     int unk1820;  // 1820
     unsigned char _pad_1824[0x624];
-    int unk1E48;  // 1E48
+    int nodeFollowingActiveSet;  // 1E48  src: GUESS (low)
     unsigned char _pad_1E4C[0x61C];
     int unk2468;  // 2468
     unsigned char _pad_246C[0x61C];
@@ -365,9 +365,9 @@ struct Struct_140654610_p {
     unsigned char _pad_3D1C[0x624];
     int unk4340;  // 4340
     unsigned char _pad_4344[0x61C];
-    int unk4960;  // 4960
+    int landLowActiveSet;  // 4960  src: GUESS (low)
     unsigned char _pad_4964[0x51C];
-    int unk4E80;  // 4E80
+    int flightLowActiveSet;  // 4E80  src: GUESS (low)
     unsigned char _pad_4E84[0x51C];
     int unk53A0;  // 53A0
     unsigned char _pad_53A4[0x624];
@@ -1623,9 +1623,9 @@ void Main::Shutdown() {
             g_Main_Shutdown_ptr_2 = nullptr;
             DestroyMovementActiveSet(&p->unk53A0);
             ActiveSetForMotionDrivenFlightLo_pInstance = nullptr;
-            DestroyMovementActiveSet(&p->unk4E80);
+            DestroyMovementActiveSet(&p->flightLowActiveSet);
             ActiveSetForMotionDrivenLandLowA_pInstance = nullptr;
-            DestroyMovementActiveSet(&p->unk4960);
+            DestroyMovementActiveSet(&p->landLowActiveSet);
             g_Main_Shutdown_ptr_3 = nullptr;
             DestroyMovementActiveSet(&p->unk4340);
             g_Main_Shutdown_ptr_4 = nullptr;
@@ -1639,7 +1639,7 @@ void Main::Shutdown() {
             g_Main_Shutdown_ptr_9 = nullptr;
             DestroyMovementActiveSet(&p->unk2468);
             ActiveSetForNodeFollowingActorDe_pInstance = nullptr;
-            DestroyMovementActiveSet(&p->unk1E48);
+            DestroyMovementActiveSet(&p->nodeFollowingActiveSet);
             g_Main_Shutdown_ptr_10 = nullptr;
             DestroyMovementActiveSet(&p->unk1820);
             g_Main_Shutdown_pMovementSetup = nullptr;

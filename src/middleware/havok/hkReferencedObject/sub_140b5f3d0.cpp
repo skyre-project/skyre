@@ -15,7 +15,7 @@ namespace {
 // Struct_140b5f3d0_cPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b5f3d0_cPtr {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* island;  // 10  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140b5f3d0_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b5f3d0_j {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* island;  // 130  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140b5f3d0_bodyA_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b5f3d0_bodyA_b {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* island;  // 130  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140b5f3d0_bodyB: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b5f3d0_bodyB {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* island;  // 130  src: GUESS (medium)
 };
 }
 
@@ -47,9 +47,9 @@ namespace {
 // Struct_140b5f3d0_isl_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5f3d0_isl_2 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x18];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x20];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char entities[0x18];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char midphaseTrack[0x20];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char narrowphaseTrack[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5f3d0_isl_2) == 0xA0, "Struct_140b5f3d0_isl_2 layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140b5f3d0_ent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5f3d0_ent {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short storageIndex;  // FC  src: GUESS (medium)
     unsigned char _pad_FE[0x2];
     void* cPtr;                       // 100  src: GUESS (low)
     unsigned short numConstraints;              // 108  src: GUESS (low)
@@ -76,11 +76,11 @@ namespace {
 // Struct_140b5f3d0_isl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5f3d0_isl {
     unsigned char _pad_0[0x2C];
-    unsigned short unk2C;  // 2C
+    unsigned short storageIndex;  // 2C  src: GUESS (medium)
     unsigned char _pad_2E[0x2];
-    unsigned char unk30;                // 30
-    unsigned char unk31;                // 31
-    unsigned char unk32;                // 32
+    unsigned char splitCheckFrame;                // 30  src: GUESS (medium)
+    unsigned char stateFlags;                // 31  src: GUESS (low)
+    unsigned char activationFlags;                // 32  src: GUESS (low)
     unsigned char _pad_33[0x1];
 };
 static_assert(sizeof(Struct_140b5f3d0_isl) == 0x34, "Struct_140b5f3d0_isl layout");
@@ -95,10 +95,10 @@ struct Struct_140b5f3d0_targetIsl {
     int unk18;                          // 18
     int unk1C;                          // 1C
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int constraintCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x34];
-    void* unk60;                        // 60
-    unsigned short unk68;               // 68
+    void* entities;                        // 60  src: GUESS (medium)
+    unsigned short entityCount;               // 68  src: GUESS (medium)
     unsigned char _pad_6A[0x6];
 };
 static_assert(sizeof(Struct_140b5f3d0_targetIsl) == 0x70, "Struct_140b5f3d0_targetIsl layout");
@@ -119,7 +119,7 @@ struct Struct_140b5f3d0_trk {
     unsigned char _pad_0[0x2];
     unsigned char unk02;  // 02
     unsigned char _pad_3[0x5];
-    char* unk08;                        // 08
+    char* sectors;                        // 08  src: GUESS (medium)
     int numSectors;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
@@ -130,7 +130,7 @@ namespace {
 // Struct_140b5f3d0_curEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5f3d0_curEntry {
     unsigned char _pad_0[0x3];
-    unsigned char unk03;  // 03
+    unsigned char entrySize;  // 03  src: GUESS (medium)
     unsigned char _pad_4[0x14];
     char* bodyA;                        // 18  src: GUESS (low)
     char* bodyB;                        // 20  src: GUESS (low)
@@ -142,7 +142,7 @@ namespace {
 // Struct_140b5f3d0_bodyA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5f3d0_bodyA {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5f3d0_bodyA) == 0x21, "Struct_140b5f3d0_bodyA layout");
 }
@@ -151,8 +151,8 @@ namespace {
 // Struct_140b5f3d0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5f3d0_a1 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x20];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char midphaseInline[0x20];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char narrowphaseInline[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5f3d0_a1) == 0xB8, "Struct_140b5f3d0_a1 layout");
 }
@@ -187,7 +187,7 @@ namespace {
 // Struct_140b5f3d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5f3d0_a3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5f3d0_a3) == 0xA, "Struct_140b5f3d0_a3 layout");
 }
@@ -223,8 +223,8 @@ namespace {
 // Struct_140b5f3d0_arrA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b5f3d0_arrA {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int count;                          // 08  src: GUESS (medium)
+    int capacityFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5f3d0_arrA) == 0x10, "Struct_140b5f3d0_arrA layout");
 }
@@ -584,11 +584,11 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                 hkpSimulationIsland* raw = (hkpSimulationIsland*)(*(char* (**)(void**, uint64_t))(*(char**)router + 8))(router, 0xB8);
                 raw->memSizeAndFlags = 0xB8;
                 Struct_140b5f3d0_isl* isl = (Struct_140b5f3d0_isl*)hkpSimulationIsland_ctor(raw, (char*)world);
-                isl->unk32 = (isl->unk32 & 0xF5u) | 5u;
-                uint8_t c1 = isl->unk31 ^ (compFlags[i] != 0 ? 4 : 0);
-                isl->unk32 = (isl->unk32 & 0xCFu) | 0x10u;
-                isl->unk31 ^= c1 & 0xC;
-                isl->unk2C = a3->unk08;
+                isl->activationFlags = (isl->activationFlags & 0xF5u) | 5u;
+                uint8_t c1 = isl->stateFlags ^ (compFlags[i] != 0 ? 4 : 0);
+                isl->activationFlags = (isl->activationFlags & 0xCFu) | 0x10u;
+                isl->stateFlags ^= c1 & 0xC;
+                isl->storageIndex = a3->count;
 
                 ArrData* outIslands = (ArrData*)a3;
                 if (outIslands->size == (outIslands->capAndFlags & 0x3FFFFFFF)) {
@@ -598,7 +598,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                 islands[i] = (char*)isl;
 
                 int reqCap = compSizes.data[i];
-                ArrData* islEnts = (ArrData*)((Struct_140b5f3d0_isl_2*)isl)->unk60;
+                ArrData* islEnts = (ArrData*)((Struct_140b5f3d0_isl_2*)isl)->entities;
                 if ((islEnts->capAndFlags & 0x3FFFFFFF) < reqCap) {
                     hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, islEnts, reqCap, 8);
                 }
@@ -622,8 +622,8 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                 Struct_140b5f3d0_ent* ent = (Struct_140b5f3d0_ent*)oldEntArray[i];
                 Struct_140b5f3d0_targetIsl* targetIsl = (Struct_140b5f3d0_targetIsl*)islands[((int*)lb0.ptr)[i]];
                 ent->targetIsl = (char*)targetIsl;
-                ent->unkFC = targetIsl->unk68;
-                ((char**)targetIsl->unk60)[(*(int*)&targetIsl->unk68)++] = (char*)ent;
+                ent->storageIndex = targetIsl->entityCount;
+                ((char**)targetIsl->entities)[(*(int*)&targetIsl->entityCount)++] = (char*)ent;
 
                 if ((char*)a1 != (char*)targetIsl) {
                     uint16_t numConstraints = ent->numConstraints;
@@ -644,8 +644,8 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                             mSub[0x14] -= v168;
                             mSub[0x12] -= v165;
                         }
-                        ++targetIsl->unk28;
-                        ((Struct_140b5f3d0_cPtr*)(*(char**)cPtr))->unk10 = (char*)targetIsl;
+                        ++targetIsl->constraintCount;
+                        ((Struct_140b5f3d0_cPtr*)(*(char**)cPtr))->island = (char*)targetIsl;
                         Struct_140b5f3d0_master2* master2 = (Struct_140b5f3d0_master2*)*(char**)cPtr;
                         if (master2->unk60 != nullptr) {
                             int v174 = v165;
@@ -684,7 +684,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                     char* targetIsl = nullptr;
                     ((hkpAction*)act)->getEntities(&actEnts);
                     for (int j = 0; j < actEnts.size; ++j) {
-                        targetIsl = ((Struct_140b5f3d0_j*)actEnts.data[j])->unk130;
+                        targetIsl = ((Struct_140b5f3d0_j*)actEnts.data[j])->island;
                         if (targetIsl != fixedIsl)
                             break;
                     }
@@ -715,25 +715,25 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                 for (intptr_t t = 0; t < 2; ++t) {
                     Struct_140b5f3d0_trk* trk = (Struct_140b5f3d0_trk*)tracks[t];
                     for (int s = 0; s < trk->numSectors; ++s) {
-                        uintptr_t secStart = ((uintptr_t*)trk->unk08)[(size_t)s];
+                        uintptr_t secStart = ((uintptr_t*)trk->sectors)[(size_t)s];
                         Struct_140b5f3d0_curEntry* curEntry = (Struct_140b5f3d0_curEntry*)secStart;
                         while ((uintptr_t)curEntry < secStart + (int)sub_140b621e0(trk, s)) {
                             Struct_140b5f3d0_bodyA* bodyA = (Struct_140b5f3d0_bodyA*)curEntry->bodyA;
-                            char* isl = ((Struct_140b5f3d0_bodyA_b*)((char*)bodyA + bodyA->unk20))->unk130;
-                            if (((Struct_140b5f3d0_isl*)isl)->unk2C == 0xFFFF) {
+                            char* isl = ((Struct_140b5f3d0_bodyA_b*)((char*)bodyA + bodyA->ownerOffset))->island;
+                            if (((Struct_140b5f3d0_isl*)isl)->storageIndex == 0xFFFF) {
                                 Struct_140b5f3d0_bodyA* bodyB = (Struct_140b5f3d0_bodyA*)curEntry->bodyB;
-                                isl = ((Struct_140b5f3d0_bodyB*)((char*)bodyB + bodyB->unk20))->unk130;
+                                isl = ((Struct_140b5f3d0_bodyB*)((char*)bodyB + bodyB->ownerOffset))->island;
                             }
                             if (isl == (char*)a1) {
-                                curEntry = (Struct_140b5f3d0_curEntry*)((uintptr_t)curEntry + (curEntry->unk03));
+                                curEntry = (Struct_140b5f3d0_curEntry*)((uintptr_t)curEntry + (curEntry->entrySize));
                             } else {
                                 uintptr_t offset = (uintptr_t)curEntry - secStart;
-                                char* dstTrk = (t == 0) ? ((char*)&((Struct_140b5f3d0_isl_2*)isl)->unk98[0]) : ((char*)&((Struct_140b5f3d0_isl_2*)isl)->unk78[0]);
+                                char* dstTrk = (t == 0) ? ((char*)&((Struct_140b5f3d0_isl_2*)isl)->narrowphaseTrack[0]) : ((char*)&((Struct_140b5f3d0_isl_2*)isl)->midphaseTrack[0]);
                                 hkAgentNnMachine_CopyAndRelinkAgentEntry(dstTrk, (char*)curEntry);
                                 hkAgentNnMachine_InternalDeallocateEntry(trk, (uintptr_t)curEntry);
                                 if (s >= trk->numSectors)
                                     break;
-                                secStart = ((uintptr_t*)trk->unk08)[(size_t)s];
+                                secStart = ((uintptr_t*)trk->sectors)[(size_t)s];
                                 curEntry = (Struct_140b5f3d0_curEntry*)(secStart + offset);
                             }
                         }
@@ -751,12 +751,12 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
 
                     int numSectors = trk->numSectors;
                     if (numSectors == 1) {
-                        tempTrk.storage[0] = *(uint64_t*)trk->unk08;
+                        tempTrk.storage[0] = *(uint64_t*)trk->sectors;
                         tempTrk.size = 1;
                         trk->numSectors = 0;
                     } else if (numSectors > 1) {
                         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&tempTrk.data, 2, 8);
-                        sub_140b62200((char*)&tempTrk.data, (char*)&trk->unk08);
+                        sub_140b62200((char*)&tempTrk.data, (char*)&trk->sectors);
                     }
                     uint16_t savedBytesUsed = *(uint16_t*)trk;
                     *(uint16_t*)trk = tempTrk.val0;
@@ -770,14 +770,14 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                         uintptr_t secEnd = secStart + bytesInSec;
                         for (Struct_140b5f3d0_curEntry* curEntry = (Struct_140b5f3d0_curEntry*)secStart; (uintptr_t)curEntry < secEnd;) {
                             Struct_140b5f3d0_bodyA* bodyA = (Struct_140b5f3d0_bodyA*)curEntry->bodyA;
-                            Struct_140b5f3d0_isl* isl = (Struct_140b5f3d0_isl*)((Struct_140b5f3d0_bodyA_b*)((char*)bodyA + bodyA->unk20))->unk130;
-                            if (isl->unk2C == 0xFFFF) {
+                            Struct_140b5f3d0_isl* isl = (Struct_140b5f3d0_isl*)((Struct_140b5f3d0_bodyA_b*)((char*)bodyA + bodyA->ownerOffset))->island;
+                            if (isl->storageIndex == 0xFFFF) {
                                 Struct_140b5f3d0_bodyA* bodyB = (Struct_140b5f3d0_bodyA*)curEntry->bodyB;
-                                isl = (Struct_140b5f3d0_isl*)((Struct_140b5f3d0_bodyB*)((char*)bodyB + bodyB->unk20))->unk130;
+                                isl = (Struct_140b5f3d0_isl*)((Struct_140b5f3d0_bodyB*)((char*)bodyB + bodyB->ownerOffset))->island;
                             }
-                            char* dstTrk = (t == 0) ? ((char*)((Struct_140b5f3d0_isl_2*)isl)->unk98) : ((char*)((Struct_140b5f3d0_isl_2*)isl)->unk78);
+                            char* dstTrk = (t == 0) ? ((char*)((Struct_140b5f3d0_isl_2*)isl)->narrowphaseTrack) : ((char*)((Struct_140b5f3d0_isl_2*)isl)->midphaseTrack);
                             hkAgentNnMachine_CopyAndRelinkAgentEntry(dstTrk, (char*)curEntry);
-                            curEntry = (Struct_140b5f3d0_curEntry*)((uintptr_t)curEntry + (curEntry->unk03));
+                            curEntry = (Struct_140b5f3d0_curEntry*)((uintptr_t)curEntry + (curEntry->entrySize));
                         }
                         Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                         void** router = (void**)tls->memRouter58;
@@ -797,9 +797,9 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
 
             {
                 Struct_140b5f3d0_arrA* arrA = (Struct_140b5f3d0_arrA*)((char*)a1 + offsetof(hkpSimulationIsland, narrowphaseAgentTrack.unk08));
-                int capA = arrA->unk0C;
+                int capA = arrA->capacityFlags;
                 if (capA >= 0) {
-                    unsigned int v = arrA->unk08 + 3;
+                    unsigned int v = arrA->count + 3;
                     v |= v >> 16;
                     v |= v >> 8;
                     v |= v >> 4;
@@ -807,7 +807,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                     v |= v >> 1;
                     int nextPow2 = v + 1;
                     if (nextPow2 < 1) {
-                        hkArrayUtil_reduce((void**)&hkContainerHeapAllocator_s_alloc, (long long*)arrA, 8, ((Struct_140b5f3d0_a1*)a1)->unkB0, 1);
+                        hkArrayUtil_reduce((void**)&hkContainerHeapAllocator_s_alloc, (long long*)arrA, 8, ((Struct_140b5f3d0_a1*)a1)->narrowphaseInline, 1);
                     } else if (nextPow2 < (capA & 0x3FFFFFFF)) {
                         hkArrayUtil_reduce((void**)&hkContainerHeapAllocator_s_alloc, (long long*)arrA, 8, nullptr, nextPow2);
                     }
@@ -816,9 +816,9 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
 
             {
                 Struct_140b5f3d0_arrA* arrB = (Struct_140b5f3d0_arrA*)((char*)a1 + offsetof(hkpSimulationIsland, midphaseAgentTrack.unk08));
-                int capB = arrB->unk0C;
+                int capB = arrB->capacityFlags;
                 if (capB >= 0) {
-                    unsigned int v = arrB->unk08 + 3;
+                    unsigned int v = arrB->count + 3;
                     v |= v >> 16;
                     v |= v >> 8;
                     v |= v >> 4;
@@ -826,7 +826,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                     v |= v >> 1;
                     int nextPow2 = v + 1;
                     if (nextPow2 < 1) {
-                        hkArrayUtil_reduce((void**)&hkContainerHeapAllocator_s_alloc, (long long*)arrB, 8, ((Struct_140b5f3d0_a1*)a1)->unk90, 1);
+                        hkArrayUtil_reduce((void**)&hkContainerHeapAllocator_s_alloc, (long long*)arrB, 8, ((Struct_140b5f3d0_a1*)a1)->midphaseInline, 1);
                     } else if (nextPow2 < (capB & 0x3FFFFFFF)) {
                         hkArrayUtil_reduce((void**)&hkContainerHeapAllocator_s_alloc, (long long*)arrB, 8, nullptr, nextPow2);
                     }
@@ -835,7 +835,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
 
             for (int i = 1; i < (int)finalComps; ++i) {
                 Struct_140b5f3d0_isl* isl = (Struct_140b5f3d0_isl*)islands[i];
-                isl->unk30 = i + a1->splitCheckFrameCounter;
+                isl->splitCheckFrame = i + a1->splitCheckFrameCounter;
             }
 
             lifoFree((char*)islands, islandsAllocSize);

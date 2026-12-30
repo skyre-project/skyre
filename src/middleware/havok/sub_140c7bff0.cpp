@@ -23,7 +23,7 @@ namespace {
 // Struct_140c7bff0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7bff0_rec {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7bff0_rec) == 0x1C, "Struct_140c7bff0_rec layout");
 }
@@ -31,11 +31,11 @@ static_assert(sizeof(Struct_140c7bff0_rec) == 0x1C, "Struct_140c7bff0_rec layout
 namespace {
 // Struct_140c7bff0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7bff0_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* sectionName;                        // 10  src: GUESS (medium)
+    unsigned char next[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7bff0_cur) == 0x20, "Struct_140c7bff0_cur layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_140c7bff0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7bff0_t {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7bff0_t) == 0x20, "Struct_140c7bff0_t layout");
 }
@@ -70,12 +70,12 @@ struct IntArray {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c7bff0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, hkpCdBodyPairCollector* collector /* src: GUESS (medium) */) {
     Struct_140c7bff0_t* t = (Struct_140c7bff0_t*)TlsGetValue(dword_14325A8E0);
-    Struct_140c7bff0_cur* cur = (Struct_140c7bff0_cur*)t->unk08;
-    if ((char*)cur < (char*)t->unk18) {
-        cur->unk00 = str_LtBvTree;
-        cur->unk10 = str_StQueryTree;
-        cur->unk08 = __rdtsc();
-        t->unk08 = &cur->unk18;
+    Struct_140c7bff0_cur* cur = (Struct_140c7bff0_cur*)t->current;
+    if ((char*)cur < (char*)t->end) {
+        cur->name = str_LtBvTree;
+        cur->sectionName = str_StQueryTree;
+        cur->timestamp = __rdtsc();
+        t->current = &cur->next;
     }
     alignas(16) char query[32];  // hkAabb: the tree query reads it with aligned loads (sub_140b411e0: maxps xmm0,[rdx])
     hkpBvTreeAgent_staticCalcAabb((char*)bodyA, (char*)bodyB, (long long*)input, query);
@@ -88,11 +88,11 @@ extern "C" void sub_140c7bff0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdB
     treeShape->queryAabb(query, &keys);
 
     t = (Struct_140c7bff0_t*)TlsGetValue(dword_14325A8E0);
-    cur = (Struct_140c7bff0_cur*)t->unk08;
-    if ((char*)cur < (char*)t->unk18) {
-        cur->unk00 = str_StNarrowPhase;
-        cur->unk08 = __rdtsc();
-        t->unk08 = &cur->unk10;
+    cur = (Struct_140c7bff0_cur*)t->current;
+    if ((char*)cur < (char*)t->end) {
+        cur->name = str_StNarrowPhase;
+        cur->timestamp = __rdtsc();
+        t->current = &cur->sectionName;
     }
     unsigned* it = keys.data;
     long long idx = *(int*)&bodyA->shape->type;
@@ -122,7 +122,7 @@ extern "C" void sub_140c7bff0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdB
             arg.parent = (char*)bodyB;
             arg.k = *it;
             arg.p = (long long)rec;
-            unsigned kind = *(unsigned char*)(0x20 * idx + tbl + rec->unk18 + 0x2b0);
+            unsigned kind = *(unsigned char*)(0x20 * idx + tbl + rec->shapeType + 0x2b0);
             (*(void (**)(char*, void*, long long*, char*))(tbl + 0x28 * kind + 0xab8))((char*)bodyA, &arg, (long long*)input, (char*)collector);
             if (collector->earlyOut)
                 break;
@@ -130,11 +130,11 @@ extern "C" void sub_140c7bff0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdB
     }
 
     t = (Struct_140c7bff0_t*)TlsGetValue(dword_14325A8E0);
-    cur = (Struct_140c7bff0_cur*)t->unk08;
-    if ((char*)cur < (char*)t->unk18) {
-        cur->unk00 = str_lt;
-        cur->unk08 = __rdtsc();
-        t->unk08 = &cur->unk10;
+    cur = (Struct_140c7bff0_cur*)t->current;
+    if ((char*)cur < (char*)t->end) {
+        cur->name = str_lt;
+        cur->timestamp = __rdtsc();
+        t->current = &cur->sectionName;
     }
     keys.size = 0;
     if ((int)keys.capFlags >= 0)

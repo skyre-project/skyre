@@ -8,9 +8,9 @@ namespace {
 // Struct_14128ac00_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14128ac00_b {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long callableDeleter;                    // 10  src: GUESS (medium)
+    unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -59,7 +59,7 @@ extern "C" long long* sub_14128ac00(long long* dest /* src: GUESS (medium) */, l
     unsigned char cleanupFlags;
     long long rc = source[1];
     if (rc) {
-        movedPair = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)rc + 0x10))((void*)rc, &t2, &b->unk18, 0x60, 0);
+        movedPair = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)rc + 0x10))((void*)rc, &t2, &b->callableStorage, 0x60, 0);
         cleanupFlags = 2;
         unk08 = *movedPair;
     } else {
@@ -68,8 +68,8 @@ extern "C" long long* sub_14128ac00(long long* dest /* src: GUESS (medium) */, l
         cleanupFlags = 4;
         unk08 = 0;
     }
-    b->unk08 = unk08;
-    b->unk10 = movedPair[1];
+    b->callable = unk08;
+    b->callableDeleter = movedPair[1];
     movedPair[0] = 0;
     movedPair[1] = 0;
     if ((cleanupFlags & 4) != 0) {

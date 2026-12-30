@@ -59,16 +59,16 @@ namespace {
 // Struct_140b21d20_a3: the fields this code uses; src: SHAPE (13 accesses, class not known)
 struct Struct_140b21d20_a3 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x2];
-    float unk18;  // 18
+    float worldFromModelWeight;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x8];
-    short unk24;  // 24
+    short extractedMotionOffset;  // 24  src: GUESS (medium)
     unsigned char _pad_26[0xC];
-    short unk32;                        // 32
-    short unk34;                        // 34
+    short poseBoneCount;                        // 32  src: GUESS (medium)
+    short poseOffset;                        // 34  src: GUESS (medium)
 };
 }
 
@@ -76,7 +76,7 @@ namespace {
 // Struct_140b21d20_k: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b21d20_k {
     unsigned char _pad_0[0x3C];
-    unsigned char unk3C;  // 3C
+    unsigned char flags;  // 3C  src: GUESS (medium)
 };
 }
 
@@ -84,18 +84,18 @@ namespace {
 // Struct_140b21d20_child: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140b21d20_child {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0xE];
-    short unk24;  // 24
+    short extractedMotionOffset;  // 24  src: GUESS (medium)
     unsigned char _pad_26[0xE];
-    short unk34;  // 34
+    short poseOffset;  // 34  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b21d20_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b21d20_data_el {
-    unsigned char unk00;  // 00
+    unsigned char isActive;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x1];
 };
 static_assert(sizeof(Struct_140b21d20_data_el) == 0x2, "Struct_140b21d20_data_el layout");
@@ -116,7 +116,7 @@ struct Struct_140b21d20_info {
     unsigned char _pad_0[0x38];
     char* bwRec;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x4];
-    float unk44;  // 44
+    float worldFromModelWeight;  // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b21d20_info) == 0x48, "Struct_140b21d20_info layout");
 }
@@ -125,14 +125,14 @@ namespace {
 // Struct_140b21d20_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b21d20_o {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0xE];
-    short unk24;  // 24
+    short extractedMotionOffset;  // 24  src: GUESS (medium)
     unsigned char _pad_26[0xC];
-    short unk32;                        // 32
-    short unk34;                        // 34
+    short poseBoneCount;                        // 32  src: GUESS (medium)
+    short poseOffset;                        // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140b21d20_o) == 0x38, "Struct_140b21d20_o layout");
@@ -142,7 +142,7 @@ namespace {
 // Struct_140b21d20_bw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b21d20_bw {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* boneWeights;                        // 30  src: GUESS (medium)
     int count;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
@@ -153,7 +153,7 @@ namespace {
 // Struct_140b21d20_bwRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b21d20_bwRec {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* boneWeights;                        // 30  src: GUESS (medium)
     int count;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
@@ -293,7 +293,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
     {
         int* w = activeIdx;
         for (int i = 0; i < self->children.size; ++i) {
-            if (((Struct_140b21d20_data_el*)self->childrenInternalStates.data)[(long long)i].unk00)
+            if (((Struct_140b21d20_data_el*)self->childrenInternalStates.data)[(long long)i].isActive)
                 *w++ = i;
         }
     }
@@ -305,29 +305,29 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
         if ((char**)output != *childPoses)
             CopyRecordDataPlanes_Thunk(*childPoses, (char**)output);
         Struct_140b21d20_info* info = (Struct_140b21d20_info*)((char**)self->children.data)[(long long)activeIdx[0]];
-        if (info->unk44 == 0.0f) {
-            __m128* r = (__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk14);
+        if (info->worldFromModelWeight == 0.0f) {
+            __m128* r = (__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->worldFromModelOffset);
             r[0] = refRoot[0];
             r[1] = refRoot[1];
             r[2] = refRoot[2];
             Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
-            if (o->unk04 > 1) {
-                __m128* m = (__m128*)((char*)o + o->unk24);
+            if (o->trackCount > 1) {
+                __m128* m = (__m128*)((char*)o + o->extractedMotionOffset);
                 m[0] = _mm_setzero_ps();
                 m[1] = _mm_load_ps(kIdentQ);
                 m[2] = _mm_load_ps(kOne);
             }
         }
         Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
-        if (o->unk04 > 2) {
-            long long n = o->unk32;
+        if (o->trackCount > 2) {
+            long long n = o->poseBoneCount;
             if ((int)n > 0) {
-                unsigned* bits = (unsigned*)((char*)o + o->unk34 + 0x30 * n);
+                unsigned* bits = (unsigned*)((char*)o + o->poseOffset + 0x30 * n);
                 float* tw = 0;
                 long long cnt = 0;
                 Struct_140b21d20_bw* bw = (Struct_140b21d20_bw*)info->bwRec;
                 if (bw) {
-                    tw = (float*)bw->unk30;
+                    tw = (float*)bw->boneWeights;
                     cnt = bw->count;
                 }
                 bool all = true;
@@ -354,12 +354,12 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
     }
 
     Profile2("LthkbBlenderGeneratorUtils::generateInternal", "Stinit");
-    ((Struct_140b21d20_a3*)(*output))->unk18 = 1.0f;
-    if (((Struct_140b21d20_a3*)(*output))->unk04 > 1)
+    ((Struct_140b21d20_a3*)(*output))->worldFromModelWeight = 1.0f;
+    if (((Struct_140b21d20_a3*)(*output))->trackCount > 1)
         *(float*)((char*)*output + 0x28) = 1.0f;
     int n = 0;
-    if (((Struct_140b21d20_a3*)(*output))->unk04 > 2) {
-        n = ((Struct_140b21d20_a3*)(*output))->unk32;
+    if (((Struct_140b21d20_a3*)(*output))->trackCount > 2) {
+        n = ((Struct_140b21d20_a3*)(*output))->poseBoneCount;
         if (n > 0)
             *(float*)((char*)*output + 0x38) = 1.0f;
     }
@@ -370,7 +370,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
     float* sums = (float*)LifoAlloc(4 * n, &sumsBytes);
     for (int i = 0; i < n; ++i)
         sums[i] = 0.0f;
-    int numTracks = ((Struct_140b21d20_a3*)(*output))->unk04;
+    int numTracks = ((Struct_140b21d20_a3*)(*output))->trackCount;
     int twBytes;
     float* trackW = (float*)LifoAlloc(4 * numTracks, &twBytes);
     for (int i = 0; i < numTracks; ++i)
@@ -390,8 +390,8 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
     if (n > 0) {
         allAdd = (int)numChildren > 0;
         for (long long k = 0; k < numChildren; ++k) {
-            mode[k] = ((Struct_140b21d20_k*)(*childPoses[k]))->unk3C & 1;
-            allAdd &= ((Struct_140b21d20_k*)(*childPoses[k]))->unk3C & 1;
+            mode[k] = ((Struct_140b21d20_k*)(*childPoses[k]))->flags & 1;
+            allAdd &= ((Struct_140b21d20_k*)(*childPoses[k]))->flags & 1;
         }
         if (self->doSubtractiveBlend)
             mode[(int)numChildren - 1] = 2;
@@ -402,21 +402,21 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
 
     {
         Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
-        __m128* r = (__m128*)((char*)o + o->unk14);
+        __m128* r = (__m128*)((char*)o + o->worldFromModelOffset);
         r[0] = _mm_setzero_ps();
         if (allAdd) {
             r[1] = _mm_load_ps(kIdentQ);
             r[2] = _mm_load_ps(kOne);
             o = (Struct_140b21d20_o*)*output;
-            if (o->unk04 > 1) {
-                __m128* m = (__m128*)((char*)o + o->unk24);
+            if (o->trackCount > 1) {
+                __m128* m = (__m128*)((char*)o + o->extractedMotionOffset);
                 m[0] = _mm_setzero_ps();
                 m[1] = _mm_load_ps(kIdentQ);
                 m[2] = _mm_load_ps(kOne);
             }
             for (long long i = 0; i < n; ++i) {
                 o = (Struct_140b21d20_o*)*output;
-                __m128* b = (__m128*)((char*)o + o->unk34 + 0x30 * i);
+                __m128* b = (__m128*)((char*)o + o->poseOffset + 0x30 * i);
                 b[0] = _mm_setzero_ps();
                 b[1] = _mm_load_ps(kIdentQ);
                 b[2] = _mm_load_ps(kOne);
@@ -425,15 +425,15 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
             r[1] = _mm_setzero_ps();
             r[2] = _mm_setzero_ps();
             o = (Struct_140b21d20_o*)*output;
-            if (o->unk04 > 1) {
-                __m128* m = (__m128*)((char*)o + o->unk24);
+            if (o->trackCount > 1) {
+                __m128* m = (__m128*)((char*)o + o->extractedMotionOffset);
                 m[0] = _mm_setzero_ps();
                 m[1] = _mm_setzero_ps();
                 m[2] = _mm_setzero_ps();
             }
             for (long long i = 0; i < n; ++i) {
                 o = (Struct_140b21d20_o*)*output;
-                __m128* b = (__m128*)((char*)o + o->unk34 + 0x30 * i);
+                __m128* b = (__m128*)((char*)o + o->poseOffset + 0x30 * i);
                 b[0] = _mm_setzero_ps();
                 b[1] = _mm_setzero_ps();
                 b[2] = _mm_setzero_ps();
@@ -442,7 +442,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
     }
 
     Profile("Stblend loop");
-    __m128* pose = n > 0 ? (__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk34) : 0;
+    __m128* pose = n > 0 ? (__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->poseOffset) : 0;
     BitField bits;
     bits.numBits = n + 1;
     bits.size = (n + 1 + 0x1f) >> 5;
@@ -461,7 +461,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
                 continue;
             char* childPose = 0;
             if (n > 0)
-                childPose = (char*)*child + ((Struct_140b21d20_child*)(*child))->unk34;
+                childPose = (char*)*child + ((Struct_140b21d20_child*)(*child))->poseOffset;
             long long idx = activeIdx[k];
             BitField cb;
             cb.numBits = n + 1;
@@ -475,7 +475,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
             Struct_140b21d20_bwRec* bwRec = (Struct_140b21d20_bwRec*)info->bwRec;
             if (bwRec) {
                 cnt = bwRec->count;
-                bw = (float*)bwRec->unk30;
+                bw = (float*)bwRec->boneWeights;
             }
             if (pass == 0) {
                 if (w > 1.1920929e-07f) {
@@ -483,12 +483,12 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
                     sumW = sumW + w;
                     if (n > 0)
                         hkbBlenderGeneratorUtils_accumulatePose(pose, sums, &bits, &cb, &anyPartial, n, childPose, w, bw, cnt);
-                    float rw = w * info->unk44;
+                    float rw = w * info->worldFromModelWeight;
                     __m128 b = _mm_shuffle_ps(_mm_set_ss(rw), _mm_set_ss(rw), 0);
-                    AccumXf((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk14), (__m128*)((char*)*child + ((Struct_140b21d20_child*)(*child))->unk14), b);
-                    if (((Struct_140b21d20_a3*)(*output))->unk04 > 1)
-                        AccumXf((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk24),
-                                (__m128*)((char*)*child + ((Struct_140b21d20_child*)(*child))->unk24), b);
+                    AccumXf((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->worldFromModelOffset), (__m128*)((char*)*child + ((Struct_140b21d20_child*)(*child))->worldFromModelOffset), b);
+                    if (((Struct_140b21d20_a3*)(*output))->trackCount > 1)
+                        AccumXf((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->extractedMotionOffset),
+                                (__m128*)((char*)*child + ((Struct_140b21d20_child*)(*child))->extractedMotionOffset), b);
                     sumRootW = sumRootW + rw;
                     Profile(str_Et);
                 }
@@ -510,12 +510,12 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
                 if (n)
                     hkbBlenderGeneratorUtils_subtractPose(pose, sums, &bits, &cb, &anyPartial, n, childPose, w, bw, cnt);
                 Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
-                __m128* r = (__m128*)((char*)o + o->unk14);
+                __m128* r = (__m128*)((char*)o + o->worldFromModelOffset);
                 r[0] = _mm_setzero_ps();
                 r[1] = _mm_load_ps(kIdentQ);
                 r[2] = _mm_load_ps(kOne);
                 o = (Struct_140b21d20_o*)*output;
-                __m128* m = (__m128*)((char*)o + o->unk24);
+                __m128* m = (__m128*)((char*)o + o->extractedMotionOffset);
                 m[0] = _mm_setzero_ps();
                 m[1] = _mm_load_ps(kIdentQ);
                 m[2] = _mm_load_ps(kOne);
@@ -572,10 +572,10 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
             else
                 w3 = thr - sumRootW;
             __m128 b = _mm_shuffle_ps(_mm_set_ss(w3), _mm_set_ss(w3), 0);
-            AccumXf((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk14), refRoot, b);
+            AccumXf((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->worldFromModelOffset), refRoot, b);
             Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
-            if (o->unk04 > 1) {
-                __m128* m = (__m128*)((char*)o + o->unk24);
+            if (o->trackCount > 1) {
+                __m128* m = (__m128*)((char*)o + o->extractedMotionOffset);
                 __m128 i1 = _mm_load_ps((const float*)hkQsTransformIdentity_rotation);
                 m[0] = _mm_add_ps(_mm_mul_ps(b, _mm_load_ps((const float*)hkQsTransformIdentity)), m[0]);
                 m[2] = _mm_add_ps(_mm_mul_ps(b, _mm_load_ps((const float*)hkQsTransformIdentity_scale)), m[2]);
@@ -591,13 +591,13 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
             __m128 sw = _mm_shuffle_ps(_mm_set_ss(sumRootW), _mm_set_ss(sumRootW), 0);
             __m128 inv = _mm_div_ps(_mm_load_ps(kOne), sw);
             inv = _mm_shuffle_ps(inv, inv, 0);
-            __m128* r = (__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk14);
+            __m128* r = (__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->worldFromModelOffset);
             r[0] = _mm_mul_ps(r[0], inv);
             r[2] = _mm_mul_ps(r[2], inv);
             r[1] = NormQ(r[1]);
             Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
-            if (o->unk04 > 1) {
-                __m128* m = (__m128*)((char*)o + o->unk24);
+            if (o->trackCount > 1) {
+                __m128* m = (__m128*)((char*)o + o->extractedMotionOffset);
                 __m128 inv2 = _mm_div_ps(_mm_load_ps(kOne), sw);
                 inv2 = _mm_shuffle_ps(inv2, inv2, 0);
                 m[0] = _mm_mul_ps(m[0], inv2);
@@ -607,7 +607,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
         }
         if (n > 0) {
             if (dense) {
-                hkQsTransform_NormalizeByWeights((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk34), sums, n);
+                hkQsTransform_NormalizeByWeights((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->poseOffset), sums, n);
             } else {
                 for (long long i = 0; i < n; ++i) {
                     if (BitSet(bits.data, i)) {

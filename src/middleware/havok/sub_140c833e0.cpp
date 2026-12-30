@@ -14,9 +14,9 @@ namespace {
 // Struct_140c833e0_mat: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c833e0_mat {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char rotationAxisY[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationAxisZ[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char translation[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c833e0_mat) == 0x38, "Struct_140c833e0_mat layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140c833e0_v48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c833e0_v48 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c833e0_v48) == 0x24, "Struct_140c833e0_v48 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140c833e0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c833e0_v14 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c833e0_v14) == 0x38, "Struct_140c833e0_v14 layout");
 }
@@ -43,9 +43,9 @@ namespace {
 // Struct_140c833e0_A: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c833e0_A {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char vertices[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c833e0_A) == 0x38, "Struct_140c833e0_A layout");
 }
@@ -53,10 +53,10 @@ static_assert(sizeof(Struct_140c833e0_A) == 0x38, "Struct_140c833e0_A layout");
 namespace {
 // Struct_140c833e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c833e0_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c833e0_cur) == 0x18, "Struct_140c833e0_cur layout");
 }
@@ -64,10 +64,10 @@ static_assert(sizeof(Struct_140c833e0_cur) == 0x18, "Struct_140c833e0_cur layout
 namespace {
 // Struct_140c833e0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c833e0_cur2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* name;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c833e0_cur2) == 0x18, "Struct_140c833e0_cur2 layout");
 }
@@ -96,9 +96,9 @@ namespace {
 // Struct_140c833e0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c833e0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c833e0_tls) == 0x20, "Struct_140c833e0_tls layout");
 }
@@ -107,9 +107,9 @@ namespace {
 // Struct_140c833e0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c833e0_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c833e0_tls2) == 0x20, "Struct_140c833e0_tls2 layout");
 }
@@ -139,23 +139,23 @@ struct Loc {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c833e0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, hkpClosestCdPointCollector* collector /* src: GUESS (medium) */) {
     Struct_140c833e0_tls* tls = (Struct_140c833e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c833e0_cur* cur = (Struct_140c833e0_cur*)tls->unk08;
-    if ((unsigned long long)cur < tls->unk18) {
-        cur->unk00 = "TtSphereTri";
+    Struct_140c833e0_cur* cur = (Struct_140c833e0_cur*)tls->current;
+    if ((unsigned long long)cur < tls->end) {
+        cur->name = "TtSphereTri";
         unsigned long long t = __rdtsc();
-        cur->unk08 = t;
-        tls->unk08 = (unsigned long long)&cur->unk10;
+        cur->timestamp = t;
+        tls->current = (unsigned long long)&cur->next;
     }
     Struct_140c833e0_A* A = (Struct_140c833e0_A*)bodyB->shape;
     __m128 cache[1];
-    hkpCollideTriangleUtil_setupClosestPointTriangleCache(&A->unk30, cache);
+    hkpCollideTriangleUtil_setupClosestPointTriangleCache(&A->vertices, cache);
     Struct_140c833e0_v14* motionA = (Struct_140c833e0_v14*)bodyA->motion;
     Loc loc;
     loc.v48 = (long long)bodyA->shape;
     Struct_140c833e0_mat* mat = (Struct_140c833e0_mat*)bodyB->motion;
-    __m128 m0 = *(__m128*)(mat), m1 = *(__m128*)mat->unk10, m2 = *(__m128*)mat->unk20, m3 = *(__m128*)mat->unk30;
+    __m128 m0 = *(__m128*)(mat), m1 = *(__m128*)mat->rotationAxisY, m2 = *(__m128*)mat->rotationAxisZ, m3 = *(__m128*)mat->translation;
     Out o;
-    __m128* src = (__m128*)&A->unk30;
+    __m128* src = (__m128*)&A->vertices;
     __m128* dst = &o.p0;
     for (int i = 2; i >= 0; --i) {
         __m128 x = src[i];
@@ -164,16 +164,16 @@ extern "C" void* sub_140c833e0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCd
             _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(x, x, 0xAA), m2), m3));
     }
     __m128 pts[2];
-    hkpCollideTriangleUtil_closestPointTriangle(&motionA->unk30, &o, cache, pts, &loc.v46);
-    float rA = A->unk20;
+    hkpCollideTriangleUtil_closestPointTriangle(&motionA->translation, &o, cache, pts, &loc.v46);
+    float rA = A->radius;
     float distOut = ((float*)&pts[1])[0];
-    float reach = rA + ((Struct_140c833e0_v48*)loc.v48)->unk20;
+    float reach = rA + ((Struct_140c833e0_v48*)loc.v48)->radius;
     if (distOut < reach + input->tolerance) {
         bool zero = input->weldClosestPoints == 0;
         float d = rA - distOut;
         loc.v45 = loc.v46;
         __m128 dv = _mm_set1_ps(d);
-        __m128 contactPt = _mm_add_ps(_mm_mul_ps(dv, pts[0]), *(__m128*)&motionA->unk30);
+        __m128 contactPt = _mm_add_ps(_mm_mul_ps(dv, pts[0]), *(__m128*)&motionA->translation);
         __m128 normal = pts[0];
         ((float*)&normal)[3] = distOut - reach;
         pts[1] = normal;
@@ -200,12 +200,12 @@ extern "C" void* sub_140c833e0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCd
         }
     }
     Struct_140c833e0_tls2* tls2 = (Struct_140c833e0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c833e0_cur2* cur2 = (Struct_140c833e0_cur2*)tls2->unk08;
-    if ((unsigned long long)cur2 < tls2->unk18) {
-        cur2->unk00 = str_Et;
+    Struct_140c833e0_cur2* cur2 = (Struct_140c833e0_cur2*)tls2->current;
+    if ((unsigned long long)cur2 < tls2->end) {
+        cur2->name = str_Et;
         unsigned long long t2 = __rdtsc();
-        cur2->unk08 = t2;
-        tls2->unk08 = (unsigned long long)&cur2->unk10;
+        cur2->timestamp = t2;
+        tls2->current = (unsigned long long)&cur2->next;
     }
     return tls2;
 }

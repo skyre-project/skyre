@@ -14,7 +14,7 @@ namespace {
 // Struct_140e199b0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e199b0_v24 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e199b0_v24) == 0xC, "Struct_140e199b0_v24 layout");
 }
@@ -23,13 +23,13 @@ namespace {
 // Struct_140e199b0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e199b0_v18 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* sourceFont;                        // 18  src: GUESS (medium)
     void* exportFont;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char resourceKey[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char unk40;                         // 40
     unsigned char _pad_41[0x7];
     void* unk48;                        // 48
@@ -43,11 +43,11 @@ namespace {
 // Struct_140e199b0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e199b0_v8 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* pprovider;                        // 10  src: GUESS (low)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned int unk20;                 // 20
+    unsigned char fontName[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int fontStyle;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140e199b0_v8) == 0x28, "Struct_140e199b0_v8 layout");
@@ -97,16 +97,16 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
     if (memory) {
         memory->unk00 = vtbl_1418ef390;
         _ReadWriteBarrier();
-        memory->unk08 = 1;
+        memory->refCount = 1;
         memory->unk00 = vtbl_141a3e5c0;
         memory->pprovider = 0;
-        GString_ctor_fc9d0(&memory->unk18);
+        GString_ctor_fc9d0(&memory->fontName);
 
         unsigned long long lowerString;
         void* nameString;
         unsigned long long* srcStr = (unsigned long long*)GString_ctor_fc860(&nameString, name);
         unsigned long long* sourceText = GString_ToLower(srcStr, &lowerString);
-        GString_assign_fd1f0((unsigned long long*)&keyData->unk18, sourceText);
+        GString_assign_fd1f0((unsigned long long*)&keyData->fontName, sourceText);
 
         GString__DataDesc* lowerDesc = (GString__DataDesc*)(lowerString & ~3ULL);
         if (_InterlockedExchangeAdd((volatile long*)(int*)&lowerDesc->RefCount, -1) == 1) {
@@ -119,7 +119,7 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
             ((GMemoryHeap*)h)->vtbl->Free((GMemoryHeap*)h, nameDesc);
         }
 
-        keyData->unk20 = fontFlags & 3;
+        keyData->fontStyle = fontFlags & 3;
         if (pprovider)
             RefCountImpl_AddRef((char*)pprovider);
         RefObj* old10 = (RefObj*)keyData->pprovider;
@@ -152,27 +152,27 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
             pres->unk10 = 0;
             pres->unk00 = vtbl_141a2b938;
             _ReadWriteBarrier();
-            pres->unk08 = 1;
+            pres->refCount = 1;
             pres->unk00 = vtbl_141a3e110;
-            pres->unk18 = 0;
+            pres->sourceFont = 0;
             pres->exportFont = 0;
             pres->unk28 = 0;
-            GFxResourceKey_ctor_06980((char*)&pres->unk30);
+            GFxResourceKey_ctor_06980((char*)&pres->resourceKey);
             RefCountImpl_AddRef(unk18);
-            RefObj* refObj = (RefObj*)pres->unk18;
+            RefObj* refObj = (RefObj*)pres->sourceFont;
             if (refObj)
                 RefCountImpl_Release(refObj);
-            pres->unk18 = unk18;
+            pres->sourceFont = unk18;
             Struct_140e199b0_v24* exportFont = (Struct_140e199b0_v24*)(*(char* (**)(char*))(*(char**)unk18 + 8))(unk18);
             if (exportFont)
-                ++exportFont->unk08;
+                ++exportFont->refCount;
             void* unk20 = pres->exportFont;
             if (unk20)
                 GRefCountNTSImpl_Release(unk20);
             pres->exportFont = exportFont;
             pres->unk40 = 0;
             pres->unk48 = 0;
-            GFxResourceKey_assign((void**)&pres->unk30, (void**)resourceKey);
+            GFxResourceKey_assign((void**)&pres->resourceKey, (void**)resourceKey);
             pres->unk50 = 0;
             GFxResourceLib_ResourceSlot_Resolve(outRec.ptr, (char*)pres);
         } else {

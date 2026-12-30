@@ -9,11 +9,11 @@ namespace {
 // Struct_140afbaa0_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afbaa0_a5 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* handle;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    unsigned char unk50;                // 50
+    float extrapolationTime;                        // 48  src: GUESS (medium)
+    float maxFollowSpeed;                        // 4C  src: GUESS (medium)
+    unsigned char useSmoothing;                // 50  src: GUESS (low)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_140afbaa0_a5) == 0x58, "Struct_140afbaa0_a5 layout");
@@ -23,16 +23,16 @@ namespace {
 // Struct_140afbaa0_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afbaa0_a6 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned short unk58;               // 58
+    unsigned char previousHandle[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long previousFrame;           // 40  src: GUESS (low)
+    unsigned long long previousRigidBody;           // 48  src: GUESS (low)
+    unsigned long long previousCharacter;           // 50  src: GUESS (low)
+    unsigned short previousBoneIndex;               // 58  src: GUESS (low)
     unsigned char _pad_5A[0x6];
-    float unk60;  // 60
+    float rotation;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x2C];
-    unsigned char unk90[0x54];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkE4;                // E4
+    unsigned char position[0x54];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isBlending;                // E4  src: GUESS (medium)
     unsigned char _pad_E5[0x3];
 };
 static_assert(sizeof(Struct_140afbaa0_a6) == 0xE8, "Struct_140afbaa0_a6 layout");
@@ -42,12 +42,12 @@ namespace {
 // Struct_140afbaa0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afbaa0_v8 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    unsigned short unk14;  // 14
+    unsigned short worldFromModelOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x1C];
     unsigned short boneCount;               // 32  src: GUESS (low)
-    unsigned short unk34;               // 34
+    unsigned short poseOffset;               // 34  src: GUESS (medium)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140afbaa0_v8) == 0x38, "Struct_140afbaa0_v8 layout");
@@ -90,21 +90,21 @@ extern "C" void sub_140afbaa0(
     __m128 qCurr;
     Transform64 localTransform;
 
-    Struct_140afbaa0* handle = (Struct_140afbaa0*)a5->unk30;
-    if (handle->unk18 != nullptr && a5->unk48 > 0.0f) {
-        hkbHandle_getExtrapolatedWorldFromHandle(handle, (char*)&localTransform, a5->unk48);
+    Struct_140afbaa0* handle = (Struct_140afbaa0*)a5->handle;
+    if (handle->unk18 != nullptr && a5->extrapolationTime > 0.0f) {
+        hkbHandle_getExtrapolatedWorldFromHandle(handle, (char*)&localTransform, a5->extrapolationTime);
     } else {
         int boneCount;
         char* poseBase;
         __m128* poseVecs;
         if ((uint64_t)handle->unk20 == *ctxKey) {
             Struct_140afbaa0_v8* poseData = (Struct_140afbaa0_v8*)*nodeSlot;
-            if (poseData->unk04 > 2)
+            if (poseData->trackCount > 2)
                 boneCount = (int16_t)poseData->boneCount;
             else
                 boneCount = 0;
-            poseBase = (char*)poseData + (int16_t)poseData->unk34;
-            poseVecs = (__m128*)((char*)poseData + (int16_t)poseData->unk14);
+            poseBase = (char*)poseData + (int16_t)poseData->poseOffset;
+            poseVecs = (__m128*)((char*)poseData + (int16_t)poseData->worldFromModelOffset);
         } else {
             boneCount = 0;
             poseBase = nullptr;
@@ -113,34 +113,34 @@ extern "C" void sub_140afbaa0(
         hkbHandle_getWorldFromHandleTransform((char*)handle, (char*)&localTransform, poseVecs, poseBase, boneCount);
     }
 
-    bool isZero = (a5->unk50 == 0);
+    bool isZero = (a5->useSmoothing == 0);
     qOut = kVec4_0_0_0_1_copy3;
     __m128 newTrans;
 
     if (isZero) {
         newTrans = localTransform.trans;
-        outState->unkE4 = 0;
-        Struct_140afbaa0* paramRef = (Struct_140afbaa0*)a5->unk30;
-        outState->unk40 = (uint64_t)paramRef->unk10;
-        outState->unk48 = (uint64_t)paramRef->unk18;
-        outState->unk50 = (uint64_t)paramRef->unk20;
-        outState->unk58 = paramRef->unk28;
+        outState->isBlending = 0;
+        Struct_140afbaa0* paramRef = (Struct_140afbaa0*)a5->handle;
+        outState->previousFrame = (uint64_t)paramRef->unk10;
+        outState->previousRigidBody = (uint64_t)paramRef->unk18;
+        outState->previousCharacter = (uint64_t)paramRef->unk20;
+        outState->previousBoneIndex = paramRef->unk28;
         hkQuaternion_set((unsigned*)&qOut, localTransform.rot);
     } else {
-        if (outState->unk48 == 0 && outState->unk50 == 0) {
-            Struct_140afbaa0* targetRef = (Struct_140afbaa0*)a5->unk30;
-            outState->unk40 = (uint64_t)targetRef->unk10;
-            outState->unk48 = (uint64_t)targetRef->unk18;
-            outState->unk50 = (uint64_t)targetRef->unk20;
-            outState->unk58 = targetRef->unk28;
+        if (outState->previousRigidBody == 0 && outState->previousCharacter == 0) {
+            Struct_140afbaa0* targetRef = (Struct_140afbaa0*)a5->handle;
+            outState->previousFrame = (uint64_t)targetRef->unk10;
+            outState->previousRigidBody = (uint64_t)targetRef->unk18;
+            outState->previousCharacter = (uint64_t)targetRef->unk20;
+            outState->previousBoneIndex = targetRef->unk28;
         }
-        if (hkbHandle_areHandlesSame((char*)&outState->unk30, a5->unk30) && outState->unkE4 == 0) {
+        if (hkbHandle_areHandlesSame((char*)&outState->previousHandle, a5->handle) && outState->isBlending == 0) {
             newTrans = localTransform.trans;
             hkQuaternion_set((unsigned*)&qOut, localTransform.rot);
         } else {
             newTrans = localTransform.trans;
-            __m128 diff = _mm_sub_ps(newTrans, *(__m128*)&outState->unk90);
-            float step = timeStep * a5->unk4C;
+            __m128 diff = _mm_sub_ps(newTrans, *(__m128*)&outState->position);
+            float step = timeStep * a5->maxFollowSpeed;
             __m128 sq = _mm_mul_ps(diff, diff);
             __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
             __m128 sumXYZ = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), sumXY);
@@ -171,25 +171,25 @@ extern "C" void sub_140afbaa0(
                 invDist = _mm_shuffle_ps(invDist, invDist, 0);
                 __m128 stepSplat = _mm_shuffle_ps(stepVec, stepVec, 0);
 
-                newTrans = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(invDist, diff), stepSplat), *(__m128*)&outState->unk90);
+                newTrans = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(invDist, diff), stepSplat), *(__m128*)&outState->position);
 
                 hkQuaternion_set((unsigned*)&qTarget, localTransform.rot);
-                hkQuaternion_set((unsigned*)&qCurr, &outState->unk60);
+                hkQuaternion_set((unsigned*)&qCurr, &outState->rotation);
                 hkQuaternion_setSlerp(&qOut, &qCurr, &qTarget, clampedStep / dist);
-                outState->unkE4 = 1;
+                outState->isBlending = 1;
             } else {
                 hkQuaternion_set((unsigned*)&qOut, localTransform.rot);
-                outState->unkE4 = 0;
+                outState->isBlending = 0;
             }
 
-            Struct_140afbaa0* srcRef = (Struct_140afbaa0*)a5->unk30;
-            outState->unk40 = (uint64_t)srcRef->unk10;
-            outState->unk48 = (uint64_t)srcRef->unk18;
-            outState->unk50 = (uint64_t)srcRef->unk20;
-            outState->unk58 = srcRef->unk28;
+            Struct_140afbaa0* srcRef = (Struct_140afbaa0*)a5->handle;
+            outState->previousFrame = (uint64_t)srcRef->unk10;
+            outState->previousRigidBody = (uint64_t)srcRef->unk18;
+            outState->previousCharacter = (uint64_t)srcRef->unk20;
+            outState->previousBoneIndex = srcRef->unk28;
         }
     }
 
-    *(__m128*)&outState->unk90 = newTrans;
-    hkRotation_set(&outState->unk60, (const float*)&qOut);
+    *(__m128*)&outState->position = newTrans;
+    hkRotation_set(&outState->rotation, (const float*)&qOut);
 }

@@ -20,7 +20,7 @@ namespace {
 struct Struct_14125e910_a1 {
     unsigned char _pad_0[0x88];
     unsigned char unk88[0x10];          // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
+    unsigned char contentVersion[0x18];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkB0[0x48];          // B0  src: SHAPE (embedded object: address only)
     unsigned long long unkF8;           // F8
     unsigned char _pad_100[0x4];
@@ -32,15 +32,15 @@ struct Struct_14125e910_a1 {
     unsigned char _pad_10F[0x29];
     unsigned char unk138[0x68];         // 138  src: SHAPE (embedded object: address only)
     unsigned char unk1A0[0x10];         // 1A0  src: SHAPE (embedded object: address only)
-    unsigned long long unk1B0;          // 1B0
-    unsigned int unk1B8;                // 1B8
+    unsigned long long accumulators;          // 1B0  src: GUESS (medium)
+    unsigned int accumulatorCapacity;                // 1B8  src: GUESS (medium)
     unsigned char _pad_1BC[0x4];
-    unsigned int unk1C0;  // 1C0
+    unsigned int accumulatorCount;  // 1C0  src: GUESS (medium)
     unsigned char _pad_1C4[0x64];
-    unsigned char unk228[0x8];          // 228  src: SHAPE (embedded object: address only)
-    unsigned int unk230;                // 230
+    unsigned char versions[0x8];          // 228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int versionCapacity;                // 230  src: GUESS (medium)
     unsigned char _pad_234[0x4];
-    unsigned int unk238;  // 238
+    unsigned int versionCount;  // 238  src: GUESS (medium)
     unsigned char _pad_23C[0x4];
 };
 static_assert(sizeof(Struct_14125e910_a1) == 0x240, "Struct_14125e910_a1 layout");
@@ -50,7 +50,7 @@ namespace {
 // Struct_14125e910_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125e910_v27 {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* name;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14125e910_v27) == 0xA0, "Struct_14125e910_v27 layout");
 }
@@ -59,9 +59,9 @@ namespace {
 // Struct_14125e910_v38: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14125e910_v38 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* versionText;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x38];
-    int unk78;  // 78
+    int versionNumber;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_14125e910_v38) == 0x80, "Struct_14125e910_v38 layout");
@@ -80,11 +80,11 @@ struct Struct_14125e910_v2 {
     unsigned char _pad_7C9[0x4F7F];
     unsigned long long unk5748;         // 5748
     unsigned char unk5750[0x5A8];       // 5750
-    unsigned long long unk5CF8;         // 5CF8
+    unsigned long long accumulators;         // 5CF8  src: GUESS (medium)
     unsigned long long unk5D00;         // 5D00
     unsigned char _pad_5D08[0x8];
-    unsigned long long unk5D10;         // 5D10
-    unsigned char unk5D18[0x1];         // 5D18 only its address is used: extent unknown
+    unsigned long long accumulatorCount;         // 5D10  src: GUESS (medium)
+    unsigned char inlineAccumulators[0x1];         // 5D18 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14125e910_v2) == 0x5D20, "Struct_14125e910_v2 layout");
 }
@@ -189,12 +189,12 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
     std_shared_ptr_assign_8eec0((void**)&curObject->unk1A0, (void**)sharedHandle);
     release_ref(newShared.ref);
 
-    int64_t unk5CF8 = sourceCopy->unk5CF8;
+    int64_t unk5CF8 = sourceCopy->accumulators;
     if (unk5CF8 == (int64_t)sourceCopy->unk5D00)
-        unk5CF8 = (int64_t)(&sourceCopy->unk5D18);
+        unk5CF8 = (int64_t)(&sourceCopy->inlineAccumulators);
 
     VecPair vecPair = {nullptr, nullptr, nullptr};
-    int64_t accumulatorsEnd = unk5CF8 + 0x5A8LL * (int64_t)sourceCopy->unk5D10;
+    int64_t accumulatorsEnd = unk5CF8 + 0x5A8LL * (int64_t)sourceCopy->accumulatorCount;
     SharedPair* i = vecPair.last;
 
     for (; unk5CF8 != accumulatorsEnd; unk5CF8 += 0x5A8) {
@@ -238,11 +238,11 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
         do {
             IAllocatorFunctor allocatorFunctor;
             allocatorFunctor.vtbl = vtbl_1417e16e8;
-            allocatorFunctor.target = &curObject->unk1B0;
-            unsigned newIndex = BSTArrayBase_AddUninitialized(&curObject->unk1C0, &allocatorFunctor, curObject->unk1B8, 0x10u);
+            allocatorFunctor.target = &curObject->accumulators;
+            unsigned newIndex = BSTArrayBase_AddUninitialized(&curObject->accumulatorCount, &allocatorFunctor, curObject->accumulatorCapacity, 0x10u);
             allocatorFunctor.vtbl = vtbl_1417e1408;
             if (newIndex != 0xFFFFFFFF) {
-                SharedPair* entry = (SharedPair*)((uintptr_t)curObject->unk1B0 + 0x10ULL * newIndex);
+                SharedPair* entry = (SharedPair*)((uintptr_t)curObject->accumulators + 0x10ULL * newIndex);
                 entry->ptr = nullptr;
                 entry->ref = nullptr;
                 volatile long* reference = reloadedFirst->ref;
@@ -291,12 +291,12 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
         const char** first = big.v64[category].first;
         const char** segmentEnd = first + 0x39 * (((intptr_t)big.v64[category].last - (intptr_t)first) / 0x1C8LL);
         if (first != segmentEnd) {
-            SharedPair** unk228 = (SharedPair**)&curObject->unk228;
+            SharedPair** unk228 = (SharedPair**)&curObject->versions;
             do {
                 const char* nameKey = *first;
                 if (first[2] == nameKey)
                     nameKey = (const char*)(first + 4);
-                uint32_t unk238 = curObject->unk238;
+                uint32_t unk238 = curObject->versionCount;
                 SharedPair* cursor = unk238 ? *unk228 : nullptr;
                 SharedPair found;
                 volatile long* reference;
@@ -309,7 +309,7 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
                         goto LABEL_57;
                     }
                     Struct_14125e910_v27* ptr = (Struct_14125e910_v27*)cursor->ptr;
-                    const char* unk98 = (const char*)ptr->unk98;
+                    const char* unk98 = (const char*)ptr->name;
                     const char* cmp = unk98 ? unk98 : str_Empty_19;
                     if (cmp == nameKey) {
                         reference = cursor->ref;
@@ -344,7 +344,7 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
                     IAllocatorFunctor allocatorFunctor;
                     allocatorFunctor.vtbl = vtbl_1417e16e8;
                     allocatorFunctor.target = unk228;
-                    unsigned pairIndex = BSTArrayBase_AddUninitialized(&curObject->unk238, &allocatorFunctor, curObject->unk230, 0x10u);
+                    unsigned pairIndex = BSTArrayBase_AddUninitialized(&curObject->versionCount, &allocatorFunctor, curObject->versionCapacity, 0x10u);
                     allocatorFunctor.vtbl = vtbl_1417e1408;
                     if (pairIndex != 0xFFFFFFFF) {
                         SharedPair* entry = *unk228 + pairIndex;
@@ -358,11 +358,11 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
                 }
                 Struct_14125e910_v38* entryRecord = (Struct_14125e910_v38*)found.ptr;
                 sub_141298320(entryRecord, &categoryFlag);
-                if (!sub_140ce8220((char*)&curObject->unk98)) {
-                    const char* unk38 = (const char*)entryRecord->unk38;
+                if (!sub_140ce8220((char*)&curObject->contentVersion)) {
+                    const char* unk38 = (const char*)entryRecord->versionText;
                     if (!unk38)
                         unk38 = str_Empty_19;
-                    SetContentVersion((unsigned int*)&curObject->unk98, entryRecord->unk78, unk38, 0);
+                    SetContentVersion((unsigned int*)&curObject->contentVersion, entryRecord->versionNumber, unk38, 0);
                 }
                 release_ref(found.ref);
                 first += 0x39;
@@ -381,5 +381,5 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
     std_vector_dtor_73e60(big.v62);
     bnet_AccountRecord_dtor(big.v61);
     bnet_Mods_ContentBase_dtor(big.v56);
-    GetDownloadInfo_920f0(source, &curObject->unk88, (int*)&curObject->unk98, &curObject->unkB0, (void**)&curObject->unk138);
+    GetDownloadInfo_920f0(source, &curObject->unk88, (int*)&curObject->contentVersion, &curObject->unkB0, (void**)&curObject->unk138);
 }

@@ -33,7 +33,7 @@ namespace {
 // Struct_140cc1d30_c1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc1d30_c1 {
     unsigned char _pad_0[0x2C];
-    float unk2C;  // 2C
+    float distance;  // 2C  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_140cc1d30_v18: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140cc1d30_v18 {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float fraction;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_140cc1d30_unk78: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc1d30_unk78 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int maxIterations;  // 04  src: GUESS (medium)
 };
 }
 
@@ -57,9 +57,9 @@ namespace {
 // Struct_140cc1d30_c2: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140cc1d30_c2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int earlyOutDistance;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x20];
-    int unk2C;  // 2C
+    int distance;  // 2C  src: GUESS (low)
 };
 }
 
@@ -67,16 +67,16 @@ namespace {
 // Struct_140cc1d30_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc1d30_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    float unk70;                        // 70
-    float unk74;                        // 74
-    void* unk78;                        // 78
+    unsigned char castPath[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float minApproach;                        // 70  src: GUESS (low)
+    float extraTolerance;                        // 74  src: GUESS (low)
+    void* castConfig;                        // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc1d30_a3) == 0x80, "Struct_140cc1d30_a3 layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140cc1d30_motion: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc1d30_motion {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc1d30_motion) == 0x38, "Struct_140cc1d30_motion layout");
 }
@@ -148,22 +148,22 @@ extern "C" void sub_140cc1d30(void* self, hkpCdBody* cdBody /* src: GUESS (low) 
     Wrap wrap;  // rbp-0x70
     Event ev;
     q[0] = *(__m128*)castQuery;
-    q[1] = *(__m128*)&castQuery->unk10;
+    q[1] = *(__m128*)&castQuery->tolerance;
     q[2] = *(__m128*)castQuery->unk20;
     q[3] = *(__m128*)castQuery->unk30;
     q[4] = *(__m128*)castQuery->unk40;
     q[5] = *(__m128*)castQuery->unk50;
-    *(float*)&q[1] = *(float*)&q[1] + castQuery->unk74;
+    *(float*)&q[1] = *(float*)&q[1] + castQuery->extraTolerance;
     initColl(&c1);
     ((Struct_140cc1d30_q*)(&q[0]))->unk0C = 1;
     query(self, cdBody, shapeKey, q, &c1);
     if (c1.hit == 0) return;
 
-    float w = ((Struct_140cc1d30_c1*)(&c1))->unk2C;
+    float w = ((Struct_140cc1d30_c1*)(&c1))->distance;
     __m128 contactPos = c1.pos;
     alignas(16) __m128 contactNormal = c1.normal;
-    ((Struct_140cc1d30_v18*)(&contactNormal))->unk0C = w;
-    if (w < castQuery->unk10 && eventSink) {
+    ((Struct_140cc1d30_v18*)(&contactNormal))->fraction = w;
+    if (w < castQuery->tolerance && eventSink) {
         ev.a = contactPos;
         ev.b = contactNormal;
         ev.o1 = cdBody;
@@ -171,17 +171,17 @@ extern "C" void sub_140cc1d30(void* self, hkpCdBody* cdBody /* src: GUESS (low) 
         ev.c = contactNormal;
         fire(eventSink, &ev);
     }
-    float dot = sum3(_mm_mul_ps(*(__m128*)castQuery->unk60, contactNormal));
+    float dot = sum3(_mm_mul_ps(*(__m128*)castQuery->castPath, contactNormal));
     float sepDepth = w + dot;
     if (sepDepth > 0.0f) return;
-    if (dot + castQuery->unk70 >= 0.0f) return;
-    if (!(w > *(float*)castQuery->unk78)) {
+    if (dot + castQuery->minApproach >= 0.0f) return;
+    if (!(w > *(float*)castQuery->castConfig)) {
         if (w > 0.0f) {
             float t0 = w / (w - sepDepth);
             if (t0 > pointSink->earlyOutDistance) return;
-            ((Struct_140cc1d30_v18*)(&contactNormal))->unk0C = t0;
+            ((Struct_140cc1d30_v18*)(&contactNormal))->fraction = t0;
         } else {
-            *(int*)&((Struct_140cc1d30_v18*)(&contactNormal))->unk0C = 0;
+            *(int*)&((Struct_140cc1d30_v18*)(&contactNormal))->fraction = 0;
         }
         ev.a = contactPos;
         ev.b = contactNormal;
@@ -194,34 +194,34 @@ extern "C" void sub_140cc1d30(void* self, hkpCdBody* cdBody /* src: GUESS (low) 
 
     initColl(&c2);
     float tcur = w / (w - sepDepth);
-    ((Struct_140cc1d30_v18*)(&contactNormal))->unk0C = tcur;
+    ((Struct_140cc1d30_v18*)(&contactNormal))->fraction = tcur;
     sub_140cc24f0(movedMotion, cdBody->motion);
     wrap.obj = movedMotion;
     wrap.base = (char*)cdBody->shape;
     wrap.owner = cdBody;
     wrap.idx = 0xffffffff;
-    int edi = ((Struct_140cc1d30_unk78*)castQuery->unk78)->unk04 - 1;
+    int edi = ((Struct_140cc1d30_unk78*)castQuery->castConfig)->maxIterations - 1;
     if (edi >= 0) {
         for (;;) {
-            __m128 base = *(__m128*)((Struct_140cc1d30_motion*)cdBody->motion)->unk30;
-            __m128 step = _mm_mul_ps(_mm_shuffle_ps(contactNormal, contactNormal, 0xff), *(__m128*)castQuery->unk60);
+            __m128 base = *(__m128*)((Struct_140cc1d30_motion*)cdBody->motion)->translation;
+            __m128 step = _mm_mul_ps(_mm_shuffle_ps(contactNormal, contactNormal, 0xff), *(__m128*)castQuery->castPath);
             c2.hit = 0;
-            ((Struct_140cc1d30_c2*)(&c2))->unk2C = 0x7f7fffee;
-            ((Struct_140cc1d30_c2*)(&c2))->unk08 = 0x7f7fffee;
-            *(__m128*)((Struct_140cc1d30_motion*)movedMotion)->unk30 = _mm_add_ps(step, base);
+            ((Struct_140cc1d30_c2*)(&c2))->distance = 0x7f7fffee;
+            ((Struct_140cc1d30_c2*)(&c2))->earlyOutDistance = 0x7f7fffee;
+            *(__m128*)((Struct_140cc1d30_motion*)movedMotion)->translation = _mm_add_ps(step, base);
             query(self, &wrap, shapeKey, q, &c2);
             __m128 nrm = c2.normal;
-            float d = sum3(_mm_mul_ps(*(__m128*)castQuery->unk60, nrm));
+            float d = sum3(_mm_mul_ps(*(__m128*)castQuery->castPath, nrm));
             if (d >= 0.0f) return;
-            float w2 = *(float*)&((Struct_140cc1d30_c2*)(&c2))->unk2C;
+            float w2 = *(float*)&((Struct_140cc1d30_c2*)(&c2))->distance;
             float ndv = -d;
             if ((tcur * ndv) + w2 > ndv) return;
             tcur = (w2 / ndv) + tcur;
             if (tcur > pointSink->earlyOutDistance) return;
             contactPos = c2.pos;
             contactNormal = nrm;
-            ((Struct_140cc1d30_v18*)(&contactNormal))->unk0C = tcur;
-            if (!(w2 > *(float*)castQuery->unk78))
+            ((Struct_140cc1d30_v18*)(&contactNormal))->fraction = tcur;
+            if (!(w2 > *(float*)castQuery->castConfig))
                 break;
             if (--edi < 0)
                 break;

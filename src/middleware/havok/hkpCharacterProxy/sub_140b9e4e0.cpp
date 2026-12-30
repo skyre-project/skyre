@@ -30,7 +30,7 @@ struct Struct_140b9e4e0_ret {
     unsigned char _pad_10[0x8];
     char* unk18;  // 18
     unsigned char _pad_20[0x38];
-    void* unk58;  // 58
+    void* heapAllocator;  // 58  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ struct Struct_Profile_cur_2 {
 namespace {
 // Struct_140b9e4e0_manifold_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b9e4e0_manifold_data_el {
-    unsigned char unk00[0x40];  // 00
+    unsigned char contact[0x40];  // 00  src: GUESS (medium)
 };
 }
 
@@ -55,10 +55,10 @@ namespace {
 // Struct_140b9e4e0_phantom: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9e4e0_phantom {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x10];          // F0  src: SHAPE (embedded object: address only)
-    unsigned char unk100[0x10];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x10];         // 110  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char basisX[0x10];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char basisY[0x10];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char basisZ[0x10];         // 110  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char position[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9e4e0_phantom) == 0x128, "Struct_140b9e4e0_phantom layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140b9e4e0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9e4e0_unk18 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long body;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b9e4e0_unk18) == 0x28, "Struct_140b9e4e0_unk18 layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140b9e4e0_sub_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9e4e0_sub_2 {
     unsigned char _pad_0[0x5];
-    unsigned char unk05;  // 05
+    unsigned char ownerOffset;  // 05  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b9e4e0_sub_2) == 0x6, "Struct_140b9e4e0_sub_2 layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140b9e4e0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9e4e0_data {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float distance;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9e4e0_data) == 0x20, "Struct_140b9e4e0_data layout");
 }
@@ -94,7 +94,7 @@ namespace {
 // Struct_140b9e4e0_ph: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9e4e0_ph {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9e4e0_ph) == 0x18, "Struct_140b9e4e0_ph layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_140b9e4e0_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9e4e0_a4 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9e4e0_a4) == 0x38, "Struct_140b9e4e0_a4 layout");
 }
@@ -111,11 +111,11 @@ static_assert(sizeof(Struct_140b9e4e0_a4) == 0x38, "Struct_140b9e4e0_a4 layout")
 namespace {
 // Struct_140b9e4e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b9e4e0_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    char* sectionName;                        // 10  src: GUESS (medium)
+    unsigned char nextRecord[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b9e4e0_cur) == 0x20, "Struct_140b9e4e0_cur layout");
 }
@@ -127,7 +127,7 @@ struct Struct_140b9e4e0_sub {
     unsigned short unk04;               // 04
     unsigned char unk06;                // 06
     unsigned char _pad_7[0x1];
-    unsigned int unk08;  // 08
+    unsigned int collisionFilterInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9e4e0_sub) == 0xC, "Struct_140b9e4e0_sub layout");
 }
@@ -136,11 +136,11 @@ namespace {
 // Struct_140b9e4e0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b9e4e0_dst {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char normal[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;           // 30
+    unsigned long long body;           // 30  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
 };
@@ -151,12 +151,12 @@ namespace {
 // Struct_140b9e4e0_first: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b9e4e0_first {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0xC];           // 10  src: SHAPE (embedded object: address only)
-    float unk1C;                        // 1C
+    unsigned char normal[0xC];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float distance;                        // 1C  src: GUESS (medium)
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;           // 30
+    unsigned long long body;           // 30  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
 };
@@ -166,17 +166,17 @@ static_assert(sizeof(Struct_140b9e4e0_first) == 0x40, "Struct_140b9e4e0_first la
 namespace {
 // Struct_140b9e4e0_mem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b9e4e0_mem {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long shape;           // 00  src: GUESS (medium)
+    unsigned int shapeKey;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    void* motion;                        // 10  src: GUESS (medium)
+    unsigned long long parent;           // 18  src: GUESS (low)
     unsigned char unk20;                // 20
     unsigned char unk21;                // 21
     unsigned short unk22;               // 22
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
-    unsigned int unk2C;                 // 2C
-    unsigned char unk30[0x38];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char broadPhaseHandle[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int collisionFilterInfo;                 // 2C  src: GUESS (medium)
+    unsigned char boundingVolumeData[0x38];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk68;                 // 68
     unsigned char _pad_6C[0x4];
 };
@@ -187,9 +187,9 @@ namespace {
 // Struct_140b9e4e0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b9e4e0_s {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9e4e0_s) == 0x20, "Struct_140b9e4e0_s layout");
 }
@@ -337,12 +337,12 @@ __forceinline void InitScratch(ScratchArr* a, int n, int elemShiftOrMul, bool mu
 extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */, hkStepInfo* stepInfo /* src: GUESS (medium) */, clib::hkVector4f* supportVec /* src: GUESS (medium) */, Struct_140b9e4e0* moveOut /* src: GUESS (medium) */, hkpAllCdPointCollector* hitsOut /* src: GUESS (medium) */, hkpAllCdPointCollector* collector /* src: GUESS (medium) */) {
     {
         Struct_140b9e4e0_s* s = (Struct_140b9e4e0_s*)Tls(hkMonitorStream_m_instance);
-        Struct_140b9e4e0_cur* cur = (Struct_140b9e4e0_cur*)s->unk08;
-        if ((char*)cur < (char*)s->unk18) {
-            cur->unk00 = "LtupdateCharacter";
-            cur->unk10 = "StCast";
-            cur->unk08 = __rdtsc();
-            s->unk08 = &cur->unk18;
+        Struct_140b9e4e0_cur* cur = (Struct_140b9e4e0_cur*)s->writeCursor;
+        if ((char*)cur < (char*)s->bufferEnd) {
+            cur->timerName = "LtupdateCharacter";
+            cur->sectionName = "StCast";
+            cur->timestamp = __rdtsc();
+            s->writeCursor = &cur->nextRecord;
         }
     }
 
@@ -355,36 +355,36 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */
     castIn.startPointTolerance = *(float*)kFloat_0p01_copy3;
 
     __m128 transform[4];
-    transform[0] = *(__m128*)phantom->unkF0;
-    transform[1] = *(__m128*)phantom->unk100;
-    transform[2] = *(__m128*)phantom->unk110;
-    transform[3] = *(__m128*)phantom->unk120;
+    transform[0] = *(__m128*)phantom->basisX;
+    transform[1] = *(__m128*)phantom->basisY;
+    transform[2] = *(__m128*)phantom->basisZ;
+    transform[3] = *(__m128*)phantom->position;
 
     if (hasOut) {
-        ((Struct_140b9e4e0_unk18*)moveOut->unk18)->unk20 = 0;
-        hkMemoryAllocator* router = *(hkMemoryAllocator**)&((Struct_140b9e4e0_ret*)(Tls(hkMemoryRouter_s_memoryRouter)))->unk58;
+        ((Struct_140b9e4e0_unk18*)moveOut->unk18)->body = 0;
+        hkMemoryAllocator* router = *(hkMemoryAllocator**)&((Struct_140b9e4e0_ret*)(Tls(hkMemoryRouter_s_memoryRouter)))->heapAllocator;
         Struct_140b9e4e0_mem* mem = (Struct_140b9e4e0_mem*)router->blockAlloc(0x70);
         linInput = mem;
         if (mem) {
-            Struct_140b9e4e0_sub* sub = (Struct_140b9e4e0_sub*)&mem->unk24;
-            mem->unk00 = *(uint64_t*)&proxy->shapePhantom->collidable.shape;
-            mem->unk10 = &transform[0];
-            mem->unk18 = 0;
-            mem->unk08 = 0xFFFFFFFFu;
+            Struct_140b9e4e0_sub* sub = (Struct_140b9e4e0_sub*)&mem->broadPhaseHandle;
+            mem->shape = *(uint64_t*)&proxy->shapePhantom->collidable.shape;
+            mem->motion = &transform[0];
+            mem->parent = 0;
+            mem->shapeKey = 0xFFFFFFFFu;
             mem->unk20 = 0;
             sub->unk00 = 0;
             sub->unk04 = 0x7F00;
-            sub->unk08 = 0;
+            sub->collisionFilterInfo = 0;
             sub->unk06 = 0xFF;
-            hkpCollidable_BoundingVolumeData_ctor(&mem->unk30);
+            hkpCollidable_BoundingVolumeData_ctor(&mem->boundingVolumeData);
             mem->unk68 = 0xBF800000u;
-            ((Struct_140b9e4e0_sub_2*)sub)->unk05 = (uint8_t)(uintptr_t)mem - (uint8_t)(uintptr_t)sub;
+            ((Struct_140b9e4e0_sub_2*)sub)->ownerOffset = (uint8_t)(uintptr_t)mem - (uint8_t)(uintptr_t)sub;
             mem->unk21 = 8;
             mem->unk22 = 0;
         } else {
             linInput = nullptr;
         }
-        linInput->unk2C = proxy->shapePhantom->collidable.broadPhaseHandle.collisionFilterInfo;  // retail: no null check
+        linInput->collisionFilterInfo = proxy->shapePhantom->collidable.broadPhaseHandle.collisionFilterInfo;  // retail: no null check
     }
 
     TrigArr trig;
@@ -450,7 +450,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */
             Profile("StUpdateManifold");
             proxy->UpdateManifold(collector, hitsOut, &proxy->manifold, &proxy->bodies, &proxy->phantoms, hasOut);
             if (hitsOut->hits.size > 0)
-                hkpCharacterProxy_updateNearTriggerVolumes(proxy, &arrB, &arrA, &trig, ((Struct_140b9e4e0_data*)hitsOut->hits.data)->unk1C);
+                hkpCharacterProxy_updateNearTriggerVolumes(proxy, &arrB, &arrA, &trig, ((Struct_140b9e4e0_data*)hitsOut->hits.data)->distance);
             LifoFree(arrA.origData, arrA.initCap << 6);
             HeapFree(hkContainerHeapAllocator_s_alloc, arrA.data, arrA.capAndFlags, 6);
             LifoFree(arrB.origData, arrB.initCap * 8);
@@ -535,7 +535,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */
                 hitsOut->reset();
                 Struct_140b9e4e0_ph* ph = (Struct_140b9e4e0_ph*)*(char**)&proxy->shapePhantom;
                 if (hasOut)
-                    hkpWorld_LinearCast(ph->unk10, linInput, &castIn, hitsOut, nullptr);
+                    hkpWorld_LinearCast(ph->world, linInput, &castIn, hitsOut, nullptr);
                 else
                     (*(void(__fastcall**)(char*, __m128*, CastInput*, char*, void*))(*(char**)ph + 0x78))(
                         (char*)ph, &transform[3], &castIn, (char*)hitsOut, nullptr);
@@ -567,17 +567,17 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */
                             Struct_140b9e4e0_dst* dst = (Struct_140b9e4e0_dst*)&((Struct_140b9e4e0_manifold_data_el*)proxy->manifold.data)[(intptr_t)proxy->manifold.size];
                             if (dst) {
                                 *(__m128*)dst = *(__m128*)first;
-                                (*(__m128*)&dst->unk10) = *(__m128*)&first->unk10;
+                                (*(__m128*)&dst->normal) = *(__m128*)&first->normal;
                                 dst->unk20 = first->unk20;
                                 dst->unk28 = first->unk28;
-                                dst->unk30 = first->unk30;
+                                dst->body = first->body;
                                 dst->unk38 = first->unk38;
                             }
                             ++proxy->manifold.size;
                             hkpCharacterProxy_fireContactAdded(proxy, first);
                             if (!*(uint8_t*)&proxy->refreshManifoldInCheckSupport && !hasOut)
-                                hkpCharacterProxy_addEntityOrPhantom(proxy, first->unk30, &proxy->bodies, &proxy->phantoms);
-                            hkpCharacterProxy_updateNearTriggerVolumes(proxy, &arrA, &arrB, &trig, first->unk1C);
+                                hkpCharacterProxy_addEntityOrPhantom(proxy, first->body, &proxy->bodies, &proxy->phantoms);
+                            hkpCharacterProxy_updateNearTriggerVolumes(proxy, &arrA, &arrB, &trig, first->distance);
                             hit = first;
                             break;
                         }
@@ -629,10 +629,10 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */
 
     if (hasOut) {
         if (linInput) {
-            hkMemoryAllocator* router = *(hkMemoryAllocator**)&((Struct_140b9e4e0_ret*)(Tls(hkMemoryRouter_s_memoryRouter)))->unk58;
+            hkMemoryAllocator* router = *(hkMemoryAllocator**)&((Struct_140b9e4e0_ret*)(Tls(hkMemoryRouter_s_memoryRouter)))->heapAllocator;
             router->blockFree(linInput, 0x70);
         }
-        *(__m128*)((Struct_140b9e4e0_a4*)moveOut)->unk30 = transform[3];
+        *(__m128*)((Struct_140b9e4e0_a4*)moveOut)->position = transform[3];
     } else {
         hkpShapePhantom_SetPosition(proxy->shapePhantom, &transform[3], castIn.maxExtraPenetration);
         proxy->processTriggerVolumes((uintptr_t*)trig.data, 0x10);

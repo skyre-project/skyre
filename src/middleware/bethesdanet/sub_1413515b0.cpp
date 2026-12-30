@@ -10,7 +10,7 @@ namespace {
 // Struct_1413515b0_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413515b0_v9_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char answerDeleter[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413515b0_v9_2) == 0x90, "Struct_1413515b0_v9_2 layout");
 }
@@ -36,20 +36,20 @@ static_assert(sizeof(Struct_1413515b0_a1) == 0x23030, "Struct_1413515b0_a1 layou
 namespace {
 // Struct_1413515b0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413515b0_v8 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long firstBegin;           // 00  src: GUESS (low)
+    unsigned long long firstEnd;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned char unk20;                // 20
     unsigned char unk21[0x27];          // 21  src: SHAPE (embedded object: address only)
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
+    unsigned long long secondBegin;           // 48  src: GUESS (low)
+    unsigned long long secondEnd;           // 50  src: GUESS (low)
     unsigned long long unk58;           // 58
     unsigned long long unk60;           // 60
     unsigned char unk68;                // 68
     unsigned char _pad_69[0xFF];
-    unsigned long long unk168;          // 168
-    unsigned long long unk170;          // 170
+    unsigned long long thirdBegin;          // 168  src: GUESS (low)
+    unsigned long long thirdEnd;          // 170  src: GUESS (low)
     unsigned long long unk178;          // 178
     unsigned long long unk180;          // 180
     unsigned char unk188;               // 188
@@ -70,7 +70,7 @@ struct Struct_1413515b0_v9 {
     unsigned char _pad_0[0x80];
     void* answer;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x440];
-    unsigned char unk4C8;  // 4C8
+    unsigned char hasAnswer;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_1413515b0_v9) == 0x4D0, "Struct_1413515b0_v9 layout");
@@ -145,29 +145,29 @@ extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (mediu
             Struct_1413515b0_v8* answer = (Struct_1413515b0_v8*)g_bnet_ModDetails_dtor_pItem(0x1C8);
             memset(&answer->unk21, 0, 0x1A7);
             _ReadWriteBarrier();
-            answer->unk00 = 0;
-            answer->unk08 = 0;
+            answer->firstBegin = 0;
+            answer->firstEnd = 0;
             answer->unk10 = 0;
             answer->unk18 = 0;
             answer->unk20 = 0;
             _ReadWriteBarrier();
-            answer->unk08 = answer->unk00;
+            answer->firstEnd = answer->firstBegin;
 
-            answer->unk48 = 0;
-            answer->unk50 = 0;
+            answer->secondBegin = 0;
+            answer->secondEnd = 0;
             answer->unk58 = 0;
             answer->unk60 = 0;
             answer->unk68 = 0;
             _ReadWriteBarrier();
-            answer->unk50 = answer->unk48;
+            answer->secondEnd = answer->secondBegin;
 
-            answer->unk168 = 0;
-            answer->unk170 = 0;
+            answer->thirdBegin = 0;
+            answer->thirdEnd = 0;
             answer->unk178 = 0;
             answer->unk180 = 0;
             answer->unk188 = 0;
             _ReadWriteBarrier();
-            answer->unk170 = answer->unk168;
+            answer->thirdEnd = answer->thirdBegin;
 
             answer->unk1A8 = 0;
             answer->unk1B0 = 0;
@@ -185,8 +185,8 @@ extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (mediu
                 uptr.deleter = nullptr;
             } else {
                 Struct_1413515b0_v9* targetState = (Struct_1413515b0_v9*)client->unk23028;
-                void* (*oldDel)(void*) = *(void* (**)(void*))((Struct_1413515b0_v9_2*)targetState)->unk88;
-                *(void* (**)(void*))((Struct_1413515b0_v9_2*)targetState)->unk88 = DeleteReleaseNotes;
+                void* (*oldDel)(void*) = *(void* (**)(void*))((Struct_1413515b0_v9_2*)targetState)->answerDeleter;
+                *(void* (**)(void*))((Struct_1413515b0_v9_2*)targetState)->answerDeleter = DeleteReleaseNotes;
                 uptr.deleter = oldDel;
                 void* oldPtr = targetState->answer;
                 targetState->answer = answer;
@@ -195,7 +195,7 @@ extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (mediu
                     oldDel(oldPtr);
                 }
                 uptr.ptr = nullptr;
-                targetState->unk4C8 = 1;
+                targetState->hasAnswer = 1;
                 ((Struct_1413515b0_unk23028*)client->unk23028)->unk90 = 0;
                 void* resultObject = client->unk23028;
                 client->unk23028 = nullptr;

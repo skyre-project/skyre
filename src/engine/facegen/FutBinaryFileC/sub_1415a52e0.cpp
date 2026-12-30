@@ -9,8 +9,8 @@ namespace {
 // Struct_1415a52e0_inner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415a52e0_inner_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char nextStatRecord[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char nextMorphRecord[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415a52e0_inner_2) == 0x40, "Struct_1415a52e0_inner_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1415a52e0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a52e0_out {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char statRecords[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1415a52e0_out) == 0x38, "Struct_1415a52e0_out layout");
@@ -29,7 +29,7 @@ namespace {
 // Struct_1415a52e0_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415a52e0_inner {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415a52e0_inner) == 0x14, "Struct_1415a52e0_inner layout");
 }
@@ -40,12 +40,12 @@ struct Struct_1415a52e0_e {
     unsigned char _pad_0[0x10];
     unsigned int running;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* samples;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    float unk28;                        // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
+    float scale;                        // 28  src: GUESS (low)
+    unsigned int triCount;                 // 2C  src: GUESS (medium)
+    unsigned int vertexLimit;                 // 30  src: GUESS (medium)
+    unsigned int byteCount;                 // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415a52e0_e) == 0x38, "Struct_1415a52e0_e layout");
 }
@@ -199,7 +199,7 @@ extern "C" bool sub_1415a52e0(FutBinaryFileC* stream /* src: GUESS (medium) */, 
 c_done:
 
     HeapArr* arr0 = (HeapArr*)out;          // 0x38-byte morph records  // src: GUESS (medium)
-    HeapArr* arr1 = (HeapArr*)&out->unk18;  // 0x30-byte stat records   // src: GUESS (medium)
+    HeapArr* arr1 = (HeapArr*)&out->statRecords;  // 0x30-byte stat records   // src: GUESS (medium)
     HeapArr* arr2 = (HeapArr*)&out->unk30;  // 12-byte records          // src: GUESS (medium)
 
     // resize arr0 to hdr[7]
@@ -212,13 +212,13 @@ c_done:
                 for (unsigned long long k = arr0->size; k; --k) {
                     if (*(void**)inner) {
                         BSTArrayHeapAllocator_Deallocate(inner);
-                        inner->unk10 = 0;
+                        inner->count = 0;
                     }
-                    BSTArrayBase_dtor_e0ca0(&inner->unk10);
+                    BSTArrayBase_dtor_e0ca0(&inner->count);
                     BSTArrayHeapAllocator_dtor(inner);
                     BSFixedString_Release(e);
                     ++e;
-                    inner = (Struct_1415a52e0_inner*)((Struct_1415a52e0_inner_2*)inner)->unk38;
+                    inner = (Struct_1415a52e0_inner*)((Struct_1415a52e0_inner_2*)inner)->nextMorphRecord;
                 }
             }
             arr0->size = n;
@@ -246,17 +246,17 @@ c_done:
         if (n == 0) {
             Struct_1415a52e0_e* e = (Struct_1415a52e0_e*)arr1->data;  // src: GUESS (medium)
             if (e && arr1->size) {
-                Struct_1415a52e0_inner* inner = (Struct_1415a52e0_inner*)(&e->unk18);  // src: GUESS (medium)
+                Struct_1415a52e0_inner* inner = (Struct_1415a52e0_inner*)(&e->samples);  // src: GUESS (medium)
                 for (unsigned long long k = arr1->size; k; --k) {
                     if (*(void**)inner) {
                         BSTArrayHeapAllocator_Deallocate(inner);
-                        inner->unk10 = 0;
+                        inner->count = 0;
                     }
-                    BSTArrayBase_dtor_e0ca0(&inner->unk10);
+                    BSTArrayBase_dtor_e0ca0(&inner->count);
                     BSTArrayHeapAllocator_dtor(inner);
                     BSFixedString_Release(e);
-                    e = (Struct_1415a52e0_e*)&e->unk30;
-                    inner = (Struct_1415a52e0_inner*)((Struct_1415a52e0_inner_2*)inner)->unk30;
+                    e = (Struct_1415a52e0_e*)&e->vertexLimit;
+                    inner = (Struct_1415a52e0_inner*)((Struct_1415a52e0_inner_2*)inner)->nextStatRecord;
                 }
             }
             arr1->size = n;
@@ -395,7 +395,7 @@ c_done:
         char* base = arr0->size ? arr0->data : 0;  // src: GUESS (medium)
         for (unsigned j = 0; j < hdr[7]; ++j) {  // src: GUESS (high) morph index
             char* e = base + (unsigned long long)j * 0x38;  // src: GUESS (medium)
-            ((Struct_1415a52e0_e*)e)->unk30 = lim;
+            ((Struct_1415a52e0_e*)e)->vertexLimit = lim;
             unsigned len;  // src: GUESS (medium) name length
             if (!RD(&len, 4, 1))
                 goto fail7;
@@ -413,14 +413,14 @@ c_done:
                 goto fail7;
             if (!RD(triIdx.data, 2, triIdx.size * 3))
                 goto fail7;
-            ((Struct_1415a52e0_e*)e)->unk2C = 0;
-            ((Struct_1415a52e0_e*)e)->unk34 = 0;
+            ((Struct_1415a52e0_e*)e)->triCount = 0;
+            ((Struct_1415a52e0_e*)e)->byteCount = 0;
             if (lim != 0) {
                 unsigned nTri = 0;  // src: GUESS (medium) triangle count
                 unsigned nBytes = 0;  // src: GUESS (medium) byte count
-                RunLengthEncode(&triIdx, lim, &vtxBytes, &nTri, &nBytes, ((Struct_1415a52e0_e*)e)->unk28);
-                ((Struct_1415a52e0_e*)e)->unk2C = nTri;
-                ((Struct_1415a52e0_e*)e)->unk34 = nBytes;
+                RunLengthEncode(&triIdx, lim, &vtxBytes, &nTri, &nBytes, ((Struct_1415a52e0_e*)e)->scale);
+                ((Struct_1415a52e0_e*)e)->triCount = nTri;
+                ((Struct_1415a52e0_e*)e)->byteCount = nBytes;
                 unsigned long long nb = nBytes;  // src: GUESS (medium)
                 HeapArr* inner = (HeapArr*)(e + 0x10);  // src: GUESS (medium)
                 heapResizeRaw(inner, (unsigned)((nb + 1) >> 1) + nTri * 3, 2);
@@ -437,7 +437,7 @@ c_done:
                     CompactingStore_Accessor_ctor_e4800(&guardVerts);
                     char* dst = 0;  // src: GUESS (medium)
                     if (inner->size != 0 && inner->data != 0)
-                        dst = inner->data + (unsigned long long)(((Struct_1415a52e0_e*)e)->unk2C * 3) * 2;
+                        dst = inner->data + (unsigned long long)(((Struct_1415a52e0_e*)e)->triCount * 3) * 2;
                     memcpy_s(dst, nb, vtxBytes.data, nb);
                     CompactingStore_Accessor_dtor(&guardVerts);
                 }
@@ -481,11 +481,11 @@ stat:
                 minStart = running;
             if (!RD(&sizeTmp, 4, 1))
                 goto fail8;
-            heapResizeRaw((HeapArr*)&e->unk18, sizeTmp, 4);
+            heapResizeRaw((HeapArr*)&e->samples, sizeTmp, 4);
             if ((unsigned)sizeTmp != 0) {
                 Guard guardMain;  // src: GUESS (low)
                 CompactingStore_Accessor_ctor_e4800(&guardMain);
-                void* dst = *(unsigned*)&e->unk28 ? e->unk18 : 0;  // src: GUESS (medium)
+                void* dst = *(unsigned*)&e->scale ? e->samples : 0;  // src: GUESS (medium)
                 bool ok = RD(dst, 4, (unsigned)sizeTmp);
                 CompactingStore_Accessor_dtor(&guardMain);
                 if (!ok)

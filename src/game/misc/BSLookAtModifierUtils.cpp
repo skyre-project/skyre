@@ -19,7 +19,7 @@ namespace {
 // Struct_140bbeab0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bbeab0_unk00 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* eventQueue;  // 80  src: GUESS (medium)
 };
 }
 
@@ -27,9 +27,9 @@ namespace {
 // Struct_140bbeab0_base1: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140bbeab0_base1 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float maxGainDegrees;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x8];
-    unsigned char unk2C;  // 2C
+    unsigned char isEnabled;  // 2C  src: GUESS (medium)
 };
 }
 
@@ -37,13 +37,13 @@ namespace {
 // Struct_140bbeab0_base2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bbeab0_base2 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float maxAngleDegrees;  // 20  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140bbeab0_unk18_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbeab0_unk18_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char boneTransform[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_140bbeab0_unk18_el) == 0x30, "Struct_140bbeab0_unk18_el layout");
@@ -52,7 +52,7 @@ namespace {
 // Struct_140bbeab0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbeab0_a1 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char targetLocation[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_a1) == 0x98, "Struct_140bbeab0_a1 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140bbeab0_lastElem_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbeab0_lastElem_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char forwardAxis[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_lastElem_2) == 0x18, "Struct_140bbeab0_lastElem_2 layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_140bbeab0_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140bbeab0_p {
     unsigned char _pad_0[0x2C];
-    unsigned char unk2C;  // 2C
+    unsigned char isEnabled;  // 2C  src: GUESS (medium)
     unsigned char _pad_2D[0x13];
 };
 static_assert(sizeof(Struct_140bbeab0_p) == 0x40, "Struct_140bbeab0_p layout");
@@ -101,7 +101,7 @@ namespace {
 // Struct_140bbeab0_cur0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbeab0_cur0 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_cur0) == 0xC, "Struct_140bbeab0_cur0 layout");
 }
@@ -109,9 +109,9 @@ namespace {
 // Struct_140bbeab0_cur1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbeab0_cur1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* stageName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_cur1) == 0x18, "Struct_140bbeab0_cur1 layout");
 }
@@ -119,7 +119,7 @@ namespace {
 // Struct_140bbeab0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbeab0_cur2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_cur2) == 0xC, "Struct_140bbeab0_cur2 layout");
 }
@@ -127,7 +127,7 @@ namespace {
 // Struct_140bbeab0_cur3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbeab0_cur3 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_cur3) == 0xC, "Struct_140bbeab0_cur3 layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_140bbeab0_cur4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbeab0_cur4 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_cur4) == 0xC, "Struct_140bbeab0_cur4 layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_140bbeab0_cur5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbeab0_cur5 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timestamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_cur5) == 0xC, "Struct_140bbeab0_cur5 layout");
 }
@@ -151,7 +151,7 @@ namespace {
 // Struct_140bbeab0_mapPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbeab0_mapPtr {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long eventIdArray;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_mapPtr) == 0x18, "Struct_140bbeab0_mapPtr layout");
 }
@@ -175,7 +175,7 @@ namespace {
 // Struct_140bbeab0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbeab0_dst {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long sender;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_dst) == 0x18, "Struct_140bbeab0_dst layout");
 }
@@ -190,7 +190,7 @@ static_assert(sizeof(Struct_140bbeab0_lastElem) == 0x8, "Struct_140bbeab0_lastEl
 namespace {
 // Struct_140bbeab0_posePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbeab0_posePtr {
-    void* unk00;  // 00
+    void* transforms;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_posePtr) == 0x8, "Struct_140bbeab0_posePtr layout");
 }
@@ -198,22 +198,22 @@ namespace {
 // Struct_140bbeab0_tls0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bbeab0_tls0 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long writeEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbeab0_tls0) == 0x20, "Struct_140bbeab0_tls0 layout");
 }
 namespace {
 // Struct_140bbeab0_rb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bbeab0_rb {
-    Struct_140bbeab0_dst* unk00;        // 00
+    Struct_140bbeab0_dst* entries;        // 00  src: GUESS (medium)
     int capacity;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     int index;                          // 10  src: GUESS (low)
-    int unk14;                          // 14
+    int count;                          // 14  src: GUESS (medium)
     Struct_140bbeab0_mapPtr* mapPtr;     // 18  src: GUESS (low)
-    unsigned char unk20;                // 20
+    unsigned char isDirectLookup;                // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140bbeab0_rb) == 0x28, "Struct_140bbeab0_rb layout");
@@ -275,11 +275,11 @@ extern "C" char str_141a050c0[];
 void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* src: GUESS (medium) */, Struct_140aa0a10* pose /* src: GUESS (medium) */, Struct_140ad84b0** outputHandle /* src: GUESS (medium) */, Struct_140bbeab0* context /* src: GUESS (medium) */) {
     SKD_FN(140bbeab0);
     Struct_140bbeab0_tls0* tls0 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bbeab0_cur0* cur0 = (Struct_140bbeab0_cur0*)tls0->unk08;
-    if ((uint64_t)cur0 < tls0->unk18) {
+    Struct_140bbeab0_cur0* cur0 = (Struct_140bbeab0_cur0*)tls0->writeCursor;
+    if ((uint64_t)cur0 < tls0->writeEnd) {
         *(char**)cur0 = str_TtBSLookAtModifier;
-        cur0->unk08 = __rdtsc();
-        tls0->unk08 = (uint64_t)cur0 + 0x10;
+        cur0->timestamp = __rdtsc();
+        tls0->writeCursor = (uint64_t)cur0 + 0x10;
     }
 
     Struct_140ad84b0* generatorOutput = *outputHandle;
@@ -292,17 +292,17 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
     Struct_140bbeab0_lastElem* lastElem = (Struct_140bbeab0_lastElem*)&((Struct_BSLookAtModifier_bonesData_el*)lookAtModifier->bonesData)[((int64_t)(count1 - 1))];
     if ((int16_t)lastElem->boneIndex < numBones) {
         Struct_140bbeab0_tls0* tls1 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140bbeab0_cur1* cur1 = (Struct_140bbeab0_cur1*)tls1->unk08;
-        if ((uint64_t)cur1 < tls1->unk18) {
+        Struct_140bbeab0_cur1* cur1 = (Struct_140bbeab0_cur1*)tls1->writeCursor;
+        if ((uint64_t)cur1 < tls1->writeEnd) {
             *(char**)cur1 = str_LtDoModification;
-            cur1->unk10 = str_StDetermineLookatTarget;
-            cur1->unk08 = __rdtsc();
-            tls1->unk08 = (uint64_t)cur1 + 0x18;
+            cur1->stageName = str_StDetermineLookatTarget;
+            cur1->timestamp = __rdtsc();
+            tls1->writeCursor = (uint64_t)cur1 + 0x18;
         }
 
         __m128 zero = _mm_setzero_ps();
         V4 targetPos;
-        targetPos.v = *(__m128*)((Struct_140bbeab0_a1*)lookAtModifier)->unk90;
+        targetPos.v = *(__m128*)((Struct_140bbeab0_a1*)lookAtModifier)->targetLocation;
         if (lookAtModifier->lookAtCamera) {
             __m128 x = _mm_load_ss(&lookAtModifier->lookAtCameraX);
             __m128 y = _mm_load_ss(&lookAtModifier->lookAtCameraY);
@@ -323,10 +323,10 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
             if (*((uint8_t*)&((unsigned int*)pose->unk28)[(int64_t)boneIdx]) & 2) {
                 boneXf = hkaPose_calculateBoneModelSpace(pose, boneIdx);
             } else {
-                boneXf = (Xf*)((Struct_140bbeab0_unk18_el*)pose->unk18)[(int64_t)boneIdx].unk00;
+                boneXf = (Xf*)((Struct_140bbeab0_unk18_el*)pose->unk18)[(int64_t)boneIdx].boneTransform;
             }
 
-            __m128 fwd = *(__m128*)((Struct_140bbeab0_lastElem_2*)lastElem)->unk10;
+            __m128 fwd = *(__m128*)((Struct_140bbeab0_lastElem_2*)lastElem)->forwardAxis;
             __m128 q = boneXf->rot;
 
             __m128 prod = _mm_mul_ps(fwd, q);
@@ -391,7 +391,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
                     if (context) {
                         Struct_140bbeab0_rb* rb = (Struct_140bbeab0_rb*)context->unk18;
                         if (!rb) {
-                            rb = (Struct_140bbeab0_rb*)*(uint64_t**)&((Struct_140bbeab0_unk00*)context->unk00)->unk80;
+                            rb = (Struct_140bbeab0_rb*)*(uint64_t**)&((Struct_140bbeab0_unk00*)context->unk00)->eventQueue;
                         }
                         Struct_140bbeab0_mapPtr* mapPtr = rb->mapPtr;
                         int64_t evId = (int)lookAtModifier->targetOutOfLimitEventId;
@@ -402,9 +402,9 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
                         evItem.lo.m128_u64[1] = lookAtModifier->targetOutOfLimitEventPayload;
                         evItem.hi = (uint64_t)lookAtModifier;
                         if (mapPtr) {
-                            if (rb->unk20) {
+                            if (rb->isDirectLookup) {
                                 if ((int)evId >= 0) {
-                                    evId = ((uint32_t*)mapPtr->unk10)[evId];
+                                    evId = ((uint32_t*)mapPtr->eventIdArray)[evId];
                                 }
                             } else if ((int)evId >= 0) {
                                 evId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)((uint64_t)mapPtr + 0x20), (int)evId + 1, 0xFFFFFFFFFFFFFFFFULL);
@@ -412,7 +412,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
                         }
                         int cap = rb->capacity;
                         evItem.lo.m128_i32[0] = evId;
-                        if (rb->unk14 >= cap) {
+                        if (rb->count >= cap) {
                             int want = cap ? (cap * 2) : 8;
                             hkbEventQueue_Reserve((RingBuf*)rb, want);
                         }
@@ -420,11 +420,11 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
                             rb->index = 0;
                         }
                         int64_t idx = rb->index;
-                        Struct_140bbeab0_dst* dst = &rb->unk00[idx];
+                        Struct_140bbeab0_dst* dst = &rb->entries[idx];
                         _mm_storeu_ps((float*)dst, evItem.lo);
-                        dst->unk10 = evItem.hi;
+                        dst->sender = evItem.hi;
                         rb->index += 1;
-                        rb->unk14 += 1;
+                        rb->count += 1;
                         lookAtModifier->targetOutsideLimits = 1;
                         goto after_event;
                     } else {
@@ -516,11 +516,11 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
         }
 
         Struct_140bbeab0_tls0* tls2 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140bbeab0_cur2* cur2 = (Struct_140bbeab0_cur2*)tls2->unk08;
-        if ((uint64_t)cur2 < tls2->unk18) {
+        Struct_140bbeab0_cur2* cur2 = (Struct_140bbeab0_cur2*)tls2->writeCursor;
+        if ((uint64_t)cur2 < tls2->writeEnd) {
             *(char**)cur2 = str_StApplyLookat;
-            cur2->unk08 = __rdtsc();
-            tls2->unk08 = (uint64_t)cur2 + 0x10;
+            cur2->timestamp = __rdtsc();
+            tls2->writeCursor = (uint64_t)cur2 + 0x10;
         }
 
         int bonesCount = lookAtModifier->bonesSize;
@@ -529,7 +529,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
         if (bonesCount > 0) {
             Struct_140bbeab0_p* p = (Struct_140bbeab0_p*)lookAtModifier->bonesData;
             for (int i = 0; i < bonesCount; ++i, ++p) {
-                if (p->unk2C && *(int16_t*)p < numBones) {
+                if (p->isEnabled && *(int16_t*)p < numBones) {
                     ++activeCount;
                 }
             }
@@ -549,17 +549,17 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
                 if (*(int16_t*)(base1 + off1) < numBones) {
                     float maxGain;
                     bool isLastActive;
-                    if (((Struct_140bbeab0_base1*)((char*)base1 + off1))->unk2C && processedActive == activeCount - 1) {
-                        maxGain = ((Struct_140bbeab0_base1*)((char*)base1 + off1))->unk20 * degToRad;
+                    if (((Struct_140bbeab0_base1*)((char*)base1 + off1))->isEnabled && processedActive == activeCount - 1) {
+                        maxGain = ((Struct_140bbeab0_base1*)((char*)base1 + off1))->maxGainDegrees * degToRad;
                         isLastActive = true;
                     } else {
-                        float g = ((Struct_140bbeab0_base1*)((char*)base1 + off1))->unk20 * degToRad;
+                        float g = ((Struct_140bbeab0_base1*)((char*)base1 + off1))->maxGainDegrees * degToRad;
                         isLastActive = false;
                         maxGain = (g < avgAngle) ? g : avgAngle;
                     }
                     float applied = BSLookAtModifierUtils_aimBone(lookAtModifier, (char*)&((Struct_BSLookAtModifier_bonesData_el*)base1)[(int64_t)idx1], pose, canLook, &clampedTarget, maxGain);
                     base1 = (char*)lookAtModifier->bonesData;
-                    if (((Struct_140bbeab0_base1*)((char*)base1 + off1))->unk2C && !isLastActive) {
+                    if (((Struct_140bbeab0_base1*)((char*)base1 + off1))->isEnabled && !isLastActive) {
                         totalAngle -= applied;
                         ++processedActive;
                         --remActive;
@@ -577,7 +577,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
             do {
                 char* base2 = (char*)lookAtModifier->eyeBonesData;
                 if (*(int16_t*)(base2 + off2) < numBones) {
-                    float eyeMaxAngle = ((Struct_140bbeab0_base2*)((char*)base2 + off2))->unk20 * degToRad;
+                    float eyeMaxAngle = ((Struct_140bbeab0_base2*)((char*)base2 + off2))->maxAngleDegrees * degToRad;
                     BSLookAtModifierUtils_aimBone(lookAtModifier, (char*)&((Struct_BSLookAtModifier_bonesData_el*)base2)[(int64_t)idx2], pose, canLook, &worldTarget, eyeMaxAngle);
                 }
                 ++idx2;
@@ -586,16 +586,16 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
         }
 
         Struct_140bbeab0_tls0* tls3 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140bbeab0_cur3* cur3 = (Struct_140bbeab0_cur3*)tls3->unk08;
-        if ((uint64_t)cur3 < tls3->unk18) {
+        Struct_140bbeab0_cur3* cur3 = (Struct_140bbeab0_cur3*)tls3->writeCursor;
+        if ((uint64_t)cur3 < tls3->writeEnd) {
             *(char**)cur3 = str_StCopyPose;
-            cur3->unk08 = __rdtsc();
-            tls3->unk08 = (uint64_t)cur3 + 0x10;
+            cur3->timestamp = __rdtsc();
+            tls3->writeCursor = (uint64_t)cur3 + 0x10;
         }
 
         Struct_140bbeab0_posePtr* posePtr = (Struct_140bbeab0_posePtr*)hkaPose_getSyncedPoseLocalSpace(pose);
         Struct_140ad84b0* outPose = *outputHandle;
-        hkString_memCpy((char*)outPose + (int16_t)(short)outPose->unk34, (char*)posePtr->unk00, (char*)(int64_t)(numBones * 0x30));
+        hkString_memCpy((char*)outPose + (int16_t)(short)outPose->unk34, (char*)posePtr->transforms, (char*)(int64_t)(numBones * 0x30));
 
         Struct_140ad84b0* outPose2 = *outputHandle;
         int dwords = (numBones + 0x20) >> 5;
@@ -606,11 +606,11 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
         }
 
         Struct_140bbeab0_tls0* tls4 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140bbeab0_cur4* cur4 = (Struct_140bbeab0_cur4*)tls4->unk08;
-        if ((uint64_t)cur4 < tls4->unk18) {
+        Struct_140bbeab0_cur4* cur4 = (Struct_140bbeab0_cur4*)tls4->writeCursor;
+        if ((uint64_t)cur4 < tls4->writeEnd) {
             *(char**)cur4 = str_lt;
-            cur4->unk08 = __rdtsc();
-            tls4->unk08 = (uint64_t)cur4 + 0x10;
+            cur4->timestamp = __rdtsc();
+            tls4->writeCursor = (uint64_t)cur4 + 0x10;
         }
 
         if ((int32_t)flags >= 0) {
@@ -619,10 +619,10 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
     }
 
     Struct_140bbeab0_tls0* tls5 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bbeab0_cur5* cur5 = (Struct_140bbeab0_cur5*)tls5->unk08;
-    if ((uint64_t)cur5 < tls5->unk18) {
+    Struct_140bbeab0_cur5* cur5 = (Struct_140bbeab0_cur5*)tls5->writeCursor;
+    if ((uint64_t)cur5 < tls5->writeEnd) {
         *(char**)cur5 = str_Et;
-        cur5->unk08 = __rdtsc();
-        tls5->unk08 = (uint64_t)cur5 + 0x10;
+        cur5->timestamp = __rdtsc();
+        tls5->writeCursor = (uint64_t)cur5 + 0x10;
     }
 }

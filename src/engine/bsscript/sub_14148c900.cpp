@@ -14,7 +14,7 @@ namespace {
 // Struct_14148c900_it_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148c900_it_2 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148c900_it_2) == 0x20, "Struct_14148c900_it_2 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_14148c900_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148c900_cand {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148c900_cand) == 0x20, "Struct_14148c900_cand layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_14148c900_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148c900_prev {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148c900_prev) == 0x20, "Struct_14148c900_prev layout");
 }
@@ -45,10 +45,10 @@ struct Struct_14148c900_node;
 namespace {
 // Struct_14148c900_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148c900_head {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    Struct_14148c900_it* unk18;         // 18
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* firstShared;                        // 08  src: GUESS (low)
+    void* secondShared;                        // 10  src: GUESS (low)
+    Struct_14148c900_it* next;         // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148c900_head) == 0x20, "Struct_14148c900_head layout");
 }
@@ -57,8 +57,8 @@ namespace {
 // Struct_14148c900_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148c900_it {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* firstShared;                        // 08  src: GUESS (low)
+    void* secondShared;                        // 10  src: GUESS (low)
     Struct_14148c900_it* nextOfHead;         // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148c900_it) == 0x20, "Struct_14148c900_it layout");
@@ -67,10 +67,10 @@ static_assert(sizeof(Struct_14148c900_it) == 0x20, "Struct_14148c900_it layout")
 namespace {
 // Struct_14148c900_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148c900_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    Struct_14148c900_node* unk18;       // 18
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* firstShared;                        // 08  src: GUESS (low)
+    void* secondShared;                        // 10  src: GUESS (low)
+    Struct_14148c900_node* next;       // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148c900_node) == 0x20, "Struct_14148c900_node layout");
 }
@@ -105,27 +105,27 @@ retry:
     }
     mask = self->capacity - 1;
     head = (Struct_14148c900_head*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (hash & (unsigned)mask));
-    if (head->unk18) {
+    if (head->next) {
         node = (Struct_14148c900_node*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (hash & (unsigned)(self->capacity - 1)));
         do {
-            if (node->unk00 == (unsigned long long)key->data) {
+            if (node->key == (unsigned long long)key->data) {
                 volatile long* newPtr0 = sharedPair[0];  // src: GUESS (low) (new first pointer)
-                volatile long* oldPtr1 = (volatile long*)node->unk08;  // src: GUESS (low) (old first pointer)
+                volatile long* oldPtr1 = (volatile long*)node->firstShared;  // src: GUESS (low) (old first pointer)
                 if (newPtr0 != oldPtr1) {
                     if (newPtr0) _InterlockedIncrement(newPtr0);
-                    *(volatile long**)&node->unk08 = newPtr0;
+                    *(volatile long**)&node->firstShared = newPtr0;
                     BSScript_BoundScript_DecRef((int*)oldPtr1);
                 }
                 volatile long* newPtr1 = sharedPair[1];  // src: GUESS (low) (new second pointer)
-                volatile long* oldPtr2 = (volatile long*)node->unk10;  // src: GUESS (low) (old second pointer)
+                volatile long* oldPtr2 = (volatile long*)node->secondShared;  // src: GUESS (low) (old second pointer)
                 if (newPtr1 != oldPtr2) {
                     if (newPtr1) _InterlockedIncrement(newPtr1);
-                    *(volatile long**)&node->unk10 = newPtr1;
+                    *(volatile long**)&node->secondShared = newPtr1;
                     BSScript_BoundScript_DecRef((int*)oldPtr2);
                 }
                 return 1;
             }
-            node = node->unk18;
+            node = node->next;
         } while ((char*)node != (char*)self->sentinel);
         freeCount = self->free;
         newNode = 0;
@@ -140,44 +140,44 @@ retry:
             cand = (Struct_14148c900_cand*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, ((unsigned)mask & (unsigned)(freeIdx - 1)));
             freeIdx = mask & (freeIdx - 1);
             self->good = freeIdx;
-            if (cand->unk18) cand = (Struct_14148c900_cand*)newNode;
+            if (cand->next) cand = (Struct_14148c900_cand*)newNode;
             newNode = (Struct_14148c900_it*)cand;
         } while (!cand);
         self->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes((unsigned*)tmp, head->unk00);
+        BSCRC32_CRC_8Bytes((unsigned*)tmp, head->key);
         prev = (Struct_14148c900_prev*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, ((unsigned)*(unsigned*)tmp & (unsigned)(self->capacity - 1)));
         if ((char*)head == (char*)prev) {
-            nextOfHead = (char*)head->unk18;
+            nextOfHead = (char*)head->next;
             BSFixedString_ctor_b1040((void**)newNode, (void**)key);
-            *(volatile long**)&newNode->unk08 = sharedPair[0];
+            *(volatile long**)&newNode->firstShared = sharedPair[0];
             if (sharedPair[0]) _InterlockedIncrement(sharedPair[0]);
-            *(volatile long**)&newNode->unk10 = sharedPair[1];
+            *(volatile long**)&newNode->secondShared = sharedPair[1];
             if (sharedPair[1]) _InterlockedIncrement(sharedPair[1]);
             *(char**)&newNode->nextOfHead = nextOfHead;
-            head->unk18 = newNode;
+            head->next = newNode;
         } else {
-            for (it = (Struct_14148c900_it_2*)prev->unk18; (char*)it != (char*)head; it = (Struct_14148c900_it_2*)it->unk18)
+            for (it = (Struct_14148c900_it_2*)prev->next; (char*)it != (char*)head; it = (Struct_14148c900_it_2*)it->next)
                 prev = (Struct_14148c900_prev*)it;
             // retail movups: entries come from an 8-aligned heap block, never assume 16-byte alignment
             _mm_storeu_si128((__m128i*)newNode, _mm_loadu_si128((const __m128i*)head));
-            _mm_storeu_si128((__m128i*)&newNode->unk10, _mm_loadu_si128((const __m128i*)&head->unk10));
-            prev->unk18 = (char*)newNode;
+            _mm_storeu_si128((__m128i*)&newNode->secondShared, _mm_loadu_si128((const __m128i*)&head->secondShared));
+            prev->next = (char*)newNode;
             char* sentinel = (char*)self->sentinel;  // src: GUESS (low) (chain end marker)
             BSFixedString_ctor_b1040((void**)head, (void**)key);
-            *(volatile long**)&head->unk08 = sharedPair[0];
+            *(volatile long**)&head->firstShared = sharedPair[0];
             if (sharedPair[0]) _InterlockedIncrement(sharedPair[0]);
-            *(volatile long**)&head->unk10 = sharedPair[1];
+            *(volatile long**)&head->secondShared = sharedPair[1];
             if (sharedPair[1]) _InterlockedIncrement(sharedPair[1]);
-            *(char**)&head->unk18 = sentinel;
+            *(char**)&head->next = sentinel;
         }
     } else {
         char* sentinel2 = (char*)self->sentinel;  // src: GUESS (low) (chain end marker)
         BSFixedString_ctor_b1040((void**)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (hash & (unsigned)(self->capacity - 1))), (void**)key);
-        *(volatile long**)&head->unk08 = sharedPair[0];
+        *(volatile long**)&head->firstShared = sharedPair[0];
         if (sharedPair[0]) _InterlockedIncrement(sharedPair[0]);
-        *(volatile long**)&head->unk10 = sharedPair[1];
+        *(volatile long**)&head->secondShared = sharedPair[1];
         if (sharedPair[1]) _InterlockedIncrement(sharedPair[1]);
-        *(char**)&head->unk18 = sentinel2;
+        *(char**)&head->next = sentinel2;
         --*(int*)&self->free;
     }
     return 1;

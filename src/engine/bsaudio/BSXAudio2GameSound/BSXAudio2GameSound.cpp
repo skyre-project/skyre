@@ -102,7 +102,7 @@ namespace {
 // Struct_140cd8e00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd8e00_this {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int curvePointCount;  // E8  src: GUESS (medium)
     unsigned char _pad_EC[0x84];
     unsigned long long unk170;          // 170
     unsigned long long unk178;          // 178
@@ -118,11 +118,11 @@ namespace {
 // Struct_140cd8e00_coneData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd8e00_coneData_2 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int outerVolume;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    unsigned int unk14;  // 14
+    unsigned int outerLpf;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    unsigned int unk1C;  // 1C
+    unsigned int outerReverb;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd8e00_coneData_2) == 0x20, "Struct_140cd8e00_coneData_2 layout");
 }
@@ -178,12 +178,12 @@ static_assert(sizeof(Struct_140cda2e0_position) == 0xC, "Struct_140cda2e0_positi
 namespace {
 // Struct_140cd8e00_curvePoints: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd8e00_curvePoints {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int firstDistance;                 // 00  src: GUESS (low)
+    unsigned int firstSetting;                 // 04  src: GUESS (medium)
+    unsigned int secondDistance;                 // 08  src: GUESS (low)
+    unsigned int secondSetting;                 // 0C  src: GUESS (medium)
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int thirdSetting;                 // 14  src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
@@ -443,16 +443,16 @@ BSXAudio2GameSound* BSXAudio2GameSound::Construct_140cd8e00(unsigned* ctorParam 
     ++g_BSXAudio2GameSound_count;
     unsigned oldTag /* src: GUESS (medium) */ = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x2C;
-    ((Struct_140cd8e00_this*)this)->unkE8 = 6;
+    ((Struct_140cd8e00_this*)this)->curvePointCount = 6;
     *(char**)&this->volumeCurve = (char*)this->curvePoints;
     // inline 6-entry level/curve table at +0xEC
     Struct_140cd8e00_curvePoints* curvePoints /* src: GUESS (medium) */ = (Struct_140cd8e00_curvePoints*)this->curvePoints;
-    curvePoints->unk00 = 0;
-    curvePoints->unk04 = 0x3F800000;
-    curvePoints->unk08 = 0x3E4CCCCD;
-    curvePoints->unk0C = 0x3F4CCCCD;
+    curvePoints->firstDistance = 0;
+    curvePoints->firstSetting = 0x3F800000;
+    curvePoints->secondDistance = 0x3E4CCCCD;
+    curvePoints->secondSetting = 0x3F4CCCCD;
     curvePoints->unk10 = 0x3ECCCCCD;
-    curvePoints->unk14 = 0x3F19999A;
+    curvePoints->thirdSetting = 0x3F19999A;
     curvePoints->unk18 = 0x3F19999A;
     curvePoints->unk1C = 0x3ECCCCCD;
     curvePoints->unk20 = 0x3F4CCCCD;
@@ -482,11 +482,11 @@ BSXAudio2GameSound* BSXAudio2GameSound::Construct_140cd8e00(unsigned* ctorParam 
     (*(unsigned long long*)&coneData->InnerReverb) = 0;
     *(char**)&this->emitter.pCone = (char*)coneData;
     *(unsigned int*)&(*(unsigned long long*)&coneData->InnerVolume) = 0x3F800000;
-    ((Struct_140cd8e00_coneData_2*)coneData)->unk0C = 0x3F800000;
+    ((Struct_140cd8e00_coneData_2*)coneData)->outerVolume = 0x3F800000;
     *(unsigned int*)&(*(unsigned long long*)&coneData->InnerLPF) = 0x3F800000;
-    ((Struct_140cd8e00_coneData_2*)coneData)->unk14 = 0x3F800000;
+    ((Struct_140cd8e00_coneData_2*)coneData)->outerLpf = 0x3F800000;
     *(unsigned int*)&(*(unsigned long long*)&coneData->InnerReverb) = 0x3F800000;
-    ((Struct_140cd8e00_coneData_2*)coneData)->unk1C = 0x3F800000;
+    ((Struct_140cd8e00_coneData_2*)coneData)->outerReverb = 0x3F800000;
     this->emitter.InnerRadius = 69.99f;
     this->emitter.InnerRadiusAngle = 3.1415927f;
     *(unsigned long long*)&this->emitter.ChannelCount = 1;

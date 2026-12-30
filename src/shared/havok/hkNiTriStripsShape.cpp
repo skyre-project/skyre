@@ -17,11 +17,11 @@ struct Struct_141084920_src {
     float unk94;                        // 94
     float unk98;                        // 98
     float unk9C;                        // 9C
-    unsigned int unkA0;                 // A0
+    unsigned int radius;                 // A0  src: GUESS (low)
     unsigned char _pad_A4[0xC];
-    char* unkB0;  // B0
+    char* stripsData;  // B0  src: GUESS (medium)
     unsigned char _pad_B8[0x4];
-    int unkBC;  // BC
+    int stripsDataCount;  // BC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141084920_src) == 0xC0, "Struct_141084920_src layout");
 }
@@ -30,7 +30,7 @@ struct Opaque_141084920_srcEntry;
 namespace {
 // Struct_141084920_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141084920_entry {
-    void* unk00;                        // 00
+    void* refObject;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -40,13 +40,13 @@ namespace {
 // Struct_141084920_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141084920_dst {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned char unk08[0x8];           // 08
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned int radius;                 // 04  src: GUESS (low)
+    unsigned char strips[0x8];           // 08  src: GUESS (low)
+    void* entries;                        // 10  src: GUESS (medium)
+    unsigned int capacity;                 // 18  src: GUESS (medium)
     unsigned int count;                 // 1C  src: GUESS (low)
     unsigned char _pad_20[0x4];
-    unsigned int unk24;  // 24
+    unsigned int growSize;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     float unk30;                        // 30
     float unk34;                        // 34
@@ -66,14 +66,14 @@ void hkNiTriStripsShape::CopyShapeData(void* dst__p) {
     SKD_FN(141084920);
     Struct_141084920_src* src /* src: GUESS (medium) */ = (Struct_141084920_src*)this;
     Struct_141084920_dst* dst /* src: GUESS (medium) */ = (Struct_141084920_dst*)dst__p;
-    dst->unk04 = src->unkA0;
+    dst->radius = src->radius;
     unsigned int i = 0;  // src: GUESS (medium) loop index over dst entries
     if (dst->count != 0) {
         do {
-            Struct_141084920_entry* entry = &((Struct_141084920_entry*)dst->unk10)[(unsigned long long)i];  // src: GUESS (medium) dst entry slot
-            NiRefObject* obj = (NiRefObject*)entry->unk00;  // src: GUESS (medium) refcounted object held by entry
+            Struct_141084920_entry* entry = &((Struct_141084920_entry*)dst->entries)[(unsigned long long)i];  // src: GUESS (medium) dst entry slot
+            NiRefObject* obj = (NiRefObject*)entry->refObject;  // src: GUESS (medium) refcounted object held by entry
             if (obj) {
-                entry->unk00 = 0;
+                entry->refObject = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
                     obj->DeleteThis();
             }
@@ -86,15 +86,15 @@ void hkNiTriStripsShape::CopyShapeData(void* dst__p) {
     dst->unk34 = src->unk94;
     dst->unk38 = src->unk98;
     dst->unk3C = src->unk9C;
-    if (src->unkBC > 0) {
+    if (src->stripsDataCount > 0) {
         int j = 0;  // src: GUESS (medium) loop index over src entries
         do {
-            Opaque_141084920_srcEntry* srcEntry = (Opaque_141084920_srcEntry*)&((Struct_141084920_unkB0_el*)src->unkB0)[(unsigned long long)(unsigned)j];  // src: GUESS (medium) source entry
+            Opaque_141084920_srcEntry* srcEntry = (Opaque_141084920_srcEntry*)&((Struct_141084920_unkB0_el*)src->stripsData)[(unsigned long long)(unsigned)j];  // src: GUESS (medium) source entry
             unsigned int dstCount = dst->count;  // src: GUESS (medium) current dst count
-            if (dstCount >= dst->unk18)
-                NiTLargeObjectArray_SetSize(&dst->unk08, dst->unk24 + dstCount);
-            NiTLargeObjectArray_SetAt((char*)&dst->unk08, dstCount, (long long*)srcEntry);
+            if (dstCount >= dst->capacity)
+                NiTLargeObjectArray_SetSize(&dst->strips, dst->growSize + dstCount);
+            NiTLargeObjectArray_SetAt((char*)&dst->strips, dstCount, (long long*)srcEntry);
             ++j;
-        } while (j < src->unkBC);
+        } while (j < src->stripsDataCount);
     }
 }

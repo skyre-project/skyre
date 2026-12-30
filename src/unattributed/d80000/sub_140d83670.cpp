@@ -7,11 +7,11 @@ namespace {
 // Struct_140d83670_entries: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140d83670_entries {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int kind;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* resource;  // 28  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d83670_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d83670_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long capacityMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d83670_unk00) == 0x10, "Struct_140d83670_unk00 layout");
 }
@@ -35,12 +35,12 @@ namespace {
 // Struct_140d83670_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d83670_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
     unsigned int hash;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    int unk20;  // 20
+    int kind;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* resource;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d83670_entry) == 0x30, "Struct_140d83670_entry layout");
 }
@@ -48,8 +48,8 @@ static_assert(sizeof(Struct_140d83670_entry) == 0x30, "Struct_140d83670_entry la
 namespace {
 // Struct_140d83670_newTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d83670_newTable {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long capacityMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d83670_newTable) == 0x10, "Struct_140d83670_newTable layout");
 }
@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_140d83670_newTable) == 0x10, "Struct_140d83670_newTa
 namespace {
 // Struct_140d83670_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d83670_table {
-    Struct_140d83670_newTable* unk00;  // 00
+    Struct_140d83670_newTable* table;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d83670_table) == 0x8, "Struct_140d83670_table layout");
 }
@@ -73,25 +73,25 @@ extern "C" void* sub_140d83670(Struct_140d83670_table* table /* src: GUESS (medi
     void* retval;  // src: GUESS (medium)
     if (capacity == 0) {
         // Clear path: free every live entry, then release the table itself.
-        retval = table->unk00;
+        retval = table->table;
         if (retval) {
             unsigned long long byteOffset = 0;  // src: GUESS (medium)
-            unsigned long long remaining = ((Struct_140d83670_unk00*)table->unk00)->unk08 + 1;  // src: GUESS (medium)
+            unsigned long long remaining = ((Struct_140d83670_unk00*)table->table)->capacityMask + 1;  // src: GUESS (medium)
             do {
-                char* entries = (char*)table->unk00;  // src: GUESS (medium)
-                if (((Struct_140d83670_entries*)((char*)entries + byteOffset))->unk10 != ~1ULL) {
-                    if (((Struct_140d83670_entries*)((char*)entries + byteOffset))->unk20 == 0) {
-                        void* payload = ((Struct_140d83670_entries*)((char*)entries + byteOffset))->unk28;  // src: GUESS (medium)
+                char* entries = (char*)table->table;  // src: GUESS (medium)
+                if (((Struct_140d83670_entries*)((char*)entries + byteOffset))->next != ~1ULL) {
+                    if (((Struct_140d83670_entries*)((char*)entries + byteOffset))->kind == 0) {
+                        void* payload = ((Struct_140d83670_entries*)((char*)entries + byteOffset))->resource;  // src: GUESS (medium)
                         if (payload)
                             GFxResource_Release_07fb0(payload);
                     }
-                    ((Struct_140d83670_entries*)((char*)entries + byteOffset))->unk10 = ~1ULL;
+                    ((Struct_140d83670_entries*)((char*)entries + byteOffset))->next = ~1ULL;
                 }
                 byteOffset += 0x20;
                 --remaining;
             } while (remaining);
-            retval = ((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, table->unk00);
-            table->unk00 = 0;
+            retval = ((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, table->table);
+            table->table = 0;
         }
     } else {
         unsigned long long bucketCount;  // src: GUESS (medium)
@@ -109,8 +109,8 @@ extern "C" void* sub_140d83670(Struct_140d83670_table* table /* src: GUESS (medi
         allocFlags = 2;
         newTable = (Struct_140d83670_newTable*)((void* (*)(void*, void*, unsigned long long, int*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(GMemory_pGlobalHeap, ctx, bucketCount * 0x20 + 0x10, &allocFlags);
         unsigned long long offset = 0;  // src: GUESS (medium)
-        newTable->unk00 = 0;
-        newTable->unk08 = bucketCount - 1;
+        newTable->entryCount = 0;
+        newTable->capacityMask = bucketCount - 1;
         if (bucketCount) {
             u64 slotIdx = 0;  // src: GUESS (low)
             do {
@@ -119,31 +119,31 @@ extern "C" void* sub_140d83670(Struct_140d83670_table* table /* src: GUESS (medi
                 --bucketCount;
             } while (bucketCount);
         }
-        if (table->unk00) {
+        if (table->table) {
             // Rehash every live entry from the old table into the new one.
-            unsigned long long remaining = ((Struct_140d83670_unk00*)table->unk00)->unk08 + 1;  // src: GUESS (medium)
+            unsigned long long remaining = ((Struct_140d83670_unk00*)table->table)->capacityMask + 1;  // src: GUESS (medium)
             do {
-                char* entries = (char*)table->unk00;  // src: GUESS (medium)
+                char* entries = (char*)table->table;  // src: GUESS (medium)
                 Struct_140d83670_entry* entry = (Struct_140d83670_entry*)(entries + offset);  // src: GUESS (medium)
-                if (entry->unk10 != ~1ULL) {
+                if (entry->next != ~1ULL) {
                     unsigned int hash = entry->hash;  // src: GUESS (medium)
                     // Insert takes the key hash folded as h ^ (h >> 8).
                     BSTScatterTable_Insert_7a0d0((void**)&newTable, ctx, &entry->hash,
                                                  (unsigned long long)hash ^ ((unsigned long long)hash >> 8));
-                    if (entry->unk20 == 0) {
-                        void* payload = entry->unk28;  // src: GUESS (medium)
+                    if (entry->kind == 0) {
+                        void* payload = entry->resource;  // src: GUESS (medium)
                         if (payload)
                             GFxResource_Release_07fb0(payload);
                     }
-                    entry->unk10 = ~1ULL;
+                    entry->next = ~1ULL;
                 }
                 offset += 0x20;
                 --remaining;
             } while (remaining);
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, table->unk00);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, table->table);
         }
         retval = newTable;
-        table->unk00 = newTable;
+        table->table = newTable;
     }
     return retval;  // src: GUESS (low)
 }

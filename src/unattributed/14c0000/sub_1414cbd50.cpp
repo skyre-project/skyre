@@ -9,7 +9,7 @@ namespace {
 struct Struct_1414cbd50_oldEntries {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 struct Struct_1414cbd50_bucket {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_1414cbd50_chainEntry: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_1414cbd50_chainEntry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_1414cbd50_newStorage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414cbd50_newStorage {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414cbd50_newStorage) == 0x18, "Struct_1414cbd50_newStorage layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_1414cbd50_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414cbd50_candidate {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414cbd50_candidate) == 0x18, "Struct_1414cbd50_candidate layout");
 }
@@ -60,7 +60,7 @@ namespace {
 struct Struct_1414cbd50_freeEntry {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;  // +08
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414cbd50_freeEntry) == 0x18, "Struct_1414cbd50_freeEntry layout");
 }
@@ -82,7 +82,7 @@ extern "C" void sub_1414cbd50(clib::BSTScatterTableBody* table /* src: GUESS (me
     table->good = newCount;
     if (newStorage && newCount) {
         // clear the key of every new entry
-        unsigned long long* cursor = &newStorage->unk10;  // src: GUESS (medium)
+        unsigned long long* cursor = &newStorage->next;  // src: GUESS (medium)
         do {
             *cursor = 0;
             cursor += 3;
@@ -92,14 +92,14 @@ extern "C" void sub_1414cbd50(clib::BSTScatterTableBody* table /* src: GUESS (me
     if (oldEntries) {
         for (unsigned long long* oldEntry = oldEntries; count; oldEntry += 3) {  // src: GUESS (medium)
             --count;
-            if (!((Struct_1414cbd50_oldEntries*)oldEntry)->unk10) continue;  // skip empty entries
+            if (!((Struct_1414cbd50_oldEntries*)oldEntry)->next) continue;  // skip empty entries
             unsigned hash;  // src: GUESS (low)
             BSCRC32_CRC_8Bytes(&hash, oldEntry[0]);
             char* buckets = (char*)table->entries;  // src: GUESS (medium)
             if (!buckets) continue;
             int bucketMask = table->capacity - 1;  // src: GUESS (medium)
             unsigned long long* bucket = (unsigned long long*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)bucketMask)];  // src: GUESS (medium)
-            if (((Struct_1414cbd50_bucket*)bucket)->unk10) {
+            if (((Struct_1414cbd50_bucket*)bucket)->next) {
                 int freeSlots = table->free;  // src: GUESS (low)
                 Struct_1414cbd50_freeEntry* freeEntry = 0;  // src: GUESS (low)
                 if (freeSlots) {
@@ -108,7 +108,7 @@ extern "C" void sub_1414cbd50(clib::BSTScatterTableBody* table /* src: GUESS (me
                         freeIdx = bucketMask & (freeIdx - 1);
                         table->good = freeIdx;
                         Struct_1414cbd50_candidate* candidate = (Struct_1414cbd50_candidate*)&((Struct_Holder_cap_el*)buckets)[freeIdx];  // src: GUESS (low)
-                        if (candidate->unk10) candidate = (Struct_1414cbd50_candidate*)freeEntry;
+                        if (candidate->next) candidate = (Struct_1414cbd50_candidate*)freeEntry;
                         freeEntry = (Struct_1414cbd50_freeEntry*)candidate;
                     } while (!freeEntry);
                     table->free = freeSlots - 1;
@@ -120,40 +120,40 @@ extern "C" void sub_1414cbd50(clib::BSTScatterTableBody* table /* src: GUESS (me
                     if (freeEntry) {
                         ((unsigned long long*)freeEntry)[0] = oldEntry[0];
                         freeEntry->unk08 = ((Struct_1414cbd50_oldEntries*)oldEntry)->unk08;
-                        freeEntry->unk10 = ((Struct_1414cbd50_oldEntries*)oldEntry)->unk10;
-                        freeEntry->unk10 = ((Struct_1414cbd50_bucket*)bucket)->unk10;
-                        ((Struct_1414cbd50_bucket*)bucket)->unk10 = (unsigned long long)freeEntry;
+                        freeEntry->next = ((Struct_1414cbd50_oldEntries*)oldEntry)->next;
+                        freeEntry->next = ((Struct_1414cbd50_bucket*)bucket)->next;
+                        ((Struct_1414cbd50_bucket*)bucket)->next = (unsigned long long)freeEntry;
                     } else {
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();
-                        *(unsigned long long*)0x10 = ((Struct_1414cbd50_bucket*)bucket)->unk10;
-                        ((Struct_1414cbd50_bucket*)bucket)->unk10 = 0;
+                        *(unsigned long long*)0x10 = ((Struct_1414cbd50_bucket*)bucket)->next;
+                        ((Struct_1414cbd50_bucket*)bucket)->next = 0;
                     }
                 } else {
-                    unsigned long long* chainEntry = (unsigned long long*)((Struct_1414cbd50_chainEntry*)homeBucket)->unk10;  // src: GUESS (low)
+                    unsigned long long* chainEntry = (unsigned long long*)((Struct_1414cbd50_chainEntry*)homeBucket)->next;  // src: GUESS (low)
                     while (chainEntry != bucket) {
                         homeBucket = chainEntry;
-                        chainEntry = (unsigned long long*)((Struct_1414cbd50_chainEntry*)chainEntry)->unk10;
+                        chainEntry = (unsigned long long*)((Struct_1414cbd50_chainEntry*)chainEntry)->next;
                     }
                     if (freeEntry) {
                         ((unsigned long long*)freeEntry)[0] = bucket[0];
                         freeEntry->unk08 = ((Struct_1414cbd50_bucket*)bucket)->unk08;
-                        freeEntry->unk10 = ((Struct_1414cbd50_bucket*)bucket)->unk10;
+                        freeEntry->next = ((Struct_1414cbd50_bucket*)bucket)->next;
                     } else {
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();
                     }
-                    ((Struct_1414cbd50_chainEntry*)homeBucket)->unk10 = (unsigned long long)freeEntry;
+                    ((Struct_1414cbd50_chainEntry*)homeBucket)->next = (unsigned long long)freeEntry;
                     bucket[0] = oldEntry[0];
                     ((Struct_1414cbd50_bucket*)bucket)->unk08 = ((Struct_1414cbd50_oldEntries*)oldEntry)->unk08;
-                    ((Struct_1414cbd50_bucket*)bucket)->unk10 = ((Struct_1414cbd50_oldEntries*)oldEntry)->unk10;
-                    ((Struct_1414cbd50_bucket*)bucket)->unk10 = (unsigned long long)table->sentinel;
+                    ((Struct_1414cbd50_bucket*)bucket)->next = ((Struct_1414cbd50_oldEntries*)oldEntry)->next;
+                    ((Struct_1414cbd50_bucket*)bucket)->next = (unsigned long long)table->sentinel;
                 }
             } else {
                 bucket[0] = oldEntry[0];
                 ((Struct_1414cbd50_bucket*)bucket)->unk08 = ((Struct_1414cbd50_oldEntries*)oldEntry)->unk08;
-                ((Struct_1414cbd50_bucket*)bucket)->unk10 = ((Struct_1414cbd50_oldEntries*)oldEntry)->unk10;
-                ((Struct_1414cbd50_bucket*)bucket)->unk10 = (unsigned long long)table->sentinel;
+                ((Struct_1414cbd50_bucket*)bucket)->next = ((Struct_1414cbd50_oldEntries*)oldEntry)->next;
+                ((Struct_1414cbd50_bucket*)bucket)->next = (unsigned long long)table->sentinel;
                 --*(int*)&table->free;
             }
         }

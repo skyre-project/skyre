@@ -8,20 +8,20 @@ namespace {
 // Struct_14147ad10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147ad10_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long pendingError;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x1];
-    unsigned char unk11;  // 11
+    unsigned char isStopRequested;  // 11  src: GUESS (low)
     unsigned char _pad_12[0x26];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    long long unk48;                    // 48
-    unsigned long long unk50;           // 50
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk60;                // 60
+    unsigned long long errorCode;           // 38  src: GUESS (medium)
+    unsigned long long socketHandle;           // 40  src: GUESS (medium)
+    long long completion;                    // 48  src: GUESS (medium)
+    unsigned long long completionDeleter;           // 50  src: GUESS (medium)
+    unsigned char queueSet[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isDone;                // 60  src: GUESS (medium)
     unsigned char _pad_61[0x7];
-    char* unk68;                        // 68
-    unsigned long long unk70;           // 70
-    int unk78;                          // 78
+    char* buffer;                        // 68  src: GUESS (medium)
+    unsigned long long bufferSize;           // 70  src: GUESS (medium)
+    int sentCount;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_14147ad10_a1) == 0x80, "Struct_14147ad10_a1 layout");
@@ -72,46 +72,46 @@ struct TempStr {
 }  // namespace
 
 extern "C" void sub_14147ad10(Struct_14147ad10_a1* self /* src: GUESS (medium) */) {
-    if (self->unk60) {
+    if (self->isDone) {
         return;
     }
-    if (self->unk11) {
-        self->unk38 = self->unk08;
+    if (self->isStopRequested) {
+        self->errorCode = self->pendingError;
         {
             CallbackPair cb;
-            cb.obj = self->unk48;
-            cb.fn = (void (*)(long long))self->unk50;
-            self->unk48 = 0;
-            self->unk50 = 0;
-            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk58, &cb.obj);
+            cb.obj = self->completion;
+            cb.fn = (void (*)(long long))self->completionDeleter;
+            self->completion = 0;
+            self->completionDeleter = 0;
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->queueSet, &cb.obj);
         }
-        _InterlockedExchange8((volatile char*)&self->unk60, 1);
+        _InterlockedExchange8((volatile char*)&self->isDone, 1);
         return;
     }
 
-    const char* base = self->unk68;
-    const char* cur = base + self->unk78;
-    int len = base + self->unk70 - cur;
-    int sent = send(self->unk40, cur, len, 0);
+    const char* base = self->buffer;
+    const char* cur = base + self->sentCount;
+    int len = base + self->bufferSize - cur;
+    int sent = send(self->socketHandle, cur, len, 0);
 
     if (sent == -1) {
         int err = WSAGetLastError();
         if (err != 10035) {
             uint64_t code = ErrorFromWinSock(err);
-            if (!self->unk08) {
+            if (!self->pendingError) {
                 (*(void (**)(char*, uint64_t))(*(uint64_t*)self + 0x28))((char*)self, code);
                 TempStr tmp("Socket send");
-                FixedString_assign_79d10(self->unk48 + 0x90, (long long)tmp.buf);
+                FixedString_assign_79d10(self->completion + 0x90, (long long)tmp.buf);
             }
         }
         sent = 0;
     }
 
-    self->unk78 += sent;
-    if ((uint64_t)(int64_t)self->unk78 >= self->unk70) {
-        if (!self->unk08) {
-            *(uint64_t*)((uint64_t)self->unk48 + 0x88) = 0;
-            if (!_InterlockedExchange8((volatile char*)&self->unk11, 1)) {
+    self->sentCount += sent;
+    if ((uint64_t)(int64_t)self->sentCount >= self->bufferSize) {
+        if (!self->pendingError) {
+            *(uint64_t*)((uint64_t)self->completion + 0x88) = 0;
+            if (!_InterlockedExchange8((volatile char*)&self->isStopRequested, 1)) {
                 (*(void (**)(char*))(*(uint64_t*)self + 0x20))((char*)self);
             }
         }

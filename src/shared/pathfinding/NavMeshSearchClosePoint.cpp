@@ -28,7 +28,7 @@ struct Struct_1404e77c0_listHead {
 namespace {
 // Struct_1404e84b0_a2_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1404e84b0_a2_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char position[0xC];  // 00  src: GUESS (medium)
 };
 }
 
@@ -74,11 +74,11 @@ namespace {
 // Struct_1404e84b0_apNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e84b0_apNode {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned short unk10;               // 10
+    char* navmesh;                        // 08  src: GUESS (medium)
+    unsigned short triangleIndex;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float x;                        // 18  src: GUESS (medium)
+    float y;                        // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e84b0_apNode) == 0x20, "Struct_1404e84b0_apNode layout");
 }
@@ -89,7 +89,7 @@ struct Struct_1404e84b0_mesh {
     unsigned char _pad_0[0x10];
     char* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    char* unk28;  // 28
+    char* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e84b0_mesh) == 0x30, "Struct_1404e84b0_mesh layout");
 }
@@ -98,10 +98,10 @@ namespace {
 // Struct_1404e84b0_tri: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e84b0_tri {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // +02
-    unsigned short unk04;  // +04
+    unsigned short vertexB;  // +02  src: GUESS (medium)
+    unsigned short vertexC;  // +04  src: GUESS (medium)
     unsigned char _pad_6[0x6];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e84b0_tri) == 0x10, "Struct_1404e84b0_tri layout");
 }
@@ -110,9 +110,9 @@ namespace {
 // Struct_1404e84b0_currentRequest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e84b0_currentRequest {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* avoidNodes;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x20];
-    float unkC0;  // C0
+    float radius;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x76];
     unsigned char succeeded;  // 13A  // src: FO4_PDB (confidence: medium) (PathingRequestClosePoint::bSucceeded)
     unsigned char _pad_13B[0x5];
@@ -124,17 +124,17 @@ namespace {
 // Struct_1404e84b0_navData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e84b0_navData {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float centerX;                        // 10  src: GUESS (medium)
+    float centerY;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0xE8];
-    float unk100;                       // 100
-    float unk104;                       // 104
+    float repelX;                       // 100  src: GUESS (low)
+    float repelY;                       // 104  src: GUESS (low)
     unsigned char _pad_108[0x22];
-    unsigned char unk12A;  // 12A
+    unsigned char flags;  // 12A  src: GUESS (medium)
     unsigned char _pad_12B[0x5];
     float minDist;                       // 130  src: GUESS (low)
     float maxDist;                       // 134  src: GUESS (low)
-    unsigned char unk138;               // 138
+    unsigned char requireFlaggedTriangle;               // 138  src: GUESS (low)
     unsigned char stochastic;           // 139  // src: FO4_PDB (confidence: medium) (PathingRequestClosePoint::bStochastic)
     unsigned char _pad_13A[0x2];
 };
@@ -145,7 +145,7 @@ namespace {
 // Struct_1404e84b0_p160: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e84b0_p160 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x2B];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char resultLocation[0x2B];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk83;                // 83
 };
 static_assert(sizeof(Struct_1404e84b0_p160) == 0x84, "Struct_1404e84b0_p160 layout");
@@ -439,9 +439,9 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
     bool res = false;
     Struct_1404e84b0_navData* navData = (Struct_1404e84b0_navData*)this->currentRequest;  // src: GUESS (low)
     if (navData->stochastic != 0) {
-        Struct_1404e84b0_mesh* mesh = (Struct_1404e84b0_mesh*)((Struct_1404e84b0_apNode*)apNode)->unk08;  // src: GUESS (medium)
-        Struct_1404e84b0_tri* tri = (Struct_1404e84b0_tri*)(mesh->unk28 + ((size_t)((Struct_1404e84b0_apNode*)apNode)->unk10 << 4));  // src: GUESS (medium)
-        if (navData->unk138 == 0 || ((tri->unk0C >> 6) & 1) != 0) {
+        Struct_1404e84b0_mesh* mesh = (Struct_1404e84b0_mesh*)((Struct_1404e84b0_apNode*)apNode)->navmesh;  // src: GUESS (medium)
+        Struct_1404e84b0_tri* tri = (Struct_1404e84b0_tri*)(mesh->triangles + ((size_t)((Struct_1404e84b0_apNode*)apNode)->triangleIndex << 4));  // src: GUESS (medium)
+        if (navData->requireFlaggedTriangle == 0 || ((tri->flags >> 6) & 1) != 0) {
             float maxDist = navData->maxDist;
             float minDist = navData->minDist;
             float halfMax = maxDist * kFloat_0p5_copy3;
@@ -451,18 +451,18 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
 
             char* verts = mesh->verts;
             const float* vertA = (const float*)&((Struct_1404e84b0_a2_el*)verts)[((uint16_t*)tri)[0]];  // src: GUESS (low)
-            const float* vertB = (const float*)&((Struct_1404e84b0_a2_el*)verts)[*(uint16_t*)&tri->unk02];  // src: GUESS (low)
-            const float* vertC = (const float*)&((Struct_1404e84b0_a2_el*)verts)[*(uint16_t*)&tri->unk04];  // src: GUESS (low)
+            const float* vertB = (const float*)&((Struct_1404e84b0_a2_el*)verts)[*(uint16_t*)&tri->vertexB];  // src: GUESS (low)
+            const float* vertC = (const float*)&((Struct_1404e84b0_a2_el*)verts)[*(uint16_t*)&tri->vertexC];  // src: GUESS (low)
 
             unsigned int count;
-            if ((navData->unk12A & 2) != 0) {
+            if ((navData->flags & 2) != 0) {
                 count = 20;
             } else {
-                float py = navData->unk104;
-                float px = navData->unk100;
+                float py = navData->repelY;
+                float px = navData->repelX;
 
-                float startOffsetY = py - ((Struct_1404e84b0_apNode*)apNode)->unk1C;
-                float startOffsetX = px - ((Struct_1404e84b0_apNode*)apNode)->unk18;
+                float startOffsetY = py - ((Struct_1404e84b0_apNode*)apNode)->y;
+                float startOffsetX = px - ((Struct_1404e84b0_apNode*)apNode)->x;
                 unsigned int startCount = !(startOffsetX * startOffsetX + startOffsetY * startOffsetY >= minDistSq) ? 0 : 10;
 
                 float vertAOffsetY = py - vertA[1];
@@ -486,29 +486,29 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
                 unsigned int i = 0;
                 do {
                     BSNavmeshMath_RandomPointOnTriangle(vertA, vertB, vertC, pt);
-                    float dy = navData->unk14 - pt[1];
-                    float dx = navData->unk10 - pt[0];
+                    float dy = navData->centerY - pt[1];
+                    float dx = navData->centerX - pt[0];
                     if (dx * dx + dy * dy <= maxDistSq) {
                         bool ok = true;
-                        if ((navData->unk12A & 2) == 0) {
-                            float vertBOffsetY = navData->unk104 - pt[1];
-                            float vertBOffsetX = navData->unk100 - pt[0];
+                        if ((navData->flags & 2) == 0) {
+                            float vertBOffsetY = navData->repelY - pt[1];
+                            float vertBOffsetX = navData->repelX - pt[0];
                             ok = (vertBOffsetX * vertBOffsetX + vertBOffsetY * vertBOffsetY) >= minDistSq;
                         }
                         if (ok) {
-                            unsigned long long h = BSNavmesh_QNavmeshInfo(((Struct_1404e84b0_apNode*)apNode)->unk08);
+                            unsigned long long h = BSNavmesh_QNavmeshInfo(((Struct_1404e84b0_apNode*)apNode)->navmesh);
                             ScopedRec rec42(pt, h);
-                            float farg = ((Struct_1404e84b0_currentRequest*)this->currentRequest)->unkC0;
+                            float farg = ((Struct_1404e84b0_currentRequest*)this->currentRequest)->radius;
                             if (NavMesh_IsSphereClear(BSPathing_pInstance, rec42.r.data, farg)) {
                                 float val = 0.0f;
-                                char* subObj = ((Struct_1404e84b0_currentRequest*)this->currentRequest)->unk98;
+                                char* subObj = ((Struct_1404e84b0_currentRequest*)this->currentRequest)->avoidNodes;
                                 if (subObj) {
                                     val = SumAvoidanceShapeWeights(subObj, pt);
                                 }
                                 if (val <= 0.0f) {
                                     TriInfo info;
-                                    info.mesh = ((Struct_1404e84b0_apNode*)apNode)->unk08;
-                                    info.triIdx = ((Struct_1404e84b0_apNode*)apNode)->unk10;
+                                    info.mesh = ((Struct_1404e84b0_apNode*)apNode)->navmesh;
+                                    info.triIdx = ((Struct_1404e84b0_apNode*)apNode)->triangleIndex;
                                     info.x = pt[0];
                                     info.y = pt[1];
                                     info.z = pt[2];
@@ -516,7 +516,7 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
                                         ScopedRec rec41((char*)&info);
                                         Struct_1404e84b0_p160* pathLocation = (Struct_1404e84b0_p160*)this->currentRequest;
                                         uint8_t savedByte = pathLocation->unk83;
-                                        BSPathingLocation_assign((Rec*)&pathLocation->unk58, &rec41.r);
+                                        BSPathingLocation_assign((Rec*)&pathLocation->resultLocation, &rec41.r);
                                         pathLocation->unk83 = savedByte;
                                         ((Struct_1404e84b0_currentRequest*)this->currentRequest)->succeeded = 1;
                                         res = true;
@@ -530,25 +530,25 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
             }
         }
     } else {
-        if (navData->unk138 != 0) {
-            Struct_1404e84b0_mesh* mesh = (Struct_1404e84b0_mesh*)((Struct_1404e84b0_apNode*)apNode)->unk08;  // src: GUESS (medium)
-            Struct_1404e84b0_tri* tri = (Struct_1404e84b0_tri*)(mesh->unk28 + ((size_t)((Struct_1404e84b0_apNode*)apNode)->unk10 << 4));  // src: GUESS (medium)
-            if (((tri->unk0C >> 6) & 1) == 0) {
+        if (navData->requireFlaggedTriangle != 0) {
+            Struct_1404e84b0_mesh* mesh = (Struct_1404e84b0_mesh*)((Struct_1404e84b0_apNode*)apNode)->navmesh;  // src: GUESS (medium)
+            Struct_1404e84b0_tri* tri = (Struct_1404e84b0_tri*)(mesh->triangles + ((size_t)((Struct_1404e84b0_apNode*)apNode)->triangleIndex << 4));  // src: GUESS (medium)
+            if (((tri->flags >> 6) & 1) == 0) {
                 return (unsigned int)(bool)(false);
             }
         }
-        float dy = navData->unk14 - ((Struct_1404e84b0_apNode*)apNode)->unk1C;
-        float dx = navData->unk10 - ((Struct_1404e84b0_apNode*)apNode)->unk18;
+        float dy = navData->centerY - ((Struct_1404e84b0_apNode*)apNode)->y;
+        float dx = navData->centerX - ((Struct_1404e84b0_apNode*)apNode)->x;
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
         if (dist >= this->minDistance) {
-            unsigned long long h = BSNavmesh_QNavmeshInfo(((Struct_1404e84b0_apNode*)apNode)->unk08);
-            ScopedRec rec41((const float*)&((Struct_1404e84b0_apNode*)apNode)->unk18, h);
-            float farg = ((Struct_1404e84b0_currentRequest*)this->currentRequest)->unkC0;
+            unsigned long long h = BSNavmesh_QNavmeshInfo(((Struct_1404e84b0_apNode*)apNode)->navmesh);
+            ScopedRec rec41((const float*)&((Struct_1404e84b0_apNode*)apNode)->x, h);
+            float farg = ((Struct_1404e84b0_currentRequest*)this->currentRequest)->radius;
             if (NavMesh_IsSphereClear(BSPathing_pInstance, rec41.r.data, farg)) {
                 float val = 0.0f;
-                char* subObj = ((Struct_1404e84b0_currentRequest*)this->currentRequest)->unk98;
+                char* subObj = ((Struct_1404e84b0_currentRequest*)this->currentRequest)->avoidNodes;
                 if (subObj) {
-                    val = SumAvoidanceShapeWeights(subObj, (const float*)&((Struct_1404e84b0_apNode*)apNode)->unk18);
+                    val = SumAvoidanceShapeWeights(subObj, (const float*)&((Struct_1404e84b0_apNode*)apNode)->x);
                 }
                 res = !(val > 0.0f);
             }

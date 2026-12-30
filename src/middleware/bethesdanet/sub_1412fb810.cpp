@@ -19,13 +19,13 @@ struct Struct_1412fb810_v5 {
     void* unk150;                       // 150
     void* unk158;                       // 158
     unsigned char _pad_160[0x60];
-    unsigned char unk1C0[0x1890];       // 1C0  src: SHAPE (embedded object: address only)
+    unsigned char settings[0x1890];       // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk1A50;                        // 1A50
     char unk1A54;                       // 1A54
     unsigned char _pad_1A55[0x3];
-    void* unk1A58;                      // 1A58
-    void* unk1A60;                      // 1A60
-    unsigned char unk1A68[0x8];         // 1A68  src: SHAPE (embedded object: address only)
+    void* treeHead;                      // 1A58  src: GUESS (medium)
+    void* treeSize;                      // 1A60  src: GUESS (low)
+    unsigned char lock[0x8];         // 1A68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk1A70;                      // 1A70
     void* unk1A78;                      // 1A78
 };
@@ -81,13 +81,13 @@ extern "C" long long sub_1412fb810(char* source /* src: GUESS (medium) */) {
     object->unkE8 = 0;
     object->unk150 = 0;
     object->unk158 = 0;
-    bnet_LibrarySettings_ctor((char*)&object->unk1C0);
+    bnet_LibrarySettings_ctor((char*)&object->settings);
     object->unk1A50 = 0;
     object->unk1A54 = 0;
-    object->unk1A58 = 0;
-    object->unk1A60 = 0;
-    object->unk1A58 = std_Tree_Buyheadnode_0x38((char*)&object->unk1A58);
-    bnet_SharedMutex_ctor((char*)&object->unk1A68);
+    object->treeHead = 0;
+    object->treeSize = 0;
+    object->treeHead = std_Tree_Buyheadnode_0x38((char*)&object->treeHead);
+    bnet_SharedMutex_ctor((char*)&object->lock);
     object->unk1A70 = 0;
     object->unk1A78 = 0;
     void (*function)(void*) = g_bnet_Library_pfnDelete;

@@ -35,8 +35,8 @@ namespace {
 // Struct_140b61450_x19: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b61450_x19 {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char linearScale;                // 02  src: GUESS (medium)
+    unsigned char angularScale;                // 03  src: GUESS (medium)
 };
 }
 
@@ -69,19 +69,19 @@ namespace {
 // Struct_140b61450_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b61450_a1_3 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* shape;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    char* unk30;  // 30
+    char* motionState;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x12];
-    unsigned char unk4A;  // 4A
+    unsigned char qualityType;  // 4A  src: GUESS (medium)
     unsigned char _pad_4B[0x115];
-    unsigned char unk160;               // 160
-    unsigned char unk161;               // 161
-    unsigned short unk162;              // 162
-    unsigned short unk164;              // 164
+    unsigned char motionType;               // 160  src: GUESS (medium)
+    unsigned char deactivationCounter;               // 161  src: GUESS (medium)
+    unsigned short lowSelectBits;              // 162  src: GUESS (low)
+    unsigned short highSelectBits;              // 164  src: GUESS (low)
     unsigned char _pad_166[0x112];
-    char* unk278;                       // 278
-    unsigned char unk280;               // 280
+    char* savedMotion;                       // 278  src: GUESS (medium)
+    unsigned char savedQualityType;               // 280  src: GUESS (medium)
     unsigned char _pad_281[0x7];
 };
 static_assert(sizeof(Struct_140b61450_a1_3) == 0x288, "Struct_140b61450_a1_3 layout");
@@ -91,12 +91,12 @@ namespace {
 // Struct_140b61450_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b61450_a1_2 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk158;                // 158
     unsigned char _pad_15C[0x14];
-    unsigned char unk170[0x30];         // 170  src: SHAPE (embedded object: address only)
-    unsigned char unk1A0[0x40];         // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char unk1E0[0xB0];         // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char motionState[0x30];         // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char position[0x40];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotation[0xB0];         // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk290[0x8];          // 290  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b61450_a1_2) == 0x298, "Struct_140b61450_a1_2 layout");
@@ -190,13 +190,13 @@ extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool ne
 
     if (newStateNeedsInertia) {
         if (!oldStateNeedsInertia) {
-            Struct_140b61450_v8* unk278 = (Struct_140b61450_v8*)(((Struct_140b61450_a1_3*)body)->unk278);
-            char* motion = (char*)body->unk150;
+            Struct_140b61450_v8* unk278 = (Struct_140b61450_v8*)(((Struct_140b61450_a1_3*)body)->savedMotion);
+            char* motion = (char*)body->motion;
             ((hkpMotion*)motion)->getMotionStateAndVelocitiesAndDeactivationType((hkpMotion*)unk278);
             *(uint32_t*)unk278->unk12 = 0;
             int remaining = 0x14;
             uint32_t* unk158 = &body->unk158;
-            (((Struct_140b61450_a1_3*)body)->unk4A) = (((Struct_140b61450_a1_3*)body)->unk280);
+            (((Struct_140b61450_a1_3*)body)->qualityType) = (((Struct_140b61450_a1_3*)body)->savedQualityType);
             ptrdiff_t motionOffset = (char*)unk278 - (char*)body;
             do {
                 uint32_t secondWord = *(uint32_t*)&((Struct_140b61450_unk158*)((char*)unk158 + motionOffset))[-1].unk04;
@@ -211,17 +211,17 @@ extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool ne
             } while (remaining > 0);
             hkString_memSet((char*)body->unk290, 0, 0);
             hkReferencedObject_RemoveReference((RefObj*)unk278);
-            hkpEntity_setCachedShapeData(self_, world, (((Struct_140b61450_a1_3*)body)->unk20));
+            hkpEntity_setCachedShapeData(self_, world, (((Struct_140b61450_a1_3*)body)->shape));
         }
-        if ((((Struct_140b61450_a1_3*)body)->unk160) != newState && newState != 1) {
+        if ((((Struct_140b61450_a1_3*)body)->motionType) != newState && newState != 1) {
             hkpMotion_ctor_4f2f0((hkpMotion*)motionCopy);
             motionCopy[0x25] = 0;
             motionCopy[0] = (uint64_t)vtbl_1419eb610;
-            Struct_140b61450_motion* motion = (Struct_140b61450_motion*)body->unk150;
+            Struct_140b61450_motion* motion = (Struct_140b61450_motion*)body->motion;
             crt_memcpy((char*)&((Struct_140b61450_v33*)((char*)motionCopy + ((char*)motion - (char*)body)))[-1].unk00[0], motion, 0x140);
             ((hkpMotion*)motion)->getInertiaLocal(inertiaLocal);
-            float angularScale = str_Empty_11[((Struct_140b61450_x19*)(&motionCopy[0x19]))->unk03];
-            float linearScale = str_Empty_11[((Struct_140b61450_x19*)(&motionCopy[0x19]))->unk02];
+            float angularScale = str_Empty_11[((Struct_140b61450_x19*)(&motionCopy[0x19]))->angularScale];
+            float linearScale = str_Empty_11[((Struct_140b61450_x19*)(&motionCopy[0x19]))->linearScale];
             float mass = bhkRigidBody_GetInverseMass((hkpMotion*)motionCopy);
             hkpRigidBody_createDynamicRigidMotion(
                 newState,
@@ -241,13 +241,13 @@ extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool ne
     } else {
         hkpMotion_ctor_4f2f0((hkpMotion*)motionCopy);
         motionCopy[0] = (uint64_t)vtbl_1419eb610;
-        char* motion = (char*)body->unk150;
+        char* motion = (char*)body->motion;
         motionCopy[0x25] = 0;
         crt_memcpy((char*)&((Struct_140b61450_v33_b*)((char*)motionCopy + (motion - (char*)body)))[-1].unk00[0], motion, 0x140);
         hkpKeyframedRigidMotion* fixedRigidMotion;
         if (newState == 5) {
             if (motion)
-                fixedRigidMotion = (hkpKeyframedRigidMotion*)hkpFixedRigidMotion_ctor_68f30((long long*)motion, body->unk1A0, body->unk1E0);
+                fixedRigidMotion = (hkpKeyframedRigidMotion*)hkpFixedRigidMotion_ctor_68f30((long long*)motion, body->position, body->rotation);
             else
                 fixedRigidMotion = 0;
             hkpPrismaticConstraintData_ctor_4f6a0(&fixedRigidMotion->motionState, &motionCopy[4]);
@@ -263,7 +263,7 @@ extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool ne
             }
         } else {
             if (motion)
-                fixedRigidMotion = (hkpKeyframedRigidMotion*)hkpKeyframedRigidMotion_ctor_66f80((hkpMaxSizeMotion*)motion, body->unk1A0, body->unk1E0);
+                fixedRigidMotion = (hkpKeyframedRigidMotion*)hkpKeyframedRigidMotion_ctor_66f80((hkpMaxSizeMotion*)motion, body->position, body->rotation);
             else
                 fixedRigidMotion = 0;
             hkpMotion_getMotionStateAndVelocitiesAndDeactivationType((hkpMotion*)motionCopy, fixedRigidMotion);
@@ -293,21 +293,21 @@ extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool ne
             newMotion->memSizeAndFlags = memSizeAndFlags;
             newMotion->referenceCount = 1;
             fixedRigidMotion->savedMotion = newMotion;
-            fixedRigidMotion->savedQualityTypeIndex = (int8_t)(((Struct_140b61450_a1_3*)body)->unk4A);
-            hkpEntity_setCachedShapeData(self_, world, (((Struct_140b61450_a1_3*)body)->unk20));
+            fixedRigidMotion->savedQualityTypeIndex = (int8_t)(((Struct_140b61450_a1_3*)body)->qualityType);
+            hkpEntity_setCachedShapeData(self_, world, (((Struct_140b61450_a1_3*)body)->shape));
         } else {
             fixedRigidMotion->setStoredMotion((hkpMaxSizeMotion*)motionCopy[0x25]);
             fixedRigidMotion->savedQualityTypeIndex = motionCopy[0x26];
         }
         self_->solverData = 0;
-        (((Struct_140b61450_a1_3*)body)->unk4A) = (newState != 5);
+        (((Struct_140b61450_a1_3*)body)->qualityType) = (newState != 5);
         hkpKeyframedRigidMotion_dtor_66fd0((void**)motionCopy);
     }
 
-    (((Struct_140b61450_a1_3*)body)->unk30) = (char*)body->unk170;
+    (((Struct_140b61450_a1_3*)body)->motionState) = (char*)body->motionState;
     if (world) {
         uint32_t worldCounter = world->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter;
-        uint32_t bodyCounter = (((Struct_140b61450_a1_3*)body)->unk161);
+        uint32_t bodyCounter = (((Struct_140b61450_a1_3*)body)->deactivationCounter);
         uint32_t rdx = world->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];
         uint32_t flagMaskLow = world->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
         if ((uint8_t)(worldCounter & 3) < (uint8_t)(bodyCounter & 3))
@@ -316,7 +316,7 @@ extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool ne
         if ((int)worldCounter < (int)bodyCounter)
             rdx = ~rdx;
         rdx <<= 14;
-        (((Struct_140b61450_a1_3*)body)->unk162) = ((((Struct_140b61450_a1_3*)body)->unk162) & 0x3FFF) | (uint16_t)flagMaskLow;
-        (((Struct_140b61450_a1_3*)body)->unk164) = ((((Struct_140b61450_a1_3*)body)->unk164) & 0x3FFF) | (uint16_t)rdx;
+        (((Struct_140b61450_a1_3*)body)->lowSelectBits) = ((((Struct_140b61450_a1_3*)body)->lowSelectBits) & 0x3FFF) | (uint16_t)flagMaskLow;
+        (((Struct_140b61450_a1_3*)body)->highSelectBits) = ((((Struct_140b61450_a1_3*)body)->highSelectBits) & 0x3FFF) | (uint16_t)rdx;
     }
 }

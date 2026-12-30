@@ -11,11 +11,11 @@ struct Struct_Holder_cap_el {
 namespace {
 // Struct_14029c200_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029c200_bucket {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     int unk04;                          // 04
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c200_bucket) == 0x18, "Struct_14029c200_bucket layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_14029c200_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029c200_candidate {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c200_candidate) == 0x18, "Struct_14029c200_candidate layout");
 }
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_14029c200_candidate) == 0x18, "Struct_14029c200_cand
 namespace {
 // Struct_14029c200_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029c200_freeNode {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     int unk04;                          // 04
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
@@ -54,7 +54,7 @@ namespace {
 // Struct_14029c200_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029c200_it {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c200_it) == 0x18, "Struct_14029c200_it layout");
 }
@@ -66,7 +66,7 @@ struct Struct_14029c200_node;
 namespace {
 // Struct_14029c200_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029c200_node {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     int unk04;                          // 04
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
@@ -116,10 +116,10 @@ restart:
     }
     bucketMask = map->capacity - 1;
     bucket = (Struct_14029c200_bucket*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)bucketMask)];
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = (Struct_14029c200_node*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)(map->capacity - 1))];
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 node->unk04 = value->unk00;
                 node->unk08 = value->unk04;
                 return 1;
@@ -138,39 +138,39 @@ restart:
             freeIdx = bucketMask & (freeIdx - 1);
             map->good = freeIdx;
             candidate = (Struct_14029c200_candidate*)&((Struct_Holder_cap_el*)buckets)[freeIdx];
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_14029c200_candidate*)freeNode;
             freeNode = (Struct_14029c200_freeNode*)candidate;
         } while (!candidate);
         map->free = freeCount - 1;
-        BSCRC32_CRC_4Bytes(&homeHash, bucket->unk00);
+        BSCRC32_CRC_4Bytes(&homeHash, bucket->key);
         homeBucket = (Struct_14029c200_homeBucket*)&((Struct_Holder_cap_el*)buckets)[(homeHash & (unsigned)(map->capacity - 1))];
         if ((char*)bucket == (char*)homeBucket) {
-            nextNode = bucket->unk10;
-            freeNode->unk00 = *key;
+            nextNode = bucket->next;
+            freeNode->key = *key;
             freeNode->unk04 = value->unk00;
             freeNode->unk08 = value->unk04;
             freeNode->nextNode = nextNode;
-            bucket->unk10 = (char*)freeNode;
+            bucket->next = (char*)freeNode;
         } else {
-            for (it = (Struct_14029c200_it*)homeBucket->freeNode; (char*)it != (char*)bucket; it = (Struct_14029c200_it*)it->unk10)
+            for (it = (Struct_14029c200_it*)homeBucket->freeNode; (char*)it != (char*)bucket; it = (Struct_14029c200_it*)it->next)
                 homeBucket = (Struct_14029c200_homeBucket*)it;
             *(unsigned long long*)freeNode = *(unsigned long long*)bucket;
             *(unsigned long long*)&freeNode->unk08 = *(unsigned long long*)&bucket->unk08;
-            freeNode->nextNode = bucket->unk10;
+            freeNode->nextNode = bucket->next;
             homeBucket->freeNode = (char*)freeNode;
             head = (char*)map->sentinel;
-            bucket->unk00 = *key;
+            bucket->key = *key;
             bucket->unk04 = value->unk00;
             bucket->unk08 = value->unk04;
-            bucket->unk10 = head;
+            bucket->next = head;
         }
     } else {
         head2 = (char*)map->sentinel;
-        bucket->unk00 = *key;
+        bucket->key = *key;
         bucket->unk04 = value->unk00;
         bucket->unk08 = value->unk04;
-        bucket->unk10 = head2;
+        bucket->next = head2;
         --*(int*)&map->free;
     }
     return 1;

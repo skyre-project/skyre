@@ -186,7 +186,7 @@ namespace {
 // Struct_1409d5760_v27: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409d5760_v27 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -290,7 +290,7 @@ namespace {
 // Struct_1409d5760_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d5760_v19 {
     unsigned char _pad_0[0x630];
-    unsigned char unk630[0x8];  // 630  src: SHAPE (embedded object: address only)
+    unsigned char eventSource[0x8];  // 630  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d5760_v19) == 0x638, "Struct_1409d5760_v19 layout");
 }
@@ -299,7 +299,7 @@ namespace {
 // Struct_1409d6580_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d6580_holder {
     unsigned char _pad_0[0x630];
-    unsigned char unk630[0x8];  // 630  src: SHAPE (embedded object: address only)
+    unsigned char eventSource[0x8];  // 630  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d6580_holder) == 0x638, "Struct_1409d6580_holder layout");
 }
@@ -437,17 +437,17 @@ struct Struct_1409d6580_this {
     void* unk198;                       // 198
     void* unk1A0;                       // 1A0
     unsigned char _pad_1A8[0xC0];
-    unsigned char unk268[0xE8];         // 268  src: SHAPE (embedded object: address only)
-    unsigned char unk350[0x30];         // 350  src: SHAPE (embedded object: address only)
-    unsigned char unk380[0x3F8];        // 380  src: SHAPE (embedded object: address only)
-    unsigned char unk778[0x38];         // 778  src: SHAPE (embedded object: address only)
-    unsigned char unk7B0[0x40];         // 7B0  src: SHAPE (embedded object: address only)
-    unsigned char unk7F0[0x2040];       // 7F0  src: SHAPE (embedded object: address only)
+    unsigned char stringTable[0xE8];         // 268  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char handleRefCounts[0x30];         // 350  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingPersistChanges[0x3F8];        // 380  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char registeredSleepEvents[0x38];         // 778  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char registeredStatsEvents[0x40];         // 7B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char renderSafeFunctors[0x2040];       // 7F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk2830[0x2040];      // 2830  src: SHAPE (embedded object: address only)
-    unsigned char unk4870[0x2040];      // 4870  src: SHAPE (embedded object: address only)
+    unsigned char postRenderFunctors[0x2040];      // 4870  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk68B0[0x2068];      // 68B0  src: SHAPE (embedded object: address only)
-    unsigned char unk8918[0x48];        // 8918  src: SHAPE (embedded object: address only)
-    unsigned char unk8960[0x8];         // 8960  src: SHAPE (embedded object: address only)
+    unsigned char userLogMap[0x48];        // 8918  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char inventoryFilterMap[0x8];         // 8960  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409d6580_this) == 0x8968, "Struct_1409d6580_this layout");
 }
@@ -456,8 +456,8 @@ namespace {
 // Struct_1409d6580_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409d6580_entries {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* userLog;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d6580_entries) == 0x18, "Struct_1409d6580_entries layout");
 }
@@ -713,11 +713,11 @@ namespace {
 // Struct_1409d5760_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d5760_v2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char firstCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondAllocator[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char thirdAllocator[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char thirdCount[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unk48;           // 48
     unsigned char unk50;                // 50
     unsigned char _pad_51[0x7];
@@ -729,7 +729,7 @@ namespace {
 // Struct_1409d6580_refObj260: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d6580_refObj260 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1409d6580_refObj260) == 0x10, "Struct_1409d6580_refObj260 layout");
@@ -739,7 +739,7 @@ namespace {
 // Struct_1409d6580_refObj480: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d6580_refObj480 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1409d6580_refObj480) == 0x10, "Struct_1409d6580_refObj480 layout");
@@ -1032,42 +1032,42 @@ struct Struct_1409d5760_self {
     void* unk190;                       // 190
     void* unk198;                       // 198
     void* unk1A0;                       // 1A0
-    unsigned char unk1A8[0x8];          // 1A8  src: SHAPE (embedded object: address only)
-    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
-    unsigned char unk1B8[0x58];         // 1B8  src: SHAPE (embedded object: address only)
-    unsigned char unk210[0x8];          // 210  src: SHAPE (embedded object: address only)
-    long long unk218;                   // 218
-    long long unk220;                   // 220
-    unsigned char unk228[0x28];         // 228  src: SHAPE (embedded object: address only)
-    unsigned char unk250[0x38];         // 250  src: SHAPE (embedded object: address only)
-    unsigned char unk288[0xB0];         // 288  src: SHAPE (embedded object: address only)
-    unsigned char unk338[0x70];         // 338  src: SHAPE (embedded object: address only)
-    unsigned char unk3A8[0xD8];         // 3A8  src: SHAPE (embedded object: address only)
-    unsigned char unk480[0x8];          // 480  src: SHAPE (embedded object: address only)
-    unsigned char unk488[0x118];        // 488  src: SHAPE (embedded object: address only)
-    unsigned char unk5A0[0xE0];         // 5A0  src: SHAPE (embedded object: address only)
-    unsigned char unk680[0x8];          // 680  src: SHAPE (embedded object: address only)
-    unsigned long long unk688;          // 688
-    unsigned char unk690;               // 690
+    unsigned char statsEventSink[0x8];          // 1A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char __vftable_BSTSingletonSDM_[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char sinks[0x58];         // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char impl[0x8];          // 210  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    long long saveLoadInterface;                   // 218  src: GUESS (low) (field of SkyrimVM)
+    long long debugInterface;                   // 220  src: GUESS (low) (field of SkyrimVM)
+    unsigned char memoryPagePolicy[0x28];         // 228  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char scriptLoader[0x38];         // 250  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char logger[0xB0];         // 288  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char handlePolicy[0x70];         // 338  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char objectBindPolicy[0xD8];         // 3A8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char scriptStore[0x8];          // 480  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char fragmentSystem[0x118];        // 488  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char profiler[0xE0];         // 5A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char savePatcher[0x8];          // 680  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned long long frozenLock;          // 688  src: GUESS (low) (field of SkyrimVM)
+    unsigned char isFrozen;               // 690  src: GUESS (low) (field of SkyrimVM)
     unsigned char _pad_691[0x27];
-    unsigned char unk6B8[0x18];         // 6B8  src: SHAPE (embedded object: address only)
-    unsigned char unk6D0[0x18];         // 6D0  src: SHAPE (embedded object: address only)
-    unsigned char unk6E8[0x18];         // 6E8  src: SHAPE (embedded object: address only)
-    unsigned long long unk700;          // 700
-    unsigned char unk708[0x10];         // 708  src: SHAPE (embedded object: address only)
-    unsigned char unk718[0xC];          // 718  src: SHAPE (embedded object: address only)
+    unsigned char queuedWaitCalls[0x18];         // 6B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char queuedWaitMenuModeCalls[0x18];         // 6D0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char queuedWaitGameCalls[0x18];         // 6E8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned long long queuedLOSEventCheckLock;          // 700  src: GUESS (low) (field of SkyrimVM)
+    unsigned char queuedLOSEventChecks[0x10];         // 708  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char queuedLOSCheckCount[0xC];          // 718  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_724[0xC];
-    unsigned char unk730[0x18];         // 730  src: SHAPE (embedded object: address only)
-    unsigned char unk748[0x1C];         // 748  src: SHAPE (embedded object: address only)
+    unsigned char queuedOnUpdateEvents[0x18];         // 730  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char queuedOnUpdateGameEvents[0x1C];         // 748  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
     unsigned char _pad_764[0x3C];
-    unsigned long long unk7A0;  // 7A0
+    unsigned long long registeredStatsEventsLock;  // 7A0  src: GUESS (low) (field of SkyrimVM)
     unsigned char _pad_7A8[0x30];
-    unsigned char unk7D8[0x8130];       // 7D8  src: SHAPE (embedded object: address only)
-    unsigned long long unk8908;         // 8908
+    unsigned char renderSafeFunctorPool[0x8130];       // 7D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long userLogMapLock;         // 8908  src: GUESS (low) (field of SkyrimVM)
     unsigned char _pad_8910[0x30];
-    unsigned long long unk8940;  // 8940
+    unsigned long long currentVMOverstressTimeLock;  // 8940  src: GUESS (low) (field of SkyrimVM)
     unsigned char _pad_8948[0x8];
-    unsigned long long unk8950;  // 8950
+    unsigned long long InventoryEventFilterMapLock;  // 8950  src: GUESS (low) (field of SkyrimVM)
 };
 static_assert(sizeof(Struct_1409d5760_self) == 0x8958, "Struct_1409d5760_self layout");
 }
@@ -2512,7 +2512,7 @@ __forceinline bool ReadU32(unsigned char* stream, volatile unsigned int* out) {
 char* SkyrimVM::Construct() {
     SKD_FN(1409d5760);
     Struct_1409d5760_self* self /* src: GUESS (high) */ = (Struct_1409d5760_self*)this;
-    if ((&self->unk1B0) == nullptr)
+    if ((&self->__vftable_BSTSingletonSDM_) == nullptr)
         GameVM_pInstance = nullptr;
     else
         GameVM_pInstance = self;
@@ -2572,13 +2572,13 @@ char* SkyrimVM::Construct() {
     self->unk1A0 = vtbl_1417f3e58;
     (*(clib::BSTArray<void*>*)&(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this))).data = vtbl_141991448;
 
-    Struct_1409d5760_v2* arrayGroup = (Struct_1409d5760_v2*)&self->unk1B8;
+    Struct_1409d5760_v2* arrayGroup = (Struct_1409d5760_v2*)&self->sinks;
     BSTArrayHeapAllocator_ctor((char*)arrayGroup);
-    BSTArrayBase_ctor((char*)&arrayGroup->unk10);
-    BSTArrayHeapAllocator_ctor((char*)&arrayGroup->unk18);
-    BSTArrayBase_ctor((char*)&arrayGroup->unk28);
-    BSTArrayHeapAllocator_ctor((char*)&arrayGroup->unk30);
-    BSTArrayBase_ctor((char*)&arrayGroup->unk40);
+    BSTArrayBase_ctor((char*)&arrayGroup->firstCount);
+    BSTArrayHeapAllocator_ctor((char*)&arrayGroup->secondAllocator);
+    BSTArrayBase_ctor((char*)&arrayGroup->secondCount);
+    BSTArrayHeapAllocator_ctor((char*)&arrayGroup->thirdAllocator);
+    BSTArrayBase_ctor((char*)&arrayGroup->thirdCount);
     arrayGroup->unk48 = 0;
     arrayGroup->unk50 = 0;
 
@@ -2637,13 +2637,13 @@ char* SkyrimVM::Construct() {
     self->unk1A0 = vtbl_141991a98;
     (*(clib::BSTArray<void*>*)&(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this))).data = vtbl_141991ab0;
 
-    void** vmSlot = (void**)&self->unk210;
+    void** vmSlot = (void**)&self->impl;
     *vmSlot = 0;
 
-    BSScript_SimpleAllocMemoryPagePolicy_ctor(&self->unk228, iMinMemoryPageSize_Papyrus, iMaxMemoryPageSize_Papyrus, iMaxAllocatedMemoryBytes_Papyrus);
+    BSScript_SimpleAllocMemoryPagePolicy_ctor(&self->memoryPagePolicy, iMinMemoryPageSize_Papyrus, iMaxMemoryPageSize_Papyrus, iMaxAllocatedMemoryBytes_Papyrus);
 
-    BSScript__CompiledScriptLoader* scriptLoader = (BSScript__CompiledScriptLoader*)&self->unk250;
-    SkyrimScript__Logger* log = (SkyrimScript__Logger*)&self->unk288;  // src: GUESS (medium) (logger passed to log writers)
+    BSScript__CompiledScriptLoader* scriptLoader = (BSScript__CompiledScriptLoader*)&self->scriptLoader;
+    SkyrimScript__Logger* log = (SkyrimScript__Logger*)&self->logger;  // src: GUESS (medium) (logger passed to log writers)
     scriptLoader->CompiledScriptLoader(log, bLoadDebugInformation_Papyrus != 0, false);
 
     log->ErrorLogger();
@@ -2652,7 +2652,7 @@ char* SkyrimVM::Construct() {
     BSFixedString_ctor_b0f90((char**)&log->logPath, "Logs/Script");
     log->log = 0;
 
-    SkyrimScript__HandlePolicy* handlePolicy = (SkyrimScript__HandlePolicy*)&self->unk338;
+    SkyrimScript__HandlePolicy* handlePolicy = (SkyrimScript__HandlePolicy*)&self->handlePolicy;
     (*(void**)handlePolicy) = vtbl_141990f30;
     handlePolicy->handleLock = 0;
     *(uint64_t*)&handlePolicy->handleRefCounts.capacity = 0;
@@ -2664,7 +2664,7 @@ char* SkyrimVM::Construct() {
     handlePolicy->pendingPersistChanges.sentinel = g_SkyrimScript_HandlePolicy_UpdatePersistence_data;
     handlePolicy->pendingPersistChanges.entries = 0;
 
-    SkyrimScript__ObjectBindPolicy* bindPolicy = (SkyrimScript__ObjectBindPolicy*)&self->unk3A8;
+    SkyrimScript__ObjectBindPolicy* bindPolicy = (SkyrimScript__ObjectBindPolicy*)&self->objectBindPolicy;
     *(uint64_t*)&bindPolicy->attachedScriptsLock.owningThread = 0;
     *(uint64_t*)&bindPolicy->attachedScripts.capacity = 0;
     bindPolicy->attachedScripts.good = 0;
@@ -2685,12 +2685,12 @@ char* SkyrimVM::Construct() {
     bindPolicy->boundHandles.sentinel = g_SkyrimVM_ctor_data;
     bindPolicy->boundHandles.entries = 0;
 
-    void** storeSlot = (void**)&self->unk480;
+    void** storeSlot = (void**)&self->scriptStore;
     *storeSlot = 0;
 
-    sub_1409b2a80(&self->unk488);
+    sub_1409b2a80(&self->fragmentSystem);
 
-    SkyrimScript__Profiler* profiler = (SkyrimScript__Profiler*)&self->unk5A0;
+    SkyrimScript__Profiler* profiler = (SkyrimScript__Profiler*)&self->profiler;
     (*(void**)profiler) = vtbl_14198c2e0;
     *(uint64_t*)&profiler->lock.owningThread = 0;
     *(uint64_t*)&profiler->stackLogs.capacity = 0;
@@ -2711,34 +2711,34 @@ char* SkyrimVM::Construct() {
     v5_timer->unk38 = 0;
     sub_140ce8350((char*)v5_timer, 0);
 
-    BSScript__ISavePatcherInterface* savePatcher = (BSScript__ISavePatcherInterface*)&self->unk680;
+    BSScript__ISavePatcherInterface* savePatcher = (BSScript__ISavePatcherInterface*)&self->savePatcher;
     *(void**)savePatcher = vtbl_14198cae0;
-    self->unk688 = 0;
-    self->unk690 = 0;
+    self->frozenLock = 0;
+    self->isFrozen = 0;
     *(uint64_t*)&((SkyrimVM*)self)->currentVMTimeLock = 0;
     *(uint64_t*)&((SkyrimVM*)self)->queuedWaitEventLock = 0;
-    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor((char*)&self->unk6B8, 0);
-    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor((char*)&self->unk6D0, 0);
-    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor((char*)&self->unk6E8, 0);
-    self->unk700 = 0;
-    BSTArrayHeapAllocator_ctor((char*)&self->unk708);
-    BSTArrayBase_ctor((char*)&self->unk718);
+    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor((char*)&self->queuedWaitCalls, 0);
+    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor((char*)&self->queuedWaitMenuModeCalls, 0);
+    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor((char*)&self->queuedWaitGameCalls, 0);
+    self->queuedLOSEventCheckLock = 0;
+    BSTArrayHeapAllocator_ctor((char*)&self->queuedLOSEventChecks);
+    BSTArrayBase_ctor((char*)&self->queuedLOSCheckCount);
     *(uint64_t*)&((SkyrimVM*)self)->queuedOnUpdateEventLock = 0;
-    sub_1409ebfe0((char*)&self->unk730, 0);
-    sub_1409ebfe0((char*)&self->unk748, 0);
+    sub_1409ebfe0((char*)&self->queuedOnUpdateEvents, 0);
+    sub_1409ebfe0((char*)&self->queuedOnUpdateGameEvents, 0);
     this->unk760 = 0;
     *(uint64_t*)&((SkyrimVM*)self)->registeredSleepEventsLock = 0;
     *(uint64_t*)&((SkyrimVM*)self)->registeredSleepEvents.capacity = 0;
     this->registeredSleepEvents.good = 0;
     (*(clib::BSTScatterTable*)&this->unk760).entries = g_SkyrimVM_ctor_data;
     (*(clib::BSTScatterTable*)&this->registeredSleepEvents.entries).pad00 = 0;
-    self->unk7A0 = 0;
+    self->registeredStatsEventsLock = 0;
     *(uint64_t*)&((SkyrimVM*)self)->registeredStatsEvents.capacity = 0;
     this->registeredStatsEvents.good = 0;
     (*(clib::BSTScatterTable*)&this->registeredSleepEvents.entries).entries = g_SkyrimVM_ctor_data;
     this->registeredStatsEvents.entries = nullptr;
 
-    BSTStaticFreeList* functorPool = (BSTStaticFreeList*)&self->unk7D8;
+    BSTStaticFreeList* functorPool = (BSTStaticFreeList*)&self->renderSafeFunctorPool;
     functorPool->Construct_1409ec060();
     BSTCommonLLMessageQueue* renderQueue = (BSTCommonLLMessageQueue*)&((SkyrimVM*)self)->renderSafeFunctorQueue1;
     renderQueue->lock = 0;
@@ -2780,14 +2780,14 @@ char* SkyrimVM::Construct() {
     *(uint64_t*)&this->postRenderQueueLock = 0;
     this->postRenderQueueToReadFrom = postRenderReadQueue;
     *(void**)&(*(clib::BSTScatterTable*)&this->postRenderQueueToWriteTo).pad00 = postRenderWriteQueue;
-    self->unk8908 = 0;
+    self->userLogMapLock = 0;
     *(uint64_t*)&((SkyrimVM*)self)->userLogMap.capacity = 0;
     this->userLogMap.good = 0;
     (*(clib::BSTScatterTable*)&this->postRenderQueueToWriteTo).entries = g_SkyrimVM_ctor_data_3;
     this->userLogMap.entries = nullptr;
-    self->unk8940 = 0;
+    self->currentVMOverstressTimeLock = 0;
     this->currentVMOverstressTime = 0;
-    self->unk8950 = 0;
+    self->InventoryEventFilterMapLock = 0;
     *(uint64_t*)&((SkyrimVM*)self)->InventoryEventFilterMap.capacity = 0;
     this->InventoryEventFilterMap.good = 0;
     (*(clib::BSTScatterTable*)&this->currentVMOverstressTime).entries = g_SkyrimVM_ctor_data_2;
@@ -2806,10 +2806,10 @@ char* SkyrimVM::Construct() {
 
     if (BSScript_CreateVirtualMachine(
             (__int64*)vmSlot,
-            &self->unk218,
-            &self->unk220,
+            &self->saveLoadInterface,
+            &self->debugInterface,
             (__int64)log,
-            (__int64)&self->unk228,
+            (__int64)&self->memoryPagePolicy,
             (__int64)handlePolicy,
             (__int64)bindPolicy,
             (__int64)self,
@@ -2841,7 +2841,7 @@ char* SkyrimVM::Construct() {
             if (storeRef)
                 _InterlockedIncrement((volatile long*)&storeRef->_refCount);
             *(long long*)storeSlot = (__int64)storeRef;
-            if (oldStore && _InterlockedExchangeAdd((volatile long*)&((Struct_1409d5760_v27*)oldStore)->unk08[0], -1) == 1)
+            if (oldStore && _InterlockedExchangeAdd((volatile long*)&((Struct_1409d5760_v27*)oldStore)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)oldStore)->DeletingDtor(1);
         }
         if (storeRef && _InterlockedExchangeAdd((volatile long*)&storeRef->_refCount, -1) == 1)
@@ -2851,9 +2851,9 @@ char* SkyrimVM::Construct() {
         ((BSScript__IVirtualMachine*)(*vmSlot))->SetLoader(scriptLoader);
         SkyrimScript_BindSkyrimToScript(vmSlot);
         SkyrimVM_RegisterForAllGameEvents((long long)self);
-        ((BSScript__IVirtualMachine*)(*vmSlot))->RegisterForStatsEvent(&self->unk1A8);
+        ((BSScript__IVirtualMachine*)(*vmSlot))->RegisterForStatsEvent(&self->statsEventSink);
         Struct_1409d5760_v19* eventHolder = (Struct_1409d5760_v19*)ScriptEventSourceHolder::GetSingleton();
-        sub_1409f3890((char*)&eventHolder->unk630, (long long)&self->unk90);
+        sub_1409f3890((char*)&eventHolder->eventSource, (long long)&self->unk90);
 
         char Buffer[1096];
         crt_sprintf_s_18990(
@@ -2967,7 +2967,7 @@ void SkyrimVM::Destruct() {
     ((void (*)(void*, void*))(*(BSScript__IVirtualMachine_vtbl**)vmRef)->UnregisterForStatsEvent)(vmRef, &(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this)));
 
     Struct_1409d6580_holder* holder = (Struct_1409d6580_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    sub_1409f8f30(&holder->unk630, &((Struct_1409d6580_this*)this)->unk90);
+    sub_1409f8f30(&holder->eventSource, &((Struct_1409d6580_this*)this)->unk90);
 
     // Release each 0x18-byte entry that still holds an object, then reset the count.
     Struct_1409d6580_entries* entries = (Struct_1409d6580_entries*)this->userLogMap.entries;  // src: GUESS (medium)
@@ -2977,11 +2977,11 @@ void SkyrimVM::Destruct() {
         if (entryCount) {
             do {
                 --entryCount;
-                if (entries->unk10) {
-                    void* obj = entries->unk08;  // src: GUESS (low)
+                if (entries->next) {
+                    void* obj = entries->userLog;  // src: GUESS (low)
                     if (obj)
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
-                    entries->unk10 = 0;
+                    entries->next = 0;
                     BSFixedString_Release((clib::BSFixedString*)entries);
                 }
                 ++entries;
@@ -3008,8 +3008,8 @@ void SkyrimVM::Destruct() {
 
     *tlsSlot = oldTag;
 
-    sub_1409eb710((char*)((Struct_1409d6580_this*)this)->unk8960, EmptyFunction_f1930, true);
-    ClearAndFreeEntryArray_eca40((char*)((Struct_1409d6580_this*)this)->unk8918);
+    sub_1409eb710((char*)((Struct_1409d6580_this*)this)->inventoryFilterMap, EmptyFunction_f1930, true);
+    ClearAndFreeEntryArray_eca40((char*)((Struct_1409d6580_this*)this)->userLogMap);
     BSTCommonLLMessageQueue_dtor((volatile long*)&this->postRenderFunctorQueue2);
 
     this->postRenderFunctorPool2.unk00 = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
@@ -3018,7 +3018,7 @@ void SkyrimVM::Destruct() {
     BSTCommonLLMessageQueue_dtor((volatile long*)&this->postRenderFunctorQueue1);
 
     this->postRenderFunctorPool1.unk00 = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
-    CRT_EHVectorDestructorIterator(((Struct_1409d6580_this*)this)->unk4870, 0x10, 0x200, EmptyFunction_ec880);
+    CRT_EHVectorDestructorIterator(((Struct_1409d6580_this*)this)->postRenderFunctors, 0x10, 0x200, EmptyFunction_ec880);
     this->postRenderFunctorPool1.unk00 = vtbl_1419914d0;
     BSTCommonLLMessageQueue_dtor((volatile long*)&this->renderSafeFunctorQueue2);
 
@@ -3028,11 +3028,11 @@ void SkyrimVM::Destruct() {
     BSTCommonLLMessageQueue_dtor((volatile long*)&this->renderSafeFunctorQueue1);
 
     this->renderSafeFunctorPool1.unk00 = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
-    CRT_EHVectorDestructorIterator(((Struct_1409d6580_this*)this)->unk7F0, 0x10, 0x200, EmptyFunction_ec880);
+    CRT_EHVectorDestructorIterator(((Struct_1409d6580_this*)this)->renderSafeFunctors, 0x10, 0x200, EmptyFunction_ec880);
     this->renderSafeFunctorPool1.unk00 = vtbl_1419914d0;
 
-    BSTHashMap_Clear_4fa20((char*)((Struct_1409d6580_this*)this)->unk7B0);
-    BSTHashMap_Clear_4fa20((char*)((Struct_1409d6580_this*)this)->unk778);
+    BSTHashMap_Clear_4fa20((char*)((Struct_1409d6580_this*)this)->registeredStatsEvents);
+    BSTHashMap_Clear_4fa20((char*)((Struct_1409d6580_this*)this)->registeredSleepEvents);
     ReleaseRefCountedArrayEntries_ec340((void**)&this->queuedOnUpdateGameEvents);
     ReleaseRefCountedArrayEntries_ec340((void**)&this->queuedOnUpdateEvents);
     ReleaseRefCountedArray_ec2a0((volatile long***)&this->queuedLOSEventChecks);
@@ -3044,19 +3044,19 @@ void SkyrimVM::Destruct() {
     BigObj_dtor(&this->fragmentSystem);
 
     Struct_1409d6580_refObj480* refObj480 = (Struct_1409d6580_refObj480*)this->scriptStore;  // src: GUESS (medium)
-    if (refObj480 && _InterlockedExchangeAdd((volatile long*)&refObj480->unk08, -1) == 1)
+    if (refObj480 && _InterlockedExchangeAdd((volatile long*)&refObj480->refCount, -1) == 1)
         ((PolymorphicObject*)refObj480)->DeletingDtor(1);
 
     SkyrimScript_ObjectBindPolicy_ReleaseMembers(&this->objectBindPolicy);
     this->handlePolicy.__vftable = vtbl_141990f30;
-    BSTHashMap_unsigned_int64_bool_dtor(((Struct_1409d6580_this*)this)->unk380);
-    BSTHashMap_unsigned_int64_unsigned_int_dtor((char*)((Struct_1409d6580_this*)this)->unk350);
+    BSTHashMap_unsigned_int64_bool_dtor(((Struct_1409d6580_this*)this)->pendingPersistChanges);
+    BSTHashMap_unsigned_int64_unsigned_int_dtor((char*)((Struct_1409d6580_this*)this)->handleRefCounts);
     this->handlePolicy.__vftable = vtbl_141990d88;
     SkyrimScript_Logger_dtor(&this->logger);
-    CompiledScriptLoader_StringTable_dtor((Tbl*)((Struct_1409d6580_this*)this)->unk268);
+    CompiledScriptLoader_StringTable_dtor((Tbl*)((Struct_1409d6580_this*)this)->stringTable);
 
     Struct_1409d6580_refObj260* refObj260 = (Struct_1409d6580_refObj260*)this->scriptLoader.scriptStore;  // src: GUESS (medium)
-    if (refObj260 && _InterlockedExchangeAdd((volatile long*)&refObj260->unk08, -1) == 1)
+    if (refObj260 && _InterlockedExchangeAdd((volatile long*)&refObj260->refCount, -1) == 1)
         ((PolymorphicObject*)refObj260)->DeletingDtor(1);
 
     this->scriptLoader.__vftable = vtbl_141990e48;

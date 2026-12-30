@@ -19,7 +19,7 @@ namespace {
 // Struct_141279fa0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141279fa0_a1 {
     unsigned char _pad_0[0xB0];
-    int unkB0;  // B0
+    int contentId;  // B0  src: GUESS (medium)
     unsigned char _pad_B4[0x24];
     unsigned char unkD8;  // D8
     unsigned char _pad_D9[0x2];
@@ -36,11 +36,11 @@ struct Struct_141279fa0_a1 {
     unsigned char unkE5;                // E5
     unsigned char _pad_E6[0x2];
     unsigned int unkE8;                 // E8
-    unsigned int unkEC;                 // EC
-    unsigned long long unkF0;           // F0
-    unsigned long long unkF8;           // F8
+    unsigned int mode;                 // EC  src: GUESS (low)
+    unsigned long long createdSeconds;           // F0  src: GUESS (low)
+    unsigned long long updatedSeconds;           // F8  src: GUESS (low)
     unsigned char _pad_100[0x80];
-    unsigned char unk180;  // 180
+    unsigned char entries;  // 180  src: GUESS (low)
     unsigned char _pad_181[0x7];
 };
 static_assert(sizeof(Struct_141279fa0_a1) == 0x188, "Struct_141279fa0_a1 layout");
@@ -53,12 +53,12 @@ struct Struct_141279fa0_v2 {
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x138];         // 20
+    unsigned char inlinePathText[0x138];         // 20  src: GUESS (low)
     void* trimmedText;                       // 158  src: GUESS (low)
     unsigned char _pad_160[0x8];
     void* unk168;  // 168
     unsigned char _pad_170[0x8];
-    unsigned char unk178[0x40];         // 178
+    unsigned char inlineTrimmedText[0x40];         // 178  src: GUESS (low)
     void* firstText;                       // 1B8  src: GUESS (low)
     unsigned char _pad_1C0[0x8];
     void* unk1C8;  // 1C8
@@ -92,29 +92,29 @@ struct Struct_141279fa0_v2 {
     void* unk580;  // 580
     unsigned char _pad_588[0x8];
     unsigned char unk590[0x130];        // 590
-    unsigned long long unk6C0;          // 6C0
-    unsigned long long unk6C8;          // 6C8
-    unsigned char unk6D0;               // 6D0
+    unsigned long long createdTime;          // 6C0  src: GUESS (low)
+    unsigned long long updatedTime;          // 6C8  src: GUESS (low)
+    unsigned char hasUpdatedTime;               // 6D0  src: GUESS (low)
     unsigned char _pad_6D1[0x17];
-    void* unk6E8;                       // 6E8
+    void* entries;                       // 6E8  src: GUESS (low)
     void* unk6F0;                       // 6F0
     unsigned char _pad_6F8[0x8];
-    unsigned long long unk700;          // 700
-    unsigned char unk708[0x180];        // 708
+    unsigned long long entryCount;          // 700  src: GUESS (medium)
+    unsigned char inlineEntries[0x180];        // 708  src: GUESS (medium)
     void* categoryCursor;                       // 888  src: GUESS (low)
     void* unk890;                       // 890
     unsigned char _pad_898[0x8];
-    unsigned long long unk8A0;          // 8A0
-    uint64_t unk8A8;                    // 8A8
+    unsigned long long categoryCount;          // 8A0  src: GUESS (medium)
+    uint64_t inlineCategories;                    // 8A8  src: GUESS (medium)
     unsigned char _pad_8B0[0x40];
     unsigned char unk8F0[0x5A8];        // 8F0
     void* firstEntryCursor;                       // E98  src: GUESS (low)
-    void* unkEA0;                       // EA0
+    void* recordsEnd;                       // EA0  src: GUESS (low)
     unsigned char _pad_EA8[0x8];
-    void* unkEB0;                       // EB0
-    void* unkEB8;                       // EB8
+    void* otherRecords;                       // EB0  src: GUESS (low)
+    void* otherRecordsEnd;                       // EB8  src: GUESS (low)
     unsigned char _pad_EC0[0x8];
-    unsigned long long unkEC8;  // EC8
+    unsigned long long mode;  // EC8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141279fa0_v2) == 0xED0, "Struct_141279fa0_v2 layout");
 }
@@ -129,7 +129,7 @@ struct Struct_141279fa0_v3 {
     unsigned char unk38[0x10];          // 38
     unsigned char unk48[0x40];          // 48
     unsigned char unk88[0x28];          // 88
-    int unkB0;                          // B0
+    int contentId;                          // B0  src: GUESS (medium)
     unsigned char _pad_B4[0x24];
     unsigned char unkD8;  // D8
     unsigned char _pad_D9[0x2];
@@ -146,14 +146,14 @@ struct Struct_141279fa0_v3 {
     unsigned char unkE5;                // E5
     unsigned char _pad_E6[0x2];
     unsigned int unkE8;                 // E8
-    unsigned int unkEC;                 // EC
-    unsigned long long unkF0;           // F0
-    unsigned long long unkF8;           // F8
+    unsigned int mode;                 // EC  src: GUESS (low)
+    unsigned long long createdSeconds;           // F0  src: GUESS (low)
+    unsigned long long updatedSeconds;           // F8  src: GUESS (low)
     unsigned char unk100[0x38];         // 100
     unsigned char unk138[0x18];         // 138
     unsigned char unk150[0x18];         // 150
-    unsigned char unk168[0x18];         // 168
-    unsigned char unk180[0x1];          // 180 only its address is used: extent unknown
+    unsigned char categories[0x18];         // 168  src: GUESS (medium)
+    unsigned char entries[0x1];          // 180 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141279fa0_v3) == 0x188, "Struct_141279fa0_v3 layout");
 }
@@ -238,7 +238,7 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */
 
     char* trimmedText = (char*)sourceCopy->trimmedText;
     if ((char*)sourceCopy->unk168 == trimmedText)
-        trimmedText = (char*)&sourceCopy->unk178;
+        trimmedText = (char*)&sourceCopy->inlineTrimmedText;
     CopyTrimmedText_7b1e0(trimmedText, (BSStr*)&targetCopy->unk08);
 
     const char* firstText = (const char*)sourceCopy->firstText;
@@ -263,16 +263,16 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */
 
     char* pathText = (char*)sourceCopy->pathText;
     if ((char*)sourceCopy->unk10 == pathText)
-        pathText = (char*)&sourceCopy->unk20;
+        pathText = (char*)&sourceCopy->inlinePathText;
     {
         Temp580 t(pathText);
-        BSPlatform_ContentId_assign(&targetCopy->unkB0, t.buf);
+        BSPlatform_ContentId_assign(&targetCopy->contentId, t.buf);
     }
 
     targetCopy->unkD8 = sourceCopy->unk522;
-    targetCopy->unkF0 = (int64_t)sourceCopy->unk6C0 / 10000000LL;
-    int64_t t_val = sourceCopy->unk6D0 ? (int64_t)sourceCopy->unk6C8 : 0LL;
-    targetCopy->unkF8 = t_val / 10000000LL;
+    targetCopy->createdSeconds = (int64_t)sourceCopy->createdTime / 10000000LL;
+    int64_t t_val = sourceCopy->hasUpdatedTime ? (int64_t)sourceCopy->updatedTime : 0LL;
+    targetCopy->updatedSeconds = t_val / 10000000LL;
 
     targetCopy->unkDC = sourceCopy->unk526;
     targetCopy->unkDD = sourceCopy->unk525;
@@ -286,12 +286,12 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */
     targetCopy->unkE4 = sourceCopy->unk523;
     targetCopy->unkE5 = sourceCopy->unk524;
 
-    char* p6e8 = (char*)sourceCopy->unk6E8;
+    char* p6e8 = (char*)sourceCopy->entries;
     if (p6e8 == (char*)sourceCopy->unk6F0)
-        p6e8 = (char*)&sourceCopy->unk708;
-    char* p6e8_end = p6e8 + 0x60 * (sourceCopy->unk700);
+        p6e8 = (char*)&sourceCopy->inlineEntries;
+    char* p6e8_end = p6e8 + 0x60 * (sourceCopy->entryCount);
     if (p6e8 != p6e8_end) {
-        Arr* arr180 = (Arr*)&targetCopy->unk180;
+        Arr* arr180 = (Arr*)&targetCopy->entries;
         do {
             unsigned idx;
             {
@@ -310,10 +310,10 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */
 
     uint64_t* categoryCursor = (uint64_t*)sourceCopy->categoryCursor;
     if (categoryCursor == (uint64_t*)sourceCopy->unk890)
-        categoryCursor = &sourceCopy->unk8A8;
-    uint64_t* p888_end = categoryCursor + sourceCopy->unk8A0;
+        categoryCursor = &sourceCopy->inlineCategories;
+    uint64_t* p888_end = categoryCursor + sourceCopy->categoryCount;
     if (categoryCursor != p888_end) {
-        Arr* arr168 = (Arr*)&targetCopy->unk168;
+        Arr* arr168 = (Arr*)&targetCopy->categories;
         do {
             unsigned int val = BSPlatform_GetPlatformFlag(*categoryCursor);
             unsigned int sz = arr168->size;
@@ -339,7 +339,7 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */
     }
 
     char* firstEntryCursor = (char*)sourceCopy->firstEntryCursor;
-    int64_t diff1 = (char*)sourceCopy->unkEA0 - firstEntryCursor;
+    int64_t diff1 = (char*)sourceCopy->recordsEnd - firstEntryCursor;
     char* pe98_end = firstEntryCursor + 0xe0 * (diff1 / 0xe0);
     if (firstEntryCursor != pe98_end) {
         char* rdi = firstEntryCursor + 0xb8;
@@ -362,8 +362,8 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */
         } while (firstEntryCursor != pe98_end);
     }
 
-    char* peb0 = (char*)sourceCopy->unkEB0;
-    int64_t diff2 = (char*)sourceCopy->unkEB8 - peb0;
+    char* peb0 = (char*)sourceCopy->otherRecords;
+    int64_t diff2 = (char*)sourceCopy->otherRecordsEnd - peb0;
     char* peb0_end = peb0 + 0xe0 * (diff2 / 0xe0);
     if (peb0 != peb0_end) {
         char* rdi = peb0 + 0xb8;
@@ -399,16 +399,16 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */
         }
     }
 
-    uint64_t mode = sourceCopy->unkEC8;
+    uint64_t mode = sourceCopy->mode;
     if (mode == 2) {
-        targetCopy->unkEC = 2;
+        targetCopy->mode = 2;
     } else if (mode == 3) {
-        targetCopy->unkEC = 3;
+        targetCopy->mode = 3;
     } else if (mode == 4) {
-        targetCopy->unkEC = 4;
+        targetCopy->mode = 4;
     } else if (mode == 5) {
-        targetCopy->unkEC = 5;
+        targetCopy->mode = 5;
     } else {
-        targetCopy->unkEC = 1;
+        targetCopy->mode = 1;
     }
 }

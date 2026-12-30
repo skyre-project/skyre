@@ -14,7 +14,7 @@
 namespace {
 // Struct_140c0d1a0_bitfield_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c0d1a0_bitfield_el {
-    unsigned char unk00[0x4];  // 00
+    unsigned char bits[0x4];  // 00  src: GUESS (low)
 };
 }
 
@@ -22,8 +22,8 @@ namespace {
 // Struct_140c0d1a0_bfCur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c0d1a0_bfCur {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int nextWord;                 // 04  src: GUESS (medium)
+    unsigned int secondNextWord;                 // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c0d1a0_bfCur) == 0xC, "Struct_140c0d1a0_bfCur layout");
 }
@@ -31,13 +31,13 @@ static_assert(sizeof(Struct_140c0d1a0_bfCur) == 0xC, "Struct_140c0d1a0_bfCur lay
 namespace {
 // Struct_140c0d1a0_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0d1a0_p0 {
-    unsigned char unk00;  // 00
+    unsigned char handleFlags;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x5F];
-    unsigned long long unk60;  // 60
+    unsigned long long oneGroupAhead;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x58];
-    unsigned long long unkC0;  // C0
+    unsigned long long twoGroupsAhead;  // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x58];
-    unsigned long long unk120;  // 120
+    unsigned long long threeGroupsAhead;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0d1a0_p0) == 0x128, "Struct_140c0d1a0_p0 layout");
 }
@@ -45,13 +45,13 @@ static_assert(sizeof(Struct_140c0d1a0_p0) == 0x128, "Struct_140c0d1a0_p0 layout"
 namespace {
 // Struct_140c0d1a0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0d1a0_p1 {
-    unsigned char unk00;  // 00
+    unsigned char handleFlags;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x5F];
-    unsigned long long unk60;  // 60
+    unsigned long long oneGroupAhead;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x58];
-    unsigned long long unkC0;  // C0
+    unsigned long long twoGroupsAhead;  // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x58];
-    unsigned long long unk120;  // 120
+    unsigned long long threeGroupsAhead;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0d1a0_p1) == 0x128, "Struct_140c0d1a0_p1 layout");
 }
@@ -59,13 +59,13 @@ static_assert(sizeof(Struct_140c0d1a0_p1) == 0x128, "Struct_140c0d1a0_p1 layout"
 namespace {
 // Struct_140c0d1a0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0d1a0_p2 {
-    unsigned char unk00;  // 00
+    unsigned char handleFlags;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x5F];
-    unsigned long long unk60;  // 60
+    unsigned long long oneGroupAhead;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x58];
-    unsigned long long unkC0;  // C0
+    unsigned long long twoGroupsAhead;  // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x58];
-    unsigned long long unk120;  // 120
+    unsigned long long threeGroupsAhead;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0d1a0_p2) == 0x128, "Struct_140c0d1a0_p2 layout");
 }
@@ -73,13 +73,13 @@ static_assert(sizeof(Struct_140c0d1a0_p2) == 0x128, "Struct_140c0d1a0_p2 layout"
 namespace {
 // Struct_140c0d1a0_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0d1a0_p3 {
-    unsigned char unk00;  // 00
+    unsigned char handleFlags;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x5F];
-    unsigned long long unk60;  // 60
+    unsigned long long oneGroupAhead;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x58];
-    unsigned long long unkC0;  // C0
+    unsigned long long twoGroupsAhead;  // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x58];
-    unsigned long long unk120;  // 120
+    unsigned long long threeGroupsAhead;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0d1a0_p3) == 0x128, "Struct_140c0d1a0_p3 layout");
 }
@@ -231,27 +231,27 @@ extern "C" void sub_140c0d1a0(__m128* sweep /* src: GUESS (medium) */, __m128* r
 
         while (true) {
             if (((*(uint32_t*)bfCur + 0x01010101u) & 0x08080808u) == 0) {
-                if (((*(uint32_t*)&bfCur->unk04 + 0x01010101u) & 0x08080808u) != 0) {
-                    entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->unk60;
-                    entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->unk60;
-                    entryThird = (Struct_140c0d1a0_p2*)&entryThird->unk60;
-                    entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->unk60;
-                    bfCur = (Struct_140c0d1a0_bfCur*)&bfCur->unk04;
-                } else if (((*(uint32_t*)&bfCur->unk08 + 0x01010101u) & 0x08080808u) != 0) {
-                    entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->unkC0;
-                    entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->unkC0;
-                    entryThird = (Struct_140c0d1a0_p2*)&entryThird->unkC0;
-                    entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->unkC0;
-                    bfCur = (Struct_140c0d1a0_bfCur*)&bfCur->unk08;
+                if (((*(uint32_t*)&bfCur->nextWord + 0x01010101u) & 0x08080808u) != 0) {
+                    entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->oneGroupAhead;
+                    entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->oneGroupAhead;
+                    entryThird = (Struct_140c0d1a0_p2*)&entryThird->oneGroupAhead;
+                    entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->oneGroupAhead;
+                    bfCur = (Struct_140c0d1a0_bfCur*)&bfCur->nextWord;
+                } else if (((*(uint32_t*)&bfCur->secondNextWord + 0x01010101u) & 0x08080808u) != 0) {
+                    entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->twoGroupsAhead;
+                    entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->twoGroupsAhead;
+                    entryThird = (Struct_140c0d1a0_p2*)&entryThird->twoGroupsAhead;
+                    entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->twoGroupsAhead;
+                    bfCur = (Struct_140c0d1a0_bfCur*)&bfCur->secondNextWord;
                 } else {
-                    entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->unk120;
-                    entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->unk120;
-                    entryThird = (Struct_140c0d1a0_p2*)&entryThird->unk120;
-                    entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->unk120;
+                    entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->threeGroupsAhead;
+                    entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->threeGroupsAhead;
+                    entryThird = (Struct_140c0d1a0_p2*)&entryThird->threeGroupsAhead;
+                    entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->threeGroupsAhead;
                     ++bfCur;
                 }
             } else {
-                if (((uint8_t*)bfCur)[0] == 0x77 && (entryFirst->unk00 & 1) == 0) {
+                if (((uint8_t*)bfCur)[0] == 0x77 && (entryFirst->handleFlags & 1) == 0) {
                     if (rayCount > 0) {
                         uintptr_t cb = castCollector;
                         intptr_t stride = callbackStep;
@@ -264,7 +264,7 @@ extern "C" void sub_140c0d1a0(__m128* sweep /* src: GUESS (medium) */, __m128* r
                         }
                     }
                 }
-                if (((uint8_t*)bfCur)[1] == 0x77 && (entrySecond->unk00 & 1) == 0) {
+                if (((uint8_t*)bfCur)[1] == 0x77 && (entrySecond->handleFlags & 1) == 0) {
                     rayCount = rayBatch[1].m128_i32[0];
                     if (rayCount > 0) {
                         uintptr_t cb = castCollector;
@@ -278,7 +278,7 @@ extern "C" void sub_140c0d1a0(__m128* sweep /* src: GUESS (medium) */, __m128* r
                         }
                     }
                 }
-                if (((uint8_t*)bfCur)[2] == 0x77 && (entryThird->unk00 & 1) == 0) {
+                if (((uint8_t*)bfCur)[2] == 0x77 && (entryThird->handleFlags & 1) == 0) {
                     rayCount = rayBatch[1].m128_i32[0];
                     if (rayCount > 0) {
                         uintptr_t cb = castCollector;
@@ -292,7 +292,7 @@ extern "C" void sub_140c0d1a0(__m128* sweep /* src: GUESS (medium) */, __m128* r
                         }
                     }
                 }
-                if (((uint8_t*)bfCur)[3] == 0x77 && (entryFourth->unk00 & 1) == 0) {
+                if (((uint8_t*)bfCur)[3] == 0x77 && (entryFourth->handleFlags & 1) == 0) {
                     rayCount = rayBatch[1].m128_i32[0];
                     if (rayCount > 0) {
                         uintptr_t cb = castCollector;
@@ -306,11 +306,11 @@ extern "C" void sub_140c0d1a0(__m128* sweep /* src: GUESS (medium) */, __m128* r
                         }
                     }
                 }
-                entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->unk60;
-                entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->unk60;
-                entryThird = (Struct_140c0d1a0_p2*)&entryThird->unk60;
-                entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->unk60;
-                bfCur = (Struct_140c0d1a0_bfCur*)&bfCur->unk04;
+                entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->oneGroupAhead;
+                entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->oneGroupAhead;
+                entryThird = (Struct_140c0d1a0_p2*)&entryThird->oneGroupAhead;
+                entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->oneGroupAhead;
+                bfCur = (Struct_140c0d1a0_bfCur*)&bfCur->nextWord;
             }
             if ((uint8_t*)bfCur >= bfEnd)
                 break;

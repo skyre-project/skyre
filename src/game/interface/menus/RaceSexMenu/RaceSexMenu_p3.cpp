@@ -234,10 +234,10 @@ namespace {
 // Struct_14096d6d0_fd: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14096d6d0_fd {
     unsigned char _pad_0[0x98];
-    char* unk98;                        // 98
-    char* unkA0;                        // A0
+    char* faceDetailTextures;                        // 98  src: GUESS (medium)
+    char* defaultFaceTexture;                        // A0  src: GUESS (medium)
     Struct_14096d6d0_presets* presets;    // A8  src: GUESS (low)
-    char* unkB0;                        // B0
+    char* hairColors;                        // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14096d6d0_fd) == 0xB8, "Struct_14096d6d0_fd layout");
 }
@@ -246,7 +246,7 @@ namespace {
 // Struct_14096d6d0_presets: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14096d6d0_presets {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14096d6d0_presets) == 0x18, "Struct_14096d6d0_presets layout");
@@ -256,7 +256,7 @@ namespace {
 // Struct_14096d6d0_hp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14096d6d0_hp {
     unsigned char _pad_0[0x68];
-    signed char unk68;  // 68
+    signed char flags;  // 68  src: GUESS (low) (field of BGSHeadPart)
     unsigned char _pad_69[0x3];
     int type;  // 6C  src: GUESS (low)
 };
@@ -267,7 +267,7 @@ namespace {
 // Struct_14096d6d0_DAT_1420ade18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14096d6d0_DAT_1420ade18 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* settingText;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14096d6d0_DAT_1420ade18) == 0x10, "Struct_14096d6d0_DAT_1420ade18 layout");
 }
@@ -276,9 +276,9 @@ namespace {
 // Struct_14096d6d0_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14096d6d0_c {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* sliders;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int sliderCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14096d6d0_c) == 0x20, "Struct_14096d6d0_c layout");
@@ -288,7 +288,7 @@ namespace {
 // Struct_14096d6d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14096d6d0_this {
     unsigned char _pad_0[0x18C];
-    unsigned int unk18C;  // 18C
+    unsigned int presetSliderIndex;  // 18C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14096d6d0_this) == 0x190, "Struct_14096d6d0_this layout");
 }
@@ -297,7 +297,7 @@ namespace {
 // Struct_14096d6d0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14096d6d0_base {
     unsigned char _pad_0[0x1FC];
-    float unk1FC;  // 1FC
+    float weight;  // 1FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14096d6d0_base) == 0x200, "Struct_14096d6d0_base layout");
 }
@@ -348,7 +348,7 @@ namespace {
 // Struct_14096d6d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096d6d0_arr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14096d6d0_arr) == 0x18, "Struct_14096d6d0_arr layout");
@@ -357,7 +357,7 @@ static_assert(sizeof(Struct_14096d6d0_arr) == 0x18, "Struct_14096d6d0_arr layout
 namespace {
 // Struct_14096d6d0_colors: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096d6d0_colors {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -377,10 +377,10 @@ static_assert(sizeof(Struct_14096d6d0_fd2) == 0xC0, "Struct_14096d6d0_fd2 layout
 namespace {
 // Struct_14096d6d0_lst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096d6d0_lst {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14096d6d0_lst) == 0x18, "Struct_14096d6d0_lst layout");
 }
@@ -678,9 +678,9 @@ namespace {
 // Struct_14096d6d0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14096d6d0_e {
     unsigned char _pad_0[0x8];
-    Struct_14096d6d0_e_unk08* unk08;  // 08
+    Struct_14096d6d0_e_unk08* sliders;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int sliderCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14096d6d0_e) == 0x20, "Struct_14096d6d0_e layout");
@@ -1245,7 +1245,7 @@ void* RaceSexMenu::InitOptionSliderEntry(unsigned int slot /* src: GUESS (medium
         Struct_14096d6d0_colors* entryList = raceSlot->entryList;  // src: GUESS (medium)
         if (entryList) {
             if (slot < entryList->count) {
-                Struct_14096ca90_entry* entry = (Struct_14096ca90_entry*)((char**)entryList->unk00)[slot64];  // src: GUESS (medium)
+                Struct_14096ca90_entry* entry = (Struct_14096ca90_entry*)((char**)entryList->entries)[slot64];  // src: GUESS (medium)
                 if (entry) {
                     TESNPC* tintState = (TESNPC*)(((unsigned long long (*)(char* player /* src: GUESS (medium) */))Actor_GetActorBase)((char*)(g_pPlayer)));  // src: GUESS (low)
                     tintState->SetHeadRelatedData((BGSColorForm*)entry);
@@ -1512,7 +1512,7 @@ void RaceSexMenu::SetUpOptionSliders(TESNPC* preset, bool applyPreset) {
             Struct_14096d6d0_fd* fd = (Struct_14096d6d0_fd*)*(char**)(prace + (long long)s * 8 + 0x4a8);
             if (fd) {
                 Struct_14096d6d0_presets* presets = fd->presets;
-                if (presets && presets->unk10 > 0) {
+                if (presets && presets->count > 0) {
                     npc = (TESNPC*)**(char***)presets;
                     if (npc)
                         goto have_npc;
@@ -1537,7 +1537,7 @@ have_npc:
         for (long long n = 7; n != 0; --n) {
             if (*(void**)l) {
                 BSTArrayHeapAllocator_Deallocate((void**)l);
-                l->unk10 = 0;
+                l->count = 0;
             }
             ++l;
         }
@@ -1607,7 +1607,7 @@ have_npc:
                 break;
             Struct_14096d6d0_hp* hp = (Struct_14096d6d0_hp*)*it;
             if (BGSHeadPart_GetIsValidForRace((char*)hp, race)) {
-                unsigned fl = (unsigned)(int)hp->unk68;
+                unsigned fl = (unsigned)(int)hp->flags;
                 if (sex != 0)
                     fl >>= 1;
                 else
@@ -1617,10 +1617,10 @@ have_npc:
                     Functor fn;
                     fn.vtbl = vtbl_1417e16e8;
                     fn.arr = lst;
-                    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&lst->unk10, &fn, lst->unk08, 8);
+                    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&lst->count, &fn, lst->capacity, 8);
                     fn.vtbl = vtbl_1417e1408;
                     if (idx != 0xffffffff)
-                        ((char**)lst->unk00)[idx] = (char*)hp;
+                        ((char**)lst->entries)[idx] = (char*)hp;
                 }
             }
             ++it;
@@ -1631,7 +1631,7 @@ have_npc:
         Struct_14096d6d0_presets* l = (Struct_14096d6d0_presets*)lists;
         u64 tmp;
         for (long long n = 7; n != 0; --n) {
-            unsigned c = l->unk10;
+            unsigned c = l->count;
             if (c > 1)
                 QuickSortByStringKey((char*)l, &tmp, 0, c - 1);
             ++l;
@@ -1639,7 +1639,7 @@ have_npc:
     }
 
     if (g_RaceSexMenu_flag_2 == 0) {
-        PushStr(args, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMSex)->unk08);
+        PushStr(args, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMSex)->settingText);
         PushNum(args, kDouble_4);
         PushStr(args, "ChangeSex");
         PushNum(args, 0.0);
@@ -1660,12 +1660,12 @@ have_npc:
     {
         Struct_14096d6d0_e* e = (Struct_14096d6d0_e*)Cur((char*)this);
         float prev;
-        if (e->unk18 > 0)
-            prev = e->unk08->unk130;
+        if (e->sliderCount > 0)
+            prev = e->sliders->unk130;
         else
             prev = 0.0f;
-        if (e->unk08)
-            e->unk18 = 0;
+        if (e->sliders)
+            e->sliderCount = 0;
         fA = 0.0f;
         fB = 0.0f;
 
@@ -1677,27 +1677,27 @@ have_npc:
             if (fd) {
                 Struct_14096d6d0_presets* presets = fd->presets;
                 if (presets)
-                    presetMax = presets->unk10 - 1;
+                    presetMax = presets->count - 1;
             }
         }
         const float one = kFloat_1_copy10;
-        Fill(rec, 4, 7, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMHeadPresets)->unk08, 0, 0, 0, 0, "ChangeHeadPreset", 0.0f, (float)(unsigned long long)presetMax,
+        Fill(rec, 4, 7, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMHeadPresets)->settingText, 0, 0, 0, 0, "ChangeHeadPreset", 0.0f, (float)(unsigned long long)presetMax,
              preset ? prev : 0.0f, 1.0f);
         Add_14096d6d0((char*)this, rec);
         {
             Struct_14096d6d0_c* c = (Struct_14096d6d0_c*)Cur((char*)this);
-            unsigned last = c->unk18 - 1;
-            ((Struct_14096d6d0_this*)this)->unk18C = last;
-            *(float*)(c->unk08 + (unsigned long long)last * 0x138 + 0x130) = preset ? prev : 0.0f;
+            unsigned last = c->sliderCount - 1;
+            ((Struct_14096d6d0_this*)this)->presetSliderIndex = last;
+            *(float*)(c->sliders + (unsigned long long)last * 0x138 + 0x130) = preset ? prev : 0.0f;
         }
 
         // skin tone
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 6, 4, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMSkinColor)->unk08, 1, &fA, &fB);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 6, 4, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMSkinColor)->settingText, 1, &fA, &fB);
 
         // weight
         {
             float w = npc->weight * pct;
-            Fill(rec, 4, 6, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMWeight)->unk08, 0, 2, 0, 0, "ChangeWeight", 0.0f, 1.0f, w, 0.1f);
+            Fill(rec, 4, 6, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMWeight)->settingText, 0, 2, 0, 0, "ChangeWeight", 0.0f, 1.0f, w, 0.1f);
             Add_14096d6d0((char*)this, rec);
         }
 
@@ -1707,9 +1707,9 @@ have_npc:
             float maxv = cur;
             Struct_14096d6d0_fd* fd = (Struct_14096d6d0_fd*)*(char**)(((char*)race) + (long long)sex * 8 + 0x4a8);
             if (fd) {
-                Struct_14096d6d0_arr* arr = (Struct_14096d6d0_arr*)fd->unk98;
+                Struct_14096d6d0_arr* arr = (Struct_14096d6d0_arr*)fd->faceDetailTextures;
                 if (arr) {
-                    unsigned n = arr->unk10;
+                    unsigned n = arr->count;
                     if (n != 0)
                         maxv = (float)(unsigned long long)(n - 1);
                 }
@@ -1718,23 +1718,23 @@ have_npc:
                 bool have = true;
                 unsigned idx = 0;
                 Struct_14096d6d0_DAT_1420ade18* hd = (Struct_14096d6d0_DAT_1420ade18*)npc->headRelatedData;
-                Opaque_14096d6d0_tex* tex = (Opaque_14096d6d0_tex*)(hd ? hd->unk08 : 0);
+                Opaque_14096d6d0_tex* tex = (Opaque_14096d6d0_tex*)(hd ? hd->settingText : 0);
                 if (tex) {
                     if (fd)
-                        idx = FindIn(fd->unk98, (char*)tex);
+                        idx = FindIn(fd->faceDetailTextures, (char*)tex);
                     else
                         idx = 0;
                 } else {
-                    Opaque_14096d6d0_def* def = (Opaque_14096d6d0_def*)(fd ? fd->unkA0 : 0);
+                    Opaque_14096d6d0_def* def = (Opaque_14096d6d0_def*)(fd ? fd->defaultFaceTexture : 0);
                     if (def)
-                        idx = FindIn(fd->unk98, (char*)def);
+                        idx = FindIn(fd->faceDetailTextures, (char*)def);
                     else
                         have = false;
                 }
                 if (have)
                     cur = (float)(unsigned long long)idx;
             }
-            Fill(rec, 8, 0xa, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMComplexion)->unk08, 0, 3, 0, 0, "ChangeFaceDetails", 0.0f, maxv, cur, 1.0f);
+            Fill(rec, 8, 0xa, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMComplexion)->settingText, 0, 3, 0, 0, "ChangeFaceDetails", 0.0f, maxv, cur, 1.0f);
             Add_14096d6d0((char*)this, rec);
         }
 
@@ -1750,25 +1750,25 @@ have_npc:
                 colMax = 0.0f;
             RaceSexMenu_FindTintIndex(this, npc, type, &fA, &fB);
             unsigned sz = *(unsigned*)(Cur((char*)this) + 0x18);
-            const char* nm = pass == 0 ? (*(const char**)&((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMDirt)->unk08) : (*(const char**)&((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMPaint)->unk08);
+            const char* nm = pass == 0 ? (*(const char**)&((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMDirt)->settingText) : (*(const char**)&((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMPaint)->settingText);
             float maskMax = (float)(unsigned long long)(PlayerCharacter_GetNumTints(g_pPlayer, type) - 1);
             Fill(rec, 8, 8, nm, type, pass == 0 ? 4 : 7, sz + 1, 0, "ChangeMask", -1.0f, maskMax, fA, 1.0f);
             Add_14096d6d0((char*)this, rec);
             sz = *(unsigned*)(Cur((char*)this) + 0x18);
-            Fill(rec, 8, 9, pass == 0 ? (*(const char**)&((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMDirtColor)->unk08) : (*(const char**)&((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMPaintColor)->unk08), type, pass == 0 ? 5 : 8, sz - 1, 0,
+            Fill(rec, 8, 9, pass == 0 ? (*(const char**)&((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMDirtColor)->settingText) : (*(const char**)&((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMPaintColor)->settingText), type, pass == 0 ? 5 : 8, sz - 1, 0,
                  "ChangeMaskColor", 1.0f, colMax, fB, 1.0f);
             Add_14096d6d0((char*)this, rec);
 
             if (pass == 0) {
                 unsigned sel = IndexIn((char*)&this->headPartsByType[5], PartOfType(own, 5, (char*)preset));
                 unsigned n = this->headPartsByType[5].size;
-                Fill(rec, 8, 0, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMScars)->unk08, 5, 6, 0, 0, "ChangeHeadPart", 0.0f,
+                Fill(rec, 8, 0, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMScars)->settingText, 5, 6, 0, 0, "ChangeHeadPart", 0.0f,
                      (float)(unsigned long long)(unsigned)(n - 1), (float)(unsigned long long)sel, 1.0f);
                 Add_14096d6d0((char*)this, rec);
             } else {
                 unsigned sel = IndexIn((char*)&this->headPartsByType[3], PartOfType(own, 3, (char*)preset));
                 unsigned n = this->headPartsByType[3].size;
-                Fill(rec, 0x100, 0, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMHairPresets)->unk08, 3, 9, 0, 0, "ChangeHeadPart", 0.0f,
+                Fill(rec, 0x100, 0, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMHairPresets)->settingText, 3, 9, 0, 0, "ChangeHeadPart", 0.0f,
                      (float)(unsigned long long)(unsigned)(n - 1), (float)(unsigned long long)sel, 1.0f);
                 Add_14096d6d0((char*)this, rec);
             }
@@ -1796,7 +1796,7 @@ have_npc:
                     if (i < n)
                         sel = i;
                 }
-                Fill(rec, 0x100, 0, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMFacialHairPresets)->unk08, 4, slot, 0, 0, "ChangeHeadPart", 0.0f, fn - one,
+                Fill(rec, 0x100, 0, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMFacialHairPresets)->settingText, 4, slot, 0, 0, "ChangeHeadPart", 0.0f, fn - one,
                      (float)(unsigned long long)sel, 1.0f);
                 Add_14096d6d0((char*)this, rec);
                 slot = 0xb;
@@ -1819,43 +1819,43 @@ have_npc:
                 }
             }
             Struct_14096d6d0_fd* fd = (Struct_14096d6d0_fd*)*(char**)(((char*)race) + sexIdx * 8 + 0x4a8);
-            Struct_14096d6d0_colors* colors = (Struct_14096d6d0_colors*)(fd ? fd->unkB0 : 0);
+            Struct_14096d6d0_colors* colors = (Struct_14096d6d0_colors*)(fd ? fd->hairColors : 0);
             if (colors) {
                 unsigned i = 0;
                 unsigned n = colors->count;
                 do {
                     if (i >= n)
                         break;
-                    if (((char**)colors->unk00)[i] == col)
+                    if (((char**)colors->entries)[i] == col)
                         cur = (float)(unsigned long long)i;
                     ++i;
                 } while (cur == 0.0f);
                 unsigned cnt = colors->count;
-                Fill(rec, 0x100, 5, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMHairColorPresets)->unk08, 0, slot, 0, 0, "ChangeHairColorPreset", 0.0f,
+                Fill(rec, 0x100, 5, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMHairColorPresets)->settingText, 0, slot, 0, 0, "ChangeHairColorPreset", 0.0f,
                      (float)(unsigned long long)(unsigned)(cnt - 1), cur, 1.0f);
                 Add_14096d6d0((char*)this, rec);
                 ++slot;
             }
         }
 
-        Preset((char*)this, (char*)npc, (char*)race, sexIdx, (char*)preset, rec, 2, 0x88, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeTypes)->unk08, slot);
+        Preset((char*)this, (char*)npc, (char*)race, sexIdx, (char*)preset, rec, 2, 0x88, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeTypes)->settingText, slot);
         ++slot;
         {
             unsigned sel = IndexIn((char*)&this->headPartsByType[2], PartOfType(own, 2, (char*)preset));
             unsigned n = this->headPartsByType[2].size;
-            Fill(rec, 0x20, 0, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeColor)->unk08, 2, slot, 0, 0, "ChangeHeadPart", 0.0f,
+            Fill(rec, 0x20, 0, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeColor)->settingText, 2, slot, 0, 0, "ChangeHeadPart", 0.0f,
                  (float)(unsigned long long)(unsigned)(n - 1), (float)(unsigned long long)sel, 1.0f);
             Add_14096d6d0((char*)this, rec);
             ++slot;
         }
-        Morph((char*)this, (char*)npc, rec, 7, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeHeight)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 8, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeWidth)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 0x11, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeDepth)->unk08, slot);
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 3, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyelinerColor)->unk08, slot, &fA, &fB);
+        Morph((char*)this, (char*)npc, rec, 7, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeHeight)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 8, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeWidth)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 0x11, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeDepth)->settingText, slot);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 3, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyelinerColor)->settingText, slot, &fA, &fB);
         ++slot;
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 4, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeSocketUpperColor)->unk08, slot, &fA, &fB);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 4, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeSocketUpperColor)->settingText, slot, &fA, &fB);
         ++slot;
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 5, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeSocketLowerColor)->unk08, slot, &fA, &fB);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 5, 0x20, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMEyeSocketLowerColor)->settingText, slot, &fA, &fB);
         ++slot;
         {
             unsigned n = this->headPartsByType[6].size;
@@ -1878,46 +1878,46 @@ have_npc:
                     if (i < n)
                         sel = i;
                 }
-                Fill(rec, 0x40, 0, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMBrowTypes)->unk08, 6, slot, 0, 0, "ChangeHeadPart", 0.0f, fn - one,
+                Fill(rec, 0x40, 0, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMBrowTypes)->settingText, 6, slot, 0, 0, "ChangeHeadPart", 0.0f, fn - one,
                      (float)(unsigned long long)sel, 1.0f);
                 Add_14096d6d0((char*)this, rec);
                 ++slot;
             }
         }
-        Morph((char*)this, (char*)npc, rec, 9, 0x40, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMBrowHeight)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 0xa, 0x40, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMBrowWidth)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 0xb, 0x40, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMBrowForward)->unk08, slot);
-        Preset((char*)this, (char*)npc, (char*)race, sexIdx, (char*)preset, rec, 0, 0x80, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMNoseTypes)->unk08, slot);
+        Morph((char*)this, (char*)npc, rec, 9, 0x40, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMBrowHeight)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 0xa, 0x40, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMBrowWidth)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 0xb, 0x40, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMBrowForward)->settingText, slot);
+        Preset((char*)this, (char*)npc, (char*)race, sexIdx, (char*)preset, rec, 0, 0x80, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMNoseTypes)->settingText, slot);
         ++slot;
-        Morph((char*)this, (char*)npc, rec, 1, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMNoseHeight)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 0, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMNoseLength)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 3, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMJawWidth)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 2, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMJawHeight)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 4, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMJawForward)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 5, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMCheekboneHeight)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 6, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMCheekboneWidth)->unk08, slot);
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 2, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMCheekColor)->unk08, slot, &fA, &fB);
+        Morph((char*)this, (char*)npc, rec, 1, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMNoseHeight)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 0, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMNoseLength)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 3, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMJawWidth)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 2, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMJawHeight)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 4, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMJawForward)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 5, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMCheekboneHeight)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 6, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMCheekboneWidth)->settingText, slot);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 2, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMCheekColor)->settingText, slot, &fA, &fB);
         ++slot;
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 8, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMLaughLines)->unk08, slot, &fA, &fB);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 8, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMLaughLines)->settingText, slot, &fA, &fB);
         ++slot;
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 9, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMCheekColorLower)->unk08, slot, &fA, &fB);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 9, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMCheekColorLower)->settingText, slot, &fA, &fB);
         ++slot;
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 0xa, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMNoseColor)->unk08, slot, &fA, &fB);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 0xa, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMNoseColor)->settingText, slot, &fA, &fB);
         ++slot;
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 0xb, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMChinColor)->unk08, slot, &fA, &fB);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 0xb, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMChinColor)->settingText, slot, &fA, &fB);
         ++slot;
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 0xc, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMNeckColor)->unk08, slot, &fA, &fB);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 0xc, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMNeckColor)->settingText, slot, &fA, &fB);
         ++slot;
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 0xd, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMForeheadColor)->unk08, slot, &fA, &fB);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 0xd, 0x10, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMForeheadColor)->settingText, slot, &fA, &fB);
         ++slot;
-        Preset((char*)this, (char*)npc, (char*)race, sexIdx, (char*)preset, rec, 3, 0x8c, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMMouthTypes)->unk08, slot);
+        Preset((char*)this, (char*)npc, (char*)race, sexIdx, (char*)preset, rec, 3, 0x8c, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMMouthTypes)->settingText, slot);
         ++slot;
-        Morph((char*)this, (char*)npc, rec, 0xc, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMMouthHeight)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 0xd, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMMouthForward)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 0xe, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMChinWidth)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 0xf, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMChinLength)->unk08, slot);
-        Morph((char*)this, (char*)npc, rec, 0x10, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMChinForward)->unk08, slot);
-        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 1, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMLipColor)->unk08, slot, &fA, &fB);
+        Morph((char*)this, (char*)npc, rec, 0xc, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMMouthHeight)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 0xd, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMMouthForward)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 0xe, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMChinWidth)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 0xf, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMChinLength)->settingText, slot);
+        Morph((char*)this, (char*)npc, rec, 0x10, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMChinForward)->settingText, slot);
+        Tint((char*)this, (char*)npc, (char*)race, sex, rec, 1, 0x80, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMLipColor)->settingText, slot, &fA, &fB);
     }
 
 push_sliders: {
@@ -1960,7 +1960,7 @@ push_sliders: {
                 break;
             case 6: {
                 Struct_14096d6d0_base* base = (Struct_14096d6d0_base*)Actor_GetActorBase((char*)g_pPlayer);
-                base->unk1FC = val * kFloat_100;
+                base->weight = val * kFloat_100;
                 *(float*)(*(char**)(Cur((char*)this) + 8) + off + 0x130) = npc->weight * pct;
                 break;
             }

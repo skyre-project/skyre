@@ -7,7 +7,7 @@ namespace {
 // Struct_140e341e0_slots: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e341e0_slots {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e341e0_slots) == 0x10, "Struct_140e341e0_slots layout");
 }
@@ -19,11 +19,11 @@ namespace {
 // Struct_140e341e0_displaced: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e341e0_displaced {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long chainNext;           // 10  src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long key;           // 20  src: GUESS (medium)
+    unsigned long long hashValue;           // 28  src: GUESS (medium)
     unsigned long long unk30;           // 30
 };
 static_assert(sizeof(Struct_140e341e0_displaced) == 0x38, "Struct_140e341e0_displaced layout");
@@ -34,8 +34,8 @@ namespace {
 struct Struct_140e341e0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 08  src: GUESS (medium)
+    unsigned long long hashValue;           // 10  src: GUESS (medium)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_140e341e0_entry) == 0x20, "Struct_140e341e0_entry layout");
@@ -57,34 +57,34 @@ extern "C" unsigned long long sub_140e341e0(Struct_140e34760* table /* src: GUES
     Struct_140e341e0_displaced* slot = (Struct_140e341e0_displaced*)(slots + 0x28 * bucket);  // src: GUESS (medium)
     // 0xFFFFFFFFFFFFFFFE marks an empty slot: write the entry directly
     if (chainNext == 0xFFFFFFFFFFFFFFFEULL) {
-        slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        slot->chainNext = 0xFFFFFFFFFFFFFFFFULL;
         slot->unk18 = entry->unk00;
-        GStringLH_CopyConstructHelper(&slot->unk20, &entry->unk08);
-        slot->unk28 = entry->unk10;
+        GStringLH_CopyConstructHelper(&slot->key, &entry->key);
+        slot->hashValue = entry->hashValue;
         outValue = entry->unk18;
         slot->unk30 = outValue;
     } else {
-        unsigned long long sizeMask = ((Struct_140e341e0_slots*)slots)->unk08;  // src: GUESS (medium)
+        unsigned long long sizeMask = ((Struct_140e341e0_slots*)slots)->sizeMask;  // src: GUESS (medium)
         unsigned long long probe = bucket;  // src: GUESS (medium)
         // linear probe for a free slot
         do {
             probe = sizeMask & (probe + 1);
         } while (*(unsigned long long*)(slots + 0x28 * probe + 0x10) != 0xFFFFFFFFFFFFFFFEULL);
         Struct_140e341e0_displaced* displaced = (Struct_140e341e0_displaced*)(slots + 0x28 * probe);  // src: GUESS (medium)
-        unsigned long long homeBucket = sizeMask & slot->unk28;  // src: GUESS (medium)
+        unsigned long long homeBucket = sizeMask & slot->hashValue;  // src: GUESS (medium)
         if (homeBucket == bucket) {
             // occupant belongs here: move it to the free slot and take over this one
-            displaced->unk10 = chainNext;
+            displaced->chainNext = chainNext;
             displaced->unk18 = slot->unk18;
-            GStringLH_CopyConstructHelper(&displaced->unk20, &slot->unk20);
-            displaced->unk28 = slot->unk28;
+            GStringLH_CopyConstructHelper(&displaced->key, &slot->key);
+            displaced->hashValue = slot->hashValue;
             displaced->unk30 = slot->unk30;
             slot->unk18 = entry->unk00;
-            GString_assign_fd1f0(&slot->unk20, &entry->unk08);
-            slot->unk28 = entry->unk10;
+            GString_assign_fd1f0(&slot->key, &entry->key);
+            slot->hashValue = entry->hashValue;
             outValue = entry->unk18;
             slot->unk30 = outValue;
-            slot->unk10 = probe;
+            slot->chainNext = probe;
         } else {
             // occupant belongs to another chain: walk it to find the link that points at this slot
             u64* prevLink = (u64*)(slots + 8 * (5 * homeBucket + 2));  // src: GUESS (medium)
@@ -93,18 +93,18 @@ extern "C" unsigned long long sub_140e341e0(Struct_140e34760* table /* src: GUES
                 prevLink = (u64*)(slots + 8 * (5 * chainIdx + 2));
                 chainIdx = *prevLink;
             }
-            displaced->unk10 = chainNext;
+            displaced->chainNext = chainNext;
             displaced->unk18 = slot->unk18;
-            GStringLH_CopyConstructHelper(&displaced->unk20, &slot->unk20);
-            displaced->unk28 = slot->unk28;
+            GStringLH_CopyConstructHelper(&displaced->key, &slot->key);
+            displaced->hashValue = slot->hashValue;
             displaced->unk30 = slot->unk30;
             *prevLink = probe;
             slot->unk18 = entry->unk00;
-            GString_assign_fd1f0(&slot->unk20, &entry->unk08);
-            slot->unk28 = entry->unk10;
+            GString_assign_fd1f0(&slot->key, &entry->key);
+            slot->hashValue = entry->hashValue;
             outValue = entry->unk18;
             slot->unk30 = outValue;
-            slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            slot->chainNext = 0xFFFFFFFFFFFFFFFFULL;
         }
     }
     return outValue;  // src: GUESS (low)

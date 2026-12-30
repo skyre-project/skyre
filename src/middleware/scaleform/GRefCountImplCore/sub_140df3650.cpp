@@ -18,14 +18,14 @@ namespace {
 // Struct_140df3650_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3650_v10 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* delegateState;                        // 28  src: GUESS (medium)
     long long unk30;                    // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df3650_v10) == 0x40, "Struct_140df3650_v10 layout");
 }
@@ -34,9 +34,9 @@ namespace {
 // Struct_140df3650_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3650_v14 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int stateType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
 };
@@ -47,9 +47,9 @@ namespace {
 // Struct_140df3650_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3650_v16 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int stateType;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned char unk18;  // 18
     unsigned char _pad_19[0x7];
@@ -114,16 +114,16 @@ extern "C" GFxLoaderImpl* sub_140df3650(GFxLoaderImpl* self, GFxResourceLib* pow
     Struct_140df3650_v10* stateBagObj = (Struct_140df3650_v10*)HeapAlloc(0x60);
     if (stateBagObj) {
         stateBagObj->unk00 = vtbl_1418ef390;
-        stateBagObj->unk08 = 1;
+        stateBagObj->refCount = 1;
         stateBagObj->unk00 = vtbl_141a2aa70;
         stateBagObj->unk10 = vtbl_141a2aa78;
         stateBagObj->unk20 = vtbl_141a2aaa0;
-        stateBagObj->unk28 = 0;
+        stateBagObj->delegateState = 0;
         stateBagObj->unk30 = 0;
-        GLock_ctor(&stateBagObj->unk38, 0);
-        void* unk28 = stateBagObj->unk28;
+        GLock_ctor(&stateBagObj->lock, 0);
+        void* unk28 = stateBagObj->delegateState;
         if (unk28) RefCountImpl_Release(unk28);
-        stateBagObj->unk28 = 0;
+        stateBagObj->delegateState = 0;
     } else {
         stateBagObj = 0;
     }
@@ -134,8 +134,8 @@ extern "C" GFxLoaderImpl* sub_140df3650(GFxLoaderImpl* self, GFxResourceLib* pow
         Struct_140df3650_v14* object = (Struct_140df3650_v14*)HeapAlloc(0x20);
         if (object) {
             object->unk00 = vtbl_1418ef390;
-            object->unk08 = 1;
-            object->unk10 = 4;
+            object->refCount = 1;
+            object->stateType = 4;
             object->unk00 = vtbl_141a9aa50;
             object->unk18 = vtbl_141a9aa68;
         } else {
@@ -147,8 +147,8 @@ extern "C" GFxLoaderImpl* sub_140df3650(GFxLoaderImpl* self, GFxResourceLib* pow
         Struct_140df3650_v16* fontCache = (Struct_140df3650_v16*)HeapAlloc(0x20);
         if (fontCache) {
             fontCache->unk00 = vtbl_1418ef390;
-            fontCache->unk08 = 1;
-            fontCache->unk10 = 0xC;
+            fontCache->refCount = 1;
+            fontCache->stateType = 0xC;
             fontCache->unk00 = vtbl_141a3bdf8;
             fontCache->unk18 = 0;
         } else {

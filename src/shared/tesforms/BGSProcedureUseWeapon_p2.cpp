@@ -42,7 +42,7 @@ struct Struct_140477f30_unk08 {
 namespace {
 // Struct_140491990_tbl_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140491990_tbl_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char entry[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_140491990_off: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140491990_off {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float weight;  // 08  src: GUESS (medium)
 };
 }
 
@@ -75,7 +75,7 @@ namespace {
 // Struct_140491990_paramBool_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140491990_paramBool_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_paramBool_p) == 0x9, "Struct_140491990_paramBool_p layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_140491990_settingF_setting: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140491990_settingF_setting {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float floatSetting;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_settingF_setting) == 0xC, "Struct_140491990_settingF_setting layout");
 }
@@ -93,10 +93,10 @@ namespace {
 // Struct_140491990_unk00: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140491990_unk00 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long ownerQuest;                    // 08  src: GUESS (medium)
+    long long packageData;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    float unk30;  // 30
+    float frameDelta;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_unk00) == 0x38, "Struct_140491990_unk00 layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_140491990_it_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140491990_it_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_it_2) == 0x18, "Struct_140491990_it_2 layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_140491990_item_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140491990_item_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_item_2) == 0x10, "Struct_140491990_item_2 layout");
 }
@@ -123,7 +123,7 @@ namespace {
 // Struct_140491990_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140491990_v {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_v) == 0xC, "Struct_140491990_v layout");
 }
@@ -132,7 +132,7 @@ namespace {
 // Struct_140491990_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140491990_r {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_r) == 0x48, "Struct_140491990_r layout");
 }
@@ -141,7 +141,7 @@ namespace {
 // Struct_140491990_f: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140491990_f {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_f) == 0x1B, "Struct_140491990_f layout");
 }
@@ -150,9 +150,9 @@ namespace {
 // Struct_140491990_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140491990_mgr {
     unsigned char _pad_0[0x14C];
-    unsigned int unk14C;  // 14C
+    unsigned int capacity;  // 14C  src: GUESS (medium)
     unsigned char _pad_150[0x18];
-    char* unk168;  // 168
+    char* entries;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_mgr) == 0x170, "Struct_140491990_mgr layout");
 }
@@ -161,9 +161,9 @@ namespace {
 // Struct_140491990_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140491990_it {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    unsigned int refHandle;                 // 04  src: GUESS (medium)
+    char* element;                        // 08  src: GUESS (low)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_it) == 0x18, "Struct_140491990_it layout");
 }
@@ -172,9 +172,9 @@ namespace {
 // Struct_140491990_w: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140491990_w {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x182];
-    unsigned char unk19D;  // 19D
+    unsigned char animationType;  // 19D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_w) == 0x19E, "Struct_140491990_w layout");
 }
@@ -183,9 +183,9 @@ namespace {
 // Struct_140491990_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140491990_item {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float attackChance;  // 1C  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int flags;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_item) == 0x2C, "Struct_140491990_item layout");
 }
@@ -220,7 +220,7 @@ namespace {
 // Struct_140491990_q10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140491990_q10 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float floatSetting;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140491990_q10) == 0x18, "Struct_140491990_q10 layout");
@@ -239,7 +239,7 @@ static_assert(sizeof(Struct_140491990_q11) == 0x18, "Struct_140491990_q11 layout
 namespace {
 // Struct_140491990_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140491990_slot {
-    void* unk00;                        // 00
+    void* attackData;                        // 00  src: GUESS (medium)
     float weight;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -249,12 +249,12 @@ namespace {
 // Struct_140491990_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140491990_list {
     unsigned char _pad_0[0x8];
-    long unk08;  // 08
+    long refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int capacity;                 // 1C  src: GUESS (medium)
+    unsigned int freeCount;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x14];
-    void* unk38;  // 38
+    void* entries;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_list) == 0x40, "Struct_140491990_list layout");
 }
@@ -375,7 +375,7 @@ inline void releaseRef(char* p) {
 }
 
 inline unsigned char paramBool(Struct_140491990_paramBool_p* p) {
-    return (p->unk08 >> 1) & 1;
+    return (p->flags >> 1) & 1;
 }
 
 inline void actionInit(ActionData* ad, char* actor, void* action, char* target) {
@@ -399,7 +399,7 @@ inline void actionDestroy(ActionData* ad) {
     ActionInput_dtor_f3900(ad);
 }
 
-inline float settingF(Struct_140491990_settingF_setting* setting) { return setting->unk08; }
+inline float settingF(Struct_140491990_settingF_setting* setting) { return setting->floatSetting; }
 }
 // Opaque_1404918b0_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404918b0_creatorSlot;
@@ -460,7 +460,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
     }
     AIProcess_SetPickNewIdle(proc, false);
 
-    long long pkgData = ((Struct_140491990_unk00*)procedureContext->params)->unk10;  // rbp-0x70
+    long long pkgData = ((Struct_140491990_unk00*)procedureContext->params)->packageData;  // rbp-0x70
     Struct_140491990* data = (Struct_140491990*)procedureContext->execState;  // r12
     const float deg2rad = 0.017453292f;  // 0x1418121c8
     const float twoPi = 6.2831855f;  // 0x1417ed6a0
@@ -522,7 +522,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             Struct_140491990_r* r = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, (char**)&r);
             if (r) {
-                found = (TESBoundObject*)r->unk40;
+                found = (TESBoundObject*)r->baseObject;
                 releaseRefr((char*)r);
             }
             break;
@@ -544,7 +544,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
         case 3: {
             Struct_140491990_r* r = (Struct_140491990_r*)TESObjectREFR_GetLinkedRef(*(long long*)procedureContext->params, 0);
             if (r)
-                found = (TESBoundObject*)r->unk40;
+                found = (TESBoundObject*)r->baseObject;
             break;
         }
         case 1: {
@@ -559,7 +559,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             haveKind = true;
             break;
         case 4: {
-            TESQuest* owner = (TESQuest*)(((Struct_140491990_unk00*)procedureContext->params)->unk08);
+            TESQuest* owner = (TESQuest*)(((Struct_140491990_unk00*)procedureContext->params)->ownerQuest);
             if (owner) {
                 unsigned tmp;
                 unsigned key = PackageTarget_GetTargRefAlias((char*)pk);
@@ -567,7 +567,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
                 Struct_140491990_r* r = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, (char**)&r);
                 if (r) {
-                    found = (TESBoundObject*)r->unk40;
+                    found = (TESBoundObject*)r->baseObject;
                     releaseRefr((char*)r);
                 }
             }
@@ -608,7 +608,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
     if (!target) {
         ParamCtx pc;
         pc.actor = (char*)actor;
-        pc.owner = (char*)((Struct_140491990_unk00*)procedureContext->params)->unk08;
+        pc.owner = (char*)((Struct_140491990_unk00*)procedureContext->params)->ownerQuest;
         char* p = BGSProcedureBase_ParameterArray_GetParam((char*)&self->parameters, 2, pkgData);
         char* it = p ? p - 8 : 0;
         unsigned tmp54;
@@ -667,7 +667,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
 
     // ---- look at the target (0x551)
     if (target && !actor->IsInActiveCombat()) {
-        char* p = BGSProcedureBase_ParameterArray_GetParam((char*)&self->parameters, 0x11, ((Struct_140491990_unk00*)procedureContext->params)->unk10);
+        char* p = BGSProcedureBase_ParameterArray_GetParam((char*)&self->parameters, 0x11, ((Struct_140491990_unk00*)procedureContext->params)->packageData);
         unsigned char track = p ? paramBool((Struct_140491990_paramBool_p*)p) : 0;
         actor->SetLookAtTarget(&target->data.location.x, fCombatAngleTolerance * deg2rad, 1.0f, 1.0f);
         if (track)
@@ -685,7 +685,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
         if (e) {
             Struct_140491990_f* f = (Struct_140491990_f*)*e;
             if (f) {
-                if (f->unk1A == 0x29)
+                if (f->formType == 0x29)
                     weap = (TESObjectWEAP*)f;
             }
         }
@@ -774,7 +774,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
         burstLimit = burstLimitParam->burstLimit;
         p14 = allowCombatParam ? paramBool((Struct_140491990_paramBool_p*)allowCombatParam) : 0;
         p15 = holdAttackParam ? paramBool((Struct_140491990_paramBool_p*)holdAttackParam) : 0;
-        Opaque_140491990_q16* spellsOnlyParam = (Opaque_140491990_q16*)BGSProcedureBase_ParameterArray_GetParam(params, 0x10, ((Struct_140491990_unk00*)procedureContext->params)->unk10);
+        Opaque_140491990_q16* spellsOnlyParam = (Opaque_140491990_q16*)BGSProcedureBase_ParameterArray_GetParam(params, 0x10, ((Struct_140491990_unk00*)procedureContext->params)->packageData);
         p16 = spellsOnlyParam ? paramBool((Struct_140491990_paramBool_p*)spellsOnlyParam) : 0;
     }
     AIProcess_SetMiddleHigh_DoNoDamage((char*)proc, p7);
@@ -829,8 +829,8 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             } else if (p5) {
                 Struct_140491990_q10* pauseRangeFirstParam = (Struct_140491990_q10*)BGSProcedureBase_ParameterArray_GetParam(params, 9, pkgData);
                 Struct_140491990_q10* pauseRangeSecondParam = (Struct_140491990_q10*)BGSProcedureBase_ParameterArray_GetParam(params, 0xa, pkgData);
-                float a = pauseRangeFirstParam->unk10;
-                float m = pauseRangeSecondParam->unk10;
+                float a = pauseRangeFirstParam->floatSetting;
+                float m = pauseRangeSecondParam->floatSetting;
                 float hi = a > m ? a : m;  // maxss xmm1,[pauseRangeSecondParam+0x10]
                 float lo = a < m ? a : m;  // minss xmm0,[pauseRangeSecondParam+0x10]
                 data->unk3C = BSRandom_Float(lo, hi);
@@ -845,7 +845,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             weap = 0;
             Struct_140491990_f* f = (Struct_140491990_f*)*e;
             if (f) {
-                if (f->unk1A == 0x29)
+                if (f->formType == 0x29)
                     weap = (TESObjectWEAP*)f;
             }
         }
@@ -924,22 +924,22 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             Struct_140491990_it* it = 0;
             char* itEnd = 0;
             char* end = 0;
-            char* tbl = ((Struct_140491990_mgr*)mgr)->unk168;
+            char* tbl = ((Struct_140491990_mgr*)mgr)->entries;
             if (tbl) {
-                itEnd = (char*)&((Struct_140491990_tbl_el*)tbl)[(unsigned long long)((Struct_140491990_mgr*)mgr)->unk14C];
+                itEnd = (char*)&((Struct_140491990_tbl_el*)tbl)[(unsigned long long)((Struct_140491990_mgr*)mgr)->capacity];
                 it = (Struct_140491990_it*)tbl;
-                while ((char*)it < itEnd && it->unk08 == 0)
-                    it = (Struct_140491990_it*)((Struct_140491990_it_2*)it)->unk10;
-                end = (char*)&((Struct_140491990_tbl_el*)tbl)[(unsigned long long)((Struct_140491990_mgr*)mgr)->unk14C];
+                while ((char*)it < itEnd && it->element == 0)
+                    it = (Struct_140491990_it*)((Struct_140491990_it_2*)it)->next;
+                end = (char*)&((Struct_140491990_tbl_el*)tbl)[(unsigned long long)((Struct_140491990_mgr*)mgr)->capacity];
             }
             if ((char*)it != end) {
                 for (;;) {
                     unsigned key = 0;
                     if (it)
-                        key = it->unk04;
+                        key = it->refHandle;
                     do
-                        it = (Struct_140491990_it*)((Struct_140491990_it_2*)it)->unk10;
-                    while ((char*)it < itEnd && it->unk08 == 0);
+                        it = (Struct_140491990_it*)((Struct_140491990_it_2*)it)->next;
+                    while ((char*)it < itEnd && it->element == 0);
                     TESObjectREFR* ref = 0;
                     BSPointerHandleManagerInterface_GetSmartPointer(&key, (char**)&ref);
                     TESObjectREFR* cand = 0;
@@ -1003,7 +1003,7 @@ L10a6:
         AIProcess_SetAttackSpeedMultiplier(proc, 0);
         if (target)
             proc->AimAtTarget(actor, target, 0, settingF((Struct_140491990_settingF_setting*)Setting_fAIUseWeaponToleranceDegrees) * deg2rad);
-        float t = data->unk3C - ((Struct_140491990_unk00*)procedureContext->params)->unk30;
+        float t = data->unk3C - ((Struct_140491990_unk00*)procedureContext->params)->frameDelta;
         data->unk3C = t;
         if (!(t > 0.0f)) {
             BGSProcedureTreeExecStateFactory_DestroySafe(data->unk18);
@@ -1019,10 +1019,10 @@ L10a6:
         void** e = (void**)proc->GetCurrentWeapon(0);
         if (e) {
             w = (Struct_140491990_w*)*e;
-            if (w && w->unk1A == 0x29 &&
-                (((unsigned char)(w->unk19D - 7)) & 0xfd) == 0)
+            if (w && w->formType == 0x29 &&
+                (((unsigned char)(w->animationType - 7)) & 0xfd) == 0)
                 bow = true;
-        } else if (w && (((unsigned char)(w->unk19D - 7)) & 0xfd) == 0) {
+        } else if (w && (((unsigned char)(w->animationType - 7)) & 0xfd) == 0) {
             bow = true;
         }
         if (bow) {
@@ -1067,8 +1067,8 @@ L10a6:
                 targetActor = (Actor*)target;
             if (targetActor) {
                 unsigned tst = targetActor->actorState1.lifeState >> 28;
-                Struct_140491990_q10* chanceParam = (Struct_140491990_q10*)BGSProcedureBase_ParameterArray_GetParam(params, 0x12, ((Struct_140491990_unk00*)procedureContext->params)->unk10);
-                float chance = chanceParam ? chanceParam->unk10 : 0.0f;
+                Struct_140491990_q10* chanceParam = (Struct_140491990_q10*)BGSProcedureBase_ParameterArray_GetParam(params, 0x12, ((Struct_140491990_unk00*)procedureContext->params)->packageData);
+                float chance = chanceParam ? chanceParam->floatSetting : 0.0f;
                 if (chance > 0.0f && (tst == 3 || tst == 5)) {
                     void* rng = GetSharedRandomGenerator();
                     unsigned r = BSRandom_UnsignedInt(rng, 0xffffffffu);
@@ -1086,12 +1086,12 @@ L10a6:
         // 0x13f4: weighted list of usable spells / shouts
         Struct_140491990_list* list = (Struct_140491990_list*)((TESActorBase*)actor->data.objectReference)->attackDataMap;  // rbp-0x80, kept referenced
         if (list)
-            _InterlockedIncrement(&list->unk08);
+            _InterlockedIncrement(&list->refCount);
         float total = 0.0f;  // xmm9
         char* avOwner = (char*)&static_cast<ActorValueOwner&>(*actor);
         unsigned char silenced =
             ((ActorValueOwner*)avOwner)->GetActorValue(0x1a) > 0.0f ? 1 : 0;  // rbp+0x338
-        unsigned want = list->unk1C - list->unk20;
+        unsigned want = list->capacity - list->freeCount;
         ScrapArr arr;
         arr.alloc = 0;
         arr.data = 0;
@@ -1107,37 +1107,37 @@ L10a6:
         {
             Struct_140491990_it* it = 0;
             char* itEnd = 0;
-            char* tbl = (char*)list->unk38;
+            char* tbl = (char*)list->entries;
             if (tbl) {
-                itEnd = (char*)&((unsigned long long(*)[3])tbl)[(unsigned long long)list->unk1C];
+                itEnd = (char*)&((unsigned long long(*)[3])tbl)[(unsigned long long)list->capacity];
                 it = (Struct_140491990_it*)tbl;
-                while ((char*)it < itEnd && it->unk10 == 0)
+                while ((char*)it < itEnd && it->next == 0)
                     ++it;
             }
             for (;;) {
-                char* attackTable = (char*)list->unk38;
-                char* end = attackTable ? (char*)&((unsigned long long(*)[3])attackTable)[(unsigned long long)list->unk1C] : 0;
+                char* attackTable = (char*)list->entries;
+                char* end = attackTable ? (char*)&((unsigned long long(*)[3])attackTable)[(unsigned long long)list->capacity] : 0;
                 if ((char*)it == end)
                     break;
                 Struct_140491990_item* item = 0;  // rbx / rsp+0x68
                 if (it) {
-                    Struct_140491990_v* v = (Struct_140491990_v*)it->unk08;
+                    Struct_140491990_v* v = (Struct_140491990_v*)it->element;
                     if (v) {
                         item = (Struct_140491990_item*)v;
-                        _InterlockedIncrement((volatile long*)&v->unk08);
+                        _InterlockedIncrement((volatile long*)&v->refCount);
                     }
                 }
                 do
                     ++it;
-                while ((char*)it < itEnd && it->unk10 == 0);
+                while ((char*)it < itEnd && it->next == 0);
 
-                unsigned fl = item->unk28;  // retail: no null check
+                unsigned fl = item->flags;  // retail: no null check
                 bool use = true;
                 if (fl & 0xa)
                     use = false;
                 else if (p16 && ((fl >> 2) & 1) == 0)
                     use = false;
-                else if (!(item->unk1C > 0.0f))
+                else if (!(item->attackChance > 0.0f))
                     use = false;
                 else if (!silenced && CombatFormulas_CalcAttackActionPointsDrain(avOwner, (char*)item) > 0.0f)
                     use = false;
@@ -1152,7 +1152,7 @@ L10a6:
                     }
                     if (use) {
                         char* tmp = (char*)item;  // rbp-0x30
-                        _InterlockedIncrement((volatile long*)((Struct_140491990_item_2*)item)->unk08);
+                        _InterlockedIncrement((volatile long*)((Struct_140491990_item_2*)item)->refCount);
                         Functor f;
                         f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                         f.arr = &arr;
@@ -1163,10 +1163,10 @@ L10a6:
                             if (c)
                                 _InterlockedIncrement((volatile long*)&((NiRefObject*)c)->_refCount);
                             Struct_140491990_slot* slot = (Struct_140491990_slot*)(arr.data + ((unsigned long long)idx << 4));
-                            slot->unk00 = c;
+                            slot->attackData = c;
                             if (c)
                                 _InterlockedIncrement((volatile long*)&((NiRefObject*)c)->_refCount);
-                            slot->unk00 = c;
+                            slot->attackData = c;
                             slot->weight = weight;
                             if (c)
                                 releaseRef(c);
@@ -1221,7 +1221,7 @@ L10a6:
                     }
                 }
                 unsigned long long off = (unsigned long long)sel << 4;
-                float w = ((Struct_140491990_off*)((char*)(arr.data) + off))->unk08;
+                float w = ((Struct_140491990_off*)((char*)(arr.data) + off))->weight;
                 void* rng = GetSharedRandomGenerator();
                 unsigned rr = BSRandom_UnsignedInt(rng, 0xffffffffu);
                 float roll = (float)(long long)(unsigned long long)rr * (1.0f / 4294967296.0f);  // 0x1417f7cf0
@@ -1230,7 +1230,7 @@ L10a6:
                     if (item)
                         _InterlockedIncrement((volatile long*)&((BGSAttackData*)item)->_refCount);
                     if (CombatUtilities::IsTargetWithinStrikeAngle(actor, target, (float*)&actor->data.location, &target->data.location.x, item, fCombatAttackStrikeAngleMult, 0, 0)) {
-                        int id = ((((Struct_140491990_item*)item)->unk28 >> 2) & 1) ? 0x46 : 0x31;
+                        int id = ((((Struct_140491990_item*)item)->flags >> 2) & 1) ? 0x46 : 0x31;
                         void* action = BGSDefaultObjectManager_GetDefaultObject(id);
                         char* tref = 0;
                         BSPointerHandleManagerInterface_GetSmartPointer(&data->unk2C, &tref);
@@ -1250,7 +1250,7 @@ L10a6:
                         releaseRef(item);
                 }
                 // 0x1a8f: drop the entry
-                total = total - ((Struct_140491990_off*)((char*)(arr.data) + off))->unk08;
+                total = total - ((Struct_140491990_off*)((char*)(arr.data) + off))->weight;
                 unsigned rest = arr.size - sel - 1;
                 unsigned cnt = 1;
                 if (rest < cnt)

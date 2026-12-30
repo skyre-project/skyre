@@ -5,11 +5,11 @@
 namespace {
 // Struct_1414525a0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414525a0_o {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned char unk20;                // 20
+    long long heapBegin;                    // 00  src: GUESS (low)
+    long long heapEnd;                    // 08  src: GUESS (low)
+    long long heapCapacity;                    // 10  src: GUESS (low)
+    long long length;                    // 18  src: GUESS (medium)
+    unsigned char inlineChars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1414525a0_o) == 0x28, "Struct_1414525a0_o layout");
@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_1414525a0_o) == 0x28, "Struct_1414525a0_o layout");
 namespace {
 // Struct_1414525a0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414525a0_s {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned char unk20;                // 20
+    long long heapBegin;                    // 00  src: GUESS (low)
+    long long heapEnd;                    // 08  src: GUESS (low)
+    long long heapCapacity;                    // 10  src: GUESS (low)
+    long long length;                    // 18  src: GUESS (medium)
+    unsigned char inlineChars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1414525a0_s) == 0x28, "Struct_1414525a0_s layout");
@@ -32,31 +32,31 @@ extern "C" void FixedString_Append_8f7c0(void* dst, void* src, unsigned long lon
 
 extern "C" void* sub_1414525a0(void* self, Struct_1414525a0_o* o) {
     Struct_1414525a0_s* s = (Struct_1414525a0_s*)self;
-    s->unk00 = 0;
-    s->unk08 = 0;
-    s->unk10 = 0;
-    s->unk18 = 0;
-    s->unk20 = 0;
-    s->unk08 = *(volatile long long*)&s->unk00;
-    if (o->unk10 == o->unk00) {
+    s->heapBegin = 0;
+    s->heapEnd = 0;
+    s->heapCapacity = 0;
+    s->length = 0;
+    s->inlineChars = 0;
+    s->heapEnd = *(volatile long long*)&s->heapBegin;
+    if (o->heapCapacity == o->heapBegin) {
         try {
-            FixedString_Append_8f7c0(s, &o->unk20, o->unk18);
+            FixedString_Append_8f7c0(s, &o->inlineChars, o->length);
         } catch (...) {
             throw;
         }
     } else {
         if ((char*)s != (char*)o) {
-            s->unk00 = o->unk00;
-            s->unk08 = o->unk08;
-            s->unk10 = o->unk10;
-            o->unk00 = 0;
-            o->unk08 = 0;
-            o->unk10 = 0;
+            s->heapBegin = o->heapBegin;
+            s->heapEnd = o->heapEnd;
+            s->heapCapacity = o->heapCapacity;
+            o->heapBegin = 0;
+            o->heapEnd = 0;
+            o->heapCapacity = 0;
         }
-        s->unk18 = o->unk18;
+        s->length = o->length;
     }
-    o->unk18 = 0;
-    o->unk20 = 0;
-    o->unk08 = o->unk00;
+    o->length = 0;
+    o->inlineChars = 0;
+    o->heapEnd = o->heapBegin;
     return self;
 }

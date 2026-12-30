@@ -7,33 +7,33 @@ namespace {
 // Struct_1412c8d60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c8d60_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x60];          // 08  src: SHAPE (embedded object: address only)
-    char unk68;                         // 68
+    unsigned char firstBuffer[0x60];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char hasFirstBuffer;                         // 68  src: GUESS (medium)
     unsigned char _pad_69[0x7];
-    unsigned char unk70[0x120];         // 70  src: SHAPE (embedded object: address only)
-    char unk190;                        // 190
+    unsigned char secondBuffer[0x120];         // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char hasSecondBuffer;                        // 190  src: GUESS (medium)
     unsigned char _pad_191[0x7];
-    unsigned char unk198[0x120];        // 198  src: SHAPE (embedded object: address only)
-    char unk2B8;                        // 2B8
+    unsigned char thirdBuffer[0x120];        // 198  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char hasThirdBuffer;                        // 2B8  src: GUESS (medium)
     unsigned char _pad_2B9[0x7];
     unsigned char unk2C0[0x60];         // 2C0  src: SHAPE (embedded object: address only)
-    char unk320;                        // 320
+    char hasFourthBuffer;                        // 320  src: GUESS (medium)
     unsigned char _pad_321[0x7];
     unsigned char unk328[0x120];        // 328  src: SHAPE (embedded object: address only)
-    char unk448;                        // 448
+    char hasFifthBuffer;                        // 448  src: GUESS (medium)
     unsigned char _pad_449[0xB];
     char unk454;  // 454
     unsigned char _pad_455[0x3];
-    unsigned char unk458[0x70];         // 458  src: SHAPE (embedded object: address only)
-    unsigned char unk4C8[0x2A0];        // 4C8  src: SHAPE (embedded object: address only)
-    char unk768;                        // 768
+    unsigned char optionalBuffer[0x70];         // 458  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fixedVector[0x2A0];        // 4C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char hasFixedVector;                        // 768  src: GUESS (medium)
     unsigned char _pad_769[0x7];
     unsigned char unk770[0x140];        // 770  src: SHAPE (embedded object: address only)
-    char unk8B0;                        // 8B0
+    char hasOptionalRecord;                        // 8B0  src: GUESS (low)
     unsigned char _pad_8B1[0x7];
     unsigned char unk8B8[0x1A8];        // 8B8  src: SHAPE (embedded object: address only)
-    unsigned char unkA60[0x68];         // A60  src: SHAPE (embedded object: address only)
-    char unkAC8;                        // AC8
+    unsigned char lastBuffer[0x68];         // A60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char hasLastBuffer;                        // AC8  src: GUESS (medium)
     unsigned char _pad_AC9[0x8];
     char unkAD1;  // AD1
     unsigned char _pad_AD2[0x1];
@@ -69,33 +69,33 @@ extern "C" void sub_1412c8d60(Struct_1412c8d60_a1* self /* src: GUESS (medium) *
     if (self->unkAE0) self->unkAE0 = 0;
     if (self->unkAD3) self->unkAD3 = 0;
     if (self->unkAD1) self->unkAD1 = 0;
-    if (self->unkAC8) {
-        bnet_Buffer_Close_6dff0(&self->unkA60);
-        self->unkAC8 = 0;
+    if (self->hasLastBuffer) {
+        bnet_Buffer_Close_6dff0(&self->lastBuffer);
+        self->hasLastBuffer = 0;
     }
     Optional_Reset(&self->unk8B8);
-    if (self->unk8B0) bnet_Optional_Reset_ca3e0(&self->unk770);
-    if (self->unk768) bnet_Optional_bnet_FixedVector_Reset(&self->unk4C8);
-    bnet_OptionalBuffer_Reset(&self->unk458);
+    if (self->hasOptionalRecord) bnet_Optional_Reset_ca3e0(&self->unk770);
+    if (self->hasFixedVector) bnet_Optional_bnet_FixedVector_Reset(&self->fixedVector);
+    bnet_OptionalBuffer_Reset(&self->optionalBuffer);
     if (self->unk454) self->unk454 = 0;
-    if (self->unk448) {
+    if (self->hasFifthBuffer) {
         release_buf((void**)&self->unk328);
-        self->unk448 = 0;
+        self->hasFifthBuffer = 0;
     }
-    if (self->unk320) {
+    if (self->hasFourthBuffer) {
         release_buf((void**)&self->unk2C0);
-        self->unk320 = 0;
+        self->hasFourthBuffer = 0;
     }
-    if (self->unk2B8) {
-        release_buf((void**)&self->unk198);
-        self->unk2B8 = 0;
+    if (self->hasThirdBuffer) {
+        release_buf((void**)&self->thirdBuffer);
+        self->hasThirdBuffer = 0;
     }
-    if (self->unk190) {
-        release_buf((void**)&self->unk70);
-        self->unk190 = 0;
+    if (self->hasSecondBuffer) {
+        release_buf((void**)&self->secondBuffer);
+        self->hasSecondBuffer = 0;
     }
-    if (self->unk68) {
-        release_buf((void**)&self->unk08);
-        self->unk68 = 0;
+    if (self->hasFirstBuffer) {
+        release_buf((void**)&self->firstBuffer);
+        self->hasFirstBuffer = 0;
     }
 }

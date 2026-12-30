@@ -6,7 +6,7 @@ namespace {
 // Struct_1415c2a70_image_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c2a70_image_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char origin[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c2a70_image_2) == 0x10, "Struct_1415c2a70_image_2 layout");
 }
@@ -33,10 +33,10 @@ namespace {
 // Struct_1415c2a70_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c2a70_parent {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float offsetX;                        // 0C  src: GUESS (medium)
+    float offsetY;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1C];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c2a70_parent) == 0x38, "Struct_1415c2a70_parent layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1415c2a70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c2a70_self {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* image;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x18];
     unsigned char unk78;  // 78
     unsigned char _pad_79[0x7];
@@ -59,9 +59,9 @@ struct Struct_1415c2a70_image {
     Struct_1415c2a70_unk00* unk00;  // 00
     unsigned char _pad_8[0xC];
     float width;                        // 14  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int height;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
-    Struct_1415c2a70_parent* unk30;  // 30
+    Struct_1415c2a70_parent* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c2a70_image) == 0x38, "Struct_1415c2a70_image layout");
 }
@@ -71,10 +71,10 @@ namespace {
 struct Struct_1415c2a70_img {
     Struct_1415c2a70_ret* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415c2a70_img) == 0x20, "Struct_1415c2a70_img layout");
@@ -90,16 +90,16 @@ struct Loc {
 }
 
 extern "C" void** sub_1415c2a70(Struct_1415c2a70_self* self /* src: GUESS (high) */, float* pos /* src: GUESS (medium) */, float width /* src: GUESS (medium) */, float height /* src: GUESS (medium) */) {
-    Struct_1415c2a70_image* image = (Struct_1415c2a70_image*)self->unk58;  // src: GUESS (medium)
+    Struct_1415c2a70_image* image = (Struct_1415c2a70_image*)self->image;  // src: GUESS (medium)
     float y = pos[1];  // src: GUESS (medium)
     float x = pos[0];  // src: GUESS (medium)
-    Struct_1415c2a70_parent* parent = image->unk30;  // src: GUESS (medium)
+    Struct_1415c2a70_parent* parent = image->parent;  // src: GUESS (medium)
     if (parent) {
         do {
             // accumulate each ancestor's offset so the point is in the image's local space
-            x = x - parent->unk0C;
-            y = y - parent->unk10;
-            parent = (Struct_1415c2a70_parent*)parent->unk30;
+            x = x - parent->offsetX;
+            y = y - parent->offsetY;
+            parent = (Struct_1415c2a70_parent*)parent->parent;
         } while (parent);
     }
     float half = 0.5f;  // src: GUESS (high)
@@ -109,28 +109,28 @@ extern "C" void** sub_1415c2a70(Struct_1415c2a70_self* self /* src: GUESS (high)
     loc.g = 20.0f;
     if (image->unk00 == (void*)UI_image3_vftable) {
         image->width = width;
-        *(void**)((Struct_1415c2a70_image_2*)image)->unk0C = 0;
-        image->unk18 = 0x41a00000u;
+        *(void**)((Struct_1415c2a70_image_2*)image)->origin = 0;
+        image->height = 0x41a00000u;
     } else {
         // non-default image type: dispatch through its own vtable
         (*(void (**)(void*, void*))(image->unk00)->unk40)(image, &loc);
     }
-    Struct_1415c2a70_img* img = (Struct_1415c2a70_img*)self->unk58;  // src: GUESS (medium)
+    Struct_1415c2a70_img* img = (Struct_1415c2a70_img*)self->image;  // src: GUESS (medium)
     float cx = width * half + x;  // src: GUESS (medium)
     float cy = height * half + y;  // src: GUESS (medium)
     Struct_1415c2a70_ret* ret = img->unk00;  // src: GUESS (medium)
     if ((void**)ret == (void**)UI_image3_vftable) {
-        float rx = img->unk0C;  // src: GUESS (medium)
-        float ry = img->unk10;  // src: GUESS (medium)
-        float rw = img->unk14;  // src: GUESS (medium)
-        float rh = img->unk18;  // src: GUESS (medium)
+        float rx = img->left;  // src: GUESS (medium)
+        float ry = img->top;  // src: GUESS (medium)
+        float rw = img->right;  // src: GUESS (medium)
+        float rh = img->bottom;  // src: GUESS (medium)
         // shift the rect so its center lands on (cx, cy)
         float dx = cx - ((rx + rw) * half);  // src: GUESS (medium)
         float dy = cy - ((ry + rh) * half);  // src: GUESS (medium)
-        img->unk0C = rx + dx;
-        img->unk14 = rw + dx;
-        img->unk10 = ry + dy;
-        img->unk18 = rh + dy;
+        img->left = rx + dx;
+        img->right = rw + dx;
+        img->top = ry + dy;
+        img->bottom = rh + dy;
     } else {
         ret = (Struct_1415c2a70_ret*)(*(void** (**)(void*, float, float))ret->unk38)(img, cx, cy);
     }

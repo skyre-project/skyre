@@ -10,7 +10,7 @@ namespace {
 // Struct_140b289d0_unk90: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b289d0_unk90 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* boneIndices;  // 30  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140b289d0_trackInOut: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b289d0_trackInOut {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int weight;  // 08  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ struct Struct_140b289d0_mod {
     unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
     int unk80;                          // 80
     unsigned char _pad_84[0xC];
-    char* unk90;  // 90
+    char* boneIndexArray;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b289d0_mod) == 0x98, "Struct_140b289d0_mod layout");
 }
@@ -59,10 +59,10 @@ namespace {
 // Struct_140b289d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b289d0_v3 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x48];
-    unsigned char unk50[0x4];           // 50  src: SHAPE (embedded object: address only)
-    short unk54;                        // 54
+    unsigned char paletteTrack[0x4];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    short paletteOffset;                        // 54  src: GUESS (medium)
     unsigned char _pad_56[0x2];
 };
 static_assert(sizeof(Struct_140b289d0_v3) == 0x58, "Struct_140b289d0_v3 layout");
@@ -71,9 +71,9 @@ static_assert(sizeof(Struct_140b289d0_v3) == 0x58, "Struct_140b289d0_v3 layout")
 namespace {
 // Struct_140b289d0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b289d0_v6 {
-    short unk00;  // 00
+    short capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x4];
-    short unk06;  // 06
+    short elementSize;  // 06  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b289d0_v6) == 0x8, "Struct_140b289d0_v6 layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_140b289d0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b289d0_v7 {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int boneIndexCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b289d0_v7) == 0x3C, "Struct_140b289d0_v7 layout");
 }
@@ -116,15 +116,15 @@ namespace {
 // Struct_140b289d0_v21: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b289d0_v21 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4C];
-    short unk54;  // 54
+    short paletteOffset;  // 54  src: GUESS (low)
     unsigned char _pad_56[0xA];
-    short unk60;  // 60
+    short intTrackCapacity;  // 60  src: GUESS (low)
     unsigned char _pad_62[0x2];
-    short unk64;  // 64
+    short intTrackOffset;  // 64  src: GUESS (low)
     unsigned char _pad_66[0x2];
-    int unk68;  // 68
+    int intTrackWeight;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140b289d0_v21) == 0x70, "Struct_140b289d0_v21 layout");
@@ -149,24 +149,24 @@ struct Tmp {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b289d0(char* mod /* name src: FO4_PDB */, char** inOut /* name src: FO4_PDB */) {
     Struct_140b289d0_v3* trackHeader = (Struct_140b289d0_v3*)*inOut;
-    if (trackHeader->unk04 > 4) {
-        char* trackData = (char*)trackHeader + trackHeader->unk54;
-        Struct_140b289d0_v6* unk50 = (Struct_140b289d0_v6*)&trackHeader->unk50;
+    if (trackHeader->trackCount > 4) {
+        char* trackData = (char*)trackHeader + trackHeader->paletteOffset;
+        Struct_140b289d0_v6* unk50 = (Struct_140b289d0_v6*)&trackHeader->paletteTrack;
         char* trackInOut[2];
         trackInOut[1] = trackData;
-        Struct_140b289d0_v7* unk90 = (Struct_140b289d0_v7*)((Struct_140b289d0_mod*)mod)->unk90;
+        Struct_140b289d0_v7* unk90 = (Struct_140b289d0_v7*)((Struct_140b289d0_mod*)mod)->boneIndexArray;
         int unk38 = 0;
         trackInOut[0] = (char*)unk50;
-        int unk00 = unk50->unk00;
+        int unk00 = unk50->capacity;
         bool hasTrack;
         if (unk90) {
-            unk38 = unk90->unk38;
+            unk38 = unk90->boneIndexCount;
             hasTrack = unk00 >= unk38;
         } else {
             hasTrack = true;
         }
         if (unk00 > 0 && hasTrack) {
-            int alignedBytes = (unk00 * unk50->unk06 + 0xF) & 0xFFFFFFF0;
+            int alignedBytes = (unk00 * unk50->elementSize + 0xF) & 0xFFFFFFF0;
             hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             int blockBytes = (alignedBytes + unk00 + 0x7F) & 0xFFFFFF80;
             Struct_140b289d0_v14* current = (Struct_140b289d0_v14*)Value->stack.cur;
@@ -182,7 +182,7 @@ extern "C" void sub_140b289d0(char* mod /* name src: FO4_PDB */, char** inOut /*
             _mm_store_si128((__m128i*)&current->unk30, *(__m128i*)&((Struct_140b289d0_mod*)mod)->unk80);
             hkString_memSet(paletteOut, (char*)(unsigned long long)(unsigned)(-(unk38 != 0)), (char*)(long long)unk00);
             for (int i = 0; i < unk38;) {
-                char* t = ((Struct_140b289d0_unk90*)(((Struct_140b289d0_mod*)mod)->unk90))->unk30;
+                char* t = ((Struct_140b289d0_unk90*)(((Struct_140b289d0_mod*)mod)->boneIndexArray))->boneIndices;
                 short idx = ((short*)t)[i];
                 i++;
                 paletteOut[idx] = 0;
@@ -197,7 +197,7 @@ extern "C" void sub_140b289d0(char* mod /* name src: FO4_PDB */, char** inOut /*
             trackIn[0] = tmp.w;
             trackIn[1] = (short*)current;
             hkbGeneratorOutputUtils_overlayPaletteTrack(trackIn, trackInOut);
-            ((Struct_140b289d0_trackInOut*)trackInOut[0])->unk08 = 0x3F800000;
+            ((Struct_140b289d0_trackInOut*)trackInOut[0])->weight = 0x3F800000;
             hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             int size = (blockBytes + 0xF) & 0xFFFFFFF0;
             if (blockBytes > memoryRouter->stack.slabSize || (char*)current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == (char*)current)
@@ -207,8 +207,8 @@ extern "C" void sub_140b289d0(char* mod /* name src: FO4_PDB */, char** inOut /*
         }
     }
     Struct_140b289d0_v21* reloadedHeader = (Struct_140b289d0_v21*)*inOut;
-    if (reloadedHeader->unk04 > 5 && reloadedHeader->unk60 > 0) {
-        *(int*)((char*)reloadedHeader + reloadedHeader->unk64) = ((Struct_140b289d0_mod*)mod)->unk80;
-        reloadedHeader->unk68 = 0x3F800000;
+    if (reloadedHeader->trackCount > 5 && reloadedHeader->intTrackCapacity > 0) {
+        *(int*)((char*)reloadedHeader + reloadedHeader->intTrackOffset) = ((Struct_140b289d0_mod*)mod)->unk80;
+        reloadedHeader->intTrackWeight = 0x3F800000;
     }
 }

@@ -32,7 +32,7 @@ namespace {
 // Struct_1404bc570_tr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404bc570_tr_2 {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short edgeLinks;  // 06  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404bc570_tr_2) == 0x8, "Struct_1404bc570_tr_2 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1404bc570_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404bc570_ref {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404bc570_ref) == 0x28, "Struct_1404bc570_ref layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_1404bc570_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404bc570_slot {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404bc570_slot) == 0xC, "Struct_1404bc570_slot layout");
 }
@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_1404bc570_data_el) == 0xC, "Struct_1404bc570_data_el
 namespace {
 // Struct_1404bc570_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404bc570_data_el_2 {
-    Struct_1404bc570_slot* unk00;  // 00
+    Struct_1404bc570_slot* door;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1404bc570_data_el_2) == 0x10, "Struct_1404bc570_data_el_2 layout");
@@ -77,7 +77,7 @@ namespace {
 // Struct_1404bc570_tr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404bc570_tr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int triangleFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404bc570_tr) == 0x10, "Struct_1404bc570_tr layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_1404bc570_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404bc570_out {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404bc570_out) == 0xC, "Struct_1404bc570_out layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_1404bc570_f: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404bc570_f {
     unsigned char _pad_0[0x130];
-    unsigned char unk130[0x8];  // 130  src: SHAPE (embedded object: address only)
+    unsigned char parentCell[0x8];  // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404bc570_f) == 0x138, "Struct_1404bc570_f layout");
 }
@@ -104,8 +104,8 @@ namespace {
 // Struct_1404bc570_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404bc570_other {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
+    unsigned char _refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSNavmesh)
+    unsigned int triangleCount;                 // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404bc570_other) == 0x3C, "Struct_1404bc570_other layout");
 }
@@ -120,8 +120,8 @@ namespace {
 // Struct_1404bc570_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404bc570_rec {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned short unk08;               // 08
+    unsigned int navmeshId;                 // 04  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1404bc570_rec) == 0x10, "Struct_1404bc570_rec layout");
@@ -177,7 +177,7 @@ static __forceinline void Err(char* nav, char* out, unsigned short x, unsigned s
         Functor f;
         f.vt = vtbl_1417e16e8;
         f.arr = out;
-        unsigned i = BSTArrayBase_AddUninitialized((unsigned*)(out + 0x10), &f, ((Struct_1404bc570_out*)out)->unk08, 0x10);
+        unsigned i = BSTArrayBase_AddUninitialized((unsigned*)(out + 0x10), &f, ((Struct_1404bc570_out*)out)->z, 0x10);
         f.vt = vtbl_1417e1408;
         if (i != 0xffffffffu)
             memcpy(*(char**)out + (unsigned long long)i * 0x10, &r, 0x10);
@@ -232,11 +232,11 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
         if (!ok)
             continue;
         unsigned bit = 1;
-        unsigned short* ep = &((Struct_1404bc570_tr_2*)tr)->unk06;
+        unsigned short* ep = &((Struct_1404bc570_tr_2*)tr)->edgeLinks;
         for (int e = 0; e < 3; ++e, ++ep) {
-            unsigned fl = tr->unk0C;
+            unsigned fl = tr->triangleFlags;
             if (!(fl & bit) && *ep != 0xffff && *ep >= self->triangles.size) {
-                tr->unk0C = ~bit & fl;
+                tr->triangleFlags = ~bit & fl;
                 *ep = 0xffff;
                 bad = true;
                 Err((char*)self, (char*)errors, t, 0xffff, 1, 1);
@@ -245,7 +245,7 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
         }
         alignas(16) char out[0x10];
         BSNavmesh_GetNormal((char*)&self->__vftable_BSNavmesh_, out, t);
-        if (!(*(float*)&((Struct_1404bc570_out*)out)->unk08 >= 0.0f)) {
+        if (!(*(float*)&((Struct_1404bc570_out*)out)->z >= 0.0f)) {
             NavMesh_FlipTriangle(&self->__vftable_BSNavmesh_, t);
             bad = true;
             Err((char*)self, (char*)errors, t, 0xffff, 1, 3);
@@ -279,31 +279,31 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
                         rec = (Struct_1404bc570_rec*)((Struct_1404bc570_data_el*)self->extraEdgeInfo.data)[(unsigned long long)ed].unk00;
                 }
             }
-            if (!rec->unk04 || !LookupForm(rec->unk04)) {
+            if (!rec->navmeshId || !LookupForm(rec->navmeshId)) {
                 BSNavmesh_DeleteExtraEdgeInfo(bs, *ep);
                 bad = true;
                 Err((char*)self, (char*)errors, t, 0xffff, 1, 2);
                 continue;
             }
-            if (rec->unk08 == 0xffff) {
+            if (rec->triangleIndex == 0xffff) {
                 BSNavmesh_DeleteExtraEdgeInfo(bs, *ep);
                 bad = true;
                 Err((char*)self, (char*)errors, t, 0xffff, 1, 2);
                 continue;
             }
             Struct_1404bc570_other* other = 0;  // NiPointer<BSNavmesh>
-            BSNavmeshInfo* nm = (BSNavmeshInfo*)LookupForm(rec->unk04);
+            BSNavmeshInfo* nm = (BSNavmeshInfo*)LookupForm(rec->navmeshId);
             if (!nm || !BSNavmeshInfo_GetNavMesh((char*)nm, (char**)&other)) {
                 BSNavmesh_DeleteExtraEdgeInfo(bs, *ep);
                 bad = true;
                 Err((char*)self, (char*)errors, t, 0xffff, 1, 2);
-            } else if (rec->unk08 >= other->unk38) {
+            } else if (rec->triangleIndex >= other->triangleCount) {
                 BSNavmesh_DeleteExtraEdgeInfo(bs, *ep);
                 bad = true;
                 Err((char*)self, (char*)errors, t, 0xffff, 1, 2);
             } else {
                 TESForm* f = TESForm_GetFormByNumericID(nm->unk00);
-                char* key = f ? (char*)((Struct_1404bc570_f*)f)->unk130 : 0;
+                char* key = f ? (char*)((Struct_1404bc570_f*)f)->parentCell : 0;
                 if (f && Pathing_GetCell(Pathing_pInstance, key)) {
                     char* wa = WorldOf(Pathing_GetCell(Pathing_pInstance, &self->parentCell));
                     char* wb = WorldOf(Pathing_GetCell(Pathing_pInstance, key));
@@ -314,7 +314,7 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
                     }
                 }
             }
-            if (other && _InterlockedExchangeAdd((volatile long*)&other->unk08, -1) == 1)
+            if (other && _InterlockedExchangeAdd((volatile long*)&other->_refCount, -1) == 1)
                 ((PolymorphicObject*)((char*)other))->DeletingDtor(1);
         }
     }
@@ -337,18 +337,18 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
     // doubled internal edges
     for (unsigned short t = 0; t < self->triangles.size; ++t) {
         Struct_1404bc570_tr* tr = (Struct_1404bc570_tr*)Tri((char*)self, t);
-        unsigned short* ed = &((Struct_1404bc570_tr_2*)tr)->unk06;
-        unsigned fl = tr->unk0C;
+        unsigned short* ed = &((Struct_1404bc570_tr_2*)tr)->edgeLinks;
+        unsigned fl = tr->triangleFlags;
         if (ed[0] == ed[1] && ed[0] != 0xffff && !((fl ^ (fl >> 1)) & 1)) {
             bad = true;
             Err((char*)self, (char*)errors, t, 0xffff, 4, 2);
         }
-        fl = tr->unk0C;
+        fl = tr->triangleFlags;
         if (ed[0] == ed[2] && ed[0] != 0xffff && !((fl ^ (fl >> 2)) & 1)) {
             bad = true;
             Err((char*)self, (char*)errors, t, 0xffff, 4, 2);
         }
-        fl = tr->unk0C;
+        fl = tr->triangleFlags;
         if (ed[1] == ed[2] && ed[1] != 0xffff && !(((fl >> 1) ^ (fl >> 2)) & 1)) {
             bad = true;
             Err((char*)self, (char*)errors, t, 0xffff, 4, 2);
@@ -389,17 +389,17 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
     for (unsigned a = 0; a < self->triangles.size; ++a) {
         Struct_1404bc570_tr* ta = (Struct_1404bc570_tr*)Tri((char*)self, a);
         unsigned bit = 1;
-        unsigned short* lp = &((Struct_1404bc570_tr_2*)ta)->unk06;
+        unsigned short* lp = &((Struct_1404bc570_tr_2*)ta)->edgeLinks;
         for (unsigned e = 0; e < 3; ++e, bit = _rotl(bit, 1), ++lp) {
-            if (ta->unk0C & bit)
+            if (ta->triangleFlags & bit)
                 continue;
             unsigned short n = *lp;
             if (n == 0xffff)
                 continue;
             Struct_1404bc570_tr* tb = (Struct_1404bc570_tr*)Tri((char*)self, n);
-            unsigned fb = tb->unk0C;
+            unsigned fb = tb->triangleFlags;
             int k = 0;
-            unsigned short* bp = &((Struct_1404bc570_tr_2*)tb)->unk06;
+            unsigned short* bp = &((Struct_1404bc570_tr_2*)tb)->edgeLinks;
             for (;;) {
                 if (!((fb >> k) & 1) && *bp != 0xffff && *bp == (unsigned short)a)
                     break;
@@ -429,7 +429,7 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
         for (unsigned long long n = self->coverArray.size; n; --n, ++cp) {
             char* t = tris + (unsigned long long)*cp * 0x10;
             if (t) {
-                if (!(((Struct_1404bc570_tr*)t)->unk0C & 0xfbe0000))
+                if (!(((Struct_1404bc570_tr*)t)->triangleFlags & 0xfbe0000))
                     bad = true;
             } else {
                 bad = true;
@@ -438,7 +438,7 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
     }
     // door references
     for (unsigned short d = 0; d < self->doorPortals.size;) {
-        PathingDoor* door = (PathingDoor*)((Struct_1404bc570_data_el_2*)self->doorPortals.data)[(unsigned long long)d].unk00;
+        PathingDoor* door = (PathingDoor*)((Struct_1404bc570_data_el_2*)self->doorPortals.data)[(unsigned long long)d].door;
         if (door)
             _InterlockedIncrement((volatile long*)&door->_refCount);
         unsigned htmp;
@@ -450,8 +450,8 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
             unsigned idx = d;
             unsigned left = self->doorPortals.size - idx - 1;
             unsigned n = (left < 1) ? left : 1;
-            Struct_1404bc570_slot* slot = ((Struct_1404bc570_data_el_2*)self->doorPortals.data)[(unsigned long long)idx].unk00;
-            if (slot && _InterlockedExchangeAdd((volatile long*)&slot->unk08, -1) == 1)
+            Struct_1404bc570_slot* slot = ((Struct_1404bc570_data_el_2*)self->doorPortals.data)[(unsigned long long)idx].door;
+            if (slot && _InterlockedExchangeAdd((volatile long*)&slot->refCount, -1) == 1)
                 ((PolymorphicObject*)((char*)slot))->DeletingDtor(1);
             BSTArrayBase_MoveItems(&self->doorPortals.size, (char*)self->doorPortals.data, idx, self->doorPortals.size - n, n, 0x10);
             --self->doorPortals.size;
@@ -459,7 +459,7 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
             bad = true;
         }
         if (ref) {
-            NiRefObject* s = (NiRefObject*)&ref->unk20;
+            NiRefObject* s = (NiRefObject*)&ref->handleRef;
             if (((_InterlockedExchangeAdd((volatile long*)&s->_refCount, -1) - 1) & 0x3FF) == 0)
                 s->DeleteThis();
         }

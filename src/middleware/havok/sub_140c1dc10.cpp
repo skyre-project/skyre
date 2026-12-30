@@ -34,8 +34,8 @@ namespace {
 // Struct_140c1dc10_a4_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c1dc10_a4_3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
+    unsigned char jacobians[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char accumulatorOffsets[0x4];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c1dc10_a4_3) == 0x18, "Struct_140c1dc10_a4_3 layout");
 }
@@ -44,10 +44,10 @@ namespace {
 // Struct_140c1dc10_a4_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c1dc10_a4_2 {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short linkCount;  // 02  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     float tau;                        // 08  src: GUESS (low)
-    float unk0C;                        // 0C
+    float damping;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c1dc10_a4_2) == 0x10, "Struct_140c1dc10_a4_2 layout");
 }
@@ -56,11 +56,11 @@ namespace {
 // Struct_140c1dc10_A: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c1dc10_A {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char linearVelocity[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocity[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char invMasses[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sumLinearVelocity[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sumAngularVelocity[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c1dc10_A) == 0x58, "Struct_140c1dc10_A layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140c1dc10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c1dc10_a1 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float biasFactor;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c1dc10_a1) == 0x44, "Struct_140c1dc10_a1 layout");
 }
@@ -96,11 +96,11 @@ __forceinline float sum3(__m128 v) {
 }  // namespace
 
 extern "C" void sub_140c1dc10(Struct_140c1dc10_a1* info /* src: GUESS (medium) */, void* step, char* bodies /* src: GUESS (medium) */, Struct_140c1dc10_a4_2* element /* src: GUESS (medium) */, float* results) {
-    unsigned n = element->unk02;
-    __m128* jac = (__m128*)((Struct_140c1dc10_a4_3*)element)->unk10;
-    float* tri = (float*)&((Struct_140c1dc10_unk10_el*)(((Struct_140c1dc10_a4_3*)element)->unk10))[(unsigned long long)n];
-    float* temp = (float*)&((Struct_140c1dc10_unk10_el_2*)(((Struct_140c1dc10_a4_3*)element)->unk10))[(unsigned long long)n];
-    unsigned* offs = (unsigned*)&((Struct_140c1dc10_unk14_el*)(((Struct_140c1dc10_a4_3*)element)->unk14))[(unsigned long long)n];
+    unsigned n = element->linkCount;
+    __m128* jac = (__m128*)((Struct_140c1dc10_a4_3*)element)->jacobians;
+    float* tri = (float*)&((Struct_140c1dc10_unk10_el*)(((Struct_140c1dc10_a4_3*)element)->jacobians))[(unsigned long long)n];
+    float* temp = (float*)&((Struct_140c1dc10_unk10_el_2*)(((Struct_140c1dc10_a4_3*)element)->jacobians))[(unsigned long long)n];
+    unsigned* offs = (unsigned*)&((Struct_140c1dc10_unk14_el*)(((Struct_140c1dc10_a4_3*)element)->accumulatorOffsets))[(unsigned long long)n];
     temp[0] = 0.0f;
     if ((int)n > 0) {
         for (long long i = 0; i < (int)n; ++i) {
@@ -108,22 +108,22 @@ extern "C" void sub_140c1dc10(Struct_140c1dc10_a1* info /* src: GUESS (medium) *
             Struct_140c1dc10_A* B = (Struct_140c1dc10_A*)(bodies + offs[i + 1]);
             float tau = element->tau;
             __m128* J = jac + 3 * i;
-            __m128 A50 = *(__m128*)A->unk50;
-            __m128 B50 = *(__m128*)B->unk50;
-            __m128 A40 = *(__m128*)A->unk40;
-            __m128 angA = _mm_mul_ps(_mm_sub_ps(*(__m128*)A->unk20, A50), J[1]);
-            __m128 angB = _mm_mul_ps(_mm_sub_ps(*(__m128*)B->unk20, B50), J[2]);
+            __m128 A50 = *(__m128*)A->sumAngularVelocity;
+            __m128 B50 = *(__m128*)B->sumAngularVelocity;
+            __m128 A40 = *(__m128*)A->sumLinearVelocity;
+            __m128 angA = _mm_mul_ps(_mm_sub_ps(*(__m128*)A->angularVelocity, A50), J[1]);
+            __m128 angB = _mm_mul_ps(_mm_sub_ps(*(__m128*)B->angularVelocity, B50), J[2]);
             __m128 bias = _mm_add_ps(_mm_mul_ps(B50, J[2]), _mm_mul_ps(A50, J[1]));
-            __m128 linB = _mm_sub_ps(*(__m128*)B->unk10, *(__m128*)B->unk40);
+            __m128 linB = _mm_sub_ps(*(__m128*)B->linearVelocity, *(__m128*)B->sumLinearVelocity);
             __m128 vel = _mm_add_ps(angA, angB);
-            __m128 lin = _mm_sub_ps(_mm_sub_ps(*(__m128*)A->unk10, A40), linB);
-            float k = tau * info->unk40;
-            bias = _mm_add_ps(bias, _mm_mul_ps(_mm_sub_ps(A40, *(__m128*)B->unk40), J[0]));
+            __m128 lin = _mm_sub_ps(_mm_sub_ps(*(__m128*)A->linearVelocity, A40), linB);
+            float k = tau * info->biasFactor;
+            bias = _mm_add_ps(bias, _mm_mul_ps(_mm_sub_ps(A40, *(__m128*)B->sumLinearVelocity), J[0]));
             vel = _mm_add_ps(vel, _mm_mul_ps(lin, J[0]));
             float rhs = tau * ((float*)J)[3];
             bias = _mm_mul_ps(bias, _mm_set1_ps(k));
             float prev = temp[i] * tri[3 * i];
-            vel = _mm_add_ps(_mm_mul_ps(vel, _mm_set1_ps(element->unk0C)), bias);
+            vel = _mm_add_ps(_mm_mul_ps(vel, _mm_set1_ps(element->damping)), bias);
             float err = rhs - sum3(vel);
             temp[i + 1] = (err - prev) / tri[3 * i + 1];
         }
@@ -136,17 +136,17 @@ extern "C" void sub_140c1dc10(Struct_140c1dc10_a1* info /* src: GUESS (medium) *
         lambda = temp[k + 1] - carry;
         __m128* J = jac + 3 * k;
         __m128 l4 = _mm_set1_ps(lambda);
-        __m128 ia = _mm_mul_ps(*(__m128*)A->unk30, l4);
-        __m128 ib = _mm_mul_ps(*(__m128*)B->unk30, l4);
+        __m128 ia = _mm_mul_ps(*(__m128*)A->invMasses, l4);
+        __m128 ib = _mm_mul_ps(*(__m128*)B->invMasses, l4);
         __m128 la = _mm_mul_ps(_mm_shuffle_ps(ia, ia, 0xff), J[0]);
         __m128 lb = _mm_mul_ps(_mm_shuffle_ps(ib, ib, 0xff), J[0]);
-        *(__m128*)A->unk10 = _mm_add_ps(la, *(__m128*)A->unk10);
-        *(__m128*)B->unk10 = _mm_sub_ps(*(__m128*)B->unk10, lb);
+        *(__m128*)A->linearVelocity = _mm_add_ps(la, *(__m128*)A->linearVelocity);
+        *(__m128*)B->linearVelocity = _mm_sub_ps(*(__m128*)B->linearVelocity, lb);
         ia = _mm_mul_ps(ia, J[1]);
         ib = _mm_mul_ps(ib, J[2]);
         float total = lambda + results[k];
-        *(__m128*)A->unk20 = _mm_add_ps(ia, *(__m128*)A->unk20);
-        *(__m128*)B->unk20 = _mm_add_ps(ib, *(__m128*)B->unk20);
+        *(__m128*)A->angularVelocity = _mm_add_ps(ia, *(__m128*)A->angularVelocity);
+        *(__m128*)B->angularVelocity = _mm_add_ps(ib, *(__m128*)B->angularVelocity);
         results[k] = total;
     }
 }

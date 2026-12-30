@@ -6,21 +6,21 @@
 namespace {
 // Struct_141318400_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141318400_self {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long textBegin;           // 00  src: GUESS (medium)
+    unsigned long long textEnd;           // 08  src: GUESS (medium)
+    unsigned long long textLimit;           // 10  src: GUESS (low)
+    unsigned long long textLength;           // 18  src: GUESS (low)
+    unsigned char textChars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0xFF];
     unsigned char unk120;  // 120
     unsigned char _pad_121[0x1];
     unsigned char unk122;  // 122
     unsigned char _pad_123[0x5];
-    unsigned long long unk128;          // 128
-    unsigned long long unk130;          // 130
-    unsigned long long unk138;          // 138
-    unsigned long long unk140;          // 140
-    unsigned char unk148;               // 148
+    unsigned long long secondBegin;          // 128  src: GUESS (low)
+    unsigned long long secondEnd;          // 130  src: GUESS (low)
+    unsigned long long secondLimit;          // 138  src: GUESS (low)
+    unsigned long long secondLength;          // 140  src: GUESS (low)
+    unsigned char secondChars;               // 148  src: GUESS (low)
     unsigned char _pad_149[0x3F];
     unsigned long long unk188;          // 188
     unsigned long long unk190;          // 190
@@ -45,12 +45,12 @@ extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 14
 
 extern "C" void* sub_141318400(void* target /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */) {
     Struct_141318400_self* self = (Struct_141318400_self*)target;
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk08 = self->unk00;
+    self->textBegin = 0;
+    self->textEnd = 0;
+    self->textLimit = 0;
+    self->textLength = 0;
+    self->textChars = 0;
+    self->textEnd = self->textBegin;
     if (text) {
         unsigned long long v = bnet_StringLength(text);
         FixedString_Append_18560(target, text, v);
@@ -66,12 +66,12 @@ extern "C" void* sub_141318400(void* target /* src: GUESS (medium) */, void* tex
     }
     self->unk120 = 0;
     self->unk122 = 0;
-    self->unk128 = 0;
-    self->unk130 = 0;
-    self->unk138 = 0;
-    self->unk140 = 0;
-    self->unk148 = 0;
-    self->unk130 = self->unk128;
+    self->secondBegin = 0;
+    self->secondEnd = 0;
+    self->secondLimit = 0;
+    self->secondLength = 0;
+    self->secondChars = 0;
+    self->secondEnd = self->secondBegin;
     self->unk188 = 0;
     self->unk190 = 0;
     self->unk198 = 0;

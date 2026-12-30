@@ -16,7 +16,7 @@ namespace {
 // Struct_1410dbcb0_table: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410dbcb0_table {
     unsigned char _pad_0[0x2764];
-    unsigned char unk2764;  // 2764
+    unsigned char useSimpleToi;  // 2764  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_1410dbcb0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dbcb0_a2 {
     unsigned char _pad_0[0x3020];
-    unsigned char unk3020[0x30];        // 3020  src: SHAPE (embedded object: address only)
+    unsigned char contactNormal[0x30];        // 3020  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk3050[0x10];        // 3050  src: SHAPE (embedded object: address only)
     unsigned char unk3060[0x8];         // 3060  src: SHAPE (embedded object: address only)
 };
@@ -35,7 +35,7 @@ namespace {
 // Struct_1410dbcb0_c0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dbcb0_c0 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dbcb0_c0) == 0x21, "Struct_1410dbcb0_c0 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1410dbcb0_c1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dbcb0_c1 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dbcb0_c1) == 0x21, "Struct_1410dbcb0_c1 layout");
 }
@@ -52,10 +52,10 @@ static_assert(sizeof(Struct_1410dbcb0_c1) == 0x21, "Struct_1410dbcb0_c1 layout")
 namespace {
 // Struct_1410dbcb0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dbcb0_cur {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dbcb0_cur) == 0x18, "Struct_1410dbcb0_cur layout");
 }
@@ -63,10 +63,10 @@ static_assert(sizeof(Struct_1410dbcb0_cur) == 0x18, "Struct_1410dbcb0_cur layout
 namespace {
 // Struct_1410dbcb0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dbcb0_cur2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dbcb0_cur2) == 0x18, "Struct_1410dbcb0_cur2 layout");
 }
@@ -87,28 +87,28 @@ static_assert(sizeof(Struct_1410dbcb0_a3) == 0x28, "Struct_1410dbcb0_a3 layout")
 namespace {
 // Struct_1410dbcb0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410dbcb0_dst {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned char unk08;                // 08
+    unsigned int time;                 // 00  src: GUESS (medium)
+    unsigned int separatingVelocity;                 // 04  src: GUESS (medium)
+    unsigned char useSimpleToi;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* entityA;                        // 10  src: GUESS (medium)
+    void* entityB;                        // 18  src: GUESS (medium)
     unsigned long long contactHandler;           // 20  src: GUESS (medium)
     float unk28;                        // 28
     unsigned char _pad_2C[0xC];
     float unk38;  // 38
     unsigned char _pad_3C[0xC];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
+    unsigned int firstUserData;                 // 48  src: GUESS (medium)
+    unsigned int secondUserData;                 // 4C  src: GUESS (medium)
+    unsigned int thirdUserData;                 // 50  src: GUESS (medium)
     unsigned int unk54;                 // 54
     unsigned int unk58;                 // 58
     unsigned int unk5C;                 // 5C
     unsigned int unk60;                 // 60
     unsigned char _pad_64[0xC];
-    float unk70;  // 70
+    float contactPosition;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0xC];
-    float unk80;  // 80
+    float contactNormal;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1410dbcb0_dst) == 0x88, "Struct_1410dbcb0_dst layout");
@@ -118,9 +118,9 @@ namespace {
 // Struct_1410dbcb0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410dbcb0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dbcb0_tls) == 0x20, "Struct_1410dbcb0_tls layout");
 }
@@ -129,9 +129,9 @@ namespace {
 // Struct_1410dbcb0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410dbcb0_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dbcb0_tls2) == 0x20, "Struct_1410dbcb0_tls2 layout");
 }
@@ -209,12 +209,12 @@ static_assert(offsetof(ToiEvent, f80) == 0x80, "ToiEvent layout");
 
 extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (medium) */, hkpProcessCollisionOutput* collisionOut /* src: GUESS (medium) */, HavokNarrowPhaseJob* narrowJob /* src: GUESS (medium) */, LPCRITICAL_SECTION critSection /* src: GUESS (medium) */) {
     Struct_1410dbcb0_tls* tls = (Struct_1410dbcb0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410dbcb0_cur* cur = (Struct_1410dbcb0_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = "TtAgentJob.addToi";
+    Struct_1410dbcb0_cur* cur = (Struct_1410dbcb0_cur*)tls->writeCursor;
+    if ((uint64_t)cur < tls->bufferEnd) {
+        cur->timerName = "TtAgentJob.addToi";
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->writeCursor = (uint64_t)&cur->nextRecord;
     }
 
     EnterCriticalSection(critSection);
@@ -256,39 +256,39 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     LeaveCriticalSection(critSection);
 
     Struct_1410dbcb0_tls2* tls2 = (Struct_1410dbcb0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410dbcb0_cur2* cur2 = (Struct_1410dbcb0_cur2*)tls2->unk08;
-    if ((uint64_t)cur2 < tls2->unk18) {
-        cur2->unk00 = str_Et;
+    Struct_1410dbcb0_cur2* cur2 = (Struct_1410dbcb0_cur2*)tls2->writeCursor;
+    if ((uint64_t)cur2 < tls2->bufferEnd) {
+        cur2->timerName = str_Et;
         uint64_t tsc2 = __rdtsc();
-        cur2->unk08 = tsc2;
-        tls2->unk08 = (uint64_t)&cur2->unk10;
+        cur2->timestamp = tsc2;
+        tls2->writeCursor = (uint64_t)&cur2->nextRecord;
     }
 
     Struct_1410dbcb0_dst* dst = (Struct_1410dbcb0_dst*)(arr + idx);
-    dst->unk00 = *(uint32_t*)&collisionOut->toi.time;
+    dst->time = *(uint32_t*)&collisionOut->toi.time;
 
     hkpWorld* world = (hkpWorld*)(void*)sim->world;
     intptr_t motionType = (intptr_t)((int8_t)narrowJob->unk10) << 6;
     char* table = (char*)world->collisionDispatcher;
-    dst->unk08 = *(uint8_t*)&((Struct_1410dbcb0_table*)((char*)table + motionType))->unk2764;
+    dst->useSimpleToi = *(uint8_t*)&((Struct_1410dbcb0_table*)((char*)table + motionType))->useSimpleToi;
 
-    dst->unk04 = *(uint32_t*)&collisionOut->toi.seperatingVelocity;
-    _mm_store_ps(&dst->unk70, _mm_load_ps((const float*)&collisionOut->toi));
-    _mm_store_ps(&dst->unk80, _mm_load_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->unk3020));
+    dst->separatingVelocity = *(uint32_t*)&collisionOut->toi.seperatingVelocity;
+    _mm_store_ps(&dst->contactPosition, _mm_load_ps((const float*)&collisionOut->toi));
+    _mm_store_ps(&dst->contactNormal, _mm_load_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->contactNormal));
 
     Struct_1410dbcb0_c0* c0 = (Struct_1410dbcb0_c0*)narrowJob->bodyA;
-    dst->unk10 = (char*)c0 + (int8_t)c0->unk20;
+    dst->entityA = (char*)c0 + (int8_t)c0->ownerOffset;
 
     Struct_1410dbcb0_c1* c1 = (Struct_1410dbcb0_c1*)narrowJob->unk20;
-    dst->unk18 = (char*)c1 + (int8_t)c1->unk20;
+    dst->entityB = (char*)c1 + (int8_t)c1->ownerOffset;
 
     _mm_storeu_ps(&dst->unk28, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->unk3050));
     _mm_storeu_ps(&dst->unk38, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->unk3060));
 
     dst->contactHandler = (unsigned long long)narrowJob->contactHandler;
-    dst->unk48 = collisionOut->toi.properties.extendedUserDatas[0];
-    dst->unk4C = collisionOut->toi.properties.extendedUserDatas[1];
-    dst->unk50 = collisionOut->toi.properties.extendedUserDatas[2];
+    dst->firstUserData = collisionOut->toi.properties.extendedUserDatas[0];
+    dst->secondUserData = collisionOut->toi.properties.extendedUserDatas[1];
+    dst->thirdUserData = collisionOut->toi.properties.extendedUserDatas[2];
     dst->unk54 = collisionOut->toi.properties.extendedUserDatas[3];
     dst->unk58 = collisionOut->toi.properties.extendedUserDatas[4];
     dst->unk5C = collisionOut->toi.properties.extendedUserDatas[5];

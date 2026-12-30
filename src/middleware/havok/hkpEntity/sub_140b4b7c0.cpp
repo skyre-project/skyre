@@ -5,7 +5,7 @@
 namespace {
 // Struct_140b4b7c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4b7c0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xCA];
     short unkD2;                        // D2
     unsigned int unkD4;                 // D4
@@ -35,7 +35,7 @@ struct Struct_140b4b7c0_self {
     long long unk140;                   // 140
     unsigned int unk148;                // 148
     unsigned char _pad_14C[0x4];
-    void* unk150;  // 150
+    void* motion;  // 150  src: GUESS (medium)
     unsigned char _pad_158[0x120];
     long long unk278;  // 278
     unsigned char _pad_280[0x10];
@@ -59,7 +59,7 @@ extern "C" void hkpMotion_ctor_4f2f0(void*);  // 140b4f2f0
 
 extern "C" char* sub_140b4b7c0(Struct_140b4b7c0_self* self, hkpShape* shape /* src: GUESS (medium) */) {
     hkpWorldObject_ctor_5db20(self, shape, 1);
-    self->unk00 = vtbl_1419eb6f8;
+    self->vtbl = vtbl_1419eb6f8;
     volatile float z = 0.0f;
     int bits = *(volatile int*)&z;
     self->unkD2 = bits >> 16;
@@ -75,8 +75,8 @@ extern "C" char* sub_140b4b7c0(Struct_140b4b7c0_self* self, hkpShape* shape /* s
     self->unk12C = 0x80000000;
     self->unk140 = 0;
     self->unk148 = 0x1030000;
-    hkpMotion_ctor_4f2f0(&self->unk150);
-    self->unk150 = vtbl_1419eb610;
+    hkpMotion_ctor_4f2f0(&self->motion);
+    self->motion = vtbl_1419eb610;
     self->unk278 = 0;
     self->unk290 = 0;
     self->unk298 = 0x80000000;

@@ -6,7 +6,7 @@ namespace {
 // Struct_1412205b0_newBuckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412205b0_newBuckets {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412205b0_newBuckets) == 0x18, "Struct_1412205b0_newBuckets layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1412205b0_oldBuckets: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412205b0_oldBuckets {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long mappedName;                    // 08  src: GUESS (medium)
     long long retval;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412205b0_oldBuckets) == 0x18, "Struct_1412205b0_oldBuckets layout");
@@ -25,7 +25,7 @@ namespace {
 // Struct_1412205b0_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412205b0_it {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412205b0_it) == 0x18, "Struct_1412205b0_it layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1412205b0_probe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412205b0_probe {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412205b0_probe) == 0x18, "Struct_1412205b0_probe layout");
 }
@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_1412205b0_probe) == 0x18, "Struct_1412205b0_probe la
 namespace {
 // Struct_1412205b0_freeSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412205b0_freeSlot {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long mappedName;                    // 08  src: GUESS (medium)
     void* retval;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412205b0_freeSlot) == 0x18, "Struct_1412205b0_freeSlot layout");
@@ -61,9 +61,9 @@ static_assert(sizeof(Struct_1412205b0_freeSlot) == 0x18, "Struct_1412205b0_freeS
 namespace {
 // Struct_1412205b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412205b0_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long key;                    // 00  src: GUESS (medium)
+    long long mappedName;                    // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412205b0_node) == 0x18, "Struct_1412205b0_node layout");
 }
@@ -84,7 +84,7 @@ extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) *
     self->unk0C = retval;
     if ((unsigned)retval) {
         unsigned count = retval;  // src: GUESS (medium)
-        char* cursor = (char*)&newBuckets->unk10;  // src: GUESS (medium)
+        char* cursor = (char*)&newBuckets->next;  // src: GUESS (medium)
         do {
             *(long long*)cursor = 0;
             cursor += 0x18;
@@ -100,7 +100,7 @@ extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) *
                 if (buckets) {
                     int mask = self->unk04 - 1;  // src: GUESS (medium)
                     Struct_1412205b0_node* node = (Struct_1412205b0_node*)(buckets + 0x18LL * ((unsigned)hash & (unsigned)mask));  // src: GUESS (medium)
-                    if (node->unk10) {
+                    if (node->next) {
                         unsigned freeCount = self->unk08;  // src: GUESS (low)
                         Struct_1412205b0_freeSlot* freeSlot = 0;  // src: GUESS (low)
                         if (freeCount) {
@@ -110,7 +110,7 @@ extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) *
                                 idx = (unsigned)mask & (idx - 1);
                                 self->unk0C = idx;
                                 probe = (Struct_1412205b0_probe*)(buckets + 0x18LL * idx);
-                                if (probe->unk10)
+                                if (probe->next)
                                     probe = (Struct_1412205b0_probe*)freeSlot;
                                 freeSlot = (Struct_1412205b0_freeSlot*)probe;
                             } while (!probe);
@@ -121,42 +121,42 @@ extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) *
                         Struct_1412205b0_prev* prev = (Struct_1412205b0_prev*)(buckets + 0x18LL * ((unsigned)hash2 & (unsigned)(self->unk04 - 1)));  // src: GUESS (medium)
                         if ((char*)node == (char*)prev) {
                             if (freeSlot) {
-                                freeSlot->unk00 = *(long long*)oldBuckets;
-                                freeSlot->unk08 = oldBuckets->unk08;
+                                freeSlot->key = *(long long*)oldBuckets;
+                                freeSlot->mappedName = oldBuckets->mappedName;
                                 *(long long*)&freeSlot->retval = oldBuckets->retval;
-                                retval = node->unk10;
+                                retval = node->next;
                                 *(long long*)&freeSlot->retval = retval;
-                                node->unk10 = (long long)freeSlot;
+                                node->next = (long long)freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                retval = node->unk10;
-                                node->unk10 = 0;
+                                retval = node->next;
+                                node->next = 0;
                             }
                         } else {
-                            for (Struct_1412205b0_it* it = (Struct_1412205b0_it*)prev->freeSlot; (char*)it != (char*)node; it = (Struct_1412205b0_it*)it->unk10)  // src: GUESS (medium)
+                            for (Struct_1412205b0_it* it = (Struct_1412205b0_it*)prev->freeSlot; (char*)it != (char*)node; it = (Struct_1412205b0_it*)it->next)  // src: GUESS (medium)
                                 prev = (Struct_1412205b0_prev*)it;
                             if (freeSlot) {
-                                freeSlot->unk00 = node->unk00;
-                                freeSlot->unk08 = node->unk08;
-                                *(long long*)&freeSlot->retval = node->unk10;
+                                freeSlot->key = node->key;
+                                freeSlot->mappedName = node->mappedName;
+                                *(long long*)&freeSlot->retval = node->next;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
                             prev->freeSlot = (char*)freeSlot;
-                            node->unk00 = *(long long*)oldBuckets;
-                            node->unk08 = oldBuckets->unk08;
-                            node->unk10 = oldBuckets->retval;
+                            node->key = *(long long*)oldBuckets;
+                            node->mappedName = oldBuckets->mappedName;
+                            node->next = oldBuckets->retval;
                             retval = self->unk10;
-                            node->unk10 = retval;
+                            node->next = retval;
                         }
                     } else {
-                        node->unk00 = *(long long*)oldBuckets;
-                        node->unk08 = oldBuckets->unk08;
-                        node->unk10 = oldBuckets->retval;
+                        node->key = *(long long*)oldBuckets;
+                        node->mappedName = oldBuckets->mappedName;
+                        node->next = oldBuckets->retval;
                         retval = self->unk10;
-                        node->unk10 = retval;
+                        node->next = retval;
                         --self->unk08;
                     }
                 }

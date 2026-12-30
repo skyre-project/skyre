@@ -9,7 +9,7 @@ namespace {
 // Struct_140891550_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140891550_candidate {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140891550_candidate) == 0x30, "Struct_140891550_candidate layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140891550_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140891550_homeBucket {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140891550_homeBucket) == 0x30, "Struct_140891550_homeBucket layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140891550_scan: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140891550_scan {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140891550_scan) == 0x30, "Struct_140891550_scan layout");
 }
@@ -48,7 +48,7 @@ struct Struct_140891550_bucket {
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
-    Struct_140891550_bucket* unk28;  // 28
+    Struct_140891550_bucket* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140891550_bucket) == 0x30, "Struct_140891550_bucket layout");
 }
@@ -94,7 +94,7 @@ reload:
     int mask = map->capacity - 1;  // src: GUESS (medium)
     unsigned long long bucketIndex = (unsigned)hash & (unsigned)mask;  // src: GUESS (medium)
     Struct_140891550_bucket* bucket = (Struct_140891550_bucket*)(buckets + 0x30 * bucketIndex);  // src: GUESS (medium)
-    if (bucket->unk28) {
+    if (bucket->next) {
         Struct_140891550_bucket* node = bucket;  // src: GUESS (medium)
         do {
             if (node->keyVal == keyVal) {
@@ -105,7 +105,7 @@ reload:
                 node->unk20 = value->unk18;
                 return 1;
             }
-            node = node->unk28;
+            node = node->next;
         } while ((char*)node != (char*)map->sentinel);
         int freeCount = map->free;  // src: GUESS (medium)
         Struct_140891550_bucket* freeSlot = 0;  // src: GUESS (medium)
@@ -119,7 +119,7 @@ reload:
             freeIdx = (unsigned)mask & (freeIdx - 1);
             map->good = freeIdx;
             candidate = (Struct_140891550_candidate*)(buckets + 0x30ULL * freeIdx);
-            if (candidate->unk28)
+            if (candidate->next)
                 candidate = (Struct_140891550_candidate*)freeSlot;
             freeSlot = (Struct_140891550_bucket*)candidate;
         } while (!candidate);
@@ -128,21 +128,21 @@ reload:
         BSCRC32_CRC_4Bytes((unsigned*)hashBuf, bucket->keyVal);
         Struct_140891550_homeBucket* homeBucket = (Struct_140891550_homeBucket*)(buckets + 0x30ULL * ((unsigned)hashBuf[0] & (unsigned)(map->capacity - 1)));  // src: GUESS (medium)
         if ((char*)bucket == (char*)homeBucket) {
-            char* nextNode = (char*)bucket->unk28;  // src: GUESS (medium)
+            char* nextNode = (char*)bucket->next;  // src: GUESS (medium)
             freeSlot->keyVal = *key;
             freeSlot->unk08 = value->unk00;
             freeSlot->unk10 = value->unk08;
             freeSlot->unk18 = value->unk10;
             freeSlot->unk1C = value->unk14;
             freeSlot->unk20 = value->unk18;
-            *(char**)&freeSlot->unk28 = nextNode;
-            bucket->unk28 = freeSlot;
+            *(char**)&freeSlot->next = nextNode;
+            bucket->next = freeSlot;
         } else {
             Struct_140891550_scan* scan;  // src: GUESS (medium)
-            for (scan = (Struct_140891550_scan*)homeBucket->unk28; (char*)scan != (char*)bucket; scan = (Struct_140891550_scan*)scan->unk28)
+            for (scan = (Struct_140891550_scan*)homeBucket->next; (char*)scan != (char*)bucket; scan = (Struct_140891550_scan*)scan->next)
                 homeBucket = (Struct_140891550_homeBucket*)scan;
             copyNode((char*)freeSlot, (char*)bucket);
-            homeBucket->unk28 = (char*)freeSlot;
+            homeBucket->next = (char*)freeSlot;
             char* prevHead = (char*)map->sentinel;  // src: GUESS (medium)
             bucket->keyVal = *key;
             bucket->unk08 = value->unk00;
@@ -150,7 +150,7 @@ reload:
             bucket->unk18 = value->unk10;
             bucket->unk1C = value->unk14;
             bucket->unk20 = value->unk18;
-            *(char**)&bucket->unk28 = prevHead;
+            *(char**)&bucket->next = prevHead;
         }
     } else {
         char* prevHead = (char*)map->sentinel;  // src: GUESS (medium)
@@ -160,7 +160,7 @@ reload:
         bucket->unk18 = value->unk10;
         bucket->unk1C = value->unk14;
         bucket->unk20 = value->unk18;
-        *(char**)&bucket->unk28 = prevHead;
+        *(char**)&bucket->next = prevHead;
         --*(int*)&map->free;
     }
     return 1;

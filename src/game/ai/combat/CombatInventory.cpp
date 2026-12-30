@@ -121,7 +121,7 @@ struct Struct_1408279c0_x1F8 {
 namespace {
 // Struct_1408283a0_buffer_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1408283a0_buffer_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char itemList[0x20];  // 00  src: GUESS (low)
 };
 }
 
@@ -129,7 +129,7 @@ namespace {
 // Struct_1408283a0_unk08_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408283a0_unk08_el {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* equipmentItem;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -1184,9 +1184,9 @@ namespace {
 // Struct_1408283a0_object: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408283a0_object {
     unsigned char _pad_0[0x130];
-    unsigned long long unk130;  // 130
+    unsigned long long desiredRangedItem;  // 130  src: GUESS (low)
     unsigned char _pad_138[0x28];
-    unsigned long long unk160;  // 160
+    unsigned long long currentRangedItem;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408283a0_object) == 0x168, "Struct_1408283a0_object layout");
 }
@@ -1194,7 +1194,7 @@ namespace {
 // Struct_1408283a0_bucket_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408283a0_bucket_2 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int itemCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408283a0_bucket_2) == 0x1C, "Struct_1408283a0_bucket_2 layout");
 }
@@ -1202,8 +1202,8 @@ namespace {
 // Struct_1408283a0_ref1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408283a0_ref1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char refObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408283a0_ref1) == 0x2C, "Struct_1408283a0_ref1 layout");
 }
@@ -1211,8 +1211,8 @@ namespace {
 // Struct_1408283a0_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408283a0_ref2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char refObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408283a0_ref2) == 0x2C, "Struct_1408283a0_ref2 layout");
 }
@@ -1220,8 +1220,8 @@ namespace {
 // Struct_1408283a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408283a0_a1 {
     unsigned char _pad_0[0x1B0];
-    unsigned char unk1B0[0x4];          // 1B0  src: SHAPE (embedded object: address only)
-    unsigned char unk1B4[0x4];          // 1B4  src: SHAPE (embedded object: address only)
+    unsigned char effectiveDistanceMin[0x4];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatInventory)
+    unsigned char effectiveDistanceMax[0x4];          // 1B4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatInventory)
 };
 static_assert(sizeof(Struct_1408283a0_a1) == 0x1B8, "Struct_1408283a0_a1 layout");
 }
@@ -1229,7 +1229,7 @@ namespace {
 // Struct_1408283a0_bucket: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408283a0_bucket {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long items;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408283a0_bucket) == 0x10, "Struct_1408283a0_bucket layout");
 }
@@ -1237,10 +1237,10 @@ namespace {
 // Struct_1408283a0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408283a0_item {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    float unk18;                        // 18
+    unsigned long long itemForm;           // 10  src: GUESS (low)
+    float score;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
-    unsigned int unk28;  // 28
+    unsigned int slotMask;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1408283a0_item) == 0x30, "Struct_1408283a0_item layout");
@@ -3263,7 +3263,7 @@ void CombatInventory::DetermineEquipment() {
     float max_b = *((float*)object + 0x6B);
     *((float*)object + 0x70) = (refRange > max_b) ? refRange : max_b;
 
-    CombatAIFormulas_CalcEffectiveDistance(refA, refB, ((Struct_1408283a0_a1*)object)->unk1B0, ((Struct_1408283a0_a1*)object)->unk1B4);
+    CombatAIFormulas_CalcEffectiveDistance(refA, refB, ((Struct_1408283a0_a1*)object)->effectiveDistanceMin, ((Struct_1408283a0_a1*)object)->effectiveDistanceMax);
 
     CombatInventoryItem* evalObj = ((CombatInventoryItem * (*)(void* a1, unsigned int a2)) CombatInventory_FindCurrentMaximumRangeItem)(object, 0);  // src: GUESS (low) (evaluated object, may be null)
     float v8_1 = evalObj ? evalObj->GetMaxRange() : 0.0f;
@@ -3298,7 +3298,7 @@ void CombatInventory::DetermineEquipment() {
         }
         *((unsigned int*)object + 0x4A) = 0;
     }
-    ((Struct_1408283a0_object*)object)->unk130 = 0;
+    ((Struct_1408283a0_object*)object)->desiredRangedItem = 0;
     *((float*)object + 0x4E) = fCombatMaximumRange;
     *((float*)object + 0x4F) = fCombatMaximumRange;
     *((unsigned int*)object + 0x50) = 0;
@@ -3321,7 +3321,7 @@ void CombatInventory::DetermineEquipment() {
         }
         *((unsigned int*)object + 0x56) = 0;
     }
-    ((Struct_1408283a0_object*)object)->unk160 = 0;
+    ((Struct_1408283a0_object*)object)->currentRangedItem = 0;
     *((float*)object + 0x5A) = fCombatMaximumRange;
     *((float*)object + 0x5B) = fCombatMaximumRange;
     *((unsigned int*)object + 0x5C) = 0;
@@ -3367,19 +3367,19 @@ void CombatInventory::DetermineEquipment() {
     if (categoryCount) {
         while (true) {
             Struct_1408283a0_bucket* bucket = (Struct_1408283a0_bucket*)&((Struct_1408283a0_buffer_el*)buffer)[g_CombatInventory_DetermineEquipment_data[index]];
-            unsigned int* pCount = &((Struct_1408283a0_bucket_2*)bucket)->unk18;
+            unsigned int* pCount = &((Struct_1408283a0_bucket_2*)bucket)->itemCount;
             if (*pCount) {
                 while (true) {
                     unsigned int idx = --(*pCount);
-                    Struct_1408283a0_item* item = (Struct_1408283a0_item*)((Struct_1408283a0_unk08_el*)bucket->unk08)[idx].unk08;
-                    if ((item->unk28 & ((CombatInventory*)object)->desiredEquipment.slotMask) == 0) {
+                    Struct_1408283a0_item* item = (Struct_1408283a0_item*)((Struct_1408283a0_unk08_el*)bucket->items)[idx].equipmentItem;
+                    if ((item->slotMask & ((CombatInventory*)object)->desiredEquipment.slotMask) == 0) {
                         unsigned int hashTmp;
-                        if (FindInScatter(tbl1, item->unk10, &hashTmp) != 0) {
+                        if (FindInScatter(tbl1, item->itemForm, &hashTmp) != 0) {
                             float itemRange = ((CombatInventoryItem*)item)->GetMaxRange();
                             if (itemRange > 0.0f && *((float*)object + 0x4D) > 0.0f && itemRange < *((float*)object + 0x4F) &&
                                 (itemRange < *((float*)object + 0x50) ||
                                  ((unsigned int (*)(char*))(*(const CombatInventoryItem_vtbl**)((char*)item))->GetCategory)((char*)item) ||
-                                 item->unk18 < fCombatInventoryEquipmentMinScoreMult * *((float*)object + 0x4D))) {
+                                 item->score < fCombatInventoryEquipmentMinScoreMult * *((float*)object + 0x4D))) {
                                 IAllocatorFunctor_1408283a0 f;
                                 PushScrapArray(arr1, item, f);
                             } else if (((CombatInventoryItem*)item)->CheckShouldEquip((char*)(*object))) {
@@ -3398,7 +3398,7 @@ void CombatInventory::DetermineEquipment() {
                                 uint64_t keySlot;
                                 unsigned int hSlot;
                                 int newVal;
-                                DecInScatter(tbl1, item->unk10, &keySlot, &hSlot, &newVal);
+                                DecInScatter(tbl1, item->itemForm, &keySlot, &hSlot, &newVal);
                                 if (!g_CombatInventory_DetermineEquipment_data_2[index])
                                     break;
                             }
@@ -3417,9 +3417,9 @@ void CombatInventory::DetermineEquipment() {
 
     for (unsigned int i = 0; i < arr1.size; ++i) {
         Struct_1408283a0_item* item = (Struct_1408283a0_item*)arr1.data[i];
-        if ((item->unk28 & ((CombatInventory*)object)->desiredEquipment.slotMask) == 0) {
+        if ((item->slotMask & ((CombatInventory*)object)->desiredEquipment.slotMask) == 0) {
             unsigned int hashTmp;
-            if (FindInScatter(tbl1, item->unk10, &hashTmp) != 0 &&
+            if (FindInScatter(tbl1, item->itemForm, &hashTmp) != 0 &&
                 ((CombatInventoryItem*)item)->CheckShouldEquip((char*)(*object))) {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
@@ -3436,16 +3436,16 @@ void CombatInventory::DetermineEquipment() {
                 uint64_t keySlot;
                 unsigned int hSlot;
                 int newVal;
-                DecInScatter(tbl1, item->unk10, &keySlot, &hSlot, &newVal);
+                DecInScatter(tbl1, item->itemForm, &keySlot, &hSlot, &newVal);
             }
         }
     }
 
     for (unsigned int i = 0; i < arr2.size; ++i) {
         Struct_1408283a0_item* item = (Struct_1408283a0_item*)arr2.data[i];
-        if ((item->unk28 & ((CombatInventory*)object)->desiredEquipment.slotMask) == 0) {
+        if ((item->slotMask & ((CombatInventory*)object)->desiredEquipment.slotMask) == 0) {
             unsigned int hashTmp;
-            if (FindInScatter(tbl1, item->unk10, &hashTmp) != 0) {
+            if (FindInScatter(tbl1, item->itemForm, &hashTmp) != 0) {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
                     Struct_140824bb0* lastResourceEntry = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx1, (char*)item, ci.id);
@@ -3458,7 +3458,7 @@ void CombatInventory::DetermineEquipment() {
                 uint64_t keySlot;
                 unsigned int hSlot;
                 int newVal;
-                DecInScatter(tbl1, item->unk10, &keySlot, &hSlot, &newVal);
+                DecInScatter(tbl1, item->itemForm, &keySlot, &hSlot, &newVal);
             }
         }
     }
@@ -3490,19 +3490,19 @@ void CombatInventory::DetermineEquipment() {
     if (scoreCategoryCount) {
         while (true) {
             Struct_1408283a0_bucket* bucket = (Struct_1408283a0_bucket*)&((Struct_1408283a0_buffer_el*)buffer)[g_CombatInventory_DetermineEquipment_data[innerIndex]];
-            unsigned int* pCount = &((Struct_1408283a0_bucket_2*)bucket)->unk18;
+            unsigned int* pCount = &((Struct_1408283a0_bucket_2*)bucket)->itemCount;
             if (*pCount) {
                 while (true) {
                     unsigned int idx = --(*pCount);
-                    Struct_1408283a0_item* item = (Struct_1408283a0_item*)((Struct_1408283a0_unk08_el*)bucket->unk08)[idx].unk08;
-                    if ((item->unk28 & ((CombatInventory*)object)->currentEquipment.slotMask) == 0) {
+                    Struct_1408283a0_item* item = (Struct_1408283a0_item*)((Struct_1408283a0_unk08_el*)bucket->items)[idx].equipmentItem;
+                    if ((item->slotMask & ((CombatInventory*)object)->currentEquipment.slotMask) == 0) {
                         unsigned int hashTmp;
-                        if (FindInScatter(tbl2, item->unk10, &hashTmp) != 0) {
+                        if (FindInScatter(tbl2, item->itemForm, &hashTmp) != 0) {
                             float itemRangeScored = ((CombatInventoryItem*)item)->GetMaxRange();
                             if (itemRangeScored > 0.0f && *((float*)object + 0x59) > 0.0f && itemRangeScored < *((float*)object + 0x5B) &&
                                 (itemRangeScored < *((float*)object + 0x5C) ||
                                  ((unsigned int (*)(char*))(*(const CombatInventoryItem_vtbl**)((char*)item))->GetCategory)((char*)item) ||
-                                 item->unk18 < fCombatInventoryEquipmentMinScoreMult * *((float*)object + 0x59))) {
+                                 item->score < fCombatInventoryEquipmentMinScoreMult * *((float*)object + 0x59))) {
                                 IAllocatorFunctor_1408283a0 f;
                                 PushScrapArray(arr1, item, f);
                             } else if (((CombatInventoryItem*)item)->CheckShouldEquip((char*)(*object))) {
@@ -3521,7 +3521,7 @@ void CombatInventory::DetermineEquipment() {
                                 uint64_t keySlot;
                                 unsigned int hSlot;
                                 int newVal;
-                                DecInScatter(tbl2, item->unk10, &keySlot, &hSlot, &newVal);
+                                DecInScatter(tbl2, item->itemForm, &keySlot, &hSlot, &newVal);
                                 if (!g_CombatInventory_DetermineEquipment_data_2[innerIndex])
                                     break;
                             }
@@ -3540,9 +3540,9 @@ void CombatInventory::DetermineEquipment() {
 
     for (unsigned int i = 0; i < arr1.size; ++i) {
         Struct_1408283a0_item* item = (Struct_1408283a0_item*)arr1.data[i];
-        if ((item->unk28 & ((CombatInventory*)object)->currentEquipment.slotMask) == 0) {
+        if ((item->slotMask & ((CombatInventory*)object)->currentEquipment.slotMask) == 0) {
             unsigned int hashTmp;
-            if (FindInScatter(tbl2, item->unk10, &hashTmp) != 0 &&
+            if (FindInScatter(tbl2, item->itemForm, &hashTmp) != 0 &&
                 ((CombatInventoryItem*)item)->CheckShouldEquip((char*)(*object))) {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
@@ -3559,16 +3559,16 @@ void CombatInventory::DetermineEquipment() {
                 uint64_t keySlot;
                 unsigned int hSlot;
                 int newVal;
-                DecInScatter(tbl2, item->unk10, &keySlot, &hSlot, &newVal);
+                DecInScatter(tbl2, item->itemForm, &keySlot, &hSlot, &newVal);
             }
         }
     }
 
     for (unsigned int i = 0; i < arr2.size; ++i) {
         Struct_1408283a0_item* item = (Struct_1408283a0_item*)arr2.data[i];
-        if ((item->unk28 & ((CombatInventory*)object)->currentEquipment.slotMask) == 0) {
+        if ((item->slotMask & ((CombatInventory*)object)->currentEquipment.slotMask) == 0) {
             unsigned int hashTmp;
-            if (FindInScatter(tbl2, item->unk10, &hashTmp) != 0) {
+            if (FindInScatter(tbl2, item->itemForm, &hashTmp) != 0) {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
                     Struct_140824bb0* lastScoredEntry = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx2, (char*)item, ci.id);
@@ -3581,7 +3581,7 @@ void CombatInventory::DetermineEquipment() {
                 uint64_t keySlot;
                 unsigned int hSlot;
                 int newVal;
-                DecInScatter(tbl2, item->unk10, &keySlot, &hSlot, &newVal);
+                DecInScatter(tbl2, item->itemForm, &keySlot, &hSlot, &newVal);
             }
         }
     }
@@ -3649,15 +3649,15 @@ void CombatInventory::DetermineEquipment() {
     ((void (*)())BSTArrayBase_dtor_e0ca0)();
 
     if (ref2) {
-        char* unk20 = (char*)&ref2->unk20;
-        if ((_InterlockedExchangeAdd((volatile long*)&ref2->unk28, -1) - 1) & 0x3FF) {
+        char* unk20 = (char*)&ref2->refObject;
+        if ((_InterlockedExchangeAdd((volatile long*)&ref2->refCount, -1) - 1) & 0x3FF) {
         } else {
             ((void (*)(char*))(*(const NiRefObject_vtbl**)unk20)->DeleteThis)(unk20);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
     if (ref1) {
-        char* unk20 = (char*)&ref1->unk20;
-        if ((_InterlockedExchangeAdd((volatile long*)&ref1->unk28, -1) - 1) & 0x3FF) {
+        char* unk20 = (char*)&ref1->refObject;
+        if ((_InterlockedExchangeAdd((volatile long*)&ref1->refCount, -1) - 1) & 0x3FF) {
         } else {
             ((void (*)(char*))(*(const NiRefObject_vtbl**)unk20)->DeleteThis)(unk20);  // class: GUESS (confidence: medium) (read, not recorded)
         }

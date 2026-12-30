@@ -13,12 +13,12 @@ namespace {
 // Struct_140d4efc0_self: the fields this code uses; src: SHAPE (12 accesses, class not known)
 struct Struct_140d4efc0_self {
     unsigned char _pad_0[0x9C0];
-    unsigned int unk9C0;                // 9C0
-    unsigned int unk9C4;                // 9C4
-    float unk9C8;                       // 9C8
-    float unk9CC;                       // 9CC
+    unsigned int buttonsState;                // 9C0  src: GUESS (medium)
+    unsigned int prevButtonsState;                // 9C4  src: GUESS (medium)
+    float mouseX;                       // 9C8  src: GUESS (medium)
+    float mouseY;                       // 9CC  src: GUESS (medium)
     unsigned char _pad_9D0[0x4];
-    unsigned char unk9D4;  // 9D4
+    unsigned char stateFlags;  // 9D4  src: GUESS (medium)
 };
 }
 
@@ -26,14 +26,14 @@ namespace {
 // Struct_140d4efc0_MovieLevels: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4efc0_MovieLevels {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* levelSprite;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d4efc0_a1_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4efc0_a1_el {
-    unsigned int unk00;  // 00
+    unsigned int buttonsState;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x2C];
 };
 static_assert(sizeof(Struct_140d4efc0_a1_el) == 0x30, "Struct_140d4efc0_a1_el layout");
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140d4efc0_a1_el) == 0x30, "Struct_140d4efc0_a1_el la
 namespace {
 // Struct_140d4efc0_a1_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4efc0_a1_el_2 {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char focusSlot[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_140d4efc0_a1_el_2) == 0x50, "Struct_140d4efc0_a1_el_2 layout");
@@ -70,7 +70,7 @@ namespace {
 // Struct_140d4efc0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4efc0_unkF0 {
     unsigned char _pad_0[0x558];
-    char unk558;  // 558
+    char gfxExtensions;  // 558  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4efc0_unkF0) == 0x559, "Struct_140d4efc0_unkF0 layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_140d4efc0_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4efc0_v19 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4efc0_v19) == 0xC, "Struct_140d4efc0_v19 layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_140d4efc0_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4efc0_v34 {
     unsigned char _pad_0[0x8];
-    Struct_140d4efc0_v35* unk08;  // 08
+    Struct_140d4efc0_v35* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4efc0_v34) == 0x10, "Struct_140d4efc0_v34 layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140d4efc0_v42: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4efc0_v42 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4efc0_v42) == 0xC, "Struct_140d4efc0_v42 layout");
 }
@@ -112,7 +112,7 @@ namespace {
 // Struct_140d4efc0_v54: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4efc0_v54 {
     unsigned char _pad_0[0x8];
-    Struct_140d4efc0_v55* unk08;  // 08
+    Struct_140d4efc0_v55* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4efc0_v54) == 0x10, "Struct_140d4efc0_v54 layout");
 }
@@ -121,7 +121,7 @@ namespace {
 // Struct_140d4efc0_v55: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4efc0_v55 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4efc0_v55) == 0xC, "Struct_140d4efc0_v55 layout");
 }
@@ -130,9 +130,9 @@ namespace {
 // Struct_140d4efc0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4efc0_slot {
     unsigned char _pad_0[0x2670];
-    Struct_140d4efc0_v34* unk2670;  // 2670
+    Struct_140d4efc0_v34* focusedCharacter;  // 2670  src: GUESS (medium)
     unsigned char _pad_2678[0x1C];
-    unsigned char unk2694;  // 2694
+    unsigned char isFocusRectShown;  // 2694  src: GUESS (medium)
     unsigned char _pad_2695[0x3];
 };
 static_assert(sizeof(Struct_140d4efc0_slot) == 0x2698, "Struct_140d4efc0_slot layout");
@@ -142,7 +142,7 @@ namespace {
 // Struct_140d4efc0_v35: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4efc0_v35 {
     Struct_140d4efc0_unk00* unk00;      // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x24];
     long long unk30;  // 30
 };
@@ -153,8 +153,8 @@ namespace {
 // Struct_140d4efc0_v49: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4efc0_v49 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* onButtonDown;                        // 10  src: GUESS (medium)
+    void* onButtonUp;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4efc0_v49) == 0x20, "Struct_140d4efc0_v49 layout");
 }
@@ -163,11 +163,11 @@ namespace {
 // Struct_140d4efc0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4efc0_v5 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    unsigned short unk0C;               // 0C
-    char unk0E;                         // 0E
-    unsigned char unk0F;                // 0F
+    float mouseX;                        // 04  src: GUESS (medium)
+    float mouseY;                        // 08  src: GUESS (medium)
+    unsigned short buttonMask;               // 0C  src: GUESS (medium)
+    char scrollDelta;                         // 0E  src: GUESS (medium)
+    unsigned char eventFlags;                // 0F  src: GUESS (medium)
     unsigned char controllerIndex;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
@@ -218,42 +218,42 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
     long long controllerIdx = object->controllerIndex;
     long long stateOffset = 0x30 * controllerIdx;
     char* mouseState = (char*)&self->unk9A8 + stateOffset;
-    unsigned char stateFlags = ((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9D4 | 0x10;
-    unsigned oldButtons = *(unsigned*)&((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9C0;
-    ((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9D4 = stateFlags;
-    *(unsigned*)&((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9C4 = oldButtons;
-    unsigned short unk0C = object->unk0C;
+    unsigned char stateFlags = ((Struct_140d4efc0_self*)((char*)self + stateOffset))->stateFlags | 0x10;
+    unsigned oldButtons = *(unsigned*)&((Struct_140d4efc0_self*)((char*)self + stateOffset))->buttonsState;
+    ((Struct_140d4efc0_self*)((char*)self + stateOffset))->stateFlags = stateFlags;
+    *(unsigned*)&((Struct_140d4efc0_self*)((char*)self + stateOffset))->prevButtonsState = oldButtons;
+    unsigned short unk0C = object->buttonMask;
     if (unk0C) {
-        unsigned char unk0F = savedObject->unk0F;
+        unsigned char unk0F = savedObject->eventFlags;
         unsigned newButtons;
         if ((unk0F & 0x40) != 0 || (signed char)unk0F >= 0)
             newButtons = oldButtons | unk0C;
         else
             newButtons = oldButtons & ~(unsigned)unk0C;
-        *(unsigned*)&((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9C0 = newButtons;
+        *(unsigned*)&((Struct_140d4efc0_self*)((char*)self + stateOffset))->buttonsState = newButtons;
     }
     unsigned char maskedBits;
-    if ((int)savedObject->unk04 == (int)((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9C8 &&
-        (int)savedObject->unk08 == (int)((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9CC)
+    if ((int)savedObject->mouseX == (int)((Struct_140d4efc0_self*)((char*)self + stateOffset))->mouseX &&
+        (int)savedObject->mouseY == (int)((Struct_140d4efc0_self*)((char*)self + stateOffset))->mouseY)
         maskedBits = stateFlags & 0xf7;
     else
         maskedBits = stateFlags | 8;
-    ((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9D4 = maskedBits;
-    ((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9C8 = savedObject->unk04;
-    ((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9CC = savedObject->unk08;
+    ((Struct_140d4efc0_self*)((char*)self + stateOffset))->stateFlags = maskedBits;
+    ((Struct_140d4efc0_self*)((char*)self + stateOffset))->mouseX = savedObject->mouseX;
+    ((Struct_140d4efc0_self*)((char*)self + stateOffset))->mouseY = savedObject->mouseY;
     Fl2 mousePosition;
-    mousePosition.x = savedObject->unk04;
-    mousePosition.y = savedObject->unk08;
+    mousePosition.x = savedObject->mouseX;
+    mousePosition.y = savedObject->mouseY;
     Struct_140d4efc0_v19* pch = (Struct_140d4efc0_v19*)GFxMovieRoot_GetTopMostEntity((char*)self, &mousePosition.x, controllerIdx, false, 0);
     if (pch)
-        ++pch->unk08;
+        ++pch->refCount;
     GFxMouseState_SetTopmostEntity(mouseState, pch);
-    unsigned buttonsState = ((Struct_140d4efc0_a1_el*)self)[controllerIdx + 0x34].unk00;
-    if (savedObject->unk0C) {
+    unsigned buttonsState = ((Struct_140d4efc0_a1_el*)self)[controllerIdx + 0x34].buttonsState;
+    if (savedObject->buttonMask) {
         char* imeHandler = (*(char* (**)(char*, int))((Struct_140d4efc0_unk10*)self->unk10)->unk18)((char*)&self->unk10, 0x1b);
         if (imeHandler) {
             if ((*(unsigned char (**)(char*, char*))(*(char**)imeHandler + 0x90))(imeHandler, (char*)self)) {
-                if ((savedObject->unk0F & 0xc0) != 0 || !savedObject->unk0C)
+                if ((savedObject->eventFlags & 0xc0) != 0 || !savedObject->buttonMask)
                     EmptyFunction_d5b70(imeHandler, (char*)self, buttonsState, (long long)pch);
                 else
                     GFxIMEManager_OnMouseDown(imeHandler, (long long)self, buttonsState, (long long)pch);
@@ -261,11 +261,11 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
             RefCountImpl_Release(imeHandler);
         }
     }
-    unsigned short buttonFlags = savedObject->unk0C;
+    unsigned short buttonFlags = savedObject->buttonMask;
     unsigned type = 0;
     unsigned eventType = 0x10;
     if (buttonFlags && (buttonFlags & 1) != 0) {
-        if ((savedObject->unk0F & 0xc0) != 0)
+        if ((savedObject->eventFlags & 0xc0) != 0)
             eventType = 0x20;
         type = eventType;
     }
@@ -273,7 +273,7 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
     if (remaining > 0) {
         long long position = 0x10 * remaining - 0x10;
         do {
-            char* levelCharacter = ((Struct_140d4efc0_MovieLevels*)((char*)self->MovieLevels + position))->unk08;
+            char* levelCharacter = ((Struct_140d4efc0_MovieLevels*)((char*)self->MovieLevels + position))->levelSprite;
             if (type) {
                 Ev e;
                 e.type = type;
@@ -299,21 +299,21 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
         } while (remaining > 0);
     }
     int wasHandled = 0;
-    if ((((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9D4 & 8) != 0) {
+    if ((((Struct_140d4efc0_self*)((char*)self + stateOffset))->stateFlags & 8) != 0) {
         int focusMode = (self->Flags >> 0x16) & 3;
         if (focusMode == 3)
             focusMode = -1;
         if (focusMode != 1) {
             long long focusGroup = *(unsigned char*)(controllerIdx + (char*)&self->unk2B4C);
-            Struct_140d4efc0_slot* slot = (Struct_140d4efc0_slot*)((Struct_140d4efc0_a1_el_2*)self)[focusGroup].unk00;
+            Struct_140d4efc0_slot* slot = (Struct_140d4efc0_slot*)((Struct_140d4efc0_a1_el_2*)self)[focusGroup].focusSlot;
             bool clear = true;
-            if (slot->unk2694) {
-                Struct_140d4efc0_v34* unk2670 = slot->unk2670;
+            if (slot->isFocusRectShown) {
+                Struct_140d4efc0_v34* unk2670 = slot->focusedCharacter;
                 if (unk2670) {
-                    Struct_140d4efc0_v35* unk08 = unk2670->unk08;
+                    Struct_140d4efc0_v35* unk08 = unk2670->character;
                     if (unk08) {
-                        ++unk08->unk08;
-                        ++unk08->unk08;
+                        ++unk08->refCount;
+                        ++unk08->refCount;
                         GRefCountNTSImpl_Release(unk08);
                         if (unk08->unk30 &&
                             !(*(unsigned char (**)(char*, long long, long long, long long))(unk08->unk00)->unk1E0)(
@@ -325,49 +325,49 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
                         }
                     } else {
                         dropWeak(unk2670);
-                        slot->unk2670 = 0;
+                        slot->focusedCharacter = 0;
                     }
                 }
             }
             if (clear)
-                slot->unk2694 = 0;
+                slot->isFocusRectShown = 0;
         }
     }
-    if ((savedObject->unk0F & 0x20) != 0 && pch)
-        (*(void (**)(long long, int))(*(char**)pch + 0x138))((long long)pch, savedObject->unk0E);
+    if ((savedObject->eventFlags & 0x20) != 0 && pch)
+        (*(void (**)(long long, int))(*(char**)pch + 0x138))((long long)pch, savedObject->scrollDelta);
     char* pASMouseListener = (char*)self->pASMouseListener;
     if (pASMouseListener) {
         if (!(*(unsigned char (**)(char*))(*(char**)pASMouseListener + 0x28))(pASMouseListener)) {
-            unsigned char hasMoved = ((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9D4 & 8;
-            if (hasMoved || savedObject->unk0C || (savedObject->unk0F & 0x20) != 0) {
-                char unk558 = ((Struct_140d4efc0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk558;
+            unsigned char hasMoved = ((Struct_140d4efc0_self*)((char*)self + stateOffset))->stateFlags & 8;
+            if (hasMoved || savedObject->buttonMask || (savedObject->eventFlags & 0x20) != 0) {
+                char unk558 = ((Struct_140d4efc0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->gfxExtensions;
                 if (hasMoved)
                     (*(void (**)(char*, char*, unsigned))(*(char**)self->pASMouseListener + 8))(
                         (char*)self->pASMouseListener, (char*)environment, controllerIdx);
-                if ((savedObject->unk0F & 0x20) != 0 || savedObject->unk0C) {
+                if ((savedObject->eventFlags & 0x20) != 0 || savedObject->buttonMask) {
                     Fl2 secondPosition;
-                    secondPosition.x = savedObject->unk04;
-                    secondPosition.y = savedObject->unk08;
+                    secondPosition.x = savedObject->mouseX;
+                    secondPosition.y = savedObject->mouseY;
                     Struct_140d4efc0_v42* topMostEntity = (Struct_140d4efc0_v42*)GFxMovieRoot_GetTopMostEntity((char*)self, &secondPosition.x, controllerIdx, true, 0);
                     if (topMostEntity)
-                        ++topMostEntity->unk08;
-                    if ((savedObject->unk0F & 0x20) != 0)
+                        ++topMostEntity->refCount;
+                    if ((savedObject->eventFlags & 0x20) != 0)
                         (*(void (**)(char*, char*, unsigned, int, long long))(*(char**)self->pASMouseListener + 0x20))(
-                            (char*)self->pASMouseListener, (char*)environment, controllerIdx, savedObject->unk0E, (long long)topMostEntity);
-                    if (savedObject->unk0C) {
+                            (char*)self->pASMouseListener, (char*)environment, controllerIdx, savedObject->scrollDelta, (long long)topMostEntity);
+                    if (savedObject->buttonMask) {
                         int buttonBit = 1;
                         unsigned buttonIndex = 1;
                         do {
-                            int pressedButtons = savedObject->unk0C;
+                            int pressedButtons = savedObject->buttonMask;
                             if ((pressedButtons & buttonBit) != 0) {
-                                bool isSet = (savedObject->unk0F & 0xc0) == 0 && (unsigned short)pressedButtons;
+                                bool isSet = (savedObject->eventFlags & 0xc0) == 0 && (unsigned short)pressedButtons;
                                 char* reloadedPASMouseListener = (char*)self->pASMouseListener;
                                 Struct_140d4efc0_v49* listenerVtable = (Struct_140d4efc0_v49*)*(char**)reloadedPASMouseListener;
                                 if (isSet)
-                                    (((void (*)(char*, char*, unsigned int, unsigned int, long long))listenerVtable->unk10))(
+                                    (((void (*)(char*, char*, unsigned int, unsigned int, long long))listenerVtable->onButtonDown))(
                                         reloadedPASMouseListener, (char*)environment, controllerIdx, buttonIndex, (long long)topMostEntity);
                                 else
-                                    (((void (*)(char*, char*, unsigned int, unsigned int, long long))listenerVtable->unk18))(
+                                    (((void (*)(char*, char*, unsigned int, unsigned int, long long))listenerVtable->onButtonUp))(
                                         reloadedPASMouseListener, (char*)environment, controllerIdx, buttonIndex, (long long)topMostEntity);
                             }
                             if (unk558 != 1)
@@ -384,19 +384,19 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
         }
     }
     GFxMovieRoot_CheckMouseCursorType(self, controllerIdx, pch);
-    if ((savedObject->unk0F & 0xc0) == 0) {
-        unsigned short releasedFlags = savedObject->unk0C;
+    if ((savedObject->eventFlags & 0xc0) == 0) {
+        unsigned short releasedFlags = savedObject->buttonMask;
         if (releasedFlags && (releasedFlags & 1) != 0) {
             char* focusHolder = 0;
             long long focusSlotIndex = *(unsigned char*)(controllerIdx + (char*)&self->unk2B4C) + 0x7b;
-            char* base = (char*)((Struct_140d4efc0_a1_el_2*)self)[focusSlotIndex].unk00;
+            char* base = (char*)((Struct_140d4efc0_a1_el_2*)self)[focusSlotIndex].focusSlot;
             Struct_140d4efc0_v54* focusSlot = (Struct_140d4efc0_v54*)*(char**)base;
             if (focusSlot) {
-                Struct_140d4efc0_v55* unk08 = focusSlot->unk08;
+                Struct_140d4efc0_v55* unk08 = focusSlot->character;
                 if (unk08) {
                     focusHolder = (char*)unk08;
-                    ++unk08->unk08;
-                    ++unk08->unk08;
+                    ++unk08->refCount;
+                    ++unk08->refCount;
                     GRefCountNTSImpl_Release(focusHolder);
                 } else {
                     dropWeak(focusSlot);
@@ -424,7 +424,7 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
         }
     }
     unsigned generateFlags = 1;
-    if (((Struct_140d4efc0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk558 == 1)
+    if (((Struct_140d4efc0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->gfxExtensions == 1)
         generateFlags = 0x10;
     long long result = GFx_GenerateMouseButtonEvents(controllerIdx, mouseState, generateFlags);
     if (pch)

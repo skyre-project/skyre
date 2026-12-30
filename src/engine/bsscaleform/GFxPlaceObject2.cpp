@@ -28,7 +28,7 @@ namespace {
 struct Struct_140d5ca20_ret {
     unsigned char _pad_0[0x10];
     int unk10;                          // 10
-    int unk14;                          // 14
+    int priority;                          // 14  src: GUESS (medium)
     char* unk18;                        // 18
     char* unk20;                        // 20
     char* unk28;                        // 28
@@ -38,7 +38,7 @@ struct Struct_140d5ca20_ret {
     char* unk48;                        // 48
     char* unk50;                        // 50
     char* unk58;                        // 58
-    unsigned char unk60;                // 60
+    unsigned char placeMode;                // 60  src: GUESS (medium)
     unsigned char _pad_61[0x7];
 };
 static_assert(sizeof(Struct_140d5ca20_ret) == 0x68, "Struct_140d5ca20_ret layout");
@@ -48,7 +48,7 @@ namespace {
 struct Struct_140d5ca20_match {
     unsigned char _pad_0[0x10];
     int unk10;                          // 10
-    int unk14;                          // 14
+    int priority;                          // 14  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -58,8 +58,8 @@ struct Struct_140d5ca20_match {
     void* unk48;                        // 48
     void* unk50;                        // 50
     void* unk58;                        // 58
-    unsigned char unk60;                // 60
-    unsigned char unk61;                // 61
+    unsigned char placeMode;                // 60  src: GUESS (medium)
+    unsigned char stateFlags;                // 61  src: GUESS (low)
     unsigned char _pad_62[0x6];
 };
 static_assert(sizeof(Struct_140d5ca20_match) == 0x68, "Struct_140d5ca20_match layout");
@@ -121,7 +121,7 @@ long long GFxPlaceObject2::AddToTimelineSnapshot(Struct_140d5b7b0* table /* src:
         half = count >> 1;
         mid = (count >> 1) + lo;
         ret = (Struct_140d5ca20_ret*)entries[mid];
-        if (prio >= ret->unk14) {
+        if (prio >= ret->priority) {
             lo = mid + 1;
             ret = (Struct_140d5ca20_ret*)(-1 - half);
             count += -1 - half;
@@ -131,7 +131,7 @@ long long GFxPlaceObject2::AddToTimelineSnapshot(Struct_140d5b7b0* table /* src:
     } while (count > 0);
 
     // Reuse the existing record only when its priority matches and it is not flagged.
-    if (lo && (match = (Struct_140d5ca20_match*)entries[lo - 1], match->unk14 == prio) && match && (match->unk61 & 2) == 0) {
+    if (lo && (match = (Struct_140d5ca20_match*)entries[lo - 1], match->priority == prio) && match && (match->stateFlags & 2) == 0) {
         if (mode == 1) {
             ((void (*)(char*, unsigned char*))(*(const GVClass_141a2abc0_vtbl**)self)->ReadU8)((char*)self, &flags);  // class: GUESS (confidence: medium) (read, not recorded)
             ret = (Struct_140d5ca20_ret*)flags;
@@ -144,8 +144,8 @@ long long GFxPlaceObject2::AddToTimelineSnapshot(Struct_140d5b7b0* table /* src:
             if (((long long)ret & 0x10) != 0) match->unk50 = self;
             if (((long long)ret & 2) != 0) match->unk58 = self;
         } else if (mode == 2) {
-            if (match->unk60)
-                match->unk60 = 2;
+            if (match->placeMode)
+                match->placeMode = 2;
             ((void (*)(char*, unsigned char*))(*(const GVClass_141a2abc0_vtbl**)self)->ReadU8)((char*)self, &flags);  // class: GUESS (confidence: medium) (read, not recorded)
             ret = (Struct_140d5ca20_ret*)flags;
             if ((flags & 4) != 0) match->unk20 = self;
@@ -173,7 +173,7 @@ long long GFxPlaceObject2::AddToTimelineSnapshot(Struct_140d5b7b0* table /* src:
     LABEL_49:
         // No usable match: allocate a fresh record in the table and fill it.
         ret = (Struct_140d5ca20_ret*)GFxTimelineSnapshot_Add(table, prio);
-        ret->unk60 = mode;
+        ret->placeMode = mode;
         ret->unk58 = (char*)self;
         ret->unk50 = (char*)self;
         ret->unk48 = (char*)self;

@@ -7,7 +7,7 @@ namespace {
 // Struct_140b75170_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b75170_a1 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
     unsigned char _pad_18[0x8];
@@ -80,7 +80,7 @@ static_assert(sizeof(Struct_140b75170_a1) == 0x148, "Struct_140b75170_a1 layout"
 extern "C" char vtbl_1419f3630[];
 
 extern "C" void* sub_140b75170(Struct_140b75170_a1* constraintData /* src: GUESS (low) */) {
-    constraintData->unk08 = 0x1FFFF;
+    constraintData->memSizeAndFlags = 0x1FFFF;
     constraintData->unk00 = vtbl_1419f3630;
     constraintData->unk10 = 0;
     constraintData->unk20 = 2;

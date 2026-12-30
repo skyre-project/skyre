@@ -7,10 +7,10 @@
 namespace {
 // Struct_14073db30_bucketHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073db30_bucketHead {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073db30_bucketHead) == 0x18, "Struct_14073db30_bucketHead layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14073db30_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073db30_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073db30_candidate) == 0x18, "Struct_14073db30_candidate layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_14073db30_candidate) == 0x18, "Struct_14073db30_cand
 namespace {
 // Struct_14073db30_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073db30_freeSlot {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     unsigned long long next;           // 10  src: GUESS (low)
@@ -39,7 +39,7 @@ namespace {
 // Struct_14073db30_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073db30_prevNode {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073db30_prevNode) == 0x18, "Struct_14073db30_prevNode layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_14073db30_scanNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073db30_scanNode {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073db30_scanNode) == 0x18, "Struct_14073db30_scanNode layout");
 }
@@ -60,7 +60,7 @@ struct Struct_14073db30_chainNode;
 namespace {
 // Struct_14073db30_chainNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073db30_chainNode {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     Struct_14073db30_chainNode* next;  // 10  src: GUESS (medium)
@@ -101,10 +101,10 @@ LABEL_13:
 HAVE:
     bucketMask = self->unk04 - 1;
     bucketHead = (Struct_14073db30_bucketHead*)(bucketArray + 0x18ull * ((unsigned)bucketHash & (unsigned)bucketMask));
-    if (bucketHead->unk10) {
+    if (bucketHead->next) {
         chainNode = (Struct_14073db30_chainNode*)(bucketArray + 0x18ull * ((unsigned)bucketHash & (unsigned)(self->unk04 - 1)));
         do {
-            if (chainNode->unk00 == *key) {
+            if (chainNode->key == *key) {
                 chainNode->unk08 = *value;
                 return 1;
             }
@@ -119,36 +119,36 @@ HAVE:
             freeIdx = (unsigned)bucketMask & (freeIdx - 1);
             self->unk0C = freeIdx;
             candidate = (Struct_14073db30_candidate*)(bucketArray + 0x18ull * freeIdx);
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_14073db30_candidate*)freeSlot;
             freeSlot = (Struct_14073db30_freeSlot*)candidate;
         } while (!candidate);
         self->unk08 = freeSlots - 1;
-        BSCRC32_CRC_4Bytes(&existingHash, bucketHead->unk00);
+        BSCRC32_CRC_4Bytes(&existingHash, bucketHead->key);
         prevNode = (Struct_14073db30_prevNode*)(bucketArray + 0x18ull * ((unsigned)existingHash & (unsigned)(self->unk04 - 1)));
         if ((char*)bucketHead == (char*)prevNode) {
-            savedNext = bucketHead->unk10;
-            freeSlot->unk00 = *key;
+            savedNext = bucketHead->next;
+            freeSlot->key = *key;
             freeSlot->unk08 = *value;
             freeSlot->next = savedNext;
-            *(char**)&bucketHead->unk10 = (char*)freeSlot;
+            *(char**)&bucketHead->next = (char*)freeSlot;
         } else {
-            for (scanNode = (Struct_14073db30_scanNode*)prevNode->unk10; (char*)scanNode != (char*)bucketHead; scanNode = (Struct_14073db30_scanNode*)scanNode->unk10)
+            for (scanNode = (Struct_14073db30_scanNode*)prevNode->next; (char*)scanNode != (char*)bucketHead; scanNode = (Struct_14073db30_scanNode*)scanNode->next)
                 prevNode = (Struct_14073db30_prevNode*)scanNode;
             *(unsigned long long*)(freeSlot) = *(unsigned long long*)(bucketHead);
             freeSlot->unk08 = bucketHead->unk08;
-            freeSlot->next = bucketHead->unk10;
-            prevNode->unk10 = (char*)freeSlot;
+            freeSlot->next = bucketHead->next;
+            prevNode->next = (char*)freeSlot;
             oldNext = (char*)self->unk10;
-            bucketHead->unk00 = *key;
+            bucketHead->key = *key;
             bucketHead->unk08 = *value;
-            *(char**)&bucketHead->unk10 = oldNext;
+            *(char**)&bucketHead->next = oldNext;
         }
     } else {
         chainEnd = (char*)self->unk10;
-        bucketHead->unk00 = *key;
+        bucketHead->key = *key;
         bucketHead->unk08 = *value;
-        *(char**)&bucketHead->unk10 = chainEnd;
+        *(char**)&bucketHead->next = chainEnd;
         --*(int*)&self->unk08;
     }
     return 1;

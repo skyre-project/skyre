@@ -10,7 +10,7 @@ struct Struct_140120920_d {
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk20;                // 20
     unsigned char unk21;                // 21
     unsigned char unk22;                // 22
@@ -32,7 +32,7 @@ struct Struct_140120920_s {
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk20;                // 20
     unsigned char unk21;                // 21
     unsigned char unk22;                // 22
@@ -54,7 +54,7 @@ extern "C" void* sub_140120920(void* dest /* src: GUESS (medium) */, void* sourc
     d->unk08 = s->unk08;
     d->unk0C = s->unk0C;
     d->unk10 = s->unk10;
-    GString_ctor_fc640((unsigned long long*)&d->unk18, (unsigned long long*)&s->unk18);
+    GString_ctor_fc640((unsigned long long*)&d->text, (unsigned long long*)&s->text);
     d->unk20 = s->unk20;
     d->unk21 = s->unk21;
     d->unk22 = s->unk22;

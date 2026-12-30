@@ -20,7 +20,7 @@ namespace {
 // Struct_141335ae0_arr2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141335ae0_arr2_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141335ae0_arr2_2) == 0x14, "Struct_141335ae0_arr2_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_141335ae0_arr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141335ae0_arr2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141335ae0_arr2) == 0xC, "Struct_141335ae0_arr2 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_141335ae0_opt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141335ae0_opt {
     unsigned long long opt;           // 00  src: GUESS (low)
-    unsigned char unk08;                // 08
+    unsigned char hasValue;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141335ae0_opt) == 0x10, "Struct_141335ae0_opt layout");
@@ -48,7 +48,7 @@ namespace {
 // Struct_141335ae0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141335ae0_v7 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* implementation;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141335ae0_v7) == 0x40, "Struct_141335ae0_v7 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_141335ae0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141335ae0_a3 {
     unsigned char _pad_0[0x360];
-    unsigned long long unk360;          // 360
+    unsigned long long entries;          // 360  src: GUESS (low)
     unsigned long long unk368;          // 368
     unsigned char _pad_370[0x8];
     unsigned long long req;  // 378  src: GUESS (low)
@@ -68,10 +68,10 @@ static_assert(sizeof(Struct_141335ae0_a3) == 0x380, "Struct_141335ae0_a3 layout"
 namespace {
 // Struct_141335ae0_fvec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141335ae0_fvec {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long first;           // 00  src: GUESS (medium)
+    unsigned long long last;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141335ae0_fvec) == 0x20, "Struct_141335ae0_fvec layout");
 }
@@ -147,7 +147,7 @@ extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_1
 
     uint64_t* rbx_8 = objectCopy + 1;
     rbx_8[7] = 0;
-    void* fn_obj = requestCopy->unk38;
+    void* fn_obj = requestCopy->implementation;
     if (fn_obj) {
         rbx_8[7] = (*(uint64_t (**)(void*, void*))(*(uint64_t*)fn_obj))(fn_obj, rbx_8);
     }
@@ -165,16 +165,16 @@ extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_1
     Struct_141335ae0_arr2* arr2 = (Struct_141335ae0_arr2*)(objectCopy + 0xDE);
     BSTArrayHeapAllocator_ctor((char*)arr2);
     EhGuard g4(((char*)arr2));
-    BSTArrayBase_ctor((char*)&((Struct_141335ae0_arr2_2*)arr2)->unk10);
+    BSTArrayBase_ctor((char*)&((Struct_141335ae0_arr2_2*)arr2)->count);
     objectCopy[0xE1] = 0;
     *((uint32_t*)objectCopy + 0x1C4) = 0;
 
     Struct_141335ae0_opt* opt = (Struct_141335ae0_opt*)(objectCopy + 0xF);
-    if (opt->unk08) {
+    if (opt->hasValue) {
         *(uint64_t*)bnet_Optional_Get_Checked(opt) = optCopy;
     } else {
         opt->opt = optCopy;
-        opt->unk08 = 1;
+        opt->hasValue = 1;
     }
 
     uint64_t req = config->req;
@@ -183,10 +183,10 @@ extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_1
             IAllocatorFunctor func;
             func.vptr = vtbl_1417e16e8;
             func.alloc = arr2;
-            BSTArrayBase_SetAllocSize(&((Struct_141335ae0_arr2_2*)arr2)->unk10, &func.vptr, arr2->unk08, req, 0x10);
+            BSTArrayBase_SetAllocSize(&((Struct_141335ae0_arr2_2*)arr2)->count, &func.vptr, arr2->capacity, req, 0x10);
         }
 
-        const char** cur = (const char**)config->unk360;
+        const char** cur = (const char**)config->entries;
         const char** end;
         if (cur == (const char**)config->unk368) {
             cur = (const char**)((uint64_t*)config + 0x70);
@@ -201,7 +201,7 @@ extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_1
                 unsigned idx;
                 {
                     AllocFunctorGuard func(((char*)arr2));
-                    idx = BSTArrayBase_AddUninitialized(&((Struct_141335ae0_arr2_2*)arr2)->unk10, &func, arr2->unk08, 0x10u);
+                    idx = BSTArrayBase_AddUninitialized(&((Struct_141335ae0_arr2_2*)arr2)->count, &func, arr2->capacity, 0x10u);
                 }
                 if (idx != 0xFFFFFFFFu) {
                     BSStr* elem = (BSStr*)(*(uint64_t*)arr2 + ((uint64_t)idx << 4));
@@ -215,11 +215,11 @@ extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_1
 
         uint64_t target_sz = kInt32_100;
         Struct_141335ae0_fvec* fvec = (Struct_141335ae0_fvec*)(objectCopy + 0x75);
-        if (fvec->unk00 != fvec->unk08) {
+        if (fvec->first != fvec->last) {
             BSTArrayBase_Resize_34750(fvec, target_sz, fvec);
-            fvec->unk18 = (int64_t)(fvec->unk08 - fvec->unk00) >> 3;
+            fvec->count = (int64_t)(fvec->last - fvec->first) >> 3;
         } else {
-            uint64_t cur_sz = fvec->unk18;
+            uint64_t cur_sz = fvec->count;
             if (target_sz > cur_sz) {
                 if (target_sz > 4) {
                     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
@@ -232,7 +232,7 @@ extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_1
                     }
                     FixedVector_Reserve_39fa0((long long*)fvec, target_sz);
                     BSTArrayBase_Resize_34750(fvec, target_sz, fvec);
-                    fvec->unk18 = (int64_t)(fvec->unk08 - fvec->unk00) >> 3;
+                    fvec->count = (int64_t)(fvec->last - fvec->first) >> 3;
                 } else {
                     if (cur_sz < target_sz) {
                         uint64_t* p = (uint64_t*)fvec + 4 + cur_sz;
@@ -243,17 +243,17 @@ extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_1
                             } while (--cnt);
                         }
                     }
-                    fvec->unk18 = target_sz;
+                    fvec->count = target_sz;
                 }
             }
         }
     }
 
     *((uint32_t*)objectCopy + 0x1C4) += kInt32_100;
-    void* fn_obj2 = requestCopy->unk38;
+    void* fn_obj2 = requestCopy->implementation;
     if (fn_obj2) {
         (*(void (**)(void*, unsigned int))(*(uint64_t*)fn_obj2 + 0x20))(fn_obj2, fn_obj2 != (void*)requestCopy);
-        requestCopy->unk38 = nullptr;
+        requestCopy->implementation = nullptr;
     }
 
     return objectCopy;

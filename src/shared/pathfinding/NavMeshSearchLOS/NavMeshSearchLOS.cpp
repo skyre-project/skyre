@@ -139,7 +139,7 @@ namespace {
 // Struct_1404eebc0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404eebc0_v11 {
     unsigned char _pad_0[0x70];
-    int unk70;  // 70
+    int refCount;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eebc0_v11) == 0x74, "Struct_1404eebc0_v11 layout");
 }
@@ -147,7 +147,7 @@ namespace {
 // Struct_1404eebc0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404eebc0_v13 {
     unsigned char _pad_0[0x70];
-    int unk70;  // 70
+    int refCount;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eebc0_v13) == 0x74, "Struct_1404eebc0_v13 layout");
 }
@@ -163,7 +163,7 @@ namespace {
 // Struct_1404eebc0_v27_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404eebc0_v27_2 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float heuristic;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eebc0_v27_2) == 0x8, "Struct_1404eebc0_v27_2 layout");
 }
@@ -171,7 +171,7 @@ namespace {
 // Struct_1404eebc0_unk160: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404eebc0_unk160 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char goalLocation[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eebc0_unk160) == 0x60, "Struct_1404eebc0_unk160 layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_1404eebc0_p188: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404eebc0_p188 {
     unsigned char _pad_0[0x5D];
-    signed char unk5D;  // 5D
+    signed char minScore;  // 5D  src: GUESS (medium)
     unsigned char _pad_5E[0x2];
 };
 static_assert(sizeof(Struct_1404eebc0_p188) == 0x60, "Struct_1404eebc0_p188 layout");
@@ -193,9 +193,9 @@ namespace {
 struct Struct_1404eebc0_v14 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* vertices;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    Struct_1404eebc0_unk28_el* unk28;  // 28
+    Struct_1404eebc0_unk28_el* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eebc0_v14) == 0x30, "Struct_1404eebc0_v14 layout");
 }
@@ -205,7 +205,7 @@ struct Struct_1404eebc0_v36 {
     unsigned char _pad_0[0x10];
     void* goalVertexData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    Struct_1404eebc0_unk28_el* unk28;  // 28
+    Struct_1404eebc0_unk28_el* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eebc0_v36) == 0x30, "Struct_1404eebc0_v36 layout");
 }
@@ -215,7 +215,7 @@ struct Struct_1404eebc0_v27;
 namespace {
 // Struct_1404eebc0_v25: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404eebc0_v25 {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     Struct_1404eebc0_v27* memory;        // 08  src: GUESS (low)
     Struct_1404eebc0_v25* next;        // 10  src: GUESS (medium)
 };
@@ -225,24 +225,24 @@ namespace {
 // Struct_1404eebc0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404eebc0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x40];          // 08
-    unsigned char unk48[0x4];           // 48
-    unsigned int unk4C;                 // 4C
+    unsigned char nodeHeap[0x40];          // 08  src: GUESS (medium)
+    unsigned char nodeMap[0x4];           // 48  src: GUESS (medium)
+    unsigned int nodeMapCapacity;                 // 4C  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    void* unk58;  // 58
+    void* nodeMapSentinel;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    void* unk68;                        // 68
-    unsigned char unk70[0x8];           // 70
-    unsigned char unk78[0xA0];          // 78
-    void* unk118;                       // 118
+    void* nodeMapEntries;                        // 68  src: GUESS (medium)
+    unsigned char openList[0x8];           // 70  src: GUESS (medium)
+    unsigned char openBuckets[0xA0];          // 78  src: GUESS (medium)
+    void* bestNode;                       // 118  src: GUESS (low)
     void* navMeshSearchNode;                       // 120  src: GUESS (low)
     void* memory;                       // 128  src: GUESS (low)
     unsigned char _pad_130[0x28];
-    unsigned char unk158;  // 158
+    unsigned char isTaskletThread;  // 158  src: GUESS (medium)
     unsigned char _pad_159[0x7];
-    void* unk160;                       // 160
-    void* unk168;                       // 168
-    unsigned short unk170;              // 170
+    void* currentRequest;                       // 160  src: GUESS (medium)
+    void* startNavmesh;                       // 168  src: GUESS (medium)
+    unsigned short startTriangle;              // 170  src: GUESS (medium)
     unsigned char _pad_172[0x6];
     float centreX;                       // 178  src: GUESS (low)
     float centreY;                       // 17C  src: GUESS (low)
@@ -251,14 +251,14 @@ struct Struct_1404eebc0_a1 {
     void* LOSMap;                       // 188  // src: FO4_PDB (confidence: medium) (NavMeshSearchLOS::spLOSMap)
     unsigned char hasGoalNode;          // 190  // src: FO4_PDB (confidence: medium) (NavMeshSearchLOS::bHasGoalNode)
     unsigned char _pad_191[0x7];
-    void* unk198;                       // 198
-    unsigned short unk1A0;              // 1A0
+    void* goalNavmesh;                       // 198  src: GUESS (medium)
+    unsigned short goalTriangle;              // 1A0  src: GUESS (medium)
     unsigned char _pad_1A2[0x6];
-    float unk1A8;                       // 1A8
-    float unk1AC;                       // 1AC
-    float unk1B0;                       // 1B0
+    float goalX;                       // 1A8  src: GUESS (medium)
+    float goalY;                       // 1AC  src: GUESS (medium)
+    float goalZ;                       // 1B0  src: GUESS (medium)
     unsigned char _pad_1B4[0x4];
-    unsigned char unk1B8;  // 1B8
+    unsigned char scoreThreshold;  // 1B8  src: GUESS (low)
     unsigned char _pad_1B9[0x7];
     unsigned long long unk1C0;  // 1C0
 };
@@ -267,8 +267,8 @@ static_assert(sizeof(Struct_1404eebc0_a1) == 0x1C8, "Struct_1404eebc0_a1 layout"
 namespace {
 // Struct_1404eebc0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404eebc0_a3 {
-    Struct_1404eebc0_v14* unk00;        // 00
-    unsigned short unk08;               // 08
+    Struct_1404eebc0_v14* navmesh;        // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     unsigned int centreX;                 // 10  src: GUESS (medium)
     unsigned int centreY;                 // 14  src: GUESS (medium)
@@ -280,18 +280,18 @@ static_assert(sizeof(Struct_1404eebc0_a3) == 0x20, "Struct_1404eebc0_a3 layout")
 namespace {
 // Struct_1404eebc0_v27: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404eebc0_v27 {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
+    unsigned long long cost;           // 00  src: GUESS (medium)
+    void* navmesh;                        // 08  src: GUESS (medium)
+    unsigned short triangleIndex;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float x;                        // 18  src: GUESS (medium)
+    float y;                        // 1C  src: GUESS (medium)
+    float z;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x1C];
     unsigned long long nodeKey;           // 40  src: GUESS (low)
     unsigned long long unk48;           // 48
     void* link;                        // 50  src: GUESS (medium)
-    void* unk58;                        // 58
+    void* next;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eebc0_v27) == 0x60, "Struct_1404eebc0_v27 layout");
 }
@@ -564,17 +564,17 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
     Opaque_1404eebc0_a4* pathNodeList = (Opaque_1404eebc0_a4*)a4__p;
     Opaque_1404eebc0_a5* pathSegmentList = (Opaque_1404eebc0_a5*)a5__p;
     RefObj* refObj = (RefObj*)*requestPtr;
-    RefObj* unk160 = (RefObj*)object->unk160;
+    RefObj* unk160 = (RefObj*)object->currentRequest;
     if (refObj != unk160) {
         if (refObj)
             _InterlockedIncrement(&refObj->refCount);
-        object->unk160 = refObj;
+        object->currentRequest = refObj;
         if (unk160 && _InterlockedExchangeAdd(&unk160->refCount, -1) == 1)
             ((PolymorphicObject*)unk160)->DeletingDtor(1);
     }
 
-    object->unk168 = startPoint->unk00;
-    object->unk170 = startPoint->unk08;
+    object->startNavmesh = startPoint->navmesh;
+    object->startTriangle = startPoint->triangleIndex;
     *(uint32_t*)&object->centreX = startPoint->centreX;
     *(uint32_t*)&object->centreY = startPoint->centreY;
     *(uint32_t*)&object->centreZ = startPoint->centreZ;
@@ -596,9 +596,9 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
     Struct_1404eebc0_v13* losMapPrev = (Struct_1404eebc0_v13*)object->LOSMap;
     if ((char*)unk188 != (char*)losMapPrev) {
         if (unk188)
-            _InterlockedIncrement((volatile long*)&unk188->unk70);
+            _InterlockedIncrement((volatile long*)&unk188->refCount);
         object->LOSMap = unk188;
-        if (losMapPrev && _InterlockedExchangeAdd((volatile long*)&losMapPrev->unk70, -1) == 1) {
+        if (losMapPrev && _InterlockedExchangeAdd((volatile long*)&losMapPrev->refCount, -1) == 1) {
             ((long long (*)(char* a1))BSPathingLOSMap_dtor)((char*)losMapPrev);
             operator_delete_sized(losMapPrev, 0x78);
         }
@@ -607,13 +607,13 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
     BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(*(char**)((char*)*requestPtr + 0x100), &object->LOSMap);
     object->unk1C0 = 0;
 
-    Struct_1404eebc0_v14* unk00 = startPoint->unk00;
-    object->unk168 = unk00;
-    uint16_t unk08 = startPoint->unk08;
-    object->unk170 = unk08;
+    Struct_1404eebc0_v14* unk00 = startPoint->navmesh;
+    object->startNavmesh = unk00;
+    uint16_t unk08 = startPoint->triangleIndex;
+    object->startTriangle = unk08;
 
-    uint16_t* triangle = (uint16_t*)(unk00->unk28)[unk08].unk00;
-    char* unk10 = (char*)unk00->unk10;
+    uint16_t* triangle = (uint16_t*)(unk00->triangles)[unk08].unk00;
+    char* unk10 = (char*)unk00->vertices;
     size_t cornerA = triangle[0] * 3ULL;
     size_t cornerB = triangle[1] * 3ULL;
     size_t cornerC = triangle[2] * 3ULL;
@@ -629,14 +629,14 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
 
     float unk04 = 0.0f;
     if (object->hasGoalNode) {
-        float dy = centreY - object->unk1AC;
-        float dx = centreX - object->unk1A8;
+        float dy = centreY - object->goalY;
+        float dx = centreX - object->goalX;
         unk04 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
     }
 
-    void* obj168 = object->unk168;
+    void* obj168 = object->startNavmesh;
     unsigned int high = (*(unsigned int(__fastcall**)(void*))(*(uint64_t*)obj168 + 8))(obj168);
-    unsigned long long nodeKey = ((unsigned long long)(high << 16)) | object->unk170;
+    unsigned long long nodeKey = ((unsigned long long)(high << 16)) | object->startTriangle;
     long long v58_key = nodeKey;
 
     unsigned int bucketHash;
@@ -646,23 +646,23 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
     Struct_1404eebc0_v27* memory;
     int insertResult;
 
-    uint64_t* unk68 = (uint64_t*)object->unk68;
+    uint64_t* unk68 = (uint64_t*)object->nodeMapEntries;
     if (unk68) {
-        Struct_1404eebc0_v25* bucketEntry = (Struct_1404eebc0_v25*)(unk68 + 3ULL * (bucketHash & (object->unk4C - 1)));
+        Struct_1404eebc0_v25* bucketEntry = (Struct_1404eebc0_v25*)(unk68 + 3ULL * (bucketHash & (object->nodeMapCapacity - 1)));
         if (bucketEntry->next != 0) {
             do {
-                if (bucketEntry->unk00 == nodeKey) {
+                if (bucketEntry->key == nodeKey) {
                     memory = bucketEntry->memory;
                     navSearchNodePage = (NavSearchNodePage*)memory;
                     if (*(float*)memory > 0.0f) {
                         uint64_t* unk50 = (uint64_t*)memory->link;
                         if (unk50)
-                            *unk50 = (uint64_t)memory->unk58;
-                        NavSearchNodePage* unk58 = (NavSearchNodePage*)memory->unk58;
+                            *unk50 = (uint64_t)memory->next;
+                        NavSearchNodePage* unk58 = (NavSearchNodePage*)memory->next;
                         if (unk58)
                             unk58->prevLink = (uint64_t)memory->link;
                         memory->link = 0;
-                        memory->unk58 = 0;
+                        memory->next = 0;
                         *(uint32_t*)memory = 0;
                         insertResult = 1;
                     } else {
@@ -671,37 +671,37 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
                     goto LABEL_34;
                 }
                 bucketEntry = bucketEntry->next;
-            } while ((uint64_t*)bucketEntry != (uint64_t*)object->unk58);
+            } while ((uint64_t*)bucketEntry != (uint64_t*)object->nodeMapSentinel);
         }
     }
 
     {
-        Struct_1404eebc0_v14* unk168 = (Struct_1404eebc0_v14*)object->unk168;
-        uint16_t unk170 = object->unk170;
+        Struct_1404eebc0_v14* unk168 = (Struct_1404eebc0_v14*)object->startNavmesh;
+        uint16_t unk170 = object->startTriangle;
         float unk178 = object->centreX;
         float unk17C = object->centreY;
         float unk180 = object->centreZ;
-        memory = (Struct_1404eebc0_v27*)PagePool_Allocate((char*)&object->unk08);
-        memory->unk00 = 0;
-        memory->unk08 = unk168;
-        memory->unk10 = unk170;
-        memory->unk18 = unk178;
-        memory->unk1C = unk17C;
-        memory->unk20 = unk180;
+        memory = (Struct_1404eebc0_v27*)PagePool_Allocate((char*)&object->nodeHeap);
+        memory->cost = 0;
+        memory->navmesh = unk168;
+        memory->triangleIndex = unk170;
+        memory->x = unk178;
+        memory->y = unk17C;
+        memory->z = unk180;
         memory->unk48 = 0;
         memory->link = 0;
-        memory->unk58 = 0;
+        memory->next = 0;
         navSearchNodePage = (NavSearchNodePage*)memory;
         memory->nodeKey = nodeKey;
         char insertFlag;
-        ((bool(__fastcall*)(void*, long long*, long long*, char*))BSTScatterTable_InsertOrAssign_e8cf0)(&object->unk48, &v58_key, (long long*)&navSearchNodePage, &insertFlag);
+        ((bool(__fastcall*)(void*, long long*, long long*, char*))BSTScatterTable_InsertOrAssign_e8cf0)(&object->nodeMap, &v58_key, (long long*)&navSearchNodePage, &insertFlag);
         insertResult = 0;
     }
 
 LABEL_34:
     if (insertResult == 0) {
-        ((Struct_1404eebc0_v27_2*)memory)->unk04 = unk04;
-        CombatNavmeshSearchT_InsertNodeIntoBucket(&object->unk70, memory);
+        ((Struct_1404eebc0_v27_2*)memory)->heuristic = unk04;
+        CombatNavmeshSearchT_InsertNodeIntoBucket(&object->openList, memory);
     } else if (insertResult != 1) {
         memory = nullptr;
         navSearchNodePage = 0;
@@ -712,16 +712,16 @@ LABEL_34:
 
     RefPtr refPtr;
     object->hasGoalNode = 0;
-    Helper59 helper((char*)((Struct_1404eebc0_unk160*)object->unk160)->unk58);
+    Helper59 helper((char*)((Struct_1404eebc0_unk160*)object->currentRequest)->goalLocation);
 
     unsigned short resolvedTriangle;
     if (((uint8_t(__fastcall*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(helper.buf) && BSPathingLocation_GetNavMeshAndTriangle_b6f20(helper.buf, &refPtr.p, &resolvedTriangle)) {
         object->hasGoalNode = 1;
         Struct_1404eebc0_v36* unk198 = (Struct_1404eebc0_v36*)refPtr.p;
-        object->unk198 = unk198;
+        object->goalNavmesh = unk198;
         uint16_t unk1A0 = resolvedTriangle;
-        object->unk1A0 = unk1A0;
-        uint16_t* goalTriIndices = (uint16_t*)(unk198->unk28)[unk1A0].unk00;
+        object->goalTriangle = unk1A0;
+        uint16_t* goalTriIndices = (uint16_t*)(unk198->triangles)[unk1A0].unk00;
         char* goalVertexData = (char*)unk198->goalVertexData;
         size_t vertexOffsetA = goalTriIndices[0] * 3ULL;
         size_t vertexOffsetB = goalTriIndices[1] * 3ULL;
@@ -729,23 +729,23 @@ LABEL_34:
         float x = (*(float*)(goalVertexData + vertexOffsetB * 4) + *(float*)(goalVertexData + vertexOffsetA * 4) + *(float*)(goalVertexData + vertexOffsetC * 4)) * third;
         float y = (*(float*)(goalVertexData + vertexOffsetB * 4 + 4) + *(float*)(goalVertexData + vertexOffsetA * 4 + 4) + *(float*)(goalVertexData + vertexOffsetC * 4 + 4)) * third;
         float z = (*(float*)(goalVertexData + vertexOffsetB * 4 + 8) + *(float*)(goalVertexData + vertexOffsetA * 4 + 8) + *(float*)(goalVertexData + vertexOffsetC * 4 + 8)) * third;
-        object->unk1A8 = x;
-        object->unk1AC = y;
-        object->unk1B0 = z;
+        object->goalX = x;
+        object->goalY = y;
+        object->goalZ = z;
     }
 
     Struct_1404eebc0_p188* losMapState = (Struct_1404eebc0_p188*)object->LOSMap;
-    int v43_val = (int)(losMapState->unk5D) + 1;
+    int v43_val = (int)(losMapState->minScore) + 1;
     uint8_t unk1B8 = (v43_val < -1) ? (uint8_t)v43_val : 0xFF;
-    object->unk1B8 = unk1B8;
+    object->scoreThreshold = unk1B8;
 
     BSWin32TaskletManager* randomGeneratorSingleton = BSTaskletManager_QInstance();
     DWORD tid = GetCurrentThreadId();
-    object->unk158 = randomGeneratorSingleton->IsTaskletThread(tid);
+    object->isTaskletThread = randomGeneratorSingleton->IsTaskletThread(tid);
 
     NavSearchNodePage* unk120 = nullptr;
     unsigned int index = 0;
-    char** unk78 = (char**)&object->unk78;
+    char** unk78 = (char**)&object->openBuckets;
     while (!*unk78) {
         ++index;
         ++unk78;
@@ -767,13 +767,13 @@ LABEL_34:
 
 LABEL_53:
     object->navMeshSearchNode = unk120;
-    object->unk118 = unk120;
+    object->bestNode = unk120;
 
     int spinCount = 0;
     bool searchDone;
     do {
         searchDone = CombatNavmeshSearchT_AdvanceSearch((long long*)object);
-        if (object->unk158) {
+        if (object->isTaskletThread) {
             if (++spinCount == 0x32) {
                 spinCount = 0;
                 Sleep(1);

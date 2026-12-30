@@ -54,9 +54,9 @@ struct Struct_14145eda0_functor {
     long long unk78;                    // 78
     unsigned long long unk80[2];        // 80
     unsigned long long unk90;           // 90
-    void* unk98;                        // 98  src: GUESS (confidence: low) (buffer freed at the end)
-    unsigned long long unkA0;           // A0
-    unsigned long long unkA8;           // A8
+    void* bufferBegin;                        // 98  src: GUESS (confidence: low) (buffer freed at the end); name src: GUESS (low)
+    unsigned long long bufferEnd;           // A0  src: GUESS (low)
+    unsigned long long bufferCapacity;           // A8  src: GUESS (low)
     unsigned long long unkB0;           // B0
     unsigned char unkB8;                // B8
     unsigned char _pad_B9[0x1FF];
@@ -65,7 +65,7 @@ struct Struct_14145eda0_functor {
     unsigned char _pad_2C1[0x7];
 };
 static_assert(sizeof(Struct_14145eda0_functor) == 0x2C8, "Struct_14145eda0_functor layout");
-static_assert(offsetof(Struct_14145eda0_functor, unk98) == 0x98, "unk98");
+static_assert(offsetof(Struct_14145eda0_functor, bufferBegin) == 0x98, "unk98");
 static_assert(offsetof(Struct_14145eda0_functor, unk2B8) == 0x2B8, "unk2B8");
 
 // the read operation this function builds; src: SHAPE
@@ -78,9 +78,9 @@ struct Struct_14145eda0_operation {
     Struct_14145eda0_control* control;  // 20
     Struct_14145eda0_span room;         // 28
     unsigned long long flags;           // 38
-    unsigned char unk40[0x10];          // 40  first job callable
-    unsigned char unk50[0x10];          // 50  second job callable
-    void* unk60[5];                     // 60  constructed by sub_1412ed570
+    unsigned char firstCallable[0x10];          // 40  first job callable  src: GUESS (medium)
+    unsigned char secondCallable[0x10];          // 50  second job callable  src: GUESS (medium)
+    void* proxy[5];                     // 60  constructed by sub_1412ed570  src: GUESS (medium)
     unsigned char unk88;                // 88
     unsigned char _pad_89[0x7];
 };
@@ -123,11 +123,11 @@ extern "C" void* sub_14145eda0(Struct_14145eda0_socketRef* socket /* src: GUESS 
     functor.unk80[0] = 0;
     functor.unk80[1] = 0;
     functor.unk90 = 0;
-    functor.unk98 = nullptr;
-    functor.unkA8 = 0;
+    functor.bufferBegin = nullptr;
+    functor.bufferCapacity = 0;
     functor.unkB0 = 0;
     functor.unkB8 = 0;
-    functor.unkA0 = 0;
+    functor.bufferEnd = 0;
     functor.unk2B8 = 0;
     functor.unk2C0 = 0;
     functor.vtbl = vtbl_141b1cae8;
@@ -155,9 +155,9 @@ extern "C" void* sub_14145eda0(Struct_14145eda0_socketRef* socket /* src: GUESS 
     op->room = roomCopy;
     op->flags = *flags;
 
-    ((void (*)(Struct_14145eda0_functor*, void*))functor.vtbl[3])(&functor, op->unk40);
-    ((void (*)(Struct_14145eda0_holder*, void*))callback.object->vtbl[2])(callback.object, op->unk50);
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(op->unk60);
+    ((void (*)(Struct_14145eda0_functor*, void*))functor.vtbl[3])(&functor, op->firstCallable);
+    ((void (*)(Struct_14145eda0_holder*, void*))callback.object->vtbl[2])(callback.object, op->secondCallable);
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(op->proxy);
     op->unk88 = 0;
 
     Struct_14145eda0_control* release = localSocket.control;
@@ -167,12 +167,12 @@ extern "C" void* sub_14145eda0(Struct_14145eda0_socketRef* socket /* src: GUESS 
             ((void (*)(Struct_14145eda0_control*))release->vtbl[1])(release);
     }
 
-    if (functor.unk98) {
+    if (functor.bufferBegin) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            g_bnet_ModDetails_dtor_ptr(functor.unk98);
-        functor.unk98 = nullptr;
-        functor.unkA0 = 0;
-        functor.unkA8 = 0;
+            g_bnet_ModDetails_dtor_ptr(functor.bufferBegin);
+        functor.bufferBegin = nullptr;
+        functor.bufferEnd = 0;
+        functor.bufferCapacity = 0;
     }
     if (functor.destroy)
         functor.destroy(functor.target);

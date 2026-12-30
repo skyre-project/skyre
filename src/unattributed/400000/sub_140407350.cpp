@@ -35,8 +35,8 @@ namespace {
 // Struct_140407350_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140407350_listNode {
     void* listNode;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* prev;                        // 08  src: GUESS (medium)
+    void* item;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140407350_listNode) == 0x18, "Struct_140407350_listNode layout");
 }
@@ -47,13 +47,13 @@ struct MemoryManager;
 namespace {
 // Struct_140407350_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140407350_self {
-    Struct_140407350_unk00_el* unk00;   // 00
-    int unk08;                          // 08
+    Struct_140407350_unk00_el* entries;   // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    Struct_140407350_unk10* unk10;      // 10
-    void* unk18;                        // 18
-    Struct_140407350_listNode* unk20;   // 20
-    int unk28;                          // 28
+    Struct_140407350_unk10* listAllocator;      // 10  src: GUESS (medium)
+    void* head;                        // 18  src: GUESS (medium)
+    Struct_140407350_listNode* tail;   // 20  src: GUESS (medium)
+    int listCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140407350_self) == 0x30, "Struct_140407350_self layout");
@@ -64,12 +64,12 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140407350(Struct_140407350_self* self /* src: GUESS (medium) */) {
     int flaggedCount = 0;  // src: GUESS (medium)
-    if (self->unk08 > 0) {
+    if (self->count > 0) {
         s64 offset = 0;  // src: GUESS (medium)
         do {
-            if (*(unsigned char*)((char*)self->unk00 + offset + 4)) {
+            if (*(unsigned char*)((char*)self->entries + offset + 4)) {
                 ++flaggedCount;
-                *(unsigned char*)((char*)self->unk00 + offset + 4) = 0;
+                *(unsigned char*)((char*)self->entries + offset + 4) = 0;
                 offset += 8;
             } else {
                 // allocate a list node holding this entry, then append it to the list
@@ -78,26 +78,26 @@ extern "C" void sub_140407350(Struct_140407350_self* self /* src: GUESS (medium)
                 // MemoryManager::GetThreadScrapHeap: 8-byte node allocation
                 Struct_140407350_node* node = (Struct_140407350_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (medium)
                 node->unk04 = 2;
-                node->unk00 = *(int*)((char*)self->unk00 + offset);
-                Struct_140407350_listNode* listNode = (Struct_140407350_listNode*)(*(void* (**)(void*))(self->unk10)->unk08)(&self->unk10);  // src: GUESS (medium)
-                listNode->unk10 = node;
+                node->unk00 = *(int*)((char*)self->entries + offset);
+                Struct_140407350_listNode* listNode = (Struct_140407350_listNode*)(*(void* (**)(void*))(self->listAllocator)->unk08)(&self->listAllocator);  // src: GUESS (medium)
+                listNode->item = node;
                 listNode->listNode = 0;
-                listNode->unk08 = self->unk20;
-                Struct_140407350_listNode* tail = self->unk20;  // src: GUESS (medium)
+                listNode->prev = self->tail;
+                Struct_140407350_listNode* tail = self->tail;  // src: GUESS (medium)
                 if (tail)
                     tail->listNode = listNode;
                 else
-                    self->unk18 = listNode;
-                ++self->unk28;
-                self->unk20 = listNode;
-                long long newCount = --self->unk08;  // src: GUESS (medium)
+                    self->head = listNode;
+                ++self->listCount;
+                self->tail = listNode;
+                long long newCount = --self->count;  // src: GUESS (medium)
                 // move the last entry into the vacated slot to compact the array
                 if ((int)newCount > flaggedCount) {
-                    *(int*)((char*)self->unk00 + offset) = self->unk00[newCount].unk00;
-                    *(unsigned char*)((char*)self->unk00 + offset + 4) =
-                        self->unk00[(long long)self->unk08].unk04;
+                    *(int*)((char*)self->entries + offset) = self->entries[newCount].unk00;
+                    *(unsigned char*)((char*)self->entries + offset + 4) =
+                        self->entries[(long long)self->count].unk04;
                 }
             }
-        } while (flaggedCount < self->unk08);
+        } while (flaggedCount < self->count);
     }
 }

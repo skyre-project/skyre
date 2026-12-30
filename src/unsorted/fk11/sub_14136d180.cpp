@@ -17,10 +17,10 @@ namespace {
 // Struct_14136d180_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136d180_v10 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char hasServerNote;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    char* unk10;                        // 10
-    unsigned char unk18;                // 18
+    char* clientNote;                        // 10  src: GUESS (medium)
+    unsigned char hasClientNote;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
     unsigned long long loadOrder;           // 20  src: GUESS (low)
     char* contentIdText;                        // 28  src: GUESS (low)
@@ -31,11 +31,11 @@ static_assert(sizeof(Struct_14136d180_v10) == 0x30, "Struct_14136d180_v10 layout
 namespace {
 // Struct_14136d180_cat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14136d180_cat {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x180];         // 20
-    unsigned char unk1A0;               // 1A0
+    unsigned char inlineEntries[0x180];         // 20  src: GUESS (medium)
+    unsigned char hasValue;               // 1A0  src: GUESS (medium)
     unsigned char _pad_1A1[0x7];
 };
 static_assert(sizeof(Struct_14136d180_cat) == 0x1A8, "Struct_14136d180_cat layout");
@@ -44,12 +44,12 @@ static_assert(sizeof(Struct_14136d180_cat) == 0x1A8, "Struct_14136d180_cat layou
 namespace {
 // Struct_14136d180_hw: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14136d180_hw {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned char _pad_10[0x10];
-    uint64_t unk20;  // 20
+    uint64_t inlineEntries;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
-    unsigned char unk68;  // 68
+    unsigned char hasValue;  // 68  src: GUESS (medium)
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_14136d180_hw) == 0x70, "Struct_14136d180_hw layout");
@@ -59,46 +59,46 @@ namespace {
 // Struct_14136d180_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14136d180_a2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x100];         // 10
-    unsigned char unk110;               // 110
+    unsigned char product[0x100];         // 10  src: GUESS (medium)
+    unsigned char hasProduct;               // 110  src: GUESS (medium)
     unsigned char _pad_111[0x7];
-    void* unk118;  // 118
+    void* titleText;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x8];
     void* unk128;  // 128
     unsigned char _pad_130[0x8];
-    unsigned char unk138[0x40];         // 138
-    unsigned char unk178;               // 178
+    unsigned char inlineTitle[0x40];         // 138  src: GUESS (medium)
+    unsigned char hasTitle;               // 178  src: GUESS (medium)
     unsigned char _pad_179[0x7];
-    void* unk180;  // 180
+    void* descriptionText;  // 180  src: GUESS (medium)
     unsigned char _pad_188[0x8];
     void* unk190;  // 190
     unsigned char _pad_198[0x8];
-    unsigned char unk1A0[0x100];        // 1A0
-    unsigned char unk2A0;               // 2A0
+    unsigned char inlineDescription[0x100];        // 1A0  src: GUESS (medium)
+    unsigned char hasDescription;               // 2A0  src: GUESS (medium)
     unsigned char _pad_2A1[0x7];
-    void* unk2A8;  // 2A8
+    void* overviewText;  // 2A8  src: GUESS (medium)
     unsigned char _pad_2B0[0x8];
     void* unk2B8;  // 2B8
     unsigned char _pad_2C0[0x8];
-    unsigned char unk2C8[0x100];        // 2C8
-    unsigned char unk3C8;               // 3C8
+    unsigned char inlineOverview[0x100];        // 2C8  src: GUESS (medium)
+    unsigned char hasOverview;               // 3C8  src: GUESS (medium)
     unsigned char _pad_3C9[0x7];
-    void* unk3D0;  // 3D0
+    void* customDataText;  // 3D0  src: GUESS (medium)
     unsigned char _pad_3D8[0x8];
     void* unk3E0;  // 3E0
     unsigned char _pad_3E8[0x8];
-    unsigned char unk3F0[0x100];        // 3F0
-    unsigned char unk4F0;               // 4F0
+    unsigned char inlineCustomData[0x100];        // 3F0  src: GUESS (medium)
+    unsigned char hasCustomData;               // 4F0  src: GUESS (medium)
     unsigned char _pad_4F1[0xF];
-    unsigned char unk500[0x2];          // 500
-    unsigned char unk502[0x6];          // 502
-    unsigned char unk508[0x1A8];        // 508
-    unsigned char unk6B0[0x70];         // 6B0
+    unsigned char beta[0x2];          // 500  src: GUESS (medium)
+    unsigned char maintenance[0x6];          // 502  src: GUESS (medium)
+    unsigned char categories[0x1A8];        // 508  src: GUESS (medium)
+    unsigned char hardwarePlatforms[0x70];         // 6B0  src: GUESS (medium)
     void* versionBase;                       // 720  src: GUESS (low)
     void* unk728;                       // 728
     unsigned char _pad_730[0x8];
-    unsigned long long unk738;          // 738
-    unsigned char unk740[0x1];          // 740 only its address is used: extent unknown
+    unsigned long long versionCount;          // 738  src: GUESS (medium)
+    unsigned char inlineVersions[0x1];          // 740 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136d180_a2) == 0x748, "Struct_14136d180_a2 layout");
 }
@@ -164,40 +164,40 @@ extern "C" void sub_14136d180(Struct_14136d180_a1* writer /* src: GUESS (medium)
     char* unk21FB8 = (char*)&writer->unk21FB8;
     JsonWriter_BeginObject(unk21FB8);
 
-    if (object->unk178) {
-        char* unk118 = (char*)object->unk118;
+    if (object->hasTitle) {
+        char* unk118 = (char*)object->titleText;
         if ((char*)object->unk128 == unk118)
-            unk118 = (char*)&object->unk138;
+            unk118 = (char*)&object->inlineTitle;
         JsonWriter_WriteTextMember(unk21FB8, "title", unk118);
     }
-    if (object->unk2A0) {
-        char* unk180 = (char*)object->unk180;
+    if (object->hasDescription) {
+        char* unk180 = (char*)object->descriptionText;
         if ((char*)object->unk190 == unk180)
-            unk180 = (char*)&object->unk1A0;
+            unk180 = (char*)&object->inlineDescription;
         JsonWriter_WriteTextMember(unk21FB8, "description", unk180);
     }
-    if (object->unk110) {
-        JsonWriter_WriteTextMember(unk21FB8, "product", &object->unk10);
+    if (object->hasProduct) {
+        JsonWriter_WriteTextMember(unk21FB8, "product", &object->product);
     }
-    if (object->unk3C8) {
-        char* unk2A8 = (char*)object->unk2A8;
+    if (object->hasOverview) {
+        char* unk2A8 = (char*)object->overviewText;
         if ((char*)object->unk2B8 == unk2A8)
-            unk2A8 = (char*)&object->unk2C8;
+            unk2A8 = (char*)&object->inlineOverview;
         JsonWriter_WriteTextMember(unk21FB8, "overview", unk2A8);
     }
-    if (object->unk4F0) {
-        char* unk3D0 = (char*)object->unk3D0;
+    if (object->hasCustomData) {
+        char* unk3D0 = (char*)object->customDataText;
         if ((char*)object->unk3E0 == unk3D0)
-            unk3D0 = (char*)&object->unk3F0;
+            unk3D0 = (char*)&object->inlineCustomData;
         JsonWriter_WriteKeyAndText(unk21FB8, "custom_data", unk3D0);
     }
 
-    Struct_14136d180_hw* hw = (Struct_14136d180_hw*)&object->unk6B0;
-    if (hw->unk68) {
+    Struct_14136d180_hw* hw = (Struct_14136d180_hw*)&object->hardwarePlatforms;
+    if (hw->hasValue) {
         JsonWriter_BeginArray_Named(unk21FB8, "hardware_platforms");
-        uint64_t* unk00 = (uint64_t*)hw->unk00;
+        uint64_t* unk00 = (uint64_t*)hw->entries;
         if (unk00 == (uint64_t*)hw->unk08)
-            unk00 = &hw->unk20;
+            unk00 = &hw->inlineEntries;
         for (; unk00 != (uint64_t*)bnet_SmallVector_end_6d5c0(hw); ++unk00) {
             const char* platformName = GetPlatformName_d2850(*unk00);
             JsonWriter_WriteString((__int64*)unk21FB8, platformName);
@@ -205,27 +205,27 @@ extern "C" void sub_14136d180(Struct_14136d180_a1* writer /* src: GUESS (medium)
         JsonWriter_EndArray((long long*)unk21FB8);
     }
 
-    Struct_14136d180_cat* cat = (Struct_14136d180_cat*)&object->unk508;
-    if (cat->unk1A0) {
+    Struct_14136d180_cat* cat = (Struct_14136d180_cat*)&object->categories;
+    if (cat->hasValue) {
         JsonWriter_BeginArray_Named(unk21FB8, "categories");
-        char* unk00 = (char*)cat->unk00;
+        char* unk00 = (char*)cat->entries;
         if (unk00 == (char*)cat->unk08)
-            unk00 = (char*)&cat->unk20;
+            unk00 = (char*)&cat->inlineEntries;
         for (; unk00 != (char*)bnet_SmallVector_end_50c70(cat); unk00 += 0x60) {
             JsonWriter_WriteString((__int64*)unk21FB8, unk00 + 0x10);
         }
         JsonWriter_EndArray((long long*)unk21FB8);
     }
 
-    if (object->unk738) {
+    if (object->versionCount) {
         JsonWriter_BeginArray_Named(unk21FB8, "content_versions");
         Struct_14136d180_v10* unk720 = (Struct_14136d180_v10*)object->versionBase;
         if ((char*)unk720 == (char*)object->unk728)
-            unk720 = (Struct_14136d180_v10*)&object->unk740;
+            unk720 = (Struct_14136d180_v10*)&object->inlineVersions;
         while (true) {
             char* versionBase = (char*)object->versionBase;
-            uint64_t entriesBytes = 0x30ULL * object->unk738;
-            char* versionEnd = (versionBase == (char*)object->unk728) ? ((char*)&object->unk740 + entriesBytes) : (versionBase + entriesBytes);
+            uint64_t entriesBytes = 0x30ULL * object->versionCount;
+            char* versionEnd = (versionBase == (char*)object->unk728) ? ((char*)&object->inlineVersions + entriesBytes) : (versionBase + entriesBytes);
             if ((char*)unk720 == versionEnd)
                 break;
 
@@ -243,18 +243,18 @@ extern "C" void sub_14136d180(Struct_14136d180_a1* writer /* src: GUESS (medium)
 
             JsonWriter_BeginObject_Named(unk21FB8, "note_id");
 
-            if (unk720->unk08) {
+            if (unk720->hasServerNote) {
                 JsonWriter_BeginMember(unk21FB8);
                 JsonWriter_WriteKey(unk21FB8, "server");
                 FixedString_Append_8b8d0((Buf*)unk21FB8, "\"");
                 FixedString_Append_8b8d0((Buf*)unk21FB8, *(const char**)unk720);
                 FixedString_Append_8b8d0((Buf*)unk21FB8, "\"");
             }
-            if (unk720->unk18) {
+            if (unk720->hasClientNote) {
                 JsonWriter_BeginMember(unk21FB8);
                 JsonWriter_WriteKey(unk21FB8, "client");
                 FixedString_Append_8b8d0((Buf*)unk21FB8, "\"");
-                FixedString_Append_8b8d0((Buf*)unk21FB8, unk720->unk10);
+                FixedString_Append_8b8d0((Buf*)unk21FB8, unk720->clientNote);
                 FixedString_Append_8b8d0((Buf*)unk21FB8, "\"");
             }
 
@@ -265,7 +265,7 @@ extern "C" void sub_14136d180(Struct_14136d180_a1* writer /* src: GUESS (medium)
         JsonWriter_EndArray((long long*)unk21FB8);
     }
 
-    JsonWriter_WriteMember_6cb90(unk21FB8, "beta", (const unsigned char*)&object->unk500);
-    JsonWriter_WriteMember_6cb90(unk21FB8, "maintenance", (const unsigned char*)&object->unk502);
+    JsonWriter_WriteMember_6cb90(unk21FB8, "beta", (const unsigned char*)&object->beta);
+    JsonWriter_WriteMember_6cb90(unk21FB8, "maintenance", (const unsigned char*)&object->maintenance);
     JsonWriter_EndObject((Q*)unk21FB8);
 }

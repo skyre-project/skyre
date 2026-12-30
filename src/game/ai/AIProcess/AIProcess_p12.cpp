@@ -111,44 +111,44 @@ struct Struct_TESNPC_faceNPC {
 namespace {
 // Struct_1406e66a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e66a0_self {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long middleLow;                    // 00  src: GUESS (low) (field of AIProcess)
+    long long middleHigh;                    // 08  src: GUESS (low) (field of AIProcess)
+    long long high;                    // 10  src: GUESS (low) (field of AIProcess)
     unsigned char _pad_18[0x30];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    long long unk50;                    // 50
-    unsigned int unk58;                 // 58
+    unsigned int hourLastProcessed;                 // 48  src: GUESS (low) (field of AIProcess)
+    unsigned int dateLastProcessed;                 // 4C  src: GUESS (low) (field of AIProcess)
+    long long cachedValues;                    // 50  src: GUESS (low) (field of AIProcess)
+    unsigned int numberItemsActivate;                 // 58  src: GUESS (low) (field of AIProcess)
     unsigned char _pad_5C[0x4];
-    long long unk60;                    // 60
+    long long objects;                    // 60  src: GUESS (low) (field of AIProcess)
     long long unk68;                    // 68
-    long long unk70;                    // 70
+    long long genericLocations;                    // 70  src: GUESS (low) (field of AIProcess)
     long long unk78;                    // 78
-    long long unk80;                    // 80
-    long long unk88;                    // 88
-    long long unk90;                    // 90
-    unsigned int unk98;                 // 98
+    long long acquireObject;                    // 80  src: GUESS (low) (field of AIProcess)
+    long long savedAcquireObject;                    // 88  src: GUESS (low) (field of AIProcess)
+    long long essentialDownTimer;                    // 90  src: GUESS (low) (field of AIProcess)
+    unsigned int trackedDamage;                 // 98  src: GUESS (low) (field of AIProcess)
     unsigned char _pad_9C[0x1C];
-    long long unkB8;                    // B8
-    long long unkC0;                    // C0
+    long long listHead;                    // B8  src: GUESS (low)
+    long long listTail;                    // C0  src: GUESS (low)
     long long unkC8;                    // C8
     long long unkD0;                    // D0
     long long unkD8;                    // D8
     long long unkE0;                    // E0
     unsigned int unkE8;                 // E8
     unsigned char _pad_EC[0x4];
-    long long unkF0;                    // F0
+    long long equippedObjects;                    // F0  src: GUESS (low) (field of AIProcess)
     long long unkF8;                    // F8
-    long long unk100;                   // 100
-    long long unk108;                   // 108
-    long long unk110;                   // 110
-    long long unk118;                   // 118
-    long long unk120;                   // 120
-    long long unk128;                   // 128
+    long long itemBeingUsed;                   // 100  src: GUESS (low) (field of AIProcess)
+    long long combatDelayTimer;                   // 108  src: GUESS (low) (field of AIProcess)
+    long long followTarget;                   // 110  src: GUESS (low) (field of AIProcess)
+    long long arrestTarget;                   // 118  src: GUESS (low) (field of AIProcess)
+    long long targetFormList;                   // 120  src: GUESS (low) (field of AIProcess)
+    long long topicToSay;                   // 128  src: GUESS (low) (field of AIProcess)
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x2];
-    unsigned char unk136[0x4];          // 136  src: SHAPE (embedded object: address only)
-    unsigned short unk13A;              // 13A
+    unsigned char lowProcessFlags[0x4];          // 136  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of AIProcess)
+    unsigned short endAlarmOnActor;              // 13A  src: GUESS (low) (field of AIProcess)
     unsigned char _pad_13C[0x4];
 };
 static_assert(sizeof(Struct_1406e66a0_self) == 0x140, "Struct_1406e66a0_self layout");
@@ -1071,42 +1071,42 @@ struct Tmp {
 void* AIProcess::Construct_1406e66a0() {
     SKD_FN(1406e66a0);
     char* self = (char*)this;
-  ((Struct_1406e66a0_self*)self)->unk00 = 0;
-  ((Struct_1406e66a0_self*)self)->unk08 = 0;
-  ((Struct_1406e66a0_self*)self)->unk10 = 0;
+  ((Struct_1406e66a0_self*)self)->middleLow = 0;
+  ((Struct_1406e66a0_self*)self)->middleHigh = 0;
+  ((Struct_1406e66a0_self*)self)->high = 0;
   EH(sub_1406e01a0((char*)&((AIProcess*)self)->currentPackage.packageLock.owningThread));
-  ((Struct_1406e66a0_self*)self)->unk48 = 0xBF800000u;
-  ((Struct_1406e66a0_self*)self)->unk4C = 0;
-  ((Struct_1406e66a0_self*)self)->unk50 = 0;
-  ((Struct_1406e66a0_self*)self)->unk58 = 0;
-  ((Struct_1406e66a0_self*)self)->unk60 = 0;
+  ((Struct_1406e66a0_self*)self)->hourLastProcessed = 0xBF800000u;
+  ((Struct_1406e66a0_self*)self)->dateLastProcessed = 0;
+  ((Struct_1406e66a0_self*)self)->cachedValues = 0;
+  ((Struct_1406e66a0_self*)self)->numberItemsActivate = 0;
+  ((Struct_1406e66a0_self*)self)->objects = 0;
   ((Struct_1406e66a0_self*)self)->unk68 = 0;
-  ((Struct_1406e66a0_self*)self)->unk70 = 0;
+  ((Struct_1406e66a0_self*)self)->genericLocations = 0;
   ((Struct_1406e66a0_self*)self)->unk78 = 0;
-  ((Struct_1406e66a0_self*)self)->unk80 = 0;
-  ((Struct_1406e66a0_self*)self)->unk88 = 0;
-  ((Struct_1406e66a0_self*)self)->unk90 = 0;
-  ((Struct_1406e66a0_self*)self)->unk98 = 0;
+  ((Struct_1406e66a0_self*)self)->acquireObject = 0;
+  ((Struct_1406e66a0_self*)self)->savedAcquireObject = 0;
+  ((Struct_1406e66a0_self*)self)->essentialDownTimer = 0;
+  ((Struct_1406e66a0_self*)self)->trackedDamage = 0;
   EH(BSTArrayHeapAllocator_ctor((char*)&((AIProcess*)self)->equippedForms.data));
   EH(BSTArrayBase_ctor((char*)&((AIProcess*)self)->equippedForms.size));
-  ((Struct_1406e66a0_self*)self)->unkB8 = 0;
-  ((Struct_1406e66a0_self*)self)->unkC0 = (long long)((char*)&((AIProcess*)self)->unk0B8);
+  ((Struct_1406e66a0_self*)self)->listHead = 0;
+  ((Struct_1406e66a0_self*)self)->listTail = (long long)((char*)&((AIProcess*)self)->unk0B8);
   ((Struct_1406e66a0_self*)self)->unkC8 = 0;
   ((Struct_1406e66a0_self*)self)->unkD0 = 0;
   ((Struct_1406e66a0_self*)self)->unkD8 = 0;
   ((Struct_1406e66a0_self*)self)->unkE0 = 0;
   ((Struct_1406e66a0_self*)self)->unkE8 = 0;
-  ((Struct_1406e66a0_self*)self)->unkF0 = 0;
+  ((Struct_1406e66a0_self*)self)->equippedObjects = 0;
   ((Struct_1406e66a0_self*)self)->unkF8 = 0;
-  ((Struct_1406e66a0_self*)self)->unk100 = 0;
-  ((Struct_1406e66a0_self*)self)->unk108 = 0;
-  ((Struct_1406e66a0_self*)self)->unk110 = 0;
-  ((Struct_1406e66a0_self*)self)->unk118 = 0;
-  ((Struct_1406e66a0_self*)self)->unk120 = 0;
-  ((Struct_1406e66a0_self*)self)->unk128 = 0;
+  ((Struct_1406e66a0_self*)self)->itemBeingUsed = 0;
+  ((Struct_1406e66a0_self*)self)->combatDelayTimer = 0;
+  ((Struct_1406e66a0_self*)self)->followTarget = 0;
+  ((Struct_1406e66a0_self*)self)->arrestTarget = 0;
+  ((Struct_1406e66a0_self*)self)->targetFormList = 0;
+  ((Struct_1406e66a0_self*)self)->topicToSay = 0;
   ((Struct_1406e66a0_self*)self)->unk130 = 0;
-  *(unsigned*)((Struct_1406e66a0_self*)self)->unk136 = 0x300;  // unaligned store, keep as-is
-  ((Struct_1406e66a0_self*)self)->unk13A = 0;
+  *(unsigned*)((Struct_1406e66a0_self*)self)->lowProcessFlags = 0x300;  // unaligned store, keep as-is
+  ((Struct_1406e66a0_self*)self)->endAlarmOnActor = 0;
   // sub_1406e0300 is AIConversationSlot::Reset, called on the +0x18 sub-object
   EH(ActorPackage_NullOut((char*)&((AIProcess*)self)->currentPackage.packageLock.owningThread));
   return self;

@@ -6,14 +6,14 @@
 namespace {
 // Struct_14120aff0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14120aff0_d {
-    long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    long long navMesh;                    // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int x;                 // 18  src: GUESS (medium)
+    unsigned int y;                 // 1C  src: GUESS (medium)
+    unsigned int z;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14120aff0_d) == 0x28, "Struct_14120aff0_d layout");
@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_14120aff0_d) == 0x28, "Struct_14120aff0_d layout");
 namespace {
 // Struct_14120aff0_origin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120aff0_origin {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    unsigned int unk08;                 // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     float originT;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120aff0_origin) == 0x10, "Struct_14120aff0_origin layout");
@@ -33,12 +33,12 @@ namespace {
 namespace {
 // Struct_14120aff0_start: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120aff0_start {
-    long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    long long navMesh;                    // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0xE];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int x;                 // 18  src: GUESS (medium)
+    unsigned int y;                 // 1C  src: GUESS (medium)
+    unsigned int z;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14120aff0_start) == 0x28, "Struct_14120aff0_start layout");
@@ -87,16 +87,16 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(void* start__p, vo
 
     float radius = walker->radius;  // src: GUESS (medium) walker radius
     float originT = origin->originT;  // src: GUESS (medium) origin time
-    ((Struct_14120aff0_d*)loc.d)->unk00 = start->unk00;
-    ((Struct_14120aff0_d*)loc.d)->unk08 = start->unk08;
-    ((Struct_14120aff0_d*)loc.d)->unk18 = start->unk18;
-    ((Struct_14120aff0_d*)loc.d)->unk1C = start->unk1C;
-    ((Struct_14120aff0_d*)loc.d)->unk20 = start->unk20;
+    ((Struct_14120aff0_d*)loc.d)->navMesh = start->navMesh;
+    ((Struct_14120aff0_d*)loc.d)->triangleIndex = start->triangleIndex;
+    ((Struct_14120aff0_d*)loc.d)->x = start->x;
+    ((Struct_14120aff0_d*)loc.d)->y = start->y;
+    ((Struct_14120aff0_d*)loc.d)->z = start->z;
     ((Struct_14120aff0_d*)loc.d)->unk10 = 0xFFFFFFFFu;
     float reach1 = (dir->unk10 == 0) ? originT - radius : originT + radius;  // src: GUESS (medium) leg 1 reach
-    float x = origin->unk00;  // src: GUESS (high) origin x
-    float y = origin->unk04;  // src: GUESS (high) origin y
-    unsigned z = origin->unk08;  // src: GUESS (high) origin z bits
+    float x = origin->x;  // src: GUESS (high) origin x
+    float y = origin->y;  // src: GUESS (high) origin y
+    unsigned z = origin->z;  // src: GUESS (high) origin z bits
     walk.q = &loc;
     probe[0] = x;
     walk.p = endPt;
@@ -122,9 +122,9 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(void* start__p, vo
     }
     float originT2 = origin->originT;  // src: GUESS (medium) origin time, reread for leg 2
     float reach2 = (dir->unk10 != 0) ? originT2 - radius : originT2 + radius;  // src: GUESS (medium) leg 2 reach
-    x = origin->unk00;
-    y = origin->unk04;
-    z = origin->unk08;
+    x = origin->x;
+    y = origin->y;
+    z = origin->z;
     walk.q = &loc;
     probe[0] = x;
     walk.p = endPt;

@@ -26,20 +26,20 @@ struct Struct_14137cbe0_a1 {
     unsigned long long unkA48;          // A48
     unsigned long long unkA50;          // A50
     unsigned char _pad_A58[0x970];
-    unsigned long long unk13C8;         // 13C8
-    unsigned long long unk13D0;         // 13D0
+    unsigned long long firstTextBegin;         // 13C8  src: GUESS (low)
+    unsigned long long firstTextEnd;         // 13D0  src: GUESS (low)
     unsigned long long unk13D8;         // 13D8
     unsigned long long unk13E0;         // 13E0
     unsigned char unk13E8;              // 13E8
     unsigned char _pad_13E9[0x7F];
-    unsigned long long unk1468;         // 1468
-    unsigned long long unk1470;         // 1470
+    unsigned long long secondTextBegin;         // 1468  src: GUESS (low)
+    unsigned long long secondTextEnd;         // 1470  src: GUESS (low)
     unsigned long long unk1478;         // 1478
     unsigned long long unk1480;         // 1480
     unsigned char unk1488;              // 1488
     unsigned char _pad_1489[0x3F];
-    unsigned long long unk14C8;         // 14C8
-    unsigned long long unk14D0;         // 14D0
+    unsigned long long thirdTextBegin;         // 14C8  src: GUESS (low)
+    unsigned long long thirdTextEnd;         // 14D0  src: GUESS (low)
     unsigned long long unk14D8;         // 14D8
     unsigned long long unk14E0;         // 14E0
     unsigned char unk14E8;              // 14E8
@@ -113,31 +113,31 @@ extern "C" void* sub_14137cbe0(Struct_14137cbe0_a1* elem /* src: GUESS (low) */)
     elem->unkA50 = 0;
     _ReadWriteBarrier();
 
-    elem->unk13C8 = 0;
-    elem->unk13D0 = 0;
+    elem->firstTextBegin = 0;
+    elem->firstTextEnd = 0;
     elem->unk13D8 = 0;
     elem->unk13E0 = 0;
     elem->unk13E8 = 0;
     _ReadWriteBarrier();
-    elem->unk13D0 = (volatile uint64_t)elem->unk13C8;
+    elem->firstTextEnd = (volatile uint64_t)elem->firstTextBegin;
     _ReadWriteBarrier();
 
-    elem->unk1468 = 0;
-    elem->unk1470 = 0;
+    elem->secondTextBegin = 0;
+    elem->secondTextEnd = 0;
     elem->unk1478 = 0;
     elem->unk1480 = 0;
     elem->unk1488 = 0;
     _ReadWriteBarrier();
-    elem->unk1470 = (volatile uint64_t)elem->unk1468;
+    elem->secondTextEnd = (volatile uint64_t)elem->secondTextBegin;
     _ReadWriteBarrier();
 
-    elem->unk14C8 = 0;
-    elem->unk14D0 = 0;
+    elem->thirdTextBegin = 0;
+    elem->thirdTextEnd = 0;
     elem->unk14D8 = 0;
     elem->unk14E0 = 0;
     elem->unk14E8 = 0;
     _ReadWriteBarrier();
-    elem->unk14D0 = (volatile uint64_t)elem->unk14C8;
+    elem->thirdTextEnd = (volatile uint64_t)elem->thirdTextBegin;
     _ReadWriteBarrier();
 
     elem->unk1528 = 0;

@@ -7,7 +7,7 @@ namespace {
 // Struct_141151fd0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141151fd0_v8 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141151fd0_v8) == 0x10, "Struct_141151fd0_v8 layout");
 }
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_141151fd0_v8) == 0x10, "Struct_141151fd0_v8 layout")
 namespace {
 // Struct_141151fd0_p1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141151fd0_p1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* pool;                        // 00  src: GUESS (medium)
+    void* head;                        // 08  src: GUESS (medium)
+    int count;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141151fd0_p1) == 0x18, "Struct_141151fd0_p1 layout");
@@ -34,7 +34,7 @@ struct Struct_141151fd0_p2 {
     unsigned long long unk30;           // 30
     unsigned long long unk38;           // 38
     unsigned char _pad_40[0x2];
-    unsigned short unk42;               // 42
+    unsigned short flags;               // 42  src: GUESS (medium)
     unsigned short unk44;               // 44
     unsigned char _pad_46[0x2];
 };
@@ -46,7 +46,7 @@ extern "C" Struct_141151fd0* hkGeometryProcessing_PoolAllocator_allocateNewPool_
 extern "C" void* sub_141151fd0(Struct_141151fd0_p1* object /* src: GUESS (low) */, Struct_141151fd0_p2* init /* src: GUESS (low) */) {
     Struct_141151fd0_p1* poolRoot = object;
     Struct_141151fd0_p2* nodeSrc = init;
-    Struct_141151fd0* unk00 = (Struct_141151fd0*)poolRoot->unk00;
+    Struct_141151fd0* unk00 = (Struct_141151fd0*)poolRoot->pool;
     if (!unk00 || !unk00->unkC00)
         unk00 = hkGeometryProcessing_PoolAllocator_allocateNewPool_52370(object);
     Struct_141152370* unkC00 = (Struct_141152370*)unk00->unkC00;
@@ -59,19 +59,19 @@ extern "C" void* sub_141151fd0(Struct_141151fd0_p1* object /* src: GUESS (low) *
     unkC00->unk28 = nodeSrc->unk28;
     unkC00->unk30 = nodeSrc->unk30;
     unkC00->unk38 = nodeSrc->unk38;
-    unkC00->unk42 ^= (unkC00->unk42 ^ nodeSrc->unk42) & 7;
-    unsigned short unk42 = unkC00->unk42 ^ ((unkC00->unk42 ^ nodeSrc->unk42) & 8);
+    unkC00->unk42 ^= (unkC00->unk42 ^ nodeSrc->flags) & 7;
+    unsigned short unk42 = unkC00->unk42 ^ ((unkC00->unk42 ^ nodeSrc->flags) & 8);
     unkC00->unk42 = unk42;
-    unsigned short mergedFlags = unk42 ^ (((unsigned char)unk42 ^ (unsigned char)nodeSrc->unk42) & 0x10);
+    unsigned short mergedFlags = unk42 ^ (((unsigned char)unk42 ^ (unsigned char)nodeSrc->flags) & 0x10);
     unkC00->unk42 = mergedFlags;
-    unkC00->unk42 = nodeSrc->unk42 ^ (((unsigned char)mergedFlags ^ (unsigned char)nodeSrc->unk42) & 0x1F);
+    unkC00->unk42 = nodeSrc->flags ^ (((unsigned char)mergedFlags ^ (unsigned char)nodeSrc->flags) & 0x1F);
     unkC00->unk44 = nodeSrc->unk44;
     unkC00->unk08 = 0;
-    *(char**)&unkC00->unk00 = (char*)poolRoot->unk08;
-    Struct_141151fd0_v8* unk08 = (Struct_141151fd0_v8*)poolRoot->unk08;
+    *(char**)&unkC00->unk00 = (char*)poolRoot->head;
+    Struct_141151fd0_v8* unk08 = (Struct_141151fd0_v8*)poolRoot->head;
     if (unk08)
-        unk08->unk08 = (char*)unkC00;
-    ++poolRoot->unk10;
-    poolRoot->unk08 = unkC00;
+        unk08->prev = (char*)unkC00;
+    ++poolRoot->count;
+    poolRoot->head = unkC00;
     return unkC00;
 }

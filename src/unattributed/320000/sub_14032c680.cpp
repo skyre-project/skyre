@@ -10,7 +10,7 @@ namespace {
 // Struct_14032c680_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032c680_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032c680_candidate) == 0x18, "Struct_14032c680_candidate layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14032c680_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032c680_homeBucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032c680_homeBucket) == 0x18, "Struct_14032c680_homeBucket layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14032c680_walker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032c680_walker {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032c680_walker) == 0x18, "Struct_14032c680_walker layout");
 }
@@ -44,7 +44,7 @@ struct Opaque_14032c680_table;
 namespace {
 // Struct_14032c680_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032c680_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     Struct_14032c680_node* next;       // 10  src: GUESS (medium)
@@ -55,10 +55,10 @@ static_assert(sizeof(Struct_14032c680_node) == 0x18, "Struct_14032c680_node layo
 namespace {
 // Struct_14032c680_oldHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032c680_oldHead {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_14032c680_oldHead* unk10;    // 10
+    Struct_14032c680_oldHead* next;    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032c680_oldHead) == 0x18, "Struct_14032c680_oldHead layout");
 }
@@ -66,10 +66,10 @@ static_assert(sizeof(Struct_14032c680_oldHead) == 0x18, "Struct_14032c680_oldHea
 namespace {
 // Struct_14032c680_freeNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14032c680_freeNode {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032c680_freeNode) == 0x18, "Struct_14032c680_freeNode layout");
 }
@@ -111,11 +111,11 @@ extern "C" char sub_14032c680(Opaque_14032c680_table* table /* src: GUESS (mediu
     mask = self_->unk04 - 1;
     maskU = mask;
     bucket = (Struct_14032c680_freeNode*)(buckets + 0x18ULL * (hash & maskU));
-    if (bucket->unk10) {
+    if (bucket->next) {
         // home bucket occupied: walk its chain looking for an existing key
         node = (Struct_14032c680_node*)(buckets + 0x18ULL * (hash & (unsigned)(self_->unk04 - 1)));
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 node->unk08 = *value;
                 return 1;
             }
@@ -131,39 +131,39 @@ extern "C" char sub_14032c680(Opaque_14032c680_table* table /* src: GUESS (mediu
             freeIdx = maskU & (freeIdx - 1);
             self_->unk0C = freeIdx;
             candidate = (Struct_14032c680_candidate*)(buckets + 0x18ULL * freeIdx);
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_14032c680_candidate*)freeNode;
             freeNode = (Struct_14032c680_freeNode*)candidate;
         } while (!candidate);
         self_->unk08 = freeCount - 1;
-        BSCRC32_CRC_4Bytes((unsigned*)hashOut, bucket->unk00);
+        BSCRC32_CRC_4Bytes((unsigned*)hashOut, bucket->key);
         homeBucket = (Struct_14032c680_homeBucket*)(buckets + 0x18ULL * ((unsigned)hashOut[0] & (unsigned)(self_->unk04 - 1)));
         if ((char*)bucket == (char*)homeBucket) {
             // occupant belongs here: new node goes into the free slot, linked after the head
-            savedNext = (unsigned long long)bucket->unk10;
-            freeNode->unk00 = *key;
+            savedNext = (unsigned long long)bucket->next;
+            freeNode->key = *key;
             freeNode->unk08 = *value;
-            *(unsigned long long*)&freeNode->unk10 = savedNext;
-            bucket->unk10 = freeNode;
+            *(unsigned long long*)&freeNode->next = savedNext;
+            bucket->next = freeNode;
         } else {
             // occupant is out of its home chain: move it to the free slot and take over this bucket
-            for (walker = (Struct_14032c680_walker*)homeBucket->unk10; (char*)walker != (char*)bucket;
-                 walker = (Struct_14032c680_walker*)walker->unk10)
+            for (walker = (Struct_14032c680_walker*)homeBucket->next; (char*)walker != (char*)bucket;
+                 walker = (Struct_14032c680_walker*)walker->next)
                 homeBucket = (Struct_14032c680_homeBucket*)walker;
             *(__m128i*)freeNode = *(__m128i*)bucket;
-            freeNode->unk10 = bucket->unk10;
-            homeBucket->unk10 = (char*)freeNode;
+            freeNode->next = bucket->next;
+            homeBucket->next = (char*)freeNode;
             oldHead = (Struct_14032c680_oldHead*)*(char**)&self_->unk10;
-            bucket->unk00 = *key;
+            bucket->key = *key;
             bucket->unk08 = *value;
-            bucket->unk10 = oldHead;
+            bucket->next = oldHead;
         }
     } else {
         // home bucket empty: store the entry directly
         oldHead = (Struct_14032c680_oldHead*)*(char**)&self_->unk10;
-        bucket->unk00 = *key;
+        bucket->key = *key;
         bucket->unk08 = *value;
-        bucket->unk10 = oldHead;
+        bucket->next = oldHead;
         --*(int*)&self_->unk08;
     }
     return 1;

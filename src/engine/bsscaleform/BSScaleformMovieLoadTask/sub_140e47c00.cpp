@@ -21,7 +21,7 @@ namespace {
 // Struct_140e47c00_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e47c00_src {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    void* fontHandle;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
@@ -76,13 +76,13 @@ void GFxTextParagraph_CharacterInfo_assign(void*, void*);
 extern "C" Struct_140e47c00* sub_140e47c00(Struct_140e47c00* self, Struct_140e47c00_src* src) {
     self->unk00 = src->unk00;
 
-    unsigned* rc = (unsigned int*)src->unk08;
+    unsigned* rc = (unsigned int*)src->fontHandle;
     if (rc)
         ++*rc;
     Struct_140d4fb80* oldA = (Struct_140d4fb80*)(self->unk08);
     if (oldA)
         GFxFontHandle_Release(oldA);
-    self->unk08 = src->unk08;
+    self->unk08 = src->fontHandle;
 
     self->unk10 = src->unk10;
     self->unk14 = src->unk14;

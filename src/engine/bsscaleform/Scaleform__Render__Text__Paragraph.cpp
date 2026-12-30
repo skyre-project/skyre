@@ -13,7 +13,7 @@ namespace {
 // Struct_140e3b390_srcEntries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3b390_srcEntries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char textFormat[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3b390_srcEntries) == 0x18, "Struct_140e3b390_srcEntries layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140e3b390_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e3b390_d {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* length;                        // 08  src: GUESS (low)
+    void* textFormat;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3b390_d) == 0x18, "Struct_140e3b390_d layout");
 }
@@ -74,15 +74,15 @@ long long Scaleform__Render__Text__Paragraph::Paragraph(Struct_140e426f0* src /*
     if (entryCount) {
         BSTArray_Resize_44ee0((IntervalRangeArray*)&dst->unk20, (IntervalRangeArray*)&dst->unk20, entryCount);
         Struct_140e3b390_d* d = (Struct_140e3b390_d*)dst->unk20;  // src: GUESS (low)
-        char* s = (char*)&srcEntries->unk10;  // src: GUESS (low)
+        char* s = (char*)&srcEntries->textFormat;  // src: GUESS (low)
         do {
             *(void**)d = *(void**)(s - 0x10);
-            d->unk08 = *(void**)(s - 8);
+            d->length = *(void**)(s - 8);
             int* refObj = *(int**)s;  // src: GUESS (low)
             if (refObj) {
                 ++*refObj;
             }
-            d->unk10 = *(void**)s;
+            d->textFormat = *(void**)s;
             s += 0x18;
             ++d;
             --entryCount;

@@ -188,7 +188,7 @@ namespace {
 // Struct_140399070_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140399070_elem {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int formId;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140399070_elem) == 0x8, "Struct_140399070_elem layout");
 }
@@ -529,7 +529,7 @@ after_resize1:
         do {
             Struct_140399070_elem* elem = (Struct_140399070_elem*)((char*)self->unk08 + offset);  // src: GUESS (medium)
             stream->LoadDataEndian(elem, 4);
-            stream->ReadTag3(&elem->unk04);
+            stream->ReadTag3(&elem->formId);
             offset += 8;
             --rem;
         } while (rem != 0);

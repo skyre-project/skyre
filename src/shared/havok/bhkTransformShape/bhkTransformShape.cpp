@@ -49,7 +49,7 @@ namespace {
 // Struct_1410b35e0_scaled: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b35e0_scaled {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b35e0_scaled) == 0x48, "Struct_1410b35e0_scaled layout");
 }
@@ -130,22 +130,22 @@ namespace {
 struct Struct_1410b35e0_entry {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
+    unsigned int columnXx;                 // 10  src: GUESS (low)
+    unsigned int columnXy;                 // 14  src: GUESS (low)
+    unsigned int columnXz;                 // 18  src: GUESS (low)
+    unsigned int columnXw;                 // 1C  src: GUESS (low)
+    unsigned int columnYx;                 // 20  src: GUESS (low)
+    unsigned int columnYy;                 // 24  src: GUESS (low)
+    unsigned int columnYz;                 // 28  src: GUESS (low)
+    unsigned int columnYw;                 // 2C  src: GUESS (low)
+    unsigned int columnZx;                 // 30  src: GUESS (low)
+    unsigned int columnZy;                 // 34  src: GUESS (low)
+    unsigned int columnZz;                 // 38  src: GUESS (low)
+    unsigned int columnZw;                 // 3C  src: GUESS (low)
+    unsigned int translateX;                 // 40  src: GUESS (low)
+    unsigned int translateY;                 // 44  src: GUESS (low)
+    unsigned int translateZ;                 // 48  src: GUESS (low)
+    unsigned int translateW;                 // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b35e0_entry) == 0x50, "Struct_1410b35e0_entry layout");
 }
@@ -164,22 +164,22 @@ namespace {
 struct Struct_1410b38a0_record {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
+    unsigned int columnXx;                 // 10  src: GUESS (low)
+    unsigned int columnXy;                 // 14  src: GUESS (low)
+    unsigned int columnXz;                 // 18  src: GUESS (low)
+    unsigned int columnXw;                 // 1C  src: GUESS (low)
+    unsigned int columnYx;                 // 20  src: GUESS (low)
+    unsigned int columnYy;                 // 24  src: GUESS (low)
+    unsigned int columnYz;                 // 28  src: GUESS (low)
+    unsigned int columnYw;                 // 2C  src: GUESS (low)
+    unsigned int columnZx;                 // 30  src: GUESS (low)
+    unsigned int columnZy;                 // 34  src: GUESS (low)
+    unsigned int columnZz;                 // 38  src: GUESS (low)
+    unsigned int columnZw;                 // 3C  src: GUESS (low)
+    unsigned int translateX;                 // 40  src: GUESS (low)
+    unsigned int translateY;                 // 44  src: GUESS (low)
+    unsigned int translateZ;                 // 48  src: GUESS (low)
+    unsigned int translateW;                 // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b38a0_record) == 0x50, "Struct_1410b38a0_record layout");
 }
@@ -189,22 +189,22 @@ namespace {
 struct Struct_1410b38a0_recordCopy {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
+    unsigned int columnXx;                 // 10  src: GUESS (low)
+    unsigned int columnXy;                 // 14  src: GUESS (low)
+    unsigned int columnXz;                 // 18  src: GUESS (low)
+    unsigned int columnXw;                 // 1C  src: GUESS (low)
+    unsigned int columnYx;                 // 20  src: GUESS (low)
+    unsigned int columnYy;                 // 24  src: GUESS (low)
+    unsigned int columnYz;                 // 28  src: GUESS (low)
+    unsigned int columnYw;                 // 2C  src: GUESS (low)
+    unsigned int columnZx;                 // 30  src: GUESS (low)
+    unsigned int columnZy;                 // 34  src: GUESS (low)
+    unsigned int columnZz;                 // 38  src: GUESS (low)
+    unsigned int columnZw;                 // 3C  src: GUESS (low)
+    unsigned int translateX;                 // 40  src: GUESS (low)
+    unsigned int translateY;                 // 44  src: GUESS (low)
+    unsigned int translateZ;                 // 48  src: GUESS (low)
+    unsigned int translateW;                 // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b38a0_recordCopy) == 0x50, "Struct_1410b38a0_recordCopy layout");
 }
@@ -443,29 +443,29 @@ void bhkTransformShape::LoadBinary(NiStream* record /* src: GUESS (low) */) {
     entry->unk08 = 0;
     // record flag at 0x20D != 1: the stored transform words are big-endian, swap them in place
     if (record->sourceIsLittleEndian != 1) {
-        entry->unk40 = _byteswap_ulong(entry->unk40);
-        entry->unk44 = _byteswap_ulong(entry->unk44);
-        entry->unk48 = _byteswap_ulong(entry->unk48);
-        entry->unk4C = _byteswap_ulong(entry->unk4C);
-        entry->unk10 = _byteswap_ulong(entry->unk10);
-        entry->unk14 = _byteswap_ulong(entry->unk14);
-        entry->unk18 = _byteswap_ulong(entry->unk18);
-        entry->unk1C = _byteswap_ulong(entry->unk1C);
-        entry->unk20 = _byteswap_ulong(entry->unk20);
-        entry->unk24 = _byteswap_ulong(entry->unk24);
-        entry->unk28 = _byteswap_ulong(entry->unk28);
-        entry->unk2C = _byteswap_ulong(entry->unk2C);
-        entry->unk30 = _byteswap_ulong(entry->unk30);
-        entry->unk34 = _byteswap_ulong(entry->unk34);
-        entry->unk38 = _byteswap_ulong(entry->unk38);
-        entry->unk3C = _byteswap_ulong(entry->unk3C);
+        entry->translateX = _byteswap_ulong(entry->translateX);
+        entry->translateY = _byteswap_ulong(entry->translateY);
+        entry->translateZ = _byteswap_ulong(entry->translateZ);
+        entry->translateW = _byteswap_ulong(entry->translateW);
+        entry->columnXx = _byteswap_ulong(entry->columnXx);
+        entry->columnXy = _byteswap_ulong(entry->columnXy);
+        entry->columnXz = _byteswap_ulong(entry->columnXz);
+        entry->columnXw = _byteswap_ulong(entry->columnXw);
+        entry->columnYx = _byteswap_ulong(entry->columnYx);
+        entry->columnYy = _byteswap_ulong(entry->columnYy);
+        entry->columnYz = _byteswap_ulong(entry->columnYz);
+        entry->columnYw = _byteswap_ulong(entry->columnYw);
+        entry->columnZx = _byteswap_ulong(entry->columnZx);
+        entry->columnZy = _byteswap_ulong(entry->columnZy);
+        entry->columnZz = _byteswap_ulong(entry->columnZz);
+        entry->columnZw = _byteswap_ulong(entry->columnZw);
     }
     unsigned sizeField = record->header.version;  // src: GUESS (low)
     char* tail = (char*)&base->unk10;  // src: GUESS (low)
     if (sizeField < 0x2F) {
         // small record: rescale the vec at +0x40 by the constant at DAT_141867590
         Struct_1410b35e0_scaled* scaled = (Struct_1410b35e0_scaled*)this->CreateCinfo((bool*)scratch1);  // src: GUESS (low)
-        *(__m128*)scaled->unk40 = _mm_mul_ps(*(__m128*)kVec4_0p1, *(__m128*)scaled->unk40);
+        *(__m128*)scaled->translation = _mm_mul_ps(*(__m128*)kVec4_0p1, *(__m128*)scaled->translation);
         sizeField = record->header.version;
     }
     if (sizeField < 0x32)
@@ -548,44 +548,44 @@ __int64 bhkTransformShape::SaveBinary_1410b38a0(NiStream* stream /* src: GUESS (
     record->unk08 = 0;
     // Big-endian stream: swap the record's fields before writing.
     if ((unsigned char)((char*)streamBytes)[0x20C] != 1) {
-        record->unk40 = _byteswap_ulong(record->unk40);
-        record->unk44 = _byteswap_ulong(record->unk44);
-        record->unk48 = _byteswap_ulong(record->unk48);
-        record->unk4C = _byteswap_ulong(record->unk4C);
-        record->unk10 = _byteswap_ulong(record->unk10);
-        record->unk14 = _byteswap_ulong(record->unk14);
-        record->unk18 = _byteswap_ulong(record->unk18);
-        record->unk1C = _byteswap_ulong(record->unk1C);
-        record->unk20 = _byteswap_ulong(record->unk20);
-        record->unk24 = _byteswap_ulong(record->unk24);
-        record->unk28 = _byteswap_ulong(record->unk28);
-        record->unk2C = _byteswap_ulong(record->unk2C);
-        record->unk30 = _byteswap_ulong(record->unk30);
-        record->unk34 = _byteswap_ulong(record->unk34);
-        record->unk38 = _byteswap_ulong(record->unk38);
-        record->unk3C = _byteswap_ulong(record->unk3C);
+        record->translateX = _byteswap_ulong(record->translateX);
+        record->translateY = _byteswap_ulong(record->translateY);
+        record->translateZ = _byteswap_ulong(record->translateZ);
+        record->translateW = _byteswap_ulong(record->translateW);
+        record->columnXx = _byteswap_ulong(record->columnXx);
+        record->columnXy = _byteswap_ulong(record->columnXy);
+        record->columnXz = _byteswap_ulong(record->columnXz);
+        record->columnXw = _byteswap_ulong(record->columnXw);
+        record->columnYx = _byteswap_ulong(record->columnYx);
+        record->columnYy = _byteswap_ulong(record->columnYy);
+        record->columnYz = _byteswap_ulong(record->columnYz);
+        record->columnYw = _byteswap_ulong(record->columnYw);
+        record->columnZx = _byteswap_ulong(record->columnZx);
+        record->columnZy = _byteswap_ulong(record->columnZy);
+        record->columnZz = _byteswap_ulong(record->columnZz);
+        record->columnZw = _byteswap_ulong(record->columnZw);
     }
     __int64 ret = bhkShape_SaveBinary(selfBytes, streamBytes);  // src: GUESS (medium)
     recordCopy->unk08 = 0;
     // Swap back after the save call.
     if ((unsigned char)((char*)streamBytes)[0x20C] != 1) {
-        recordCopy->unk40 = _byteswap_ulong(recordCopy->unk40);
-        recordCopy->unk44 = _byteswap_ulong(recordCopy->unk44);
-        recordCopy->unk48 = _byteswap_ulong(recordCopy->unk48);
-        recordCopy->unk4C = _byteswap_ulong(recordCopy->unk4C);
-        recordCopy->unk10 = _byteswap_ulong(recordCopy->unk10);
-        recordCopy->unk14 = _byteswap_ulong(recordCopy->unk14);
-        recordCopy->unk18 = _byteswap_ulong(recordCopy->unk18);
-        recordCopy->unk1C = _byteswap_ulong(recordCopy->unk1C);
-        recordCopy->unk20 = _byteswap_ulong(recordCopy->unk20);
-        recordCopy->unk24 = _byteswap_ulong(recordCopy->unk24);
-        recordCopy->unk28 = _byteswap_ulong(recordCopy->unk28);
-        recordCopy->unk2C = _byteswap_ulong(recordCopy->unk2C);
-        recordCopy->unk30 = _byteswap_ulong(recordCopy->unk30);
-        recordCopy->unk34 = _byteswap_ulong(recordCopy->unk34);
-        recordCopy->unk38 = _byteswap_ulong(recordCopy->unk38);
-        ret = _byteswap_ulong(recordCopy->unk3C);
-        recordCopy->unk3C = ret;
+        recordCopy->translateX = _byteswap_ulong(recordCopy->translateX);
+        recordCopy->translateY = _byteswap_ulong(recordCopy->translateY);
+        recordCopy->translateZ = _byteswap_ulong(recordCopy->translateZ);
+        recordCopy->translateW = _byteswap_ulong(recordCopy->translateW);
+        recordCopy->columnXx = _byteswap_ulong(recordCopy->columnXx);
+        recordCopy->columnXy = _byteswap_ulong(recordCopy->columnXy);
+        recordCopy->columnXz = _byteswap_ulong(recordCopy->columnXz);
+        recordCopy->columnXw = _byteswap_ulong(recordCopy->columnXw);
+        recordCopy->columnYx = _byteswap_ulong(recordCopy->columnYx);
+        recordCopy->columnYy = _byteswap_ulong(recordCopy->columnYy);
+        recordCopy->columnYz = _byteswap_ulong(recordCopy->columnYz);
+        recordCopy->columnYw = _byteswap_ulong(recordCopy->columnYw);
+        recordCopy->columnZx = _byteswap_ulong(recordCopy->columnZx);
+        recordCopy->columnZy = _byteswap_ulong(recordCopy->columnZy);
+        recordCopy->columnZz = _byteswap_ulong(recordCopy->columnZz);
+        ret = _byteswap_ulong(recordCopy->columnZw);
+        recordCopy->columnZw = ret;
     }
     return ret;  // src: GUESS (low)
 }

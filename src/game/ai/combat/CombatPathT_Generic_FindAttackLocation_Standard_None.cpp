@@ -78,7 +78,7 @@ namespace {
 // Struct_140890ac0_copy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140890ac0_copy {
     void* unk00;                        // 00
-    unsigned char unk08[0xF8];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0xF8];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk100;                         // 100
     int unk104;                         // 104
     int unk108;                         // 108
@@ -361,7 +361,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
         if ((char*)copy == oldRequest)
             return this->request;
         if (copy)
-            _InterlockedIncrement((volatile long*)&copy->unk08);
+            _InterlockedIncrement((volatile long*)&copy->refCount);
         this->request = copy;
         if (!oldRequest)
             return copy;  // src: GUESS (low)

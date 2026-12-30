@@ -4,11 +4,11 @@
 namespace {
 // Struct_1413f2d00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f2d00_self {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x700];         // 20  src: SHAPE (embedded object: address only)
+    unsigned long long heapBegin;           // 00  src: GUESS (medium)
+    unsigned long long heapEnd;           // 08  src: GUESS (medium)
+    unsigned long long heapCapacity;           // 10  src: GUESS (low)
+    unsigned long long count;           // 18  src: GUESS (medium)
+    unsigned char inlineItems[0x700];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk720;               // 720
     unsigned char _pad_721[0x3];
     unsigned int unk724;                // 724
@@ -25,10 +25,10 @@ static_assert(sizeof(Struct_1413f2d00_self) == 0x7A8, "Struct_1413f2d00_self lay
 namespace {
 // Struct_1413f2d00_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f2d00_src {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long heapBegin;           // 00  src: GUESS (medium)
+    unsigned long long heapEnd;           // 08  src: GUESS (medium)
+    unsigned long long heapCapacity;           // 10  src: GUESS (low)
+    unsigned long long count;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x700];
     unsigned char unk720;  // 720
     unsigned char _pad_721[0x3];
@@ -50,36 +50,36 @@ extern "C" void move_constructor_fb6b0(void*, void*);  // 1413fb6b0
 extern "C" void* sub_1413f2d00(void* dest /* src: GUESS (high) */, Struct_1413f2d00_src* src) {
     Struct_1413f2d00_self* self = (Struct_1413f2d00_self*)dest;
     unsigned long long i = 0;
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->heapBegin = 0;
+    self->heapEnd = 0;
+    self->heapCapacity = 0;
+    self->count = 0;
     bnet_FixedVector_clear_747a0(self);
-    if (src->unk00 == src->unk08) {
-        unsigned long long n = src->unk18;
+    if (src->heapBegin == src->heapEnd) {
+        unsigned long long n = src->count;
         if (n) {
-            char* d = (char*)&self->unk20;
+            char* d = (char*)&self->inlineItems;
             do {
                 move_constructor_fb6b0(d, (char*)src - (char*)self + d);
                 ++i;
                 d += 0x380;
-                n = src->unk18;
+                n = src->count;
             } while (i < n);
         }
-        self->unk18 = n;
+        self->count = n;
         bnet_FixedVector_clear_747a0(src);
     } else {
         if ((char*)self != (char*)src) {
             std_vector_dtor_73ee0(self);
-            self->unk00 = src->unk00;
-            self->unk08 = src->unk08;
-            self->unk10 = src->unk10;
-            src->unk00 = 0;
-            src->unk08 = 0;
-            src->unk10 = 0;
+            self->heapBegin = src->heapBegin;
+            self->heapEnd = src->heapEnd;
+            self->heapCapacity = src->heapCapacity;
+            src->heapBegin = 0;
+            src->heapEnd = 0;
+            src->heapCapacity = 0;
         }
-        self->unk18 = src->unk18;
-        src->unk18 = 0;
+        self->count = src->count;
+        src->count = 0;
     }
     self->unk720 = src->unk720;
     self->unk724 = src->unk724;

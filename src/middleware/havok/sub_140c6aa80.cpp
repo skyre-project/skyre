@@ -29,28 +29,28 @@ namespace {
 // Struct_140c6aa80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c6aa80_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char stringMap;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x17];
-    unsigned char unk38;  // 38
+    unsigned char typeNameMap;  // 38  src: GUESS (low)
     unsigned char _pad_39[0x17];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x4];
-    unsigned long long unk58;           // 58
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned long long unk68;           // 68
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-    unsigned long long unk78;           // 78
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
+    unsigned long long objectMap;           // 58  src: GUESS (low)
+    unsigned int objectMapCount;                 // 60  src: GUESS (low)
+    unsigned int objectMapMask;                 // 64  src: GUESS (low)
+    unsigned long long buffer;           // 68  src: GUESS (medium)
+    unsigned int bufferSize;                 // 70  src: GUESS (medium)
+    unsigned int bufferCapacity;                 // 74  src: GUESS (medium)
+    unsigned long long items;           // 78  src: GUESS (low)
+    unsigned int itemCount;                 // 80  src: GUESS (low)
+    unsigned int itemCapacity;                 // 84  src: GUESS (low)
     void* listener;                        // 88  src: GUESS (low)
-    unsigned long long unk90;           // 90
-    unsigned int unk98;                 // 98
-    unsigned int unk9C;                 // 9C
-    unsigned long long unkA0;           // A0
-    unsigned int unkA8;                 // A8
-    unsigned int unkAC;                 // AC
+    unsigned long long typeMap;           // 90  src: GUESS (low)
+    unsigned int typeMapCount;                 // 98  src: GUESS (low)
+    unsigned int typeMapMask;                 // 9C  src: GUESS (low)
+    unsigned long long pendingEntries;           // A0  src: GUESS (low)
+    unsigned int pendingCount;                 // A8  src: GUESS (low)
+    unsigned int pendingCapacity;                 // AC  src: GUESS (low)
     unsigned long long unkB0;           // B0
     unsigned char unkB8;                // B8
     unsigned char _pad_B9[0x7];
@@ -82,37 +82,37 @@ extern "C" void** DAT_1420bce08;
 struct Opaque_140c6aa80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* writer /* src: GUESS (medium) */, Opaque_140c6aa80_a2* streamWriter /* src: GUESS (medium) */, void* listener /* src: GUESS (low) */, Struct_140c6aa80_a4* options /* src: GUESS (low) */) {
     hkOArchive_ctor((char*)writer, streamWriter, 0);
-    hkCachedHashMap_ctor_b5560((void**)&writer->unk20);
-    hkCachedHashMap_ctor_b5560((void**)&writer->unk38);
+    hkCachedHashMap_ctor_b5560((void**)&writer->stringMap);
+    hkCachedHashMap_ctor_b5560((void**)&writer->typeNameMap);
 
     writer->unk50 = 1;
-    writer->unk64 = 0xFFFFFFFF;
-    writer->unk58 = 0;
-    writer->unk60 = 0;
-    writer->unk68 = 0;
-    writer->unk70 = 0;
-    writer->unk74 = 0x80000000;
-    writer->unk78 = 0;
-    writer->unk80 = 0;
-    writer->unk84 = 0x80000000;
+    writer->objectMapMask = 0xFFFFFFFF;
+    writer->objectMap = 0;
+    writer->objectMapCount = 0;
+    writer->buffer = 0;
+    writer->bufferSize = 0;
+    writer->bufferCapacity = 0x80000000;
+    writer->items = 0;
+    writer->itemCount = 0;
+    writer->itemCapacity = 0x80000000;
     writer->listener = listener;
-    writer->unk90 = 0;
-    writer->unk98 = 0;
-    writer->unk9C = 0xFFFFFFFF;
-    writer->unkA0 = 0;
-    writer->unkA8 = 0;
-    writer->unkAC = 0x80000000;
+    writer->typeMap = 0;
+    writer->typeMapCount = 0;
+    writer->typeMapMask = 0xFFFFFFFF;
+    writer->pendingEntries = 0;
+    writer->pendingCount = 0;
+    writer->pendingCapacity = 0x80000000;
     writer->unkB0 = 0;
     writer->unkB8 = options->unk02;
 
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&writer->unk38, "", nullptr);
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&writer->unk20, "", nullptr);
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&writer->typeNameMap, "", nullptr);
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&writer->stringMap, "", nullptr);
 
     __m128i zero = _mm_setzero_si128();
     __m128i key = zero;
-    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(&writer->unk58, (long long)&hkContainerHeapAllocator_s_alloc, &key, 0);
+    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(&writer->objectMap, (long long)&hkContainerHeapAllocator_s_alloc, &key, 0);
 
-    ArrData* arr78 = (ArrData*)&writer->unk78;
+    ArrData* arr78 = (ArrData*)&writer->items;
     if ((uint32_t)arr78->size == (arr78->cap & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, arr78, 0x18);
     }
@@ -123,7 +123,7 @@ extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* writer /* src: GUESS (medium
     _mm_storeu_si128((__m128i*)elem, zero);
     elem->unk14 = 0;
 
-    ArrData* arr68 = (ArrData*)&writer->unk68;
+    ArrData* arr68 = (ArrData*)&writer->buffer;
     uint32_t cap1 = arr68->cap & 0x3FFFFFFF;
     if (cap1 < 0x200) {
         uint32_t n = cap1 * 2;

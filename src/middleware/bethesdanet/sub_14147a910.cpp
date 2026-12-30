@@ -8,21 +8,21 @@ namespace {
 // Struct_14147a910_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147a910_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long pendingError;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x1];
-    unsigned char unk11;  // 11
+    unsigned char isStopRequested;  // 11  src: GUESS (low)
     unsigned char _pad_12[0x26];
-    unsigned long long unk38;           // 38
-    void* unk40;                        // 40
-    unsigned long long unk48;           // 48
-    long long unk50;                    // 50
-    unsigned long long unk58;           // 58
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk68;                // 68
+    unsigned long long errorCode;           // 38  src: GUESS (medium)
+    void* socket;                        // 40  src: GUESS (medium)
+    unsigned long long socketHandle;           // 48  src: GUESS (medium)
+    long long completion;                    // 50  src: GUESS (medium)
+    unsigned long long completionDeleter;           // 58  src: GUESS (medium)
+    unsigned char queueSet[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isDone;                // 68  src: GUESS (medium)
     unsigned char _pad_69[0x7];
-    char* unk70;                        // 70
-    unsigned long long unk78;           // 78
-    int unk80;                          // 80
+    char* buffer;                        // 70  src: GUESS (medium)
+    unsigned long long bufferSize;           // 78  src: GUESS (medium)
+    int receivedCount;                          // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
     void* validator;  // 88  src: GUESS (low)
 };
@@ -33,8 +33,8 @@ namespace {
 // Struct_14147a910_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147a910_target {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x240];         // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk2C0;               // 2C0
+    unsigned char receivedSpan[0x240];         // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char hasResult;               // 2C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14147a910_target) == 0x2C1, "Struct_14147a910_target layout");
 }
@@ -68,27 +68,27 @@ struct CallbackPair {
 }  // namespace
 
 extern "C" void sub_14147a910(Struct_14147a910_a1* self /* src: GUESS (medium) */) {
-    if (self->unk68) {
+    if (self->isDone) {
         return;
     }
-    if (self->unk11) {
-        self->unk38 = self->unk08;
+    if (self->isStopRequested) {
+        self->errorCode = self->pendingError;
         {
             CallbackPair cb;
-            cb.obj = self->unk50;
-            cb.fn = (void (*)(long long))self->unk58;
-            self->unk50 = 0;
-            self->unk58 = 0;
-            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk60, &cb.obj);
+            cb.obj = self->completion;
+            cb.fn = (void (*)(long long))self->completionDeleter;
+            self->completion = 0;
+            self->completionDeleter = 0;
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->queueSet, &cb.obj);
         }
-        _InterlockedExchange8((volatile char*)&self->unk68, 1);
+        _InterlockedExchange8((volatile char*)&self->isDone, 1);
         return;
     }
 
-    intptr_t offset = self->unk80;
-    int len = self->unk78 - offset;
-    char* buf = self->unk70 + offset;
-    int res = recv(self->unk48, buf, len, 0);
+    intptr_t offset = self->receivedCount;
+    int len = self->bufferSize - offset;
+    char* buf = self->buffer + offset;
+    int res = recv(self->socketHandle, buf, len, 0);
 
     int64_t received = 0;
     if (res == -1) {
@@ -110,17 +110,17 @@ extern "C" void sub_14147a910(Struct_14147a910_a1* self /* src: GUESS (medium) *
                 bnet_ReportLog_bdk_network_f81e0((void*)1, "Socket - Socket terminated");
             }
         }
-        bnet_Socket_ShutdownAndClose(self->unk40);
+        bnet_Socket_ShutdownAndClose(self->socket);
         sub_14147b690((char*)self, 0x2000000000013ULL, (unsigned long long)"Receive Terminate");
         return;
     } else if (res > 0) {
-        self->unk80 += res;
+        self->receivedCount += res;
         received = res;
     }
 
-    int32_t cur = self->unk80;
+    int32_t cur = self->receivedCount;
     bool done;
-    if ((uint64_t)(int64_t)cur >= self->unk78) {
+    if ((uint64_t)(int64_t)cur >= self->bufferSize) {
         done = true;
     } else {
         void* validator = self->validator;
@@ -136,20 +136,20 @@ extern "C" void sub_14147a910(Struct_14147a910_a1* self /* src: GUESS (medium) *
             uint64_t ptr;
             int64_t size;
         } span;
-        span.ptr = (uint64_t)self->unk70;
-        span.size = self->unk80;
-        Struct_14147a910_target* target = (Struct_14147a910_target*)self->unk50;
-        _mm_storeu_si128((__m128i*)&target->unk80, _mm_loadu_si128((const __m128i*)&span));
-        target->unk2C0 = 1;
-        self->unk38 = 0;
+        span.ptr = (uint64_t)self->buffer;
+        span.size = self->receivedCount;
+        Struct_14147a910_target* target = (Struct_14147a910_target*)self->completion;
+        _mm_storeu_si128((__m128i*)&target->receivedSpan, _mm_loadu_si128((const __m128i*)&span));
+        target->hasResult = 1;
+        self->errorCode = 0;
         {
             CallbackPair cb2;
-            cb2.obj = self->unk50;
-            cb2.fn = (void (*)(long long))self->unk58;
-            self->unk50 = 0;
-            self->unk58 = 0;
-            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk60, &cb2.obj);
+            cb2.obj = self->completion;
+            cb2.fn = (void (*)(long long))self->completionDeleter;
+            self->completion = 0;
+            self->completionDeleter = 0;
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->queueSet, &cb2.obj);
         }
-        _InterlockedExchange8((volatile char*)&self->unk68, 1);
+        _InterlockedExchange8((volatile char*)&self->isDone, 1);
     }
 }

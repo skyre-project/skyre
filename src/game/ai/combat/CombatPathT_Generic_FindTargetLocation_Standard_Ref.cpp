@@ -33,7 +33,7 @@ namespace {
 // Struct_14085eb50_shared: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085eb50_shared {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085eb50_shared) == 0xC, "Struct_14085eb50_shared layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_14085eb50_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085eb50_clone {
     void* unk00;                        // 00
-    unsigned char unk08[0xF8];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0xF8];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk100;                // 100
     unsigned int unk104;                // 104
     unsigned int unk108;                // 108
@@ -381,7 +381,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::CloneRequest_14085eb5
             // Refcounted pointer at +0x138: take a reference on the shared object (refcount at +8).
             Struct_14085eb50_shared* shared = (Struct_14085eb50_shared*)srcReq->shared;  // src: GUESS (low)
             if (shared)
-                _InterlockedIncrement((volatile long*)&shared->unk08);
+                _InterlockedIncrement((volatile long*)&shared->refCount);
             clone->shared = shared;
         }
         clone->unk140 = srcReq->unk140;
@@ -393,7 +393,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::CloneRequest_14085eb5
     if ((char*)clone == oldReq)
         return this->request;
     if (clone)
-        _InterlockedIncrement((volatile long*)&clone->unk08);
+        _InterlockedIncrement((volatile long*)&clone->refCount);
     this->request = clone;
     if (!oldReq)
         return clone;  // src: GUESS (low)

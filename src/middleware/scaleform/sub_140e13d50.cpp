@@ -12,13 +12,13 @@ struct Opaque_140e13d50_v11;
 namespace {
 // Struct_140e13d50_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e13d50_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* threadSet;                        // 00  src: GUESS (medium)
+    void* waitable;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     void* unk20;                        // 20
     void* mutexMemory;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    void* handlers;                        // 30  src: GUESS (low)
+    unsigned int rootThreadId;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140e13d50_p) == 0x40, "Struct_140e13d50_p layout");
@@ -27,12 +27,12 @@ static_assert(sizeof(Struct_140e13d50_p) == 0x40, "Struct_140e13d50_p layout");
 namespace {
 // Struct_140e13d50_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e13d50_v5 {
-    void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    void* handle;                        // 00  src: GUESS (medium)
+    unsigned char isRecursive;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];
-    unsigned int unk0C;                 // 0C
+    unsigned int lockCount;                 // 0C  src: GUESS (medium)
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* waitable;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e13d50_v5) == 0x20, "Struct_140e13d50_v5 layout");
 }
@@ -65,20 +65,20 @@ extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* thread /* src: GUESS (me
         Struct_140e13d50_p* p = (Struct_140e13d50_p*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
         newList = p;
         if (p) {
-            p->unk00 = 0;
-            GWaitable_ctor((void**)&p->unk08, 0);
-            p->unk08 = DAT_141a3dc40;
+            p->threadSet = 0;
+            GWaitable_ctor((void**)&p->waitable, 0);
+            p->waitable = DAT_141a3dc40;
             p->unk20 = DAT_141a3dc58;
             Struct_140e13d50_v5* mutexMemory = (Struct_140e13d50_v5*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x20, 0);
             if (mutexMemory) {
                 mutexMemory->unk10 = DAT_141a3dce0;
-                mutexMemory->unk08 = 1;
-                mutexMemory->unk18 = (char*)&p->unk08;
-                mutexMemory->unk0C = 0;
-                if (mutexMemory->unk08)
-                    mutexMemory->unk00 = CreateMutexW(nullptr, 0, nullptr);
+                mutexMemory->isRecursive = 1;
+                mutexMemory->waitable = (char*)&p->waitable;
+                mutexMemory->lockCount = 0;
+                if (mutexMemory->isRecursive)
+                    mutexMemory->handle = CreateMutexW(nullptr, 0, nullptr);
                 else
-                    mutexMemory->unk00 = CreateSemaphoreW(nullptr, 1, 1, nullptr);
+                    mutexMemory->handle = CreateSemaphoreW(nullptr, 1, 1, nullptr);
             } else {
                 mutexMemory = 0;
             }
@@ -89,11 +89,11 @@ extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* thread /* src: GUESS (me
                 unk30->unk28 = 0;
                 unk30->unk38 = 0;
                 unk30->unk30 = 0;
-                p->unk30 = unk30;
+                p->handlers = unk30;
             } else {
-                p->unk30 = 0;
+                p->handlers = 0;
             }
-            p->unk38 = (unsigned)GetCurrentThreadId();
+            p->rootThreadId = (unsigned)GetCurrentThreadId();
         } else {
             newList = 0;
         }
@@ -102,8 +102,8 @@ extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* thread /* src: GUESS (me
     Struct_140e13d50_p* object = (Struct_140e13d50_p*)GThreadList_pRunningThreads;
     Opaque_140e13d50_v11* threadRef = (Opaque_140e13d50_v11*)((void*)thread);
     Struct_140e13d50_v5* unk28 = (Struct_140e13d50_v5*)(char*)object->mutexMemory;
-    if (!WaitForSingleObject((HANDLE)unk28->unk00, 0xFFFFFFFF))
-        ++unk28->unk0C;
+    if (!WaitForSingleObject((HANDLE)unk28->handle, 0xFFFFFFFF))
+        ++unk28->lockCount;
     GHashSetBase_GThread_Set(object, object, &threadRef);
-    return GMutexImpl_Unlock(object->mutexMemory, (char*)&object->unk08);
+    return GMutexImpl_Unlock(object->mutexMemory, (char*)&object->waitable);
 }

@@ -11,7 +11,7 @@ namespace {
 struct Struct_140571af0_e_2 {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x28];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x28];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x28];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140571af0_e_2) == 0x80, "Struct_140571af0_e_2 layout");
@@ -21,14 +21,14 @@ namespace {
 // Struct_140571af0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140571af0_e {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* name;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    char* unk30;  // 30
+    char* version;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    long long unk40;                    // 40
-    unsigned long long unk48;           // 48
+    long long fileName;                    // 40  src: GUESS (medium)
+    unsigned long long fileSize;           // 48  src: GUESS (medium)
     unsigned char _pad_50[0x30];
-    unsigned char unk80;  // 80
+    unsigned char isChecked;  // 80  src: GUESS (medium)
     unsigned char _pad_81[0x7];
 };
 static_assert(sizeof(Struct_140571af0_e) == 0x88, "Struct_140571af0_e layout");
@@ -39,18 +39,18 @@ namespace {
 struct Struct_140571af0_a1 {
     unsigned char _pad_0[0x48];
     void* movie;                        // 48  src: GUESS (low)
-    void* unk50;                        // 50
-    unsigned int unk58;                 // 58
+    void* rootInterface;                        // 50  src: GUESS (medium)
+    unsigned int rootType;                 // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    void* unk60;  // 60
+    void* rootHandle;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x18];
-    void* unk80;  // 80
+    void* listInterface;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x8];
-    void* unk90;                        // 90
-    void* unk98;                        // 98
-    unsigned int unkA0;                 // A0
+    void* listHandle;                        // 90  src: GUESS (medium)
+    void* libraryInterface;                        // 98  src: GUESS (medium)
+    unsigned int libraryType;                 // A0  src: GUESS (medium)
     unsigned char _pad_A4[0x4];
-    void* unkA8;  // A8
+    void* libraryHandle;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140571af0_a1) == 0xB0, "Struct_140571af0_a1 layout");
 }
@@ -116,7 +116,7 @@ __forceinline void SetBool(GValue& obj, const char* name, bool b) {
 }
 
 extern "C" void sub_140571af0(Struct_140571af0_a1* menu /* src: GUESS (high) */) {
-    GFxValue_ObjectInterface_RemoveElements(menu->unk80, menu->unk90, 0, 0xFFFFFFFFLL);
+    GFxValue_ObjectInterface_RemoveElements(menu->listInterface, menu->listHandle, 0, 0xFFFFFFFFLL);
     Entries arr;
     BSTArrayHeapAllocator_ctor(&arr);
     BSTArrayBase_ctor(&arr.size);
@@ -132,28 +132,28 @@ extern "C" void sub_140571af0(Struct_140571af0_a1* menu /* src: GUESS (high) */)
         str.type = 0;
         void* movie = menu->movie;
         (*(void (**)(void*, GValue*, int, int, int))(*(char**)movie + 0x68))(movie, &obj, 0, 0, 0);
-        GFxMovieView_CreateString(menu->movie, &str, e->unk40);
+        GFxMovieView_CreateString(menu->movie, &str, e->fileName);
         GFxValue_ObjectInterface_SetMember(obj.iface, (void*)obj.data, "text", &str, IsDisplayObj(obj.type));
         GFxValue_ObjectInterface_SetMember(obj.iface, (void*)obj.data, "filename", &str, IsDisplayObj(obj.type));
-        SetNum(obj, "fileSizeDisplay", e->unk48);
-        if (sub_141256c80(g_pBSPlatform_BSBethesdaPlatform, e->unk40))
+        SetNum(obj, "fileSizeDisplay", e->fileSize);
+        if (sub_141256c80(g_pBSPlatform_BSBethesdaPlatform, e->fileName))
             SetBool(obj, "blacklisted", true);
-        SetBool(obj, "checked", e->unk80 != 0);
-        SetBool(obj, "disabled", e->unk80 == 0);
-        GFxValue_ObjectInterface_PushBack(menu->unk80, menu->unk90, &obj);
+        SetBool(obj, "checked", e->isChecked != 0);
+        SetBool(obj, "disabled", e->isChecked == 0);
+        GFxValue_ObjectInterface_PushBack(menu->listInterface, menu->listHandle, &obj);
 
         GValue lib;
         lib.iface = 0;
         lib.type = 0;
-        const char* name = e->unk18 ? (const char*)e->unk18 : str_Empty_19;
-        if (GFxValue_ObjectInterface_GetMember(menu->unk98, menu->unkA8, name, &lib, IsDisplayObj(menu->unkA0))) {
+        const char* name = e->name ? (const char*)e->name : str_Empty_19;
+        if (GFxValue_ObjectInterface_GetMember(menu->libraryInterface, menu->libraryHandle, name, &lib, IsDisplayObj(menu->libraryType))) {
             GValue text;
             text.iface = 0;
             text.type = 0;
             GFxValue_ObjectInterface_GetMember(lib.iface, (void*)lib.data, "text", &text, IsDisplayObj(lib.type));
             GFxValue_ObjectInterface_SetMember(obj.iface, (void*)obj.data, "text", &text, IsDisplayObj(obj.type));
             GFxValue_ObjectInterface_SetMember(obj.iface, (void*)obj.data, "dataObj", &lib, IsDisplayObj(obj.type));
-            const char* ver = e->unk30 ? (const char*)e->unk30 : str_Empty_19;
+            const char* ver = e->version ? (const char*)e->version : str_Empty_19;
             GValue verVal;
             verVal.iface = 0;
             verVal.type = 4;
@@ -162,16 +162,16 @@ extern "C" void sub_140571af0(Struct_140571af0_a1* menu /* src: GUESS (high) */)
         }
     }
 
-    GFxValue_ObjectInterface_Invoke(menu->unk50, menu->unk60, 0, "onLibraryArrayChange", 0, 0,
-                                    IsDisplayObj(menu->unk58));
+    GFxValue_ObjectInterface_Invoke(menu->rootInterface, menu->rootHandle, 0, "onLibraryArrayChange", 0, 0,
+                                    IsDisplayObj(menu->rootType));
 
     if (arr.data) {
         if (arr.size) {
             Struct_140571af0_e* e = (Struct_140571af0_e*)arr.data;
             for (unsigned n = arr.size; n; --n, ++e) {
                 BSFixedString_Release(((Struct_140571af0_e_2*)e)->unk78);
-                BSPlatform_ContentId_dtor(((Struct_140571af0_e_2*)e)->unk50);
-                BSFixedString_Release(&e->unk40);
+                BSPlatform_ContentId_dtor(((Struct_140571af0_e_2*)e)->contentId);
+                BSFixedString_Release(&e->fileName);
                 FreeBlockAndNull_Member08(((Struct_140571af0_e_2*)e)->unk28);
                 BSPlatform_ContentId_dtor(e);
             }

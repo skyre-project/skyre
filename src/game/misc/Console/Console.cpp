@@ -481,7 +481,7 @@ namespace {
 // Struct_14090aeb0_keyForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090aeb0_keyForm {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090aeb0_keyForm) == 0x38, "Struct_14090aeb0_keyForm layout");
 }
@@ -489,7 +489,7 @@ namespace {
 // Struct_14090aeb0_actorRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090aeb0_actorRef {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* process;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090aeb0_actorRef) == 0x100, "Struct_14090aeb0_actorRef layout");
 }
@@ -497,7 +497,7 @@ namespace {
 // Struct_14090aeb0_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090aeb0_extra {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float timeLeft;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090aeb0_extra) == 0x14, "Struct_14090aeb0_extra layout");
 }
@@ -505,7 +505,7 @@ namespace {
 // Struct_14090aeb0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090aeb0_r {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int actorStateFlags;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x2C];
     void* proc;  // F8  src: GUESS (low)
 };
@@ -515,7 +515,7 @@ namespace {
 // Struct_14090aeb0_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090aeb0_cell {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090aeb0_cell) == 0x28, "Struct_14090aeb0_cell layout");
 }
@@ -536,7 +536,7 @@ static_assert(sizeof(Struct_14090aeb0_refSlot_unk00) == 0x78, "Struct_14090aeb0_
 namespace {
 // Struct_14090aeb0_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090aeb0_refSlot {
-    Struct_14090aeb0_refSlot_unk00* unk00;  // 00
+    Struct_14090aeb0_refSlot_unk00* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090aeb0_refSlot) == 0x8, "Struct_14090aeb0_refSlot layout");
 }
@@ -1369,16 +1369,16 @@ void Console::DisplayRef(void* refSlot__p) {
 
     DebugText_Instance(1)->DeleteAllDebugText();
 
-    if (refSlot->unk00) {
+    if (refSlot->reference) {
         BSString_14090aeb0 line;  // src: GUESS (medium)
         DebugText_Print(DebugText_Instance(1), str_Empty_19, textX, topY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);
 
         if (DebugText_bFullHelp) {
-            char* refObj = (char*)refSlot->unk00;  // src: GUESS (medium)
+            char* refObj = (char*)refSlot->reference;  // src: GUESS (medium)
             Struct_14090aeb0_actorRef* actorRef = (Struct_14090aeb0_actorRef*)((refObj[0x1A] == 0x3E) ? refObj : nullptr);  // src: GUESS (medium)
-            if (actorRef && actorRef->unkF8) {
+            if (actorRef && actorRef->process) {
                 unsigned furnHandle = 0;  // src: GUESS (low)
-                unsigned* furnHandlePtr = AIProcess_GetOccupiedFurniture(actorRef->unkF8, &furnHandle);  // src: GUESS (low)
+                unsigned* furnHandlePtr = AIProcess_GetOccupiedFurniture(actorRef->process, &furnHandle);  // src: GUESS (low)
                 RefPtr_14090aeb0 furnRef;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(furnHandlePtr, &furnRef.p);
                 TESObjectREFR* furnForm = (TESObjectREFR*)furnRef.p;  // src: GUESS (medium)
@@ -1392,8 +1392,8 @@ void Console::DisplayRef(void* refSlot__p) {
                 lineY += lineStep;
             }
 
-            if (TESObjectREFR_GetOwner((char*)refSlot->unk00)) {
-                TESForm* owner = TESObjectREFR_GetOwner((char*)refSlot->unk00);  // src: GUESS (high)
+            if (TESObjectREFR_GetOwner((char*)refSlot->reference)) {
+                TESForm* owner = TESObjectREFR_GetOwner((char*)refSlot->reference);  // src: GUESS (high)
                 int formId = owner->formID;  // src: GUESS (medium)
                 const char* formName = GetFormName(owner);  // src: GUESS (medium)
                 FormatString_27190(&line, "Owner name '%s' (%08x)", formName, formId);
@@ -1402,7 +1402,7 @@ void Console::DisplayRef(void* refSlot__p) {
 
                 if ((char)owner->formType == 0x0B) {
                     PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
-                    int minCount = TESValueForm_GetFormValue(refSlot->unk00->unk40);  // src: GUESS (low)
+                    int minCount = TESValueForm_GetFormValue(refSlot->reference->unk40);  // src: GUESS (low)
                     if (player->IsFriendAnOwner((TESFaction*)owner, minCount)) {
                         int fId = owner->formID;  // src: GUESS (medium)
                         const char* fName = GetFormName(owner);  // src: GUESS (medium)
@@ -1413,15 +1413,15 @@ void Console::DisplayRef(void* refSlot__p) {
                 }
             }
 
-            if ((uint16_t)ExtraDataList_GetCount_648f0(&refSlot->unk00->unk70) != 1) {
-                int16_t count = ExtraDataList_GetCount_648f0(&refSlot->unk00->unk70);  // src: GUESS (medium)
+            if ((uint16_t)ExtraDataList_GetCount_648f0(&refSlot->reference->unk70) != 1) {
+                int16_t count = ExtraDataList_GetCount_648f0(&refSlot->reference->unk70);  // src: GUESS (medium)
                 FormatString_27190(&line, "Count %d", (int)count);
                 DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);
                 lineY += lineStep;
             }
 
             {
-                char* r = (char*)refSlot->unk00;  // src: GUESS (medium)
+                char* r = (char*)refSlot->reference;  // src: GUESS (medium)
                 Struct_14090aeb0_extra* extra = nullptr;  // src: GUESS (medium)
                 {
                     // lock the reference's extra list while reading the timer entry
@@ -1429,16 +1429,16 @@ void Console::DisplayRef(void* refSlot__p) {
                     extra = (Struct_14090aeb0_extra*)BaseExtraList_GetComponentByTypeId(r + 0x70, 0x27);
                 }
                 if (extra) {
-                    FormatString_27190(&line, "Time Left %0.2f", (double)extra->unk10);
+                    FormatString_27190(&line, "Time Left %0.2f", (double)extra->timeLeft);
                     DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);
                     lineY += lineStep;
                 }
             }
 
             {
-                Struct_14090aeb0_r* r = (Struct_14090aeb0_r*)refSlot->unk00;  // src: GUESS (medium)
+                Struct_14090aeb0_r* r = (Struct_14090aeb0_r*)refSlot->reference;  // src: GUESS (medium)
                 Opaque_14090aeb0_act* act = (Opaque_14090aeb0_act*)((((char*)r)[0x1A] == 0x3E) ? (char*)r : nullptr);  // src: GUESS (medium)
-                if (act && (r->unkC8 & 0x3C000) != 0) {
+                if (act && (r->actorStateFlags & 0x3C000) != 0) {
                     unsigned hTmp = 0;  // src: GUESS (low)
                     unsigned* hTest = AIProcess_GetOccupiedFurniture(r->proc, &hTmp);  // src: GUESS (low)
                     AIProcess* proc = (AIProcess*)(r->proc);  // src: GUESS (medium)
@@ -1463,17 +1463,17 @@ void Console::DisplayRef(void* refSlot__p) {
                 }
             }
 
-            if (TESObjectREFR_IsFurniture_ffa40((char*)refSlot->unk00)) {
-                int deg = refSlot->unk00->unk50 * kFloat_57p29578;  // src: GUESS (medium)
+            if (TESObjectREFR_IsFurniture_ffa40((char*)refSlot->reference)) {
+                int deg = refSlot->reference->unk50 * kFloat_57p29578;  // src: GUESS (medium)
                 FormatString_27190(&line, "Orentation %d deg", deg);
                 DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);
                 lineY += lineStep;
             }
 
-            if (TESObjectREFR_GetLock((char*)refSlot->unk00)) {
-                REFR_LOCK* lockData = (REFR_LOCK*)TESObjectREFR_GetLock((char*)refSlot->unk00);  // src: GUESS (high)
+            if (TESObjectREFR_GetLock((char*)refSlot->reference)) {
+                REFR_LOCK* lockData = (REFR_LOCK*)TESObjectREFR_GetLock((char*)refSlot->reference);  // src: GUESS (high)
                 unsigned char flags = lockData->flags;  // src: GUESS (medium)
-                int lockLevel = lockData->GetLockLevel((TESObjectREFR*)refSlot->unk00);  // src: GUESS (medium)
+                int lockLevel = lockData->GetLockLevel((TESObjectREFR*)refSlot->reference);  // src: GUESS (medium)
                 const char* levelName = Setting_pLockLevelNames[lockLevel][1];  // src: GUESS (medium)
                 const char* stateStr = (flags & 1) ? "Locked" : "Unlocked";  // src: GUESS (medium)
                 FormatString_27190(&line, "Lock '%s' %s.", levelName, stateStr);
@@ -1482,7 +1482,7 @@ void Console::DisplayRef(void* refSlot__p) {
 
                 Struct_14090aeb0_keyForm* keyForm = (Struct_14090aeb0_keyForm*)lockData->key;  // src: GUESS (medium)
                 if (keyForm) {
-                    TESFullName* fullNameComp = (TESFullName*)&keyForm->unk30;  // src: GUESS (medium)
+                    TESFullName* fullNameComp = (TESFullName*)&keyForm->fullName;  // src: GUESS (medium)
                     const char* keyName = fullNameComp->GetFullName();  // src: GUESS (medium)
                     FormatString_27190(&line, "Key '%s'.", keyName);
                     DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);
@@ -1490,8 +1490,8 @@ void Console::DisplayRef(void* refSlot__p) {
                 }
             }
 
-            if (TESObjectREFR_GetTeleport((char*)refSlot->unk00)) {
-                int* teleData = (int*)TESObjectREFR_GetTeleport((char*)refSlot->unk00);  // src: GUESS (medium)
+            if (TESObjectREFR_GetTeleport((char*)refSlot->reference)) {
+                int* teleData = (int*)TESObjectREFR_GetTeleport((char*)refSlot->reference);  // src: GUESS (medium)
                 Struct_14090aeb0_cell* cell = (Struct_14090aeb0_cell*)DoorTeleportData_GetTeleportCell(teleData);  // src: GUESS (medium)
                 unsigned doorHandle = *teleData;  // src: GUESS (low)
                 RefPtr_14090aeb0 doorRef;  // src: GUESS (medium)
@@ -1500,8 +1500,8 @@ void Console::DisplayRef(void* refSlot__p) {
                 const char* defaultUnknown = "Unknown";  // src: GUESS (medium)
                 TESObjectREFR* door = (TESObjectREFR*)doorRef.p;  // src: GUESS (medium)
 
-                if (cell && (*(const char* (**)(void*))(*(uintptr_t*)cell->unk20 + 0x28))(&cell->unk20)) {
-                    cellName = (TESObjectCELL*)(*(const char* (**)(void*))(*(uintptr_t*)cell->unk20 + 0x28))(&cell->unk20);
+                if (cell && (*(const char* (**)(void*))(*(uintptr_t*)cell->fullName + 0x28))(&cell->fullName)) {
+                    cellName = (TESObjectCELL*)(*(const char* (**)(void*))(*(uintptr_t*)cell->fullName + 0x28))(&cell->fullName);
                 } else if (door) {
                     cellName = (TESObjectCELL*)(ExtraDataList_GetPersistentCell(&door->extraList) ? "Persistent" : "Unknown");
                 }
@@ -1518,7 +1518,7 @@ void Console::DisplayRef(void* refSlot__p) {
                 lineY += lineStep;
             }
 
-            unsigned int actFlags = TESObjectREFR_GetActionFlag_ExtraList((char*)refSlot->unk00);  // src: GUESS (medium)
+            unsigned int actFlags = TESObjectREFR_GetActionFlag_ExtraList((char*)refSlot->reference);  // src: GUESS (medium)
             if (actFlags) {
                 char buf[0x100];  // src: GUESS (medium)
                 strcpy_s(buf, 0x100, "Action Flags: ");

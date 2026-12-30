@@ -13,9 +13,9 @@ struct Struct_1409c39a0_chainEnd;
 namespace {
 // Struct_1409c39a0_chainEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c39a0_chainEnd {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* entryValue;                        // 08  src: GUESS (low)
-    Struct_1409c39a0_chainEnd* unk10;   // 10
+    Struct_1409c39a0_chainEnd* next;   // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c39a0_chainEnd) == 0x18, "Struct_1409c39a0_chainEnd layout");
 }
@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_1409c39a0_chainEnd) == 0x18, "Struct_1409c39a0_chain
 namespace {
 // Struct_1409c39a0_guardLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c39a0_guardLock {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c39a0_guardLock) == 0x8, "Struct_1409c39a0_guardLock layout");
 }
@@ -52,9 +52,9 @@ extern "C" void sub_1409c39a0(Struct_1409c33f0* table /* src: GUESS (medium) */,
     int i = 0;  // src: GUESS (low)
     if (buckets) {
         node = (Struct_1409c39a0_chainEnd*)(buckets + 0x18ULL * ((unsigned long long)keyHash & (unsigned)((int)table->unk4C - 1)));
-        if (node->unk10) {
-            while (node->unk00 != *key) {
-                node = node->unk10;
+        if (node->next) {
+            while (node->key != *key) {
+                node = node->next;
                 if ((char*)node == (char*)table->unk58) goto done;
             }
             Struct_140ff9de0* entryValue = (Struct_140ff9de0*)node->entryValue;  // src: GUESS (medium)
@@ -67,33 +67,33 @@ extern "C" void sub_1409c39a0(Struct_1409c33f0* table /* src: GUESS (medium) */,
             if (buckets) {
                 Struct_1409c39a0_chainEnd* prevNode = 0;  // src: GUESS (medium)
                 node = (Struct_1409c39a0_chainEnd*)(buckets + 0x18ULL * ((unsigned long long)keyHash2 & (unsigned)((int)table->unk4C - 1)));
-                if (node->unk10) {
-                    while (node->unk00 != *key) {
+                if (node->next) {
+                    while (node->key != *key) {
                         prevNode = node;
-                        node = node->unk10;
+                        node = node->next;
                         if ((char*)node == (char*)table->unk58) goto done;
                     }
-                    Struct_1409c39a0_chainEnd* nextNode = node->unk10;  // src: GUESS (medium)
+                    Struct_1409c39a0_chainEnd* nextNode = node->next;  // src: GUESS (medium)
                     char* chainEnd = (char*)table->unk58;  // src: GUESS (medium)
                     if ((char*)nextNode == chainEnd) {
-                        if (prevNode) *(char**)&prevNode->unk10 = chainEnd;
-                        node->unk10 = 0;
+                        if (prevNode) *(char**)&prevNode->next = chainEnd;
+                        node->next = 0;
                         BSFixedString_Release(node);  // retail 0x1409c3aae/0x1409c3abc: rcx = rbx = the node (key string at +0)
                     } else {
-                        node->unk10 = 0;
+                        node->next = 0;
                         BSFixedString_Release(node);  // retail 0x1409c3aae/0x1409c3abc: rcx = rbx = the node (key string at +0)
                         if (nextNode) {
-                            node->unk00 = nextNode->unk00;
+                            node->key = nextNode->key;
                             node->entryValue = nextNode->entryValue;
-                            node->unk10 = nextNode->unk10;
+                            node->next = nextNode->next;
                         } else {
-                            node->unk00 = 0;
+                            node->key = 0;
                             node->entryValue = 0;
-                            node->unk10 = 0;
+                            node->next = 0;
                             *(int*)sub_100000000000001a1() = 0x16;
                             sub_100000000000001a3();
                         }
-                        nextNode->unk10 = 0;
+                        nextNode->next = 0;
                     }
                     ++*(int*)&table->unk50;
                 }
@@ -104,13 +104,13 @@ done: {
     Struct_1409c39a0_guardLock* guardLock = lockGuard;  // src: GUESS (medium)
     if (guardLock) {
         _mm_lfence();
-        if (*(volatile int*)&guardLock->unk00 == (int)GetCurrentThreadId()) {
-            if (*(volatile int*)&guardLock->unk04 == 1) {
-                guardLock->unk00 = 0;
+        if (*(volatile int*)&guardLock->owningThread == (int)GetCurrentThreadId()) {
+            if (*(volatile int*)&guardLock->lockCount == 1) {
+                guardLock->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&guardLock->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&guardLock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardLock->unk04);
+                _InterlockedDecrement((volatile long*)&guardLock->lockCount);
             }
         }
     }

@@ -16,7 +16,7 @@ namespace {
 // Struct_141499850_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141499850_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char firstVariable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141499850_data) == 0x10, "Struct_141499850_data layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_141499850_newMap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141499850_newMap {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char variableTable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141499850_newMap) == 0x10, "Struct_141499850_newMap layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_141499850_recA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141499850_recA {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141499850_recA) == 0x20, "Struct_141499850_recA layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_141499850_v: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141499850_v {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
 };
 static_assert(sizeof(Struct_141499850_v) == 0x28, "Struct_141499850_v layout");
@@ -53,8 +53,8 @@ namespace {
 // Struct_141499850_recB_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141499850_recB_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char variableNames[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char variableValues[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141499850_recB_2) == 0x28, "Struct_141499850_recB_2 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_141499850_recB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141499850_recB {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int countAndFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141499850_recB) == 0x18, "Struct_141499850_recB layout");
@@ -74,10 +74,10 @@ namespace {
 struct Struct_141499850_dst {
     unsigned char _pad_0[0xC];
     unsigned int count;                 // 0C  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long freeCount;           // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* allocator;                        // 20  src: GUESS (medium)
+    void* entries;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141499850_dst) == 0x30, "Struct_141499850_dst layout");
 }
@@ -142,12 +142,12 @@ extern "C" void sub_141499850(Struct_1414982c0* recA /* src: GUESS (medium) */,
         BSScrapHashTable_Init((char*)newMap, h >> 3);
         {
             unsigned n = recA->unk10 >> 3;  // src: GUESS (medium)
-            char* p = (char*)((Struct_141499850_recA*)recA)->unk18;  // src: GUESS (medium)
+            char* p = (char*)((Struct_141499850_recA*)recA)->entries;  // src: GUESS (medium)
             for (u64 i = n; i; --i, p += 0x20)  // src: GUESS (medium) (entry walk)
-                BSTScatterTable_Insert_8cb20((char*)&newMap->unk08, (u64*)p, p + 8);
+                BSTScatterTable_Insert_8cb20((char*)&newMap->variableTable, (u64*)p, p + 8);
         }
         swap_fields((clib::BSTScatterTable*)dst, (clib::BSTScatterTable*)newMap);
-        BSTScatterTableBase_dtor_bff00((char*)&newMap->unk08);
+        BSTScatterTableBase_dtor_bff00((char*)&newMap->variableTable);
         return;
     }
     if (recB) {
@@ -157,57 +157,57 @@ extern "C" void sub_141499850(Struct_1414982c0* recA /* src: GUESS (medium) */,
     }
     // both null: clear dst
     {
-        Struct_141499850_data* data = (Struct_141499850_data*)dst->unk28;  // src: GUESS (medium)
+        Struct_141499850_data* data = (Struct_141499850_data*)dst->entries;  // src: GUESS (medium)
         if (data) {
             unsigned cnt = dst->count;  // src: GUESS (medium)
             if (cnt) {
                 char* e = (char*)data;  // src: GUESS (low)
-                Struct_141499850_v* v = (Struct_141499850_v*)&data->unk08;  // src: GUESS (low)
+                Struct_141499850_v* v = (Struct_141499850_v*)&data->firstVariable;  // src: GUESS (low)
                 do {
                     --cnt;
-                    if (v->unk18) {
-                        v->unk18 = 0;
+                    if (v->next) {
+                        v->next = 0;
                         BSScript_BoundScript_SimpleValue_DestructValue((char*)v, v);
                         BSFixedString_Release((char**)e);
                     }
                     e += 0x28;
                     ++v;
                 } while (cnt);
-                data = (Struct_141499850_data*)dst->unk28;
+                data = (Struct_141499850_data*)dst->entries;
             }
-            ScrapHeap_Deallocate(dst->unk20, (u64)data);
+            ScrapHeap_Deallocate(dst->allocator, (u64)data);
             dst->count = 0;
-            dst->unk28 = 0;
-            dst->unk10 = 0;
+            dst->entries = 0;
+            dst->freeCount = 0;
         } else {
             dst->count = 0;
-            dst->unk10 = 0;
+            dst->freeCount = 0;
         }
     }
     return;
 
 merge: {
-    unsigned secondCount = recB ? (recB->unk10 >> 3) : 0;  // src: GUESS (medium)
+    unsigned secondCount = recB ? (recB->countAndFlags >> 3) : 0;  // src: GUESS (medium)
     BSScrapHashTable_Init((char*)newMap, firstCount + secondCount);
-    if (recB && (recB->unk10 & 0xFFFFFFF8u)) {
+    if (recB && (recB->countAndFlags & 0xFFFFFFF8u)) {
         unsigned i = 0;  // src: GUESS (medium)
         do {
             u64 tmp[3];  // src: GUESS (medium) (Variant temporary)
             u64 off = (u64)i << 5;  // src: GUESS (medium) (entry offset)
-            BSScript_BoundScript_SimpleValue_ctor(tmp, (char*)((Struct_141499850_recB_2*)recB)->unk20 + off);
+            BSScript_BoundScript_SimpleValue_ctor(tmp, (char*)((Struct_141499850_recB_2*)recB)->variableValues + off);
             *(unsigned*)tmp = (unsigned)(unsigned short)*(unsigned*)tmp | 0x20000u;  // bit 17 flag
-            BSTScatterTable_Insert_8cb20((char*)&newMap->unk08, (u64*)((char*)((Struct_141499850_recB_2*)recB)->unk18 + off), tmp);
+            BSTScatterTable_Insert_8cb20((char*)&newMap->variableTable, (u64*)((char*)((Struct_141499850_recB_2*)recB)->variableNames + off), tmp);
             BSScript_BoundScript_SimpleValue_DestructValue((char*)tmp, 0);
             ++i;
-        } while (i < (recB->unk10 >> 3));
+        } while (i < (recB->countAndFlags >> 3));
     }
     if (recA && kind == 1) {
         unsigned n = recA->unk10 >> 3;  // src: GUESS (medium)
-        char* p = (char*)((Struct_141499850_recA*)recA)->unk18;  // src: GUESS (medium)
+        char* p = (char*)((Struct_141499850_recA*)recA)->entries;  // src: GUESS (medium)
         for (u64 i = n; i; --i, p += 0x20)  // src: GUESS (medium) (entry walk)
-            BSTScatterTable_Insert_8cb20((char*)&newMap->unk08, (u64*)p, p + 8);
+            BSTScatterTable_Insert_8cb20((char*)&newMap->variableTable, (u64*)p, p + 8);
     }
     swap_fields((clib::BSTScatterTable*)dst, (clib::BSTScatterTable*)newMap);
-    BSTScatterTableBase_dtor_bff00((char*)&newMap->unk08);
+    BSTScatterTableBase_dtor_bff00((char*)&newMap->variableTable);
 }
 }

@@ -76,7 +76,7 @@ namespace {
 // Struct_14070ae70_pbuf2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14070ae70_pbuf2 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 }
 
@@ -84,7 +84,7 @@ namespace {
 // Struct_14070ae70_DAT_14331c458: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14070ae70_DAT_14331c458 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 }
 
@@ -92,7 +92,7 @@ namespace {
 // Struct_14070ae70_ang: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14070ae70_ang {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14070ae70_ang) == 0xC, "Struct_14070ae70_ang layout");
 }
@@ -101,9 +101,9 @@ namespace {
 // Struct_14070ae70_ex: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14070ae70_ex {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int packageFlags;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x3];
-    unsigned char unk2B;  // 2B
+    unsigned char maxSpeed;  // 2B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14070ae70_ex) == 0x2C, "Struct_14070ae70_ex layout");
 }
@@ -111,7 +111,7 @@ static_assert(sizeof(Struct_14070ae70_ex) == 0x2C, "Struct_14070ae70_ex layout")
 namespace {
 // Struct_14070ae70_fAIFurnitureDestinationRadius: the fields this code uses; src: SHAPE (13 accesses, class not known)
 struct Struct_14070ae70_fAIFurnitureDestinationRadius {
-    float unk00;  // 00
+    float settingValue;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14070ae70_fAIFurnitureDestinationRadius) == 0x4, "Struct_14070ae70_fAIFurnitureDestinationRadius layout");
 }
@@ -120,13 +120,13 @@ namespace {
 // Struct_14070ae70_furn_v: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_14070ae70_furn_v {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    char* unk60;                        // 60
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
+    char* parentCell;                        // 60  src: GUESS (medium)
     unsigned char _pad_68[0x58];
-    unsigned char unkC0[0x144];         // C0
-    unsigned int unk204;                // 204
+    unsigned char actorState[0x144];         // C0  src: GUESS (medium)
+    unsigned int stateFlags;                // 204  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14070ae70_furn_v) == 0x208, "Struct_14070ae70_furn_v layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_14070ae70_rr: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14070ae70_rr {
     unsigned char _pad_0[0x83];
-    unsigned char unk83;  // 83
+    unsigned char goalFlags;  // 83  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14070ae70_rr) == 0x84, "Struct_14070ae70_rr layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_14070ae70_np: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14070ae70_np {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int refCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14070ae70_np) == 0x1C, "Struct_14070ae70_np layout");
 }
@@ -153,7 +153,7 @@ namespace {
 // Struct_14070ae70_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14070ae70_old {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int refCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14070ae70_old) == 0x1C, "Struct_14070ae70_old layout");
 }
@@ -162,7 +162,7 @@ namespace {
 // Struct_14070ae70_path: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14070ae70_path {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int refCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14070ae70_path) == 0x1C, "Struct_14070ae70_path layout");
 }
@@ -171,7 +171,7 @@ namespace {
 // Struct_14070ae70_furn: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14070ae70_furn {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int actorId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14070ae70_furn) == 0x18, "Struct_14070ae70_furn layout");
 }
@@ -480,7 +480,7 @@ label58:
         goto label216;
     }
     if (!TESObjectREFR_IsFurniture_ffa40((char*)locationRef)) {
-        if (Actor_GetCommandState((char*)traveler) || !furn || !(((Struct_14070ae70_furn_v*)furn)->unk204 & 2) ||
+        if (Actor_GetCommandState((char*)traveler) || !furn || !(((Struct_14070ae70_furn_v*)furn)->stateFlags & 2) ||
             ((Actor*)furn)->IsDead(false)) {
             arrived = ((unsigned char (*)(char*, char*, void*, float, char))(*(const TESPackage_vtbl**)pkg)->IsActorAtLocation)((char*)pkg, (char*)traveler, 0, -1.0f, 0);
             goto label216;
@@ -489,7 +489,7 @@ label58:
             char* proc = (char*)this->middleHigh;
             float dy = *(float*)&((MiddleHighProcessData*)proc)->actorMountPosition.y - traveler->data.location.y;
             float dx = *(float*)&((MiddleHighProcessData*)proc)->actorMountPosition.x - traveler->data.location.x;
-            if (((char*)traveler) == Player() || !(_mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy))) > ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->unk00) ||
+            if (((char*)traveler) == Player() || !(_mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy))) > ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->settingValue) ||
                 Actor_DidPathingFail((char*)traveler)) {
                 traveler->StopMoving(1.0f, 0, 0);
                 traveler->SetPosition((unsigned*)&this->middleHigh->actorMountPosition, true);
@@ -511,53 +511,53 @@ label58:
             if (r)
                 ObjAcquire(r);
             {
-                float rad = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->unk00;
-                TESObjectCELL* furnitureCell = (TESObjectCELL*)((Struct_14070ae70_furn_v*)furn)->unk60;
+                float rad = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->settingValue;
+                TESObjectCELL* furnitureCell = (TESObjectCELL*)((Struct_14070ae70_furn_v*)furn)->parentCell;
                 Actor_BuildRequest_a6330(traveler, &tmp, (float*)&this->middleHigh->actorMountPosition, furnitureCell, TESObjectREFR_GetWorldSpace(furn), rad, 0);
             }
             if (tmp)
                 ObjRelease(tmp);
             ((BSPathingRequest*)r)->goal.location.clientData = (((BSPathingRequest*)r)->goal.location.clientData & 0xf7) | 4;
             ((BSPathingRequest*)r)->goal.targetPoint.x = 0.0f;
-            ((BSPathingRequest*)r)->goal.targetAngleTolerance = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fFurnitureMarkerAngleTolerance)->unk00 * kDegToRad;
+            ((BSPathingRequest*)r)->goal.targetAngleTolerance = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fFurnitureMarkerAngleTolerance)->settingValue * kDegToRad;
             ((BSPathingRequest*)r)->searchParameters.flags &= 0xfffe;
-            BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(r, ((Struct_14070ae70_furn*)furn)->unk14);
+            BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(r, ((Struct_14070ae70_furn*)furn)->actorId);
             lo = ((ActorState*)&((PathingRequest*)furn)->actorAttributes)->DoGetMovementWidth();
             hi = ((ActorState*)&((PathingRequest*)furn)->actorAttributes)->DoGetMovementLength();
             half = (hi - lo) * 0.5f;
             path = (Struct_14070ae70_path*)(((BSPathingRequest*)r)->restrictions.avoidNodeArray);
             if (path)
-                _InterlockedIncrement((volatile long*)&path->unk18);
+                _InterlockedIncrement((volatile long*)&path->refCount);
             if (!path) {
                 char* raw = (char*)MemoryManager_Allocate_0b9f0(0x20);
                 Struct_14070ae70_np* np = (Struct_14070ae70_np*)(raw ? BSPathingAvoidNodeArray_ctor(raw) : 0);
                 if (np) {
-                    _InterlockedIncrement((volatile long*)&np->unk18);
+                    _InterlockedIncrement((volatile long*)&np->refCount);
                     path = (Struct_14070ae70_path*)np;
                 }
                 old = (Struct_14070ae70_old*)(((BSPathingRequest*)r)->restrictions.avoidNodeArray);
                 if ((char*)old != (char*)path) {
                     if (path)
-                        _InterlockedIncrement((volatile long*)&path->unk18);
+                        _InterlockedIncrement((volatile long*)&path->refCount);
                     ((BSPathingRequest*)r)->restrictions.avoidNodeArray = (char*)path;
-                    if (old && _InterlockedExchangeAdd((volatile long*)&old->unk18, -1) == 1) {
+                    if (old && _InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1) {
                         BSTArray_dtor_6cf60((char*)old);
                         operator_delete_sized(old, 0x20);
                     }
                 }
             }
-            px = ((Struct_14070ae70_furn_v*)furn)->unk54;
+            px = ((Struct_14070ae70_furn_v*)furn)->positionX;
             furniturePoint[0] = px;
-            py = ((Struct_14070ae70_furn_v*)furn)->unk58;
+            py = ((Struct_14070ae70_furn_v*)furn)->positionY;
             furniturePoint[1] = py;
-            pz = ((Struct_14070ae70_furn_v*)furn)->unk5C;
+            pz = ((Struct_14070ae70_furn_v*)furn)->positionZ;
             furniturePoint[2] = pz;
             if (half > 0.0f) {
                 float ang[3];
                 float dir[3];
                 *(unsigned long long*)ang = 0;
-                ((Struct_14070ae70_ang*)ang)->unk08 = 0;
-                ((ActorState*)((Struct_14070ae70_furn_v*)furn)->unkC0)->DoGetEulerAngles((clib::NiPoint3*)ang);
+                ((Struct_14070ae70_ang*)ang)->z = 0;
+                ((ActorState*)((Struct_14070ae70_furn_v*)furn)->actorState)->DoGetEulerAngles((clib::NiPoint3*)ang);
                 ang[0] = 0.0f;
                 *(unsigned long long*)dir = 0;
                 dir[2] = 0.0f;
@@ -585,7 +585,7 @@ label58:
             Actor_SetPathfindingGoal_a56b0(traveler, &tmp);
             if (tmp)
                 ObjRelease(tmp);
-            if (path && _InterlockedExchangeAdd((volatile long*)&path->unk18, -1) == 1) {
+            if (path && _InterlockedExchangeAdd((volatile long*)&path->refCount, -1) == 1) {
                 BSTArray_dtor_6cf60((char*)path);
                 operator_delete_sized(path, 0x20);
             }
@@ -618,7 +618,7 @@ label58:
     if (tgt && AIProcess_CalculateFurnitureEntryPointandAnimation(this, (char*)traveler)) {
         char* proc = (char*)this->middleHigh;
         if (!(*(float*)&((clib::NiPoint3*)NiPoint3_ZERO)->x != *(float*)&((MiddleHighProcessData*)proc)->furniturePathPoint.x || *(float*)&((clib::NiPoint3*)NiPoint3_ZERO)->y != ((MiddleHighProcessData*)proc)->furniturePathPoint.y ||
-              ((Struct_14070ae70_DAT_14331c458*)NiPoint3_ZERO)->unk08 != ((MiddleHighProcessData*)proc)->furniturePathPoint.z))
+              ((Struct_14070ae70_DAT_14331c458*)NiPoint3_ZERO)->z != ((MiddleHighProcessData*)proc)->furniturePathPoint.z))
             goto label148;
         if (((char*)traveler) == Player()) {
             ((Actor*)Player())->StopMoving(1.0f, 0, 0);
@@ -637,14 +637,14 @@ label58:
             if (r)
                 ObjAcquire(r);
             {
-                float rad = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->unk00;
+                float rad = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->settingValue;
                 TESObjectCELL* targetCell = tgt->parentCell;
                 traveler->BuildRequest(&tmp, &this->middleHigh->furniturePathPoint, targetCell, (TESForm*)tgt->GetWorldSpace(), rad, 0);
             }
             if (tmp)
                 ObjRelease(tmp);
             {
-                float ang = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fFurnitureMarkerAngleTolerance)->unk00 * kDegToRad;
+                float ang = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fFurnitureMarkerAngleTolerance)->settingValue * kDegToRad;
                 float head = *(float*)&this->middleHigh->currentFurnitureSubgraphID;
                 ((BSPathingRequest*)r)->goal.location.clientData = (((BSPathingRequest*)r)->goal.location.clientData & 0xf7) | 4;
                 ((BSPathingRequest*)r)->goal.targetPoint.x = head;
@@ -721,7 +721,7 @@ label148:
         }
         {
             float d = TESObjectREFR_GetDistanceSqFromPoint((char*)traveler, (float*)&this->middleHigh->furniturePathPoint);
-            float r = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->unk00;
+            float r = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->settingValue;
             if (!(d > r * r))
                 arrived = 1;
         }
@@ -789,9 +789,9 @@ label216:
                 char* hp = (char*)this->high;
                 if (!hp || !*(unsigned char*)&((HighProcessData*)hp)->forceRotate) {
                     if (locationRef)
-                        Actor_RequestRotate_a5cc0(traveler, locationRef->data.angle.z, ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fHeadingMarkerAngleTolerance)->unk00 * kDegToRad);
+                        Actor_RequestRotate_a5cc0(traveler, locationRef->data.angle.z, ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fHeadingMarkerAngleTolerance)->settingValue * kDegToRad);
                     else
-                        Actor_RequestRotate_a5cc0(traveler, ((Struct_14070ae70_pbuf2*)(((char* (*)(char*, float*))(*(const Actor_vtbl**)traveler)->GetStartingAngle)((char*)traveler, pbuf2)))->unk08, -1.0f);  // class: GUESS (confidence: medium) (read, not recorded)
+                        Actor_RequestRotate_a5cc0(traveler, ((Struct_14070ae70_pbuf2*)(((char* (*)(char*, float*))(*(const Actor_vtbl**)traveler)->GetStartingAngle)((char*)traveler, pbuf2)))->z, -1.0f);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
             }
             if (advanceProcedure)
@@ -808,7 +808,7 @@ label216:
         {
             char* ex = this->currentPackage.package ? (char*)&this->currentPackage : 0;
             char* proc = (char*)this->middleHigh;
-            if (!((unsigned char*)&((MiddleHighProcessData*)proc)->aimingTarget)[1] && ex && (((Struct_14070ae70_ex*)ex)->unk24 & 0x200000)) {
+            if (!((unsigned char*)&((MiddleHighProcessData*)proc)->aimingTarget)[1] && ex && (((Struct_14070ae70_ex*)ex)->packageFlags & 0x200000)) {
                 InventoryEntryData* o;
                 InventoryEntryData* res;
                 ((unsigned char*)&((MiddleHighProcessData*)proc)->aimingTarget)[1] = 1;
@@ -840,7 +840,7 @@ label216:
         goto label422;
     if (Actor_IsInSittingSleepingState(traveler, 0))
         goto label51;
-    if (furn && (((Struct_14070ae70_furn_v*)furn)->unk204 & 2))
+    if (furn && (((Struct_14070ae70_furn_v*)furn)->stateFlags & 2))
         goto label483;
     if (locationRef && TESObjectREFR_IsFurniture_ffa40((char*)locationRef)) {
         char* r;
@@ -857,7 +857,7 @@ label216:
             if (r)
                 ObjAcquire(r);
             {
-                float rad = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIFurnitureDestinationRadius)->unk00;
+                float rad = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIFurnitureDestinationRadius)->settingValue;
                 TESForm* b = (TESForm*)TESPackage_GetLocationWorld((char*)pkg, traveler);
                 TESObjectCELL* t = (TESObjectCELL*)TESPackage_GetLocationCell((char*)pkg, traveler);
                 traveler->BuildRequest(&tmp, &tgt->data.location.x, t, b, rad, 0);
@@ -882,7 +882,7 @@ label216:
             if (r)
                 ObjAcquire(r);
             {
-                float rad = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->unk00;
+                float rad = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->settingValue;
                 char* b = TESPackage_GetLocationWorld((char*)pkg, traveler);
                 TESObjectCELL* t = (TESObjectCELL*)TESPackage_GetLocationCell((char*)pkg, traveler);
                 traveler->BuildRequest(&tmp, &this->middleHigh->furniturePathPoint, t, (TESForm*)b, rad, 0);
@@ -890,7 +890,7 @@ label216:
             if (tmp)
                 ObjRelease(tmp);
             {
-                float ang = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fFurnitureMarkerAngleTolerance)->unk00 * kDegToRad;
+                float ang = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fFurnitureMarkerAngleTolerance)->settingValue * kDegToRad;
                 float head = *(float*)&((MiddleHighProcessData*)(*(char**)&this->middleHigh))->currentFurnitureSubgraphID;
                 ((BSPathingRequest*)r)->goal.location.clientData = (((BSPathingRequest*)r)->goal.location.clientData & 0xf7) | 4;
                 ((BSPathingRequest*)r)->goal.targetPoint.x = head;
@@ -1002,9 +1002,9 @@ label216:
             if (base) {
                 float a;
                 if ((char*)base == *(char**)pXMarkerHeading)
-                    a = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fHeadingMarkerAngleTolerance)->unk00;
+                    a = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fHeadingMarkerAngleTolerance)->settingValue;
                 else if (base->formType == 0x2f)
-                    a = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fIdleMarkerAngleTolerance)->unk00;
+                    a = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fIdleMarkerAngleTolerance)->settingValue;
                 else
                     goto label401;
                 {
@@ -1020,7 +1020,7 @@ label216:
         rq->goal.location.clientData = (rq->goal.location.clientData & 0xfe) | 2;
         {
             void* ex = AIProcess_GetActorPackage(this);
-            if (ex && (((Struct_14070ae70_ex*)ex)->unk24 & 0x2000)) {
+            if (ex && (((Struct_14070ae70_ex*)ex)->packageFlags & 0x2000)) {
                 Opaque_14070ae70_mp* mp = 0;
                 traveler->MakeMovementParametersRun((Opaque_1406a6750_outParams__p*)&mp);
                 SetRefCountedFieldF8((char*)rq, (char**)&mp);
@@ -1082,7 +1082,7 @@ label422:
                 float dz = ((MiddleHighProcessData*)proc)->lastSeenPosition.z - mpos[2];
                 float dy = ((MiddleHighProcessData*)proc)->lastSeenPosition.y - mpos[1];
                 float dx = ((MiddleHighProcessData*)proc)->lastSeenPosition.x - mpos[0];
-                float far2 = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMoveDistanceToRecalcFollowPath)->unk00;
+                float far2 = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMoveDistanceToRecalcFollowPath)->settingValue;
                 if ((dx * dx + dy * dy) + dz * dz > far2 * far2 || (distSq > radius * radius && isStationary)) {
                     Struct_14070ae70_rr* rr = (Struct_14070ae70_rr*)NewRequest();
                     char* tmp;
@@ -1097,7 +1097,7 @@ label422:
                     }
                     if (tmp)
                         ObjRelease(tmp);
-                    rr->unk83 = (rr->unk83 & 0xfe) | 2;
+                    rr->goalFlags = (rr->goalFlags & 0xfe) | 2;
                     tmp = (char*)rr;
                     ObjAcquire((char*)rr);
                     failed = !Actor_SetPathfindingGoal_a56b0(traveler, &tmp);
@@ -1123,8 +1123,8 @@ label422:
         } else {
             void* ex = AIProcess_GetActorPackage(this);
             unsigned speed;
-            if (ex && (((Struct_14070ae70_ex*)ex)->unk24 & 0x2000)) {
-                unsigned char lo = ((Struct_14070ae70_ex*)ex)->unk2B;
+            if (ex && (((Struct_14070ae70_ex*)ex)->packageFlags & 0x2000)) {
+                unsigned char lo = ((Struct_14070ae70_ex*)ex)->maxSpeed;
                 unsigned char pv = TESPackage_QMaxSpeed((char*)pkg);
                 if (lo >= pv)
                     pv = lo;

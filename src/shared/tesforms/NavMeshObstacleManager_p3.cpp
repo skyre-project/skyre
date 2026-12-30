@@ -35,7 +35,7 @@ namespace {
 // Struct_1404cbce0_t_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404cbce0_t_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -56,29 +56,29 @@ struct Struct_pushEdge_data_el {
 namespace {
 // Struct_1404cbce0_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404cbce0_a0_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char pendingLink[0x10];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1404cbce0_data_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404cbce0_data_el_b {
-    unsigned char unk00[0x20];  // 00
+    unsigned char openEdge[0x20];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1404cbce0_data_el_c: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404cbce0_data_el_c {
-    unsigned char unk00[0x18];          // 00
-    char* unk18;                        // 18
+    unsigned char edgeRecord[0x18];          // 00  src: GUESS (low)
+    char* navMesh;                        // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1404cbce0_data_el_d: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1404cbce0_data_el_d {
-    unsigned char unk00[0x18];  // 00
+    unsigned char edgeRecord[0x18];  // 00  src: GUESS (low)
 };
 }
 
@@ -95,14 +95,14 @@ namespace {
 // Struct_1404cbce0_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404cbce0_ent {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cbce0_ent) == 0x18, "Struct_1404cbce0_ent layout");
 }
 namespace {
 // Struct_1404cbce0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cbce0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char triangle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1404cbce0_data_el) == 0x10, "Struct_1404cbce0_data_el layout");
@@ -111,7 +111,7 @@ namespace {
 // Struct_1404cbce0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cbce0_e {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* navMeshInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cbce0_e) == 0x10, "Struct_1404cbce0_e layout");
 }
@@ -129,7 +129,7 @@ namespace {
 // Struct_1404cbce0_nav: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cbce0_nav {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int triangleCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cbce0_nav) == 0x3C, "Struct_1404cbce0_nav layout");
 }
@@ -137,7 +137,7 @@ namespace {
 // Struct_1404cbce0_t: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cbce0_t {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int edgeFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cbce0_t) == 0x10, "Struct_1404cbce0_t layout");
 }
@@ -145,7 +145,7 @@ namespace {
 // Struct_1404cbce0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404cbce0_data {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* navMesh;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cbce0_data) == 0x20, "Struct_1404cbce0_data layout");
 }
@@ -155,7 +155,7 @@ struct Struct_1404cbce0_info {
     unsigned char _pad_0[0x38];
     Struct_1404cbce0_nav* nav;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x48];
-    char unk88;  // 88
+    char isDirty;  // 88  src: GUESS (medium)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_1404cbce0_info) == 0x90, "Struct_1404cbce0_info layout");
@@ -163,7 +163,7 @@ static_assert(sizeof(Struct_1404cbce0_info) == 0x90, "Struct_1404cbce0_info layo
 namespace {
 // Struct_1404cbce0_ck: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404cbce0_ck {
-    void* unk00;                        // 00
+    void* navMeshInfo;                        // 00  src: GUESS (medium)
     unsigned short triK;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     int edgeK;  // 10  src: GUESS (low)
@@ -174,12 +174,12 @@ static_assert(sizeof(Struct_1404cbce0_ck) == 0x18, "Struct_1404cbce0_ck layout")
 namespace {
 // Struct_1404cbce0_qi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404cbce0_qi {
-    void* unk00;                        // 00
+    void* navMeshInfo;                        // 00  src: GUESS (medium)
     unsigned short triI;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     unsigned int edgeI;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* navMesh;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cbce0_qi) == 0x20, "Struct_1404cbce0_qi layout");
 }
@@ -314,7 +314,7 @@ inline bool edgesClose(char* navA, unsigned short triA, unsigned edgeA, char* na
 
 inline void linkTri(char* nav, unsigned short tri, int edge, unsigned short link) {
     char* t = (char*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)nav)->triangles.data))[(unsigned long long)tri];
-    ((Struct_1404cbce0_t*)t)->unk0C |= 1u << edge;
+    ((Struct_1404cbce0_t*)t)->edgeFlags |= 1u << edge;
     ((unsigned short*)((Struct_linkTri_t_h*)t)->unk06)[(long long)edge] = link;
 }
 
@@ -328,7 +328,7 @@ inline void pushEdge(char* owner, void* p, unsigned short tri, unsigned edge) {
     if (idx != 0xffffffffu) {
         char* e = (char*)&((Struct_pushEdge_data_el*)(((clib::BSTArray<void*>*)arr)->data))[(unsigned long long)idx];
         ((clib::BSTArray<void*>*)e)->data = p;
-        *(unsigned short*)&((Struct_1404cbce0_e*)e)->unk08 = tri;
+        *(unsigned short*)&((Struct_1404cbce0_e*)e)->navMeshInfo = tri;
         ((clib::BSTArray<void*>*)e)->size = edge;
     }
 }
@@ -577,7 +577,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
         Struct_1404cbce0_ent* ent = (Struct_1404cbce0_ent*)(count ? (char*)map.heap->Allocate((unsigned long long)map.capacity * 0x18, 8) : 0);
         map.entries = (char*)ent;
         if (count && ent) {
-            char* p = (char*)&ent->unk10;
+            char* p = (char*)&ent->next;
             for (unsigned n = map.capacity; n; --n) {
                 *(void**)p = 0;
                 p += 0x18;
@@ -631,20 +631,20 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
     // phase 1: pair queue entries with each other, then with unmatched edges
     while (Q.size != 0) {
         Struct_1404cbce0_qi* queueItem = (Struct_1404cbce0_qi*)Q.data;
-        unsigned* first = (unsigned int*)queueItem->unk00;
+        unsigned* first = (unsigned int*)queueItem->navMeshInfo;
         unsigned short tri0 = queueItem->triI;
         unsigned edge0 = queueItem->edgeI;
-        BSNavmesh* navA = (BSNavmesh*)queueItem->unk18;
+        BSNavmesh* navA = (BSNavmesh*)queueItem->navMesh;
         if (navA)
             incRef((char*)navA);
 
         bool found = false;
         for (unsigned i = 1; i < Q.size;) {
             Struct_1404cbce0_qi* qi = (Struct_1404cbce0_qi*)&((Struct_1404cbce0_data_el_c*)Q.data)[(unsigned long long)i];
-            unsigned* pi = (unsigned int*)qi->unk00;
+            unsigned* pi = (unsigned int*)qi->navMeshInfo;
             unsigned short triI = qi->triI;
             unsigned edgeI = qi->edgeI;
-            BSNavmesh* navI = (BSNavmesh*)qi->unk18;
+            BSNavmesh* navI = (BSNavmesh*)qi->navMesh;
             if (navI)
                 incRef((char*)navI);
             if (navA != navI && edgesClose((char*)navA, tri0, edge0, (char*)navI, triI, edgeI, &edgeOutFirst, &o2, &o3, &o4)) {
@@ -659,10 +659,10 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                 pushEdge((char*)this, first, tri0, edge0);
                 pushEdge((char*)this, pi, triI, (unsigned)(int)edgeI);
                 Struct_1404cbce0_e* e = (Struct_1404cbce0_e*)mapFind(&map, *pi, &hashSlot);
-                if (e && e->unk08)
-                    *(e->unk08 + 0x88) = 1;
+                if (e && e->navMeshInfo)
+                    *(e->navMeshInfo + 0x88) = 1;
                 unsigned cnt = removeCount(Q.size, i);
-                releaseRef(((Struct_1404cbce0_data_el_c*)Q.data)[(unsigned long long)i].unk18);
+                releaseRef(((Struct_1404cbce0_data_el_c*)Q.data)[(unsigned long long)i].navMesh);
                 BSTArrayBase_MoveItems(&Q.size, Q.data, i, Q.size - cnt, cnt, 0x20);
                 --Q.size;
                 found = true;
@@ -682,9 +682,9 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                 BSNavmesh* navC = 0;
                 Struct_1404cbce0_info* info = 0;
                 Struct_1404cbce0_e* e = (Struct_1404cbce0_e*)mapFind(&map, *pj, &hashSlot);
-                if (e && (info = (Struct_1404cbce0_info*)e->unk08) != 0) {
+                if (e && (info = (Struct_1404cbce0_info*)e->navMeshInfo) != 0) {
                     Struct_1404cbce0_nav* nav = info->nav;
-                    if (triJ < nav->unk38)
+                    if (triJ < nav->triangleCount)
                         assignRef((char**)&navC, (char*)nav);
                 } else {
                     BSNavmeshInfo_GetNavMesh((char*)pj, (char**)&navC);
@@ -701,7 +701,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                     pushEdge((char*)this, first, tri0, edge0);
                     pushEdge((char*)this, pj, triJ, edgeJ);
                     if (info)
-                        info->unk88 = 1;
+                        info->isDirty = 1;
                     unsigned cnt = removeCount(C.size, j);
                     BSTArrayBase_MoveItems(&C.size, C.data, j, C.size - cnt, cnt, 0x18);
                     --C.size;
@@ -713,10 +713,10 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                     break;
             }
             if (!found) {
-                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((Struct_1404cbce0_data_el*)navA->triangles.data)[(unsigned long long)tri0].unk00;
+                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((Struct_1404cbce0_data_el*)navA->triangles.data)[(unsigned long long)tri0].triangle;
                 if (t) {
-                    t->unk0C &= ~(1u << (int)edge0);
-                    ((unsigned short*)((Struct_1404cbce0_t_h*)t)->unk06)[(long long)(int)edge0] = 0xffff;
+                    t->edgeFlags &= ~(1u << (int)edge0);
+                    ((unsigned short*)((Struct_1404cbce0_t_h*)t)->edgeLinks)[(long long)(int)edge0] = 0xffff;
                     pushEdge((char*)this, first, tri0, edge0);
                 }
             }
@@ -724,11 +724,11 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
 
         {
             Struct_1404cbce0_e* e = (Struct_1404cbce0_e*)mapFind(&map, *first, &hashSlot);
-            if (e && e->unk08)
-                *(e->unk08 + 0x88) = 1;
+            if (e && e->navMeshInfo)
+                *(e->navMeshInfo + 0x88) = 1;
         }
         unsigned cnt = Q.size != 1 ? 1u : 0u;
-        releaseRef(((Struct_1404cbce0_data*)Q.data)->unk18);
+        releaseRef(((Struct_1404cbce0_data*)Q.data)->navMesh);
         BSTArrayBase_MoveItems(&Q.size, Q.data, 0, Q.size - cnt, cnt, 0x20);
         --Q.size;
         releaseRef((char*)navA);
@@ -744,9 +744,9 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
         Struct_1404cbce0_info* infoJ = 0;
         {
             Struct_1404cbce0_e* e = (Struct_1404cbce0_e*)mapFind(&map, *first, &hashSlot);
-            if (e && (infoJ = (Struct_1404cbce0_info*)e->unk08) != 0) {
+            if (e && (infoJ = (Struct_1404cbce0_info*)e->navMeshInfo) != 0) {
                 Struct_1404cbce0_nav* nav = infoJ->nav;
-                if (nav && triJ < nav->unk38)
+                if (nav && triJ < nav->triangleCount)
                     assignRef((char**)&navJ, (char*)nav);
             } else {
                 BSNavmeshInfo_GetNavMesh((char*)first, (char**)&navJ);
@@ -756,16 +756,16 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
             bool found = false;
             for (unsigned k = j + 1; k < C.size;) {
                 Struct_1404cbce0_ck* ck = (Struct_1404cbce0_ck*)&((Struct_1404cbce0_data_el_d*)C.data)[(unsigned long long)k];
-                unsigned* pk = (unsigned int*)ck->unk00;
+                unsigned* pk = (unsigned int*)ck->navMeshInfo;
                 unsigned short triK = ck->triK;
                 long long edgeK = ck->edgeK;
                 if (pk != first) {
                     BSNavmesh* navK = 0;
                     Struct_1404cbce0_info* infoK = 0;
                     Struct_1404cbce0_e* e = (Struct_1404cbce0_e*)mapFind(&map, *pk, &hashSlot);
-                    if (e && (infoK = (Struct_1404cbce0_info*)e->unk08) != 0) {
+                    if (e && (infoK = (Struct_1404cbce0_info*)e->navMeshInfo) != 0) {
                         Struct_1404cbce0_nav* nav = infoK->nav;
-                        if (triK < nav->unk38)
+                        if (triK < nav->triangleCount)
                             assignRef((char**)&navK, (char*)nav);
                     } else {
                         BSNavmeshInfo_GetNavMesh((char*)pk, (char**)&navK);
@@ -782,7 +782,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                         pushEdge((char*)this, first, triJ, edgeJ);
                         pushEdge((char*)this, pk, triK, edgeK);
                         if (infoK)
-                            infoK->unk88 = 1;
+                            infoK->isDirty = 1;
                         unsigned cnt = removeCount(C.size, k);
                         BSTArrayBase_MoveItems(&C.size, C.data, k, C.size - cnt, cnt, 0x18);
                         --C.size;
@@ -795,13 +795,13 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                     break;
             }
             if (!found) {
-                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((Struct_1404cbce0_data_el*)navJ->triangles.data)[(unsigned long long)triJ].unk00;
-                t->unk0C &= ~(1u << (int)edgeJ);
-                ((unsigned short*)((Struct_1404cbce0_t_h*)t)->unk06)[(long long)(int)edgeJ] = 0xffff;
+                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((Struct_1404cbce0_data_el*)navJ->triangles.data)[(unsigned long long)triJ].triangle;
+                t->edgeFlags &= ~(1u << (int)edgeJ);
+                ((unsigned short*)((Struct_1404cbce0_t_h*)t)->edgeLinks)[(long long)(int)edgeJ] = 0xffff;
                 pushEdge((char*)this, first, triJ, edgeJ);
             }
             if (infoJ)
-                infoJ->unk88 = 1;
+                infoJ->isDirty = 1;
         }
         releaseRef((char*)navJ);
     }

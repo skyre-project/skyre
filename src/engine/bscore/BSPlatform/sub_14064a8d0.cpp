@@ -7,8 +7,8 @@ namespace {
 // Struct_14064a8d0_cursor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14064a8d0_cursor_2 {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x30];          // 06  src: SHAPE (embedded object: address only)
-    unsigned char unk36[0x2];           // 36  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x30];          // 06  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char versionText[0x2];           // 36  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14064a8d0_cursor_2) == 0x38, "Struct_14064a8d0_cursor_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14064a8d0_cursor: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14064a8d0_cursor {
     unsigned char _pad_0[0x2E];
-    unsigned char unk2E[0x18];          // 2E  src: SHAPE (embedded object: address only)
+    unsigned char version[0x18];          // 2E  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk46[0x8];           // 46  src: SHAPE (embedded object: address only)
     unsigned char unk4E[0x8];           // 4E  src: SHAPE (embedded object: address only)
     unsigned char unk56[0x8];           // 56  src: SHAPE (embedded object: address only)
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_14064a8d0_cursor) == 0x80, "Struct_14064a8d0_cursor 
 namespace {
 // Struct_14064a8d0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064a8d0_entries {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064a8d0_entries) == 0x8, "Struct_14064a8d0_entries layout");
 }
@@ -44,8 +44,8 @@ struct Struct_14064a8d0_src {
     unsigned char _pad_10[0x78];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    unsigned char unk98[0x38];          // 98
-    unsigned char unkD0[0x18];          // D0
+    unsigned char version[0x38];          // 98  src: GUESS (medium)
+    unsigned char contentId[0x18];          // D0  src: GUESS (medium)
     void* unkE8;                        // E8
     unsigned char _pad_F0[0x22];
     unsigned char unk112;  // 112
@@ -110,7 +110,7 @@ struct TempRec {
 extern "C" void sub_14064a8d0(Struct_14064a8d0_entries* entries /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, UserContent* content /* src: GUESS (high) */) {
     ArgGuard guard{content};  // src: GUESS (medium) destroys content on return
     Struct_14064a8d0_src* src = (Struct_14064a8d0_src*)content;  // src: GUESS (medium)
-    char* entry = (char*)entries->unk00 + ((uint64_t)index << 7);  // src: GUESS (medium)
+    char* entry = (char*)entries->entries + ((uint64_t)index << 7);  // src: GUESS (medium)
     if (count) {
         Struct_14064a8d0_cursor* cursor = (Struct_14064a8d0_cursor*)(entry + 0x1A);  // src: GUESS (medium)
         size_t remaining = count;  // src: GUESS (medium)
@@ -129,8 +129,8 @@ extern "C" void sub_14064a8d0(Struct_14064a8d0_entries* entries /* src: GUESS (m
             *(uint32_t*)((char*)cursor - 0x02) = 0;
             BSString_Set_0d710((char*)cursor - 0x0A, name2, 0);
 
-            BSPlatform_ContentId_ContentId_Copy(((Struct_14064a8d0_cursor_2*)cursor)->unk06, &src->unkD0);
-            Rec_ctor_e7ac0(&cursor->unk2E, &src->unk98);
+            BSPlatform_ContentId_ContentId_Copy(((Struct_14064a8d0_cursor_2*)cursor)->contentId, &src->contentId);
+            Rec_ctor_e7ac0(&cursor->version, &src->version);
 
             const char* name3 = &str_Empty_19;  // src: GUESS (medium)
             if (src->unk88)
@@ -144,13 +144,13 @@ extern "C" void sub_14064a8d0(Struct_14064a8d0_entries* entries /* src: GUESS (m
             cursor->unk5E = 0;
 
             {
-                TempRec tmp((const Rec*)((Struct_14064a8d0_cursor_2*)cursor)->unk06);  // src: GUESS (medium) scratch record, destroyed at scope end
-                if (IsVersionNewer(&tmp.r, &cursor->unk2E)) {
-                    *(uint32_t*)cursor->unk2E = tmp.r.val;
+                TempRec tmp((const Rec*)((Struct_14064a8d0_cursor_2*)cursor)->contentId);  // src: GUESS (medium) scratch record, destroyed at scope end
+                if (IsVersionNewer(&tmp.r, &cursor->version)) {
+                    *(uint32_t*)cursor->version = tmp.r.val;
                     const char* name4 = &str_Empty_19;  // src: GUESS (medium)
                     if (tmp.r.str.data)
                         name4 = tmp.r.str.data;
-                    BSString_Set_0d710(((Struct_14064a8d0_cursor_2*)cursor)->unk36, name4, 0);
+                    BSString_Set_0d710(((Struct_14064a8d0_cursor_2*)cursor)->versionText, name4, 0);
                 }
             }
 

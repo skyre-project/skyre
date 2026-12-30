@@ -51,7 +51,7 @@ namespace {
 // Struct_140894f20_refAt138: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140894f20_refAt138 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894f20_refAt138) == 0xC, "Struct_140894f20_refAt138 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140894f20_refAt148: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140894f20_refAt148 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894f20_refAt148) == 0xC, "Struct_140894f20_refAt148 layout");
 }
@@ -98,7 +98,7 @@ namespace {
 // Struct_140894f20_newRequest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140894f20_newRequest {
     void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk118;                       // 118
     unsigned short unk120;              // 120
     unsigned char _pad_122[0x6];
@@ -109,7 +109,7 @@ struct Struct_140894f20_newRequest {
     void* unk138;                       // 138
     void* unk140;                       // 140
     void* unk148;                       // 148
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894f20_newRequest) == 0x158, "Struct_140894f20_newRequest layout");
 }
@@ -127,7 +127,7 @@ struct Struct_140894f20_srcRequest {
     Struct_140894f20_refAt138* unk138;  // 138
     void* unk140;                       // 140
     Struct_140894f20_refAt148* unk148;  // 148
-    unsigned char unk150[0x1];          // 150 only its address is used: extent unknown
+    unsigned char searchPolicy[0x1];          // 150 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894f20_srcRequest) == 0x158, "Struct_140894f20_srcRequest layout");
 }
@@ -372,15 +372,15 @@ void* CombatPathT_Generic_Flank_Flank_Ref::CloneRequest_140894f20() {
         newRequest->unk138 = srcRequest->unk138;
         Struct_140894f20_refAt138* refAt138 = srcRequest->unk138;  // src: GUESS (low)
         if (refAt138)
-            _InterlockedIncrement((volatile long*)&refAt138->unk08);
+            _InterlockedIncrement((volatile long*)&refAt138->refCount);
         newRequest->unk138 = refAt138;
         newRequest->unk140 = srcRequest->unk140;
         newRequest->unk148 = srcRequest->unk148;
         Struct_140894f20_refAt148* refAt148 = srcRequest->unk148;  // src: GUESS (low)
         if (refAt148)
-            _InterlockedIncrement((volatile long*)&refAt148->unk08);
+            _InterlockedIncrement((volatile long*)&refAt148->refCount);
         newRequest->unk148 = refAt148;
-        CombatPathingSearchPolicyFlank_ctor(&newRequest->unk150, &srcRequest->unk150);  // src: GUESS (low)
+        CombatPathingSearchPolicyFlank_ctor(&newRequest->searchPolicy, &srcRequest->searchPolicy);  // src: GUESS (low)
     } else {
         newRequest = 0;
     }
@@ -388,7 +388,7 @@ void* CombatPathT_Generic_Flank_Flank_Ref::CloneRequest_140894f20() {
     if ((char*)newRequest == oldRequest)
         return this->request;
     if (newRequest)
-        _InterlockedIncrement((volatile long*)&newRequest->unk08);
+        _InterlockedIncrement((volatile long*)&newRequest->refCount);
     this->request = newRequest;
     if (!oldRequest)
         return newRequest;  // src: GUESS (low)

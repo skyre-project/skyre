@@ -11,7 +11,7 @@ namespace {
 // Struct_140d95db0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d95db0_result {
     unsigned char _pad_0[0x180];
-    Struct_140d95db0_node3* unk180;  // 180
+    Struct_140d95db0_node3* editorKit;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95db0_result) == 0x188, "Struct_140d95db0_result layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d95db0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d95db0_node {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* docView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95db0_node) == 0x18, "Struct_140d95db0_node layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d95db0_node3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d95db0_node3 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88;  // 88
+    unsigned char editorFlags;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d95db0_node3) == 0x89, "Struct_140d95db0_node3 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140d95db0_refr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d95db0_refr {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int Flags;  // 25E0  src: GUESS (low) (field of GFxMovieRoot)
 };
 static_assert(sizeof(Struct_140d95db0_refr) == 0x25E4, "Struct_140d95db0_refr layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140d95db0_refr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d95db0_refr2 {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int Flags;  // 25E0  src: GUESS (low) (field of GFxMovieRoot)
 };
 static_assert(sizeof(Struct_140d95db0_refr2) == 0x25E4, "Struct_140d95db0_refr2 layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140d95db0_stateNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d95db0_stateNode {
     unsigned char _pad_0[0x88];
-    unsigned short unk88;  // 88
+    unsigned short editorFlags;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d95db0_stateNode) == 0x8A, "Struct_140d95db0_stateNode layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140d95db0_stateOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d95db0_stateOwner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* styledText;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x168];
     void* stateNode;  // 180  src: GUESS (low)
 };
@@ -76,7 +76,7 @@ namespace {
 // Struct_140d95db0_self_unk110: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d95db0_self::unk110; class not known)
 struct Struct_140d95db0_self_unk110 {
     unsigned char _pad_0[0x70];
-    unsigned short unk70;  // 70
+    unsigned short editFlags;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d95db0_self_unk110) == 0x72, "Struct_140d95db0_self_unk110 layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140d95db0_self_unk118: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d95db0_self::unk118; class not known)
 struct Struct_140d95db0_self_unk118 {
     unsigned char _pad_0[0x180];
-    char* unk180;  // 180
+    char* editorKit;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95db0_self_unk118) == 0x188, "Struct_140d95db0_self_unk118 layout");
 }
@@ -119,9 +119,9 @@ extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium)
     Struct_140d95db0_stateNode* stateNode = (Struct_140d95db0_stateNode*)stateOwner->stateNode;  // src: GUESS (medium)
     unsigned short stateWord;  // src: GUESS (medium)
     if (stateNode)
-        stateWord = stateNode->unk88 >> 1;
+        stateWord = stateNode->editorFlags >> 1;
     else
-        stateWord = ((Struct_140d95db0_self_unk110*)self->unk110)->unk70 >> 5;
+        stateWord = ((Struct_140d95db0_self_unk110*)self->unk110)->editFlags >> 5;
     if ((stateWord & 1) == 0)
         goto L18;
     if (mode != 1) {
@@ -132,7 +132,7 @@ extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium)
         if (!node)
             goto L18;
         if ((self->unk160 & 0x200) == 0) {
-            GFxTextDocView_SetSelection(node->unk10, 0, 0);
+            GFxTextDocView_SetSelection(node->docView, 0, 0);
             stateOwner = (Struct_140d95db0_stateOwner*)self->unk118;
         }
         GFxTextEditorKit_OnKillFocus(stateOwner->stateNode);
@@ -142,7 +142,7 @@ extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium)
         Struct_140d95db0_stateOwner* nodeOwner = stateOwner;  // src: GUESS (medium)
         unsigned short flags = self->unk160;  // src: GUESS (medium)
         if (((mode & (flags >> 10)) & 1) == 0 && flag != 1) {
-            void* handler = StyledText_GetTextLength(stateOwner->unk10);  // src: GUESS (medium)
+            void* handler = StyledText_GetTextLength(stateOwner->styledText);  // src: GUESS (medium)
             ((void (*)(GFxEditTextCharacter*, int, void*))(*(const GFxEditTextCharacter_vtbl**)owner)->SetSelection)(owner, 0, handler);
             nodeOwner = (Struct_140d95db0_stateOwner*)self->unk118;
         }
@@ -152,20 +152,20 @@ extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium)
         L16: {
             Struct_140d95db0_refr* refr = (Struct_140d95db0_refr*)((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)owner)->GetMovieRoot)(owner);  // src: GUESS (medium)
             if (refr)
-                refr->unk25E0 |= 0x400u;
+                refr->Flags |= 0x400u;
         }
         }
     }
 L18: {
-    Struct_140d95db0* curNode = (Struct_140d95db0*)((Struct_140d95db0_self_unk118*)self->unk118)->unk180;  // src: GUESS (medium)
+    Struct_140d95db0* curNode = (Struct_140d95db0*)((Struct_140d95db0_self_unk118*)self->unk118)->editorKit;  // src: GUESS (medium)
     unsigned char stateByte;  // src: GUESS (medium)
     if (curNode)
         stateByte = *(unsigned char*)&curNode->unk88;
     else
-        stateByte = ((Struct_140d95db0_self_unk110*)self->unk110)->unk70 >> 3;
+        stateByte = ((Struct_140d95db0_self_unk110*)self->unk110)->editFlags >> 3;
     unsigned long long result = stateByte;  // src: GUESS (medium)
     if ((stateByte & 1) == 0 ||
-        (!curNode ? (result = ((Struct_140d95db0_self_unk110*)self->unk110)->unk70 >> 5)
+        (!curNode ? (result = ((Struct_140d95db0_self_unk110*)self->unk110)->editFlags >> 5)
                   : (result = curNode->unk88 >> 1),
          (result & 1) != 0)) {
         if (mode == 1) {
@@ -173,16 +173,16 @@ L18: {
                 sub_140e534d0(curNode, 1, 1);
                 Struct_140d95db0_refr2* refr2 = (Struct_140d95db0_refr2*)((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)owner)->GetMovieRoot)(owner);  // src: GUESS (medium)
                 if (refr2)
-                    refr2->unk25E0 |= 0x400u;
+                    refr2->Flags |= 0x400u;
             }
         }
         GFxASCharacter_OnFocus(owner, mode, target, value, flag);
         result = (unsigned long long)self->unk118;
-        Struct_140d95db0_node3* node3 = ((Struct_140d95db0_result*)result)->unk180;  // src: GUESS (medium)
+        Struct_140d95db0_node3* node3 = ((Struct_140d95db0_result*)result)->editorKit;  // src: GUESS (medium)
         if (node3) {
-            unsigned char inverted = ~node3->unk88;  // src: GUESS (low)
+            unsigned char inverted = ~node3->editorFlags;  // src: GUESS (low)
             result = inverted;
-            if ((node3->unk88 & 1) == 0) {
+            if ((node3->editorFlags & 1) == 0) {
                 self->unk160 |= 0x4000;
                 void* handler2 = ((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)owner)->GetMovieRoot)(owner);  // src: GUESS (medium)
                 result = (unsigned char)GFxASCharacter_ModifyOptimizedPlayListLocal(owner, handler2);

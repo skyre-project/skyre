@@ -8,14 +8,14 @@ namespace {
 // Struct_1410eb4e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410eb4e0_a2 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    int unk18;                          // 18
+    char* vertices;                        // 10  src: GUESS (medium)
+    int vertexCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    char* unk20;                        // 20
+    char* faceVertices;                        // 20  src: GUESS (medium)
     int bufSize;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* faceOffsets;                        // 30  src: GUESS (medium)
+    int faceOffsetCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     short reference;                        // 40  src: GUESS (medium)
     short transformIndex;                        // 42  src: GUESS (medium)
@@ -30,14 +30,14 @@ namespace {
 struct Struct_1410eb4e0_a1 {
     unsigned char _pad_0[0x10];
     void* vertices;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    int vertexCount;                          // 18  src: GUESS (medium)
+    int vertexCapacity;                          // 1C  src: GUESS (medium)
     void* faceVertices;                        // 20
-    int unk28;                          // 28
+    int faceVertexCount;                          // 28  src: GUESS (medium)
     int bufSize;                          // 2C  src: GUESS (low)
     void* faceOffsets;                        // 30
-    int unk38;                          // 38
-    int unk3C;                          // 3C
+    int faceOffsetCount;                          // 38  src: GUESS (medium)
+    int faceOffsetCapacity;                          // 3C  src: GUESS (medium)
     short reference;                        // 40
     short transformIndex;                        // 42
     unsigned char _pad_44[0x4];
@@ -50,34 +50,34 @@ extern "C" char DAT_1420bce08[];
 // Copy-assign of a three-array container (word/byte/word buffers) via the global allocator vtable.
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1410eb4e0(Struct_1410eb4e0_a1* copyDst /* src: GUESS (medium) */, Struct_1410eb4e0_a2* copySrc /* src: GUESS (medium) */) {
-    copyDst->unk1C = 0x80000000u;
+    copyDst->vertexCapacity = 0x80000000u;
     copyDst->vertices = 0;
-    copyDst->unk18 = 0;
+    copyDst->vertexCount = 0;
     copyDst->faceVertices = 0;
-    copyDst->unk28 = 0;
+    copyDst->faceVertexCount = 0;
     copyDst->bufSize = 0x80000000u;
     copyDst->faceOffsets = 0;
-    copyDst->unk38 = 0;
-    copyDst->unk3C = 0x80000000u;
+    copyDst->faceOffsetCount = 0;
+    copyDst->faceOffsetCapacity = 0x80000000u;
     *(__m128*)copyDst = *(__m128*)copySrc;
 
     {
-        int cap = copyDst->unk1C & 0x3fffffff;
-        if (cap < copySrc->unk18) {
-            if (copyDst->unk1C >= 0)
+        int cap = copyDst->vertexCapacity & 0x3fffffff;
+        if (cap < copySrc->vertexCount) {
+            if (copyDst->vertexCapacity >= 0)
                 ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(copyDst->vertices, 2 * cap);
-            int bufSize = 2 * copySrc->unk18;
+            int bufSize = 2 * copySrc->vertexCount;
             copyDst->vertices =
                 ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&bufSize);
-            copyDst->unk1C = bufSize / 2;
+            copyDst->vertexCapacity = bufSize / 2;
         }
     }
     {
         short* d = (short*)copyDst->vertices;
-        long long n = copySrc->unk18;
-        copyDst->unk18 = n;
+        long long n = copySrc->vertexCount;
+        copyDst->vertexCount = n;
         if (n > 0) {
-            long long diff = copySrc->unk10 - (char*)d;
+            long long diff = copySrc->vertices - (char*)d;
             do {
                 *d = *(short*)((char*)d + diff);
                 ++d;
@@ -100,9 +100,9 @@ extern "C" char* sub_1410eb4e0(Struct_1410eb4e0_a1* copyDst /* src: GUESS (mediu
     {
         char* d = (char*)copyDst->faceVertices;
         long long n = copySrc->bufSize;
-        copyDst->unk28 = n;
+        copyDst->faceVertexCount = n;
         if (n > 0) {
-            long long diff = copySrc->unk20 - d;
+            long long diff = copySrc->faceVertices - d;
             do {
                 *d = *(char*)(d + diff);
                 ++d;
@@ -112,22 +112,22 @@ extern "C" char* sub_1410eb4e0(Struct_1410eb4e0_a1* copyDst /* src: GUESS (mediu
     }
 
     {
-        int cap = copyDst->unk3C & 0x3fffffff;
-        if (cap < copySrc->unk38) {
-            if (copyDst->unk3C >= 0)
+        int cap = copyDst->faceOffsetCapacity & 0x3fffffff;
+        if (cap < copySrc->faceOffsetCount) {
+            if (copyDst->faceOffsetCapacity >= 0)
                 ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(copyDst->faceOffsets, 2 * cap);
-            int bufSize = 2 * copySrc->unk38;
+            int bufSize = 2 * copySrc->faceOffsetCount;
             copyDst->faceOffsets =
                 ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&bufSize);
-            copyDst->unk3C = bufSize / 2;
+            copyDst->faceOffsetCapacity = bufSize / 2;
         }
     }
     {
         short* d = (short*)copyDst->faceOffsets;
-        long long n = copySrc->unk38;
-        copyDst->unk38 = n;
+        long long n = copySrc->faceOffsetCount;
+        copyDst->faceOffsetCount = n;
         if (n > 0) {
-            long long diff = copySrc->unk30 - (char*)d;
+            long long diff = copySrc->faceOffsets - (char*)d;
             do {
                 *d = *(short*)((char*)d + diff);
                 ++d;

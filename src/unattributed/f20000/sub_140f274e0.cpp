@@ -12,30 +12,30 @@ struct Struct_140f274e0_self {
     float pointX;                        // 40  src: GUESS (low)
     float pointY;                        // 44  src: GUESS (low)
     float pointZ;                        // 48  src: GUESS (low)
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
+    float directionX;                        // 4C  src: GUESS (medium)
+    float directionY;                        // 50  src: GUESS (medium)
+    float directionZ;                        // 54  src: GUESS (medium)
+    float crossX;                        // 58  src: GUESS (medium)
+    float crossY;                        // 5C  src: GUESS (medium)
+    float crossZ;                        // 60  src: GUESS (medium)
     float lenSq;                        // 64  src: GUESS (low)
     unsigned char _pad_68[0x90];
-    float unkF8;                        // F8
-    float unkFC;                        // FC
-    float unk100;                       // 100
+    float firstNormalX;                        // F8  src: GUESS (low)
+    float firstNormalY;                        // FC  src: GUESS (low)
+    float firstNormalZ;                       // 100  src: GUESS (low)
     unsigned char _pad_104[0x34];
-    float unk138;                       // 138
+    float planeDistance;                       // 138  src: GUESS (medium)
     float denom;                       // 13C  src: GUESS (low)
     unsigned char _pad_140[0x54];
-    float unk194;                       // 194
-    float unk198;                       // 198
-    float unk19C;                       // 19C
+    float secondNormalX;                       // 194  src: GUESS (low)
+    float secondNormalY;                       // 198  src: GUESS (low)
+    float secondNormalZ;                       // 19C  src: GUESS (low)
     unsigned char _pad_1A0[0xAC];
-    float unk24C;                       // 24C
+    float sweepTime;                       // 24C  src: GUESS (medium)
     unsigned int outState;                // 250  src: GUESS (low)
-    unsigned int unk254;                // 254
-    unsigned int unk258;                // 258
-    unsigned int unk25C;                // 25C
+    unsigned int contactX;                // 254  src: GUESS (low)
+    unsigned int contactY;                // 258  src: GUESS (low)
+    unsigned int contactZ;                // 25C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f274e0_self) == 0x260, "Struct_140f274e0_self layout");
 }
@@ -75,27 +75,27 @@ extern "C" bool sub_140f274e0(
     uint32_t* outAxis0 /* src: GUESS (low) */,
     uint32_t* outAxis1 /* src: GUESS (low) */) {
     // Reset the stored parameter and result state before running the tests.
-    self->unk24C = value;
+    self->sweepTime = value;
     self->outState = 0;
 
     if (!TriangleSweep_TestFirstNormal(self) || !TriangleSweep_TestSecondNormal(self))
         return false;
 
-    float v2_x = self->unk194;  // src: GUESS (medium)
-    float v1_y = self->unkFC;  // src: GUESS (medium)
-    float v1_z = self->unk100;  // src: GUESS (medium)
-    float v2_z = self->unk19C;  // src: GUESS (medium)
-    float v2_y = self->unk198;  // src: GUESS (medium)
-    float v1_x = self->unkF8;  // src: GUESS (medium)
+    float v2_x = self->secondNormalX;  // src: GUESS (medium)
+    float v1_y = self->firstNormalY;  // src: GUESS (medium)
+    float v1_z = self->firstNormalZ;  // src: GUESS (medium)
+    float v2_z = self->secondNormalZ;  // src: GUESS (medium)
+    float v2_y = self->secondNormalY;  // src: GUESS (medium)
+    float v1_x = self->firstNormalX;  // src: GUESS (medium)
 
     // Cross product of the two axis vectors gives the candidate separating normal.
     float cx = (v1_y * v2_z) - (v1_z * v2_y);  // src: GUESS (medium)
     float cy = (v2_x * v1_z) - (v1_x * v2_z);  // src: GUESS (medium)
     float cz = (v1_x * v2_y) - (v2_x * v1_y);  // src: GUESS (medium)
 
-    self->unk58 = cx;
-    self->unk60 = cz;
-    self->unk5C = cy;
+    self->crossX = cx;
+    self->crossZ = cz;
+    self->crossY = cy;
 
     float lenSq = (cy * cy) + (cx * cx) + (cz * cz);  // src: GUESS (medium)
     self->lenSq = lenSq;
@@ -116,16 +116,16 @@ extern "C" bool sub_140f274e0(
         float denom = self->denom;  // src: GUESS (low)
         if (fabsf(denom) > g_TriangleSweep_FindFaceContact_float) {
             // Project the stored point onto the plane; the factor comes from the denominator.
-            float factor = -(self->unk138 / denom);  // src: GUESS (low)
-            float pointX = (factor * self->unk4C) + self->pointX;  // src: GUESS (low)
-            float pointY = (self->unk50 * factor) + self->pointY;  // src: GUESS (low)
-            float pointZ = (self->unk54 * factor) + self->pointZ;  // src: GUESS (low)
+            float factor = -(self->planeDistance / denom);  // src: GUESS (low)
+            float pointX = (factor * self->directionX) + self->pointX;  // src: GUESS (low)
+            float pointY = (self->directionY * factor) + self->pointY;  // src: GUESS (low)
+            float pointZ = (self->directionZ * factor) + self->pointZ;  // src: GUESS (low)
             self->pointY = pointY;
             self->pointX = pointX;
             self->pointZ = pointZ;
-            self->unk4C = NiPoint3_ZERO;
-            self->unk50 = g_HighProcessData_ctor_float;
-            self->unk54 = g_HighProcessData_ctor_float_2;
+            self->directionX = NiPoint3_ZERO;
+            self->directionY = g_HighProcessData_ctor_float;
+            self->directionZ = g_HighProcessData_ctor_float_2;
         }
 
         if (!TriangleSweep_TestSecondInner0(self) ||
@@ -141,20 +141,20 @@ extern "C" bool sub_140f274e0(
     sub_140f2d620(self);
 
     *outState = self->outState;
-    outVec[0] = self->unk254;
-    outVec[1] = self->unk258;
-    outVec[2] = self->unk25C;
+    outVec[0] = self->contactX;
+    outVec[1] = self->contactY;
+    outVec[2] = self->contactZ;
 
     // Optional output: copy both axis vectors and normalize each one in place.
     if (wantAxes) {
-        outAxis0[0] = *(uint32_t*)&self->unkF8;
-        outAxis0[1] = *(uint32_t*)&self->unkFC;
-        outAxis0[2] = *(uint32_t*)&self->unk100;
+        outAxis0[0] = *(uint32_t*)&self->firstNormalX;
+        outAxis0[1] = *(uint32_t*)&self->firstNormalY;
+        outAxis0[2] = *(uint32_t*)&self->firstNormalZ;
         NiPoint3_Unitize((NiPoint3*)outAxis0);
 
-        outAxis1[0] = *(uint32_t*)&self->unk194;
-        outAxis1[1] = *(uint32_t*)&self->unk198;
-        outAxis1[2] = *(uint32_t*)&self->unk19C;
+        outAxis1[0] = *(uint32_t*)&self->secondNormalX;
+        outAxis1[1] = *(uint32_t*)&self->secondNormalY;
+        outAxis1[2] = *(uint32_t*)&self->secondNormalZ;
         NiPoint3_Unitize((NiPoint3*)outAxis1);
     }
 

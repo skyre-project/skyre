@@ -8,9 +8,9 @@ namespace {
 // Struct_1406036b0_innerArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406036b0_innerArr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406036b0_innerArr) == 0x18, "Struct_1406036b0_innerArr layout");
 }
@@ -26,7 +26,7 @@ struct Struct_1406036b0_elem {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char indices[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406036b0_elem) == 0x28, "Struct_1406036b0_elem layout");
 }
@@ -42,7 +42,7 @@ struct Struct_1406036b0_rec {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* indices;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
@@ -87,25 +87,25 @@ extern "C" unsigned sub_1406036b0(clib::BSTArray<void>* arr /* src: GUESS (mediu
     elem->unk10 = rec->unk10;
     elem->unk14 = rec->unk14;
     elem->unk18 = rec->unk18;
-    Struct_1406036b0_innerArr* innerArr = (Struct_1406036b0_innerArr*)&elem->unk20;  // src: GUESS (low)
+    Struct_1406036b0_innerArr* innerArr = (Struct_1406036b0_innerArr*)&elem->indices;  // src: GUESS (low)
 
     BSTArrayHeapAllocator_ctor(innerArr);
-    BSTArrayBase_ctor(&innerArr->unk10);
+    BSTArrayBase_ctor(&innerArr->count);
 
     {
         AllocF allocSub(((char*)innerArr));  // src: GUESS (low)
-        BSTArrayBase_InitialReserve(&innerArr->unk10, &allocSub, rec->count, 4);  // src: GUESS (low)
+        BSTArrayBase_InitialReserve(&innerArr->count, &allocSub, rec->count, 4);  // src: GUESS (low)
     }
 
     unsigned cnt = rec->count;  // src: GUESS (medium)
     if (cnt) {
-        unsigned* srcBegin = (unsigned int*)rec->unk20;  // src: GUESS (low)
+        unsigned* srcBegin = (unsigned int*)rec->indices;  // src: GUESS (low)
         unsigned* srcEnd = srcBegin + cnt;  // src: GUESS (low)
         if (srcBegin != srcEnd) {
             for (unsigned* src = srcBegin; src != srcEnd; ++src) {  // src: GUESS (low)
                 AllocF allocIdx(((char*)innerArr));  // src: GUESS (low)
-                unsigned slot = BSTArrayBase_AddUninitialized(&innerArr->unk10, &allocIdx,  // src: GUESS (low)
-                                                              innerArr->unk08, 4);  // src: GUESS (low)
+                unsigned slot = BSTArrayBase_AddUninitialized(&innerArr->count, &allocIdx,  // src: GUESS (low)
+                                                              innerArr->capacity, 4);  // src: GUESS (low)
                 if (slot != 0xFFFFFFFFu)
                     *(unsigned*)(*(char**)innerArr + (uint64_t)slot * 4) = *src;
             }

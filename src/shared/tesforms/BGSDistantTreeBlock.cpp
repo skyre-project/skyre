@@ -508,7 +508,7 @@ struct TagScope_14050c410 {
 namespace {
 // Struct_14050acd0_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14050acd0_data_el {
-    unsigned char unk00[0x14];  // 00
+    unsigned char instance[0x14];  // 00  src: GUESS (low)
 };
 }
 namespace {
@@ -532,9 +532,9 @@ static_assert(sizeof(Struct_14050acd0_record) == 0x18, "Struct_14050acd0_record 
 namespace {
 // Struct_14050acd0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050acd0_elem {
-    unsigned int unk00;  // 00
+    unsigned int instanceId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    char unk10;  // 10
+    char flags;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14050acd0_elem) == 0x18, "Struct_14050acd0_elem layout");
@@ -543,14 +543,14 @@ namespace {
 // Struct_14050acd0_nodeVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050acd0_nodeVal {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned long long instances;           // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;                 // 20
+    unsigned int groupIndex;                 // 20  src: GUESS (medium)
     char unk24;                         // 24
-    char unk25;                         // 25
+    char treeType;                         // 25  src: GUESS (low)
     unsigned char _pad_26[0x2];
 };
 static_assert(sizeof(Struct_14050acd0_nodeVal) == 0x28, "Struct_14050acd0_nodeVal layout");
@@ -558,9 +558,9 @@ static_assert(sizeof(Struct_14050acd0_nodeVal) == 0x28, "Struct_14050acd0_nodeVa
 namespace {
 // Struct_14050acd0_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050acd0_n {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* group;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050acd0_n) == 0x18, "Struct_14050acd0_n layout");
@@ -569,12 +569,12 @@ namespace {
 // Struct_14050acd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050acd0_node {
     unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08
-    unsigned int unk10;                 // 10
+    unsigned char instances[0x8];           // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;                 // 20
+    unsigned int groupIndex;                 // 20  src: GUESS (medium)
     char unk24;                         // 24
     char recordKey;                         // 25  src: GUESS (low)
     unsigned char _pad_26[0x2];
@@ -1277,15 +1277,15 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
         Struct_14050acd0_n* n = &((Struct_14050acd0_n*)buckets)[((unsigned long long)(this->nextGroup.capacity - 1) & h)];  // src: GUESS (medium)
         bool end = n->next == nullptr;  // src: GUESS (medium)
         while (!end) {
-            if (n->unk00 == recordKey) {
-                node = (Struct_14050acd0_node*)n->unk08;
+            if (n->key == recordKey) {
+                node = (Struct_14050acd0_node*)n->group;
                 break;
             }
             n = (Struct_14050acd0_n*)n->next;
             end = (char*)n == (char*)this->nextGroup.sentinel;
         }
     }
-    bool reuse = node && node->unk18 != 0x4b;  // src: GUESS (medium)
+    bool reuse = node && node->count != 0x4b;  // src: GUESS (medium)
     Struct_14050acd0_nodeVal* outVar;  // src: GUESS (low)
     if (!reuse) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1294,8 +1294,8 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
         outVar = (Struct_14050acd0_nodeVal*)node;
         if (node) {
             node->unk00 = 0;
-            BSTArrayHeapAllocator_ctor((char*)&node->unk08);
-            BSTArrayBase_ctor((char*)&node->unk18);
+            BSTArrayHeapAllocator_ctor((char*)&node->instances);
+            BSTArrayBase_ctor((char*)&node->count);
         }
         Struct_14050acd0_nodeVal* nodeVal = (Struct_14050acd0_nodeVal*)node;  // src: GUESS (low)
         node->recordKey = recordKey;
@@ -1306,17 +1306,17 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
         if (at != 0xFFFFFFFFu)
             ((char**)this->treeGroups.data)[at] = (char*)node;
         BSScatterTable_InsertOrUpdate((char*)SCATTER_BODY(&this->nextGroup), &key, &nodeVal, &outVar);
-        node->unk20 = this->treeGroups.size - 1;
+        node->groupIndex = this->treeGroups.size - 1;
         f.vtbl = vtbl_1417e16e8;
-        f.arr = &node->unk08;
-        BSTArrayBase_SetAllocSize(&node->unk18, &f, node->unk10, 0x4b, 0x14);
+        f.arr = &node->instances;
+        BSTArrayBase_SetAllocSize(&node->count, &f, node->capacity, 0x4b, 0x14);
         node->unk24 = 0;
     }
-    char* arr = (char*)&node->unk08;  // src: GUESS (medium)
+    char* arr = (char*)&node->instances;  // src: GUESS (medium)
     AllocFunctor recordAllocator;  // src: GUESS (medium)
     recordAllocator.vtbl = vtbl_1417e16e8;
     recordAllocator.arr = arr;
-    unsigned recordIndex = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14050acd0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&node->unk18, (IAllocatorFunctor_14050acd0*)&recordAllocator, node->unk10, 0x14);  // src: GUESS (low)
+    unsigned recordIndex = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14050acd0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&node->count, (IAllocatorFunctor_14050acd0*)&recordAllocator, node->capacity, 0x14);  // src: GUESS (low)
     if (recordIndex != 0xFFFFFFFFu) {
         char* data = *(char**)arr;  // src: GUESS (medium)
         Struct_14050acd0_dst* dst = (Struct_14050acd0_dst*)&((Struct_14050acd0_data_el*)data)[recordIndex];  // src: GUESS (medium)
@@ -1324,10 +1324,10 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
         dst->unk08 = record->unk08;
         dst->unk10 = record->unk10;
     }
-    Struct_14050acd0_elem* elem = (Struct_14050acd0_elem*)&((Struct_14050acd0_data_el*)(*(char**)arr))[(node->unk18 - 1)];  // src: GUESS (medium)
+    Struct_14050acd0_elem* elem = (Struct_14050acd0_elem*)&((Struct_14050acd0_data_el*)(*(char**)arr))[(node->count - 1)];  // src: GUESS (medium)
     Struct_14050acd0_elem* elemVar = elem;  // src: GUESS (low)
-    elem->unk10 &= 0xf8;
-    unsigned lowKey = elem->unk00 & 0xffffff;  // src: GUESS (medium)
+    elem->flags &= 0xf8;
+    unsigned lowKey = elem->instanceId & 0xffffff;  // src: GUESS (medium)
     BSTScatterTable_InsertOrUpdate_0ca30((char*)SCATTER_BODY(&this->instanceMap), &lowKey, &elemVar, &key);
     core1_tlsAllocTag = oldTag;
 }

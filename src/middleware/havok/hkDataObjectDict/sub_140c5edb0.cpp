@@ -13,7 +13,7 @@
 namespace {
 // Struct_140c5edb0_unk18_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5edb0_unk18_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140c5edb0_unk18_el) == 0x10, "Struct_140c5edb0_unk18_el layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_140c5edb0_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5edb0_v {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5edb0_v) == 0x10, "Struct_140c5edb0_v layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140c5edb0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5edb0_s {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int number;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5edb0_s) == 0xC, "Struct_140c5edb0_s layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140c5edb0_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5edb0_h {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5edb0_h) == 0x10, "Struct_140c5edb0_h layout");
 }
@@ -95,11 +95,11 @@ namespace {
 // Struct_140c5edb0_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5edb0_ent {
     unsigned char _pad_0[0x8];
-    Struct_140c5edb0_ent_unk08* unk08;  // 08
+    Struct_140c5edb0_ent_unk08* classInfo;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
+    unsigned int typeFlags;                 // 18  src: GUESS (medium)
+    unsigned int fixedSize;                 // 1C  src: GUESS (medium)
+    void* defaultPayload;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5edb0_ent) == 0x28, "Struct_140c5edb0_ent layout");
 }
@@ -119,10 +119,10 @@ struct Struct_140c5edb0_node {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* parent;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x10];
-    Struct_140c5edb0_node_unk40* unk40;  // 40
-    int unk48;                           // 48
+    Struct_140c5edb0_node_unk40* members;  // 40  src: GUESS (medium)
+    int memberCount;                           // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140c5edb0_node) == 0x50, "Struct_140c5edb0_node layout");
@@ -151,10 +151,10 @@ extern "C" Out* sub_140c5edb0(hkDataObjectDict* dict /* src: GUESS (medium) */, 
     int i = 0;
     bool hit = false;
     while (node && !hit) {
-        int n = node->unk48;
+        int n = node->memberCount;
         i = 0;
         if (n > 0) {
-            long long* p = (long long*)node->unk40;
+            long long* p = (long long*)node->members;
             long long j = 0;
             for (;;) {
                 if (*p == key) {
@@ -167,7 +167,7 @@ extern "C" Out* sub_140c5edb0(hkDataObjectDict* dict /* src: GUESS (medium) */, 
                 if (j >= n) break;
             }
         }
-        if (!hit) node = (Struct_140c5edb0_node*)node->unk28;
+        if (!hit) node = (Struct_140c5edb0_node*)node->parent;
     }
     if (!hit) {
         outRecord->node = 0;
@@ -175,7 +175,7 @@ extern "C" Out* sub_140c5edb0(hkDataObjectDict* dict /* src: GUESS (medium) */, 
         return outRecord;
     }
     {
-        Struct_140c5edb0_ent* ent = &((Struct_140c5edb0_ent*)node->unk40)[i];
+        Struct_140c5edb0_ent* ent = &((Struct_140c5edb0_ent*)node->members)[i];
         if (!ent) {
             outRecord->node = 0;
             outRecord->idx = -1;
@@ -197,55 +197,55 @@ extern "C" Out* sub_140c5edb0(hkDataObjectDict* dict /* src: GUESS (medium) */, 
             idx = cnt;
             if (cnt == (int)(dict->unk24 & 0x3FFFFFFF))
                 hkArrayUtil_reserveMore(owner->unk10->unk18, (Struct_140c5edb0_a1_unk18**)&dict->unk18, 0x10);
-            long long* slot = (long long*)((Struct_140c5edb0_unk18_el*)(Struct_140c5edb0_a1_unk18*)dict->unk18)[dict->unk20].unk00;
+            long long* slot = (long long*)((Struct_140c5edb0_unk18_el*)(Struct_140c5edb0_a1_unk18*)dict->unk18)[dict->unk20].key;
             if (slot) *slot = 0;
             int c2 = dict->unk20;
-            Struct_140c5edb0_s* s = (Struct_140c5edb0_s*)((Struct_140c5edb0_unk18_el*)(Struct_140c5edb0_a1_unk18*)dict->unk18)[c2].unk00;
+            Struct_140c5edb0_s* s = (Struct_140c5edb0_s*)((Struct_140c5edb0_unk18_el*)(Struct_140c5edb0_a1_unk18*)dict->unk18)[c2].key;
             dict->unk20 = c2 + 1;
             ((long long*)s)[0] = key;
-            unsigned ty = ent->unk18;
+            unsigned ty = ent->typeFlags;
             void** sysobj = (void**)((Struct_140c5edb0_a1_unk10*)dict->unk10)->unk10;
             if (ty & 0x10) {
-                long long r = (*(long long (**)(void*, void*))((char*)*sysobj + 0x48))(sysobj, ent->unk08->unk10);
+                long long r = (*(long long (**)(void*, void*))((char*)*sysobj + 0x48))(sysobj, ent->classInfo->unk10);
                 Struct_140c5edb0_v* v = (Struct_140c5edb0_v*)hkDataArrayDict_create(((Struct_140c5edb0_a1_unk10*)dict->unk10)->unk10->unk18, ty & ~0x10u, r, 0, 0);
                 ((long long*)s)[1] = (long long)v;
                 outRecord->node = (char*)ent;
-                ++v->unk0C;
+                ++v->refCount;
                 outRecord->idx = idx;
                 return outRecord;
             }
             if (ty & 0x20) {
-                long long r = (*(long long (**)(void*, void*))((char*)*sysobj + 0x48))(sysobj, ent->unk08->unk10);
+                long long r = (*(long long (**)(void*, void*))((char*)*sysobj + 0x48))(sysobj, ent->classInfo->unk10);
                 Struct_140c5edb0_v* v = (Struct_140c5edb0_v*)hkDataArrayDict_create(((Struct_140c5edb0_a1_unk10*)dict->unk10)->unk10->unk18, ty & ~0x20u, r, 0, 0);
                 ((long long*)s)[1] = (long long)v;
-                (*(void (**)(void*, unsigned))(*(char**)v + 0x20))(v, ent->unk1C);
+                (*(void (**)(void*, unsigned))(*(char**)v + 0x20))(v, ent->fixedSize);
                 v = (Struct_140c5edb0_v*)((long long*)s)[1];
                 outRecord->node = (char*)ent;
                 outRecord->idx = idx;
-                ++v->unk0C;
+                ++v->refCount;
                 return outRecord;
             }
             if (ty == 8) {
                 ((long long*)s)[1] = 0;
             } else if (ty == 9) {
-                long long r = (*(long long (**)(void*, void*))((char*)*sysobj + 0x48))(sysobj, ent->unk08->unk10);
+                long long r = (*(long long (**)(void*, void*))((char*)*sysobj + 0x48))(sysobj, ent->classInfo->unk10);
                 char tmp[0x28];
                 hkDataClass_ctor(tmp, r);
                 long long r2 = (*(long long (**)(void*, void*))((char*)*sysobj + 0x20))(sysobj, tmp);
                 Struct_140c5edb0_h* h;
                 hkRefPtr_ctor((void**)&h, r2);
                 ((long long*)s)[1] = (long long)h;
-                ++h->unk0C;
+                ++h->refCount;
                 hkRefPtr_Release((void**)&h);
                 hkDataClass_dtor(tmp);
             } else {
-                char* pl = (char*)ent->unk20;
+                char* pl = (char*)ent->defaultPayload;
                 if (!pl) {
                     ((long long*)s)[1] = 0;
                 } else if (ty - 1 <= 1) {
                     ((long long*)s)[1] = *(long long*)pl;
                 } else if (ty == 3) {
-                    s->unk08 = *(int*)pl;
+                    s->number = *(int*)pl;
                 } else if (ty - 4 <= 3) {
                     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     unsigned sz = (ty - 3) << 4;

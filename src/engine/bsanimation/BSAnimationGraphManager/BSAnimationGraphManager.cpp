@@ -35,7 +35,7 @@ namespace {
 // Struct_14054bcd0_unk10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14054bcd0_unk10_el {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int recordIndex;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -223,7 +223,7 @@ static_assert(sizeof(Struct_140bc3190_arr) == 0x14, "Struct_140bc3190_arr layout
 namespace {
 // Struct_14054bcd0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054bcd0_slot {
-    void* unk00;  // 00
+    void* graph;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054bcd0_slot) == 0x8, "Struct_14054bcd0_slot layout");
 }
@@ -264,8 +264,8 @@ static_assert(sizeof(Struct_14054baf0_guardOwner) == 0x8, "Struct_14054baf0_guar
 namespace {
 // Struct_14054bcd0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054bcd0_holder {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThreadId;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054bcd0_holder) == 0x8, "Struct_14054bcd0_holder layout");
 }
@@ -274,7 +274,7 @@ namespace {
 // Struct_14054bcd0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054bcd0_table {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long records;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054bcd0_table) == 0x10, "Struct_14054bcd0_table layout");
 }
@@ -379,7 +379,7 @@ static_assert(sizeof(Struct_140bc1600_child) == 0xA8, "Struct_140bc1600_child la
 namespace {
 // Struct_14054bcd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054bcd0_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -413,10 +413,10 @@ namespace {
 // Struct_14054bcd0_bucketTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054bcd0_bucketTable {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    unsigned int freeCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned long long buckets;  // 28  src: GUESS (low)
 };
@@ -427,7 +427,7 @@ namespace {
 // Struct_14054bcd0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054bcd0_rec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -1073,10 +1073,10 @@ int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medi
                 entries = ((char*)this->graphs.data);
             result = (Struct_14054baf0_result*)index;
             Struct_14054bcd0_slot* entrySlot = &((Struct_14054bcd0_slot*)entries)[(unsigned long long)index];  // src: GUESS (medium)
-            if (entrySlot->unk00) {
-                result = (Struct_14054baf0_result*)BShkbAnimationGraph_GetClassID(entrySlot->unk00);
+            if (entrySlot->graph) {
+                result = (Struct_14054baf0_result*)BShkbAnimationGraph_GetClassID(entrySlot->graph);
                 if (result->unk00 == *(unsigned long long*)BShkbAnimationGraph_GraphTypeName) {
-                    Struct_14054baf0_entry* entry = (Struct_14054baf0_entry*)entrySlot->unk00;  // src: GUESS (medium) matching entry object
+                    Struct_14054baf0_entry* entry = (Struct_14054baf0_entry*)entrySlot->graph;  // src: GUESS (medium) matching entry object
                     Struct_14054baf0_owner* owner = (Struct_14054baf0_owner*)*ownerSlot;  // src: GUESS (medium) table owner
                     unsigned val[2];  // src: GUESS (medium) one 8-byte record at rsp+0x28
                     val[0] = 0;
@@ -1164,26 +1164,26 @@ void BSAnimationGraphManager::RemoveTypedEntries(long long** ctx /* src: GUESS (
             if ((*(int*)&this->graphs.capacity) >= 0)
                 base = ((char*)this->graphs.data);
             slot = &((Struct_14054bcd0_slot*)base)[(unsigned long long)i];
-            if (slot->unk00) {
-                if (*(long long*)BShkbAnimationGraph_GetClassID(slot->unk00) == *(long long*)BShkbAnimationGraph_GraphTypeName) {
+            if (slot->graph) {
+                if (*(long long*)BShkbAnimationGraph_GetClassID(slot->graph) == *(long long*)BShkbAnimationGraph_GraphTypeName) {
                     table = (Struct_14054bcd0_table*)*ctx;
-                    key = (unsigned long long)slot->unk00 + 0xC0;
+                    key = (unsigned long long)slot->graph + 0xC0;
                     bucketTable = (Struct_14054bcd0_bucketTable*)**ctx;
                     BSCRC32_CRC_8Bytes(&hashOut, key);
                     buckets = bucketTable->buckets;
                     if (buckets) {
-                        node = &((Struct_14054bcd0_node*)buckets)[(unsigned long long)(hashOut & (bucketTable->unk0C - 1))];
+                        node = &((Struct_14054bcd0_node*)buckets)[(unsigned long long)(hashOut & (bucketTable->capacity - 1))];
                         if (node->next) {
                             prev = 0;
-                            while (node->unk00 != key) {
+                            while (node->key != key) {
                                 prev = node;
                                 node = (Struct_14054bcd0_node*)node->next;
-                                if ((unsigned long long)node == bucketTable->unk18)
+                                if ((unsigned long long)node == bucketTable->sentinel)
                                     goto LABEL_22;
                             }
-                            index = ((Struct_14054bcd0_unk10_el*)node)->unk0C;
+                            index = ((Struct_14054bcd0_unk10_el*)node)->recordIndex;
                             next = (Struct_14054bcd0_node*)node->next;
-                            tail = bucketTable->unk18;
+                            tail = bucketTable->sentinel;
                             if ((unsigned long long)next == tail) {
                                 if (prev)
                                     prev->next = tail;
@@ -1191,11 +1191,11 @@ void BSAnimationGraphManager::RemoveTypedEntries(long long** ctx /* src: GUESS (
                             } else {
                                 node->next = 0;
                                 if (next) {
-                                    node->unk00 = next->unk00;
+                                    node->key = next->key;
                                     node->unk08 = next->unk08;
                                     node->next = next->next;
                                 } else {
-                                    node->unk00 = 0;
+                                    node->key = 0;
                                     node->unk08 = 0;
                                     node->next = 0;
                                     *_errno() = 0x16;
@@ -1203,12 +1203,12 @@ void BSAnimationGraphManager::RemoveTypedEntries(long long** ctx /* src: GUESS (
                                 }
                                 next->next = 0;
                             }
-                            ++bucketTable->unk10;
+                            ++bucketTable->freeCount;
                             if (index != 0xFFFFFFFF) {
-                                rec = (Struct_14054bcd0_rec*)&((Struct_14054bcd0_unk08_el*)(*(unsigned long long*)table->unk08))[index];
+                                rec = (Struct_14054bcd0_rec*)&((Struct_14054bcd0_unk08_el*)(*(unsigned long long*)table->records))[index];
                                 *(unsigned short*)&rec->unk2D[0] = 0x101;
                                 rec->unk2C = 1;
-                                rec->unk08 = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
+                                rec->handle = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
                                 rec->unk10 = 0;
                                 rec->unk18 = 0;
                                 rec->unk20 = 0;
@@ -1223,13 +1223,13 @@ void BSAnimationGraphManager::RemoveTypedEntries(long long** ctx /* src: GUESS (
         } while (i < this->graphs.size);
     }
     holder = (Struct_14054bcd0_holder*)lockGuard[0];
-    if (holder && (_mm_lfence(), holder->unk00 == GetCurrentThreadId())) {
-        if (holder->unk04 == 1) {
-            holder->unk00 = 0;
+    if (holder && (_mm_lfence(), holder->ownerThreadId == GetCurrentThreadId())) {
+        if (holder->lockCount == 1) {
+            holder->ownerThreadId = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&holder->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&holder->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&holder->unk04);
+            _InterlockedDecrement((volatile long*)&holder->lockCount);
         }
         *tagPtr = origTagCopy;
     } else {
@@ -1279,13 +1279,13 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
                         Struct_14054bcd0_slot* keyPtr = outObj->keyPtr;  // src: GUESS (medium)
                         Opaque_140550ec0_hashed* hashed = (Opaque_140550ec0_hashed*)((void* (*)(void*))InputEvent_QUserEvent_7eed0)(node);  // src: GUESS (medium)
                         BSFixedString_ctor_b1040(&tmpList, (void* const*)hashed);
-                        BSCRC32_CRC_8Bytes(&crcHash, (unsigned long long)keyPtr->unk00);
+                        BSCRC32_CRC_8Bytes(&crcHash, (unsigned long long)keyPtr->graph);
                         char* buckets = table->buckets;  // src: GUESS (medium)
                         char found = 0;  // src: GUESS (medium)
                         if (buckets) {
                             Struct_140550ec0_bucket* bucket = ARRAY_ELEMENT(Struct_140550ec0_bucket, buckets, (unsigned long long)((table->unk0C - 1) & crcHash));  // src: GUESS (medium)
                             if (bucket->next) {
-                                while (bucket->unk00 != keyPtr->unk00) {
+                                while (bucket->unk00 != keyPtr->graph) {
                                     bucket = bucket->next;
                                     if ((void**)bucket == (void**)table->unk18)
                                         goto L16;
@@ -1341,14 +1341,14 @@ void BSAnimationGraphManager::GetRefAtIndex(char** outRef /* src: GUESS (medium)
             base = *(char**)&this->graphs.data;  // src: GUESS (low)
         Struct_14054bcd0_slot* slot = &((Struct_14054bcd0_slot*)base)[(unsigned long long)index];  // src: GUESS (medium)
         if (*outRef == 0) {
-            char* entry = (char*)slot->unk00;  // src: GUESS (medium)
+            char* entry = (char*)slot->graph;  // src: GUESS (medium)
             if (entry) {
                 // take a reference on the entry before handing it out
                 _InterlockedIncrement((volatile long*)&((BShkbAnimationGraph*)entry)->_refCount);
                 *outRef = entry;
             }
         } else {
-            char* entry = (char*)slot->unk00;  // src: GUESS (medium)
+            char* entry = (char*)slot->graph;  // src: GUESS (medium)
             if (entry) sub_140bdf5f0(*outRef + 0xc0, (char*)&((BShkbAnimationGraph*)entry)->characterInstance);
         }
     }
@@ -1394,8 +1394,8 @@ unsigned BSAnimationGraphManager::sub_1407dd8c0(char** ctx /* src: GUESS (low) *
         if ((*(int*)&this->graphs.capacity) >= 0)
             data = ((char*)this->graphs.data);
         Struct_14054bcd0_slot* slot = &((Struct_14054bcd0_slot*)data)[idx];  // src: GUESS (medium) (pointer to the selected entry)
-        if (slot->unk00 && *((long long* (*)(void* obj))BShkbAnimationGraph_GetClassID)(slot->unk00) == (*(long long*)&BShkbAnimationGraph_GraphTypeName))
-            FootIKUtils_FootIKUtilFunctor_call(*ctx, (char*)slot->unk00);
+        if (slot->graph && *((long long* (*)(void* obj))BShkbAnimationGraph_GetClassID)(slot->graph) == (*(long long*)&BShkbAnimationGraph_GraphTypeName))
+            FootIKUtils_FootIKUtilFunctor_call(*ctx, (char*)slot->graph);
     }
     _mm_lfence();
     if (lock[0] == (long)GetCurrentThreadId()) {
@@ -1741,7 +1741,7 @@ unsigned char BSAnimationGraphManager::Load(AnimationStreamLoadGame* visitor /* 
                 else
                     allMatched = 0;
             } else {
-                if (BSAnimationGraphManager_Load_guard > ((Struct_140bc1230_unk00*)tlsSlot->unk00)->unk2A08) {
+                if (BSAnimationGraphManager_Load_guard > ((Struct_140bc1230_unk00*)tlsSlot->graph)->unk2A08) {
                     crt_Init_thread_header(&BSAnimationGraphManager_Load_guard);
                     if (BSAnimationGraphManager_Load_guard == -1) {
                         memset(BSAnimationGraphManager_Load_static_data, 0, 0xe0);

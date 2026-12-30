@@ -28,7 +28,7 @@ namespace {
 // Struct_1415c6540_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c6540_unk68 {
     unsigned char _pad_0[0xDF];
-    unsigned char unkDF;  // DF
+    unsigned char isEventSent;  // DF  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c6540_unk68) == 0xE0, "Struct_1415c6540_unk68 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1415c6540_ev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c6540_ev {
     unsigned char _pad_0[0xB0];
-    unsigned long long unkB0;  // B0
+    unsigned long long totalSize;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c6540_ev) == 0xB8, "Struct_1415c6540_ev layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1415c6540_item1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c6540_item1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int boolFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1415c6540_item1) == 0x10, "Struct_1415c6540_item1 layout");
@@ -65,9 +65,9 @@ namespace {
 // Struct_1415c6540_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6540_child {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;  // 98
+    unsigned int color;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x3C];
-    void* unkD8;  // D8
+    void* gradient;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c6540_child) == 0xE0, "Struct_1415c6540_child layout");
 }
@@ -76,10 +76,10 @@ namespace {
 // Struct_1415c6540_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6540_p {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float x;                        // 0C  src: GUESS (medium)
+    float y;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1C];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c6540_p) == 0x38, "Struct_1415c6540_p layout");
 }
@@ -100,14 +100,14 @@ namespace {
 struct Struct_1415c6540_bar {
     Struct_1415c6540_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4C];
-    float unk68;  // 68
+    float totalSize;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
-    unsigned char unk70;  // 70
+    unsigned char isDirty;  // 70  src: GUESS (low)
     unsigned char _pad_71[0x7];
 };
 static_assert(sizeof(Struct_1415c6540_bar) == 0x78, "Struct_1415c6540_bar layout");
@@ -117,17 +117,17 @@ namespace {
 // Struct_1415c6540_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6540_node {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
-    Struct_1415c6540_p* unk30;  // 30
+    Struct_1415c6540_p* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x30];
-    Struct_1415c6540_child* unk68;  // 68
+    Struct_1415c6540_child* childNode;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x24];
-    unsigned int unk94;                 // 94
-    unsigned int unk98;                 // 98
+    unsigned int textColor;                 // 94  src: GUESS (low)
+    unsigned int fillColor;                 // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_1415c6540_node) == 0xA0, "Struct_1415c6540_node layout");
@@ -181,40 +181,40 @@ extern "C" void sub_1415c6540(Struct_1415c6540* self) {
 
     Struct_1415c6540_p70* layoutHolder = (Struct_1415c6540_p70*)self->unk70;
     Struct_1415c6540_node* w = layoutHolder->secondNode;
-    if (w->unk94 != 0xFF000000u) {
-        w->unk94 = 0xFF000000u;
+    if (w->textColor != 0xFF000000u) {
+        w->textColor = 0xFF000000u;
         layoutHolder = (Struct_1415c6540_p70*)self->unk70;
     }
 
     Struct_1415c6540_node* secondNode = layoutHolder->secondNode;
-    if (secondNode->unk98 != 0xFF000000u) {
-        secondNode->unk98 = 0xFF000000u;
-        Struct_1415c6540_child* child = secondNode->unk68;
-        if (child && child->unk98 != 0xFF000000u) {
-            RefCountObj* obj = (RefCountObj*)child->unkD8;
+    if (secondNode->fillColor != 0xFF000000u) {
+        secondNode->fillColor = 0xFF000000u;
+        Struct_1415c6540_child* child = secondNode->childNode;
+        if (child && child->color != 0xFF000000u) {
+            RefCountObj* obj = (RefCountObj*)child->gradient;
             if (obj)
                 GRefCountNTSImpl_Release(obj);
-            child->unkD8 = 0;
-            child->unk98 = 0xFF000000u;
+            child->gradient = 0;
+            child->color = 0xFF000000u;
         }
     }
 
     Struct_1415c6540_item1* item1 = (Struct_1415c6540_item1*)FindSizerItem((char*)self->unk148, (void*)self->unkE8);
-    item1->unk08 |= 0x400u;
+    item1->boolFlags |= 0x400u;
 
     Struct_1415c6540_item1* item2 = (Struct_1415c6540_item1*)FindSizerItem((char*)self->unk148, (void*)self->unkF8);
-    item2->unk08 |= 0x400u;
+    item2->boolFlags |= 0x400u;
 
     Struct_1415c6540_ev* ev = (Struct_1415c6540_ev*)self->unk68;
     Struct_1415c6540_bar* bar = (Struct_1415c6540_bar*)self->unk188;
-    uint64_t total = ev->unkB0;
-    bar->unk68 = total;
+    uint64_t total = ev->totalSize;
+    bar->totalSize = total;
 
     Struct_1415c6540_node* node = ((Struct_1415c6540_unk70*)self->unk70)->unk08;
-    float bottom = node->unk18;
-    float right = node->unk14;
-    float top = node->unk10;
-    float left = node->unk0C;
+    float bottom = node->bottom;
+    float right = node->right;
+    float top = node->top;
+    float left = node->left;
 
     Rect4f rect;
     rect.x1 = left;
@@ -222,9 +222,9 @@ extern "C" void sub_1415c6540(Struct_1415c6540* self) {
     rect.x2 = right;
     rect.y2 = bottom;
 
-    for (Struct_1415c6540_p* p = node->unk30; p; p = (Struct_1415c6540_p*)p->unk30) {
-        float px = p->unk0C;
-        float py = p->unk10;
+    for (Struct_1415c6540_p* p = node->parent; p; p = (Struct_1415c6540_p*)p->parent) {
+        float px = p->x;
+        float py = p->y;
         float shiftedLeft = px + left;
         float shiftedRight = px + right;
         top = top + py;
@@ -238,16 +238,16 @@ extern "C" void sub_1415c6540(Struct_1415c6540* self) {
     }
 
     if (bar->unk00 == (void*)vtbl_141b582f0) {
-        bar->unk0C = left;
-        bar->unk10 = top;
-        bar->unk14 = right;
-        bar->unk18 = bottom;
+        bar->left = left;
+        bar->top = top;
+        bar->right = right;
+        bar->bottom = bottom;
     } else {
         (*(void (**)(char*, Rect4f*))(bar->unk00)->unk40)((char*)bar, &rect);
         bar = (Struct_1415c6540_bar*)self->unk188;
     }
 
-    bar->unk70 = 1;
+    bar->isDirty = 1;
     SendMarketplaceItemEvent(0xAu, (char*)self->unk68);
-    ((Struct_1415c6540_unk68*)self->unk68)->unkDF = 1;
+    ((Struct_1415c6540_unk68*)self->unk68)->isEventSent = 1;
 }

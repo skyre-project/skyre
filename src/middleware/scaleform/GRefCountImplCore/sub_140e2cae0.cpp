@@ -11,7 +11,7 @@ namespace {
 // Struct_140e2cae0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e2cae0_data {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* font;  // 18  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140e2cae0_nodeTable: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e2cae0_nodeTable {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
 };
 }
 
@@ -35,9 +35,9 @@ namespace {
 // Struct_140e2cae0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e2cae0_unk10 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28;  // 28
+    unsigned char isPackedPerFont;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x3];
-    int unk2C;  // 2C
+    int maxGlyphCount;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2cae0_unk10) == 0x30, "Struct_140e2cae0_unk10 layout");
 }
@@ -46,8 +46,8 @@ namespace {
 // Struct_140e2cae0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2cae0_v21 {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    void* unk20;                        // 20
+    char* font;                        // 18  src: GUESS (medium)
+    void* glyphData;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2cae0_v21) == 0x28, "Struct_140e2cae0_v21 layout");
 }
@@ -56,8 +56,8 @@ namespace {
 // Struct_140e2cae0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2cae0_v9 {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    void* unk20;                        // 20
+    char* font;                        // 18  src: GUESS (medium)
+    void* glyphData;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2cae0_v9) == 0x28, "Struct_140e2cae0_v9 layout");
 }
@@ -83,8 +83,8 @@ extern "C" long long sub_140e2cae0(GlyphTextureCache* glyphTextureCache, Arr* ob
     if (object->n) {
         do {
             Struct_140e2cae0_v9* fontHandle = (Struct_140e2cae0_v9*)object->data[index];
-            if (!fontHandle->unk20 && (!((Struct_140e2cae0_unk10*)self->unk10)->unk2C || (*(int (**)(void*))(*(char**)(fontHandle->unk18) + 0x70))(fontHandle->unk18) <= ((Struct_140e2cae0_unk10*)self->unk10)->unk2C)) {
-                void* font = ((Struct_140e2cae0_data*)(*(char**)object->data[index]))->unk18;
+            if (!fontHandle->glyphData && (!((Struct_140e2cae0_unk10*)self->unk10)->maxGlyphCount || (*(int (**)(void*))(*(char**)(fontHandle->font) + 0x70))(fontHandle->font) <= ((Struct_140e2cae0_unk10*)self->unk10)->maxGlyphCount)) {
+                void* font = ((Struct_140e2cae0_data*)(*(char**)object->data[index]))->font;
                 sum += (*(unsigned int (**)(void*))(*(char**)font + 0x70))(font);
             }
             ++index;
@@ -108,7 +108,7 @@ extern "C" long long sub_140e2cae0(GlyphTextureCache* glyphTextureCache, Arr* ob
         unsigned long long remaining = unk218->unk08 + 1;
         do {
             char* nodeTable = (char*)self->unk218;
-            if (((Struct_140e2cae0_nodeTable*)((char*)nodeTable + offset))->unk10 != 0xFFFFFFFFFFFFFFFEull)
+            if (((Struct_140e2cae0_nodeTable*)((char*)nodeTable + offset))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
                 *(unsigned long long*)(nodeTable + offset + 0x10) = 0xFFFFFFFFFFFFFFFEull;
             offset += 0x30;
             --remaining;
@@ -120,7 +120,7 @@ extern "C" long long sub_140e2cae0(GlyphTextureCache* glyphTextureCache, Arr* ob
     if (object->n) {
         do {
             Struct_140e2cae0_v21* reloadedFont = (Struct_140e2cae0_v21*)object->data[fontIndex];
-            if (!reloadedFont->unk20 && (!((Struct_140e2cae0_unk10*)self->unk10)->unk2C || (*(int (**)(void*))(*(char**)(reloadedFont->unk18) + 0x70))(reloadedFont->unk18) <= ((Struct_140e2cae0_unk10*)self->unk10)->unk2C)) {
+            if (!reloadedFont->glyphData && (!((Struct_140e2cae0_unk10*)self->unk10)->maxGlyphCount || (*(int (**)(void*))(*(char**)(reloadedFont->font) + 0x70))(reloadedFont->font) <= ((Struct_140e2cae0_unk10*)self->unk10)->maxGlyphCount)) {
                 sub_140e2cfb0(glyphTextureCache, loc, object->data[fontIndex]);
             }
             ++fontIndex;
@@ -128,7 +128,7 @@ extern "C" long long sub_140e2cae0(GlyphTextureCache* glyphTextureCache, Arr* ob
         glyphCount = loc[1];
         glyphRecords = (char*)loc[0];
     }
-    if (((Struct_140e2cae0_unk10*)self->unk10)->unk28) {
+    if (((Struct_140e2cae0_unk10*)self->unk10)->isPackedPerFont) {
         unsigned int innerIndex = 1;
         unsigned int runStart = 0;
         if (glyphCount > 1) {

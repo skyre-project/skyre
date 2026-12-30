@@ -5,27 +5,27 @@
 namespace {
 // Struct_141481dc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141481dc0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* jobVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC8];
-    void* unkE8;  // E8
+    void* jobQueue;  // E8  src: GUESS (medium)
     unsigned char _pad_F0[0x8];
-    unsigned char unkF8[0x80];          // F8  src: SHAPE (embedded object: address only)
-    void* unk178;                       // 178
+    unsigned char shards[0x80];          // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* asyncOperation;                       // 178  src: GUESS (medium)
     unsigned char _pad_180[0x20];
     unsigned char unk1A0[0x18];         // 1A0  src: SHAPE (embedded object: address only)
-    void* unk1B8;                       // 1B8
+    void* controlBlock;                       // 1B8  src: GUESS (low)
     unsigned char unk1C0[0x10];         // 1C0  src: SHAPE (embedded object: address only)
     void* unk1D0;                       // 1D0
     unsigned char unk1D8[0x10];         // 1D8  src: SHAPE (embedded object: address only)
     void* unk1E8;                       // 1E8
     unsigned char _pad_1F0[0x18];
-    unsigned char unk208[0x1038];       // 208  src: SHAPE (embedded object: address only)
-    void* unk1240;                      // 1240
-    unsigned char unk1248[0x10];        // 1248  src: SHAPE (embedded object: address only)
-    void* unk1258;                      // 1258
-    unsigned char unk1260[0x8];         // 1260  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x1038];       // 208  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* secondResource;                      // 1240  src: GUESS (low)
+    unsigned char secondDeleter[0x10];        // 1248  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* firstResource;                      // 1258  src: GUESS (low)
+    unsigned char firstDeleter[0x8];         // 1260  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141481dc0_self) == 0x1268, "Struct_141481dc0_self layout");
 }
@@ -44,21 +44,21 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 
 extern "C" void sub_141481dc0(Struct_141481dc0_self* self) {
     *(void**)self = DAT_141b20d30;
-    self->unk18 = DAT_141b20d80;
-    self->unk178 = DAT_141b20d90;
-    bnet_Subscription_Detach((char*)&self->unk178);
+    self->jobVtbl = DAT_141b20d80;
+    self->asyncOperation = DAT_141b20d90;
+    bnet_Subscription_Detach((char*)&self->asyncOperation);
 
-    void (*f1)(void*) = *(void (**)(void*))(&self->unk1260);
+    void (*f1)(void*) = *(void (**)(void*))(&self->firstDeleter);
     if (f1)
-        f1(self->unk1258);
-    self->unk1258 = nullptr;
+        f1(self->firstResource);
+    self->firstResource = nullptr;
 
-    void (*f2)(void*) = *(void (**)(void*))(&self->unk1248);
+    void (*f2)(void*) = *(void (**)(void*))(&self->secondDeleter);
     if (f2)
-        f2(self->unk1240);
-    self->unk1240 = nullptr;
+        f2(self->secondResource);
+    self->secondResource = nullptr;
 
-    bnet_Buffer_Close_61830((char*)&self->unk208);
+    bnet_Buffer_Close_61830((char*)&self->buffer);
 
     long long* o1 = (long long*)&self->unk1D8;
     if (o1[0] != -1 && o1[1] != -1) {
@@ -76,7 +76,7 @@ extern "C" void sub_141481dc0(Struct_141481dc0_self* self) {
         o2[0] = -1;
     }
 
-    volatile long* rc = *(volatile long**)&self->unk1B8;
+    volatile long* rc = *(volatile long**)&self->controlBlock;
     if (rc) {
         if (_InterlockedExchangeAdd(rc + 2, -1) == 1) {
             (**(void (***)(void*))rc)((void*)rc);
@@ -86,10 +86,10 @@ extern "C" void sub_141481dc0(Struct_141481dc0_self* self) {
     }
 
     bnet_OwnedPointer_dtor_79b50((char*)&self->unk1A0);
-    self->unk178 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&self->unk178);
+    self->asyncOperation = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->asyncOperation);
 
-    CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
+    CRT_EHVectorDestructorIterator(&self->shards, 0x40, 2, bnet_JobShard_dtor_f9f20);
+    self->jobQueue = bnet_IProducerConsumerQueue_Job_vftable;
     return bnet_TaskList_dtor((void**)self);
 }

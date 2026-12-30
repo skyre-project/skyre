@@ -15,7 +15,7 @@
 namespace {
 // Struct_140e22050_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e22050_unk18_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char vertex[0x8];  // 00  src: GUESS (medium)
 };
 }
 
@@ -23,14 +23,14 @@ namespace {
 // Struct_140e22050_unk98: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e22050_unk98 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int vertexCount;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e22050_unk90_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e22050_unk90_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char path[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_140e22050_pageBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e22050_pageBase {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int usedBytes;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e22050_pageBase) == 0xC, "Struct_140e22050_pageBase layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140e22050_pathEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e22050_pathEntry {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int lineStyle;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e22050_pathEntry) == 0x1C, "Struct_140e22050_pathEntry layout");
 }
@@ -56,11 +56,11 @@ namespace {
 // Struct_140e22050_style: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e22050_style {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short lineWidth;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0xE];
     unsigned short flags;  // 18  src: GUESS (low)
     unsigned char _pad_1A[0x2];
-    unsigned int unk1C;  // 1C
+    unsigned int miterLimit;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e22050_style) == 0x20, "Struct_140e22050_style layout");
 }
@@ -69,9 +69,9 @@ namespace {
 // Struct_140e22050_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e22050_arr {
     unsigned long long size;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long pageCount;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long pages;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e22050_arr) == 0x20, "Struct_140e22050_arr layout");
 }
@@ -80,22 +80,22 @@ namespace {
 // Struct_140e22050_helper: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e22050_helper {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float widthLeft;                        // 10  src: GUESS (medium)
+    float widthRight;                        // 14  src: GUESS (medium)
     unsigned int joinMode;                 // 18  src: GUESS (low)
     unsigned int startCapacity;                 // 1C  src: GUESS (low)
     unsigned int endCapacity;                 // 20  src: GUESS (low)
-    unsigned int unk24;                 // 24
+    unsigned int miterLimit;                 // 24  src: GUESS (medium)
     unsigned char _pad_28[0x28];
-    float unk50;  // 50
+    float curveTolerance;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
-    unsigned char unk58[0x20];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk78;                 // 78
+    unsigned char vertices[0x20];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int pathCount;                 // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x14];
-    unsigned long long unk90;           // 90
-    unsigned long long unk98;           // 98
+    unsigned long long pathPages;           // 90  src: GUESS (medium)
+    unsigned long long currentPath;           // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x20];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char strokeShape[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e22050_helper) == 0xC8, "Struct_140e22050_helper layout");
 }
@@ -103,11 +103,11 @@ static_assert(sizeof(Struct_140e22050_helper) == 0xC8, "Struct_140e22050_helper 
 namespace {
 // Struct_140e22050_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e22050_p {
-    unsigned char unk00;                // 00
-    char unk01;                         // 01
-    char unk02;                         // 02
-    char unk03;                         // 03
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char pathFlags;                // 00  src: GUESS (medium)
+    char leftFill;                         // 01  src: GUESS (medium)
+    char rightFill;                         // 02  src: GUESS (medium)
+    char lineStyle;                         // 03  src: GUESS (medium)
+    unsigned char wideStyles[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e22050_p) == 0x8, "Struct_140e22050_p layout");
 }
@@ -192,20 +192,20 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
     if (curPath < numPaths) {
         do {
             Struct_140e22050_p* p = (Struct_140e22050_p*)iter->CurPathsPtr;
-            uint8_t b = p->unk00;
+            uint8_t b = p->pathFlags;
             if ((b & 7) != 0) {
                 uint32_t f0, f1, ls;
                 if ((b & 1) != 0 || ((b & 6) == 2)) {
-                    f0 = (uint8_t)p->unk01;
-                    f1 = (uint8_t)p->unk02;
-                    ls = (uint8_t)p->unk03;
+                    f0 = (uint8_t)p->leftFill;
+                    f1 = (uint8_t)p->rightFill;
+                    ls = (uint8_t)p->lineStyle;
                 } else if ((b & 6) == 4) {
-                    uint16_t* w = (uint16_t*)((uintptr_t)&p->unk02 & ~(uintptr_t)1);
+                    uint16_t* w = (uint16_t*)((uintptr_t)&p->rightFill & ~(uintptr_t)1);
                     f0 = w[0];
                     f1 = w[1];
                     ls = w[2];
                 } else {
-                    uint32_t* d = (uint32_t*)((uintptr_t)&p->unk04 & ~(uintptr_t)3);
+                    uint32_t* d = (uint32_t*)((uintptr_t)&p->wideStyles & ~(uintptr_t)3);
                     f0 = d[0];
                     f1 = d[1];
                     ls = d[2];
@@ -228,10 +228,10 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
                                 helper = (Struct_140e22050_helper*)GFxRenderGenStroker_ctor(mem);
                             else
                                 helper = nullptr;
-                            GCompoundShape_SetCurveTolerance(&helper->unk50, 20.0f);
-                            GCompoundShape_SetCurveTolerance((float*)&helper->unkC0, helper->unk50);
+                            GCompoundShape_SetCurveTolerance(&helper->curveTolerance, 20.0f);
+                            GCompoundShape_SetCurveTolerance((float*)&helper->strokeShape, helper->curveTolerance);
                         }
-                        GCompoundShape_BeginPath_629a0((long long)&helper->unk50, -1, -1, ls - 1, x0, y0);
+                        GCompoundShape_BeginPath_629a0((long long)&helper->curveTolerance, -1, -1, ls - 1, x0, y0);
                     }
 
                     if (dec.curEdge < dec.numEdges) {
@@ -278,20 +278,20 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
 
                             if (testStrokes && ls != 0) {
                                 if (isCurve) {
-                                    GCompoundShape_AddCurve((long long*)&helper->unk50, out.cx, out.cy, outAx, outAy);
+                                    GCompoundShape_AddCurve((long long*)&helper->curveTolerance, out.cx, out.cy, outAx, outAy);
                                 } else {
-                                    Struct_140e22050_arr* arr = (Struct_140e22050_arr*)&helper->unk58;
+                                    Struct_140e22050_arr* arr = (Struct_140e22050_arr*)&helper->vertices;
                                     uint64_t sz = arr->size;
                                     uint64_t page = sz >> 8;
-                                    if (page >= arr->unk08) {
+                                    if (page >= arr->pageCount) {
                                         GArrayPagedBase_allocatePage_2bf20(arr, page);
                                         sz = arr->size;
                                     }
-                                    float* slot = (float*)&((Struct_140e22050_unk18_el*)(((uintptr_t*)arr->unk18)[page]))[(uint8_t)sz];
+                                    float* slot = (float*)&((Struct_140e22050_unk18_el*)(((uintptr_t*)arr->pages)[page]))[(uint8_t)sz];
                                     slot[0] = outAx;
                                     slot[1] = outAy;
                                     arr->size++;
-                                    (*(uint32_t*)&((Struct_140e22050_unk98*)helper->unk98)->unk08)++;
+                                    (*(uint32_t*)&((Struct_140e22050_unk98*)helper->currentPath)->vertexCount)++;
                                 }
                                 outAx = out.ax;
                                 outAy = out.ay;
@@ -306,7 +306,7 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
                     Struct_140e22050_pageBase* pageBase = (Struct_140e22050_pageBase*)((char*)iter->Paths - iter->Paths_PathsPageOffset);
                     (*(unsigned int*)&iter->CurIndex)++;
                     iter->CurPathsPtr = nextP;
-                    if ((nextP - (char*)pageBase - 0x0C) >= (ptrdiff_t)pageBase->unk08) {
+                    if ((nextP - (char*)pageBase - 0x0C) >= (ptrdiff_t)pageBase->usedBytes) {
                         char* nextBlock = *(char**)pageBase;
                         char* newP = nextBlock ? (nextBlock + 0x0C) : nullptr;
                         iter->CurPathsPtr = newP;
@@ -320,12 +320,12 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
                 if (inside)
                     goto hit;
                 if (curPath < numPaths) {
-                    char* nextP = &p->unk01;
+                    char* nextP = &p->leftFill;
                     Struct_140e22050_pageBase* pageBase = (Struct_140e22050_pageBase*)iter->Paths;
                     iter->CurPathsPtr = nextP;
                     iter->CurIndex = curPath + 1;
                     pageBase = (Struct_140e22050_pageBase*)((char*)pageBase - iter->Paths_PathsPageOffset);
-                    if ((nextP - (char*)pageBase - 0x0C) >= (ptrdiff_t)pageBase->unk08) {
+                    if ((nextP - (char*)pageBase - 0x0C) >= (ptrdiff_t)pageBase->usedBytes) {
                         char* nextBlock = *(char**)pageBase;
                         char* newP = nextBlock ? (nextBlock + 0x0C) : nullptr;
                         iter->CurPathsPtr = newP;
@@ -346,16 +346,16 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
 
         if (helper) {
             uint32_t i = 0;
-            if (helper->unk78 > 0) {
+            if (helper->pathCount > 0) {
                 do {
-                    Struct_140e22050_pathEntry* pathEntry = (Struct_140e22050_pathEntry*)ARRAY_ELEMENT(Struct_140e22050_unk90_el, (*(char**)((uintptr_t)helper->unk90 + ((uintptr_t)(i >> 6) * 8))), (i & 0x3F));
-                    Struct_140e22050_style* style = &((Struct_140e22050_style*)strokeStyles)[(ptrdiff_t)pathEntry->unk18];
-                    float w = style->unk08;
+                    Struct_140e22050_pathEntry* pathEntry = (Struct_140e22050_pathEntry*)ARRAY_ELEMENT(Struct_140e22050_unk90_el, (*(char**)((uintptr_t)helper->pathPages + ((uintptr_t)(i >> 6) * 8))), (i & 0x3F));
+                    Struct_140e22050_style* style = &((Struct_140e22050_style*)strokeStyles)[(ptrdiff_t)pathEntry->lineStyle];
+                    float w = style->lineWidth;
                     float halfW = ((20.0f > w) ? 20.0f : w) * 0.5f;
-                    helper->unk10 = halfW;
+                    helper->widthLeft = halfW;
                     if (0.0f > halfW)
                         halfW = -halfW;
-                    helper->unk14 = halfW;
+                    helper->widthRight = halfW;
 
                     uint16_t flags = style->flags;
                     uint32_t joinMode;
@@ -385,14 +385,14 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
                     helper->endCapacity = endCap;
 
                     if ((*(uint8_t*)&style->flags & 0x30) == 0x20)
-                        helper->unk24 = style->unk1C;
+                        helper->miterLimit = style->miterLimit;
 
-                    GCompoundShape_ctor((char*)&helper->unkC0);
-                    sub_140e84130(&helper->unk10, pathEntry, &helper->unkC0, true);
-                    if (GCompoundShape_PointInShape((const PathContainer*)&helper->unkC0, pointX, pointY, true))
+                    GCompoundShape_ctor((char*)&helper->strokeShape);
+                    sub_140e84130(&helper->widthLeft, pathEntry, &helper->strokeShape, true);
+                    if (GCompoundShape_PointInShape((const PathContainer*)&helper->strokeShape, pointX, pointY, true))
                         goto hit;
                     ++i;
-                } while (i < helper->unk78);
+                } while (i < helper->pathCount);
             }
         }
     }
